@@ -1,0 +1,84 @@
+{
+  "module": "ym109_slobodni_spektar",
+  "archive_sha256": "85a12b229f8a47f153ad7a5cf4833b23a706341fa5d9edb65140dc3997d74561",
+  "status": "UNKNOWN",
+  "physical_validation": false,
+  "verified_claims": [],
+  "nhc": {
+    "state": "NO_GENERAL_RESEARCH_VERIFIER"
+  },
+  "nemesis": {
+    "state": "NO_GENERAL_RESEARCH_CHALLENGE"
+  },
+  "stages": [
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "search.py"
+      ],
+      "returncode": 0,
+      "seconds": 4.228688400999999,
+      "log": "stage_00.log"
+    },
+    {
+      "argv": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "verify.cpp",
+        "-o",
+        "verify"
+      ],
+      "returncode": 0,
+      "seconds": 1.6215685379997922,
+      "log": "stage_01.log"
+    },
+    {
+      "argv": [
+        "./verify"
+      ],
+      "returncode": 0,
+      "seconds": 0.016725300999951287,
+      "log": "stage_02.log"
+    }
+  ],
+  "execution_kind": "RESEARCH_REPLAY",
+  "research_state": "COMPLETED",
+  "fresh_products": [
+    {
+      "path": "verify",
+      "sha256": "5c06ff0288bd052b06ef207f3aa4b812fb3c6c72b34d9fd877da5f7fffae6915",
+      "bytes": 28736,
+      "changed_bytes": true
+    },
+    {
+      "path": "audit.csv",
+      "sha256": "e1a89bb9e8ca8f76596e6b89418532ac1762124650a273e57a89fa3fd4a8f205",
+      "bytes": 53043,
+      "changed_bytes": false
+    },
+    {
+      "path": "eta.txt",
+      "sha256": "d922f345f6524ef4c0e95fca15b29728eb30df6340799667bbe6690c21153f67",
+      "bytes": 759,
+      "changed_bytes": false
+    },
+    {
+      "path": "spectra.csv",
+      "sha256": "0a9ee97d93c0fc4ed998e226867dbde017f2fe82ca54df67d97ce9130a1b97b5",
+      "bytes": 564514,
+      "changed_bytes": false
+    },
+    {
+      "path": "results.csv",
+      "sha256": "df0f6d85f042c73bfc0d676cb5a4ef4318979132156240cb8c670e2ec22f5e08",
+      "bytes": 156750,
+      "changed_bytes": false
+    }
+  ],
+  "retained_inputs": "Original archived inputs are present; prior outputs are never NHC evidence.",
+  "integration_version": "0.31.0",
+  "request_sha256": "9661a5671dee48bdb459427ca9685081366d0523670213efed23a8e79b5d1d23",
+  "elapsed_s": 5.882272961999661,
+  "work": "/workspace/scratch/29260dd54a60/validation/ym_panel/ym109_slobodni_spektar/runs/20261128T113855_77baa7c0"
+}

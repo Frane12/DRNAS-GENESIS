@@ -1,0 +1,54 @@
+{
+  "module": "ym52_reproducible",
+  "archive_sha256": "db2fb1d2d8f23ee0935b4d604a2cf6a579b1bd4094631e48fb5944f704a427e9",
+  "status": "UNKNOWN",
+  "physical_validation": false,
+  "verified_claims": [],
+  "nhc": {
+    "state": "NO_GENERAL_RESEARCH_VERIFIER"
+  },
+  "nemesis": {
+    "state": "NO_GENERAL_RESEARCH_CHALLENGE"
+  },
+  "stages": [
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "automaton.py"
+      ],
+      "returncode": 0,
+      "seconds": 11.02561407200028,
+      "log": "stage_00.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "exact_audit.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.6160726019998037,
+      "log": "stage_01.log"
+    }
+  ],
+  "execution_kind": "RESEARCH_REPLAY",
+  "research_state": "COMPLETED",
+  "fresh_products": [
+    {
+      "path": "ym52/results.json",
+      "sha256": "577f17859fd087dc972c606a7b5e5bfda6d9ee93a016245c181cae1be78e3637",
+      "bytes": 12558,
+      "changed_bytes": false
+    },
+    {
+      "path": "ym52/__pycache__/automaton.cpython-312.pyc",
+      "sha256": "cfbb84fb4a01e9a3d64c8cb52e160506a11727a3fd64aba73b90595813a19514",
+      "bytes": 10390,
+      "changed_bytes": true
+    }
+  ],
+  "retained_inputs": "Original archived inputs are present; prior outputs are never NHC evidence.",
+  "integration_version": "0.31.0",
+  "request_sha256": "0d2bccee0024f3010ec6f279440cf4a40c1511c0301abb05d8fde1fd8d557bf9",
+  "elapsed_s": 11.65699252200011,
+  "work": "/workspace/scratch/29260dd54a60/validation/ym_panel/ym52_reproducible/runs/20261128T114042_e5b107fc"
+}

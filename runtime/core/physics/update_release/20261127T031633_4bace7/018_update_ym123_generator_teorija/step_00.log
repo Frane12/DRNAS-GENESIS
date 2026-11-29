@@ -1,0 +1,36 @@
+{
+  "candidate_count": 49,
+  "accepted": 3,
+  "conserved": 1,
+  "weights": [
+    "1/6",
+    "1/2",
+    "1/3"
+  ],
+  "symbolic_total_energy": "g*q1**2/2 - g*q1*q2 + g*q2**2 - g*q2*q3 + g*q3**2/2 + k*q1**2/2 + k*q2**2/2 + k*q3**2/2 + v1**2/2 + v2**2/2 + v3**2/2",
+  "symbolic_total_rate": "-d*(v1**2 - 2*v1*v2 + 2*v2**2 - 2*v2*v3 + v3**2)",
+  "perturb_stiffness_residual": "-epsilon*q1*(v1 + v2 + v3)",
+  "perturb_damping_residual": "-epsilon*(v1 + v2 + v3)**2",
+  "holdout_states": 4096,
+  "max_derivative_error": 2.2737367544323206e-13,
+  "max_decomposition_error": 4.263256414560601e-14,
+  "max_balance_error": 2.842170943040401e-14,
+  "trajectory_start": [
+    0.0,
+    0.9166666666666666,
+    1.25,
+    0.3333333333333333,
+    2.5
+  ],
+  "trajectory_end": [
+    20.0,
+    -2.3127387591831416e-17,
+    2.1978132241894652e-09,
+    0.3333333333333327,
+    0.3333333355311459
+  ]
+}
+ACCEPTED:
+{'w': [1, -2, 1], 'status': 'DISSIPATIVE', 'omega_squared': '3*g + k', 'beta': '3*d', 'expression': '3*g*q1**2/2 - 6*g*q1*q2 + 3*g*q1*q3 + 6*g*q2**2 - 6*g*q2*q3 + 3*g*q3**2/2 + k*q1**2/2 - 2*k*q1*q2 + k*q1*q3 + 2*k*q2**2 - 2*k*q2*q3 + k*q3**2/2 + v1**2/2 - 2*v1*v2 + v1*v3 + 2*v2**2 - 2*v2*v3 + v3**2/2', 'derivative': '-3*d*(v1 - 2*v2 + v3)**2'}
+{'w': [1, 0, -1], 'status': 'DISSIPATIVE', 'omega_squared': 'g + k', 'beta': 'd', 'expression': 'g*q1**2/2 - g*q1*q3 + g*q3**2/2 + k*q1**2/2 - k*q1*q3 + k*q3**2/2 + v1**2/2 - v1*v3 + v3**2/2', 'derivative': '-d*(v1 - v3)**2'}
+{'w': [1, 1, 1], 'status': 'CONSERVED', 'omega_squared': 'k', 'beta': '0', 'expression': 'k*q1**2/2 + k*q1*q2 + k*q1*q3 + k*q2**2/2 + k*q2*q3 + k*q3**2/2 + v1**2/2 + v1*v2 + v1*v3 + v2**2/2 + v2*v3 + v3**2/2', 'derivative': '0'}

@@ -1,0 +1,99 @@
+{
+  "module": "ym108_kombinirani_test",
+  "archive_sha256": "6b22409b61a8b52e19a633e3b0ddbefeaa19705d138b981ea61e1d49801d97f6",
+  "status": "UNKNOWN",
+  "physical_validation": false,
+  "verified_claims": [],
+  "nhc": {
+    "state": "NO_GENERAL_RESEARCH_VERIFIER"
+  },
+  "nemesis": {
+    "state": "NO_GENERAL_RESEARCH_CHALLENGE"
+  },
+  "stages": [
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "prepare.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.3649792249998427,
+      "log": "stage_00.log"
+    },
+    {
+      "argv": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "ym108.cpp",
+        "-o",
+        "ym108"
+      ],
+      "returncode": 0,
+      "seconds": 1.368213502999879,
+      "log": "stage_01.log"
+    },
+    {
+      "argv": [
+        "./ym108"
+      ],
+      "returncode": 0,
+      "seconds": 0.1649864340001841,
+      "log": "stage_02.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "verify.py"
+      ],
+      "returncode": 0,
+      "seconds": 1.769848660000207,
+      "log": "stage_03.log"
+    }
+  ],
+  "execution_kind": "RESEARCH_REPLAY",
+  "research_state": "COMPLETED",
+  "fresh_products": [
+    {
+      "path": "limits.csv",
+      "sha256": "adaee57c4b9df01784cb5c1a13e329bc6fb7e57996fbbea6c9e8aa767efa3d9f",
+      "bytes": 399,
+      "changed_bytes": false
+    },
+    {
+      "path": "ym108",
+      "sha256": "201cfccf80ab91752bc8770408933a66767eba2f01fb267c59a3de6961ded5ae",
+      "bytes": 28600,
+      "changed_bytes": true
+    },
+    {
+      "path": "fine_audit.csv",
+      "sha256": "ef3fbde19b941a9a0ddb2b2d32a805c1ca72a87368830d3828914d1052c2fa0b",
+      "bytes": 3376,
+      "changed_bytes": false
+    },
+    {
+      "path": "audit.csv",
+      "sha256": "ffe33d3a6b8368095e5956786983e077f7642b7f77293a97898a55d89fd251d1",
+      "bytes": 68417,
+      "changed_bytes": false
+    },
+    {
+      "path": "grid.csv",
+      "sha256": "96a49ba355ac9366c7c0253f0a1c6a5198910c3a3fde0e7191b21e83c03531d9",
+      "bytes": 4962614,
+      "changed_bytes": true
+    },
+    {
+      "path": "results.csv",
+      "sha256": "116e33ee4a62124f83eb13a9498cf1d6f3f813f490032d2b440824ea46961a93",
+      "bytes": 50066,
+      "changed_bytes": false
+    }
+  ],
+  "retained_inputs": "Original archived inputs are present; prior outputs are never NHC evidence.",
+  "integration_version": "0.31.0",
+  "request_sha256": "e67231b58ea68a741b5b71d2ca05bfb6d3a6be2f2ffa4ad66bd5dd8913cad86e",
+  "elapsed_s": 3.687681537000117,
+  "work": "/workspace/scratch/29260dd54a60/validation/ym_panel/ym108_kombinirani_test/runs/20261128T113854_e2c349f0"
+}

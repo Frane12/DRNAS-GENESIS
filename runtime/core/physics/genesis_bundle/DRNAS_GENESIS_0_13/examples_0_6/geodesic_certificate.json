@@ -1,0 +1,81 @@
+{
+  "version": "0.6.0",
+  "task_sha256": "4c2c69da67c2904bdc969c974ff3790c52ceb46f7f51a030065ef04f5e1145e8",
+  "catalog_sha256": "d5de152131544cdc5ffdeac6df6d5b5dc0795dc14f45800c57ded5b487dad5f5",
+  "status": "DERIVED",
+  "goal": "geodesic_acceleration",
+  "result": [
+    "r*v**2",
+    "-2*u*v/r"
+  ],
+  "trace": [
+    {
+      "rule": "invert_metric",
+      "needs": [
+        "metric"
+      ],
+      "out": "inverse_metric",
+      "value": {
+        "matrix": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "r**(-2)"
+          ]
+        ]
+      }
+    },
+    {
+      "rule": "levi_civita",
+      "needs": [
+        "metric",
+        "inverse_metric",
+        "coords"
+      ],
+      "out": "connection",
+      "value": [
+        [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "-r"
+          ]
+        ],
+        [
+          [
+            "0",
+            "1/r"
+          ],
+          [
+            "1/r",
+            "0"
+          ]
+        ]
+      ]
+    },
+    {
+      "rule": "geodesic_from_connection",
+      "needs": [
+        "connection",
+        "velocity"
+      ],
+      "out": "geodesic_acceleration",
+      "value": [
+        "r*v**2",
+        "-2*u*v/r"
+      ]
+    }
+  ],
+  "attempts": 15,
+  "cost": 9,
+  "failures": [],
+  "elapsed_s": 0.07556787100020301,
+  "excluded": [],
+  "audit": "VERIFIED"
+}

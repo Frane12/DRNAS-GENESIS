@@ -1,0 +1,2998 @@
+{
+  "results": [
+    {
+      "name": "oscillator",
+      "task": {
+        "laws": [
+          "osc.force",
+          "osc.hooke",
+          "osc.kinematics"
+        ],
+        "target": "d(d(q,t),t)",
+        "known": [
+          "q",
+          "k",
+          "m"
+        ],
+        "axes": [
+          "t"
+        ],
+        "prolongation": 1,
+        "assumptions": [
+          "hooke_signed_displacement",
+          "newtonian_constant_mass",
+          "smooth"
+        ]
+      },
+      "expected": "-k*q/m",
+      "observable_expected": null,
+      "correct": true,
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "osc.force:0",
+            "equation": "Force - m*vel__t"
+          },
+          {
+            "op": "law",
+            "id": "osc.hooke:0",
+            "equation": "Force + k*q"
+          },
+          {
+            "op": "law",
+            "id": "osc.kinematics:0",
+            "equation": "q__t - vel"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              2
+            ],
+            "axis": "t",
+            "equation": "q__tt - vel__t"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              3,
+              0
+            ],
+            "pivot": "vel__t",
+            "equation": "Force/m - q__tt"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              4,
+              1
+            ],
+            "pivot": "Force",
+            "equation": "k*q/m + q__tt"
+          }
+        ],
+        "final": 5,
+        "isolation": "linear",
+        "expression": "-k*q/m",
+        "latex": "q^{tt} = - \\frac{k q}{m}",
+        "version": "0.5.0",
+        "field_catalog_sha256": "56a3840be4eaafb36f7e1844930ae58cf1b4d95ad7692937346ec4c95d94a1e0",
+        "legacy_catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "task_sha256": "f57fec69142be76e447dc97e4c20f0db7959cefb86aad536206976eecb68207b",
+        "work": 12,
+        "relation_pool": 8,
+        "attempts": {
+          "source": 3,
+          "differentiate": 3,
+          "visit": 3,
+          "eliminate": 3
+        },
+        "solve_seconds": 0.015694383999743877,
+        "selected_sources": [
+          "osc.force:0",
+          "osc.hooke:0",
+          "osc.kinematics:0"
+        ],
+        "scope": "conditional smooth Cartesian differential/algebraic consequence; not empirical validation",
+        "audit": "VERIFIED",
+        "audit_seconds": 0.003771975000290695
+      }
+    },
+    {
+      "name": "oscillator_energy",
+      "task": {
+        "laws": [
+          "osc.force",
+          "osc.hooke",
+          "osc.kinematics",
+          "osc.kinetic",
+          "osc.total",
+          "osc.potential"
+        ],
+        "target": "d(H,t)",
+        "known": [],
+        "axes": [
+          "t"
+        ],
+        "prolongation": 1,
+        "assumptions": [
+          "hooke_signed_displacement",
+          "newtonian_constant_mass",
+          "newtonian_translation",
+          "only_kinetic_and_potential",
+          "smooth",
+          "zero_potential_at_equilibrium"
+        ]
+      },
+      "expected": "0",
+      "observable_expected": null,
+      "correct": true,
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "osc.force:0",
+            "equation": "Force - m*vel__t"
+          },
+          {
+            "op": "law",
+            "id": "osc.hooke:0",
+            "equation": "Force + k*q"
+          },
+          {
+            "op": "law",
+            "id": "osc.kinetic:0",
+            "equation": "kinetic - m*vel**2/2"
+          },
+          {
+            "op": "law",
+            "id": "osc.total:0",
+            "equation": "-H + kinetic + potential"
+          },
+          {
+            "op": "law",
+            "id": "osc.kinematics:0",
+            "equation": "q__t - vel"
+          },
+          {
+            "op": "law",
+            "id": "osc.potential:0",
+            "equation": "k*q**2/2 - potential"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              2
+            ],
+            "axis": "t",
+            "equation": "kinetic__t - m*vel*vel__t"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              3
+            ],
+            "axis": "t",
+            "equation": "-H__t + kinetic__t + potential__t"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              5
+            ],
+            "axis": "t",
+            "equation": "k*q*q__t - potential__t"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              7,
+              6
+            ],
+            "pivot": "kinetic__t",
+            "equation": "-H__t + m*vel*vel__t + potential__t"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              9,
+              0
+            ],
+            "pivot": "vel__t",
+            "equation": "Force*vel - H__t + potential__t"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              10,
+              4
+            ],
+            "pivot": "vel",
+            "equation": "Force*q__t - H__t + potential__t"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              11,
+              1
+            ],
+            "pivot": "Force",
+            "equation": "H__t + k*q*q__t - potential__t"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              12,
+              8
+            ],
+            "pivot": "potential__t",
+            "equation": "H__t"
+          }
+        ],
+        "final": 13,
+        "isolation": "linear",
+        "expression": "0",
+        "latex": "H^{t} = 0",
+        "version": "0.5.0",
+        "field_catalog_sha256": "56a3840be4eaafb36f7e1844930ae58cf1b4d95ad7692937346ec4c95d94a1e0",
+        "legacy_catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "task_sha256": "a51ff6a972796b51a8195b1874824ba4d2026d7a42c0fc628a79014d90884e62",
+        "work": 175,
+        "relation_pool": 113,
+        "attempts": {
+          "source": 6,
+          "differentiate": 6,
+          "visit": 18,
+          "eliminate": 145
+        },
+        "solve_seconds": 0.2018341269999837,
+        "selected_sources": [
+          "osc.force:0",
+          "osc.hooke:0",
+          "osc.kinetic:0",
+          "osc.total:0",
+          "osc.kinematics:0",
+          "osc.potential:0"
+        ],
+        "scope": "conditional smooth Cartesian differential/algebraic consequence; not empirical validation",
+        "audit": "VERIFIED",
+        "audit_seconds": 0.004809281000234478
+      }
+    },
+    {
+      "name": "spring_work",
+      "task": {
+        "laws": [
+          "work.hooke"
+        ],
+        "target": "workrate",
+        "known": [
+          "k",
+          "x"
+        ],
+        "axes": [],
+        "prolongation": 1,
+        "assumptions": [
+          "hooke_signed_displacement",
+          "smooth"
+        ],
+        "observable": {
+          "op": "integral",
+          "variable": "x",
+          "lower": "0",
+          "upper": "X"
+        }
+      },
+      "expected": "-k*x",
+      "observable_expected": "-k*X**2/2",
+      "correct": true,
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "work.hooke:0",
+            "equation": "k*x + workrate"
+          }
+        ],
+        "final": 0,
+        "isolation": "linear",
+        "expression": "-k*x",
+        "latex": "workrate = - k x",
+        "observable": {
+          "op": "integral",
+          "expression": "-X**2*k/2",
+          "latex": "- \\frac{X^{2} k}{2}",
+          "dimension": [
+            "1",
+            "2",
+            "-2",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        "version": "0.5.0",
+        "field_catalog_sha256": "56a3840be4eaafb36f7e1844930ae58cf1b4d95ad7692937346ec4c95d94a1e0",
+        "legacy_catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "task_sha256": "44f465c32a59bb50be3a2c11f18177972c23b7b4135770f252a6d91d84bb8871",
+        "work": 2,
+        "relation_pool": 1,
+        "attempts": {
+          "source": 1,
+          "visit": 1
+        },
+        "solve_seconds": 0.0030066310000620433,
+        "selected_sources": [
+          "work.hooke:0"
+        ],
+        "scope": "conditional smooth Cartesian differential/algebraic consequence; not empirical validation",
+        "audit": "VERIFIED",
+        "audit_seconds": 0.0014175539999996545
+      }
+    },
+    {
+      "name": "wave_E0",
+      "task": {
+        "laws": [
+          "em.ampere",
+          "em.faraday",
+          "em.gaussE",
+          "em.gaussB"
+        ],
+        "target": "d(d(E[0],t),t)",
+        "known": [
+          "c",
+          "d(d(E[0],x),x)",
+          "d(d(E[0],y),y)",
+          "d(d(E[0],z),z)"
+        ],
+        "axes": [
+          "x",
+          "y",
+          "z",
+          "t"
+        ],
+        "prolongation": 1,
+        "assumptions": [
+          "cartesian",
+          "smooth",
+          "vacuum_source_free"
+        ]
+      },
+      "expected": "c**2*lap(E[0])",
+      "observable_expected": null,
+      "correct": true,
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "em.ampere:0",
+            "equation": "B1__z*c**2 - B2__y*c**2 + E0__t"
+          },
+          {
+            "op": "law",
+            "id": "em.faraday:1",
+            "equation": "B1__t + E0__z - E2__x"
+          },
+          {
+            "op": "law",
+            "id": "em.faraday:2",
+            "equation": "B2__t - E0__y + E1__x"
+          },
+          {
+            "op": "law",
+            "id": "em.gaussE:0",
+            "equation": "E0__x + E1__y + E2__z"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              0
+            ],
+            "axis": "t",
+            "equation": "B1__zt*c**2 - B2__yt*c**2 + E0__tt"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              1
+            ],
+            "axis": "z",
+            "equation": "B1__zt + E0__zz - E2__xz"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              2
+            ],
+            "axis": "y",
+            "equation": "B2__yt - E0__yy + E1__xy"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              3
+            ],
+            "axis": "x",
+            "equation": "E0__xx + E1__xy + E2__xz"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              4,
+              5
+            ],
+            "pivot": "B1__zt",
+            "equation": "B2__yt*c**2 - E0__tt + E0__zz*c**2 - E2__xz*c**2"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              8,
+              6
+            ],
+            "pivot": "B2__yt",
+            "equation": "E0__tt - E0__yy*c**2 - E0__zz*c**2 + E1__xy*c**2 + E2__xz*c**2"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              9,
+              7
+            ],
+            "pivot": "E1__xy",
+            "equation": "-E0__tt + E0__xx*c**2 + E0__yy*c**2 + E0__zz*c**2"
+          }
+        ],
+        "final": 10,
+        "isolation": "linear",
+        "expression": "E0__xx*c**2 + E0__yy*c**2 + E0__zz*c**2",
+        "latex": "E^{tt}_{0} = E^{xx}_{0} c^{2} + E^{yy}_{0} c^{2} + E^{zz}_{0} c^{2}",
+        "version": "0.5.0",
+        "field_catalog_sha256": "56a3840be4eaafb36f7e1844930ae58cf1b4d95ad7692937346ec4c95d94a1e0",
+        "legacy_catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "task_sha256": "26510648bc3c50de881fd0c8186f5b8afbbd32c6b7fb7f2e32e44c91db6bdc97",
+        "work": 57,
+        "relation_pool": 46,
+        "attempts": {
+          "source": 8,
+          "differentiate": 32,
+          "visit": 5,
+          "eliminate": 12
+        },
+        "solve_seconds": 0.0669148279998808,
+        "selected_sources": [
+          "em.ampere:0",
+          "em.ampere:1",
+          "em.ampere:2",
+          "em.faraday:0",
+          "em.faraday:1",
+          "em.faraday:2",
+          "em.gaussE:0",
+          "em.gaussB:0"
+        ],
+        "scope": "conditional smooth Cartesian differential/algebraic consequence; not empirical validation",
+        "audit": "VERIFIED",
+        "audit_seconds": 0.007241446000080032
+      }
+    },
+    {
+      "name": "wave_E1",
+      "task": {
+        "laws": [
+          "em.ampere",
+          "em.faraday",
+          "em.gaussE",
+          "em.gaussB"
+        ],
+        "target": "d(d(E[1],t),t)",
+        "known": [
+          "c",
+          "d(d(E[1],x),x)",
+          "d(d(E[1],y),y)",
+          "d(d(E[1],z),z)"
+        ],
+        "axes": [
+          "x",
+          "y",
+          "z",
+          "t"
+        ],
+        "prolongation": 1,
+        "assumptions": [
+          "cartesian",
+          "smooth",
+          "vacuum_source_free"
+        ]
+      },
+      "expected": "c**2*lap(E[1])",
+      "observable_expected": null,
+      "correct": true,
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "em.ampere:1",
+            "equation": "-B0__z*c**2 + B2__x*c**2 + E1__t"
+          },
+          {
+            "op": "law",
+            "id": "em.faraday:0",
+            "equation": "B0__t - E1__z + E2__y"
+          },
+          {
+            "op": "law",
+            "id": "em.faraday:2",
+            "equation": "B2__t - E0__y + E1__x"
+          },
+          {
+            "op": "law",
+            "id": "em.gaussE:0",
+            "equation": "E0__x + E1__y + E2__z"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              0
+            ],
+            "axis": "t",
+            "equation": "-B0__zt*c**2 + B2__xt*c**2 + E1__tt"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              1
+            ],
+            "axis": "z",
+            "equation": "B0__zt - E1__zz + E2__yz"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              2
+            ],
+            "axis": "x",
+            "equation": "B2__xt - E0__xy + E1__xx"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              3
+            ],
+            "axis": "y",
+            "equation": "E0__xy + E1__yy + E2__yz"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              4,
+              5
+            ],
+            "pivot": "B0__zt",
+            "equation": "B2__xt*c**2 + E1__tt - E1__zz*c**2 + E2__yz*c**2"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              8,
+              6
+            ],
+            "pivot": "B2__xt",
+            "equation": "E0__xy*c**2 + E1__tt - E1__xx*c**2 - E1__zz*c**2 + E2__yz*c**2"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              9,
+              7
+            ],
+            "pivot": "E0__xy",
+            "equation": "-E1__tt + E1__xx*c**2 + E1__yy*c**2 + E1__zz*c**2"
+          }
+        ],
+        "final": 10,
+        "isolation": "linear",
+        "expression": "E1__xx*c**2 + E1__yy*c**2 + E1__zz*c**2",
+        "latex": "E^{tt}_{1} = E^{xx}_{1} c^{2} + E^{yy}_{1} c^{2} + E^{zz}_{1} c^{2}",
+        "version": "0.5.0",
+        "field_catalog_sha256": "56a3840be4eaafb36f7e1844930ae58cf1b4d95ad7692937346ec4c95d94a1e0",
+        "legacy_catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "task_sha256": "b7ca3b9474d89f3675c30a6da4cd11ace88fcc858b8565d0296ebe8b3bd048e5",
+        "work": 57,
+        "relation_pool": 46,
+        "attempts": {
+          "source": 8,
+          "differentiate": 32,
+          "visit": 5,
+          "eliminate": 12
+        },
+        "solve_seconds": 0.052689152999846556,
+        "selected_sources": [
+          "em.ampere:0",
+          "em.ampere:1",
+          "em.ampere:2",
+          "em.faraday:0",
+          "em.faraday:1",
+          "em.faraday:2",
+          "em.gaussE:0",
+          "em.gaussB:0"
+        ],
+        "scope": "conditional smooth Cartesian differential/algebraic consequence; not empirical validation",
+        "audit": "VERIFIED",
+        "audit_seconds": 0.007273072999851138
+      }
+    },
+    {
+      "name": "wave_E2",
+      "task": {
+        "laws": [
+          "em.ampere",
+          "em.faraday",
+          "em.gaussE",
+          "em.gaussB"
+        ],
+        "target": "d(d(E[2],t),t)",
+        "known": [
+          "c",
+          "d(d(E[2],x),x)",
+          "d(d(E[2],y),y)",
+          "d(d(E[2],z),z)"
+        ],
+        "axes": [
+          "x",
+          "y",
+          "z",
+          "t"
+        ],
+        "prolongation": 1,
+        "assumptions": [
+          "cartesian",
+          "smooth",
+          "vacuum_source_free"
+        ]
+      },
+      "expected": "c**2*lap(E[2])",
+      "observable_expected": null,
+      "correct": true,
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "em.ampere:2",
+            "equation": "B0__y*c**2 - B1__x*c**2 + E2__t"
+          },
+          {
+            "op": "law",
+            "id": "em.faraday:0",
+            "equation": "B0__t - E1__z + E2__y"
+          },
+          {
+            "op": "law",
+            "id": "em.faraday:1",
+            "equation": "B1__t + E0__z - E2__x"
+          },
+          {
+            "op": "law",
+            "id": "em.gaussE:0",
+            "equation": "E0__x + E1__y + E2__z"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              0
+            ],
+            "axis": "t",
+            "equation": "B0__yt*c**2 - B1__xt*c**2 + E2__tt"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              1
+            ],
+            "axis": "y",
+            "equation": "B0__yt - E1__yz + E2__yy"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              2
+            ],
+            "axis": "x",
+            "equation": "B1__xt + E0__xz - E2__xx"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              3
+            ],
+            "axis": "z",
+            "equation": "E0__xz + E1__yz + E2__zz"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              4,
+              5
+            ],
+            "pivot": "B0__yt",
+            "equation": "B1__xt*c**2 - E1__yz*c**2 - E2__tt + E2__yy*c**2"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              8,
+              6
+            ],
+            "pivot": "B1__xt",
+            "equation": "E0__xz*c**2 + E1__yz*c**2 + E2__tt - E2__xx*c**2 - E2__yy*c**2"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              9,
+              7
+            ],
+            "pivot": "E0__xz",
+            "equation": "-E2__tt + E2__xx*c**2 + E2__yy*c**2 + E2__zz*c**2"
+          }
+        ],
+        "final": 10,
+        "isolation": "linear",
+        "expression": "E2__xx*c**2 + E2__yy*c**2 + E2__zz*c**2",
+        "latex": "E^{tt}_{2} = E^{xx}_{2} c^{2} + E^{yy}_{2} c^{2} + E^{zz}_{2} c^{2}",
+        "version": "0.5.0",
+        "field_catalog_sha256": "56a3840be4eaafb36f7e1844930ae58cf1b4d95ad7692937346ec4c95d94a1e0",
+        "legacy_catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "task_sha256": "7b67db9f94185ebf1272a679f069d6bb02a8e8c2662918def2602ea8ddade04c",
+        "work": 57,
+        "relation_pool": 46,
+        "attempts": {
+          "source": 8,
+          "differentiate": 32,
+          "visit": 5,
+          "eliminate": 12
+        },
+        "solve_seconds": 0.049823400000150286,
+        "selected_sources": [
+          "em.ampere:0",
+          "em.ampere:1",
+          "em.ampere:2",
+          "em.faraday:0",
+          "em.faraday:1",
+          "em.faraday:2",
+          "em.gaussE:0",
+          "em.gaussB:0"
+        ],
+        "scope": "conditional smooth Cartesian differential/algebraic consequence; not empirical validation",
+        "audit": "VERIFIED",
+        "audit_seconds": 0.006296287000168377
+      }
+    },
+    {
+      "name": "wave_B0",
+      "task": {
+        "laws": [
+          "em.ampere",
+          "em.faraday",
+          "em.gaussE",
+          "em.gaussB"
+        ],
+        "target": "d(d(B[0],t),t)",
+        "known": [
+          "c",
+          "d(d(B[0],x),x)",
+          "d(d(B[0],y),y)",
+          "d(d(B[0],z),z)"
+        ],
+        "axes": [
+          "x",
+          "y",
+          "z",
+          "t"
+        ],
+        "prolongation": 1,
+        "assumptions": [
+          "cartesian",
+          "smooth",
+          "vacuum_source_free"
+        ]
+      },
+      "expected": "c**2*lap(B[0])",
+      "observable_expected": null,
+      "correct": true,
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "em.ampere:1",
+            "equation": "-B0__z*c**2 + B2__x*c**2 + E1__t"
+          },
+          {
+            "op": "law",
+            "id": "em.ampere:2",
+            "equation": "B0__y*c**2 - B1__x*c**2 + E2__t"
+          },
+          {
+            "op": "law",
+            "id": "em.faraday:0",
+            "equation": "B0__t - E1__z + E2__y"
+          },
+          {
+            "op": "law",
+            "id": "em.gaussB:0",
+            "equation": "B0__x + B1__y + B2__z"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              0
+            ],
+            "axis": "z",
+            "equation": "-B0__zz*c**2 + B2__xz*c**2 + E1__zt"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              1
+            ],
+            "axis": "y",
+            "equation": "B0__yy*c**2 - B1__xy*c**2 + E2__yt"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              2
+            ],
+            "axis": "t",
+            "equation": "B0__tt - E1__zt + E2__yt"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              3
+            ],
+            "axis": "x",
+            "equation": "B0__xx + B1__xy + B2__xz"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              6,
+              4
+            ],
+            "pivot": "E1__zt",
+            "equation": "B0__tt - B0__zz*c**2 + B2__xz*c**2 + E2__yt"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              8,
+              7
+            ],
+            "pivot": "B2__xz",
+            "equation": "-B0__tt + B0__xx*c**2 + B0__zz*c**2 + B1__xy*c**2 - E2__yt"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              9,
+              5
+            ],
+            "pivot": "B1__xy",
+            "equation": "-B0__tt + B0__xx*c**2 + B0__yy*c**2 + B0__zz*c**2"
+          }
+        ],
+        "final": 10,
+        "isolation": "linear",
+        "expression": "B0__xx*c**2 + B0__yy*c**2 + B0__zz*c**2",
+        "latex": "B^{tt}_{0} = B^{xx}_{0} c^{2} + B^{yy}_{0} c^{2} + B^{zz}_{0} c^{2}",
+        "version": "0.5.0",
+        "field_catalog_sha256": "56a3840be4eaafb36f7e1844930ae58cf1b4d95ad7692937346ec4c95d94a1e0",
+        "legacy_catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "task_sha256": "4e42bd74163edff6104fd5cdb7a353eb17269fe260140cc5d0a9d710329b4de6",
+        "work": 56,
+        "relation_pool": 46,
+        "attempts": {
+          "source": 8,
+          "differentiate": 32,
+          "visit": 5,
+          "eliminate": 11
+        },
+        "solve_seconds": 0.044987010000113514,
+        "selected_sources": [
+          "em.ampere:0",
+          "em.ampere:1",
+          "em.ampere:2",
+          "em.faraday:0",
+          "em.faraday:1",
+          "em.faraday:2",
+          "em.gaussE:0",
+          "em.gaussB:0"
+        ],
+        "scope": "conditional smooth Cartesian differential/algebraic consequence; not empirical validation",
+        "audit": "VERIFIED",
+        "audit_seconds": 0.007257520999701228
+      }
+    },
+    {
+      "name": "wave_B1",
+      "task": {
+        "laws": [
+          "em.ampere",
+          "em.faraday",
+          "em.gaussE",
+          "em.gaussB"
+        ],
+        "target": "d(d(B[1],t),t)",
+        "known": [
+          "c",
+          "d(d(B[1],x),x)",
+          "d(d(B[1],y),y)",
+          "d(d(B[1],z),z)"
+        ],
+        "axes": [
+          "x",
+          "y",
+          "z",
+          "t"
+        ],
+        "prolongation": 1,
+        "assumptions": [
+          "cartesian",
+          "smooth",
+          "vacuum_source_free"
+        ]
+      },
+      "expected": "c**2*lap(B[1])",
+      "observable_expected": null,
+      "correct": true,
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "em.ampere:0",
+            "equation": "B1__z*c**2 - B2__y*c**2 + E0__t"
+          },
+          {
+            "op": "law",
+            "id": "em.ampere:2",
+            "equation": "B0__y*c**2 - B1__x*c**2 + E2__t"
+          },
+          {
+            "op": "law",
+            "id": "em.faraday:1",
+            "equation": "B1__t + E0__z - E2__x"
+          },
+          {
+            "op": "law",
+            "id": "em.gaussB:0",
+            "equation": "B0__x + B1__y + B2__z"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              0
+            ],
+            "axis": "z",
+            "equation": "B1__zz*c**2 - B2__yz*c**2 + E0__zt"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              1
+            ],
+            "axis": "x",
+            "equation": "B0__xy*c**2 - B1__xx*c**2 + E2__xt"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              2
+            ],
+            "axis": "t",
+            "equation": "B1__tt + E0__zt - E2__xt"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              3
+            ],
+            "axis": "y",
+            "equation": "B0__xy + B1__yy + B2__yz"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              6,
+              4
+            ],
+            "pivot": "E0__zt",
+            "equation": "B1__tt - B1__zz*c**2 + B2__yz*c**2 - E2__xt"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              8,
+              7
+            ],
+            "pivot": "B2__yz",
+            "equation": "B0__xy*c**2 - B1__tt + B1__yy*c**2 + B1__zz*c**2 + E2__xt"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              9,
+              5
+            ],
+            "pivot": "B0__xy",
+            "equation": "-B1__tt + B1__xx*c**2 + B1__yy*c**2 + B1__zz*c**2"
+          }
+        ],
+        "final": 10,
+        "isolation": "linear",
+        "expression": "B1__xx*c**2 + B1__yy*c**2 + B1__zz*c**2",
+        "latex": "B^{tt}_{1} = B^{xx}_{1} c^{2} + B^{yy}_{1} c^{2} + B^{zz}_{1} c^{2}",
+        "version": "0.5.0",
+        "field_catalog_sha256": "56a3840be4eaafb36f7e1844930ae58cf1b4d95ad7692937346ec4c95d94a1e0",
+        "legacy_catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "task_sha256": "fa4f1cb7f0d4f8268105f2ed1605a7ae31a18eafce2bcc2eb3b1418aaf09e5a5",
+        "work": 56,
+        "relation_pool": 46,
+        "attempts": {
+          "source": 8,
+          "differentiate": 32,
+          "visit": 5,
+          "eliminate": 11
+        },
+        "solve_seconds": 0.0456396390000009,
+        "selected_sources": [
+          "em.ampere:0",
+          "em.ampere:1",
+          "em.ampere:2",
+          "em.faraday:0",
+          "em.faraday:1",
+          "em.faraday:2",
+          "em.gaussE:0",
+          "em.gaussB:0"
+        ],
+        "scope": "conditional smooth Cartesian differential/algebraic consequence; not empirical validation",
+        "audit": "VERIFIED",
+        "audit_seconds": 0.0076045599998906255
+      }
+    },
+    {
+      "name": "wave_B2",
+      "task": {
+        "laws": [
+          "em.ampere",
+          "em.faraday",
+          "em.gaussE",
+          "em.gaussB"
+        ],
+        "target": "d(d(B[2],t),t)",
+        "known": [
+          "c",
+          "d(d(B[2],x),x)",
+          "d(d(B[2],y),y)",
+          "d(d(B[2],z),z)"
+        ],
+        "axes": [
+          "x",
+          "y",
+          "z",
+          "t"
+        ],
+        "prolongation": 1,
+        "assumptions": [
+          "cartesian",
+          "smooth",
+          "vacuum_source_free"
+        ]
+      },
+      "expected": "c**2*lap(B[2])",
+      "observable_expected": null,
+      "correct": true,
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "em.ampere:0",
+            "equation": "B1__z*c**2 - B2__y*c**2 + E0__t"
+          },
+          {
+            "op": "law",
+            "id": "em.ampere:1",
+            "equation": "-B0__z*c**2 + B2__x*c**2 + E1__t"
+          },
+          {
+            "op": "law",
+            "id": "em.faraday:2",
+            "equation": "B2__t - E0__y + E1__x"
+          },
+          {
+            "op": "law",
+            "id": "em.gaussB:0",
+            "equation": "B0__x + B1__y + B2__z"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              0
+            ],
+            "axis": "y",
+            "equation": "B1__yz*c**2 - B2__yy*c**2 + E0__yt"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              1
+            ],
+            "axis": "x",
+            "equation": "-B0__xz*c**2 + B2__xx*c**2 + E1__xt"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              2
+            ],
+            "axis": "t",
+            "equation": "B2__tt - E0__yt + E1__xt"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              3
+            ],
+            "axis": "z",
+            "equation": "B0__xz + B1__yz + B2__zz"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              6,
+              4
+            ],
+            "pivot": "E0__yt",
+            "equation": "B1__yz*c**2 + B2__tt - B2__yy*c**2 + E1__xt"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              8,
+              7
+            ],
+            "pivot": "B1__yz",
+            "equation": "B0__xz*c**2 - B2__tt + B2__yy*c**2 + B2__zz*c**2 - E1__xt"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              9,
+              5
+            ],
+            "pivot": "B0__xz",
+            "equation": "-B2__tt + B2__xx*c**2 + B2__yy*c**2 + B2__zz*c**2"
+          }
+        ],
+        "final": 10,
+        "isolation": "linear",
+        "expression": "B2__xx*c**2 + B2__yy*c**2 + B2__zz*c**2",
+        "latex": "B^{tt}_{2} = B^{xx}_{2} c^{2} + B^{yy}_{2} c^{2} + B^{zz}_{2} c^{2}",
+        "version": "0.5.0",
+        "field_catalog_sha256": "56a3840be4eaafb36f7e1844930ae58cf1b4d95ad7692937346ec4c95d94a1e0",
+        "legacy_catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "task_sha256": "916e521b9d35220e80c7084fde3b21676bfca5f066b603b952cb0c310f26fa18",
+        "work": 56,
+        "relation_pool": 46,
+        "attempts": {
+          "source": 8,
+          "differentiate": 32,
+          "visit": 5,
+          "eliminate": 11
+        },
+        "solve_seconds": 0.04916544299976522,
+        "selected_sources": [
+          "em.ampere:0",
+          "em.ampere:1",
+          "em.ampere:2",
+          "em.faraday:0",
+          "em.faraday:1",
+          "em.faraday:2",
+          "em.gaussE:0",
+          "em.gaussB:0"
+        ],
+        "scope": "conditional smooth Cartesian differential/algebraic consequence; not empirical validation",
+        "audit": "VERIFIED",
+        "audit_seconds": 0.009073681000245415
+      }
+    },
+    {
+      "name": "pressure_acceleration_0",
+      "task": {
+        "laws": [
+          "fluid.momentum",
+          "fluid.pressure"
+        ],
+        "target": "d(u[0],t)",
+        "known": [
+          "density",
+          "d(pres,x)"
+        ],
+        "axes": [
+          "x",
+          "y",
+          "z"
+        ],
+        "prolongation": 1,
+        "assumptions": [
+          "cartesian",
+          "constant_density",
+          "isotropic_pressure_only",
+          "linearized_momentum",
+          "no_body_force",
+          "smooth"
+        ]
+      },
+      "expected": "-d(pres,x)/density",
+      "observable_expected": null,
+      "correct": true,
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "fluid.momentum:0",
+            "equation": "-density*u0__t + sigma00__x + sigma01__y + sigma02__z"
+          },
+          {
+            "op": "law",
+            "id": "fluid.pressure:0",
+            "equation": "pres + sigma00"
+          },
+          {
+            "op": "law",
+            "id": "fluid.pressure:1",
+            "equation": "sigma01"
+          },
+          {
+            "op": "law",
+            "id": "fluid.pressure:2",
+            "equation": "sigma02"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              1
+            ],
+            "axis": "x",
+            "equation": "pres__x + sigma00__x"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              2
+            ],
+            "axis": "y",
+            "equation": "sigma01__y"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              3
+            ],
+            "axis": "z",
+            "equation": "sigma02__z"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              0,
+              5
+            ],
+            "pivot": "sigma01__y",
+            "equation": "-density*u0__t + sigma00__x + sigma02__z"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              7,
+              6
+            ],
+            "pivot": "sigma02__z",
+            "equation": "density*u0__t - sigma00__x"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              8,
+              4
+            ],
+            "pivot": "sigma00__x",
+            "equation": "density*u0__t + pres__x"
+          }
+        ],
+        "final": 9,
+        "isolation": "linear",
+        "expression": "-pres__x/density",
+        "latex": "u^{t}_{0} = - \\frac{pres^{x}}{density}",
+        "version": "0.5.0",
+        "field_catalog_sha256": "56a3840be4eaafb36f7e1844930ae58cf1b4d95ad7692937346ec4c95d94a1e0",
+        "legacy_catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "task_sha256": "9c24bb415af444c9e3ee76a736aaadba1604fd7520728f621502e890aeb61fd2",
+        "work": 58,
+        "relation_pool": 54,
+        "attempts": {
+          "source": 12,
+          "differentiate": 36,
+          "visit": 4,
+          "eliminate": 6
+        },
+        "solve_seconds": 0.02638020399990637,
+        "selected_sources": [
+          "fluid.momentum:0",
+          "fluid.momentum:1",
+          "fluid.momentum:2",
+          "fluid.pressure:0",
+          "fluid.pressure:1",
+          "fluid.pressure:2",
+          "fluid.pressure:3",
+          "fluid.pressure:4",
+          "fluid.pressure:5",
+          "fluid.pressure:6",
+          "fluid.pressure:7",
+          "fluid.pressure:8"
+        ],
+        "scope": "conditional smooth Cartesian differential/algebraic consequence; not empirical validation",
+        "audit": "VERIFIED",
+        "audit_seconds": 0.0022754560000066704
+      }
+    },
+    {
+      "name": "pressure_acceleration_1",
+      "task": {
+        "laws": [
+          "fluid.momentum",
+          "fluid.pressure"
+        ],
+        "target": "d(u[1],t)",
+        "known": [
+          "density",
+          "d(pres,y)"
+        ],
+        "axes": [
+          "x",
+          "y",
+          "z"
+        ],
+        "prolongation": 1,
+        "assumptions": [
+          "cartesian",
+          "constant_density",
+          "isotropic_pressure_only",
+          "linearized_momentum",
+          "no_body_force",
+          "smooth"
+        ]
+      },
+      "expected": "-d(pres,y)/density",
+      "observable_expected": null,
+      "correct": true,
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "fluid.momentum:1",
+            "equation": "-density*u1__t + sigma10__x + sigma11__y + sigma12__z"
+          },
+          {
+            "op": "law",
+            "id": "fluid.pressure:3",
+            "equation": "sigma10"
+          },
+          {
+            "op": "law",
+            "id": "fluid.pressure:4",
+            "equation": "pres + sigma11"
+          },
+          {
+            "op": "law",
+            "id": "fluid.pressure:5",
+            "equation": "sigma12"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              1
+            ],
+            "axis": "x",
+            "equation": "sigma10__x"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              2
+            ],
+            "axis": "y",
+            "equation": "pres__y + sigma11__y"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              3
+            ],
+            "axis": "z",
+            "equation": "sigma12__z"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              0,
+              4
+            ],
+            "pivot": "sigma10__x",
+            "equation": "-density*u1__t + sigma11__y + sigma12__z"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              7,
+              6
+            ],
+            "pivot": "sigma12__z",
+            "equation": "density*u1__t - sigma11__y"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              8,
+              5
+            ],
+            "pivot": "sigma11__y",
+            "equation": "density*u1__t + pres__y"
+          }
+        ],
+        "final": 9,
+        "isolation": "linear",
+        "expression": "-pres__y/density",
+        "latex": "u^{t}_{1} = - \\frac{pres^{y}}{density}",
+        "version": "0.5.0",
+        "field_catalog_sha256": "56a3840be4eaafb36f7e1844930ae58cf1b4d95ad7692937346ec4c95d94a1e0",
+        "legacy_catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "task_sha256": "798d631aa73445341e85788a6b69f3f8e748c279f3051e8516ba3328269eda51",
+        "work": 58,
+        "relation_pool": 54,
+        "attempts": {
+          "source": 12,
+          "differentiate": 36,
+          "visit": 4,
+          "eliminate": 6
+        },
+        "solve_seconds": 0.017216652000115573,
+        "selected_sources": [
+          "fluid.momentum:0",
+          "fluid.momentum:1",
+          "fluid.momentum:2",
+          "fluid.pressure:0",
+          "fluid.pressure:1",
+          "fluid.pressure:2",
+          "fluid.pressure:3",
+          "fluid.pressure:4",
+          "fluid.pressure:5",
+          "fluid.pressure:6",
+          "fluid.pressure:7",
+          "fluid.pressure:8"
+        ],
+        "scope": "conditional smooth Cartesian differential/algebraic consequence; not empirical validation",
+        "audit": "VERIFIED",
+        "audit_seconds": 0.002323796000382572
+      }
+    },
+    {
+      "name": "pressure_acceleration_2",
+      "task": {
+        "laws": [
+          "fluid.momentum",
+          "fluid.pressure"
+        ],
+        "target": "d(u[2],t)",
+        "known": [
+          "density",
+          "d(pres,z)"
+        ],
+        "axes": [
+          "x",
+          "y",
+          "z"
+        ],
+        "prolongation": 1,
+        "assumptions": [
+          "cartesian",
+          "constant_density",
+          "isotropic_pressure_only",
+          "linearized_momentum",
+          "no_body_force",
+          "smooth"
+        ]
+      },
+      "expected": "-d(pres,z)/density",
+      "observable_expected": null,
+      "correct": true,
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "fluid.momentum:2",
+            "equation": "-density*u2__t + sigma20__x + sigma21__y + sigma22__z"
+          },
+          {
+            "op": "law",
+            "id": "fluid.pressure:6",
+            "equation": "sigma20"
+          },
+          {
+            "op": "law",
+            "id": "fluid.pressure:7",
+            "equation": "sigma21"
+          },
+          {
+            "op": "law",
+            "id": "fluid.pressure:8",
+            "equation": "pres + sigma22"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              1
+            ],
+            "axis": "x",
+            "equation": "sigma20__x"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              2
+            ],
+            "axis": "y",
+            "equation": "sigma21__y"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              3
+            ],
+            "axis": "z",
+            "equation": "pres__z + sigma22__z"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              0,
+              4
+            ],
+            "pivot": "sigma20__x",
+            "equation": "-density*u2__t + sigma21__y + sigma22__z"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              7,
+              5
+            ],
+            "pivot": "sigma21__y",
+            "equation": "density*u2__t - sigma22__z"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              8,
+              6
+            ],
+            "pivot": "sigma22__z",
+            "equation": "density*u2__t + pres__z"
+          }
+        ],
+        "final": 9,
+        "isolation": "linear",
+        "expression": "-pres__z/density",
+        "latex": "u^{t}_{2} = - \\frac{pres^{z}}{density}",
+        "version": "0.5.0",
+        "field_catalog_sha256": "56a3840be4eaafb36f7e1844930ae58cf1b4d95ad7692937346ec4c95d94a1e0",
+        "legacy_catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "task_sha256": "5f3b27257ccdccfef8dcb48064de76d1533b2b88cf2f96883307d079f4c4615c",
+        "work": 58,
+        "relation_pool": 54,
+        "attempts": {
+          "source": 12,
+          "differentiate": 36,
+          "visit": 4,
+          "eliminate": 6
+        },
+        "solve_seconds": 0.01763768099999652,
+        "selected_sources": [
+          "fluid.momentum:0",
+          "fluid.momentum:1",
+          "fluid.momentum:2",
+          "fluid.pressure:0",
+          "fluid.pressure:1",
+          "fluid.pressure:2",
+          "fluid.pressure:3",
+          "fluid.pressure:4",
+          "fluid.pressure:5",
+          "fluid.pressure:6",
+          "fluid.pressure:7",
+          "fluid.pressure:8"
+        ],
+        "scope": "conditional smooth Cartesian differential/algebraic consequence; not empirical validation",
+        "audit": "VERIFIED",
+        "audit_seconds": 0.0023439560000042547
+      }
+    },
+    {
+      "name": "heat",
+      "task": {
+        "laws": [
+          "heat.fourier",
+          "heat.balance"
+        ],
+        "target": "d(Temp,t)",
+        "known": [
+          "density",
+          "cp",
+          "K",
+          "d(d(Temp,x),x)",
+          "d(d(Temp,y),y)",
+          "d(d(Temp,z),z)"
+        ],
+        "axes": [
+          "x",
+          "y",
+          "z"
+        ],
+        "prolongation": 1,
+        "assumptions": [
+          "cartesian",
+          "constant_isotropic_thermal_conductivity",
+          "constant_volumetric_heat_capacity",
+          "no_heat_sources",
+          "smooth"
+        ]
+      },
+      "expected": "K*lap(Temp)/(density*cp)",
+      "observable_expected": null,
+      "correct": true,
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "heat.fourier:0",
+            "equation": "Jheat0 + K*Temp__x"
+          },
+          {
+            "op": "law",
+            "id": "heat.fourier:1",
+            "equation": "Jheat1 + K*Temp__y"
+          },
+          {
+            "op": "law",
+            "id": "heat.fourier:2",
+            "equation": "Jheat2 + K*Temp__z"
+          },
+          {
+            "op": "law",
+            "id": "heat.balance:0",
+            "equation": "Jheat0__x + Jheat1__y + Jheat2__z + Temp__t*cp*density"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              0
+            ],
+            "axis": "x",
+            "equation": "Jheat0__x + K*Temp__xx"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              1
+            ],
+            "axis": "y",
+            "equation": "Jheat1__y + K*Temp__yy"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              2
+            ],
+            "axis": "z",
+            "equation": "Jheat2__z + K*Temp__zz"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              3,
+              4
+            ],
+            "pivot": "Jheat0__x",
+            "equation": "Jheat1__y + Jheat2__z - K*Temp__xx + Temp__t*cp*density"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              7,
+              5
+            ],
+            "pivot": "Jheat1__y",
+            "equation": "Jheat2__z - K*Temp__xx - K*Temp__yy + Temp__t*cp*density"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              8,
+              6
+            ],
+            "pivot": "Jheat2__z",
+            "equation": "K*Temp__xx + K*Temp__yy + K*Temp__zz - Temp__t*cp*density"
+          }
+        ],
+        "final": 9,
+        "isolation": "linear",
+        "expression": "(K*Temp__xx + K*Temp__yy + K*Temp__zz)/(cp*density)",
+        "latex": "Temp^{t} = \\frac{K Temp^{xx} + K Temp^{yy} + K Temp^{zz}}{cp density}",
+        "version": "0.5.0",
+        "field_catalog_sha256": "56a3840be4eaafb36f7e1844930ae58cf1b4d95ad7692937346ec4c95d94a1e0",
+        "legacy_catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "task_sha256": "7eb6d57e7fcb1c706b76ce8777828eb8d59812168ac42f982e7a62c93e5102a5",
+        "work": 26,
+        "relation_pool": 22,
+        "attempts": {
+          "source": 4,
+          "differentiate": 12,
+          "visit": 4,
+          "eliminate": 6
+        },
+        "solve_seconds": 0.03116735300000073,
+        "selected_sources": [
+          "heat.fourier:0",
+          "heat.fourier:1",
+          "heat.fourier:2",
+          "heat.balance:0"
+        ],
+        "scope": "conditional smooth Cartesian differential/algebraic consequence; not empirical validation",
+        "audit": "VERIFIED",
+        "audit_seconds": 0.005502429999978631
+      }
+    },
+    {
+      "name": "heat_storage",
+      "task": {
+        "laws": [
+          "heat.fourier",
+          "heat.balance",
+          "heat.storage"
+        ],
+        "target": "d(uHeat,t)",
+        "known": [
+          "K",
+          "d(d(Temp,x),x)",
+          "d(d(Temp,y),y)",
+          "d(d(Temp,z),z)"
+        ],
+        "axes": [
+          "x",
+          "y",
+          "z",
+          "t"
+        ],
+        "prolongation": 1,
+        "assumptions": [
+          "cartesian",
+          "constant_isotropic_thermal_conductivity",
+          "constant_volumetric_heat_capacity",
+          "no_heat_sources",
+          "reference_energy_zero",
+          "smooth"
+        ]
+      },
+      "expected": "K*lap(Temp)",
+      "observable_expected": null,
+      "correct": true,
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "heat.fourier:0",
+            "equation": "Jheat0 + K*Temp__x"
+          },
+          {
+            "op": "law",
+            "id": "heat.fourier:1",
+            "equation": "Jheat1 + K*Temp__y"
+          },
+          {
+            "op": "law",
+            "id": "heat.fourier:2",
+            "equation": "Jheat2 + K*Temp__z"
+          },
+          {
+            "op": "law",
+            "id": "heat.balance:0",
+            "equation": "Jheat0__x + Jheat1__y + Jheat2__z + Temp__t*cp*density"
+          },
+          {
+            "op": "law",
+            "id": "heat.storage:0",
+            "equation": "Temp*cp*density - uHeat"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              0
+            ],
+            "axis": "x",
+            "equation": "Jheat0__x + K*Temp__xx"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              1
+            ],
+            "axis": "y",
+            "equation": "Jheat1__y + K*Temp__yy"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              2
+            ],
+            "axis": "z",
+            "equation": "Jheat2__z + K*Temp__zz"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              4
+            ],
+            "axis": "t",
+            "equation": "Temp__t*cp*density - uHeat__t"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              8,
+              3
+            ],
+            "pivot": "Temp__t",
+            "equation": "Jheat0__x + Jheat1__y + Jheat2__z + uHeat__t"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              9,
+              5
+            ],
+            "pivot": "Jheat0__x",
+            "equation": "Jheat1__y + Jheat2__z - K*Temp__xx + uHeat__t"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              10,
+              6
+            ],
+            "pivot": "Jheat1__y",
+            "equation": "Jheat2__z - K*Temp__xx - K*Temp__yy + uHeat__t"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              11,
+              7
+            ],
+            "pivot": "Jheat2__z",
+            "equation": "K*Temp__xx + K*Temp__yy + K*Temp__zz - uHeat__t"
+          }
+        ],
+        "final": 12,
+        "isolation": "linear",
+        "expression": "K*Temp__xx + K*Temp__yy + K*Temp__zz",
+        "latex": "uHeat^{t} = K Temp^{xx} + K Temp^{yy} + K Temp^{zz}",
+        "version": "0.5.0",
+        "field_catalog_sha256": "56a3840be4eaafb36f7e1844930ae58cf1b4d95ad7692937346ec4c95d94a1e0",
+        "legacy_catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "task_sha256": "d8a02b71aa197554b42178256eab6d289493a98b2de089b31e2768a537b338cc",
+        "work": 61,
+        "relation_pool": 51,
+        "attempts": {
+          "source": 5,
+          "differentiate": 20,
+          "visit": 5,
+          "eliminate": 31
+        },
+        "solve_seconds": 0.07860530499965535,
+        "selected_sources": [
+          "heat.fourier:0",
+          "heat.fourier:1",
+          "heat.fourier:2",
+          "heat.balance:0",
+          "heat.storage:0"
+        ],
+        "scope": "conditional smooth Cartesian differential/algebraic consequence; not empirical validation",
+        "audit": "VERIFIED",
+        "audit_seconds": 0.007955366000260256
+      }
+    },
+    {
+      "name": "mass_continuity",
+      "task": {
+        "laws": [
+          "fluid.mass",
+          "fluid.flux"
+        ],
+        "target": "d(rhof,t)",
+        "known": [
+          "rhof",
+          "u[0]",
+          "u[1]",
+          "u[2]",
+          "d(u[0],x)",
+          "d(u[1],y)",
+          "d(u[2],z)",
+          "d(rhof,x)",
+          "d(rhof,y)",
+          "d(rhof,z)"
+        ],
+        "axes": [
+          "x",
+          "y",
+          "z"
+        ],
+        "prolongation": 1,
+        "assumptions": [
+          "cartesian",
+          "mass_conservation",
+          "smooth"
+        ]
+      },
+      "expected": "-dot(u,grad(rhof))-rhof*div(u)",
+      "observable_expected": null,
+      "correct": true,
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "fluid.mass:0",
+            "equation": "massFlux0__x + massFlux1__y + massFlux2__z + rhof__t"
+          },
+          {
+            "op": "law",
+            "id": "fluid.flux:0",
+            "equation": "massFlux0 - rhof*u0"
+          },
+          {
+            "op": "law",
+            "id": "fluid.flux:1",
+            "equation": "massFlux1 - rhof*u1"
+          },
+          {
+            "op": "law",
+            "id": "fluid.flux:2",
+            "equation": "massFlux2 - rhof*u2"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              1
+            ],
+            "axis": "x",
+            "equation": "-massFlux0__x + rhof*u0__x + rhof__x*u0"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              2
+            ],
+            "axis": "y",
+            "equation": "-massFlux1__y + rhof*u1__y + rhof__y*u1"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              3
+            ],
+            "axis": "z",
+            "equation": "-massFlux2__z + rhof*u2__z + rhof__z*u2"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              0,
+              4
+            ],
+            "pivot": "massFlux0__x",
+            "equation": "massFlux1__y + massFlux2__z + rhof*u0__x + rhof__t + rhof__x*u0"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              7,
+              5
+            ],
+            "pivot": "massFlux1__y",
+            "equation": "massFlux2__z + rhof*u0__x + rhof*u1__y + rhof__t + rhof__x*u0 + rhof__y*u1"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              8,
+              6
+            ],
+            "pivot": "massFlux2__z",
+            "equation": "rhof*u0__x + rhof*u1__y + rhof*u2__z + rhof__t + rhof__x*u0 + rhof__y*u1 + rhof__z*u2"
+          }
+        ],
+        "final": 9,
+        "isolation": "linear",
+        "expression": "-rhof*u0__x - rhof*u1__y - rhof*u2__z - rhof__x*u0 - rhof__y*u1 - rhof__z*u2",
+        "latex": "rhof^{t} = - rhof u^{x}_{0} - rhof u^{y}_{1} - rhof u^{z}_{2} - rhof^{x} u_{0} - rhof^{y} u_{1} - rhof^{z} u_{2}",
+        "version": "0.5.0",
+        "field_catalog_sha256": "56a3840be4eaafb36f7e1844930ae58cf1b4d95ad7692937346ec4c95d94a1e0",
+        "legacy_catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "task_sha256": "6ba4e59c8029d7ff3b0aea3f7acb0119cf992f5a06f25d06e7e7a7e68a2b7316",
+        "work": 26,
+        "relation_pool": 22,
+        "attempts": {
+          "source": 4,
+          "differentiate": 12,
+          "visit": 4,
+          "eliminate": 6
+        },
+        "solve_seconds": 0.04510484299999007,
+        "selected_sources": [
+          "fluid.mass:0",
+          "fluid.flux:0",
+          "fluid.flux:1",
+          "fluid.flux:2"
+        ],
+        "scope": "conditional smooth Cartesian differential/algebraic consequence; not empirical validation",
+        "audit": "VERIFIED",
+        "audit_seconds": 0.00801465399990775
+      }
+    },
+    {
+      "name": "stress_trace",
+      "task": {
+        "laws": [
+          "solid.hooke",
+          "solid.trace"
+        ],
+        "target": "stressTrace",
+        "known": [
+          "shear",
+          "lambdaL",
+          "strain[0][0]",
+          "strain[1][1]",
+          "strain[2][2]"
+        ],
+        "axes": [],
+        "prolongation": 1,
+        "assumptions": [
+          "cartesian",
+          "isotropic_linear_elasticity",
+          "smooth"
+        ]
+      },
+      "expected": "(2*shear+3*lambdaL)*trace(strain)",
+      "observable_expected": null,
+      "correct": true,
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "solid.hooke:0",
+            "equation": "lambdaL*strain00 + lambdaL*strain11 + lambdaL*strain22 + 2*shear*strain00 - sigma00"
+          },
+          {
+            "op": "law",
+            "id": "solid.hooke:4",
+            "equation": "lambdaL*strain00 + lambdaL*strain11 + lambdaL*strain22 + 2*shear*strain11 - sigma11"
+          },
+          {
+            "op": "law",
+            "id": "solid.hooke:8",
+            "equation": "lambdaL*strain00 + lambdaL*strain11 + lambdaL*strain22 + 2*shear*strain22 - sigma22"
+          },
+          {
+            "op": "law",
+            "id": "solid.trace:0",
+            "equation": "sigma00 + sigma11 + sigma22 - stressTrace"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              3,
+              0
+            ],
+            "pivot": "sigma00",
+            "equation": "lambdaL*strain00 + lambdaL*strain11 + lambdaL*strain22 + 2*shear*strain00 + sigma11 + sigma22 - stressTrace"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              4,
+              1
+            ],
+            "pivot": "sigma11",
+            "equation": "2*lambdaL*strain00 + 2*lambdaL*strain11 + 2*lambdaL*strain22 + 2*shear*strain00 + 2*shear*strain11 + sigma22 - stressTrace"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              5,
+              2
+            ],
+            "pivot": "sigma22",
+            "equation": "3*lambdaL*strain00 + 3*lambdaL*strain11 + 3*lambdaL*strain22 + 2*shear*strain00 + 2*shear*strain11 + 2*shear*strain22 - stressTrace"
+          }
+        ],
+        "final": 6,
+        "isolation": "linear",
+        "expression": "3*lambdaL*strain00 + 3*lambdaL*strain11 + 3*lambdaL*strain22 + 2*shear*strain00 + 2*shear*strain11 + 2*shear*strain22",
+        "latex": "stressTrace = 3 lambdaL strain_{00} + 3 lambdaL strain_{11} + 3 lambdaL strain_{22} + 2 shear strain_{00} + 2 shear strain_{11} + 2 shear strain_{22}",
+        "version": "0.5.0",
+        "field_catalog_sha256": "56a3840be4eaafb36f7e1844930ae58cf1b4d95ad7692937346ec4c95d94a1e0",
+        "legacy_catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "task_sha256": "b3d8ab8b884c8a6f514c69c5956b775f235601f4d320082a8775242269a36caa",
+        "work": 20,
+        "relation_pool": 16,
+        "attempts": {
+          "source": 10,
+          "visit": 4,
+          "eliminate": 6
+        },
+        "solve_seconds": 0.03730032900011793,
+        "selected_sources": [
+          "solid.hooke:0",
+          "solid.hooke:1",
+          "solid.hooke:2",
+          "solid.hooke:3",
+          "solid.hooke:4",
+          "solid.hooke:5",
+          "solid.hooke:6",
+          "solid.hooke:7",
+          "solid.hooke:8",
+          "solid.trace:0"
+        ],
+        "scope": "conditional smooth Cartesian differential/algebraic consequence; not empirical validation",
+        "audit": "VERIFIED",
+        "audit_seconds": 0.01079068399985772
+      }
+    },
+    {
+      "name": "stress_from_displacement",
+      "task": {
+        "laws": [
+          "solid.strain",
+          "solid.hooke"
+        ],
+        "target": "sigma[0][1]",
+        "known": [
+          "shear",
+          "d(disp[0],y)",
+          "d(disp[1],x)"
+        ],
+        "axes": [],
+        "prolongation": 1,
+        "assumptions": [
+          "cartesian",
+          "isotropic_linear_elasticity",
+          "small_strain",
+          "smooth"
+        ]
+      },
+      "expected": "shear*(d(disp[0],y)+d(disp[1],x))",
+      "observable_expected": null,
+      "correct": true,
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "solid.strain:1",
+            "equation": "disp0__y/2 + disp1__x/2 - strain01"
+          },
+          {
+            "op": "law",
+            "id": "solid.hooke:1",
+            "equation": "2*shear*strain01 - sigma01"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              1,
+              0
+            ],
+            "pivot": "strain01",
+            "equation": "disp0__y*shear + disp1__x*shear - sigma01"
+          }
+        ],
+        "final": 2,
+        "isolation": "linear",
+        "expression": "disp0__y*shear + disp1__x*shear",
+        "latex": "\\sigma_{01} = disp^{y}_{0} shear + disp^{x}_{1} shear",
+        "version": "0.5.0",
+        "field_catalog_sha256": "56a3840be4eaafb36f7e1844930ae58cf1b4d95ad7692937346ec4c95d94a1e0",
+        "legacy_catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "task_sha256": "9578b7b7de41f1946e6a47aee561337afc8330c73bbea1d82c8f11cd3568e69d",
+        "work": 21,
+        "relation_pool": 19,
+        "attempts": {
+          "source": 18,
+          "visit": 2,
+          "eliminate": 1
+        },
+        "solve_seconds": 0.01281115600022531,
+        "selected_sources": [
+          "solid.strain:0",
+          "solid.strain:1",
+          "solid.strain:2",
+          "solid.strain:3",
+          "solid.strain:4",
+          "solid.strain:5",
+          "solid.strain:6",
+          "solid.strain:7",
+          "solid.strain:8",
+          "solid.hooke:0",
+          "solid.hooke:1",
+          "solid.hooke:2",
+          "solid.hooke:3",
+          "solid.hooke:4",
+          "solid.hooke:5",
+          "solid.hooke:6",
+          "solid.hooke:7",
+          "solid.hooke:8"
+        ],
+        "scope": "conditional smooth Cartesian differential/algebraic consequence; not empirical validation",
+        "audit": "VERIFIED",
+        "audit_seconds": 0.0028136470000390545
+      }
+    },
+    {
+      "name": "trace_transpose",
+      "task": {
+        "laws": [
+          "solid.transpose",
+          "solid.matrix_trace"
+        ],
+        "target": "Atrace",
+        "known": [
+          "sigma[0][0]",
+          "sigma[1][1]",
+          "sigma[2][2]"
+        ],
+        "axes": [],
+        "prolongation": 1,
+        "assumptions": [
+          "cartesian",
+          "smooth"
+        ]
+      },
+      "expected": "trace(sigma)",
+      "observable_expected": null,
+      "correct": true,
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "solid.transpose:0",
+            "equation": "Mstress00 - sigma00"
+          },
+          {
+            "op": "law",
+            "id": "solid.transpose:4",
+            "equation": "Mstress11 - sigma11"
+          },
+          {
+            "op": "law",
+            "id": "solid.transpose:8",
+            "equation": "Mstress22 - sigma22"
+          },
+          {
+            "op": "law",
+            "id": "solid.matrix_trace:0",
+            "equation": "-Atrace + Mstress00 + Mstress11 + Mstress22"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              3,
+              0
+            ],
+            "pivot": "Mstress00",
+            "equation": "-Atrace + Mstress11 + Mstress22 + sigma00"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              4,
+              1
+            ],
+            "pivot": "Mstress11",
+            "equation": "-Atrace + Mstress22 + sigma00 + sigma11"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              5,
+              2
+            ],
+            "pivot": "Mstress22",
+            "equation": "-Atrace + sigma00 + sigma11 + sigma22"
+          }
+        ],
+        "final": 6,
+        "isolation": "linear",
+        "expression": "sigma00 + sigma11 + sigma22",
+        "latex": "Atrace = \\sigma_{00} + \\sigma_{11} + \\sigma_{22}",
+        "version": "0.5.0",
+        "field_catalog_sha256": "56a3840be4eaafb36f7e1844930ae58cf1b4d95ad7692937346ec4c95d94a1e0",
+        "legacy_catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "task_sha256": "333a0562bb156962110cb376c946f4efa4d857f1e865dce94d36a956c98ab803",
+        "work": 20,
+        "relation_pool": 16,
+        "attempts": {
+          "source": 10,
+          "visit": 4,
+          "eliminate": 6
+        },
+        "solve_seconds": 0.011706380999839894,
+        "selected_sources": [
+          "solid.transpose:0",
+          "solid.transpose:1",
+          "solid.transpose:2",
+          "solid.transpose:3",
+          "solid.transpose:4",
+          "solid.transpose:5",
+          "solid.transpose:6",
+          "solid.transpose:7",
+          "solid.transpose:8",
+          "solid.matrix_trace:0"
+        ],
+        "scope": "conditional smooth Cartesian differential/algebraic consequence; not empirical validation",
+        "audit": "VERIFIED",
+        "audit_seconds": 0.002927634000116086
+      }
+    },
+    {
+      "name": "stress_contraction",
+      "task": {
+        "laws": [
+          "solid.contract",
+          "fluid.pressure"
+        ],
+        "target": "sigmaSq",
+        "known": [
+          "pres"
+        ],
+        "axes": [],
+        "prolongation": 1,
+        "assumptions": [
+          "cartesian",
+          "isotropic_pressure_only",
+          "smooth"
+        ]
+      },
+      "expected": "3*pres**2",
+      "observable_expected": null,
+      "correct": true,
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "fluid.pressure:0",
+            "equation": "pres + sigma00"
+          },
+          {
+            "op": "law",
+            "id": "fluid.pressure:1",
+            "equation": "sigma01"
+          },
+          {
+            "op": "law",
+            "id": "fluid.pressure:2",
+            "equation": "sigma02"
+          },
+          {
+            "op": "law",
+            "id": "fluid.pressure:3",
+            "equation": "sigma10"
+          },
+          {
+            "op": "law",
+            "id": "fluid.pressure:4",
+            "equation": "pres + sigma11"
+          },
+          {
+            "op": "law",
+            "id": "fluid.pressure:5",
+            "equation": "sigma12"
+          },
+          {
+            "op": "law",
+            "id": "fluid.pressure:6",
+            "equation": "sigma20"
+          },
+          {
+            "op": "law",
+            "id": "fluid.pressure:7",
+            "equation": "sigma21"
+          },
+          {
+            "op": "law",
+            "id": "fluid.pressure:8",
+            "equation": "pres + sigma22"
+          },
+          {
+            "op": "law",
+            "id": "solid.contract:0",
+            "equation": "sigma00**2 + sigma01**2 + sigma02**2 + sigma10**2 + sigma11**2 + sigma12**2 + sigma20**2 + sigma21**2 + sigma22**2 - sigmaSq"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              9,
+              1
+            ],
+            "pivot": "sigma01",
+            "equation": "sigma00**2 + sigma02**2 + sigma10**2 + sigma11**2 + sigma12**2 + sigma20**2 + sigma21**2 + sigma22**2 - sigmaSq"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              10,
+              2
+            ],
+            "pivot": "sigma02",
+            "equation": "sigma00**2 + sigma10**2 + sigma11**2 + sigma12**2 + sigma20**2 + sigma21**2 + sigma22**2 - sigmaSq"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              11,
+              3
+            ],
+            "pivot": "sigma10",
+            "equation": "sigma00**2 + sigma11**2 + sigma12**2 + sigma20**2 + sigma21**2 + sigma22**2 - sigmaSq"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              12,
+              5
+            ],
+            "pivot": "sigma12",
+            "equation": "sigma00**2 + sigma11**2 + sigma20**2 + sigma21**2 + sigma22**2 - sigmaSq"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              13,
+              6
+            ],
+            "pivot": "sigma20",
+            "equation": "sigma00**2 + sigma11**2 + sigma21**2 + sigma22**2 - sigmaSq"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              14,
+              7
+            ],
+            "pivot": "sigma21",
+            "equation": "sigma00**2 + sigma11**2 + sigma22**2 - sigmaSq"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              15,
+              0
+            ],
+            "pivot": "sigma00",
+            "equation": "pres**2 + sigma11**2 + sigma22**2 - sigmaSq"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              16,
+              4
+            ],
+            "pivot": "sigma11",
+            "equation": "2*pres**2 + sigma22**2 - sigmaSq"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              17,
+              8
+            ],
+            "pivot": "sigma22",
+            "equation": "3*pres**2 - sigmaSq"
+          }
+        ],
+        "final": 18,
+        "isolation": "linear",
+        "expression": "3*pres**2",
+        "latex": "sigmaSq = 3 pres^{2}",
+        "version": "0.5.0",
+        "field_catalog_sha256": "56a3840be4eaafb36f7e1844930ae58cf1b4d95ad7692937346ec4c95d94a1e0",
+        "legacy_catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "task_sha256": "179a6a69b2113b0758389132a2f4293c66db785c57e2cd9a0fa436006bcc1920",
+        "work": 65,
+        "relation_pool": 55,
+        "attempts": {
+          "source": 10,
+          "visit": 10,
+          "eliminate": 45
+        },
+        "solve_seconds": 0.06501572600018335,
+        "selected_sources": [
+          "fluid.pressure:0",
+          "fluid.pressure:1",
+          "fluid.pressure:2",
+          "fluid.pressure:3",
+          "fluid.pressure:4",
+          "fluid.pressure:5",
+          "fluid.pressure:6",
+          "fluid.pressure:7",
+          "fluid.pressure:8",
+          "solid.contract:0"
+        ],
+        "scope": "conditional smooth Cartesian differential/algebraic consequence; not empirical validation",
+        "audit": "VERIFIED",
+        "audit_seconds": 0.004520504999618424
+      }
+    },
+    {
+      "name": "RLC",
+      "task": {
+        "laws": [
+          "circuit.ohm",
+          "circuit.cap",
+          "circuit.current",
+          "circuit.inductor",
+          "circuit.kvl"
+        ],
+        "target": "d(d(Q,t),t)",
+        "known": [
+          "Vdrive",
+          "Q",
+          "I",
+          "R",
+          "C",
+          "L"
+        ],
+        "axes": [
+          "t"
+        ],
+        "prolongation": 1,
+        "assumptions": [
+          "ideal_capacitor",
+          "ideal_inductor",
+          "ohmic_resistor",
+          "passive_sign_convention",
+          "series_rlc",
+          "smooth"
+        ]
+      },
+      "expected": "(Vdrive-R*I-Q/C)/L",
+      "observable_expected": null,
+      "correct": true,
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "circuit.ohm:0",
+            "equation": "I*R - Vres"
+          },
+          {
+            "op": "law",
+            "id": "circuit.cap:0",
+            "equation": "C*Vcap - Q"
+          },
+          {
+            "op": "law",
+            "id": "circuit.current:0",
+            "equation": "I - Q__t"
+          },
+          {
+            "op": "law",
+            "id": "circuit.inductor:0",
+            "equation": "I__t*L - Vcoil"
+          },
+          {
+            "op": "law",
+            "id": "circuit.kvl:0",
+            "equation": "Vcap + Vcoil - Vdrive + Vres"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              2
+            ],
+            "axis": "t",
+            "equation": "I__t - Q__tt"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              5,
+              3
+            ],
+            "pivot": "I__t",
+            "equation": "Q__tt - Vcoil/L"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              6,
+              4
+            ],
+            "pivot": "Vcoil",
+            "equation": "Q__tt + Vcap/L - Vdrive/L + Vres/L"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              7,
+              1
+            ],
+            "pivot": "Vcap",
+            "equation": "Q__tt - Vdrive/L + Vres/L + Q/(C*L)"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              8,
+              0
+            ],
+            "pivot": "Vres",
+            "equation": "I*R/L + Q__tt - Vdrive/L + Q/(C*L)"
+          }
+        ],
+        "final": 9,
+        "isolation": "linear",
+        "expression": "(-C*I*R + C*Vdrive - Q)/(C*L)",
+        "latex": "Q^{tt} = \\frac{- C I R + C Vdrive - Q}{C L}",
+        "version": "0.5.0",
+        "field_catalog_sha256": "56a3840be4eaafb36f7e1844930ae58cf1b4d95ad7692937346ec4c95d94a1e0",
+        "legacy_catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "task_sha256": "8860b558a623007d1e4b4157cee1f0f1cd5fb8ed3540811e4fa16a00c3312f32",
+        "work": 28,
+        "relation_pool": 18,
+        "attempts": {
+          "source": 5,
+          "differentiate": 5,
+          "visit": 6,
+          "eliminate": 12
+        },
+        "solve_seconds": 0.042554602999643976,
+        "selected_sources": [
+          "circuit.ohm:0",
+          "circuit.cap:0",
+          "circuit.current:0",
+          "circuit.inductor:0",
+          "circuit.kvl:0"
+        ],
+        "scope": "conditional smooth Cartesian differential/algebraic consequence; not empirical validation",
+        "audit": "VERIFIED",
+        "audit_seconds": 0.010679430999971373
+      }
+    },
+    {
+      "name": "power",
+      "task": {
+        "laws": [
+          "circuit.ohm",
+          "circuit.power"
+        ],
+        "target": "Pow",
+        "known": [
+          "R",
+          "I"
+        ],
+        "axes": [],
+        "prolongation": 1,
+        "assumptions": [
+          "instantaneous_dc_power",
+          "ohmic_resistor",
+          "smooth"
+        ]
+      },
+      "expected": "R*I**2",
+      "observable_expected": null,
+      "correct": true,
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "circuit.ohm:0",
+            "equation": "I*R - Vres"
+          },
+          {
+            "op": "law",
+            "id": "circuit.power:0",
+            "equation": "I*Vres - Pow"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              1,
+              0
+            ],
+            "pivot": "Vres",
+            "equation": "I**2*R - Pow"
+          }
+        ],
+        "final": 2,
+        "isolation": "linear",
+        "expression": "I**2*R",
+        "latex": "Pow = I^{2} R",
+        "version": "0.5.0",
+        "field_catalog_sha256": "56a3840be4eaafb36f7e1844930ae58cf1b4d95ad7692937346ec4c95d94a1e0",
+        "legacy_catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "task_sha256": "5fc019c8c2c9843a449b73a39cb2f74159cab39ee9115c850dfd36bf11d4044b",
+        "work": 5,
+        "relation_pool": 3,
+        "attempts": {
+          "source": 2,
+          "visit": 2,
+          "eliminate": 1
+        },
+        "solve_seconds": 0.004176560999894718,
+        "selected_sources": [
+          "circuit.ohm:0",
+          "circuit.power:0"
+        ],
+        "scope": "conditional smooth Cartesian differential/algebraic consequence; not empirical validation",
+        "audit": "VERIFIED",
+        "audit_seconds": 0.0015143269997679454
+      }
+    },
+    {
+      "name": "capacitor_energy_rate",
+      "task": {
+        "laws": [
+          "circuit.cap",
+          "circuit.current",
+          "circuit.energy"
+        ],
+        "target": "d(Joule,t)",
+        "known": [
+          "Q",
+          "I",
+          "C"
+        ],
+        "axes": [
+          "t"
+        ],
+        "prolongation": 1,
+        "assumptions": [
+          "ideal_capacitor",
+          "smooth"
+        ]
+      },
+      "expected": "Q*I/C",
+      "observable_expected": null,
+      "correct": true,
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "circuit.cap:0",
+            "equation": "C*Vcap - Q"
+          },
+          {
+            "op": "law",
+            "id": "circuit.energy:0",
+            "equation": "C*Vcap**2/2 - Joule"
+          },
+          {
+            "op": "law",
+            "id": "circuit.current:0",
+            "equation": "I - Q__t"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              0
+            ],
+            "axis": "t",
+            "equation": "C*Vcap__t - Q__t"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              1
+            ],
+            "axis": "t",
+            "equation": "C*Vcap*Vcap__t - Joule__t"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              4,
+              0
+            ],
+            "pivot": "Vcap",
+            "equation": "Joule__t - Q*Vcap__t"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              5,
+              3
+            ],
+            "pivot": "Vcap__t",
+            "equation": "Joule__t - Q*Q__t/C"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              6,
+              2
+            ],
+            "pivot": "Q__t",
+            "equation": "Joule__t - I*Q/C"
+          }
+        ],
+        "final": 7,
+        "isolation": "linear",
+        "expression": "I*Q/C",
+        "latex": "Joule^{t} = \\frac{I Q}{C}",
+        "version": "0.5.0",
+        "field_catalog_sha256": "56a3840be4eaafb36f7e1844930ae58cf1b4d95ad7692937346ec4c95d94a1e0",
+        "legacy_catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "task_sha256": "bcc3a573a5760998a19f28f3a8f07829165fbd7e99434beb9115a7200da42345",
+        "work": 16,
+        "relation_pool": 10,
+        "attempts": {
+          "source": 3,
+          "differentiate": 3,
+          "visit": 4,
+          "eliminate": 6
+        },
+        "solve_seconds": 0.015428601999701641,
+        "selected_sources": [
+          "circuit.cap:0",
+          "circuit.energy:0",
+          "circuit.current:0"
+        ],
+        "scope": "conditional smooth Cartesian differential/algebraic consequence; not empirical validation",
+        "audit": "VERIFIED",
+        "audit_seconds": 0.003649245000360679
+      }
+    },
+    {
+      "name": "parallel_limit",
+      "task": {
+        "laws": [
+          "parallel.g",
+          "parallel.r"
+        ],
+        "target": "Rpar",
+        "known": [
+          "R1",
+          "R2"
+        ],
+        "axes": [],
+        "prolongation": 1,
+        "assumptions": [
+          "ideal_parallel_resistors"
+        ],
+        "observable": {
+          "op": "limit",
+          "variable": "R2",
+          "point": "infinity"
+        }
+      },
+      "expected": "R1*R2/(R1+R2)",
+      "observable_expected": "R1",
+      "correct": true,
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "parallel.g:0",
+            "equation": "-Gpar + 1/R2 + 1/R1"
+          },
+          {
+            "op": "law",
+            "id": "parallel.r:0",
+            "equation": "Gpar*Rpar - 1"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              1,
+              0
+            ],
+            "pivot": "Gpar",
+            "equation": "-1 + Rpar/R2 + Rpar/R1"
+          }
+        ],
+        "final": 2,
+        "isolation": "linear",
+        "expression": "R1*R2/(R1 + R2)",
+        "latex": "Rpar = \\frac{R_{1} R_{2}}{R_{1} + R_{2}}",
+        "observable": {
+          "op": "limit",
+          "expression": "R1",
+          "latex": "R_{1}",
+          "dimension": [
+            "1",
+            "2",
+            "-3",
+            "-2",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        "version": "0.5.0",
+        "field_catalog_sha256": "56a3840be4eaafb36f7e1844930ae58cf1b4d95ad7692937346ec4c95d94a1e0",
+        "legacy_catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "task_sha256": "a6ba6d28c81d247705f5ca917225fac4d22bf1e5577c69bf3e610fee74cb9ed4",
+        "work": 5,
+        "relation_pool": 3,
+        "attempts": {
+          "source": 2,
+          "visit": 2,
+          "eliminate": 1
+        },
+        "solve_seconds": 0.01196650400015642,
+        "selected_sources": [
+          "parallel.g:0",
+          "parallel.r:0"
+        ],
+        "scope": "conditional smooth Cartesian differential/algebraic consequence; not empirical validation",
+        "audit": "VERIFIED",
+        "audit_seconds": 0.005845524000051228
+      }
+    }
+  ],
+  "summary": {
+    "total": 23,
+    "correct": 23,
+    "statuses": {
+      "DERIVED": 23
+    }
+  },
+  "source_hashes": {
+    "field_engine.py": "96059fb7e236a036f491a3348add3c064e80f0f6fe997b5b669eba8d3ba1a3ea",
+    "field_catalog.json": "56a3840be4eaafb36f7e1844930ae58cf1b4d95ad7692937346ec4c95d94a1e0",
+    "catalog.json": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+    "catalog_engine.py": "6d5e57892af0402ed4284423ca5ef107cf9436ea5967cf34fb9e23c423cf8d91",
+    "benchmark_fields.py": "baca1cd43db419fb8803c7b9a92f4cb73af21db012b11e6202197e18015363b7"
+  }
+}

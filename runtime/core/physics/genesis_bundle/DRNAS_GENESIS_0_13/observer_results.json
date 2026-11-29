@@ -1,0 +1,3104 @@
+{
+  "policy": {
+    "candidates": [
+      {
+        "even": -1,
+        "odd": -1,
+        "training_misses": 3,
+        "positive_basis": false
+      },
+      {
+        "even": -1,
+        "odd": 0,
+        "training_misses": 3,
+        "positive_basis": false
+      },
+      {
+        "even": -1,
+        "odd": 1,
+        "training_misses": 3,
+        "positive_basis": false
+      },
+      {
+        "even": 0,
+        "odd": -1,
+        "training_misses": 3,
+        "positive_basis": false
+      },
+      {
+        "even": 0,
+        "odd": 0,
+        "training_misses": 3,
+        "positive_basis": false
+      },
+      {
+        "even": 0,
+        "odd": 1,
+        "training_misses": 2,
+        "positive_basis": false
+      },
+      {
+        "even": 1,
+        "odd": -1,
+        "training_misses": 1,
+        "positive_basis": false
+      },
+      {
+        "even": 1,
+        "odd": 0,
+        "training_misses": 0,
+        "positive_basis": false
+      },
+      {
+        "even": 1,
+        "odd": 1,
+        "training_misses": 0,
+        "positive_basis": true
+      }
+    ],
+    "selected": {
+      "even": 1,
+      "odd": 1,
+      "training_misses": 0,
+      "positive_basis": true
+    },
+    "rule": "contract with inverse metric plus 2*u*u^T"
+  },
+  "training": [
+    {
+      "schema": 1,
+      "status": "DERIVED",
+      "task_sha256": "643eef0440a338ec81c42b97e5894548c0a3f5bff97f3febb2cb8317f5fc077e",
+      "rank": 4,
+      "lorentz_norm": "0",
+      "observer_norm": "0",
+      "bins": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "nonzero": false,
+      "collision": false
+    },
+    {
+      "schema": 1,
+      "status": "DERIVED",
+      "task_sha256": "2dd80ae9bbe43b41c1408f72de4ab4b244830fe1a461f63224fc26b701b89fc3",
+      "rank": 4,
+      "lorentz_norm": "0",
+      "observer_norm": "32",
+      "bins": [
+        "8",
+        "16",
+        "8",
+        "0",
+        "0"
+      ],
+      "nonzero": true,
+      "collision": true
+    },
+    {
+      "schema": 1,
+      "status": "DERIVED",
+      "task_sha256": "f3f70d04223dc0f2cdd098a212d15202f4dd4d8238ab7c77334230168f8c02a6",
+      "rank": 4,
+      "lorentz_norm": "80/27",
+      "observer_norm": "80/27",
+      "bins": [
+        "64/27",
+        "0",
+        "16/27",
+        "0",
+        "0"
+      ],
+      "nonzero": true,
+      "collision": false
+    },
+    {
+      "schema": 1,
+      "status": "DERIVED",
+      "task_sha256": "901ffa75ccc1ea5fdf97aa427ca986077adbcb64c25f3f09fa6efe3ee90ea56d",
+      "rank": 4,
+      "lorentz_norm": "64/27",
+      "observer_norm": "64/27",
+      "bins": [
+        "32/27",
+        "0",
+        "32/27",
+        "0",
+        "0"
+      ],
+      "nonzero": true,
+      "collision": false
+    }
+  ],
+  "rows": [
+    {
+      "name": "wave-0",
+      "kind": "metric",
+      "task": {
+        "kind": "metric",
+        "coords": [
+          "u",
+          "v",
+          "x",
+          "y"
+        ],
+        "metric": [
+          [
+            "(2*(x**2-y**2)+2*(0)*x*y)/u**2",
+            -1,
+            0,
+            0
+          ],
+          [
+            -1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "point": [
+          2,
+          0,
+          0,
+          0
+        ],
+        "frame": [
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            "1/2",
+            "-1/2",
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "certificate": {
+        "schema": 1,
+        "status": "DERIVED",
+        "task_sha256": "cd3f1e55c5cbe13be5d026471c876bb0c4eb509c5b1923e2cf63117e49bc594e",
+        "rank": 4,
+        "lorentz_norm": "0",
+        "observer_norm": "8",
+        "bins": [
+          "2",
+          "4",
+          "2",
+          "0",
+          "0"
+        ],
+        "nonzero": true,
+        "collision": true
+      },
+      "verified": true,
+      "tamper_rejected": true,
+      "baseline_correct": false
+    },
+    {
+      "name": "wave-1",
+      "kind": "metric",
+      "task": {
+        "kind": "metric",
+        "coords": [
+          "u",
+          "v",
+          "x",
+          "y"
+        ],
+        "metric": [
+          [
+            "(0*(x**2-y**2)+2*(-3)*x*y)/u**2",
+            -1,
+            0,
+            0
+          ],
+          [
+            -1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "point": [
+          2,
+          0,
+          0,
+          0
+        ],
+        "frame": [
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            "1/2",
+            "-1/2",
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "certificate": {
+        "schema": 1,
+        "status": "DERIVED",
+        "task_sha256": "26a53f05ada40c04ac83f8d3ca3c15368b41e48b5347e9526766e88a3ef2923d",
+        "rank": 4,
+        "lorentz_norm": "0",
+        "observer_norm": "18",
+        "bins": [
+          "9/2",
+          "9",
+          "9/2",
+          "0",
+          "0"
+        ],
+        "nonzero": true,
+        "collision": true
+      },
+      "verified": true,
+      "tamper_rejected": true,
+      "baseline_correct": false
+    },
+    {
+      "name": "wave-2",
+      "kind": "metric",
+      "task": {
+        "kind": "metric",
+        "coords": [
+          "u",
+          "v",
+          "x",
+          "y"
+        ],
+        "metric": [
+          [
+            "(-3*(x**2-y**2)+2*(1)*x*y)/u**2",
+            -1,
+            0,
+            0
+          ],
+          [
+            -1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "point": [
+          2,
+          0,
+          0,
+          0
+        ],
+        "frame": [
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            "1/2",
+            "-1/2",
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "certificate": {
+        "schema": 1,
+        "status": "DERIVED",
+        "task_sha256": "5c001b338967b0d0868273e62a60fc6025a68cccb47c852bf8e8f85d56a84584",
+        "rank": 4,
+        "lorentz_norm": "0",
+        "observer_norm": "20",
+        "bins": [
+          "5",
+          "10",
+          "5",
+          "0",
+          "0"
+        ],
+        "nonzero": true,
+        "collision": true
+      },
+      "verified": true,
+      "tamper_rejected": true,
+      "baseline_correct": false
+    },
+    {
+      "name": "wave-3",
+      "kind": "metric",
+      "task": {
+        "kind": "metric",
+        "coords": [
+          "u",
+          "v",
+          "x",
+          "y"
+        ],
+        "metric": [
+          [
+            "(1*(x**2-y**2)+2*(0)*x*y)/u**2",
+            -1,
+            0,
+            0
+          ],
+          [
+            -1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "point": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "frame": [
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            "1/2",
+            "-1/2",
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "certificate": {
+        "schema": 1,
+        "status": "DERIVED",
+        "task_sha256": "2dd80ae9bbe43b41c1408f72de4ab4b244830fe1a461f63224fc26b701b89fc3",
+        "rank": 4,
+        "lorentz_norm": "0",
+        "observer_norm": "32",
+        "bins": [
+          "8",
+          "16",
+          "8",
+          "0",
+          "0"
+        ],
+        "nonzero": true,
+        "collision": true
+      },
+      "verified": true,
+      "tamper_rejected": true,
+      "baseline_correct": false
+    },
+    {
+      "name": "wave-4",
+      "kind": "metric",
+      "task": {
+        "kind": "metric",
+        "coords": [
+          "u",
+          "v",
+          "x",
+          "y"
+        ],
+        "metric": [
+          [
+            "(1*(x**2-y**2)+2*(2)*x*y)/u**2",
+            -1,
+            0,
+            0
+          ],
+          [
+            -1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "point": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "frame": [
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            "1/2",
+            "-1/2",
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "certificate": {
+        "schema": 1,
+        "status": "DERIVED",
+        "task_sha256": "ae9172ba5ae6886c3bbe4ff0a610386f749cfc28f224e12e5603edc63f2c2163",
+        "rank": 4,
+        "lorentz_norm": "0",
+        "observer_norm": "160",
+        "bins": [
+          "40",
+          "80",
+          "40",
+          "0",
+          "0"
+        ],
+        "nonzero": true,
+        "collision": true
+      },
+      "verified": true,
+      "tamper_rejected": true,
+      "baseline_correct": false
+    },
+    {
+      "name": "wave-5",
+      "kind": "metric",
+      "task": {
+        "kind": "metric",
+        "coords": [
+          "u",
+          "v",
+          "x",
+          "y"
+        ],
+        "metric": [
+          [
+            "(-4*(x**2-y**2)+2*(0)*x*y)/u**2",
+            -1,
+            0,
+            0
+          ],
+          [
+            -1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "point": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "frame": [
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            "1/2",
+            "-1/2",
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "certificate": {
+        "schema": 1,
+        "status": "DERIVED",
+        "task_sha256": "6c4d270073c1746a57a6860653c5bd52120b4d23c482b532a5fbee815703482a",
+        "rank": 4,
+        "lorentz_norm": "0",
+        "observer_norm": "512",
+        "bins": [
+          "128",
+          "256",
+          "128",
+          "0",
+          "0"
+        ],
+        "nonzero": true,
+        "collision": true
+      },
+      "verified": true,
+      "tamper_rejected": true,
+      "baseline_correct": false
+    },
+    {
+      "name": "wave-6",
+      "kind": "metric",
+      "task": {
+        "kind": "metric",
+        "coords": [
+          "u",
+          "v",
+          "x",
+          "y"
+        ],
+        "metric": [
+          [
+            "(1*(x**2-y**2)+2*(2)*x*y)/u**2",
+            -1,
+            0,
+            0
+          ],
+          [
+            -1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "point": [
+          2,
+          0,
+          0,
+          0
+        ],
+        "frame": [
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            "1/2",
+            "-1/2",
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "certificate": {
+        "schema": 1,
+        "status": "DERIVED",
+        "task_sha256": "add02bccaa79bfc87cbaab160d7afd5aa466d5df33497c43c9be694a7f7ca9f5",
+        "rank": 4,
+        "lorentz_norm": "0",
+        "observer_norm": "10",
+        "bins": [
+          "5/2",
+          "5",
+          "5/2",
+          "0",
+          "0"
+        ],
+        "nonzero": true,
+        "collision": true
+      },
+      "verified": true,
+      "tamper_rejected": true,
+      "baseline_correct": false
+    },
+    {
+      "name": "wave-7",
+      "kind": "metric",
+      "task": {
+        "kind": "metric",
+        "coords": [
+          "u",
+          "v",
+          "x",
+          "y"
+        ],
+        "metric": [
+          [
+            "(-4*(x**2-y**2)+2*(2)*x*y)/u**2",
+            -1,
+            0,
+            0
+          ],
+          [
+            -1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "point": [
+          3,
+          0,
+          0,
+          0
+        ],
+        "frame": [
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            "1/2",
+            "-1/2",
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "certificate": {
+        "schema": 1,
+        "status": "DERIVED",
+        "task_sha256": "d9fc724f48fb8d21c245094e678afa6f0a8865db41daa9bbba0b59168c34c03a",
+        "rank": 4,
+        "lorentz_norm": "0",
+        "observer_norm": "640/81",
+        "bins": [
+          "160/81",
+          "320/81",
+          "160/81",
+          "0",
+          "0"
+        ],
+        "nonzero": true,
+        "collision": true
+      },
+      "verified": true,
+      "tamper_rejected": true,
+      "baseline_correct": false
+    },
+    {
+      "name": "geometry-0",
+      "kind": "metric",
+      "task": {
+        "kind": "metric",
+        "coords": [
+          "t",
+          "x",
+          "y",
+          "z"
+        ],
+        "metric": [
+          [
+            -1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            "t**(0)",
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            "t**(0)",
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            "t**(0)"
+          ]
+        ],
+        "point": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "frame": [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "certificate": {
+        "schema": 1,
+        "status": "DERIVED",
+        "task_sha256": "f1236b85954c2c460bb17737b205a8e296fd37b4dbb913e67a92775419ea1dc6",
+        "rank": 4,
+        "lorentz_norm": "0",
+        "observer_norm": "0",
+        "bins": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "nonzero": false,
+        "collision": false
+      },
+      "verified": true,
+      "tamper_rejected": true,
+      "baseline_correct": true
+    },
+    {
+      "name": "geometry-1",
+      "kind": "metric",
+      "task": {
+        "kind": "metric",
+        "coords": [
+          "t",
+          "x",
+          "y",
+          "z"
+        ],
+        "metric": [
+          [
+            -1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            "t**(2)",
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            "t**(0)",
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            "t**(0)"
+          ]
+        ],
+        "point": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "frame": [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "certificate": {
+        "schema": 1,
+        "status": "DERIVED",
+        "task_sha256": "0f2531e4bea3da6ba3aeb999c3b851d8561f14eb7db71e0df0e6ebf8a211c5ae",
+        "rank": 4,
+        "lorentz_norm": "0",
+        "observer_norm": "0",
+        "bins": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "nonzero": false,
+        "collision": false
+      },
+      "verified": true,
+      "tamper_rejected": true,
+      "baseline_correct": true
+    },
+    {
+      "name": "geometry-2",
+      "kind": "metric",
+      "task": {
+        "kind": "metric",
+        "coords": [
+          "t",
+          "x",
+          "y",
+          "z"
+        ],
+        "metric": [
+          [
+            -1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            "t**(2)",
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            "t**(2)",
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            "t**(2)"
+          ]
+        ],
+        "point": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "frame": [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "certificate": {
+        "schema": 1,
+        "status": "DERIVED",
+        "task_sha256": "2daa67085ae88a2dc1e87ed0cc8c0222004b97a647727e62872ff898636ee653",
+        "rank": 4,
+        "lorentz_norm": "12",
+        "observer_norm": "12",
+        "bins": [
+          "12",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "nonzero": true,
+        "collision": false
+      },
+      "verified": true,
+      "tamper_rejected": true,
+      "baseline_correct": true
+    },
+    {
+      "name": "geometry-3",
+      "kind": "metric",
+      "task": {
+        "kind": "metric",
+        "coords": [
+          "t",
+          "x",
+          "y",
+          "z"
+        ],
+        "metric": [
+          [
+            -1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            "t**(4/3)",
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            "t**(4/3)",
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            "t**(4/3)"
+          ]
+        ],
+        "point": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "frame": [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "certificate": {
+        "schema": 1,
+        "status": "DERIVED",
+        "task_sha256": "f3f70d04223dc0f2cdd098a212d15202f4dd4d8238ab7c77334230168f8c02a6",
+        "rank": 4,
+        "lorentz_norm": "80/27",
+        "observer_norm": "80/27",
+        "bins": [
+          "64/27",
+          "0",
+          "16/27",
+          "0",
+          "0"
+        ],
+        "nonzero": true,
+        "collision": false
+      },
+      "verified": true,
+      "tamper_rejected": true,
+      "baseline_correct": true
+    },
+    {
+      "name": "geometry-4",
+      "kind": "metric",
+      "task": {
+        "kind": "metric",
+        "coords": [
+          "t",
+          "x",
+          "y",
+          "z"
+        ],
+        "metric": [
+          [
+            -1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            "t**(-2/3)",
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            "t**(4/3)",
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            "t**(4/3)"
+          ]
+        ],
+        "point": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "frame": [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "certificate": {
+        "schema": 1,
+        "status": "DERIVED",
+        "task_sha256": "901ffa75ccc1ea5fdf97aa427ca986077adbcb64c25f3f09fa6efe3ee90ea56d",
+        "rank": 4,
+        "lorentz_norm": "64/27",
+        "observer_norm": "64/27",
+        "bins": [
+          "32/27",
+          "0",
+          "32/27",
+          "0",
+          "0"
+        ],
+        "nonzero": true,
+        "collision": false
+      },
+      "verified": true,
+      "tamper_rejected": true,
+      "baseline_correct": true
+    },
+    {
+      "name": "geometry-5",
+      "kind": "metric",
+      "task": {
+        "kind": "metric",
+        "coords": [
+          "t",
+          "x",
+          "y",
+          "z"
+        ],
+        "metric": [
+          [
+            -1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            "t**(-2)",
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            "t**(1)",
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            "t**(3)"
+          ]
+        ],
+        "point": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "frame": [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "certificate": {
+        "schema": 1,
+        "status": "DERIVED",
+        "task_sha256": "ee00bf71423e57c68d5cbbb5f635864dd804f46fb5987b0b0cd187ac1c278cba",
+        "rank": 4,
+        "lorentz_norm": "123/4",
+        "observer_norm": "123/4",
+        "bins": [
+          "49/4",
+          "0",
+          "37/2",
+          "0",
+          "0"
+        ],
+        "nonzero": true,
+        "collision": false
+      },
+      "verified": true,
+      "tamper_rejected": true,
+      "baseline_correct": true
+    },
+    {
+      "name": "em-null-0",
+      "kind": "two_form",
+      "task": {
+        "kind": "two_form",
+        "coords": [
+          "t",
+          "x",
+          "y",
+          "z"
+        ],
+        "metric": [
+          [
+            -1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "tensor": [
+          [
+            0,
+            9,
+            0,
+            0
+          ],
+          [
+            -9,
+            0,
+            0,
+            -9
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            9,
+            0,
+            0
+          ]
+        ],
+        "point": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "frame": [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "certificate": {
+        "schema": 1,
+        "status": "DERIVED",
+        "task_sha256": "950795baa5f1a18dea166acd0c5848e931d9d5035f4ffb94974003c69fb78a60",
+        "rank": 2,
+        "lorentz_norm": "0",
+        "observer_norm": "324",
+        "bins": [
+          "162",
+          "162",
+          "0"
+        ],
+        "nonzero": true,
+        "collision": true
+      },
+      "verified": true,
+      "tamper_rejected": true,
+      "baseline_correct": false
+    },
+    {
+      "name": "em-null-1",
+      "kind": "two_form",
+      "task": {
+        "kind": "two_form",
+        "coords": [
+          "t",
+          "x",
+          "y",
+          "z"
+        ],
+        "metric": [
+          [
+            -1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "tensor": [
+          [
+            0,
+            5,
+            0,
+            0
+          ],
+          [
+            -5,
+            0,
+            0,
+            -5
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            5,
+            0,
+            0
+          ]
+        ],
+        "point": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "frame": [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "certificate": {
+        "schema": 1,
+        "status": "DERIVED",
+        "task_sha256": "cce5c9075b603d5c54e7965842c1bf55658c23d28f171b3fa270289e3c25f06e",
+        "rank": 2,
+        "lorentz_norm": "0",
+        "observer_norm": "100",
+        "bins": [
+          "50",
+          "50",
+          "0"
+        ],
+        "nonzero": true,
+        "collision": true
+      },
+      "verified": true,
+      "tamper_rejected": true,
+      "baseline_correct": false
+    },
+    {
+      "name": "em-null-2",
+      "kind": "two_form",
+      "task": {
+        "kind": "two_form",
+        "coords": [
+          "t",
+          "x",
+          "y",
+          "z"
+        ],
+        "metric": [
+          [
+            -1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "tensor": [
+          [
+            0,
+            7,
+            0,
+            0
+          ],
+          [
+            -7,
+            0,
+            0,
+            -7
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            7,
+            0,
+            0
+          ]
+        ],
+        "point": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "frame": [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "certificate": {
+        "schema": 1,
+        "status": "DERIVED",
+        "task_sha256": "25797dd0eec37c3f9223dbf121fba86bb1b65927a8e5065275127f31733059fc",
+        "rank": 2,
+        "lorentz_norm": "0",
+        "observer_norm": "196",
+        "bins": [
+          "98",
+          "98",
+          "0"
+        ],
+        "nonzero": true,
+        "collision": true
+      },
+      "verified": true,
+      "tamper_rejected": true,
+      "baseline_correct": false
+    },
+    {
+      "name": "em-null-3",
+      "kind": "two_form",
+      "task": {
+        "kind": "two_form",
+        "coords": [
+          "t",
+          "x",
+          "y",
+          "z"
+        ],
+        "metric": [
+          [
+            -1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "tensor": [
+          [
+            0,
+            9,
+            0,
+            0
+          ],
+          [
+            -9,
+            0,
+            0,
+            -9
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            9,
+            0,
+            0
+          ]
+        ],
+        "point": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "frame": [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "certificate": {
+        "schema": 1,
+        "status": "DERIVED",
+        "task_sha256": "950795baa5f1a18dea166acd0c5848e931d9d5035f4ffb94974003c69fb78a60",
+        "rank": 2,
+        "lorentz_norm": "0",
+        "observer_norm": "324",
+        "bins": [
+          "162",
+          "162",
+          "0"
+        ],
+        "nonzero": true,
+        "collision": true
+      },
+      "verified": true,
+      "tamper_rejected": true,
+      "baseline_correct": false
+    },
+    {
+      "name": "em-null-4",
+      "kind": "two_form",
+      "task": {
+        "kind": "two_form",
+        "coords": [
+          "t",
+          "x",
+          "y",
+          "z"
+        ],
+        "metric": [
+          [
+            -1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "tensor": [
+          [
+            0,
+            3,
+            0,
+            0
+          ],
+          [
+            -3,
+            0,
+            0,
+            -3
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            0,
+            0
+          ]
+        ],
+        "point": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "frame": [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "certificate": {
+        "schema": 1,
+        "status": "DERIVED",
+        "task_sha256": "c949dd659f611402f699c73fdadd2b20dd897d70b624e682211e688c00894e6d",
+        "rank": 2,
+        "lorentz_norm": "0",
+        "observer_norm": "36",
+        "bins": [
+          "18",
+          "18",
+          "0"
+        ],
+        "nonzero": true,
+        "collision": true
+      },
+      "verified": true,
+      "tamper_rejected": true,
+      "baseline_correct": false
+    },
+    {
+      "name": "em-null-5",
+      "kind": "two_form",
+      "task": {
+        "kind": "two_form",
+        "coords": [
+          "t",
+          "x",
+          "y",
+          "z"
+        ],
+        "metric": [
+          [
+            -1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "tensor": [
+          [
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            -4,
+            0,
+            0,
+            -4
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            4,
+            0,
+            0
+          ]
+        ],
+        "point": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "frame": [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "certificate": {
+        "schema": 1,
+        "status": "DERIVED",
+        "task_sha256": "dc955551cd30096c512f22772b8db0dfd575eb8bd43e903cdcb199877a120556",
+        "rank": 2,
+        "lorentz_norm": "0",
+        "observer_norm": "64",
+        "bins": [
+          "32",
+          "32",
+          "0"
+        ],
+        "nonzero": true,
+        "collision": true
+      },
+      "verified": true,
+      "tamper_rejected": true,
+      "baseline_correct": false
+    },
+    {
+      "name": "em-null-6",
+      "kind": "two_form",
+      "task": {
+        "kind": "two_form",
+        "coords": [
+          "t",
+          "x",
+          "y",
+          "z"
+        ],
+        "metric": [
+          [
+            -1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "tensor": [
+          [
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            -8,
+            0,
+            0,
+            -8
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            8,
+            0,
+            0
+          ]
+        ],
+        "point": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "frame": [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "certificate": {
+        "schema": 1,
+        "status": "DERIVED",
+        "task_sha256": "328a90d0a13f51eb482cf8a20f7ebe914561d5a6749a5f03f140034a1ec63d7a",
+        "rank": 2,
+        "lorentz_norm": "0",
+        "observer_norm": "256",
+        "bins": [
+          "128",
+          "128",
+          "0"
+        ],
+        "nonzero": true,
+        "collision": true
+      },
+      "verified": true,
+      "tamper_rejected": true,
+      "baseline_correct": false
+    },
+    {
+      "name": "em-null-7",
+      "kind": "two_form",
+      "task": {
+        "kind": "two_form",
+        "coords": [
+          "t",
+          "x",
+          "y",
+          "z"
+        ],
+        "metric": [
+          [
+            -1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "tensor": [
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            -1,
+            0,
+            0,
+            -1
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ]
+        ],
+        "point": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "frame": [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "certificate": {
+        "schema": 1,
+        "status": "DERIVED",
+        "task_sha256": "ca972cd0bbd0013a4ed7a12a878346c575fb52929a5d48482a894d0f9a917478",
+        "rank": 2,
+        "lorentz_norm": "0",
+        "observer_norm": "4",
+        "bins": [
+          "2",
+          "2",
+          "0"
+        ],
+        "nonzero": true,
+        "collision": true
+      },
+      "verified": true,
+      "tamper_rejected": true,
+      "baseline_correct": false
+    },
+    {
+      "name": "em-electric-0",
+      "kind": "two_form",
+      "task": {
+        "kind": "two_form",
+        "coords": [
+          "t",
+          "x",
+          "y",
+          "z"
+        ],
+        "metric": [
+          [
+            -1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "tensor": [
+          [
+            0,
+            3,
+            0,
+            0
+          ],
+          [
+            -3,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "point": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "frame": [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "certificate": {
+        "schema": 1,
+        "status": "DERIVED",
+        "task_sha256": "d2cc3aa7d99c7322757beecdf6ab85be983117a1f68e9f361a117b76b64f3300",
+        "rank": 2,
+        "lorentz_norm": "-18",
+        "observer_norm": "18",
+        "bins": [
+          "0",
+          "18",
+          "0"
+        ],
+        "nonzero": true,
+        "collision": false
+      },
+      "verified": true,
+      "tamper_rejected": true,
+      "baseline_correct": true
+    },
+    {
+      "name": "em-electric-1",
+      "kind": "two_form",
+      "task": {
+        "kind": "two_form",
+        "coords": [
+          "t",
+          "x",
+          "y",
+          "z"
+        ],
+        "metric": [
+          [
+            -1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "tensor": [
+          [
+            0,
+            5,
+            0,
+            0
+          ],
+          [
+            -5,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "point": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "frame": [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "certificate": {
+        "schema": 1,
+        "status": "DERIVED",
+        "task_sha256": "fcb407a8547cf75ba3358a0d42cd187a8728b270d8c9d5baf65ea848855b21a8",
+        "rank": 2,
+        "lorentz_norm": "-50",
+        "observer_norm": "50",
+        "bins": [
+          "0",
+          "50",
+          "0"
+        ],
+        "nonzero": true,
+        "collision": false
+      },
+      "verified": true,
+      "tamper_rejected": true,
+      "baseline_correct": true
+    },
+    {
+      "name": "em-electric-2",
+      "kind": "two_form",
+      "task": {
+        "kind": "two_form",
+        "coords": [
+          "t",
+          "x",
+          "y",
+          "z"
+        ],
+        "metric": [
+          [
+            -1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "tensor": [
+          [
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            -6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "point": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "frame": [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "certificate": {
+        "schema": 1,
+        "status": "DERIVED",
+        "task_sha256": "50ab47854396d24c8d4c7b662c8810f948fadd2657401a51088a9bc597a8ce67",
+        "rank": 2,
+        "lorentz_norm": "-72",
+        "observer_norm": "72",
+        "bins": [
+          "0",
+          "72",
+          "0"
+        ],
+        "nonzero": true,
+        "collision": false
+      },
+      "verified": true,
+      "tamper_rejected": true,
+      "baseline_correct": true
+    },
+    {
+      "name": "em-electric-3",
+      "kind": "two_form",
+      "task": {
+        "kind": "two_form",
+        "coords": [
+          "t",
+          "x",
+          "y",
+          "z"
+        ],
+        "metric": [
+          [
+            -1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "tensor": [
+          [
+            0,
+            7,
+            0,
+            0
+          ],
+          [
+            -7,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "point": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "frame": [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "certificate": {
+        "schema": 1,
+        "status": "DERIVED",
+        "task_sha256": "d67770d2d9c872b6f2eee868d9022e6be2127434b99fe5e2caf01fa83dbf4507",
+        "rank": 2,
+        "lorentz_norm": "-98",
+        "observer_norm": "98",
+        "bins": [
+          "0",
+          "98",
+          "0"
+        ],
+        "nonzero": true,
+        "collision": false
+      },
+      "verified": true,
+      "tamper_rejected": true,
+      "baseline_correct": true
+    },
+    {
+      "name": "em-zero-0",
+      "kind": "two_form",
+      "task": {
+        "kind": "two_form",
+        "coords": [
+          "t",
+          "x",
+          "y",
+          "z"
+        ],
+        "metric": [
+          [
+            -1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "tensor": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "point": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "frame": [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "certificate": {
+        "schema": 1,
+        "status": "DERIVED",
+        "task_sha256": "90362c6136831a6e46b6ab9da36e083f519da328e10b6ee94ef0e26441f724bc",
+        "rank": 2,
+        "lorentz_norm": "0",
+        "observer_norm": "0",
+        "bins": [
+          "0",
+          "0",
+          "0"
+        ],
+        "nonzero": false,
+        "collision": false
+      },
+      "verified": true,
+      "tamper_rejected": true,
+      "baseline_correct": true
+    },
+    {
+      "name": "em-zero-1",
+      "kind": "two_form",
+      "task": {
+        "kind": "two_form",
+        "coords": [
+          "t",
+          "x",
+          "y",
+          "z"
+        ],
+        "metric": [
+          [
+            -1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "tensor": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "point": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "frame": [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "certificate": {
+        "schema": 1,
+        "status": "DERIVED",
+        "task_sha256": "90362c6136831a6e46b6ab9da36e083f519da328e10b6ee94ef0e26441f724bc",
+        "rank": 2,
+        "lorentz_norm": "0",
+        "observer_norm": "0",
+        "bins": [
+          "0",
+          "0",
+          "0"
+        ],
+        "nonzero": false,
+        "collision": false
+      },
+      "verified": true,
+      "tamper_rejected": true,
+      "baseline_correct": true
+    }
+  ],
+  "summary": {
+    "total": 28,
+    "verified": 28,
+    "tamper_rejected": 28,
+    "baseline_correct": 12,
+    "collisions": 16,
+    "observer_correct": 28
+  },
+  "coordinate_check": {
+    "base": {
+      "schema": 1,
+      "status": "DERIVED",
+      "task_sha256": "55b340f404668bd7550753c681e29b0b547374bda18e360dd960a4c4b883d661",
+      "rank": 4,
+      "lorentz_norm": "0",
+      "observer_norm": "416",
+      "bins": [
+        "104",
+        "208",
+        "104",
+        "0",
+        "0"
+      ],
+      "nonzero": true,
+      "collision": true
+    },
+    "rescaled_chart": {
+      "schema": 1,
+      "status": "DERIVED",
+      "task_sha256": "810bcafcc50655f2d08e746526248621b299b0ee90f4cc29c9e41d1a73c7ae28",
+      "rank": 4,
+      "lorentz_norm": "0",
+      "observer_norm": "416",
+      "bins": [
+        "104",
+        "208",
+        "104",
+        "0",
+        "0"
+      ],
+      "nonzero": true,
+      "collision": true
+    }
+  },
+  "boost_check": {
+    "base": {
+      "schema": 1,
+      "status": "DERIVED",
+      "task_sha256": "55b340f404668bd7550753c681e29b0b547374bda18e360dd960a4c4b883d661",
+      "rank": 4,
+      "lorentz_norm": "0",
+      "observer_norm": "416",
+      "bins": [
+        "104",
+        "208",
+        "104",
+        "0",
+        "0"
+      ],
+      "nonzero": true,
+      "collision": true
+    },
+    "boosted": {
+      "schema": 1,
+      "status": "DERIVED",
+      "task_sha256": "bdbf23d1c16f81f295d545f2e180eb1a9b29858e68d3b382ce26f8be1103a01c",
+      "rank": 4,
+      "lorentz_norm": "0",
+      "observer_norm": "33696",
+      "bins": [
+        "8424",
+        "16848",
+        "8424",
+        "0",
+        "0"
+      ],
+      "nonzero": true,
+      "collision": true
+    }
+  },
+  "invalid_frame_rejected": true
+}

@@ -1,0 +1,1048 @@
+{
+  "version": "0.2.0-physics.1",
+  "run_id": "20261127T003620_73db05",
+  "source_hash": "28dcdc92673b3598ebfb682644566f57c5f013bb956f8b6b925be3ef2ca0b09c",
+  "results": [
+    {
+      "status": "EXACT_CONDITIONAL",
+      "claim": "Lorentz metric invariance and exponent selection in supplied ansatz",
+      "certificate": {
+        "u_domain": "-1<u<1",
+        "exponents": [
+          "-2",
+          "-3/2",
+          "-1",
+          "-1/2",
+          "0",
+          "1/2",
+          "1",
+          "3/2",
+          "2"
+        ],
+        "accepted": [
+          "-1/2"
+        ],
+        "rejected": [
+          "-2",
+          "-3/2",
+          "-1",
+          "0",
+          "1/2",
+          "1",
+          "3/2",
+          "2"
+        ],
+        "identity_numerators": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      "assumptions": [
+        "1+1 inertial coordinates",
+        "c=1",
+        "linear symmetric boost ansatz",
+        "Minkowski metric (-,+)"
+      ],
+      "metrics": {
+        "candidates": 9,
+        "accepted": 1
+      },
+      "audit": {
+        "accepted": true,
+        "checks": 4,
+        "failed_indices": [],
+        "scope": "independently recomputed check within declared premises"
+      },
+      "id": "lorentz",
+      "kind": "lorentz",
+      "task_hash": "ba7ce6968773a7195fda329f0ebfbf41bd041cc668df6ec18aa971c6ea75279e",
+      "source_hash": "28dcdc92673b3598ebfb682644566f57c5f013bb956f8b6b925be3ef2ca0b09c",
+      "elapsed_s": 0.9478111469998112,
+      "work": "20261127T003620_73db05/000_lorentz"
+    },
+    {
+      "status": "EXACT_CONDITIONAL",
+      "claim": "CHSH finite quantum correlations and no-signalling controls",
+      "certificate": {
+        "local_values": [
+          2,
+          2,
+          -2,
+          -2,
+          2,
+          -2,
+          2,
+          -2,
+          -2,
+          2,
+          -2,
+          2,
+          -2,
+          -2,
+          2,
+          2
+        ],
+        "quantum": "2*sqrt(2)",
+        "square_eigenvalues": [
+          0,
+          8
+        ],
+        "no_signalling": [
+          true,
+          true,
+          true
+        ],
+        "operator_file": "bell.op",
+        "operator_sha256": "df4d9582b0cc797dea2e645c6ee0f37be17e877b7af9d0745ce86af84533eb09"
+      },
+      "assumptions": [
+        "two qubits and specified projectors",
+        "Born rule",
+        "non-selective remote measurement",
+        "local hidden-variable bound also assumes measurement independence"
+      ],
+      "metrics": {
+        "local_bound": 2,
+        "quantum_value": 2.8284271247461903,
+        "no_signalling_controls": 3
+      },
+      "audit": {
+        "accepted": true,
+        "checks": 10,
+        "failed_indices": [],
+        "scope": "independently recomputed check within declared premises"
+      },
+      "id": "bell",
+      "kind": "bell",
+      "task_hash": "85cc5a6460e61876c13f1024401219cbf1d597a0fdd77155237037374276f8c7",
+      "source_hash": "28dcdc92673b3598ebfb682644566f57c5f013bb956f8b6b925be3ef2ca0b09c",
+      "elapsed_s": 0.8923707370004195,
+      "work": "20261127T003620_73db05/001_bell"
+    },
+    {
+      "status": "NUMERICAL_CHECK",
+      "claim": "Periodic free Schrodinger evolution: finite differences vs Fourier evolution",
+      "certificate": {
+        "N": 64,
+        "file": "evolution.npz",
+        "sha256": "a08fd70617f53422a43854e12b4661def0a92ef84c282a1c1655dc9fb2426667",
+        "error": 0.015537926394184403,
+        "norm_drift": 2.886579864025407e-15,
+        "energy_drift": 4.385402905739406e-15
+      },
+      "assumptions": [
+        "free nonrelativistic scalar wavefunction",
+        "periodic finite box",
+        "dimensionless hbar=m=1",
+        "grid convergence is numerical evidence"
+      ],
+      "metrics": {
+        "N": 64,
+        "error": 0.015537926394184403,
+        "norm_drift": 2.886579864025407e-15,
+        "energy_drift": 4.385402905739406e-15
+      },
+      "suggested_refinement": 128,
+      "audit": {
+        "accepted": true,
+        "checks": 6,
+        "failed_indices": [],
+        "scope": "independent discrete Fourier/CN comparison; floating-point validation, no continuum proof"
+      },
+      "id": "schrodinger_N64",
+      "kind": "evolution",
+      "task_hash": "d10c93fe662e5bb9e18f756436ab3383e8f8bc2d242e59ef0e417dff766859cf",
+      "source_hash": "28dcdc92673b3598ebfb682644566f57c5f013bb956f8b6b925be3ef2ca0b09c",
+      "elapsed_s": 0.8051305150002008,
+      "work": "20261127T003620_73db05/002_schrodinger_N64"
+    },
+    {
+      "status": "EXACT_CONDITIONAL",
+      "claim": "Nonrelativistic limit of positive free relativistic energy",
+      "certificate": {
+        "kinetic_coefficient": "1/(2*m)",
+        "series": "-p**4/(8*c**2*m**3) + p**2/(2*m) + O(p**6)"
+      },
+      "assumptions": [
+        "m>0,c>0",
+        "p/(mc) tends to zero",
+        "positive energy branch"
+      ],
+      "metrics": {
+        "leading_power": 2
+      },
+      "audit": {
+        "accepted": true,
+        "checks": 2,
+        "failed_indices": [],
+        "scope": "independently recomputed check within declared premises"
+      },
+      "id": "nonrelativistic_limit",
+      "kind": "limits",
+      "task_hash": "9cc07ffa2e9b18bc29b98c06844fcf3b7206ba8fdfbc2a0d380c42adb921b6b4",
+      "source_hash": "28dcdc92673b3598ebfb682644566f57c5f013bb956f8b6b925be3ef2ca0b09c",
+      "elapsed_s": 0.7028287330003877,
+      "work": "20261127T003620_73db05/003_nonrelativistic_limit"
+    },
+    {
+      "status": "PUBLISHED_DATA_COMPARISON",
+      "claim": "Published muon lifetime and CHSH summaries",
+      "certificate": {
+        "muon": {
+          "gamma": 29.327,
+          "sigma_gamma": 0.004,
+          "rest_us": 2.19711,
+          "sigma_rest_us": 8e-05,
+          "observed_us": 64.419,
+          "sigma_observed_us": 0.058,
+          "predicted_us": 64.43464497,
+          "residual_z": -0.2664835470800533
+        },
+        "bell": {
+          "S": 2.42,
+          "sigma": 0.2,
+          "trials": 245,
+          "local_bound": 2,
+          "published_p": 0.039
+        }
+      },
+      "assumptions": [
+        "historical rounded summary values",
+        "independent errors assumed for descriptive muon residual",
+        "no raw-event likelihood recomputation",
+        "Bell local bound differs from imperfect-device quantum prediction"
+      ],
+      "metrics": {
+        "muon_residual_z": -0.2664835470800533,
+        "bell_excess_over_local": 0.42
+      },
+      "sources": [
+        "https://doi.org/10.1038/268301a0",
+        "https://cds.cern.ch/record/133509/files/cer-000044091.pdf",
+        "https://arxiv.org/html/1508.05949v1"
+      ],
+      "audit": {
+        "accepted": true,
+        "checks": 3,
+        "failed_indices": [],
+        "scope": "arithmetic audit of transcribed published summaries; not raw-data replication"
+      },
+      "id": "published_measurements",
+      "kind": "measurements",
+      "task_hash": "3222be0fbb6bf2be1406295c1a9de5040a76d216ba8b2d256f092a2e80abed55",
+      "source_hash": "28dcdc92673b3598ebfb682644566f57c5f013bb956f8b6b925be3ef2ca0b09c",
+      "elapsed_s": 0.6111523039999156,
+      "work": "20261127T003620_73db05/004_published_measurements"
+    },
+    {
+      "status": "EXACT_CONDITIONAL",
+      "claim": "Dimensional monomial compatibility; not identification of a physical law",
+      "certificate": {
+        "names": [
+          "hbar",
+          "c",
+          "G"
+        ],
+        "dimensions": [
+          [
+            1,
+            2,
+            -1
+          ],
+          [
+            0,
+            1,
+            -1
+          ],
+          [
+            -1,
+            3,
+            -2
+          ]
+        ],
+        "target": [
+          0,
+          1,
+          0
+        ],
+        "solution": [
+          "1/2",
+          "-3/2",
+          "1/2"
+        ],
+        "nullspace": [],
+        "rank": 3,
+        "possible": true
+      },
+      "assumptions": [
+        "listed base units",
+        "monomial grammar",
+        "normalization constants not inferred"
+      ],
+      "metrics": {
+        "rank": 3,
+        "dimensionless_directions": 0,
+        "possible": true
+      },
+      "audit": {
+        "accepted": true,
+        "checks": 8,
+        "failed_indices": [],
+        "scope": "independently recomputed check within declared premises"
+      },
+      "id": "dimension_planck",
+      "kind": "dimensions",
+      "task_hash": "aebbc5857aa5dc2b83bb8b3301896659360c3c7141ed1bc3f75b4bb5d5f37902",
+      "source_hash": "28dcdc92673b3598ebfb682644566f57c5f013bb956f8b6b925be3ef2ca0b09c",
+      "elapsed_s": 0.6304597560001639,
+      "work": "20261127T003620_73db05/005_dimension_planck"
+    },
+    {
+      "status": "EXACT_CONDITIONAL",
+      "claim": "Identifiability of specified linear observation map",
+      "certificate": {
+        "matrix": [
+          [
+            8,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            "1/8",
+            1,
+            1
+          ]
+        ],
+        "rank": 2,
+        "nullspace": [
+          [
+            "0",
+            "-1",
+            "1"
+          ]
+        ],
+        "suggestions": [
+          {
+            "row": [
+              27,
+              1,
+              1
+            ],
+            "rank": 2
+          },
+          {
+            "row": [
+              0,
+              1,
+              0
+            ],
+            "rank": 3
+          }
+        ]
+      },
+      "assumptions": [
+        "given linear forward model",
+        "hypothetical added rows may not be experimentally available",
+        "non-identifiability is model-specific"
+      ],
+      "metrics": {
+        "rank": 2,
+        "unknowns": 3,
+        "unidentified_directions": 1
+      },
+      "audit": {
+        "accepted": true,
+        "checks": 9,
+        "failed_indices": [],
+        "scope": "independently recomputed check within declared premises"
+      },
+      "id": "vacuum_identifiability",
+      "kind": "identifiability",
+      "task_hash": "4785f571aaab527b08d4ccd7f5fb5bed4ad3126be8a97fbb88327d8626989dc8",
+      "source_hash": "28dcdc92673b3598ebfb682644566f57c5f013bb956f8b6b925be3ef2ca0b09c",
+      "elapsed_s": 0.5558919129998685,
+      "work": "20261127T003620_73db05/006_vacuum_identifiability"
+    },
+    {
+      "status": "CONDITIONAL_CANDIDATE",
+      "claim": "Lowest-degree exact training fit, evaluated on withheld supplied x values",
+      "certificate": {
+        "spec": {
+          "id": "dispersion_synthesis",
+          "kind": "infer",
+          "train": [
+            [
+              0,
+              16
+            ],
+            [
+              1,
+              17
+            ],
+            [
+              4,
+              20
+            ],
+            [
+              9,
+              25
+            ]
+          ],
+          "holdout": [
+            [
+              2,
+              18
+            ],
+            [
+              7,
+              23
+            ],
+            [
+              25,
+              41
+            ]
+          ],
+          "max_degree": 4
+        },
+        "degrees": [
+          0,
+          1
+        ],
+        "coefficients": [
+          "16",
+          "1"
+        ],
+        "holdout_residuals": [
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      "assumptions": [
+        "bounded supplied polynomial grammar",
+        "data provenance and physics are external premises",
+        "zero holdout error is not a theorem or independent measurement"
+      ],
+      "metrics": {
+        "degree": 1,
+        "train_points": 4,
+        "holdout_points": 3,
+        "holdout_max_abs": 0.0
+      },
+      "audit": {
+        "accepted": true,
+        "checks": 4,
+        "failed_indices": [],
+        "scope": "exact arithmetic replay of fit and holdout residuals; candidate, not physical law"
+      },
+      "id": "dispersion_synthesis",
+      "kind": "infer",
+      "task_hash": "9712a8ba202978067548a04710fe4ae9d7b53d7f3f1f939cf602d32c624b066b",
+      "source_hash": "28dcdc92673b3598ebfb682644566f57c5f013bb956f8b6b925be3ef2ca0b09c",
+      "elapsed_s": 0.585109344000557,
+      "work": "20261127T003620_73db05/007_dispersion_synthesis"
+    },
+    {
+      "status": "EXACT_CONDITIONAL",
+      "claim": "Vacuum Ricci tensor of specified static spherical metric",
+      "certificate": {
+        "epsilon": "0",
+        "ricci": [
+          [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        ],
+        "witness_r5_M1": [
+          [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        ],
+        "vacuum": true
+      },
+      "assumptions": [
+        "specified metric ansatz",
+        "r>2M, M>0, 0<theta<pi",
+        "vacuum Einstein equation without Lambda",
+        "nonzero Ricci may require matter; not a disproof of general relativity"
+      ],
+      "metrics": {
+        "nonzero_components": 0
+      },
+      "audit": {
+        "accepted": true,
+        "checks": 4,
+        "failed_indices": [],
+        "scope": "independently recomputed check within declared premises"
+      },
+      "id": "gr_vacuum",
+      "kind": "schwarzschild",
+      "task_hash": "b464021db89c0e9b6ca1711e65683e7cfd4e273858c50babbec6b00a9ad7dc2f",
+      "source_hash": "28dcdc92673b3598ebfb682644566f57c5f013bb956f8b6b925be3ef2ca0b09c",
+      "elapsed_s": 0.8780616989997725,
+      "work": "20261127T003620_73db05/008_gr_vacuum"
+    },
+    {
+      "status": "COUNTEREXAMPLE_IN_MODEL",
+      "claim": "Vacuum Ricci tensor of specified static spherical metric",
+      "certificate": {
+        "epsilon": "1",
+        "ricci": [
+          [
+            "M**2*(M**2 - 2*M*r + r**2)/r**6",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "-M**2/(r**2*(M - r)**2)",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "M**2/r**2",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "M**2*sin(theta)**2/r**2"
+          ]
+        ],
+        "witness_r5_M1": [
+          [
+            "16/15625",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "-1/400",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1/25",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "1/25"
+          ]
+        ],
+        "vacuum": false
+      },
+      "assumptions": [
+        "specified metric ansatz",
+        "r>2M, M>0, 0<theta<pi",
+        "vacuum Einstein equation without Lambda",
+        "nonzero Ricci may require matter; not a disproof of general relativity"
+      ],
+      "metrics": {
+        "nonzero_components": 4
+      },
+      "audit": {
+        "accepted": true,
+        "checks": 4,
+        "failed_indices": [],
+        "scope": "independently recomputed check within declared premises"
+      },
+      "id": "gr_deformation",
+      "kind": "schwarzschild",
+      "task_hash": "8d628a3721aa4e08493b24b8a9864252f63c72bfebf087e27d34f35c87a45242",
+      "source_hash": "28dcdc92673b3598ebfb682644566f57c5f013bb956f8b6b925be3ef2ca0b09c",
+      "elapsed_s": 1.1062680539998837,
+      "work": "20261127T003620_73db05/009_gr_deformation"
+    },
+    {
+      "status": "ARCHIVE_REPLAY",
+      "claim": "ym54 original source replay",
+      "certificate": {
+        "module": "ym54",
+        "scripts": [
+          "discover54.py"
+        ],
+        "results": "replay_results.json",
+        "checks": {
+          "kg_coefficients": true,
+          "dirac_sets": true
+        },
+        "source_files": 13
+      },
+      "assumptions": [
+        "original archived premises apply",
+        "replayed assertions are not an independent formal proof",
+        "no new data; source unchanged"
+      ],
+      "metrics": {
+        "scripts_executed": 1,
+        "checks_pass": true
+      },
+      "audit": {
+        "accepted": true,
+        "checks": 5,
+        "failed_indices": [],
+        "scope": "source-pinned replay and output checks; original scientific assumptions NOT independently formalized"
+      },
+      "id": "replay_ym54",
+      "kind": "legacy",
+      "task_hash": "7e1d01fe558ad46b5bf9c8397b882699df99deec90b60477147b8f4b4c993414",
+      "source_hash": "28dcdc92673b3598ebfb682644566f57c5f013bb956f8b6b925be3ef2ca0b09c",
+      "elapsed_s": 4.51777631799996,
+      "work": "20261127T003620_73db05/010_replay_ym54"
+    },
+    {
+      "status": "ARCHIVE_REPLAY",
+      "claim": "ym86 original source replay",
+      "certificate": {
+        "module": "ym86",
+        "scripts": [
+          "vacuum86.py",
+          "gap_shift86.py",
+          "cert84.py"
+        ],
+        "results": "replay_results.json",
+        "checks": {
+          "stress_rank": true,
+          "null_rank": true
+        },
+        "source_files": 20
+      },
+      "assumptions": [
+        "original archived premises apply",
+        "replayed assertions are not an independent formal proof",
+        "no new data; source unchanged"
+      ],
+      "metrics": {
+        "scripts_executed": 3,
+        "checks_pass": true
+      },
+      "audit": {
+        "accepted": true,
+        "checks": 3,
+        "failed_indices": [],
+        "scope": "source-pinned replay and output checks; original scientific assumptions NOT independently formalized"
+      },
+      "id": "replay_ym86",
+      "kind": "legacy",
+      "task_hash": "b05947c9b7da618873f58baf75e65f25ebba8228e333ebb2a12d9ba4fe58a7be",
+      "source_hash": "28dcdc92673b3598ebfb682644566f57c5f013bb956f8b6b925be3ef2ca0b09c",
+      "elapsed_s": 1.84043135399952,
+      "work": "20261127T003620_73db05/011_replay_ym86"
+    },
+    {
+      "status": "ARCHIVE_REPLAY",
+      "claim": "RC5 frozen policy first archived test case replay",
+      "certificate": {
+        "module": "rc5",
+        "results": "replay_results.json",
+        "source_files": 8
+      },
+      "assumptions": [
+        "synthetic atmospheric scenarios",
+        "one known held-out case replayed",
+        "not a new holdout or material validation"
+      ],
+      "metrics": {
+        "selected_method": "tail",
+        "utility": -7.98465780990988,
+        "power": -7.48465780990988,
+        "positive_scenarios": 3,
+        "dp_calls": 7,
+        "training_examples": 48
+      },
+      "audit": {
+        "accepted": true,
+        "checks": 6,
+        "failed_indices": [],
+        "scope": "source-pinned replay and output checks; original scientific assumptions NOT independently formalized"
+      },
+      "id": "replay_rc5",
+      "kind": "legacy",
+      "task_hash": "c2a4068f179d85d550b127ebb53428c1c0f1c691608736208740400e3c51a447",
+      "source_hash": "28dcdc92673b3598ebfb682644566f57c5f013bb956f8b6b925be3ef2ca0b09c",
+      "elapsed_s": 0.9017526090001411,
+      "work": "20261127T003620_73db05/012_replay_rc5"
+    },
+    {
+      "status": "ARCHIVE_REPLAY",
+      "claim": "carnot original source replay",
+      "certificate": {
+        "module": "carnot",
+        "scripts": [
+          "drnas_carnot01.py",
+          "drnas_carnot01_verify.py",
+          "drnas_carnot02.py",
+          "drnas_carnot03.py",
+          "drnas_carnot23_verify.py"
+        ],
+        "results": "replay_results.json",
+        "checks": {},
+        "source_files": 11
+      },
+      "assumptions": [
+        "original archived premises apply",
+        "replayed assertions are not an independent formal proof",
+        "no new data; source unchanged"
+      ],
+      "metrics": {
+        "scripts_executed": 5,
+        "checks_pass": true
+      },
+      "audit": {
+        "accepted": true,
+        "checks": 3,
+        "failed_indices": [],
+        "scope": "source-pinned replay and output checks; original scientific assumptions NOT independently formalized"
+      },
+      "id": "replay_carnot",
+      "kind": "legacy",
+      "task_hash": "c5be374696d859541b31150bb3ef952131f73967a9c31fc87e94a9b6b6cac66f",
+      "source_hash": "28dcdc92673b3598ebfb682644566f57c5f013bb956f8b6b925be3ef2ca0b09c",
+      "elapsed_s": 2.342383706999499,
+      "work": "20261127T003620_73db05/013_replay_carnot"
+    },
+    {
+      "status": "ARCHIVE_REPLAY",
+      "claim": "dg5 original source replay",
+      "certificate": {
+        "module": "dg5",
+        "scripts": [
+          "dg5.py",
+          "refine.py"
+        ],
+        "results": "replay_results.json",
+        "checks": {
+          "dg4_memory_loaded": true,
+          "positive_BAO_covariance": true,
+          "lcdm_growth_reference": true,
+          "lcdm_k_independence": true,
+          "rk4_convergence_viable": true,
+          "affine_lagrangian_density": true,
+          "affine_lagrangian_pressure": true,
+          "all_finite_growth": true
+        },
+        "source_files": 11
+      },
+      "assumptions": [
+        "original archived premises apply",
+        "replayed assertions are not an independent formal proof",
+        "no new data; source unchanged"
+      ],
+      "metrics": {
+        "scripts_executed": 2,
+        "checks_pass": true
+      },
+      "audit": {
+        "accepted": true,
+        "checks": 3,
+        "failed_indices": [],
+        "scope": "source-pinned replay and output checks; original scientific assumptions NOT independently formalized"
+      },
+      "id": "replay_dg5",
+      "kind": "legacy",
+      "task_hash": "b2ef5555b85bfb6751ebe8abddb797ac305f73d52316f8dab0520f2b40832d53",
+      "source_hash": "28dcdc92673b3598ebfb682644566f57c5f013bb956f8b6b925be3ef2ca0b09c",
+      "elapsed_s": 12.637536318999992,
+      "work": "20261127T003620_73db05/014_replay_dg5"
+    },
+    {
+      "status": "ARCHIVE_REPLAY",
+      "claim": "k07 original source replay",
+      "certificate": {
+        "module": "k07",
+        "scripts": [
+          "logicki_izvor.py"
+        ],
+        "results": "replay_results.json",
+        "checks": {},
+        "source_files": 15
+      },
+      "assumptions": [
+        "original archived premises apply",
+        "replayed assertions are not an independent formal proof",
+        "no new data; source unchanged"
+      ],
+      "metrics": {
+        "scripts_executed": 1,
+        "checks_pass": true
+      },
+      "audit": {
+        "accepted": true,
+        "checks": 4,
+        "failed_indices": [],
+        "scope": "source-pinned replay and output checks; original scientific assumptions NOT independently formalized"
+      },
+      "id": "replay_k07",
+      "kind": "legacy",
+      "task_hash": "1f78fbc1e2580580358b67e0857869fd499b9cdba1f99f71bf44a3daf93346e9",
+      "source_hash": "28dcdc92673b3598ebfb682644566f57c5f013bb956f8b6b925be3ef2ca0b09c",
+      "elapsed_s": 0.9728598299998339,
+      "work": "20261127T003620_73db05/015_replay_k07"
+    },
+    {
+      "status": "CORE_VERIFIED",
+      "claim": "Native CORE PSD upper bound for specified CHSH operator",
+      "certificate": {
+        "native": {
+          "status": "PROVED",
+          "mode": "default",
+          "budget_s": 5.0,
+          "solve_s": 0.0053893009999228525,
+          "returncode": 30,
+          "telemetry": {
+            "domain": "operator",
+            "method": "exact_congruence",
+            "certificate": "OPERATOR_EXACT"
+          },
+          "certificate": "OPERATOR_EXACT",
+          "task": "psd",
+          "ground": "0",
+          "gap_lower": "0",
+          "audit_s": 0.03248214999985066
+        },
+        "input": "input.op",
+        "proof": "gap.cert",
+        "source_sha256": "df4d9582b0cc797dea2e645c6ee0f37be17e877b7af9d0745ce86af84533eb09"
+      },
+      "assumptions": [
+        "finite rational real symmetric matrix",
+        "ground-state shift of a two-state free Dirac example",
+        "native verifier contract, not a continuum mass gap"
+      ],
+      "metrics": {
+        "accepted": true
+      },
+      "audit": {
+        "accepted": true,
+        "checks": 3,
+        "failed_indices": [],
+        "scope": "original independent CORE rational operator checker"
+      },
+      "id": "native_bell",
+      "kind": "core_gap",
+      "task_hash": "3688b2c643c6f77f0892bcf90e8e9cb535c91e5a7f37698d27776977dd20f190",
+      "source_hash": "28dcdc92673b3598ebfb682644566f57c5f013bb956f8b6b925be3ef2ca0b09c",
+      "elapsed_s": 0.8269431780008745,
+      "work": "20261127T003620_73db05/016_native_bell"
+    },
+    {
+      "status": "NUMERICAL_CHECK",
+      "claim": "Periodic free Schrodinger evolution: finite differences vs Fourier evolution",
+      "certificate": {
+        "N": 128,
+        "file": "evolution.npz",
+        "sha256": "1d19bcd1cbd94569180ccb18cc138f29783e363b6ff5c7baadbcda7d584a30cc",
+        "error": 0.003972273109933083,
+        "norm_drift": 7.438494264988549e-15,
+        "energy_drift": 7.216463004077918e-15
+      },
+      "assumptions": [
+        "free nonrelativistic scalar wavefunction",
+        "periodic finite box",
+        "dimensionless hbar=m=1",
+        "grid convergence is numerical evidence"
+      ],
+      "metrics": {
+        "N": 128,
+        "error": 0.003972273109933083,
+        "norm_drift": 7.438494264988549e-15,
+        "energy_drift": 7.216463004077918e-15
+      },
+      "suggested_refinement": 256,
+      "audit": {
+        "accepted": true,
+        "checks": 6,
+        "failed_indices": [],
+        "scope": "independent discrete Fourier/CN comparison; floating-point validation, no continuum proof"
+      },
+      "id": "schrodinger_N128",
+      "kind": "evolution",
+      "task_hash": "91f00b8951b14a28e7571a05fd7d0a8a480d80889feb9567bad988340b114c34",
+      "source_hash": "28dcdc92673b3598ebfb682644566f57c5f013bb956f8b6b925be3ef2ca0b09c",
+      "elapsed_s": 0.8458992539999599,
+      "work": "20261127T003620_73db05/017_schrodinger_N128"
+    },
+    {
+      "status": "EXACT_CONDITIONAL",
+      "claim": "Dirac Clifford factorization from Pauli candidate library",
+      "certificate": {
+        "words": [
+          "XI",
+          "YX",
+          "YY",
+          "ZI"
+        ],
+        "searched": 1365,
+        "anticommuting_sets": 30,
+        "operator_file": "dirac.op",
+        "operator_sha256": "ecc96fd23423ec469030a03ee21cc363527750d23c0ffbb64389d47668fa48c0"
+      },
+      "assumptions": [
+        "free Hermitian first-order Hamiltonian",
+        "supplied Pauli tensor grammar",
+        "natural units for finite native example",
+        "finite 2x2 gap is not the Yang-Mills gap"
+      ],
+      "metrics": {
+        "candidate_sets": 1365,
+        "valid_sets": 30
+      },
+      "audit": {
+        "accepted": true,
+        "checks": 8,
+        "failed_indices": [],
+        "scope": "independently recomputed check within declared premises"
+      },
+      "id": "dirac_from_YM54",
+      "kind": "dirac",
+      "task_hash": "e6a258970ee9f8fd70eff919f75fd092572606884cf4e84f4659ac858c9c6345",
+      "source_hash": "28dcdc92673b3598ebfb682644566f57c5f013bb956f8b6b925be3ef2ca0b09c",
+      "elapsed_s": 0.9336171939994529,
+      "work": "20261127T003620_73db05/018_dirac_from_YM54"
+    },
+    {
+      "status": "NUMERICAL_CHECK",
+      "claim": "Periodic free Schrodinger evolution: finite differences vs Fourier evolution",
+      "certificate": {
+        "N": 256,
+        "file": "evolution.npz",
+        "sha256": "2c2fc0e1e73e0a37df4edefd2b9d3ed1939b0ac131cf26fb9a994ab4b79b363a",
+        "error": 0.0009985443917165427,
+        "norm_drift": 1.3322676295501878e-15,
+        "energy_drift": 2.2256386271679506e-15
+      },
+      "assumptions": [
+        "free nonrelativistic scalar wavefunction",
+        "periodic finite box",
+        "dimensionless hbar=m=1",
+        "grid convergence is numerical evidence"
+      ],
+      "metrics": {
+        "N": 256,
+        "error": 0.0009985443917165427,
+        "norm_drift": 1.3322676295501878e-15,
+        "energy_drift": 2.2256386271679506e-15
+      },
+      "suggested_refinement": null,
+      "audit": {
+        "accepted": true,
+        "checks": 6,
+        "failed_indices": [],
+        "scope": "independent discrete Fourier/CN comparison; floating-point validation, no continuum proof"
+      },
+      "id": "schrodinger_N256",
+      "kind": "evolution",
+      "task_hash": "d70dd7bfecfa5b6bb71fde18d3e8420508a1c4c79be7a63719335e107d6200c2",
+      "source_hash": "28dcdc92673b3598ebfb682644566f57c5f013bb956f8b6b925be3ef2ca0b09c",
+      "elapsed_s": 0.7156613659999493,
+      "work": "20261127T003620_73db05/019_schrodinger_N256"
+    },
+    {
+      "status": "CORE_VERIFIED",
+      "claim": "Native CORE finite Dirac gap >=10",
+      "certificate": {
+        "native": {
+          "status": "PROVED",
+          "mode": "default",
+          "budget_s": 5.0,
+          "solve_s": 0.005358796000109578,
+          "returncode": 30,
+          "telemetry": {
+            "domain": "operator",
+            "method": "discover_rational_ground",
+            "certificate": "OPERATOR_EXACT"
+          },
+          "certificate": "OPERATOR_EXACT",
+          "task": "auto-gap",
+          "ground": "0",
+          "gap_lower": "10",
+          "audit_s": 0.03286859200034087
+        },
+        "input": "input.op",
+        "proof": "gap.cert",
+        "source_sha256": "ecc96fd23423ec469030a03ee21cc363527750d23c0ffbb64389d47668fa48c0"
+      },
+      "assumptions": [
+        "finite rational real symmetric matrix",
+        "ground-state shift of a two-state free Dirac example",
+        "native verifier contract, not a continuum mass gap"
+      ],
+      "metrics": {
+        "accepted": true
+      },
+      "audit": {
+        "accepted": true,
+        "checks": 3,
+        "failed_indices": [],
+        "scope": "original independent CORE rational operator checker"
+      },
+      "id": "native_dirac",
+      "kind": "core_gap",
+      "task_hash": "1c12da246d68c2adb799bb163ba4c99731bca72cfc2020b5a7354bfc54673c23",
+      "source_hash": "28dcdc92673b3598ebfb682644566f57c5f013bb956f8b6b925be3ef2ca0b09c",
+      "elapsed_s": 0.6548948050003673,
+      "work": "20261127T003620_73db05/020_native_dirac"
+    }
+  ],
+  "pending": [],
+  "elapsed_s": 34.97694098899956,
+  "budget_s": 420.0
+}

@@ -1,0 +1,5519 @@
+{
+  "source_hashes": {
+    "field_engine.py": "df17bf2958c2bb75133b12690d8ad187f4be561c559c531a1304d2735abb9c48",
+    "field_catalog.json": "8a4530c04c24e5fefccd4ed851dd5fc7d952d1c60a58d412f45c002dcdcff660",
+    "catalog_engine.py": "6d5e57892af0402ed4284423ca5ef107cf9436ea5967cf34fb9e23c423cf8d91",
+    "catalog.json": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+    "validate_fields.py": "5de2dac21d31bc142adeeb7b17afab478d850b0532ffd5fed51c66b9095e43f3"
+  },
+  "seed": 2026112705,
+  "controls": [
+    {
+      "name": "valid certificate",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "false expression",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "false latex",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "wrong catalog hash",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "wrong task hash",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "future parent",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "forged derivative axis",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "forged source",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "forged intermediate",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "missing physical assumptions",
+      "observed": "UNKNOWN",
+      "expected": "UNKNOWN",
+      "pass": true
+    },
+    {
+      "name": "missing electric Gauss constraint",
+      "observed": "UNKNOWN",
+      "expected": "UNKNOWN",
+      "pass": true
+    },
+    {
+      "name": "budget exhaustion",
+      "observed": "UNKNOWN",
+      "expected": "UNKNOWN",
+      "pass": true
+    },
+    {
+      "name": "dimension mismatch",
+      "observed": "REJECTED",
+      "expected": "REJECTED",
+      "pass": true
+    },
+    {
+      "name": "unsupported tensor contraction",
+      "observed": "REJECTED",
+      "expected": "REJECTED",
+      "pass": true
+    },
+    {
+      "name": "division by unproved nonzero field",
+      "observed": "REJECTED",
+      "expected": "REJECTED",
+      "pass": true
+    },
+    {
+      "name": "nonsmooth square root derivative",
+      "observed": "REJECTED",
+      "expected": "REJECTED",
+      "pass": true
+    },
+    {
+      "name": "unknown symbol",
+      "observed": "REJECTED",
+      "expected": "REJECTED",
+      "pass": true
+    },
+    {
+      "name": "unsafe expression syntax",
+      "observed": "REJECTED",
+      "expected": "REJECTED",
+      "pass": true
+    },
+    {
+      "name": "mixed partial derivatives commute",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "declared constant derivative",
+      "observed": "0",
+      "expected": "0",
+      "pass": true
+    },
+    {
+      "name": "declared independent coordinate",
+      "observed": "0",
+      "expected": "0",
+      "pass": true
+    }
+  ],
+  "transfer": [
+    {
+      "id": 0,
+      "family": "coupled_wave",
+      "task": {
+        "domains": [
+          "synthetic"
+        ],
+        "assumptions": [
+          "smooth",
+          "declared_synthetic_axioms"
+        ],
+        "target": "d(d(un0_639929,t),t)",
+        "known": [
+          "an0_639929",
+          "bn0_639929",
+          "d(d(un0_639929,y),y)"
+        ],
+        "axes": [
+          "y",
+          "t"
+        ],
+        "prolongation": 1
+      },
+      "catalog": {
+        "version": 1,
+        "parameters": {
+          "an0_639929": {
+            "dimension": [
+              0,
+              1,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "positive": true
+          },
+          "bn0_639929": {
+            "dimension": [
+              0,
+              1,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "positive": true
+          }
+        },
+        "fields": {
+          "un0_639929": {
+            "dimension": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "y",
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          },
+          "vn0_639929": {
+            "dimension": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "y",
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          }
+        },
+        "laws": [
+          {
+            "id": "law0",
+            "domain": "synthetic",
+            "lhs": "d(un0_639929,t)",
+            "rhs": "13*an0_639929*d(vn0_639929,y)",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          },
+          {
+            "id": "law1",
+            "domain": "synthetic",
+            "lhs": "d(vn0_639929,t)",
+            "rhs": "5*bn0_639929*d(un0_639929,y)",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          }
+        ]
+      },
+      "expected": "65*an0_639929*bn0_639929*d(d(un0_639929,y),y)",
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "law0:0",
+            "equation": "13*an0_639929*vn0_639929__y - un0_639929__t"
+          },
+          {
+            "op": "law",
+            "id": "law1:0",
+            "equation": "5*bn0_639929*un0_639929__y - vn0_639929__t"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              0
+            ],
+            "axis": "t",
+            "equation": "13*an0_639929*vn0_639929__yt - un0_639929__tt"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              1
+            ],
+            "axis": "y",
+            "equation": "5*bn0_639929*un0_639929__yy - vn0_639929__yt"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              2,
+              3
+            ],
+            "pivot": "vn0_639929__yt",
+            "equation": "65*an0_639929*bn0_639929*un0_639929__yy - un0_639929__tt"
+          }
+        ],
+        "final": 4,
+        "isolation": "linear",
+        "expression": "65*an0_639929*bn0_639929*un0_639929__yy",
+        "latex": "un^{tt}_{0 639929} = 65 an_{0 639929} bn_{0 639929} un^{yy}_{0 639929}",
+        "version": "0.5.0",
+        "field_catalog_sha256": "69bd138e2477a0ceec68f148ad9a859722b92b2f5d24089a56aec2244b29c985",
+        "legacy_catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "task_sha256": "2838815a96897b2322fe07fb4c271c5faf5ab2e67bba5d6b7fe2990c1d61e96b",
+        "work": 9,
+        "relation_pool": 7,
+        "attempts": {
+          "source": 2,
+          "differentiate": 4,
+          "directed_visit": 2,
+          "directed_eliminate": 1
+        },
+        "solve_seconds": 0.01437382299991441,
+        "selected_sources": [
+          "law0:0",
+          "law1:0"
+        ],
+        "scope": "conditional smooth Cartesian differential/algebraic consequence; not empirical validation",
+        "audit": "VERIFIED",
+        "audit_seconds": 0.0032348259996979323
+      },
+      "correct": true
+    },
+    {
+      "id": 1,
+      "family": "coupled_wave",
+      "task": {
+        "domains": [
+          "synthetic"
+        ],
+        "assumptions": [
+          "smooth",
+          "declared_synthetic_axioms"
+        ],
+        "target": "d(d(un1_50458,t),t)",
+        "known": [
+          "an1_50458",
+          "bn1_50458",
+          "d(d(un1_50458,y),y)"
+        ],
+        "axes": [
+          "y",
+          "t"
+        ],
+        "prolongation": 1
+      },
+      "catalog": {
+        "version": 1,
+        "parameters": {
+          "an1_50458": {
+            "dimension": [
+              0,
+              1,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "positive": true
+          },
+          "bn1_50458": {
+            "dimension": [
+              0,
+              1,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "positive": true
+          }
+        },
+        "fields": {
+          "un1_50458": {
+            "dimension": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "y",
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          },
+          "vn1_50458": {
+            "dimension": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "y",
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          }
+        },
+        "laws": [
+          {
+            "id": "law0",
+            "domain": "synthetic",
+            "lhs": "d(un1_50458,t)",
+            "rhs": "11*an1_50458*d(vn1_50458,y)",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          },
+          {
+            "id": "law1",
+            "domain": "synthetic",
+            "lhs": "d(vn1_50458,t)",
+            "rhs": "2*bn1_50458*d(un1_50458,y)",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          }
+        ]
+      },
+      "expected": "22*an1_50458*bn1_50458*d(d(un1_50458,y),y)",
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "law0:0",
+            "equation": "11*an1_50458*vn1_50458__y - un1_50458__t"
+          },
+          {
+            "op": "law",
+            "id": "law1:0",
+            "equation": "2*bn1_50458*un1_50458__y - vn1_50458__t"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              0
+            ],
+            "axis": "t",
+            "equation": "11*an1_50458*vn1_50458__yt - un1_50458__tt"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              1
+            ],
+            "axis": "y",
+            "equation": "2*bn1_50458*un1_50458__yy - vn1_50458__yt"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              2,
+              3
+            ],
+            "pivot": "vn1_50458__yt",
+            "equation": "22*an1_50458*bn1_50458*un1_50458__yy - un1_50458__tt"
+          }
+        ],
+        "final": 4,
+        "isolation": "linear",
+        "expression": "22*an1_50458*bn1_50458*un1_50458__yy",
+        "latex": "un^{tt}_{1 50458} = 22 an_{1 50458} bn_{1 50458} un^{yy}_{1 50458}",
+        "version": "0.5.0",
+        "field_catalog_sha256": "f23de1a111ab047e5d24bd3a2117cab7db001ba23c110d2a72b9d83ce38bc825",
+        "legacy_catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "task_sha256": "2f54ed08daff994b4243fbbf57a0dbd6eb03fd68b0117fbda4e85e05178cd8e3",
+        "work": 9,
+        "relation_pool": 7,
+        "attempts": {
+          "source": 2,
+          "differentiate": 4,
+          "directed_visit": 2,
+          "directed_eliminate": 1
+        },
+        "solve_seconds": 0.015266687000348611,
+        "selected_sources": [
+          "law0:0",
+          "law1:0"
+        ],
+        "scope": "conditional smooth Cartesian differential/algebraic consequence; not empirical validation",
+        "audit": "VERIFIED",
+        "audit_seconds": 0.003121250000276632
+      },
+      "correct": true
+    },
+    {
+      "id": 2,
+      "family": "coupled_wave",
+      "task": {
+        "domains": [
+          "synthetic"
+        ],
+        "assumptions": [
+          "smooth",
+          "declared_synthetic_axioms"
+        ],
+        "target": "d(d(un2_285962,t),t)",
+        "known": [
+          "an2_285962",
+          "bn2_285962",
+          "d(d(un2_285962,z),z)"
+        ],
+        "axes": [
+          "z",
+          "t"
+        ],
+        "prolongation": 1
+      },
+      "catalog": {
+        "version": 1,
+        "parameters": {
+          "an2_285962": {
+            "dimension": [
+              0,
+              1,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "positive": true
+          },
+          "bn2_285962": {
+            "dimension": [
+              0,
+              1,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "positive": true
+          }
+        },
+        "fields": {
+          "un2_285962": {
+            "dimension": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "z",
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          },
+          "vn2_285962": {
+            "dimension": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "z",
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          }
+        },
+        "laws": [
+          {
+            "id": "law0",
+            "domain": "synthetic",
+            "lhs": "d(un2_285962,t)",
+            "rhs": "11*an2_285962*d(vn2_285962,z)",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          },
+          {
+            "id": "law1",
+            "domain": "synthetic",
+            "lhs": "d(vn2_285962,t)",
+            "rhs": "7*bn2_285962*d(un2_285962,z)",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          }
+        ]
+      },
+      "expected": "77*an2_285962*bn2_285962*d(d(un2_285962,z),z)",
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "law0:0",
+            "equation": "11*an2_285962*vn2_285962__z - un2_285962__t"
+          },
+          {
+            "op": "law",
+            "id": "law1:0",
+            "equation": "7*bn2_285962*un2_285962__z - vn2_285962__t"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              0
+            ],
+            "axis": "t",
+            "equation": "11*an2_285962*vn2_285962__zt - un2_285962__tt"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              1
+            ],
+            "axis": "z",
+            "equation": "7*bn2_285962*un2_285962__zz - vn2_285962__zt"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              2,
+              3
+            ],
+            "pivot": "vn2_285962__zt",
+            "equation": "77*an2_285962*bn2_285962*un2_285962__zz - un2_285962__tt"
+          }
+        ],
+        "final": 4,
+        "isolation": "linear",
+        "expression": "77*an2_285962*bn2_285962*un2_285962__zz",
+        "latex": "un^{tt}_{2 285962} = 77 an_{2 285962} bn_{2 285962} un^{zz}_{2 285962}",
+        "version": "0.5.0",
+        "field_catalog_sha256": "7d59738ecfcfef5f27a545a174b5c25b80bdb8a0dda869dfded276ef92569755",
+        "legacy_catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "task_sha256": "d466879bd4360e7565ed178242d7fd230d75d19adf980bb23681131f93ccf41e",
+        "work": 9,
+        "relation_pool": 7,
+        "attempts": {
+          "source": 2,
+          "differentiate": 4,
+          "directed_visit": 2,
+          "directed_eliminate": 1
+        },
+        "solve_seconds": 0.011873718000060762,
+        "selected_sources": [
+          "law0:0",
+          "law1:0"
+        ],
+        "scope": "conditional smooth Cartesian differential/algebraic consequence; not empirical validation",
+        "audit": "VERIFIED",
+        "audit_seconds": 0.0027741290000449226
+      },
+      "correct": true
+    },
+    {
+      "id": 3,
+      "family": "coupled_wave",
+      "task": {
+        "domains": [
+          "synthetic"
+        ],
+        "assumptions": [
+          "smooth",
+          "declared_synthetic_axioms"
+        ],
+        "target": "d(d(un3_304655,t),t)",
+        "known": [
+          "an3_304655",
+          "bn3_304655",
+          "d(d(un3_304655,y),y)"
+        ],
+        "axes": [
+          "y",
+          "t"
+        ],
+        "prolongation": 1
+      },
+      "catalog": {
+        "version": 1,
+        "parameters": {
+          "an3_304655": {
+            "dimension": [
+              0,
+              1,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "positive": true
+          },
+          "bn3_304655": {
+            "dimension": [
+              0,
+              1,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "positive": true
+          }
+        },
+        "fields": {
+          "un3_304655": {
+            "dimension": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "y",
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          },
+          "vn3_304655": {
+            "dimension": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "y",
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          }
+        },
+        "laws": [
+          {
+            "id": "law0",
+            "domain": "synthetic",
+            "lhs": "d(un3_304655,t)",
+            "rhs": "2*an3_304655*d(vn3_304655,y)",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          },
+          {
+            "id": "law1",
+            "domain": "synthetic",
+            "lhs": "d(vn3_304655,t)",
+            "rhs": "-5*bn3_304655*d(un3_304655,y)",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          }
+        ]
+      },
+      "expected": "-10*an3_304655*bn3_304655*d(d(un3_304655,y),y)",
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "law0:0",
+            "equation": "2*an3_304655*vn3_304655__y - un3_304655__t"
+          },
+          {
+            "op": "law",
+            "id": "law1:0",
+            "equation": "5*bn3_304655*un3_304655__y + vn3_304655__t"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              0
+            ],
+            "axis": "t",
+            "equation": "2*an3_304655*vn3_304655__yt - un3_304655__tt"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              1
+            ],
+            "axis": "y",
+            "equation": "5*bn3_304655*un3_304655__yy + vn3_304655__yt"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              2,
+              3
+            ],
+            "pivot": "vn3_304655__yt",
+            "equation": "10*an3_304655*bn3_304655*un3_304655__yy + un3_304655__tt"
+          }
+        ],
+        "final": 4,
+        "isolation": "linear",
+        "expression": "-10*an3_304655*bn3_304655*un3_304655__yy",
+        "latex": "un^{tt}_{3 304655} = - 10 an_{3 304655} bn_{3 304655} un^{yy}_{3 304655}",
+        "version": "0.5.0",
+        "field_catalog_sha256": "9c5e56c683d35ac3e9a4420951ce017bcc71258200bc3f044ad31354199ef02d",
+        "legacy_catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "task_sha256": "fec7e3eb16e3eccdb117341f3a537be7744407b3f94e9eb02a5ca30033e4e8b8",
+        "work": 9,
+        "relation_pool": 7,
+        "attempts": {
+          "source": 2,
+          "differentiate": 4,
+          "directed_visit": 2,
+          "directed_eliminate": 1
+        },
+        "solve_seconds": 0.011786158999711915,
+        "selected_sources": [
+          "law0:0",
+          "law1:0"
+        ],
+        "scope": "conditional smooth Cartesian differential/algebraic consequence; not empirical validation",
+        "audit": "VERIFIED",
+        "audit_seconds": 0.002503241000340495
+      },
+      "correct": true
+    },
+    {
+      "id": 4,
+      "family": "coupled_wave",
+      "task": {
+        "domains": [
+          "synthetic"
+        ],
+        "assumptions": [
+          "smooth",
+          "declared_synthetic_axioms"
+        ],
+        "target": "d(d(un4_454126,t),t)",
+        "known": [
+          "an4_454126",
+          "bn4_454126",
+          "d(d(un4_454126,z),z)"
+        ],
+        "axes": [
+          "z",
+          "t"
+        ],
+        "prolongation": 1
+      },
+      "catalog": {
+        "version": 1,
+        "parameters": {
+          "an4_454126": {
+            "dimension": [
+              0,
+              1,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "positive": true
+          },
+          "bn4_454126": {
+            "dimension": [
+              0,
+              1,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "positive": true
+          }
+        },
+        "fields": {
+          "un4_454126": {
+            "dimension": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "z",
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          },
+          "vn4_454126": {
+            "dimension": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "z",
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          }
+        },
+        "laws": [
+          {
+            "id": "law0",
+            "domain": "synthetic",
+            "lhs": "d(un4_454126,t)",
+            "rhs": "11*an4_454126*d(vn4_454126,z)",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          },
+          {
+            "id": "law1",
+            "domain": "synthetic",
+            "lhs": "d(vn4_454126,t)",
+            "rhs": "7*bn4_454126*d(un4_454126,z)",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          }
+        ]
+      },
+      "expected": "77*an4_454126*bn4_454126*d(d(un4_454126,z),z)",
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "law0:0",
+            "equation": "11*an4_454126*vn4_454126__z - un4_454126__t"
+          },
+          {
+            "op": "law",
+            "id": "law1:0",
+            "equation": "7*bn4_454126*un4_454126__z - vn4_454126__t"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              0
+            ],
+            "axis": "t",
+            "equation": "11*an4_454126*vn4_454126__zt - un4_454126__tt"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              1
+            ],
+            "axis": "z",
+            "equation": "7*bn4_454126*un4_454126__zz - vn4_454126__zt"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              2,
+              3
+            ],
+            "pivot": "vn4_454126__zt",
+            "equation": "77*an4_454126*bn4_454126*un4_454126__zz - un4_454126__tt"
+          }
+        ],
+        "final": 4,
+        "isolation": "linear",
+        "expression": "77*an4_454126*bn4_454126*un4_454126__zz",
+        "latex": "un^{tt}_{4 454126} = 77 an_{4 454126} bn_{4 454126} un^{zz}_{4 454126}",
+        "version": "0.5.0",
+        "field_catalog_sha256": "ee15482013f5b137df31c564549d081c62e360c75b345d097aab1311b773fb87",
+        "legacy_catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "task_sha256": "6195bef91731f8bed101ba75a955d855f688dfea26644806d411c8ffe144cb54",
+        "work": 9,
+        "relation_pool": 7,
+        "attempts": {
+          "source": 2,
+          "differentiate": 4,
+          "directed_visit": 2,
+          "directed_eliminate": 1
+        },
+        "solve_seconds": 0.012573166000038327,
+        "selected_sources": [
+          "law0:0",
+          "law1:0"
+        ],
+        "scope": "conditional smooth Cartesian differential/algebraic consequence; not empirical validation",
+        "audit": "VERIFIED",
+        "audit_seconds": 0.0032661830000506598
+      },
+      "correct": true
+    },
+    {
+      "id": 5,
+      "family": "coupled_wave",
+      "task": {
+        "domains": [
+          "synthetic"
+        ],
+        "assumptions": [
+          "smooth",
+          "declared_synthetic_axioms"
+        ],
+        "target": "d(d(un5_994675,t),t)",
+        "known": [
+          "an5_994675",
+          "bn5_994675",
+          "d(d(un5_994675,y),y)"
+        ],
+        "axes": [
+          "y",
+          "t"
+        ],
+        "prolongation": 1
+      },
+      "catalog": {
+        "version": 1,
+        "parameters": {
+          "an5_994675": {
+            "dimension": [
+              0,
+              1,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "positive": true
+          },
+          "bn5_994675": {
+            "dimension": [
+              0,
+              1,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "positive": true
+          }
+        },
+        "fields": {
+          "un5_994675": {
+            "dimension": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "y",
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          },
+          "vn5_994675": {
+            "dimension": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "y",
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          }
+        },
+        "laws": [
+          {
+            "id": "law0",
+            "domain": "synthetic",
+            "lhs": "d(un5_994675,t)",
+            "rhs": "11*an5_994675*d(vn5_994675,y)",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          },
+          {
+            "id": "law1",
+            "domain": "synthetic",
+            "lhs": "d(vn5_994675,t)",
+            "rhs": "3*bn5_994675*d(un5_994675,y)",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          }
+        ]
+      },
+      "expected": "33*an5_994675*bn5_994675*d(d(un5_994675,y),y)",
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "law0:0",
+            "equation": "11*an5_994675*vn5_994675__y - un5_994675__t"
+          },
+          {
+            "op": "law",
+            "id": "law1:0",
+            "equation": "3*bn5_994675*un5_994675__y - vn5_994675__t"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              0
+            ],
+            "axis": "t",
+            "equation": "11*an5_994675*vn5_994675__yt - un5_994675__tt"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              1
+            ],
+            "axis": "y",
+            "equation": "3*bn5_994675*un5_994675__yy - vn5_994675__yt"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              2,
+              3
+            ],
+            "pivot": "vn5_994675__yt",
+            "equation": "33*an5_994675*bn5_994675*un5_994675__yy - un5_994675__tt"
+          }
+        ],
+        "final": 4,
+        "isolation": "linear",
+        "expression": "33*an5_994675*bn5_994675*un5_994675__yy",
+        "latex": "un^{tt}_{5 994675} = 33 an_{5 994675} bn_{5 994675} un^{yy}_{5 994675}",
+        "version": "0.5.0",
+        "field_catalog_sha256": "2ad86ec8eeb606d4c58788e76dd8d003b2ad9c10f244c9ceea17abd04bdca200",
+        "legacy_catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "task_sha256": "14b33068095958ddeeddefec74d60c0cac446bce738df2cd56979f86059932c3",
+        "work": 9,
+        "relation_pool": 7,
+        "attempts": {
+          "source": 2,
+          "differentiate": 4,
+          "directed_visit": 2,
+          "directed_eliminate": 1
+        },
+        "solve_seconds": 0.013252895999812608,
+        "selected_sources": [
+          "law0:0",
+          "law1:0"
+        ],
+        "scope": "conditional smooth Cartesian differential/algebraic consequence; not empirical validation",
+        "audit": "VERIFIED",
+        "audit_seconds": 0.003860204999909911
+      },
+      "correct": true
+    },
+    {
+      "id": 6,
+      "family": "coupled_wave",
+      "task": {
+        "domains": [
+          "synthetic"
+        ],
+        "assumptions": [
+          "smooth",
+          "declared_synthetic_axioms"
+        ],
+        "target": "d(d(un6_964935,t),t)",
+        "known": [
+          "an6_964935",
+          "bn6_964935",
+          "d(d(un6_964935,y),y)"
+        ],
+        "axes": [
+          "y",
+          "t"
+        ],
+        "prolongation": 1
+      },
+      "catalog": {
+        "version": 1,
+        "parameters": {
+          "an6_964935": {
+            "dimension": [
+              0,
+              1,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "positive": true
+          },
+          "bn6_964935": {
+            "dimension": [
+              0,
+              1,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "positive": true
+          }
+        },
+        "fields": {
+          "un6_964935": {
+            "dimension": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "y",
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          },
+          "vn6_964935": {
+            "dimension": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "y",
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          }
+        },
+        "laws": [
+          {
+            "id": "law0",
+            "domain": "synthetic",
+            "lhs": "d(un6_964935,t)",
+            "rhs": "7*an6_964935*d(vn6_964935,y)",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          },
+          {
+            "id": "law1",
+            "domain": "synthetic",
+            "lhs": "d(vn6_964935,t)",
+            "rhs": "-3*bn6_964935*d(un6_964935,y)",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          }
+        ]
+      },
+      "expected": "-21*an6_964935*bn6_964935*d(d(un6_964935,y),y)",
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "law0:0",
+            "equation": "7*an6_964935*vn6_964935__y - un6_964935__t"
+          },
+          {
+            "op": "law",
+            "id": "law1:0",
+            "equation": "3*bn6_964935*un6_964935__y + vn6_964935__t"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              0
+            ],
+            "axis": "t",
+            "equation": "7*an6_964935*vn6_964935__yt - un6_964935__tt"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              1
+            ],
+            "axis": "y",
+            "equation": "3*bn6_964935*un6_964935__yy + vn6_964935__yt"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              2,
+              3
+            ],
+            "pivot": "vn6_964935__yt",
+            "equation": "21*an6_964935*bn6_964935*un6_964935__yy + un6_964935__tt"
+          }
+        ],
+        "final": 4,
+        "isolation": "linear",
+        "expression": "-21*an6_964935*bn6_964935*un6_964935__yy",
+        "latex": "un^{tt}_{6 964935} = - 21 an_{6 964935} bn_{6 964935} un^{yy}_{6 964935}",
+        "version": "0.5.0",
+        "field_catalog_sha256": "806d628a9cf84f9710bbfdec0097303918740e27931bd1d8dd73839a8e587260",
+        "legacy_catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "task_sha256": "d3c2c8d5b916ba33945f9e06e345918c0cb215c7257bb3fa726ff8a0a93e323f",
+        "work": 9,
+        "relation_pool": 7,
+        "attempts": {
+          "source": 2,
+          "differentiate": 4,
+          "directed_visit": 2,
+          "directed_eliminate": 1
+        },
+        "solve_seconds": 0.011354563999702805,
+        "selected_sources": [
+          "law0:0",
+          "law1:0"
+        ],
+        "scope": "conditional smooth Cartesian differential/algebraic consequence; not empirical validation",
+        "audit": "VERIFIED",
+        "audit_seconds": 0.0026922079996438697
+      },
+      "correct": true
+    },
+    {
+      "id": 7,
+      "family": "coupled_wave",
+      "task": {
+        "domains": [
+          "synthetic"
+        ],
+        "assumptions": [
+          "smooth",
+          "declared_synthetic_axioms"
+        ],
+        "target": "d(d(un7_201269,t),t)",
+        "known": [
+          "an7_201269",
+          "bn7_201269",
+          "d(d(un7_201269,z),z)"
+        ],
+        "axes": [
+          "z",
+          "t"
+        ],
+        "prolongation": 1
+      },
+      "catalog": {
+        "version": 1,
+        "parameters": {
+          "an7_201269": {
+            "dimension": [
+              0,
+              1,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "positive": true
+          },
+          "bn7_201269": {
+            "dimension": [
+              0,
+              1,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "positive": true
+          }
+        },
+        "fields": {
+          "un7_201269": {
+            "dimension": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "z",
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          },
+          "vn7_201269": {
+            "dimension": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "z",
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          }
+        },
+        "laws": [
+          {
+            "id": "law0",
+            "domain": "synthetic",
+            "lhs": "d(un7_201269,t)",
+            "rhs": "2*an7_201269*d(vn7_201269,z)",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          },
+          {
+            "id": "law1",
+            "domain": "synthetic",
+            "lhs": "d(vn7_201269,t)",
+            "rhs": "5*bn7_201269*d(un7_201269,z)",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          }
+        ]
+      },
+      "expected": "10*an7_201269*bn7_201269*d(d(un7_201269,z),z)",
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "law0:0",
+            "equation": "2*an7_201269*vn7_201269__z - un7_201269__t"
+          },
+          {
+            "op": "law",
+            "id": "law1:0",
+            "equation": "5*bn7_201269*un7_201269__z - vn7_201269__t"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              0
+            ],
+            "axis": "t",
+            "equation": "2*an7_201269*vn7_201269__zt - un7_201269__tt"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              1
+            ],
+            "axis": "z",
+            "equation": "5*bn7_201269*un7_201269__zz - vn7_201269__zt"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              2,
+              3
+            ],
+            "pivot": "vn7_201269__zt",
+            "equation": "10*an7_201269*bn7_201269*un7_201269__zz - un7_201269__tt"
+          }
+        ],
+        "final": 4,
+        "isolation": "linear",
+        "expression": "10*an7_201269*bn7_201269*un7_201269__zz",
+        "latex": "un^{tt}_{7 201269} = 10 an_{7 201269} bn_{7 201269} un^{zz}_{7 201269}",
+        "version": "0.5.0",
+        "field_catalog_sha256": "f05481c422f356963be7e4e88919689fca1b9a55f6cc5d05b76c0eba5290ea35",
+        "legacy_catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "task_sha256": "a0ed8c1db78c757e2c17fcd7ad8c0b0c2d52364134541bf21f752a2827c201a4",
+        "work": 9,
+        "relation_pool": 7,
+        "attempts": {
+          "source": 2,
+          "differentiate": 4,
+          "directed_visit": 2,
+          "directed_eliminate": 1
+        },
+        "solve_seconds": 0.01132656300023882,
+        "selected_sources": [
+          "law0:0",
+          "law1:0"
+        ],
+        "scope": "conditional smooth Cartesian differential/algebraic consequence; not empirical validation",
+        "audit": "VERIFIED",
+        "audit_seconds": 0.002871612000035384
+      },
+      "correct": true
+    },
+    {
+      "id": 8,
+      "family": "coupled_wave",
+      "task": {
+        "domains": [
+          "synthetic"
+        ],
+        "assumptions": [
+          "smooth",
+          "declared_synthetic_axioms"
+        ],
+        "target": "d(d(un8_998604,t),t)",
+        "known": [
+          "an8_998604",
+          "bn8_998604",
+          "d(d(un8_998604,z),z)"
+        ],
+        "axes": [
+          "z",
+          "t"
+        ],
+        "prolongation": 1
+      },
+      "catalog": {
+        "version": 1,
+        "parameters": {
+          "an8_998604": {
+            "dimension": [
+              0,
+              1,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "positive": true
+          },
+          "bn8_998604": {
+            "dimension": [
+              0,
+              1,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "positive": true
+          }
+        },
+        "fields": {
+          "un8_998604": {
+            "dimension": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "z",
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          },
+          "vn8_998604": {
+            "dimension": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "z",
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          }
+        },
+        "laws": [
+          {
+            "id": "law0",
+            "domain": "synthetic",
+            "lhs": "d(un8_998604,t)",
+            "rhs": "5*an8_998604*d(vn8_998604,z)",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          },
+          {
+            "id": "law1",
+            "domain": "synthetic",
+            "lhs": "d(vn8_998604,t)",
+            "rhs": "-13*bn8_998604*d(un8_998604,z)",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          }
+        ]
+      },
+      "expected": "-65*an8_998604*bn8_998604*d(d(un8_998604,z),z)",
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "law0:0",
+            "equation": "5*an8_998604*vn8_998604__z - un8_998604__t"
+          },
+          {
+            "op": "law",
+            "id": "law1:0",
+            "equation": "13*bn8_998604*un8_998604__z + vn8_998604__t"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              0
+            ],
+            "axis": "t",
+            "equation": "5*an8_998604*vn8_998604__zt - un8_998604__tt"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              1
+            ],
+            "axis": "z",
+            "equation": "13*bn8_998604*un8_998604__zz + vn8_998604__zt"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              2,
+              3
+            ],
+            "pivot": "vn8_998604__zt",
+            "equation": "65*an8_998604*bn8_998604*un8_998604__zz + un8_998604__tt"
+          }
+        ],
+        "final": 4,
+        "isolation": "linear",
+        "expression": "-65*an8_998604*bn8_998604*un8_998604__zz",
+        "latex": "un^{tt}_{8 998604} = - 65 an_{8 998604} bn_{8 998604} un^{zz}_{8 998604}",
+        "version": "0.5.0",
+        "field_catalog_sha256": "4bb7d119cda803c4d0b77181bfc0c3e8e81f1eaf008a9a19a4230c52db793066",
+        "legacy_catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "task_sha256": "3005410eec1a9861ad0331e3d2fbbd7a6cac780002d4f07c9abf9dc3305d48c3",
+        "work": 9,
+        "relation_pool": 7,
+        "attempts": {
+          "source": 2,
+          "differentiate": 4,
+          "directed_visit": 2,
+          "directed_eliminate": 1
+        },
+        "solve_seconds": 0.011504094999963854,
+        "selected_sources": [
+          "law0:0",
+          "law1:0"
+        ],
+        "scope": "conditional smooth Cartesian differential/algebraic consequence; not empirical validation",
+        "audit": "VERIFIED",
+        "audit_seconds": 0.002947153000150138
+      },
+      "correct": true
+    },
+    {
+      "id": 9,
+      "family": "coupled_wave",
+      "task": {
+        "domains": [
+          "synthetic"
+        ],
+        "assumptions": [
+          "smooth",
+          "declared_synthetic_axioms"
+        ],
+        "target": "d(d(un9_270810,t),t)",
+        "known": [
+          "an9_270810",
+          "bn9_270810",
+          "d(d(un9_270810,x),x)"
+        ],
+        "axes": [
+          "x",
+          "t"
+        ],
+        "prolongation": 1
+      },
+      "catalog": {
+        "version": 1,
+        "parameters": {
+          "an9_270810": {
+            "dimension": [
+              0,
+              1,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "positive": true
+          },
+          "bn9_270810": {
+            "dimension": [
+              0,
+              1,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "positive": true
+          }
+        },
+        "fields": {
+          "un9_270810": {
+            "dimension": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "x",
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          },
+          "vn9_270810": {
+            "dimension": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "x",
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          }
+        },
+        "laws": [
+          {
+            "id": "law0",
+            "domain": "synthetic",
+            "lhs": "d(un9_270810,t)",
+            "rhs": "11*an9_270810*d(vn9_270810,x)",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          },
+          {
+            "id": "law1",
+            "domain": "synthetic",
+            "lhs": "d(vn9_270810,t)",
+            "rhs": "-3*bn9_270810*d(un9_270810,x)",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          }
+        ]
+      },
+      "expected": "-33*an9_270810*bn9_270810*d(d(un9_270810,x),x)",
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "law0:0",
+            "equation": "11*an9_270810*vn9_270810__x - un9_270810__t"
+          },
+          {
+            "op": "law",
+            "id": "law1:0",
+            "equation": "3*bn9_270810*un9_270810__x + vn9_270810__t"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              0
+            ],
+            "axis": "t",
+            "equation": "11*an9_270810*vn9_270810__xt - un9_270810__tt"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              1
+            ],
+            "axis": "x",
+            "equation": "3*bn9_270810*un9_270810__xx + vn9_270810__xt"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              2,
+              3
+            ],
+            "pivot": "vn9_270810__xt",
+            "equation": "33*an9_270810*bn9_270810*un9_270810__xx + un9_270810__tt"
+          }
+        ],
+        "final": 4,
+        "isolation": "linear",
+        "expression": "-33*an9_270810*bn9_270810*un9_270810__xx",
+        "latex": "un^{tt}_{9 270810} = - 33 an_{9 270810} bn_{9 270810} un^{xx}_{9 270810}",
+        "version": "0.5.0",
+        "field_catalog_sha256": "10fcab94d057c673370b291f0b9b460b480a964774fb30cf95d5499dfe4f14d9",
+        "legacy_catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "task_sha256": "2477e061a2c1e1b45134fd82e2f51e4dd27c0e7123a498cdf06262882ed858b7",
+        "work": 9,
+        "relation_pool": 7,
+        "attempts": {
+          "source": 2,
+          "differentiate": 4,
+          "directed_visit": 2,
+          "directed_eliminate": 1
+        },
+        "solve_seconds": 0.011392529999739054,
+        "selected_sources": [
+          "law0:0",
+          "law1:0"
+        ],
+        "scope": "conditional smooth Cartesian differential/algebraic consequence; not empirical validation",
+        "audit": "VERIFIED",
+        "audit_seconds": 0.003043634999812639
+      },
+      "correct": true
+    },
+    {
+      "id": 10,
+      "family": "quadratic_invariant",
+      "task": {
+        "domains": [
+          "synthetic"
+        ],
+        "assumptions": [
+          "smooth",
+          "declared_synthetic_axioms"
+        ],
+        "target": "d(hn10_205802,t)",
+        "known": [],
+        "axes": [
+          "t"
+        ],
+        "prolongation": 1
+      },
+      "catalog": {
+        "version": 1,
+        "parameters": {
+          "an10_205802": {
+            "dimension": [
+              0,
+              0,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "positive": true
+          },
+          "bn10_205802": {
+            "dimension": [
+              0,
+              0,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "positive": true
+          }
+        },
+        "fields": {
+          "un10_205802": {
+            "dimension": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          },
+          "vn10_205802": {
+            "dimension": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          },
+          "hn10_205802": {
+            "dimension": [
+              0,
+              0,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          }
+        },
+        "laws": [
+          {
+            "id": "law0",
+            "domain": "synthetic",
+            "lhs": "d(un10_205802,t)",
+            "rhs": "2*an10_205802*vn10_205802",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          },
+          {
+            "id": "law1",
+            "domain": "synthetic",
+            "lhs": "d(vn10_205802,t)",
+            "rhs": "-5*bn10_205802*un10_205802",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          },
+          {
+            "id": "law2",
+            "domain": "synthetic",
+            "lhs": "hn10_205802",
+            "rhs": "(5*bn10_205802*un10_205802**2+2*an10_205802*vn10_205802**2)/2",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          }
+        ]
+      },
+      "expected": "0",
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "law0:0",
+            "equation": "2*an10_205802*vn10_205802 - un10_205802__t"
+          },
+          {
+            "op": "law",
+            "id": "law1:0",
+            "equation": "5*bn10_205802*un10_205802 + vn10_205802__t"
+          },
+          {
+            "op": "law",
+            "id": "law2:0",
+            "equation": "an10_205802*vn10_205802**2 + 5*bn10_205802*un10_205802**2/2 - hn10_205802"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              2
+            ],
+            "axis": "t",
+            "equation": "2*an10_205802*vn10_205802*vn10_205802__t + 5*bn10_205802*un10_205802*un10_205802__t - hn10_205802__t"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              3,
+              0
+            ],
+            "pivot": "un10_205802__t",
+            "equation": "10*an10_205802*bn10_205802*un10_205802*vn10_205802 + 2*an10_205802*vn10_205802*vn10_205802__t - hn10_205802__t"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              4,
+              1
+            ],
+            "pivot": "vn10_205802__t",
+            "equation": "hn10_205802__t"
+          }
+        ],
+        "final": 5,
+        "isolation": "linear",
+        "expression": "0",
+        "latex": "hn^{t}_{10 205802} = 0",
+        "version": "0.5.0",
+        "field_catalog_sha256": "c2899a879804ab3054d0ccc73a11a3c994fa13281c7831923ff89d2feafb573e",
+        "legacy_catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "task_sha256": "584dc8b614cc0b73e6142aa87f50c57668f12c61c72d69e645d9f24eb669f12e",
+        "work": 11,
+        "relation_pool": 8,
+        "attempts": {
+          "source": 3,
+          "differentiate": 3,
+          "directed_visit": 3,
+          "directed_eliminate": 2
+        },
+        "solve_seconds": 0.018241820000184816,
+        "selected_sources": [
+          "law0:0",
+          "law1:0",
+          "law2:0"
+        ],
+        "scope": "conditional smooth Cartesian differential/algebraic consequence; not empirical validation",
+        "audit": "VERIFIED",
+        "audit_seconds": 0.0028744259998347843
+      },
+      "correct": true
+    },
+    {
+      "id": 11,
+      "family": "quadratic_invariant",
+      "task": {
+        "domains": [
+          "synthetic"
+        ],
+        "assumptions": [
+          "smooth",
+          "declared_synthetic_axioms"
+        ],
+        "target": "d(hn11_724526,t)",
+        "known": [],
+        "axes": [
+          "t"
+        ],
+        "prolongation": 1
+      },
+      "catalog": {
+        "version": 1,
+        "parameters": {
+          "an11_724526": {
+            "dimension": [
+              0,
+              0,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "positive": true
+          },
+          "bn11_724526": {
+            "dimension": [
+              0,
+              0,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "positive": true
+          }
+        },
+        "fields": {
+          "un11_724526": {
+            "dimension": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          },
+          "vn11_724526": {
+            "dimension": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          },
+          "hn11_724526": {
+            "dimension": [
+              0,
+              0,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          }
+        },
+        "laws": [
+          {
+            "id": "law0",
+            "domain": "synthetic",
+            "lhs": "d(un11_724526,t)",
+            "rhs": "5*an11_724526*vn11_724526",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          },
+          {
+            "id": "law1",
+            "domain": "synthetic",
+            "lhs": "d(vn11_724526,t)",
+            "rhs": "-13*bn11_724526*un11_724526",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          },
+          {
+            "id": "law2",
+            "domain": "synthetic",
+            "lhs": "hn11_724526",
+            "rhs": "(13*bn11_724526*un11_724526**2+5*an11_724526*vn11_724526**2)/2",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          }
+        ]
+      },
+      "expected": "0",
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "law0:0",
+            "equation": "5*an11_724526*vn11_724526 - un11_724526__t"
+          },
+          {
+            "op": "law",
+            "id": "law1:0",
+            "equation": "13*bn11_724526*un11_724526 + vn11_724526__t"
+          },
+          {
+            "op": "law",
+            "id": "law2:0",
+            "equation": "5*an11_724526*vn11_724526**2/2 + 13*bn11_724526*un11_724526**2/2 - hn11_724526"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              2
+            ],
+            "axis": "t",
+            "equation": "5*an11_724526*vn11_724526*vn11_724526__t + 13*bn11_724526*un11_724526*un11_724526__t - hn11_724526__t"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              3,
+              0
+            ],
+            "pivot": "un11_724526__t",
+            "equation": "65*an11_724526*bn11_724526*un11_724526*vn11_724526 + 5*an11_724526*vn11_724526*vn11_724526__t - hn11_724526__t"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              4,
+              1
+            ],
+            "pivot": "vn11_724526__t",
+            "equation": "hn11_724526__t"
+          }
+        ],
+        "final": 5,
+        "isolation": "linear",
+        "expression": "0",
+        "latex": "hn^{t}_{11 724526} = 0",
+        "version": "0.5.0",
+        "field_catalog_sha256": "eb5a3c016c94bbf0ab640da5dcbdb85ff6ea8b0b95ed157b36e994fd9c5d585c",
+        "legacy_catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "task_sha256": "3b9d17703fe19cdd058b28df4f5e523ad273494923269447665aa7e99e72a987",
+        "work": 11,
+        "relation_pool": 8,
+        "attempts": {
+          "source": 3,
+          "differentiate": 3,
+          "directed_visit": 3,
+          "directed_eliminate": 2
+        },
+        "solve_seconds": 0.01521238799978164,
+        "selected_sources": [
+          "law0:0",
+          "law1:0",
+          "law2:0"
+        ],
+        "scope": "conditional smooth Cartesian differential/algebraic consequence; not empirical validation",
+        "audit": "VERIFIED",
+        "audit_seconds": 0.0024663569997755985
+      },
+      "correct": true
+    },
+    {
+      "id": 12,
+      "family": "quadratic_invariant",
+      "task": {
+        "domains": [
+          "synthetic"
+        ],
+        "assumptions": [
+          "smooth",
+          "declared_synthetic_axioms"
+        ],
+        "target": "d(hn12_492517,t)",
+        "known": [],
+        "axes": [
+          "t"
+        ],
+        "prolongation": 1
+      },
+      "catalog": {
+        "version": 1,
+        "parameters": {
+          "an12_492517": {
+            "dimension": [
+              0,
+              0,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "positive": true
+          },
+          "bn12_492517": {
+            "dimension": [
+              0,
+              0,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "positive": true
+          }
+        },
+        "fields": {
+          "un12_492517": {
+            "dimension": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          },
+          "vn12_492517": {
+            "dimension": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          },
+          "hn12_492517": {
+            "dimension": [
+              0,
+              0,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          }
+        },
+        "laws": [
+          {
+            "id": "law0",
+            "domain": "synthetic",
+            "lhs": "d(un12_492517,t)",
+            "rhs": "13*an12_492517*vn12_492517",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          },
+          {
+            "id": "law1",
+            "domain": "synthetic",
+            "lhs": "d(vn12_492517,t)",
+            "rhs": "-2*bn12_492517*un12_492517",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          },
+          {
+            "id": "law2",
+            "domain": "synthetic",
+            "lhs": "hn12_492517",
+            "rhs": "(2*bn12_492517*un12_492517**2+13*an12_492517*vn12_492517**2)/2",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          }
+        ]
+      },
+      "expected": "0",
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "law0:0",
+            "equation": "13*an12_492517*vn12_492517 - un12_492517__t"
+          },
+          {
+            "op": "law",
+            "id": "law1:0",
+            "equation": "2*bn12_492517*un12_492517 + vn12_492517__t"
+          },
+          {
+            "op": "law",
+            "id": "law2:0",
+            "equation": "13*an12_492517*vn12_492517**2/2 + bn12_492517*un12_492517**2 - hn12_492517"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              2
+            ],
+            "axis": "t",
+            "equation": "13*an12_492517*vn12_492517*vn12_492517__t + 2*bn12_492517*un12_492517*un12_492517__t - hn12_492517__t"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              3,
+              0
+            ],
+            "pivot": "un12_492517__t",
+            "equation": "26*an12_492517*bn12_492517*un12_492517*vn12_492517 + 13*an12_492517*vn12_492517*vn12_492517__t - hn12_492517__t"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              4,
+              1
+            ],
+            "pivot": "vn12_492517__t",
+            "equation": "hn12_492517__t"
+          }
+        ],
+        "final": 5,
+        "isolation": "linear",
+        "expression": "0",
+        "latex": "hn^{t}_{12 492517} = 0",
+        "version": "0.5.0",
+        "field_catalog_sha256": "1d6e9b18575602aff757509e4309da5048e1a548ae91e246ff4d9eec62757969",
+        "legacy_catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "task_sha256": "474bd6ad80683653b084a4d25707c8b0be65869846893c1ff7680de7cfd115f8",
+        "work": 11,
+        "relation_pool": 8,
+        "attempts": {
+          "source": 3,
+          "differentiate": 3,
+          "directed_visit": 3,
+          "directed_eliminate": 2
+        },
+        "solve_seconds": 0.017856156999641826,
+        "selected_sources": [
+          "law0:0",
+          "law1:0",
+          "law2:0"
+        ],
+        "scope": "conditional smooth Cartesian differential/algebraic consequence; not empirical validation",
+        "audit": "VERIFIED",
+        "audit_seconds": 0.002910629999860248
+      },
+      "correct": true
+    },
+    {
+      "id": 13,
+      "family": "quadratic_invariant",
+      "task": {
+        "domains": [
+          "synthetic"
+        ],
+        "assumptions": [
+          "smooth",
+          "declared_synthetic_axioms"
+        ],
+        "target": "d(hn13_102028,t)",
+        "known": [],
+        "axes": [
+          "t"
+        ],
+        "prolongation": 1
+      },
+      "catalog": {
+        "version": 1,
+        "parameters": {
+          "an13_102028": {
+            "dimension": [
+              0,
+              0,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "positive": true
+          },
+          "bn13_102028": {
+            "dimension": [
+              0,
+              0,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "positive": true
+          }
+        },
+        "fields": {
+          "un13_102028": {
+            "dimension": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          },
+          "vn13_102028": {
+            "dimension": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          },
+          "hn13_102028": {
+            "dimension": [
+              0,
+              0,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          }
+        },
+        "laws": [
+          {
+            "id": "law0",
+            "domain": "synthetic",
+            "lhs": "d(un13_102028,t)",
+            "rhs": "7*an13_102028*vn13_102028",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          },
+          {
+            "id": "law1",
+            "domain": "synthetic",
+            "lhs": "d(vn13_102028,t)",
+            "rhs": "-5*bn13_102028*un13_102028",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          },
+          {
+            "id": "law2",
+            "domain": "synthetic",
+            "lhs": "hn13_102028",
+            "rhs": "(5*bn13_102028*un13_102028**2+7*an13_102028*vn13_102028**2)/2",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          }
+        ]
+      },
+      "expected": "0",
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "law0:0",
+            "equation": "7*an13_102028*vn13_102028 - un13_102028__t"
+          },
+          {
+            "op": "law",
+            "id": "law1:0",
+            "equation": "5*bn13_102028*un13_102028 + vn13_102028__t"
+          },
+          {
+            "op": "law",
+            "id": "law2:0",
+            "equation": "7*an13_102028*vn13_102028**2/2 + 5*bn13_102028*un13_102028**2/2 - hn13_102028"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              2
+            ],
+            "axis": "t",
+            "equation": "7*an13_102028*vn13_102028*vn13_102028__t + 5*bn13_102028*un13_102028*un13_102028__t - hn13_102028__t"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              3,
+              0
+            ],
+            "pivot": "un13_102028__t",
+            "equation": "35*an13_102028*bn13_102028*un13_102028*vn13_102028 + 7*an13_102028*vn13_102028*vn13_102028__t - hn13_102028__t"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              4,
+              1
+            ],
+            "pivot": "vn13_102028__t",
+            "equation": "hn13_102028__t"
+          }
+        ],
+        "final": 5,
+        "isolation": "linear",
+        "expression": "0",
+        "latex": "hn^{t}_{13 102028} = 0",
+        "version": "0.5.0",
+        "field_catalog_sha256": "5e0fed49f291c8f48fcf86bee9770cfb152c1e105ea1ae41da9a83e5af128865",
+        "legacy_catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "task_sha256": "14249f27202e29ca247a6af352903e2f881ca7c504ee2a18093f936bccd2e705",
+        "work": 11,
+        "relation_pool": 8,
+        "attempts": {
+          "source": 3,
+          "differentiate": 3,
+          "directed_visit": 3,
+          "directed_eliminate": 2
+        },
+        "solve_seconds": 0.016831260000344628,
+        "selected_sources": [
+          "law0:0",
+          "law1:0",
+          "law2:0"
+        ],
+        "scope": "conditional smooth Cartesian differential/algebraic consequence; not empirical validation",
+        "audit": "VERIFIED",
+        "audit_seconds": 0.0026988589997927193
+      },
+      "correct": true
+    },
+    {
+      "id": 14,
+      "family": "quadratic_invariant",
+      "task": {
+        "domains": [
+          "synthetic"
+        ],
+        "assumptions": [
+          "smooth",
+          "declared_synthetic_axioms"
+        ],
+        "target": "d(hn14_21810,t)",
+        "known": [],
+        "axes": [
+          "t"
+        ],
+        "prolongation": 1
+      },
+      "catalog": {
+        "version": 1,
+        "parameters": {
+          "an14_21810": {
+            "dimension": [
+              0,
+              0,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "positive": true
+          },
+          "bn14_21810": {
+            "dimension": [
+              0,
+              0,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "positive": true
+          }
+        },
+        "fields": {
+          "un14_21810": {
+            "dimension": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          },
+          "vn14_21810": {
+            "dimension": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          },
+          "hn14_21810": {
+            "dimension": [
+              0,
+              0,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          }
+        },
+        "laws": [
+          {
+            "id": "law0",
+            "domain": "synthetic",
+            "lhs": "d(un14_21810,t)",
+            "rhs": "2*an14_21810*vn14_21810",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          },
+          {
+            "id": "law1",
+            "domain": "synthetic",
+            "lhs": "d(vn14_21810,t)",
+            "rhs": "-3*bn14_21810*un14_21810",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          },
+          {
+            "id": "law2",
+            "domain": "synthetic",
+            "lhs": "hn14_21810",
+            "rhs": "(3*bn14_21810*un14_21810**2+2*an14_21810*vn14_21810**2)/2",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          }
+        ]
+      },
+      "expected": "0",
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "law0:0",
+            "equation": "2*an14_21810*vn14_21810 - un14_21810__t"
+          },
+          {
+            "op": "law",
+            "id": "law1:0",
+            "equation": "3*bn14_21810*un14_21810 + vn14_21810__t"
+          },
+          {
+            "op": "law",
+            "id": "law2:0",
+            "equation": "an14_21810*vn14_21810**2 + 3*bn14_21810*un14_21810**2/2 - hn14_21810"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              2
+            ],
+            "axis": "t",
+            "equation": "2*an14_21810*vn14_21810*vn14_21810__t + 3*bn14_21810*un14_21810*un14_21810__t - hn14_21810__t"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              3,
+              0
+            ],
+            "pivot": "un14_21810__t",
+            "equation": "6*an14_21810*bn14_21810*un14_21810*vn14_21810 + 2*an14_21810*vn14_21810*vn14_21810__t - hn14_21810__t"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              4,
+              1
+            ],
+            "pivot": "vn14_21810__t",
+            "equation": "hn14_21810__t"
+          }
+        ],
+        "final": 5,
+        "isolation": "linear",
+        "expression": "0",
+        "latex": "hn^{t}_{14 21810} = 0",
+        "version": "0.5.0",
+        "field_catalog_sha256": "ec412e2a42fa4830c7bd45fe5a110119aed2be91f530f4c9d9903865158b3c47",
+        "legacy_catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "task_sha256": "1ef3acb025ad45149f946c15f492ae20bb592453a7bb7d76a117750241060272",
+        "work": 11,
+        "relation_pool": 8,
+        "attempts": {
+          "source": 3,
+          "differentiate": 3,
+          "directed_visit": 3,
+          "directed_eliminate": 2
+        },
+        "solve_seconds": 0.014796797999679256,
+        "selected_sources": [
+          "law0:0",
+          "law1:0",
+          "law2:0"
+        ],
+        "scope": "conditional smooth Cartesian differential/algebraic consequence; not empirical validation",
+        "audit": "VERIFIED",
+        "audit_seconds": 0.002723355000398442
+      },
+      "correct": true
+    },
+    {
+      "id": 15,
+      "family": "quadratic_invariant",
+      "task": {
+        "domains": [
+          "synthetic"
+        ],
+        "assumptions": [
+          "smooth",
+          "declared_synthetic_axioms"
+        ],
+        "target": "d(hn15_702350,t)",
+        "known": [],
+        "axes": [
+          "t"
+        ],
+        "prolongation": 1
+      },
+      "catalog": {
+        "version": 1,
+        "parameters": {
+          "an15_702350": {
+            "dimension": [
+              0,
+              0,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "positive": true
+          },
+          "bn15_702350": {
+            "dimension": [
+              0,
+              0,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "positive": true
+          }
+        },
+        "fields": {
+          "un15_702350": {
+            "dimension": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          },
+          "vn15_702350": {
+            "dimension": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          },
+          "hn15_702350": {
+            "dimension": [
+              0,
+              0,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          }
+        },
+        "laws": [
+          {
+            "id": "law0",
+            "domain": "synthetic",
+            "lhs": "d(un15_702350,t)",
+            "rhs": "7*an15_702350*vn15_702350",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          },
+          {
+            "id": "law1",
+            "domain": "synthetic",
+            "lhs": "d(vn15_702350,t)",
+            "rhs": "-5*bn15_702350*un15_702350",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          },
+          {
+            "id": "law2",
+            "domain": "synthetic",
+            "lhs": "hn15_702350",
+            "rhs": "(5*bn15_702350*un15_702350**2+7*an15_702350*vn15_702350**2)/2",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          }
+        ]
+      },
+      "expected": "0",
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "law0:0",
+            "equation": "7*an15_702350*vn15_702350 - un15_702350__t"
+          },
+          {
+            "op": "law",
+            "id": "law1:0",
+            "equation": "5*bn15_702350*un15_702350 + vn15_702350__t"
+          },
+          {
+            "op": "law",
+            "id": "law2:0",
+            "equation": "7*an15_702350*vn15_702350**2/2 + 5*bn15_702350*un15_702350**2/2 - hn15_702350"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              2
+            ],
+            "axis": "t",
+            "equation": "7*an15_702350*vn15_702350*vn15_702350__t + 5*bn15_702350*un15_702350*un15_702350__t - hn15_702350__t"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              3,
+              0
+            ],
+            "pivot": "un15_702350__t",
+            "equation": "35*an15_702350*bn15_702350*un15_702350*vn15_702350 + 7*an15_702350*vn15_702350*vn15_702350__t - hn15_702350__t"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              4,
+              1
+            ],
+            "pivot": "vn15_702350__t",
+            "equation": "hn15_702350__t"
+          }
+        ],
+        "final": 5,
+        "isolation": "linear",
+        "expression": "0",
+        "latex": "hn^{t}_{15 702350} = 0",
+        "version": "0.5.0",
+        "field_catalog_sha256": "36338a2b806f7d0b527fc3d40303580394a3813a4a8e299940892f1f474a5fd8",
+        "legacy_catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "task_sha256": "09addd5f5a16c3cf310095fd4fb5be3587490a143787aa31d224d1a70bf4e61a",
+        "work": 11,
+        "relation_pool": 8,
+        "attempts": {
+          "source": 3,
+          "differentiate": 3,
+          "directed_visit": 3,
+          "directed_eliminate": 2
+        },
+        "solve_seconds": 0.01568377200010218,
+        "selected_sources": [
+          "law0:0",
+          "law1:0",
+          "law2:0"
+        ],
+        "scope": "conditional smooth Cartesian differential/algebraic consequence; not empirical validation",
+        "audit": "VERIFIED",
+        "audit_seconds": 0.003099798000221199
+      },
+      "correct": true
+    },
+    {
+      "id": 16,
+      "family": "quadratic_invariant",
+      "task": {
+        "domains": [
+          "synthetic"
+        ],
+        "assumptions": [
+          "smooth",
+          "declared_synthetic_axioms"
+        ],
+        "target": "d(hn16_374240,t)",
+        "known": [],
+        "axes": [
+          "t"
+        ],
+        "prolongation": 1
+      },
+      "catalog": {
+        "version": 1,
+        "parameters": {
+          "an16_374240": {
+            "dimension": [
+              0,
+              0,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "positive": true
+          },
+          "bn16_374240": {
+            "dimension": [
+              0,
+              0,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "positive": true
+          }
+        },
+        "fields": {
+          "un16_374240": {
+            "dimension": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          },
+          "vn16_374240": {
+            "dimension": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          },
+          "hn16_374240": {
+            "dimension": [
+              0,
+              0,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          }
+        },
+        "laws": [
+          {
+            "id": "law0",
+            "domain": "synthetic",
+            "lhs": "d(un16_374240,t)",
+            "rhs": "7*an16_374240*vn16_374240",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          },
+          {
+            "id": "law1",
+            "domain": "synthetic",
+            "lhs": "d(vn16_374240,t)",
+            "rhs": "-3*bn16_374240*un16_374240",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          },
+          {
+            "id": "law2",
+            "domain": "synthetic",
+            "lhs": "hn16_374240",
+            "rhs": "(3*bn16_374240*un16_374240**2+7*an16_374240*vn16_374240**2)/2",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          }
+        ]
+      },
+      "expected": "0",
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "law0:0",
+            "equation": "7*an16_374240*vn16_374240 - un16_374240__t"
+          },
+          {
+            "op": "law",
+            "id": "law1:0",
+            "equation": "3*bn16_374240*un16_374240 + vn16_374240__t"
+          },
+          {
+            "op": "law",
+            "id": "law2:0",
+            "equation": "7*an16_374240*vn16_374240**2/2 + 3*bn16_374240*un16_374240**2/2 - hn16_374240"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              2
+            ],
+            "axis": "t",
+            "equation": "7*an16_374240*vn16_374240*vn16_374240__t + 3*bn16_374240*un16_374240*un16_374240__t - hn16_374240__t"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              3,
+              0
+            ],
+            "pivot": "un16_374240__t",
+            "equation": "21*an16_374240*bn16_374240*un16_374240*vn16_374240 + 7*an16_374240*vn16_374240*vn16_374240__t - hn16_374240__t"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              4,
+              1
+            ],
+            "pivot": "vn16_374240__t",
+            "equation": "hn16_374240__t"
+          }
+        ],
+        "final": 5,
+        "isolation": "linear",
+        "expression": "0",
+        "latex": "hn^{t}_{16 374240} = 0",
+        "version": "0.5.0",
+        "field_catalog_sha256": "425810d9136840a3f91495841e08a44d86afee0f555ca609ebaf144b61e4e091",
+        "legacy_catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "task_sha256": "55fe34c0c7bc806aeb1065cc6d57bca2050ba34670b77589187bb9d4ad6852ed",
+        "work": 11,
+        "relation_pool": 8,
+        "attempts": {
+          "source": 3,
+          "differentiate": 3,
+          "directed_visit": 3,
+          "directed_eliminate": 2
+        },
+        "solve_seconds": 0.016625317000034556,
+        "selected_sources": [
+          "law0:0",
+          "law1:0",
+          "law2:0"
+        ],
+        "scope": "conditional smooth Cartesian differential/algebraic consequence; not empirical validation",
+        "audit": "VERIFIED",
+        "audit_seconds": 0.0031321159999606607
+      },
+      "correct": true
+    },
+    {
+      "id": 17,
+      "family": "quadratic_invariant",
+      "task": {
+        "domains": [
+          "synthetic"
+        ],
+        "assumptions": [
+          "smooth",
+          "declared_synthetic_axioms"
+        ],
+        "target": "d(hn17_971451,t)",
+        "known": [],
+        "axes": [
+          "t"
+        ],
+        "prolongation": 1
+      },
+      "catalog": {
+        "version": 1,
+        "parameters": {
+          "an17_971451": {
+            "dimension": [
+              0,
+              0,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "positive": true
+          },
+          "bn17_971451": {
+            "dimension": [
+              0,
+              0,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "positive": true
+          }
+        },
+        "fields": {
+          "un17_971451": {
+            "dimension": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          },
+          "vn17_971451": {
+            "dimension": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          },
+          "hn17_971451": {
+            "dimension": [
+              0,
+              0,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          }
+        },
+        "laws": [
+          {
+            "id": "law0",
+            "domain": "synthetic",
+            "lhs": "d(un17_971451,t)",
+            "rhs": "11*an17_971451*vn17_971451",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          },
+          {
+            "id": "law1",
+            "domain": "synthetic",
+            "lhs": "d(vn17_971451,t)",
+            "rhs": "-3*bn17_971451*un17_971451",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          },
+          {
+            "id": "law2",
+            "domain": "synthetic",
+            "lhs": "hn17_971451",
+            "rhs": "(3*bn17_971451*un17_971451**2+11*an17_971451*vn17_971451**2)/2",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          }
+        ]
+      },
+      "expected": "0",
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "law0:0",
+            "equation": "11*an17_971451*vn17_971451 - un17_971451__t"
+          },
+          {
+            "op": "law",
+            "id": "law1:0",
+            "equation": "3*bn17_971451*un17_971451 + vn17_971451__t"
+          },
+          {
+            "op": "law",
+            "id": "law2:0",
+            "equation": "11*an17_971451*vn17_971451**2/2 + 3*bn17_971451*un17_971451**2/2 - hn17_971451"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              2
+            ],
+            "axis": "t",
+            "equation": "11*an17_971451*vn17_971451*vn17_971451__t + 3*bn17_971451*un17_971451*un17_971451__t - hn17_971451__t"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              3,
+              0
+            ],
+            "pivot": "un17_971451__t",
+            "equation": "33*an17_971451*bn17_971451*un17_971451*vn17_971451 + 11*an17_971451*vn17_971451*vn17_971451__t - hn17_971451__t"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              4,
+              1
+            ],
+            "pivot": "vn17_971451__t",
+            "equation": "hn17_971451__t"
+          }
+        ],
+        "final": 5,
+        "isolation": "linear",
+        "expression": "0",
+        "latex": "hn^{t}_{17 971451} = 0",
+        "version": "0.5.0",
+        "field_catalog_sha256": "cb218a3726e9de4d95a7b79f828d3fa9c158fdf1cfd998b5b7893a7ffc5c2d61",
+        "legacy_catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "task_sha256": "88e517f5ad2fd0a1a012b70db7165b5bee96484854e91337d06e4503c2d8d0bb",
+        "work": 11,
+        "relation_pool": 8,
+        "attempts": {
+          "source": 3,
+          "differentiate": 3,
+          "directed_visit": 3,
+          "directed_eliminate": 2
+        },
+        "solve_seconds": 0.016928612999890902,
+        "selected_sources": [
+          "law0:0",
+          "law1:0",
+          "law2:0"
+        ],
+        "scope": "conditional smooth Cartesian differential/algebraic consequence; not empirical validation",
+        "audit": "VERIFIED",
+        "audit_seconds": 0.006714923999879829
+      },
+      "correct": true
+    },
+    {
+      "id": 18,
+      "family": "quadratic_invariant",
+      "task": {
+        "domains": [
+          "synthetic"
+        ],
+        "assumptions": [
+          "smooth",
+          "declared_synthetic_axioms"
+        ],
+        "target": "d(hn18_631967,t)",
+        "known": [],
+        "axes": [
+          "t"
+        ],
+        "prolongation": 1
+      },
+      "catalog": {
+        "version": 1,
+        "parameters": {
+          "an18_631967": {
+            "dimension": [
+              0,
+              0,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "positive": true
+          },
+          "bn18_631967": {
+            "dimension": [
+              0,
+              0,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "positive": true
+          }
+        },
+        "fields": {
+          "un18_631967": {
+            "dimension": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          },
+          "vn18_631967": {
+            "dimension": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          },
+          "hn18_631967": {
+            "dimension": [
+              0,
+              0,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          }
+        },
+        "laws": [
+          {
+            "id": "law0",
+            "domain": "synthetic",
+            "lhs": "d(un18_631967,t)",
+            "rhs": "13*an18_631967*vn18_631967",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          },
+          {
+            "id": "law1",
+            "domain": "synthetic",
+            "lhs": "d(vn18_631967,t)",
+            "rhs": "-5*bn18_631967*un18_631967",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          },
+          {
+            "id": "law2",
+            "domain": "synthetic",
+            "lhs": "hn18_631967",
+            "rhs": "(5*bn18_631967*un18_631967**2+13*an18_631967*vn18_631967**2)/2",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          }
+        ]
+      },
+      "expected": "0",
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "law0:0",
+            "equation": "13*an18_631967*vn18_631967 - un18_631967__t"
+          },
+          {
+            "op": "law",
+            "id": "law1:0",
+            "equation": "5*bn18_631967*un18_631967 + vn18_631967__t"
+          },
+          {
+            "op": "law",
+            "id": "law2:0",
+            "equation": "13*an18_631967*vn18_631967**2/2 + 5*bn18_631967*un18_631967**2/2 - hn18_631967"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              2
+            ],
+            "axis": "t",
+            "equation": "13*an18_631967*vn18_631967*vn18_631967__t + 5*bn18_631967*un18_631967*un18_631967__t - hn18_631967__t"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              3,
+              0
+            ],
+            "pivot": "un18_631967__t",
+            "equation": "65*an18_631967*bn18_631967*un18_631967*vn18_631967 + 13*an18_631967*vn18_631967*vn18_631967__t - hn18_631967__t"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              4,
+              1
+            ],
+            "pivot": "vn18_631967__t",
+            "equation": "hn18_631967__t"
+          }
+        ],
+        "final": 5,
+        "isolation": "linear",
+        "expression": "0",
+        "latex": "hn^{t}_{18 631967} = 0",
+        "version": "0.5.0",
+        "field_catalog_sha256": "98cffd8db0ef8128299621b2670a195003b0b741600cb92b913a1bf281cb8d2e",
+        "legacy_catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "task_sha256": "ef93f1f05f8ad0ae481c1ef8f265b29e95c1aa33a04f57d26e312359d9effcbe",
+        "work": 11,
+        "relation_pool": 8,
+        "attempts": {
+          "source": 3,
+          "differentiate": 3,
+          "directed_visit": 3,
+          "directed_eliminate": 2
+        },
+        "solve_seconds": 0.015438510999956634,
+        "selected_sources": [
+          "law0:0",
+          "law1:0",
+          "law2:0"
+        ],
+        "scope": "conditional smooth Cartesian differential/algebraic consequence; not empirical validation",
+        "audit": "VERIFIED",
+        "audit_seconds": 0.0025063749999389984
+      },
+      "correct": true
+    },
+    {
+      "id": 19,
+      "family": "quadratic_invariant",
+      "task": {
+        "domains": [
+          "synthetic"
+        ],
+        "assumptions": [
+          "smooth",
+          "declared_synthetic_axioms"
+        ],
+        "target": "d(hn19_293308,t)",
+        "known": [],
+        "axes": [
+          "t"
+        ],
+        "prolongation": 1
+      },
+      "catalog": {
+        "version": 1,
+        "parameters": {
+          "an19_293308": {
+            "dimension": [
+              0,
+              0,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "positive": true
+          },
+          "bn19_293308": {
+            "dimension": [
+              0,
+              0,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "positive": true
+          }
+        },
+        "fields": {
+          "un19_293308": {
+            "dimension": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          },
+          "vn19_293308": {
+            "dimension": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          },
+          "hn19_293308": {
+            "dimension": [
+              0,
+              0,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          }
+        },
+        "laws": [
+          {
+            "id": "law0",
+            "domain": "synthetic",
+            "lhs": "d(un19_293308,t)",
+            "rhs": "7*an19_293308*vn19_293308",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          },
+          {
+            "id": "law1",
+            "domain": "synthetic",
+            "lhs": "d(vn19_293308,t)",
+            "rhs": "-5*bn19_293308*un19_293308",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          },
+          {
+            "id": "law2",
+            "domain": "synthetic",
+            "lhs": "hn19_293308",
+            "rhs": "(5*bn19_293308*un19_293308**2+7*an19_293308*vn19_293308**2)/2",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          }
+        ]
+      },
+      "expected": "0",
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "law0:0",
+            "equation": "7*an19_293308*vn19_293308 - un19_293308__t"
+          },
+          {
+            "op": "law",
+            "id": "law1:0",
+            "equation": "5*bn19_293308*un19_293308 + vn19_293308__t"
+          },
+          {
+            "op": "law",
+            "id": "law2:0",
+            "equation": "7*an19_293308*vn19_293308**2/2 + 5*bn19_293308*un19_293308**2/2 - hn19_293308"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              2
+            ],
+            "axis": "t",
+            "equation": "7*an19_293308*vn19_293308*vn19_293308__t + 5*bn19_293308*un19_293308*un19_293308__t - hn19_293308__t"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              3,
+              0
+            ],
+            "pivot": "un19_293308__t",
+            "equation": "35*an19_293308*bn19_293308*un19_293308*vn19_293308 + 7*an19_293308*vn19_293308*vn19_293308__t - hn19_293308__t"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              4,
+              1
+            ],
+            "pivot": "vn19_293308__t",
+            "equation": "hn19_293308__t"
+          }
+        ],
+        "final": 5,
+        "isolation": "linear",
+        "expression": "0",
+        "latex": "hn^{t}_{19 293308} = 0",
+        "version": "0.5.0",
+        "field_catalog_sha256": "c7b8a128e13639aa48d63e50d297d9e47e9c7de2e6671f9519dd09152946fa5a",
+        "legacy_catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "task_sha256": "8b1a423bec22b1770625b9f6501e6d7558d0f6e6251816f5faa63adc0a81ce20",
+        "work": 11,
+        "relation_pool": 8,
+        "attempts": {
+          "source": 3,
+          "differentiate": 3,
+          "directed_visit": 3,
+          "directed_eliminate": 2
+        },
+        "solve_seconds": 0.017061798999748135,
+        "selected_sources": [
+          "law0:0",
+          "law1:0",
+          "law2:0"
+        ],
+        "scope": "conditional smooth Cartesian differential/algebraic consequence; not empirical validation",
+        "audit": "VERIFIED",
+        "audit_seconds": 0.002533826000217232
+      },
+      "correct": true
+    },
+    {
+      "id": 20,
+      "family": "nonlinear_transport",
+      "task": {
+        "domains": [
+          "synthetic"
+        ],
+        "assumptions": [
+          "smooth",
+          "declared_synthetic_axioms"
+        ],
+        "target": "d(un20_951163,t)",
+        "known": [
+          "an20_951163",
+          "un20_951163",
+          "d(un20_951163,z)",
+          "d(d(un20_951163,z),z)"
+        ],
+        "axes": [
+          "z"
+        ],
+        "prolongation": 1
+      },
+      "catalog": {
+        "version": 1,
+        "parameters": {
+          "an20_951163": {
+            "dimension": [
+              0,
+              2,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "positive": true
+          }
+        },
+        "fields": {
+          "un20_951163": {
+            "dimension": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "z",
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          },
+          "vn20_951163": {
+            "dimension": [
+              0,
+              1,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "z",
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          }
+        },
+        "laws": [
+          {
+            "id": "law0",
+            "domain": "synthetic",
+            "lhs": "vn20_951163",
+            "rhs": "-13*an20_951163*un20_951163*d(un20_951163,z)",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          },
+          {
+            "id": "law1",
+            "domain": "synthetic",
+            "lhs": "d(un20_951163,t)",
+            "rhs": "-d(vn20_951163,z)",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          }
+        ]
+      },
+      "expected": "13*an20_951163*(d(un20_951163,z)**2+un20_951163*d(d(un20_951163,z),z))",
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "law0:0",
+            "equation": "13*an20_951163*un20_951163*un20_951163__z + vn20_951163"
+          },
+          {
+            "op": "law",
+            "id": "law1:0",
+            "equation": "un20_951163__t + vn20_951163__z"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              0
+            ],
+            "axis": "z",
+            "equation": "13*an20_951163*un20_951163*un20_951163__zz + 13*an20_951163*un20_951163__z**2 + vn20_951163__z"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              1,
+              2
+            ],
+            "pivot": "vn20_951163__z",
+            "equation": "13*an20_951163*un20_951163*un20_951163__zz + 13*an20_951163*un20_951163__z**2 - un20_951163__t"
+          }
+        ],
+        "final": 3,
+        "isolation": "linear",
+        "expression": "13*an20_951163*un20_951163*un20_951163__zz + 13*an20_951163*un20_951163__z**2",
+        "latex": "un^{t}_{20 951163} = 13 an_{20 951163} un_{20 951163} un^{zz}_{20 951163} + 13 an_{20 951163} \\left(un^{z}_{20 951163}\\right)^{2}",
+        "version": "0.5.0",
+        "field_catalog_sha256": "ea6f68ee4089cdb7c969573cabd7412c059e7afc255060ef2aaea4968d289eb0",
+        "legacy_catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "task_sha256": "baa050d4225039b79f7fa8b4eaeafce6f82b3d28be7fdce34ee86ee581dfe2e7",
+        "work": 7,
+        "relation_pool": 5,
+        "attempts": {
+          "source": 2,
+          "differentiate": 2,
+          "directed_visit": 2,
+          "directed_eliminate": 1
+        },
+        "solve_seconds": 0.014846671000213973,
+        "selected_sources": [
+          "law0:0",
+          "law1:0"
+        ],
+        "scope": "conditional smooth Cartesian differential/algebraic consequence; not empirical validation",
+        "audit": "VERIFIED",
+        "audit_seconds": 0.004674342999805958
+      },
+      "correct": true
+    },
+    {
+      "id": 21,
+      "family": "nonlinear_transport",
+      "task": {
+        "domains": [
+          "synthetic"
+        ],
+        "assumptions": [
+          "smooth",
+          "declared_synthetic_axioms"
+        ],
+        "target": "d(un21_744620,t)",
+        "known": [
+          "an21_744620",
+          "un21_744620",
+          "d(un21_744620,y)",
+          "d(d(un21_744620,y),y)"
+        ],
+        "axes": [
+          "y"
+        ],
+        "prolongation": 1
+      },
+      "catalog": {
+        "version": 1,
+        "parameters": {
+          "an21_744620": {
+            "dimension": [
+              0,
+              2,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "positive": true
+          }
+        },
+        "fields": {
+          "un21_744620": {
+            "dimension": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "y",
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          },
+          "vn21_744620": {
+            "dimension": [
+              0,
+              1,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "y",
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          }
+        },
+        "laws": [
+          {
+            "id": "law0",
+            "domain": "synthetic",
+            "lhs": "vn21_744620",
+            "rhs": "-13*an21_744620*un21_744620*d(un21_744620,y)",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          },
+          {
+            "id": "law1",
+            "domain": "synthetic",
+            "lhs": "d(un21_744620,t)",
+            "rhs": "-d(vn21_744620,y)",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          }
+        ]
+      },
+      "expected": "13*an21_744620*(d(un21_744620,y)**2+un21_744620*d(d(un21_744620,y),y))",
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "law0:0",
+            "equation": "13*an21_744620*un21_744620*un21_744620__y + vn21_744620"
+          },
+          {
+            "op": "law",
+            "id": "law1:0",
+            "equation": "un21_744620__t + vn21_744620__y"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              0
+            ],
+            "axis": "y",
+            "equation": "13*an21_744620*un21_744620*un21_744620__yy + 13*an21_744620*un21_744620__y**2 + vn21_744620__y"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              1,
+              2
+            ],
+            "pivot": "vn21_744620__y",
+            "equation": "13*an21_744620*un21_744620*un21_744620__yy + 13*an21_744620*un21_744620__y**2 - un21_744620__t"
+          }
+        ],
+        "final": 3,
+        "isolation": "linear",
+        "expression": "13*an21_744620*un21_744620*un21_744620__yy + 13*an21_744620*un21_744620__y**2",
+        "latex": "un^{t}_{21 744620} = 13 an_{21 744620} un_{21 744620} un^{yy}_{21 744620} + 13 an_{21 744620} \\left(un^{y}_{21 744620}\\right)^{2}",
+        "version": "0.5.0",
+        "field_catalog_sha256": "e757f4d46c137d8a9d5105d0a6b450d378105f474943caa16c4158d941116eb5",
+        "legacy_catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "task_sha256": "0d354a8ebcc850fb56562176f5257cea26ccca1714983eb112909ac34463a2c6",
+        "work": 7,
+        "relation_pool": 5,
+        "attempts": {
+          "source": 2,
+          "differentiate": 2,
+          "directed_visit": 2,
+          "directed_eliminate": 1
+        },
+        "solve_seconds": 0.01234631499983152,
+        "selected_sources": [
+          "law0:0",
+          "law1:0"
+        ],
+        "scope": "conditional smooth Cartesian differential/algebraic consequence; not empirical validation",
+        "audit": "VERIFIED",
+        "audit_seconds": 0.004109352999876137
+      },
+      "correct": true
+    },
+    {
+      "id": 22,
+      "family": "nonlinear_transport",
+      "task": {
+        "domains": [
+          "synthetic"
+        ],
+        "assumptions": [
+          "smooth",
+          "declared_synthetic_axioms"
+        ],
+        "target": "d(un22_788868,t)",
+        "known": [
+          "an22_788868",
+          "un22_788868",
+          "d(un22_788868,x)",
+          "d(d(un22_788868,x),x)"
+        ],
+        "axes": [
+          "x"
+        ],
+        "prolongation": 1
+      },
+      "catalog": {
+        "version": 1,
+        "parameters": {
+          "an22_788868": {
+            "dimension": [
+              0,
+              2,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "positive": true
+          }
+        },
+        "fields": {
+          "un22_788868": {
+            "dimension": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "x",
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          },
+          "vn22_788868": {
+            "dimension": [
+              0,
+              1,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "x",
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          }
+        },
+        "laws": [
+          {
+            "id": "law0",
+            "domain": "synthetic",
+            "lhs": "vn22_788868",
+            "rhs": "-5*an22_788868*un22_788868*d(un22_788868,x)",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          },
+          {
+            "id": "law1",
+            "domain": "synthetic",
+            "lhs": "d(un22_788868,t)",
+            "rhs": "-d(vn22_788868,x)",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          }
+        ]
+      },
+      "expected": "5*an22_788868*(d(un22_788868,x)**2+un22_788868*d(d(un22_788868,x),x))",
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "law0:0",
+            "equation": "5*an22_788868*un22_788868*un22_788868__x + vn22_788868"
+          },
+          {
+            "op": "law",
+            "id": "law1:0",
+            "equation": "un22_788868__t + vn22_788868__x"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              0
+            ],
+            "axis": "x",
+            "equation": "5*an22_788868*un22_788868*un22_788868__xx + 5*an22_788868*un22_788868__x**2 + vn22_788868__x"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              1,
+              2
+            ],
+            "pivot": "vn22_788868__x",
+            "equation": "5*an22_788868*un22_788868*un22_788868__xx + 5*an22_788868*un22_788868__x**2 - un22_788868__t"
+          }
+        ],
+        "final": 3,
+        "isolation": "linear",
+        "expression": "5*an22_788868*un22_788868*un22_788868__xx + 5*an22_788868*un22_788868__x**2",
+        "latex": "un^{t}_{22 788868} = 5 an_{22 788868} un_{22 788868} un^{xx}_{22 788868} + 5 an_{22 788868} \\left(un^{x}_{22 788868}\\right)^{2}",
+        "version": "0.5.0",
+        "field_catalog_sha256": "c7a550d1ecc3d5c54685675c9c6dee591651907627116e295dcd23e18385e65e",
+        "legacy_catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "task_sha256": "9c3b17b2bac1c1ce33fd1ab399d5a1fa50cbfb407a1d7d7d014c74b1211b1e11",
+        "work": 7,
+        "relation_pool": 5,
+        "attempts": {
+          "source": 2,
+          "differentiate": 2,
+          "directed_visit": 2,
+          "directed_eliminate": 1
+        },
+        "solve_seconds": 0.01911786300024687,
+        "selected_sources": [
+          "law0:0",
+          "law1:0"
+        ],
+        "scope": "conditional smooth Cartesian differential/algebraic consequence; not empirical validation",
+        "audit": "VERIFIED",
+        "audit_seconds": 0.004601785999966523
+      },
+      "correct": true
+    },
+    {
+      "id": 23,
+      "family": "nonlinear_transport",
+      "task": {
+        "domains": [
+          "synthetic"
+        ],
+        "assumptions": [
+          "smooth",
+          "declared_synthetic_axioms"
+        ],
+        "target": "d(un23_376602,t)",
+        "known": [
+          "an23_376602",
+          "un23_376602",
+          "d(un23_376602,y)",
+          "d(d(un23_376602,y),y)"
+        ],
+        "axes": [
+          "y"
+        ],
+        "prolongation": 1
+      },
+      "catalog": {
+        "version": 1,
+        "parameters": {
+          "an23_376602": {
+            "dimension": [
+              0,
+              2,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "positive": true
+          }
+        },
+        "fields": {
+          "un23_376602": {
+            "dimension": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "y",
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          },
+          "vn23_376602": {
+            "dimension": [
+              0,
+              1,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "y",
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          }
+        },
+        "laws": [
+          {
+            "id": "law0",
+            "domain": "synthetic",
+            "lhs": "vn23_376602",
+            "rhs": "-11*an23_376602*un23_376602*d(un23_376602,y)",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          },
+          {
+            "id": "law1",
+            "domain": "synthetic",
+            "lhs": "d(un23_376602,t)",
+            "rhs": "-d(vn23_376602,y)",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          }
+        ]
+      },
+      "expected": "11*an23_376602*(d(un23_376602,y)**2+un23_376602*d(d(un23_376602,y),y))",
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "law0:0",
+            "equation": "11*an23_376602*un23_376602*un23_376602__y + vn23_376602"
+          },
+          {
+            "op": "law",
+            "id": "law1:0",
+            "equation": "un23_376602__t + vn23_376602__y"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              0
+            ],
+            "axis": "y",
+            "equation": "11*an23_376602*un23_376602*un23_376602__yy + 11*an23_376602*un23_376602__y**2 + vn23_376602__y"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              1,
+              2
+            ],
+            "pivot": "vn23_376602__y",
+            "equation": "11*an23_376602*un23_376602*un23_376602__yy + 11*an23_376602*un23_376602__y**2 - un23_376602__t"
+          }
+        ],
+        "final": 3,
+        "isolation": "linear",
+        "expression": "11*an23_376602*un23_376602*un23_376602__yy + 11*an23_376602*un23_376602__y**2",
+        "latex": "un^{t}_{23 376602} = 11 an_{23 376602} un_{23 376602} un^{yy}_{23 376602} + 11 an_{23 376602} \\left(un^{y}_{23 376602}\\right)^{2}",
+        "version": "0.5.0",
+        "field_catalog_sha256": "a5d87b349ae69985651faa3c9bc5d5656d12be44aeba5e3b07d6e3c9d6151234",
+        "legacy_catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "task_sha256": "fa9e131780042e32ab7b53553c4b70aea693588d0fe1e10fb6940df31c2c332a",
+        "work": 7,
+        "relation_pool": 5,
+        "attempts": {
+          "source": 2,
+          "differentiate": 2,
+          "directed_visit": 2,
+          "directed_eliminate": 1
+        },
+        "solve_seconds": 0.011917955000171787,
+        "selected_sources": [
+          "law0:0",
+          "law1:0"
+        ],
+        "scope": "conditional smooth Cartesian differential/algebraic consequence; not empirical validation",
+        "audit": "VERIFIED",
+        "audit_seconds": 0.004395913999815093
+      },
+      "correct": true
+    },
+    {
+      "id": 24,
+      "family": "nonlinear_transport",
+      "task": {
+        "domains": [
+          "synthetic"
+        ],
+        "assumptions": [
+          "smooth",
+          "declared_synthetic_axioms"
+        ],
+        "target": "d(un24_632729,t)",
+        "known": [
+          "an24_632729",
+          "un24_632729",
+          "d(un24_632729,z)",
+          "d(d(un24_632729,z),z)"
+        ],
+        "axes": [
+          "z"
+        ],
+        "prolongation": 1
+      },
+      "catalog": {
+        "version": 1,
+        "parameters": {
+          "an24_632729": {
+            "dimension": [
+              0,
+              2,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "positive": true
+          }
+        },
+        "fields": {
+          "un24_632729": {
+            "dimension": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "z",
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          },
+          "vn24_632729": {
+            "dimension": [
+              0,
+              1,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "z",
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          }
+        },
+        "laws": [
+          {
+            "id": "law0",
+            "domain": "synthetic",
+            "lhs": "vn24_632729",
+            "rhs": "-3*an24_632729*un24_632729*d(un24_632729,z)",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          },
+          {
+            "id": "law1",
+            "domain": "synthetic",
+            "lhs": "d(un24_632729,t)",
+            "rhs": "-d(vn24_632729,z)",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          }
+        ]
+      },
+      "expected": "3*an24_632729*(d(un24_632729,z)**2+un24_632729*d(d(un24_632729,z),z))",
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "law0:0",
+            "equation": "3*an24_632729*un24_632729*un24_632729__z + vn24_632729"
+          },
+          {
+            "op": "law",
+            "id": "law1:0",
+            "equation": "un24_632729__t + vn24_632729__z"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              0
+            ],
+            "axis": "z",
+            "equation": "3*an24_632729*un24_632729*un24_632729__zz + 3*an24_632729*un24_632729__z**2 + vn24_632729__z"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              1,
+              2
+            ],
+            "pivot": "vn24_632729__z",
+            "equation": "3*an24_632729*un24_632729*un24_632729__zz + 3*an24_632729*un24_632729__z**2 - un24_632729__t"
+          }
+        ],
+        "final": 3,
+        "isolation": "linear",
+        "expression": "3*an24_632729*un24_632729*un24_632729__zz + 3*an24_632729*un24_632729__z**2",
+        "latex": "un^{t}_{24 632729} = 3 an_{24 632729} un_{24 632729} un^{zz}_{24 632729} + 3 an_{24 632729} \\left(un^{z}_{24 632729}\\right)^{2}",
+        "version": "0.5.0",
+        "field_catalog_sha256": "b494512e488d520cca96708b8952dbb1e23d4d75d46b2757c691eedf4ef75863",
+        "legacy_catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "task_sha256": "d033064f51de5c758a80e786df542cce8489141c912e6c4d77f6e95f71401cd5",
+        "work": 7,
+        "relation_pool": 5,
+        "attempts": {
+          "source": 2,
+          "differentiate": 2,
+          "directed_visit": 2,
+          "directed_eliminate": 1
+        },
+        "solve_seconds": 0.012610834000042814,
+        "selected_sources": [
+          "law0:0",
+          "law1:0"
+        ],
+        "scope": "conditional smooth Cartesian differential/algebraic consequence; not empirical validation",
+        "audit": "VERIFIED",
+        "audit_seconds": 0.00440554799979509
+      },
+      "correct": true
+    },
+    {
+      "id": 25,
+      "family": "nonlinear_transport",
+      "task": {
+        "domains": [
+          "synthetic"
+        ],
+        "assumptions": [
+          "smooth",
+          "declared_synthetic_axioms"
+        ],
+        "target": "d(un25_980097,t)",
+        "known": [
+          "an25_980097",
+          "un25_980097",
+          "d(un25_980097,y)",
+          "d(d(un25_980097,y),y)"
+        ],
+        "axes": [
+          "y"
+        ],
+        "prolongation": 1
+      },
+      "catalog": {
+        "version": 1,
+        "parameters": {
+          "an25_980097": {
+            "dimension": [
+              0,
+              2,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "positive": true
+          }
+        },
+        "fields": {
+          "un25_980097": {
+            "dimension": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "y",
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          },
+          "vn25_980097": {
+            "dimension": [
+              0,
+              1,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "y",
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          }
+        },
+        "laws": [
+          {
+            "id": "law0",
+            "domain": "synthetic",
+            "lhs": "vn25_980097",
+            "rhs": "-3*an25_980097*un25_980097*d(un25_980097,y)",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          },
+          {
+            "id": "law1",
+            "domain": "synthetic",
+            "lhs": "d(un25_980097,t)",
+            "rhs": "-d(vn25_980097,y)",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          }
+        ]
+      },
+      "expected": "3*an25_980097*(d(un25_980097,y)**2+un25_980097*d(d(un25_980097,y),y))",
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "law0:0",
+            "equation": "3*an25_980097*un25_980097*un25_980097__y + vn25_980097"
+          },
+          {
+            "op": "law",
+            "id": "law1:0",
+            "equation": "un25_980097__t + vn25_980097__y"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              0
+            ],
+            "axis": "y",
+            "equation": "3*an25_980097*un25_980097*un25_980097__yy + 3*an25_980097*un25_980097__y**2 + vn25_980097__y"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              1,
+              2
+            ],
+            "pivot": "vn25_980097__y",
+            "equation": "3*an25_980097*un25_980097*un25_980097__yy + 3*an25_980097*un25_980097__y**2 - un25_980097__t"
+          }
+        ],
+        "final": 3,
+        "isolation": "linear",
+        "expression": "3*an25_980097*un25_980097*un25_980097__yy + 3*an25_980097*un25_980097__y**2",
+        "latex": "un^{t}_{25 980097} = 3 an_{25 980097} un_{25 980097} un^{yy}_{25 980097} + 3 an_{25 980097} \\left(un^{y}_{25 980097}\\right)^{2}",
+        "version": "0.5.0",
+        "field_catalog_sha256": "f0a563eb6ef5d87d5bd57bc9e3f588b723fea2eda05a8d19434f0d772cbc5497",
+        "legacy_catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "task_sha256": "3b2d36fa77438a400e25e5aef4aab8a80395625b80e3c371bf026c3b22d0ee44",
+        "work": 7,
+        "relation_pool": 5,
+        "attempts": {
+          "source": 2,
+          "differentiate": 2,
+          "directed_visit": 2,
+          "directed_eliminate": 1
+        },
+        "solve_seconds": 0.013039573999776621,
+        "selected_sources": [
+          "law0:0",
+          "law1:0"
+        ],
+        "scope": "conditional smooth Cartesian differential/algebraic consequence; not empirical validation",
+        "audit": "VERIFIED",
+        "audit_seconds": 0.004336265999882016
+      },
+      "correct": true
+    },
+    {
+      "id": 26,
+      "family": "nonlinear_transport",
+      "task": {
+        "domains": [
+          "synthetic"
+        ],
+        "assumptions": [
+          "smooth",
+          "declared_synthetic_axioms"
+        ],
+        "target": "d(un26_868739,t)",
+        "known": [
+          "an26_868739",
+          "un26_868739",
+          "d(un26_868739,x)",
+          "d(d(un26_868739,x),x)"
+        ],
+        "axes": [
+          "x"
+        ],
+        "prolongation": 1
+      },
+      "catalog": {
+        "version": 1,
+        "parameters": {
+          "an26_868739": {
+            "dimension": [
+              0,
+              2,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "positive": true
+          }
+        },
+        "fields": {
+          "un26_868739": {
+            "dimension": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "x",
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          },
+          "vn26_868739": {
+            "dimension": [
+              0,
+              1,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "x",
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          }
+        },
+        "laws": [
+          {
+            "id": "law0",
+            "domain": "synthetic",
+            "lhs": "vn26_868739",
+            "rhs": "-11*an26_868739*un26_868739*d(un26_868739,x)",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          },
+          {
+            "id": "law1",
+            "domain": "synthetic",
+            "lhs": "d(un26_868739,t)",
+            "rhs": "-d(vn26_868739,x)",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          }
+        ]
+      },
+      "expected": "11*an26_868739*(d(un26_868739,x)**2+un26_868739*d(d(un26_868739,x),x))",
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "law0:0",
+            "equation": "11*an26_868739*un26_868739*un26_868739__x + vn26_868739"
+          },
+          {
+            "op": "law",
+            "id": "law1:0",
+            "equation": "un26_868739__t + vn26_868739__x"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              0
+            ],
+            "axis": "x",
+            "equation": "11*an26_868739*un26_868739*un26_868739__xx + 11*an26_868739*un26_868739__x**2 + vn26_868739__x"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              1,
+              2
+            ],
+            "pivot": "vn26_868739__x",
+            "equation": "11*an26_868739*un26_868739*un26_868739__xx + 11*an26_868739*un26_868739__x**2 - un26_868739__t"
+          }
+        ],
+        "final": 3,
+        "isolation": "linear",
+        "expression": "11*an26_868739*un26_868739*un26_868739__xx + 11*an26_868739*un26_868739__x**2",
+        "latex": "un^{t}_{26 868739} = 11 an_{26 868739} un_{26 868739} un^{xx}_{26 868739} + 11 an_{26 868739} \\left(un^{x}_{26 868739}\\right)^{2}",
+        "version": "0.5.0",
+        "field_catalog_sha256": "8a6244572094fad67788be9c6f13bc482a01b1db3ba50082482aefcca4933cfd",
+        "legacy_catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "task_sha256": "717c06d3791d9b04115e97720c3654601f08399804973ce3294b8e3ec27535aa",
+        "work": 7,
+        "relation_pool": 5,
+        "attempts": {
+          "source": 2,
+          "differentiate": 2,
+          "directed_visit": 2,
+          "directed_eliminate": 1
+        },
+        "solve_seconds": 0.012527610999768513,
+        "selected_sources": [
+          "law0:0",
+          "law1:0"
+        ],
+        "scope": "conditional smooth Cartesian differential/algebraic consequence; not empirical validation",
+        "audit": "VERIFIED",
+        "audit_seconds": 0.004158515000199259
+      },
+      "correct": true
+    },
+    {
+      "id": 27,
+      "family": "nonlinear_transport",
+      "task": {
+        "domains": [
+          "synthetic"
+        ],
+        "assumptions": [
+          "smooth",
+          "declared_synthetic_axioms"
+        ],
+        "target": "d(un27_574344,t)",
+        "known": [
+          "an27_574344",
+          "un27_574344",
+          "d(un27_574344,x)",
+          "d(d(un27_574344,x),x)"
+        ],
+        "axes": [
+          "x"
+        ],
+        "prolongation": 1
+      },
+      "catalog": {
+        "version": 1,
+        "parameters": {
+          "an27_574344": {
+            "dimension": [
+              0,
+              2,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "positive": true
+          }
+        },
+        "fields": {
+          "un27_574344": {
+            "dimension": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "x",
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          },
+          "vn27_574344": {
+            "dimension": [
+              0,
+              1,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "x",
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          }
+        },
+        "laws": [
+          {
+            "id": "law0",
+            "domain": "synthetic",
+            "lhs": "vn27_574344",
+            "rhs": "-2*an27_574344*un27_574344*d(un27_574344,x)",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          },
+          {
+            "id": "law1",
+            "domain": "synthetic",
+            "lhs": "d(un27_574344,t)",
+            "rhs": "-d(vn27_574344,x)",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          }
+        ]
+      },
+      "expected": "2*an27_574344*(d(un27_574344,x)**2+un27_574344*d(d(un27_574344,x),x))",
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "law0:0",
+            "equation": "2*an27_574344*un27_574344*un27_574344__x + vn27_574344"
+          },
+          {
+            "op": "law",
+            "id": "law1:0",
+            "equation": "un27_574344__t + vn27_574344__x"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              0
+            ],
+            "axis": "x",
+            "equation": "2*an27_574344*un27_574344*un27_574344__xx + 2*an27_574344*un27_574344__x**2 + vn27_574344__x"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              1,
+              2
+            ],
+            "pivot": "vn27_574344__x",
+            "equation": "2*an27_574344*un27_574344*un27_574344__xx + 2*an27_574344*un27_574344__x**2 - un27_574344__t"
+          }
+        ],
+        "final": 3,
+        "isolation": "linear",
+        "expression": "2*an27_574344*un27_574344*un27_574344__xx + 2*an27_574344*un27_574344__x**2",
+        "latex": "un^{t}_{27 574344} = 2 an_{27 574344} un_{27 574344} un^{xx}_{27 574344} + 2 an_{27 574344} \\left(un^{x}_{27 574344}\\right)^{2}",
+        "version": "0.5.0",
+        "field_catalog_sha256": "81e97da19a51184b4cd7d217c11a4d557bb0e0cf6fdfeca6b94ffcbea2b1d8e8",
+        "legacy_catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "task_sha256": "b5b535d2b03ff49db89bb35b6d43010a81479e3f6b5f8ca874d00ec9a3801333",
+        "work": 7,
+        "relation_pool": 5,
+        "attempts": {
+          "source": 2,
+          "differentiate": 2,
+          "directed_visit": 2,
+          "directed_eliminate": 1
+        },
+        "solve_seconds": 0.011675958000068931,
+        "selected_sources": [
+          "law0:0",
+          "law1:0"
+        ],
+        "scope": "conditional smooth Cartesian differential/algebraic consequence; not empirical validation",
+        "audit": "VERIFIED",
+        "audit_seconds": 0.005193816999963019
+      },
+      "correct": true
+    },
+    {
+      "id": 28,
+      "family": "nonlinear_transport",
+      "task": {
+        "domains": [
+          "synthetic"
+        ],
+        "assumptions": [
+          "smooth",
+          "declared_synthetic_axioms"
+        ],
+        "target": "d(un28_585398,t)",
+        "known": [
+          "an28_585398",
+          "un28_585398",
+          "d(un28_585398,x)",
+          "d(d(un28_585398,x),x)"
+        ],
+        "axes": [
+          "x"
+        ],
+        "prolongation": 1
+      },
+      "catalog": {
+        "version": 1,
+        "parameters": {
+          "an28_585398": {
+            "dimension": [
+              0,
+              2,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "positive": true
+          }
+        },
+        "fields": {
+          "un28_585398": {
+            "dimension": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "x",
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          },
+          "vn28_585398": {
+            "dimension": [
+              0,
+              1,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "x",
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          }
+        },
+        "laws": [
+          {
+            "id": "law0",
+            "domain": "synthetic",
+            "lhs": "vn28_585398",
+            "rhs": "-13*an28_585398*un28_585398*d(un28_585398,x)",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          },
+          {
+            "id": "law1",
+            "domain": "synthetic",
+            "lhs": "d(un28_585398,t)",
+            "rhs": "-d(vn28_585398,x)",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          }
+        ]
+      },
+      "expected": "13*an28_585398*(d(un28_585398,x)**2+un28_585398*d(d(un28_585398,x),x))",
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "law0:0",
+            "equation": "13*an28_585398*un28_585398*un28_585398__x + vn28_585398"
+          },
+          {
+            "op": "law",
+            "id": "law1:0",
+            "equation": "un28_585398__t + vn28_585398__x"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              0
+            ],
+            "axis": "x",
+            "equation": "13*an28_585398*un28_585398*un28_585398__xx + 13*an28_585398*un28_585398__x**2 + vn28_585398__x"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              1,
+              2
+            ],
+            "pivot": "vn28_585398__x",
+            "equation": "13*an28_585398*un28_585398*un28_585398__xx + 13*an28_585398*un28_585398__x**2 - un28_585398__t"
+          }
+        ],
+        "final": 3,
+        "isolation": "linear",
+        "expression": "13*an28_585398*un28_585398*un28_585398__xx + 13*an28_585398*un28_585398__x**2",
+        "latex": "un^{t}_{28 585398} = 13 an_{28 585398} un_{28 585398} un^{xx}_{28 585398} + 13 an_{28 585398} \\left(un^{x}_{28 585398}\\right)^{2}",
+        "version": "0.5.0",
+        "field_catalog_sha256": "d028e71ce779a3d2324c285bb6f98cd3910a311b37e581e589f4b8c2cfc3dc3f",
+        "legacy_catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "task_sha256": "e55dfc805bf3d86e8e2b07e8608eec059fcee588b57b7342d77f462e71c9f27c",
+        "work": 7,
+        "relation_pool": 5,
+        "attempts": {
+          "source": 2,
+          "differentiate": 2,
+          "directed_visit": 2,
+          "directed_eliminate": 1
+        },
+        "solve_seconds": 0.013445812000099977,
+        "selected_sources": [
+          "law0:0",
+          "law1:0"
+        ],
+        "scope": "conditional smooth Cartesian differential/algebraic consequence; not empirical validation",
+        "audit": "VERIFIED",
+        "audit_seconds": 0.00443109599973468
+      },
+      "correct": true
+    },
+    {
+      "id": 29,
+      "family": "nonlinear_transport",
+      "task": {
+        "domains": [
+          "synthetic"
+        ],
+        "assumptions": [
+          "smooth",
+          "declared_synthetic_axioms"
+        ],
+        "target": "d(un29_820358,t)",
+        "known": [
+          "an29_820358",
+          "un29_820358",
+          "d(un29_820358,y)",
+          "d(d(un29_820358,y),y)"
+        ],
+        "axes": [
+          "y"
+        ],
+        "prolongation": 1
+      },
+      "catalog": {
+        "version": 1,
+        "parameters": {
+          "an29_820358": {
+            "dimension": [
+              0,
+              2,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "positive": true
+          }
+        },
+        "fields": {
+          "un29_820358": {
+            "dimension": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "y",
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          },
+          "vn29_820358": {
+            "dimension": [
+              0,
+              1,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "depends": [
+              "y",
+              "t"
+            ],
+            "shape": [],
+            "positive": false
+          }
+        },
+        "laws": [
+          {
+            "id": "law0",
+            "domain": "synthetic",
+            "lhs": "vn29_820358",
+            "rhs": "-3*an29_820358*un29_820358*d(un29_820358,y)",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          },
+          {
+            "id": "law1",
+            "domain": "synthetic",
+            "lhs": "d(un29_820358,t)",
+            "rhs": "-d(vn29_820358,y)",
+            "conditions": [
+              "smooth",
+              "declared_synthetic_axioms"
+            ]
+          }
+        ]
+      },
+      "expected": "3*an29_820358*(d(un29_820358,y)**2+un29_820358*d(d(un29_820358,y),y))",
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "law0:0",
+            "equation": "3*an29_820358*un29_820358*un29_820358__y + vn29_820358"
+          },
+          {
+            "op": "law",
+            "id": "law1:0",
+            "equation": "un29_820358__t + vn29_820358__y"
+          },
+          {
+            "op": "differentiate",
+            "parents": [
+              0
+            ],
+            "axis": "y",
+            "equation": "3*an29_820358*un29_820358*un29_820358__yy + 3*an29_820358*un29_820358__y**2 + vn29_820358__y"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              1,
+              2
+            ],
+            "pivot": "vn29_820358__y",
+            "equation": "3*an29_820358*un29_820358*un29_820358__yy + 3*an29_820358*un29_820358__y**2 - un29_820358__t"
+          }
+        ],
+        "final": 3,
+        "isolation": "linear",
+        "expression": "3*an29_820358*un29_820358*un29_820358__yy + 3*an29_820358*un29_820358__y**2",
+        "latex": "un^{t}_{29 820358} = 3 an_{29 820358} un_{29 820358} un^{yy}_{29 820358} + 3 an_{29 820358} \\left(un^{y}_{29 820358}\\right)^{2}",
+        "version": "0.5.0",
+        "field_catalog_sha256": "b354659e03e82ce050026d487d6a1c5594ebf0a52fc7dfbad437ff991dab3f48",
+        "legacy_catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "task_sha256": "7b8618437eaf3b612c9de4bc345b00347bbf3fb012aeb801dccd53183a772163",
+        "work": 7,
+        "relation_pool": 5,
+        "attempts": {
+          "source": 2,
+          "differentiate": 2,
+          "directed_visit": 2,
+          "directed_eliminate": 1
+        },
+        "solve_seconds": 0.015332785999817133,
+        "selected_sources": [
+          "law0:0",
+          "law1:0"
+        ],
+        "scope": "conditional smooth Cartesian differential/algebraic consequence; not empirical validation",
+        "audit": "VERIFIED",
+        "audit_seconds": 0.00419836299988674
+      },
+      "correct": true
+    }
+  ],
+  "summary": {
+    "controls_total": 21,
+    "controls_pass": 21,
+    "transfer_total": 30,
+    "transfer_correct": 30,
+    "statuses": {
+      "DERIVED": 30
+    }
+  }
+}

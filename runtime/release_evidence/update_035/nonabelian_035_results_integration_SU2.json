@@ -1,0 +1,443 @@
+{
+  "part": "integration",
+  "group": "SU2",
+  "passed": 12,
+  "total": 12,
+  "seconds": 11.088593770999978,
+  "categories": {
+    "dispatcher": {
+      "passed": 1,
+      "total": 1
+    },
+    "dispatcher_audit": {
+      "passed": 1,
+      "total": 1
+    },
+    "memory_replay": {
+      "passed": 1,
+      "total": 1
+    },
+    "paired_cold": {
+      "passed": 2,
+      "total": 2
+    },
+    "paired_warm": {
+      "passed": 2,
+      "total": 2
+    },
+    "dispatcher_family": {
+      "passed": 1,
+      "total": 1
+    },
+    "memory_family": {
+      "passed": 1,
+      "total": 1
+    },
+    "dispatcher_nemesis": {
+      "passed": 1,
+      "total": 1
+    },
+    "memory_tamper": {
+      "passed": 1,
+      "total": 1
+    },
+    "memory_binding": {
+      "passed": 1,
+      "total": 1
+    }
+  },
+  "examples": {
+    "SU2_family_dispatch": {
+      "nhc_version": "0.2.0",
+      "engine": "nonabelian",
+      "task_sha256": "c88cd61fe13520d79094eb133e06a92c88673b27e9cb37b04a9501b0d38cc191",
+      "status": "PASS",
+      "reason": "SCOPED_CERTIFICATES_VERIFIED",
+      "verified_claims": [
+        {
+          "claim": "YM_FAMILY_CERTIFIED",
+          "scope": "Exact local infinitesimal SU(2)/SU(3) adjoint covariance of a first-jet curvature ansatz and strict invariance of a quadratic trace action density per coordinate pair (or exact refutation). The fixed signed sum extends to 2 or 4 spacetime dimensions. Fixed-coupling synthesis includes exact coefficient ranks; family mode certifies a polynomial identity for arbitrary real coupling, not a uniqueness claim. No uniqueness outside the ansatz, global topology, dynamics, quantization, mass gap or empirical validation.",
+          "candidate_sha256": "dfb3c6ee25563086b23991e317c15a7521475b97e1d46a670e6473dfd1caaab2",
+          "certificate_sha256": "dfb3c6ee25563086b23991e317c15a7521475b97e1d46a670e6473dfd1caaab2",
+          "verifier": "nonabelian",
+          "certificate": {
+            "task_sha256": "c88cd61fe13520d79094eb133e06a92c88673b27e9cb37b04a9501b0d38cc191",
+            "status": "YM_FAMILY_CERTIFIED",
+            "tensor_family": [
+              [
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "-1",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "1",
+                "0"
+              ]
+            ],
+            "action_family": [
+              [
+                "1/2",
+                "0",
+                "0"
+              ],
+              [
+                "-1",
+                "0",
+                "0"
+              ],
+              [
+                "1/2",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "1",
+                "0"
+              ],
+              [
+                "0",
+                "-1",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "1/2"
+              ]
+            ]
+          }
+        }
+      ],
+      "physical_validation": false,
+      "rejected_certificates": 0,
+      "incomplete_checks": 0,
+      "nonabelian_research": {
+        "source": "SEARCH",
+        "trace": [
+          {
+            "method": "derivative",
+            "state": "NO_VERIFIED_RESULT"
+          },
+          {
+            "method": "nemesis_family",
+            "tested": 4,
+            "state": "NO_WITNESS_FOUND"
+          },
+          {
+            "method": "full",
+            "state": "VERIFIED"
+          },
+          {
+            "method": "memory_write",
+            "state": "VERIFIED"
+          }
+        ],
+        "policy_is_evidence": false
+      }
+    },
+    "SU2_refutation": {
+      "nhc_version": "0.2.0",
+      "engine": "nonabelian",
+      "task_sha256": "41d03af3a6a98c705a71ce78999e1600c943323b2d6bc67c10bdd6a6dcfef7f5",
+      "status": "PASS",
+      "reason": "SCOPED_CERTIFICATES_VERIFIED",
+      "verified_claims": [
+        {
+          "claim": "YM_PAIR_REFUTED",
+          "scope": "Exact local infinitesimal SU(2)/SU(3) adjoint covariance of a first-jet curvature ansatz and strict invariance of a quadratic trace action density per coordinate pair (or exact refutation). The fixed signed sum extends to 2 or 4 spacetime dimensions. Fixed-coupling synthesis includes exact coefficient ranks; family mode certifies a polynomial identity for arbitrary real coupling, not a uniqueness claim. No uniqueness outside the ansatz, global topology, dynamics, quantization, mass gap or empirical validation.",
+          "candidate_sha256": "30e132f5f5aea604c19277082078d53ad9f50cc866b5156489bcf4c589a6a2b7",
+          "certificate_sha256": "be9fd387335079a47373e1b5712fec8678c4494b164725a63f3e9a65555d84d3",
+          "verifier": "nonabelian",
+          "certificate": {
+            "task_sha256": "41d03af3a6a98c705a71ce78999e1600c943323b2d6bc67c10bdd6a6dcfef7f5",
+            "status": "YM_PAIR_REFUTED",
+            "tensor": [
+              "1",
+              "-1",
+              "2/3"
+            ],
+            "action": [
+              "1/2",
+              "-1",
+              "1/2",
+              "2/3",
+              "-2/3",
+              "0"
+            ],
+            "witness": {
+              "component": 8,
+              "jets": [
+                [
+                  "2",
+                  "1",
+                  "0"
+                ],
+                [
+                  "-2",
+                  "-1",
+                  "-2"
+                ],
+                [
+                  "-2",
+                  "-1",
+                  "1"
+                ],
+                [
+                  "2",
+                  "2",
+                  "-2"
+                ],
+                [
+                  "1",
+                  "-2",
+                  "2"
+                ],
+                [
+                  "0",
+                  "1",
+                  "-1"
+                ],
+                [
+                  "2",
+                  "2",
+                  "0"
+                ],
+                [
+                  "-2",
+                  "-2",
+                  "1"
+                ]
+              ],
+              "value": "-448/9"
+            }
+          }
+        }
+      ],
+      "physical_validation": false,
+      "rejected_certificates": 0,
+      "incomplete_checks": 0,
+      "nonabelian_research": {
+        "source": "NEMESIS",
+        "trace": [
+          {
+            "method": "nemesis",
+            "tested": 2,
+            "state": "WITNESS_CANDIDATE"
+          },
+          {
+            "method": "memory_write",
+            "state": "VERIFIED"
+          }
+        ],
+        "policy_is_evidence": false
+      }
+    }
+  },
+  "rows": [
+    {
+      "category": "dispatcher",
+      "name": "SU2/train",
+      "ok": true,
+      "seconds": 1.618866216999777,
+      "trace": {
+        "source": "SEARCH",
+        "trace": [
+          {
+            "method": "derivative",
+            "state": "NO_VERIFIED_RESULT"
+          },
+          {
+            "method": "nemesis",
+            "tested": 8,
+            "state": "NO_WITNESS_FOUND"
+          },
+          {
+            "method": "full",
+            "state": "VERIFIED"
+          },
+          {
+            "method": "memory_write",
+            "state": "VERIFIED"
+          }
+        ],
+        "policy_is_evidence": false
+      }
+    },
+    {
+      "category": "dispatcher_audit",
+      "name": "SU2",
+      "ok": true,
+      "seconds": 0.3381340790001559
+    },
+    {
+      "category": "memory_replay",
+      "name": "SU2",
+      "ok": true,
+      "seconds": 0.3474120330001824
+    },
+    {
+      "category": "paired_cold",
+      "name": "SU2/-3/7",
+      "ok": true,
+      "attempts": 2,
+      "seconds": 1.345691296000041,
+      "trace": {
+        "source": "SEARCH",
+        "trace": [
+          {
+            "method": "derivative",
+            "state": "NO_VERIFIED_RESULT"
+          },
+          {
+            "method": "nemesis",
+            "tested": 8,
+            "state": "NO_WITNESS_FOUND"
+          },
+          {
+            "method": "full",
+            "state": "VERIFIED"
+          }
+        ],
+        "policy_is_evidence": false
+      }
+    },
+    {
+      "category": "paired_warm",
+      "name": "SU2/-3/7",
+      "ok": true,
+      "attempts": 1,
+      "seconds": 1.355102135999914,
+      "trace": {
+        "source": "SEARCH",
+        "trace": [
+          {
+            "method": "nemesis",
+            "tested": 8,
+            "state": "NO_WITNESS_FOUND"
+          },
+          {
+            "method": "full",
+            "state": "VERIFIED"
+          },
+          {
+            "method": "memory_write",
+            "state": "VERIFIED"
+          }
+        ],
+        "policy_is_evidence": false
+      }
+    },
+    {
+      "category": "paired_cold",
+      "name": "SU2/5/8",
+      "ok": true,
+      "attempts": 2,
+      "seconds": 1.2846127849998084,
+      "trace": {
+        "source": "SEARCH",
+        "trace": [
+          {
+            "method": "derivative",
+            "state": "NO_VERIFIED_RESULT"
+          },
+          {
+            "method": "nemesis",
+            "tested": 8,
+            "state": "NO_WITNESS_FOUND"
+          },
+          {
+            "method": "full",
+            "state": "VERIFIED"
+          }
+        ],
+        "policy_is_evidence": false
+      }
+    },
+    {
+      "category": "paired_warm",
+      "name": "SU2/5/8",
+      "ok": true,
+      "attempts": 1,
+      "seconds": 1.2131447239999034,
+      "trace": {
+        "source": "SEARCH",
+        "trace": [
+          {
+            "method": "nemesis",
+            "tested": 8,
+            "state": "NO_WITNESS_FOUND"
+          },
+          {
+            "method": "full",
+            "state": "VERIFIED"
+          },
+          {
+            "method": "memory_write",
+            "state": "VERIFIED"
+          }
+        ],
+        "policy_is_evidence": false
+      }
+    },
+    {
+      "category": "dispatcher_family",
+      "name": "SU2",
+      "ok": true,
+      "seconds": 1.909370666000541,
+      "trace": {
+        "source": "SEARCH",
+        "trace": [
+          {
+            "method": "derivative",
+            "state": "NO_VERIFIED_RESULT"
+          },
+          {
+            "method": "nemesis_family",
+            "tested": 4,
+            "state": "NO_WITNESS_FOUND"
+          },
+          {
+            "method": "full",
+            "state": "VERIFIED"
+          },
+          {
+            "method": "memory_write",
+            "state": "VERIFIED"
+          }
+        ],
+        "policy_is_evidence": false
+      }
+    },
+    {
+      "category": "memory_family",
+      "name": "SU2",
+      "ok": true,
+      "seconds": 0.3580492470000536
+    },
+    {
+      "category": "dispatcher_nemesis",
+      "name": "SU2",
+      "ok": true,
+      "seconds": 0.9582839550002973
+    },
+    {
+      "category": "memory_tamper",
+      "name": "SU2",
+      "ok": true,
+      "seconds": 0.31661038600032043
+    },
+    {
+      "category": "memory_binding",
+      "name": "SU2",
+      "ok": true,
+      "seconds": 0.0382616130000315
+    }
+  ]
+}

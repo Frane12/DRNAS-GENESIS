@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "goal": "kretschmann",
+  "symbols": {
+    "t": "real",
+    "r": "positive",
+    "th": "real",
+    "ph": "real",
+    "M": "positive"
+  },
+  "conditions": [
+    "local_expression_domain",
+    "local_nondegenerate_chart"
+  ],
+  "inputs": {
+    "coords": [
+      "t",
+      "r",
+      "th",
+      "ph"
+    ],
+    "metric": [
+      [
+        "-(1-2*M/r)",
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        "1/(1-2*M/r)",
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        "r**2",
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        "r**2*sin(th)**2"
+      ]
+    ]
+  },
+  "exclude_rules": []
+}

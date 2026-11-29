@@ -1,0 +1,106 @@
+{
+  "module": "YM130",
+  "status": "UNKNOWN",
+  "physical_validation": false,
+  "verified_claims": [],
+  "research_only": true,
+  "stages": [
+    {
+      "command": [
+        "g++",
+        "-O3",
+        "-std=c++17",
+        "engine.cpp",
+        "-o",
+        "engine"
+      ],
+      "returncode": 0,
+      "seconds": 1.72194,
+      "raw_log_prefix": ""
+    },
+    {
+      "command": [
+        "./engine"
+      ],
+      "returncode": 0,
+      "seconds": 0.31737,
+      "raw_log_prefix": "Previous nominal best 0.82044902309807455; expansion threshold 0.9\nGenerated 1680; eligible 1680; adaptive jobs 26\n"
+    },
+    {
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "verify.py"
+      ],
+      "returncode": 0,
+      "seconds": 6.08119,
+      "raw_log_prefix": "{\n  \"generated\": 1680,\n  \"symbolic_shapes\": 140,\n  \"prior_nominal_best\": 0.8204490230980745,\n  \"verified\": 26,\n  \"jobs\": 26,\n  \"best\": [\n    0.9989985968574593,\n    341\n  ],\n  \"max_state_error\": 7.879284504519468e-06,\n  \"max_peak_error\": 2.651893371563574e-09,\n  \"max_independent_ledger\": 1.4916068380443903e-11,\n  \"replay\": [\n    {\n      \"kind\": \"replay\",\n      \"id\": 320,\n      \"x0\": 1.2,\n      \"y0\": -0.05,\n      \"state_error\": 7.879284504519468e-06,\n      \"peak_error\": 1.0804468431047098e-11,\n      \"independent_ledger\": 3.3808511545885267e-12,\n      \"peak_fraction\": 0.6298206189398927,\n      \"status\": \"VERIFIED_NUMERIC\"\n    },\n    {\n      \"kind\": \"replay\",\n      \"id\": 332,\n      \"x0\": 1.2,\n      \"y0\": 0.05,\n      \"state_error\": 7.879284504519468e-06,\n      \"peak_error\": 1.0804468431047098e-11,\n      \"independent_ledger\": 3.3808511545885267e-12,\n      \"peak_fraction\": 0.6298206189398927,\n      \"status\": \"VERIFIED_NUMERIC\"\n    }\n  ],\n  \"method_counts\": {\n    \"0\": 26\n  },\n  \"steps\": {\n    \"PROBE\": 52,\n    \"REFINE\": 42,\n    \"ACCEPT\": 26\n  },\n  \"anomalies\": 2\n}\n x0    y0  peak_fraction   time       ledger\n0.8 -0.05       0.148546  4.110 4.782841e-13\n0.8  0.00       0.281133 15.284 5.626610e-13\n0.8  0.05       0.842388 19.093 5.473400e-13\n1.0 -0.05       0.778151  8.849 1.013634e-12\n1.0  0.00       0.998999 16.796 1.091571e-12\n1.0  0.05       0.935988  6.430 1.354916e-12\n1.2 -0.05       0.970016  8.064 1.534772e-12\n1.2  0.00       0.794791 14.762 7.291057e-12\n1.2  0.05       0.767152 15.545 3.351763e-12\n"
+    }
+  ],
+  "archive_sha256": "81a904d0be2cfcb222bca591bfcbaa3b4a5432e37e55af323743b8af7c5f9405",
+  "outputs": {
+    "summary.json": {
+      "sha256": "dc6c4789f54994e1b712065e7f426c944a5141395a4b21c6e7aa7561c47bfe85",
+      "bytes": 1072
+    },
+    "policy_trace.csv": {
+      "sha256": "83c4c2cffab035e6ad398402c3fc4271c181db34a3ff0496d6ed5c8f1eb379d6",
+      "bytes": 10059
+    },
+    "resolved.csv": {
+      "sha256": "95b6e3fd390046a3b4c8adedab4aa741f50baa08a89c9c4af67883183716224e",
+      "bytes": 5821
+    },
+    "verification.csv": {
+      "sha256": "de8e56c70cb7ef045211bdb8199ab7327ecfb4eb22d28215e01be97b46d1bc78",
+      "bytes": 3226
+    }
+  },
+  "research_state": "COMPLETED",
+  "unverified_report": {
+    "generated": 1680,
+    "symbolic_shapes": 140,
+    "prior_nominal_best": 0.8204490230980745,
+    "verified": 26,
+    "jobs": 26,
+    "best": [
+      0.9989985968574593,
+      341
+    ],
+    "max_state_error": 7.879284504519468e-06,
+    "max_peak_error": 2.651893371563574e-09,
+    "max_independent_ledger": 1.4916068380443903e-11,
+    "replay": [
+      {
+        "kind": "replay",
+        "id": 320,
+        "x0": 1.2,
+        "y0": -0.05,
+        "state_error": 7.879284504519468e-06,
+        "peak_error": 1.0804468431047098e-11,
+        "independent_ledger": 3.3808511545885267e-12,
+        "peak_fraction": 0.6298206189398927,
+        "status": "VERIFIED_NUMERIC"
+      },
+      {
+        "kind": "replay",
+        "id": 332,
+        "x0": 1.2,
+        "y0": 0.05,
+        "state_error": 7.879284504519468e-06,
+        "peak_error": 1.0804468431047098e-11,
+        "independent_ledger": 3.3808511545885267e-12,
+        "peak_fraction": 0.6298206189398927,
+        "status": "VERIFIED_NUMERIC"
+      }
+    ],
+    "method_counts": {
+      "0": 26
+    },
+    "steps": {
+      "PROBE": 52,
+      "REFINE": 42,
+      "ACCEPT": 26
+    },
+    "anomalies": 2
+  }
+}

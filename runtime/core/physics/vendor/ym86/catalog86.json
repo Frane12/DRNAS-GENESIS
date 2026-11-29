@@ -1,0 +1,1317 @@
+[
+  {
+    "id": "G01",
+    "group": "gauge",
+    "formula": "U_xy -> G_x U_xy G_y^dagger",
+    "requires": "SU(2) link variables",
+    "forbidden_inference": "Gauge invariance alone is not a continuum proof",
+    "status": "SIMULATOR",
+    "source": "standard"
+  },
+  {
+    "id": "G02",
+    "group": "gauge",
+    "formula": "W(C)=Tr(product U_e)/2",
+    "requires": "closed oriented loop; reverse links use dagger",
+    "forbidden_inference": "Open uncontracted paths are not gauge invariant",
+    "status": "SIMULATOR",
+    "source": "standard"
+  },
+  {
+    "id": "G03",
+    "group": "gauge",
+    "formula": "S_W=beta sum_p(1-ReTr U_p/2); beta=4/g0^2",
+    "requires": "pure isotropic SU(2) in four dimensions",
+    "forbidden_inference": "Do not equate g0 to a physical renormalized coupling",
+    "status": "SIMULATOR",
+    "source": "standard"
+  },
+  {
+    "id": "G04",
+    "group": "gauge",
+    "formula": "Z=int exp(-S_W) product dHaar(U)",
+    "requires": "finite lattice",
+    "forbidden_inference": "Does not establish continuum measure",
+    "status": "SIMULATOR",
+    "source": "standard"
+  },
+  {
+    "id": "G05",
+    "group": "gauge",
+    "formula": "Casimir j(j+1), dim=2j+1",
+    "requires": "SU(2) irreps j in nonnegative half integers",
+    "forbidden_inference": "Finite spin truncation not full Hilbert space",
+    "status": "REFERENCE",
+    "source": "standard"
+  },
+  {
+    "id": "G06",
+    "group": "gauge",
+    "formula": "physical states invariant under all local gauge rotations",
+    "requires": "Gauss constraint",
+    "forbidden_inference": "Gauge copies are not independent physical excitations",
+    "status": "REFERENCE",
+    "source": "standard"
+  },
+  {
+    "id": "G07",
+    "group": "gauge",
+    "formula": "U_p=exp(a^2 F_mn+O(a^3))",
+    "requires": "smooth anti-Hermitian classical connection; fixed bounded derivatives",
+    "forbidden_inference": "Not uniform over quantum fields",
+    "status": "REFERENCE",
+    "source": "standard"
+  },
+  {
+    "id": "S01",
+    "group": "spectrum",
+    "formula": "C(t)=<O(t)O(0)>-<O>^2",
+    "requires": "Hermitian gauge-invariant O; equilibrium",
+    "forbidden_inference": "A single O may be blind to sectors",
+    "status": "IMPLEMENTED",
+    "source": "standard"
+  },
+  {
+    "id": "S02",
+    "group": "spectrum",
+    "formula": "C(t)/C(0)=int exp(-Et) dmu(E)",
+    "requires": "zero temperature, normalized vacuum-subtracted state",
+    "forbidden_inference": "Finite T has thermal transitions",
+    "status": "REFERENCE",
+    "source": "standard"
+  },
+  {
+    "id": "S03",
+    "group": "spectrum",
+    "formula": "K(E,t,T)=[exp(-Et)+exp(-E(T-t))]/[1+exp(-ET)]",
+    "requires": "positive periodic spectral mixture; E in lattice units",
+    "forbidden_inference": "At finite T E can be thermal transition frequency",
+    "status": "IMPLEMENTED",
+    "source": "standard"
+  },
+  {
+    "id": "S04",
+    "group": "spectrum",
+    "formula": "C(t)v=lambda C(t0)v",
+    "requires": "positive retained metric; freeze on training data",
+    "forbidden_inference": "Largest Ritz eigenvalue not necessarily full spectrum",
+    "status": "IMPLEMENTED",
+    "source": "https://arxiv.org/abs/0902.1265"
+  },
+  {
+    "id": "S05",
+    "group": "spectrum",
+    "formula": "m_eff=log(C(t)/C(t+1))",
+    "requires": "positive C; vacuum dominance and negligible backward propagation",
+    "forbidden_inference": "Early effective mass is not certified gap",
+    "status": "REFERENCE",
+    "source": "standard"
+  },
+  {
+    "id": "S06",
+    "group": "spectrum",
+    "formula": "C(t)/C(t+1)=cosh(E(T/2-t))/cosh(E(T/2-t-1))",
+    "requires": "single periodic exponential; positive ratios",
+    "forbidden_inference": "Mixtures give effective energies only",
+    "status": "IMPLEMENTED",
+    "source": "standard"
+  },
+  {
+    "id": "S07",
+    "group": "spectrum",
+    "formula": "max(0,(c(t)-K(e,t,T))/(1-K(e,t,T))) <= mu([0,e]) <= min(1,c(t)/K(e,t,T))",
+    "requires": "positive normalized mixture; 0<t<=T/2, e>0",
+    "forbidden_inference": "Bound concerns operator weight; includes possible zero-frequency thermal term",
+    "status": "IMPLEMENTED",
+    "source": "standard"
+  },
+  {
+    "id": "S08",
+    "group": "spectrum",
+    "formula": "H>=0; H Omega=0; Delta=inf spec(H|Omega^perp)",
+    "requires": "unique vacuum; self-adjoint H",
+    "forbidden_inference": "Reduced subspace gap not generally upper/lower bound",
+    "status": "REFERENCE",
+    "source": "https://www.claymath.org/millennium/yang-mills-the-maths-gap/"
+  },
+  {
+    "id": "S09",
+    "group": "spectrum",
+    "formula": "Delta <= <psi,H psi> / ||psi||^2",
+    "requires": "psi orthogonal to exact vacuum; vacuum energy subtracted",
+    "forbidden_inference": "Approximate vacuum subtraction not certified",
+    "status": "REFERENCE",
+    "source": "standard"
+  },
+  {
+    "id": "S10",
+    "group": "spectrum",
+    "formula": "dist(E,spec(H))<=||(H-E)psi||",
+    "requires": "normalized psi in domain of self-adjoint H",
+    "forbidden_inference": "Residual does not identify lowest eigenvalue",
+    "status": "REFERENCE",
+    "source": "standard"
+  },
+  {
+    "id": "S11",
+    "group": "spectrum",
+    "formula": "P_+-=(I+-R)/2",
+    "requires": "R self-adjoint involution commuting with H",
+    "forbidden_inference": "One sector does not cover all physical states",
+    "status": "REFERENCE",
+    "source": "standard"
+  },
+  {
+    "id": "S12",
+    "group": "spectrum",
+    "formula": "closure(A Omega)=H_phys",
+    "requires": "complete physical observable algebra, appropriate representation",
+    "forbidden_inference": "Finite operator basis does not establish density",
+    "status": "REFERENCE",
+    "source": "standard"
+  },
+  {
+    "id": "S13",
+    "group": "spectrum",
+    "formula": "mu((0,epsilon])>0 for all epsilon>0",
+    "requires": "limiting physical spectral measure, no vacuum atom",
+    "forbidden_inference": "Finite regulator weight can disappear or collapse to zero atom",
+    "status": "REFERENCE",
+    "source": "standard"
+  },
+  {
+    "id": "R01",
+    "group": "limits",
+    "formula": "a ->0, L*a ->infty, T*a ->infty",
+    "requires": "same renormalized physical scale and theory",
+    "forbidden_inference": "N->infty alone not continuum",
+    "status": "REFERENCE",
+    "source": "standard"
+  },
+  {
+    "id": "R02",
+    "group": "limits",
+    "formula": "m/sqrt(sigma)=(am)/(a sqrt(sigma))",
+    "requires": "nonzero calibrated sigma; same scale scheme",
+    "forbidden_inference": "am->0 alone not massless",
+    "status": "IMPLEMENTED",
+    "source": "https://arxiv.org/abs/2106.00364"
+  },
+  {
+    "id": "R03",
+    "group": "limits",
+    "formula": "mu dg/dmu=-b0*g^3-b1*g^5+...; b0=11*N/(48*pi^2); b1=34*N^2/(3*(16*pi^2)^2)",
+    "requires": "pure SU(N), perturbative UV",
+    "forbidden_inference": "Not nonperturbative mass-gap proof",
+    "status": "REFERENCE",
+    "source": "standard"
+  },
+  {
+    "id": "R04",
+    "group": "limits",
+    "formula": "a^2 sigma ->0; m/sqrt(sigma)=m0+c*a^2*sigma+...",
+    "requires": "scaling regime, leading Symanzik ansatz, check alternatives",
+    "forbidden_inference": "Fit intercept not rigorous continuum limit",
+    "status": "REFERENCE",
+    "source": "https://arxiv.org/abs/2106.00364"
+  },
+  {
+    "id": "R05",
+    "group": "limits",
+    "formula": "t0^2 <E(t0)>=c; a/sqrt(t0)=1/sqrt(t0/a^2)",
+    "requires": "gradient flow scheme with fixed c and continuum control",
+    "forbidden_inference": "Flow reference scale not direct gap",
+    "status": "PLANNED",
+    "source": "https://arxiv.org/abs/1006.4518"
+  },
+  {
+    "id": "R06",
+    "group": "limits",
+    "formula": "chi_t=<Q^2>/V (at theta=0, <Q>=0)",
+    "requires": "renormalized topological charge, ergodic sampling",
+    "forbidden_inference": "Frozen topology may bias extrapolation",
+    "status": "PLANNED",
+    "source": "standard"
+  },
+  {
+    "id": "R07",
+    "group": "limits",
+    "formula": "H_n -> H (strong resolvent); control spectral projections and vacuum",
+    "requires": "common Hilbert representation or justified embeddings",
+    "forbidden_inference": "Strong resolvent alone need not preserve lowest nonzero energy",
+    "status": "REFERENCE",
+    "source": "standard"
+  },
+  {
+    "id": "R08",
+    "group": "limits",
+    "formula": "block coarse links by path products; exp(-S_eff)=pushforward exp(-S)",
+    "requires": "gauge-covariant blocking and exact measure pushforward",
+    "forbidden_inference": "One-coupling Wilson action not closed under blocking",
+    "status": "PLANNED",
+    "source": "standard"
+  },
+  {
+    "id": "M01",
+    "group": "statistics",
+    "formula": "tau_int=1/2+sum rho(k); N_eff=N/(2*tau_int)",
+    "requires": "stationary chain, autocorrelation window control",
+    "forbidden_inference": "Sweeps are not independent samples",
+    "status": "PLANNED",
+    "source": "standard"
+  },
+  {
+    "id": "M02",
+    "group": "statistics",
+    "formula": "se_J=sqrt((n-1)/n sum (theta_i-theta_bar)^2)",
+    "requires": "delete-one approximately independent blocks, recompute vacuum subtraction",
+    "forbidden_inference": "Nominal intervals not rigorous physical bounds",
+    "status": "IMPLEMENTED",
+    "source": "standard"
+  },
+  {
+    "id": "M03",
+    "group": "statistics",
+    "formula": "train -> freeze -> independent validation",
+    "requires": "disjoint chains/seeds; preregister thresholds",
+    "forbidden_inference": "Do not tune and claim held-out on same data",
+    "status": "IMPLEMENTED",
+    "source": "standard"
+  },
+  {
+    "id": "M04",
+    "group": "statistics",
+    "formula": "conditional factorization over sublattices",
+    "requires": "local action; correct boundary conditioning",
+    "forbidden_inference": "Naive product of averages can bias correlators",
+    "status": "IMPLEMENTED_PILOT",
+    "source": "https://arxiv.org/abs/hep-lat/0108014",
+    "implementation": "multilevel.cpp; conditional slab factorization, fixed spatial boundary links, paired validation; no demonstrated cost advantage against independent ordinary chain"
+  },
+  {
+    "id": "M05",
+    "group": "statistics",
+    "formula": "min/max sum_{E<=e} w_E s.t. w>=0,sum w=1, lower<=K w<=upper",
+    "requires": "positive kernel and finite grid; exact/outer enclosure needed for rigorous exclusion",
+    "forbidden_inference": "Grid infeasibility alone is not continuum spectral exclusion",
+    "status": "IMPLEMENTED",
+    "source": "standard"
+  },
+  {
+    "id": "P01",
+    "group": "proof",
+    "formula": "reflection positivity + reconstruction + regularity + covariance + nontriviality",
+    "requires": "axiomatic continuum limit of same theory",
+    "forbidden_inference": "Finite lattice positivity is not complete reconstruction",
+    "status": "REFERENCE",
+    "source": "https://www.claymath.org/millennium/yang-mills-the-maths-gap/"
+  },
+  {
+    "id": "P02",
+    "group": "proof",
+    "formula": "gap >= inf eig(Ric-2 Hess F)",
+    "requires": "exact positive ground state exp(F), suitable metric and weighted Poincare assumptions",
+    "forbidden_inference": "Approximate F or strong coupling result not continuum proof",
+    "status": "CONDITIONAL",
+    "source": "standard"
+  },
+  {
+    "id": "P03",
+    "group": "proof",
+    "formula": "T F_n=sum_{i+j=n} grad F_i.grad F_j - Haar mean",
+    "requires": "T positive Casimir Laplacian, formal log vacuum recursion",
+    "forbidden_inference": "Formal series not necessarily convergent",
+    "status": "CONDITIONAL",
+    "source": "standard"
+  },
+  {
+    "id": "P04",
+    "group": "proof",
+    "formula": "uniform physical Delta_n>=delta>0 plus spectral limit control",
+    "requires": "same theory and correct vacuum; nontrivial limit",
+    "forbidden_inference": "Finite-volume positive bound alone insufficient",
+    "status": "REFERENCE",
+    "source": "standard"
+  },
+  {
+    "id": "M06",
+    "group": "statistics",
+    "formula": "Var(X)=E[Var(X|B)]+Var(E[X|B])",
+    "requires": "square integrable variable; exact conditional expectation",
+    "forbidden_inference": "finite correlated subupdates need not realize exact Rao-Blackwell variance improvement; compare at equal cost",
+    "status": "IMPLEMENTED_PILOT",
+    "source": "law of total variance"
+  },
+  {
+    "id": "RG_FLOW_GATE",
+    "group": "renormalization",
+    "formula": "t0^2 <E(t0)>=0.1; a1/a2=sqrt((t0/a2^2)/(t0/a1^2))",
+    "requires": "same reference observable; controlled integration, finite volume, autocorrelation and cutoff effects",
+    "forbidden_inference": "flow time is not physical time; crossing alone is not continuum evidence",
+    "status": "PILOT_IMPLEMENTED",
+    "source": "Hirakida et al. PTEP 2019 033B01"
+  },
+  {
+    "id": "MC_OR",
+    "group": "statistics",
+    "formula": "U -> h U^dagger h, h=staple/||staple||",
+    "requires": "fixed neighbors, SU(2), interleave with ergodic heatbath",
+    "forbidden_inference": "preserving action does not establish mixing or better efficiency",
+    "status": "PILOT_IMPLEMENTED",
+    "source": "microcanonical overrelaxation"
+  },
+  {
+    "id": "MC_TOPO",
+    "group": "statistics",
+    "formula": "Q_clover(t) = sum_x (F12.F34-F13.F24+F14.F23)/(2 pi^2), with quaternion clover vectors",
+    "requires": "flowed configuration; convention for overall sign; finite cutoff artifacts",
+    "forbidden_inference": "near-zero charge in small box does not establish topological freezing",
+    "status": "PILOT_IMPLEMENTED",
+    "source": "clover discretization of topological density"
+  },
+  {
+    "id": "RG_W0_YM70",
+    "group": "renormalization",
+    "formula": "W(t)=t*d(t^2<E(t)>)/dt; W(w0^2)=c",
+    "requires": "fixed c and energy definition, bracketed crossing, flow integration, volume and autocorrelation controls",
+    "forbidden_inference": "Derivative scale on same configurations is not independent; missing crossing is not zero mass",
+    "status": "PILOT_EXECUTABLE",
+    "source": "gradient flow scale diagnostic"
+  },
+  {
+    "id": "RG_RATIO_YM70",
+    "group": "renormalization",
+    "formula": "a/sqrt(t0_phys)=1/sqrt(t0/a^2); m sqrt(t0_phys)=(am)*sqrt(t0/a^2)",
+    "requires": "same physical scale definition, controlled volume and continuum extrapolation",
+    "forbidden_inference": "Dimensionless scale calibration alone does not measure mass gap",
+    "status": "RULE",
+    "source": "dimensional analysis"
+  },
+  {
+    "id": "YM71_STATIC",
+    "group": "gauge",
+    "formula": "a V_eff(R,T)=log(<W(R,T-1)>/<W(R,T)>); a V(R)=lim_{T->infty} a V_eff(R,T)",
+    "requires": "positive means, spatial-only smearing, thermal and temporal plateau controls",
+    "forbidden_inference": "static-source energy is not a vacuum-sector mass gap",
+    "status": "PILOT_EXECUTABLE",
+    "source": "https://csnsdoc.ihep.ac.cn/article/doi/10.1088/1674-1137/ad4e24"
+  },
+  {
+    "id": "YM71_CREUTZ",
+    "group": "gauge",
+    "formula": "chi(R,T)=-log(<W(R,T)><W(R-1,T-1)>/(<W(R,T-1)><W(R-1,T)>)); a^2 F_eff=chi",
+    "requires": "R,T>=2, positive means, use R-1/2 midpoint, control volume and excited states",
+    "forbidden_inference": "finite R,T Creutz ratio is not asymptotic string tension; nonzero force is not a proof of mass gap",
+    "status": "PILOT_EXECUTABLE",
+    "source": "standard Creutz ratio"
+  },
+  {
+    "id": "YM71_SOMMER",
+    "group": "renormalization",
+    "formula": "r_c^2 F(r_c)=0.65; r_0^2 F(r_0)=1.65",
+    "requires": "bracketed root at fixed threshold, no extrapolation, control spatial and time separations, tree-level improved distance for precision",
+    "forbidden_inference": "a failed crossing is not evidence of vanishing scale or mass",
+    "status": "PILOT_EXECUTABLE",
+    "source": "https://academic.oup.com/ptep/article/2019/3/033B01/5382257"
+  },
+  {
+    "id": "YM71_SCALE_RATIO",
+    "group": "renormalization",
+    "formula": "sqrt(8*t0)/r_c=sqrt(8*t0/a^2)/(r_c/a); a_B/a_A=(r_c/a_A)/(r_c/a_B)",
+    "requires": "same scale definition and fixed physical theory, paired statistical errors, finite-volume and cutoff control",
+    "forbidden_inference": "agreement of ratios is not continuum existence or a proof of gap",
+    "status": "PILOT_EXECUTABLE",
+    "source": "dimensional analysis"
+  },
+  {
+    "id": "YM72_COSH",
+    "group": "spectrum",
+    "formula": "am_eff(t)=acosh((C(t-1)+C(t+1))/(2 C(t)))",
+    "requires": "positive C in three consecutive time bins; single periodic state for exact mass",
+    "forbidden_inference": "a short effective plateau is not the lowest mass in all sectors",
+    "status": "IMPLEMENTED",
+    "source": "standard"
+  },
+  {
+    "id": "YM72_MRC",
+    "group": "renormalization",
+    "formula": "m*r_c=(am)*(r_c/a)",
+    "requires": "same-ensemble matched physical static-force scale; stable correlation window",
+    "forbidden_inference": "two lattice spacings at finite volume cannot establish continuum limit",
+    "status": "IMPLEMENTED",
+    "source": "standard"
+  },
+  {
+    "id": "YM72_HIDDEN",
+    "group": "spectrum",
+    "formula": "c_eps(t)=(1-eps)c(t)+eps*K(E_low,t,T); |c_eps(t)-c(t)|<=eps",
+    "requires": "normalized positive periodic spectral mixtures; 0<=K,c<=1",
+    "forbidden_inference": "a feasible finite-grid example is not an actual Yang-Mills state",
+    "status": "IMPLEMENTED",
+    "source": "elementary convexity"
+  },
+  {
+    "id": "YM73_INTERVAL",
+    "group": "spectrum",
+    "formula": "K(t,b_i) <= K(t,E) <= K(t,a_i) for E in [a_i,b_i]; mass bin weights give a linear outer relaxation",
+    "requires": "positive periodic spectral mixture; 0<t<=T/2; nonnegative E; infinite tail included",
+    "forbidden_inference": "numerical LP or marginal statistical box is not a rigorous gauge spectrum or continuum proof",
+    "status": "IMPLEMENTED",
+    "source": "elementary monotonicity"
+  },
+  {
+    "id": "YM73_VISIBILITY",
+    "group": "spectrum",
+    "formula": "C(t)=sum_n v_n v_n^T K(E_n,t,T); v_n=0 leaves every measured C(t) unchanged",
+    "requires": "finite operator basis, positive spectral matrix model",
+    "forbidden_inference": "a constructed hidden state is not an actual Yang-Mills eigenstate",
+    "status": "IMPLEMENTED",
+    "source": "linear algebra synthetic control"
+  },
+  {
+    "id": "YM73_RANK",
+    "group": "spectrum",
+    "formula": "retain eigenvalues of normalized C(0) above cutoff*lambda_max; vary cutoff and validate on an independent chain",
+    "requires": "positive training metric and adequate signal; freeze candidate before test",
+    "forbidden_inference": "smaller cutoff need not improve noisy data; discarded directions can contain low energy",
+    "status": "IMPLEMENTED",
+    "source": "numerical GEVP synthetic control"
+  },
+  {
+    "id": "YM74_GRAMMAR",
+    "group": "operators",
+    "formula": "sum over spatial origins and signed cubic orbit of ReTr(product of links)/2",
+    "requires": "closed spatial loop, reverse links adjoint, cubic periodic lattice",
+    "forbidden_inference": "geometric inequivalence does not prove linear independence or spectral completeness",
+    "status": "IMPLEMENTED",
+    "source": "YM74 experiment"
+  },
+  {
+    "id": "YM74_RESIDUAL",
+    "group": "operators",
+    "formula": "R=N-B(B^T Z0 N); B^T Z0 B=I implies B^T Z0 R=0",
+    "requires": "whitened retained old basis; connected standardized C(0) metric",
+    "forbidden_inference": "orthogonal only to retained subspace; weak residual may amplify noise",
+    "status": "IMPLEMENTED",
+    "source": "YM74 experiment"
+  },
+  {
+    "id": "YM74_CROSSVALID",
+    "group": "operators",
+    "formula": "score=min(SNR_fold1,SNR_fold2), freeze and validate on distinct chain",
+    "requires": "predeclared candidate grammar; fold split; nominal block jackknife",
+    "forbidden_inference": "same-chain folds are correlated; selection gain may not generalize",
+    "status": "IMPLEMENTED",
+    "source": "YM74 experiment"
+  },
+  {
+    "id": "YM74_PAIRED",
+    "group": "operators",
+    "formula": "SE(delta)=sqrt((b-1)/b sum_j (delta_j-mean(delta))^2)",
+    "requires": "matched validation configurations and jackknife blocks; frozen directions",
+    "forbidden_inference": "does not account for all autocorrelation, tuning or continuum errors",
+    "status": "IMPLEMENTED",
+    "source": "YM74 experiment"
+  },
+  {
+    "id": "YM75-01",
+    "group": "operators",
+    "formula": "O_ij=y_i*y_j-E[y_i*y_j]",
+    "requires": "centered time-slice scalar observables; finite moments",
+    "forbidden_inference": "nonlinear novelty is not physical spectral novelty",
+    "status": "IMPLEMENTED",
+    "source": "YM75 study75.py"
+  },
+  {
+    "id": "YM75-02",
+    "group": "operators",
+    "formula": "R=P-Y E[Y^T P]",
+    "requires": "training covariance E[Y^T Y]=I, centered standardized P",
+    "forbidden_inference": "orthogonality in training metric only",
+    "status": "IMPLEMENTED",
+    "source": "YM75 study75.py"
+  },
+  {
+    "id": "YM75-03",
+    "group": "operators",
+    "formula": "C_R(t) w=lambda C_R(0) w",
+    "requires": "positive retained metric, lag and rank selected on training folds",
+    "forbidden_inference": "cannot infer all physical energies from observed modes",
+    "status": "IMPLEMENTED",
+    "source": "YM75 study75.py"
+  },
+  {
+    "id": "YM75-04",
+    "group": "operators",
+    "formula": "freeze transform and candidate before fresh hot continuation",
+    "requires": "separate cold/hot RNG chains and predeclared block sizes",
+    "forbidden_inference": "no guarantee of stationarity or simultaneous statistical coverage",
+    "status": "IMPLEMENTED",
+    "source": "YM75 study75.py"
+  },
+  {
+    "id": "YM76-01",
+    "group": "operators",
+    "formula": "m_(d+1)=m_d*z_j; canonical sorted monomial; degree <= 4",
+    "requires": "scalar observables, fixed indices, beam width 4",
+    "forbidden_inference": "bounded grammar is not unrestricted symbolic invention",
+    "status": "IMPLEMENTED",
+    "source": "YM76 study76.py and frozen validation"
+  },
+  {
+    "id": "YM76-02",
+    "group": "operators",
+    "formula": "r=(p-mu)/sd-y E[y^T (p-mu)/sd]; retain Var(r)>=1e-4",
+    "requires": "training-whitened linear space, nonconstant product",
+    "forbidden_inference": "new variance is not new spectral information",
+    "status": "IMPLEMENTED",
+    "source": "YM76 study76.py and frozen validation"
+  },
+  {
+    "id": "YM76-03",
+    "group": "operators",
+    "formula": "accept if both training folds have positive early C, paired delta/SE>=0.5 and SNR gain>=0.1",
+    "requires": "fixed lag, block-8 paired jackknife",
+    "forbidden_inference": "correlated folds and multiple search can overfit; not a significance test",
+    "status": "IMPLEMENTED",
+    "source": "YM76 study76.py and frozen validation"
+  },
+  {
+    "id": "YM76-04",
+    "group": "operators",
+    "formula": "freeze candidate and transformations; do not promote if fresh paired result worsens",
+    "requires": "new samples on separate validation chain; keep all rejected candidates",
+    "forbidden_inference": "failure of a candidate is not exclusion of a physical state",
+    "status": "APPLIED",
+    "source": "YM76 study76.py and frozen validation"
+  },
+  {
+    "id": "YM77-01",
+    "group": "operators",
+    "formula": "S_ab(r)=sum_{x,axis} [delta p_a(x)delta p_b(x+r)+delta p_b(x)delta p_a(x+r)]/(6 V_s)",
+    "requires": "same-time clover plaquettes; periodic cubic lattice; subtract per-slice spatial means",
+    "forbidden_inference": "finite volume, scalar channel only; spatial covariance not spectral gap",
+    "status": "IMPLEMENTED",
+    "source": "YM77 ym77.cpp / study77.py"
+  },
+  {
+    "id": "YM77-02",
+    "group": "operators",
+    "formula": "F_ab(k)=sum_axis Re(P_a(k) conjugate(P_b(k)))/(3 V_s)",
+    "requires": "nonzero integer axial momenta, spatial Fourier transforms, symmetrization",
+    "forbidden_inference": "momentum-pair scalar operator, not single-particle dispersion",
+    "status": "IMPLEMENTED",
+    "source": "YM77 ym77.cpp / study77.py"
+  },
+  {
+    "id": "YM77-03",
+    "group": "operators",
+    "formula": "D_ab(r)=z(S_ab(r+1))-z(S_ab(r))",
+    "requires": "training-standardized features, adjacent separations",
+    "forbidden_inference": "not a physical derivative until scale normalization and continuum analysis",
+    "status": "IMPLEMENTED",
+    "source": "YM77 ym77.cpp / study77.py"
+  },
+  {
+    "id": "YM77-04",
+    "group": "operators",
+    "formula": "shadow beam: p -> p * z_i, retain six best ranked expressions even if rejected",
+    "requires": "fixed grammar, three search stages, independent two-chain cross-validation",
+    "forbidden_inference": "heuristic beam incomplete; cannot infer absence from failure",
+    "status": "IMPLEMENTED",
+    "source": "YM77 ym77.cpp / study77.py"
+  },
+  {
+    "id": "YM77-05",
+    "group": "operators",
+    "formula": "freeze on A/B; compare C(3..5)/C(0) and paired block jackknife on H",
+    "requires": "fresh seed holdout, unchanged transforms, report block sensitivity",
+    "forbidden_inference": "nominal errors, not uniform spectral or continuum bounds",
+    "status": "IMPLEMENTED",
+    "source": "YM77 ym77.cpp / study77.py"
+  },
+  {
+    "id": "YM78-01",
+    "group": "gauge",
+    "formula": "F_clover -> G F_clover G^-1; B_i=F_jk, E_i=F_i4",
+    "requires": "oriented clover and imaginary quaternion components",
+    "forbidden_inference": "bare lattice proxy, not normalized continuum field",
+    "status": "IMPLEMENTED",
+    "source": "YM78 ym78.cpp / study78.py"
+  },
+  {
+    "id": "YM78-02",
+    "group": "symmetry",
+    "formula": "M_ij=B_i dot B_j; symmetric tensor=A1+ ⊕ E+ ⊕ T2+",
+    "requires": "cubic spatial symmetry, summed time slice",
+    "forbidden_inference": "cubic irrep is not unique continuum spin",
+    "status": "IMPLEMENTED",
+    "source": "YM78 ym78.cpp / study78.py"
+  },
+  {
+    "id": "YM78-03",
+    "group": "symmetry",
+    "formula": "q_proxy=sum_i B_i dot E_i",
+    "requires": "oriented magnetic and electric clovers",
+    "forbidden_inference": "not integer or renormalized topological charge",
+    "status": "IMPLEMENTED",
+    "source": "YM78 ym78.cpp / study78.py"
+  },
+  {
+    "id": "YM78-04",
+    "group": "symmetry",
+    "formula": "q_proxy spatial parity and time reflection odd",
+    "requires": "correct orientation, disjoint time support for sign test",
+    "forbidden_inference": "ordinary positive correlator kernel cannot be assumed",
+    "status": "IMPLEMENTED",
+    "source": "YM78 ym78.cpp / study78.py"
+  },
+  {
+    "id": "YM78-05",
+    "group": "center",
+    "formula": "P_i=Tr(prod U_i)/2; P_i -> z_i P_i",
+    "requires": "periodic spatial torus, SU(2) center",
+    "forbidden_inference": "winding energy not local mass gap",
+    "status": "IMPLEMENTED",
+    "source": "YM78 ym78.cpp / study78.py"
+  },
+  {
+    "id": "YM78-06",
+    "group": "composition",
+    "formula": "O_R * S_A1 -> O_R",
+    "requires": "invariant scalar S and typed irrep R, shared normalization across components",
+    "forbidden_inference": "does not span all operators in R",
+    "status": "IMPLEMENTED",
+    "source": "YM78 ym78.cpp / study78.py"
+  },
+  {
+    "id": "YM78-07",
+    "group": "composition",
+    "formula": "sum_alpha O_R,alpha P_R,alpha -> scalar",
+    "requires": "same orthonormal irrep basis and compatible center charges",
+    "forbidden_inference": "nonlocal winding pair may overlap finite-volume states",
+    "status": "IMPLEMENTED",
+    "source": "YM78 ym78.cpp / study78.py"
+  },
+  {
+    "id": "YM78-08",
+    "group": "validation",
+    "formula": "freeze A/B before H; compare signed late correlation and paired jackknife",
+    "requires": "disjoint simulation chains for train/holdout; block sensitivity",
+    "forbidden_inference": "nominal errors; not continuum proof",
+    "status": "IMPLEMENTED",
+    "source": "YM78 ym78.cpp / study78.py"
+  },
+  {
+    "id": "YM79-01",
+    "group": "volume",
+    "formula": "L_phys=aL; fix beta and T when varying L",
+    "requires": "same action, coupling and temporal extent",
+    "forbidden_inference": "not continuum extrapolation",
+    "status": "IMPLEMENTED",
+    "source": "YM79 ym79.cpp / study79.py / audit79.py"
+  },
+  {
+    "id": "YM79-02",
+    "group": "center",
+    "formula": "P_i -> z_i P_i; P_i^2 -> P_i^2",
+    "requires": "independent spatial Z2 center charges",
+    "forbidden_inference": "neutral squared winding is not an identified two-torelon eigenstate",
+    "status": "IMPLEMENTED",
+    "source": "YM79 ym79.cpp / study79.py / audit79.py"
+  },
+  {
+    "id": "YM79-03",
+    "group": "spectrum",
+    "formula": "C(t)/C(t+1)=cosh[(T/2-t)aE]/cosh[(T/2-t-1)aE]",
+    "requires": "positive decreasing correlation in a single periodic exponential approximation",
+    "forbidden_inference": "effective energy not certified eigenvalue; invalid ratio => unresolved",
+    "status": "IMPLEMENTED",
+    "source": "YM79 ym79.cpp / study79.py / audit79.py"
+  },
+  {
+    "id": "YM79-04",
+    "group": "validation",
+    "formula": "freeze shared operator coefficients across volumes using A; evaluate H",
+    "requires": "disjoint seeds and starts; same model across L",
+    "forbidden_inference": "nominal uncertainty only; no guarantee of equilibration",
+    "status": "IMPLEMENTED",
+    "source": "YM79 ym79.cpp / study79.py / audit79.py"
+  },
+  {
+    "id": "YM79-05",
+    "group": "volume",
+    "formula": "compare constant, sL, sL-pi/(3L) by held-out weighted prediction loss",
+    "requires": "one fitted parameter per template; finite positive uncertainty; string correction relevant to winding long-string regime",
+    "forbidden_inference": "template comparison not proof of confinement or precision string tension",
+    "status": "IMPLEMENTED",
+    "source": "YM79 ym79.cpp / study79.py / audit79.py"
+  },
+  {
+    "id": "YM79-06",
+    "group": "statistics",
+    "formula": "block jackknife; separately audit center mean and centering sensitivity",
+    "requires": "blocks approximately independent; center symmetric ensemble for zero mean",
+    "forbidden_inference": "small samples and center nonmixing can bias results",
+    "status": "IMPLEMENTED",
+    "source": "YM79 ym79.cpp / study79.py / audit79.py"
+  },
+  {
+    "id": "YM79-07",
+    "group": "composition",
+    "formula": "sum_i P_i^2 is A1+; traceless diagonal differences are E+",
+    "requires": "cubic permutations and center flips; same smearing level",
+    "forbidden_inference": "cross-correlation does not identify physical eigenstates",
+    "status": "IMPLEMENTED",
+    "source": "YM79 ym79.cpp / study79.py / audit79.py"
+  },
+  {
+    "id": "YM80-01",
+    "group": "design",
+    "formula": "D_ij=(E_i-E_j)^2/(sigma_pred^2+sigma_i^2+sigma_j^2)",
+    "requires": "frozen predictions, approximate variance model",
+    "forbidden_inference": "score is heuristic not calibrated information gain",
+    "status": "IMPLEMENTED",
+    "source": "YM80 plan80.py / grammar80.py / evaluate80.py"
+  },
+  {
+    "id": "YM80-02",
+    "group": "design",
+    "formula": "maximize mean_t min_ij D_ij subject to site sweep budget",
+    "requires": "finite candidate list and fixed measurement schedule",
+    "forbidden_inference": "not globally optimal experiment",
+    "status": "IMPLEMENTED",
+    "source": "YM80 plan80.py / grammar80.py / evaluate80.py"
+  },
+  {
+    "id": "YM80-03",
+    "group": "composition",
+    "formula": "E(L)=sum_p c_p L^p, p in {-1,0,1}, at most two terms",
+    "requires": "weighted fit to A, historical H for ranking, positive integer scan",
+    "forbidden_inference": "small sample and descriptive form, not physical derivation",
+    "status": "IMPLEMENTED",
+    "source": "YM80 plan80.py / grammar80.py / evaluate80.py"
+  },
+  {
+    "id": "YM80-04",
+    "group": "statistics",
+    "formula": "E_comb=sum E_i/se_i^2 / sum 1/se_i^2",
+    "requires": "independent chains, nominal valid jackknife errors",
+    "forbidden_inference": "equilibration and systematic errors not controlled by combination",
+    "status": "IMPLEMENTED",
+    "source": "YM80 plan80.py / grammar80.py / evaluate80.py"
+  },
+  {
+    "id": "YM80-05",
+    "group": "decision",
+    "formula": "abstain when ratios invalid; inspect model ranking across lags and blocks",
+    "requires": "frozen model predictions and diagnostics",
+    "forbidden_inference": "heuristic stability not proof or significance",
+    "status": "IMPLEMENTED",
+    "source": "YM80 plan80.py / grammar80.py / evaluate80.py"
+  },
+  {
+    "id": "YM81-01",
+    "group": "statistics",
+    "formula": "Rhat = max(rank-normalized split Rhat, folded rank-normalized split Rhat)",
+    "requires": "multiple equal-length chains, split halves; monitored scalar observables",
+    "forbidden_inference": "small Rhat is not proof of equilibration",
+    "status": "IMPLEMENTED",
+    "source": "YM81 analysis81.py / protocol81.json"
+  },
+  {
+    "id": "YM81-02",
+    "group": "decision",
+    "formula": "if any monitored Rhat > 1.05 or undefined: skip 256 sweeps then measure 96; else skip 64 then measure 128",
+    "requires": "frozen finite budget and four independently seeded chains",
+    "forbidden_inference": "not a calibrated test or optimal schedule",
+    "status": "IMPLEMENTED",
+    "source": "YM81 analysis81.py / protocol81.json"
+  },
+  {
+    "id": "YM81-03",
+    "group": "statistics",
+    "formula": "E_eff(t) solves cosh ratio; recompute all energies after deleting each within-chain block",
+    "requires": "equal-length chains, periodic T=16, positive decreasing ratio",
+    "forbidden_inference": "finite T effective energy not necessarily asymptotic eigenvalue",
+    "status": "IMPLEMENTED",
+    "source": "YM81 analysis81.py / protocol81.json"
+  },
+  {
+    "id": "YM81-04",
+    "group": "statistics",
+    "formula": "delta=E_eff(3)-E_eff(2); SE_delta via paired block jackknife; require interval inside [-0.10,0.10]",
+    "requires": "frozen practical tolerance, valid replicates, approximate independent blocks",
+    "forbidden_inference": "non-rejection of a difference is not equivalence; nominal interval not rigorous bound",
+    "status": "IMPLEMENTED",
+    "source": "YM81 analysis81.py / protocol81.json"
+  },
+  {
+    "id": "YM81-05",
+    "group": "decision",
+    "formula": "audit -> plateau -> model sensitivity -> extend volume and scale",
+    "requires": "ordered diagnostic gates; frozen models; no reuse of final measurements to tune current decision",
+    "forbidden_inference": "cannot certify a continuum mass gap or universal law",
+    "status": "IMPLEMENTED",
+    "source": "YM81 analysis81.py / protocol81.json"
+  },
+  {
+    "id": "YM82-01",
+    "group": "spectrum",
+    "formula": "K(E,t)=cosh((T/2-t)E)/cosh(TE/2); C=sum w K, w>=0,sum w=1",
+    "requires": "finite periodic vacuum-dominated ansatz",
+    "forbidden_inference": "Not an exact general finite-temperature spectral decomposition",
+    "status": "IMPLEMENTED",
+    "source": "YM82 analysis82.py / audit82.py / protocol82.json"
+  },
+  {
+    "id": "YM82-02",
+    "group": "statistics",
+    "formula": "shrink covariance toward diagonal; whiten residuals; fit bounded positive mixture from multiple starts",
+    "requires": "block jackknife moments and selected shrinkage",
+    "forbidden_inference": "Nonlinear minimum not guaranteed global; loss not calibrated chi-square",
+    "status": "IMPLEMENTED",
+    "source": "YM82 analysis82.py / audit82.py / protocol82.json"
+  },
+  {
+    "id": "YM82-03",
+    "group": "decision",
+    "formula": "leave one chain out -> freeze model fits -> predict continuation",
+    "requires": "no new-data refitting; continuation retains past history",
+    "forbidden_inference": "Not independent fresh ensemble or confirmatory blind benchmark",
+    "status": "IMPLEMENTED",
+    "source": "YM82 analysis82.py / audit82.py / protocol82.json"
+  },
+  {
+    "id": "YM82-04",
+    "group": "spectrum",
+    "formula": "q=exp(-E); interval kernel endpoints bound moments; optimize low-energy mass with LP",
+    "requires": "nonnegative normalized mixture; monotone kernel; numerical LP",
+    "forbidden_inference": "Outer feasibility alone not a true witness; nominal intervals not joint confidence",
+    "status": "IMPLEMENTED",
+    "source": "YM82 analysis82.py / audit82.py / protocol82.json"
+  },
+  {
+    "id": "YM82-05",
+    "group": "proof",
+    "formula": "K(E,t) decreases in E; endpoint compatibility implies compatibility for all intermediate E at fixed weight",
+    "requires": "positive periodic ansatz; fixed base spectrum and weight; checked endpoint inequalities",
+    "forbidden_inference": "Compatibility of models is not construction of physical states",
+    "status": "IMPLEMENTED",
+    "source": "YM82 analysis82.py / audit82.py / protocol82.json"
+  },
+  {
+    "id": "YM83-01",
+    "group": "spectrum",
+    "formula": "C_ij(t)=<O_i(t) O_j(0)>; C(t)=integral K(E,t) dW(E)",
+    "requires": "common symmetry sector; vacuum-dominated positive matrix-valued spectral ansatz; real symmetric correlations",
+    "forbidden_inference": "No full thermal trace or full spectrum claim",
+    "status": "IMPLEMENTED",
+    "source": "YM83 analysis83.py / audit83.py / protocol83.json"
+  },
+  {
+    "id": "YM83-02",
+    "group": "algebra",
+    "formula": "M^T C_train(0) M=I; O_d=O M d",
+    "requires": "positive definite training metric; freeze M and d before validation",
+    "forbidden_inference": "Training normalization does not impose identity on future data",
+    "status": "IMPLEMENTED",
+    "source": "YM83 analysis83.py / audit83.py / protocol83.json"
+  },
+  {
+    "id": "YM83-03",
+    "group": "spectrum",
+    "formula": "W_j PSD implies d^T W_j d >=0; Kmin d^T W_j d <= projected bin moment <= Kmax d^T W_j d",
+    "requires": "nonnegative measure; monotone periodic kernel; finite directional relaxation",
+    "forbidden_inference": "Feasible LP not sufficient for PSD spectrum; numerical result not exact certificate",
+    "status": "IMPLEMENTED",
+    "source": "YM83 analysis83.py / audit83.py / protocol83.json"
+  },
+  {
+    "id": "YM83-04",
+    "group": "spectrum",
+    "formula": "min/max trace low-bin mass with shared directional constraints; divide by upper/lower total trace",
+    "requires": "all bins covering energy cut; conditional pointwise intervals; same fixed basis",
+    "forbidden_inference": "Trace weight is basis dependent and cannot bound invisible states",
+    "status": "IMPLEMENTED",
+    "source": "YM83 analysis83.py / audit83.py / protocol83.json"
+  },
+  {
+    "id": "YM83-05",
+    "group": "statistics",
+    "formula": "min k subject to necessary spectral inequalities and mu-k*SE <= moments <= mu+k*SE",
+    "requires": "diagnostic after frozen primary analysis; positive SE; linear relaxation",
+    "forbidden_inference": "Not calibrated confidence or justification to accept adjusted bands",
+    "status": "IMPLEMENTED",
+    "source": "YM83 analysis83.py / audit83.py / protocol83.json"
+  },
+  {
+    "id": "YM83-06",
+    "group": "proof",
+    "formula": "positive rank-one spectral dictionary: W=sum w d d^T, w>=0; compare endpoints of low E family",
+    "requires": "fixed finite candidate directions and energy grid; verified numerical feasibility",
+    "forbidden_inference": "Infeasible inner dictionary does not disprove general measure",
+    "status": "IMPLEMENTED",
+    "source": "YM83 analysis83.py / audit83.py / protocol83.json"
+  },
+  {
+    "id": "YM84-01",
+    "group": "thermal",
+    "formula": "Z=sum q^n=1/(1-q); q=exp(-h nu/kT)",
+    "requires": "quantized independent canonical oscillator",
+    "forbidden_inference": "No classical derivation of quantization",
+    "status": "ANALYTIC",
+    "source": "YM84 blackbody.py / ym84.py / cert84.py / README_YM84.md"
+  },
+  {
+    "id": "YM84-02",
+    "group": "thermal",
+    "formula": "<n>=q d log Z/dq=q/(1-q)",
+    "requires": "0<q<1; canonical weights",
+    "forbidden_inference": "Not arbitrary nonequilibrium distribution",
+    "status": "IMPLEMENTED",
+    "source": "YM84 blackbody.py / ym84.py / cert84.py / README_YM84.md"
+  },
+  {
+    "id": "YM84-03",
+    "group": "thermal",
+    "formula": "g(nu)=8 pi nu^2/c^3; u_nu=g h nu <n>",
+    "requires": "free photons, continuum mode density, two polarizations",
+    "forbidden_inference": "Not a massive interacting gas",
+    "status": "IMPLEMENTED",
+    "source": "YM84 blackbody.py / ym84.py / cert84.py / README_YM84.md"
+  },
+  {
+    "id": "YM84-04",
+    "group": "thermal",
+    "formula": "f(x)=A x^p / D(bx); search D in {1,exp,exp-1,exp+1}",
+    "requires": "specified dimensionless grammar; independent evaluation points",
+    "forbidden_inference": "Synthetic recovery not new discovery",
+    "status": "IMPLEMENTED",
+    "source": "YM84 blackbody.py / ym84.py / cert84.py / README_YM84.md"
+  },
+  {
+    "id": "YM84-05",
+    "group": "thermal",
+    "formula": "B_nu=c u_nu/(4 pi); B_lambda=B_nu c/lambda^2",
+    "requires": "isotropic radiation; spectral Jacobian",
+    "forbidden_inference": "Frequency peak is not wavelength peak",
+    "status": "ANALYTIC",
+    "source": "YM84 blackbody.py / ym84.py / cert84.py / README_YM84.md"
+  },
+  {
+    "id": "YM84-06",
+    "group": "thermal",
+    "formula": "x_peak=p(1-exp(-x)); p=3 or 5",
+    "requires": "Planck spectrum in frequency or wavelength",
+    "forbidden_inference": "Peaks differ under variable change",
+    "status": "IMPLEMENTED",
+    "source": "YM84 blackbody.py / ym84.py / cert84.py / README_YM84.md"
+  },
+  {
+    "id": "YM84-07",
+    "group": "thermal",
+    "formula": "integral f dx=pi^4/15; M=sigma T^4",
+    "requires": "ideal blackbody; full spectrum",
+    "forbidden_inference": "Real bodies may have emissivity below 1",
+    "status": "IMPLEMENTED",
+    "source": "YM84 blackbody.py / ym84.py / cert84.py / README_YM84.md"
+  },
+  {
+    "id": "YM84-08",
+    "group": "thermal",
+    "formula": "lambda_peak T=hc/(k x_lambda)",
+    "requires": "Planck wavelength spectrum",
+    "forbidden_inference": "Not frequency peak transformed directly",
+    "status": "IMPLEMENTED",
+    "source": "YM84 blackbody.py / ym84.py / cert84.py / README_YM84.md"
+  },
+  {
+    "id": "YM84-09",
+    "group": "thermal",
+    "formula": "x<<1 RJ; x>>1 Wien",
+    "requires": "asymptotic regimes",
+    "forbidden_inference": "RJ UV integral divergent",
+    "status": "ANALYTIC",
+    "source": "YM84 blackbody.py / ym84.py / cert84.py / README_YM84.md"
+  },
+  {
+    "id": "YM84-10",
+    "group": "statistics",
+    "formula": "alpha_m=alpha/m; t_(1-alpha/(2m))",
+    "requires": "valid marginal coverage; approximate stationary independent blocks here",
+    "forbidden_inference": "No established simultaneous physical coverage",
+    "status": "IMPLEMENTED",
+    "source": "YM84 blackbody.py / ym84.py / cert84.py / README_YM84.md"
+  },
+  {
+    "id": "YM84-11",
+    "group": "proof",
+    "formula": "|W_ij| <= (W_ii+W_jj)/2",
+    "requires": "nonnegative e_i +/- e_j projections",
+    "forbidden_inference": "Finite-direction positivity not PSD equivalence",
+    "status": "IMPLEMENTED",
+    "source": "YM84 blackbody.py / ym84.py / cert84.py / README_YM84.md"
+  },
+  {
+    "id": "YM84-12",
+    "group": "proof",
+    "formula": "c^T W <= y^T b + delta trace_upper; y>=0",
+    "requires": "exact rational inequalities; residual bound; nonnegative diagonal",
+    "forbidden_inference": "Conditional on intervals and model",
+    "status": "IMPLEMENTED",
+    "source": "YM84 blackbody.py / ym84.py / cert84.py / README_YM84.md"
+  },
+  {
+    "id": "YM84-13",
+    "group": "proof",
+    "formula": "0.9 <= exp(-.1) <= .905",
+    "requires": "Taylor alternating bounds; rational cut enclosure",
+    "forbidden_inference": "Conservative bins may widen bounds",
+    "status": "IMPLEMENTED",
+    "source": "YM84 blackbody.py / ym84.py / cert84.py / README_YM84.md"
+  },
+  {
+    "id": "YM84-14",
+    "group": "proof",
+    "formula": "negative upper projection at t implies no positive spectral model",
+    "requires": "positive kernel, nonnegative projected measure",
+    "forbidden_inference": "Not physical contradiction from noisy bands",
+    "status": "IMPLEMENTED",
+    "source": "YM84 blackbody.py / ym84.py / cert84.py / README_YM84.md"
+  },
+  {
+    "id": "YM85-01",
+    "group": "oscillator",
+    "formula": "E_n=hbar*omega*(n+s)",
+    "requires": "fixed oscillator spectrum; s is a common shift",
+    "forbidden_inference": "Does not establish absolute vacuum energy",
+    "status": "IMPLEMENTED",
+    "source": "YM85 vacuum85.py / README_YM85.md"
+  },
+  {
+    "id": "YM85-02",
+    "group": "statistical_physics",
+    "formula": "p_n(E_n+C)=p_n(E_n)",
+    "requires": "C independent of n; normalized canonical distribution at T>0",
+    "forbidden_inference": "A parameter-dependent common shift can affect generalized forces",
+    "status": "IMPLEMENTED",
+    "source": "YM85 vacuum85.py / README_YM85.md"
+  },
+  {
+    "id": "YM85-03",
+    "group": "statistical_physics",
+    "formula": "<E>=hbar*omega*(s+1/expm1(hbar*omega/kT))",
+    "requires": "oscillator, canonical ensemble",
+    "forbidden_inference": "The zero-point term is not radiated thermal energy",
+    "status": "IMPLEMENTED",
+    "source": "YM85 vacuum85.py / README_YM85.md"
+  },
+  {
+    "id": "YM85-04",
+    "group": "vacuum",
+    "formula": "u_0(s,p)=hbar*c*Gamma(4/p)/(2*pi^2*p*s^4)",
+    "requires": "free electromagnetic modes, regulator exp(-(s*k)^p), p>0",
+    "forbidden_inference": "Regulated absolute density depends on regulator; no gravitational prediction",
+    "status": "IMPLEMENTED",
+    "source": "YM85 vacuum85.py / README_YM85.md"
+  },
+  {
+    "id": "YM85-05",
+    "group": "casimir",
+    "formula": "t=pi*s/a; R_p(x)=exp(-x^p)",
+    "requires": "ideal parallel perfect conductors; T=0; fixed physical cutoff s",
+    "forbidden_inference": "Not a model of finite real conductivity",
+    "status": "IMPLEMENTED",
+    "source": "YM85 vacuum85.py / README_YM85.md"
+  },
+  {
+    "id": "YM85-06",
+    "group": "casimir",
+    "formula": "E*a^3/(hbar*c)=pi^2/2*(sum_prime int_n^infty q^2*R_p(t*q)dq-int_0^infty q^3*R_p(t*q)dq)",
+    "requires": "two transverse polarizations except one at n=0; same bulk regulator; ideal plates",
+    "forbidden_inference": "Finite cutoff difference is not universal",
+    "status": "IMPLEMENTED",
+    "source": "YM85 vacuum85.py / README_YM85.md"
+  },
+  {
+    "id": "YM85-07",
+    "group": "casimir",
+    "formula": "P*a^4/(hbar*c)=-pi^2/2*(sum n^3*R_p(t*n)-int_0^infty q^3*R_p(t*q)dq)",
+    "requires": "pressure from derivative at fixed physical s; same premises",
+    "forbidden_inference": "Differentiating at fixed dimensionless t at nonzero cutoff changes result",
+    "status": "IMPLEMENTED",
+    "source": "YM85 vacuum85.py / README_YM85.md"
+  },
+  {
+    "id": "YM85-08",
+    "group": "symbolic",
+    "formula": "sum_{n>=1} n^3*q^n=q*(1+4*q+q^2)/(1-q)^4",
+    "requires": "|q|<1; apply q*d/dq three times to q/(1-q)",
+    "forbidden_inference": "Finite part alone not a general proof of regulator independence",
+    "status": "IMPLEMENTED",
+    "source": "YM85 vacuum85.py / README_YM85.md"
+  },
+  {
+    "id": "YM85-09",
+    "group": "casimir",
+    "formula": "lim_{t->0}(sum n^3*exp(-t*n)-6/t^4)=1/120",
+    "requires": "exponential regulator; analytic expansion",
+    "forbidden_inference": "Not a Yang-Mills gap bound",
+    "status": "IMPLEMENTED",
+    "source": "YM85 vacuum85.py / README_YM85.md"
+  },
+  {
+    "id": "YM85-10",
+    "group": "casimir",
+    "formula": "P_ideal=-pi^2*hbar*c/(240*a^4)",
+    "requires": "zero temperature infinite perfect parallel conductors",
+    "forbidden_inference": "No universal formula for arbitrary geometry/materials",
+    "status": "IMPLEMENTED",
+    "source": "YM85 vacuum85.py / README_YM85.md"
+  },
+  {
+    "id": "YM85-11",
+    "group": "transfer",
+    "formula": "I=int_0^infty x^3/(exp(x)-1) dx; P_ideal*a^4/(hbar*c)=-I/(16*pi^2)",
+    "requires": "Planck and ideal Lifshitz kernels; changes of variables",
+    "forbidden_inference": "Common integral does not prove shared microscopic thermal mechanism",
+    "status": "IMPLEMENTED",
+    "source": "YM85 vacuum85.py / README_YM85.md"
+  },
+  {
+    "id": "YM85-12",
+    "group": "transfer",
+    "formula": "P_ideal(a)=-u_blackbody(T_star); T_star=hbar*c/(2*a*kB)",
+    "requires": "ideal zero-T Casimir pressure and 3D thermal photon energy density",
+    "forbidden_inference": "T_star is a mathematical scale, not physical temperature of vacuum; thermal pressure=u/3",
+    "status": "IMPLEMENTED",
+    "source": "YM85 vacuum85.py / README_YM85.md"
+  },
+  {
+    "id": "YM85-13",
+    "group": "numerics",
+    "formula": "fit y(t)=b0+sum b_j*t^j; rank by training leave-one-out",
+    "requires": "restricted candidate exponents 1..6; holdout smaller t",
+    "forbidden_inference": "Numerical extrapolation is not rigorous continuum proof",
+    "status": "IMPLEMENTED",
+    "source": "YM85 vacuum85.py / README_YM85.md"
+  },
+  {
+    "id": "YM86-01",
+    "group": "gravity",
+    "formula": "G_mu_nu+Lambda*g_mu_nu=(8*pi*G/c^4)*T_mu_nu",
+    "requires": "Einstein gravity; SI energy density",
+    "forbidden_inference": "Not derivation of quantum gravity",
+    "status": "REFERENCE",
+    "source": "YM86 vacuum86.py / gap_shift86.py / README_YM86.md"
+  },
+  {
+    "id": "YM86-02",
+    "group": "symmetry",
+    "formula": "J^T*T+T*J=0 for all six Lorentz generators",
+    "requires": "symmetric constant covariant tensor, flat orthonormal frame",
+    "forbidden_inference": "Not all curved-space or boundary states Lorentz invariant",
+    "status": "IMPLEMENTED",
+    "source": "YM86 vacuum86.py / gap_shift86.py / README_YM86.md"
+  },
+  {
+    "id": "YM86-03",
+    "group": "vacuum",
+    "formula": "T_vac=-u*g; p=-u",
+    "requires": "Lorentz invariant homogeneous vacuum in Minkowski spacetime",
+    "forbidden_inference": "Does not determine u",
+    "status": "IMPLEMENTED",
+    "source": "YM86 vacuum86.py / gap_shift86.py / README_YM86.md"
+  },
+  {
+    "id": "YM86-04",
+    "group": "vacuum",
+    "formula": "Lorentz invariance and trace(T)=0 imply T=0",
+    "requires": "four dimensional homogeneous rank-two stress tensor",
+    "forbidden_inference": "Not a renormalization prescription or trace anomaly calculation",
+    "status": "IMPLEMENTED",
+    "source": "YM86 vacuum86.py / gap_shift86.py / README_YM86.md"
+  },
+  {
+    "id": "YM86-05",
+    "group": "vacuum",
+    "formula": "p_mode=u_mode/3",
+    "requires": "isotropic free massless modes with spatial momentum cutoff",
+    "forbidden_inference": "Cutoff selects preferred frame; not covariantly renormalized vacuum stress",
+    "status": "IMPLEMENTED",
+    "source": "YM86 vacuum86.py / gap_shift86.py / README_YM86.md"
+  },
+  {
+    "id": "YM86-06",
+    "group": "casimir",
+    "formula": "u_C=P_C/3; p_x=p_y=-u_C; p_z=3*u_C",
+    "requires": "ideal parallel plates at T=0; local ideal EM stress",
+    "forbidden_inference": "Not total conserved apparatus stress, not dark energy",
+    "status": "REFERENCE",
+    "source": "YM86 vacuum86.py / gap_shift86.py / README_YM86.md"
+  },
+  {
+    "id": "YM86-07",
+    "group": "gravity",
+    "formula": "Lambda_eff=Lambda_bare+8*pi*G*u_vac/c^4",
+    "requires": "constant vacuum term proportional to metric",
+    "forbidden_inference": "Only effective sum observable in this model",
+    "status": "IMPLEMENTED",
+    "source": "YM86 vacuum86.py / gap_shift86.py / README_YM86.md"
+  },
+  {
+    "id": "YM86-08",
+    "group": "cosmology",
+    "formula": "H^2/H0^2=Omega_m/b^3+Omega_r/b^4+Omega_Lambda_eff",
+    "requires": "spatially flat FLRW, conserved dust and radiation, b scale factor",
+    "forbidden_inference": "Not fit to cosmological observations",
+    "status": "REFERENCE",
+    "source": "YM86 vacuum86.py / gap_shift86.py / README_YM86.md"
+  },
+  {
+    "id": "YM86-09",
+    "group": "identifiability",
+    "formula": "A*v=0 -> A*(theta+d*v)=A*theta",
+    "requires": "linear forward map; d arbitrary",
+    "forbidden_inference": "No ability to estimate separate parameters along null direction",
+    "status": "IMPLEMENTED",
+    "source": "YM86 vacuum86.py / gap_shift86.py / README_YM86.md"
+  },
+  {
+    "id": "YM86-10",
+    "group": "units",
+    "formula": "l_P=sqrt(hbar*G/c^3); u_P=c^7/(hbar*G^2)",
+    "requires": "dimension grammar from hbar,c,G",
+    "forbidden_inference": "Planck scale not a vacuum-energy prediction",
+    "status": "IMPLEMENTED",
+    "source": "YM86 vacuum86.py / gap_shift86.py / README_YM86.md"
+  },
+  {
+    "id": "YM86-11",
+    "group": "units",
+    "formula": "u_Lambda=Lambda*c^4/(8*pi*G); Lambda*l_P^2 dimensionless",
+    "requires": "GR normalization and dimensional solve",
+    "forbidden_inference": "Dimensional analysis alone does not determine numerical factor or Lambda",
+    "status": "IMPLEMENTED",
+    "source": "YM86 vacuum86.py / gap_shift86.py / README_YM86.md"
+  },
+  {
+    "id": "YM86-12",
+    "group": "transfer",
+    "formula": "a_match=(pi^2*hbar*c/(240*u_Lambda))^(1/4)",
+    "requires": "ideal Casimir normal pressure magnitude equal to positive reference u_Lambda",
+    "forbidden_inference": "Equal magnitude does not imply common stress tensor or physical origin",
+    "status": "IMPLEMENTED",
+    "source": "YM86 vacuum86.py / gap_shift86.py / README_YM86.md"
+  },
+  {
+    "id": "YM86-13",
+    "group": "spectrum",
+    "formula": "H_shift=H+C*I -> Delta_shift=Delta",
+    "requires": "constant scalar shift, same Hilbert space and domain",
+    "forbidden_inference": "Does not prove a positive gap or establish a gravitational vacuum energy",
+    "status": "IMPLEMENTED",
+    "source": "YM86 vacuum86.py / gap_shift86.py / README_YM86.md"
+  }
+]

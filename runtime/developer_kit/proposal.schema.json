@@ -1,0 +1,193 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DRNAS conversation proposal 1.0",
+  "description": "Structural envelope only. Runtime enforces current engine/module allowlists, finite values and depth. Each engine validates its inner task.",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "user_message",
+        "action",
+        "summary",
+        "assumptions",
+        "task"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "user_message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000
+        },
+        "action": {
+          "const": "execute"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "assumptions": {
+          "type": "array",
+          "maxItems": 32,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          }
+        },
+        "task": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "source_text"
+              ],
+              "properties": {
+                "kind": {
+                  "const": "core"
+                },
+                "source_text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1000000
+                },
+                "mode": {
+                  "type": "string",
+                  "maxLength": 80
+                },
+                "memory_only": {
+                  "type": "boolean"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "engine",
+                "task"
+              ],
+              "properties": {
+                "kind": {
+                  "const": "genesis"
+                },
+                "engine": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4000
+                },
+                "task": {
+                  "type": "object"
+                },
+                "memory_only": {
+                  "type": "boolean"
+                },
+                "adaptive": {
+                  "type": "boolean"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "engine",
+                "task"
+              ],
+              "properties": {
+                "kind": {
+                  "const": "genesis_research"
+                },
+                "engine": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4000
+                },
+                "task": {
+                  "type": "object"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "module"
+              ],
+              "properties": {
+                "kind": {
+                  "const": "ym"
+                },
+                "module": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4000
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind"
+              ],
+              "properties": {
+                "kind": {
+                  "const": "ym130_bridge"
+                },
+                "max_shapes": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 16
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "user_message",
+        "action",
+        "questions"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "user_message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000
+        },
+        "action": {
+          "const": "clarify"
+        },
+        "questions": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          }
+        }
+      }
+    }
+  ]
+}

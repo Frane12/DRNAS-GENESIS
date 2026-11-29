@@ -1,0 +1,222 @@
+{
+  "status": "DERIVED",
+  "steps": [
+    {
+      "op": "law",
+      "id": "em.faraday:0",
+      "equation": "B0__t - E1__z + E2__y"
+    },
+    {
+      "op": "law",
+      "id": "em.faraday:1",
+      "equation": "B1__t + E0__z - E2__x"
+    },
+    {
+      "op": "law",
+      "id": "em.faraday:2",
+      "equation": "B2__t - E0__y + E1__x"
+    },
+    {
+      "op": "law",
+      "id": "em.energy:0",
+      "equation": "B0**2/(2*mu) + B1**2/(2*mu) + B2**2/(2*mu) + E0**2*epsilon/2 + E1**2*epsilon/2 + E2**2*epsilon/2 - U"
+    },
+    {
+      "op": "law",
+      "id": "em.flux:0",
+      "equation": "B1*E2/mu - B2*E1/mu + Sflux0"
+    },
+    {
+      "op": "law",
+      "id": "em.flux:1",
+      "equation": "-B0*E2/mu + B2*E0/mu + Sflux1"
+    },
+    {
+      "op": "law",
+      "id": "em.flux:2",
+      "equation": "B0*E1/mu - B1*E0/mu + Sflux2"
+    },
+    {
+      "op": "law",
+      "id": "em.balance_observable:0",
+      "equation": "-Balance + Sflux0__x + Sflux1__y + Sflux2__z + U__t"
+    },
+    {
+      "op": "law",
+      "id": "em.ampere_material:0",
+      "equation": "B1__z/(epsilon*mu) - B2__y/(epsilon*mu) + E0__t"
+    },
+    {
+      "op": "law",
+      "id": "em.ampere_material:1",
+      "equation": "-B0__z/(epsilon*mu) + B2__x/(epsilon*mu) + E1__t"
+    },
+    {
+      "op": "law",
+      "id": "em.ampere_material:2",
+      "equation": "B0__y/(epsilon*mu) - B1__x/(epsilon*mu) + E2__t"
+    },
+    {
+      "op": "differentiate",
+      "parents": [
+        3
+      ],
+      "axis": "t",
+      "equation": "B0*B0__t/mu + B1*B1__t/mu + B2*B2__t/mu + E0*E0__t*epsilon + E1*E1__t*epsilon + E2*E2__t*epsilon - U__t"
+    },
+    {
+      "op": "differentiate",
+      "parents": [
+        4
+      ],
+      "axis": "x",
+      "equation": "B1*E2__x/mu + B1__x*E2/mu - B2*E1__x/mu - B2__x*E1/mu + Sflux0__x"
+    },
+    {
+      "op": "differentiate",
+      "parents": [
+        5
+      ],
+      "axis": "y",
+      "equation": "-B0*E2__y/mu - B0__y*E2/mu + B2*E0__y/mu + B2__y*E0/mu + Sflux1__y"
+    },
+    {
+      "op": "differentiate",
+      "parents": [
+        6
+      ],
+      "axis": "z",
+      "equation": "B0*E1__z/mu + B0__z*E1/mu - B1*E0__z/mu - B1__z*E0/mu + Sflux2__z"
+    },
+    {
+      "op": "substitute",
+      "parents": [
+        7,
+        12
+      ],
+      "pivot": "Sflux0__x",
+      "equation": "-B1*E2__x/mu - B1__x*E2/mu + B2*E1__x/mu + B2__x*E1/mu - Balance + Sflux1__y + Sflux2__z + U__t"
+    },
+    {
+      "op": "substitute",
+      "parents": [
+        15,
+        13
+      ],
+      "pivot": "Sflux1__y",
+      "equation": "B0*E2__y/mu + B0__y*E2/mu - B1*E2__x/mu - B1__x*E2/mu - B2*E0__y/mu + B2*E1__x/mu + B2__x*E1/mu - B2__y*E0/mu - Balance + Sflux2__z + U__t"
+    },
+    {
+      "op": "substitute",
+      "parents": [
+        16,
+        14
+      ],
+      "pivot": "Sflux2__z",
+      "equation": "B0*E1__z/mu - B0*E2__y/mu - B0__y*E2/mu + B0__z*E1/mu - B1*E0__z/mu + B1*E2__x/mu + B1__x*E2/mu - B1__z*E0/mu + B2*E0__y/mu - B2*E1__x/mu - B2__x*E1/mu + B2__y*E0/mu + Balance - U__t"
+    },
+    {
+      "op": "substitute",
+      "parents": [
+        17,
+        11
+      ],
+      "pivot": "U__t",
+      "equation": "B0*B0__t/mu - B0*E1__z/mu + B0*E2__y/mu + B0__y*E2/mu - B0__z*E1/mu + B1*B1__t/mu + B1*E0__z/mu - B1*E2__x/mu - B1__x*E2/mu + B1__z*E0/mu + B2*B2__t/mu - B2*E0__y/mu + B2*E1__x/mu + B2__x*E1/mu - B2__y*E0/mu - Balance + E0*E0__t*epsilon + E1*E1__t*epsilon + E2*E2__t*epsilon"
+    },
+    {
+      "op": "substitute",
+      "parents": [
+        18,
+        0
+      ],
+      "pivot": "B0__t",
+      "equation": "B0__y*E2/mu - B0__z*E1/mu + B1*B1__t/mu + B1*E0__z/mu - B1*E2__x/mu - B1__x*E2/mu + B1__z*E0/mu + B2*B2__t/mu - B2*E0__y/mu + B2*E1__x/mu + B2__x*E1/mu - B2__y*E0/mu - Balance + E0*E0__t*epsilon + E1*E1__t*epsilon + E2*E2__t*epsilon"
+    },
+    {
+      "op": "substitute",
+      "parents": [
+        19,
+        1
+      ],
+      "pivot": "B1__t",
+      "equation": "B0__y*E2/mu - B0__z*E1/mu - B1__x*E2/mu + B1__z*E0/mu + B2*B2__t/mu - B2*E0__y/mu + B2*E1__x/mu + B2__x*E1/mu - B2__y*E0/mu - Balance + E0*E0__t*epsilon + E1*E1__t*epsilon + E2*E2__t*epsilon"
+    },
+    {
+      "op": "substitute",
+      "parents": [
+        20,
+        2
+      ],
+      "pivot": "B2__t",
+      "equation": "B0__y*E2/mu - B0__z*E1/mu - B1__x*E2/mu + B1__z*E0/mu + B2__x*E1/mu - B2__y*E0/mu - Balance + E0*E0__t*epsilon + E1*E1__t*epsilon + E2*E2__t*epsilon"
+    },
+    {
+      "op": "substitute",
+      "parents": [
+        21,
+        8
+      ],
+      "pivot": "E0__t",
+      "equation": "B0__y*E2/mu - B0__z*E1/mu - B1__x*E2/mu + B2__x*E1/mu - Balance + E1*E1__t*epsilon + E2*E2__t*epsilon"
+    },
+    {
+      "op": "substitute",
+      "parents": [
+        22,
+        9
+      ],
+      "pivot": "E1__t",
+      "equation": "B0__y*E2/mu - B1__x*E2/mu - Balance + E2*E2__t*epsilon"
+    },
+    {
+      "op": "substitute",
+      "parents": [
+        23,
+        10
+      ],
+      "pivot": "E2__t",
+      "equation": "Balance"
+    }
+  ],
+  "final": 24,
+  "isolation": "linear",
+  "expression": "0",
+  "latex": "Balance = 0",
+  "version": "0.5.0",
+  "field_catalog_sha256": "8a4530c04c24e5fefccd4ed851dd5fc7d952d1c60a58d412f45c002dcdcff660",
+  "legacy_catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+  "task_sha256": "21723a305b8890c6a03b454b0baf04dcbaf0ccf5d404b2b83184a2a388377d2a",
+  "work": 126,
+  "relation_pool": 107,
+  "attempts": {
+    "source": 18,
+    "differentiate": 72,
+    "directed_visit": 15,
+    "directed_eliminate": 21
+  },
+  "solve_seconds": 0.43405838099988614,
+  "selected_sources": [
+    "em.ampere:0",
+    "em.ampere:1",
+    "em.ampere:2",
+    "em.faraday:0",
+    "em.faraday:1",
+    "em.faraday:2",
+    "em.gaussE:0",
+    "em.gaussB:0",
+    "em.energy:0",
+    "em.flux:0",
+    "em.flux:1",
+    "em.flux:2",
+    "em.balance_observable:0",
+    "em.ampere_material:0",
+    "em.ampere_material:1",
+    "em.ampere_material:2",
+    "em.divcurl_observable:0",
+    "em.speed:0"
+  ],
+  "scope": "conditional smooth Cartesian differential/algebraic consequence; not empirical validation",
+  "audit": "VERIFIED",
+  "audit_seconds": 0.0465262839998104
+}

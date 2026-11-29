@@ -1,0 +1,2054 @@
+{
+  "version": "0.4.0",
+  "scope": "curated development smoke panel",
+  "summary": {
+    "derivation": {
+      "passed": 17,
+      "total": 18
+    },
+    "operator": {
+      "passed": 17,
+      "total": 17
+    },
+    "negative": {
+      "passed": 16,
+      "total": 16
+    }
+  },
+  "sha256": {
+    "catalog_engine.py": "4176991b72feeeb9b8632614b27302a567871ea932d93edfd63e30c58d1a0ed1",
+    "operators.py": "63571d256d81b930d0da4a3a8417c8bb62cab89350430f73fedd214ef9a884cb",
+    "catalog.json": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+    "benchmark_catalog.py": "9154c3a4cdb4d317e1e431e4b2bb1d56f58456671b096520cacd90b99f32e3b0",
+    "run_catalog.py": "6da62ffc5693cce6ee6101413cbf527726a3744a8ef375ed4e09dc78df9b4121"
+  },
+  "cases": [
+    {
+      "name": "joule_power",
+      "type": "derivation",
+      "ok": true,
+      "task": {
+        "target": "P",
+        "known": [
+          "current",
+          "resistance"
+        ],
+        "domains": [
+          "circuits"
+        ],
+        "assumptions": [
+          "ohmic_resistor",
+          "instantaneous_dc_power"
+        ],
+        "exclude_laws": []
+      },
+      "expected": "current**2*resistance",
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "C01"
+          },
+          {
+            "op": "law",
+            "id": "C02"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              1,
+              0
+            ],
+            "pivot": "voltage"
+          }
+        ],
+        "final": 2,
+        "isolation": "linear",
+        "expression": "current**2*resistance",
+        "latex": "P = current^{2} resistance",
+        "version": "0.4.0",
+        "catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "work": 7,
+        "pool": 3,
+        "operator_attempts": {
+          "substitute": 2,
+          "linear_eliminate": 1,
+          "resultant": 1
+        },
+        "seconds": 0.00975758500021584,
+        "selected_laws": [
+          "C01",
+          "C02"
+        ],
+        "scope": "conditional algebraic consequence",
+        "audit": "VERIFIED"
+      }
+    },
+    {
+      "name": "capacitor_charge_energy",
+      "type": "derivation",
+      "ok": true,
+      "task": {
+        "target": "Ee",
+        "known": [
+          "charge",
+          "capacitance"
+        ],
+        "domains": [
+          "circuits"
+        ],
+        "assumptions": [
+          "ideal_capacitor"
+        ],
+        "exclude_laws": []
+      },
+      "expected": "charge**2/(2*capacitance)",
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "C03"
+          },
+          {
+            "op": "law",
+            "id": "C04"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              1,
+              0
+            ],
+            "pivot": "voltage"
+          }
+        ],
+        "final": 2,
+        "isolation": "linear",
+        "expression": "charge**2/(2*capacitance)",
+        "latex": "Ee = \\frac{charge^{2}}{2 capacitance}",
+        "version": "0.4.0",
+        "catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "work": 7,
+        "pool": 4,
+        "operator_attempts": {
+          "substitute": 2,
+          "linear_eliminate": 1,
+          "resultant": 1
+        },
+        "seconds": 0.0101573830002053,
+        "selected_laws": [
+          "C03",
+          "C04"
+        ],
+        "scope": "conditional algebraic consequence",
+        "audit": "VERIFIED"
+      }
+    },
+    {
+      "name": "photon_wavelength",
+      "type": "derivation",
+      "ok": true,
+      "task": {
+        "target": "photon_E",
+        "known": [
+          "wave_v",
+          "lambda_w",
+          "hplanck"
+        ],
+        "domains": [
+          "waves",
+          "quantum"
+        ],
+        "assumptions": [
+          "monochromatic_wave",
+          "single_photon"
+        ],
+        "exclude_laws": []
+      },
+      "expected": "hplanck*wave_v/lambda_w",
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "W03"
+          },
+          {
+            "op": "law",
+            "id": "Q01"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              0,
+              1
+            ],
+            "pivot": "freq"
+          }
+        ],
+        "final": 2,
+        "isolation": "linear",
+        "expression": "hplanck*wave_v/lambda_w",
+        "latex": "photon_{E} = \\frac{hplanck wave_{v}}{\\lambda_{w}}",
+        "version": "0.4.0",
+        "catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "work": 7,
+        "pool": 5,
+        "operator_attempts": {
+          "substitute": 2,
+          "linear_eliminate": 1,
+          "resultant": 1
+        },
+        "seconds": 0.011676293999926202,
+        "selected_laws": [
+          "W03",
+          "Q01"
+        ],
+        "scope": "conditional algebraic consequence",
+        "audit": "VERIFIED"
+      }
+    },
+    {
+      "name": "photon_hbar_wavelength",
+      "type": "derivation",
+      "ok": true,
+      "task": {
+        "target": "photon_E",
+        "known": [
+          "wave_v",
+          "lambda_w",
+          "hbar"
+        ],
+        "domains": [
+          "waves",
+          "quantum"
+        ],
+        "assumptions": [
+          "monochromatic_wave",
+          "single_photon",
+          "planck_definition"
+        ],
+        "exclude_laws": []
+      },
+      "expected": "2*pi*hbar*wave_v/lambda_w",
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "W03"
+          },
+          {
+            "op": "law",
+            "id": "Q01"
+          },
+          {
+            "op": "law",
+            "id": "Q02"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              0,
+              1
+            ],
+            "pivot": "freq"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              3,
+              2
+            ],
+            "pivot": "hplanck"
+          }
+        ],
+        "final": 4,
+        "isolation": "linear",
+        "expression": "2*pi*hbar*wave_v/lambda_w",
+        "latex": "photon_{E} = \\frac{2 \\pi \\hbar wave_{v}}{\\lambda_{w}}",
+        "version": "0.4.0",
+        "catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "work": 1264,
+        "pool": 53,
+        "operator_attempts": {
+          "substitute": 614,
+          "linear_eliminate": 307,
+          "resultant": 307
+        },
+        "seconds": 0.4374640080000063,
+        "selected_laws": [
+          "W03",
+          "Q01",
+          "Q02"
+        ],
+        "scope": "conditional algebraic consequence",
+        "audit": "VERIFIED"
+      }
+    },
+    {
+      "name": "photon_period",
+      "type": "derivation",
+      "ok": true,
+      "task": {
+        "target": "photon_E",
+        "known": [
+          "hplanck",
+          "period"
+        ],
+        "domains": [
+          "waves",
+          "quantum"
+        ],
+        "assumptions": [
+          "periodic_wave",
+          "single_photon"
+        ],
+        "exclude_laws": []
+      },
+      "expected": "hplanck/period",
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "W02"
+          },
+          {
+            "op": "law",
+            "id": "Q01"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              1,
+              0
+            ],
+            "pivot": "freq"
+          }
+        ],
+        "final": 2,
+        "isolation": "linear",
+        "expression": "hplanck/period",
+        "latex": "photon_{E} = \\frac{hplanck}{period}",
+        "version": "0.4.0",
+        "catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "work": 7,
+        "pool": 6,
+        "operator_attempts": {
+          "substitute": 2,
+          "linear_eliminate": 1,
+          "resultant": 1
+        },
+        "seconds": 0.008024358999819015,
+        "selected_laws": [
+          "W01",
+          "W02",
+          "Q01"
+        ],
+        "scope": "conditional algebraic consequence",
+        "audit": "VERIFIED"
+      }
+    },
+    {
+      "name": "oscillation_period",
+      "type": "derivation",
+      "ok": true,
+      "task": {
+        "target": "period",
+        "known": [
+          "ks",
+          "m"
+        ],
+        "domains": [
+          "mechanics",
+          "waves"
+        ],
+        "assumptions": [
+          "ideal_undamped_oscillator",
+          "periodic_wave"
+        ],
+        "exclude_laws": []
+      },
+      "expected": "2*pi*sqrt(m/ks)",
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "M06"
+          },
+          {
+            "op": "law",
+            "id": "W01"
+          },
+          {
+            "op": "law",
+            "id": "W02"
+          },
+          {
+            "op": "linear_eliminate",
+            "parents": [
+              1,
+              2
+            ],
+            "pivot": "freq"
+          },
+          {
+            "op": "resultant",
+            "parents": [
+              3,
+              0
+            ],
+            "pivot": "omega"
+          }
+        ],
+        "final": 4,
+        "isolation": "positive_root",
+        "expression": "2*pi*sqrt(m)/sqrt(ks)",
+        "latex": "period = \\frac{2 \\pi \\sqrt{m}}{\\sqrt{ks}}",
+        "version": "0.4.0",
+        "catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "work": 36,
+        "pool": 14,
+        "operator_attempts": {
+          "substitute": 14,
+          "linear_eliminate": 7,
+          "resultant": 7
+        },
+        "seconds": 0.03617466500008959,
+        "selected_laws": [
+          "M06",
+          "W01",
+          "W02"
+        ],
+        "scope": "conditional algebraic consequence",
+        "audit": "VERIFIED"
+      }
+    },
+    {
+      "name": "gravity_acceleration",
+      "type": "derivation",
+      "ok": true,
+      "task": {
+        "target": "g",
+        "known": [
+          "G",
+          "Mbody",
+          "r"
+        ],
+        "domains": [
+          "gravity"
+        ],
+        "assumptions": [
+          "newtonian_spherical_exterior",
+          "local_gravitational_force_magnitude"
+        ],
+        "exclude_laws": []
+      },
+      "expected": "G*Mbody/r**2",
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "G01"
+          },
+          {
+            "op": "law",
+            "id": "G02"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              0,
+              1
+            ],
+            "pivot": "Fgrav"
+          }
+        ],
+        "final": 2,
+        "isolation": "linear",
+        "expression": "G*Mbody/r**2",
+        "latex": "g = \\frac{G Mbody}{r^{2}}",
+        "version": "0.4.0",
+        "catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "work": 12,
+        "pool": 7,
+        "operator_attempts": {
+          "substitute": 4,
+          "linear_eliminate": 2,
+          "resultant": 2
+        },
+        "seconds": 0.01608389900002294,
+        "selected_laws": [
+          "G01",
+          "G02",
+          "G03"
+        ],
+        "scope": "conditional algebraic consequence",
+        "audit": "VERIFIED"
+      }
+    },
+    {
+      "name": "escape_speed",
+      "type": "derivation",
+      "ok": true,
+      "task": {
+        "target": "escape_v",
+        "known": [
+          "G",
+          "Mbody",
+          "r"
+        ],
+        "domains": [
+          "gravity"
+        ],
+        "assumptions": [
+          "newtonian_spherical_exterior",
+          "newtonian_escape_zero_at_infinity"
+        ],
+        "exclude_laws": []
+      },
+      "expected": "sqrt(2*G*Mbody/r)",
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "G03"
+          },
+          {
+            "op": "law",
+            "id": "G04"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              0,
+              1
+            ],
+            "pivot": "grav_phi"
+          }
+        ],
+        "final": 2,
+        "isolation": "positive_root",
+        "expression": "sqrt(2)*sqrt(G)*sqrt(Mbody)/sqrt(r)",
+        "latex": "escape_{v} = \\frac{\\sqrt{2} \\sqrt{G} \\sqrt{Mbody}}{\\sqrt{r}}",
+        "version": "0.4.0",
+        "catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "work": 7,
+        "pool": 5,
+        "operator_attempts": {
+          "substitute": 2,
+          "linear_eliminate": 1,
+          "resultant": 1
+        },
+        "seconds": 0.009976026000003912,
+        "selected_laws": [
+          "G01",
+          "G03",
+          "G04"
+        ],
+        "scope": "conditional algebraic consequence",
+        "audit": "VERIFIED"
+      }
+    },
+    {
+      "name": "buoyancy_gravity",
+      "type": "derivation",
+      "ok": true,
+      "task": {
+        "target": "buoyant",
+        "known": [
+          "rho",
+          "volume",
+          "G",
+          "Mbody",
+          "r"
+        ],
+        "domains": [
+          "fluids",
+          "gravity"
+        ],
+        "assumptions": [
+          "archimedes_displaced_fluid_volume",
+          "newtonian_spherical_exterior",
+          "local_gravitational_force_magnitude"
+        ],
+        "exclude_laws": []
+      },
+      "expected": "rho*volume*G*Mbody/r**2",
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "G01"
+          },
+          {
+            "op": "law",
+            "id": "G02"
+          },
+          {
+            "op": "law",
+            "id": "L01"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              1,
+              2
+            ],
+            "pivot": "g"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              3,
+              0
+            ],
+            "pivot": "Fgrav"
+          }
+        ],
+        "final": 4,
+        "isolation": "linear",
+        "expression": "G*Mbody*rho*volume/r**2",
+        "latex": "buoyant = \\frac{G Mbody \\rho volume}{r^{2}}",
+        "version": "0.4.0",
+        "catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "work": 34,
+        "pool": 19,
+        "operator_attempts": {
+          "substitute": 14,
+          "linear_eliminate": 7,
+          "resultant": 7
+        },
+        "seconds": 0.04447042399988277,
+        "selected_laws": [
+          "G01",
+          "G02",
+          "G03",
+          "L01"
+        ],
+        "scope": "conditional algebraic consequence",
+        "audit": "VERIFIED"
+      }
+    },
+    {
+      "name": "relativistic_energy",
+      "type": "derivation",
+      "ok": true,
+      "task": {
+        "target": "rel_E",
+        "known": [
+          "gamma",
+          "m",
+          "c"
+        ],
+        "domains": [
+          "relativity"
+        ],
+        "assumptions": [
+          "special_relativity_rest_mass"
+        ],
+        "exclude_laws": []
+      },
+      "expected": "gamma*m*c**2",
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "G05"
+          },
+          {
+            "op": "law",
+            "id": "G06"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              0,
+              1
+            ],
+            "pivot": "rest_E"
+          }
+        ],
+        "final": 2,
+        "isolation": "linear",
+        "expression": "c**2*gamma*m",
+        "latex": "rel_{E} = c^{2} \\gamma m",
+        "version": "0.4.0",
+        "catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "work": 7,
+        "pool": 4,
+        "operator_attempts": {
+          "substitute": 2,
+          "linear_eliminate": 1,
+          "resultant": 1
+        },
+        "seconds": 0.00731291300007797,
+        "selected_laws": [
+          "G05",
+          "G06"
+        ],
+        "scope": "conditional algebraic consequence",
+        "audit": "VERIFIED"
+      }
+    },
+    {
+      "name": "reversible_engine_work",
+      "type": "derivation",
+      "ok": true,
+      "task": {
+        "target": "work",
+        "known": [
+          "Qhot",
+          "Tcold",
+          "Thot"
+        ],
+        "domains": [
+          "thermodynamics"
+        ],
+        "assumptions": [
+          "heat_engine_cycle",
+          "reversible_two_reservoir_engine"
+        ],
+        "exclude_laws": []
+      },
+      "expected": "Qhot*(1-Tcold/Thot)",
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "T05"
+          },
+          {
+            "op": "law",
+            "id": "T06"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              1,
+              0
+            ],
+            "pivot": "eta"
+          }
+        ],
+        "final": 2,
+        "isolation": "linear",
+        "expression": "(-Qhot*Tcold + Qhot*Thot)/Thot",
+        "latex": "work = \\frac{- Qhot Tcold + Qhot Thot}{Thot}",
+        "version": "0.4.0",
+        "catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "work": 7,
+        "pool": 4,
+        "operator_attempts": {
+          "substitute": 2,
+          "linear_eliminate": 1,
+          "resultant": 1
+        },
+        "seconds": 0.013139123999962976,
+        "selected_laws": [
+          "T05",
+          "T06"
+        ],
+        "scope": "conditional algebraic consequence",
+        "audit": "VERIFIED"
+      }
+    },
+    {
+      "name": "gray_surface_power",
+      "type": "derivation",
+      "ok": true,
+      "task": {
+        "target": "P",
+        "known": [
+          "area",
+          "emissivity",
+          "sigma",
+          "temp"
+        ],
+        "domains": [
+          "thermodynamics"
+        ],
+        "assumptions": [
+          "gray_surface_hemispheric_emission",
+          "uniform_surface_emission"
+        ],
+        "exclude_laws": []
+      },
+      "expected": "area*emissivity*sigma*temp**4",
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "T07"
+          },
+          {
+            "op": "law",
+            "id": "T08"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              0,
+              1
+            ],
+            "pivot": "radflux"
+          }
+        ],
+        "final": 2,
+        "isolation": "linear",
+        "expression": "area*emissivity*sigma*temp**4",
+        "latex": "P = area emissivity \\sigma temp^{4}",
+        "version": "0.4.0",
+        "catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "work": 7,
+        "pool": 4,
+        "operator_attempts": {
+          "substitute": 2,
+          "linear_eliminate": 1,
+          "resultant": 1
+        },
+        "seconds": 0.008372739999913392,
+        "selected_laws": [
+          "T07",
+          "T08"
+        ],
+        "scope": "conditional algebraic consequence",
+        "audit": "VERIFIED"
+      }
+    },
+    {
+      "name": "gas_mass",
+      "type": "derivation",
+      "ok": true,
+      "task": {
+        "target": "pressure",
+        "known": [
+          "m",
+          "mass_molar",
+          "Rg",
+          "temp",
+          "volume"
+        ],
+        "domains": [
+          "thermodynamics",
+          "chemistry"
+        ],
+        "assumptions": [
+          "ideal_gas",
+          "molar_mass_definition"
+        ],
+        "exclude_laws": []
+      },
+      "expected": "m*Rg*temp/(mass_molar*volume)",
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "T02"
+          },
+          {
+            "op": "law",
+            "id": "H02"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              1,
+              0
+            ],
+            "pivot": "n_mol"
+          }
+        ],
+        "final": 2,
+        "isolation": "linear",
+        "expression": "Rg*m*temp/(mass_molar*volume)",
+        "latex": "pressure = \\frac{Rg m temp}{mass_{molar} volume}",
+        "version": "0.4.0",
+        "catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "work": 8,
+        "pool": 6,
+        "operator_attempts": {
+          "substitute": 2,
+          "linear_eliminate": 1,
+          "resultant": 1
+        },
+        "seconds": 0.011589776999926471,
+        "selected_laws": [
+          "T02",
+          "T03",
+          "H02"
+        ],
+        "scope": "conditional algebraic consequence",
+        "audit": "VERIFIED"
+      }
+    },
+    {
+      "name": "gas_constant_relation",
+      "type": "derivation",
+      "ok": false,
+      "task": {
+        "target": "Rg",
+        "known": [
+          "N_A",
+          "kb"
+        ],
+        "domains": [
+          "thermodynamics",
+          "chemistry"
+        ],
+        "assumptions": [
+          "ideal_gas",
+          "particle_count_definition"
+        ],
+        "exclude_laws": []
+      },
+      "expected": "N_A*kb",
+      "result": {
+        "status": "UNKNOWN",
+        "version": "0.4.0",
+        "catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "work": 2500,
+        "pool": 183,
+        "operator_attempts": {
+          "substitute": 1239,
+          "linear_eliminate": 619,
+          "resultant": 619
+        },
+        "seconds": 1.9137595149998106,
+        "selected_laws": [
+          "T02",
+          "T03",
+          "H01"
+        ],
+        "scope": "conditional algebraic consequence"
+      }
+    },
+    {
+      "name": "vacuum_alpha",
+      "type": "derivation",
+      "ok": true,
+      "task": {
+        "target": "alpha",
+        "known": [
+          "echarge",
+          "hbar",
+          "mu0",
+          "eps0"
+        ],
+        "domains": [
+          "quantum",
+          "electromagnetism"
+        ],
+        "assumptions": [
+          "low_energy_si_definition",
+          "classical_vacuum_em"
+        ],
+        "exclude_laws": []
+      },
+      "expected": "echarge**2*sqrt(mu0)/(4*pi*hbar*sqrt(eps0))",
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "E02"
+          },
+          {
+            "op": "law",
+            "id": "Q03"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              1,
+              0
+            ],
+            "pivot": "c"
+          }
+        ],
+        "final": 2,
+        "isolation": "linear",
+        "expression": "echarge**2*sqrt(mu0)/(4*pi*sqrt(eps0)*hbar)",
+        "latex": "\\alpha = \\frac{echarge^{2} \\sqrt{\\mu_{0}}}{4 \\pi \\sqrt{eps_{0}} \\hbar}",
+        "version": "0.4.0",
+        "catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "work": 7,
+        "pool": 3,
+        "operator_attempts": {
+          "substitute": 2,
+          "linear_eliminate": 1,
+          "resultant": 1
+        },
+        "seconds": 0.012886497999943458,
+        "selected_laws": [
+          "E02",
+          "Q03"
+        ],
+        "scope": "conditional algebraic consequence",
+        "audit": "VERIFIED"
+      }
+    },
+    {
+      "name": "rotational_energy_momentum",
+      "type": "derivation",
+      "ok": true,
+      "task": {
+        "target": "rot_E",
+        "known": [
+          "angular_momentum",
+          "inertia"
+        ],
+        "domains": [
+          "mechanics"
+        ],
+        "assumptions": [
+          "fixed_axis_rotation"
+        ],
+        "exclude_laws": []
+      },
+      "expected": "angular_momentum**2/(2*inertia)",
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "M13"
+          },
+          {
+            "op": "law",
+            "id": "M14"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              1,
+              0
+            ],
+            "pivot": "omega"
+          }
+        ],
+        "final": 2,
+        "isolation": "linear",
+        "expression": "angular_momentum**2/(2*inertia)",
+        "latex": "rot_{E} = \\frac{angular_{momentum}^{2}}{2 inertia}",
+        "version": "0.4.0",
+        "catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "work": 7,
+        "pool": 4,
+        "operator_attempts": {
+          "substitute": 2,
+          "linear_eliminate": 1,
+          "resultant": 1
+        },
+        "seconds": 0.008761746999880415,
+        "selected_laws": [
+          "M13",
+          "M14"
+        ],
+        "scope": "conditional algebraic consequence",
+        "audit": "VERIFIED"
+      }
+    },
+    {
+      "name": "kinetic_momentum",
+      "type": "derivation",
+      "ok": true,
+      "task": {
+        "target": "Ek",
+        "known": [
+          "p",
+          "m"
+        ],
+        "domains": [
+          "mechanics"
+        ],
+        "assumptions": [
+          "newtonian_translation",
+          "newtonian_constant_mass"
+        ],
+        "exclude_laws": []
+      },
+      "expected": "p**2/(2*m)",
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "M02"
+          },
+          {
+            "op": "law",
+            "id": "M03"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              1,
+              0
+            ],
+            "pivot": "v"
+          }
+        ],
+        "final": 2,
+        "isolation": "linear",
+        "expression": "p**2/(2*m)",
+        "latex": "Ek = \\frac{p^{2}}{2 m}",
+        "version": "0.4.0",
+        "catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "work": 7,
+        "pool": 5,
+        "operator_attempts": {
+          "substitute": 2,
+          "linear_eliminate": 1,
+          "resultant": 1
+        },
+        "seconds": 0.009197466000159693,
+        "selected_laws": [
+          "M01",
+          "M02",
+          "M03"
+        ],
+        "scope": "conditional algebraic consequence",
+        "audit": "VERIFIED"
+      }
+    },
+    {
+      "name": "light_energy_density",
+      "type": "derivation",
+      "ok": true,
+      "task": {
+        "target": "intensity",
+        "known": [
+          "eps0",
+          "efield",
+          "c"
+        ],
+        "domains": [
+          "electromagnetism"
+        ],
+        "assumptions": [
+          "linear_vacuum_em",
+          "vacuum_plane_wave_instantaneous"
+        ],
+        "exclude_laws": []
+      },
+      "expected": "c*eps0*efield**2",
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "E05"
+          },
+          {
+            "op": "law",
+            "id": "E07"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              1,
+              0
+            ],
+            "pivot": "electric_energy_density"
+          }
+        ],
+        "final": 2,
+        "isolation": "linear",
+        "expression": "c*efield**2*eps0",
+        "latex": "intensity = c efield^{2} eps_{0}",
+        "version": "0.4.0",
+        "catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "work": 7,
+        "pool": 5,
+        "operator_attempts": {
+          "substitute": 2,
+          "linear_eliminate": 1,
+          "resultant": 1
+        },
+        "seconds": 0.008933650000017224,
+        "selected_laws": [
+          "E05",
+          "E06",
+          "E07"
+        ],
+        "scope": "conditional algebraic consequence",
+        "audit": "VERIFIED"
+      }
+    },
+    {
+      "name": "velocity_from_position",
+      "type": "operator",
+      "ok": true,
+      "task": {
+        "op": "diff",
+        "expression": "x0+v0*t+a*t**2/2",
+        "variable": "t"
+      },
+      "expected": "v0+a*t",
+      "result": {
+        "expression": "a*t + v0",
+        "latex": "a t + v_{0}",
+        "dimension": [
+          "0",
+          "1",
+          "-1",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      }
+    },
+    {
+      "name": "position_from_velocity",
+      "type": "operator",
+      "ok": true,
+      "task": {
+        "op": "integrate",
+        "expression": "v0+a*t",
+        "variable": "t",
+        "lower": "0",
+        "upper": "duration"
+      },
+      "expected": "v0*duration+a*duration**2/2",
+      "result": {
+        "expression": "a*duration**2/2 + duration*v0",
+        "latex": "\\frac{a duration^{2}}{2} + duration v_{0}",
+        "dimension": [
+          "0",
+          "1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      }
+    },
+    {
+      "name": "inverse_square_limit",
+      "type": "operator",
+      "ok": true,
+      "task": {
+        "op": "limit",
+        "expression": "G*Mbody/r**2",
+        "variable": "r",
+        "point": "inf"
+      },
+      "expected": "0",
+      "result": {
+        "expression": "0",
+        "latex": "0",
+        "dimension": [
+          "0",
+          "1",
+          "-2",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      }
+    },
+    {
+      "name": "phase_taylor",
+      "type": "operator",
+      "ok": true,
+      "task": {
+        "op": "series",
+        "expression": "sin(angle)",
+        "variable": "angle",
+        "point": "0",
+        "order": 5
+      },
+      "expected": "angle-angle**3/6+angle**5/120",
+      "result": {
+        "expression": "angle**5/120 - angle**3/6 + angle",
+        "latex": "\\frac{angle^{5}}{120} - \\frac{angle^{3}}{6} + angle",
+        "dimension": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "order": 5,
+        "scope": "local Taylor polynomial, not exact equality"
+      }
+    },
+    {
+      "name": "expand_energy",
+      "type": "operator",
+      "ok": true,
+      "task": {
+        "op": "expand",
+        "expression": "m*(v+v0)**2/2"
+      },
+      "expected": "m*v**2/2+m*v*v0+m*v0**2/2",
+      "result": {
+        "expression": "m*v**2/2 + m*v*v0 + m*v0**2/2",
+        "latex": "\\frac{m v^{2}}{2} + m v v_{0} + \\frac{m v_{0}^{2}}{2}",
+        "dimension": [
+          "1",
+          "2",
+          "-2",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      }
+    },
+    {
+      "name": "factor_energy",
+      "type": "operator",
+      "ok": true,
+      "task": {
+        "op": "factor",
+        "expression": "m*v**2/2+m*v*v0+m*v0**2/2"
+      },
+      "expected": "m*(v+v0)**2/2",
+      "result": {
+        "expression": "m*(v + v0)**2/2",
+        "latex": "\\frac{m \\left(v + v_{0}\\right)^{2}}{2}",
+        "dimension": [
+          "1",
+          "2",
+          "-2",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      }
+    },
+    {
+      "name": "substitute_velocity",
+      "type": "operator",
+      "ok": true,
+      "task": {
+        "op": "substitute",
+        "expression": "m*v**2/2",
+        "variable": "v",
+        "value": "a*t"
+      },
+      "expected": "m*a**2*t**2/2",
+      "result": {
+        "expression": "a**2*m*t**2/2",
+        "latex": "\\frac{a^{2} m t^{2}}{2}",
+        "dimension": [
+          "1",
+          "2",
+          "-2",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      }
+    },
+    {
+      "name": "gradient_potential",
+      "type": "operator",
+      "ok": true,
+      "task": {
+        "op": "gradient",
+        "expression": "ks*(x**2+y**2+z**2)/2",
+        "variables": [
+          "x",
+          "y",
+          "z"
+        ]
+      },
+      "expected": [
+        "ks*x",
+        "ks*y",
+        "ks*z"
+      ],
+      "result": [
+        {
+          "expression": "ks*x",
+          "latex": "ks x",
+          "dimension": [
+            "1",
+            "1",
+            "-2",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "expression": "ks*y",
+          "latex": "ks y",
+          "dimension": [
+            "1",
+            "1",
+            "-2",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "expression": "ks*z",
+          "latex": "ks z",
+          "dimension": [
+            "1",
+            "1",
+            "-2",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "laplacian_potential",
+      "type": "operator",
+      "ok": true,
+      "task": {
+        "op": "laplacian",
+        "expression": "ks*(x**2+y**2+z**2)/2",
+        "variables": [
+          "x",
+          "y",
+          "z"
+        ]
+      },
+      "expected": "3*ks",
+      "result": {
+        "expression": "3*ks",
+        "latex": "3 ks",
+        "dimension": [
+          "1",
+          "0",
+          "-2",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      }
+    },
+    {
+      "name": "divergence_velocity",
+      "type": "operator",
+      "ok": true,
+      "task": {
+        "op": "divergence",
+        "vector": [
+          "omega*x",
+          "omega*y",
+          "omega*z"
+        ],
+        "variables": [
+          "x",
+          "y",
+          "z"
+        ]
+      },
+      "expected": "3*omega",
+      "result": {
+        "expression": "3*omega",
+        "latex": "3 \\omega",
+        "dimension": [
+          "0",
+          "0",
+          "-1",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      }
+    },
+    {
+      "name": "curl_velocity",
+      "type": "operator",
+      "ok": true,
+      "task": {
+        "op": "curl",
+        "vector": [
+          "-omega*y",
+          "omega*x",
+          "omega*z"
+        ],
+        "variables": [
+          "x",
+          "y",
+          "z"
+        ]
+      },
+      "expected": [
+        "0",
+        "0",
+        "2*omega"
+      ],
+      "result": [
+        {
+          "expression": "0",
+          "latex": "0",
+          "dimension": [
+            "0",
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "expression": "0",
+          "latex": "0",
+          "dimension": [
+            "0",
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "expression": "2*omega",
+          "latex": "2 \\omega",
+          "dimension": [
+            "0",
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "jacobian",
+      "type": "operator",
+      "ok": true,
+      "task": {
+        "op": "jacobian",
+        "vector": [
+          "omega*x",
+          "omega*y"
+        ],
+        "variables": [
+          "x",
+          "y"
+        ]
+      },
+      "expected": [
+        [
+          "omega",
+          "0"
+        ],
+        [
+          "0",
+          "omega"
+        ]
+      ],
+      "result": [
+        [
+          {
+            "expression": "omega",
+            "latex": "\\omega",
+            "dimension": [
+              "0",
+              "0",
+              "-1",
+              "0",
+              "0",
+              "0",
+              "0"
+            ]
+          },
+          {
+            "expression": "0",
+            "latex": "0",
+            "dimension": [
+              "0",
+              "0",
+              "-1",
+              "0",
+              "0",
+              "0",
+              "0"
+            ]
+          }
+        ],
+        [
+          {
+            "expression": "0",
+            "latex": "0",
+            "dimension": [
+              "0",
+              "0",
+              "-1",
+              "0",
+              "0",
+              "0",
+              "0"
+            ]
+          },
+          {
+            "expression": "omega",
+            "latex": "\\omega",
+            "dimension": [
+              "0",
+              "0",
+              "-1",
+              "0",
+              "0",
+              "0",
+              "0"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "name": "dot",
+      "type": "operator",
+      "ok": true,
+      "task": {
+        "op": "dot",
+        "a": [
+          "x",
+          "y",
+          "z"
+        ],
+        "b": [
+          "x",
+          "y",
+          "z"
+        ]
+      },
+      "expected": "x**2+y**2+z**2",
+      "result": {
+        "expression": "x**2 + y**2 + z**2",
+        "latex": "x^{2} + y^{2} + z^{2}",
+        "dimension": [
+          "0",
+          "2",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      }
+    },
+    {
+      "name": "cross",
+      "type": "operator",
+      "ok": true,
+      "task": {
+        "op": "cross",
+        "a": [
+          "x",
+          "0",
+          "0"
+        ],
+        "b": [
+          "0",
+          "y",
+          "0"
+        ]
+      },
+      "expected": [
+        "0",
+        "0",
+        "x*y"
+      ],
+      "result": [
+        {
+          "expression": "0",
+          "latex": "0",
+          "dimension": [
+            "0",
+            "2",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "expression": "0",
+          "latex": "0",
+          "dimension": [
+            "0",
+            "2",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "expression": "x*y",
+          "latex": "x y",
+          "dimension": [
+            "0",
+            "2",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "matrix_multiplication",
+      "type": "operator",
+      "ok": true,
+      "task": {
+        "op": "matmul",
+        "a": [
+          [
+            "m",
+            "0"
+          ],
+          [
+            "0",
+            "m"
+          ]
+        ],
+        "b": [
+          [
+            "v"
+          ],
+          [
+            "v0"
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "m*v"
+        ],
+        [
+          "m*v0"
+        ]
+      ],
+      "result": [
+        [
+          {
+            "expression": "m*v",
+            "latex": "m v",
+            "dimension": [
+              "1",
+              "1",
+              "-1",
+              "0",
+              "0",
+              "0",
+              "0"
+            ]
+          }
+        ],
+        [
+          {
+            "expression": "m*v0",
+            "latex": "m v_{0}",
+            "dimension": [
+              "1",
+              "1",
+              "-1",
+              "0",
+              "0",
+              "0",
+              "0"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "name": "determinant",
+      "type": "operator",
+      "ok": true,
+      "task": {
+        "op": "det",
+        "a": [
+          [
+            "m",
+            "0"
+          ],
+          [
+            "0",
+            "m"
+          ]
+        ]
+      },
+      "expected": "m**2",
+      "result": {
+        "expression": "m**2",
+        "latex": "m^{2}",
+        "dimension": [
+          "2",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      }
+    },
+    {
+      "name": "trace",
+      "type": "operator",
+      "ok": true,
+      "task": {
+        "op": "trace",
+        "a": [
+          [
+            "m",
+            "0"
+          ],
+          [
+            "0",
+            "m"
+          ]
+        ]
+      },
+      "expected": "2*m",
+      "result": {
+        "expression": "2*m",
+        "latex": "2 m",
+        "dimension": [
+          "1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      }
+    },
+    {
+      "name": "wrong_addition",
+      "type": "negative",
+      "ok": true,
+      "result": {
+        "rejected": "incompatible sum"
+      }
+    },
+    {
+      "name": "unsafe_division",
+      "type": "negative",
+      "ok": true,
+      "result": {
+        "rejected": "denominator not proved nonzero"
+      }
+    },
+    {
+      "name": "dimensionful_exponential",
+      "type": "negative",
+      "ok": true,
+      "result": {
+        "rejected": "transcendental dimension"
+      }
+    },
+    {
+      "name": "dimensionful_log",
+      "type": "negative",
+      "ok": true,
+      "result": {
+        "rejected": "transcendental dimension"
+      }
+    },
+    {
+      "name": "invalid_sqrt",
+      "type": "negative",
+      "ok": true,
+      "result": {
+        "rejected": "sqrt domain"
+      }
+    },
+    {
+      "name": "invalid_limit",
+      "type": "negative",
+      "ok": true,
+      "result": {
+        "rejected": "limit outside domain"
+      }
+    },
+    {
+      "name": "bad_substitution",
+      "type": "negative",
+      "ok": true,
+      "result": {
+        "rejected": "substitution dimension"
+      }
+    },
+    {
+      "name": "negative_positive_substitution",
+      "type": "negative",
+      "ok": true,
+      "result": {
+        "rejected": "substitution violates positivity"
+      }
+    },
+    {
+      "name": "unsafe_syntax",
+      "type": "negative",
+      "ok": true,
+      "result": {
+        "rejected": "unsupported syntax"
+      }
+    },
+    {
+      "name": "bad_laplacian",
+      "type": "negative",
+      "ok": true,
+      "result": {
+        "rejected": "incompatible coordinate dimensions"
+      }
+    },
+    {
+      "name": "missing_law_conditions",
+      "type": "negative",
+      "ok": true,
+      "task": {
+        "target": "P",
+        "known": [
+          "current",
+          "resistance"
+        ],
+        "domains": [
+          "circuits"
+        ],
+        "assumptions": [
+          "ohmic_resistor"
+        ],
+        "exclude_laws": []
+      },
+      "result": {
+        "status": "UNKNOWN",
+        "version": "0.4.0",
+        "catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "work": 1,
+        "pool": 1,
+        "operator_attempts": {},
+        "seconds": 0.0005182419999982812,
+        "selected_laws": [
+          "C01"
+        ],
+        "scope": "conditional algebraic consequence"
+      }
+    },
+    {
+      "name": "excluded_law",
+      "type": "negative",
+      "ok": true,
+      "task": {
+        "target": "P",
+        "known": [
+          "current",
+          "resistance"
+        ],
+        "domains": [
+          "circuits"
+        ],
+        "assumptions": [
+          "ohmic_resistor",
+          "instantaneous_dc_power"
+        ],
+        "exclude_laws": [
+          "C01"
+        ]
+      },
+      "result": {
+        "status": "UNKNOWN",
+        "version": "0.4.0",
+        "catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "work": 1,
+        "pool": 1,
+        "operator_attempts": {},
+        "seconds": 0.001139455000156886,
+        "selected_laws": [
+          "C02"
+        ],
+        "scope": "conditional algebraic consequence"
+      }
+    },
+    {
+      "name": "no_energy_from_unrelated_laws",
+      "type": "negative",
+      "ok": true,
+      "task": {
+        "target": "photon_E",
+        "known": [
+          "current"
+        ],
+        "domains": [
+          "circuits",
+          "quantum"
+        ],
+        "assumptions": [
+          "ohmic_resistor",
+          "single_photon"
+        ]
+      },
+      "result": {
+        "status": "UNKNOWN",
+        "version": "0.4.0",
+        "catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "work": 2,
+        "pool": 2,
+        "operator_attempts": {},
+        "seconds": 0.0009615339999982098,
+        "selected_laws": [
+          "C01",
+          "Q01"
+        ],
+        "scope": "conditional algebraic consequence"
+      }
+    },
+    {
+      "name": "tampered_expression",
+      "type": "negative",
+      "ok": true
+    },
+    {
+      "name": "tampered_catalog",
+      "type": "negative",
+      "ok": true
+    },
+    {
+      "name": "tampered_trace",
+      "type": "negative",
+      "ok": true
+    }
+  ]
+}

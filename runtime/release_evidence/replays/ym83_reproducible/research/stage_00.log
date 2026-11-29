@@ -1,0 +1,107 @@
+protocol83.json: OK
+analysis83.py: OK
+audit83.py: OK
+study79.py: OK
+analysis81.py: OK
+protocol81.json: OK
+ym79_frozen.json: OK
+ym80_plan.json: OK
+ym81.cpp: OK
+ym79_lib.hpp: OK
+ym78_lib.hpp: OK
+flow_lib.cpp: OK
+potential.cpp: OK
+sim.cpp: OK
+final_0.csv: OK
+final_1.csv: OK
+final_2.csv: OK
+final_3.csv: OK
+hold82_0.csv: OK
+hold82_1.csv: OK
+hold82_2.csv: OK
+hold82_3.csv: OK
+hold82_0.chk: OK
+hold82_1.chk: OK
+hold82_2.chk: OK
+hold82_3.chk: OK
+hold83_0.csv: OK
+hold83_1.csv: OK
+hold83_2.csv: OK
+hold83_3.csv: OK
+hold83_0.chk: OK
+hold83_1.chk: OK
+hold83_2.chk: OK
+hold83_3.chk: OK
+frozen {'name': 'random_087', 'direction': [0.0058796292518703925, -0.19915331630226066, -0.979950706191731], 'score': 3.835090641271321, 'per_chain_snr': [4.621262652729741, 3.8952760428014885, 3.835090641271321, 5.336934844375232]} baseline {'name': 'baseline', 'direction': [-0.02507483296398753, -0.0842271175395905, -0.9961310382790007], 'score': 3.805422773364276, 'per_chain_snr': [4.8100727768241525, 4.017781417870949, 3.805422773364276, 5.413120885605616]}
+frozen83.json: OK
+analysis83.py: OK
+{
+  "gapped": {
+    "diagonal": {
+      "status": 0,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "dirs": 3,
+      "bins": 41,
+      "trace_C0_lower": 2.9970000000000003,
+      "trace_low_upper": 0.01121860894435538,
+      "fraction_upper": 0.0037432795943795056,
+      "max_violation": 1.3877787807814457e-17
+    },
+    "joint": {
+      "status": 0,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "dirs": 23,
+      "bins": 41,
+      "trace_C0_lower": 2.9970000000000003,
+      "trace_low_upper": 0.009841133934457139,
+      "fraction_upper": 0.0032836616397921713,
+      "max_violation": 2.9976021664879227e-15
+    },
+    "scalar_blind": {
+      "status": 0,
+      "fraction_upper": 0.0051778160841120255
+    },
+    "true_trace_fraction_low": 0.0
+  },
+  "hidden": {
+    "diagonal": {
+      "status": 0,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "dirs": 3,
+      "bins": 41,
+      "trace_C0_lower": 2.9970000000000003,
+      "trace_low_upper": 1.2197933891364539,
+      "fraction_upper": 0.4070048011799979,
+      "max_violation": 2.220446049250313e-16
+    },
+    "joint": {
+      "status": 0,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "dirs": 23,
+      "bins": 41,
+      "trace_C0_lower": 2.9970000000000003,
+      "trace_low_upper": 1.0076478858654712,
+      "fraction_upper": 0.336218847469293,
+      "max_violation": 5.277112080648294e-12
+    },
+    "scalar_blind": {
+      "status": 0,
+      "fraction_upper": 0.0051778160841120255
+    },
+    "true_trace_fraction_low": 0.3333333333333333
+  }
+}
+validation 4 SNR 6.129770139304686 6.004284067874106 matrix [('diagonal', 0.018783561461148884, 0), ('joint', None, 4), ('scalar_baseline', 0.03452702275267732, 0), ('scalar_chosen', 0.03126157073690483, 0)]
+validation 8 SNR 6.070348093193641 5.934091807449195 matrix [('diagonal', 0.018610555683503935, 0), ('joint', None, 2), ('scalar_baseline', 0.036257656325211204, 0), ('scalar_chosen', 0.033830811976192685, 0)]
+witness [('witness_no_low', 2, None), ('witness_low_family', 2, None)]
+validation 16 SNR 4.853489357314422 4.7769458512746725 matrix [('diagonal', 0.020390381310565704, 0), ('joint', None, 4), ('scalar_baseline', 0.04064910302357647, 0), ('scalar_chosen', 0.038011546727511676, 0)]
+pooled 4 SNR 10.899112154745678 10.714736063277668 matrix [('diagonal', None, 2), ('joint', None, 2), ('scalar_baseline', 0.023945188454140197, 0), ('scalar_chosen', 0.025096563168547834, 0)]
+pooled 8 SNR 10.703986524578912 10.52382875386957 matrix [('diagonal', None, 2), ('joint', None, 2), ('scalar_baseline', 0.025567037438937866, 0), ('scalar_chosen', 0.026578894713173477, 0)]
+witness [('witness_no_low', 2, None), ('witness_low_family', 2, None)]
+pooled 16 SNR 9.478910392050958 9.323059538156087 matrix [('diagonal', None, 2), ('joint', None, 2), ('scalar_baseline', 0.027060076281105263, 0), ('scalar_chosen', 0.028382217752511336, 0)]
+validation {'4': {'joint_slack': {'status': 0, 'minimum_SE_multiplier': 2.2386514499136556, 'max_violation': 3.1029987607178455e-11}, 'diagonal_slack': {'status': 0, 'minimum_SE_multiplier': 1.5789668169927906, 'max_violation': 8.673617379884035e-18}, 'worst_negative_z': -2.238643961047978, 'worst_negative_direction_lag': [17, 8], 'negative_upper_intervals': [[17, 8]]}, '8': {'joint_slack': {'status': 0, 'minimum_SE_multiplier': 2.210481679192768, 'max_violation': 2.6575561196118258e-11}, 'diagonal_slack': {'status': 0, 'minimum_SE_multiplier': 1.5651040020696199, 'max_violation': 2.220446049250313e-16}, 'worst_negative_z': -2.2104739309516255, 'worst_negative_direction_lag': [17, 8], 'negative_upper_intervals': [[3, 8], [17, 8]]}, '16': {'joint_slack': {'status': 0, 'minimum_SE_multiplier': 2.2181548675636966, 'max_violation': 7.876140017959443e-11}, 'diagonal_slack': {'status': 0, 'minimum_SE_multiplier': 1.6857190372332946, 'max_violation': 8.673617379884035e-19}, 'worst_negative_z': -2.2181548675636966, 'worst_negative_direction_lag': [3, 8], 'negative_upper_intervals': [[3, 8], [17, 8]]}}
+pooled {'4': {'joint_slack': {'status': 0, 'minimum_SE_multiplier': 2.2190517121016144, 'max_violation': 2.8743674107545303e-13}, 'diagonal_slack': {'status': 0, 'minimum_SE_multiplier': 2.2190517121016144, 'max_violation': 4.336808689942018e-19}, 'worst_negative_z': -2.218813836444224, 'worst_negative_direction_lag': [1, 6], 'negative_upper_intervals': [[1, 6]]}, '8': {'joint_slack': {'status': 0, 'minimum_SE_multiplier': 2.1847222323429234, 'max_violation': 2.2278186240232145e-15}, 'diagonal_slack': {'status': 0, 'minimum_SE_multiplier': 2.184722232342923, 'max_violation': 1.1352030426792226e-14}, 'worst_negative_z': -2.184490979590364, 'worst_negative_direction_lag': [1, 6], 'negative_upper_intervals': [[1, 6], [1, 7]]}, '16': {'joint_slack': {'status': 0, 'minimum_SE_multiplier': 2.4220192487443604, 'max_violation': 1.459392589414632e-11}, 'diagonal_slack': {'status': 0, 'minimum_SE_multiplier': 2.422019248744361, 'max_violation': 4.7704895589362195e-18}, 'worst_negative_z': -2.4217450741080264, 'worst_negative_direction_lag': [1, 6], 'negative_upper_intervals': [[1, 6], [1, 7]]}}
+synthetic {'gapped': {'status': 0, 'lower': 0.0}, 'hidden': {'status': 0, 'lower': 0.3296384338263877}}
+results83.json: OK
+controls83.json: OK
+audit83.json: OK

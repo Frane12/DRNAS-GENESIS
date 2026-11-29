@@ -1,0 +1,44 @@
+{
+  "status": "ARCHIVE_REPLAY",
+  "claim": "dg5 original source replay",
+  "certificate": {
+    "module": "dg5",
+    "scripts": [
+      "dg5.py",
+      "refine.py"
+    ],
+    "results": "replay_results.json",
+    "checks": {
+      "dg4_memory_loaded": true,
+      "positive_BAO_covariance": true,
+      "lcdm_growth_reference": true,
+      "lcdm_k_independence": true,
+      "rk4_convergence_viable": true,
+      "affine_lagrangian_density": true,
+      "affine_lagrangian_pressure": true,
+      "all_finite_growth": true
+    },
+    "source_files": 11
+  },
+  "assumptions": [
+    "original archived premises apply",
+    "replayed assertions are not an independent formal proof",
+    "no new data; source unchanged"
+  ],
+  "metrics": {
+    "scripts_executed": 2,
+    "checks_pass": true
+  },
+  "audit": {
+    "accepted": true,
+    "checks": 3,
+    "failed_indices": [],
+    "scope": "source-pinned replay and output checks; original scientific assumptions NOT independently formalized"
+  },
+  "id": "replay_dg5",
+  "kind": "legacy",
+  "task_hash": "b2ef5555b85bfb6751ebe8abddb797ac305f73d52316f8dab0520f2b40832d53",
+  "source_hash": "bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770",
+  "elapsed_s": 12.347006055999373,
+  "work": "20261127T031633_4bace7/014_replay_dg5"
+}

@@ -1,0 +1,112 @@
+{
+  "module": "ym42_rezultati",
+  "archive_sha256": "9bf1d22b6fa555f7590566a0711295e6b6a2747e66843c1023c51fbacc49dd82",
+  "status": "UNKNOWN",
+  "physical_validation": false,
+  "verified_claims": [],
+  "nhc": {
+    "state": "NO_GENERAL_RESEARCH_VERIFIER"
+  },
+  "nemesis": {
+    "state": "NO_GENERAL_RESEARCH_CHALLENGE"
+  },
+  "stages": [
+    {
+      "argv": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "check_rup.cpp",
+        "-o",
+        "check-rup"
+      ],
+      "returncode": 0,
+      "seconds": 1.8721071810000467,
+      "log": "stage_00.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "analyze42.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.970874164000179,
+      "log": "stage_01.log"
+    }
+  ],
+  "execution_kind": "ARCHIVED_DATA_REANALYSIS",
+  "research_state": "COMPLETED",
+  "fresh_products": [
+    {
+      "path": "YM42/gate_volume.drup",
+      "sha256": "082f1b30dfd690d2eb56f15099a07810daa4555b553e0f0a8f7cb61e5f0aff94",
+      "bytes": 3,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM42/results42.json",
+      "sha256": "c6d0b7d75b19ab9d6fd91c4982638d2ead7c1df97a777bbefaf92ff00443bc80",
+      "bytes": 109528,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM42/gate_continuum.cnf",
+      "sha256": "494007cdee136faf5330e0e6d2df13b441b53ea12cd9262b25ea350d4aef23de",
+      "bytes": 252,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM42/gate_volume.cnf",
+      "sha256": "7148b4101054537fdbb7bbac36660d0e02e779d4b3ce76a6ec601ed7af076d9a",
+      "bytes": 210,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM42/check-rup",
+      "sha256": "243627fe3aae6ac455fbef3ad2057ff782b32c4557a7b29e2ed6b7276026153d",
+      "bytes": 48712,
+      "changed_bytes": true
+    },
+    {
+      "path": "YM42/gate_continuum.drup",
+      "sha256": "082f1b30dfd690d2eb56f15099a07810daa4555b553e0f0a8f7cb61e5f0aff94",
+      "bytes": 3,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM42/gate_L24_spectrum.drup",
+      "sha256": "082f1b30dfd690d2eb56f15099a07810daa4555b553e0f0a8f7cb61e5f0aff94",
+      "bytes": 3,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM42/gate_L16_spectrum.cnf",
+      "sha256": "292b1da725689f40c24f3b493a8ef452ba82693ea73a8e95b05e00493ed272a8",
+      "bytes": 26,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM42/gate_L24_spectrum.cnf",
+      "sha256": "292b1da725689f40c24f3b493a8ef452ba82693ea73a8e95b05e00493ed272a8",
+      "bytes": 26,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM42/gate_L16_spectrum.drup",
+      "sha256": "082f1b30dfd690d2eb56f15099a07810daa4555b553e0f0a8f7cb61e5f0aff94",
+      "bytes": 3,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM42/__pycache__/atlas_deduction.cpython-312.pyc",
+      "sha256": "af54a25013bed3fcf0dc0bc19eb4e8639e2f73369df0f4359192b9072eb0ea52",
+      "bytes": 6535,
+      "changed_bytes": true
+    }
+  ],
+  "retained_inputs": "Original archived inputs are present; prior outputs are never NHC evidence.",
+  "integration_version": "0.31.0",
+  "request_sha256": "8c96b18e0fdb24952f97fc6666749e3e52a1bf1c4847ec96632e4c1ca8064e58",
+  "elapsed_s": 2.897403872999803,
+  "work": "/workspace/scratch/29260dd54a60/validation/ym_retry/ym42_rezultati/runs/20261128T114225_5cb248e8"
+}

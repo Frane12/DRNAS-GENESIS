@@ -1,0 +1,59 @@
+{
+  "status": "EXACT_CONDITIONAL",
+  "claim": "Identifiability of specified linear observation map",
+  "certificate": {
+    "matrix": [
+      [
+        8,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        "1/8",
+        1,
+        1
+      ]
+    ],
+    "rank": 2,
+    "nullspace": [
+      [
+        "0",
+        "-1",
+        "1"
+      ]
+    ],
+    "suggestions": [
+      {
+        "row": [
+          27,
+          1,
+          1
+        ],
+        "rank": 2
+      },
+      {
+        "row": [
+          0,
+          1,
+          0
+        ],
+        "rank": 3
+      }
+    ]
+  },
+  "assumptions": [
+    "given linear forward model",
+    "hypothetical added rows may not be experimentally available",
+    "non-identifiability is model-specific"
+  ],
+  "metrics": {
+    "rank": 2,
+    "unknowns": 3,
+    "unidentified_directions": 1
+  }
+}

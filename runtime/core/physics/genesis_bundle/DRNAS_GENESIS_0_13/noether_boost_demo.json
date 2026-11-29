@@ -1,0 +1,154 @@
+{
+  "nhc_version": "0.2.0",
+  "engine": "noether",
+  "task_sha256": "80ec92f3b84aac4246d9cf7fb59193444d9139c1b615a8fcf011cef70b1108e5",
+  "status": "PASS",
+  "reason": "SCOPED_CERTIFICATES_VERIFIED",
+  "verified_claims": [
+    {
+      "claim": "NOETHER_IDENTITY_CERTIFIED",
+      "scope": "Exact off-shell local divergence identity D_t Jt + D_x Jx + Q Euler(L)=0, or refutation of the specified identity, for the supplied rational scalar first-jet Lagrangian in 1+1 dimensions. No global charge without boundary conditions, PDE existence, physical stability or empirical validation.",
+      "candidate_sha256": "12f4eab187ad0bc213c72a28cabb3d5bbd216cc2b246d0cee5d6d1aedef8e423",
+      "certificate_sha256": "12f4eab187ad0bc213c72a28cabb3d5bbd216cc2b246d0cee5d6d1aedef8e423",
+      "verifier": "noether",
+      "certificate": {
+        "task_sha256": "80ec92f3b84aac4246d9cf7fb59193444d9139c1b615a8fcf011cef70b1108e5",
+        "status": "NOETHER_IDENTITY_CERTIFIED",
+        "candidate": {
+          "Q": [
+            [
+              "1",
+              [
+                1,
+                0,
+                0,
+                0,
+                1
+              ]
+            ],
+            [
+              "1",
+              [
+                0,
+                1,
+                0,
+                1,
+                0
+              ]
+            ]
+          ],
+          "Jt": [
+            [
+              "1",
+              [
+                1,
+                0,
+                0,
+                1,
+                1
+              ]
+            ],
+            [
+              "1/2",
+              [
+                0,
+                1,
+                2,
+                0,
+                0
+              ]
+            ],
+            [
+              "1/2",
+              [
+                0,
+                1,
+                0,
+                2,
+                0
+              ]
+            ],
+            [
+              "1/2",
+              [
+                0,
+                1,
+                0,
+                0,
+                2
+              ]
+            ]
+          ],
+          "Jx": [
+            [
+              "1/2",
+              [
+                1,
+                0,
+                2,
+                0,
+                0
+              ]
+            ],
+            [
+              "-1/2",
+              [
+                1,
+                0,
+                0,
+                2,
+                0
+              ]
+            ],
+            [
+              "-1/2",
+              [
+                1,
+                0,
+                0,
+                0,
+                2
+              ]
+            ],
+            [
+              "-1",
+              [
+                0,
+                1,
+                0,
+                1,
+                1
+              ]
+            ]
+          ]
+        }
+      }
+    }
+  ],
+  "physical_validation": false,
+  "rejected_certificates": 0,
+  "incomplete_checks": 0,
+  "noether_research": {
+    "source": "FRESH_PORTFOLIO",
+    "trace": [
+      {
+        "method": "shift",
+        "state": "NO_VERIFIED_CANDIDATE"
+      },
+      {
+        "method": "translations",
+        "state": "NO_VERIFIED_CANDIDATE"
+      },
+      {
+        "method": "nemesis",
+        "state": "NO_WITNESS_FOUND",
+        "tested": 64
+      },
+      {
+        "method": "kernel",
+        "state": "VERIFIED"
+      }
+    ],
+    "policy_is_evidence": false
+  }
+}

@@ -1,0 +1,74 @@
+verified 1
+verified 21
+verified 41
+verified 61
+verified 81
+verified 101
+{
+  "count": 110,
+  "counts": {
+    "continuous / CERTIFIED_STABLE": 24,
+    "continuous / CERTIFIED_NOT_STRICTLY_STABLE": 12,
+    "discrete / CERTIFIED_STABLE": 24,
+    "discrete / CERTIFIED_NOT_STRICTLY_STABLE": 12,
+    "second_order / CERTIFIED_STABLE": 18,
+    "second_order / CERTIFIED_NOT_STRICTLY_STABLE": 6,
+    "continuous_complex / CERTIFIED_STABLE": 4,
+    "continuous_complex / CERTIFIED_NOT_STRICTLY_STABLE": 6,
+    "discrete_complex / CERTIFIED_STABLE": 2,
+    "discrete_complex / CERTIFIED_NOT_STRICTLY_STABLE": 2
+  },
+  "methods": {
+    "continuous_lyapunov": 36,
+    "identity_energy": 12,
+    "quadratic_stability_test": 18,
+    "spectral_witness": 20,
+    "cayley_lyapunov": 24
+  },
+  "independent_verified": 110,
+  "forgeries_rejected": 220,
+  "controls": [
+    {
+      "input": {
+        "nonlinear": "unsupported"
+      },
+      "status": "UNKNOWN_UNSUPPORTED"
+    },
+    {
+      "input": {
+        "M": [
+          [
+            0
+          ]
+        ],
+        "D": [
+          [
+            1
+          ]
+        ],
+        "K": [
+          [
+            1
+          ]
+        ]
+      },
+      "status": "UNKNOWN_DOMAIN"
+    },
+    {
+      "input": {
+        "A": [
+          [
+            -1,
+            100
+          ],
+          [
+            0,
+            -2
+          ]
+        ]
+      },
+      "status": "UNKNOWN_BUDGET"
+    }
+  ],
+  "seconds": 0.4356475610002235
+}

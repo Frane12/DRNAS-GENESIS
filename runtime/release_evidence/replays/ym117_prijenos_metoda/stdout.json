@@ -1,0 +1,113 @@
+{
+  "module": "ym117_prijenos_metoda",
+  "archive_sha256": "bc9830f5c90582b97ad686c90163b62382b25cb93ba921d5f43ad8b81234e2af",
+  "status": "UNKNOWN",
+  "physical_validation": false,
+  "verified_claims": [],
+  "nhc": {
+    "state": "NO_GENERAL_RESEARCH_VERIFIER"
+  },
+  "nemesis": {
+    "state": "NO_GENERAL_RESEARCH_CHALLENGE"
+  },
+  "stages": [
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "prepare.py"
+      ],
+      "returncode": 0,
+      "seconds": 2.4720784510000158,
+      "log": "stage_00.log"
+    },
+    {
+      "argv": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "engine.cpp",
+        "-o",
+        "engine"
+      ],
+      "returncode": 0,
+      "seconds": 1.5219431119999172,
+      "log": "stage_01.log"
+    },
+    {
+      "argv": [
+        "./engine"
+      ],
+      "returncode": 0,
+      "seconds": 0.03241121200017005,
+      "log": "stage_02.log"
+    },
+    {
+      "argv": [
+        "./engine"
+      ],
+      "returncode": 0,
+      "seconds": 0.032396523999977944,
+      "log": "stage_03.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "verify.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.6656806499995582,
+      "log": "stage_04.log"
+    }
+  ],
+  "execution_kind": "RESEARCH_REPLAY",
+  "research_state": "COMPLETED",
+  "fresh_products": [
+    {
+      "path": "basis.json",
+      "sha256": "afc8fae0550eae39d4248df8b5c65fd7d589c68b7a655f027fd691f19c17601f",
+      "bytes": 11811,
+      "changed_bytes": false
+    },
+    {
+      "path": "audit.csv",
+      "sha256": "129dd95410b143570f3ca0e19737efa5029a5455397193f3f75c392b0de07a0d",
+      "bytes": 1968,
+      "changed_bytes": false
+    },
+    {
+      "path": "tasks.json",
+      "sha256": "bda7f2c07171ddb9b727eefbfc9e7457c45b8f89a48e2ba991e08be51070194c",
+      "bytes": 3227,
+      "changed_bytes": false
+    },
+    {
+      "path": "repeat.csv",
+      "sha256": "963a9585fb1c93a085cf959a50d23fa37b4ca66d487049130d3cffd3b6613682",
+      "bytes": 1787,
+      "changed_bytes": false
+    },
+    {
+      "path": "input.txt",
+      "sha256": "bcd0f59070ad8d7772b8a7483067106c739e542c1b07694980c1d083d8b0b3bb",
+      "bytes": 333039,
+      "changed_bytes": false
+    },
+    {
+      "path": "engine",
+      "sha256": "726534f8f4023c4c29efcc85a0560c6130966e19eae82553c9747bbdf873175c",
+      "bytes": 27392,
+      "changed_bytes": true
+    },
+    {
+      "path": "results.csv",
+      "sha256": "963a9585fb1c93a085cf959a50d23fa37b4ca66d487049130d3cffd3b6613682",
+      "bytes": 1787,
+      "changed_bytes": false
+    }
+  ],
+  "retained_inputs": "Original archived inputs are present; prior outputs are never NHC evidence.",
+  "integration_version": "0.31.0",
+  "request_sha256": "a5cc2e30160f0e11944d9b2e1fa227a7cbd39248b6874db6f61c3f54a3f7b77d",
+  "elapsed_s": 4.7399455889999444,
+  "work": "/workspace/scratch/29260dd54a60/validation/ym_panel/ym117_prijenos_metoda/runs/20261128T113911_23b5c498"
+}

@@ -1,0 +1,216 @@
+[
+  {
+    "name": "T01 thermal RC cooling",
+    "co": [
+      "2",
+      "1",
+      "0"
+    ],
+    "rhs": "0",
+    "bc": [
+      "3*exp(-1/2)"
+    ],
+    "fixture": "3*exp(-2*x)",
+    "anchor": "1/4",
+    "order": 1
+  },
+  {
+    "name": "T02 fluid relaxation",
+    "co": [
+      "3",
+      "1",
+      "0"
+    ],
+    "rhs": "6",
+    "bc": [
+      "2 - exp(-3/4)"
+    ],
+    "fixture": "2 - exp(-3*x)",
+    "anchor": "1/4",
+    "order": 1
+  },
+  {
+    "name": "T03 mechanical oscillator",
+    "co": [
+      "4",
+      "0",
+      "1"
+    ],
+    "rhs": "0",
+    "bc": [
+      "sin(1/2) + 2*cos(1/2)",
+      "-4*sin(1/2) + 2*cos(1/2)"
+    ],
+    "fixture": "sin(2*x) + 2*cos(2*x)",
+    "anchor": "1/4",
+    "order": 2
+  },
+  {
+    "name": "T04 LC oscillation",
+    "co": [
+      "9",
+      "0",
+      "1"
+    ],
+    "rhs": "0",
+    "bc": [
+      "-2*sin(3/4) + cos(3/4)",
+      "-6*cos(3/4) - 3*sin(3/4)"
+    ],
+    "fixture": "-2*sin(3*x) + cos(3*x)",
+    "anchor": "1/4",
+    "order": 2
+  },
+  {
+    "name": "T05 spherical flux",
+    "co": [
+      "2",
+      "x",
+      "0"
+    ],
+    "rhs": "0",
+    "bc": [
+      "32"
+    ],
+    "fixture": "2/x**2",
+    "anchor": "1/4",
+    "order": 1
+  },
+  {
+    "name": "T06 radial potential",
+    "co": [
+      "1",
+      "x",
+      "0"
+    ],
+    "rhs": "0",
+    "bc": [
+      "12"
+    ],
+    "fixture": "3/x",
+    "anchor": "1/4",
+    "order": 1
+  },
+  {
+    "name": "T07 variable diffusion decay",
+    "co": [
+      "4*x",
+      "1",
+      "0"
+    ],
+    "rhs": "0",
+    "bc": [
+      "2*exp(-1/8)"
+    ],
+    "fixture": "2*exp(-2*x**2)",
+    "anchor": "1/4",
+    "order": 1
+  },
+  {
+    "name": "T08 heat source plus decay",
+    "co": [
+      "1",
+      "1",
+      "0"
+    ],
+    "rhs": "1",
+    "bc": [
+      "1 + 2*exp(-1/4)"
+    ],
+    "fixture": "1 + 2*exp(-x)",
+    "anchor": "1/4",
+    "order": 1
+  },
+  {
+    "name": "T09 driven oscillator",
+    "co": [
+      "4",
+      "0",
+      "1"
+    ],
+    "rhs": "5*exp(-x)",
+    "bc": [
+      "exp(-1/4) + cos(1/2)",
+      "-2*sin(1/2) - exp(-1/4)"
+    ],
+    "fixture": "cos(2*x) + exp(-x)",
+    "anchor": "1/4",
+    "order": 2
+  },
+  {
+    "name": "T10 radiative profile",
+    "co": [
+      "2*x",
+      "1",
+      "0"
+    ],
+    "rhs": "2*x",
+    "bc": [
+      "exp(-1/16) + 1"
+    ],
+    "fixture": "1 + exp(-x**2)",
+    "anchor": "1/4",
+    "order": 1
+  },
+  {
+    "name": "T11 polynomial control",
+    "co": [
+      "0",
+      "1",
+      "0"
+    ],
+    "rhs": "2*x",
+    "bc": [
+      "17/16"
+    ],
+    "fixture": "x**2 + 1",
+    "anchor": "1/4",
+    "order": 1
+  },
+  {
+    "name": "T12 unsupported exponential growth",
+    "co": [
+      "-1",
+      "1",
+      "0"
+    ],
+    "rhs": "0",
+    "bc": [
+      "exp(1/4)"
+    ],
+    "fixture": "exp(x)",
+    "anchor": "1/4",
+    "order": 1
+  },
+  {
+    "name": "T13 unsupported Airy",
+    "co": [
+      "-x",
+      "0",
+      "1"
+    ],
+    "rhs": "0",
+    "bc": [
+      "airyai(1/4)",
+      "airyaiprime(1/4)"
+    ],
+    "fixture": "airyai(x)",
+    "anchor": "1/4",
+    "order": 2
+  },
+  {
+    "name": "T14 constant control",
+    "co": [
+      "1",
+      "1",
+      "0"
+    ],
+    "rhs": "3",
+    "bc": [
+      "3"
+    ],
+    "fixture": "3",
+    "anchor": "1/4",
+    "order": 1
+  }
+]

@@ -1,0 +1,94 @@
+prior/hold83_0.csv: OK
+prior/hold83_1.csv: OK
+prior/hold83_2.csv: OK
+prior/hold83_3.csv: OK
+prior/hold82_0.csv: OK
+prior/hold82_1.csv: OK
+prior/hold82_2.csv: OK
+prior/hold82_3.csv: OK
+prior/analysis83.py: OK
+prior/analysis81.py: OK
+prior/study79.py: OK
+prior/protocol83.json: OK
+prior/protocol81.json: OK
+prior/ym79_frozen.json: OK
+prior/ym80_plan.json: OK
+prior/frozen83.json: OK
+prior/catalog83.json: OK
+prior/audit83.json: OK
+firas.txt: OK
+blackbody.py: OK
+cert84.py: OK
+ym84.py: OK
+{
+  "n_train": 183,
+  "n_holdout": 364,
+  "integral": 6.493939402266828,
+  "integral_exact": 6.493939402266828,
+  "sigma": 5.670374419184431e-08,
+  "wien_mK": 0.0028977719551851722,
+  "frequency_peak_x": 2.821439372122403,
+  "wavelength_peak_x": 4.965114231744277,
+  "nu_peak_Hz_per_K": 58789257576.475006,
+  "temperature_rows": [
+    {
+      "T_K": 300,
+      "lambda_peak_um": 9.65923985061724,
+      "flux_W_m2": 459.3003279539389
+    },
+    {
+      "T_K": 1000,
+      "lambda_peak_um": 2.897771955185172,
+      "flux_W_m2": 56703.74419184431
+    },
+    {
+      "T_K": 3000,
+      "lambda_peak_um": 0.9659239850617242,
+      "flux_W_m2": 4593003.279539389
+    },
+    {
+      "T_K": 5800,
+      "lambda_peak_um": 0.49961585434227107,
+      "flux_W_m2": 64168769.43320294
+    }
+  ],
+  "firas": {
+    "n": 43,
+    "fit_T_log_rmse_K": 2.723524443836238,
+    "models_relative_rms": {
+      "Planck_T2.725": 0.014946396665437494,
+      "Rayleigh_Jeans_T2.725": 1839.8763222532205,
+      "Wien_T2.725": 0.07608013787788925
+    },
+    "published_residual_rms_kJy_sr": 71.53564731802811,
+    "published_residual_over_sigma_rms": 1.0232842055789155,
+    "within_2sigma": 41,
+    "note": "NASA spectrum reconstructed from 2.725 K reference plus measured residuals; rounded wavenumbers, no covariance; no blind temperature inference or chi-square significance."
+  }
+}
+top [{'p': 3, 'kind': 'exp_minus_1', 'A': 0.9999999999999998, 'b': 1.0, 'train_log_rmse': 4.3936079172394493e-16, 'holdout_log_rmse': 7.835320951815599e-16}, {'p': 2, 'kind': 'exp_plus_1', 'A': 1.9337220206157868, 'b': 0.8127242279649689, 'train_log_rmse': 0.021800184902533104, 'holdout_log_rmse': 0.6097121464401811}, {'p': 2, 'kind': 'exp', 'A': 1.158789278842012, 'b': 0.7178290911511965, 'train_log_rmse': 0.10780900161868938, 'holdout_log_rmse': 1.1700796751227218}, {'p': 3, 'kind': 'exp', 'A': 2.876519253513049, 'b': 1.2157169611252487, 'train_log_rmse': 0.42452564033753065, 'holdout_log_rmse': 1.6023308230881774}]
+RJ {'p': 2, 'kind': 'power', 'A': 0.2739251252902737, 'b': None, 'train_log_rmse': 1.511605532808732, 'holdout_log_rmse': 6.469065399726534}
+gapped {'upper': {'status': 0, 'certified_fraction': 0.003049677851226847, 'rounding_repair': 1.2445329726506366e-09, 'numerical_objective': 0.009139882556064322}, 'lower': {'status': 0, 'certified_fraction': 0.0, 'rounding_repair': 0.0, 'numerical_objective': -0.0}}
+hidden {'upper': {'status': 0, 'certified_fraction': 0.336201262657595, 'rounding_repair': 2.2366800102072712e-09, 'numerical_objective': 1.007595178628765}, 'lower': {'status': 0, 'certified_fraction': 0.33078505274323605, 'rounding_repair': 1.6823837565626664e-09, 'numerical_objective': -0.9933475194311436}}
+YM83_validation_nominal_2SE {'upper': {'status': 2, 'message': 'The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)'}, 'lower': {'status': 2, 'message': 'The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)'}}
+YM83_validation_bonferroni_approx {'upper': {'status': 0, 'certified_fraction': 0.04088738081606036, 'rounding_repair': 5.2625e-10, 'numerical_objective': 0.11657147662366207}, 'lower': {'status': 0, 'certified_fraction': 0.0, 'rounding_repair': 0.0, 'numerical_objective': -0.0}}
+gapped upper VERIFIED_EXACT 0.003049677851226847 repair 1.2445329726506366e-09
+gapped lower VERIFIED_EXACT 0.0 repair 0.0
+hidden upper VERIFIED_EXACT 0.336201262657595 repair 2.2366800102072712e-09
+hidden lower VERIFIED_EXACT 0.33078505274323605 repair 1.6823837565626664e-09
+YM83_validation_nominal_2SE EXACT_CONTRADICTION_TO_POSITIVE_MODEL -22447/15625000
+YM83_validation_bonferroni_approx upper VERIFIED_EXACT 0.04088738081606036 repair 5.2625e-10
+YM83_validation_bonferroni_approx lower VERIFIED_EXACT 0.0 repair 0.0
+gapped upper VERIFIED_EXACT 0.003049677851226847 repair 1.2445329726506366e-09
+gapped lower VERIFIED_EXACT 0.0 repair 0.0
+hidden upper VERIFIED_EXACT 0.336201262657595 repair 2.2366800102072712e-09
+hidden lower VERIFIED_EXACT 0.33078505274323605 repair 1.6823837565626664e-09
+YM83_validation_nominal_2SE EXACT_CONTRADICTION_TO_POSITIVE_MODEL -22447/15625000
+YM83_validation_bonferroni_approx upper VERIFIED_EXACT 0.04088738081606036 repair 5.2625e-10
+YM83_validation_bonferroni_approx lower VERIFIED_EXACT 0.0 repair 0.0
+bb_results.json: OK
+bb_train.csv: OK
+bb_holdout.csv: OK
+ym_results84.json: OK
+certificates84.json: OK
+catalog84.json: OK

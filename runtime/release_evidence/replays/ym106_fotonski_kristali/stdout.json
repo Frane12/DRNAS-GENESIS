@@ -1,0 +1,80 @@
+{
+  "module": "ym106_fotonski_kristali",
+  "archive_sha256": "ac9aa7fc798a23dae03e5b9833d62f439ef3ee3fd200b89bd99a43e85efe955c",
+  "status": "UNKNOWN",
+  "physical_validation": false,
+  "verified_claims": [],
+  "nhc": {
+    "state": "NO_GENERAL_RESEARCH_VERIFIER"
+  },
+  "nemesis": {
+    "state": "NO_GENERAL_RESEARCH_CHALLENGE"
+  },
+  "stages": [
+    {
+      "argv": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "bands.cpp",
+        "-llapack",
+        "-lblas",
+        "-o",
+        "bands"
+      ],
+      "returncode": 0,
+      "seconds": 1.7713851240000622,
+      "log": "stage_00.log"
+    },
+    {
+      "argv": [
+        "./bands"
+      ],
+      "returncode": 0,
+      "seconds": 0.5159175620001406,
+      "log": "stage_01.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "verify.py"
+      ],
+      "returncode": 0,
+      "seconds": 1.3697116060002372,
+      "log": "stage_02.log"
+    }
+  ],
+  "execution_kind": "RESEARCH_REPLAY",
+  "research_state": "COMPLETED",
+  "fresh_products": [
+    {
+      "path": "search.csv",
+      "sha256": "27ea94c9425d2499f97a53867e14e5b6b477d33353dcb1f8a2a7d2cf7fde0287",
+      "bytes": 29705,
+      "changed_bytes": false
+    },
+    {
+      "path": "fft_verification.csv",
+      "sha256": "0150c1756d07f189a5e8172cb49ef6f2e36f3cbe00bffdf124c7bb36b8926775",
+      "bytes": 1859,
+      "changed_bytes": false
+    },
+    {
+      "path": "ideal_stopband.csv",
+      "sha256": "8f1c58dc50fdc254190a6045666186506c8b6d87546f335a5f909a733ea1ac41",
+      "bytes": 33538,
+      "changed_bytes": false
+    },
+    {
+      "path": "bands",
+      "sha256": "2068095c3b6fd095b3976e05778f037abfa9841e8495335ecea33e55bcfdd364",
+      "bytes": 31320,
+      "changed_bytes": true
+    }
+  ],
+  "retained_inputs": "Original archived inputs are present; prior outputs are never NHC evidence.",
+  "integration_version": "0.31.0",
+  "request_sha256": "981b438c9038d7af962542227d881adcd7911add1475e31fe74b876cb9891736",
+  "elapsed_s": 3.6783888569998453,
+  "work": "/workspace/scratch/29260dd54a60/validation/ym_retry/ym106_fotonski_kristali/runs/20261128T114221_d2c229ac"
+}

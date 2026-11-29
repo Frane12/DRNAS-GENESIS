@@ -1,0 +1,62 @@
+{
+  "status": "conditional_known_Einstein_Maxwell_relations",
+  "prior_experiment": "YM53-Maxwell",
+  "assumptions": [
+    "classical GR and Maxwell, 4D, no other matter or cosmological constant",
+    "local orthonormal frame, metric -+++; c=epsilon0=mu0=1 except SI",
+    "finite ansatz parity-even quartic invariants; known stress trace and electric normalization",
+    "pp-wave quadratic transverse metric ansatz, source-free Maxwell"
+  ],
+  "stress_coefficients": {
+    "a": "1",
+    "b": "-1/4"
+  },
+  "invariant_coefficients_E4_B4_E2B2_EdotB2": [
+    1,
+    1,
+    -2,
+    4
+  ],
+  "train": 64,
+  "holdout": 15561,
+  "all_integer_fields": 15625,
+  "nonzero_null_fields": 240,
+  "equal_energy_levels_with_different_invariant": 20,
+  "energy_levels": 22,
+  "symbolic_Rainich_identity": true,
+  "duality_controls": 2,
+  "bad_coefficients_rejected": 8,
+  "pp_wave_Ricci_uu": "-2*A(u)",
+  "pp_wave_metric_A": "kappa*(-f(u)**2 - j(u)**2)/2",
+  "pp_wave_tidal": "Matrix([[kappa*(f(u)**2 + j(u)**2)/2 - C(u), -D(u)], [-D(u), kappa*(f(u)**2 + j(u)**2)/2 + C(u)]])",
+  "pp_wave_Maxwell_and_Einstein_exact": true,
+  "SI": [
+    {
+      "B_T": 1,
+      "energy_J_m3": 397887.3577822725,
+      "Ricci00_m-2": 8.262717640788985e-38
+    },
+    {
+      "B_T": 10,
+      "energy_J_m3": 39788735.77822725,
+      "Ricci00_m-2": 8.262717640788984e-36
+    },
+    {
+      "B_T": 100,
+      "energy_J_m3": 3978873577.822725,
+      "Ricci00_m-2": 8.262717640788985e-34
+    },
+    {
+      "B_T": 10000000000.0,
+      "energy_J_m3": 3.978873577822725e+25,
+      "Ricci00_m-2": 8.262717640788986e-18
+    }
+  ],
+  "limits": [
+    "No new fundamental law claimed",
+    "No quantum gravity or engineered antigravity",
+    "ATLAS and CORE not run",
+    "Scalar invariants and local EM data do not determine Weyl curvature; initial/boundary data required",
+    "Infinite transverse plane wave is idealized; not a finite laboratory beam"
+  ]
+}

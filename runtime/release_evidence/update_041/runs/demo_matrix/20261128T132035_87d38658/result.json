@@ -1,0 +1,50 @@
+{
+  "nhc_version": "0.2.0",
+  "engine": "core_native",
+  "task_sha256": "17134b27595100404f3698a23b18c20be674d313d4358f4150acabd7dbc0020e",
+  "status": "PASS",
+  "reason": "SCOPED_CERTIFICATES_VERIFIED",
+  "verified_claims": [
+    {
+      "claim": "COUNTEREXAMPLE",
+      "scope": "CORE original input only: checked CNF model/refutation or exact operator certificate. THEOREM_APPLIED checks arithmetic premises of an existing analytic theorem, not its formal proof. No continuum or empirical claim.",
+      "candidate_sha256": "0095ded2cc87b3e42aecc33aeb17ea64fe9c725e27c6c41d2757bf0122bf07bb",
+      "certificate_sha256": "0095ded2cc87b3e42aecc33aeb17ea64fe9c725e27c6c41d2757bf0122bf07bb",
+      "verifier": "core_native",
+      "certificate": {
+        "task_sha256": "17134b27595100404f3698a23b18c20be674d313d4358f4150acabd7dbc0020e",
+        "status": "COUNTEREXAMPLE",
+        "exit_code": -1,
+        "evidence": "{\"vector\":[1,-2]}"
+      }
+    }
+  ],
+  "physical_validation": false,
+  "rejected_certificates": 0,
+  "incomplete_checks": 0,
+  "nemesis": {
+    "state": "VERIFIED_COUNTEREXAMPLE",
+    "tested_points": 3
+  },
+  "proof_stage": {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/29260dd54a60/DRNAS_INTEGRATED_0.41.0/core/physics/genesis_bundle/DRNAS_GENESIS_0_13/run_all.py",
+      "core_native",
+      "/workspace/scratch/29260dd54a60/validation041/demo_matrix/20261128T132035_87d38658/task.json",
+      "--seconds",
+      "17.399856644299724",
+      "--nemesis-seconds",
+      "1",
+      "--memory-seconds",
+      "3.599970340199943"
+    ],
+    "returncode": 0,
+    "seconds": 0.11432321800020873,
+    "log": "proof_stderr.log"
+  },
+  "integration_version": "0.41.0",
+  "request_sha256": "87e05c573ad029e55dc74d9e14b42dce23a6107865dcf6a7c63620dfd1c695ee",
+  "elapsed_s": 0.11495265799931076,
+  "work": "/workspace/scratch/29260dd54a60/validation041/demo_matrix/20261128T132035_87d38658"
+}

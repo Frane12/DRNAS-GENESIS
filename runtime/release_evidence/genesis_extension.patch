@@ -1,0 +1,171 @@
+--- GENESIS_0.31.0/nhc.py
++++ INTEGRATION_0.32.0/nhc.py
+@@ -4,8 +4,8 @@
+ import hashlib, json, math, subprocess, sys, tempfile, time
+ from pathlib import Path
+ ROOT=Path(__file__).resolve().parent
+-SUPPORTED={'transform','transform_portfolio','discovery','reasoning','universal','observer','ym_dimension','ym_hamiltonian','ym_tidal','ym_su2','ym_static_mixture'}
+-SINGLE={'reasoning','universal','observer','ym_dimension','ym_hamiltonian','ym_tidal','ym_su2','ym_static_mixture'}
++SUPPORTED={'core_native','transform','transform_portfolio','discovery','reasoning','universal','observer','ym_dimension','ym_hamiltonian','ym_tidal','ym_su2','ym_static_mixture'}
++SINGLE={'core_native','reasoning','universal','observer','ym_dimension','ym_hamiltonian','ym_tidal','ym_su2','ym_static_mixture'}
+ MAX_BYTES=4_000_000
+ 
+ def strict_json(raw):
+--- GENESIS_0.31.0/audit_core_native.py
++++ INTEGRATION_0.32.0/audit_core_native.py
+@@ -0,0 +1,31 @@
++"""Independent CORE evidence audit. Never invokes the solver or trusts its receipt."""
++import hashlib, json, subprocess, sys, tempfile
++from pathlib import Path
++CORE=Path(__file__).resolve().parents[3]
++CODES={-1:'COUNTEREXAMPLE',10:'SAT',20:'UNSAT',30:('PROVED','THEOREM_APPLIED'),31:'PROVED'}
++
++def project(t,c):
++    from nhc import digest
++    if set(t)-{'source_text','mode'} or not isinstance(t.get('source_text'),str):raise ValueError('core task schema')
++    if len(t['source_text'].encode())>1_000_000 or not t['source_text'].strip():raise ValueError('core source size')
++    if t.get('mode','default') not in ('default','memory','no-share','freedom','regional','regional2','regional3','regional4','regional5'):raise ValueError('mode')
++    if set(c)!={'task_sha256','status','exit_code','evidence'}:raise ValueError('core proof schema')
++    if c['task_sha256']!=digest(t) or type(c['exit_code']) is not int or c['exit_code'] not in CODES:raise ValueError('binding/code')
++    expected=CODES[c['exit_code']]
++    if c['status'] not in (expected if isinstance(expected,tuple) else (expected,)):raise ValueError('claim')
++    if not isinstance(c['evidence'],str) or not 0<len(c['evidence'].encode())<=2_000_000:raise ValueError('evidence')
++    return {k:c[k] for k in ('task_sha256','status','exit_code','evidence')}
++
++def verify(t,c):
++    c=project(t,c)
++    if c['exit_code']==-1:
++        from core_counterexample import verify as check_witness
++        return check_witness(t,c)
++    with tempfile.TemporaryDirectory() as tmp:
++        p=Path(tmp);src=p/'input.txt';cert=p/'proof.cert';src.write_bytes(t['source_text'].encode());cert.write_text(c['evidence'])
++        if c['exit_code']==30:cmd=[sys.executable,str(CORE/'operator_verify.py'),str(src),str(cert)]
++        elif c['exit_code']==31:cmd=[sys.executable,str(CORE/'symbolic_verify.py'),str(src),str(cert)]
++        else:cmd=[sys.executable,str(CORE/'verify.py'),str(src),str(cert),str(c['exit_code']),'--seconds','15']
++        r=subprocess.run(cmd,capture_output=True,timeout=18)
++        from nhc import strict_json
++        return r.returncode==0 and strict_json(r.stdout).get('status')==c['status']
+--- GENESIS_0.31.0/nhc_verify.py
++++ INTEGRATION_0.32.0/nhc_verify.py
+@@ -11,7 +11,12 @@
+   method=c.get('method');c=c.get('proof')
+   if method not in ('transform','discovery') or not isinstance(c,dict):return {'accepted':False}
+  if c.get('task_sha256')!=digest(t):return {'accepted':False}
+- if method=='transform':
++ if method=='core_native':
++  from audit_core_native import verify
++  claim=c.get('status')
++  if claim not in ('SAT','UNSAT','PROVED','THEOREM_APPLIED','COUNTEREXAMPLE'):return {'accepted':False}
++  scope='CORE original input only: checked CNF model/refutation or exact operator certificate. THEOREM_APPLIED checks arithmetic premises of an existing analytic theorem, not its formal proof. No continuum or empirical claim.'
++ elif method=='transform':
+   from audit_transform import verify
+   claim=c.get('claim');scope='Planar rational polynomial ODE; origin-preserving polynomial conjugacy; no time rescaling.'
+   if claim not in ('GLOBAL_ASYMPTOTIC','UNSTABLE_ORIGIN','EQUIVALENCE_ONLY'):return {'accepted':False}
+--- GENESIS_0.31.0/core_counterexample.py
++++ INTEGRATION_0.32.0/core_counterexample.py
+@@ -0,0 +1,41 @@
++"""Exact rational negative witnesses for finite real symmetric PSD/PD tasks."""
++import itertools,json,time
++from fractions import Fraction as Q
++
++def parse(t):
++    words=t['source_text'].split()
++    if words[:2]!=['p','op'] or words[2] not in ('psd','pd'):raise ValueError('unsupported')
++    n=int(words[3])
++    if not 1<=n<=24 or len(words)!=4+n*n:raise ValueError('size')
++    a=[[Q(z) for z in words[4+i*n:4+(i+1)*n]] for i in range(n)]
++    if any(a[i][j]!=a[j][i] for i in range(n) for j in range(n)):raise ValueError('symmetry')
++    return words[2],a
++
++def verify(t,c):
++    kind,a=parse(t);w=json.loads(c['evidence']);n=len(a)
++    if set(w)!={'vector'} or not isinstance(w['vector'],list) or len(w['vector'])!=n:return False
++    if any(type(x) not in (int,str) or len(str(x))>80 for x in w['vector']):return False
++    v=list(map(Q,w['vector']))
++    if not any(v):return False
++    value=sum(v[i]*a[i][j]*v[j] for i in range(n) for j in range(n))
++    return bool(value<0 if kind=='psd' else value<=0)
++
++def challenge(t,seconds,budget):
++    from nhc import digest
++    try:kind,a=parse(t)
++    except (ValueError,KeyError,IndexError,TypeError,ZeroDivisionError):return None,'NOT_SUPPORTED',0
++    n=len(a);stop=time.monotonic()+seconds;count=0
++    def vectors():
++        for i in range(n):
++            v=[0]*n;v[i]=1;yield v
++        for i in range(n):
++            for j in range(i+1,n):
++                for s in (-2,-1,1,2):
++                    v=[0]*n;v[i]=1;v[j]=s;yield v
++        if n<=6:yield from itertools.product((-1,0,1),repeat=n)
++    for v in vectors():
++        if time.monotonic()>stop or count>=budget:return None,'BUDGET_EXHAUSTED',count
++        count+=1
++        c={'task_sha256':digest(t),'status':'COUNTEREXAMPLE','exit_code':-1,'evidence':json.dumps({'vector':list(v)},sort_keys=True,separators=(',',':'))}
++        if verify(t,c):return c,'WITNESS_CANDIDATE',count
++    return None,'NO_WITNESS_FOUND',count
+--- GENESIS_0.31.0/core_native.py
++++ INTEGRATION_0.32.0/core_native.py
+@@ -0,0 +1,24 @@
++"""CORE proposal adapter. NHC audits original source and evidence separately."""
++import argparse,json,subprocess,sys,tempfile,time,os
++from pathlib import Path
++from nhc import strict_json,digest
++from audit_core_native import CORE,CODES
++
++def generate(t,seconds):
++    start=time.monotonic()
++    if not isinstance(t.get('source_text'),str):return {'status':'UNKNOWN'}
++    with tempfile.TemporaryDirectory() as tmp:
++        p=Path(tmp);src=p/'source';cert=p/'proof';src.write_bytes(t['source_text'].encode())
++        # Use the established public CORE wrapper; NHC still independently repeats its audit.
++        args=[sys.executable,str(CORE/'run.py'),str(src),str(cert),'--seconds',str(max(.01,seconds*.55)),'--audit-seconds',str(max(.01,seconds*.35)),'--mode',t.get('mode','default')]
++        r=subprocess.run(args,capture_output=True,timeout=seconds)
++        if r.returncode:return {'status':'UNKNOWN'}
++        out=strict_json(r.stdout);code=out.get('returncode')
++        if code not in CODES or out.get('status') not in ('SAT','UNSAT','PROVED','THEOREM_APPLIED') or not cert.exists():return {'status':'UNKNOWN'}
++        if cert.stat().st_size>2_000_000:return {'status':'UNKNOWN'}
++        return {'task_sha256':digest(t),'status':out['status'],'exit_code':code,'evidence':cert.read_text()}
++if __name__=='__main__':
++    p=argparse.ArgumentParser();p.add_argument('task');p.add_argument('--seconds',type=float,default=20);p.add_argument('--budget',type=int,default=2000);a=p.parse_args()
++    try:r=generate(strict_json(Path(a.task).read_bytes()),a.seconds)
++    except Exception:r={'status':'UNKNOWN'}
++    print(json.dumps(r,allow_nan=False))
+--- GENESIS_0.31.0/run_all_research_raw.py
++++ INTEGRATION_0.32.0/run_all_research_raw.py
+@@ -2,7 +2,7 @@
+ import argparse,json,sys,subprocess,tempfile
+ from pathlib import Path
+ ROOT=Path(__file__).resolve().parent
+-ENGINES={'linear':'run_genesis.py','catalog':'run_catalog.py','field':'run_field.py','advanced':'run_advanced.py','action':'action_search.py','repair':'repair_search.py','synthesis':'synthesize.py','extension':'extend_action.py','mixed':'mixed_action.py','proof':'proof_synthesis.py','sturm':'sturm_control.py','observer':'observer_engine.py','relational':'relational_engine.py','causal':'causal_memory.py','causal4':'causal4.py','backreaction':'backreaction.py','constraint':'constraint_engine.py','junction':'junction_engine.py','perturbation':'perturbation_engine.py','universal':'universal_engine.py','reasoning':'reasoning_engine.py','discovery':'discovery_engine.py','transform':'transform_engine.py','transform_portfolio':'transform_portfolio.py','ym_dimension':'ym_dimension.py','ym_hamiltonian':'ym_hamiltonian.py','ym_tidal':'ym_tidal.py','ym_su2':'ym_su2.py','ym_static_mixture':'ym_static_mixture.py'}
++ENGINES={'core_native':'core_native.py','linear':'run_genesis.py','catalog':'run_catalog.py','field':'run_field.py','advanced':'run_advanced.py','action':'action_search.py','repair':'repair_search.py','synthesis':'synthesize.py','extension':'extend_action.py','mixed':'mixed_action.py','proof':'proof_synthesis.py','sturm':'sturm_control.py','observer':'observer_engine.py','relational':'relational_engine.py','causal':'causal_memory.py','causal4':'causal4.py','backreaction':'backreaction.py','constraint':'constraint_engine.py','junction':'junction_engine.py','perturbation':'perturbation_engine.py','universal':'universal_engine.py','reasoning':'reasoning_engine.py','discovery':'discovery_engine.py','transform':'transform_engine.py','transform_portfolio':'transform_portfolio.py','ym_dimension':'ym_dimension.py','ym_hamiltonian':'ym_hamiltonian.py','ym_tidal':'ym_tidal.py','ym_su2':'ym_su2.py','ym_static_mixture':'ym_static_mixture.py'}
+ 
+ def main():
+     p=argparse.ArgumentParser(description='GENESIS 0.27 offline dispatcher');p.add_argument('engine',choices=ENGINES);p.add_argument('task');p.add_argument('--seconds',type=float,default=20);p.add_argument('--budget',type=int,default=2000);p.add_argument('--audit');a=p.parse_args()
+--- GENESIS_0.31.0/nhc_schema.py
++++ INTEGRATION_0.32.0/nhc_schema.py
+@@ -60,7 +60,10 @@
+ def project(method,t,c):
+     """Rebuild only fields whose semantics are supported by the exact auditor."""
+     p={'task_sha256':c['task_sha256']}
+-    if method=='transform':
++    if method=='core_native':
++        from audit_core_native import project as core_project
++        return core_project(t,c)
++    elif method=='transform':
+         p.update(claim=c['claim'],forward=polynomials(c['forward']),inverse=polynomials(c['inverse']),normal_field=polynomials(c['normal_field']))
+     elif method=='discovery':
+         p.update(kind=c['kind'],polynomial=polynomial(c['polynomial']),lie=polynomial(c['lie']))
+--- GENESIS_0.31.0/nemesis.py
++++ INTEGRATION_0.32.0/nemesis.py
+@@ -6,6 +6,9 @@
+ from nhc import digest
+ 
+ def challenge(engine,t,seconds=1,budget=4096):
++ if engine=='core_native':
++  from core_counterexample import challenge as core_challenge
++  return core_challenge(t,seconds,budget)
+  if engine!='reasoning' or t.get('kind')!='nonnegative':return None,'NOT_SUPPORTED',0
+  stop=time.monotonic()+seconds;count=0
+  try:

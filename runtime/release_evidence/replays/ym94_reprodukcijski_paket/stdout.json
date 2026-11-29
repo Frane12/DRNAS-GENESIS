@@ -1,0 +1,54 @@
+{
+  "module": "ym94_reprodukcijski_paket",
+  "archive_sha256": "a0a097984822c6c30130316915dba499b31b901e9acba5e72a4c123a8f5f79b3",
+  "status": "UNKNOWN",
+  "physical_validation": false,
+  "verified_claims": [],
+  "nhc": {
+    "state": "NO_GENERAL_RESEARCH_VERIFIER"
+  },
+  "nemesis": {
+    "state": "NO_GENERAL_RESEARCH_CHALLENGE"
+  },
+  "stages": [
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "YM94_pilot.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.6157431230003567,
+      "log": "stage_00.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "verify.py"
+      ],
+      "returncode": 0,
+      "seconds": 2.8213725790001263,
+      "log": "stage_01.log"
+    }
+  ],
+  "execution_kind": "RESEARCH_REPLAY",
+  "research_state": "COMPLETED",
+  "fresh_products": [
+    {
+      "path": "audit.json",
+      "sha256": "e487897e3321e4bd4294373f722f0643033ea3dbeee5c547da8fe7e70448ec42",
+      "bytes": 14763,
+      "changed_bytes": true
+    },
+    {
+      "path": "YM94_pilot_results.json",
+      "sha256": "a846542654e957df3db697eae11e80fe0a9ba771e69b4227ee31f40bfcca5d26",
+      "bytes": 4528,
+      "changed_bytes": false
+    }
+  ],
+  "retained_inputs": "Original archived inputs are present; prior outputs are never NHC evidence.",
+  "integration_version": "0.31.0",
+  "request_sha256": "ad44b69aad8185d6ce3a7346b81de1e5484e0dca11b8c18970d705689fdfc26d",
+  "elapsed_s": 3.447795722999672,
+  "work": "/workspace/scratch/29260dd54a60/validation/ym_panel/ym94_reprodukcijski_paket/runs/20261128T114028_83831a54"
+}

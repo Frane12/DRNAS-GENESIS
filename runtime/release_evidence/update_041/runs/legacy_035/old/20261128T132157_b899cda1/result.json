@@ -1,0 +1,122 @@
+{
+  "nhc_version": "0.2.0",
+  "engine": "nonabelian",
+  "task_sha256": "da72abb3b58099895c2aa51ad4937e3b08a2640fadfae544b91119fbc021be3d",
+  "status": "PASS",
+  "reason": "SCOPED_CERTIFICATES_VERIFIED",
+  "verified_claims": [
+    {
+      "claim": "YM_FAMILY_CERTIFIED",
+      "scope": "Exact local infinitesimal SU(2)/SU(3) adjoint covariance of a first-jet curvature ansatz and strict invariance of a quadratic trace action density per coordinate pair (or exact refutation). The fixed signed sum extends to 2 or 4 spacetime dimensions. Fixed-coupling synthesis includes exact coefficient ranks; family mode certifies a polynomial identity for arbitrary real coupling, not a uniqueness claim. No uniqueness outside the ansatz, global topology, dynamics, quantization, mass gap or empirical validation.",
+      "candidate_sha256": "196ac46dca5c23637c72d4599545135506b9dc1ea748b26971388b00f6373c95",
+      "certificate_sha256": "196ac46dca5c23637c72d4599545135506b9dc1ea748b26971388b00f6373c95",
+      "verifier": "nonabelian",
+      "certificate": {
+        "task_sha256": "da72abb3b58099895c2aa51ad4937e3b08a2640fadfae544b91119fbc021be3d",
+        "status": "YM_FAMILY_CERTIFIED",
+        "tensor_family": [
+          [
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "-1",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "0"
+          ]
+        ],
+        "action_family": [
+          [
+            "1/2",
+            "0",
+            "0"
+          ],
+          [
+            "-1",
+            "0",
+            "0"
+          ],
+          [
+            "1/2",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "-1",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1/2"
+          ]
+        ]
+      }
+    }
+  ],
+  "physical_validation": false,
+  "rejected_certificates": 0,
+  "incomplete_checks": 0,
+  "nonabelian_research": {
+    "source": "SEARCH",
+    "trace": [
+      {
+        "method": "derivative",
+        "state": "NO_VERIFIED_RESULT"
+      },
+      {
+        "method": "nemesis_family",
+        "tested": 4,
+        "state": "NO_WITNESS_FOUND"
+      },
+      {
+        "method": "full",
+        "state": "VERIFIED"
+      },
+      {
+        "method": "memory_write",
+        "state": "VERIFIED"
+      }
+    ],
+    "policy_is_evidence": false
+  },
+  "proof_stage": {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/29260dd54a60/DRNAS_INTEGRATED_0.35.0/core/physics/genesis_bundle/DRNAS_GENESIS_0_13/run_all.py",
+      "nonabelian",
+      "/workspace/scratch/29260dd54a60/validation041/legacy_035/old/20261128T132157_b899cda1/task.json",
+      "--seconds",
+      "26.099869853219822",
+      "--nemesis-seconds",
+      "1",
+      "--memory-seconds",
+      "5.3999730730799635",
+      "--memory",
+      "/workspace/scratch/29260dd54a60/validation041/legacy_035/proof.sqlite"
+    ],
+    "returncode": 0,
+    "seconds": 5.127754900999207,
+    "log": "proof_stderr.log"
+  },
+  "memory": {
+    "source": "ADAPTIVE",
+    "write": "VERIFIED"
+  },
+  "integration_version": "0.35.0",
+  "request_sha256": "b9df2a2385f5c26aa0e009784d2b7bfe2c61c8240691514ec28dfd909c439502",
+  "elapsed_s": 5.128366584000105,
+  "work": "/workspace/scratch/29260dd54a60/validation041/legacy_035/old/20261128T132157_b899cda1"
+}

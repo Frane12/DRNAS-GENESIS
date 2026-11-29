@@ -1,0 +1,256 @@
+catalog85.json: OK
+results85.json: OK
+cert84.py: OK
+certificates84.json: OK
+bb_results.json: OK
+vacuum85.py: OK
+{
+  "stress_constraints": {
+    "unknowns": 10,
+    "rank": 9,
+    "nullity": 1,
+    "basis": "Matrix([[-1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]])",
+    "rank_with_tracelessness": 10,
+    "models": {
+      "Lorentz vacuum": {
+        "diagonal": [
+          "1",
+          "-1",
+          "-1",
+          "-1"
+        ],
+        "trace": "-4",
+        "lorentz_invariant": true
+      },
+      "thermal radiation": {
+        "diagonal": [
+          "1",
+          "1/3",
+          "1/3",
+          "1/3"
+        ],
+        "trace": "0",
+        "lorentz_invariant": false
+      },
+      "3-momentum cutoff EM": {
+        "diagonal": [
+          "1",
+          "1/3",
+          "1/3",
+          "1/3"
+        ],
+        "trace": "0",
+        "lorentz_invariant": false
+      },
+      "ideal Casimir plates": {
+        "diagonal": [
+          "-1",
+          "1",
+          "1",
+          "-3"
+        ],
+        "trace": "0",
+        "lorentz_invariant": false
+      }
+    }
+  },
+  "identifiability": {
+    "rows": 9,
+    "unknowns": [
+      "matter",
+      "radiation",
+      "bare_Lambda_normalized",
+      "vacuum_normalized",
+      "Casimir_amplitude"
+    ],
+    "rank": 4,
+    "nullspace": [
+      "0",
+      "0",
+      "-1",
+      "1",
+      "0"
+    ],
+    "exact_shift_tests": [
+      {
+        "shift": "0",
+        "exact_equal": true
+      },
+      {
+        "shift": "1",
+        "exact_equal": true
+      },
+      {
+        "shift": "-1",
+        "exact_equal": true
+      },
+      {
+        "shift": "1000000000000",
+        "exact_equal": true
+      },
+      {
+        "shift": "-1000000000000",
+        "exact_equal": true
+      },
+      {
+        "shift": "1000000000000000000000000000000000000000000000000000000000000",
+        "exact_equal": true
+      },
+      {
+        "shift": "-1000000000000000000000000000000000000000000000000000000000000",
+        "exact_equal": true
+      },
+      {
+        "shift": "1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "exact_equal": true
+      },
+      {
+        "shift": "-1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "exact_equal": true
+      }
+    ],
+    "candidate_measurements": {
+      "more expansion data": {
+        "rank": 4,
+        "nullity": 1
+      },
+      "more ideal Casimir force": {
+        "rank": 4,
+        "nullity": 1
+      },
+      "known change in vacuum density (difference only)": {
+        "rank": 4,
+        "nullity": 1
+      },
+      "hypothetical independent bare term": {
+        "rank": 5,
+        "nullity": 0
+      },
+      "hypothetical independent absolute vacuum term": {
+        "rank": 5,
+        "nullity": 0
+      }
+    }
+  },
+  "dimensional_grammar": {
+    "Planck_density": {
+      "hbar": "-1",
+      "c": "7",
+      "G": "-2"
+    },
+    "cosmological_density": {
+      "c": "4",
+      "G": "-1",
+      "Lambda": "1"
+    },
+    "Planck_length": {
+      "hbar": "1/2",
+      "c": "-3/2",
+      "G": "1/2"
+    },
+    "cosmological_length": {
+      "Lambda": "-1/2"
+    },
+    "quantum_curvature_ratio": {
+      "hbar": "1",
+      "c": "-3",
+      "G": "1",
+      "Lambda": "1"
+    }
+  },
+  "reference": {
+    "H0_km_s_Mpc": 67.36,
+    "Omega_Lambda": 0.6847,
+    "Lambda_m_minus2": 1.0891388337006832e-52,
+    "u_Lambda_J_m3": 5.244697829924281e-10,
+    "Planck_length_m": 1.6162550244237053e-35,
+    "Planck_density_J_m3": 4.632946787895116e+113,
+    "ratio_Planck_density": 8.833581910975419e+122,
+    "log10_ratio": 122.94613684046763,
+    "matching_pressure_gap_m": 3.967950301719025e-05,
+    "formal_T_K": 28.854753039859066,
+    "Lambda_lP_squared": 2.8451359235704586e-122,
+    "energy_scale_eV": 0.002239455165509667
+  },
+  "regulators": [
+    {
+      "p": 1,
+      "moment": 6.0,
+      "u_at_planck_length_J_m3": 1.4082469569045e+113,
+      "ratio_to_u_lambda": 2.6850869250647205e+122,
+      "w_mode_stress": 0.3333333333333333
+    },
+    {
+      "p": 2,
+      "moment": 0.5,
+      "u_at_planck_length_J_m3": 1.1735391307537501e+112,
+      "ratio_to_u_lambda": 2.2375724375539336e+121,
+      "w_mode_stress": 0.3333333333333333
+    },
+    {
+      "p": 4,
+      "moment": 0.25,
+      "u_at_planck_length_J_m3": 5.867695653768751e+111,
+      "ratio_to_u_lambda": 1.1187862187769668e+121,
+      "w_mode_stress": 0.3333333333333333
+    },
+    {
+      "p": 8,
+      "moment": 0.2215567313631895,
+      "u_at_planck_length_J_m3": 5.200109878731991e+111,
+      "ratio_to_u_lambda": 9.91498470905628e+120,
+      "w_mode_stress": 0.3333333333333333
+    }
+  ],
+  "casimir_scales": [
+    {
+      "a_m": 1e-07,
+      "P_normal_Pa": -13.001257732443655,
+      "u_casimir_J_m3": -4.333752577481218,
+      "abs_P_over_u_lambda": 24789336114.396046
+    },
+    {
+      "a_m": 1e-06,
+      "P_normal_Pa": -0.0013001257732443655,
+      "u_casimir_J_m3": -0.00043337525774812184,
+      "abs_P_over_u_lambda": 2478933.6114396043
+    },
+    {
+      "a_m": 1e-05,
+      "P_normal_Pa": -1.3001257732443656e-07,
+      "u_casimir_J_m3": -4.3337525774812183e-08,
+      "abs_P_over_u_lambda": 247.89336114396045
+    },
+    {
+      "a_m": 0.0001,
+      "P_normal_Pa": -1.3001257732443655e-11,
+      "u_casimir_J_m3": -4.333752577481218e-12,
+      "abs_P_over_u_lambda": 0.024789336114396043
+    },
+    {
+      "a_m": 3.967950301719025e-05,
+      "P_normal_Pa": -5.244697829924281e-10,
+      "u_casimir_J_m3": -1.7482326099747605e-10,
+      "abs_P_over_u_lambda": 1.0
+    },
+    {
+      "a_m": 0.001,
+      "P_normal_Pa": -1.3001257732443655e-15,
+      "u_casimir_J_m3": -4.333752577481218e-16,
+      "abs_P_over_u_lambda": 2.4789336114396043e-06
+    }
+  ]
+}
+exact spectral shifts 15 passed
+catalog 146
+gapped upper VERIFIED_EXACT 0.003049677851226847 repair 1.2445329726506366e-09
+gapped lower VERIFIED_EXACT 0.0 repair 0.0
+hidden upper VERIFIED_EXACT 0.336201262657595 repair 2.2366800102072712e-09
+hidden lower VERIFIED_EXACT 0.33078505274323605 repair 1.6823837565626664e-09
+YM83_validation_nominal_2SE EXACT_CONTRADICTION_TO_POSITIVE_MODEL -22447/15625000
+YM83_validation_bonferroni_approx upper VERIFIED_EXACT 0.04088738081606036 repair 5.2625e-10
+YM83_validation_bonferroni_approx lower VERIFIED_EXACT 0.0 repair 0.0
+results86.json: OK
+casimir_scales86.csv: OK
+gap_shift86.json: OK
+catalog86.json: OK

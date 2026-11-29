@@ -1,0 +1,110 @@
+{
+  "module": "ym107_zajednicki_pojas",
+  "archive_sha256": "f5cad38f0d3114ed2368b46fb2f7f8a588a1a319000a72926910139d91f25c77",
+  "status": "UNKNOWN",
+  "physical_validation": false,
+  "verified_claims": [],
+  "nhc": {
+    "state": "NO_GENERAL_RESEARCH_VERIFIER"
+  },
+  "nemesis": {
+    "state": "NO_GENERAL_RESEARCH_CHALLENGE"
+  },
+  "stages": [
+    {
+      "argv": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "search.cpp",
+        "-llapack",
+        "-lblas",
+        "-o",
+        "search"
+      ],
+      "returncode": 0,
+      "seconds": 1.8215368569999555,
+      "log": "stage_00.log"
+    },
+    {
+      "argv": [
+        "./search"
+      ],
+      "returncode": 0,
+      "seconds": 1.3184273120000398,
+      "log": "stage_01.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "refine.py"
+      ],
+      "returncode": 0,
+      "seconds": 1.3282169199997043,
+      "log": "stage_02.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "verify.py"
+      ],
+      "returncode": 0,
+      "seconds": 9.967195878999974,
+      "log": "stage_03.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "energy.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.615468289999626,
+      "log": "stage_04.log"
+    }
+  ],
+  "execution_kind": "RESEARCH_REPLAY",
+  "research_state": "COMPLETED",
+  "fresh_products": [
+    {
+      "path": "refine.csv",
+      "sha256": "b3b5e160f6c92bdd6bd9ea0f70c00edd8724439515720e3ee1684fd031f704c7",
+      "bytes": 7832,
+      "changed_bytes": false
+    },
+    {
+      "path": "energy.csv",
+      "sha256": "f01db3576a83ac37f068ef07925f1ef2259ae5f41b306d8c97e88d82fc1ae1b2",
+      "bytes": 401,
+      "changed_bytes": false
+    },
+    {
+      "path": "fft_verification.csv",
+      "sha256": "455c20ae141049380fa768bb1b9b73e77d6ff1781ec27e90febd2ac90f93f6b7",
+      "bytes": 2233,
+      "changed_bytes": false
+    },
+    {
+      "path": "search",
+      "sha256": "cdf35f2b7b529e990e998259234419b853c607235ae960db32b9e39a06102126",
+      "bytes": 36272,
+      "changed_bytes": true
+    },
+    {
+      "path": "coarse.csv",
+      "sha256": "e2ae8c548ba1921c82a64ac862fd3c70f7281617e4b3af3955d10970adc91ed4",
+      "bytes": 87321,
+      "changed_bytes": false
+    },
+    {
+      "path": "__pycache__/refine.cpython-312.pyc",
+      "sha256": "4f7f55dfa4b1af37a63498dc0ba32235a6b73c7e4459e26a456e104ed1982d2f",
+      "bytes": 2131,
+      "changed_bytes": true
+    }
+  ],
+  "retained_inputs": "Original archived inputs are present; prior outputs are never NHC evidence.",
+  "integration_version": "0.31.0",
+  "request_sha256": "507a1f728afa88d6db948a620932791f19882f1fe097c9495e8f96875f79bbbf",
+  "elapsed_s": 15.068414877000123,
+  "work": "/workspace/scratch/29260dd54a60/validation/ym_retry/ym107_zajednicki_pojas/runs/20261128T114221_937453f6"
+}

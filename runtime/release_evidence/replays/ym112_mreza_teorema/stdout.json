@@ -1,0 +1,107 @@
+{
+  "module": "ym112_mreza_teorema",
+  "archive_sha256": "6fa355a8de3f0fe5bf5044d81faa56432173dd0c860a0c81fd8e899b195c86ac",
+  "status": "UNKNOWN",
+  "physical_validation": false,
+  "verified_claims": [],
+  "nhc": {
+    "state": "NO_GENERAL_RESEARCH_VERIFIER"
+  },
+  "nemesis": {
+    "state": "NO_GENERAL_RESEARCH_CHALLENGE"
+  },
+  "stages": [
+    {
+      "argv": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "engine.cpp",
+        "-o",
+        "engine"
+      ],
+      "returncode": 0,
+      "seconds": 4.883810230000108,
+      "log": "stage_00.log"
+    },
+    {
+      "argv": [
+        "./engine",
+        "memory.txt",
+        "fresh.txt"
+      ],
+      "returncode": 0,
+      "seconds": 0.032001378999666485,
+      "log": "stage_01.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "verify.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.97077576699985,
+      "log": "stage_02.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "network.py"
+      ],
+      "returncode": 0,
+      "seconds": 1.0184369309999965,
+      "log": "stage_03.log"
+    }
+  ],
+  "execution_kind": "RESEARCH_REPLAY",
+  "research_state": "COMPLETED",
+  "fresh_products": [
+    {
+      "path": "YM112/theorems.json",
+      "sha256": "00fa435e96722acd3ce66e2a6e3ffae016adfec06d061f5a61678373e99a91b2",
+      "bytes": 40041,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM112/candidates.tsv",
+      "sha256": "4069d439ad56472a7be5ea3785eb3bd6fc711df5f8413ed9523123c0ccda860c",
+      "bytes": 132682,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM112/network.json",
+      "sha256": "af545e7ce54785cb7560483fbbf46dc01e6bf22d0775cc9a87eed1817bdb76af",
+      "bytes": 8547,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM112/audit.tsv",
+      "sha256": "664ac6033e2503c0a531bb9b7371b18c501b661ea176aa3f8f23ec779b7e0421",
+      "bytes": 158959,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM112/engine",
+      "sha256": "8e88a85f7bf2ad538db5c66085129ce737cca541338a24e3638bac7e17a32a5e",
+      "bytes": 172192,
+      "changed_bytes": true
+    },
+    {
+      "path": "YM112/summary.json",
+      "sha256": "076bc732e2e3bb056380ad17f3bb5a09008ab1d6cafb02ae9233c072c711a588",
+      "bytes": 1914,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM112/__pycache__/verify.cpython-312.pyc",
+      "sha256": "1c8df1402fb16ac43ff4f4375e6a2a2ac953e659d680423c778990388c680f7d",
+      "bytes": 8857,
+      "changed_bytes": true
+    }
+  ],
+  "retained_inputs": "Original archived inputs are present; prior outputs are never NHC evidence.",
+  "integration_version": "0.31.0",
+  "request_sha256": "e36dab781d67854fce37c6fd746360104da29fcd375612ee3def09e3067f958c",
+  "elapsed_s": 6.9242164350002895,
+  "work": "/workspace/scratch/29260dd54a60/validation/ym_panel/ym112_mreza_teorema/runs/20261128T113903_5e1c6743"
+}

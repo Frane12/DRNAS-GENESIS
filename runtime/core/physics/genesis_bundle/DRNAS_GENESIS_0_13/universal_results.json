@@ -1,0 +1,5992 @@
+{
+  "count": 110,
+  "counts": {
+    "continuous / CERTIFIED_STABLE": 24,
+    "continuous / CERTIFIED_NOT_STRICTLY_STABLE": 12,
+    "discrete / CERTIFIED_STABLE": 24,
+    "discrete / CERTIFIED_NOT_STRICTLY_STABLE": 12,
+    "second_order / CERTIFIED_STABLE": 18,
+    "second_order / CERTIFIED_NOT_STRICTLY_STABLE": 6,
+    "continuous_complex / CERTIFIED_STABLE": 4,
+    "continuous_complex / CERTIFIED_NOT_STRICTLY_STABLE": 6,
+    "discrete_complex / CERTIFIED_STABLE": 2,
+    "discrete_complex / CERTIFIED_NOT_STRICTLY_STABLE": 2
+  },
+  "methods": {
+    "continuous_lyapunov": 36,
+    "identity_energy": 12,
+    "quadratic_stability_test": 18,
+    "spectral_witness": 20,
+    "cayley_lyapunov": 24
+  },
+  "independent_verified": 110,
+  "forgeries_rejected": 220,
+  "controls": [
+    {
+      "input": {
+        "nonlinear": "unsupported"
+      },
+      "status": "UNKNOWN_UNSUPPORTED"
+    },
+    {
+      "input": {
+        "M": [
+          [
+            0
+          ]
+        ],
+        "D": [
+          [
+            1
+          ]
+        ],
+        "K": [
+          [
+            1
+          ]
+        ]
+      },
+      "status": "UNKNOWN_DOMAIN"
+    },
+    {
+      "input": {
+        "A": [
+          [
+            -1,
+            100
+          ],
+          [
+            0,
+            -2
+          ]
+        ]
+      },
+      "status": "UNKNOWN_BUDGET"
+    }
+  ],
+  "seconds": 0.4356475610002235,
+  "rows": [
+    {
+      "input": {
+        "A": [
+          [
+            "83",
+            "204"
+          ],
+          [
+            "-35",
+            "-86"
+          ]
+        ]
+      },
+      "group": "continuous",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "0dff9f2ced870d9196e3502a38b802b54e479714fedb0508990a0f76f7fa527f",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy",
+          "continuous_lyapunov"
+        ],
+        "domain": "continuous",
+        "transform": "identity",
+        "method": "continuous_lyapunov",
+        "P": [
+          [
+            "8623/12",
+            "20449/12"
+          ],
+          [
+            "20449/12",
+            "16169/4"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "A": [
+          [
+            "-2",
+            "1"
+          ],
+          [
+            "0",
+            "-1"
+          ]
+        ]
+      },
+      "group": "continuous",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "f3cce1a5ca9f9590c47539fa1b934ab707ba0909d1d5daa12dd7255badf6ba46",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy"
+        ],
+        "domain": "continuous",
+        "transform": "identity",
+        "method": "identity_energy",
+        "P": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "A": [
+          [
+            "-4",
+            "2"
+          ],
+          [
+            "-4",
+            "2"
+          ]
+        ]
+      },
+      "group": "continuous",
+      "expected_stable": false,
+      "certificate": {
+        "task_sha256": "f3fdfec95b45894368d8135635bb4628011dc60f4ac6657e8e0f3d4dfe6df688",
+        "status": "CERTIFIED_NOT_STRICTLY_STABLE",
+        "trace": [
+          "identity_energy",
+          "continuous_lyapunov",
+          "quadratic_stability_test"
+        ],
+        "domain": "continuous",
+        "transform": "identity",
+        "method": "quadratic_stability_test",
+        "margins": [
+          "2",
+          "0"
+        ]
+      }
+    },
+    {
+      "input": {
+        "A": [
+          [
+            "103",
+            "65"
+          ],
+          [
+            "-168",
+            "-106"
+          ]
+        ]
+      },
+      "group": "continuous",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "db4389bbc421ecbe4758541133bda07adfa60709a4ae8fa680b0079925726424",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy",
+          "continuous_lyapunov"
+        ],
+        "domain": "continuous",
+        "transform": "identity",
+        "method": "continuous_lyapunov",
+        "P": [
+          [
+            "6577/2",
+            "12097/6"
+          ],
+          [
+            "12097/6",
+            "3709/3"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "A": [
+          [
+            "6",
+            "2"
+          ],
+          [
+            "-28",
+            "-9"
+          ]
+        ]
+      },
+      "group": "continuous",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "e1ecf9acce0d44c22e8de4f8069ecde8612698ab7df7c55c971d66c125b276c7",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy",
+          "continuous_lyapunov"
+        ],
+        "domain": "continuous",
+        "transform": "identity",
+        "method": "continuous_lyapunov",
+        "P": [
+          [
+            "289/4",
+            "31/2"
+          ],
+          [
+            "31/2",
+            "7/2"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "A": [
+          [
+            "-47",
+            "18"
+          ],
+          [
+            "-120",
+            "46"
+          ]
+        ]
+      },
+      "group": "continuous",
+      "expected_stable": false,
+      "certificate": {
+        "task_sha256": "1022c20812a9320099c4315f653270d640e0be15313a3fc4510680eba5e7eab6",
+        "status": "CERTIFIED_NOT_STRICTLY_STABLE",
+        "trace": [
+          "identity_energy",
+          "continuous_lyapunov",
+          "quadratic_stability_test"
+        ],
+        "domain": "continuous",
+        "transform": "identity",
+        "method": "quadratic_stability_test",
+        "margins": [
+          "1",
+          "-2"
+        ]
+      }
+    },
+    {
+      "input": {
+        "A": [
+          [
+            "3",
+            "-4"
+          ],
+          [
+            "5",
+            "-6"
+          ]
+        ]
+      },
+      "group": "continuous",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "9e7639e3ef01c5a87520ffa3959f64eae6cd0aae067ac20f320f787331501550",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy",
+          "continuous_lyapunov"
+        ],
+        "domain": "continuous",
+        "transform": "identity",
+        "method": "continuous_lyapunov",
+        "P": [
+          [
+            "21/4",
+            "-13/4"
+          ],
+          [
+            "-13/4",
+            "9/4"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "A": [
+          [
+            "3",
+            "4"
+          ],
+          [
+            "-5",
+            "-6"
+          ]
+        ]
+      },
+      "group": "continuous",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "7de76cefdcc20b76054dabcab89bddffbd44e65c20ca7fa095f084bc5ead5b8f",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy",
+          "continuous_lyapunov"
+        ],
+        "domain": "continuous",
+        "transform": "identity",
+        "method": "continuous_lyapunov",
+        "P": [
+          [
+            "21/4",
+            "13/4"
+          ],
+          [
+            "13/4",
+            "9/4"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "A": [
+          [
+            "-32",
+            "-12"
+          ],
+          [
+            "80",
+            "30"
+          ]
+        ]
+      },
+      "group": "continuous",
+      "expected_stable": false,
+      "certificate": {
+        "task_sha256": "714c940dfa27880e6048fe3f34c912bc5191d6c7f7c6bfe63481dd1faa186e12",
+        "status": "CERTIFIED_NOT_STRICTLY_STABLE",
+        "trace": [
+          "identity_energy",
+          "continuous_lyapunov",
+          "quadratic_stability_test"
+        ],
+        "domain": "continuous",
+        "transform": "identity",
+        "method": "quadratic_stability_test",
+        "margins": [
+          "2",
+          "0"
+        ]
+      }
+    },
+    {
+      "input": {
+        "A": [
+          [
+            "-1",
+            "0"
+          ],
+          [
+            "-1",
+            "-2"
+          ]
+        ]
+      },
+      "group": "continuous",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "1c0d92c2f60c1d68a3e0fed0b97ec9d3e64c9eb6bd85d9e91f87e7e3f24446fe",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy"
+        ],
+        "domain": "continuous",
+        "transform": "identity",
+        "method": "identity_energy",
+        "P": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "A": [
+          [
+            "1",
+            "3"
+          ],
+          [
+            "-2",
+            "-4"
+          ]
+        ]
+      },
+      "group": "continuous",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "eb51b0c20c6cea48a11bfefd3c4d5143f3f822e61cf9c9b031e7415e39e91349",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy",
+          "continuous_lyapunov"
+        ],
+        "domain": "continuous",
+        "transform": "identity",
+        "method": "continuous_lyapunov",
+        "P": [
+          [
+            "11/6",
+            "7/6"
+          ],
+          [
+            "7/6",
+            "1"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "A": [
+          [
+            "13",
+            "-12"
+          ],
+          [
+            "15",
+            "-14"
+          ]
+        ]
+      },
+      "group": "continuous",
+      "expected_stable": false,
+      "certificate": {
+        "task_sha256": "70660643d85d97bb6f8f02dbeeb16444984f3af40aeff26b57d087ed787b7a8f",
+        "status": "CERTIFIED_NOT_STRICTLY_STABLE",
+        "trace": [
+          "identity_energy",
+          "continuous_lyapunov",
+          "quadratic_stability_test"
+        ],
+        "domain": "continuous",
+        "transform": "identity",
+        "method": "quadratic_stability_test",
+        "margins": [
+          "1",
+          "-2"
+        ]
+      }
+    },
+    {
+      "input": {
+        "A": [
+          [
+            "-1",
+            "-1",
+            "1"
+          ],
+          [
+            "2",
+            "-2",
+            "-1"
+          ],
+          [
+            "2",
+            "0",
+            "-3"
+          ]
+        ]
+      },
+      "group": "continuous",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "89a11ae74a9798fe03cf900b8e04e6ac8b2d1e02b27a772c16f94077525bd6bb",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy"
+        ],
+        "domain": "continuous",
+        "transform": "identity",
+        "method": "identity_energy",
+        "P": [
+          [
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "A": [
+          [
+            "-57",
+            "-110",
+            "100"
+          ],
+          [
+            "22",
+            "42",
+            "-40"
+          ],
+          [
+            "-6",
+            "-12",
+            "9"
+          ]
+        ]
+      },
+      "group": "continuous",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "cf88d3cfa085458d8c0a3f742c773531952fcaba71c5a188504bb6ae7161b2de",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy",
+          "continuous_lyapunov"
+        ],
+        "domain": "continuous",
+        "transform": "identity",
+        "method": "continuous_lyapunov",
+        "P": [
+          [
+            "652/5",
+            "2689/10",
+            "-1011/4"
+          ],
+          [
+            "2689/10",
+            "2221/4",
+            "-1043/2"
+          ],
+          [
+            "-1011/4",
+            "-1043/2",
+            "981/2"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "A": [
+          [
+            "-6",
+            "6",
+            "6"
+          ],
+          [
+            "2",
+            "-4",
+            "-2"
+          ],
+          [
+            "-5",
+            "7",
+            "5"
+          ]
+        ]
+      },
+      "group": "continuous",
+      "expected_stable": false,
+      "certificate": {
+        "task_sha256": "ae0bc7c58f85a62bc736a9193b294413165ea8114e2351764396f42f5592c284",
+        "status": "CERTIFIED_NOT_STRICTLY_STABLE",
+        "trace": [
+          "identity_energy",
+          "continuous_lyapunov",
+          "spectral_witness"
+        ],
+        "domain": "continuous",
+        "transform": "identity",
+        "method": "spectral_witness",
+        "e": [
+          "0",
+          "0"
+        ],
+        "v_re": [
+          "1",
+          "0",
+          "1"
+        ],
+        "v_im": [
+          "0",
+          "0",
+          "0"
+        ]
+      }
+    },
+    {
+      "input": {
+        "A": [
+          [
+            "3",
+            "-7",
+            "1"
+          ],
+          [
+            "4",
+            "-8",
+            "1"
+          ],
+          [
+            "8",
+            "-10",
+            "-1"
+          ]
+        ]
+      },
+      "group": "continuous",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "152d27823492c133db8ae9ec721cfec7204c6dbc611d2b8361406d8813ec6543",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy",
+          "continuous_lyapunov"
+        ],
+        "domain": "continuous",
+        "transform": "identity",
+        "method": "continuous_lyapunov",
+        "P": [
+          [
+            "59/6",
+            "-151/15",
+            "77/60"
+          ],
+          [
+            "-151/15",
+            "53/5",
+            "-83/60"
+          ],
+          [
+            "77/60",
+            "-83/60",
+            "2/5"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "A": [
+          [
+            "-5",
+            "-12",
+            "0"
+          ],
+          [
+            "1",
+            "2",
+            "0"
+          ],
+          [
+            "4",
+            "20",
+            "-3"
+          ]
+        ]
+      },
+      "group": "continuous",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "5f55d52b1529a413d8176d853f0602d4a66904d4b3628d5be40308186f9dd6d2",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy",
+          "continuous_lyapunov"
+        ],
+        "domain": "continuous",
+        "transform": "identity",
+        "method": "continuous_lyapunov",
+        "P": [
+          [
+            "23/12",
+            "497/60",
+            "1/5"
+          ],
+          [
+            "497/60",
+            "2407/60",
+            "14/15"
+          ],
+          [
+            "1/5",
+            "14/15",
+            "1/6"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "A": [
+          [
+            "1",
+            "0",
+            "-3"
+          ],
+          [
+            "8",
+            "-3",
+            "-5"
+          ],
+          [
+            "0",
+            "0",
+            "-2"
+          ]
+        ]
+      },
+      "group": "continuous",
+      "expected_stable": false,
+      "certificate": {
+        "task_sha256": "fe5bb8760c72b2dea0c3c1352aa10eadfbf6e61e0f5d430201e75ed880316b6f",
+        "status": "CERTIFIED_NOT_STRICTLY_STABLE",
+        "trace": [
+          "identity_energy",
+          "continuous_lyapunov",
+          "spectral_witness"
+        ],
+        "domain": "continuous",
+        "transform": "identity",
+        "method": "spectral_witness",
+        "e": [
+          "1",
+          "0"
+        ],
+        "v_re": [
+          "1/2",
+          "1",
+          "0"
+        ],
+        "v_im": [
+          "0",
+          "0",
+          "0"
+        ]
+      }
+    },
+    {
+      "input": {
+        "A": [
+          [
+            "-1",
+            "-1",
+            "2"
+          ],
+          [
+            "0",
+            "-2",
+            "0"
+          ],
+          [
+            "0",
+            "-1",
+            "-3"
+          ]
+        ]
+      },
+      "group": "continuous",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "6aa95e351ae176ade13da95766cd3d04949eb2bb0d29ae94472632e53f4fe3d3",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy"
+        ],
+        "domain": "continuous",
+        "transform": "identity",
+        "method": "identity_energy",
+        "P": [
+          [
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "A": [
+          [
+            "-1",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "-2",
+            "0"
+          ],
+          [
+            "-2",
+            "-2",
+            "-3"
+          ]
+        ]
+      },
+      "group": "continuous",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "b3d41fdd04dcaa93f5906c988a65ec5db2ea5e8c7cd41286ec5a1b21ea124745",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy"
+        ],
+        "domain": "continuous",
+        "transform": "identity",
+        "method": "identity_energy",
+        "P": [
+          [
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "A": [
+          [
+            "-6",
+            "-3",
+            "-3"
+          ],
+          [
+            "6",
+            "3",
+            "5"
+          ],
+          [
+            "0",
+            "0",
+            "-2"
+          ]
+        ]
+      },
+      "group": "continuous",
+      "expected_stable": false,
+      "certificate": {
+        "task_sha256": "7bbe78af1a3b6e280b81075f5dd69afc6d4618a0e624e0259d438beaa6abe575",
+        "status": "CERTIFIED_NOT_STRICTLY_STABLE",
+        "trace": [
+          "identity_energy",
+          "continuous_lyapunov",
+          "spectral_witness"
+        ],
+        "domain": "continuous",
+        "transform": "identity",
+        "method": "spectral_witness",
+        "e": [
+          "0",
+          "0"
+        ],
+        "v_re": [
+          "-1/2",
+          "1",
+          "0"
+        ],
+        "v_im": [
+          "0",
+          "0",
+          "0"
+        ]
+      }
+    },
+    {
+      "input": {
+        "A": [
+          [
+            "-4",
+            "2",
+            "4"
+          ],
+          [
+            "-1",
+            "-1",
+            "2"
+          ],
+          [
+            "0",
+            "0",
+            "-1"
+          ]
+        ]
+      },
+      "group": "continuous",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "8adb2e2f8382a7585588c669db99d39ea2ddb8862a23403d460d8465a99dd5eb",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy",
+          "continuous_lyapunov"
+        ],
+        "domain": "continuous",
+        "transform": "identity",
+        "method": "continuous_lyapunov",
+        "P": [
+          [
+            "2/15",
+            "-1/30",
+            "1/60"
+          ],
+          [
+            "-1/30",
+            "13/30",
+            "23/60"
+          ],
+          [
+            "1/60",
+            "23/60",
+            "4/3"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "A": [
+          [
+            "-2",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "-1",
+            "2"
+          ],
+          [
+            "0",
+            "0",
+            "-3"
+          ]
+        ]
+      },
+      "group": "continuous",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "c799fdad42fe25a882d324c70e99ae69332f8260812a5c53f8cd6a1d838a17c2",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy"
+        ],
+        "domain": "continuous",
+        "transform": "identity",
+        "method": "identity_energy",
+        "P": [
+          [
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "A": [
+          [
+            "-17",
+            "-5",
+            "4"
+          ],
+          [
+            "30",
+            "8",
+            "-8"
+          ],
+          [
+            "-24",
+            "-8",
+            "5"
+          ]
+        ]
+      },
+      "group": "continuous",
+      "expected_stable": false,
+      "certificate": {
+        "task_sha256": "fc2db4789e6cb9eaeeef039b643b644ed937d91d67748daef650686075e5da89",
+        "status": "CERTIFIED_NOT_STRICTLY_STABLE",
+        "trace": [
+          "identity_energy",
+          "continuous_lyapunov",
+          "spectral_witness"
+        ],
+        "domain": "continuous",
+        "transform": "identity",
+        "method": "spectral_witness",
+        "e": [
+          "1",
+          "0"
+        ],
+        "v_re": [
+          "1/2",
+          "-1",
+          "1"
+        ],
+        "v_im": [
+          "0",
+          "0",
+          "0"
+        ]
+      }
+    },
+    {
+      "input": {
+        "A": [
+          [
+            "23",
+            "60",
+            "0",
+            "0"
+          ],
+          [
+            "-10",
+            "-26",
+            "0",
+            "0"
+          ],
+          [
+            "-10",
+            "-24",
+            "-3",
+            "0"
+          ],
+          [
+            "-15",
+            "-36",
+            "0",
+            "-4"
+          ]
+        ]
+      },
+      "group": "continuous",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "83d9e451c4ee59a4cc2168ebae083f428651e001fa62d0e7f6c7f4097e09eaee",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy",
+          "continuous_lyapunov"
+        ],
+        "domain": "continuous",
+        "transform": "identity",
+        "method": "continuous_lyapunov",
+        "P": [
+          [
+            "597/8",
+            "518/3",
+            "-5/12",
+            "-3/8"
+          ],
+          [
+            "518/3",
+            "8013/20",
+            "-1",
+            "-9/10"
+          ],
+          [
+            "-5/12",
+            "-1",
+            "1/6",
+            "0"
+          ],
+          [
+            "-3/8",
+            "-9/10",
+            "0",
+            "1/8"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "A": [
+          [
+            "3",
+            "-10",
+            "18",
+            "7"
+          ],
+          [
+            "2",
+            "-6",
+            "6",
+            "2"
+          ],
+          [
+            "0",
+            "0",
+            "-3",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "-2",
+            "-4"
+          ]
+        ]
+      },
+      "group": "continuous",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "a19dfe40dfb5ace73b0f3b25a176f2f20a149ef68ab80059fb235d05d741eea3",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy",
+          "continuous_lyapunov"
+        ],
+        "domain": "continuous",
+        "transform": "identity",
+        "method": "continuous_lyapunov",
+        "P": [
+          [
+            "7/2",
+            "-11/2",
+            "22/3",
+            "19/6"
+          ],
+          [
+            "-11/2",
+            "37/4",
+            "-71/6",
+            "-31/6"
+          ],
+          [
+            "22/3",
+            "-71/6",
+            "671/42",
+            "95/14"
+          ],
+          [
+            "19/6",
+            "-31/6",
+            "95/14",
+            "37/12"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "A": [
+          [
+            "4",
+            "-10",
+            "0",
+            "-4"
+          ],
+          [
+            "4",
+            "-10",
+            "0",
+            "-4"
+          ],
+          [
+            "4",
+            "-5",
+            "-3",
+            "-2"
+          ],
+          [
+            "-4",
+            "6",
+            "0",
+            "0"
+          ]
+        ]
+      },
+      "group": "continuous",
+      "expected_stable": false,
+      "certificate": {
+        "task_sha256": "f7c5250a783266c24b20bb7ce8ebdaae32547caac3e80edac5581d5e2671d594",
+        "status": "CERTIFIED_NOT_STRICTLY_STABLE",
+        "trace": [
+          "identity_energy",
+          "continuous_lyapunov",
+          "spectral_witness"
+        ],
+        "domain": "continuous",
+        "transform": "identity",
+        "method": "spectral_witness",
+        "e": [
+          "0",
+          "0"
+        ],
+        "v_re": [
+          "-3/2",
+          "-1",
+          "-1",
+          "1"
+        ],
+        "v_im": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      }
+    },
+    {
+      "input": {
+        "A": [
+          [
+            "-1",
+            "4",
+            "-2",
+            "-6"
+          ],
+          [
+            "2",
+            "-2",
+            "-3",
+            "-4"
+          ],
+          [
+            "-2",
+            "0",
+            "1",
+            "4"
+          ],
+          [
+            "2",
+            "2",
+            "-3",
+            "-8"
+          ]
+        ]
+      },
+      "group": "continuous",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "3d14ca4d32c36aaef7d2c7c3ec65ef731548564c6b58d66535a6b30304596576",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy",
+          "continuous_lyapunov"
+        ],
+        "domain": "continuous",
+        "transform": "identity",
+        "method": "continuous_lyapunov",
+        "P": [
+          [
+            "1",
+            "10/21",
+            "-79/60",
+            "-54/35"
+          ],
+          [
+            "10/21",
+            "11/24",
+            "-19/35",
+            "-125/168"
+          ],
+          [
+            "-79/60",
+            "-19/35",
+            "37/15",
+            "253/105"
+          ],
+          [
+            "-54/35",
+            "-125/168",
+            "253/105",
+            "783/280"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "A": [
+          [
+            "1",
+            "6",
+            "-9",
+            "-9"
+          ],
+          [
+            "-1",
+            "-4",
+            "3",
+            "3"
+          ],
+          [
+            "0",
+            "0",
+            "-3",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "-1",
+            "-4"
+          ]
+        ]
+      },
+      "group": "continuous",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "308d4ccdff39a22f14876010304b17fceef40142a7daf2534ed2a15d14e57f65",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy",
+          "continuous_lyapunov"
+        ],
+        "domain": "continuous",
+        "transform": "identity",
+        "method": "continuous_lyapunov",
+        "P": [
+          [
+            "19/12",
+            "25/12",
+            "-11/6",
+            "-11/6"
+          ],
+          [
+            "25/12",
+            "13/4",
+            "-5/2",
+            "-5/2"
+          ],
+          [
+            "-11/6",
+            "-5/2",
+            "407/168",
+            "125/56"
+          ],
+          [
+            "-11/6",
+            "-5/2",
+            "125/56",
+            "19/8"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "A": [
+          [
+            "1",
+            "-3",
+            "-8",
+            "-3"
+          ],
+          [
+            "0",
+            "-8",
+            "0",
+            "-4"
+          ],
+          [
+            "0",
+            "0",
+            "-3",
+            "0"
+          ],
+          [
+            "0",
+            "6",
+            "0",
+            "2"
+          ]
+        ]
+      },
+      "group": "continuous",
+      "expected_stable": false,
+      "certificate": {
+        "task_sha256": "6c9ce0714793e36a2b67e539ffbfb93b4f57f5f5fed0665c62de23ce300e0db6",
+        "status": "CERTIFIED_NOT_STRICTLY_STABLE",
+        "trace": [
+          "identity_energy",
+          "continuous_lyapunov",
+          "spectral_witness"
+        ],
+        "domain": "continuous",
+        "transform": "identity",
+        "method": "spectral_witness",
+        "e": [
+          "1",
+          "0"
+        ],
+        "v_re": [
+          "1",
+          "0",
+          "0",
+          "0"
+        ],
+        "v_im": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      }
+    },
+    {
+      "input": {
+        "A": [
+          [
+            "-2",
+            "-2",
+            "-2",
+            "-1"
+          ],
+          [
+            "0",
+            "-2",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "-1",
+            "0"
+          ],
+          [
+            "2",
+            "-6",
+            "-2",
+            "-5"
+          ]
+        ]
+      },
+      "group": "continuous",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "e98f9a20ba38ae4aa3ed19fceae486c427ee181b2a386a1dbebf003aecd0a9fb",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy",
+          "continuous_lyapunov"
+        ],
+        "domain": "continuous",
+        "transform": "identity",
+        "method": "continuous_lyapunov",
+        "P": [
+          [
+            "41/168",
+            "-61/420",
+            "-17/105",
+            "-1/168"
+          ],
+          [
+            "-61/420",
+            "247/420",
+            "9/35",
+            "-9/140"
+          ],
+          [
+            "-17/105",
+            "9/35",
+            "5/6",
+            "-1/210"
+          ],
+          [
+            "-1/168",
+            "-9/140",
+            "-1/210",
+            "17/168"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "A": [
+          [
+            "3",
+            "-2",
+            "-2",
+            "-4"
+          ],
+          [
+            "48",
+            "-18",
+            "-12",
+            "-28"
+          ],
+          [
+            "12",
+            "-4",
+            "-7",
+            "-8"
+          ],
+          [
+            "-24",
+            "8",
+            "6",
+            "12"
+          ]
+        ]
+      },
+      "group": "continuous",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "6c0410e02fef16291978f49d832e6913d49af9d3f6e5918acb7594eb7d8c197d",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy",
+          "continuous_lyapunov"
+        ],
+        "domain": "continuous",
+        "transform": "identity",
+        "method": "continuous_lyapunov",
+        "P": [
+          [
+            "769/6",
+            "-282/5",
+            "-3271/84",
+            "-4068/35"
+          ],
+          [
+            "-282/5",
+            "311/12",
+            "521/30",
+            "317/6"
+          ],
+          [
+            "-3271/84",
+            "521/30",
+            "505/42",
+            "14993/420"
+          ],
+          [
+            "-4068/35",
+            "317/6",
+            "14993/420",
+            "2599/24"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "A": [
+          [
+            "-8",
+            "-4",
+            "0",
+            "-12"
+          ],
+          [
+            "12",
+            "6",
+            "0",
+            "22"
+          ],
+          [
+            "-9",
+            "-6",
+            "-3",
+            "-6"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "-4"
+          ]
+        ]
+      },
+      "group": "continuous",
+      "expected_stable": false,
+      "certificate": {
+        "task_sha256": "ab03b1ff42ebac7340737a2f8718814cebdd5d903facf91dc857f72f92eb1366",
+        "status": "CERTIFIED_NOT_STRICTLY_STABLE",
+        "trace": [
+          "identity_energy",
+          "continuous_lyapunov",
+          "spectral_witness"
+        ],
+        "domain": "continuous",
+        "transform": "identity",
+        "method": "spectral_witness",
+        "e": [
+          "0",
+          "0"
+        ],
+        "v_re": [
+          "1",
+          "-2",
+          "1",
+          "0"
+        ],
+        "v_im": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      }
+    },
+    {
+      "input": {
+        "A": [
+          [
+            "-5",
+            "1",
+            "-2",
+            "6"
+          ],
+          [
+            "0",
+            "-2",
+            "0",
+            "-2"
+          ],
+          [
+            "4",
+            "-3",
+            "1",
+            "-10"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "-4"
+          ]
+        ]
+      },
+      "group": "continuous",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "2b95d55317e48dadc36c18cea5b7b32b82c5b363d1a6d9f49f8e3be4a7594c04",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy",
+          "continuous_lyapunov"
+        ],
+        "domain": "continuous",
+        "transform": "identity",
+        "method": "continuous_lyapunov",
+        "P": [
+          [
+            "5/6",
+            "-19/20",
+            "11/12",
+            "-86/105"
+          ],
+          [
+            "-19/20",
+            "31/20",
+            "-71/60",
+            "141/140"
+          ],
+          [
+            "11/12",
+            "-71/60",
+            "4/3",
+            "-134/105"
+          ],
+          [
+            "-86/105",
+            "141/140",
+            "-134/105",
+            "19/12"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "A": [
+          [
+            "-1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "-2",
+            "0",
+            "0"
+          ],
+          [
+            "10",
+            "0",
+            "-3",
+            "-2"
+          ],
+          [
+            "6",
+            "0",
+            "0",
+            "-4"
+          ]
+        ]
+      },
+      "group": "continuous",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "5735db998eff2b6fad502d47a108a6716599057241b331a881963f6ae4dc1c41",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy",
+          "continuous_lyapunov"
+        ],
+        "domain": "continuous",
+        "transform": "identity",
+        "method": "continuous_lyapunov",
+        "P": [
+          [
+            "761/210",
+            "0",
+            "29/84",
+            "-23/420"
+          ],
+          [
+            "0",
+            "1/4",
+            "0",
+            "0"
+          ],
+          [
+            "29/84",
+            "0",
+            "1/6",
+            "-1/21"
+          ],
+          [
+            "-23/420",
+            "0",
+            "-1/21",
+            "25/168"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "A": [
+          [
+            "-2",
+            "4",
+            "0",
+            "-4"
+          ],
+          [
+            "-3",
+            "-5",
+            "0",
+            "6"
+          ],
+          [
+            "6",
+            "2",
+            "-3",
+            "-10"
+          ],
+          [
+            "-3",
+            "-1",
+            "0",
+            "2"
+          ]
+        ]
+      },
+      "group": "continuous",
+      "expected_stable": false,
+      "certificate": {
+        "task_sha256": "cae2c40dc6ac366706f206043f776e211511e9edfb2ae29186071b869ddabe8b",
+        "status": "CERTIFIED_NOT_STRICTLY_STABLE",
+        "trace": [
+          "identity_energy",
+          "continuous_lyapunov",
+          "spectral_witness"
+        ],
+        "domain": "continuous",
+        "transform": "identity",
+        "method": "spectral_witness",
+        "e": [
+          "1",
+          "0"
+        ],
+        "v_re": [
+          "0",
+          "1",
+          "-2",
+          "1"
+        ],
+        "v_im": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      }
+    },
+    {
+      "input": {
+        "B": [
+          [
+            "8/3",
+            "-14/3"
+          ],
+          [
+            "1",
+            "-5/3"
+          ]
+        ]
+      },
+      "group": "discrete",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "388fbb2b2ccbd32ee11e7ac9b1ab985f08e469723ef32a8bc6f6a502c6d90f3a",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy",
+          "cayley_transform",
+          "continuous_lyapunov"
+        ],
+        "domain": "discrete",
+        "transform": "identity",
+        "method": "cayley_lyapunov",
+        "P": [
+          [
+            "310/7",
+            "-555/7"
+          ],
+          [
+            "-555/7",
+            "145"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "B": [
+          [
+            "7/3",
+            "-2/3"
+          ],
+          [
+            "5",
+            "-4/3"
+          ]
+        ]
+      },
+      "group": "discrete",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "d9e302438cc3fbf1fbc270b9d74a1cf5ad7969b38449616d1256b00464d11709",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy",
+          "cayley_transform",
+          "continuous_lyapunov"
+        ],
+        "domain": "discrete",
+        "transform": "identity",
+        "method": "cayley_lyapunov",
+        "P": [
+          [
+            "2435/14",
+            "-705/14"
+          ],
+          [
+            "-705/14",
+            "215/14"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "B": [
+          [
+            "7/3",
+            "10/3"
+          ],
+          [
+            "-5/3",
+            "-8/3"
+          ]
+        ]
+      },
+      "group": "discrete",
+      "expected_stable": false,
+      "certificate": {
+        "task_sha256": "a185a32e9fe371fd06d9704efdbc185cdc2f5103d527ec6c4ff84cab121fb8e9",
+        "status": "CERTIFIED_NOT_STRICTLY_STABLE",
+        "trace": [
+          "identity_energy",
+          "cayley_transform",
+          "quadratic_stability_test"
+        ],
+        "domain": "discrete",
+        "transform": "identity",
+        "method": "quadratic_stability_test",
+        "margins": [
+          "2/3",
+          "0",
+          "5/3"
+        ]
+      }
+    },
+    {
+      "input": {
+        "B": [
+          [
+            "1/3",
+            "-5/3"
+          ],
+          [
+            "0",
+            "2/3"
+          ]
+        ]
+      },
+      "group": "discrete",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "c4449a1d5f043ccd62ae62e3675805096a047b64e8c7d14e09e6902e9a93e13b",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy",
+          "cayley_transform",
+          "continuous_lyapunov"
+        ],
+        "domain": "discrete",
+        "transform": "identity",
+        "method": "cayley_lyapunov",
+        "P": [
+          [
+            "1",
+            "-15/7"
+          ],
+          [
+            "-15/7",
+            "130/7"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "B": [
+          [
+            "2/3",
+            "1"
+          ],
+          [
+            "0",
+            "1/3"
+          ]
+        ]
+      },
+      "group": "discrete",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "51e9de3e4ccb59edd5cae0172911fd9cf897829951b4c532a685dbb125b38356",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy",
+          "cayley_transform",
+          "continuous_lyapunov"
+        ],
+        "domain": "discrete",
+        "transform": "identity",
+        "method": "cayley_lyapunov",
+        "P": [
+          [
+            "5/2",
+            "45/14"
+          ],
+          [
+            "45/14",
+            "95/14"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "B": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "2/3"
+          ]
+        ]
+      },
+      "group": "discrete",
+      "expected_stable": false,
+      "certificate": {
+        "task_sha256": "961c3a44212bfe10caa689daabe51c85ed2faaff16f62eddd518de6b919f148d",
+        "status": "CERTIFIED_NOT_STRICTLY_STABLE",
+        "trace": [
+          "identity_energy",
+          "cayley_transform",
+          "continuous_lyapunov",
+          "quadratic_stability_test"
+        ],
+        "domain": "discrete",
+        "transform": "identity",
+        "method": "quadratic_stability_test",
+        "margins": [
+          "0",
+          "10/3",
+          "1/3"
+        ]
+      }
+    },
+    {
+      "input": {
+        "B": [
+          [
+            "-1",
+            "-10/3"
+          ],
+          [
+            "2/3",
+            "2"
+          ]
+        ]
+      },
+      "group": "discrete",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "18564c24f960f75745ecb21d33720a6aa04f92cb5a8fa4aabc049fca7fb96d06",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy",
+          "cayley_transform",
+          "continuous_lyapunov"
+        ],
+        "domain": "discrete",
+        "transform": "identity",
+        "method": "cayley_lyapunov",
+        "P": [
+          [
+            "73/7",
+            "201/7"
+          ],
+          [
+            "201/7",
+            "1199/14"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "B": [
+          [
+            "-118/3",
+            "-35/3"
+          ],
+          [
+            "136",
+            "121/3"
+          ]
+        ]
+      },
+      "group": "discrete",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "7c0fbd6f0385414fd49b5e9385f04ced2df129749fd921bcfe93956271a44cf4",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy",
+          "cayley_transform",
+          "continuous_lyapunov"
+        ],
+        "domain": "discrete",
+        "transform": "identity",
+        "method": "cayley_lyapunov",
+        "P": [
+          [
+            "1624211/14",
+            "480363/14"
+          ],
+          [
+            "480363/14",
+            "20297/2"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "B": [
+          [
+            "3/2",
+            "10/3"
+          ],
+          [
+            "0",
+            "2/3"
+          ]
+        ]
+      },
+      "group": "discrete",
+      "expected_stable": false,
+      "certificate": {
+        "task_sha256": "d1d0f7a445df2ef5c41a0019292727559c2959d3de3473728c432480a77acf61",
+        "status": "CERTIFIED_NOT_STRICTLY_STABLE",
+        "trace": [
+          "identity_energy",
+          "cayley_transform",
+          "continuous_lyapunov",
+          "quadratic_stability_test"
+        ],
+        "domain": "discrete",
+        "transform": "identity",
+        "method": "quadratic_stability_test",
+        "margins": [
+          "-1/6",
+          "25/6",
+          "0"
+        ]
+      }
+    },
+    {
+      "input": {
+        "B": [
+          [
+            "1/3",
+            "-4/3"
+          ],
+          [
+            "0",
+            "2/3"
+          ]
+        ]
+      },
+      "group": "discrete",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "e70c94d08623c86c6bb82214ecb8e123fbbadfcc569a28f6a1ea628558da594b",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy",
+          "cayley_transform",
+          "continuous_lyapunov"
+        ],
+        "domain": "discrete",
+        "transform": "identity",
+        "method": "cayley_lyapunov",
+        "P": [
+          [
+            "1",
+            "-12/7"
+          ],
+          [
+            "-12/7",
+            "179/14"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "B": [
+          [
+            "1/3",
+            "0"
+          ],
+          [
+            "4/3",
+            "2/3"
+          ]
+        ]
+      },
+      "group": "discrete",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "96f76b26a07b5e1787f336d69b7521961b6b981a8a3f81feed0af1c68da7c503",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy",
+          "cayley_transform",
+          "continuous_lyapunov"
+        ],
+        "domain": "discrete",
+        "transform": "identity",
+        "method": "cayley_lyapunov",
+        "P": [
+          [
+            "79/7",
+            "30/7"
+          ],
+          [
+            "30/7",
+            "5/2"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "B": [
+          [
+            "19",
+            "-220/3"
+          ],
+          [
+            "5",
+            "-58/3"
+          ]
+        ]
+      },
+      "group": "discrete",
+      "expected_stable": false,
+      "certificate": {
+        "task_sha256": "99c6fc4a1e318400e06594107effc80f9fe53e91c760d636c10a5db6675a755f",
+        "status": "CERTIFIED_NOT_STRICTLY_STABLE",
+        "trace": [
+          "identity_energy",
+          "cayley_transform",
+          "quadratic_stability_test"
+        ],
+        "domain": "discrete",
+        "transform": "identity",
+        "method": "quadratic_stability_test",
+        "margins": [
+          "2/3",
+          "0",
+          "5/3"
+        ]
+      }
+    },
+    {
+      "input": {
+        "B": [
+          [
+            "3/4",
+            "1",
+            "1/2"
+          ],
+          [
+            "-1/4",
+            "-1/2",
+            "-1/2"
+          ],
+          [
+            "1/4",
+            "5/4",
+            "5/4"
+          ]
+        ]
+      },
+      "group": "discrete",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "8c9a619eec1617984a86ef1ea247f8e3b2e4b847b031fd2afc1b116af635620e",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy",
+          "cayley_transform",
+          "continuous_lyapunov"
+        ],
+        "domain": "discrete",
+        "transform": "identity",
+        "method": "cayley_lyapunov",
+        "P": [
+          [
+            "41/14",
+            "407/91",
+            "303/91"
+          ],
+          [
+            "407/91",
+            "2817/182",
+            "1199/91"
+          ],
+          [
+            "303/91",
+            "1199/91",
+            "331/26"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "B": [
+          [
+            "-1/4",
+            "1/2",
+            "0"
+          ],
+          [
+            "-3/4",
+            "1",
+            "0"
+          ],
+          [
+            "4",
+            "-2",
+            "3/4"
+          ]
+        ]
+      },
+      "group": "discrete",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "0713d1d331300188d23ef60f4fda21765223acd992aa76d7f5ad568df46ac172",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy",
+          "cayley_transform",
+          "continuous_lyapunov"
+        ],
+        "domain": "discrete",
+        "transform": "identity",
+        "method": "cayley_lyapunov",
+        "P": [
+          [
+            "67169/910",
+            "-14291/455",
+            "952/65"
+          ],
+          [
+            "-14291/455",
+            "237/14",
+            "-392/65"
+          ],
+          [
+            "952/65",
+            "-392/65",
+            "7/2"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "B": [
+          [
+            "-4",
+            "-3/2",
+            "19/4"
+          ],
+          [
+            "9",
+            "7/2",
+            "-9"
+          ],
+          [
+            "0",
+            "0",
+            "3/4"
+          ]
+        ]
+      },
+      "group": "discrete",
+      "expected_stable": false,
+      "certificate": {
+        "task_sha256": "4eb9240f9e7a88e36500f07c589c359d9f49b88b0a7b8899bf6d977a27bfd143",
+        "status": "CERTIFIED_NOT_STRICTLY_STABLE",
+        "trace": [
+          "identity_energy",
+          "cayley_transform",
+          "spectral_witness"
+        ],
+        "domain": "discrete",
+        "transform": "identity",
+        "method": "spectral_witness",
+        "e": [
+          "-1",
+          "0"
+        ],
+        "v_re": [
+          "-1/2",
+          "1",
+          "0"
+        ],
+        "v_im": [
+          "0",
+          "0",
+          "0"
+        ]
+      }
+    },
+    {
+      "input": {
+        "B": [
+          [
+            "11/4",
+            "-11/4",
+            "3/2"
+          ],
+          [
+            "7/2",
+            "-4",
+            "5/2"
+          ],
+          [
+            "3",
+            "-4",
+            "11/4"
+          ]
+        ]
+      },
+      "group": "discrete",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "4269cbbeaab47366a9e6f273fa6b7c7558e28f211a64709ffc7e0aafdf59fe84",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy",
+          "cayley_transform",
+          "continuous_lyapunov"
+        ],
+        "domain": "discrete",
+        "transform": "identity",
+        "method": "cayley_lyapunov",
+        "P": [
+          [
+            "122201/910",
+            "-13647/91",
+            "3182/35"
+          ],
+          [
+            "-13647/91",
+            "22147/130",
+            "-47322/455"
+          ],
+          [
+            "3182/35",
+            "-47322/455",
+            "59153/910"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "B": [
+          [
+            "3/4",
+            "1/2",
+            "-1/2"
+          ],
+          [
+            "-3/4",
+            "-1",
+            "3/2"
+          ],
+          [
+            "-3/4",
+            "-5/4",
+            "7/4"
+          ]
+        ]
+      },
+      "group": "discrete",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "4f8e253d3e24e613ec4841c3db4b0a5dc3de41de3af9d80c62c448111c3ade87",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy",
+          "cayley_transform",
+          "continuous_lyapunov"
+        ],
+        "domain": "discrete",
+        "transform": "identity",
+        "method": "cayley_lyapunov",
+        "P": [
+          [
+            "179/10",
+            "8933/455",
+            "-10571/455"
+          ],
+          [
+            "8933/455",
+            "64439/2730",
+            "-38011/1365"
+          ],
+          [
+            "-10571/455",
+            "-38011/1365",
+            "2737/78"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "B": [
+          [
+            "1/2",
+            "0",
+            "0"
+          ],
+          [
+            "1/2",
+            "1",
+            "0"
+          ],
+          [
+            "1/4",
+            "0",
+            "3/4"
+          ]
+        ]
+      },
+      "group": "discrete",
+      "expected_stable": false,
+      "certificate": {
+        "task_sha256": "3676a85bf4290665c4db6c7b646e1de24e6be98ac513e3e478d88f24d164f4c3",
+        "status": "CERTIFIED_NOT_STRICTLY_STABLE",
+        "trace": [
+          "identity_energy",
+          "cayley_transform",
+          "continuous_lyapunov",
+          "spectral_witness"
+        ],
+        "domain": "discrete",
+        "transform": "identity",
+        "method": "spectral_witness",
+        "e": [
+          "1",
+          "0"
+        ],
+        "v_re": [
+          "0",
+          "1",
+          "0"
+        ],
+        "v_im": [
+          "0",
+          "0",
+          "0"
+        ]
+      }
+    },
+    {
+      "input": {
+        "B": [
+          [
+            "1/4",
+            "1/2",
+            "1"
+          ],
+          [
+            "0",
+            "1/2",
+            "0"
+          ],
+          [
+            "0",
+            "1/4",
+            "3/4"
+          ]
+        ]
+      },
+      "group": "discrete",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "aefc3fa56682d20f1a29b41cd984a57391d0f111e27345c2ef43079a1f927319",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy",
+          "cayley_transform",
+          "continuous_lyapunov"
+        ],
+        "domain": "discrete",
+        "transform": "identity",
+        "method": "cayley_lyapunov",
+        "P": [
+          [
+            "5/6",
+            "50/91",
+            "40/39"
+          ],
+          [
+            "50/91",
+            "11/2",
+            "537/91"
+          ],
+          [
+            "40/39",
+            "537/91",
+            "785/78"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "B": [
+          [
+            "1/4",
+            "0",
+            "0"
+          ],
+          [
+            "-3/2",
+            "-1/4",
+            "1"
+          ],
+          [
+            "-7/4",
+            "-3/4",
+            "3/2"
+          ]
+        ]
+      },
+      "group": "discrete",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "b0c866896fb79e46f35e3db10a4505969dc2350c6f7eca01e2189b8d561bf83e",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy",
+          "cayley_transform",
+          "continuous_lyapunov"
+        ],
+        "domain": "discrete",
+        "transform": "identity",
+        "method": "cayley_lyapunov",
+        "P": [
+          [
+            "9381/182",
+            "10692/455",
+            "-18091/455"
+          ],
+          [
+            "10692/455",
+            "123/10",
+            "-93/5"
+          ],
+          [
+            "-18091/455",
+            "-93/5",
+            "319/10"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "B": [
+          [
+            "9/2",
+            "-23/2",
+            "15/2"
+          ],
+          [
+            "0",
+            "1/2",
+            "0"
+          ],
+          [
+            "-3/2",
+            "17/4",
+            "-9/4"
+          ]
+        ]
+      },
+      "group": "discrete",
+      "expected_stable": false,
+      "certificate": {
+        "task_sha256": "206b840fd4f9774069066b2fb0d7e6cf0e6a2abad84780b8ea9095bfdbe7d504",
+        "status": "CERTIFIED_NOT_STRICTLY_STABLE",
+        "trace": [
+          "identity_energy",
+          "cayley_transform",
+          "continuous_lyapunov",
+          "spectral_witness"
+        ],
+        "domain": "discrete",
+        "transform": "identity",
+        "method": "spectral_witness",
+        "e": [
+          "3/2",
+          "0"
+        ],
+        "v_re": [
+          "-5/2",
+          "0",
+          "1"
+        ],
+        "v_im": [
+          "0",
+          "0",
+          "0"
+        ]
+      }
+    },
+    {
+      "input": {
+        "B": [
+          [
+            "1/4",
+            "0",
+            "-3/2"
+          ],
+          [
+            "0",
+            "1/2",
+            "1/2"
+          ],
+          [
+            "0",
+            "0",
+            "3/4"
+          ]
+        ]
+      },
+      "group": "discrete",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "112073177ff3c14fa737ec7b38e0f0e0903f3462100f667493b792523c9ceabb",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy",
+          "cayley_transform",
+          "continuous_lyapunov"
+        ],
+        "domain": "discrete",
+        "transform": "identity",
+        "method": "cayley_lyapunov",
+        "P": [
+          [
+            "5/6",
+            "0",
+            "-20/13"
+          ],
+          [
+            "0",
+            "3/2",
+            "6/5"
+          ],
+          [
+            "-20/13",
+            "6/5",
+            "2791/130"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "B": [
+          [
+            "7/4",
+            "-1/2",
+            "-1"
+          ],
+          [
+            "-1/4",
+            "1",
+            "1/2"
+          ],
+          [
+            "2",
+            "-1",
+            "-5/4"
+          ]
+        ]
+      },
+      "group": "discrete",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "af529b9f59d0df95ba349567238774996f58c90b87aa59c83ecd56a193a8941c",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy",
+          "cayley_transform",
+          "continuous_lyapunov"
+        ],
+        "domain": "discrete",
+        "transform": "identity",
+        "method": "cayley_lyapunov",
+        "P": [
+          [
+            "4429/182",
+            "-621/91",
+            "-88/7"
+          ],
+          [
+            "-621/91",
+            "109/14",
+            "486/91"
+          ],
+          [
+            "-88/7",
+            "486/91",
+            "1405/182"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "B": [
+          [
+            "-7",
+            "15",
+            "31/2"
+          ],
+          [
+            "-3",
+            "13/2",
+            "6"
+          ],
+          [
+            "0",
+            "0",
+            "3/4"
+          ]
+        ]
+      },
+      "group": "discrete",
+      "expected_stable": false,
+      "certificate": {
+        "task_sha256": "890fb54aff54646906325b8f34e377db4894ccce066096b231292b98702d1452",
+        "status": "CERTIFIED_NOT_STRICTLY_STABLE",
+        "trace": [
+          "identity_energy",
+          "cayley_transform",
+          "spectral_witness"
+        ],
+        "domain": "discrete",
+        "transform": "identity",
+        "method": "spectral_witness",
+        "e": [
+          "-1",
+          "0"
+        ],
+        "v_re": [
+          "5/2",
+          "1",
+          "0"
+        ],
+        "v_im": [
+          "0",
+          "0",
+          "0"
+        ]
+      }
+    },
+    {
+      "input": {
+        "B": [
+          [
+            "1/5",
+            "-2/5",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "2/5",
+            "0",
+            "0"
+          ],
+          [
+            "12/5",
+            "24/5",
+            "3/5",
+            "-2/5"
+          ],
+          [
+            "-6/5",
+            "-12/5",
+            "0",
+            "4/5"
+          ]
+        ]
+      },
+      "group": "discrete",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "9f24a44576ab928479144d201127bd63142660591c32b880c3fa803639c1832b",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy",
+          "cayley_transform",
+          "continuous_lyapunov"
+        ],
+        "domain": "discrete",
+        "transform": "identity",
+        "method": "cayley_lyapunov",
+        "P": [
+          [
+            "1521/28",
+            "34395/322",
+            "960/143",
+            "-18735/1001"
+          ],
+          [
+            "34395/322",
+            "208477/966",
+            "1920/143",
+            "-37470/1001"
+          ],
+          [
+            "960/143",
+            "1920/143",
+            "2",
+            "-20/13"
+          ],
+          [
+            "-18735/1001",
+            "-37470/1001",
+            "-20/13",
+            "217/26"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "B": [
+          [
+            "7/5",
+            "2/5",
+            "-6/5",
+            "-1"
+          ],
+          [
+            "0",
+            "2/5",
+            "0",
+            "0"
+          ],
+          [
+            "6/5",
+            "2/5",
+            "-1",
+            "-6/5"
+          ],
+          [
+            "-6/5",
+            "0",
+            "6/5",
+            "6/5"
+          ]
+        ]
+      },
+      "group": "discrete",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "37f5324d8d2fe500db72eb7e7a35264f92985f138c2f34854ff27f7d685ce4d7",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy",
+          "cayley_transform",
+          "continuous_lyapunov"
+        ],
+        "domain": "discrete",
+        "transform": "identity",
+        "method": "cayley_lyapunov",
+        "P": [
+          [
+            "35817/286",
+            "412785/81719",
+            "-17460/143",
+            "-21765/286"
+          ],
+          [
+            "412785/81719",
+            "87/46",
+            "-15630/3553",
+            "-282850/81719"
+          ],
+          [
+            "-17460/143",
+            "-15630/3553",
+            "1566/13",
+            "10590/143"
+          ],
+          [
+            "-21765/286",
+            "-282850/81719",
+            "10590/143",
+            "13867/286"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "B": [
+          [
+            "-1",
+            "-7/5",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "2/5",
+            "0",
+            "0"
+          ],
+          [
+            "-36/5",
+            "-26/5",
+            "3/5",
+            "2/5"
+          ],
+          [
+            "-18/5",
+            "-14/5",
+            "0",
+            "4/5"
+          ]
+        ]
+      },
+      "group": "discrete",
+      "expected_stable": false,
+      "certificate": {
+        "task_sha256": "b6a6180880f432681df918cb61ac21c51b21752e2cf09757e9ff8468db9ae589",
+        "status": "CERTIFIED_NOT_STRICTLY_STABLE",
+        "trace": [
+          "identity_energy",
+          "cayley_transform",
+          "spectral_witness"
+        ],
+        "domain": "discrete",
+        "transform": "identity",
+        "method": "spectral_witness",
+        "e": [
+          "-1",
+          "0"
+        ],
+        "v_re": [
+          "1/2",
+          "0",
+          "2",
+          "1"
+        ],
+        "v_im": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      }
+    },
+    {
+      "input": {
+        "B": [
+          [
+            "1/5",
+            "3/5",
+            "2/5",
+            "2/5"
+          ],
+          [
+            "0",
+            "2/5",
+            "0",
+            "0"
+          ],
+          [
+            "6/5",
+            "-3",
+            "-3/5",
+            "-7/5"
+          ],
+          [
+            "-6/5",
+            "16/5",
+            "6/5",
+            "2"
+          ]
+        ]
+      },
+      "group": "discrete",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "6f7e661ce9dbd3290eaebe72f023e29b32d45353c39969995febc9cf05cdb7f3",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy",
+          "cayley_transform",
+          "continuous_lyapunov"
+        ],
+        "domain": "discrete",
+        "transform": "identity",
+        "method": "cayley_lyapunov",
+        "P": [
+          [
+            "621/28",
+            "-46240065/782782",
+            "-70995/4004",
+            "-122475/4004"
+          ],
+          [
+            "-46240065/782782",
+            "7510229003/44618574",
+            "767220075/14872858",
+            "646757235/7436429"
+          ],
+          [
+            "-70995/4004",
+            "767220075/14872858",
+            "69203/4004",
+            "109595/4004"
+          ],
+          [
+            "-122475/4004",
+            "646757235/7436429",
+            "109595/4004",
+            "186023/4004"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "B": [
+          [
+            "1/5",
+            "-4/5",
+            "-2/5",
+            "4/5"
+          ],
+          [
+            "0",
+            "2/5",
+            "0",
+            "-2/5"
+          ],
+          [
+            "0",
+            "2/5",
+            "3/5",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "4/5"
+          ]
+        ]
+      },
+      "group": "discrete",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "ef99f95fbd7070db05ddd782abe431bb609100e3fe3496944a190eb838a8c544",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy",
+          "cayley_transform",
+          "continuous_lyapunov"
+        ],
+        "domain": "discrete",
+        "transform": "identity",
+        "method": "cayley_lyapunov",
+        "P": [
+          [
+            "3/4",
+            "-15/22",
+            "-15/44",
+            "60/77"
+          ],
+          [
+            "-15/22",
+            "5413/1254",
+            "915/418",
+            "-5785265/969969"
+          ],
+          [
+            "-15/44",
+            "915/418",
+            "113/44",
+            "-52940/19019"
+          ],
+          [
+            "60/77",
+            "-5785265/969969",
+            "-52940/19019",
+            "590773/25194"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "B": [
+          [
+            "1",
+            "0",
+            "-4/5",
+            "0"
+          ],
+          [
+            "1/5",
+            "0",
+            "-6/5",
+            "4/5"
+          ],
+          [
+            "0",
+            "0",
+            "3/5",
+            "0"
+          ],
+          [
+            "1/5",
+            "-2/5",
+            "-6/5",
+            "6/5"
+          ]
+        ]
+      },
+      "group": "discrete",
+      "expected_stable": false,
+      "certificate": {
+        "task_sha256": "b8f5755a01b1dace1b0feeb24bee642b66abc621739fa7816ddfee219389f91e",
+        "status": "CERTIFIED_NOT_STRICTLY_STABLE",
+        "trace": [
+          "identity_energy",
+          "cayley_transform",
+          "continuous_lyapunov",
+          "spectral_witness"
+        ],
+        "domain": "discrete",
+        "transform": "identity",
+        "method": "spectral_witness",
+        "e": [
+          "1",
+          "0"
+        ],
+        "v_re": [
+          "1",
+          "1",
+          "0",
+          "1"
+        ],
+        "v_im": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      }
+    },
+    {
+      "input": {
+        "B": [
+          [
+            "-1",
+            "-14/5",
+            "0",
+            "-4/5"
+          ],
+          [
+            "3/5",
+            "8/5",
+            "0",
+            "2/5"
+          ],
+          [
+            "9/5",
+            "16/5",
+            "3/5",
+            "1"
+          ],
+          [
+            "3/5",
+            "6/5",
+            "0",
+            "4/5"
+          ]
+        ]
+      },
+      "group": "discrete",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "40daf279614181ab4d9cfa1ee5ca3b6345025cd52dad5f53b48ee3323d8413a6",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy",
+          "cayley_transform",
+          "continuous_lyapunov"
+        ],
+        "domain": "discrete",
+        "transform": "identity",
+        "method": "cayley_lyapunov",
+        "P": [
+          [
+            "543/14",
+            "59502615/782782",
+            "720/143",
+            "12561735/391391"
+          ],
+          [
+            "59502615/782782",
+            "2314585761/14872858",
+            "24500/2717",
+            "478939830/7436429"
+          ],
+          [
+            "720/143",
+            "24500/2717",
+            "2",
+            "830/247"
+          ],
+          [
+            "12561735/391391",
+            "478939830/7436429",
+            "830/247",
+            "119733/4199"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "B": [
+          [
+            "1/5",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "9/5",
+            "2/5",
+            "-1/5",
+            "-4/5"
+          ],
+          [
+            "-4/5",
+            "0",
+            "3/5",
+            "0"
+          ],
+          [
+            "-3/5",
+            "0",
+            "0",
+            "4/5"
+          ]
+        ]
+      },
+      "group": "discrete",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "1df9e810dc6ed11979100e672c1157dfd797ec17f7325b12fdac4911e6f3ddeb",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy",
+          "cayley_transform",
+          "continuous_lyapunov"
+        ],
+        "domain": "discrete",
+        "transform": "identity",
+        "method": "cayley_lyapunov",
+        "P": [
+          [
+            "324110473/12748164",
+            "122465/44574",
+            "-24621665/6374082",
+            "-8909885/579462"
+          ],
+          [
+            "122465/44574",
+            "7/6",
+            "-35/114",
+            "-70/51"
+          ],
+          [
+            "-24621665/6374082",
+            "-35/114",
+            "253/114",
+            "15350/12597"
+          ],
+          [
+            "-8909885/579462",
+            "-70/51",
+            "15350/12597",
+            "1259/102"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "B": [
+          [
+            "3/2",
+            "9/10",
+            "-9/10",
+            "-7/10"
+          ],
+          [
+            "0",
+            "4/5",
+            "-2/5",
+            "-4/5"
+          ],
+          [
+            "0",
+            "1/5",
+            "1/5",
+            "-4/5"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "4/5"
+          ]
+        ]
+      },
+      "group": "discrete",
+      "expected_stable": false,
+      "certificate": {
+        "task_sha256": "b7850f1fa35b830d317a23cca713f903ca42245c435757b3359dd391277f988f",
+        "status": "CERTIFIED_NOT_STRICTLY_STABLE",
+        "trace": [
+          "identity_energy",
+          "cayley_transform",
+          "continuous_lyapunov",
+          "spectral_witness"
+        ],
+        "domain": "discrete",
+        "transform": "identity",
+        "method": "spectral_witness",
+        "e": [
+          "3/2",
+          "0"
+        ],
+        "v_re": [
+          "1",
+          "0",
+          "0",
+          "0"
+        ],
+        "v_im": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      }
+    },
+    {
+      "input": {
+        "B": [
+          [
+            "1/5",
+            "-12/5",
+            "0",
+            "14/5"
+          ],
+          [
+            "0",
+            "-2/5",
+            "0",
+            "4/5"
+          ],
+          [
+            "0",
+            "12/5",
+            "3/5",
+            "-2"
+          ],
+          [
+            "0",
+            "-6/5",
+            "0",
+            "8/5"
+          ]
+        ]
+      },
+      "group": "discrete",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "d88d53930f7d71551222c537c129d26226b4ddf3910e76de4d4f27f478e2126d",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy",
+          "cayley_transform",
+          "continuous_lyapunov"
+        ],
+        "domain": "discrete",
+        "transform": "identity",
+        "method": "cayley_lyapunov",
+        "P": [
+          [
+            "3/4",
+            "-360/161",
+            "0",
+            "825/322"
+          ],
+          [
+            "-360/161",
+            "5613/34",
+            "1920/247",
+            "-110738515/676039"
+          ],
+          [
+            "0",
+            "1920/247",
+            "2",
+            "-1660/247"
+          ],
+          [
+            "825/322",
+            "-110738515/676039",
+            "-1660/247",
+            "673717963/4056234"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "B": [
+          [
+            "-1/5",
+            "-2/5",
+            "2/5",
+            "-3/5"
+          ],
+          [
+            "3/5",
+            "4/5",
+            "-2/5",
+            "3/5"
+          ],
+          [
+            "0",
+            "0",
+            "3/5",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "-2/5",
+            "4/5"
+          ]
+        ]
+      },
+      "group": "discrete",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "212c09d2c54f5da6e39efdec1b120c65e66fc51c8afe4d4ec716281c770b84fb",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy",
+          "cayley_transform",
+          "continuous_lyapunov"
+        ],
+        "domain": "discrete",
+        "transform": "identity",
+        "method": "cayley_lyapunov",
+        "P": [
+          [
+            "88/69",
+            "185/138",
+            "-36185/24871",
+            "4065/2737"
+          ],
+          [
+            "185/138",
+            "401/138",
+            "-55565/24871",
+            "13995/5474"
+          ],
+          [
+            "-36185/24871",
+            "-55565/24871",
+            "176/13",
+            "-9615/1001"
+          ],
+          [
+            "4065/2737",
+            "13995/5474",
+            "-9615/1001",
+            "69/7"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "B": [
+          [
+            "-1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "4/5",
+            "-2/5",
+            "0",
+            "2/5"
+          ],
+          [
+            "-8/5",
+            "0",
+            "3/5",
+            "0"
+          ],
+          [
+            "26/5",
+            "-12/5",
+            "0",
+            "8/5"
+          ]
+        ]
+      },
+      "group": "discrete",
+      "expected_stable": false,
+      "certificate": {
+        "task_sha256": "8439dbadd751ac09e297c8fb5854ffef43c34040d8f4e1d5ca84d39ee129b1a5",
+        "status": "CERTIFIED_NOT_STRICTLY_STABLE",
+        "trace": [
+          "identity_energy",
+          "cayley_transform",
+          "spectral_witness"
+        ],
+        "domain": "discrete",
+        "transform": "identity",
+        "method": "spectral_witness",
+        "e": [
+          "-1",
+          "0"
+        ],
+        "v_re": [
+          "-1/2",
+          "0",
+          "-1/2",
+          "1"
+        ],
+        "v_im": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      }
+    },
+    {
+      "input": {
+        "M": [
+          [
+            "1"
+          ]
+        ],
+        "D": [
+          [
+            "8"
+          ]
+        ],
+        "K": [
+          [
+            "16"
+          ]
+        ]
+      },
+      "group": "second_order",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "8d741b68dadbf01fd8eb50b7081c800a05fd577c9d2149a46e39cfded17ed810",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy",
+          "continuous_lyapunov"
+        ],
+        "domain": "continuous",
+        "transform": "first_order_lift",
+        "method": "continuous_lyapunov",
+        "P": [
+          [
+            "21/16",
+            "1/32"
+          ],
+          [
+            "1/32",
+            "17/256"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "M": [
+          [
+            "1"
+          ]
+        ],
+        "D": [
+          [
+            "5"
+          ]
+        ],
+        "K": [
+          [
+            "6"
+          ]
+        ]
+      },
+      "group": "second_order",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "dae4ff095011d67a4194c19124ec35eff35b1ebc3f3a7ff9db6448079ea39bf0",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy",
+          "continuous_lyapunov"
+        ],
+        "domain": "continuous",
+        "transform": "first_order_lift",
+        "method": "continuous_lyapunov",
+        "P": [
+          [
+            "67/60",
+            "1/12"
+          ],
+          [
+            "1/12",
+            "7/60"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "M": [
+          [
+            "1"
+          ]
+        ],
+        "D": [
+          [
+            "4"
+          ]
+        ],
+        "K": [
+          [
+            "4"
+          ]
+        ]
+      },
+      "group": "second_order",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "564983b7a7a285b0b970ad306b57a305d93b5e16b221fce14bb97b3fa5122d0f",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy",
+          "continuous_lyapunov"
+        ],
+        "domain": "continuous",
+        "transform": "first_order_lift",
+        "method": "continuous_lyapunov",
+        "P": [
+          [
+            "9/8",
+            "1/8"
+          ],
+          [
+            "1/8",
+            "5/32"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "M": [
+          [
+            "1"
+          ]
+        ],
+        "D": [
+          [
+            "1"
+          ]
+        ],
+        "K": [
+          [
+            "-2"
+          ]
+        ]
+      },
+      "group": "second_order",
+      "expected_stable": false,
+      "certificate": {
+        "task_sha256": "259d60947a6657d0ce79f5748d4549c5a1f2d4656417e89bced9ebe498618589",
+        "status": "CERTIFIED_NOT_STRICTLY_STABLE",
+        "trace": [
+          "identity_energy",
+          "continuous_lyapunov",
+          "quadratic_stability_test"
+        ],
+        "domain": "continuous",
+        "transform": "first_order_lift",
+        "method": "quadratic_stability_test",
+        "margins": [
+          "1",
+          "-2"
+        ]
+      }
+    },
+    {
+      "input": {
+        "M": [
+          [
+            "1"
+          ]
+        ],
+        "D": [
+          [
+            "2"
+          ]
+        ],
+        "K": [
+          [
+            "1"
+          ]
+        ]
+      },
+      "group": "second_order",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "d7f8934dfd57d134be4bc84027fbecc653452da8ea92bb19a9d3e45475f46538",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy",
+          "continuous_lyapunov"
+        ],
+        "domain": "continuous",
+        "transform": "first_order_lift",
+        "method": "continuous_lyapunov",
+        "P": [
+          [
+            "3/2",
+            "1/2"
+          ],
+          [
+            "1/2",
+            "1/2"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "M": [
+          [
+            "1"
+          ]
+        ],
+        "D": [
+          [
+            "3"
+          ]
+        ],
+        "K": [
+          [
+            "2"
+          ]
+        ]
+      },
+      "group": "second_order",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "a1b9ce14eb4f184ae0da1e6f2c5343a23a2baae0763db19288b572a5a951638b",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy",
+          "continuous_lyapunov"
+        ],
+        "domain": "continuous",
+        "transform": "first_order_lift",
+        "method": "continuous_lyapunov",
+        "P": [
+          [
+            "5/4",
+            "1/4"
+          ],
+          [
+            "1/4",
+            "1/4"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "M": [
+          [
+            "1"
+          ]
+        ],
+        "D": [
+          [
+            "5"
+          ]
+        ],
+        "K": [
+          [
+            "4"
+          ]
+        ]
+      },
+      "group": "second_order",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "c4a6973a4934dc3ff443f7f49213d019f89a7b6ffde99352fd5c02c745841b32",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy",
+          "continuous_lyapunov"
+        ],
+        "domain": "continuous",
+        "transform": "first_order_lift",
+        "method": "continuous_lyapunov",
+        "P": [
+          [
+            "9/8",
+            "1/8"
+          ],
+          [
+            "1/8",
+            "1/8"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "M": [
+          [
+            "1"
+          ]
+        ],
+        "D": [
+          [
+            "1"
+          ]
+        ],
+        "K": [
+          [
+            "-2"
+          ]
+        ]
+      },
+      "group": "second_order",
+      "expected_stable": false,
+      "certificate": {
+        "task_sha256": "259d60947a6657d0ce79f5748d4549c5a1f2d4656417e89bced9ebe498618589",
+        "status": "CERTIFIED_NOT_STRICTLY_STABLE",
+        "trace": [
+          "identity_energy",
+          "continuous_lyapunov",
+          "quadratic_stability_test"
+        ],
+        "domain": "continuous",
+        "transform": "first_order_lift",
+        "method": "quadratic_stability_test",
+        "margins": [
+          "1",
+          "-2"
+        ]
+      }
+    },
+    {
+      "input": {
+        "M": [
+          [
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "2"
+          ]
+        ],
+        "D": [
+          [
+            "6",
+            "6"
+          ],
+          [
+            "6",
+            "11"
+          ]
+        ],
+        "K": [
+          [
+            "8",
+            "8"
+          ],
+          [
+            "8",
+            "12"
+          ]
+        ]
+      },
+      "group": "second_order",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "79e8e90ea15feb2925aa8e2af4ce6c2178c581be82e8def0571af3070e818e12",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy",
+          "continuous_lyapunov"
+        ],
+        "domain": "continuous",
+        "transform": "first_order_lift",
+        "method": "continuous_lyapunov",
+        "P": [
+          [
+            "9/8",
+            "1/12",
+            "1/16",
+            "1/48"
+          ],
+          [
+            "1/12",
+            "31/24",
+            "-1/24",
+            "1/6"
+          ],
+          [
+            "1/16",
+            "-1/24",
+            "3/32",
+            "-1/96"
+          ],
+          [
+            "1/48",
+            "1/6",
+            "-1/96",
+            "13/96"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "M": [
+          [
+            "2",
+            "-1"
+          ],
+          [
+            "-1",
+            "1"
+          ]
+        ],
+        "D": [
+          [
+            "11",
+            "-8"
+          ],
+          [
+            "-8",
+            "8"
+          ]
+        ],
+        "K": [
+          [
+            "18",
+            "-16"
+          ],
+          [
+            "-16",
+            "16"
+          ]
+        ]
+      },
+      "group": "second_order",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "e7dd0802e950b13843b5e0a9a43a33625ac2379bc85d31ef6a6d45e7a96f9d31",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy",
+          "continuous_lyapunov"
+        ],
+        "domain": "continuous",
+        "transform": "first_order_lift",
+        "method": "continuous_lyapunov",
+        "P": [
+          [
+            "103/48",
+            "-23/48",
+            "59/96",
+            "5/96"
+          ],
+          [
+            "-23/48",
+            "21/16",
+            "-19/96",
+            "1/32"
+          ],
+          [
+            "59/96",
+            "-19/96",
+            "307/768",
+            "13/768"
+          ],
+          [
+            "5/96",
+            "1/32",
+            "13/768",
+            "17/256"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "M": [
+          [
+            "2",
+            "5"
+          ],
+          [
+            "5",
+            "13"
+          ]
+        ],
+        "D": [
+          [
+            "11",
+            "25"
+          ],
+          [
+            "25",
+            "59"
+          ]
+        ],
+        "K": [
+          [
+            "18",
+            "38"
+          ],
+          [
+            "38",
+            "82"
+          ]
+        ]
+      },
+      "group": "second_order",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "043e395e8b22cd95a0eb526da0cbb1ed631126d62b749e097542c341b858e8ef",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy",
+          "continuous_lyapunov"
+        ],
+        "domain": "continuous",
+        "transform": "first_order_lift",
+        "method": "continuous_lyapunov",
+        "P": [
+          [
+            "185/24",
+            "95/6",
+            "103/48",
+            "161/24"
+          ],
+          [
+            "95/6",
+            "155/4",
+            "119/24",
+            "16"
+          ],
+          [
+            "103/48",
+            "119/24",
+            "287/384",
+            "415/192"
+          ],
+          [
+            "161/24",
+            "16",
+            "415/192",
+            "221/32"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "M": [
+          [
+            "2",
+            "-1"
+          ],
+          [
+            "-1",
+            "1"
+          ]
+        ],
+        "D": [
+          [
+            "5",
+            "-4"
+          ],
+          [
+            "-4",
+            "4"
+          ]
+        ],
+        "K": [
+          [
+            "1",
+            "-3"
+          ],
+          [
+            "-3",
+            "3"
+          ]
+        ]
+      },
+      "group": "second_order",
+      "expected_stable": false,
+      "certificate": {
+        "task_sha256": "4198a72603dacf79dd40d31568841948634a1a5a92e8d7ba5de559c645145231",
+        "status": "CERTIFIED_NOT_STRICTLY_STABLE",
+        "trace": [
+          "identity_energy",
+          "continuous_lyapunov",
+          "spectral_witness"
+        ],
+        "domain": "continuous",
+        "transform": "first_order_lift",
+        "method": "spectral_witness",
+        "e": [
+          "1",
+          "0"
+        ],
+        "v_re": [
+          "1",
+          "1",
+          "1",
+          "1"
+        ],
+        "v_im": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      }
+    },
+    {
+      "input": {
+        "M": [
+          [
+            "1",
+            "2"
+          ],
+          [
+            "2",
+            "5"
+          ]
+        ],
+        "D": [
+          [
+            "7",
+            "14"
+          ],
+          [
+            "14",
+            "35"
+          ]
+        ],
+        "K": [
+          [
+            "12",
+            "24"
+          ],
+          [
+            "24",
+            "60"
+          ]
+        ]
+      },
+      "group": "second_order",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "6a26365f95be7849c66022bb249bd1471eb2304dfe49b41426866838056b2e99",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy",
+          "continuous_lyapunov"
+        ],
+        "domain": "continuous",
+        "transform": "first_order_lift",
+        "method": "continuous_lyapunov",
+        "P": [
+          [
+            "205/168",
+            "0",
+            "1/24",
+            "0"
+          ],
+          [
+            "0",
+            "205/168",
+            "0",
+            "1/24"
+          ],
+          [
+            "1/24",
+            "0",
+            "13/168",
+            "0"
+          ],
+          [
+            "0",
+            "1/24",
+            "0",
+            "13/168"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "M": [
+          [
+            "1",
+            "-1"
+          ],
+          [
+            "-1",
+            "2"
+          ]
+        ],
+        "D": [
+          [
+            "7",
+            "-7"
+          ],
+          [
+            "-7",
+            "11"
+          ]
+        ],
+        "K": [
+          [
+            "12",
+            "-12"
+          ],
+          [
+            "-12",
+            "15"
+          ]
+        ]
+      },
+      "group": "second_order",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "ff0e07c97690fe700b034a02c0bc1352687ecf4af5557bc815c2cee33bcb9899",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy",
+          "continuous_lyapunov"
+        ],
+        "domain": "continuous",
+        "transform": "first_order_lift",
+        "method": "continuous_lyapunov",
+        "P": [
+          [
+            "205/168",
+            "-15/56",
+            "1/24",
+            "-5/56"
+          ],
+          [
+            "-15/56",
+            "277/168",
+            "3/56",
+            "55/168"
+          ],
+          [
+            "1/24",
+            "3/56",
+            "13/168",
+            "1/56"
+          ],
+          [
+            "-5/56",
+            "55/168",
+            "1/56",
+            "37/168"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "M": [
+          [
+            "1",
+            "-1"
+          ],
+          [
+            "-1",
+            "2"
+          ]
+        ],
+        "D": [
+          [
+            "8",
+            "-8"
+          ],
+          [
+            "-8",
+            "13"
+          ]
+        ],
+        "K": [
+          [
+            "16",
+            "-16"
+          ],
+          [
+            "-16",
+            "20"
+          ]
+        ]
+      },
+      "group": "second_order",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "2f1083cb89e1264c527cd181bb8fb1062c368b3bc777f1d29a66abae28cf83e9",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy",
+          "continuous_lyapunov"
+        ],
+        "domain": "continuous",
+        "transform": "first_order_lift",
+        "method": "continuous_lyapunov",
+        "P": [
+          [
+            "21/16",
+            "-3/8",
+            "1/32",
+            "-3/32"
+          ],
+          [
+            "-3/8",
+            "27/16",
+            "3/64",
+            "17/64"
+          ],
+          [
+            "1/32",
+            "3/64",
+            "17/256",
+            "3/256"
+          ],
+          [
+            "-3/32",
+            "17/64",
+            "3/256",
+            "41/256"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "M": [
+          [
+            "2",
+            "-1"
+          ],
+          [
+            "-1",
+            "1"
+          ]
+        ],
+        "D": [
+          [
+            "5",
+            "-4"
+          ],
+          [
+            "-4",
+            "4"
+          ]
+        ],
+        "K": [
+          [
+            "1",
+            "-3"
+          ],
+          [
+            "-3",
+            "3"
+          ]
+        ]
+      },
+      "group": "second_order",
+      "expected_stable": false,
+      "certificate": {
+        "task_sha256": "4198a72603dacf79dd40d31568841948634a1a5a92e8d7ba5de559c645145231",
+        "status": "CERTIFIED_NOT_STRICTLY_STABLE",
+        "trace": [
+          "identity_energy",
+          "continuous_lyapunov",
+          "spectral_witness"
+        ],
+        "domain": "continuous",
+        "transform": "first_order_lift",
+        "method": "spectral_witness",
+        "e": [
+          "1",
+          "0"
+        ],
+        "v_re": [
+          "1",
+          "1",
+          "1",
+          "1"
+        ],
+        "v_im": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      }
+    },
+    {
+      "input": {
+        "M": [
+          [
+            "2",
+            "3",
+            "1"
+          ],
+          [
+            "3",
+            "5",
+            "2"
+          ],
+          [
+            "1",
+            "2",
+            "2"
+          ]
+        ],
+        "D": [
+          [
+            "11",
+            "17",
+            "6"
+          ],
+          [
+            "17",
+            "29",
+            "12"
+          ],
+          [
+            "6",
+            "12",
+            "10"
+          ]
+        ],
+        "K": [
+          [
+            "12",
+            "20",
+            "8"
+          ],
+          [
+            "20",
+            "36",
+            "16"
+          ],
+          [
+            "8",
+            "16",
+            "11"
+          ]
+        ]
+      },
+      "group": "second_order",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "95d4dde9edf0a61437dee3a4cb1de4770fca187dedf63a4bd6090155abd5795a",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy",
+          "continuous_lyapunov"
+        ],
+        "domain": "continuous",
+        "transform": "first_order_lift",
+        "method": "continuous_lyapunov",
+        "P": [
+          [
+            "13/8",
+            "3/4",
+            "139/280",
+            "5/16",
+            "1/8",
+            "103/560"
+          ],
+          [
+            "3/4",
+            "17/8",
+            "193/280",
+            "5/16",
+            "1/4",
+            "141/560"
+          ],
+          [
+            "139/280",
+            "193/280",
+            "229/140",
+            "1/5",
+            "27/280",
+            "19/56"
+          ],
+          [
+            "5/16",
+            "5/16",
+            "1/5",
+            "3/16",
+            "1/16",
+            "3/40"
+          ],
+          [
+            "1/8",
+            "1/4",
+            "27/280",
+            "1/16",
+            "1/8",
+            "19/560"
+          ],
+          [
+            "103/560",
+            "141/560",
+            "19/56",
+            "3/40",
+            "19/560",
+            "129/560"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "M": [
+          [
+            "3",
+            "0",
+            "-1"
+          ],
+          [
+            "0",
+            "2",
+            "-1"
+          ],
+          [
+            "-1",
+            "-1",
+            "1"
+          ]
+        ],
+        "D": [
+          [
+            "19",
+            "-2",
+            "-5"
+          ],
+          [
+            "-2",
+            "12",
+            "-5"
+          ],
+          [
+            "-5",
+            "-5",
+            "5"
+          ]
+        ],
+        "K": [
+          [
+            "28",
+            "-8",
+            "-4"
+          ],
+          [
+            "-8",
+            "16",
+            "-4"
+          ],
+          [
+            "-4",
+            "-4",
+            "4"
+          ]
+        ]
+      },
+      "group": "second_order",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "49cd7d6c0146f9289d276c483b6b0a649c47910a60307de977b62d5cad771bff",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy",
+          "continuous_lyapunov"
+        ],
+        "domain": "continuous",
+        "transform": "first_order_lift",
+        "method": "continuous_lyapunov",
+        "P": [
+          [
+            "269/168",
+            "8/21",
+            "-1/7",
+            "23/168",
+            "2/21",
+            "-1/7"
+          ],
+          [
+            "8/21",
+            "269/168",
+            "-1/7",
+            "2/21",
+            "23/168",
+            "-1/7"
+          ],
+          [
+            "-1/7",
+            "-1/7",
+            "9/8",
+            "-1/28",
+            "-1/28",
+            "1/8"
+          ],
+          [
+            "23/168",
+            "2/21",
+            "-1/28",
+            "17/168",
+            "1/42",
+            "-1/28"
+          ],
+          [
+            "2/21",
+            "23/168",
+            "-1/28",
+            "1/42",
+            "17/168",
+            "-1/28"
+          ],
+          [
+            "-1/7",
+            "-1/7",
+            "1/8",
+            "-1/28",
+            "-1/28",
+            "1/8"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "M": [
+          [
+            "6",
+            "-2",
+            "1"
+          ],
+          [
+            "-2",
+            "1",
+            "0"
+          ],
+          [
+            "1",
+            "0",
+            "1"
+          ]
+        ],
+        "D": [
+          [
+            "25",
+            "-10",
+            "2"
+          ],
+          [
+            "-10",
+            "5",
+            "0"
+          ],
+          [
+            "2",
+            "0",
+            "2"
+          ]
+        ],
+        "K": [
+          [
+            "27",
+            "-12",
+            "1"
+          ],
+          [
+            "-12",
+            "6",
+            "0"
+          ],
+          [
+            "1",
+            "0",
+            "1"
+          ]
+        ]
+      },
+      "group": "second_order",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "bf676be1d29f6200ecfd6c1cff588f39e8d6664a787a47cb4946ba777b845b83",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy",
+          "continuous_lyapunov"
+        ],
+        "domain": "continuous",
+        "transform": "first_order_lift",
+        "method": "continuous_lyapunov",
+        "P": [
+          [
+            "12/5",
+            "-2/15",
+            "1/6",
+            "13/15",
+            "2/15",
+            "1/6"
+          ],
+          [
+            "-2/15",
+            "67/60",
+            "0",
+            "-1/15",
+            "1/12",
+            "0"
+          ],
+          [
+            "1/6",
+            "0",
+            "3/2",
+            "1/6",
+            "0",
+            "1/2"
+          ],
+          [
+            "13/15",
+            "-1/15",
+            "1/6",
+            "3/5",
+            "1/15",
+            "1/6"
+          ],
+          [
+            "2/15",
+            "1/12",
+            "0",
+            "1/15",
+            "7/60",
+            "0"
+          ],
+          [
+            "1/6",
+            "0",
+            "1/2",
+            "1/6",
+            "0",
+            "1/2"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "M": [
+          [
+            "2",
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "1",
+            "0",
+            "1"
+          ]
+        ],
+        "D": [
+          [
+            "9",
+            "0",
+            "8"
+          ],
+          [
+            "0",
+            "5",
+            "0"
+          ],
+          [
+            "8",
+            "0",
+            "8"
+          ]
+        ],
+        "K": [
+          [
+            "14",
+            "0",
+            "16"
+          ],
+          [
+            "0",
+            "4",
+            "0"
+          ],
+          [
+            "16",
+            "0",
+            "16"
+          ]
+        ]
+      },
+      "group": "second_order",
+      "expected_stable": false,
+      "certificate": {
+        "task_sha256": "111fa43d3f6b5a73fd5a764b6f3522571dbfc8e3fe3caee7024744ccb52710c5",
+        "status": "CERTIFIED_NOT_STRICTLY_STABLE",
+        "trace": [
+          "identity_energy",
+          "continuous_lyapunov",
+          "spectral_witness"
+        ],
+        "domain": "continuous",
+        "transform": "first_order_lift",
+        "method": "spectral_witness",
+        "e": [
+          "1",
+          "0"
+        ],
+        "v_re": [
+          "-1",
+          "0",
+          "1",
+          "-1",
+          "0",
+          "1"
+        ],
+        "v_im": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      }
+    },
+    {
+      "input": {
+        "M": [
+          [
+            "3",
+            "-1",
+            "-1"
+          ],
+          [
+            "-1",
+            "1",
+            "0"
+          ],
+          [
+            "-1",
+            "0",
+            "1"
+          ]
+        ],
+        "D": [
+          [
+            "18",
+            "-4",
+            "-7"
+          ],
+          [
+            "-4",
+            "4",
+            "0"
+          ],
+          [
+            "-7",
+            "0",
+            "7"
+          ]
+        ],
+        "K": [
+          [
+            "28",
+            "-4",
+            "-12"
+          ],
+          [
+            "-4",
+            "4",
+            "0"
+          ],
+          [
+            "-12",
+            "0",
+            "12"
+          ]
+        ]
+      },
+      "group": "second_order",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "0a5b5cef2a10ee961ab1fe62d03bbc6972a521228d1e4a1052cb68fb36beb6e2",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy",
+          "continuous_lyapunov"
+        ],
+        "domain": "continuous",
+        "transform": "first_order_lift",
+        "method": "continuous_lyapunov",
+        "P": [
+          [
+            "6239/4200",
+            "-17/200",
+            "0",
+            "29/200",
+            "-31/200",
+            "0"
+          ],
+          [
+            "-17/200",
+            "9/8",
+            "0",
+            "-19/600",
+            "1/8",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "205/168",
+            "0",
+            "0",
+            "1/24"
+          ],
+          [
+            "29/200",
+            "-19/600",
+            "0",
+            "659/5600",
+            "-143/2400",
+            "0"
+          ],
+          [
+            "-31/200",
+            "1/8",
+            "0",
+            "-143/2400",
+            "5/32",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1/24",
+            "0",
+            "0",
+            "13/168"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "M": [
+          [
+            "2",
+            "2",
+            "1"
+          ],
+          [
+            "2",
+            "5",
+            "3"
+          ],
+          [
+            "1",
+            "3",
+            "2"
+          ]
+        ],
+        "D": [
+          [
+            "8",
+            "10",
+            "5"
+          ],
+          [
+            "10",
+            "26",
+            "16"
+          ],
+          [
+            "5",
+            "16",
+            "11"
+          ]
+        ],
+        "K": [
+          [
+            "6",
+            "8",
+            "4"
+          ],
+          [
+            "8",
+            "25",
+            "17"
+          ],
+          [
+            "4",
+            "17",
+            "13"
+          ]
+        ]
+      },
+      "group": "second_order",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "387cc182a6e43be61c4a09fc54f32f862653e8dc2933a2ee0ba96edcc12daaee",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy",
+          "continuous_lyapunov"
+        ],
+        "domain": "continuous",
+        "transform": "first_order_lift",
+        "method": "continuous_lyapunov",
+        "P": [
+          [
+            "4/3",
+            "-2557/7350",
+            "-3889/14700",
+            "1/3",
+            "-829/7350",
+            "-433/14700"
+          ],
+          [
+            "-2557/7350",
+            "761/294",
+            "169/147",
+            "-2557/7350",
+            "479/882",
+            "46/441"
+          ],
+          [
+            "-3889/14700",
+            "169/147",
+            "1153/588",
+            "-3889/14700",
+            "22/63",
+            "283/1764"
+          ],
+          [
+            "1/3",
+            "-2557/7350",
+            "-3889/14700",
+            "1/3",
+            "-829/7350",
+            "-433/14700"
+          ],
+          [
+            "-829/7350",
+            "479/882",
+            "22/63",
+            "-829/7350",
+            "631/2646",
+            "59/1323"
+          ],
+          [
+            "-433/14700",
+            "46/441",
+            "283/1764",
+            "-433/14700",
+            "59/1323",
+            "533/5292"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "M": [
+          [
+            "1",
+            "-1",
+            "1"
+          ],
+          [
+            "-1",
+            "3",
+            "-2"
+          ],
+          [
+            "1",
+            "-2",
+            "2"
+          ]
+        ],
+        "D": [
+          [
+            "4",
+            "-4",
+            "4"
+          ],
+          [
+            "-4",
+            "12",
+            "-7"
+          ],
+          [
+            "4",
+            "-7",
+            "7"
+          ]
+        ],
+        "K": [
+          [
+            "3",
+            "-3",
+            "3"
+          ],
+          [
+            "-3",
+            "11",
+            "-5"
+          ],
+          [
+            "3",
+            "-5",
+            "5"
+          ]
+        ]
+      },
+      "group": "second_order",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "95b4403faf40795cad0160c90a28107856ec55a7561a91c73fe5b49c9c9f9de6",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy",
+          "continuous_lyapunov"
+        ],
+        "domain": "continuous",
+        "transform": "first_order_lift",
+        "method": "continuous_lyapunov",
+        "P": [
+          [
+            "7/6",
+            "1/30",
+            "-1/30",
+            "1/6",
+            "1/30",
+            "-1/30"
+          ],
+          [
+            "1/30",
+            "7/5",
+            "-13/60",
+            "1/30",
+            "7/30",
+            "-13/60"
+          ],
+          [
+            "-1/30",
+            "-13/60",
+            "19/15",
+            "-1/30",
+            "-7/60",
+            "4/15"
+          ],
+          [
+            "1/6",
+            "1/30",
+            "-1/30",
+            "1/6",
+            "1/30",
+            "-1/30"
+          ],
+          [
+            "1/30",
+            "7/30",
+            "-7/60",
+            "1/30",
+            "1/5",
+            "-7/60"
+          ],
+          [
+            "-1/30",
+            "-13/60",
+            "4/15",
+            "-1/30",
+            "-7/60",
+            "4/15"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "M": [
+          [
+            "1",
+            "-1",
+            "-1"
+          ],
+          [
+            "-1",
+            "2",
+            "1"
+          ],
+          [
+            "-1",
+            "1",
+            "2"
+          ]
+        ],
+        "D": [
+          [
+            "6",
+            "-6",
+            "-6"
+          ],
+          [
+            "-6",
+            "13",
+            "6"
+          ],
+          [
+            "-6",
+            "6",
+            "7"
+          ]
+        ],
+        "K": [
+          [
+            "8",
+            "-8",
+            "-8"
+          ],
+          [
+            "-8",
+            "20",
+            "8"
+          ],
+          [
+            "-8",
+            "8",
+            "6"
+          ]
+        ]
+      },
+      "group": "second_order",
+      "expected_stable": false,
+      "certificate": {
+        "task_sha256": "507c4b7f30c28afef1c5176e49c158445393842bb959b2eafbbc8162d55d14b5",
+        "status": "CERTIFIED_NOT_STRICTLY_STABLE",
+        "trace": [
+          "identity_energy",
+          "continuous_lyapunov",
+          "spectral_witness"
+        ],
+        "domain": "continuous",
+        "transform": "first_order_lift",
+        "method": "spectral_witness",
+        "e": [
+          "1",
+          "0"
+        ],
+        "v_re": [
+          "1",
+          "0",
+          "1",
+          "1",
+          "0",
+          "1"
+        ],
+        "v_im": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      }
+    },
+    {
+      "input": {
+        "A": [
+          [
+            -2,
+            -1
+          ],
+          [
+            1,
+            -2
+          ]
+        ]
+      },
+      "group": "continuous_complex",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "9e16de38014ab88e13af9162c0509fb7efb5a95e91bf26284367bda0e647f496",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy"
+        ],
+        "domain": "continuous",
+        "transform": "identity",
+        "method": "identity_energy",
+        "P": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "A": [
+          [
+            -2,
+            -2
+          ],
+          [
+            2,
+            -2
+          ]
+        ]
+      },
+      "group": "continuous_complex",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "6aa67e9c4ce2010d28336acde23bcebfb053eaa2d6e122b1e531d67761159e4b",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy"
+        ],
+        "domain": "continuous",
+        "transform": "identity",
+        "method": "identity_energy",
+        "P": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "A": [
+          [
+            -1,
+            -1
+          ],
+          [
+            1,
+            -1
+          ]
+        ]
+      },
+      "group": "continuous_complex",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "74b086560c279dfc7cf7bfc8a8be0e24425d9ac59476e55f0770c8c81828ff91",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy"
+        ],
+        "domain": "continuous",
+        "transform": "identity",
+        "method": "identity_energy",
+        "P": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "A": [
+          [
+            -1,
+            -2
+          ],
+          [
+            2,
+            -1
+          ]
+        ]
+      },
+      "group": "continuous_complex",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "7bef29897ff786ce43b1bcb2a352c75afd1463b57521045e3f80ece60e8bac58",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy"
+        ],
+        "domain": "continuous",
+        "transform": "identity",
+        "method": "identity_energy",
+        "P": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "A": [
+          [
+            0,
+            -1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "group": "continuous_complex",
+      "expected_stable": false,
+      "certificate": {
+        "task_sha256": "2a9f1ac2b6ca4451eba8ed7848b2648aa75f9e16d91dff7e897c68cb19360b60",
+        "status": "CERTIFIED_NOT_STRICTLY_STABLE",
+        "trace": [
+          "identity_energy",
+          "continuous_lyapunov",
+          "quadratic_stability_test"
+        ],
+        "domain": "continuous",
+        "transform": "identity",
+        "method": "quadratic_stability_test",
+        "margins": [
+          "0",
+          "1"
+        ]
+      }
+    },
+    {
+      "input": {
+        "A": [
+          [
+            0,
+            -2
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      },
+      "group": "continuous_complex",
+      "expected_stable": false,
+      "certificate": {
+        "task_sha256": "34f9a0546e8926c081743bfeaae691015b7191357ddad5cf6f5900ac54032b5c",
+        "status": "CERTIFIED_NOT_STRICTLY_STABLE",
+        "trace": [
+          "identity_energy",
+          "continuous_lyapunov",
+          "quadratic_stability_test"
+        ],
+        "domain": "continuous",
+        "transform": "identity",
+        "method": "quadratic_stability_test",
+        "margins": [
+          "0",
+          "4"
+        ]
+      }
+    },
+    {
+      "input": {
+        "A": [
+          [
+            1,
+            -1
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "group": "continuous_complex",
+      "expected_stable": false,
+      "certificate": {
+        "task_sha256": "70fa568bfac8e5ab3f88a64ae23a01fc395b00a4b473e7c6f5266616c1a0e94e",
+        "status": "CERTIFIED_NOT_STRICTLY_STABLE",
+        "trace": [
+          "identity_energy",
+          "continuous_lyapunov",
+          "quadratic_stability_test"
+        ],
+        "domain": "continuous",
+        "transform": "identity",
+        "method": "quadratic_stability_test",
+        "margins": [
+          "-2",
+          "2"
+        ]
+      }
+    },
+    {
+      "input": {
+        "A": [
+          [
+            1,
+            -2
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "group": "continuous_complex",
+      "expected_stable": false,
+      "certificate": {
+        "task_sha256": "db7b674817da49889fc76f4940c6689270961a9ad2fa3a060be87dcc19db2708",
+        "status": "CERTIFIED_NOT_STRICTLY_STABLE",
+        "trace": [
+          "identity_energy",
+          "continuous_lyapunov",
+          "quadratic_stability_test"
+        ],
+        "domain": "continuous",
+        "transform": "identity",
+        "method": "quadratic_stability_test",
+        "margins": [
+          "-2",
+          "5"
+        ]
+      }
+    },
+    {
+      "input": {
+        "A": [
+          [
+            2,
+            -1
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      "group": "continuous_complex",
+      "expected_stable": false,
+      "certificate": {
+        "task_sha256": "e759130b4714c3c2107b160997fb73bbffa18dcf1cdd496a2110f364202f4964",
+        "status": "CERTIFIED_NOT_STRICTLY_STABLE",
+        "trace": [
+          "identity_energy",
+          "continuous_lyapunov",
+          "quadratic_stability_test"
+        ],
+        "domain": "continuous",
+        "transform": "identity",
+        "method": "quadratic_stability_test",
+        "margins": [
+          "-4",
+          "5"
+        ]
+      }
+    },
+    {
+      "input": {
+        "A": [
+          [
+            2,
+            -2
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "group": "continuous_complex",
+      "expected_stable": false,
+      "certificate": {
+        "task_sha256": "8cc257492b9ceb533701c7b61c31885cf12fd9c7592165fdc6c29e57321be6ba",
+        "status": "CERTIFIED_NOT_STRICTLY_STABLE",
+        "trace": [
+          "identity_energy",
+          "continuous_lyapunov",
+          "quadratic_stability_test"
+        ],
+        "domain": "continuous",
+        "transform": "identity",
+        "method": "quadratic_stability_test",
+        "margins": [
+          "-4",
+          "8"
+        ]
+      }
+    },
+    {
+      "input": {
+        "B": [
+          [
+            0,
+            "-1/2"
+          ],
+          [
+            "1/2",
+            0
+          ]
+        ]
+      },
+      "group": "discrete_complex",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "4c534844caa0df34452879674d4bbdd42b8198a645b35ae3d993cd179d18c1e4",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy"
+        ],
+        "domain": "discrete",
+        "transform": "identity",
+        "method": "identity_energy",
+        "P": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "B": [
+          [
+            "3/5",
+            "-4/5"
+          ],
+          [
+            "4/5",
+            "3/5"
+          ]
+        ]
+      },
+      "group": "discrete_complex",
+      "expected_stable": false,
+      "certificate": {
+        "task_sha256": "e1e536720b898ffdb7c38482e3dbc1f1ed96ae9b34d5603ff70605c8a741fa10",
+        "status": "CERTIFIED_NOT_STRICTLY_STABLE",
+        "trace": [
+          "identity_energy",
+          "cayley_transform",
+          "continuous_lyapunov",
+          "quadratic_stability_test"
+        ],
+        "domain": "discrete",
+        "transform": "identity",
+        "method": "quadratic_stability_test",
+        "margins": [
+          "4/5",
+          "16/5",
+          "0"
+        ]
+      }
+    },
+    {
+      "input": {
+        "B": [
+          [
+            "1/2",
+            "-1/2"
+          ],
+          [
+            "1/2",
+            "1/2"
+          ]
+        ]
+      },
+      "group": "discrete_complex",
+      "expected_stable": true,
+      "certificate": {
+        "task_sha256": "60ed18dcf5d280679220c46e1ffea2c57ed2b4838eda75c65c0e613502546006",
+        "status": "CERTIFIED_STABLE",
+        "trace": [
+          "identity_energy"
+        ],
+        "domain": "discrete",
+        "transform": "identity",
+        "method": "identity_energy",
+        "P": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "B": [
+          [
+            0,
+            "-2"
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      },
+      "group": "discrete_complex",
+      "expected_stable": false,
+      "certificate": {
+        "task_sha256": "494574ed4f5d1699e014c010cea56220bd66d130a8d3d70ccf167d84bbc1f020",
+        "status": "CERTIFIED_NOT_STRICTLY_STABLE",
+        "trace": [
+          "identity_energy",
+          "cayley_transform",
+          "continuous_lyapunov",
+          "quadratic_stability_test"
+        ],
+        "domain": "discrete",
+        "transform": "identity",
+        "method": "quadratic_stability_test",
+        "margins": [
+          "5",
+          "5",
+          "-3"
+        ]
+      }
+    }
+  ]
+}

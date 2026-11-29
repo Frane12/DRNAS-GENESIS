@@ -1,0 +1,43 @@
+{
+  "kind": "portfolio",
+  "per_task_seconds": 15,
+  "tasks": [
+    {
+      "kind": "core",
+      "source_text": "p cnf 2 2\n1 2 0\n-1 2 0\n"
+    },
+    {
+      "kind": "core",
+      "source_text": "p cnf 1 2\n1 0\n-1 0\n"
+    },
+    {
+      "kind": "core",
+      "source_text": "p op psd 2\n1 2\n2 1\n"
+    },
+    {
+      "kind": "genesis",
+      "engine": "ym_hamiltonian",
+      "task": {
+        "terms": [
+          [
+            0,
+            2,
+            1
+          ],
+          [
+            1,
+            1,
+            -1
+          ],
+          [
+            3,
+            0,
+            1
+          ]
+        ],
+        "k": "1/2",
+        "omega": "1"
+      }
+    }
+  ]
+}

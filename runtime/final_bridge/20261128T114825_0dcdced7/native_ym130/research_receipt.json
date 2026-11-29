@@ -1,0 +1,104 @@
+{
+  "module": "ym130_adaptivno_istrazivanje",
+  "archive_sha256": "81a904d0be2cfcb222bca591bfcbaa3b4a5432e37e55af323743b8af7c5f9405",
+  "status": "UNKNOWN",
+  "physical_validation": false,
+  "verified_claims": [],
+  "nhc": {
+    "state": "NO_GENERAL_RESEARCH_VERIFIER"
+  },
+  "nemesis": {
+    "state": "NO_GENERAL_RESEARCH_CHALLENGE"
+  },
+  "stages": [
+    {
+      "argv": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "engine.cpp",
+        "-o",
+        "engine"
+      ],
+      "returncode": 0,
+      "seconds": 1.622345697000128,
+      "log": "stage_00.log"
+    },
+    {
+      "argv": [
+        "./engine"
+      ],
+      "returncode": 0,
+      "seconds": 0.5155312359997879,
+      "log": "stage_01.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "verify.py"
+      ],
+      "returncode": 0,
+      "seconds": 5.8863139949999095,
+      "log": "stage_02.log"
+    }
+  ],
+  "execution_kind": "RESEARCH_REPLAY",
+  "research_state": "COMPLETED",
+  "fresh_products": [
+    {
+      "path": "resolved.csv",
+      "sha256": "95b6e3fd390046a3b4c8adedab4aa741f50baa08a89c9c4af67883183716224e",
+      "bytes": 5821,
+      "changed_bytes": false
+    },
+    {
+      "path": "sensitivity.csv",
+      "sha256": "d5a0703bcdda680ea6f201cfde8f3fb2621929c80a9620ad8393c5141a724262",
+      "bytes": 541,
+      "changed_bytes": false
+    },
+    {
+      "path": "generated.csv",
+      "sha256": "dea03a4e7ad845640fe71869c2db77369544c831fc4a51366a93c865d4c66302",
+      "bytes": 218472,
+      "changed_bytes": false
+    },
+    {
+      "path": "policy_trace.csv",
+      "sha256": "83c4c2cffab035e6ad398402c3fc4271c181db34a3ff0496d6ed5c8f1eb379d6",
+      "bytes": 10059,
+      "changed_bytes": false
+    },
+    {
+      "path": "best_trajectory.csv",
+      "sha256": "b095e385e77d2ffb02b8047ee57e6c4ab2a39d2ea1b8f52283fa7fef8459a34e",
+      "bytes": 171711,
+      "changed_bytes": false
+    },
+    {
+      "path": "verification.csv",
+      "sha256": "de8e56c70cb7ef045211bdb8199ab7327ecfb4eb22d28215e01be97b46d1bc78",
+      "bytes": 3226,
+      "changed_bytes": false
+    },
+    {
+      "path": "anomaly_audit.csv",
+      "sha256": "e4c89dbb153e9c4cecda10bdf1fbf97c1843fc217e1381f411bfe54827bf009d",
+      "bytes": 283,
+      "changed_bytes": false
+    },
+    {
+      "path": "engine",
+      "sha256": "1cbb41a218cddf42ef1f762c65c6ffa449c116088e6a8aedebc0e5cfbb551e2e",
+      "bytes": 64912,
+      "changed_bytes": true
+    },
+    {
+      "path": "summary.json",
+      "sha256": "dc6c4789f54994e1b712065e7f426c944a5141395a4b21c6e7aa7561c47bfe85",
+      "bytes": 1072,
+      "changed_bytes": false
+    }
+  ],
+  "retained_inputs": "Original archived inputs are present; prior outputs are never NHC evidence."
+}

@@ -1,0 +1,123 @@
+MEMORY 405701 9 52
+{
+  "monomials": 164,
+  "degree_rows": [
+    {
+      "degree": 1,
+      "monomials": 3,
+      "invariants": 1,
+      "basis": [
+        "s"
+      ]
+    },
+    {
+      "degree": 2,
+      "monomials": 6,
+      "invariants": 2,
+      "basis": [
+        "s**2",
+        "r"
+      ]
+    },
+    {
+      "degree": 3,
+      "monomials": 10,
+      "invariants": 2,
+      "basis": [
+        "s**3",
+        "r*s"
+      ]
+    },
+    {
+      "degree": 4,
+      "monomials": 15,
+      "invariants": 3,
+      "basis": [
+        "s**4",
+        "r*s**2",
+        "r**2"
+      ]
+    },
+    {
+      "degree": 5,
+      "monomials": 21,
+      "invariants": 3,
+      "basis": [
+        "s**5",
+        "r*s**3",
+        "r**2*s"
+      ]
+    },
+    {
+      "degree": 6,
+      "monomials": 28,
+      "invariants": 4,
+      "basis": [
+        "s**6",
+        "r*s**4",
+        "r**2*s**2",
+        "r**3"
+      ]
+    },
+    {
+      "degree": 7,
+      "monomials": 36,
+      "invariants": 4,
+      "basis": [
+        "s**7",
+        "r*s**5",
+        "r**2*s**3",
+        "r**3*s"
+      ]
+    },
+    {
+      "degree": 8,
+      "monomials": 45,
+      "invariants": 5,
+      "basis": [
+        "s**8",
+        "r*s**6",
+        "r**2*s**4",
+        "r**3*s**2",
+        "r**4"
+      ]
+    }
+  ],
+  "invariants": 24,
+  "renormalizable": 8,
+  "potential": "s**4*v6 + s**3*v4 + s**2*v2 + s**2*v7*x**2 + s**2*v7*y**2 + s*v1 + s*v5*x**2 + s*v5*y**2 + v3*x**2 + v3*y**2 + v8*x**4 + 2*v8*x**2*y**2 + v8*y**4",
+  "forces": [
+    "-2*s**2*v7*x - 2*s*v5*x - 2*v3*x - 4*v8*x**3 - 4*v8*x*y**2",
+    "-2*s**2*v7*y - 2*s*v5*y - 2*v3*y - 4*v8*x**2*y - 4*v8*y**3",
+    "-4*s**3*v6 - 3*s**2*v4 - 2*s*v2 - 2*s*v7*x**2 - 2*s*v7*y**2 - v1 - v5*x**2 - v5*y**2"
+  ],
+  "covariant_derivative_coefficient": 1,
+  "current": "-A*g**2*x**2 - A*g**2*y**2 - dx*g*y + dy*g*x",
+  "noether_identity": "x*force_y-y*force_x = 0",
+  "quartic_grid": 729,
+  "nonnegative_quartic": 181,
+  "negative_quartic": 548,
+  "numerical": {
+    "N": 256,
+    "L": 32.0,
+    "T": 20.0,
+    "dt": [
+      0.01,
+      0.005
+    ],
+    "energy_error": [
+      2.6679555204260408e-05,
+      6.6699168195016845e-06
+    ],
+    "charge_error": [
+      6.045221106691834e-16,
+      1.2090442213383669e-15
+    ],
+    "final_field_relative_difference": 0.00010591582355111637,
+    "neutral_energy_range_coupled": 0.10429244859347286,
+    "neutral_energy_range_decoupled": 9.990048069341562e-06,
+    "initial_energy": 2.7827814886464752,
+    "initial_charge": 1.101918032473136
+  },
+  "limitations": "Potential monomials only through degree eight, U(1) charged doublet and real neutral scalar, canonical kinetic terms; stability of quartic part only, not full potential when flat directions exist. Classical global U(1) simulation at g=0, no dynamical gauge field, no quantum mass gap. ATLAS/CORE not run."
+}

@@ -1,0 +1,144 @@
+{
+  "passed": 11,
+  "total": 11,
+  "groups": {
+    "dispatcher": 11
+  },
+  "seconds": 8.32224011299877,
+  "rows": [
+    {
+      "group": "dispatcher",
+      "name": "write",
+      "ok": true
+    },
+    {
+      "group": "dispatcher",
+      "name": "replay",
+      "ok": true
+    },
+    {
+      "group": "dispatcher",
+      "name": "changed_task",
+      "ok": true
+    },
+    {
+      "group": "dispatcher",
+      "name": "empty_sector",
+      "ok": true
+    },
+    {
+      "group": "dispatcher",
+      "name": "poisoned_memory",
+      "ok": true
+    },
+    {
+      "group": "dispatcher",
+      "name": "fresh_repair",
+      "ok": true
+    },
+    {
+      "group": "dispatcher",
+      "name": "nemesis",
+      "ok": true
+    },
+    {
+      "group": "dispatcher",
+      "name": "higgs",
+      "ok": true
+    },
+    {
+      "group": "dispatcher",
+      "name": "higgs_replay",
+      "ok": true
+    },
+    {
+      "group": "dispatcher",
+      "name": "manual_bad_audit",
+      "ok": true
+    },
+    {
+      "group": "dispatcher",
+      "name": "low_budget",
+      "ok": true
+    }
+  ],
+  "cubic_nullities": {},
+  "examples": {
+    "dispatcher_refutation": {
+      "nhc_version": "0.2.0",
+      "engine": "product_gauge",
+      "task_sha256": "2c8750429dd0ea4abd71e5f1d70add3fd654632eb82a8b4dbde2fe07262bfec6",
+      "status": "PASS",
+      "reason": "SCOPED_CERTIFICATES_VERIFIED",
+      "verified_claims": [
+        {
+          "claim": "GAUGE_POLYNOMIAL_REFUTED",
+          "scope": "Exact finite polynomial sector of commuting independent fundamental/dual representation components of SU(3)xSU(2)xU(1), or algebraic minimum of stipulated single-doublet potential. Infinitesimal internal group only; no Lorentz/Grassmann, derivative operators, anomalies, full SM, quantum or empirical claim.",
+          "candidate_sha256": "3be8cf0d450253631e7b9711d50ce6519b08af41f0ce75a3e812f546d25625e1",
+          "certificate_sha256": "3be8cf0d450253631e7b9711d50ce6519b08af41f0ce75a3e812f546d25625e1",
+          "verifier": "product_gauge",
+          "certificate": {
+            "task_sha256": "2c8750429dd0ea4abd71e5f1d70add3fd654632eb82a8b4dbde2fe07262bfec6",
+            "status": "GAUGE_POLYNOMIAL_REFUTED",
+            "witness": [
+              7,
+              2,
+              "1"
+            ]
+          }
+        }
+      ],
+      "physical_validation": false,
+      "rejected_certificates": 0,
+      "incomplete_checks": 0,
+      "nemesis": {
+        "state": "VERIFIED_COUNTEREXAMPLE",
+        "tested_points": 8
+      },
+      "memory": {
+        "source": "FRESH",
+        "write": "VERIFIED"
+      }
+    },
+    "dispatcher_higgs": {
+      "nhc_version": "0.2.0",
+      "engine": "product_gauge",
+      "task_sha256": "3041777f4a0316456774976b14f672158824b95e649034060cb83d93a4ae6b27",
+      "status": "PASS",
+      "reason": "SCOPED_CERTIFICATES_VERIFIED",
+      "verified_claims": [
+        {
+          "claim": "HIGGS_POTENTIAL_MINIMUM",
+          "scope": "Exact finite polynomial sector of commuting independent fundamental/dual representation components of SU(3)xSU(2)xU(1), or algebraic minimum of stipulated single-doublet potential. Infinitesimal internal group only; no Lorentz/Grassmann, derivative operators, anomalies, full SM, quantum or empirical claim.",
+          "candidate_sha256": "1ba7d6987fb8f9bded02c9d71620f72f942bf734f3fe3fa5f1a2f7f7f05d6bc3",
+          "certificate_sha256": "1ba7d6987fb8f9bded02c9d71620f72f942bf734f3fe3fa5f1a2f7f7f05d6bc3",
+          "verifier": "product_gauge",
+          "certificate": {
+            "task_sha256": "3041777f4a0316456774976b14f672158824b95e649034060cb83d93a4ae6b27",
+            "status": "HIGGS_POTENTIAL_MINIMUM",
+            "radius_squared": "1",
+            "minimum": "-1",
+            "hessian": [
+              "0",
+              "0",
+              "0",
+              "4"
+            ],
+            "unbroken_ew_dimension": 1
+          }
+        }
+      ],
+      "physical_validation": false,
+      "rejected_certificates": 0,
+      "incomplete_checks": 0,
+      "nemesis": {
+        "state": "NOT_APPLICABLE",
+        "tested_points": 0
+      },
+      "memory": {
+        "source": "FRESH",
+        "write": "VERIFIED"
+      }
+    }
+  }
+}

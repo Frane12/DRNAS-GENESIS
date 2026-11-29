@@ -1,0 +1,25 @@
+# DRNAS YM86 — vacuum stress, cosmological constant and identifiability
+
+Standalone extension of YM85, with the archived code, catalog, results and YM84 exact certificates included unchanged. No new gauge ensembles or observations; native CORE SAT engine not integrated. The restricted symbolic engine uses SymPy exact arithmetic, mpmath quadrature (60 digits), predefined physical premises, and a supplied finite menu of hypothetical measurement rows. It does not invent general relativity or new physical laws.
+
+## Reproduce
+Python 3 with sympy and mpmath. Run `bash replay86.sh`. SHA256 checks cover outputs and inherited source material. Floating results can differ across software versions. `cert84.py` uses only Python standard library and checks the six previous certificates (conditional on their original premises).
+
+## Exact Lorentz constraints
+In flat orthonormal coordinates with metric diag(-1,1,1,1), let T be a symmetric covariant tensor with ten free entries. Construct the six generators J of the Lorentz Lie algebra, verify J^T eta+eta J=0, and solve J^T T+T J=0. Rank 9, nullity 1, basis eta. The connected Lorentz group therefore leaves only T=-u eta; a further zero-trace condition yields rank 10 and T=0. This is an algebraic result for a constant Lorentz-invariant stress, not a proof that any particular quantum state is such a vacuum. Compare stress tensors of radiation, the isotropic massless-mode sum with a noncovariant spatial momentum cutoff, and the ideal Casimir plates. The last is anisotropic with local u=P_normal/3<0 and p_x=p_y=-u, p_z=3u. The plates break the Lorentz symmetry. These are standard input models. Real Casimir apparatuses include supports and material contributions.
+
+## Gravitational non-identifiability
+A constant vacuum term T=-u g can be moved to the geometric side of Einstein's equation, giving Lambda_eff=Lambda_bare+8*pi*G*u/c^4. In the illustrative flat FLRW forward model for H^2/H0^2, use normalized independent parameters (matter,radiation,bare,vacuum,Casimir amplitude). Five scale-factor rows plus four idealized Casimir force rows have exact rank 4, with null vector (0,0,-1,1,0). The numerical parameters in the rational test are merely illustrative rounded values (not a self-consistent observational fit). Nine shifts through +/-10^120 leave every prediction exactly unchanged. Extra scale-factor rows or extra ideal Casimir force rows do not increase rank. A known change in vacuum density alone does not fix its additive offset. Two hypothetical rows measuring an individual constant would raise rank to 5; no feasible way of obtaining those rows has been established, and the decomposition is renormalization-scheme dependent. Rank analysis is an exact identifiability result for this specified model, not a solution of the cosmological constant problem.
+
+## Dimensional and numerical comparison
+Solve exponent constraints in five supplied grammars with exact rational linear algebra. From hbar,c,G get l_P and u_P; from c,G,Lambda get the density monomial; from Lambda get curvature length; from hbar,c,G,Lambda get the primitive dimensionless combination Lambda*l_P^2. Normalization factors are taken from the standard definitions, not derived by dimensions. Reference parameters H0=67.36 km/s/Mpc, Omega_Lambda=0.6847 (Planck 2018 flat LCDM, TT+TE+EE+lowE+lensing). u_Lambda=Lambda*c^4/(8*pi*G). This is a model-dependent reference, not a new fit or current best estimate. u_P is a dimensional scale, not a prediction of a renormalized vacuum stress. Explicit integrals for four cutoff shapes exp(-(s*k)^p) use p=1,2,4,8 at s=l_P, match gamma-function moments to 45 digits, and differ by regulator. Isotropic massless-mode stress p=u/3 follows from the angular average, not from a covariant gravitational renormalization. These cutoff comparisons do not prove a 122-order mismatch in a properly renormalized QFT. The comparison a_match makes only |P_C|=u_Lambda, not equality of energy densities, stress or physical origin. Assumes ideal T=0 perfect reflectors; T_star is a formal scale, not vacuum temperature.
+
+## Spectral gap link
+H+C I has all eigenvalues shifted by C, so the gap and all energy differences remain unchanged. Fifteen exact finite 3x3 rational control calculations test 3 gaps and 5 shifts. This identity applies more generally to self-adjoint H on an unchanged domain under finite scalar shifts; it does not prove a positive Yang–Mills gap, construct a continuum theory, or establish the absolute energy of a gravitating vacuum. No new Yang–Mills measurements.
+
+## References
+- Planck Collaboration, 2018 cosmological parameter tables: https://wiki.cosmos.esa.int/planck-legacy-archive/images/d/d4/Result_table_2018_68pc.pdf
+- S. Carroll, The Cosmological Constant: https://ned.ipac.caltech.edu/level5/March04/Carroll/paper.pdf
+- J. Martin, Everything You Always Wanted To Know About The Cosmological Constant Problem: https://arxiv.org/abs/1205.3365
+- Fulling et al., How does Casimir energy fall?, Phys. Rev. D 76, 025004 (2007): https://doi.org/10.1103/PhysRevD.76.025004
+- YM85 archive, README_YM85.md and source/results in this package.

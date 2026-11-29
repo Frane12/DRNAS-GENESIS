@@ -1,0 +1,45 @@
+{
+  "build_exit_code": 0,
+  "native_tests": {
+    "truth_table_formulas": 420,
+    "accepted_runs": 484,
+    "certificates": {
+      "MODEL": 353,
+      "GF2": 1,
+      "DRUP": 112
+    },
+    "gf3_signed_permutations": 16,
+    "negative_tests": 12,
+    "factor_cases": 81,
+    "factor_rup_lines": 398,
+    "word_lift_forms": 2
+  },
+  "existing_physics_controls": {
+    "passed": 85,
+    "checks": 85
+  },
+  "energy_control_assertions": 67,
+  "source_hash": "f5c277570d82d4ac988064c810281a21096f5fac6c09a837dbd82471d7ea962a",
+  "new_task_statuses": [
+    {
+      "id": "energy_inverse_search",
+      "status": "EXACT_CONDITIONAL",
+      "audit": {
+        "accepted": true,
+        "checks": 30,
+        "failed_indices": [],
+        "scope": "Exact independent rational replay and full finite-grid coverage; assumptions of supplied models remain external premises"
+      }
+    },
+    {
+      "id": "hidden_energy_sources",
+      "status": "EXACT_CONDITIONAL",
+      "audit": {
+        "accepted": true,
+        "checks": 9,
+        "failed_indices": [],
+        "scope": "independently recomputed check within declared premises"
+      }
+    }
+  ]
+}

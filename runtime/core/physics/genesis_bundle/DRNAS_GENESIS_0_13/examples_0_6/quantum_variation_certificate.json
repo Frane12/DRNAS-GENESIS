@@ -1,0 +1,38 @@
+{
+  "version": "0.6.0",
+  "task_sha256": "76e6c6793a6c5a1ba21f509b77c63ebf6c3e971c4090a26f9660a25217940a11",
+  "catalog_sha256": "d5de152131544cdc5ffdeac6df6d5b5dc0795dc14f45800c57ded5b487dad5f5",
+  "status": "DERIVED",
+  "goal": "energy_gradient",
+  "result": [
+    "-2*sin(2*a)"
+  ],
+  "trace": [
+    {
+      "rule": "expectation_energy",
+      "needs": [
+        "H",
+        "state"
+      ],
+      "out": "energy_expectation",
+      "value": "cos(2*a)"
+    },
+    {
+      "rule": "variational_energy_gradient",
+      "needs": [
+        "energy_expectation",
+        "parameters"
+      ],
+      "out": "energy_gradient",
+      "value": [
+        "-2*sin(2*a)"
+      ]
+    }
+  ],
+  "attempts": 2,
+  "cost": 4,
+  "failures": [],
+  "elapsed_s": 0.043188513000131934,
+  "excluded": [],
+  "audit": "VERIFIED"
+}

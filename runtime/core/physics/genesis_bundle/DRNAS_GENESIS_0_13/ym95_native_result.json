@@ -1,0 +1,50 @@
+{
+  "module": "YM95",
+  "status": "UNKNOWN",
+  "physical_validation": false,
+  "verified_claims": [],
+  "research_only": true,
+  "stages": [
+    {
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O3",
+        "ym95.cpp",
+        "-o",
+        "ym95"
+      ],
+      "returncode": 0,
+      "seconds": 5.12908,
+      "raw_log_prefix": ""
+    },
+    {
+      "command": [
+        "./ym95",
+        "10000",
+        "952026"
+      ],
+      "returncode": 0,
+      "seconds": 0.71609,
+      "raw_log_prefix": "BOUND 2 p <= 1 from (1*(q<=1) + 1*((1*(q>=2mean) + 2*(mean>=p (convexity + F(0)=0)))))\nBOUND 2 p < 1 from (1*(q<=1) + 1*((1*(q>=2mean) + 2*(mean>=p (convexity + F(0)=0)))))\nINCONSISTENT_MASK 15 (1=origin normalization, 2=cap at root, 4=mean bound, 8=vacuum)\nSEED 952026 FIXED_TAIL 0 N_PER_ARM 10000\nARM 0 generated 10000 unique 10000 grid_positive 224 upward_root 2 local 2 certified 1 negative_Fpp_witness 1\nARM 1 generated 10000 unique 10000 grid_positive 52 upward_root 2 local 2 certified 2 negative_Fpp_witness 2\nARM 2 generated 10000 unique 10000 grid_positive 276 upward_root 1 local 1 certified 1 negative_Fpp_witness 1\nARM 3 generated 10000 unique 5099 grid_positive 1733 upward_root 1705 local 1705 certified 1704 negative_Fpp_witness 1704\nHIT 0 D 100 cell 938 /1024 x 10.96938525573008 Fp 0.7282647911403265 m2 3.25022393464105 negcell 2 controls 0 0 1 -201 96 -1106\nHIT 1 D 100 cell 938 /1024 x 11.01074449691516 Fp 0.7282524427530235 m2 3.258600322075079 negcell 4 controls 0 0 2 -203 100 -1110\nHIT 2 D 100 cell 938 /1024 x 10.99805518690136 Fp 0.7281430170748639 m2 3.252105691680804 negcell 2 controls 0 0 1 -202 99 -1109\nHIT 3 D 100 cell 938 /1024 x 10.99740362814715 Fp 0.7281087272208745 m2 3.250454137884898 negcell 4 controls 0 0 2 -202 99 -1109\nHIT 4 D 100 cell 938 /1024 x 10.96376187086723 Fp 0.7279894475562563 m2 3.238999972122381 negcell 2 controls 0 0 1 -200 96 -1106\nHIT 5 D 100 cell 938 /1024 x 11.00514870391403 Fp 0.7279793844892169 m2 3.247432741439658 negcell 4 controls 0 0 2 -202 100 -1110\nHIT 6 D 100 cell 938 /1024 x 10.99244648551527 Fp 0.7278690225142315 m2 3.240922951314261 negcell 2 controls 0 0 1 -201 99 -1109\nHIT 7 D 100 cell 938 /1024 x 10.94383344564953 Fp 0.7276662815000496 m2 3.22862155628131 negcell 5 controls 0 0 3 -202 96 -1105\nHIT 8 D 100 cell 938 /1024 x 10.98682266777891 Fp 0.727594105819751 m2 3.229736955072643 negcell 2 controls 0 0 1 -200 99 -1109\nHIT 9 D 100 cell 938 /1024 x 10.9521073211699 Fp 0.7275660764484586 m2 3.22709255563152 negcell 4 controls 0 0 2 -202 97 -1106\n"
+    },
+    {
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "verify.py",
+        "candidates.tsv"
+      ],
+      "returncode": 0,
+      "seconds": 1.51831,
+      "raw_log_prefix": "candidates.tsv: 40/40 exact independent checks PASS; total records=1708\nBEST P(t)= -1803*t**5/50 + 453*t**4/10 - 102*t**3/5 + t**2/10\nFprime(0)= 1 P(1)= -553/50\nBEST real root intervals (all real t): [((0, 0), 1), ((8209/10378, 11918/15067), 1), ((43713/47698, 44788/48871), 1)]\n"
+    }
+  ],
+  "archive_sha256": "efe531f8957098bd019daf3f9b9a14147fb23040100895445816d4fa34978c9e",
+  "outputs": {
+    "candidates.tsv": {
+      "sha256": "3da5d1b948d1577ca72bae6054c031e47b3ba74e9a10d98fc97e08ab33f1438c",
+      "bytes": 159994
+    }
+  },
+  "research_state": "COMPLETED"
+}

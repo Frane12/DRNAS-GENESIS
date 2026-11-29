@@ -1,0 +1,110 @@
+{
+  "schema_version": "1.0",
+  "proposal_sha256": "d9880b7d444ec365ef22d8c962b7e17d3c426d141a2b08a98a95c3fa24b35a2a",
+  "job_state": "COMPLETED",
+  "summary": "Izračunaj RG2 koeficijente za ovaj specificirani spektar.",
+  "assumptions": [
+    "Fiksni sadržaj i normiranje iz priloženog spectrum_task.",
+    "Tri identične kopije, epsilon=1/100; bez empirijske tvrdnje."
+  ],
+  "verdict": "VERIFIED_CLAIMS",
+  "raw_status": "PASS",
+  "claims": [
+    {
+      "claim": "RG2_COEFFICIENTS_CERTIFIED",
+      "scope": "Exact two-loop gauge coefficients and affine reduced beta bounds for fixed chiral Weyl content, one Higgs doublet, identical copies and specified diagonal Yukawa pairs in x=g^2/(16*pi^2), z=y^2/(16*pi^2). Box bounds only; exclusion of nonzero hypercharge fixed point conditional on truncation and box. No full RG trajectory proof, thresholds, all-order UV completion or physical vacuum stability.",
+      "candidate_sha256": "a4600c01889600468ff9d6a7fef7d8c8ea343d43f8c42d407bcabcf6dbda2b59",
+      "certificate_sha256": "a4600c01889600468ff9d6a7fef7d8c8ea343d43f8c42d407bcabcf6dbda2b59",
+      "verifier": "rg2",
+      "certificate": {
+        "task_sha256": "30f14c91bda366ef9dc75a59bea5c8295bee476ebf4f0239228ea4f35393b36e",
+        "status": "RG2_COEFFICIENTS_CERTIFIED",
+        "b": [
+          "41/6",
+          "-19/6",
+          "-7"
+        ],
+        "B": [
+          [
+            "199/18",
+            "9/2",
+            "44/3"
+          ],
+          [
+            "3/2",
+            "35/6",
+            "12"
+          ],
+          [
+            "11/6",
+            "9/2",
+            "-26"
+          ]
+        ],
+        "D": [
+          [
+            "15/2",
+            "3/2",
+            "0"
+          ],
+          [
+            "17/2",
+            "9/2",
+            "6"
+          ],
+          [
+            "5/2",
+            "9/2",
+            "6"
+          ]
+        ],
+        "bounds": [
+          [
+            "3989/600",
+            "3211/450"
+          ],
+          [
+            "-1963/600",
+            "-223/75"
+          ],
+          [
+            "-369/50",
+            "-2081/300"
+          ]
+        ]
+      }
+    }
+  ],
+  "reply_hr": "Provjera je potvrdila navedene matematičke tvrdnje u zadanom modelu.",
+  "physical_validation": false,
+  "reason": "SCOPED_CERTIFICATES_VERIFIED",
+  "nemesis": {
+    "state": "NOT_REQUESTED",
+    "tested_points": 0
+  },
+  "memory": null,
+  "evidence": [
+    {
+      "name": "request.json",
+      "sha256": "99d2712cc561bdb9f549dfdff87e29507adee803c8811a64455535e126505394",
+      "bytes": 390
+    },
+    {
+      "name": "result.json",
+      "sha256": "a2c9b94197f3807b20cc80166990437dcff62d1c065a4881ea9369a76fc57242",
+      "bytes": 2940
+    },
+    {
+      "name": "proof.json",
+      "sha256": "52adfb04030d3110d0badba29946581893af0d158e40a839247f91a11279cb8b",
+      "bytes": 2103
+    }
+  ],
+  "request_sha256": "99d2712cc561bdb9f549dfdff87e29507adee803c8811a64455535e126505394",
+  "elapsed_s": 0.16523297399908188,
+  "integration_version": "0.41.0",
+  "limitations": [
+    "Dokaz vrijedi samo za scope i pretpostavke pojedine tvrdnje.",
+    "Nije potvrđena empirijska valjanost fizikalnog modela."
+  ]
+}

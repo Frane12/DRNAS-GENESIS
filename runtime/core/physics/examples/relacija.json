@@ -1,0 +1,18 @@
+[
+  {
+    "id": "energija_relacija",
+    "kind": "hypothesis",
+    "variables": ["p", "m"],
+    "domains": {"p": [-10, 10], "m": [1, 10]},
+    "lhs": {"pow": [{"add": ["p", "m"]}, 2]},
+    "rhs": {"add": [{"pow": ["p", 2]}, {"mul": [2, "p", "m"]}, {"pow": ["m", 2]}]}
+  },
+  {
+    "id": "pogresna_relacija",
+    "kind": "hypothesis",
+    "variables": ["p", "m"],
+    "domains": {"p": [1, 10], "m": [1, 10]},
+    "lhs": {"pow": [{"add": ["p", "m"]}, 2]},
+    "rhs": {"add": [{"pow": ["p", 2]}, {"pow": ["m", 2]}]}
+  }
+]

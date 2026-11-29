@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "proposal_sha256": "77f0c4da1e6e4e9417cad8601a66063f3ea2982694bcebd9ea51409f5cad8016",
+  "job_state": "COMPLETED",
+  "summary": "Provjeri je li matrica [[1,2],[2,1]] pozitivno semidefinitna.",
+  "assumptions": [
+    "Matrica je realna i simetrična."
+  ],
+  "verdict": "VERIFIED_COUNTEREXAMPLE",
+  "raw_status": "PASS",
+  "claims": [
+    {
+      "claim": "COUNTEREXAMPLE",
+      "scope": "CORE original input only: checked CNF model/refutation or exact operator certificate. THEOREM_APPLIED checks arithmetic premises of an existing analytic theorem, not its formal proof. No continuum or empirical claim.",
+      "candidate_sha256": "0095ded2cc87b3e42aecc33aeb17ea64fe9c725e27c6c41d2757bf0122bf07bb",
+      "certificate_sha256": "0095ded2cc87b3e42aecc33aeb17ea64fe9c725e27c6c41d2757bf0122bf07bb",
+      "verifier": "core_native",
+      "certificate": {
+        "task_sha256": "17134b27595100404f3698a23b18c20be674d313d4358f4150acabd7dbc0020e",
+        "status": "COUNTEREXAMPLE",
+        "exit_code": -1,
+        "evidence": "{\"vector\":[1,-2]}"
+      }
+    }
+  ],
+  "reply_hr": "Provjera je potvrdila protuprimjer ili prepreku navedenom zahtjevu.",
+  "physical_validation": false,
+  "reason": "SCOPED_CERTIFICATES_VERIFIED",
+  "nemesis": {
+    "state": "VERIFIED_COUNTEREXAMPLE",
+    "tested_points": 3
+  },
+  "memory": null,
+  "evidence": [
+    {
+      "name": "request.json",
+      "sha256": "87e05c573ad029e55dc74d9e14b42dce23a6107865dcf6a7c63620dfd1c695ee",
+      "bytes": 54
+    },
+    {
+      "name": "result.json",
+      "sha256": "1107d0ba07c7420c0f51b9fd3d341d524d98c0dd091e4bcb11972bbebc828065",
+      "bytes": 1984
+    },
+    {
+      "name": "proof.json",
+      "sha256": "40251a12542353464fa373c2184da945f444ead44940ab0794bf5fabe3f94822",
+      "bytes": 1132
+    }
+  ],
+  "request_sha256": "87e05c573ad029e55dc74d9e14b42dce23a6107865dcf6a7c63620dfd1c695ee",
+  "elapsed_s": 0.11495265799931076,
+  "integration_version": "0.41.0",
+  "limitations": [
+    "Dokaz vrijedi samo za scope i pretpostavke pojedine tvrdnje.",
+    "Nije potvrđena empirijska valjanost fizikalnog modela."
+  ],
+  "local_work_directory": "/workspace/scratch/29260dd54a60/validation041/demo_matrix/20261128T132035_87d38658"
+}

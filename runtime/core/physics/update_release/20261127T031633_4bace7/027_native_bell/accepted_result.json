@@ -1,0 +1,46 @@
+{
+  "status": "CORE_VERIFIED",
+  "claim": "Native CORE PSD upper bound for specified CHSH operator",
+  "certificate": {
+    "native": {
+      "status": "PROVED",
+      "mode": "default",
+      "budget_s": 5.0,
+      "solve_s": 0.006043506000423804,
+      "returncode": 30,
+      "telemetry": {
+        "domain": "operator",
+        "method": "exact_congruence",
+        "certificate": "OPERATOR_EXACT"
+      },
+      "certificate": "OPERATOR_EXACT",
+      "task": "psd",
+      "ground": "0",
+      "gap_lower": "0",
+      "audit_s": 0.03301991999978782
+    },
+    "input": "input.op",
+    "proof": "gap.cert",
+    "source_sha256": "df4d9582b0cc797dea2e645c6ee0f37be17e877b7af9d0745ce86af84533eb09"
+  },
+  "assumptions": [
+    "finite rational real symmetric matrix",
+    "operator-specific semantics encoded in the checked input",
+    "native verifier contract, not a continuum field-theory claim"
+  ],
+  "metrics": {
+    "accepted": true
+  },
+  "audit": {
+    "accepted": true,
+    "checks": 3,
+    "failed_indices": [],
+    "scope": "original independent CORE rational operator checker"
+  },
+  "id": "native_bell",
+  "kind": "core_gap",
+  "task_hash": "5bd90b42b73ae751250d570fedb2f4aae4c1693b161d920b992c7b7b761acb0a",
+  "source_hash": "bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770",
+  "elapsed_s": 0.6950994020007784,
+  "work": "20261127T031633_4bace7/027_native_bell"
+}

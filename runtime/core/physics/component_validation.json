@@ -1,0 +1,68 @@
+{
+  "version": "0.3.0-physics.1",
+  "date": "2026-11-27",
+  "run_id": "20261127T031633_4bace7",
+  "source_hash": "bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770",
+  "integration": {
+    "tasks": 33,
+    "audits_accepted": 33,
+    "pending": 0,
+    "statuses": {
+      "EXACT_CONDITIONAL": 8,
+      "COUNTEREXAMPLE_IN_MODEL": 1,
+      "NUMERICAL_CHECK": 4,
+      "PUBLISHED_DATA_COMPARISON": 1,
+      "CONDITIONAL_CANDIDATE": 1,
+      "ARCHIVE_REPLAY": 15,
+      "CORE_VERIFIED": 3
+    },
+    "elapsed_s": 72.86305965300016
+  },
+  "component_controls": {
+    "passed": 13,
+    "total": 13,
+    "command": "python3 core/physics/component_tests.py"
+  },
+  "physics_controls": {
+    "passed": 85,
+    "total": 85,
+    "command": "python3 core/physics/tests.py"
+  },
+  "native_regression": {
+    "command": "python3 core/tests.py",
+    "exit_code": 0,
+    "truth_table_formulas": 420,
+    "accepted_runs": 484,
+    "certificates": {
+      "MODEL": 353,
+      "GF2": 1,
+      "DRUP": 112
+    },
+    "gf3_signed_permutations": 16,
+    "negative_tests": 12,
+    "factor_cases": 81,
+    "factor_rup_lines": 398,
+    "word_lift_forms": 2
+  },
+  "native_build": {
+    "command": "bash core/build.sh",
+    "exit_code": 0,
+    "Boost_include_override_used": true
+  },
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "pandas": "2.2.3"
+  },
+  "scope": "Integration audits and replay of known archived models. Accepted audit is not a new blind test, physical validation, or attainment of every numerical target.",
+  "known_limits": [
+    "23 resolved update archives, not all historical files",
+    "14 archives are reference-only",
+    "Schrodinger N256 comparison error remains 0.0009985443917165427 against a 0.0001 target",
+    "K12 uses a fixed inherited QCD input and does not compute full EW2",
+    "9 source replays retain their original assumptions"
+  ]
+}

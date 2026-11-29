@@ -1,0 +1,79 @@
+{
+  "status": "ARCHIVE_REPLAY",
+  "claim": "ENERGY03 · toplinsko prikupljanje energije — executable CORE adapter",
+  "certificate": {
+    "component": "energy03",
+    "archive_sha256": "4c87f8262b6d66b3cdd6a95d63853f2e8205df1f5a17c5859195f9e600a85dce",
+    "source_library_version": "0",
+    "products": {
+      "results.json": {
+        "path": "replay/results.json",
+        "sha256": "abde41d1ecbbaaf64c8ae7f277a567e054def404bea9c3a9ab6281cb784bb7fb",
+        "bytes": 4969
+      },
+      "designs.csv": {
+        "path": "replay/designs.csv",
+        "sha256": "b3f0b1f0377c6621182dfd28e0802124d698f8e5faa8f0c657c882aa8b2ffae2",
+        "bytes": 308516
+      },
+      "holdout.csv": {
+        "path": "replay/holdout.csv",
+        "sha256": "4fae60a871065e76277d127f17e4a9d3193787925bf2c71db5646a40cc85309d",
+        "bytes": 58246
+      },
+      "verification.json": {
+        "path": "replay/verification.json",
+        "sha256": "965f03fea71513ba378768b0440f9740e5cb5678cc98d3feeaacb33f54675feb",
+        "bytes": 338
+      }
+    },
+    "steps": [
+      {
+        "argv": [
+          "@python",
+          "energy03.py"
+        ],
+        "returncode": 0,
+        "seconds": 4.156857677000517
+      },
+      {
+        "argv": [
+          "@python",
+          "verify.py"
+        ],
+        "returncode": 0,
+        "seconds": 0.4108109949993377
+      }
+    ],
+    "removed_archived_outputs": {
+      "results.json": "abde41d1ecbbaaf64c8ae7f277a567e054def404bea9c3a9ab6281cb784bb7fb",
+      "designs.csv": "b3f0b1f0377c6621182dfd28e0802124d698f8e5faa8f0c657c882aa8b2ffae2",
+      "holdout.csv": "4fae60a871065e76277d127f17e4a9d3193787925bf2c71db5646a40cc85309d",
+      "verification.json": "965f03fea71513ba378768b0440f9740e5cb5678cc98d3feeaacb33f54675feb"
+    },
+    "validation_scope": "Source replay plus component-specific audit; original scientific assumptions and synthetic fixtures remain in force"
+  },
+  "assumptions": [
+    "Original source archive unchanged; original licences and assumptions apply",
+    "Expected outputs deleted before execution; no old output accepted as a new run",
+    "Re-execution of known synthetic fixtures, not a new blind panel or physical validation",
+    "All subprocesses share the external CORE process-group deadline"
+  ],
+  "metrics": {
+    "steps_executed": 2,
+    "fresh_products": 4,
+    "native_operator_bridge": false
+  },
+  "audit": {
+    "accepted": true,
+    "checks": 32,
+    "failed_indices": [],
+    "scope": "Fresh original vector/scalar coupled-root cross-check and summary recomputation; synthetic scenarios only"
+  },
+  "id": "update_energy03",
+  "kind": "component",
+  "task_hash": "c55f586ca85f124bd13f7a98afed5b5b5c23e7b6cb7e1de5915b21d836601ad7",
+  "source_hash": "bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770",
+  "elapsed_s": 5.162326530999053,
+  "work": "20261127T031633_4bace7/020_update_energy03"
+}

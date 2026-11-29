@@ -1,0 +1,111 @@
+{
+  "module": "ym126_ciklusi",
+  "archive_sha256": "6ee3591a0c9b9ceedca2a8ea6a8d84997e268416ac53b53f474024df4a4daafa",
+  "status": "UNKNOWN",
+  "physical_validation": false,
+  "verified_claims": [],
+  "nhc": {
+    "state": "NO_GENERAL_RESEARCH_VERIFIER"
+  },
+  "nemesis": {
+    "state": "NO_GENERAL_RESEARCH_CHALLENGE"
+  },
+  "stages": [
+    {
+      "argv": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "generate.cpp",
+        "-o",
+        "generate"
+      ],
+      "returncode": 0,
+      "seconds": 0.36842413500016846,
+      "log": "stage_00.log"
+    },
+    {
+      "argv": [
+        "./generate"
+      ],
+      "returncode": 0,
+      "seconds": 0.00400375500021255,
+      "log": "stage_01.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "analyze.py"
+      ],
+      "returncode": 0,
+      "seconds": 2.1210029989997565,
+      "log": "stage_02.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "certify.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.0321229660003155,
+      "log": "stage_03.log"
+    }
+  ],
+  "execution_kind": "RESEARCH_REPLAY",
+  "research_state": "COMPLETED",
+  "fresh_products": [
+    {
+      "path": "cycle_audit.csv",
+      "sha256": "59d745e12f32b1d93f1826da68df47fb8d6d7105866b431651a1c697e852a9a5",
+      "bytes": 1381,
+      "changed_bytes": false
+    },
+    {
+      "path": "topologies.csv",
+      "sha256": "7c68e4e9600a7b026ed6b47f91ebadffc219889f146d69807df4afedc7803a88",
+      "bytes": 2973,
+      "changed_bytes": false
+    },
+    {
+      "path": "anomalies.csv",
+      "sha256": "57cebdbcb3dfcc66c4f83acab02d7c041091bcfdf1203d9ebdbe3b62a3e548f8",
+      "bytes": 224,
+      "changed_bytes": false
+    },
+    {
+      "path": "generate",
+      "sha256": "28d1e3bb2b66bff7bb4a983e1947cf25a23f32b7c1fd8967c346f92b10e64384",
+      "bytes": 16800,
+      "changed_bytes": true
+    },
+    {
+      "path": "exact_certificate.csv",
+      "sha256": "745718ba6ea0700b98b231de39b0095219eaff74bb683d4f934596fe5a1d45b1",
+      "bytes": 862,
+      "changed_bytes": false
+    },
+    {
+      "path": "cycles.csv",
+      "sha256": "e5ff56fe0e1629f38d186602b638e5bed8943a96bf57cf8b75b12d210ab807f6",
+      "bytes": 84,
+      "changed_bytes": false
+    },
+    {
+      "path": "results.csv",
+      "sha256": "829772b84230fc0a8583dbae351f811064c6212aa0ec4f1bf1f1452b01bb1622",
+      "bytes": 144516,
+      "changed_bytes": false
+    },
+    {
+      "path": "summary.json",
+      "sha256": "1897f0a00a81c5b7e5f5b4760401380fedca653fe4ab21056661623bb67b49c2",
+      "bytes": 4618,
+      "changed_bytes": false
+    }
+  ],
+  "retained_inputs": "Original archived inputs are present; prior outputs are never NHC evidence.",
+  "integration_version": "0.31.0",
+  "request_sha256": "246cbc5b7eeb4cb2ded89855c694f57c7048258f72a769029adea1e3e569854a",
+  "elapsed_s": 2.538183381000181,
+  "work": "/workspace/scratch/29260dd54a60/validation/ym_panel/ym126_ciklusi/runs/20261128T113930_62c2ae45"
+}

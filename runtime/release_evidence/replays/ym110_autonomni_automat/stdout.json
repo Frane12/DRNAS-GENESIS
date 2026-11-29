@@ -1,0 +1,316 @@
+{
+  "module": "ym110_autonomni_automat",
+  "archive_sha256": "0a1acf35d7c06dfec6e5bda16176f27deafd6685a25dbf5c6419d93d19b3c69d",
+  "status": "UNKNOWN",
+  "physical_validation": false,
+  "verified_claims": [],
+  "nhc": {
+    "state": "NO_GENERAL_RESEARCH_VERIFIER"
+  },
+  "nemesis": {
+    "state": "NO_GENERAL_RESEARCH_CHALLENGE"
+  },
+  "stages": [
+    {
+      "argv": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "engine.cpp",
+        "-o",
+        "engine"
+      ],
+      "returncode": 0,
+      "seconds": 5.331133172000136,
+      "log": "stage_00.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "demo.py"
+      ],
+      "returncode": 0,
+      "seconds": 1.2176772279999568,
+      "log": "stage_01.log"
+    }
+  ],
+  "execution_kind": "RESEARCH_REPLAY",
+  "research_state": "COMPLETED",
+  "fresh_products": [
+    {
+      "path": "YM110/memory.txt",
+      "sha256": "8ed12ca9920b8a84580c0387dcab2fa207a5b0305da3a2dd0dbacc68fe1148ae",
+      "bytes": 10,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM110/knowledge.json",
+      "sha256": "6626d840699fc482c62e8f137a2d3032c01177f4cdb5e0a8282bbbac4daaf13e",
+      "bytes": 54353,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM110/memory_input.txt",
+      "sha256": "c04eb4261536939522f19d4a7d70fc80f2d2182826ff0eb8500ffaf7f1e38e9b",
+      "bytes": 9,
+      "changed_bytes": true
+    },
+    {
+      "path": "YM110/results.json",
+      "sha256": "115eca4f86e8deee1a8cfc7a0f6a9b5d730854d5045f07b2ca4c0d5d13e303a6",
+      "bytes": 64513,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM110/engine",
+      "sha256": "de5d983a06734961c935cb45312b2405cb3da67be81b6088dc7b0822708c747f",
+      "bytes": 170240,
+      "changed_bytes": true
+    },
+    {
+      "path": "YM110/logs/blind_piecewise_408_cold.log",
+      "sha256": "24ebd34d62359800e47b682a9e0da90eaf5948bd4c3d0ba6cbcab0e2fff7d631",
+      "bytes": 288,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM110/logs/train_gravity_100_training.log",
+      "sha256": "ac8b7d03b28b5b27e989fac4c975cebe33db47683201069c18e9b1d3aba5eeb5",
+      "bytes": 326,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM110/logs/blind_parallel_406_cold.log",
+      "sha256": "6bae40e78e68299f3db87c2ec309c6a7ce31f133ba1a55cb7bbca23c756f0cf0",
+      "bytes": 1270,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM110/logs/blind_beam_304_warm.log",
+      "sha256": "37523d5d26f647464e6196cf1474922d9724473c15c19d0b1a36a5194b48b880",
+      "bytes": 200,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM110/logs/blind_parallel_306_cold.log",
+      "sha256": "e3370b9dd88dede91e5f3b1abd2971071e3bb6fb7ca87d50f54e0ff2d3f388fa",
+      "bytes": 1086,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM110/logs/blind_parallel_206_cold.log",
+      "sha256": "e3d023f2956a5309e0bd443c7647c58123599c14e52e8998337a8264d598d206",
+      "bytes": 945,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM110/logs/blind_heat_307_cold.log",
+      "sha256": "e5f04f2958a0c174d3c6b5c8f4f4af450a30569e79e6cd34bd7fa863aa954134",
+      "bytes": 253,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM110/logs/train_resistance_102_training.log",
+      "sha256": "df10285169903e446b39398bd3e4b0f674f800a85211a6b1bb2976d90374853e",
+      "bytes": 188,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM110/logs/blind_beam_204_warm.log",
+      "sha256": "a0d9fe73be81427eed4d9c969950d667089e8b3e7f0aa48042ff85b476a31385",
+      "bytes": 200,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM110/logs/blind_heat_407_cold.log",
+      "sha256": "6c208f733c4458a401ecd0462a51055840d57b343ea96cf134db7118f2e5a419",
+      "bytes": 249,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM110/logs/blind_outside_grammar_409_warm.log",
+      "sha256": "47c4d7f8ae012d2e2413f9d2f94939b2c47e486a8702510afcc922200d5ea2cf",
+      "bytes": 162,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM110/logs/blind_flow_205_warm.log",
+      "sha256": "4b40848b90fda0e52c2b918e0cba0efca1ac71c980cdab84d5bb027183aa9b7d",
+      "bytes": 207,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM110/logs/blind_outside_grammar_209_cold.log",
+      "sha256": "df809315c6cd096156744e34f251f065cf8889a7735b68c6a5af154883a9b919",
+      "bytes": 162,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM110/logs/blind_outside_grammar_209_warm.log",
+      "sha256": "47c4d7f8ae012d2e2413f9d2f94939b2c47e486a8702510afcc922200d5ea2cf",
+      "bytes": 162,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM110/logs/blind_piecewise_308_cold.log",
+      "sha256": "abf79f48cdaab08a466d8e6518fa3f7d87f3540ebd6b40dbcb6319aacce8b096",
+      "bytes": 350,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM110/logs/blind_parallel_406_warm.log",
+      "sha256": "f45dd57884e6798283469d5c708265660a3cb2d9eea484e67e5b3fe9e389b335",
+      "bytes": 1270,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM110/logs/blind_piecewise_208_cold.log",
+      "sha256": "5ca84e14f1e8de9f9df3bb5ebe0f42ecedbdc0d38b5a2f552163df9a2b2d6fbb",
+      "bytes": 288,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM110/logs/blind_heat_307_warm.log",
+      "sha256": "575c1ab3383bad696600cb520807988dbf20b9974314990bfbfe0a3f66dc4f2a",
+      "bytes": 253,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM110/logs/blind_flow_405_warm.log",
+      "sha256": "33e7a9e245d3c2e0d1255b6cf51b5b0d4aab53730cb7247c5092319561d3ae09",
+      "bytes": 207,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM110/logs/blind_piecewise_408_warm.log",
+      "sha256": "a7e69d0ec0d28da420c89b0f3d43eec9ed3cd717781b8c6d9bedcfb55e1e4a25",
+      "bytes": 288,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM110/logs/blind_outside_grammar_409_cold.log",
+      "sha256": "df809315c6cd096156744e34f251f065cf8889a7735b68c6a5af154883a9b919",
+      "bytes": 162,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM110/logs/blind_heat_207_cold.log",
+      "sha256": "88548c7b40a43a7b3716f9fac14fb6e1f6f492af8e52427cbcfa464855f4b85a",
+      "bytes": 252,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM110/logs/blind_parallel_206_warm.log",
+      "sha256": "62c670fae7f2ed46e38d036258c3854fc23c40e4162edf9d9874df9ac8425c14",
+      "bytes": 945,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM110/logs/blind_piecewise_308_warm.log",
+      "sha256": "da01c881a428b9fc2faab1c3c3793647a376955b9318ae82ab71c000f663f342",
+      "bytes": 350,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM110/logs/train_radiation_101_training.log",
+      "sha256": "85d0f2e0d65e6d1a4072fb2cd86d6b021de6e0af415e01bf87a01f1f22be76ae",
+      "bytes": 848,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM110/logs/blind_outside_grammar_309_cold.log",
+      "sha256": "df809315c6cd096156744e34f251f065cf8889a7735b68c6a5af154883a9b919",
+      "bytes": 162,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM110/logs/blind_beam_204_cold.log",
+      "sha256": "1d738b60992206528902271005402440dc39598b541920efda4b17e432d28415",
+      "bytes": 223,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM110/logs/blind_parallel_306_warm.log",
+      "sha256": "c3f90d0a6fb7fb1851c98a262b589e5607bf049e15ea8d8d15b557de8fcdd7a8",
+      "bytes": 1086,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM110/logs/blind_beam_304_cold.log",
+      "sha256": "a62c2eadd4c6ac03a491aab583f6446afa235d4a8479182a5be97ed751cee9bd",
+      "bytes": 223,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM110/logs/train_kinetic_103_training.log",
+      "sha256": "0d2f05c1878425ef4fbc6ca70ba197874ac3c04f3b7a07a84dbe213e12b6b14e",
+      "bytes": 233,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM110/logs/blind_flow_405_cold.log",
+      "sha256": "7e5089acf4b2cf56673da206e256063a4ebf30f3d768e64783066568f00c645f",
+      "bytes": 184,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM110/logs/blind_beam_404_warm.log",
+      "sha256": "cde6e9ae5077b06ab87bb03e2eed3a431fccb193a04996fb9b1fe500f1accca2",
+      "bytes": 196,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM110/logs/blind_outside_grammar_309_warm.log",
+      "sha256": "47c4d7f8ae012d2e2413f9d2f94939b2c47e486a8702510afcc922200d5ea2cf",
+      "bytes": 162,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM110/logs/blind_heat_207_warm.log",
+      "sha256": "e3415ef9d1295148393040d64ab3566785b55025d0e9719b09b077897523947f",
+      "bytes": 252,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM110/logs/blind_beam_404_cold.log",
+      "sha256": "7fb5ff7b581609e3c9ef11b2beb0ce89e78d399bf183ba0047f9939915219d63",
+      "bytes": 219,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM110/logs/blind_flow_205_cold.log",
+      "sha256": "8c50f509503f51bbfa0fe8eb647627afbfb8c6639dd3aec7e8954869210eb061",
+      "bytes": 184,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM110/logs/blind_flow_305_warm.log",
+      "sha256": "b062c404a972cb4ce617a854b63be984088084ebf389f97abd86426152344709",
+      "bytes": 206,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM110/logs/blind_flow_305_cold.log",
+      "sha256": "f7d6ec7319b227a4142ad52b4b486b6dba8640f11ab56b0ebe9305558d13edf3",
+      "bytes": 183,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM110/logs/blind_piecewise_208_warm.log",
+      "sha256": "9c1d4b50719b9a36a4a55c07a54d2bf84e1ecf3cd247a2a5ce756aa8a5e56a99",
+      "bytes": 288,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM110/logs/blind_heat_407_warm.log",
+      "sha256": "ab4db708cca0a559910677b68716102e18749226305c1ffa48a2dfb87e98dda0",
+      "bytes": 249,
+      "changed_bytes": false
+    }
+  ],
+  "retained_inputs": "Original archived inputs are present; prior outputs are never NHC evidence.",
+  "integration_version": "0.31.0",
+  "request_sha256": "4492a299caa577c36d9291bdad5b399d5c4396e0855b55bf2a5ccc44556577c1",
+  "elapsed_s": 6.591058348999923,
+  "work": "/workspace/scratch/29260dd54a60/validation/ym_panel/ym110_autonomni_automat/runs/20261128T113858_5d2faa35"
+}

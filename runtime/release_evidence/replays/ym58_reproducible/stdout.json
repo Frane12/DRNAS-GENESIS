@@ -1,0 +1,48 @@
+{
+  "module": "ym58_reproducible",
+  "archive_sha256": "2b4591ebed7df2a6145b2e735a8b681fd0d1ad4fd953ec0e18488f260023a734",
+  "status": "UNKNOWN",
+  "physical_validation": false,
+  "verified_claims": [],
+  "nhc": {
+    "state": "NO_GENERAL_RESEARCH_VERIFIER"
+  },
+  "nemesis": {
+    "state": "NO_GENERAL_RESEARCH_CHALLENGE"
+  },
+  "stages": [
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "automaton.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.2159967150000739,
+      "log": "stage_00.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "check.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.06525202800003171,
+      "log": "stage_01.log"
+    }
+  ],
+  "execution_kind": "RESEARCH_REPLAY",
+  "research_state": "COMPLETED",
+  "fresh_products": [
+    {
+      "path": "ym58/results.json",
+      "sha256": "06347d9486f060c7f15425c1d9b02713fa195e7da3e8d5b15da02a4f9a84601c",
+      "bytes": 33671,
+      "changed_bytes": false
+    }
+  ],
+  "retained_inputs": "Original archived inputs are present; prior outputs are never NHC evidence.",
+  "integration_version": "0.31.0",
+  "request_sha256": "ea2f4ae9ec8481f969fff481467bb1375b3bcde4b205dd0ffe6fb00337849635",
+  "elapsed_s": 0.293220189999829,
+  "work": "/workspace/scratch/29260dd54a60/validation/ym_panel/ym58_reproducible/runs/20261128T114049_d8b96f2c"
+}

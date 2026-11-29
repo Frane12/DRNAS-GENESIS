@@ -1,0 +1,79 @@
+{
+  "status": "CONDITIONAL_CANDIDATE",
+  "claim": "Lowest-degree exact training fit, evaluated on withheld supplied x values",
+  "certificate": {
+    "spec": {
+      "id": "dispersion_synthesis",
+      "kind": "infer",
+      "train": [
+        [
+          0,
+          16
+        ],
+        [
+          1,
+          17
+        ],
+        [
+          4,
+          20
+        ],
+        [
+          9,
+          25
+        ]
+      ],
+      "holdout": [
+        [
+          2,
+          18
+        ],
+        [
+          7,
+          23
+        ],
+        [
+          25,
+          41
+        ]
+      ],
+      "max_degree": 4
+    },
+    "degrees": [
+      0,
+      1
+    ],
+    "coefficients": [
+      "16",
+      "1"
+    ],
+    "holdout_residuals": [
+      "0",
+      "0",
+      "0"
+    ]
+  },
+  "assumptions": [
+    "bounded supplied polynomial grammar",
+    "data provenance and physics are external premises",
+    "zero holdout error is not a theorem or independent measurement"
+  ],
+  "metrics": {
+    "degree": 1,
+    "train_points": 4,
+    "holdout_points": 3,
+    "holdout_max_abs": 0.0
+  },
+  "audit": {
+    "accepted": true,
+    "checks": 4,
+    "failed_indices": [],
+    "scope": "exact arithmetic replay of fit and holdout residuals; candidate, not physical law"
+  },
+  "id": "dispersion_synthesis",
+  "kind": "infer",
+  "task_hash": "9712a8ba202978067548a04710fe4ae9d7b53d7f3f1f939cf602d32c624b066b",
+  "source_hash": "28dcdc92673b3598ebfb682644566f57c5f013bb956f8b6b925be3ef2ca0b09c",
+  "elapsed_s": 0.585109344000557,
+  "work": "20261127T003620_73db05/007_dispersion_synthesis"
+}

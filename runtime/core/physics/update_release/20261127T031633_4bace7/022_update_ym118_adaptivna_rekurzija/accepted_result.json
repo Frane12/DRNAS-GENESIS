@@ -1,0 +1,108 @@
+{
+  "status": "ARCHIVE_REPLAY",
+  "claim": "YM118 · adaptivni razvoj i granica pogreške — executable CORE adapter",
+  "certificate": {
+    "component": "ym118_adaptivna_rekurzija",
+    "archive_sha256": "b275720c1a664ba8ce822a445a0b984e9fc8bd400dd10c3ef8f0d510741283b9",
+    "source_library_version": "0",
+    "products": {
+      "replay.csv": {
+        "path": "replay/replay.csv",
+        "sha256": "963a9585fb1c93a085cf959a50d23fa37b4ca66d487049130d3cffd3b6613682",
+        "bytes": 1787
+      },
+      "results.csv": {
+        "path": "replay/results.csv",
+        "sha256": "2199852c5edfe274457e79ca5f43a859812ffbefddd25d7a5e33029b70f4e5df",
+        "bytes": 782
+      },
+      "adaptation.csv": {
+        "path": "replay/adaptation.csv",
+        "sha256": "8ced4b574f70563be4cbc80ca14dbb9c525483b31a690950d414ad2840f7f3c7",
+        "bytes": 577
+      },
+      "certificates.json": {
+        "path": "replay/certificates.json",
+        "sha256": "3d62aaa22a2f616a33391452194b9288c220f3013c56fbc38c20f68d5fbe0c8c",
+        "bytes": 18147
+      },
+      "tasks.json": {
+        "path": "replay/tasks.json",
+        "sha256": "4815163d1bfe97bf46dbae808f8fe6132ceee32da0a60ee671434dc09d35d063",
+        "bytes": 2308
+      }
+    },
+    "steps": [
+      {
+        "argv": [
+          "g++",
+          "-std=c++17",
+          "-O2",
+          "previous/engine.cpp",
+          "-o",
+          "old_engine"
+        ],
+        "returncode": 0,
+        "seconds": 1.7024413680010184
+      },
+      {
+        "argv": [
+          "./old_engine"
+        ],
+        "returncode": 0,
+        "seconds": 0.017062621998775285
+      },
+      {
+        "argv": [
+          "g++",
+          "-std=c++17",
+          "-O2",
+          "engine.cpp",
+          "-o",
+          "engine"
+        ],
+        "returncode": 0,
+        "seconds": 3.410390885999732
+      },
+      {
+        "argv": [
+          "@python",
+          "test.py"
+        ],
+        "returncode": 0,
+        "seconds": 1.1926663129997905
+      }
+    ],
+    "removed_archived_outputs": {
+      "replay.csv": "963a9585fb1c93a085cf959a50d23fa37b4ca66d487049130d3cffd3b6613682",
+      "results.csv": "2199852c5edfe274457e79ca5f43a859812ffbefddd25d7a5e33029b70f4e5df",
+      "adaptation.csv": "8ced4b574f70563be4cbc80ca14dbb9c525483b31a690950d414ad2840f7f3c7",
+      "certificates.json": "3d62aaa22a2f616a33391452194b9288c220f3013c56fbc38c20f68d5fbe0c8c",
+      "tasks.json": "4815163d1bfe97bf46dbae808f8fe6132ceee32da0a60ee671434dc09d35d063"
+    },
+    "validation_scope": "Source replay plus component-specific audit; original scientific assumptions and synthetic fixtures remain in force"
+  },
+  "assumptions": [
+    "Original source archive unchanged; original licences and assumptions apply",
+    "Expected outputs deleted before execution; no old output accepted as a new run",
+    "Re-execution of known synthetic fixtures, not a new blind panel or physical validation",
+    "All subprocesses share the external CORE process-group deadline"
+  ],
+  "metrics": {
+    "steps_executed": 4,
+    "fresh_products": 5,
+    "native_operator_bridge": false
+  },
+  "audit": {
+    "accepted": true,
+    "checks": 154,
+    "failed_indices": [],
+    "scope": "Independent exact Fraction residual and truncation-bound reconstruction; assumes initial derivative cap and polynomial ODE model"
+  },
+  "id": "update_ym118_adaptivna_rekurzija",
+  "kind": "component",
+  "task_hash": "81f1d5ed388a851fed52bb86ffa01431cbeabc7fbe2b227971467ed3d354f165",
+  "source_hash": "bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770",
+  "elapsed_s": 6.9789159439988,
+  "work": "20261127T031633_4bace7/022_update_ym118_adaptivna_rekurzija"
+}

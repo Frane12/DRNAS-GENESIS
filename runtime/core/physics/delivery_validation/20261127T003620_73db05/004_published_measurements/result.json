@@ -1,0 +1,38 @@
+{
+  "status": "PUBLISHED_DATA_COMPARISON",
+  "claim": "Published muon lifetime and CHSH summaries",
+  "certificate": {
+    "muon": {
+      "gamma": 29.327,
+      "sigma_gamma": 0.004,
+      "rest_us": 2.19711,
+      "sigma_rest_us": 8e-05,
+      "observed_us": 64.419,
+      "sigma_observed_us": 0.058,
+      "predicted_us": 64.43464497,
+      "residual_z": -0.2664835470800533
+    },
+    "bell": {
+      "S": 2.42,
+      "sigma": 0.2,
+      "trials": 245,
+      "local_bound": 2,
+      "published_p": 0.039
+    }
+  },
+  "assumptions": [
+    "historical rounded summary values",
+    "independent errors assumed for descriptive muon residual",
+    "no raw-event likelihood recomputation",
+    "Bell local bound differs from imperfect-device quantum prediction"
+  ],
+  "metrics": {
+    "muon_residual_z": -0.2664835470800533,
+    "bell_excess_over_local": 0.42
+  },
+  "sources": [
+    "https://doi.org/10.1038/268301a0",
+    "https://cds.cern.ch/record/133509/files/cer-000044091.pdf",
+    "https://arxiv.org/html/1508.05949v1"
+  ]
+}

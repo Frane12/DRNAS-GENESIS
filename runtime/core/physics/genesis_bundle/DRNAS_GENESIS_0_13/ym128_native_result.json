@@ -1,0 +1,182 @@
+{
+  "module": "YM128",
+  "status": "UNKNOWN",
+  "physical_validation": false,
+  "verified_claims": [],
+  "research_only": true,
+  "stages": [
+    {
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "run.py"
+      ],
+      "returncode": 0,
+      "seconds": 5.18064,
+      "raw_log_prefix": "{\n  \"generated\": 8257,\n  \"valid_static\": 1299,\n  \"rejected_a\": 6958,\n  \"selected_id\": 8,\n  \"a\": \"25/32\",\n  \"terms\": [\n    [\n      \"1/4\",\n      \"7/8\"\n    ]\n  ],\n  \"variance\": 0.19140625,\n  \"core_phi_ratio\": 1.0488602948930232,\n  \"core_slope_ratio\": 1.2255482610230755,\n  \"phi0_magnitude\": 0.5917560529754716,\n  \"g_slope\": 0.11524026050071431,\n  \"self_energy_magnitude\": 0.2958780264877358,\n  \"gaussian_phi0\": 0.5641895835477563,\n  \"gaussian_slope\": 0.09403159725795938,\n  \"holdout_models\": 32,\n  \"holdout_radii\": 512,\n  \"holdout_checks\": 1536,\n  \"max_error\": 2.5040261149894032e-14,\n  \"poisson_tail_upper\": 4.843176081732372e-75,\n  \"polynomial_controls\": 16,\n  \"selection\": \"largest Var(S) among one-jump models with core potential ratio <=1.05 and core slope ratio <=1.30\"\n}\n"
+    }
+  ],
+  "archive_sha256": "4c1d641bb71d54b8ef11d1adcc7f36432d7d6bfdc9dc53c5a1b0e7aaedcf6146",
+  "outputs": {
+    "results.json": {
+      "sha256": "0b7c43d4bb0e85d01e49d762399600843aef1c85c44aac289af737d7cd50bdd3",
+      "bytes": 3679
+    },
+    "catalog.csv": {
+      "sha256": "77958155da59d56b2ccdf16868ae9c5068fc78aefb0881f95c97ac9fae1ec29f",
+      "bytes": 528646
+    },
+    "holdout.csv": {
+      "sha256": "c3bd1b1e0be0082c891c73ff5a81f0c5e1a8734ee09f574c6496b7e4c1387da1",
+      "bytes": 40752
+    },
+    "curve.csv": {
+      "sha256": "6a2b98d97181fa1ccb7bd521918f41c87fb14245adea3fb014d4c063882afd0e",
+      "bytes": 1443
+    },
+    "polynomial_controls.csv": {
+      "sha256": "f0218aa8a8141a3b510d0f1d47a2b328451f4af7066f133b4cbb80dd8603ff44",
+      "bytes": 1630
+    }
+  },
+  "research_state": "COMPLETED",
+  "unverified_report": {
+    "generated": 8257,
+    "valid_static": 1299,
+    "rejected_a": 6958,
+    "selected_id": 8,
+    "a": "25/32",
+    "terms": [
+      [
+        "1/4",
+        "7/8"
+      ]
+    ],
+    "variance": 0.19140625,
+    "core_phi_ratio": 1.0488602948930232,
+    "core_slope_ratio": 1.2255482610230755,
+    "phi0_magnitude": 0.5917560529754716,
+    "g_slope": 0.11524026050071431,
+    "self_energy_magnitude": 0.2958780264877358,
+    "gaussian_phi0": 0.5641895835477563,
+    "gaussian_slope": 0.09403159725795938,
+    "holdout_models": 32,
+    "holdout_radii": 512,
+    "holdout_checks": 1536,
+    "max_error": 2.5040261149894032e-14,
+    "poisson_tail_upper": 4.843176081732372e-75,
+    "polynomial_controls": 16,
+    "curve": [
+      {
+        "r": 0,
+        "phi": 0.5917560529754716,
+        "g": 0.0,
+        "rho": 0.027511585652829573,
+        "mass": 0.0,
+        "gauss_phi": 0.5641895835477563,
+        "gauss_g": 0.0,
+        "newton_g": null
+      },
+      {
+        "r": 0.25,
+        "phi": 0.5881753772335215,
+        "g": 0.02848151238898644,
+        "rho": 0.02699013625635265,
+        "mass": 0.0017800945243116525,
+        "gauss_phi": 0.5612648192053353,
+        "gauss_g": 0.0232887376280161,
+        "newton_g": 16.0
+      },
+      {
+        "r": 0.5,
+        "phi": 0.5776757973867285,
+        "g": 0.055045858252119446,
+        "rho": 0.025485676849880106,
+        "mass": 0.013761464563029862,
+        "gauss_phi": 0.5526527803364738,
+        "gauss_g": 0.045291431296833475,
+        "newton_g": 4.0
+      },
+      {
+        "r": 1,
+        "phi": 0.5390577024478418,
+        "g": 0.09625302700472718,
+        "rho": 0.020277698491362156,
+        "mass": 0.09625302700472718,
+        "gauss_phi": 0.5204998778130465,
+        "gauss_g": 0.08110858834532418,
+        "newton_g": 1.0
+      },
+      {
+        "r": 2,
+        "phi": 0.4258259809245192,
+        "g": 0.11731874837592583,
+        "rho": 0.008257461096750017,
+        "mass": 0.46927499350370333,
+        "gauss_phi": 0.4213503964748574,
+        "gauss_g": 0.10689832388228006,
+        "newton_g": 0.25
+      },
+      {
+        "r": 3,
+        "phi": 0.3209706701944045,
+        "g": 0.0890783557866335,
+        "rho": 0.002008003620460017,
+        "mass": 0.8017052020797015,
+        "gauss_phi": 0.3220350488251036,
+        "gauss_g": 0.08752330140442971,
+        "newton_g": 0.1111111111111111
+      },
+      {
+        "r": 4,
+        "phi": 0.24784282276116912,
+        "g": 0.058815420385823616,
+        "rho": 0.00036483784447854305,
+        "mass": 0.9410467261731779,
+        "gauss_phi": 0.24883056625473818,
+        "gauss_g": 0.05962426839442304,
+        "newton_g": 0.0625
+      },
+      {
+        "r": 6,
+        "phi": 0.1665954421237257,
+        "g": 0.027653779210218065,
+        "rho": 1.3635846888583921e-05,
+        "mass": 0.9955360515678503,
+        "gauss_phi": 0.16666298491716688,
+        "gauss_g": 0.027765559731865588,
+        "newton_g": 0.027777777777777776
+      },
+      {
+        "r": 8,
+        "phi": 0.1249979218707428,
+        "g": 0.015621300871181278,
+        "rho": 4.4899462976593236e-07,
+        "mass": 0.9997632557556018,
+        "gauss_phi": 0.12499999807284276,
+        "gauss_g": 0.015624991822708675,
+        "newton_g": 0.015625
+      },
+      {
+        "r": 12,
+        "phi": 0.08333333186835463,
+        "g": 0.006944441735033829,
+        "rho": 3.6121201575954507e-10,
+        "mass": 0.9999996098448714,
+        "gauss_phi": 0.08333333333333333,
+        "gauss_g": 0.006944444444444434,
+        "newton_g": 0.006944444444444444
+      },
+      {
+        "r": 20,
+        "phi": 0.04999999999999964,
+        "g": 0.002499999999999303,
+        "rho": 1.0234247266731427e-16,
+        "mass": 0.9999999999997213,
+        "gauss_phi": 0.05,
+        "gauss_g": 0.0025,
+        "newton_g": 0.0025
+      }
+    ],
+    "selection": "largest Var(S) among one-jump models with core potential ratio <=1.05 and core slope ratio <=1.30"
+  }
+}

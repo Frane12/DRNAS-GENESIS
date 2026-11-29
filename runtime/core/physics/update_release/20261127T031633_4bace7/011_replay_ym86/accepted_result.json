@@ -1,0 +1,39 @@
+{
+  "status": "ARCHIVE_REPLAY",
+  "claim": "ym86 original source replay",
+  "certificate": {
+    "module": "ym86",
+    "scripts": [
+      "vacuum86.py",
+      "gap_shift86.py",
+      "cert84.py"
+    ],
+    "results": "replay_results.json",
+    "checks": {
+      "stress_rank": true,
+      "null_rank": true
+    },
+    "source_files": 20
+  },
+  "assumptions": [
+    "original archived premises apply",
+    "replayed assertions are not an independent formal proof",
+    "no new data; source unchanged"
+  ],
+  "metrics": {
+    "scripts_executed": 3,
+    "checks_pass": true
+  },
+  "audit": {
+    "accepted": true,
+    "checks": 3,
+    "failed_indices": [],
+    "scope": "source-pinned replay and output checks; original scientific assumptions NOT independently formalized"
+  },
+  "id": "replay_ym86",
+  "kind": "legacy",
+  "task_hash": "b05947c9b7da618873f58baf75e65f25ebba8228e333ebb2a12d9ba4fe58a7be",
+  "source_hash": "bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770",
+  "elapsed_s": 1.7961082019992318,
+  "work": "20261127T031633_4bace7/011_replay_ym86"
+}

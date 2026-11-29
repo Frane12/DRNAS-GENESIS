@@ -1,0 +1,78 @@
+{
+  "status": "ARCHIVE_REPLAY",
+  "claim": "YM124 · rekonstrukcija brijega i opruge — executable CORE adapter",
+  "certificate": {
+    "component": "ym124_mehanizam",
+    "archive_sha256": "f14e8c7a82ba299e31c7a29382c2170783364bc1c25e80fdad29f45113514879",
+    "source_library_version": "0",
+    "products": {
+      "results.csv": {
+        "path": "replay/YM124/results.csv",
+        "sha256": "d1246b809f0c6e78025a66787f390090397b56c50cc63ac550addd8dba9045c5",
+        "bytes": 9482682
+      },
+      "audit.json": {
+        "path": "replay/YM124/audit.json",
+        "sha256": "015f9490aa520dd486f4f0865a0eb6af43437a8cf612964118aee109c278d785",
+        "bytes": 903
+      },
+      "tolerances.csv": {
+        "path": "replay/YM124/tolerances.csv",
+        "sha256": "8b5cca5665f049d8120f6721fffbe7c6d4f66e937c5eaf47d32688d4b833bd02",
+        "bytes": 1121
+      },
+      "cam_profile.csv": {
+        "path": "replay/YM124/cam_profile.csv",
+        "sha256": "5e38a519e35f76d2399c06bfd37ff895b2abb548fa56a0686496d1f5a52906a7",
+        "bytes": 17008
+      }
+    },
+    "steps": [
+      {
+        "argv": [
+          "g++",
+          "-std=c++17",
+          "-O2",
+          "search.cpp",
+          "-o",
+          "search"
+        ],
+        "returncode": 0,
+        "seconds": 0.707635475000643
+      },
+      {
+        "argv": [
+          "./search"
+        ],
+        "returncode": 0,
+        "seconds": 1.3058962480008631
+      },
+      {
+        "argv": [
+          "@python",
+          "verify.py"
+        ],
+        "returncode": 0,
+        "seconds": 1.1056961590002174
+      }
+    ],
+    "removed_archived_outputs": {
+      "results.csv": "d1246b809f0c6e78025a66787f390090397b56c50cc63ac550addd8dba9045c5",
+      "audit.json": "015f9490aa520dd486f4f0865a0eb6af43437a8cf612964118aee109c278d785",
+      "tolerances.csv": "8b5cca5665f049d8120f6721fffbe7c6d4f66e937c5eaf47d32688d4b833bd02",
+      "cam_profile.csv": "5e38a519e35f76d2399c06bfd37ff895b2abb548fa56a0686496d1f5a52906a7"
+    },
+    "validation_scope": "Source replay plus component-specific audit; original scientific assumptions and synthetic fixtures remain in force"
+  },
+  "assumptions": [
+    "Original source archive unchanged; original licences and assumptions apply",
+    "Expected outputs deleted before execution; no old output accepted as a new run",
+    "Re-execution of known synthetic fixtures, not a new blind panel or physical validation",
+    "All subprocesses share the external CORE process-group deadline"
+  ],
+  "metrics": {
+    "steps_executed": 3,
+    "fresh_products": 4,
+    "native_operator_bridge": false
+  }
+}

@@ -1,0 +1,394 @@
+{
+  "scope": "additional hand-authored goals after revision; no independent blind claim",
+  "passed": 6,
+  "total": 6,
+  "source_sha256": {
+    "catalog_engine.py": "6d5e57892af0402ed4284423ca5ef107cf9436ea5967cf34fb9e23c423cf8d91",
+    "catalog.json": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+    "transfer_catalog.py": "fc136345b1b58e8b8e91bff4f42521839e928131a0f22f9c44eb2a30e35862e0"
+  },
+  "cases": [
+    {
+      "name": "period_wavelength",
+      "task": {
+        "target": "period",
+        "known": [
+          "lambda_w",
+          "wave_v"
+        ],
+        "domains": [
+          "waves"
+        ],
+        "assumptions": [
+          "periodic_wave",
+          "monochromatic_wave"
+        ]
+      },
+      "expected": "lambda_w/wave_v",
+      "ok": true,
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "W02"
+          },
+          {
+            "op": "law",
+            "id": "W03"
+          },
+          {
+            "op": "linear_eliminate",
+            "parents": [
+              1,
+              0
+            ],
+            "pivot": "freq"
+          }
+        ],
+        "final": 2,
+        "isolation": "linear",
+        "expression": "lambda_w/wave_v",
+        "latex": "period = \\frac{\\lambda_{w}}{wave_{v}}",
+        "version": "0.4.0",
+        "catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "work": 17,
+        "pool": 12,
+        "operator_attempts": {
+          "substitute": 6,
+          "linear_eliminate": 3,
+          "resultant": 3
+        },
+        "seconds": 0.031996336000020165,
+        "selected_laws": [
+          "W01",
+          "W02",
+          "W03"
+        ],
+        "scope": "conditional algebraic consequence",
+        "audit": "VERIFIED"
+      }
+    },
+    {
+      "name": "photon_angular_frequency",
+      "task": {
+        "target": "photon_E",
+        "known": [
+          "hbar",
+          "omega"
+        ],
+        "domains": [
+          "quantum",
+          "waves"
+        ],
+        "assumptions": [
+          "single_photon",
+          "planck_definition",
+          "periodic_wave"
+        ]
+      },
+      "expected": "hbar*omega",
+      "ok": true,
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "W01"
+          },
+          {
+            "op": "law",
+            "id": "Q01"
+          },
+          {
+            "op": "law",
+            "id": "Q02"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              1,
+              0
+            ],
+            "pivot": "freq"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              3,
+              2
+            ],
+            "pivot": "hplanck"
+          }
+        ],
+        "final": 4,
+        "isolation": "linear",
+        "expression": "hbar*omega",
+        "latex": "photon_{E} = \\hbar \\omega",
+        "version": "0.4.0",
+        "catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "work": 30,
+        "pool": 20,
+        "operator_attempts": {
+          "substitute": 12,
+          "linear_eliminate": 6,
+          "resultant": 6
+        },
+        "seconds": 0.04600056300000688,
+        "selected_laws": [
+          "W01",
+          "W02",
+          "Q01",
+          "Q02"
+        ],
+        "scope": "conditional algebraic consequence",
+        "audit": "VERIFIED"
+      }
+    },
+    {
+      "name": "alpha_h",
+      "task": {
+        "target": "alpha",
+        "known": [
+          "echarge",
+          "eps0",
+          "hplanck",
+          "c"
+        ],
+        "domains": [
+          "quantum"
+        ],
+        "assumptions": [
+          "low_energy_si_definition",
+          "planck_definition"
+        ]
+      },
+      "expected": "echarge**2/(2*eps0*hplanck*c)",
+      "ok": true,
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "Q02"
+          },
+          {
+            "op": "law",
+            "id": "Q03"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              1,
+              0
+            ],
+            "pivot": "hbar"
+          }
+        ],
+        "final": 2,
+        "isolation": "linear",
+        "expression": "echarge**2/(2*c*eps0*hplanck)",
+        "latex": "\\alpha = \\frac{echarge^{2}}{2 c eps_{0} hplanck}",
+        "version": "0.4.0",
+        "catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "work": 7,
+        "pool": 3,
+        "operator_attempts": {
+          "substitute": 2,
+          "linear_eliminate": 1,
+          "resultant": 1
+        },
+        "seconds": 0.011819484999932683,
+        "selected_laws": [
+          "Q02",
+          "Q03"
+        ],
+        "scope": "conditional algebraic consequence",
+        "audit": "VERIFIED"
+      }
+    },
+    {
+      "name": "molar_amount_density",
+      "task": {
+        "target": "n_mol",
+        "known": [
+          "rho",
+          "volume",
+          "mass_molar"
+        ],
+        "domains": [
+          "mechanics",
+          "chemistry"
+        ],
+        "assumptions": [
+          "uniform_density",
+          "molar_mass_definition"
+        ]
+      },
+      "expected": "rho*volume/mass_molar",
+      "ok": true,
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "M10"
+          },
+          {
+            "op": "law",
+            "id": "H02"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              0,
+              1
+            ],
+            "pivot": "m"
+          }
+        ],
+        "final": 2,
+        "isolation": "linear",
+        "expression": "rho*volume/mass_molar",
+        "latex": "n_{mol} = \\frac{\\rho volume}{mass_{molar}}",
+        "version": "0.4.0",
+        "catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "work": 7,
+        "pool": 4,
+        "operator_attempts": {
+          "substitute": 2,
+          "linear_eliminate": 1,
+          "resultant": 1
+        },
+        "seconds": 0.013552292000213129,
+        "selected_laws": [
+          "M10",
+          "H02"
+        ],
+        "scope": "conditional algebraic consequence",
+        "audit": "VERIFIED"
+      }
+    },
+    {
+      "name": "gravity_force_from_potential",
+      "task": {
+        "target": "Fgrav",
+        "known": [
+          "m",
+          "grav_phi",
+          "r"
+        ],
+        "domains": [
+          "gravity"
+        ],
+        "assumptions": [
+          "newtonian_spherical_exterior"
+        ]
+      },
+      "expected": "-m*grav_phi/r",
+      "ok": true,
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "G01"
+          },
+          {
+            "op": "law",
+            "id": "G03"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              1,
+              0
+            ],
+            "pivot": "G"
+          }
+        ],
+        "final": 2,
+        "isolation": "linear",
+        "expression": "-grav_phi*m/r",
+        "latex": "Fgrav = - \\frac{grav_{\\phi} m}{r}",
+        "version": "0.4.0",
+        "catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "work": 11,
+        "pool": 4,
+        "operator_attempts": {
+          "substitute": 4,
+          "linear_eliminate": 2,
+          "resultant": 2
+        },
+        "seconds": 0.02267475300004662,
+        "selected_laws": [
+          "G01",
+          "G03"
+        ],
+        "scope": "conditional algebraic consequence",
+        "audit": "VERIFIED"
+      }
+    },
+    {
+      "name": "gas_particle_mass",
+      "task": {
+        "target": "particle_n",
+        "known": [
+          "m",
+          "mass_molar",
+          "N_A"
+        ],
+        "domains": [
+          "chemistry"
+        ],
+        "assumptions": [
+          "molar_mass_definition",
+          "particle_count_definition"
+        ]
+      },
+      "expected": "m*N_A/mass_molar",
+      "ok": true,
+      "result": {
+        "status": "DERIVED",
+        "steps": [
+          {
+            "op": "law",
+            "id": "H01"
+          },
+          {
+            "op": "law",
+            "id": "H02"
+          },
+          {
+            "op": "substitute",
+            "parents": [
+              1,
+              0
+            ],
+            "pivot": "n_mol"
+          }
+        ],
+        "final": 2,
+        "isolation": "linear",
+        "expression": "N_A*m/mass_molar",
+        "latex": "particle_{n} = \\frac{N_{A} m}{mass_{molar}}",
+        "version": "0.4.0",
+        "catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+        "work": 7,
+        "pool": 5,
+        "operator_attempts": {
+          "substitute": 2,
+          "linear_eliminate": 1,
+          "resultant": 1
+        },
+        "seconds": 0.010354902000017319,
+        "selected_laws": [
+          "H01",
+          "H02"
+        ],
+        "scope": "conditional algebraic consequence",
+        "audit": "VERIFIED"
+      }
+    }
+  ]
+}

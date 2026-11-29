@@ -1,0 +1,101 @@
+{
+  "status": "PROVED",
+  "mode": "composed",
+  "task_sha256": "a680ba758c34e476a1be624bab94622b04c6a55d393a255927231219bdbd280c",
+  "rows": [
+    {
+      "status": "PROVED",
+      "leaves": [
+        {
+          "lo": "0",
+          "hi": "1/4",
+          "square": [
+            "-8/9",
+            "1"
+          ],
+          "left": 0,
+          "right": 0,
+          "degree": 4,
+          "coeffs": [
+            "0",
+            "41/115200",
+            "181/691200",
+            "1/9216",
+            "13/307200"
+          ],
+          "program": [
+            "SQUARE",
+            "BERNSTEIN"
+          ]
+        },
+        {
+          "lo": "1/4",
+          "hi": "1/2",
+          "square": [
+            "1"
+          ],
+          "left": 0,
+          "right": 0,
+          "degree": 10,
+          "coeffs": [
+            "13/24883200",
+            "53/46656000",
+            "2563/1679616000",
+            "1153/2239488000",
+            "67/3135283200",
+            "33721/4702924800",
+            "138107/3919104000",
+            "14479/139968000",
+            "49457/209952000",
+            "1067/2332800",
+            "37/46656"
+          ],
+          "program": [
+            "ELEVATE",
+            "ELEVATE",
+            "BERNSTEIN"
+          ]
+        },
+        {
+          "lo": "1/2",
+          "hi": "1",
+          "square": [
+            "1"
+          ],
+          "left": 0,
+          "right": 0,
+          "degree": 6,
+          "coeffs": [
+            "37/46656",
+            "223/116640",
+            "38461/8748000",
+            "54847/5832000",
+            "287/16200",
+            "10829/437400",
+            "0"
+          ],
+          "program": [
+            "BERNSTEIN"
+          ]
+        }
+      ],
+      "operators": {
+        "SPLIT": 2,
+        "SQUARE": 1,
+        "BERNSTEIN": 3,
+        "ELEVATE": 2
+      },
+      "stats": {
+        "probes": 48,
+        "intervals": 5,
+        "work": 47,
+        "bernstein_attempts": 32,
+        "square_attempts": 6,
+        "endpoint_attempts": 7,
+        "splits": 2
+      },
+      "minor": 0
+    }
+  ],
+  "work": 47
+}

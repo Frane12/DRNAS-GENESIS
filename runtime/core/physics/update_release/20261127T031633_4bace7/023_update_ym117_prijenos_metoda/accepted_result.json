@@ -1,0 +1,117 @@
+{
+  "status": "ARCHIVE_REPLAY",
+  "claim": "YM117 · prijenos baze metoda — executable CORE adapter",
+  "certificate": {
+    "component": "ym117_prijenos_metoda",
+    "archive_sha256": "bc9830f5c90582b97ad686c90163b62382b25cb93ba921d5f43ad8b81234e2af",
+    "source_library_version": "0",
+    "products": {
+      "basis.json": {
+        "path": "replay/basis.json",
+        "sha256": "afc8fae0550eae39d4248df8b5c65fd7d589c68b7a655f027fd691f19c17601f",
+        "bytes": 11811
+      },
+      "input.txt": {
+        "path": "replay/input.txt",
+        "sha256": "bcd0f59070ad8d7772b8a7483067106c739e542c1b07694980c1d083d8b0b3bb",
+        "bytes": 333039
+      },
+      "tasks.json": {
+        "path": "replay/tasks.json",
+        "sha256": "bda7f2c07171ddb9b727eefbfc9e7457c45b8f89a48e2ba991e08be51070194c",
+        "bytes": 3227
+      },
+      "results.csv": {
+        "path": "replay/results.csv",
+        "sha256": "963a9585fb1c93a085cf959a50d23fa37b4ca66d487049130d3cffd3b6613682",
+        "bytes": 1787
+      },
+      "repeat.csv": {
+        "path": "replay/repeat.csv",
+        "sha256": "963a9585fb1c93a085cf959a50d23fa37b4ca66d487049130d3cffd3b6613682",
+        "bytes": 1787
+      },
+      "audit.csv": {
+        "path": "replay/audit.csv",
+        "sha256": "129dd95410b143570f3ca0e19737efa5029a5455397193f3f75c392b0de07a0d",
+        "bytes": 1968
+      }
+    },
+    "steps": [
+      {
+        "argv": [
+          "@python",
+          "prepare.py"
+        ],
+        "returncode": 0,
+        "seconds": 2.1589529440007027
+      },
+      {
+        "argv": [
+          "g++",
+          "-std=c++17",
+          "-O2",
+          "engine.cpp",
+          "-o",
+          "engine"
+        ],
+        "returncode": 0,
+        "seconds": 1.2905706109995663
+      },
+      {
+        "argv": [
+          "./engine"
+        ],
+        "returncode": 0,
+        "seconds": 0.01768334600092203
+      },
+      {
+        "argv": [
+          "./engine"
+        ],
+        "returncode": 0,
+        "seconds": 0.016874828999789315
+      },
+      {
+        "argv": [
+          "@python",
+          "verify.py"
+        ],
+        "returncode": 0,
+        "seconds": 0.6024216120003985
+      }
+    ],
+    "removed_archived_outputs": {
+      "basis.json": "afc8fae0550eae39d4248df8b5c65fd7d589c68b7a655f027fd691f19c17601f",
+      "input.txt": "bcd0f59070ad8d7772b8a7483067106c739e542c1b07694980c1d083d8b0b3bb",
+      "tasks.json": "bda7f2c07171ddb9b727eefbfc9e7457c45b8f89a48e2ba991e08be51070194c",
+      "results.csv": "963a9585fb1c93a085cf959a50d23fa37b4ca66d487049130d3cffd3b6613682",
+      "repeat.csv": "963a9585fb1c93a085cf959a50d23fa37b4ca66d487049130d3cffd3b6613682",
+      "audit.csv": "129dd95410b143570f3ca0e19737efa5029a5455397193f3f75c392b0de07a0d"
+    },
+    "validation_scope": "Source replay plus component-specific audit; original scientific assumptions and synthetic fixtures remain in force"
+  },
+  "assumptions": [
+    "Original source archive unchanged; original licences and assumptions apply",
+    "Expected outputs deleted before execution; no old output accepted as a new run",
+    "Re-execution of known synthetic fixtures, not a new blind panel or physical validation",
+    "All subprocesses share the external CORE process-group deadline"
+  ],
+  "metrics": {
+    "steps_executed": 5,
+    "fresh_products": 6,
+    "native_operator_bridge": false
+  },
+  "audit": {
+    "accepted": true,
+    "checks": 103,
+    "failed_indices": [],
+    "scope": "Fresh original symbolic verifier and result consistency; fixed illustrative tasks, not a general solver comparison"
+  },
+  "id": "update_ym117_prijenos_metoda",
+  "kind": "component",
+  "task_hash": "638a2d648d39fcaa7625d335f09eea782c6d1867873f7315392b5e516229ca51",
+  "source_hash": "bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770",
+  "elapsed_s": 4.64731148699866,
+  "work": "20261127T031633_4bace7/023_update_ym117_prijenos_metoda"
+}

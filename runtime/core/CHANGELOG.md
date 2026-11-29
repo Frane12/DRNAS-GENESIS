@@ -1,0 +1,85 @@
+## 0.41.1 — STRUCTURE (experimental)
+
+- Added structure route, exact NHC certificate checks, NEMESIS feasible witness, proof memory replay.
+- Affine premises only; no physical validation.
+
+# Integration 0.41.0 - 2026-11-28
+
+- Merged GENESIS 0.36 through 0.41 with existing native CORE and YM integration.
+- Added local conversation bridge 1.0, strict proposal envelope, prompts and programmer specification.
+- Current verification: release_evidence/update_041/summary.json.
+- No LLM, frontend or HTTP service included.
+
+# Changelog
+
+## Integration 0.35.0 — 2026-11-28
+
+- Cumulative GENESIS 0.32–0.35 merge: invariant, noether, gauge and nonabelian.
+- Native CORE adapter, rational NEMESIS witnesses, YM vault and all 196 registry plans preserved.
+- NHC now supports 16 of 34 dispatcher routes.
+- Normalized adaptive proof-memory metadata without granting claims; persisted certificates are rechecked.
+- Tested cumulative installer, exact old-memory replay, new modules and YM130 transfer. Current evidence: release_evidence/update_035/.
+
+## Integration 0.32.0 — 2026-11-28
+
+- Unified CORE entry point with GENESIS 0.31.0 Adaptive Discovery, mandatory scoped NHC verification and NEMESIS delegation. Native CORE algorithms unchanged.
+- Exposed all retained GENESIS engines in explicit research mode; raw outputs never become verified claims or proof-memory records.
+- Added independently rechecked CORE certificates and rational PSD/PD counterexamples. Proof memory always revalidates evidence.
+- Preserved 165 source archives; 196 reviewed execution routes cover YM1–YM139; additional 3 source collections. Historical YM33–YM39 and pinned offline ATLAS sources recovered.
+- Added live YM130-to-Hamiltonian-to-CORE Hessian transfer; no physical validation inferred from research output.
+- Full source provenance and observed validation are in release_evidence and RELEASE_MANIFEST.json.
+
+## 0.3.0-physics.1 — 2026-11-27 (component integration)
+
+- Indexed 23 current component archives with Library version and content hashes. Added nine reviewed executable adapters; fourteen other archives remain reference-only.
+- Added fresh-output replays for expression generation, mechanical inverse design, thermal harvesting, residual repair, method transfer, certified ODE recurrence, TEG grouping, optical potential matching and partial EW conventions.
+- Added independent component audits and a bridge from YM123 synthesized quadratic energies to the native CORE PSD checker. Updated full-suite scheduling and component listing.
+- Preserved source archives and licences. Replays of known fixtures do not become new blind physics experiments. Native solver algorithms remain unchanged.
+
+## 0.2.2-physics.1 — 2026-11-27 (Python integration layer)
+
+- Added a no-signalling numerical stress panel, independent tensor-contraction audit, postselection controls and a rational ensemble-dependence witness for an explicitly hypothetical nonlinear rule.
+- New opt-in `causality` task shares the existing deadline and evidence contract. It is a mathematical model test, not a physical superluminal experiment or a novel no-signalling theorem.
+
+## 0.2.1-physics.1 — 2026-11-27 (Python integration layer)
+
+- Added opt-in energy target search in eight explicit model families, followed by resource reconstruction, state restoration accounting and an independent exact rational auditor.
+- Includes quantum pulse sequences, heat/work distinctions, closed conversion loops and apparent-power controls. Model-based checks are conditional on supplied physics and do not establish a new energy source.
+- Native CORE and historical vendor sources remain unchanged; new module uses the shared scheduler, deadline and evidence memory.
+
+## 0.2.0-physics.1 — 2026-11-27 (Python integration layer)
+
+- Added `physics/` under the existing CORE path: source-pinned adapters for YM54/YM86, CARNOT01–03, DG5, K07 and an RC5 case replay; native solver remains 0.1.2.
+- Added actual YM54-to-Dirac-to-CORE and CHSH-to-CORE operator bridges, independent evidence acceptance, a global deadline, persistent status-scoped memory and adaptive numerical refinement.
+- Added bounded user rational identities, dimensional algebra, identifiability and polynomial candidate input; 21 integration tasks and 85 adapter checks passed locally. No general physics-discovery, performance or continuum-gap claim.
+- Indexed historical evidence with source hashes; archived results are not counted as freshly verified trials. Native truth-table and 15 operator regression controls passed.
+
+## 0.1.2-adaptive-repair.1 — 2026-11-25 (experiment)
+
+- Added an opt-in bounded multi-guard controller which ranks source-clause impact, tries conditional propagation, retains strict seed improvements, and independently checks complete answers. Paired fresh and separate transfer-generator controls; not the default schedule. CI results pending.
+
+## 0.1.2-boundary-repair.1 — 2026-11-25 (experiment)
+
+- Added an opt-in post-installation repair against the original clauses, with conditional propagation and independent model and prefix audits. See `experiments/boundary-repair/` for the frozen paired protocol and patch to the BOUNDARY100 kernel.
+
+## 0.1.2 — 2026-11-25
+
+- Imported the latest pinned WORDLIFT23 word-arithmetic recovery into the existing affine kernel, with source unit closure and its bounded circuit budget.
+- Added two end-to-end shift/XOR/add circuit tests; all accepted models are checked against the original clauses.
+- Re-froze the release source and generated another prospective 50-instance panel, keeping the earlier panels separately labelled.
+
+## 0.1.1 — 2026-11-25
+
+- Separated proof helpers from active cross-kernel messages after the first frozen pilot exposed avoidable work and regressions.
+- Restored source-bound Hall/GF(2) recognizers and independent structural certificate checkers.
+- Restored the UNIFIED projection/reconstruction/constructive-repair path and gave it a bounded chance after the FUSION kernel.
+- Repeated soundness tests and froze a separate fresh panel. The original pilot remains recorded and is not relabelled as blind validation of this revision.
+
+## 0.1.0 — 2026-11-25
+
+- Established DRNAS CORE and the continuing `development/drnas-core` branch.
+- Integrated pinned AFFINE23, UNIFIED3, UNIFIED8 factor reasoning, FUSION1 and GENERAL14 contract/memory kernels in one native executable.
+- Added a checked cross-kernel RUP ledger, original-model acceptance, evidence composition and bounded serial scheduling.
+- Added independent model, RUP, symbolic and capacity acceptance, external timeout, provenance and reproducible paired benchmark harness.
+- Added truth-table soundness tests, signed GF(3) reconstructions, exhaustive factor projection checks and negative evidence/input tests.
+- Kept delayed memory optional pending a stable verified gain.

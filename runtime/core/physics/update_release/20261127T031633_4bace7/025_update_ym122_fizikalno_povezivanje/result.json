@@ -1,0 +1,93 @@
+{
+  "status": "ARCHIVE_REPLAY",
+  "claim": "YM122 · povezivanje potencijala i optički model — executable CORE adapter",
+  "certificate": {
+    "component": "ym122_fizikalno_povezivanje",
+    "archive_sha256": "b1388ea797ebc829634e622a220c7e6fef5655739cfacb5bc85907c88de939f6",
+    "source_library_version": "0",
+    "products": {
+      "summary.json": {
+        "path": "replay/summary.json",
+        "sha256": "7528a306bf18cd05c7b42dad142f338f87e4ca243620b4f70d8775854084c553",
+        "bytes": 860
+      },
+      "gaussian_summary.json": {
+        "path": "replay/gaussian_summary.json",
+        "sha256": "5f978ecb38eb88519bbc8dc2052ab184d08f861bc7ddbd7e7e857541346a5836",
+        "bytes": 695
+      },
+      "verification.json": {
+        "path": "replay/verification.json",
+        "sha256": "2202d3b02a905d57cf7bf4bfd03a03080b498bf35a50d454f6b06d18350546e6",
+        "bytes": 312
+      },
+      "matches.csv": {
+        "path": "replay/matches.csv",
+        "sha256": "091378ea70219bc5424dd0ba6d5136b7a17d270c56b1890407b900ff8150956d",
+        "bytes": 679
+      },
+      "gravity.csv": {
+        "path": "replay/gravity.csv",
+        "sha256": "06575455d4c65abcf4ec17a36c6265954be125f0bdc1a26387a4ad34b02b90a8",
+        "bytes": 839
+      },
+      "optical.csv": {
+        "path": "replay/optical.csv",
+        "sha256": "86279445c6a50ea1221ffbdfdd20d303fde95141f2a80134e3545aeeb907ca57",
+        "bytes": 46451
+      },
+      "gaussian.csv": {
+        "path": "replay/gaussian.csv",
+        "sha256": "4d02ac86158dafcc6c214b2a668fb1c6d88b183db3ea5bd4fe069558060d768c",
+        "bytes": 135571
+      }
+    },
+    "steps": [
+      {
+        "argv": [
+          "@python",
+          "run.py"
+        ],
+        "returncode": 0,
+        "seconds": 1.484770668001147
+      },
+      {
+        "argv": [
+          "@python",
+          "gaussian.py"
+        ],
+        "returncode": 0,
+        "seconds": 1.3562441939993732
+      },
+      {
+        "argv": [
+          "@python",
+          "verify.py"
+        ],
+        "returncode": 0,
+        "seconds": 1.2670142460010538
+      }
+    ],
+    "removed_archived_outputs": {
+      "summary.json": "7528a306bf18cd05c7b42dad142f338f87e4ca243620b4f70d8775854084c553",
+      "gaussian_summary.json": "5f978ecb38eb88519bbc8dc2052ab184d08f861bc7ddbd7e7e857541346a5836",
+      "verification.json": "2202d3b02a905d57cf7bf4bfd03a03080b498bf35a50d454f6b06d18350546e6",
+      "matches.csv": "091378ea70219bc5424dd0ba6d5136b7a17d270c56b1890407b900ff8150956d",
+      "gravity.csv": "06575455d4c65abcf4ec17a36c6265954be125f0bdc1a26387a4ad34b02b90a8",
+      "optical.csv": "86279445c6a50ea1221ffbdfdd20d303fde95141f2a80134e3545aeeb907ca57",
+      "gaussian.csv": "4d02ac86158dafcc6c214b2a668fb1c6d88b183db3ea5bd4fe069558060d768c"
+    },
+    "validation_scope": "Source replay plus component-specific audit; original scientific assumptions and synthetic fixtures remain in force"
+  },
+  "assumptions": [
+    "Original source archive unchanged; original licences and assumptions apply",
+    "Expected outputs deleted before execution; no old output accepted as a new run",
+    "Re-execution of known synthetic fixtures, not a new blind panel or physical validation",
+    "All subprocesses share the external CORE process-group deadline"
+  ],
+  "metrics": {
+    "steps_executed": 3,
+    "fresh_products": 7,
+    "native_operator_bridge": false
+  }
+}

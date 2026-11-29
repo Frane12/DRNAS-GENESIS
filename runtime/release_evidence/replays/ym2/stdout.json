@@ -1,0 +1,60 @@
+{
+  "module": "ym2",
+  "archive_sha256": "f43c87db55faf937a282ff94f7548af78661ce9fd27fa1d5816fc11a98a6adda",
+  "status": "UNKNOWN",
+  "physical_validation": false,
+  "verified_claims": [],
+  "nhc": {
+    "state": "NO_GENERAL_RESEARCH_VERIFIER"
+  },
+  "nemesis": {
+    "state": "NO_GENERAL_RESEARCH_CHALLENGE"
+  },
+  "stages": [
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "ym2.py"
+      ],
+      "returncode": 0,
+      "seconds": 1.7223789570002737,
+      "log": "stage_00.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "verify.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.41669458500018663,
+      "log": "stage_01.log"
+    }
+  ],
+  "execution_kind": "RESEARCH_REPLAY",
+  "research_state": "COMPLETED",
+  "fresh_products": [
+    {
+      "path": "verification.json",
+      "sha256": "6a3a9671976cf6e7a7feedc3a04ce36e38c30e53dee26cb3f9e191943b3af8ae",
+      "bytes": 3203,
+      "changed_bytes": false
+    },
+    {
+      "path": "results.json",
+      "sha256": "c48682cebdf168eab1c22beb9aa2f62ffd3a2cd011331be779c23b6ffff0b78e",
+      "bytes": 17041,
+      "changed_bytes": true
+    },
+    {
+      "path": "__pycache__/ym2.cpython-312.pyc",
+      "sha256": "67d6af2f1b4da59c1e693e287249c788f32b355a10a01269e075236d9110ce36",
+      "bytes": 13383,
+      "changed_bytes": true
+    }
+  ],
+  "retained_inputs": "Original archived inputs are present; prior outputs are never NHC evidence.",
+  "integration_version": "0.31.0",
+  "request_sha256": "d5bfa1e1ca55771bf91b27939a8f2070f983e79a2677c03688864f295ae525d5",
+  "elapsed_s": 2.1623006340000757,
+  "work": "/workspace/scratch/29260dd54a60/validation/ym_panel/ym2/runs/20261128T113846_20577832"
+}

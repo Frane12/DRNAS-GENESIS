@@ -1,0 +1,32 @@
+{
+  "status": "ARCHIVE_REPLAY",
+  "claim": "dg5 original source replay",
+  "certificate": {
+    "module": "dg5",
+    "scripts": [
+      "dg5.py",
+      "refine.py"
+    ],
+    "results": "replay_results.json",
+    "checks": {
+      "dg4_memory_loaded": true,
+      "positive_BAO_covariance": true,
+      "lcdm_growth_reference": true,
+      "lcdm_k_independence": true,
+      "rk4_convergence_viable": true,
+      "affine_lagrangian_density": true,
+      "affine_lagrangian_pressure": true,
+      "all_finite_growth": true
+    },
+    "source_files": 11
+  },
+  "assumptions": [
+    "original archived premises apply",
+    "replayed assertions are not an independent formal proof",
+    "no new data; source unchanged"
+  ],
+  "metrics": {
+    "scripts_executed": 2,
+    "checks_pass": true
+  }
+}

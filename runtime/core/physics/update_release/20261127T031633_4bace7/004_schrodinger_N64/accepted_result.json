@@ -1,0 +1,37 @@
+{
+  "status": "NUMERICAL_CHECK",
+  "claim": "Periodic free Schrodinger evolution: finite differences vs Fourier evolution",
+  "certificate": {
+    "N": 64,
+    "file": "evolution.npz",
+    "sha256": "a08fd70617f53422a43854e12b4661def0a92ef84c282a1c1655dc9fb2426667",
+    "error": 0.015537926394184403,
+    "norm_drift": 2.886579864025407e-15,
+    "energy_drift": 4.385402905739406e-15
+  },
+  "assumptions": [
+    "free nonrelativistic scalar wavefunction",
+    "periodic finite box",
+    "dimensionless hbar=m=1",
+    "grid convergence is numerical evidence"
+  ],
+  "metrics": {
+    "N": 64,
+    "error": 0.015537926394184403,
+    "norm_drift": 2.886579864025407e-15,
+    "energy_drift": 4.385402905739406e-15
+  },
+  "suggested_refinement": 128,
+  "audit": {
+    "accepted": true,
+    "checks": 6,
+    "failed_indices": [],
+    "scope": "independent discrete Fourier/CN comparison; floating-point validation, no continuum proof"
+  },
+  "id": "schrodinger_N64",
+  "kind": "evolution",
+  "task_hash": "d10c93fe662e5bb9e18f756436ab3383e8f8bc2d242e59ef0e417dff766859cf",
+  "source_hash": "bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770",
+  "elapsed_s": 0.7599049870004819,
+  "work": "20261127T031633_4bace7/004_schrodinger_N64"
+}

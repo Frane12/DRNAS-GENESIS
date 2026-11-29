@@ -1,0 +1,165 @@
+{
+  "module": "ym127_univerzalna_jezgra",
+  "archive_sha256": "267f4fbceace473686cde5bb43ad1d5a0869cddcc198e80ac6f98d354d15898a",
+  "status": "UNKNOWN",
+  "physical_validation": false,
+  "verified_claims": [],
+  "nhc": {
+    "state": "NO_GENERAL_RESEARCH_VERIFIER"
+  },
+  "nemesis": {
+    "state": "NO_GENERAL_RESEARCH_CHALLENGE"
+  },
+  "stages": [
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "make_catalog.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.03237001000024975,
+      "log": "stage_00.log"
+    },
+    {
+      "argv": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "engine.cpp",
+        "-o",
+        "engine"
+      ],
+      "returncode": 0,
+      "seconds": 3.4268863040001634,
+      "log": "stage_01.log"
+    },
+    {
+      "argv": [
+        "./engine"
+      ],
+      "returncode": 0,
+      "seconds": 0.1683914189998177,
+      "log": "stage_02.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "verify.py"
+      ],
+      "returncode": 0,
+      "seconds": 3.8779678640003112,
+      "log": "stage_03.log"
+    }
+  ],
+  "execution_kind": "RESEARCH_REPLAY",
+  "research_state": "COMPLETED",
+  "fresh_products": [
+    {
+      "path": "derived.tsv",
+      "sha256": "52e1ce999d5b5cbb30897bd0a711a3cce5f015cfbaad188724e5abafa3477e68",
+      "bytes": 100416,
+      "changed_bytes": false
+    },
+    {
+      "path": "routes.tsv",
+      "sha256": "a781d9fdc68964de31a1a906c141922d28fdbcd5761d910034513b61a5a47904",
+      "bytes": 150101,
+      "changed_bytes": false
+    },
+    {
+      "path": "processes.tsv",
+      "sha256": "82915471e415f21e7f8d2e7ef7144dc90d6ada98aef408e3e6789e544b002fba",
+      "bytes": 1481,
+      "changed_bytes": false
+    },
+    {
+      "path": "best.tsv",
+      "sha256": "7d99afea400590c00b316e357649c36fd74058486efcbf065d3ccf58016ec15b",
+      "bytes": 298,
+      "changed_bytes": false
+    },
+    {
+      "path": "carriers.tsv",
+      "sha256": "9f653a7ccb0ac4fa06ab340ce45212f9f2703fb0b73b29c68c6774b1ed469ed8",
+      "bytes": 159,
+      "changed_bytes": false
+    },
+    {
+      "path": "plan_checks.tsv",
+      "sha256": "564225420f1da5b14513d1ea9fd66816837edcc26d59ab2650898ef350c66b04",
+      "bytes": 326,
+      "changed_bytes": false
+    },
+    {
+      "path": "objects.tsv",
+      "sha256": "f884b7c5a3022b11ccdf9a1681e9db920a0ba89155d0e4c673dea08fe82a8347",
+      "bytes": 4048,
+      "changed_bytes": false
+    },
+    {
+      "path": "verification.json",
+      "sha256": "363fb1c1d7108ab095877595c1fc6d59c9922735472c5245f84b3b63cb308ad3",
+      "bytes": 430,
+      "changed_bytes": false
+    },
+    {
+      "path": "resources.tsv",
+      "sha256": "74ee29e4ab83b5e750fe32670fc7c501c7b286c34bba7ec94a25308c340e8097",
+      "bytes": 159,
+      "changed_bytes": false
+    },
+    {
+      "path": "cycles.tsv",
+      "sha256": "b16c77231500de52b9accbbe6c729b9abb364ecd5a30455bff0fe34ddcd02ef6",
+      "bytes": 67587,
+      "changed_bytes": false
+    },
+    {
+      "path": "definitions.tsv",
+      "sha256": "67732b3eb51528b25f24fed44385b91a492db26ee9af5c449a8e3c97d3e4e38b",
+      "bytes": 214812,
+      "changed_bytes": false
+    },
+    {
+      "path": "anomalies.tsv",
+      "sha256": "bc46ad150a6e16407b8f2a09e40fddc5218bfff34331b2463ada31eb888e18fb",
+      "bytes": 497,
+      "changed_bytes": false
+    },
+    {
+      "path": "pending_processes.tsv",
+      "sha256": "effdb5d4726da602f102bc7b9e46ca366fa7e68a8d1b29dba4193c3c5ac0b768",
+      "bytes": 1159,
+      "changed_bytes": false
+    },
+    {
+      "path": "ledger.tsv",
+      "sha256": "54d06f06d914e7641fe8d2dc2f025208c4f54ddf5aee2a25e3fff872c46e06de",
+      "bytes": 671399,
+      "changed_bytes": false
+    },
+    {
+      "path": "engine",
+      "sha256": "56c4e830edc71d134ffe180943e2c9f5e7b5ef5b6b9fd95bb9287c6da1ba2001",
+      "bytes": 123304,
+      "changed_bytes": true
+    },
+    {
+      "path": "definition_analysis.tsv",
+      "sha256": "6d56bdd87fe54287ccf43e3cb1c67f5a49454709ba7ad9e2081d03f0bb7c6781",
+      "bytes": 340403,
+      "changed_bytes": false
+    },
+    {
+      "path": "relations.tsv",
+      "sha256": "e99f618baafe7f13de29ba777ffd154ca35cb30f7ed909cc4e22a04bd83cc033",
+      "bytes": 949,
+      "changed_bytes": false
+    }
+  ],
+  "retained_inputs": "Original archived inputs are present; prior outputs are never NHC evidence.",
+  "integration_version": "0.31.0",
+  "request_sha256": "48a9049eac65fbc7dfa18932b6a03e362352aa34267deb777ef53c2538e4b525",
+  "elapsed_s": 7.5345657430002575,
+  "work": "/workspace/scratch/29260dd54a60/validation/ym_panel/ym127_univerzalna_jezgra/runs/20261128T113933_e43edf3b"
+}

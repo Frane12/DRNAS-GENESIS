@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "action": "execute",
+  "user_message": "Provjeri strukturu zadanih bilanci.",
+  "summary": "PCMAX-inspired affine structure",
+  "assumptions": [
+    "Racionalne afine premise; jedinice su prethodno usklađene."
+  ],
+  "task": {
+    "kind": "genesis",
+    "engine": "structure",
+    "task": {
+      "mode": "balance",
+      "rows": [
+        {
+          "a": {
+            "dM1": 1,
+            "q12": 1
+          },
+          "b": 0,
+          "sense": "="
+        },
+        {
+          "a": {
+            "dM2": 1,
+            "q12": -1,
+            "q23": 1
+          },
+          "b": 0,
+          "sense": "="
+        },
+        {
+          "a": {
+            "dM3": 1,
+            "q23": -1
+          },
+          "b": 0,
+          "sense": "="
+        }
+      ]
+    }
+  }
+}

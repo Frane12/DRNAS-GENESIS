@@ -1,0 +1,378 @@
+{
+  "drnas_carnot01_results.json": {
+    "seed": 20261127,
+    "exact": {
+      "candidates": 1001,
+      "energy_only_supercarnot": 500,
+      "supercarnot_with_nonnegative_entropy": 0,
+      "example_55_percent_entropy": "-1/6",
+      "hybrid_example": {
+        "heat": 600,
+        "additional_ideal_work": 400,
+        "work_out": 700,
+        "efficiency": 0.7
+      },
+      "fluctuation_control": {
+        "nominal_efficiency": 0.6,
+        "p_forward": 0.18556271766348498,
+        "p_reverse": 0.2266468151658774,
+        "mean_work_over_hot_gap": -0.024650458501435466
+      }
+    },
+    "two_level": {
+      "candidates": 1000000,
+      "engines": 534204,
+      "violations": 0,
+      "closest": {
+        "Th": 1085,
+        "Tc": 310,
+        "eta": 0.7142853909906146,
+        "carnot": 0.7142857142857143,
+        "work_over_kB": 0.00020570569425595363,
+        "gap": 3.2329509969120096e-07
+      },
+      "max_energy_residual": 4.547473508864641e-13
+    },
+    "networks": {
+      "candidates": 20000,
+      "engines": 1285,
+      "violations": 0,
+      "bad_energy": 0,
+      "bad_stationarity": 0,
+      "max_energy_residual": 2.7284841053187847e-12,
+      "max_stationarity_residual": 1.7763568394002505e-15,
+      "min_entropy_rate": 4.764537830351419e-08,
+      "closest": {
+        "states": 3,
+        "Th": 849.1484212337748,
+        "Tc": 346.7069942161446,
+        "eta": 0.5903735767139152,
+        "carnot": 0.5917003605654771,
+        "gap": 0.0013267838515619301,
+        "entropy_rate": 8.275974949824836e-07,
+        "energy_residual": 2.2190582704695316e-13,
+        "energies_over_kB": [
+          0.0,
+          1692.5662684545214,
+          999.246401731084
+        ],
+        "edges": [
+          {
+            "i": 0,
+            "j": 1,
+            "type": 1,
+            "rate_forward": 0.11680904760018239,
+            "rate_backward": 0.857303430160221
+          },
+          {
+            "i": 0,
+            "j": 2,
+            "type": 3,
+            "rate_forward": 3.7618288792756616,
+            "rate_backward": 3.7618288792756616
+          },
+          {
+            "i": 1,
+            "j": 2,
+            "type": 2,
+            "rate_forward": 0.4948730253225653,
+            "rate_backward": 0.0669919651129599
+          }
+        ],
+        "stationary": [
+          0.46816350117577266,
+          0.06363903223736302,
+          0.46819746658686423
+        ],
+        "Qh_over_kB": 0.21626268615381866,
+        "Qc_over_kB": -0.08858691061965172,
+        "W_over_kB": 0.12767577553438883
+      }
+    },
+    "runtime_s": 0.08817916099997092
+  },
+  "drnas_carnot01_verification.json": {
+    "efficiency": "0.590373576712889196837904963026",
+    "carnot": "0.591700360565477123520291747141",
+    "gap": "0.00132678385258792668238678411497",
+    "entropy_from_currents": "0.000000827597494982516994358010271241",
+    "entropy_from_baths": "0.000000827597494982514441618411814062",
+    "energy_residual": "4.86173068582901695870630004202e-60",
+    "local_detailed_balance_serialization_error": "3.86869072795987413670285524309e-17"
+  },
+  "drnas_carnot02_results.json": {
+    "seed": 2026112702,
+    "initial_states_per_family": 50000,
+    "temperature_H": 600.0,
+    "temperature_C": 300.0,
+    "results": [
+      {
+        "family": "independent_Gibbs",
+        "initial_states": 50000,
+        "protocols": 1200000,
+        "work_engines": 6192,
+        "conventional_engines": 6192,
+        "apparent_above_carnot": 0,
+        "above_with_nonnegative_Qc": 0,
+        "above_without_consuming_correlations": 0,
+        "resource_bound_violations": 0,
+        "max_abs_entropy_identity_residual": 5.329070518200751e-15,
+        "max_eta_conventional": 0.4999592943880503,
+        "min_relative_entropy": -1.3006312786440322e-16,
+        "best_excess": null
+      },
+      {
+        "family": "classical_correlated",
+        "initial_states": 50000,
+        "protocols": 1200000,
+        "work_engines": 75374,
+        "conventional_engines": 60354,
+        "apparent_above_carnot": 63394,
+        "above_with_nonnegative_Qc": 48374,
+        "above_without_consuming_correlations": 0,
+        "resource_bound_violations": 0,
+        "max_abs_entropy_identity_residual": 5.329070518200751e-15,
+        "max_eta_conventional": 1.0000000000003189,
+        "min_relative_entropy": -1.4055139618167144e-16,
+        "best_excess": {
+          "index": 4193,
+          "permutation": [
+            0,
+            3,
+            1,
+            2
+          ],
+          "eh_K": 710.1772498339391,
+          "ec_K": 309.2439415018208,
+          "ph": 0.2344003647839801,
+          "pc": 0.2629264907109933,
+          "initial_diagonal": [
+            0.7366886850700163,
+            0.0289109501460037,
+            0.000384824218990526,
+            0.23401554056498958
+          ],
+          "initial_spectrum": [
+            0.7366886850700163,
+            0.0289109501460037,
+            0.000384824218990526,
+            0.23401554056498958
+          ],
+          "final_diagonal": [
+            0.7366886850700163,
+            0.23401554056498958,
+            0.0289109501460037,
+            0.000384824218990526
+          ],
+          "coherence": null,
+          "Qh_over_kB": 145.66061395207188,
+          "Qc_over_kB": -8.821531617446835,
+          "W_over_kB": 154.4821455695187,
+          "eta": 1.0605622300915845,
+          "excess_W_over_kB": 81.65183859348276,
+          "I_initial": 0.450160696463769,
+          "I_final": 0.006350588678458613,
+          "D_h": 0.16948561230512849,
+          "D_c": 0.0021517001685727663,
+          "delta_I": -0.4438101077853104,
+          "resource_upper_bound_over_kB": 133.14303233559312
+        }
+      },
+      {
+        "family": "quantum_X_state",
+        "initial_states": 50000,
+        "protocols": 1200000,
+        "work_engines": 209281,
+        "conventional_engines": 93129,
+        "apparent_above_carnot": 186371,
+        "above_with_nonnegative_Qc": 70219,
+        "above_without_consuming_correlations": 0,
+        "resource_bound_violations": 0,
+        "max_abs_entropy_identity_residual": 5.329070518200751e-15,
+        "max_eta_conventional": 0.9999975503602408,
+        "min_relative_entropy": -7.814087354331072e-17,
+        "best_excess": {
+          "index": 13263,
+          "permutation": [
+            3,
+            1,
+            2,
+            0
+          ],
+          "eh_K": 657.6526794832089,
+          "ec_K": 354.69426473437494,
+          "ph": 0.2504736404603191,
+          "pc": 0.23463634924066454,
+          "initial_diagonal": [
+            0.7423230961015259,
+            0.007203263438154889,
+            0.023040554657809464,
+            0.22743308580250965
+          ],
+          "initial_spectrum": [
+            0.005538756163772043,
+            0.01011576319020377,
+            0.02470506193219231,
+            0.9596404187138318
+          ],
+          "final_diagonal": [
+            0.9596404187138318,
+            0.01011576319020377,
+            0.02470506193219231,
+            0.005538756163772043
+          ],
+          "coherence": [
+            0.3989001594201058,
+            -0.005397394826034872
+          ],
+          "Qh_over_kB": 144.83473278002904,
+          "Qc_over_kB": -77.67159914184704,
+          "W_over_kB": 222.5063319218761,
+          "eta": 1.5362774360195253,
+          "excess_W_over_kB": 150.08896553186156,
+          "I_initial": 0.9014641700046561,
+          "I_final": 0.009986983854151837,
+          "D_h": 0.1858749873892667,
+          "D_c": 0.2053056469883659,
+          "delta_I": -0.8914771861505042,
+          "resource_upper_bound_over_kB": 267.44315584515124
+        }
+      }
+    ],
+    "simple_example": {
+      "Th": 600.0,
+      "Tc": 300.0,
+      "p_hot": 0.4,
+      "p_cold": 0.4,
+      "eh_K": 243.27906486489854,
+      "ec_K": 121.63953243244927,
+      "initial": [
+        0.2,
+        0.4,
+        0.4,
+        0.0
+      ],
+      "final": [
+        0.4,
+        0.4,
+        0.2,
+        0.0
+      ],
+      "Qh_over_kB": 48.65581297297971,
+      "Qc_over_kB": 0.0,
+      "W_over_kB": 48.65581297297971,
+      "eta": 1.0,
+      "carnot": 0.5,
+      "I_initial": 0.29110316603236885,
+      "I_final": 0.1184939225613002,
+      "delta_I": -0.17260924347106865,
+      "D_h": 0.09151622184943578,
+      "resource_upper_bound_over_kB": 51.782773041320596,
+      "reverse_work_input_over_kB": 48.65581297297971,
+      "net_work_exact_reverse": 0.0
+    },
+    "runtime_s": 0.722141049000129
+  },
+  "drnas_carnot03_results.json": {
+    "seed": 2026112703,
+    "initial_states": 128,
+    "permutations_per_state": 40320,
+    "Th": 600.0,
+    "Tc": 300.0,
+    "counts": {
+      "protocols": 5160960,
+      "engines": 331600,
+      "apparent_above_carnot": 290480,
+      "above_with_nonnegative_Qc": 166848,
+      "above_with_memory_marginal_unchanged": 0,
+      "above_without_memory_entropy_increase": 0,
+      "above_after_memory_free_energy_accounting": 0,
+      "engine_memory_unchanged": 133
+    },
+    "max_identity_residual": 2.6645352591003757e-15,
+    "best_conventional": {
+      "initial_probabilities": [
+        0.41248187813941134,
+        0.0,
+        0.3892425755691293,
+        0.0,
+        0.10201144463675194,
+        0.0,
+        0.09626410165470749,
+        0.0
+      ],
+      "final_probabilities": [
+        0.41248187813941134,
+        0.10201144463675194,
+        0.3892425755691293,
+        0.09626410165470749,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "permutation": [
+        0,
+        4,
+        2,
+        6,
+        1,
+        3,
+        5,
+        7
+      ],
+      "eh_K": 838.2643582291815,
+      "ec_K": 17.396860852994916,
+      "initial_marginals": [
+        0.19827554629145944,
+        0.4855066772238367,
+        0.0
+      ],
+      "final_marginals": [
+        0.0,
+        0.4855066772238368,
+        0.19827554629145944
+      ],
+      "Qh_K": 166.20732356455062,
+      "Qc_K": 9.657197737597498e-16,
+      "W_K": 166.20732356455062,
+      "eta": 1.0,
+      "excess_K": 83.10366178227531,
+      "delta_S_memory": 0.49800251002108553,
+      "ideal_memory_restoration_free_energy_K": 149.40075300632566,
+      "net_excess_K": -66.29709122405035
+    },
+    "simple_memory_example": {
+      "Qh_K": 97.31162594595946,
+      "Qc_K": 0,
+      "W_K": 97.31162594595946,
+      "efficiency": 1.0,
+      "memory_initial_excitation": 0.0,
+      "memory_final_excitation": 0.4,
+      "min_isothermal_reset_work_K": 201.90350010277695,
+      "net_work_K": -104.59187415681748
+    },
+    "runtime_s": 0.5101475689998551
+  },
+  "drnas_carnot23_verification.json": {
+    "classical_correlated": {
+      "work": "154.48214556951871946",
+      "eta_ratio": "1.0605622300915844407",
+      "delta_I": "-0.44381010778531044027",
+      "identity_residual": "-8.5080287002007796777e-62",
+      "resource_bound_margin": "51.491193742110356124"
+    },
+    "quantum_X_state": {
+      "work": "222.50633192187604488",
+      "eta_ratio": "1.5362774360195249364",
+      "delta_I": "-0.89147718615050406425",
+      "identity_residual": "9.7234613716580339174e-62",
+      "resource_bound_margin": "117.35419031328969126"
+    },
+    "memory": {
+      "work": "166.20732356455060206",
+      "reset_cost": "149.40075300632567817",
+      "net_excess": "-66.297091224050377141"
+    }
+  }
+}

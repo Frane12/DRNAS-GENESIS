@@ -1,0 +1,52 @@
+joule_power True DERIVED current**2*resistance 7 0.01
+capacitor_charge_energy True DERIVED charge**2/(2*capacitance) 7 0.01
+photon_wavelength True DERIVED hplanck*wave_v/lambda_w 7 0.012
+photon_hbar_wavelength True DERIVED 2*pi*hbar*wave_v/lambda_w 1264 0.437
+photon_period True DERIVED hplanck/period 7 0.008
+oscillation_period True DERIVED 2*pi*sqrt(m)/sqrt(ks) 36 0.036
+gravity_acceleration True DERIVED G*Mbody/r**2 12 0.016
+escape_speed True DERIVED sqrt(2)*sqrt(G)*sqrt(Mbody)/sqrt(r) 7 0.01
+buoyancy_gravity True DERIVED G*Mbody*rho*volume/r**2 34 0.044
+relativistic_energy True DERIVED c**2*gamma*m 7 0.007
+reversible_engine_work True DERIVED (-Qhot*Tcold + Qhot*Thot)/Thot 7 0.013
+gray_surface_power True DERIVED area*emissivity*sigma*temp**4 7 0.008
+gas_mass True DERIVED Rg*m*temp/(mass_molar*volume) 8 0.012
+gas_constant_relation False UNKNOWN None 2500 1.914
+vacuum_alpha True DERIVED echarge**2*sqrt(mu0)/(4*pi*sqrt(eps0)*hbar) 7 0.013
+rotational_energy_momentum True DERIVED angular_momentum**2/(2*inertia) 7 0.009
+kinetic_momentum True DERIVED p**2/(2*m) 7 0.009
+light_energy_density True DERIVED c*efield**2*eps0 7 0.009
+velocity_from_position True
+position_from_velocity True
+inverse_square_limit True
+phase_taylor True
+expand_energy True
+factor_energy True
+substitute_velocity True
+gradient_potential True
+laplacian_potential True
+divergence_velocity True
+curl_velocity True
+jacobian True
+dot True
+cross True
+matrix_multiplication True
+determinant True
+trace True
+wrong_addition True
+unsafe_division True
+dimensionful_exponential True
+dimensionful_log True
+invalid_sqrt True
+invalid_limit True
+bad_substitution True
+negative_positive_substitution True
+unsafe_syntax True
+bad_laplacian True
+missing_law_conditions True
+excluded_law True
+no_energy_from_unrelated_laws True
+tampered_expression True
+tampered_catalog True
+tampered_trace True
+SUMMARY {'derivation': {'passed': 17, 'total': 18}, 'operator': {'passed': 17, 'total': 17}, 'negative': {'passed': 16, 'total': 16}}

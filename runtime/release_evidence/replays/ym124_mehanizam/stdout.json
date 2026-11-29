@@ -1,0 +1,84 @@
+{
+  "module": "ym124_mehanizam",
+  "archive_sha256": "f14e8c7a82ba299e31c7a29382c2170783364bc1c25e80fdad29f45113514879",
+  "status": "UNKNOWN",
+  "physical_validation": false,
+  "verified_claims": [],
+  "nhc": {
+    "state": "NO_GENERAL_RESEARCH_VERIFIER"
+  },
+  "nemesis": {
+    "state": "NO_GENERAL_RESEARCH_CHALLENGE"
+  },
+  "stages": [
+    {
+      "argv": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "search.cpp",
+        "-o",
+        "search"
+      ],
+      "returncode": 0,
+      "seconds": 0.7205511030001617,
+      "log": "stage_00.log"
+    },
+    {
+      "argv": [
+        "./search"
+      ],
+      "returncode": 0,
+      "seconds": 1.3684689930000786,
+      "log": "stage_01.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "verify.py"
+      ],
+      "returncode": 0,
+      "seconds": 1.2701301279998916,
+      "log": "stage_02.log"
+    }
+  ],
+  "execution_kind": "RESEARCH_REPLAY",
+  "research_state": "COMPLETED",
+  "fresh_products": [
+    {
+      "path": "YM124/cam_profile.csv",
+      "sha256": "5e38a519e35f76d2399c06bfd37ff895b2abb548fa56a0686496d1f5a52906a7",
+      "bytes": 17008,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM124/audit.json",
+      "sha256": "015f9490aa520dd486f4f0865a0eb6af43437a8cf612964118aee109c278d785",
+      "bytes": 903,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM124/tolerances.csv",
+      "sha256": "8b5cca5665f049d8120f6721fffbe7c6d4f66e937c5eaf47d32688d4b833bd02",
+      "bytes": 1121,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM124/search",
+      "sha256": "9bbb9e365bb4e87bf4741fad5e0dd0e02582ca5971b580579d6e2bccb9ed8549",
+      "bytes": 21720,
+      "changed_bytes": true
+    },
+    {
+      "path": "YM124/results.csv",
+      "sha256": "d1246b809f0c6e78025a66787f390090397b56c50cc63ac550addd8dba9045c5",
+      "bytes": 9482682,
+      "changed_bytes": false
+    }
+  ],
+  "retained_inputs": "Original archived inputs are present; prior outputs are never NHC evidence.",
+  "integration_version": "0.31.0",
+  "request_sha256": "c3e11ecef61d8f0af4a94871dfbd7e4bce3cee185d1fc9a8e9e96e8180344b84",
+  "elapsed_s": 3.4085453659999985,
+  "work": "/workspace/scratch/29260dd54a60/validation/ym_panel/ym124_mehanizam/runs/20261128T113927_539e819d"
+}

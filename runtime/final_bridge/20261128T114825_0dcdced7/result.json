@@ -1,0 +1,586 @@
+{
+  "status": "COMPLETED",
+  "scope": "Fresh YM130 polynomial candidates: exact energy conservation plus positive finite Hessian at origin. No trajectory, efficiency or physical validity claim.",
+  "verified_claims": [],
+  "physical_validation": false,
+  "research": {
+    "module": "ym130_adaptivno_istrazivanje",
+    "archive_sha256": "81a904d0be2cfcb222bca591bfcbaa3b4a5432e37e55af323743b8af7c5f9405",
+    "status": "UNKNOWN",
+    "physical_validation": false,
+    "verified_claims": [],
+    "nhc": {
+      "state": "NO_GENERAL_RESEARCH_VERIFIER"
+    },
+    "nemesis": {
+      "state": "NO_GENERAL_RESEARCH_CHALLENGE"
+    },
+    "stages": [
+      {
+        "argv": [
+          "g++",
+          "-std=c++17",
+          "-O2",
+          "engine.cpp",
+          "-o",
+          "engine"
+        ],
+        "returncode": 0,
+        "seconds": 1.622345697000128,
+        "log": "stage_00.log"
+      },
+      {
+        "argv": [
+          "./engine"
+        ],
+        "returncode": 0,
+        "seconds": 0.5155312359997879,
+        "log": "stage_01.log"
+      },
+      {
+        "argv": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "verify.py"
+        ],
+        "returncode": 0,
+        "seconds": 5.8863139949999095,
+        "log": "stage_02.log"
+      }
+    ],
+    "execution_kind": "RESEARCH_REPLAY",
+    "research_state": "COMPLETED",
+    "fresh_products": [
+      {
+        "path": "resolved.csv",
+        "sha256": "95b6e3fd390046a3b4c8adedab4aa741f50baa08a89c9c4af67883183716224e",
+        "bytes": 5821,
+        "changed_bytes": false
+      },
+      {
+        "path": "sensitivity.csv",
+        "sha256": "d5a0703bcdda680ea6f201cfde8f3fb2621929c80a9620ad8393c5141a724262",
+        "bytes": 541,
+        "changed_bytes": false
+      },
+      {
+        "path": "generated.csv",
+        "sha256": "dea03a4e7ad845640fe71869c2db77369544c831fc4a51366a93c865d4c66302",
+        "bytes": 218472,
+        "changed_bytes": false
+      },
+      {
+        "path": "policy_trace.csv",
+        "sha256": "83c4c2cffab035e6ad398402c3fc4271c181db34a3ff0496d6ed5c8f1eb379d6",
+        "bytes": 10059,
+        "changed_bytes": false
+      },
+      {
+        "path": "best_trajectory.csv",
+        "sha256": "b095e385e77d2ffb02b8047ee57e6c4ab2a39d2ea1b8f52283fa7fef8459a34e",
+        "bytes": 171711,
+        "changed_bytes": false
+      },
+      {
+        "path": "verification.csv",
+        "sha256": "de8e56c70cb7ef045211bdb8199ab7327ecfb4eb22d28215e01be97b46d1bc78",
+        "bytes": 3226,
+        "changed_bytes": false
+      },
+      {
+        "path": "anomaly_audit.csv",
+        "sha256": "e4c89dbb153e9c4cecda10bdf1fbf97c1843fc217e1381f411bfe54827bf009d",
+        "bytes": 283,
+        "changed_bytes": false
+      },
+      {
+        "path": "engine",
+        "sha256": "1cbb41a218cddf42ef1f762c65c6ffa449c116088e6a8aedebc0e5cfbb551e2e",
+        "bytes": 64912,
+        "changed_bytes": true
+      },
+      {
+        "path": "summary.json",
+        "sha256": "dc6c4789f54994e1b712065e7f426c944a5141395a4b21c6e7aa7561c47bfe85",
+        "bytes": 1072,
+        "changed_bytes": false
+      }
+    ],
+    "retained_inputs": "Original archived inputs are present; prior outputs are never NHC evidence."
+  },
+  "transfers": [
+    {
+      "row_id": "0",
+      "generated_catalog_sha256": "dea03a4e7ad845640fe71869c2db77369544c831fc4a51366a93c865d4c66302",
+      "source_task": {
+        "terms": [
+          [
+            0,
+            2,
+            1
+          ],
+          [
+            1,
+            1,
+            -1
+          ],
+          [
+            2,
+            0,
+            -1
+          ]
+        ],
+        "k": "1/8",
+        "omega": "1/2"
+      },
+      "hamiltonian": {
+        "nhc_version": "0.2.0",
+        "engine": "ym_hamiltonian",
+        "task_sha256": "d9143c467ed9af028482df2b4ca6b003de797653e28650a99a6bf7ea3a613edc",
+        "status": "PASS",
+        "reason": "SCOPED_CERTIFICATES_VERIFIED",
+        "verified_claims": [
+          {
+            "claim": "HAMILTONIAN_CONSERVATION",
+            "scope": "Exact conservation of the stated autonomous polynomial Hamiltonian by its derived canonical vector field; not numerical trajectory, physical device, or efficiency validation.",
+            "candidate_sha256": "2e832c100a299d236cbbc7c8da84052648cb972c68f367e3f3a69915baf152c7",
+            "certificate_sha256": "2e832c100a299d236cbbc7c8da84052648cb972c68f367e3f3a69915baf152c7",
+            "verifier": "ym_hamiltonian",
+            "certificate": {
+              "task_sha256": "d9143c467ed9af028482df2b4ca6b003de797653e28650a99a6bf7ea3a613edc",
+              "status": "HAMILTONIAN_CONSERVATION",
+              "field": [
+                [
+                  [
+                    "1",
+                    [
+                      0,
+                      0,
+                      1,
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  [
+                    "1",
+                    [
+                      0,
+                      0,
+                      0,
+                      1
+                    ]
+                  ]
+                ],
+                [
+                  [
+                    "1/4",
+                    [
+                      0,
+                      3,
+                      0,
+                      0
+                    ]
+                  ],
+                  [
+                    "-1",
+                    [
+                      1,
+                      0,
+                      0,
+                      0
+                    ]
+                  ],
+                  [
+                    "1/4",
+                    [
+                      1,
+                      2,
+                      0,
+                      0
+                    ]
+                  ],
+                  [
+                    "-3/4",
+                    [
+                      2,
+                      1,
+                      0,
+                      0
+                    ]
+                  ],
+                  [
+                    "-1/2",
+                    [
+                      3,
+                      0,
+                      0,
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  [
+                    "-1/4",
+                    [
+                      0,
+                      1,
+                      0,
+                      0
+                    ]
+                  ],
+                  [
+                    "-1/2",
+                    [
+                      0,
+                      3,
+                      0,
+                      0
+                    ]
+                  ],
+                  [
+                    "3/4",
+                    [
+                      1,
+                      2,
+                      0,
+                      0
+                    ]
+                  ],
+                  [
+                    "1/4",
+                    [
+                      2,
+                      1,
+                      0,
+                      0
+                    ]
+                  ],
+                  [
+                    "-1/4",
+                    [
+                      3,
+                      0,
+                      0,
+                      0
+                    ]
+                  ]
+                ]
+              ],
+              "lie": []
+            }
+          }
+        ],
+        "physical_validation": false,
+        "rejected_certificates": 0,
+        "incomplete_checks": 0,
+        "nemesis": {
+          "state": "NOT_SUPPORTED",
+          "tested_points": 0
+        },
+        "proof_stage": {
+          "argv": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+            "/workspace/scratch/29260dd54a60/DRNAS_INTEGRATED_0.31.0/core/physics/genesis_bundle/DRNAS_GENESIS_0_13/run_all.py",
+            "ym_hamiltonian",
+            "/workspace/scratch/29260dd54a60/DRNAS_INTEGRATED_0.31.0/final_bridge/20261128T114825_0dcdced7/bridge_00/task.json",
+            "--seconds",
+            "47.527557390279924",
+            "--nemesis-seconds",
+            "1",
+            "--memory-seconds",
+            "9.833287735919985"
+          ],
+          "returncode": 0,
+          "seconds": 0.4150833290000264,
+          "log": "proof_stderr.log"
+        }
+      },
+      "hessian": {
+        "nhc_version": "0.2.0",
+        "engine": "core_native",
+        "task_sha256": "54d49d8bc42c77d991857cfa38abb4370460d510e059793c7c4a2116111fd340",
+        "status": "PASS",
+        "reason": "SCOPED_CERTIFICATES_VERIFIED",
+        "verified_claims": [
+          {
+            "claim": "PROVED",
+            "scope": "CORE original input only: checked CNF model/refutation or exact operator certificate. THEOREM_APPLIED checks arithmetic premises of an existing analytic theorem, not its formal proof. No continuum or empirical claim.",
+            "candidate_sha256": "64c4f3ff23dc8b8d799e061029d8bad54a0a17c94c9dadb98e59b08d98e1de31",
+            "certificate_sha256": "64c4f3ff23dc8b8d799e061029d8bad54a0a17c94c9dadb98e59b08d98e1de31",
+            "verifier": "core_native",
+            "certificate": {
+              "task_sha256": "54d49d8bc42c77d991857cfa38abb4370460d510e059793c7c4a2116111fd340",
+              "status": "PROVED",
+              "exit_code": 30,
+              "evidence": "drnas-op-v1\n8616edce8f830e7010f96a3a064182aef7c1ed94aef57900351e3c73818c5920\npd 0 0\n"
+            }
+          }
+        ],
+        "physical_validation": false,
+        "rejected_certificates": 0,
+        "incomplete_checks": 0,
+        "nemesis": {
+          "state": "NO_WITNESS_FOUND",
+          "tested_points": 109
+        },
+        "proof_stage": {
+          "argv": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+            "/workspace/scratch/29260dd54a60/DRNAS_INTEGRATED_0.31.0/core/physics/genesis_bundle/DRNAS_GENESIS_0_13/run_all.py",
+            "core_native",
+            "/workspace/scratch/29260dd54a60/DRNAS_INTEGRATED_0.31.0/final_bridge/20261128T114825_0dcdced7/bridge_00/core_hessian/task.json",
+            "--seconds",
+            "47.28651016747999",
+            "--nemesis-seconds",
+            "1",
+            "--memory-seconds",
+            "9.783415896719998"
+          ],
+          "returncode": 0,
+          "seconds": 0.266864908000116,
+          "log": "proof_stderr.log"
+        }
+      },
+      "transfer_precondition": "P has no terms of degree < 2; Hessian of k P^2 at 0 is zero."
+    },
+    {
+      "row_id": "12",
+      "generated_catalog_sha256": "dea03a4e7ad845640fe71869c2db77369544c831fc4a51366a93c865d4c66302",
+      "source_task": {
+        "terms": [
+          [
+            0,
+            2,
+            1
+          ],
+          [
+            1,
+            1,
+            -1
+          ],
+          [
+            2,
+            0,
+            1
+          ]
+        ],
+        "k": "1/8",
+        "omega": "1/2"
+      },
+      "hamiltonian": {
+        "nhc_version": "0.2.0",
+        "engine": "ym_hamiltonian",
+        "task_sha256": "f2fa00d19a23f71919acf8eb7b561188d04c3951cf39921c8d2eac2865d07c42",
+        "status": "PASS",
+        "reason": "SCOPED_CERTIFICATES_VERIFIED",
+        "verified_claims": [
+          {
+            "claim": "HAMILTONIAN_CONSERVATION",
+            "scope": "Exact conservation of the stated autonomous polynomial Hamiltonian by its derived canonical vector field; not numerical trajectory, physical device, or efficiency validation.",
+            "candidate_sha256": "72eb2c619d88a9b6fa3966a8c756a142aba4c3e1fc9d24c6f013c0d948927540",
+            "certificate_sha256": "72eb2c619d88a9b6fa3966a8c756a142aba4c3e1fc9d24c6f013c0d948927540",
+            "verifier": "ym_hamiltonian",
+            "certificate": {
+              "task_sha256": "f2fa00d19a23f71919acf8eb7b561188d04c3951cf39921c8d2eac2865d07c42",
+              "status": "HAMILTONIAN_CONSERVATION",
+              "field": [
+                [
+                  [
+                    "1",
+                    [
+                      0,
+                      0,
+                      1,
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  [
+                    "1",
+                    [
+                      0,
+                      0,
+                      0,
+                      1
+                    ]
+                  ]
+                ],
+                [
+                  [
+                    "1/4",
+                    [
+                      0,
+                      3,
+                      0,
+                      0
+                    ]
+                  ],
+                  [
+                    "-1",
+                    [
+                      1,
+                      0,
+                      0,
+                      0
+                    ]
+                  ],
+                  [
+                    "-3/4",
+                    [
+                      1,
+                      2,
+                      0,
+                      0
+                    ]
+                  ],
+                  [
+                    "3/4",
+                    [
+                      2,
+                      1,
+                      0,
+                      0
+                    ]
+                  ],
+                  [
+                    "-1/2",
+                    [
+                      3,
+                      0,
+                      0,
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  [
+                    "-1/4",
+                    [
+                      0,
+                      1,
+                      0,
+                      0
+                    ]
+                  ],
+                  [
+                    "-1/2",
+                    [
+                      0,
+                      3,
+                      0,
+                      0
+                    ]
+                  ],
+                  [
+                    "3/4",
+                    [
+                      1,
+                      2,
+                      0,
+                      0
+                    ]
+                  ],
+                  [
+                    "-3/4",
+                    [
+                      2,
+                      1,
+                      0,
+                      0
+                    ]
+                  ],
+                  [
+                    "1/4",
+                    [
+                      3,
+                      0,
+                      0,
+                      0
+                    ]
+                  ]
+                ]
+              ],
+              "lie": []
+            }
+          }
+        ],
+        "physical_validation": false,
+        "rejected_certificates": 0,
+        "incomplete_checks": 0,
+        "nemesis": {
+          "state": "NOT_SUPPORTED",
+          "tested_points": 0
+        },
+        "proof_stage": {
+          "argv": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+            "/workspace/scratch/29260dd54a60/DRNAS_INTEGRATED_0.31.0/core/physics/genesis_bundle/DRNAS_GENESIS_0_13/run_all.py",
+            "ym_hamiltonian",
+            "/workspace/scratch/29260dd54a60/DRNAS_INTEGRATED_0.31.0/final_bridge/20261128T114825_0dcdced7/bridge_01/task.json",
+            "--seconds",
+            "47.13128192315984",
+            "--nemesis-seconds",
+            "1",
+            "--memory-seconds",
+            "9.751299708239968"
+          ],
+          "returncode": 0,
+          "seconds": 0.41506905799997185,
+          "log": "proof_stderr.log"
+        }
+      },
+      "hessian": {
+        "nhc_version": "0.2.0",
+        "engine": "core_native",
+        "task_sha256": "54d49d8bc42c77d991857cfa38abb4370460d510e059793c7c4a2116111fd340",
+        "status": "PASS",
+        "reason": "SCOPED_CERTIFICATES_VERIFIED",
+        "verified_claims": [
+          {
+            "claim": "PROVED",
+            "scope": "CORE original input only: checked CNF model/refutation or exact operator certificate. THEOREM_APPLIED checks arithmetic premises of an existing analytic theorem, not its formal proof. No continuum or empirical claim.",
+            "candidate_sha256": "64c4f3ff23dc8b8d799e061029d8bad54a0a17c94c9dadb98e59b08d98e1de31",
+            "certificate_sha256": "64c4f3ff23dc8b8d799e061029d8bad54a0a17c94c9dadb98e59b08d98e1de31",
+            "verifier": "core_native",
+            "certificate": {
+              "task_sha256": "54d49d8bc42c77d991857cfa38abb4370460d510e059793c7c4a2116111fd340",
+              "status": "PROVED",
+              "exit_code": 30,
+              "evidence": "drnas-op-v1\n8616edce8f830e7010f96a3a064182aef7c1ed94aef57900351e3c73818c5920\npd 0 0\n"
+            }
+          }
+        ],
+        "physical_validation": false,
+        "rejected_certificates": 0,
+        "incomplete_checks": 0,
+        "nemesis": {
+          "state": "NO_WITNESS_FOUND",
+          "tested_points": 109
+        },
+        "proof_stage": {
+          "argv": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+            "/workspace/scratch/29260dd54a60/DRNAS_INTEGRATED_0.31.0/core/physics/genesis_bundle/DRNAS_GENESIS_0_13/run_all.py",
+            "core_native",
+            "/workspace/scratch/29260dd54a60/DRNAS_INTEGRATED_0.31.0/final_bridge/20261128T114825_0dcdced7/bridge_01/core_hessian/task.json",
+            "--seconds",
+            "46.89019775725997",
+            "--nemesis-seconds",
+            "1",
+            "--memory-seconds",
+            "9.701420225639994"
+          ],
+          "returncode": 0,
+          "seconds": 0.26607523800021227,
+          "log": "proof_stderr.log"
+        }
+      },
+      "transfer_precondition": "P has no terms of degree < 2; Hessian of k P^2 at 0 is zero."
+    }
+  ],
+  "integration_version": "0.31.0",
+  "request_sha256": "a618570c49bb29b9a0c50eddb46a3d83a0f835163d6639b25795e8c8f03a0e83",
+  "elapsed_s": 9.437377319000007,
+  "work": "/workspace/scratch/29260dd54a60/DRNAS_INTEGRATED_0.31.0/final_bridge/20261128T114825_0dcdced7"
+}

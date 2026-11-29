@@ -1,0 +1,86 @@
+{
+  "module": "ym44_rezultati",
+  "archive_sha256": "1a3bb86cebf4e5740c259f7e6b65630a57cfca7ee32221d0f8e388bada2ac049",
+  "status": "UNKNOWN",
+  "physical_validation": false,
+  "verified_claims": [],
+  "nhc": {
+    "state": "NO_GENERAL_RESEARCH_VERIFIER"
+  },
+  "nemesis": {
+    "state": "NO_GENERAL_RESEARCH_CHALLENGE"
+  },
+  "stages": [
+    {
+      "argv": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "check_rup.cpp",
+        "-o",
+        "check-rup"
+      ],
+      "returncode": 0,
+      "seconds": 2.2204582009999285,
+      "log": "stage_00.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "catalog44.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.1645619529999749,
+      "log": "stage_01.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "select44.py",
+        "validate"
+      ],
+      "returncode": 0,
+      "seconds": 0.5162776780002787,
+      "log": "stage_02.log"
+    }
+  ],
+  "execution_kind": "ARCHIVED_DATA_REANALYSIS",
+  "research_state": "COMPLETED",
+  "fresh_products": [
+    {
+      "path": "YM44/results44.json",
+      "sha256": "279c44a6f4ace27c7c6b592d6c3cadc638b1dd1b5658be47a805963da629e00a",
+      "bytes": 43325,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM44/catalog44.json",
+      "sha256": "b9581a9066cc8528ee110db1b2f40243a4f9ec85e969dfef9cd75ceebf66f9e6",
+      "bytes": 4369,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM44/check-rup",
+      "sha256": "243627fe3aae6ac455fbef3ad2057ff782b32c4557a7b29e2ed6b7276026153d",
+      "bytes": 48712,
+      "changed_bytes": true
+    },
+    {
+      "path": "YM44/__pycache__/analyze43.cpython-312.pyc",
+      "sha256": "0c817c05aec43c782531117d251b5d3ad78b166f6a041a1d47f0eea50bc19b2a",
+      "bytes": 26512,
+      "changed_bytes": true
+    },
+    {
+      "path": "YM44/__pycache__/atlas_deduction.cpython-312.pyc",
+      "sha256": "46ba0c94b9c7089f418647307ce60c69f9bfe7bb47dcab6b6f7398edec572790",
+      "bytes": 6536,
+      "changed_bytes": true
+    }
+  ],
+  "retained_inputs": "Original archived inputs are present; prior outputs are never NHC evidence.",
+  "integration_version": "0.31.0",
+  "request_sha256": "d8ff0c855d6f3f9fed3bd4fd90b8fd0f9a5ecf670a137e19e0708167c2807a89",
+  "elapsed_s": 2.9563292180000644,
+  "work": "/workspace/scratch/29260dd54a60/validation/ym_retry2/ym44_rezultati/runs/20261128T114414_7d325de9"
+}
