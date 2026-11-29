@@ -2,12 +2,13 @@
   "schema_version": "1.0",
   "action": "execute",
   "user_message": "IRS-02: samostalno otkrij zakone rekonstrukcije skrivenog stanja iz opažanja i derivacije opažanja, provjeri invarijantne grafove, neopažljive kontrole i Fourierove repove. Ne promiči konačne certifikate u dokaz pune PDE.",
-  "summary": "12 integriranih zadataka za informacijsko podizanje, točnu rekonstrukciju i prepreke univerzalnoj rekonstrukciji.",
+  "summary": "14 integriranih zadataka za informacijsko podizanje, točnu rekonstrukciju, Fourierove repove i dvosmjerne prijenose skrivenih modova.",
   "assumptions": [
     "Normalizirane bezdimenzijske ODE i periodički neforsirani NS s ν=1. ODE modeli su matematičke kontrole, ne empirijski novi zakoni.",
     "U prvom zadatku treća varijabla je brzina promjene prve. Generator dobiva vektorsko polje, ne ciljnu relaciju. Invarijantna razina određuje rekonstrukciju.",
     "Konačni AR08 dokazi vrijede na certificiranom invarijantnom grafu, ne na cijelom prostoru stanja. Stabilnost pojedinog sinusnog polja ne daje uniformnu ogradu za sva početna polja.",
-    "Puni 3D stresni problem ponavlja se neizmijenjen. Generički PDE rekonstruktor još nije implementiran."
+    "Puni 3D stresni problem ponavlja se neizmijenjen. Generički PDE rekonstruktor još nije implementiran.",
+    "Zadnja dva slučaja imaju iste niske Fourierove koeficijente, jednaku energiju i enstrofiju, ali suprotne početne niske nelinearne odzive. Ovo osporava zatvorenje samo iz tih veličina."
   ],
   "task": {
     "kind": "portfolio",
@@ -439,6 +440,72 @@
           "max_order": 3
         },
         "target_claim": "NS_PERIODIC_REGULARITY_CERTIFIED"
+      },
+      {
+        "kind": "navier_stokes",
+        "viscosity": 1,
+        "max_order": 0,
+        "modes": [
+          {
+            "k": [
+              8,
+              0,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "k": [
+              -8,
+              1,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "navier_stokes",
+        "viscosity": 1,
+        "max_order": 0,
+        "modes": [
+          {
+            "k": [
+              8,
+              0,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "k": [
+              -8,
+              1,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              0,
+              -1
+            ]
+          }
+        ]
       }
     ]
   }
