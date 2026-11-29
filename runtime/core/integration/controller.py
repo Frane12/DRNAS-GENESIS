@@ -80,12 +80,40 @@ class Controller:
     def symbolic_research(self,task,work,budget):
         require_task=task.get('task')
         if type(require_task) is not dict:raise ValueError('symbolic task object required')
+        from .structural_discovery import normalize
+        translation=normalize(require_task)
+        # Reserve time for the registered exact structural route when applicable.
+        grammar_budget=budget.child(budget.left()*.45) if translation is not None else budget
         receipt=work/'symbolic_receipt.json'
-        stage=execute(['@python','-m','integration.symbolic_research',str((work/'request.json').resolve()),str(work),str(min(600,budget.left()*.9))],CORE,budget,work/'symbolic_stderr.log',stdout=receipt)
+        stage=execute(['@python','-m','integration.symbolic_research',str((work/'request.json').resolve()),str(work),str(min(600,grammar_budget.left()*.85))],CORE,grammar_budget,work/'symbolic_stderr.log',stdout=receipt)
         if stage['returncode'] or receipt.stat().st_size>8_000_000:
             return {'status':'UNKNOWN','reason':'RESEARCH_OUTPUT_NOT_CERTIFIED','research_state':'STAGE_FAILED','verified_claims':[],'physical_validation':False,'memory':{'write':'NOT_STORED'}}
         data=strict_json(receipt.read_bytes())
-        return {'status':'UNKNOWN','reason':'RESEARCH_OUTPUT_NOT_CERTIFIED','research_state':'COMPLETED','verified_claims':[],'physical_validation':False,'memory':{'write':'NOT_STORED'},'symbolic_research':data,'nemesis':{'state':'LOCAL_EXACT_POLYNOMIAL_COUNTEREXAMPLES_ONLY'},'nhc':{'state':'NO_INDEPENDENT_CERTIFICATE'}}
+        nhc_state='NO_INDEPENDENT_CERTIFICATE'
+        if translation is not None:
+            structural=dict(translation, status='UNKNOWN', verified_child_claims=[])
+            try:
+                # No proof-memory access: the normalized child is not the original
+                # typed task. Never promote child stability or a parent claim.
+                child=Controller(self.out).run(
+                    {'kind':'genesis','engine':'discovery','task':translation['normalized_task']},
+                    budget.child(budget.left()*.9),work/'structural_discovery')
+                structural.update(status=child['status'],reason=child.get('reason'),
+                    request_sha256=child['request_sha256'],
+                    verified_child_claims=child.get('verified_claims',[]),
+                    nemesis=child.get('nemesis'),elapsed_s=child['elapsed_s'],
+                    directory='structural_discovery')
+                if child['status']=='PASS' and child.get('verified_claims'):
+                    nhc_state='NHC_CHILD_CERTIFICATES_ONLY'
+            except TimeoutError:
+                structural['reason']='GLOBAL_TIMEOUT'
+            data['structural_discovery']=structural
+        else:
+            data['structural_discovery']={'status':'NOT_APPLICABLE','reason':'UNSUPPORTED_TYPED_POLYNOMIAL_DOMAIN'}
+        # Parent verdict remains research-only: child certificates bind the
+        # rational normalized field, not the parent AST or a physical claim.
+        (work/'symbolic_research.json').write_text(json.dumps(data,indent=2,allow_nan=False))
+        return {'status':'UNKNOWN','reason':'RESEARCH_OUTPUT_NOT_CERTIFIED','research_state':'COMPLETED','verified_claims':[],'physical_validation':False,'memory':{'write':'NOT_STORED'},'symbolic_research':data,'nemesis':{'state':'LOCAL_EXACT_POLYNOMIAL_COUNTEREXAMPLES_ONLY'},'nhc':{'state':nhc_state}}
     def navier_stokes(self,task,work,budget):
         proof=work/'proof.json'
         args=['@python','-m','integration.ns_job',str((work/'request.json').resolve()),'--seconds',str(budget.left()*0.95)]
