@@ -1,6 +1,14 @@
 """The shared task contract for CORE and the conversation bridge."""
 
+MATHPHY_OPERATIONS = {
+    "relation": {"variables", "left", "right", "relation"},
+    "conservation": {"variables", "field", "law"},
+    "discover_invariants": {"variables", "field", "max_degree"},
+    "periodic_shear": {"viscosity", "modes"},
+}
+
 FIELDS = {
+    "mathphy": {"kind", "op"} | set().union(*MATHPHY_OPERATIONS.values()),
     "core": {"kind", "source_text", "mode", "memory_only"},
     "genesis": {"kind", "engine", "task", "memory_only", "adaptive"},
     "genesis_research": {"kind", "engine", "task"},

@@ -1,0 +1,29 @@
+name: DRNAS MathPhy
+
+on:
+  pull_request:
+    paths:
+      - 'runtime/core/mathphy/**'
+      - 'runtime/core/integration/**'
+      - 'runtime/developer_kit/**'
+      - 'drnas.py'
+      - '.github/workflows/mathphy.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mathphy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Instaliraj C++ ovisnosti
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgmp-dev libssl-dev nlohmann-json3-dev
+      - name: Izgradi i provjeri MathPhy
+        run: make -C runtime/core/mathphy test
