@@ -1,0 +1,337 @@
+{
+  "schema_version": "1.0",
+  "action": "execute",
+  "user_message": "NS-GRAV-06: kinetički most, relaksacija naprezanja, zatvaranje momenata i gravitacijska nestabilnost; pronađi Lyapunovljeve kandidate bez unaprijed zadanih koeficijenata.",
+  "summary": "Jedan CORE portfelj koristi GENESIS discovery, autonomni matematički dokazni ulaz, NS kontrolu i racionalne stabilne/nestabilne Jeansove modove.",
+  "assumptions": [
+    "Bezdimenzijski linearizirani BGK smični mod oko Maxwellove raspodjele. Dva i tri Hermiteova momenta su različita konačna Galerkinova zatvaranja, ne potpuna kinetička jednadžba.",
+    "Jeans kontrola je linearni izotermni fluidni model s pozitivnim prigušenjem; ne prenosi certifikat na collisionless Vlasov–Poisson. Ne tvrdi se globalna glatkoća izvorne PDE.",
+    "NHC smije prihvatiti samo opseg odgovarajuće racionalne EDO ili zasebne neovisne NS kontrole."
+  ],
+  "task": {
+    "kind": "portfolio",
+    "per_task_seconds": 35,
+    "tasks": [
+      {
+        "kind": "genesis",
+        "engine": "discovery",
+        "task": {
+          "n": 2,
+          "degree": 2,
+          "field": [
+            [
+              [
+                "-1/4",
+                [
+                  0,
+                  1
+                ]
+              ]
+            ],
+            [
+              [
+                "1/4",
+                [
+                  1,
+                  0
+                ]
+              ],
+              [
+                "-1",
+                [
+                  0,
+                  1
+                ]
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "kind": "genesis",
+        "engine": "discovery",
+        "task": {
+          "n": 3,
+          "degree": 2,
+          "field": [
+            [
+              [
+                "-1/4",
+                [
+                  0,
+                  1,
+                  0
+                ]
+              ]
+            ],
+            [
+              [
+                "1/4",
+                [
+                  1,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "-1",
+                [
+                  0,
+                  1,
+                  0
+                ]
+              ],
+              [
+                "-1/4",
+                [
+                  0,
+                  0,
+                  1
+                ]
+              ]
+            ],
+            [
+              [
+                "1/2",
+                [
+                  0,
+                  1,
+                  0
+                ]
+              ],
+              [
+                "-1",
+                [
+                  0,
+                  0,
+                  1
+                ]
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "kind": "autonomous",
+        "problem": {
+          "kind": "math",
+          "task": {
+            "op": "ode_stability",
+            "n": 3,
+            "field": [
+              [
+                [
+                  "-1",
+                  [
+                    0,
+                    1,
+                    0
+                  ]
+                ]
+              ],
+              [
+                [
+                  "1",
+                  [
+                    1,
+                    0,
+                    0
+                  ]
+                ],
+                [
+                  "-1",
+                  [
+                    0,
+                    1,
+                    0
+                  ]
+                ],
+                [
+                  "-1",
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              ],
+              [
+                [
+                  "2",
+                  [
+                    0,
+                    1,
+                    0
+                  ]
+                ],
+                [
+                  "-1",
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "kind": "autonomous",
+        "problem": {
+          "kind": "math",
+          "task": {
+            "op": "ode_stability",
+            "n": 3,
+            "field": [
+              [
+                [
+                  "-1/2",
+                  [
+                    0,
+                    1,
+                    0
+                  ]
+                ]
+              ],
+              [
+                [
+                  "1/2",
+                  [
+                    1,
+                    0,
+                    0
+                  ]
+                ],
+                [
+                  "-1",
+                  [
+                    0,
+                    1,
+                    0
+                  ]
+                ],
+                [
+                  "-1/2",
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              ],
+              [
+                [
+                  "1",
+                  [
+                    0,
+                    1,
+                    0
+                  ]
+                ],
+                [
+                  "-1",
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "kind": "genesis",
+        "engine": "discovery",
+        "task": {
+          "n": 2,
+          "degree": 2,
+          "field": [
+            [
+              [
+                "1",
+                [
+                  0,
+                  1
+                ]
+              ]
+            ],
+            [
+              [
+                "-1",
+                [
+                  1,
+                  0
+                ]
+              ],
+              [
+                "-1",
+                [
+                  0,
+                  1
+                ]
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "kind": "genesis",
+        "engine": "discovery",
+        "task": {
+          "n": 2,
+          "degree": 2,
+          "field": [
+            [
+              [
+                "1",
+                [
+                  0,
+                  1
+                ]
+              ]
+            ],
+            [
+              [
+                "2",
+                [
+                  1,
+                  0
+                ]
+              ],
+              [
+                "-1",
+                [
+                  0,
+                  1
+                ]
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "kind": "navier_stokes",
+        "viscosity": 1,
+        "modes": [
+          {
+            "k": [
+              1,
+              0,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              1,
+              0
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
