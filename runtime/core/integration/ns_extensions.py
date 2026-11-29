@@ -14,7 +14,9 @@ METHODS = {
 def search(task, task_sha, field, check):
     method = task["method"]
     axis = ns.planar_axis(field)
-    report = {"method": method, "proof_version": METHODS[method]}
+    viscosity = ns.rational(task["viscosity"])
+    report = {"method": method, "proof_version": METHODS[method],
+              "diagnostics": ns.diagnostics(field, ns.nonlinear(field,field,check), viscosity)}
     if axis is not None:
         return {"task_sha256": task_sha, "status": ns.PLANAR_CLAIM, "axis": axis}, report
     try:
