@@ -1,0 +1,2 @@
+# ASTRO-05
+Bounded hypothetical 1D along-track displacement scan of the 2029-04-01 JPL nominal state, followed by N-body propagation and local refinement of 2036 minima. Not a covariance or b-plane scan, not exhaustive, not a certified impact assessment. Run python drnas.py --keyhole --seconds 600 --out runs/keyhole. Outputs initial provenance, scan.csv, keyhole_result.json and keyhole.svg. Surface crossing terminates the trial; no real impact claim. Existing ASTRO-02 is unchanged.

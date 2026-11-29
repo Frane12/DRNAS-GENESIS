@@ -61,6 +61,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--file", type=Path, help="Putanja do JSON zadatka")
     parser.add_argument("--capabilities", action="store_true")
+    parser.add_argument("--keyhole", action="store_true", help="ASTRO-05 bounded N-body sensitivity scan")
     parser.add_argument("--solar", action="store_true", help="ASTRO-02 JPL N-body research")
     parser.add_argument("--astro", action="store_true", help="ASTRO-01 bounded orbital resonance research")
     parser.add_argument("--math", type=Path, help="DRNAS-MATH JSON task")
@@ -70,8 +71,10 @@ def main():
     parser.add_argument("--seconds", type=float, default=60)
     parser.add_argument("zadatak", nargs="?")
     args = parser.parse_args()
-    if sum((args.file is not None, args.capabilities, args.zadatak is not None, args.lyap is not None, args.math is not None, args.astro, args.solar)) != 1:
+    if sum((args.file is not None, args.capabilities, args.zadatak is not None, args.lyap is not None, args.math is not None, args.astro, args.solar, args.keyhole)) != 1:
         parser.error("Zadaj jedan tekstualni zadatak, --file, --math, --lyap ili --capabilities.")
+    if args.keyhole or (args.zadatak is not None and args.zadatak.strip().lower() in {"astro-05","keyhole"}):
+        return astro_entry({}, args.out, args.seconds, keyhole=True)
     if args.solar or (args.zadatak is not None and args.zadatak.strip().lower() in {"astro-02", "sunčev sustav", "solar"}):
         return astro_entry({}, args.out, args.seconds, solar=True)
     if args.astro or (args.zadatak is not None and args.zadatak.strip().lower() in {"astro-01", "apophis", "simuliraj apophis"}):
@@ -97,6 +100,7 @@ def main():
         if args.capabilities:
             result = bridge.capabilities()
             result["lyap_research_replay"] = {"command":"--lyap","modules":["LYAP01","LYAP02","LYAP03","LYAP04","LYAP05","LYAP06"],"verdict":"RESEARCH_ONLY"}
+            result["keyhole"] = {"command":"--keyhole","kind":"keyhole","module":"ASTRO-05","verdict":"RESEARCH_ONLY"}
             result["solar"] = {"command":"--solar","kind":"solar","module":"ASTRO-02","verdict":"RESEARCH_ONLY"}
             result["astro"] = {"command":"--astro","kind":"astro","module":"ASTRO-01","verdict":"RESEARCH_ONLY"}
             result["drnas_math"] = {"version":"0.7","command":"--math","routes":["invariant","matrix_psd","matrix_pd",*bridge.MATH_ENGINES]}
@@ -121,11 +125,11 @@ def main():
                 if len(content) > bridge.MAX_INPUT_BYTES:
                     raise ValueError("Zadatak prelazi 2 MB.")
                 proposal = bridge.strict_json(content)
-            if isinstance(proposal, dict) and proposal.get("action") == "execute" and isinstance(proposal.get("task"), dict) and proposal["task"].get("kind") in {"astro", "solar"}:
+            if isinstance(proposal, dict) and proposal.get("action") == "execute" and isinstance(proposal.get("task"), dict) and proposal["task"].get("kind") in {"astro", "solar", "keyhole"}:
                 task = proposal["task"]
                 if set(task) - {"kind", "parameters"} or proposal.get("schema_version") != "1.0":
                     raise ValueError("Invalid ASTRO-01 proposal")
-                return astro_entry(task.get("parameters", {}), args.out, args.seconds, solar=task["kind"]=="solar")
+                return astro_entry(task.get("parameters", {}), args.out, args.seconds, solar=task["kind"]=="solar", keyhole=task["kind"]=="keyhole")
             result = bridge.handle(proposal, args.out, args.memory, args.seconds)
     except (ValueError, TypeError, KeyError, OSError, RecursionError) as error:
         result = {"job_state": "REJECTED", "verdict": "NOT_RUN", "claims": [], "error": str(error)}
@@ -134,15 +138,17 @@ def main():
     return int(result.get("job_state") in {"REJECTED", "FAILED", "TIMED_OUT"})
 
 
-def astro_entry(task, out, seconds, solar=False):
+def astro_entry(task, out, seconds, solar=False, keyhole=False):
     import subprocess
-    if solar:
+    if keyhole:
+        from research.astro.keyhole import run
+    elif solar:
         from research.astro.solar import run
     else:
         from research.astro.runner import run
     try:
         result = run(task, out, seconds)
-    except (ValueError, OSError, KeyError, IndexError, subprocess.SubprocessError) as error:
+    except (ValueError, OSError, KeyError, IndexError, RuntimeError, subprocess.SubprocessError) as error:
         result = {"job_state":"FAILED","verdict":"NOT_RUN","claims":[],"error":str(error)}
     print(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False))
     return int(result["job_state"] != "COMPLETED")

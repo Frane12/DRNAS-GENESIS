@@ -1,0 +1,26 @@
+name: ASTRO-05 keyhole scan
+on:
+  push:
+    branches: [main]
+    paths: ['research/astro/keyhole.cpp','research/astro/keyhole.py','.github/workflows/astro05.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: JPL N-body sensitivity scan
+        run: python drnas.py --keyhole --seconds 600 --out runs/keyhole
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: astro05-keyhole
+          path: runs/keyhole/
