@@ -12,8 +12,24 @@ from uuid import uuid4
 
 ROOT = Path(__file__).resolve().parent
 REGISTRY = json.loads((ROOT / "registry.json").read_text())
+EXPECTED_FILES = {"LYAP01":"lyap01_ns_test.py", "LYAP02":"lyap02_ns_test.py",
+                  "LYAP03":"lyap03_geometry.py", "LYAP04":"lyap04_pressure.py",
+                  "LYAP05":"lyap05_nonlocal.py"}
+
+def validate_registry():
+    if type(REGISTRY) is not dict or set(REGISTRY) != set(EXPECTED_FILES):
+        raise ValueError("Incomplete or unexpected LYAP registry")
+    for name, filename in EXPECTED_FILES.items():
+        item = REGISTRY[name]
+        if (type(item) is not dict or set(item) != {"file","sha256","scope"}
+                or item["file"] != filename or type(item["scope"]) is not str
+                or not item["scope"].strip() or type(item["sha256"]) is not str
+                or len(item["sha256"]) != 64
+                or any(c not in "0123456789abcdef" for c in item["sha256"])):
+            raise ValueError("Invalid LYAP registry entry: " + name)
 def run(selection, out, seconds=60):
-    if selection not in ("all", *REGISTRY):
+    validate_registry()
+    if selection not in ("all", *EXPECTED_FILES):
         raise ValueError("Unknown LYAP module")
     if not math.isfinite(seconds) or not 0 < seconds <= 600:
         raise ValueError("seconds must be in (0,600]")
@@ -21,12 +37,17 @@ def run(selection, out, seconds=60):
     work.mkdir(parents=True, exist_ok=False)
     deadline = time.monotonic() + seconds
     rows = []
-    for name in REGISTRY if selection == "all" else (selection,):
+    for name in EXPECTED_FILES if selection == "all" else (selection,):
         item = REGISTRY[name]
-        source = (ROOT / "sources" / item["file"]).read_bytes()
-        digest = hashlib.sha256(source).hexdigest()
-        row = {"module":name,"scope":item["scope"],"source_sha256":digest}
+        row = {"module":name,"scope":item["scope"]}
         rows.append(row)
+        try:
+            source = (ROOT / "sources" / item["file"]).read_bytes()
+        except OSError as error:
+            row.update(status="SOURCE_UNAVAILABLE", error=type(error).__name__)
+            continue
+        digest = hashlib.sha256(source).hexdigest()
+        row["source_sha256"] = digest
         if digest != item["sha256"]:
             row["status"] = "SOURCE_MISMATCH"
             continue
@@ -54,7 +75,7 @@ def run(selection, out, seconds=60):
         logpath.write_bytes(log)
         row.update(elapsed_s=time.monotonic()-start, log=str(logpath),
                    log_sha256=hashlib.sha256(log).hexdigest())
-    ok = all(r["status"]=="CHECKS_PASSED" for r in rows)
+    ok = bool(rows) and all(r["status"]=="CHECKS_PASSED" for r in rows)
     result = {"job_state":"COMPLETED" if ok else "FAILED",
               "verdict":"RESEARCH_ONLY" if ok else "UNKNOWN","claims":[],
               "physical_validation":False,"memory":{"write":"NOT_STORED"},
