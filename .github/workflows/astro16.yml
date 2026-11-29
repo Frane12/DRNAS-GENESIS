@@ -1,0 +1,35 @@
+name: ASTRO-16 physics decomposition
+on:
+  push:
+    branches: [main]
+    paths: ['research/astro/decompose*','.github/workflows/astro16.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  decomposition:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: astro14-reconstruction
+          run-id: 46296312605
+          github-token: ${{ github.token }}
+          path: frozen14
+      - run: python runtime/verify_installation.py
+      - run: python -m pip install -r runtime/requirements.txt
+      - run: python -m research.astro.decompose --frozen frozen14 --seconds 600 --out runs/decomposition
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: astro16-decomposition
+          path: runs/decomposition/
