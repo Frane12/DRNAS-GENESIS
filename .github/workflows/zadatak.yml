@@ -62,3 +62,23 @@ jobs:
           name: drnas-rezultat
           path: runs/
           if-no-files-found: ignore
+
+  research_gateway_native:
+    if: github.event_name == 'pull_request' && github.head_ref == 'integration/research-gateway-1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python runtime/verify_installation.py
+      - run: python -m pip install -r runtime/requirements.txt
+      - run: sudo apt-get update && sudo apt-get install -y libboost-dev cmake
+      - run: cmake -S native_core -B build/native -DCMAKE_BUILD_TYPE=Release && cmake --build build/native --parallel
+      - run: python migration/check_native_fourier.py build/native/drnas_fourier
+      - run: python migration/check_research_gateway.py -v
+      - run: python research_gateway.py --file research/gateway_examples/navier_stokes.json --validate-only
