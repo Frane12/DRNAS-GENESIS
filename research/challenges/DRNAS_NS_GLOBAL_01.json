@@ -1,0 +1,349 @@
+{
+  "schema_version": "1.0",
+  "action": "execute",
+  "user_message": "Istraži globalnu glatkoću konkretnih trodimenzionalnih Navier–Stokes početnih polja. Samostalno biraj registrirane metode rekonstrukcije, pokušaj pronaći dovoljne ograde, ponovno provjeri najzanimljiviji rezultat i prijavi sve otvorene slučajeve.",
+  "summary": "NS-GLOBAL-01: snažna početna koncentracija vrtložnosti, odvojene prostorne skale, adaptivna racionalna pretraga viskoznosti i kontrolna polja.",
+  "assumptions": [
+    "Neforsirani nestlačivi 3D Navier–Stokes na periodičkom torusu perioda 2π, s pozitivnom viskoznošću.",
+    "Certifikati vrijede isključivo za konkretne ulaze. Promjena viskoznosti definira zaseban problem, ne rješenje izvornog slučaja.",
+    "UNKNOWN nije dokaz singularnosti, a početni rast enstrofije nije dokaz konačnovremenskog pucanja."
+  ],
+  "task": {
+    "kind": "research_campaign",
+    "objective": "Pronađi verificirane dovoljne uvjete globalne regularnosti za zadane 3D podatke. Posebno očuvaj neizmijenjeni izazov ν=1 kao samostalan slučaj; adaptivno istraži područje viskoznosti bez pretpostavke monotonosti.",
+    "target_claim": "NS_PERIODIC_REGULARITY_CERTIFIED",
+    "per_trial_seconds": 36,
+    "seeds": [
+      {
+        "id": "fixed_3d_stress_nu1",
+        "problem": {
+          "kind": "navier_stokes",
+          "viscosity": 1,
+          "modes": [
+            {
+              "k": [
+                0,
+                1,
+                0
+              ],
+              "wave": "sin",
+              "amplitude": [
+                16,
+                0,
+                0
+              ]
+            },
+            {
+              "k": [
+                1,
+                0,
+                0
+              ],
+              "wave": "sin",
+              "amplitude": [
+                0,
+                0,
+                16
+              ]
+            },
+            {
+              "k": [
+                1,
+                1,
+                0
+              ],
+              "wave": "sin",
+              "amplitude": [
+                0,
+                0,
+                -16
+              ]
+            },
+            {
+              "k": [
+                0,
+                0,
+                1
+              ],
+              "wave": "sin",
+              "amplitude": [
+                1,
+                0,
+                0
+              ]
+            }
+          ],
+          "max_order": 3
+        }
+      },
+      {
+        "id": "scale_separated_3d",
+        "problem": {
+          "kind": "navier_stokes",
+          "viscosity": 1,
+          "modes": [
+            {
+              "k": [
+                1,
+                0,
+                0
+              ],
+              "wave": "sin",
+              "amplitude": [
+                0,
+                2,
+                0
+              ]
+            },
+            {
+              "k": [
+                0,
+                0,
+                10
+              ],
+              "wave": "sin",
+              "amplitude": [
+                8,
+                0,
+                0
+              ]
+            },
+            {
+              "k": [
+                0,
+                1,
+                10
+              ],
+              "wave": "sin",
+              "amplitude": [
+                8,
+                0,
+                0
+              ]
+            },
+            {
+              "k": [
+                1,
+                0,
+                10
+              ],
+              "wave": "sin",
+              "amplitude": [
+                0,
+                8,
+                0
+              ]
+            }
+          ],
+          "max_order": 3
+        }
+      }
+    ],
+    "sweep": {
+      "template": {
+        "kind": "navier_stokes",
+        "viscosity": "$parameter",
+        "modes": [
+          {
+            "k": [
+              0,
+              1,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              16,
+              0,
+              0
+            ]
+          },
+          {
+            "k": [
+              1,
+              0,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              0,
+              16
+            ]
+          },
+          {
+            "k": [
+              1,
+              1,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              0,
+              -16
+            ]
+          },
+          {
+            "k": [
+              0,
+              0,
+              1
+            ],
+            "wave": "sin",
+            "amplitude": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "max_order": 3
+      },
+      "lower": "1/4",
+      "upper": "16",
+      "prefer": "lower",
+      "samples": 8
+    },
+    "controls": [
+      {
+        "id": "planar_enstrophy_growth",
+        "claim": "NS_PLANAR_REDUCTION_VERIFIED",
+        "problem": {
+          "kind": "navier_stokes",
+          "viscosity": 1,
+          "modes": [
+            {
+              "k": [
+                0,
+                1,
+                0
+              ],
+              "wave": "sin",
+              "amplitude": [
+                16,
+                0,
+                0
+              ]
+            },
+            {
+              "k": [
+                1,
+                0,
+                0
+              ],
+              "wave": "sin",
+              "amplitude": [
+                0,
+                0,
+                16
+              ]
+            },
+            {
+              "k": [
+                1,
+                1,
+                0
+              ],
+              "wave": "sin",
+              "amplitude": [
+                0,
+                0,
+                -16
+              ]
+            }
+          ],
+          "max_order": 3
+        }
+      },
+      {
+        "id": "strong_3d_beltrami",
+        "claim": "NS_PERIODIC_REGULARITY_CERTIFIED",
+        "problem": {
+          "kind": "navier_stokes",
+          "viscosity": "1/8",
+          "modes": [
+            {
+              "k": [
+                0,
+                0,
+                1
+              ],
+              "wave": "sin",
+              "amplitude": [
+                24,
+                0,
+                0
+              ]
+            },
+            {
+              "k": [
+                0,
+                1,
+                0
+              ],
+              "wave": "cos",
+              "amplitude": [
+                24,
+                0,
+                0
+              ]
+            },
+            {
+              "k": [
+                1,
+                0,
+                0
+              ],
+              "wave": "sin",
+              "amplitude": [
+                0,
+                24,
+                0
+              ]
+            },
+            {
+              "k": [
+                0,
+                0,
+                1
+              ],
+              "wave": "cos",
+              "amplitude": [
+                0,
+                24,
+                0
+              ]
+            },
+            {
+              "k": [
+                0,
+                1,
+                0
+              ],
+              "wave": "sin",
+              "amplitude": [
+                0,
+                0,
+                24
+              ]
+            },
+            {
+              "k": [
+                1,
+                0,
+                0
+              ],
+              "wave": "cos",
+              "amplitude": [
+                0,
+                0,
+                24
+              ]
+            }
+          ],
+          "max_order": 3
+        }
+      }
+    ]
+  }
+}
