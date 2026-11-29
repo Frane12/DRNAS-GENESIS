@@ -1,0 +1,36 @@
+name: ASTRO-17 identifiability
+on:
+  push:
+    branches: [main]
+    paths: ['research/astro/identify.py','research/astro/test_identify.py','.github/workflows/astro17.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  identify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: astro14-reconstruction
+          run-id: 46296312605
+          github-token: ${{ github.token }}
+          path: frozen14
+      - run: python runtime/verify_installation.py
+      - run: python -m pip install -r runtime/requirements.txt
+      - run: python -m unittest research.astro.test_identify -v
+      - run: python -m research.astro.identify --frozen frozen14 --seconds 600 --out runs/identifiability
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: astro17-identifiability
+          path: runs/identifiability/
