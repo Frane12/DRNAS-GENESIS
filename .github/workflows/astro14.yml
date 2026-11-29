@@ -1,0 +1,28 @@
+name: ASTRO-14 model reconstruction
+on:
+  push:
+    branches: [main]
+    paths: ['research/astro/reconstruct*','.github/workflows/astro14.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reconstruction:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python runtime/verify_installation.py
+      - run: python -m pip install -r runtime/requirements.txt
+      - run: python -m research.astro.reconstruct --seconds 600 --out runs/reconstruction
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: astro14-reconstruction
+          path: runs/reconstruction/
