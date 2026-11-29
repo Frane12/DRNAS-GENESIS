@@ -11,6 +11,7 @@ on:
     paths:
       - 'runtime/**'
       - 'drnas.py'
+      - 'research/astro/**'
       - 'research/navier_stokes/lyap_suite/**'
       - 'migration/check_lyap*.py'
       - 'migration/check_math03_native.py'
@@ -48,6 +49,8 @@ jobs:
           python research/navier_stokes/lyap_suite/math02/test_math02.py
           python -m unittest research.navier_stokes.lyap_suite.math02.test_math03 -v
           python migration/check_math03_native.py -v
+      - name: Provjeri ASTRO-01
+        run: python -m unittest research.astro.test_astro -v
       - name: Izvrši zadani problem
         if: github.event_name == 'workflow_dispatch'
         env:

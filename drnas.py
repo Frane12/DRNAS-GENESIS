@@ -61,6 +61,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--file", type=Path, help="Putanja do JSON zadatka")
     parser.add_argument("--capabilities", action="store_true")
+    parser.add_argument("--astro", action="store_true", help="ASTRO-01 bounded orbital resonance research")
     parser.add_argument("--math", type=Path, help="DRNAS-MATH JSON task")
     parser.add_argument("--lyap", choices=["all","LYAP01","LYAP02","LYAP03","LYAP04","LYAP05","LYAP06"], help="Research-only LYAP regression replay")
     parser.add_argument("--out", type=Path, default=Path("runs"))
@@ -68,8 +69,10 @@ def main():
     parser.add_argument("--seconds", type=float, default=60)
     parser.add_argument("zadatak", nargs="?")
     args = parser.parse_args()
-    if sum((args.file is not None, args.capabilities, args.zadatak is not None, args.lyap is not None, args.math is not None)) != 1:
+    if sum((args.file is not None, args.capabilities, args.zadatak is not None, args.lyap is not None, args.math is not None, args.astro)) != 1:
         parser.error("Zadaj jedan tekstualni zadatak, --file, --math, --lyap ili --capabilities.")
+    if args.astro or (args.zadatak is not None and args.zadatak.strip().lower() in {"astro-01", "apophis", "simuliraj apophis"}):
+        return astro_entry({}, args.out, args.seconds)
     if args.lyap is not None:
         from research.navier_stokes.lyap_suite.runner import run
         try:
@@ -91,6 +94,7 @@ def main():
         if args.capabilities:
             result = bridge.capabilities()
             result["lyap_research_replay"] = {"command":"--lyap","modules":["LYAP01","LYAP02","LYAP03","LYAP04","LYAP05","LYAP06"],"verdict":"RESEARCH_ONLY"}
+            result["astro"] = {"command":"--astro","kind":"astro","module":"ASTRO-01","verdict":"RESEARCH_ONLY"}
             result["drnas_math"] = {"version":"0.7","command":"--math","routes":["invariant","matrix_psd","matrix_pd",*bridge.MATH_ENGINES]}
         elif args.math is not None:
             from research.navier_stokes.lyap_suite.math02.math03 import run
@@ -113,12 +117,28 @@ def main():
                 if len(content) > bridge.MAX_INPUT_BYTES:
                     raise ValueError("Zadatak prelazi 2 MB.")
                 proposal = bridge.strict_json(content)
+            if isinstance(proposal, dict) and proposal.get("action") == "execute" and isinstance(proposal.get("task"), dict) and proposal["task"].get("kind") == "astro":
+                task = proposal["task"]
+                if set(task) - {"kind", "parameters"} or proposal.get("schema_version") != "1.0":
+                    raise ValueError("Invalid ASTRO-01 proposal")
+                return astro_entry(task.get("parameters", {}), args.out, args.seconds)
             result = bridge.handle(proposal, args.out, args.memory, args.seconds)
     except (ValueError, TypeError, KeyError, OSError, RecursionError) as error:
         result = {"job_state": "REJECTED", "verdict": "NOT_RUN", "claims": [], "error": str(error)}
 
     print(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False))
     return int(result.get("job_state") in {"REJECTED", "FAILED", "TIMED_OUT"})
+
+
+def astro_entry(task, out, seconds):
+    import subprocess
+    from research.astro.runner import run
+    try:
+        result = run(task, out, seconds)
+    except (ValueError, OSError, subprocess.SubprocessError) as error:
+        result = {"job_state":"FAILED","verdict":"NOT_RUN","claims":[],"error":str(error)}
+    print(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False))
+    return int(result["job_state"] != "COMPLETED")
 
 
 def proposal_for(task):
