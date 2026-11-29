@@ -1,0 +1,437 @@
+{
+  "schema_version": "1.0",
+  "action": "execute",
+  "user_message": "Istraži selektivnu disipaciju kao pomoćnu regularizaciju i pokušaj pronaći zajedničke Lyapunovljeve funkcije bez zadane formule. Ispitaj λ=0 i λ>0. Drži konačne Galerkinove dokaze odvojeno od izvornog kontinuumskog slučaja.",
+  "summary": "NS-GLOBAL-03: nulti i pozitivni selektivni dodatak, egzaktna projekcija četiriju početnih modova i interaktivne trojke, izvorni 3D PDE kao neizmijenjeni kontrolni slučaj.",
+  "assumptions": [
+    "Neforsirani nestlačivi periodički Navier–Stokes, ν=1, P' izdvaja modove s kz != 0. Pomoćni član -λP'u nije empirijski potvrđena nova fizika.",
+    "Prva dva zadatka su točna četveromodna ortogonalna Galerkinova projekcija izvornog polja pri λ=0 i λ=1. Koordinate a,b,c,d odgovaraju sin(y)e_x, sin(x)e_z, sin(x+y)e_z, sin(z)e_x.",
+    "Sljedeća tri zadatka su zasebna interaktivna Galerkinova trojka c,d,e s modovima (1,1,0)e_z, (0,0,1)e_x i (1,1,1)(-1,2,-1), svi sinusni. λ=4,1/16,0. Ograničenje na konačnu bazu nije zatvoreno za puni PDE.",
+    "Zadnji je izvorni, nepromijenjeni 3D PDE s ν=1. Nema promicanja konačne ODE stabilnosti u regularnost PDE."
+  ],
+  "task": {
+    "kind": "portfolio",
+    "per_task_seconds": 45,
+    "tasks": [
+      {
+        "kind": "autonomous",
+        "target_claim": "GLOBAL_ASYMPTOTIC",
+        "problem": {
+          "kind": "genesis",
+          "engine": "discovery",
+          "task": {
+            "n": 4,
+            "degree": 2,
+            "field": [
+              [
+                [
+                  "-1",
+                  [
+                    1,
+                    0,
+                    0,
+                    0
+                  ]
+                ]
+              ],
+              [
+                [
+                  "-1",
+                  [
+                    0,
+                    1,
+                    0,
+                    0
+                  ]
+                ],
+                [
+                  "1/2",
+                  [
+                    1,
+                    0,
+                    1,
+                    0
+                  ]
+                ]
+              ],
+              [
+                [
+                  "-2",
+                  [
+                    0,
+                    0,
+                    1,
+                    0
+                  ]
+                ],
+                [
+                  "-1/2",
+                  [
+                    1,
+                    1,
+                    0,
+                    0
+                  ]
+                ]
+              ],
+              [
+                [
+                  "-1",
+                  [
+                    0,
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "kind": "autonomous",
+        "target_claim": "GLOBAL_ASYMPTOTIC",
+        "problem": {
+          "kind": "genesis",
+          "engine": "discovery",
+          "task": {
+            "n": 4,
+            "degree": 2,
+            "field": [
+              [
+                [
+                  "-1",
+                  [
+                    1,
+                    0,
+                    0,
+                    0
+                  ]
+                ]
+              ],
+              [
+                [
+                  "-1",
+                  [
+                    0,
+                    1,
+                    0,
+                    0
+                  ]
+                ],
+                [
+                  "1/2",
+                  [
+                    1,
+                    0,
+                    1,
+                    0
+                  ]
+                ]
+              ],
+              [
+                [
+                  "-2",
+                  [
+                    0,
+                    0,
+                    1,
+                    0
+                  ]
+                ],
+                [
+                  "-1/2",
+                  [
+                    1,
+                    1,
+                    0,
+                    0
+                  ]
+                ]
+              ],
+              [
+                [
+                  "-2",
+                  [
+                    0,
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "kind": "autonomous",
+        "target_claim": "GLOBAL_ASYMPTOTIC",
+        "problem": {
+          "kind": "genesis",
+          "engine": "discovery",
+          "task": {
+            "n": 3,
+            "degree": 2,
+            "field": [
+              [
+                [
+                  "-2",
+                  [
+                    1,
+                    0,
+                    0
+                  ]
+                ],
+                [
+                  "-1/2",
+                  [
+                    0,
+                    1,
+                    1
+                  ]
+                ]
+              ],
+              [
+                [
+                  "-5",
+                  [
+                    0,
+                    1,
+                    0
+                  ]
+                ],
+                [
+                  "-1/2",
+                  [
+                    1,
+                    0,
+                    1
+                  ]
+                ]
+              ],
+              [
+                [
+                  "-7",
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ],
+                [
+                  "1/6",
+                  [
+                    1,
+                    1,
+                    0
+                  ]
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "kind": "autonomous",
+        "target_claim": "GLOBAL_ASYMPTOTIC",
+        "problem": {
+          "kind": "genesis",
+          "engine": "discovery",
+          "task": {
+            "n": 3,
+            "degree": 2,
+            "field": [
+              [
+                [
+                  "-2",
+                  [
+                    1,
+                    0,
+                    0
+                  ]
+                ],
+                [
+                  "-1/2",
+                  [
+                    0,
+                    1,
+                    1
+                  ]
+                ]
+              ],
+              [
+                [
+                  "-17/16",
+                  [
+                    0,
+                    1,
+                    0
+                  ]
+                ],
+                [
+                  "-1/2",
+                  [
+                    1,
+                    0,
+                    1
+                  ]
+                ]
+              ],
+              [
+                [
+                  "-49/16",
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ],
+                [
+                  "1/6",
+                  [
+                    1,
+                    1,
+                    0
+                  ]
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "kind": "autonomous",
+        "target_claim": "GLOBAL_ASYMPTOTIC",
+        "problem": {
+          "kind": "genesis",
+          "engine": "discovery",
+          "task": {
+            "n": 3,
+            "degree": 2,
+            "field": [
+              [
+                [
+                  "-2",
+                  [
+                    1,
+                    0,
+                    0
+                  ]
+                ],
+                [
+                  "-1/2",
+                  [
+                    0,
+                    1,
+                    1
+                  ]
+                ]
+              ],
+              [
+                [
+                  "-1",
+                  [
+                    0,
+                    1,
+                    0
+                  ]
+                ],
+                [
+                  "-1/2",
+                  [
+                    1,
+                    0,
+                    1
+                  ]
+                ]
+              ],
+              [
+                [
+                  "-3",
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ],
+                [
+                  "1/6",
+                  [
+                    1,
+                    1,
+                    0
+                  ]
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "kind": "autonomous",
+        "problem": {
+          "kind": "navier_stokes",
+          "viscosity": 1,
+          "modes": [
+            {
+              "k": [
+                0,
+                1,
+                0
+              ],
+              "wave": "sin",
+              "amplitude": [
+                16,
+                0,
+                0
+              ]
+            },
+            {
+              "k": [
+                1,
+                0,
+                0
+              ],
+              "wave": "sin",
+              "amplitude": [
+                0,
+                0,
+                16
+              ]
+            },
+            {
+              "k": [
+                1,
+                1,
+                0
+              ],
+              "wave": "sin",
+              "amplitude": [
+                0,
+                0,
+                -16
+              ]
+            },
+            {
+              "k": [
+                0,
+                0,
+                1
+              ],
+              "wave": "sin",
+              "amplitude": [
+                1,
+                0,
+                0
+              ]
+            }
+          ],
+          "max_order": 3
+        },
+        "target_claim": "NS_PERIODIC_REGULARITY_CERTIFIED"
+      }
+    ]
+  }
+}
