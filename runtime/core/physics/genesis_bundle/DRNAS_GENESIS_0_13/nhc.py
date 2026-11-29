@@ -4,7 +4,7 @@ Proof verification is dispatched in a separate process. Receipts are not signatu
 import hashlib, json, math, subprocess, sys, tempfile, time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent
-SUPPORTED={'structure','core_native','transform','transform_portfolio','discovery','reasoning','universal','observer','ym_dimension','ym_hamiltonian','ym_tidal','ym_su2','ym_static_mixture','invariant','noether','gauge','nonabelian','product_gauge','anomaly','spectrum','mass','rg','rg2'}
+SUPPORTED={'structure','core_native','transform','transform_portfolio','discovery','reasoning','universal','observer','ym_dimension','ym_hamiltonian','ym_tidal','ym_su2','ym_static_mixture','invariant','noether','gauge','nonabelian','product_gauge','anomaly','spectrum','mass','rg','rg2','navier_stokes'}
 SINGLE={'core_native','reasoning','universal','observer','ym_dimension','ym_hamiltonian','ym_tidal','ym_su2','ym_static_mixture','invariant','noether','gauge','nonabelian','product_gauge','anomaly','spectrum','mass','rg','rg2'}
 MAX_BYTES=4_000_000
 

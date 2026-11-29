@@ -7,6 +7,8 @@ sys.path.insert(0,str(ROOT/'core'))
 from integration.controller import Controller
 from integration.runtime import Budget,GENESIS,digest,sha
 from integration.research import modules
+from integration.ns_fourier import parse as parse_navier_stokes,MAX_MODES,MAX_WAVE
+from integration.ns_reconstruction import VERSION as NS_VERSION
 sys.path.insert(0,str(GENESIS))
 from nhc import SUPPORTED,strict_json
 from run_all_research_raw import ENGINES
@@ -19,6 +21,7 @@ def capabilities():
  'nhc_engines':sorted(SUPPORTED),'research_engines':sorted(ENGINES),'ym_modules':[{'id':m['id'],'ym_number':m['ym_number'],'runnable':bool(m['plan'])} for m in modules()],
  'examples':sorted(p.name for p in (ROOT/'examples').glob('*.json')),
  'input':'proposal.schema.json','limits':{'input_bytes':MAX_INPUT_BYTES,'seconds_max':600,'single_task':True},
+ 'navier_stokes':{'version':NS_VERSION,'kind':'navier_stokes','max_modes':MAX_MODES,'max_wave_component':MAX_WAVE,'max_order':2},
  'natural_language_planner':'NOT_INCLUDED','http_server':'NOT_INCLUDED','sandbox':'NOT_INCLUDED'}
 
 def require(ok,message):
@@ -46,7 +49,7 @@ def validate(p):
  require(text(p['summary']),'summary required')
  a=p['assumptions'];require(type(a) is list and len(a)<=32 and all(text(x,1000) for x in a),'Invalid assumptions')
  t=p['task'];require(type(t) is dict,'task object required');k=t.get('kind')
- allowed={'core':{'kind','source_text','mode','memory_only'},'genesis':{'kind','engine','task','memory_only','adaptive'},'genesis_research':{'kind','engine','task'},'ym':{'kind','module'},'ym130_bridge':{'kind','max_shapes'}}
+ allowed={'core':{'kind','source_text','mode','memory_only'},'genesis':{'kind','engine','task','memory_only','adaptive'},'genesis_research':{'kind','engine','task'},'ym':{'kind','module'},'ym130_bridge':{'kind','max_shapes'},'navier_stokes':{'kind','viscosity','modes','max_order','memory_only'}}
  require(k in allowed and not (set(t)-allowed[k]),'Unsupported task or extra task field')
  for key in ('memory_only','adaptive'):
   if key in t:require(type(t[key]) is bool,key+' must be boolean')
@@ -59,6 +62,7 @@ def validate(p):
   if k=='genesis':require(t['engine'] in SUPPORTED,'No registered NHC verifier: use explicit research mode')
  if k=='ym':require(t.get('module') in {m['id'] for m in modules() if m['plan']},'Exact runnable YM id required')
  if k=='ym130_bridge':require(type(t.get('max_shapes',2)) is int and 1<=t.get('max_shapes',2)<=16,'max_shapes must be 1..16')
+ if k=='navier_stokes':parse_navier_stokes(t)
 
 def present(r):
  """Only call with a fresh local Controller receipt. Never accept a client receipt."""
@@ -77,11 +81,13 @@ def present(r):
  for name in ('request.json','result.json','proof.json'):
   f=work/name
   if f.is_file():evidence.append({'name':name,'sha256':sha(f),'bytes':f.stat().st_size})
- return {'verdict':verdict,'raw_status':status,'claims':claims,'reply_hr':reply,'physical_validation':False,
+ result={'verdict':verdict,'raw_status':status,'claims':claims,'reply_hr':reply,'physical_validation':False,
  'reason':r.get('reason'),'nemesis':r.get('nemesis'),'memory':r.get('memory'),
  'evidence':evidence,'request_sha256':r.get('request_sha256'),
  'elapsed_s':r.get('elapsed_s'),'integration_version':r.get('integration_version'),
  'limitations':['Dokaz vrijedi samo za scope i pretpostavke pojedine tvrdnje.','Nije potvrđena empirijska valjanost fizikalnog modela.']}
+ if 'navier_stokes' in r:result['navier_stokes']=r['navier_stokes']
+ return result
 
 def handle(proposal,out,memory=None,seconds=60):
  # Paths/budget are trusted application configuration, not LLM fields.

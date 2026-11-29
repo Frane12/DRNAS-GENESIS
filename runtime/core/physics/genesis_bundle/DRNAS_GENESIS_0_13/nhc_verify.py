@@ -1,5 +1,6 @@
 """Trusted verifier adapter. Only predeclared claims and proof fields are published."""
 import sys,json
+from pathlib import Path
 from nhc import strict_json,digest,MAX_BYTES
 from nhc_schema import project
 
@@ -21,6 +22,16 @@ def _check(e,t,c):
   claim=c.get('status')
   if claim not in ('AFFINE_INCONSISTENT','AFFINE_EQUALITY_DERIVED','AFFINE_FEASIBLE_MODEL'):return {'accepted':False}
   scope='Exact rational affine premises: contradiction, equality consequence, or feasible point as specified. Equality consequence is conditional on the premises; not a conservation theorem for a PDE. No unit, model, continuum or empirical validation.'
+ elif method=='navier_stokes':
+  sys.path.insert(0,str(Path(__file__).resolve().parents[3]))
+  from integration.ns_fourier import CERTIFICATE_CLAIM, PLANAR_CLAIM
+  from integration.ns_reconstruction import verify
+  claim=c.get('status')
+  scope={
+   PLANAR_CLAIM: 'For the supplied finite, divergence-free, mean-zero data on the periodic torus: verified coordinate invariance, allowing the classical 2D flow and passive-component reduction with positive viscosity.',
+   CERTIFICATE_CLAIM: 'For the supplied rational finite-mode datum on the unforced, incompressible 2π-periodic torus: exact arithmetic verifies a sufficient Fourier bootstrap and continuation bound for this datum.',
+  }.get(claim)
+  if scope is None:return {'accepted':False}
  elif method=='transform':
   from audit_transform import verify
   claim=c.get('claim');scope='Planar rational polynomial ODE; origin-preserving polynomial conjugacy; no time rescaling.'

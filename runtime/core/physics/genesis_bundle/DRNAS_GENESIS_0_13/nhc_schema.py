@@ -66,6 +66,15 @@ def project(method,t,c):
     elif method=='structure':
         from structure_domain import project as structure_project
         return structure_project(t,c)
+    elif method=='navier_stokes':
+        status=enum(c['status'],('NS_PLANAR_REDUCTION_VERIFIED','NS_PERIODIC_REGULARITY_CERTIFIED'))
+        p['status']=status
+        if status=='NS_PLANAR_REDUCTION_VERIFIED':
+            p['axis']=integer(c['axis']);require(0<=p['axis']<=2)
+        else:
+            p.update(alpha=rational(c['alpha']),beta=rational(c['beta']),cap=rational(c['cap']),ratio_upper_ppm=integer(c['ratio_upper_ppm']))
+            require(0<=p['ratio_upper_ppm']<=1_000_000)
+        require(set(c)==set(p))
     elif method=='transform':
         p.update(claim=c['claim'],forward=polynomials(c['forward']),inverse=polynomials(c['inverse']),normal_field=polynomials(c['normal_field']))
     elif method=='discovery':

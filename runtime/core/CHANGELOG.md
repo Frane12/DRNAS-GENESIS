@@ -1,3 +1,9 @@
+## 0.41.1+ns.1 — Navier–Stokes reconstruction
+
+- Added the integrated periodic Navier–Stokes route, NHC proof verification and checked proof-memory replay.
+- Supports exact real sine/cosine modes, rational viscosity, planar reduction and two bounded nonlinear correction orders.
+- Uses cancellation-aware residual envelopes and a refined rational inverse-wave bound. Returns `UNKNOWN` for an insufficient or unverified bound.
+
 ## 0.41.1 — STRUCTURE (experimental)
 
 - Added structure route, exact NHC certificate checks, NEMESIS feasible witness, proof memory replay.
