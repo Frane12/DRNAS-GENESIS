@@ -5,6 +5,8 @@ MATHPHY_OPERATIONS = {
     "conservation": {"variables", "field", "law"},
     "discover_invariants": {"variables", "field", "max_degree"},
     "periodic_shear": {"viscosity", "modes"},
+    "weyl_product": {"left", "right"},
+    "weyl_powers": {"hamiltonian", "max_order"},
 }
 
 FIELDS = {

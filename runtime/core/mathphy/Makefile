@@ -3,7 +3,7 @@ CXXFLAGS ?= -O2 -Wall -Wextra -Wpedantic
 LDLIBS += -lgmpxx -lgmp -lcrypto
 
 BINARY := ../bin/drnas-mathphy
-SOURCES := main.cpp exact.cpp search.cpp audit.cpp shear.cpp
+SOURCES := main.cpp exact.cpp search.cpp audit.cpp shear.cpp weyl_search.cpp weyl_audit.cpp
 
 .PHONY: all test
 all: $(BINARY)

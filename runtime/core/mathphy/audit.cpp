@@ -44,6 +44,8 @@ Json audit(const Task& task, std::string_view hash, const Json& certificate, con
     budget.check();
     require(certificate.at("schema") == schema && certificate.at("request_sha256") == hash,
             "Certificate schema or request hash mismatch");
+    if (task.operation == Operation::weyl_powers || task.operation == Operation::weyl_product)
+        return weyl_audit(task, hash, certificate, budget);
     const auto& rule = certificate.at("rule");
     if (task.operation == Operation::periodic_shear) {
         fields(certificate, {"schema", "request_sha256", "rule"});

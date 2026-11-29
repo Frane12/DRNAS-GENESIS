@@ -171,6 +171,44 @@ class MathPhy(unittest.TestCase):
         report = result["campaign"]
         self.assertEqual(report["status"], "CONTROLLED_REPRODUCTION")
 
+    def test_weyl_product_order_and_tamper(self):
+        x=[["1",[1,0,0,0]]]
+        p=[["1",[0,1,0,0]]]
+        task={"kind":"mathphy","op":"weyl_product","left":x,"right":p}
+        out=self.solve(task)
+        expected={"real":[["1",[1,1,0,0]]],"imag":[["1/2",[0,0,1,0]]]}
+        self.assertEqual(out["verified_claims"][0]["product"],expected)
+        self.assertEqual(self.verify(out["certificate"])["status"],"PASS")
+        bad=copy.deepcopy(out["certificate"]);bad["product"]["imag"][0][0]="-1/2"
+        self.assertEqual(self.verify(bad,3)["reason"],"CERTIFICATE_REJECTED")
+        reverse=self.solve(dict(task,left=p,right=x))
+        self.assertEqual(reverse["verified_claims"][0]["product"]["imag"],[["-1/2",[0,0,1,0]]])
+
+    def test_weyl_harmonic_and_quartic_powers(self):
+        H=[["1/2",[2,0,0,0]],["1/2",[0,2,0,0]],["1/4",[4,0,0,1]]]
+        task={"kind":"mathphy","op":"weyl_powers","hamiltonian":H,"max_order":6}
+        out=self.solve(task)
+        claim=out["verified_claims"][0]
+        self.assertEqual(claim["checked_order"],6)
+        powers=claim["powers"]
+        h2={tuple(e):c for c,e in powers[1]}
+        h3={tuple(e):c for c,e in powers[2]}
+        self.assertEqual(h2[(0,0,2,0)],"-1/4")
+        self.assertEqual(h2[(2,0,2,1)],"-3/4")
+        self.assertEqual(h3[(0,0,4,1)],"9/32")
+        self.assertEqual(self.verify(out["certificate"])["status"],"PASS")
+        bad=copy.deepcopy(out["certificate"]);bad["powers"][2][0][0]="0"
+        self.assertEqual(self.verify(bad,3)["reason"],"CERTIFICATE_REJECTED")
+        self.assertEqual(self.bridge(task)["verdict"],"VERIFIED_CLAIMS")
+
+    def test_weyl_nontrivial_product_and_bound(self):
+        task={"kind":"mathphy","op":"weyl_product","left":[["1",[2,0,0,0]]],"right":[["1",[0,2,0,0]]]}
+        out=self.solve(task)["verified_claims"][0]["product"]
+        self.assertEqual(out["real"],[["-1/2",[0,0,2,0]],["1",[2,2,0,0]]])
+        self.assertEqual(out["imag"],[["2",[1,1,1,0]]])
+        too_high={"kind":"mathphy","op":"weyl_powers","hamiltonian":[],"max_order":13}
+        self.assertEqual(self.solve(too_high,2)["verified_claims"],[])
+
 
 if __name__ == "__main__":
     unittest.main()
