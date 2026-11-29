@@ -1,0 +1,221 @@
+{
+  "schema_version": "1.0",
+  "action": "execute",
+  "user_message": "NS-GRAV-03: istraži granicu stabilnosti zajedničkog moda bez unaprijed zadanih Lyapunovljevih koeficijenata.",
+  "summary": "Adaptivni racionalni sweep a=-q uz postojeći discovery i NHC.",
+  "assumptions": [
+    "Linearizirani barotropni Newtonov Navier–Stokes–Poisson oko mirne homogene pozitivne gustoće, periodička domena, potencijal nulte sredine i nenulti Fourierov mod.",
+    "Bezdimenzijsko vrijeme normalizirano longitudinalnim viskoznim prigušenjem, v=delta', omega1 i omega2 su normalizirane poprečne vrtložnosti.",
+    "q je bezdimenzijski Jeansov parametar; beta=1/2 je omjer poprečnog i longitudinalnog viskoznog prigušenja. Certifikat je isključivo za zadanu četverodimenzijsku linearnu EDO."
+  ],
+  "task": {
+    "kind": "research_campaign",
+    "objective": "Pronađi najveći ispitani a=-q sa certifikatom GLOBAL_ASYMPTOTIC reducirane EDO; zasebna stabilna kontrola izvan intervala i neutralna kontrola s očuvanim linearnim integralom.",
+    "target_claim": "GLOBAL_ASYMPTOTIC",
+    "sweep": {
+      "template": {
+        "kind": "genesis",
+        "engine": "discovery",
+        "task": {
+          "n": 4,
+          "degree": 2,
+          "field": [
+            [
+              [
+                "1",
+                [
+                  0,
+                  1,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              [
+                "$parameter",
+                [
+                  1,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "-1",
+                [
+                  0,
+                  1,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              [
+                "-1/2",
+                [
+                  0,
+                  0,
+                  1,
+                  0
+                ]
+              ]
+            ],
+            [
+              [
+                "-1/2",
+                [
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              ]
+            ]
+          ]
+        }
+      },
+      "lower": "-2",
+      "upper": "2",
+      "prefer": "higher",
+      "samples": 9
+    },
+    "controls": [
+      {
+        "id": "stable_q3",
+        "claim": "GLOBAL_ASYMPTOTIC",
+        "problem": {
+          "kind": "genesis",
+          "engine": "discovery",
+          "task": {
+            "n": 4,
+            "degree": 2,
+            "field": [
+              [
+                [
+                  "1",
+                  [
+                    0,
+                    1,
+                    0,
+                    0
+                  ]
+                ]
+              ],
+              [
+                [
+                  "-3",
+                  [
+                    1,
+                    0,
+                    0,
+                    0
+                  ]
+                ],
+                [
+                  "-1",
+                  [
+                    0,
+                    1,
+                    0,
+                    0
+                  ]
+                ]
+              ],
+              [
+                [
+                  "-1/2",
+                  [
+                    0,
+                    0,
+                    1,
+                    0
+                  ]
+                ]
+              ],
+              [
+                [
+                  "-1/2",
+                  [
+                    0,
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "id": "neutral_q0",
+        "claim": "POLYNOMIAL_FIRST_INTEGRAL",
+        "problem": {
+          "kind": "genesis",
+          "engine": "discovery",
+          "task": {
+            "n": 4,
+            "degree": 2,
+            "field": [
+              [
+                [
+                  "1",
+                  [
+                    0,
+                    1,
+                    0,
+                    0
+                  ]
+                ]
+              ],
+              [
+                [
+                  "0",
+                  [
+                    1,
+                    0,
+                    0,
+                    0
+                  ]
+                ],
+                [
+                  "-1",
+                  [
+                    0,
+                    1,
+                    0,
+                    0
+                  ]
+                ]
+              ],
+              [
+                [
+                  "-1/2",
+                  [
+                    0,
+                    0,
+                    1,
+                    0
+                  ]
+                ]
+              ],
+              [
+                [
+                  "-1/2",
+                  [
+                    0,
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              ]
+            ]
+          }
+        }
+      }
+    ]
+  }
+}
