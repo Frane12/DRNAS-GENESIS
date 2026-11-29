@@ -438,5 +438,55 @@ class TaskEntrypointTests(unittest.TestCase):
                 self.assertEqual(dossier["selection"]["discovery"]["input_sha256"],
                                  dossier["selection"]["reproduction"]["input_sha256"])
 
+
+    def test_ns_global_02_sector_balance(self):
+        source = ROOT / "research/challenges/DRNAS_NS_GLOBAL_02.json"
+        with TemporaryDirectory() as directory:
+            proc = subprocess.run(
+                [sys.executable, str(ROOT / "drnas.py"), "--file", str(source),
+                 "--seconds", "540", "--out", directory],
+                cwd=directory, capture_output=True, text=True, timeout=570)
+            self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+            result = json.loads(proc.stdout)
+            self.assertEqual(result["verdict"], "BATCH_RESULTS")
+            self.assertEqual(result["portfolio"]["pending"], [])
+            work = Path(result["local_work_directory"])
+            rows = []
+            for entry in sorted(result["portfolio"]["results"], key=lambda x:x["input_index"]):
+                i, public = entry["input_index"], entry["result"]
+                path = work / f"item_{i:03}"
+                receipt = json.loads((path / "result.json").read_text())
+                self.assertFalse(public["physical_validation"])
+                records = []
+                for a in receipt.get("autonomy", {}).get("attempts", []):
+                    child = path / a["directory"] / "result.json"
+                    if child.is_file():
+                        rr = json.loads(child.read_text())
+                        records.append({"strategy":a["strategy"],"status":rr["status"],
+                            "reason":rr.get("reason"),"elapsed_s":rr["elapsed_s"],
+                            "diagnostics":rr.get("navier_stokes",{}).get("diagnostics")})
+                report = receipt.get("navier_stokes",{})
+                rows.append({"index":i,"verdict":public["verdict"],"reason":public.get("reason"),
+                    "elapsed_s":public.get("elapsed_s"),"diagnostics":report.get("diagnostics"),
+                    "orders":report.get("orders"),"attempts":records,
+                    "claims":[{"claim":c["claim"],"scope":c["scope"],
+                        "certificate_sha256":c["certificate_sha256"]} for c in public["claims"]]})
+            print("DRNAS_NS_GLOBAL_02 " + json.dumps(rows, ensure_ascii=False), flush=True)
+            fixed = [row["diagnostics"] for row in rows[:4] if row["diagnostics"]]
+            self.assertTrue(fixed, rows)
+            for diag in fixed:
+                self.assertEqual(diag["enstrophy_rate"],"511")
+                self.assertEqual(diag["initial_nonlinear_enstrophy_rate"],"2048")
+                self.assertEqual(diag["initial_viscous_enstrophy_rate"],"-1537")
+                z = diag["initial_sector_balance"]["z"]
+                self.assertEqual(z["mean"]["rate"],"512")
+                self.assertEqual(z["fluctuation"]["rate"],"-1")
+                self.assertEqual(z["mean_from_fluctuation_rate"],"0")
+                self.assertEqual(z["fluctuation_from_mean_rate"],"0")
+            self.assertEqual(len(rows),6)
+            # An absent sufficient bound is not evidence of singularity.
+            for row in rows:
+                self.assertIn(row["verdict"],("VERIFIED_CLAIMS","UNKNOWN"))
+
 if __name__ == "__main__":
     unittest.main()
