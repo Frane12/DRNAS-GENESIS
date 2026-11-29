@@ -573,5 +573,72 @@ class TaskEntrypointTests(unittest.TestCase):
             for claim in rows[5]["claims"]:
                 self.assertEqual(claim["claim"],"NS_PERIODIC_REGULARITY_CERTIFIED")
 
+
+    def test_information_singularity_01(self):
+        from fractions import Fraction as Q
+        from math import prod
+        source = ROOT / "research/challenges/DRNAS_INFORMATION_SINGULARITY_01.json"
+        tasks = json.loads(source.read_text())["task"]["tasks"]
+        with TemporaryDirectory() as directory:
+            proc = subprocess.run(
+                [sys.executable,str(ROOT/"drnas.py"),"--file",str(source),
+                 "--seconds","540","--out",directory],
+                cwd=directory,capture_output=True,text=True,timeout=570)
+            self.assertEqual(proc.returncode,0,proc.stdout+proc.stderr)
+            result=json.loads(proc.stdout)
+            self.assertEqual(result["verdict"],"BATCH_RESULTS")
+            rows=[]
+            for entry in sorted(result["portfolio"]["results"],key=lambda r:r["input_index"]):
+                i,r=entry["input_index"],entry["result"]
+                self.assertFalse(r["physical_validation"])
+                rows.append({"index":i,"verdict":r["verdict"],"reason":r.get("reason"),
+                             "elapsed_s":r.get("elapsed_s"),"claims":r["claims"]})
+            print("DRNAS_INFORMATION_SINGULARITY_01 "+json.dumps({
+                "rows":rows,"pending":result["portfolio"]["pending"],
+                "scope":"Local curvature/tensor checks, finite algebra, polynomial identities and a separate original PDE attempt. No universal equivalence theorem."},ensure_ascii=False),flush=True)
+            self.assertEqual(result["portfolio"]["pending"],[])
+            self.assertEqual(len(rows),len(tasks))
+            def checked(i,expected):
+                row=rows[i]
+                self.assertEqual(row["verdict"],"VERIFIED_CLAIMS",row)
+                return next(c for c in row["claims"] if c["claim"]==expected)
+            # A regular EF chart at the horizon and exact curvature sample
+            # values at positive radii. The samples alone do not prove a limit.
+            for i,k in enumerate([Q(3,4),Q(48),Q(3072)]):
+                c=checked(i,"LOCAL_TENSOR_DIAGNOSTIC")["certificate"]
+                self.assertEqual(Q(c["lorentz_norm"]),k)
+            c=checked(3,"LOCAL_TENSOR_DIAGNOSTIC")["certificate"]
+            self.assertEqual(Q(c["lorentz_norm"]),0)
+            self.assertTrue(c["collision"])
+            self.assertGreater(Q(c["observer_norm"]),0)
+            # Point and softened charges: at x=3 epsilon/4, field norm
+            # grows as epsilon^-4. A change of source is not a coordinate change.
+            for i,norm in [(4,Q(2)),(5,Q(32)),(6,Q(4608,15625)),(7,Q(73728,15625))]:
+                c=checked(i,"LOCAL_TENSOR_DIAGNOSTIC")["certificate"]
+                self.assertEqual(Q(c["observer_norm"]),norm)
+            # Discovery is blind. Confirm that its span includes the nonconstant
+            # conservation laws needed for a label lift and reciprocal chart.
+            for i,expected in [
+                (8,{(0,0,1):Q(1),(1,1,0):Q(1)}),
+                (9,{(1,1):Q(1)})]:
+                row=rows[i]
+                self.assertEqual(row["verdict"],"VERIFIED_CLAIMS",row)
+                certs=[c["certificate"] for c in row["claims"]
+                       if c["claim"]=="POLYNOMIAL_FIRST_INTEGRAL"]
+                def proportional(terms):
+                    p={tuple(e):Q(a) for a,e in terms if Q(a)}
+                    if set(p)!=set(expected): return False
+                    scale=p[next(iter(expected))]/expected[next(iter(expected))]
+                    return scale!=0 and all(p[e]==scale*a for e,a in expected.items())
+                self.assertTrue(any(proportional(c["polynomial"]) for c in certs),row)
+                for cert in certs:
+                    self.assertTrue(self.assess("discovery",tasks[i]["problem"]["task"],cert))
+            for i,zero in [(10,0),(11,1),(12,0)]:
+                c=checked(i,"RATIONAL_MATRIX_INERTIA")
+                self.assertEqual(c["details"]["zero"],zero)
+            self.assertIn(rows[13]["verdict"],("UNKNOWN","VERIFIED_CLAIMS"))
+            for c in rows[13]["claims"]:
+                self.assertEqual(c["claim"],"NS_PERIODIC_REGULARITY_CERTIFIED")
+
 if __name__ == "__main__":
     unittest.main()
