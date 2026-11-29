@@ -3,6 +3,7 @@
 
 import argparse
 import json
+import os
 from pathlib import Path
 import re
 import sys
@@ -70,6 +71,9 @@ def main():
     if not (RUNTIME / "developer_kit" / "bridge.py").is_file():
         parser.error("Nedostaje instalirani runtime/developer_kit/bridge.py.")
 
+    # Keep the checksummed installation intact, including the shipped bytecode.
+    sys.dont_write_bytecode = True
+    os.environ["PYTHONDONTWRITEBYTECODE"] = "1"
     sys.path.insert(0, str(RUNTIME / "developer_kit"))
     import bridge
 
