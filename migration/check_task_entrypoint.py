@@ -283,5 +283,49 @@ class TaskEntrypointTests(unittest.TestCase):
             self.assertEqual([r["dossier"]["selection"]["problem"]["task"]["matrix"] for r in rounds], [[[2]], [[3]]])
 
 
+
+    def test_structural_discovery_blind_transfer_and_tamper(self):
+        source = json.loads((ROOT / "research/challenges/DRNAS_DISCOVERY_BLIND_01.json").read_text())
+        a,b = deepcopy(source["task"]["tasks"])
+        for t in (a,b):
+            t["task"]["budget"] = 20
+            t["task"]["rounds"] = 1
+        # Holdout: different coefficients, higher degree, expanded input only.
+        def ast(terms):
+            result = ["const", 0]
+            for coeff, powers in terms:
+                term = ["const", coeff]
+                for name, p in zip(("x","y"),powers):
+                    if p:
+                        term = ["mul",term,["pow",["var",name],p]] if p <= 4 else ["mul",term,["mul",["pow",["var",name],4],["var",name]]]
+                result = ["add",result,term]
+            return ["mul",["var","w"],result]
+        h = deepcopy(a)
+        h["task"]["seeds"] = [["var","x"],["var","y"]]
+        h["task"]["field"] = [
+            ast([(2,(0,1)),(4,(3,0)),(-6,(2,0))]),
+            ast([(-3,(1,0)),(-12,(2,1)),(12,(1,1)),(-24,(5,0)),(60,(4,0)),(-36,(3,0))])
+        ]
+        for task,expected in [(a,True),(b,False),(h,True)]:
+            with self.subTest(field=task["task"]["field"]):
+                result = self.execute(self.task(task),seconds=60)
+                self.assertEqual(result["verdict"],"RESEARCH_ONLY")
+                self.assertEqual(result["claims"],[])
+                self.assertEqual(result["memory"]["write"],"NOT_STORED")
+                child = result["symbolic_research"]["structural_discovery"]
+                invariants = [c for c in child["verified_child_claims"] if c["claim"] == "POLYNOMIAL_FIRST_INTEGRAL"]
+                self.assertEqual(bool(invariants),expected,child)
+                for claim in invariants:
+                    proof = deepcopy(claim["certificate"])
+                    self.assertTrue(self.assess("discovery",child["normalized_task"],proof))
+                    proof["polynomial"][0][0] = str(int(proof["polynomial"][0][0])+1) if "/" not in proof["polynomial"][0][0] else "0"
+                    self.assertFalse(self.assess("discovery",child["normalized_task"],proof))
+        unsupported = deepcopy(a)
+        unsupported["task"]["field"][0] = ["div",unsupported["task"]["field"][0],["const",2]]
+        result = self.execute(self.task(unsupported))
+        self.assertEqual(result["symbolic_research"]["structural_discovery"]["status"],"NOT_APPLICABLE")
+        self.assertEqual(result["claims"],[])
+
+
 if __name__ == "__main__":
     unittest.main()
