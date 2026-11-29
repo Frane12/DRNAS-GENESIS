@@ -217,7 +217,73 @@ def discover_invariants(task,out,seconds):
     (out/"symbolic_research.json").write_text(json.dumps(result,indent=2,allow_nan=False))
     return result
 
+
+def discover_adaptive(task,out,seconds):
+    """Degree escalation and proof-bound algebraic working memory (local only)."""
+    require(type(task) is dict and task.get("discovery_adaptive") is True,"Adaptive flag must be true")
+    require(type(seconds) in (int,float) and math.isfinite(seconds) and 0<seconds<=600,"Invalid deadline")
+    start=time.monotonic()
+    base={k:v for k,v in task.items() if k!="discovery_adaptive"}
+    maximum=base["discovery_degree"]
+    require(type(maximum) is int and 1<=maximum<=4,"Discovery degree 1..4")
+    require(type(base.get("coordinates")) is list and 1<=len(base["coordinates"])<=4,"Coordinates required")
+    eng=Engine(base["variables"])
+    xs=[eng.var(k)[0] for k in base["coordinates"]]
+    generators=[]; closure=[]; rounds=[]; last=None; discarded=0
+    def poly(candidate):
+        return S.Poly(sum(S.Rational(t["coefficient"])*S.prod(x**e for x,e in zip(xs,t["powers"])) for t in candidate["terms"]),*xs,domain=S.QQ)
+    def member(p,known):
+        if not known:return False
+        keys=sorted(set(p.monoms()).union(*(set(q.monoms()) for q in known)))
+        mat=S.Matrix([[q.coeff_monomial(k) for q in known] for k in keys])
+        rhs=S.Matrix([p.coeff_monomial(k) for k in keys])
+        return mat.rank()==mat.row_join(rhs).rank()
+    def rebuild(degree):
+        # Products of previously verified invariants remain invariants by Leibniz.
+        # Use only bounded products; span membership proves redundancy, absence does not prove algebraic independence.
+        pool={};pending=[(S.Poly(1,*xs,domain=S.QQ),0)]
+        polys=[poly(g) for g in generators]
+        while pending and len(pool)<256 and time.monotonic()-start<seconds:
+            p,i=pending.pop()
+            for j in range(i,len(polys)):
+                q=p*polys[j]
+                if q.total_degree()>degree:continue
+                key=tuple(q.terms())
+                if key in pool:continue
+                pool[key]=q;pending.append((q,j))
+                if len(pool)>=256:break
+        return list(pool.values())
+    for degree in range(1,maximum+1):
+        remaining=seconds-(time.monotonic()-start)
+        if remaining<=0:break
+        result=discover_invariants(dict(base,discovery_degree=degree),out,remaining)
+        last=result
+        if not result["search_complete_within_basis"]:break
+        closure=rebuild(degree)
+        added=0;redundant=0; classified=True
+        for candidate in result["invariant_candidates"]:
+            if time.monotonic()-start>=seconds:classified=False;break
+            p=poly(candidate)
+            # Cross-dimension linear combinations are never used as a scientific claim:
+            # all polynomials in this span already have zero Lie derivative.
+            if member(p,closure):
+                redundant+=1;discarded+=1;continue
+            generators.append(candidate);added+=1
+            closure=rebuild(degree)
+        rounds.append({"degree":degree,"basis_nullity":len(result["invariant_candidates"]),"new_generators":added,"redundant":redundant,"classification_complete":classified})
+        if not classified:break
+    if last is None:
+        last={"module":"MATHPHY-DISCOVERY-01","job_state":"COMPLETED","verdict":"UNKNOWN","claims":[],"physical_validation":False,"memory":{"write":"NOT_STORED"},"invariant_candidates":[],"relation_blocks":[],"cdcl_calls":0,"scope":"No completed search"}
+    last.update(module="MATHPHY-DISCOVERY-02",adaptive_rounds=rounds,working_memory_generators=generators,
+                redundant_candidates=discarded,search_complete_within_basis=bool(len(rounds)==maximum and rounds[-1]["classification_complete"]),
+                limitations=["Bounded products and rational linear span only; generators are not necessarily algebraically or functionally independent.","Local exact replay, no registered independent NHC certificate, no durable proof memory or physical validity claim."],
+                elapsed_s=time.monotonic()-start)
+    out=Path(out);out.mkdir(parents=True,exist_ok=True)
+    (out/"symbolic_research.json").write_text(json.dumps(last,indent=2,allow_nan=False))
+    return last
+
 def run(task,out,seconds=60):
+    if isinstance(task,dict) and "discovery_adaptive" in task:return discover_adaptive(task,out,seconds)
     if isinstance(task,dict) and "discovery_degree" in task:return discover_invariants(task,out,seconds)
     if not task:task=example()
     require(type(task) is dict and not set(task)-{"variables","expressions","seeds","coordinates","field","target_dimension","budget","rounds"},"Unknown symbolic task field")
