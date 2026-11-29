@@ -665,6 +665,22 @@ class TaskEntrypointTests(unittest.TestCase):
                 self.assertEqual(Q(row["enstrophy"]),Q(n*n,2))
             self.assertEqual(Q(tails[3]["energy"]),Q(tails[4]["energy"]))
             self.assertGreater(Q(tails[4]["enstrophy"]),Q(tails[3]["enstrophy"]))
+            collision=[]
+            for i in (12,13):
+                nu,_,w=ns.parse(tasks[i])
+                self.assertFalse(any(ns.dot(k,k)<=1 for k,_ in ns.initial(w)))
+                nl=ns.nonlinear(w,w)
+                low={key:v for key,v in ns.initial(nl).items() if ns.dot(key[0],key[0])<=1}
+                self.assertTrue(low)
+                d=ns.diagnostics(w,nl,nu)
+                collision.append((d["energy"],d["enstrophy"],low))
+            self.assertEqual(collision[0][:2],collision[1][:2])
+            self.assertEqual(collision[0][2],ns.combine((-1,collision[1][2])))
+            collision_output={"same_low_state":"ZERO","energy":collision[0][0],
+                "enstrophy":collision[0][1],"low_nonlinear_rhs":[
+                    [{"k":list(k),"phase":p,"coeff":[str(x) for x in v]}
+                     for (k,p),v in sorted(row[2].items())] for row in collision]}
+
         finally:
             sys.path.pop(0)
         with TemporaryDirectory() as directory:
@@ -681,7 +697,7 @@ class TaskEntrypointTests(unittest.TestCase):
                 self.assertFalse(r["physical_validation"])
                 rows.append({"index":i,"verdict":r["verdict"],"reason":r.get("reason"),
                              "elapsed_s":r.get("elapsed_s"),"claims":r["claims"]})
-            print("DRNAS_IRS_02 "+json.dumps({"rows":rows,"tail_diagnostics":tails,
+            print("DRNAS_IRS_02 "+json.dumps({"rows":rows,"tail_diagnostics":tails,"hidden_interaction_collision":collision_output,
                 "pending":result["portfolio"]["pending"],
                 "scope":"Finite exact reconstruction on invariant levels, exact shear controls and separate original PDE attempt. No general PDE reconstruction."},ensure_ascii=False),flush=True)
             self.assertEqual(result["portfolio"]["pending"],[])
@@ -716,7 +732,7 @@ class TaskEntrypointTests(unittest.TestCase):
                 self.assertEqual(claim["details"]["reduced_dimension"],1)
                 if i==4:
                     self.assertIsNone(claim["details"]["stability"])
-            for row in rows[6:11]:
+            for row in rows[6:11]+rows[12:14]:
                 self.assertEqual(row["verdict"],"VERIFIED_CLAIMS",row)
                 self.assertTrue(any(c["claim"] in ("NS_PLANAR_REDUCTION_VERIFIED","NS_PERIODIC_REGULARITY_CERTIFIED") for c in row["claims"]))
             self.assertIn(rows[11]["verdict"],("UNKNOWN","VERIFIED_CLAIMS"))
