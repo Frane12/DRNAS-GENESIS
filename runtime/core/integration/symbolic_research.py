@@ -129,7 +129,96 @@ def example():
     x=["var","x"];y=["var","y"];w=["var","w"]
     return {"variables":{"x":[0,0,0],"y":[0,0,0],"w":[0,0,-1]},"seeds":[x,y,["pow",x,2],["pow",y,2]],"coordinates":["x","y"],"field":[["mul",["const",-1],["mul",w,y]],["mul",w,x]],"target_dimension":[0,0,0],"budget":350,"rounds":2}
 
+
+def discover_invariants(task,out,seconds):
+    """SAT-inspired bounded relational closure on a typed polynomial ODE.
+
+    Each homogeneous dimension block gives an exact coefficient relation.
+    The nullspace combines local monomials without enumerating global formulas.
+    Research-only until a separately registered NHC checker is connected.
+    """
+    from fractions import Fraction
+    start=time.monotonic()
+    require(type(seconds) in (int,float) and math.isfinite(seconds) and 0<seconds<=600,"Invalid deadline")
+    require(not set(task)-{"variables","coordinates","field","discovery_degree","target_dimension"},"Unknown discovery field")
+    degree=task["discovery_degree"]
+    require(type(degree) is int and 1<=degree<=4,"Discovery degree 1..4")
+    eng=Engine(task["variables"])
+    names=task["coordinates"]
+    require(type(names) is list and 1<=len(names)<=4 and all(type(k) is str for k in names) and len(set(names))==len(names),"Invalid coordinates")
+    require(len(eng.vars)<=6,"At most six symbols")
+    coords=[eng.var(k) for k in names]
+    xs=[x for x,_ in coords]
+    all_symbols=[x for x,_ in eng.vars.values()]
+    asts=task["field"]
+    require(type(asts) is list and len(asts)==len(xs),"Field shape")
+    def safe(e):
+        if not isinstance(e,list):return True
+        if e and isinstance(e[0],str) and e[0] in ("div","sqrt","log","abs","sin","cos","exp"):return False
+        if e and e[0]=="pow" and (type(e[-1]) is not int or e[-1]<0):return False
+        return all(safe(v) for v in e if isinstance(v,list))
+    require(all(safe(a) for a in asts),"Polynomial-only field without domain-sensitive operators")
+    field=[eng.parse(a) for a in asts]
+    require(all(not mat(v) and d==dim(xd,TIME,-1) for (v,d),(_,xd) in zip(field,coords)),"ODE units")
+    polynomials=[S.Poly(f,*all_symbols,domain=S.QQ) for f,_ in field]
+    require(all(p.total_degree()<=6 and len(p.terms())<=60 for p in polynomials),"Field complexity")
+    target=dimension(task["target_dimension"]) if "target_dimension" in task else None
+    def check_time():
+        if time.monotonic()-start>=seconds:raise TimeoutError("Discovery deadline")
+    # Coordinates only in candidates. Other symbols are fixed parameters.
+    groups={}
+    for exp in itertools.product(range(degree+1),repeat=len(xs)):
+        if not 1<=sum(exp)<=degree:continue
+        d=tuple(sum(e*xd[i] for e,(_,xd) in zip(exp,coords)) for i in range(7))
+        if target is None or target==d:groups.setdefault(d,[]).append(exp)
+    require(sum(map(len,groups.values()))<=70,"Basis bound")
+    def coefficient_map(poly):
+        return {tuple(p):Fraction(str(c)) for p,c in poly.terms() if c}
+    field_maps=[coefficient_map(p) for p in polynomials]
+    # Separate sparse arithmetic replay of the derivative from original field coefficients.
+    positions=[all_symbols.index(x) for x in xs]
+    def replay(terms):
+        residual={}
+        for exp,c in terms:
+            full=[0]*len(all_symbols)
+            for pos,e in zip(positions,exp):full[pos]=e
+            for i,pos in enumerate(positions):
+                if not full[pos]:continue
+                factor=c*full[pos]; reduced=full.copy();reduced[pos]-=1
+                for pe,pc in field_maps[i].items():
+                    key=tuple(a+b for a,b in zip(reduced,pe))
+                    residual[key]=residual.get(key,Fraction(0))+factor*pc
+        return {k:v for k,v in residual.items() if v}
+    candidates=[];blocks=[];complete=True
+    try:
+        for d,basis in sorted(groups.items()):
+            check_time()
+            monomials=[S.prod(x**e for x,e in zip(xs,p)) for p in basis]
+            columns=[]
+            for m in monomials:
+                check_time()
+                columns.append(S.Poly(S.expand(sum(S.diff(m,x)*f for x,(f,_) in zip(xs,field))),*all_symbols,domain=S.QQ))
+            keys=sorted(set().union(*(set(p.monoms()) for p in columns)))
+            matrix=S.Matrix(len(keys),len(basis),lambda i,j:columns[j].coeff_monomial(keys[i]))
+            require(matrix.rows*matrix.cols<=100000,"Relation matrix bound")
+            vectors=matrix.nullspace()
+            check_time()
+            blocks.append({"dimension":list(d),"rows":matrix.rows,"columns":matrix.cols,"nullity":len(vectors)})
+            for v in vectors:
+                check_time()
+                terms=[(e,Fraction(str(c))) for e,c in zip(basis,v) if c]
+                if not terms or replay(terms):raise ValueError("Sparse residual replay failed")
+                expr=S.expand(sum(c*m for c,m in zip(v,monomials)))
+                candidates.append({"expression":str(expr),"terms":[{"powers":list(e),"coefficient":str(c)} for e,c in terms],"dimension":list(d),"lie_derivative":"0","status":"EXACT_SPARSE_REPLAY"})
+    except TimeoutError:
+        complete=False
+    result={"module":"MATHPHY-DISCOVERY-01","job_state":"COMPLETED","verdict":"RESEARCH_ONLY" if candidates else "UNKNOWN","claims":[],"physical_validation":False,"memory":{"write":"NOT_STORED"},"invariant_candidates":candidates,"relation_blocks":blocks,"search_complete_within_basis":complete,"cdcl_calls":0,"scope":"Rational polynomial autonomous ODE, coordinate-only homogeneous polynomial basis; other symbols constant; degree <= requested bound.","limitations":["Independent arithmetic replay is local; no registered NHC certificate or scientific novelty claim.","No PDE, arbitrary operators, or global completeness claim; no proof-memory writes."],"elapsed_s":time.monotonic()-start}
+    out=Path(out);out.mkdir(parents=True,exist_ok=True)
+    (out/"symbolic_research.json").write_text(json.dumps(result,indent=2,allow_nan=False))
+    return result
+
 def run(task,out,seconds=60):
+    if isinstance(task,dict) and "discovery_degree" in task:return discover_invariants(task,out,seconds)
     if not task:task=example()
     require(type(task) is dict and not set(task)-{"variables","expressions","seeds","coordinates","field","target_dimension","budget","rounds"},"Unknown symbolic task field")
     require(type(seconds) in (int,float) and math.isfinite(seconds) and 0<seconds<=600,"Invalid deadline")
