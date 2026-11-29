@@ -5,6 +5,8 @@ on:
       - 'runtime/core/integration/symbolic_research.py'
       - 'runtime/core/integration/test_symbolic_research.py'
       - 'migration/check_mathphy_discovery01.py'
+      - 'migration/check_mathphy_discovery03.py'
+      - 'runtime/core/integration/operator_discovery.py'
       - '.github/workflows/mathphy-discovery01.yml'
   workflow_dispatch:
 permissions:
@@ -12,12 +14,20 @@ permissions:
 jobs:
   discovery:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
+        with:
+          lfs: true
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: python -m pip install sympy==1.13.3
+      - run: python -m pip install -r runtime/requirements.txt
       - run: PYTHONPATH=runtime/core python -m unittest integration.test_symbolic_research -v
       - run: python migration/check_mathphy_discovery01.py
+      - run: python migration/check_mathphy_discovery03.py
+      - name: Execute through central DRNAS CORE controller
+        run: |
+          python runtime/verify_installation.py
+          python drnas.py --file runtime/developer_kit/examples/mathphy_discovery03.json --seconds 60 --out discovery_runs > discovery_receipt.json
+          python -c 'import json; r=json.load(open("discovery_receipt.json")); assert r["job_state"]=="COMPLETED" and r["verdict"]=="RESEARCH_ONLY" and not r["claims"]; s=r["symbolic_research"]; assert s["module"]=="MATHPHY-DISCOVERY-03" and len(s["operator_candidates"])==2 and s["cdcl_calls"]==0; print(json.dumps(s))'
