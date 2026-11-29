@@ -58,7 +58,7 @@ jobs:
         run: |
           mkdir -p runs
           set -o pipefail
-          python drnas.py --out runs -- "$DRNAS_TASK" | tee runs/odgovor.json
+          python drnas.py --seconds 300 --out runs -- "$DRNAS_TASK" | tee runs/odgovor.json
       - uses: actions/upload-artifact@v4
         if: always() && github.event_name == 'workflow_dispatch'
         with:
