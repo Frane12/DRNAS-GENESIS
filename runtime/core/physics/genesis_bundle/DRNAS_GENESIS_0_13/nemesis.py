@@ -6,6 +6,24 @@ from fractions import Fraction as Q
 from nhc import digest
 
 def challenge(engine,t,seconds=1,budget=4096):
+ if engine=='ar_dynamics' and t.get('kind')=='lyapunov':
+  from autonomous_modules.ar06_kernel import SCHEMA, parse, verify
+  deadline=time.monotonic()+seconds
+  try:
+   n,_=parse(t)
+  except (ValueError,TypeError,KeyError,ArithmeticError):
+   return None,'INVALID_TASK',0
+  count=0
+  for axis in range(n):
+   if count>=budget or time.monotonic()>=deadline:return None,'BUDGET_EXHAUSTED',count
+   witness={'schema':SCHEMA,'task_sha256':digest(t),'mode':'axis_instability','axis':axis}
+   count+=1
+   try:
+    verify(t,witness)
+   except (ValueError,TypeError,ArithmeticError):
+    continue
+   return witness,'WITNESS_CANDIDATE',count
+  return None,'NO_WITNESS_FOUND',count
  if engine=='core_native':
   from core_counterexample import challenge as core_challenge
   return core_challenge(t,seconds,budget)

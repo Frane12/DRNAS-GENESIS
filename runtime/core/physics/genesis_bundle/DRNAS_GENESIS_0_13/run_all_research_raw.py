@@ -1,8 +1,11 @@
 """Single offline CLI for retained engines; routing, not cross-engine proof composition."""
 import argparse,json,sys,subprocess,tempfile
 from pathlib import Path
+from autonomous_modules import ENGINE_SCRIPTS
 ROOT=Path(__file__).resolve().parent
 ENGINES={'core_native':'core_native.py','linear':'run_genesis.py','catalog':'run_catalog.py','field':'run_field.py','advanced':'run_advanced.py','action':'action_search.py','repair':'repair_search.py','synthesis':'synthesize.py','extension':'extend_action.py','mixed':'mixed_action.py','proof':'proof_synthesis.py','sturm':'sturm_control.py','observer':'observer_engine.py','relational':'relational_engine.py','causal':'causal_memory.py','causal4':'causal4.py','backreaction':'backreaction.py','constraint':'constraint_engine.py','junction':'junction_engine.py','perturbation':'perturbation_engine.py','universal':'universal_engine.py','reasoning':'reasoning_engine.py','discovery':'discovery_engine.py','transform':'transform_engine.py','transform_portfolio':'transform_portfolio.py','ym_dimension':'ym_dimension.py','ym_hamiltonian':'ym_hamiltonian.py','ym_tidal':'ym_tidal.py','ym_su2':'ym_su2.py','ym_static_mixture':'ym_static_mixture.py','invariant':'invariant_engine.py','noether':'noether_engine.py','gauge':'gauge_engine.py','nonabelian':'nonabelian_engine.py','product_gauge':'product_engine.py','anomaly':'anomaly_engine.py','spectrum':'spectrum_engine.py','mass':'mass_engine.py','rg':'rg_engine.py','rg2':'rg2_engine.py','structure':'structure_engine.py'}
+
+ENGINES.update(ENGINE_SCRIPTS)
 
 def main():
     p=argparse.ArgumentParser(description='GENESIS 0.27 offline dispatcher');p.add_argument('engine',choices=ENGINES);p.add_argument('task');p.add_argument('--seconds',type=float,default=20);p.add_argument('--budget',type=int,default=2000);p.add_argument('--audit');a=p.parse_args()

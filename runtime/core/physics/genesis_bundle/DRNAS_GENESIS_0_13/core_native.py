@@ -7,6 +7,14 @@ from audit_core_native import CORE,CODES
 def generate(t,seconds):
     start=time.monotonic()
     if not isinstance(t.get('source_text'),str):return {'status':'UNKNOWN'}
+    if t.get('mode')=='rup-hall':
+        sys.path.insert(0,str(CORE))
+        from integration.runtime import Budget
+        from integration.rup_hall_search import search
+        budget=Budget(seconds)
+        proof=search(t['source_text'].encode(),budget.left)
+        if proof is None:return {'status':'UNKNOWN'}
+        return {'task_sha256':digest(t),'status':'UNSAT','exit_code':20,'evidence':json.dumps(proof)}
     with tempfile.TemporaryDirectory() as tmp:
         p=Path(tmp);src=p/'source';cert=p/'proof';src.write_bytes(t['source_text'].encode())
         # Use the established public CORE wrapper; NHC still independently repeats its audit.

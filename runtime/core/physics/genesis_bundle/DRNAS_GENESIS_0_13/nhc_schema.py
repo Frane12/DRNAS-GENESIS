@@ -67,6 +67,9 @@ def project(method,t,c):
         from structure_domain import project as structure_project
         return structure_project(t,c)
     elif method=='navier_stokes':
+        if 'method' in c:
+            from integration.ns_extensions import project as project_ns_extension
+            return project_ns_extension(t,c)
         status=enum(c['status'],('NS_PLANAR_REDUCTION_VERIFIED','NS_PERIODIC_REGULARITY_CERTIFIED'))
         p['status']=status
         if status=='NS_PLANAR_REDUCTION_VERIFIED':
@@ -74,6 +77,9 @@ def project(method,t,c):
         else:
             p.update(alpha=rational(c['alpha']),beta=rational(c['beta']),cap=rational(c['cap']),ratio_upper_ppm=integer(c['ratio_upper_ppm']))
             require(0<=p['ratio_upper_ppm']<=1_000_000)
+            if 'majorant' in c:
+                require(t.get('max_order')==3)
+                p.update(majorant=enum(c['majorant'],('vector_abel',)),gamma=rational(c['gamma']),third_variant=enum(c['third_variant'],('none','cc','full')))
         require(set(c)==set(p))
     elif method=='transform':
         p.update(claim=c['claim'],forward=polynomials(c['forward']),inverse=polynomials(c['inverse']),normal_field=polynomials(c['normal_field']))

@@ -16,7 +16,7 @@ class LyapSuiteTests(unittest.TestCase):
             self.assertEqual(r["claims"],[])
             self.assertEqual(r["memory"]["write"],"NOT_STORED")
             self.assertEqual(r["global_regularity"],"UNKNOWN")
-            self.assertEqual([x["module"] for x in r["results"]],["LYAP01","LYAP02","LYAP03","LYAP04","LYAP05"])
+            self.assertEqual([x["module"] for x in r["results"]],["LYAP01","LYAP02","LYAP03","LYAP04","LYAP05","LYAP06"])
             self.assertTrue(all(x["status"]=="CHECKS_PASSED" for x in r["results"]))
             self.assertEqual(len(list(Path(out).glob("*/result.json"))),1)
 if __name__ == "__main__":

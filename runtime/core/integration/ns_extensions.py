@@ -1,0 +1,61 @@
+"""NS61–63 search and verifier dispatch with task-bound proof recipes."""
+
+from . import ns61, ns62, ns62_audit, ns63, ns63_audit
+from . import ns_fourier as ns
+
+
+METHODS = {
+    "time_ordered": ns61.VERSION,
+    "local_bootstrap": ns62.VERSION,
+    "shear_switch": "ns63-shear-switch-v1",
+}
+
+
+def search(task, task_sha, field, check):
+    method = task["method"]
+    axis = ns.planar_axis(field)
+    report = {"method": method, "proof_version": METHODS[method]}
+    if axis is not None:
+        return {"task_sha256": task_sha, "status": ns.PLANAR_CLAIM, "axis": axis}, report
+    try:
+        if method == "time_ordered":
+            proof, attempts = ns61.search(task, check)
+            report["attempts"] = attempts
+        elif method == "local_bootstrap":
+            proof, attempts = ns62.search(task, field, check)
+            report["attempts"] = attempts
+        else:
+            proof, trace = ns63.search(task, field, check)
+            report.update(trace)
+    except TimeoutError:
+        return None, dict(report, search_limited="DEADLINE")
+    except ns.WorkLimit:
+        return None, dict(report, search_limited="FOURIER_WORK_LIMIT")
+    if proof is None:
+        return None, report
+    return {"task_sha256": task_sha, "status": ns.CERTIFICATE_CLAIM,
+            "method": method, "proof": proof}, report
+
+
+def project(task, certificate):
+    if set(certificate) != {"task_sha256", "status", "method", "proof"}:
+        raise ValueError("Unexpected advanced NS certificate fields")
+    if certificate["status"] != ns.CERTIFICATE_CLAIM or task.get("max_order") != 3:
+        raise ValueError("Invalid advanced NS claim")
+    method = certificate["method"]
+    proof = certificate["proof"]
+    if method != task.get("method") or method not in METHODS or type(proof) is not dict:
+        raise ValueError("Advanced NS method does not match the task")
+    if proof.get("method") != METHODS[method] or proof.get("task_sha256") != certificate["task_sha256"]:
+        raise ValueError("Advanced NS proof is not bound to this task")
+    return certificate
+
+
+def verify(task, certificate):
+    certificate = project(task, certificate)
+    proof = certificate["proof"]
+    if certificate["method"] == "time_ordered":
+        return ns61.verify(task, proof)
+    if certificate["method"] == "local_bootstrap":
+        return ns62_audit.audit(task, proof, proof.get("schedule"))
+    return ns63_audit.verify(task, proof)

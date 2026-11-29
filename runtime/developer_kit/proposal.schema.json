@@ -5,34 +5,321 @@
   "$defs": {
     "nsRational": {
       "oneOf": [
-        {"type": "integer", "minimum": -9999999, "maximum": 9999999},
-        {"type": "string", "pattern": "^[+-]?[0-9]{1,7}(/[1-9][0-9]{0,6})?$"}
+        {
+          "type": "integer",
+          "minimum": -9999999,
+          "maximum": 9999999
+        },
+        {
+          "type": "string",
+          "pattern": "^[+-]?[0-9]{1,7}(/[1-9][0-9]{0,6})?$"
+        }
       ]
     },
     "navierStokes": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["kind", "viscosity", "modes"],
+      "required": [
+        "kind",
+        "viscosity",
+        "modes"
+      ],
       "properties": {
-        "kind": {"const": "navier_stokes"},
-        "viscosity": {"$ref": "#/$defs/nsRational"},
-        "max_order": {"type": "integer", "minimum": 0, "maximum": 2},
-        "memory_only": {"type": "boolean"},
+        "kind": {
+          "const": "navier_stokes"
+        },
+        "viscosity": {
+          "$ref": "#/$defs/nsRational"
+        },
+        "max_order": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "memory_only": {
+          "type": "boolean"
+        },
         "modes": {
           "type": "array",
           "maxItems": 8,
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["k", "wave", "amplitude"],
+            "required": [
+              "k",
+              "wave",
+              "amplitude"
+            ],
             "properties": {
-              "k": {"type": "array", "minItems": 3, "maxItems": 3,
-                    "items": {"type": "integer", "minimum": -8192, "maximum": 8192}},
-              "wave": {"enum": ["sin", "cos"]},
-              "amplitude": {"type": "array", "minItems": 3, "maxItems": 3,
-                            "items": {"$ref": "#/$defs/nsRational"}}
+              "k": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": "integer",
+                  "minimum": -8192,
+                  "maximum": 8192
+                }
+              },
+              "wave": {
+                "enum": [
+                  "sin",
+                  "cos"
+                ]
+              },
+              "amplitude": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "$ref": "#/$defs/nsRational"
+                }
+              }
             }
           }
+        },
+        "method": {
+          "enum": [
+            "vector_abel",
+            "time_ordered",
+            "local_bootstrap",
+            "shear_switch"
+          ]
+        }
+      },
+      "if": {
+        "required": [
+          "method"
+        ]
+      },
+      "then": {
+        "required": [
+          "max_order"
+        ],
+        "properties": {
+          "max_order": {
+            "const": 3
+          }
+        }
+      }
+    },
+    "directTask": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/navierStokes"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "source_text"
+          ],
+          "properties": {
+            "kind": {
+              "const": "core"
+            },
+            "source_text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1000000
+            },
+            "mode": {
+              "type": "string",
+              "maxLength": 80
+            },
+            "memory_only": {
+              "type": "boolean"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "engine",
+            "task"
+          ],
+          "properties": {
+            "kind": {
+              "const": "genesis"
+            },
+            "engine": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000
+            },
+            "task": {
+              "type": "object"
+            },
+            "memory_only": {
+              "type": "boolean"
+            },
+            "adaptive": {
+              "type": "boolean"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "engine",
+            "task"
+          ],
+          "properties": {
+            "kind": {
+              "const": "genesis_research"
+            },
+            "engine": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000
+            },
+            "task": {
+              "type": "object"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "module"
+          ],
+          "properties": {
+            "kind": {
+              "const": "ym"
+            },
+            "module": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "ym130_bridge"
+            },
+            "max_shapes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 16
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "task"
+          ],
+          "properties": {
+            "kind": {
+              "const": "math"
+            },
+            "task": {
+              "type": "object",
+              "required": [
+                "op"
+              ],
+              "properties": {
+                "op": {
+                  "enum": [
+                    "inertia",
+                    "congruence",
+                    "ode_stability"
+                  ]
+                }
+              }
+            },
+            "memory_only": {
+              "type": "boolean"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "module"
+          ],
+          "properties": {
+            "kind": {
+              "const": "research_replay"
+            },
+            "module": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            }
+          }
+        }
+      ]
+    },
+    "autonomousTask": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "problem"
+      ],
+      "properties": {
+        "kind": {
+          "const": "autonomous"
+        },
+        "problem": {
+          "$ref": "#/$defs/directTask"
+        },
+        "per_attempt_seconds": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 600
+        }
+      }
+    },
+    "portfolioTask": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "tasks"
+      ],
+      "properties": {
+        "kind": {
+          "const": "portfolio"
+        },
+        "tasks": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 300,
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/directTask"
+              },
+              {
+                "$ref": "#/$defs/autonomousTask"
+              }
+            ]
+          }
+        },
+        "per_task_seconds": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 600
         }
       }
     }
@@ -77,116 +364,14 @@
         },
         "task": {
           "oneOf": [
-            {"$ref": "#/$defs/navierStokes"},
             {
-              "type": "object",
-              "additionalProperties": false,
-              "required": [
-                "kind",
-                "source_text"
-              ],
-              "properties": {
-                "kind": {
-                  "const": "core"
-                },
-                "source_text": {
-                  "type": "string",
-                  "minLength": 1,
-                  "maxLength": 1000000
-                },
-                "mode": {
-                  "type": "string",
-                  "maxLength": 80
-                },
-                "memory_only": {
-                  "type": "boolean"
-                }
-              }
+              "$ref": "#/$defs/directTask"
             },
             {
-              "type": "object",
-              "additionalProperties": false,
-              "required": [
-                "kind",
-                "engine",
-                "task"
-              ],
-              "properties": {
-                "kind": {
-                  "const": "genesis"
-                },
-                "engine": {
-                  "type": "string",
-                  "minLength": 1,
-                  "maxLength": 4000
-                },
-                "task": {
-                  "type": "object"
-                },
-                "memory_only": {
-                  "type": "boolean"
-                },
-                "adaptive": {
-                  "type": "boolean"
-                }
-              }
+              "$ref": "#/$defs/autonomousTask"
             },
             {
-              "type": "object",
-              "additionalProperties": false,
-              "required": [
-                "kind",
-                "engine",
-                "task"
-              ],
-              "properties": {
-                "kind": {
-                  "const": "genesis_research"
-                },
-                "engine": {
-                  "type": "string",
-                  "minLength": 1,
-                  "maxLength": 4000
-                },
-                "task": {
-                  "type": "object"
-                }
-              }
-            },
-            {
-              "type": "object",
-              "additionalProperties": false,
-              "required": [
-                "kind",
-                "module"
-              ],
-              "properties": {
-                "kind": {
-                  "const": "ym"
-                },
-                "module": {
-                  "type": "string",
-                  "minLength": 1,
-                  "maxLength": 4000
-                }
-              }
-            },
-            {
-              "type": "object",
-              "additionalProperties": false,
-              "required": [
-                "kind"
-              ],
-              "properties": {
-                "kind": {
-                  "const": "ym130_bridge"
-                },
-                "max_shapes": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 16
-                }
-              }
+              "$ref": "#/$defs/portfolioTask"
             }
           ]
         }

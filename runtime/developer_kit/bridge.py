@@ -7,6 +7,8 @@ sys.path.insert(0,str(ROOT/'core'))
 from integration.controller import Controller
 from integration.runtime import Budget,GENESIS,digest,sha
 from integration.research import modules
+from integration.registered_replay import modules as replay_modules
+from integration.tasks import CORE_MODES, MATH_ENGINES, NS_METHODS, check_fields, math_request
 from integration.ns_fourier import parse as parse_navier_stokes,MAX_MODES,MAX_WAVE
 from integration.ns_reconstruction import VERSION as NS_VERSION
 sys.path.insert(0,str(GENESIS))
@@ -14,14 +16,18 @@ from nhc import SUPPORTED,strict_json
 from run_all_research_raw import ENGINES
 VERSION='1.0'
 MAX_INPUT_BYTES=2_000_000
-REFUTATIONS={'AFFINE_FEASIBLE_MODEL','COUNTEREXAMPLE','UNSTABLE_ORIGIN','INVARIANT_REFUTED','NOETHER_IDENTITY_REFUTED','VARIATIONAL_SYMMETRY_REFUTED','YM_PAIR_REFUTED','GAUGE_POLYNOMIAL_REFUTED','CHARGE_ASSIGNMENT_REFUTED','SPECTRUM_REFUTED','FULL_MASS_OBSTRUCTED','RG_REQUIREMENT_REFUTED','RG2_SIGN_REFUTED'}
+REFUTATIONS={'AFFINE_FEASIBLE_MODEL','COUNTEREXAMPLE','UNSTABLE','UNSTABLE_ORIGIN','INVARIANT_REFUTED','NOETHER_IDENTITY_REFUTED','VARIATIONAL_SYMMETRY_REFUTED','YM_PAIR_REFUTED','GAUGE_POLYNOMIAL_REFUTED','CHARGE_ASSIGNMENT_REFUTED','SPECTRUM_REFUTED','FULL_MASS_OBSTRUCTED','RG_REQUIREMENT_REFUTED','RG2_SIGN_REFUTED'}
 
 def capabilities():
  return {'bridge_version':VERSION,'integration_version':(ROOT/'INTEGRATION_VERSION').read_text().strip(),
  'nhc_engines':sorted(SUPPORTED),'research_engines':sorted(ENGINES),'ym_modules':[{'id':m['id'],'ym_number':m['ym_number'],'runnable':bool(m['plan'])} for m in modules()],
- 'examples':sorted(p.name for p in (ROOT/'examples').glob('*.json')),
- 'input':'proposal.schema.json','limits':{'input_bytes':MAX_INPUT_BYTES,'seconds_max':600,'single_task':True},
- 'navier_stokes':{'version':NS_VERSION,'kind':'navier_stokes','max_modes':MAX_MODES,'max_wave_component':MAX_WAVE,'max_order':2},
+ 'examples':sorted(p.name for folder in ('examples','developer_kit/examples') for p in (ROOT/folder).glob('*.json')),
+ 'input':'proposal.schema.json','limits':{'input_bytes':MAX_INPUT_BYTES,'seconds_max':600,'max_portfolio_tasks':300},
+ 'navier_stokes':{'version':NS_VERSION,'kind':'navier_stokes','max_modes':MAX_MODES,'max_wave_component':MAX_WAVE,'max_order':3,'methods':NS_METHODS},
+ 'math':{'operations':list(MATH_ENGINES)},
+ 'ar_dynamics':{'kind':'genesis','engine':'ar_dynamics','goals':['lyapunov','invariants','reduction']},
+ 'research_replay':sorted(replay_modules()),
+ 'autonomous':{'kind':'autonomous','core_modes':CORE_MODES,'single_shared_deadline':True,'stops_at_checked_claim':True},
  'natural_language_planner':'NOT_INCLUDED','http_server':'NOT_INCLUDED','sandbox':'NOT_INCLUDED'}
 
 def require(ok,message):
@@ -48,14 +54,18 @@ def validate(p):
  require(set(p)=={'schema_version','action','user_message','summary','assumptions','task'},'Unknown/missing execute fields')
  require(text(p['summary']),'summary required')
  a=p['assumptions'];require(type(a) is list and len(a)<=32 and all(text(x,1000) for x in a),'Invalid assumptions')
- t=p['task'];require(type(t) is dict,'task object required');k=t.get('kind')
- allowed={'core':{'kind','source_text','mode','memory_only'},'genesis':{'kind','engine','task','memory_only','adaptive'},'genesis_research':{'kind','engine','task'},'ym':{'kind','module'},'ym130_bridge':{'kind','max_shapes'},'navier_stokes':{'kind','viscosity','modes','max_order','memory_only'}}
- require(k in allowed and not (set(t)-allowed[k]),'Unsupported task or extra task field')
+ validate_task(p['task'])
+
+def valid_cap(cap):
+ return type(cap) in (int,float) and 0<cap<=600
+
+def validate_task(t):
+ k=check_fields(t)
  for key in ('memory_only','adaptive'):
   if key in t:require(type(t[key]) is bool,key+' must be boolean')
  if k=='core':
   require(text(t.get('source_text'),1000000),'source_text required')
-  if 'mode' in t:require(type(t['mode']) is str and len(t['mode'])<=80,'Invalid mode')
+  if 'mode' in t:require(t['mode'] in CORE_MODES,'Invalid mode')
  if k in ('genesis','genesis_research'):
   require(type(t.get('engine')) is str and t['engine'] in ENGINES,'Unknown engine')
   require(type(t.get('task')) is dict,'Inner task object required')
@@ -63,6 +73,21 @@ def validate(p):
  if k=='ym':require(t.get('module') in {m['id'] for m in modules() if m['plan']},'Exact runnable YM id required')
  if k=='ym130_bridge':require(type(t.get('max_shapes',2)) is int and 1<=t.get('max_shapes',2)<=16,'max_shapes must be 1..16')
  if k=='navier_stokes':parse_navier_stokes(t)
+ if k=='math':math_request(t.get('task'))
+ if k=='research_replay':
+  require(type(t.get('module')) is str and t['module'] in replay_modules(),'Exact research replay id required')
+ if k=='autonomous':
+  problem=t.get('problem')
+  require(check_fields(problem) not in ('autonomous','portfolio'),'Nested research controller is unavailable')
+  require(valid_cap(t.get('per_attempt_seconds',600)),'Invalid attempt limit')
+  validate_task(problem)
+ if k=='portfolio':
+  tasks=t.get('tasks')
+  require(type(tasks) is list and 1<=len(tasks)<=300,'Portfolio requires 1..300 tasks')
+  require(valid_cap(t.get('per_task_seconds',30)),'Invalid task limit')
+  for task in tasks:
+   require(check_fields(task)!='portfolio','Nested portfolio is unavailable')
+   validate_task(task)
 
 def present(r):
  """Only call with a fresh local Controller receipt. Never accept a client receipt."""
@@ -87,6 +112,12 @@ def present(r):
  'elapsed_s':r.get('elapsed_s'),'integration_version':r.get('integration_version'),
  'limitations':['Dokaz vrijedi samo za scope i pretpostavke pojedine tvrdnje.','Nije potvrđena empirijska valjanost fizikalnog modela.']}
  if 'navier_stokes' in r:result['navier_stokes']=r['navier_stokes']
+ if 'research_replay' in r:result['research_replay']=r['research_replay']
+ if 'autonomy' in r:result['autonomy']=r['autonomy']
+ if status in ('COMPLETED','COMPLETED_WITH_PENDING') and 'results' in r:
+  result.update(verdict='BATCH_RESULTS',reply_hr='Svaki dovršeni zadatak ima vlastiti ishod i dokazni zapis.',
+                portfolio={'pending':r['pending'],'results':[
+                 {'input_index':item['input_index'],'result':present(item['result'])} for item in r['results']]})
  return result
 
 def handle(proposal,out,memory=None,seconds=60):
@@ -95,7 +126,7 @@ def handle(proposal,out,memory=None,seconds=60):
  base={'schema_version':VERSION,'proposal_sha256':digest(proposal)}
  if proposal['action']=='clarify':return dict(base,job_state='AWAITING_INPUT',questions=proposal['questions'],verdict='NOT_RUN',claims=[])
  receipt=Controller(out,memory).run(proposal['task'],Budget(seconds))
- state='FAILED' if receipt.get('reason')=='ERROR' or receipt.get('research_state') in ('ERROR','STAGE_FAILED') else 'TIMED_OUT' if receipt.get('reason')=='GLOBAL_TIMEOUT' or receipt.get('research_state')=='TIMEOUT' else 'COMPLETED'
+ state='FAILED' if receipt.get('reason')=='ERROR' or receipt.get('research_state') in ('ERROR','STAGE_FAILED','MISSING_PRODUCT') else 'TIMED_OUT' if receipt.get('reason')=='GLOBAL_TIMEOUT' or receipt.get('research_state')=='TIMEOUT' else 'COMPLETED'
  result=dict(base,job_state=state,summary=proposal['summary'],assumptions=proposal['assumptions'],**present(receipt))
  work=Path(receipt['work']);(work/'conversation_request.json').write_text(json.dumps(proposal,ensure_ascii=False,indent=2,allow_nan=False)+'\n');(work/'conversation_result.json').write_text(json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False)+'\n')
  # Local CLI evidence locator only. A web server must replace it with an authorized job id.

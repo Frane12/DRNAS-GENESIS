@@ -3,10 +3,13 @@ Proof verification is dispatched in a separate process. Receipts are not signatu
 """
 import hashlib, json, math, subprocess, sys, tempfile, time
 from pathlib import Path
+from autonomous_modules import ENGINE_SCRIPTS
 ROOT=Path(__file__).resolve().parent
 SUPPORTED={'structure','core_native','transform','transform_portfolio','discovery','reasoning','universal','observer','ym_dimension','ym_hamiltonian','ym_tidal','ym_su2','ym_static_mixture','invariant','noether','gauge','nonabelian','product_gauge','anomaly','spectrum','mass','rg','rg2','navier_stokes'}
 SINGLE={'core_native','reasoning','universal','observer','ym_dimension','ym_hamiltonian','ym_tidal','ym_su2','ym_static_mixture','invariant','noether','gauge','nonabelian','product_gauge','anomaly','spectrum','mass','rg','rg2'}
 MAX_BYTES=4_000_000
+SUPPORTED.update(ENGINE_SCRIPTS)
+SINGLE.update(ENGINE_SCRIPTS)
 
 def strict_json(raw):
  def unique(pairs):
@@ -58,7 +61,9 @@ def assess(engine,task,certs,seconds=20):
    h=digest(c)
    if h not in seen:
     seen.add(h)
-    result['verified_claims'].append({'claim':verdict['claim'],'scope':verdict['scope'],'candidate_sha256':h,'certificate_sha256':digest(verdict['proof']),'verifier':verdict['verifier'],'certificate':verdict['proof']})
+    verified={'claim':verdict['claim'],'scope':verdict['scope'],'candidate_sha256':h,'certificate_sha256':digest(verdict['proof']),'verifier':verdict['verifier'],'certificate':verdict['proof']}
+    if 'details' in verdict:verified['details']=verdict['details']
+    result['verified_claims'].append(verified)
   except (ValueError,TypeError,KeyError,RecursionError,subprocess.TimeoutExpired,OSError):incomplete+=1
  result.update(rejected_certificates=rejected,incomplete_checks=incomplete)
  if result['verified_claims']:

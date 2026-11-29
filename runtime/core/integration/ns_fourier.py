@@ -37,11 +37,13 @@ def rational(value):
 def parse(task):
     """Normalize with τ=νt and U=u/ν, without changing the periodic domain."""
     required = {"kind", "viscosity", "modes"}
-    if type(task) is not dict or not required <= task.keys() or set(task) - required - {"max_order", "memory_only"}:
+    if type(task) is not dict or not required <= task.keys() or set(task) - required - {"max_order", "memory_only", "method"}:
         raise ValueError("Navier–Stokes requires kind, viscosity and modes.")
     order = task.get("max_order", 2)
-    if task["kind"] != "navier_stokes" or type(order) is not int or order not in (0, 1, 2):
-        raise ValueError("Use navier_stokes with max_order 0, 1 or 2.")
+    if task["kind"] != "navier_stokes" or type(order) is not int or order not in (0, 1, 2, 3):
+        raise ValueError("Use navier_stokes with max_order 0, 1, 2 or 3.")
+    if "method" in task and (order != 3 or task["method"] not in ("vector_abel", "time_ordered", "local_bootstrap", "shear_switch")):
+        raise ValueError("The selected reconstruction method requires max_order=3.")
     if type(task.get("memory_only", False)) is not bool:
         raise ValueError("memory_only must be a boolean.")
     viscosity = rational(task["viscosity"])

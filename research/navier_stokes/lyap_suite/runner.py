@@ -1,4 +1,4 @@
-"""LYAP01-05 reproducible research replay; not a proof dispatcher."""
+"""LYAP01–06 reproducible research replay."""
 import hashlib
 import json
 import math
@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent
 REGISTRY = json.loads((ROOT / "registry.json").read_text())
 EXPECTED_FILES = {"LYAP01":"lyap01_ns_test.py", "LYAP02":"lyap02_ns_test.py",
                   "LYAP03":"lyap03_geometry.py", "LYAP04":"lyap04_pressure.py",
-                  "LYAP05":"lyap05_nonlocal.py"}
+                  "LYAP05":"lyap05_nonlocal.py", "LYAP06":"lyap06.py"}
 
 def validate_registry():
     if type(REGISTRY) is not dict or set(REGISTRY) != set(EXPECTED_FILES):
@@ -42,7 +42,8 @@ def run(selection, out, seconds=60):
         row = {"module":name,"scope":item["scope"]}
         rows.append(row)
         try:
-            source = (ROOT / "sources" / item["file"]).read_bytes()
+            folder = "lyap06" if name == "LYAP06" else "sources"
+            source = (ROOT / folder / item["file"]).read_bytes()
         except OSError as error:
             row.update(status="SOURCE_UNAVAILABLE", error=type(error).__name__)
             continue

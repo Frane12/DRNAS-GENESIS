@@ -3,6 +3,7 @@ import sys,json
 from pathlib import Path
 from nhc import strict_json,digest,MAX_BYTES
 from nhc_schema import project
+from autonomous_modules import ENGINE_SCRIPTS
 
 def _check(e,t,c):
  if not __debug__:return {'accepted':False}
@@ -12,11 +13,16 @@ def _check(e,t,c):
   method=c.get('method');c=c.get('proof')
   if method not in ('transform','discovery') or not isinstance(c,dict):return {'accepted':False}
  if c.get('task_sha256')!=digest(t):return {'accepted':False}
+ if method in ENGINE_SCRIPTS:
+  from autonomous_modules.audit import check as check_module
+  return check_module(method,t,c)
  if method=='core_native':
   from audit_core_native import verify
   claim=c.get('status')
   if claim not in ('SAT','UNSAT','PROVED','THEOREM_APPLIED','COUNTEREXAMPLE'):return {'accepted':False}
   scope='CORE original input only: checked CNF model/refutation or exact operator certificate. THEOREM_APPLIED checks arithmetic premises of an existing analytic theorem, not its formal proof. No continuum or empirical claim.'
+  if t.get('mode')=='rup-hall':
+   scope='UNSAT of the exact original CNF via an independently checked RUP mutex prefix and a disjoint-demand Hall capacity contradiction.'
  elif method=='structure':
   from audit_structure import verify
   claim=c.get('status')

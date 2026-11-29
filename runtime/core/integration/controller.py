@@ -2,8 +2,9 @@
 import csv,json,sqlite3,sys,time,uuid,math
 from pathlib import Path
 from fractions import Fraction
-from .runtime import CORE,GENESIS,Budget,canonical,digest,execute,sha
-from . import research
+from .runtime import CORE,GENESIS,INTEGRATION_VERSION,canonical,digest,execute,sha
+from . import autonomy, registered_replay, research
+from .tasks import check_fields, math_request
 sys.path.insert(0,str(GENESIS))
 from nhc import strict_json
 
@@ -15,9 +16,9 @@ class Controller:
         self.episodes=self.out/'episodes.sqlite'
     def note(self,task,result):
         if not isinstance(task,dict):return
-        with sqlite3.connect(self.episodes) as db:
+        with sqlite3.connect(self.episodes,timeout=.25) as db:
             db.execute('create table if not exists episodes (task_hash text, kind text, method text, status text, seconds real)')
-            db.execute('insert into episodes values (?,?,?,?,?)',(digest(task),task.get('kind',''),task.get('engine',task.get('module','')),result.get('status','UNKNOWN'),result.get('elapsed_s',0)))
+            db.execute('insert into episodes values (?,?,?,?,?)',(digest(task),task.get('kind',''),task.get('engine',task.get('module',task.get('mode',''))),result.get('status','UNKNOWN'),result.get('elapsed_s',0)))
     def prove(self,engine,t,work,budget,memory_only=False,adaptive=True):
         taskfile=work/'task.json';taskfile.write_text(canonical(t));left=budget.left()
         args=['@python',str(GENESIS/'run_all.py'),engine,str(taskfile),'--seconds',str(min(600,left*.58)),
@@ -45,10 +46,7 @@ class Controller:
         (work/'request.json').write_text(canonical(task))
         r={'status':'UNKNOWN','verified_claims':[],'physical_validation':False}
         try:
-            if not isinstance(task,dict):raise ValueError('task object required')
-            k=task.get('kind')
-            allowed={'core':{'kind','source_text','mode','memory_only'},'genesis':{'kind','engine','task','memory_only','adaptive'},'genesis_research':{'kind','engine','task'},'ym':{'kind','module'},'ym130_bridge':{'kind','max_shapes'},'portfolio':{'kind','tasks','per_task_seconds'},'navier_stokes':{'kind','viscosity','modes','max_order','memory_only'}}
-            if k not in allowed or set(task)-allowed[k]:raise ValueError('unknown task kind or fields')
+            k=check_fields(task)
             if k=='core':
                 t={x:task[x] for x in ('source_text','mode') if x in task};r=self.prove('core_native',t,work,budget,task.get('memory_only',False))
             elif k=='genesis':r=self.prove(task['engine'],task['task'],work,budget,task.get('memory_only',False),task.get('adaptive',True))
@@ -57,10 +55,22 @@ class Controller:
             elif k=='ym130_bridge':r=self.bridge(task,work,budget)
             elif k=='portfolio':r=self.portfolio(task,work,budget)
             elif k=='navier_stokes':r=self.navier_stokes(task,work,budget)
+            elif k=='math':
+                engine,inner=math_request(task['task'])
+                r=self.prove(engine,inner,work,budget,task.get('memory_only',False))
+            elif k=='research_replay':r=registered_replay.run(task['module'],work,budget)
+            elif k=='autonomous':
+                kind=check_fields(task['problem'])
+                cap=task.get('per_attempt_seconds',600)
+                if kind in ('portfolio','autonomous') or type(cap) not in (int,float) or not 0<cap<=600:
+                    raise ValueError('Invalid autonomous problem or attempt limit')
+                r=autonomy.run(self,task,work,budget)
         except TimeoutError:r.update(status='UNKNOWN',reason='GLOBAL_TIMEOUT')
         except Exception as e:r.update(status='UNKNOWN',reason='ERROR',diagnostic=str(e))
-        r.update(integration_version='0.41.1',request_sha256=digest(task),elapsed_s=time.monotonic()-start,work=str(work))
-        (work/'result.json').write_text(json.dumps(r,indent=2,ensure_ascii=False,allow_nan=False));self.note(task,r)
+        r.update(integration_version=INTEGRATION_VERSION,request_sha256=digest(task),elapsed_s=time.monotonic()-start,work=str(work))
+        try:self.note(task,r)
+        except sqlite3.Error:r['history_recorded']=False
+        (work/'result.json').write_text(json.dumps(r,indent=2,ensure_ascii=False,allow_nan=False))
         return r
     def navier_stokes(self,task,work,budget):
         proof=work/'proof.json'
@@ -100,7 +110,7 @@ class Controller:
         for pos,(i,t) in enumerate(queue):
             try:left=budget.left()
             except TimeoutError:pending=[x[0] for x in queue[pos:]];break
-            b=Budget(min(cap,left));res=self.run(t,b,work/f'item_{i:03}');results.append({'input_index':i,'result':res})
+            res=self.run(t,budget.child(min(cap,left)),work/f'item_{i:03}');results.append({'input_index':i,'result':res})
         return {'status':'COMPLETED_WITH_PENDING' if pending else 'COMPLETED','verified_claims':[], 'physical_validation':False,'results':results,'pending':pending,'policy':'Observed execution cost orders methods only; every claim is reverified.'}
     def bridge(self,task,work,budget):
         n=task.get('max_shapes',2)

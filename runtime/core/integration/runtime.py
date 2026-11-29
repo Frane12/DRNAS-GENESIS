@@ -2,6 +2,8 @@
 import hashlib,json,math,os,signal,subprocess,sys,time
 from pathlib import Path
 CORE=Path(__file__).resolve().parents[1]
+INSTALLATION=CORE.parent
+INTEGRATION_VERSION=(INSTALLATION/'INTEGRATION_VERSION').read_text().strip()
 GENESIS=CORE/'physics/genesis_bundle/DRNAS_GENESIS_0_13'
 VAULT=CORE/'physics/ym_vault'
 
@@ -20,6 +22,10 @@ class Budget:
         left=self.deadline-time.monotonic()
         if left<=0:raise TimeoutError('shared deadline exhausted')
         return left
+    def child(self,seconds):
+        sub=Budget(min(seconds,self.left()))
+        sub.deadline=min(sub.deadline,self.deadline)
+        return sub
 
 def execute(argv,cwd,budget,log,stdin=None,stdout=None):
     env=dict(os.environ,OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',MKL_NUM_THREADS='1',NUMEXPR_NUM_THREADS='1',MPLBACKEND='Agg',PYTHONHASHSEED='0')

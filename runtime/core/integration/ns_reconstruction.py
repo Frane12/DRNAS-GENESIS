@@ -6,7 +6,7 @@ from math import ceil
 from . import ns_fourier as ns
 
 
-VERSION = "1.0"
+VERSION = "1.1"
 PPM = 1_000_000
 FIRST = tuple(Fraction(x) for x in ("1/2", "3/4", "1", "5/4"))
 SECOND = tuple((Fraction(a), Fraction(b)) for a, b in (
@@ -16,6 +16,12 @@ SECOND = tuple((Fraction(a), Fraction(b)) for a, b in (
 
 def search(task, task_sha, check):
     viscosity, max_order, w = ns.parse(task)
+    if max_order == 3:
+        if task.get("method", "vector_abel") == "vector_abel":
+            from .ns60 import search as vector_search
+            return vector_search(task, task_sha, check)
+        from .ns_extensions import search as advanced_search
+        return advanced_search(task, task_sha, w, check)
     ww = ns.nonlinear(w, w, check)
     report = {"version": VERSION, "diagnostics": ns.diagnostics(w, ww, viscosity), "orders": {}}
     axis = ns.planar_axis(w)
@@ -80,6 +86,14 @@ def verify(task, certificate):
     _, max_order, w = ns.parse(task)
     if certificate["status"] == ns.PLANAR_CLAIM:
         return certificate["axis"] == ns.planar_axis(w)
+    if "method" in certificate:
+        from .ns_extensions import verify as verify_advanced
+        return verify_advanced(task, certificate)
+    if "majorant" in certificate:
+        from .ns60 import verify as verify_vector
+        return task.get("method", "vector_abel") == "vector_abel" and verify_vector(task, certificate)
+    if max_order == 3:
+        return False
 
     a, b, cap = (ns.rational(certificate[k]) for k in ("alpha", "beta", "cap"))
     if cap not in ns.CAPS or not ((not a and not b) or (max_order >= 1 and not b and a in FIRST)

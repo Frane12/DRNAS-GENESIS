@@ -61,8 +61,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--file", type=Path, help="Putanja do JSON zadatka")
     parser.add_argument("--capabilities", action="store_true")
-    parser.add_argument("--math", type=Path, help="DRNAS-MATH 0.3 JSON task")
-    parser.add_argument("--lyap", choices=["all","LYAP01","LYAP02","LYAP03","LYAP04","LYAP05"], help="Research-only LYAP regression replay")
+    parser.add_argument("--math", type=Path, help="DRNAS-MATH JSON task")
+    parser.add_argument("--lyap", choices=["all","LYAP01","LYAP02","LYAP03","LYAP04","LYAP05","LYAP06"], help="Research-only LYAP regression replay")
     parser.add_argument("--out", type=Path, default=Path("runs"))
     parser.add_argument("--memory", type=Path)
     parser.add_argument("--seconds", type=float, default=60)
@@ -90,15 +90,20 @@ def main():
     try:
         if args.capabilities:
             result = bridge.capabilities()
-            result["lyap_research_replay"] = {"command":"--lyap","modules":["LYAP01","LYAP02","LYAP03","LYAP04","LYAP05"],"verdict":"RESEARCH_ONLY"}
-            result["drnas_math"] = {"version":"0.3","command":"--math","routes":["invariant","matrix_psd","matrix_pd"]}
+            result["lyap_research_replay"] = {"command":"--lyap","modules":["LYAP01","LYAP02","LYAP03","LYAP04","LYAP05","LYAP06"],"verdict":"RESEARCH_ONLY"}
+            result["drnas_math"] = {"version":"0.5","command":"--math","routes":["invariant","matrix_psd","matrix_pd",*bridge.MATH_ENGINES]}
         elif args.math is not None:
             from research.navier_stokes.lyap_suite.math02.math03 import run
             with args.math.open("rb") as stream:
                 content = stream.read(bridge.MAX_INPUT_BYTES + 1)
             if len(content) > bridge.MAX_INPUT_BYTES:
                 raise ValueError("Zadatak prelazi 2 MB.")
-            result = run(bridge.strict_json(content),bridge,args.out,args.memory,args.seconds)
+            task = bridge.strict_json(content)
+            routes = bridge.MATH_ENGINES
+            if isinstance(task,dict) and isinstance(task.get("op"),str) and task["op"] in routes:
+                result = bridge.handle(proposal_for({"kind":"math","task":task}),args.out,args.memory,args.seconds)
+            else:
+                result = run(task,bridge,args.out,args.memory,args.seconds)
         else:
             if args.file is None:
                 proposal = json_proposal(args.zadatak, bridge)
@@ -114,6 +119,11 @@ def main():
 
     print(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False))
     return int(result.get("job_state") in {"REJECTED", "FAILED", "TIMED_OUT"})
+
+
+def proposal_for(task):
+    return {"schema_version":"1.0","action":"execute","user_message":"DRNAS " + task["kind"],
+            "summary":"Izvršavanje formaliziranog DRNAS zadatka.","assumptions":[],"task":task}
 
 
 if __name__ == "__main__":

@@ -13,7 +13,7 @@ with tempfile.TemporaryDirectory() as d:
  d=Path(d);ctl=Controller(d/'runs',d/'proof.sqlite');mem=MemoryFirewall(d/'proof.sqlite')
  for engine in ['product_gauge','anomaly','spectrum','mass','rg','rg2']:
   task=json.loads((ROOT.parent/'examples'/f'genesis_{engine}.json').read_text());r=ctl.run(task,Budget(45));receipts.append({'engine':engine,'result':r})
-  rec(engine+'_fresh',r['status']=='PASS' and len(r['verified_claims'])==1 and r['integration_version']=='0.41.1')
+  rec(engine+'_fresh',r['status']=='PASS' and len(r['verified_claims'])==1 and r['integration_version']==(ROOT.parent/'INTEGRATION_VERSION').read_text().strip())
   rec(engine+'_scope',r['physical_validation'] is False and bool(r['verified_claims'][0]['scope']))
   rec(engine+'_memory_write',r.get('memory',{}).get('write')=='VERIFIED')
   replay=ctl.run(dict(task,memory_only=True),Budget(30));rec(engine+'_replay',replay['status']=='PASS')

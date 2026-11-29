@@ -49,20 +49,22 @@ flowchart TD
 - UNKNOWN nije dokaz neistinitosti; konačna pretraga bez svjedoka nije univerzalan dokaz.
 - Certifikat za formalni model nije potvrda fizikalne stvarnosti. U Yang–Millsovoj teoriji konačne spektralne ograde nisu same po sebi dokaz kontinuumskog masenog procjepa.
 
-## Verzije i migracija
+## Pokretanje integriranog CORE-a
 
-Migracija izvornog koda je u tijeku. Ovaj repozitorij trenutačno sadrži uvod i početni primjer YM55; primjer ovisi o ostatku GENESIS paketa. Cjeloviti izvorni paket pripremljen je zasebno za Git uvoz.
+Izdanje 0.41.2 prima formalizirane zadatke iz SAT-a, matematike i fizike kroz `drnas.py`. Autonomni način odabire podržane strategije unutar zajedničkog roka. NHC ponovno provjerava certifikate nad izvornim ulazom prije objave ili zapisa u dokaznu memoriju.
 
-| Verzija | Namjena |
-|---|---|
-| GENESIS 0.41.0 | Referentna samostalna verzija |
-| INTEGRATED 0.41.0 | Kumulativna integracijska zakrpa na bazu 0.32.0 ili 0.35.0 |
-| 0.42.0 AR01 | Eksperimentalni prototip autonomne strategije, još nije integrirana stabilna nadogradnja |
+```sh
+git lfs pull
+python3 -m pip install -r runtime/requirements.txt
+python3 runtime/verify_installation.py
+python3 drnas.py --capabilities
+python3 drnas.py --file runtime/developer_kit/examples/autonomous_portfolio.json --seconds 60
+```
 
-Planirane mape: `genesis/`, `integration/`, `experimental/`, `research/`, `docs/`. Pratiti [upute za migraciju](MIGRATION.md). Razgovorni LLM, frontend i produkcijski API zahtijevaju zasebnu implementaciju. Ne tvrdi se da je riješen Yang–Millsov milenijski problem niti da je sustav neograničeno autonoman.
+[Arhitektura, ulazi i opseg provjera](research/CORE_AUTONOMIJA.md) · [Povijest migracije](MIGRATION.md).
 
 Povezani projekti: [DRNAS-SAT](https://github.com/Frane12/DRNAS-SAT) · [AndroidGameTest](https://github.com/Frane12/AndroidGameTest).
 
 ## English summary
 
-DRNAS-GENESIS is a research prototype that combines structural reasoning, mathematical candidate generation, counterexample search, certificate checking and reusable proof memory. It distinguishes certified claims about formal models from numerical evidence and physical validation. The project is under active development; the full source migration is not yet complete.
+DRNAS-GENESIS combines structural reasoning, candidate generation, counterexample search, certificate checking and reusable proof memory. The local task controller runs bounded portfolios of supported SAT, mathematics and physics modules with scoped NHC certificates.

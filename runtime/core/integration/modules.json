@@ -5459,6 +5459,54 @@
     }
   },
   {
+    "id": "ym40_variational_controls",
+    "ym_number": 40,
+    "origin": "CORE",
+    "source_state": "PRESERVED",
+    "archive_name": null,
+    "archive_sha256": null,
+    "files": 2,
+    "nhc_status": "RESEARCH_TESTS_NOT_A_GENERIC_PROOF",
+    "plan": {
+      "cwd": "ym40",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "analyze.py"
+          ]
+        },
+        {
+          "argv": [
+            "c++",
+            "-O2",
+            "-std=c++17",
+            "basis.cpp",
+            "-o",
+            "check_basis"
+          ]
+        },
+        {
+          "argv": [
+            "./check_basis",
+            "4",
+            "12",
+            "4040",
+            "0",
+            "0",
+            "check",
+            "2.35"
+          ]
+        }
+      ],
+      "products": [
+        "check_basis"
+      ],
+      "execution_kind": "CORE_REGRESSION",
+      "note": "Finite numerical variational and gauge-invariance controls from the YM40 branch."
+    }
+  },
+  {
     "id": "ym49_core",
     "ym_number": 49,
     "origin": "CORE",
