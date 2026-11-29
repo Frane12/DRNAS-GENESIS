@@ -61,6 +61,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--file", type=Path, help="Putanja do JSON zadatka")
     parser.add_argument("--capabilities", action="store_true")
+    parser.add_argument("--chaos", action="store_true", help="ASTRO-08 finite-time orbital sensitivity")
     parser.add_argument("--defense", action="store_true", help="ASTRO-07 hypothetical planetary defense")
     parser.add_argument("--atlas", action="store_true", help="ASTRO-06 2D sensitivity atlas")
     parser.add_argument("--keyhole", action="store_true", help="ASTRO-05 bounded N-body sensitivity scan")
@@ -73,8 +74,10 @@ def main():
     parser.add_argument("--seconds", type=float, default=60)
     parser.add_argument("zadatak", nargs="?")
     args = parser.parse_args()
-    if sum((args.file is not None, args.capabilities, args.zadatak is not None, args.lyap is not None, args.math is not None, args.astro, args.solar, args.keyhole, args.atlas, args.defense)) != 1:
+    if sum((args.file is not None, args.capabilities, args.zadatak is not None, args.lyap is not None, args.math is not None, args.astro, args.solar, args.keyhole, args.atlas, args.defense, args.chaos)) != 1:
         parser.error("Zadaj jedan tekstualni zadatak, --file, --math, --lyap ili --capabilities.")
+    if args.chaos or (args.zadatak is not None and args.zadatak.strip().lower() in {"astro-08","chaos"}):
+        return astro_entry({}, args.out, args.seconds, chaos=True)
     if args.defense or (args.zadatak is not None and args.zadatak.strip().lower() in {"astro-07","defense"}):
         return astro_entry({}, args.out, args.seconds, defense=True)
     if args.atlas or (args.zadatak is not None and args.zadatak.strip().lower() in {"astro-06","atlas"}):
@@ -106,6 +109,7 @@ def main():
         if args.capabilities:
             result = bridge.capabilities()
             result["lyap_research_replay"] = {"command":"--lyap","modules":["LYAP01","LYAP02","LYAP03","LYAP04","LYAP05","LYAP06"],"verdict":"RESEARCH_ONLY"}
+            result["chaos"] = {"command":"--chaos","kind":"chaos","module":"ASTRO-08","verdict":"RESEARCH_ONLY"}
             result["defense"] = {"command":"--defense","kind":"defense","module":"ASTRO-07","verdict":"RESEARCH_ONLY"}
             result["atlas"] = {"command":"--atlas","kind":"atlas","module":"ASTRO-06","verdict":"RESEARCH_ONLY"}
             result["keyhole"] = {"command":"--keyhole","kind":"keyhole","module":"ASTRO-05","verdict":"RESEARCH_ONLY"}
@@ -133,11 +137,11 @@ def main():
                 if len(content) > bridge.MAX_INPUT_BYTES:
                     raise ValueError("Zadatak prelazi 2 MB.")
                 proposal = bridge.strict_json(content)
-            if isinstance(proposal, dict) and proposal.get("action") == "execute" and isinstance(proposal.get("task"), dict) and proposal["task"].get("kind") in {"astro", "solar", "keyhole", "atlas", "defense"}:
+            if isinstance(proposal, dict) and proposal.get("action") == "execute" and isinstance(proposal.get("task"), dict) and proposal["task"].get("kind") in {"astro", "solar", "keyhole", "atlas", "defense", "chaos"}:
                 task = proposal["task"]
                 if set(task) - {"kind", "parameters"} or proposal.get("schema_version") != "1.0":
                     raise ValueError("Invalid ASTRO-01 proposal")
-                return astro_entry(task.get("parameters", {}), args.out, args.seconds, solar=task["kind"]=="solar", keyhole=task["kind"]=="keyhole", atlas=task["kind"]=="atlas", defense=task["kind"]=="defense")
+                return astro_entry(task.get("parameters", {}), args.out, args.seconds, solar=task["kind"]=="solar", keyhole=task["kind"]=="keyhole", atlas=task["kind"]=="atlas", defense=task["kind"]=="defense", chaos=task["kind"]=="chaos")
             result = bridge.handle(proposal, args.out, args.memory, args.seconds)
     except (ValueError, TypeError, KeyError, OSError, RecursionError) as error:
         result = {"job_state": "REJECTED", "verdict": "NOT_RUN", "claims": [], "error": str(error)}
@@ -146,9 +150,11 @@ def main():
     return int(result.get("job_state") in {"REJECTED", "FAILED", "TIMED_OUT"})
 
 
-def astro_entry(task, out, seconds, solar=False, keyhole=False, atlas=False, defense=False):
+def astro_entry(task, out, seconds, solar=False, keyhole=False, atlas=False, defense=False, chaos=False):
     import subprocess
-    if defense:
+    if chaos:
+        from research.astro.chaos import run
+    elif defense:
         from research.astro.defense import run
     elif atlas:
         from research.astro.atlas import run
