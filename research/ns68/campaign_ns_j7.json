@@ -1,0 +1,300 @@
+{
+  "schema_version": "1.0",
+  "action": "execute",
+  "user_message": "Samostalno istraži granicu dokazivosti za j=7.",
+  "summary": "Finite controlled rational viscosity sweep; no monotonicity or universal PDE claim.",
+  "assumptions": [
+    "Unforced, mean-zero, divergence-free flow on the periodic 3-torus; positive viscosity."
+  ],
+  "task": {
+    "kind": "research_campaign",
+    "objective": "At j=7, explore which sampled viscosities yield an audited sufficient regularity certificate, then reproduce the selected result. UNKNOWN is not impossibility.",
+    "target_claim": "NS_PERIODIC_REGULARITY_CERTIFIED",
+    "per_trial_seconds": 60,
+    "seeds": [
+      {
+        "id": "j7-time",
+        "problem": {
+          "kind": "navier_stokes",
+          "viscosity": 1,
+          "max_order": 3,
+          "method": "time_ordered",
+          "modes": [
+            {
+              "k": [
+                1,
+                0,
+                0
+              ],
+              "wave": "sin",
+              "amplitude": [
+                0,
+                2,
+                0
+              ]
+            },
+            {
+              "k": [
+                0,
+                0,
+                7
+              ],
+              "wave": "sin",
+              "amplitude": [
+                8,
+                0,
+                0
+              ]
+            },
+            {
+              "k": [
+                0,
+                1,
+                7
+              ],
+              "wave": "sin",
+              "amplitude": [
+                8,
+                0,
+                0
+              ]
+            },
+            {
+              "k": [
+                1,
+                0,
+                7
+              ],
+              "wave": "sin",
+              "amplitude": [
+                0,
+                8,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "j7-bootstrap",
+        "problem": {
+          "kind": "navier_stokes",
+          "viscosity": 1,
+          "max_order": 3,
+          "method": "local_bootstrap",
+          "modes": [
+            {
+              "k": [
+                1,
+                0,
+                0
+              ],
+              "wave": "sin",
+              "amplitude": [
+                0,
+                2,
+                0
+              ]
+            },
+            {
+              "k": [
+                0,
+                0,
+                7
+              ],
+              "wave": "sin",
+              "amplitude": [
+                8,
+                0,
+                0
+              ]
+            },
+            {
+              "k": [
+                0,
+                1,
+                7
+              ],
+              "wave": "sin",
+              "amplitude": [
+                8,
+                0,
+                0
+              ]
+            },
+            {
+              "k": [
+                1,
+                0,
+                7
+              ],
+              "wave": "sin",
+              "amplitude": [
+                0,
+                8,
+                0
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "sweep": {
+      "template": {
+        "kind": "navier_stokes",
+        "viscosity": "$parameter",
+        "max_order": 3,
+        "method": "shear_switch",
+        "modes": [
+          {
+            "k": [
+              1,
+              0,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              2,
+              0
+            ]
+          },
+          {
+            "k": [
+              0,
+              0,
+              7
+            ],
+            "wave": "sin",
+            "amplitude": [
+              8,
+              0,
+              0
+            ]
+          },
+          {
+            "k": [
+              0,
+              1,
+              7
+            ],
+            "wave": "sin",
+            "amplitude": [
+              8,
+              0,
+              0
+            ]
+          },
+          {
+            "k": [
+              1,
+              0,
+              7
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              8,
+              0
+            ]
+          }
+        ]
+      },
+      "lower": "1",
+      "upper": "2",
+      "prefer": "lower",
+      "samples": 5
+    },
+    "controls": [
+      {
+        "id": "j16-vector",
+        "claim": "NS_PERIODIC_REGULARITY_CERTIFIED",
+        "problem": {
+          "kind": "navier_stokes",
+          "viscosity": 1,
+          "max_order": 3,
+          "method": "vector_abel",
+          "modes": [
+            {
+              "k": [
+                1,
+                0,
+                0
+              ],
+              "wave": "sin",
+              "amplitude": [
+                0,
+                2,
+                0
+              ]
+            },
+            {
+              "k": [
+                0,
+                0,
+                16
+              ],
+              "wave": "sin",
+              "amplitude": [
+                8,
+                0,
+                0
+              ]
+            },
+            {
+              "k": [
+                0,
+                1,
+                16
+              ],
+              "wave": "sin",
+              "amplitude": [
+                8,
+                0,
+                0
+              ]
+            },
+            {
+              "k": [
+                1,
+                0,
+                16
+              ],
+              "wave": "sin",
+              "amplitude": [
+                0,
+                8,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "planar",
+        "claim": "NS_PLANAR_REDUCTION_VERIFIED",
+        "problem": {
+          "kind": "navier_stokes",
+          "viscosity": 1,
+          "max_order": 3,
+          "method": "shear_switch",
+          "modes": [
+            {
+              "k": [
+                1,
+                0,
+                0
+              ],
+              "wave": "sin",
+              "amplitude": [
+                0,
+                1,
+                0
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
