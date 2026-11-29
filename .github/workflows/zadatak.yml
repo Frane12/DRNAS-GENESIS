@@ -80,5 +80,5 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y libboost-dev cmake
       - run: cmake -S native_core -B build/native -DCMAKE_BUILD_TYPE=Release && cmake --build build/native --parallel
       - run: python migration/check_native_fourier.py build/native/drnas_fourier
-      - run: python migration/check_research_gateway.py -v
+      - run: DRNAS_NATIVE_FOURIER=build/native/drnas_fourier python migration/check_research_gateway.py -v
       - run: python research_gateway.py --file research/gateway_examples/navier_stokes.json --validate-only
