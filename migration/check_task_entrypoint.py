@@ -640,5 +640,104 @@ class TaskEntrypointTests(unittest.TestCase):
             for c in rows[13]["claims"]:
                 self.assertEqual(c["claim"],"NS_PERIODIC_REGULARITY_CERTIFIED")
 
+
+    def test_irs_02_reconstruction(self):
+        from fractions import Fraction as Q
+        source = ROOT / "research/challenges/DRNAS_IRS_02.json"
+        tasks = json.loads(source.read_text())["task"]["tasks"]
+        # Reuse the integrated exact Fourier algebra. High-frequency states
+        # all project to zero under a fixed low-frequency cutoff.
+        sys.path.insert(0, str(RUNTIME / "core"))
+        try:
+            from integration import ns_fourier as ns
+            tails = []
+            for i in range(6,11):
+                nu,_,w=ns.parse(tasks[i])
+                initial=ns.initial(w)
+                self.assertFalse(any(ns.dot(k,k)<=1 for k,_ in initial))
+                nl=ns.nonlinear(w,w)
+                self.assertEqual(nl,{})
+                d=ns.diagnostics(w,nl,nu)
+                tails.append({"index":i,"energy":d["energy"],"enstrophy":d["enstrophy"],
+                              "enstrophy_rate":d["enstrophy_rate"],"low_projection":"ZERO"})
+            for row,n in zip(tails[:3],(2,4,8)):
+                self.assertEqual(Q(row["energy"]),Q(1,4*n*n))
+                self.assertEqual(Q(row["enstrophy"]),Q(n*n,2))
+            self.assertEqual(Q(tails[3]["energy"]),Q(tails[4]["energy"]))
+            self.assertGreater(Q(tails[4]["enstrophy"]),Q(tails[3]["enstrophy"]))
+            collision=[]
+            for i in (12,13):
+                nu,_,w=ns.parse(tasks[i])
+                self.assertFalse(any(ns.dot(k,k)<=1 for k,_ in ns.initial(w)))
+                nl=ns.nonlinear(w,w)
+                low={key:v for key,v in ns.initial(nl).items() if ns.dot(key[0],key[0])<=1}
+                self.assertTrue(low)
+                d=ns.diagnostics(w,nl,nu)
+                collision.append((d["energy"],d["enstrophy"],low))
+            self.assertEqual(collision[0][:2],collision[1][:2])
+            self.assertEqual(collision[0][2],ns.combine((-1,collision[1][2])))
+            collision_output={"same_low_state":"ZERO","energy":collision[0][0],
+                "enstrophy":collision[0][1],"low_nonlinear_rhs":[
+                    [{"k":list(k),"phase":p,"coeff":[str(x) for x in v]}
+                     for (k,p),v in sorted(row[2].items())] for row in collision]}
+
+        finally:
+            sys.path.pop(0)
+        with TemporaryDirectory() as directory:
+            proc=subprocess.run(
+                [sys.executable,str(ROOT/"drnas.py"),"--file",str(source),
+                 "--seconds","480","--out",directory],
+                cwd=directory,capture_output=True,text=True,timeout=510)
+            self.assertEqual(proc.returncode,0,proc.stdout+proc.stderr)
+            result=json.loads(proc.stdout)
+            self.assertEqual(result["verdict"],"BATCH_RESULTS")
+            rows=[]
+            for entry in sorted(result["portfolio"]["results"],key=lambda r:r["input_index"]):
+                i,r=entry["input_index"],entry["result"]
+                self.assertFalse(r["physical_validation"])
+                rows.append({"index":i,"verdict":r["verdict"],"reason":r.get("reason"),
+                             "elapsed_s":r.get("elapsed_s"),"claims":r["claims"]})
+            print("DRNAS_IRS_02 "+json.dumps({"rows":rows,"tail_diagnostics":tails,"hidden_interaction_collision":collision_output,
+                "pending":result["portfolio"]["pending"],
+                "scope":"Finite exact reconstruction on invariant levels, exact shear controls and separate original PDE attempt. No general PDE reconstruction."},ensure_ascii=False),flush=True)
+            self.assertEqual(result["portfolio"]["pending"],[])
+            self.assertEqual(len(rows),len(tasks))
+            # Discover the invariant relation in the lifted (x,y,z) field,
+            # without providing a candidate to the discovery engine.
+            for i,expected in [(0,{(1,0,0):Q(1),(0,1,0):Q(-1),
+                                   (0,0,1):Q(1),(2,0,0):Q(-3)}),
+                               (5,{(1,1):Q(1)})]:
+                row=rows[i]
+                self.assertEqual(row["verdict"],"VERIFIED_CLAIMS",row)
+                certs=[c["certificate"] for c in row["claims"]
+                       if c["claim"]=="POLYNOMIAL_FIRST_INTEGRAL"]
+                def proportional(terms):
+                    p={tuple(e):Q(a) for a,e in terms if Q(a)}
+                    if set(p)!=set(expected): return False
+                    scale=p[next(iter(expected))]/expected[next(iter(expected))]
+                    return scale!=0 and all(p[e]==scale*a for e,a in expected.items())
+                self.assertTrue(any(proportional(c["polynomial"]) for c in certs),row)
+                for cert in certs:
+                    self.assertTrue(self.assess("discovery",tasks[i]["problem"]["task"],cert))
+                    tampered=deepcopy(cert);tampered["task_sha256"]="0"*64
+                    self.assertFalse(self.assess("discovery",tasks[i]["problem"]["task"],tampered))
+            for i in (1,2,3,4):
+                row=rows[i]
+                # AR08 remains a bounded heuristic search. A miss is open,
+                # not proof that no reconstruction exists.
+                self.assertIn(row["verdict"],("VERIFIED_CLAIMS","UNKNOWN","VERIFIED_COUNTEREXAMPLE"))
+                if row["verdict"]=="UNKNOWN": continue
+                claim=next(c for c in row["claims"] if c["claim"]=="EXACT_INVARIANT_GRAPH_REDUCTION")
+                self.assertEqual(claim["details"]["original_dimension"],2)
+                self.assertEqual(claim["details"]["reduced_dimension"],1)
+                if i==4:
+                    self.assertIsNone(claim["details"]["stability"])
+            for row in rows[6:11]+rows[12:14]:
+                self.assertEqual(row["verdict"],"VERIFIED_CLAIMS",row)
+                self.assertTrue(any(c["claim"] in ("NS_PLANAR_REDUCTION_VERIFIED","NS_PERIODIC_REGULARITY_CERTIFIED") for c in row["claims"]))
+            self.assertIn(rows[11]["verdict"],("UNKNOWN","VERIFIED_CLAIMS"))
+            for c in rows[11]["claims"]:
+                self.assertEqual(c["claim"],"NS_PERIODIC_REGULARITY_CERTIFIED")
+
 if __name__ == "__main__":
     unittest.main()
