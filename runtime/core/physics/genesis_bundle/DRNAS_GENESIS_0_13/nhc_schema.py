@@ -87,6 +87,24 @@ def project(method,t,c):
         p.update(kind=c['kind'],polynomial=polynomial(c['polynomial']),lie=polynomial(c['lie']))
         if c['kind']=='lyapunov':
             p.update(claim=c['claim'],chain=seq(c.get('chain',[]),lambda z:seq(z,integer,3)))
+            if 'method' in c:
+                p['method']=enum(c['method'],('mixed_sos','polynomial_conjugacy','triangular_sos'))
+                if p['method']=='mixed_sos':
+                    def strict_sos(obj):
+                        require(type(obj) is dict and set(obj)=={'epsilon','squares'})
+                        def item(z):
+                            require(type(z) is list and len(z)==2)
+                            return [rational(z[0]),seq(z[1],term,128)]
+                        return {'epsilon':rational(obj['epsilon']),'squares':seq(obj['squares'],item,1024)}
+                    p.update(positive=strict_sos(c['positive']),dissipation=strict_sos(c['dissipation']))
+                elif p['method']=='polynomial_conjugacy':
+                    p.update(map=polynomials(c['map']),inverse=polynomials(c['inverse']),A=matrix(c['A']),P=matrix(c['P']))
+                else:
+                    def forcing(z):
+                        require(type(z) is list and len(z)==2)
+                        return [integer(z[0]),rational(z[1])]
+                    p.update(map=polynomials(c['map']),a=rational(c['a']),b=rational(c['b']),forcing=seq(c['forcing'],forcing,2))
+                require(set(c)==set(p))
     elif method=='reasoning':
         p['status']=c['status']; kind=t['kind']
         if kind=='linear':

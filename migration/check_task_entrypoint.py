@@ -283,5 +283,94 @@ class TaskEntrypointTests(unittest.TestCase):
             self.assertEqual([r["dossier"]["selection"]["problem"]["task"]["matrix"] for r in rounds], [[[2]], [[3]]])
 
 
+
+    def test_structural_discovery_blind_transfer_and_tamper(self):
+        source = json.loads((ROOT / "research/challenges/DRNAS_DISCOVERY_BLIND_01.json").read_text())
+        a,b = deepcopy(source["task"]["tasks"])
+        for t in (a,b):
+            t["task"]["budget"] = 20
+            t["task"]["rounds"] = 1
+        # Holdout: different coefficients, higher degree, expanded input only.
+        def ast(terms):
+            result = ["const", 0]
+            for coeff, powers in terms:
+                term = ["const", coeff]
+                for name, p in zip(("x","y"),powers):
+                    if p:
+                        term = ["mul",term,["pow",["var",name],p]] if p <= 4 else ["mul",term,["mul",["pow",["var",name],4],["var",name]]]
+                result = ["add",result,term]
+            return ["mul",["var","w"],result]
+        h = deepcopy(a)
+        h["task"]["seeds"] = [["var","x"],["var","y"]]
+        h["task"]["field"] = [
+            ast([(2,(0,1)),(4,(3,0)),(-6,(2,0))]),
+            ast([(-3,(1,0)),(-12,(2,1)),(12,(1,1)),(-24,(5,0)),(60,(4,0)),(-36,(3,0))])
+        ]
+        for task,expected in [(a,True),(b,False),(h,True)]:
+            with self.subTest(field=task["task"]["field"]):
+                result = self.execute(self.task(task),seconds=60)
+                self.assertEqual(result["verdict"],"RESEARCH_ONLY")
+                self.assertEqual(result["claims"],[])
+                self.assertEqual(result["memory"]["write"],"NOT_STORED")
+                child = result["symbolic_research"]["structural_discovery"]
+                invariants = [c for c in child["verified_child_claims"] if c["claim"] == "POLYNOMIAL_FIRST_INTEGRAL"]
+                self.assertEqual(bool(invariants),expected,child)
+                for claim in invariants:
+                    proof = deepcopy(claim["certificate"])
+                    self.assertTrue(self.assess("discovery",child["normalized_task"],proof))
+                    proof["polynomial"][0][0] = str(int(proof["polynomial"][0][0])+1) if "/" not in proof["polynomial"][0][0] else "0"
+                    self.assertFalse(self.assess("discovery",child["normalized_task"],proof))
+        unsupported = deepcopy(a)
+        unsupported["task"]["field"][0] = ["div",unsupported["task"]["field"][0],["const",2]]
+        result = self.execute(self.task(unsupported))
+        self.assertEqual(result["symbolic_research"]["structural_discovery"]["status"],"NOT_APPLICABLE")
+        self.assertEqual(result["claims"],[])
+
+
+
+    def test_unified_symmetry_03(self):
+        from fractions import Fraction
+        source = ROOT / "research/challenges/DRNAS_UNIFIED_SYMMETRY_03.json"
+        result = self.execute("--file", str(source), seconds=180)
+        self.assertEqual(result["verdict"], "BATCH_RESULTS")
+        self.assertEqual(result["portfolio"]["pending"], [])
+        items = {i["input_index"]: i["result"] for i in result["portfolio"]["results"]}
+        # Log actual outputs; expected expressions are never passed to the solver.
+        print("DRNAS_UNIFIED_SYMMETRY_03 " + json.dumps({
+            i: {"verdict": r["verdict"], "claims": r["claims"],
+                "elapsed_s": r.get("elapsed_s"),
+                "child": r.get("symbolic_research", {}).get("structural_discovery")}
+            for i, r in items.items()
+        }, ensure_ascii=False), flush=True)
+        def first_integrals(claims):
+            return [c for c in claims if c["claim"] == "POLYNOMIAL_FIRST_INTEGRAL"]
+        def independent_at_point(claims):
+            # Rank >= 2 is an evaluation metric, not an extra DRNAS solver.
+            # Evaluate gradients exactly at one fixed rational point.
+            p = (1, 2, 3)
+            vectors = []
+            for claim in claims:
+                terms = claim["certificate"]["polynomial"]
+                vectors.append([
+                    sum((Fraction(coef)*e[k]*
+                         __import__("math").prod(p[j]**(e[j]-(j==k)) for j in range(3))
+                         for coef,e in terms if e[k]), Fraction(0))
+                    for k in range(3)
+                ])
+            return any(a[j]*b[k] != a[k]*b[j]
+                       for a,b in combinations(vectors,2)
+                       for j,k in combinations(range(3),2))
+        self.assertEqual(items[0]["verdict"], "VERIFIED_CLAIMS")
+        self.assertTrue(independent_at_point(first_integrals(items[0]["claims"])))
+        self.assertFalse(first_integrals(items[1]["claims"]))
+        self.assertEqual(items[2]["verdict"], "RESEARCH_ONLY")
+        self.assertEqual(items[2]["claims"], [])
+        child = items[2]["symbolic_research"]["structural_discovery"]
+        self.assertTrue(independent_at_point(first_integrals(child["verified_child_claims"])))
+        self.assertIn("INVARIANT_CERTIFIED", [c["claim"] for c in items[3]["claims"]])
+        self.assertIn("INVARIANT_REFUTED", [c["claim"] for c in items[4]["claims"]])
+        for item in items.values():
+            self.assertFalse(item["physical_validation"])
+
 if __name__ == "__main__":
     unittest.main()

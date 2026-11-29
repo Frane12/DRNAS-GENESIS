@@ -52,7 +52,12 @@ jobs:
               assert result['status']=='PASS', result
               claims = result['verified_claims']
               assert any(c['claim']=='GLOBAL_ASYMPTOTIC' and c.get('certificate',{}).get('method')==method for c in claims), result
-          print('DISCOVERY-X2/X3: integrated NHC claims verified')
+          task = {'kind':'genesis','engine':'discovery','task':{'n':2,'degree':2,'field':[[['-1',[1,0]],['-30',[0,1]]],[['-4',[0,1]]]]}}
+          p = root / 'task.json'
+          p.write_text(json.dumps(task))
+          result = json.loads(subprocess.check_output([sys.executable,'runtime/core/integrated.py','--task',str(p),'--out',str(root/'runs'),'--seconds','60'],text=True))
+          assert result['status']=='PASS' and any(c['claim']=='GLOBAL_ASYMPTOTIC' and c.get('certificate',{}).get('method')=='mixed_sos' for c in result['verified_claims']), result
+          print('DISCOVERY-X1/X2/X3: integrated NHC claims verified')
           PY
       - name: Provjeri zajednički ulaz
         run: python migration/check_task_entrypoint.py
