@@ -29,6 +29,15 @@ def verify(t,c):
   assert parse(c['lie'],n,10)==L
   if c['kind']=='invariant':return not L
   if c['kind']!='lyapunov':return False
+  if c.get('method')=='triangular_sos':
+   from discovery_x3 import verify as verify_triangular
+   return verify_triangular(t,c)
+  if c.get('method')=='polynomial_conjugacy':
+   from discovery_x2 import verify as verify_conjugacy
+   return verify_conjugacy(t,c)
+  if c.get('method')=='mixed_sos':
+   from discovery_x import verify as verify_mixed
+   return verify_mixed(t,c)
   assert all((0,)*n not in f for f in fs)
   assert positive_even(p) and len(covered(p))==n
   D=scale(L,-1);assert positive_even(D)

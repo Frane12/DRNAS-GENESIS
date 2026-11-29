@@ -38,6 +38,29 @@ jobs:
         run: python runtime/verify_installation.py
       - name: Instaliraj ovisnosti
         run: python -m pip install -r runtime/requirements.txt
+      - name: Provjeri DISCOVERY-X2 i X3 kroz integrirani NHC
+        run: |
+          python runtime/core/physics/genesis_bundle/DRNAS_GENESIS_0_13/benchmark_x3.py
+          python - <<'PY'
+          import json, os, pathlib, subprocess, sys
+          root = pathlib.Path(os.environ['RUNNER_TEMP']) / 'discovery_integrated'
+          root.mkdir(exist_ok=True)
+          for m, b, method in [(2, 3, 'polynomial_conjugacy'), (2, 2, 'triangular_sos'), (3, 3, 'triangular_sos')]:
+              task = {'kind':'genesis','engine':'discovery','task':{'n':2,'degree':2*m,'field':[[['-1',[1,0]]],[[str(-b),[0,1]],['10',[m,0]]]]}}
+              p = root / 'task.json'
+              p.write_text(json.dumps(task))
+              out = subprocess.check_output([sys.executable,'runtime/core/integrated.py','--task',str(p),'--out',str(root/'runs'),'--seconds','60'],text=True)
+              result = json.loads(out)
+              assert result['status']=='PASS', result
+              claims = result['verified_claims']
+              assert any(c['claim']=='GLOBAL_ASYMPTOTIC' and c.get('certificate',{}).get('method')==method for c in claims), result
+          task = {'kind':'genesis','engine':'discovery','task':{'n':2,'degree':2,'field':[[['-1',[1,0]],['-30',[0,1]]],[['-4',[0,1]]]]}}
+          p = root / 'task.json'
+          p.write_text(json.dumps(task))
+          result = json.loads(subprocess.check_output([sys.executable,'runtime/core/integrated.py','--task',str(p),'--out',str(root/'runs'),'--seconds','60'],text=True))
+          assert result['status']=='PASS' and any(c['claim']=='GLOBAL_ASYMPTOTIC' and c.get('certificate',{}).get('method')=='mixed_sos' for c in result['verified_claims']), result
+          print('DISCOVERY-X1/X2/X3: integrated NHC claims verified')
+          PY
       - name: Provjeri zajednički ulaz
         run: python migration/check_task_entrypoint.py
       - name: Provjeri Navier–Stokes rutu
