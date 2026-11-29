@@ -23,6 +23,8 @@ jobs:
       - run: python research/ns_gravity/audit_oscillator.py
       - run: python research/ns_gravity/closed_loop.py 32 TG .04 2
       - run: python research/ns_gravity/audit_closed_loop.py research/ns_gravity/TG_32.json
+      - run: python research/ns_gravity/audit_cascade.py
+      - run: python research/ns_gravity/filtered_loop.py 32 TG .04 2
   core:
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -55,6 +57,10 @@ jobs:
           set -o pipefail
           mkdir -p runs/closed_loop
           python drnas.py --file research/ns_gravity/closed_loop_portfolio.json --seconds 180 --out runs/closed_loop | tee runs/closed_loop_output.json
+      - run: |
+          set -o pipefail
+          mkdir -p runs/filtered
+          python drnas.py --file research/ns_gravity/filtered_portfolio.json --seconds 210 --out runs/filtered | tee runs/filtered_output.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -70,4 +76,6 @@ jobs:
             runs/oscillator_output.json
             runs/closed_loop
             runs/closed_loop_output.json
+            runs/filtered
+            runs/filtered_output.json
           if-no-files-found: ignore
