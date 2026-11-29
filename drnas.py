@@ -61,13 +61,22 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--file", type=Path, help="Putanja do JSON zadatka")
     parser.add_argument("--capabilities", action="store_true")
+    parser.add_argument("--lyap", choices=["all","LYAP01","LYAP02","LYAP03","LYAP04","LYAP05"], help="Research-only LYAP regression replay")
     parser.add_argument("--out", type=Path, default=Path("runs"))
     parser.add_argument("--memory", type=Path)
     parser.add_argument("--seconds", type=float, default=60)
     parser.add_argument("zadatak", nargs="?")
     args = parser.parse_args()
-    if sum((args.file is not None, args.capabilities, args.zadatak is not None)) != 1:
+    if sum((args.file is not None, args.capabilities, args.zadatak is not None, args.lyap is not None)) != 1:
         parser.error("Zadaj jedan tekstualni zadatak, --file ili --capabilities.")
+    if args.lyap is not None:
+        from research.navier_stokes.lyap_suite.runner import run
+        try:
+            result = run(args.lyap,args.out,args.seconds)
+        except (ValueError,OSError) as error:
+            result = {"job_state":"REJECTED","verdict":"NOT_RUN","claims":[],"error":str(error)}
+        print(json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False))
+        return int(result["job_state"] != "COMPLETED")
     if not (RUNTIME / "developer_kit" / "bridge.py").is_file():
         parser.error("Nedostaje instalirani runtime/developer_kit/bridge.py.")
 
@@ -80,6 +89,7 @@ def main():
     try:
         if args.capabilities:
             result = bridge.capabilities()
+            result["lyap_research_replay"] = {"command":"--lyap","modules":["LYAP01","LYAP02","LYAP03","LYAP04","LYAP05"],"verdict":"RESEARCH_ONLY"}
         else:
             if args.file is None:
                 proposal = json_proposal(args.zadatak, bridge)
