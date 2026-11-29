@@ -283,6 +283,9 @@ def discover_adaptive(task,out,seconds):
     return last
 
 def run(task,out,seconds=60):
+    if isinstance(task,dict) and "discovery_auto" in task:
+        from .auto_discovery import run as automatic
+        return automatic(task,out,seconds)
     if isinstance(task,dict) and "discovery_operators" in task:
         from .operator_discovery import run as discover_operators
         return discover_operators(task,out,seconds)
