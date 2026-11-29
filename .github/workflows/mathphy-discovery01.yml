@@ -9,6 +9,7 @@ on:
       - 'migration/check_mathphy_discovery04.py'
       - 'migration/check_mathphy_physics_blind.py'
       - 'migration/check_mathphy_auto05.py'
+      - 'migration/check_mathphy_evap01.py'
       - 'runtime/core/integration/auto_discovery.py'
       - 'runtime/developer_kit/bridge.py'
       - 'runtime/core/integration/operator_discovery.py'
@@ -45,3 +46,5 @@ jobs:
         run: python migration/check_mathphy_physics_blind.py
       - name: Autonomous cross-domain method selection through central CORE
         run: python migration/check_mathphy_auto05.py
+      - name: EVAP-01 evaporative cooling through autonomous CORE
+        run: python migration/check_mathphy_evap01.py
