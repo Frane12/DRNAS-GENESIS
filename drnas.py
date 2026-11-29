@@ -1,0 +1,97 @@
+#!/usr/bin/env python3
+"""Run a DRNAS task through the installed runtime's structured bridge."""
+
+import argparse
+import json
+from pathlib import Path
+import re
+import sys
+
+
+RUNTIME = Path(__file__).resolve().parent / "runtime"
+PSD_REQUEST = re.compile(
+    r"\s*provjeri\s+je\s+li\s+matrica\s+(\[.*\])\s+"
+    r"pozitivno\s+semidefinitna\s*[.?]?\s*",
+    re.IGNORECASE | re.DOTALL,
+)
+MAX_TEXT = 20_000
+MAX_MATRIX_SIZE = 64
+
+
+def json_proposal(message, bridge):
+    if len(message.encode("utf-8")) > bridge.MAX_INPUT_BYTES:
+        raise ValueError("Zadatak prelazi 2 MB.")
+    if message.lstrip().startswith("{"):
+        return bridge.strict_json(message)
+    if len(message) > MAX_TEXT or not message.strip():
+        raise ValueError("Tekst zadatka mora imati od 1 do 20.000 znakova.")
+
+    match = PSD_REQUEST.fullmatch(message)
+    if not match:
+        return {
+            "schema_version": bridge.VERSION,
+            "action": "clarify",
+            "user_message": message,
+            "questions": ["Možeš li poslati strukturirani JSON prema shemi DRNAS zadatka?"],
+        }
+
+    rows = bridge.strict_json(match.group(1))
+    n = len(rows)
+    if not 1 <= n <= MAX_MATRIX_SIZE or any(
+        not isinstance(row, list) or len(row) != n or any(type(x) is not int for x in row)
+        for row in rows
+    ):
+        raise ValueError("Unesi kvadratnu matricu cijelih brojeva reda od 1 do 64.")
+    if any(rows[i][j] != rows[j][i] for i in range(n) for j in range(i)):
+        raise ValueError("Za ovu provjeru matrica mora biti simetrična.")
+
+    source = f"p op psd {n}\n" + "".join(" ".join(map(str, row)) + "\n" for row in rows)
+    return {
+        "schema_version": bridge.VERSION,
+        "action": "execute",
+        "user_message": message,
+        "summary": "Provjera pozitivne semidefinitnosti matrice.",
+        "assumptions": ["Matrica je realna i simetrična."],
+        "task": {"kind": "core", "source_text": source},
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--file", type=Path, help="Putanja do JSON zadatka")
+    parser.add_argument("--capabilities", action="store_true")
+    parser.add_argument("--out", type=Path, default=Path("runs"))
+    parser.add_argument("--memory", type=Path)
+    parser.add_argument("--seconds", type=float, default=60)
+    parser.add_argument("zadatak", nargs="?")
+    args = parser.parse_args()
+    if sum((args.file is not None, args.capabilities, args.zadatak is not None)) != 1:
+        parser.error("Zadaj jedan tekstualni zadatak, --file ili --capabilities.")
+    if not (RUNTIME / "developer_kit" / "bridge.py").is_file():
+        parser.error("Nedostaje instalirani runtime/developer_kit/bridge.py.")
+
+    sys.path.insert(0, str(RUNTIME / "developer_kit"))
+    import bridge
+
+    try:
+        if args.capabilities:
+            result = bridge.capabilities()
+        else:
+            if args.file is None:
+                proposal = json_proposal(args.zadatak, bridge)
+            else:
+                with args.file.open("rb") as stream:
+                    content = stream.read(bridge.MAX_INPUT_BYTES + 1)
+                if len(content) > bridge.MAX_INPUT_BYTES:
+                    raise ValueError("Zadatak prelazi 2 MB.")
+                proposal = bridge.strict_json(content)
+            result = bridge.handle(proposal, args.out, args.memory, args.seconds)
+    except (ValueError, TypeError, KeyError, OSError, RecursionError) as error:
+        result = {"job_state": "REJECTED", "verdict": "NOT_RUN", "claims": [], "error": str(error)}
+
+    print(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False))
+    return int(result.get("job_state") in {"REJECTED", "FAILED", "TIMED_OUT"})
+
+
+if __name__ == "__main__":
+    sys.exit(main())
