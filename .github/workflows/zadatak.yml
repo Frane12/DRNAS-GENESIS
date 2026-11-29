@@ -1,0 +1,48 @@
+name: DRNAS zadatak
+on:
+  workflow_dispatch:
+    inputs:
+      zadatak:
+        description: 'Strukturirani JSON ili podupirani hrvatski upit za matricu'
+        required: true
+        type: string
+        default: 'Provjeri je li matrica [[1,2],[2,1]] pozitivno semidefinitna.'
+  pull_request:
+    paths:
+      - 'runtime/**'
+
+permissions:
+  contents: read
+
+jobs:
+  izvrsi:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Provjeri sadržaj instalacije
+        run: python runtime/verify_installation.py
+      - name: Instaliraj ovisnosti
+        run: python -m pip install -r runtime/requirements.txt
+      - name: Provjeri zajednički ulaz
+        run: python migration/check_task_entrypoint.py
+      - name: Izvrši zadani problem
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          DRNAS_TASK: ${{ inputs.zadatak }}
+        run: |
+          mkdir -p runs
+          set -o pipefail
+          python drnas.py --out runs -- "$DRNAS_TASK" | tee runs/odgovor.json
+      - uses: actions/upload-artifact@v4
+        if: always() && github.event_name == 'workflow_dispatch'
+        with:
+          name: drnas-rezultat
+          path: runs/
+          if-no-files-found: ignore
