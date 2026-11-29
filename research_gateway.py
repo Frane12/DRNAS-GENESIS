@@ -246,6 +246,34 @@ def execute(req,raw,compiled,out,operator_cap,runner=native_run):
     save(root/"researcher_feedback.json",feedback)
     return dossier
 
+def native_parity_runner(binary):
+    """Explicit operator-selected C++ diagnostic path; no silent fallback."""
+    sys.path.insert(0,str(ROOT/"native_core"))
+    from adapter import NativeFourier
+    from integration import ns_fourier as ns
+    native=NativeFourier(binary)
+    def run(proposal,folder,cap):
+        if proposal["task"]["kind"]!="navier_stokes":
+            return native_run(proposal,folder,cap)
+        t=time.monotonic()
+        try:
+            _,_,field=ns.parse(proposal["task"])
+            q=native.nonlinear(field,field,seconds=min(20,cap/4))
+            require(q==ns.nonlinear(field,field),"C++ nonlinear parity mismatch")
+            d=native.duhamel(q,seconds=min(20,cap/4))
+            require(d==ns.duhamel(q),"C++ Duhamel parity mismatch")
+            h=native.heat(d,seconds=min(20,cap/4))
+            require(h==ns.heat(d),"C++ heat parity mismatch")
+        except (RuntimeError,subprocess.TimeoutExpired,ArithmeticError,ValueError) as e:
+            raise ValueError("Native Fourier preflight failed: "+str(e)) from e
+        remaining=cap-(time.monotonic()-t)
+        require(remaining>0,"Native preflight exhausted trial budget")
+        result=native_run(proposal,folder,remaining)
+        result["native_fourier_preflight"]={"status":"EXACT_PARITY","operations":["nonlinear","duhamel","heat"],
+            "scope":"Initial finite Fourier reference only; native CORE/NHC receipt remains authoritative."}
+        return result
+    return run
+
 def capabilities():
     return {"protocol":VERSION,"native":bridge.capabilities(),
             "limits":{"input_bytes":MAX_BYTES,"phases":MAX_PHASES,"expanded_jobs":MAX_JOBS,
@@ -253,7 +281,7 @@ def capabilities():
             "conditions":sorted(CONDITIONS),"parameter_token":"$param:name",
             "context_policy":"Preserved in research request and feedback; only explicitly bound task fields affect native computation.",
             "claim_policy":"NHC is authoritative; free text/context cannot certify anything.",
-            "natural_language_planner":"EXTERNAL_RESEARCHER_OR_ASSISTANT"}
+            "natural_language_planner":"EXTERNAL_RESEARCHER_OR_ASSISTANT","native_fourier_adapter":"Optional operator-selected C++ parity preflight; proof remains existing NHC."}
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
@@ -263,6 +291,7 @@ def main():
     p.add_argument("--validate-only",action="store_true")
     p.add_argument("--out",type=Path,default=Path("runs"))
     p.add_argument("--seconds",type=float,default=600)
+    p.add_argument("--native-fourier",type=Path,help="Explicit C++ Fourier executable for NS parity preflight")
     a=p.parse_args()
     try:
         if a.capabilities:result=capabilities()
@@ -274,7 +303,7 @@ def main():
             result=({"status":"VALIDATED","phases":len(compiled),
                      "expanded_jobs":sum(len(x["jobs"]) for x in compiled),
                      "plan":compiled} if a.validate_only else
-                    execute(req,raw,compiled,a.out,a.seconds))
+                    execute(req,raw,compiled,a.out,a.seconds,runner=native_parity_runner(a.native_fourier) if a.native_fourier else native_run))
         print(json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False));return 0
     except (ValueError,TypeError,KeyError,OSError,RecursionError) as e:
         print(json.dumps({"status":"REJECTED","error":str(e)},ensure_ascii=False));return 1
