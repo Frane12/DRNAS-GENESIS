@@ -20,6 +20,7 @@ jobs:
       - run: python research/ns_gravity/audit_bridge.py
       - run: python research/ns_gravity/audit_geometry_feedback.py
       - run: python research/ns_gravity/audit_pressure_feedback.py
+      - run: python research/ns_gravity/audit_oscillator.py
   core:
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -44,6 +45,10 @@ jobs:
           set -o pipefail
           mkdir -p runs/pressure
           python drnas.py --file research/ns_gravity/pressure_feedback_portfolio.json --seconds 220 --out runs/pressure | tee runs/pressure_output.json
+      - run: |
+          set -o pipefail
+          mkdir -p runs/oscillator
+          python drnas.py --file research/ns_gravity/oscillator_portfolio.json --seconds 180 --out runs/oscillator | tee runs/oscillator_output.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -55,4 +60,6 @@ jobs:
             runs/geometry_output.json
             runs/pressure
             runs/pressure_output.json
+            runs/oscillator
+            runs/oscillator_output.json
           if-no-files-found: ignore
