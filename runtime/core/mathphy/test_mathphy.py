@@ -209,6 +209,37 @@ class MathPhy(unittest.TestCase):
         too_high={"kind":"mathphy","op":"weyl_powers","hamiltonian":[],"max_order":13}
         self.assertEqual(self.solve(too_high,2)["verified_claims"],[])
 
+    def test_weyl_centralizer_completeness_and_tamper(self):
+        H=[["1/2",[2,0,0,0]],["1/2",[0,2,0,0]]]
+        task={"kind":"mathphy","op":"weyl_centralizer","hamiltonian":H,"max_degree":4}
+        out=self.solve(task)
+        c=out["verified_claims"][0]
+        self.assertEqual((c["monomial_count"],c["rank"],c["dimension"]),(55,48,7))
+        self.assertEqual(self.verify(out["certificate"])["status"],"PASS")
+        for action in ("missing","duplicate","rank","noncommuting"):
+            bad=copy.deepcopy(out["certificate"])
+            if action=="missing":bad["basis"].pop()
+            elif action=="duplicate":bad["basis"][-1]=bad["basis"][0]
+            elif action=="rank":bad["rank"]+=1
+            else:bad["basis"][0]=[["1",[1,0,0,0]]]
+            self.assertEqual(self.verify(bad,3)["reason"],"CERTIFICATE_REJECTED")
+        self.assertEqual(self.bridge(task)["verdict"],"VERIFIED_CLAIMS")
+
+    def test_weyl_centralizer_not_restricted_to_hamiltonian_powers(self):
+        # X commutes with X^2, but it cannot be a polynomial in X^2.
+        task={"kind":"mathphy","op":"weyl_centralizer",
+              "hamiltonian":[["1",[2,0,0,0]]],"max_degree":1}
+        claim=self.solve(task)["verified_claims"][0]
+        self.assertEqual(claim["dimension"],1)
+        self.assertEqual(claim["basis"],[[["1",[1,0,0,0]]]])
+
+    def test_weyl_centralizer_empty_is_complete_scoped_result(self):
+        task={"kind":"mathphy","op":"weyl_centralizer","max_degree":1,
+              "hamiltonian":[["1",[0,2,0,0]],["1",[4,0,0,1]]]}
+        c=self.solve(task)["verified_claims"][0]
+        self.assertEqual((c["dimension"],c["rank"]),(0,2))
+        self.assertEqual(c["basis"],[])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -357,6 +357,32 @@
               "maximum": 12
             }
           }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "op",
+            "hamiltonian",
+            "max_degree"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "mathphy"
+            },
+            "op": {
+              "const": "weyl_centralizer"
+            },
+            "hamiltonian": {
+              "$ref": "#/$defs/mathPhyPolynomial"
+            },
+            "max_degree": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 6
+            }
+          }
         }
       ]
     },
