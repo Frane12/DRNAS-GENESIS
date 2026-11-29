@@ -91,7 +91,7 @@ def main():
         if args.capabilities:
             result = bridge.capabilities()
             result["lyap_research_replay"] = {"command":"--lyap","modules":["LYAP01","LYAP02","LYAP03","LYAP04","LYAP05","LYAP06"],"verdict":"RESEARCH_ONLY"}
-            result["drnas_math"] = {"version":"0.5","command":"--math","routes":["invariant","matrix_psd","matrix_pd",*bridge.MATH_ENGINES]}
+            result["drnas_math"] = {"version":"0.7","command":"--math","routes":["invariant","matrix_psd","matrix_pd",*bridge.MATH_ENGINES]}
         elif args.math is not None:
             from research.navier_stokes.lyap_suite.math02.math03 import run
             with args.math.open("rb") as stream:

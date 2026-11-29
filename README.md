@@ -51,7 +51,7 @@ flowchart TD
 
 ## Pokretanje integriranog CORE-a
 
-Izdanje 0.41.2 prima formalizirane zadatke iz SAT-a, matematike i fizike kroz `drnas.py`. Autonomni način odabire podržane strategije unutar zajedničkog roka. NHC ponovno provjerava certifikate nad izvornim ulazom prije objave ili zapisa u dokaznu memoriju.
+Izdanje 0.41.3 prima formalizirane zadatke iz SAT-a, matematike i fizike kroz `drnas.py`. Autonomni način odabire podržane strategije unutar zajedničkog roka. Istraživačka kampanja generira pokuse, predlaže idući zadatak i ponovno provjerava odabrani rezultat. NHC provjerava certifikate nad izvornim ulazom.
 
 ```sh
 git lfs pull
@@ -62,6 +62,8 @@ python3 drnas.py --file runtime/developer_kit/examples/autonomous_portfolio.json
 ```
 
 [Arhitektura, ulazi i opseg provjera](research/CORE_AUTONOMIJA.md) · [Povijest migracije](MIGRATION.md).
+
+[Istraživačka kampanja i povezivanje asistenta](research/ISTRAZIVACKA_KAMPANJA.md).
 
 Povezani projekti: [DRNAS-SAT](https://github.com/Frane12/DRNAS-SAT) · [AndroidGameTest](https://github.com/Frane12/AndroidGameTest).
 

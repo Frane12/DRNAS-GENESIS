@@ -5,6 +5,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'core'))
 from integration.controller import Controller
+from integration import campaign
 from integration.runtime import Budget,GENESIS,digest,sha
 from integration.research import modules
 from integration.registered_replay import modules as replay_modules
@@ -27,7 +28,10 @@ def capabilities():
  'math':{'operations':list(MATH_ENGINES)},
  'ar_dynamics':{'kind':'genesis','engine':'ar_dynamics','goals':['lyapunov','invariants','reduction']},
  'research_replay':sorted(replay_modules()),
- 'autonomous':{'kind':'autonomous','core_modes':CORE_MODES,'single_shared_deadline':True,'stops_at_checked_claim':True},
+ 'autonomous':{'kind':'autonomous','core_modes':CORE_MODES,'single_shared_deadline':True,'stops_at_checked_claim':True,'target_claim_optional':True},
+ 'research_campaign':{'kind':'research_campaign','max_seeds':campaign.MAX_SEEDS,
+ 'max_sweep_samples':campaign.MAX_SAMPLES,'max_controls':campaign.MAX_CONTROLS,
+ 'assistant':'developer_kit/assistant.py','dossier':'campaign.json'},
  'natural_language_planner':'NOT_INCLUDED','http_server':'NOT_INCLUDED','sandbox':'NOT_INCLUDED'}
 
 def require(ok,message):
@@ -78,15 +82,17 @@ def validate_task(t):
   require(type(t.get('module')) is str and t['module'] in replay_modules(),'Exact research replay id required')
  if k=='autonomous':
   problem=t.get('problem')
-  require(check_fields(problem) not in ('autonomous','portfolio'),'Nested research controller is unavailable')
+  require(check_fields(problem) not in ('autonomous','portfolio','research_campaign'),'Nested research controller is unavailable')
   require(valid_cap(t.get('per_attempt_seconds',600)),'Invalid attempt limit')
+  if 'target_claim' in t:require(campaign.valid_claim(t['target_claim']),'Invalid target claim')
   validate_task(problem)
+ if k=='research_campaign':campaign.validate(t,validate_task)
  if k=='portfolio':
   tasks=t.get('tasks')
   require(type(tasks) is list and 1<=len(tasks)<=300,'Portfolio requires 1..300 tasks')
   require(valid_cap(t.get('per_task_seconds',30)),'Invalid task limit')
   for task in tasks:
-   require(check_fields(task)!='portfolio','Nested portfolio is unavailable')
+   require(check_fields(task) not in ('portfolio','research_campaign'),'Nested research controller is unavailable')
    validate_task(task)
 
 def present(r):
@@ -103,7 +109,7 @@ def present(r):
   reply='Istraživačko izvođenje je završilo; rezultat nema dokazni status.' if verdict=='RESEARCH_ONLY' else 'Zadatak nije dao potvrđenu tvrdnju. To ne znači da je tvrdnja netočna.'
   claims=[]
  work=Path(r['work']);evidence=[]
- for name in ('request.json','result.json','proof.json'):
+ for name in ('request.json','result.json','proof.json','campaign.json'):
   f=work/name
   if f.is_file():evidence.append({'name':name,'sha256':sha(f),'bytes':f.stat().st_size})
  result={'verdict':verdict,'raw_status':status,'claims':claims,'reply_hr':reply,'physical_validation':False,
@@ -114,6 +120,9 @@ def present(r):
  if 'navier_stokes' in r:result['navier_stokes']=r['navier_stokes']
  if 'research_replay' in r:result['research_replay']=r['research_replay']
  if 'autonomy' in r:result['autonomy']=r['autonomy']
+ if 'campaign' in r:
+  result.update(verdict='RESEARCH_RESULTS',campaign=r['campaign'],
+                reply_hr='Ishodi pokusa i provjereni opsezi tvrdnji zapisani su u dosjeu.')
  if status in ('COMPLETED','COMPLETED_WITH_PENDING') and 'results' in r:
   result.update(verdict='BATCH_RESULTS',reply_hr='Svaki dovršeni zadatak ima vlastiti ishod i dokazni zapis.',
                 portfolio={'pending':r['pending'],'results':[

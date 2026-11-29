@@ -3,7 +3,7 @@ import csv,json,sqlite3,sys,time,uuid,math
 from pathlib import Path
 from fractions import Fraction
 from .runtime import CORE,GENESIS,INTEGRATION_VERSION,canonical,digest,execute,sha
-from . import autonomy, registered_replay, research
+from . import autonomy, campaign, registered_replay, research
 from .tasks import check_fields, math_request
 sys.path.insert(0,str(GENESIS))
 from nhc import strict_json
@@ -62,9 +62,13 @@ class Controller:
             elif k=='autonomous':
                 kind=check_fields(task['problem'])
                 cap=task.get('per_attempt_seconds',600)
-                if kind in ('portfolio','autonomous') or type(cap) not in (int,float) or not 0<cap<=600:
+                if kind in ('portfolio','autonomous','research_campaign') or type(cap) not in (int,float) or not 0<cap<=600:
                     raise ValueError('Invalid autonomous problem or attempt limit')
+                if 'target_claim' in task and not campaign.valid_claim(task['target_claim']):
+                    raise ValueError('Invalid target claim')
                 r=autonomy.run(self,task,work,budget)
+            elif k=='research_campaign':
+                r=campaign.run(Controller(self.out),task,work,budget)
         except TimeoutError:r.update(status='UNKNOWN',reason='GLOBAL_TIMEOUT')
         except Exception as e:r.update(status='UNKNOWN',reason='ERROR',diagnostic=str(e))
         r.update(integration_version=INTEGRATION_VERSION,request_sha256=digest(task),elapsed_s=time.monotonic()-start,work=str(work))
