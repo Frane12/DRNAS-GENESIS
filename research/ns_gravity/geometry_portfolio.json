@@ -1,0 +1,118 @@
+{
+  "schema_version": "1.0",
+  "action": "execute",
+  "user_message": "NS-GRAV-04: zajednička strukturna pretraga geometrijskog kolapsa, ravnoteže difuzije i sužavanja vrtložne cijevi.",
+  "summary": "Postojeći CORE/GENESIS discovery i NHC za tri reducirana polinomska modela; bez unaprijed zadanih invarijanti.",
+  "assumptions": [
+    "Bezdimenzijski modeli: homogeni sferni Newtonov kolaps bez tlaka, te Gaussian/Burgers vrtložna cijev u izvana nametnutom osnosimetričnom deformacijskom toku. Nisu opći konačno-energetski 3D NS modeli.",
+    "Vrtložna cijev: y=kvadrat karakterističnog radijusa; 4 nu=1. Za konstantnu stopu rastezanja alpha=1, x=y-1 zadovoljava x'=-x.",
+    "Za singularnu nametnutu stopu alpha=2u, u'=u^2, y'=1-2uy, uz u(0)=1 i y(0)>0. Očekivani invarijanti nisu ulaz. Dokazni opseg je samo racionalna EDO."
+  ],
+  "task": {
+    "kind": "portfolio",
+    "per_task_seconds": 45,
+    "tasks": [
+      {
+        "kind": "genesis",
+        "engine": "discovery",
+        "task": {
+          "n": 1,
+          "degree": 2,
+          "field": [
+            [
+              [
+                "-1",
+                [
+                  1
+                ]
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "kind": "genesis",
+        "engine": "discovery",
+        "task": {
+          "n": 2,
+          "degree": 3,
+          "field": [
+            [
+              [
+                "1",
+                [
+                  2,
+                  0
+                ]
+              ]
+            ],
+            [
+              [
+                "1",
+                [
+                  0,
+                  0
+                ]
+              ],
+              [
+                "-2",
+                [
+                  1,
+                  1
+                ]
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "kind": "genesis",
+        "engine": "discovery",
+        "task": {
+          "n": 3,
+          "degree": 4,
+          "field": [
+            [
+              [
+                "1",
+                [
+                  1,
+                  1,
+                  0
+                ]
+              ]
+            ],
+            [
+              [
+                "-1",
+                [
+                  0,
+                  2,
+                  0
+                ]
+              ],
+              [
+                "-1",
+                [
+                  0,
+                  0,
+                  1
+                ]
+              ]
+            ],
+            [
+              [
+                "-3",
+                [
+                  0,
+                  1,
+                  1
+                ]
+              ]
+            ]
+          ]
+        }
+      }
+    ]
+  }
+}
