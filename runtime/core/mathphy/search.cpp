@@ -134,6 +134,10 @@ bool encodable(const Polynomial& polynomial) {
 }  // namespace
 
 Json search(const Task& task, std::string_view hash, const Budget& budget, Json& attempts) {
+    if (task.operation == Operation::weyl_powers || task.operation == Operation::weyl_product) {
+        attempts.push_back({{"method", "exact_weyl_differential_expansion"}});
+        return weyl_search(task, hash, budget);
+    }
     Json certificate = {{"schema", schema}, {"request_sha256", hash}};
     if (task.operation == Operation::periodic_shear) {
         attempts.push_back({{"method", "fourier_advection_cancellation"}});

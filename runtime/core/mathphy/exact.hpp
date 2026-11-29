@@ -38,7 +38,7 @@ private:
     std::chrono::steady_clock::time_point deadline_;
 };
 
-enum class Operation { relation, conservation, discover_invariants, periodic_shear };
+enum class Operation { relation, conservation, discover_invariants, periodic_shear, weyl_product, weyl_powers };
 enum class Relation { eq, ne, le, lt, ge, gt };
 
 struct FourierMode {
@@ -55,6 +55,7 @@ struct Task {
     Polynomial right;
     Field field;
     unsigned search_degree{};
+    unsigned operator_order{};
     Rational viscosity;
     std::vector<FourierMode> modes;
 };
@@ -79,6 +80,12 @@ Rational evaluate(const Polynomial& polynomial, const Point& point, const Budget
 bool holds(Relation relation, const Rational& residual);
 bool sign_certificate(Relation relation, const Polynomial& residual);
 std::string sha256(std::string_view bytes);
+
+struct WeylLimit : std::runtime_error {
+    WeylLimit() : std::runtime_error("Weyl work or certificate limit") {}
+};
+Json weyl_search(const Task& task, std::string_view hash, const Budget& budget);
+Json weyl_audit(const Task& task, std::string_view hash, const Json& certificate, const Budget& budget);
 
 Json search(const Task& task, std::string_view hash, const Budget& budget, Json& attempts);
 Json audit(const Task& task, std::string_view hash, const Json& certificate, const Budget& budget);

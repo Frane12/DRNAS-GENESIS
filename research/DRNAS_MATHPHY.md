@@ -62,3 +62,9 @@ MathPhy čuva `request.json`, `candidate.json` i, kad ima kandidat, `certificate
 | Upravljač i kampanje | Registrirani C++ moduli izvršavaju se iz zajedničkog Python ulaza. Za prijenos kampanja u C++ treba sačuvati ugovor cilja, kontrola, ponavljanja, budžeta i izvora dokaza. |
 
 Pri migraciji modula usporedi izvornu i C++ rutu na pozitivnim, negativnim i otvorenim slučajevima. Provjeri da se certifikat može ponoviti nad izvornim objektom te da promjena pretpostavke ili svjedoka mijenja ishod gdje to matematika zahtijeva.
+
+## HO05 — egzaktna Weylova algebra
+
+`mathphy / weyl_product` računa Moyalov produkt dvaju realnih polinoma, s realnim i imaginarnim dijelom izlaza. `mathphy / weyl_powers` generira sve operatorske potencije zadane realne Hamiltonove funkcije od 1 do 12 (ako resursi dopuštaju). Eksponenti su fiksno [X,P,hbar,g]; hbar i g su središnji formalni parametri. Primjer ulaza je `runtime/developer_kit/examples/weyl_ho05.json`.
+
+Generator koristi diferencijalni razvoj, a auditor zasebnu monomsku kontrakciju, provjeru svakog člana rekurzije i nestanak komutatora. SHA-256 veže certifikat uz izvorni zahtjev. Riječ je o egzaktnim formalnim identitetima, ne dokazu spektra, domena neograničenih operatora niti znanstvene originalnosti. Granice su 12 potencija, ulazni stupanj 8, najviše 4096 članova u međurezultatu i zajednički rok; otvoreni slučajevi nisu dokaz nepostojanja relacije. Potraga za općim centralizatorom izvan potencija Hamiltonijana ostaje zaseban razvojni zadatak.

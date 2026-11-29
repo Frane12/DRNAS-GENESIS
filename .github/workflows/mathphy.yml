@@ -27,3 +27,15 @@ jobs:
           sudo apt-get install -y libgmp-dev libssl-dev nlohmann-json3-dev
       - name: Izgradi i provjeri MathPhy
         run: make -C runtime/core/mathphy test
+      - name: HO05 — izvršni pokus kroz DRNAS CORE
+        run: |
+          mkdir -p runs/ho05
+          set -o pipefail
+          python3 drnas.py --file runtime/developer_kit/examples/weyl_ho05.json --out runs/ho05 --seconds 120 | tee runs/ho05/odgovor.json
+          python3 -c 'import json; r=json.load(open("runs/ho05/odgovor.json")); assert r["verdict"]=="VERIFIED_CLAIMS" and r["claims"][0]["claim"]=="WEYL_POWER_IDENTITIES" and r["claims"][0]["checked_order"]==8'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ho05-weyl-certificate
+          path: runs/ho05/
+          if-no-files-found: warn
