@@ -76,7 +76,8 @@ def discover(X,F,d):
     return {"degree":d,"dimension":len(basis),"basis":[str(a) for a in basis],"rank":mat.rank()}
 searches={"covariance":discover((A,B,C),(2*B,C-4*A,-8*B),2),
           "resonant":discover((x,p,y,q),(p,-x,2*q,-2*y),3),
-          "detuned":discover((x,p,y,q),(p,-x,3*q,-3*y),3)}
+          "detuned":discover((x,p,y,q),(p,-x,3*q,-3*y),3),
+          "mixed_classical_quantum":discover((x,p,A,B,C),(p,-4*x,2*B,C-4*A,-8*B),3)}
 # Explicit negative control: a resonance law must fail after detuning.
 resonance=S.re((x+S.I*p)**2*(y-S.I*q)).expand()
 d_res=S.expand(sum(S.diff(resonance,v)*b for v,b in zip((x,p,y,q),(p,-x,q*2,-y*2))))
