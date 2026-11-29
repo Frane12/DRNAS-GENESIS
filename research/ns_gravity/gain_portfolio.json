@@ -1,0 +1,299 @@
+{
+  "schema_version": "1.0",
+  "action": "execute",
+  "user_message": "NS-GRAV-18: provjeri potpisano pojačanje zatvorene petlje i egzaktne Fourierove protuprimjere.",
+  "summary": "Postojeći CORE: simbolički identitet, racionalna kontrola i dva zadana NS polja.",
+  "assumptions": [
+    "Bezdimenzijska simbolička algebra; ne dokazuje uniformnu regularnost.",
+    "Polinomska kontrola ispituje samo zadani racionalni okvir. NS ulazi su konkretna periodička polja, ne opći dokaz."
+  ],
+  "task": {
+    "kind": "portfolio",
+    "per_task_seconds": 45,
+    "tasks": [
+      {
+        "kind": "symbolic_research",
+        "task": {
+          "variables": {
+            "U": [
+              0,
+              0,
+              0
+            ],
+            "f": [
+              0,
+              0,
+              0
+            ],
+            "g": [
+              0,
+              0,
+              0
+            ],
+            "mu": [
+              0,
+              0,
+              0
+            ]
+          },
+          "expressions": [
+            [
+              "add",
+              [
+                "var",
+                "f"
+              ],
+              [
+                "mul",
+                [
+                  "sub",
+                  [
+                    "var",
+                    "g"
+                  ],
+                  [
+                    "var",
+                    "mu"
+                  ]
+                ],
+                [
+                  "var",
+                  "U"
+                ]
+              ]
+            ],
+            [
+              "add",
+              [
+                "mul",
+                [
+                  "var",
+                  "U"
+                ],
+                [
+                  "var",
+                  "f"
+                ]
+              ],
+              [
+                "mul",
+                [
+                  "sub",
+                  [
+                    "var",
+                    "g"
+                  ],
+                  [
+                    "var",
+                    "mu"
+                  ]
+                ],
+                [
+                  "pow",
+                  [
+                    "var",
+                    "U"
+                  ],
+                  2
+                ]
+              ]
+            ],
+            [
+              "sub",
+              [
+                "mul",
+                [
+                  "var",
+                  "U"
+                ],
+                [
+                  "add",
+                  [
+                    "var",
+                    "f"
+                  ],
+                  [
+                    "mul",
+                    [
+                      "sub",
+                      [
+                        "var",
+                        "g"
+                      ],
+                      [
+                        "var",
+                        "mu"
+                      ]
+                    ],
+                    [
+                      "var",
+                      "U"
+                    ]
+                  ]
+                ]
+              ],
+              [
+                "add",
+                [
+                  "mul",
+                  [
+                    "var",
+                    "U"
+                  ],
+                  [
+                    "var",
+                    "f"
+                  ]
+                ],
+                [
+                  "mul",
+                  [
+                    "sub",
+                    [
+                      "var",
+                      "g"
+                    ],
+                    [
+                      "var",
+                      "mu"
+                    ]
+                  ],
+                  [
+                    "pow",
+                    [
+                      "var",
+                      "U"
+                    ],
+                    2
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "budget": 20,
+          "rounds": 1
+        }
+      },
+      {
+        "kind": "genesis",
+        "engine": "reasoning",
+        "task": {
+          "kind": "nonnegative",
+          "n": 1,
+          "polynomial": [
+            [
+              "7/40",
+              [
+                0
+              ]
+            ],
+            [
+              "-1/4",
+              [
+                1
+              ]
+            ]
+          ],
+          "box": [
+            [
+              "1",
+              "2"
+            ]
+          ]
+        }
+      },
+      {
+        "kind": "navier_stokes",
+        "viscosity": "1/100",
+        "modes": [
+          {
+            "k": [
+              0,
+              1,
+              0
+            ],
+            "amplitude": [
+              1,
+              0,
+              0
+            ],
+            "wave": "sin"
+          },
+          {
+            "k": [
+              2,
+              0,
+              1
+            ],
+            "amplitude": [
+              0,
+              1,
+              0
+            ],
+            "wave": "cos"
+          },
+          {
+            "k": [
+              2,
+              1,
+              1
+            ],
+            "amplitude": [
+              -1,
+              2,
+              0
+            ],
+            "wave": "cos"
+          }
+        ],
+        "max_order": 3
+      },
+      {
+        "kind": "navier_stokes",
+        "viscosity": "1/100",
+        "modes": [
+          {
+            "k": [
+              0,
+              1,
+              0
+            ],
+            "amplitude": [
+              -1,
+              0,
+              0
+            ],
+            "wave": "sin"
+          },
+          {
+            "k": [
+              2,
+              0,
+              1
+            ],
+            "amplitude": [
+              0,
+              -1,
+              0
+            ],
+            "wave": "cos"
+          },
+          {
+            "k": [
+              2,
+              1,
+              1
+            ],
+            "amplitude": [
+              1,
+              -2,
+              0
+            ],
+            "wave": "cos"
+          }
+        ],
+        "max_order": 3
+      }
+    ]
+  }
+}
