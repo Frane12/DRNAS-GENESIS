@@ -26,6 +26,7 @@ def capabilities():
  'input':'proposal.schema.json','limits':{'input_bytes':MAX_INPUT_BYTES,'seconds_max':600,'max_portfolio_tasks':300},
  'navier_stokes':{'version':NS_VERSION,'kind':'navier_stokes','max_modes':MAX_MODES,'max_wave_component':MAX_WAVE,'max_order':3,'methods':NS_METHODS},
  'math':{'operations':list(MATH_ENGINES)},
+ 'symbolic_research':{'kind':'symbolic_research','scope':'typed scalar/vector/matrix research; no certified claims'},
  'ar_dynamics':{'kind':'genesis','engine':'ar_dynamics','goals':['lyapunov','invariants','reduction']},
  'research_replay':sorted(replay_modules()),
  'autonomous':{'kind':'autonomous','core_modes':CORE_MODES,'single_shared_deadline':True,'stops_at_checked_claim':True,'target_claim_optional':True},
@@ -78,6 +79,7 @@ def validate_task(t):
  if k=='ym130_bridge':require(type(t.get('max_shapes',2)) is int and 1<=t.get('max_shapes',2)<=16,'max_shapes must be 1..16')
  if k=='navier_stokes':parse_navier_stokes(t)
  if k=='math':math_request(t.get('task'))
+ if k=='symbolic_research':require(type(t.get('task')) is dict,'Symbolic task object required')
  if k=='research_replay':
   require(type(t.get('module')) is str and t['module'] in replay_modules(),'Exact research replay id required')
  if k=='autonomous':
@@ -117,6 +119,7 @@ def present(r):
  'evidence':evidence,'request_sha256':r.get('request_sha256'),
  'elapsed_s':r.get('elapsed_s'),'integration_version':r.get('integration_version'),
  'limitations':['Dokaz vrijedi samo za scope i pretpostavke pojedine tvrdnje.','Nije potvrđena empirijska valjanost fizikalnog modela.']}
+ if 'symbolic_research' in r:result['symbolic_research']=r['symbolic_research']
  if 'navier_stokes' in r:result['navier_stokes']=r['navier_stokes']
  if 'research_replay' in r:result['research_replay']=r['research_replay']
  if 'autonomy' in r:result['autonomy']=r['autonomy']

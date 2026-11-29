@@ -50,6 +50,7 @@ class Controller:
             if k=='core':
                 t={x:task[x] for x in ('source_text','mode') if x in task};r=self.prove('core_native',t,work,budget,task.get('memory_only',False))
             elif k=='genesis':r=self.prove(task['engine'],task['task'],work,budget,task.get('memory_only',False),task.get('adaptive',True))
+            elif k=='symbolic_research':r=self.symbolic_research(task,work,budget)
             elif k=='genesis_research':r=self.genesis_research(task,work,budget)
             elif k=='ym':r=research.run(task['module'],work/'research',budget)
             elif k=='ym130_bridge':r=self.bridge(task,work,budget)
@@ -76,6 +77,15 @@ class Controller:
         except sqlite3.Error:r['history_recorded']=False
         (work/'result.json').write_text(json.dumps(r,indent=2,ensure_ascii=False,allow_nan=False))
         return r
+    def symbolic_research(self,task,work,budget):
+        require_task=task.get('task')
+        if type(require_task) is not dict:raise ValueError('symbolic task object required')
+        receipt=work/'symbolic_receipt.json'
+        stage=execute(['@python','-m','integration.symbolic_research',str((work/'request.json').resolve()),str(work),str(min(600,budget.left()*.9))],CORE,budget,work/'symbolic_stderr.log',stdout=receipt)
+        if stage['returncode'] or receipt.stat().st_size>8_000_000:
+            return {'status':'UNKNOWN','reason':'RESEARCH_OUTPUT_NOT_CERTIFIED','research_state':'STAGE_FAILED','verified_claims':[],'physical_validation':False,'memory':{'write':'NOT_STORED'}}
+        data=strict_json(receipt.read_bytes())
+        return {'status':'UNKNOWN','reason':'RESEARCH_OUTPUT_NOT_CERTIFIED','research_state':'COMPLETED','verified_claims':[],'physical_validation':False,'memory':{'write':'NOT_STORED'},'symbolic_research':data,'nemesis':{'state':'LOCAL_EXACT_POLYNOMIAL_COUNTEREXAMPLES_ONLY'},'nhc':{'state':'NO_INDEPENDENT_CERTIFICATE'}}
     def navier_stokes(self,task,work,budget):
         proof=work/'proof.json'
         args=['@python','-m','integration.ns_job',str((work/'request.json').resolve()),'--seconds',str(budget.left()*0.95)]

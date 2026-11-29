@@ -61,6 +61,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--file", type=Path, help="Putanja do JSON zadatka")
     parser.add_argument("--capabilities", action="store_true")
+    parser.add_argument("--freedom", action="store_true", help="Typed symbolic research through central controller")
     parser.add_argument("--discover", action="store_true", help="ASTRO-12 typed symbolic discovery")
     parser.add_argument("--eih", action="store_true", help="ASTRO-11.2 operator composition")
     parser.add_argument("--relativity", action="store_true", help="ASTRO-11 leading solar 1PN correction")
@@ -79,7 +80,7 @@ def main():
     parser.add_argument("--seconds", type=float, default=60)
     parser.add_argument("zadatak", nargs="?")
     args = parser.parse_args()
-    if sum((args.file is not None, args.capabilities, args.zadatak is not None, args.lyap is not None, args.math is not None, args.astro, args.solar, args.keyhole, args.atlas, args.defense, args.chaos, args.tide, args.yarkovsky, args.relativity, args.eih, args.discover)) != 1:
+    if sum((args.file is not None, args.capabilities, args.zadatak is not None, args.lyap is not None, args.math is not None, args.astro, args.solar, args.keyhole, args.atlas, args.defense, args.chaos, args.tide, args.yarkovsky, args.relativity, args.eih, args.discover, args.freedom)) != 1:
         parser.error("Zadaj jedan tekstualni zadatak, --file, --math, --lyap ili --capabilities.")
     if args.discover or (args.zadatak is not None and args.zadatak.strip().lower() in {"astro-12","discover"}):
         return astro_entry({}, args.out, args.seconds, discover=True)
@@ -136,6 +137,8 @@ def main():
             result["solar"] = {"command":"--solar","kind":"solar","module":"ASTRO-02","verdict":"RESEARCH_ONLY"}
             result["astro"] = {"command":"--astro","kind":"astro","module":"ASTRO-01","verdict":"RESEARCH_ONLY"}
             result["drnas_math"] = {"version":"0.7","command":"--math","routes":["invariant","matrix_psd","matrix_pd",*bridge.MATH_ENGINES]}
+        elif args.freedom or (args.zadatak is not None and args.zadatak.strip().lower() in {"freedom","mathphy-freedom","astro-12.1"}):
+            result = bridge.handle(proposal_for({"kind":"symbolic_research","task":{}}),args.out,args.memory,args.seconds)
         elif args.math is not None:
             from research.navier_stokes.lyap_suite.math02.math03 import run
             with args.math.open("rb") as stream:

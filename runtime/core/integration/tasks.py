@@ -1,6 +1,7 @@
 """The shared task contract for CORE and the conversation bridge."""
 
 FIELDS = {
+    "symbolic_research": {"kind", "task"},
     "core": {"kind", "source_text", "mode", "memory_only"},
     "genesis": {"kind", "engine", "task", "memory_only", "adaptive"},
     "genesis_research": {"kind", "engine", "task"},

@@ -1,0 +1,29 @@
+name: MathPhy freedom bulk
+on:
+  push:
+    branches: [main]
+    paths: ['runtime/core/integration/symbolic_research.py','runtime/core/integration/test_symbolic_research.py','.github/workflows/mathphy-freedom.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  freedom:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python runtime/verify_installation.py
+      - run: python -m pip install -r runtime/requirements.txt
+      - run: PYTHONPATH=runtime/core python -m unittest integration.test_symbolic_research -v
+      - run: python drnas.py --freedom --seconds 120 --out runs/freedom
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mathphy-freedom
+          path: runs/freedom/
