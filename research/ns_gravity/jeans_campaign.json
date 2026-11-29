@@ -1,0 +1,137 @@
+{
+  "schema_version": "1.0",
+  "action": "execute",
+  "user_message": "Istraži stabilnost linearnog Jeansova moda kroz racionalne uzorke i neovisne kontrole.",
+  "summary": "NS-GRAV-01: racionalni sweep koeficijenta a=-q; prefer higher a znači traženje manjeg pozitivnog q.",
+  "assumptions": [
+    "Bezdimenzijska linearizirana amplituda delta zadovoljava delta''+delta'+q delta=0; prigušenje je 1; q je omjer c_s^2 k^2-4 pi G rho0 i kvadrata referentne frekvencije.",
+    "Konačan racionalni sweep nije dokaz PDE regularnosti ni potpune granice stabilnosti."
+  ],
+  "task": {
+    "kind": "research_campaign",
+    "objective": "Za delta''+delta'+q delta=0 i a=-q pronađi najveći ispitani a s certifikatom GLOBAL_ASYMPTOTIC_STABILITY (najmanji pozitivni q).",
+    "target_claim": "GLOBAL_ASYMPTOTIC_STABILITY",
+    "sweep": {
+      "template": {
+        "kind": "math",
+        "task": {
+          "op": "ode_stability",
+          "n": 2,
+          "field": [
+            [
+              [
+                "1",
+                [
+                  0,
+                  1
+                ]
+              ]
+            ],
+            [
+              [
+                "$parameter",
+                [
+                  1,
+                  0
+                ]
+              ],
+              [
+                "-1",
+                [
+                  0,
+                  1
+                ]
+              ]
+            ]
+          ]
+        }
+      },
+      "lower": "-2",
+      "upper": "2",
+      "prefer": "higher",
+      "samples": 9
+    },
+    "controls": [
+      {
+        "id": "stable_positive_q",
+        "claim": "GLOBAL_ASYMPTOTIC_STABILITY",
+        "problem": {
+          "kind": "math",
+          "task": {
+            "op": "ode_stability",
+            "n": 2,
+            "field": [
+              [
+                [
+                  "1",
+                  [
+                    0,
+                    1
+                  ]
+                ]
+              ],
+              [
+                [
+                  "-1",
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                [
+                  "-1",
+                  [
+                    0,
+                    1
+                  ]
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "id": "negative_q",
+        "claim": "UNSTABLE",
+        "problem": {
+          "kind": "genesis",
+          "engine": "ar_dynamics",
+          "task": {
+            "kind": "lyapunov",
+            "variables": [
+              "x",
+              "y"
+            ],
+            "field": [
+              [
+                [
+                  "1",
+                  [
+                    0,
+                    1
+                  ]
+                ]
+              ],
+              [
+                [
+                  "1",
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                [
+                  "-1",
+                  [
+                    0,
+                    1
+                  ]
+                ]
+              ]
+            ]
+          }
+        }
+      }
+    ]
+  }
+}
