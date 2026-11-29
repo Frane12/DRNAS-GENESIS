@@ -229,6 +229,46 @@ def diagnostics(w, nl, viscosity):
     if q0 + q1:
         raise ArithmeticError("Projected advection did not conserve kinetic energy.")
     wprime = 2 * (sum(dot(k, k) * x for k, x in rates) - palinstrophy)
+    # Each sector is an orthogonal Fourier projection. These are initial-time
+    # exact diagnostics, not a continuation certificate or a closure assumption.
+    # Report all axes, so a choice of the planar reference is not hardcoded.
+    def inner(field, rhs):
+        return 2 * sum((dot(k,k) * dot(v, rhs.get((k,p), ZERO))
+                        for (k,p),v in field.items()), Fraction(0))
+
+    def sector(field, rhs):
+        e = sum((dot(v,v) for v in field.values()), Fraction(0))/2
+        z = sum((dot(k,k)*dot(v,v) for (k,_),v in field.items()), Fraction(0))
+        diss = -2 * sum((dot(k,k)**2*dot(v,v)
+                         for (k,_),v in field.items()), Fraction(0))
+        prod = inner(field,rhs)
+        return {"energy":str(e*viscosity**2),
+                "enstrophy":str(z*viscosity**2),
+                "nonlinear_rate":str(prod*viscosity**3),
+                "viscous_rate":str(diss*viscosity**3),
+                "rate":str((prod+diss)*viscosity**3)}
+
+    split = {}
+    for axis in range(3):
+        base = {key:v for key,v in w.items() if key[0][axis]==0}
+        perturb = {key:v for key,v in w.items() if key[0][axis]!=0}
+        base_u,perturb_u = initial(base),initial(perturb)
+        base_self = initial(nonlinear(base,base))
+        perturb_self = initial(nonlinear(perturb,perturb))
+        a,b = sector(base_u,convection),sector(perturb_u,convection)
+        if Fraction(a["rate"])+Fraction(b["rate"]) != wprime*viscosity**3:
+            raise ArithmeticError("Sector enstrophy budget does not close.")
+        split["xyz"[axis]] = {
+            "mean":a,"fluctuation":b,
+            "mean_self_nonlinear_rate":str(inner(base_u,base_self)*viscosity**3),
+            "mean_from_fluctuation_rate":str((inner(base_u,convection)-inner(base_u,base_self))*viscosity**3),
+            "fluctuation_self_nonlinear_rate":str(inner(perturb_u,perturb_self)*viscosity**3),
+            "fluctuation_from_mean_rate":str((inner(perturb_u,convection)-inner(perturb_u,perturb_self))*viscosity**3),
+        }
     return {"energy": str(energy * viscosity**2), "enstrophy": str(enstrophy * viscosity**2),
             "enstrophy_rate": str(wprime * viscosity**3), "z_mean_energy_exchange": str(q0 * viscosity**3),
-            "z_fluctuation_energy_exchange": str(q1 * viscosity**3)}
+            "z_fluctuation_energy_exchange": str(q1 * viscosity**3),
+            "initial_nonlinear_enstrophy_rate":str((wprime+2*palinstrophy)*viscosity**3),
+            "initial_viscous_enstrophy_rate":str(-2*palinstrophy*viscosity**3),
+            "initial_sector_balance":split,
+            "diagnostic_scope":"Exact initial-time volume-normalized Fourier budget only; no time-uniform bound."}
