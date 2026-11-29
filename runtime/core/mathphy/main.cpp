@@ -46,10 +46,10 @@ unsigned milliseconds(std::string_view text) {
 
 Json capabilities() {
     return {{"version", version}, {"schema", schema}, {"language", "C++20"},
-            {"operations", {"relation", "conservation", "discover_invariants", "periodic_shear", "weyl_product", "weyl_powers"}},
+            {"operations", {"relation", "conservation", "discover_invariants", "periodic_shear", "weyl_product", "weyl_powers", "weyl_centralizer"}},
             {"relations", {"eq", "ne", "le", "lt", "ge", "gt"}},
             {"limits", {{"variables", 4}, {"input_degree", max_degree},
-                        {"discovery_degree", max_search_degree}, {"weyl_order", 12}, {"milliseconds", max_ms}}}};
+                        {"discovery_degree", max_search_degree}, {"weyl_order", 12}, {"weyl_centralizer_degree", 6}, {"milliseconds", max_ms}}}};
 }
 
 void emit(const Json& result) {

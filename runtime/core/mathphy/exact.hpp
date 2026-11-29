@@ -38,7 +38,7 @@ private:
     std::chrono::steady_clock::time_point deadline_;
 };
 
-enum class Operation { relation, conservation, discover_invariants, periodic_shear, weyl_product, weyl_powers };
+enum class Operation { relation, conservation, discover_invariants, periodic_shear, weyl_product, weyl_powers, weyl_centralizer };
 enum class Relation { eq, ne, le, lt, ge, gt };
 
 struct FourierMode {

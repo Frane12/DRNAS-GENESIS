@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0",
+  "action": "execute",
+  "user_message": "HO06: autonomno otkrij potpune ograničene centralizatore harmonijskog i anharmonijskog Hamiltonijana te kontrolnih modela.",
+  "summary": "Egzaktna pretraga nepoznatih kvantnih polinomskih simetrija.",
+  "assumptions": [
+    "Formalni Weylov simbol jednog kanonskog para.",
+    "Ukupni stupanj uključuje hbar i g; centralni polinomi izdvojeni su iz baze."
+  ],
+  "task": {
+    "kind": "portfolio",
+    "per_task_seconds": 45,
+    "tasks": [
+      {
+        "kind": "mathphy",
+        "op": "weyl_centralizer",
+        "hamiltonian": [
+          [
+            "1/2",
+            [
+              2,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            "1/2",
+            [
+              0,
+              2,
+              0,
+              0
+            ]
+          ]
+        ],
+        "max_degree": 6
+      },
+      {
+        "kind": "mathphy",
+        "op": "weyl_centralizer",
+        "hamiltonian": [
+          [
+            "1/2",
+            [
+              2,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            "1/2",
+            [
+              0,
+              2,
+              0,
+              0
+            ]
+          ],
+          [
+            "1/4",
+            [
+              4,
+              0,
+              0,
+              1
+            ]
+          ]
+        ],
+        "max_degree": 6
+      },
+      {
+        "kind": "mathphy",
+        "op": "weyl_centralizer",
+        "hamiltonian": [
+          [
+            "1",
+            [
+              2,
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "max_degree": 4
+      },
+      {
+        "kind": "mathphy",
+        "op": "weyl_centralizer",
+        "hamiltonian": [
+          [
+            "1",
+            [
+              1,
+              1,
+              0,
+              0
+            ]
+          ]
+        ],
+        "max_degree": 4
+      },
+      {
+        "kind": "mathphy",
+        "op": "weyl_centralizer",
+        "hamiltonian": [],
+        "max_degree": 3
+      }
+    ]
+  }
+}

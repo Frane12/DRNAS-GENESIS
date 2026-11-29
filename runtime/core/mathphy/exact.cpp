@@ -110,6 +110,13 @@ Task parse_task(const Json& input) {
     const auto& op = input.at("op");
     if (op == "periodic_shear") return parse_shear(input);
     Task task;
+    if (op == "weyl_centralizer") {
+        fields(input, {"kind", "op", "hamiltonian", "max_degree"});
+        task.operation = Operation::weyl_centralizer;
+        task.left = parse_polynomial(input.at("hamiltonian"), 4, max_degree);
+        task.search_degree = bounded_integer(input.at("max_degree"), 1, 6);
+        return task;
+    }
     if (op == "weyl_powers") {
         fields(input, {"kind", "op", "hamiltonian", "max_order"});
         task.operation = Operation::weyl_powers;

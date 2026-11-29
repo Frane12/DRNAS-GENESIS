@@ -7,6 +7,7 @@ MATHPHY_OPERATIONS = {
     "periodic_shear": {"viscosity", "modes"},
     "weyl_product": {"left", "right"},
     "weyl_powers": {"hamiltonian", "max_order"},
+    "weyl_centralizer": {"hamiltonian", "max_degree"},
 }
 
 FIELDS = {

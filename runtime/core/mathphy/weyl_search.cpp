@@ -1,4 +1,5 @@
 #include "exact.hpp"
+#include "weyl_basis.hpp"
 #include <algorithm>
 
 namespace mathphy {
@@ -50,13 +51,61 @@ ComplexPoly differential_star(const Polynomial& a,const Polynomial& b,const Budg
     }
     return out;
 }
+Json centralizer(const Task& task,const Budget& budget){
+    const auto basis=weyl_basis(task.search_degree);
+    const std::size_t n=basis.size();
+    using Row=std::vector<Rational>;
+    std::map<Powers,Row> rows;
+    // For real Weyl symbols the commutator is twice i times the imaginary part.
+    for(std::size_t j=0;j<n;++j){
+        budget.check();
+        auto col=differential_star(task.left,Polynomial{{basis[j],1}},budget)[1];
+        for(const auto& [e,v]:col)rows.try_emplace(e,n).first->second[j]=v;
+        if(rows.size()>4096)throw WeylLimit();
+    }
+    std::vector<Row> a;
+    for(auto& [e,row]:rows)a.push_back(std::move(row));
+    std::vector<std::size_t> pivots;
+    std::vector<bool> pivot(n,false);
+    for(std::size_t j=0;j<n;++j){
+        budget.check();
+        const auto i=pivots.size();
+        auto found=std::find_if(a.begin()+i,a.end(),[&](const Row& row){return row[j]!=0;});
+        if(found==a.end())continue;
+        std::iter_swap(a.begin()+i,found);
+        Rational divisor=a[i][j];
+        for(auto& v:a[i])v/=divisor;
+        for(std::size_t k=0;k<a.size();++k){
+            budget.check();
+            if(k==i||a[k][j]==0)continue;
+            Rational factor=a[k][j];
+            for(std::size_t l=j;l<n;++l)a[k][l]-=factor*a[i][l];
+        }
+        pivots.push_back(j);pivot[j]=true;
+    }
+    Json laws=Json::array();
+    for(std::size_t j=0;j<n;++j)if(!pivot[j]){
+        budget.check();
+        Polynomial law{{basis[j],1}};
+        for(std::size_t i=0;i<pivots.size();++i)add_term(law,basis[pivots[i]],-a[i][j]);
+        for(const auto& [e,v]:law){
+            if(v.get_num().get_str().size()>128||v.get_den().get_str().size()>128)throw WeylLimit();
+        }
+        laws.push_back(encode(law,4));
+    }
+    if(laws.dump().size()>1'500'000)throw WeylLimit();
+    return {{"basis",std::move(laws)},{"rank",pivots.size()},{"monomial_count",n}};
+}
 Json pair_json(const ComplexPoly& p){
     return {{"real",encode(p[0],4)},{"imag",encode(p[1],4)}};
 }
 }
 Json weyl_search(const Task& task,std::string_view hash,const Budget& budget){
     Json result={{"schema",schema},{"request_sha256",hash}};
-    if(task.operation==Operation::weyl_product){
+    if(task.operation==Operation::weyl_centralizer){
+        result["rule"]="weyl_centralizer";
+        result.update(centralizer(task,budget));
+    }else if(task.operation==Operation::weyl_product){
         result["rule"]="weyl_product";
         result["product"]=pair_json(differential_star(task.left,task.right,budget));
     }else{

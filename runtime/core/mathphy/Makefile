@@ -8,7 +8,7 @@ SOURCES := main.cpp exact.cpp search.cpp audit.cpp shear.cpp weyl_search.cpp wey
 .PHONY: all test
 all: $(BINARY)
 
-$(BINARY): $(SOURCES) exact.hpp Makefile
+$(BINARY): $(SOURCES) exact.hpp weyl_basis.hpp Makefile
 	mkdir -p $(@D)
 	@set -eu; tmp=$$(mktemp "$@.XXXXXX"); \
 	  trap 'rm -f "$$tmp"' EXIT; \
