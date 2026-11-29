@@ -19,9 +19,10 @@ jobs:
       - run: python -m pip install numpy==2.3.5 scipy==1.17.0 sympy==1.14.0
       - run: python research/ns_gravity/audit_bridge.py
       - run: python research/ns_gravity/audit_geometry_feedback.py
+      - run: python research/ns_gravity/audit_pressure_feedback.py
   core:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -39,6 +40,10 @@ jobs:
           set -o pipefail
           mkdir -p runs/geometry
           python drnas.py --file research/ns_gravity/geometry_feedback_portfolio.json --seconds 180 --out runs/geometry | tee runs/geometry_output.json
+      - run: |
+          set -o pipefail
+          mkdir -p runs/pressure
+          python drnas.py --file research/ns_gravity/pressure_feedback_portfolio.json --seconds 220 --out runs/pressure | tee runs/pressure_output.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -48,4 +53,6 @@ jobs:
             runs/bridge_output.json
             runs/geometry
             runs/geometry_output.json
+            runs/pressure
+            runs/pressure_output.json
           if-no-files-found: ignore
