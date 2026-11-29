@@ -30,7 +30,7 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Preuzmi izvore iz nacrta i rekonstruiraj jezgru
+      - name: Preuzmi izvore iz izdanja i rekonstruiraj jezgru
         if: hashFiles('drnas/runtime/RELEASE_MANIFEST.json') == ''
         working-directory: drnas
         env:
@@ -42,9 +42,9 @@ jobs:
           title='DRNAS migration input 0.41.1'
           assets=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" |
             jq -cse --arg title "$title" '
-              [.[][] | select(.draft == true and .name == $title)] |
+              [.[][] | select(((.name // "") | sub("[[:space:].]+$"; "")) == $title)] |
               if length == 1 then .[0].assets
-              else error("Potreban je jedan nacrt izdanja pod naslovom " + $title) end')
+              else error("Potrebno je jedno izdanje pod naslovom " + $title) end')
 
           for filename in \
               DRNAS_INTEGRATED_0.32.0_DIO_1.zip \
@@ -53,7 +53,7 @@ jobs:
             asset_id=$(jq -er --arg name "$filename" '
               [.[] | select(.state == "uploaded" and .name == $name)] |
               if length == 1 then .[0].id
-              else error("Nedostaje datoteka u nacrtu: " + $name) end' <<< "$assets")
+              else error("Nedostaje datoteka u izdanju: " + $name) end' <<< "$assets")
             echo "Preuzimam $filename"
             gh api "repos/$GITHUB_REPOSITORY/releases/assets/$asset_id" \
               -H 'Accept: application/octet-stream' > "$input/$filename"
