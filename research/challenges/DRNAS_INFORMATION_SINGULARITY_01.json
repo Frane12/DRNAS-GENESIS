@@ -1,0 +1,878 @@
+{
+  "schema_version": "1.0",
+  "action": "execute",
+  "user_message": "Usporedi singularnosti prema gubitku informacije, ekvivalentnosti reprezentacije, invarijantnim veličinama i mogućnosti nastavka. Otkrij polinomske relacije bez zadane formule; usporedi s izvornim 3D NS. Ne pretpostavi da su sve singularnosti artefakti.",
+  "summary": "INFORMATION-SINGULARITY-01: koordinate, invarijantna zakrivljenost, neinformativan skalar, projekcija karakteristika, recipročna kompaktnost i idealizirani izvor.",
+  "assumptions": [
+    "Geometrijski primjeri su egzaktni lokalni izračuni u jedinicama G=c=M=1; ne dokazuju globalnu geodetsku potpunost.",
+    "Za električne primjere jedinice i normalizacija naboja izabrane su tako da je Coulombov koeficijent 1; regularizirani model je različit izvor, ne ista fizika.",
+    "Nema promicanja konačnih ODE, lokalnih tenzorskih ili numeričkih rezultata u opću PDE regularnost."
+  ],
+  "task": {
+    "kind": "portfolio",
+    "per_task_seconds": 40,
+    "tasks": [
+      {
+        "kind": "genesis",
+        "engine": "observer",
+        "task": {
+          "kind": "metric",
+          "coords": [
+            "v",
+            "r",
+            "x",
+            "y"
+          ],
+          "metric": [
+            [
+              "-(1-2/r)",
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              "4*r**2/(1+x**2+y**2)**2",
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              "4*r**2/(1+x**2+y**2)**2"
+            ]
+          ],
+          "point": [
+            0,
+            "2",
+            0,
+            0
+          ],
+          "frame": [
+            [
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              "-1/2",
+              "1/2",
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              "1/4",
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              "1/4"
+            ]
+          ]
+        }
+      },
+      {
+        "kind": "genesis",
+        "engine": "observer",
+        "task": {
+          "kind": "metric",
+          "coords": [
+            "v",
+            "r",
+            "x",
+            "y"
+          ],
+          "metric": [
+            [
+              "-(1-2/r)",
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              "4*r**2/(1+x**2+y**2)**2",
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              "4*r**2/(1+x**2+y**2)**2"
+            ]
+          ],
+          "point": [
+            0,
+            "1",
+            0,
+            0
+          ],
+          "frame": [
+            [
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              "-1",
+              "0",
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              "1/2",
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              "1/2"
+            ]
+          ]
+        }
+      },
+      {
+        "kind": "genesis",
+        "engine": "observer",
+        "task": {
+          "kind": "metric",
+          "coords": [
+            "v",
+            "r",
+            "x",
+            "y"
+          ],
+          "metric": [
+            [
+              "-(1-2/r)",
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              "4*r**2/(1+x**2+y**2)**2",
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              "4*r**2/(1+x**2+y**2)**2"
+            ]
+          ],
+          "point": [
+            0,
+            "1/2",
+            0,
+            0
+          ],
+          "frame": [
+            [
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              "-2",
+              "-1",
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              "1",
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              "1"
+            ]
+          ]
+        }
+      },
+      {
+        "kind": "genesis",
+        "engine": "observer",
+        "task": {
+          "kind": "two_form",
+          "coords": [
+            "t",
+            "x",
+            "y",
+            "z"
+          ],
+          "metric": [
+            [
+              -1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1
+            ]
+          ],
+          "frame": [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1
+            ]
+          ],
+          "point": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "tensor": [
+            [
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              -1,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              -1,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      {
+        "kind": "genesis",
+        "engine": "observer",
+        "task": {
+          "kind": "two_form",
+          "coords": [
+            "t",
+            "x",
+            "y",
+            "z"
+          ],
+          "metric": [
+            [
+              -1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1
+            ]
+          ],
+          "frame": [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1
+            ]
+          ],
+          "point": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "tensor": [
+            [
+              0,
+              "x/(x**2+y**2+z**2)**(3/2)",
+              "y/(x**2+y**2+z**2)**(3/2)",
+              "z/(x**2+y**2+z**2)**(3/2)"
+            ],
+            [
+              "-(x/(x**2+y**2+z**2)**(3/2))",
+              0,
+              0,
+              0
+            ],
+            [
+              "-(y/(x**2+y**2+z**2)**(3/2))",
+              0,
+              0,
+              0
+            ],
+            [
+              "-(z/(x**2+y**2+z**2)**(3/2))",
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      {
+        "kind": "genesis",
+        "engine": "observer",
+        "task": {
+          "kind": "two_form",
+          "coords": [
+            "t",
+            "x",
+            "y",
+            "z"
+          ],
+          "metric": [
+            [
+              -1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1
+            ]
+          ],
+          "frame": [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1
+            ]
+          ],
+          "point": [
+            0,
+            "1/2",
+            0,
+            0
+          ],
+          "tensor": [
+            [
+              0,
+              "x/(x**2+y**2+z**2)**(3/2)",
+              "y/(x**2+y**2+z**2)**(3/2)",
+              "z/(x**2+y**2+z**2)**(3/2)"
+            ],
+            [
+              "-(x/(x**2+y**2+z**2)**(3/2))",
+              0,
+              0,
+              0
+            ],
+            [
+              "-(y/(x**2+y**2+z**2)**(3/2))",
+              0,
+              0,
+              0
+            ],
+            [
+              "-(z/(x**2+y**2+z**2)**(3/2))",
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      {
+        "kind": "genesis",
+        "engine": "observer",
+        "task": {
+          "kind": "two_form",
+          "coords": [
+            "t",
+            "x",
+            "y",
+            "z"
+          ],
+          "metric": [
+            [
+              -1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1
+            ]
+          ],
+          "frame": [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1
+            ]
+          ],
+          "point": [
+            0,
+            "3/4",
+            0,
+            0
+          ],
+          "tensor": [
+            [
+              0,
+              "x/(x**2+y**2+z**2+(1)**2)**(3/2)",
+              "y/(x**2+y**2+z**2+(1)**2)**(3/2)",
+              "z/(x**2+y**2+z**2+(1)**2)**(3/2)"
+            ],
+            [
+              "-(x/(x**2+y**2+z**2+(1)**2)**(3/2))",
+              0,
+              0,
+              0
+            ],
+            [
+              "-(y/(x**2+y**2+z**2+(1)**2)**(3/2))",
+              0,
+              0,
+              0
+            ],
+            [
+              "-(z/(x**2+y**2+z**2+(1)**2)**(3/2))",
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      {
+        "kind": "genesis",
+        "engine": "observer",
+        "task": {
+          "kind": "two_form",
+          "coords": [
+            "t",
+            "x",
+            "y",
+            "z"
+          ],
+          "metric": [
+            [
+              -1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1
+            ]
+          ],
+          "frame": [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1
+            ]
+          ],
+          "point": [
+            0,
+            "3/8",
+            0,
+            0
+          ],
+          "tensor": [
+            [
+              0,
+              "x/(x**2+y**2+z**2+(1/2)**2)**(3/2)",
+              "y/(x**2+y**2+z**2+(1/2)**2)**(3/2)",
+              "z/(x**2+y**2+z**2+(1/2)**2)**(3/2)"
+            ],
+            [
+              "-(x/(x**2+y**2+z**2+(1/2)**2)**(3/2))",
+              0,
+              0,
+              0
+            ],
+            [
+              "-(y/(x**2+y**2+z**2+(1/2)**2)**(3/2))",
+              0,
+              0,
+              0
+            ],
+            [
+              "-(z/(x**2+y**2+z**2+(1/2)**2)**(3/2))",
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      {
+        "kind": "autonomous",
+        "target_claim": "POLYNOMIAL_FIRST_INTEGRAL",
+        "problem": {
+          "kind": "genesis",
+          "engine": "discovery",
+          "task": {
+            "n": 3,
+            "degree": 2,
+            "field": [
+              [
+                [
+                  "1",
+                  [
+                    0,
+                    0,
+                    0
+                  ]
+                ]
+              ],
+              [],
+              [
+                [
+                  "-1",
+                  [
+                    0,
+                    1,
+                    0
+                  ]
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "kind": "autonomous",
+        "target_claim": "POLYNOMIAL_FIRST_INTEGRAL",
+        "problem": {
+          "kind": "genesis",
+          "engine": "discovery",
+          "task": {
+            "n": 2,
+            "degree": 2,
+            "field": [
+              [
+                [
+                  "1",
+                  [
+                    2,
+                    0
+                  ]
+                ]
+              ],
+              [
+                [
+                  "-1",
+                  [
+                    1,
+                    1
+                  ]
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "kind": "math",
+        "task": {
+          "op": "inertia",
+          "matrix": [
+            [
+              "1"
+            ]
+          ]
+        }
+      },
+      {
+        "kind": "math",
+        "task": {
+          "op": "inertia",
+          "matrix": [
+            [
+              "0"
+            ]
+          ]
+        }
+      },
+      {
+        "kind": "math",
+        "task": {
+          "op": "inertia",
+          "matrix": [
+            [
+              "1/16"
+            ]
+          ]
+        }
+      },
+      {
+        "kind": "autonomous",
+        "problem": {
+          "kind": "navier_stokes",
+          "viscosity": 1,
+          "modes": [
+            {
+              "k": [
+                0,
+                1,
+                0
+              ],
+              "wave": "sin",
+              "amplitude": [
+                16,
+                0,
+                0
+              ]
+            },
+            {
+              "k": [
+                1,
+                0,
+                0
+              ],
+              "wave": "sin",
+              "amplitude": [
+                0,
+                0,
+                16
+              ]
+            },
+            {
+              "k": [
+                1,
+                1,
+                0
+              ],
+              "wave": "sin",
+              "amplitude": [
+                0,
+                0,
+                -16
+              ]
+            },
+            {
+              "k": [
+                0,
+                0,
+                1
+              ],
+              "wave": "sin",
+              "amplitude": [
+                1,
+                0,
+                0
+              ]
+            }
+          ],
+          "max_order": 3
+        },
+        "target_claim": "NS_PERIODIC_REGULARITY_CERTIFIED"
+      }
+    ]
+  }
+}
