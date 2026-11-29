@@ -372,5 +372,71 @@ class TaskEntrypointTests(unittest.TestCase):
         for item in items.values():
             self.assertFalse(item["physical_validation"])
 
+
+    def test_ns_global_01_campaign(self):
+        from fractions import Fraction
+        source = ROOT / "research/challenges/DRNAS_NS_GLOBAL_01.json"
+        with TemporaryDirectory() as directory:
+            p = subprocess.run(
+                [sys.executable, str(ROOT / "drnas.py"), "--file", str(source),
+                 "--seconds", "420", "--out", directory],
+                cwd=directory, capture_output=True, text=True, timeout=450,
+            )
+            self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+            result = json.loads(p.stdout)
+            self.assertEqual(result["verdict"], "RESEARCH_RESULTS")
+            self.assertEqual(result["claims"], [])
+            self.assertFalse(result["physical_validation"])
+            dossier = result["campaign"]
+            work = Path(result["local_work_directory"])
+            rows = []
+            for entry in dossier["trials"] + dossier["controls"]:
+                row = dict(entry)
+                if "result" in row:
+                    path = work / row["result"]
+                    self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(),
+                                     row["result_sha256"])
+                    receipt = json.loads(path.read_text())
+                    self.assertFalse(receipt.get("physical_validation", False))
+                    row["attempts"] = []
+                    for attempt in receipt.get("autonomy", {}).get("attempts", []):
+                        child = path.parent / attempt["directory"] / "result.json"
+                        if not child.is_file():
+                            continue
+                        data = json.loads(child.read_text())
+                        report = data.get("navier_stokes", {})
+                        detail = {k: attempt.get(k) for k in
+                                  ("strategy", "status", "reason", "elapsed_s")}
+                        detail["diagnostics"] = report.get("diagnostics")
+                        detail["orders"] = report.get("orders")
+                        detail["search_limited"] = report.get("search_limited")
+                        detail["method_trace"] = report.get("attempts")
+                        detail["certificates"] = data.get("verified_claims", [])
+                        row["attempts"].append(detail)
+                    if row["status"] == "TARGET_VERIFIED":
+                        self.assertTrue(row["matches"])
+                        self.assertEqual(receipt["status"], "PASS")
+                    # No assertion that an open case is singular.
+                rows.append(row)
+            print("DRNAS_NS_GLOBAL_01 " + json.dumps({
+                "status": dossier["status"], "scope": dossier["scope"],
+                "trials_and_controls": rows, "selection": dossier["selection"],
+                "next_experiment": dossier["next_experiment"],
+                "untried_count": dossier["untried_count"],
+            }, ensure_ascii=False), flush=True)
+            fixed = next(row for row in rows if row["id"] == "fixed_3d_stress_nu1")
+            self.assertIn(fixed["status"], ("TARGET_VERIFIED", "OPEN"))
+            # Check the exact initial diagnostic, not a finite-time blow-up claim.
+            diagnostic = next((a["diagnostics"] for a in fixed.get("attempts", [])
+                               if a.get("diagnostics")), None)
+            self.assertIsNotNone(diagnostic, fixed)
+            self.assertGreater(Fraction(diagnostic["enstrophy_rate"]), 0)
+            self.assertEqual(len(dossier["controls"]), 2)
+            self.assertTrue(all(c["status"] == "TARGET_VERIFIED"
+                                for c in dossier["controls"]), dossier["controls"])
+            if dossier["selection"] is not None:
+                self.assertEqual(dossier["selection"]["discovery"]["input_sha256"],
+                                 dossier["selection"]["reproduction"]["input_sha256"])
+
 if __name__ == "__main__":
     unittest.main()
