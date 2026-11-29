@@ -283,6 +283,9 @@ def discover_adaptive(task,out,seconds):
     return last
 
 def run(task,out,seconds=60):
+    if isinstance(task,dict) and "discovery_operators" in task:
+        from .operator_discovery import run as discover_operators
+        return discover_operators(task,out,seconds)
     if isinstance(task,dict) and "discovery_adaptive" in task:return discover_adaptive(task,out,seconds)
     if isinstance(task,dict) and "discovery_degree" in task:return discover_invariants(task,out,seconds)
     if not task:task=example()
