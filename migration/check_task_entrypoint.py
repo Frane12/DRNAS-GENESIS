@@ -327,5 +327,50 @@ class TaskEntrypointTests(unittest.TestCase):
         self.assertEqual(result["claims"],[])
 
 
+
+    def test_unified_symmetry_03(self):
+        from fractions import Fraction
+        source = ROOT / "research/challenges/DRNAS_UNIFIED_SYMMETRY_03.json"
+        result = self.execute("--file", str(source), seconds=180)
+        self.assertEqual(result["verdict"], "BATCH_RESULTS")
+        self.assertEqual(result["portfolio"]["pending"], [])
+        items = {i["input_index"]: i["result"] for i in result["portfolio"]["results"]}
+        # Log actual outputs; expected expressions are never passed to the solver.
+        print("DRNAS_UNIFIED_SYMMETRY_03 " + json.dumps({
+            i: {"verdict": r["verdict"], "claims": r["claims"],
+                "elapsed_s": r.get("elapsed_s"),
+                "child": r.get("symbolic_research", {}).get("structural_discovery")}
+            for i, r in items.items()
+        }, ensure_ascii=False), flush=True)
+        def first_integrals(claims):
+            return [c for c in claims if c["claim"] == "POLYNOMIAL_FIRST_INTEGRAL"]
+        def independent_at_point(claims):
+            # Rank >= 2 is an evaluation metric, not an extra DRNAS solver.
+            # Evaluate gradients exactly at one fixed rational point.
+            p = (1, 2, 3)
+            vectors = []
+            for claim in claims:
+                terms = claim["certificate"]["polynomial"]
+                vectors.append([
+                    sum((Fraction(coef)*e[k]*
+                         __import__("math").prod(p[j]**(e[j]-(j==k)) for j in range(3))
+                         for coef,e in terms if e[k]), Fraction(0))
+                    for k in range(3)
+                ])
+            return any(a[j]*b[k] != a[k]*b[j]
+                       for a,b in combinations(vectors,2)
+                       for j,k in combinations(range(3),2))
+        self.assertEqual(items[0]["verdict"], "VERIFIED_CLAIMS")
+        self.assertTrue(independent_at_point(first_integrals(items[0]["claims"])))
+        self.assertFalse(first_integrals(items[1]["claims"]))
+        self.assertEqual(items[2]["verdict"], "RESEARCH_ONLY")
+        self.assertEqual(items[2]["claims"], [])
+        child = items[2]["symbolic_research"]["structural_discovery"]
+        self.assertTrue(independent_at_point(first_integrals(child["verified_child_claims"])))
+        self.assertIn("INVARIANT_CERTIFIED", [c["claim"] for c in items[3]["claims"]])
+        self.assertIn("INVARIANT_REFUTED", [c["claim"] for c in items[4]["claims"]])
+        for item in items.values():
+            self.assertFalse(item["physical_validation"])
+
 if __name__ == "__main__":
     unittest.main()
