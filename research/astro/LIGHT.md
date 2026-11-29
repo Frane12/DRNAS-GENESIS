@@ -1,0 +1,2 @@
+# ASTRO-13 expanded nominal physics
+Run `python -m research.astro.light --seconds 600 --out runs/expanded`. Central symbolic research request derives the radiation pressure formula and tidal Jacobian with unit checks. C++ EIH/J2/A2 plus radial pressure from assumed sphere radius, density and reflectivity. Ten scenarios, two numerical resolutions, original baseline and Mercury controls. Nominal only; no impact prediction. Graphs and CSV; central symbolic result is research-only, no native code generation.

@@ -1,0 +1,28 @@
+name: ASTRO-13 expanded physics
+on:
+  push:
+    branches: [main]
+    paths: ['research/astro/light*','.github/workflows/astro13.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  expanded:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python runtime/verify_installation.py
+      - run: python -m pip install -r runtime/requirements.txt
+      - run: python -m research.astro.light --seconds 600 --out runs/expanded
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: astro13-expanded
+          path: runs/expanded/
