@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0",
+  "action": "execute",
+  "user_message": "Samostalno istraži proturječje zahtjeva i kapaciteta.",
+  "summary": "Exact affine Farkas certificates; finite rational sweep.",
+  "assumptions": [
+    "Scalar load and capacity constraints only."
+  ],
+  "task": {
+    "kind": "research_campaign",
+    "objective": "Identify largest sampled capacity still incompatible with demand >=16; reproduce and verify feasible control.",
+    "target_claim": "AFFINE_INCONSISTENT",
+    "per_trial_seconds": 10,
+    "sweep": {
+      "template": {
+        "kind": "genesis",
+        "engine": "structure",
+        "task": {
+          "mode": "contradiction",
+          "rows": [
+            {
+              "a": {
+                "load": -1
+              },
+              "b": -16,
+              "sense": "<="
+            },
+            {
+              "a": {
+                "load": 1
+              },
+              "b": "$parameter",
+              "sense": "<="
+            }
+          ]
+        }
+      },
+      "lower": "12",
+      "upper": "18",
+      "prefer": "higher",
+      "samples": 7
+    },
+    "controls": [
+      {
+        "id": "feasible17",
+        "claim": "AFFINE_FEASIBLE_MODEL",
+        "problem": {
+          "kind": "genesis",
+          "engine": "structure",
+          "task": {
+            "mode": "contradiction",
+            "rows": [
+              {
+                "a": {
+                  "load": -1
+                },
+                "b": -16,
+                "sense": "<="
+              },
+              {
+                "a": {
+                  "load": 1
+                },
+                "b": 17,
+                "sense": "<="
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}
