@@ -5,7 +5,9 @@ from fractions import Fraction
 import sympy as s
 import numpy as np
 from scipy.optimize import linprog
-from reasoning_engine import Budget,rat,enc
+from reasoning_engine import Budget,enc
+from discovery_x import rational,propose
+def rat(v): return s.Rational(str(rational(v)))
 from audit_discovery import digest,verify,covered,positive_even,restrict
 from audit_reasoning import parse,mul,scale
 
@@ -36,6 +38,8 @@ def run(t,seconds=20,budget=2000):
   # Synthesize positive even polynomial V and nonnegative even -Lie(V).
   # Floating LP proposes rational coefficients only; exact checker decides acceptance.
   if all(f.eval(dict.fromkeys(x,0))==0 for f in fs):
+   mixed=propose(t,x,fs,B)
+   if mixed is not None and verify(t,mixed):certs.append(mixed)
    js=[j for j,e in enumerate(es) if all(k%2==0 for k in e)]
    if js:
     eq=[];ineq=[];rhs=[];Ar=np.array(A.tolist(),dtype=float).reshape(len(rows),len(es))[:,js]

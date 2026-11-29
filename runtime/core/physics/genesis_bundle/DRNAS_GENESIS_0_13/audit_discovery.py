@@ -29,6 +29,9 @@ def verify(t,c):
   assert parse(c['lie'],n,10)==L
   if c['kind']=='invariant':return not L
   if c['kind']!='lyapunov':return False
+  if c.get('method')=='mixed_sos':
+   from discovery_x import verify as verify_mixed
+   return verify_mixed(t,c)
   assert all((0,)*n not in f for f in fs)
   assert positive_even(p) and len(covered(p))==n
   D=scale(L,-1);assert positive_even(D)
