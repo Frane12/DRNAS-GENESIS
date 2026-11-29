@@ -1,0 +1,71 @@
+{
+  "module": "ym66_reproducible",
+  "archive_sha256": "06d34d924259f0ed39c73abc08ad619088593bd78d0db11e88be6cfc01e50cd9",
+  "status": "UNKNOWN",
+  "physical_validation": false,
+  "verified_claims": [],
+  "nhc": {
+    "state": "NO_GENERAL_RESEARCH_VERIFIER"
+  },
+  "nemesis": {
+    "state": "NO_GENERAL_RESEARCH_CHALLENGE"
+  },
+  "stages": [
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "assess.py",
+        "train"
+      ],
+      "returncode": 0,
+      "seconds": 0.8250060099999246,
+      "log": "stage_00.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "assess.py",
+        "test"
+      ],
+      "returncode": 0,
+      "seconds": 0.7699020700001711,
+      "log": "stage_01.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "spectral.py"
+      ],
+      "returncode": 0,
+      "seconds": 1.5180522109999401,
+      "log": "stage_02.log"
+    }
+  ],
+  "execution_kind": "ARCHIVED_DATA_REANALYSIS",
+  "research_state": "COMPLETED",
+  "fresh_products": [
+    {
+      "path": "spectral_results.json",
+      "sha256": "84322452255b233567f4ca6d8feab8400ab6cc0e2d10580d37de48069020f4d7",
+      "bytes": 24107,
+      "changed_bytes": false
+    },
+    {
+      "path": "train_results.json",
+      "sha256": "da775a5ad7c1f6ec8c7023ebf73df7dc1e877724fc28a2c1ed95bb04354cc80b",
+      "bytes": 36940,
+      "changed_bytes": false
+    },
+    {
+      "path": "test_results.json",
+      "sha256": "330319d79fed7b2f4b118d66ad851af4a92fbcdf1897ff543d87c41c1d941987",
+      "bytes": 14782,
+      "changed_bytes": false
+    }
+  ],
+  "retained_inputs": "Original archived inputs are present; prior outputs are never NHC evidence.",
+  "integration_version": "0.31.0",
+  "request_sha256": "ccd068e4430f838ef0584c7d74028bb600bb07b655ba53fbc3895b131648f46e",
+  "elapsed_s": 3.141571503999785,
+  "work": "/workspace/scratch/29260dd54a60/validation/ym_retry/ym66_reproducible/runs/20261128T114235_a0ef8805"
+}

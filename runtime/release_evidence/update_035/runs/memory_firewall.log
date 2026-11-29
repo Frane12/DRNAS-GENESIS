@@ -1,0 +1,29 @@
+live/store/core_native True
+live/restart/core_native True
+binding/core_native True
+tamper/core_native/root True
+tamper/core_native/version True
+tamper/core_native/engine True
+tamper/core_native/task True
+tamper/core_native/empty True
+tamper/core_native/duplicate True
+tamper/core_native/narrative True
+tamper/core_native/cert_hash True
+restore/core_native True
+live/store/discovery True
+live/restart/discovery True
+binding/discovery True
+tamper/discovery/root True
+tamper/discovery/version True
+tamper/discovery/engine True
+tamper/discovery/task True
+tamper/discovery/empty True
+tamper/discovery/duplicate True
+tamper/discovery/narrative True
+tamper/discovery/cert_hash True
+restore/discovery True
+Traceback (most recent call last):
+  File "/workspace/scratch/29260dd54a60/DRNAS_INTEGRATED_0.35.0/core/physics/genesis_bundle/DRNAS_GENESIS_0_13/benchmark_memory_firewall.py", line 24, in <module>
+    rec('live/store/'+e,r['status']=='PASS' and r['memory']=={'source':'FRESH','write':'VERIFIED'})
+                                                ~^^^^^^^^^^
+KeyError: 'memory'

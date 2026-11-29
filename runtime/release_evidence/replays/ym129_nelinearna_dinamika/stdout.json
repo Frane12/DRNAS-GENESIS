@@ -1,0 +1,129 @@
+{
+  "module": "ym129_nelinearna_dinamika",
+  "archive_sha256": "74009af5ae36d0ec677ee71d322a51d2029e84cae471718ac73ee0e6f119c517",
+  "status": "UNKNOWN",
+  "physical_validation": false,
+  "verified_claims": [],
+  "nhc": {
+    "state": "NO_GENERAL_RESEARCH_VERIFIER"
+  },
+  "nemesis": {
+    "state": "NO_GENERAL_RESEARCH_CHALLENGE"
+  },
+  "stages": [
+    {
+      "argv": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "engine_coarse.cpp",
+        "-o",
+        "engine_coarse"
+      ],
+      "returncode": 0,
+      "seconds": 0.7663745219997509,
+      "log": "stage_00.log"
+    },
+    {
+      "argv": [
+        "./engine_coarse"
+      ],
+      "returncode": 0,
+      "seconds": 0.36930375100018864,
+      "log": "stage_01.log"
+    },
+    {
+      "argv": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "engine.cpp",
+        "-o",
+        "engine"
+      ],
+      "returncode": 0,
+      "seconds": 0.7156394099997669,
+      "log": "stage_02.log"
+    },
+    {
+      "argv": [
+        "./engine"
+      ],
+      "returncode": 0,
+      "seconds": 0.715590567000163,
+      "log": "stage_03.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "verify.py"
+      ],
+      "returncode": 0,
+      "seconds": 22.891140277999966,
+      "log": "stage_04.log"
+    }
+  ],
+  "execution_kind": "RESEARCH_REPLAY",
+  "research_state": "COMPLETED",
+  "fresh_products": [
+    {
+      "path": "fine.csv",
+      "sha256": "bc451cf1068264ed7ba82f744b0f5850a6b5881082801eb83091f54a728f81d6",
+      "bytes": 3446,
+      "changed_bytes": false
+    },
+    {
+      "path": "anomalies.csv",
+      "sha256": "50ec9fe0fb873160b6d739230ab8c2b08009ed9ee2af6356221de68cb37fdebb",
+      "bytes": 899,
+      "changed_bytes": false
+    },
+    {
+      "path": "search.csv",
+      "sha256": "fed8a841c6a0c2b0d8e96b7f72cc3aedb4e8ffd139682f2cf203e6cfb9f67618",
+      "bytes": 77984,
+      "changed_bytes": false
+    },
+    {
+      "path": "best_trajectory.csv",
+      "sha256": "cb940bf3d7da33c2e431dded7c0d0d276e5dd3646d4aa5379a162feaee111ea3",
+      "bytes": 12456,
+      "changed_bytes": false
+    },
+    {
+      "path": "verification.csv",
+      "sha256": "ab5cfed9059b021a1c3fcf6901585f47a08e6cd4ad6e87809e4c812246837f11",
+      "bytes": 51060,
+      "changed_bytes": false
+    },
+    {
+      "path": "driven.csv",
+      "sha256": "44423abe4efe1c0c0c1bfcbff66343ba63aa174d6bc552980f8532305d635936",
+      "bytes": 6716,
+      "changed_bytes": false
+    },
+    {
+      "path": "robust.csv",
+      "sha256": "b8d1779c945368436b91e0fde2acbc4e030e380caa2d32f504240ddf7099b52a",
+      "bytes": 34708,
+      "changed_bytes": false
+    },
+    {
+      "path": "engine",
+      "sha256": "2a94ceb5607a390239c81929823d418975982a114e25af0c43f648e8238e78f4",
+      "bytes": 31216,
+      "changed_bytes": true
+    },
+    {
+      "path": "engine_coarse",
+      "sha256": "da49f4905e7f2c5d6625ad61ef275edb07f333cf322ad3dd4a4939bd8357ed6e",
+      "bytes": 31224,
+      "changed_bytes": true
+    }
+  ],
+  "retained_inputs": "Original archived inputs are present; prior outputs are never NHC evidence.",
+  "integration_version": "0.31.0",
+  "request_sha256": "5b5ed690c334ba21f87fbda958adbfd05f28800b0d1ab8993ef4464a35be8ca6",
+  "elapsed_s": 25.471527755000352,
+  "work": "/workspace/scratch/29260dd54a60/validation/ym_panel/ym129_nelinearna_dinamika/runs/20261128T113938_c69c3f15"
+}

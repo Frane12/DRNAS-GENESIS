@@ -1,0 +1,26 @@
+{
+  "status": "ARCHIVE_REPLAY",
+  "claim": "carnot original source replay",
+  "certificate": {
+    "module": "carnot",
+    "scripts": [
+      "drnas_carnot01.py",
+      "drnas_carnot01_verify.py",
+      "drnas_carnot02.py",
+      "drnas_carnot03.py",
+      "drnas_carnot23_verify.py"
+    ],
+    "results": "replay_results.json",
+    "checks": {},
+    "source_files": 11
+  },
+  "assumptions": [
+    "original archived premises apply",
+    "replayed assertions are not an independent formal proof",
+    "no new data; source unchanged"
+  ],
+  "metrics": {
+    "scripts_executed": 5,
+    "checks_pass": true
+  }
+}

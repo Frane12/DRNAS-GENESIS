@@ -1,0 +1,58 @@
+{
+  "task": {
+    "laws": [
+      "em.ampere_material",
+      "em.faraday",
+      "em.energy",
+      "em.flux",
+      "em.balance_observable"
+    ],
+    "assumptions": [
+      "cartesian",
+      "energy_balance_observable",
+      "smooth",
+      "vacuum_linear",
+      "vacuum_source_free"
+    ],
+    "target": "Balance",
+    "known": [],
+    "axes": [
+      "x",
+      "y",
+      "z",
+      "t"
+    ],
+    "prolongation": 1
+  },
+  "result": {
+    "status": "UNKNOWN",
+    "reason": "budget_or_deadline",
+    "version": "0.5.0",
+    "field_catalog_sha256": "8a4530c04c24e5fefccd4ed851dd5fc7d952d1c60a58d412f45c002dcdcff660",
+    "legacy_catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+    "task_sha256": "ce91c490e9b24e2afccffd82a632eee4ce4cd6709cbdf6ca4848254a67f5c4a5",
+    "work": 2744,
+    "relation_pool": 1213,
+    "attempts": {
+      "source": 11,
+      "differentiate": 44,
+      "visit": 40,
+      "eliminate": 2649
+    },
+    "solve_seconds": 15.001234085000306,
+    "selected_sources": [
+      "em.faraday:0",
+      "em.faraday:1",
+      "em.faraday:2",
+      "em.energy:0",
+      "em.flux:0",
+      "em.flux:1",
+      "em.flux:2",
+      "em.balance_observable:0",
+      "em.ampere_material:0",
+      "em.ampere_material:1",
+      "em.ampere_material:2"
+    ],
+    "scope": "conditional smooth Cartesian differential/algebraic consequence; not empirical validation"
+  }
+}

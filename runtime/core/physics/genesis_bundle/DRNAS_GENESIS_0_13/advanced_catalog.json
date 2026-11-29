@@ -1,0 +1,466 @@
+[
+  {
+    "id": "adjoint_A",
+    "needs": [
+      "A"
+    ],
+    "out": "adjoint_A",
+    "cost": 1,
+    "domain": "quantum",
+    "conditions": []
+  },
+  {
+    "id": "commutator_AB",
+    "needs": [
+      "A",
+      "B"
+    ],
+    "out": "commutator",
+    "cost": 2,
+    "domain": "quantum",
+    "conditions": []
+  },
+  {
+    "id": "anticommutator_AB",
+    "needs": [
+      "A",
+      "B"
+    ],
+    "out": "anticommutator",
+    "cost": 2,
+    "domain": "quantum",
+    "conditions": []
+  },
+  {
+    "id": "density_from_ket",
+    "needs": [
+      "state"
+    ],
+    "out": "density",
+    "cost": 2,
+    "domain": "quantum",
+    "conditions": []
+  },
+  {
+    "id": "purity_trace",
+    "needs": [
+      "density"
+    ],
+    "out": "purity",
+    "cost": 2,
+    "domain": "quantum",
+    "conditions": []
+  },
+  {
+    "id": "expectation_ket_A",
+    "needs": [
+      "A",
+      "state"
+    ],
+    "out": "expectation_A",
+    "cost": 2,
+    "domain": "quantum",
+    "conditions": []
+  },
+  {
+    "id": "expectation_trace_A",
+    "needs": [
+      "A",
+      "density"
+    ],
+    "out": "expectation_A",
+    "cost": 2,
+    "domain": "quantum",
+    "conditions": []
+  },
+  {
+    "id": "expectation_ket_B",
+    "needs": [
+      "B",
+      "state"
+    ],
+    "out": "expectation_B",
+    "cost": 2,
+    "domain": "quantum",
+    "conditions": []
+  },
+  {
+    "id": "variance_A",
+    "needs": [
+      "A",
+      "state",
+      "expectation_A"
+    ],
+    "out": "variance_A",
+    "cost": 2,
+    "domain": "quantum",
+    "conditions": []
+  },
+  {
+    "id": "variance_B",
+    "needs": [
+      "B",
+      "state",
+      "expectation_B"
+    ],
+    "out": "variance_B",
+    "cost": 2,
+    "domain": "quantum",
+    "conditions": []
+  },
+  {
+    "id": "commutator_mean",
+    "needs": [
+      "commutator",
+      "state"
+    ],
+    "out": "commutator_mean",
+    "cost": 2,
+    "domain": "quantum",
+    "conditions": []
+  },
+  {
+    "id": "robertson_gap",
+    "needs": [
+      "variance_A",
+      "variance_B",
+      "commutator_mean"
+    ],
+    "out": "robertson_gap",
+    "cost": 1,
+    "domain": "quantum",
+    "conditions": []
+  },
+  {
+    "id": "gram_gap",
+    "needs": [
+      "A",
+      "B",
+      "state",
+      "expectation_A",
+      "expectation_B"
+    ],
+    "out": "schrodinger_gap",
+    "cost": 3,
+    "domain": "quantum",
+    "conditions": []
+  },
+  {
+    "id": "unitarity_defect",
+    "needs": [
+      "U"
+    ],
+    "out": "unitarity_defect",
+    "cost": 2,
+    "domain": "quantum",
+    "conditions": []
+  },
+  {
+    "id": "heisenberg_commutator",
+    "needs": [
+      "H",
+      "A"
+    ],
+    "out": "HA_commutator",
+    "cost": 2,
+    "domain": "quantum",
+    "conditions": []
+  },
+  {
+    "id": "heisenberg_rate_no_explicit_time",
+    "needs": [
+      "HA_commutator",
+      "hbar"
+    ],
+    "out": "heisenberg_rate",
+    "cost": 1,
+    "domain": "quantum",
+    "conditions": [
+      "no_explicit_operator_time_dependence"
+    ]
+  },
+  {
+    "id": "expectation_energy",
+    "needs": [
+      "H",
+      "state"
+    ],
+    "out": "energy_expectation",
+    "cost": 2,
+    "domain": "quantum",
+    "conditions": []
+  },
+  {
+    "id": "variational_energy_gradient",
+    "needs": [
+      "energy_expectation",
+      "parameters"
+    ],
+    "out": "energy_gradient",
+    "cost": 2,
+    "domain": "bridge",
+    "conditions": []
+  },
+  {
+    "id": "variational_energy_hessian",
+    "needs": [
+      "energy_gradient",
+      "parameters"
+    ],
+    "out": "energy_hessian",
+    "cost": 2,
+    "domain": "bridge",
+    "conditions": []
+  },
+  {
+    "id": "spectral_values_A",
+    "needs": [
+      "A"
+    ],
+    "out": "spectrum_A",
+    "cost": 4,
+    "domain": "quantum",
+    "conditions": []
+  },
+  {
+    "id": "invert_metric",
+    "needs": [
+      "metric"
+    ],
+    "out": "inverse_metric",
+    "cost": 2,
+    "domain": "geometry",
+    "conditions": []
+  },
+  {
+    "id": "levi_civita",
+    "needs": [
+      "metric",
+      "inverse_metric",
+      "coords"
+    ],
+    "out": "connection",
+    "cost": 4,
+    "domain": "geometry",
+    "conditions": []
+  },
+  {
+    "id": "riemann_from_connection",
+    "needs": [
+      "connection",
+      "coords"
+    ],
+    "out": "riemann",
+    "cost": 8,
+    "domain": "geometry",
+    "conditions": []
+  },
+  {
+    "id": "ricci_contraction",
+    "needs": [
+      "riemann"
+    ],
+    "out": "ricci",
+    "cost": 2,
+    "domain": "geometry",
+    "conditions": []
+  },
+  {
+    "id": "ricci_direct",
+    "needs": [
+      "connection",
+      "coords"
+    ],
+    "out": "ricci",
+    "cost": 5,
+    "domain": "geometry",
+    "conditions": []
+  },
+  {
+    "id": "riemann_squared",
+    "needs": [
+      "metric",
+      "inverse_metric",
+      "riemann"
+    ],
+    "out": "kretschmann",
+    "cost": 6,
+    "domain": "geometry",
+    "conditions": []
+  },
+  {
+    "id": "scalar_curvature",
+    "needs": [
+      "inverse_metric",
+      "ricci"
+    ],
+    "out": "scalar_curvature",
+    "cost": 2,
+    "domain": "geometry",
+    "conditions": []
+  },
+  {
+    "id": "einstein_tensor",
+    "needs": [
+      "metric",
+      "ricci",
+      "scalar_curvature"
+    ],
+    "out": "einstein_tensor",
+    "cost": 2,
+    "domain": "geometry",
+    "conditions": []
+  },
+  {
+    "id": "covariant_vector",
+    "needs": [
+      "connection",
+      "coords",
+      "vector"
+    ],
+    "out": "covariant_vector",
+    "cost": 3,
+    "domain": "geometry",
+    "conditions": []
+  },
+  {
+    "id": "covariant_covector",
+    "needs": [
+      "connection",
+      "coords",
+      "covector"
+    ],
+    "out": "covariant_covector",
+    "cost": 3,
+    "domain": "geometry",
+    "conditions": []
+  },
+  {
+    "id": "covariant_metric",
+    "needs": [
+      "metric",
+      "connection",
+      "coords"
+    ],
+    "out": "covariant_metric",
+    "cost": 4,
+    "domain": "geometry",
+    "conditions": []
+  },
+  {
+    "id": "divergence_trace",
+    "needs": [
+      "covariant_vector"
+    ],
+    "out": "covariant_divergence",
+    "cost": 1,
+    "domain": "geometry",
+    "conditions": []
+  },
+  {
+    "id": "geodesic_from_connection",
+    "needs": [
+      "connection",
+      "velocity"
+    ],
+    "out": "geodesic_acceleration",
+    "cost": 3,
+    "domain": "geometry",
+    "conditions": []
+  },
+  {
+    "id": "euler_lagrange_mechanics",
+    "needs": [
+      "lagrangian",
+      "q",
+      "dq",
+      "ddq",
+      "time"
+    ],
+    "out": "euler_lagrange",
+    "cost": 4,
+    "domain": "variation",
+    "conditions": [
+      "fixed_endpoint_variation"
+    ]
+  },
+  {
+    "id": "geodesic_lagrangian",
+    "needs": [
+      "metric",
+      "velocity"
+    ],
+    "out": "geodesic_lagrangian",
+    "cost": 2,
+    "domain": "bridge",
+    "conditions": []
+  },
+  {
+    "id": "geodesic_variational_equations",
+    "needs": [
+      "geodesic_lagrangian",
+      "coords",
+      "velocity",
+      "acceleration"
+    ],
+    "out": "geodesic_EL",
+    "cost": 4,
+    "domain": "bridge",
+    "conditions": [
+      "fixed_endpoint_variation"
+    ]
+  },
+  {
+    "id": "geodesic_EL_solve",
+    "needs": [
+      "geodesic_EL",
+      "inverse_metric",
+      "acceleration"
+    ],
+    "out": "geodesic_acceleration",
+    "cost": 3,
+    "domain": "bridge",
+    "conditions": [
+      "fixed_endpoint_variation"
+    ]
+  },
+  {
+    "id": "canonical_momentum",
+    "needs": [
+      "lagrangian",
+      "dq"
+    ],
+    "out": "canonical_momentum",
+    "cost": 2,
+    "domain": "variation",
+    "conditions": []
+  },
+  {
+    "id": "lagrangian_energy",
+    "needs": [
+      "lagrangian",
+      "canonical_momentum",
+      "dq"
+    ],
+    "out": "lagrangian_energy",
+    "cost": 2,
+    "domain": "variation",
+    "conditions": []
+  },
+  {
+    "id": "field_euler_lagrange",
+    "needs": [
+      "field_lagrangian",
+      "coords",
+      "fields",
+      "field_jets",
+      "field_hessians"
+    ],
+    "out": "field_EL",
+    "cost": 6,
+    "domain": "variation",
+    "conditions": [
+      "fixed_endpoint_variation"
+    ]
+  }
+]

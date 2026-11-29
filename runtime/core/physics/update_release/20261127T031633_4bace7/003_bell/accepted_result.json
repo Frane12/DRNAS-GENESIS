@@ -1,0 +1,59 @@
+{
+  "status": "EXACT_CONDITIONAL",
+  "claim": "CHSH finite quantum correlations and no-signalling controls",
+  "certificate": {
+    "local_values": [
+      2,
+      2,
+      -2,
+      -2,
+      2,
+      -2,
+      2,
+      -2,
+      -2,
+      2,
+      -2,
+      2,
+      -2,
+      -2,
+      2,
+      2
+    ],
+    "quantum": "2*sqrt(2)",
+    "square_eigenvalues": [
+      0,
+      8
+    ],
+    "no_signalling": [
+      true,
+      true,
+      true
+    ],
+    "operator_file": "bell.op",
+    "operator_sha256": "df4d9582b0cc797dea2e645c6ee0f37be17e877b7af9d0745ce86af84533eb09"
+  },
+  "assumptions": [
+    "two qubits and specified projectors",
+    "Born rule",
+    "non-selective remote measurement",
+    "local hidden-variable bound also assumes measurement independence"
+  ],
+  "metrics": {
+    "local_bound": 2,
+    "quantum_value": 2.8284271247461903,
+    "no_signalling_controls": 3
+  },
+  "audit": {
+    "accepted": true,
+    "checks": 10,
+    "failed_indices": [],
+    "scope": "independently recomputed check within declared premises"
+  },
+  "id": "bell",
+  "kind": "bell",
+  "task_hash": "85cc5a6460e61876c13f1024401219cbf1d597a0fdd77155237037374276f8c7",
+  "source_hash": "bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770",
+  "elapsed_s": 0.8270590029987943,
+  "work": "20261127T031633_4bace7/003_bell"
+}

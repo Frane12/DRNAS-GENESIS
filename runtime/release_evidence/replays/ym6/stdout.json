@@ -1,0 +1,54 @@
+{
+  "module": "ym6",
+  "archive_sha256": "e4207f4d1662856847ce04d11936a62a084bc06ec0cc511e3970f35d364a7258",
+  "status": "UNKNOWN",
+  "physical_validation": false,
+  "verified_claims": [],
+  "nhc": {
+    "state": "NO_GENERAL_RESEARCH_VERIFIER"
+  },
+  "nemesis": {
+    "state": "NO_GENERAL_RESEARCH_CHALLENGE"
+  },
+  "stages": [
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "ym6.py"
+      ],
+      "returncode": 0,
+      "seconds": 1.8188859219999358,
+      "log": "stage_00.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "invariants.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.46576162199971805,
+      "log": "stage_01.log"
+    }
+  ],
+  "execution_kind": "RESEARCH_REPLAY",
+  "research_state": "COMPLETED",
+  "fresh_products": [
+    {
+      "path": "ym6/invariants.json",
+      "sha256": "f7672e336b33da571052aa601838b218255b50d5eb964c21810862ebe66533ce",
+      "bytes": 438,
+      "changed_bytes": false
+    },
+    {
+      "path": "ym6/results.json",
+      "sha256": "45c51a238d76f209e7d450bca44f96927beacb96dad5a2a93a340f6ac7c36775",
+      "bytes": 4983,
+      "changed_bytes": false
+    }
+  ],
+  "retained_inputs": "Original archived inputs are present; prior outputs are never NHC evidence.",
+  "integration_version": "0.31.0",
+  "request_sha256": "98275188d2cf22346741d8fb754f9f81ed9426fc4d6bef0fdec30c65b59cfcb9",
+  "elapsed_s": 2.2973491560001094,
+  "work": "/workspace/scratch/29260dd54a60/validation/ym_panel/ym6/runs/20261128T113847_e230e0d9"
+}

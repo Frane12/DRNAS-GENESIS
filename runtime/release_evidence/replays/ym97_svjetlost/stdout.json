@@ -1,0 +1,66 @@
+{
+  "module": "ym97_svjetlost",
+  "archive_sha256": "c6d65ba16f4ba55693a1b78ceba389dea6304a3dc1f6d601c107bde73d149c50",
+  "status": "UNKNOWN",
+  "physical_validation": false,
+  "verified_claims": [],
+  "nhc": {
+    "state": "NO_GENERAL_RESEARCH_VERIFIER"
+  },
+  "nemesis": {
+    "state": "NO_GENERAL_RESEARCH_CHALLENGE"
+  },
+  "stages": [
+    {
+      "argv": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "ym97.cpp",
+        "-o",
+        "ym97"
+      ],
+      "returncode": 0,
+      "seconds": 0.7196979259997534,
+      "log": "stage_00.log"
+    },
+    {
+      "argv": [
+        "./ym97"
+      ],
+      "returncode": 0,
+      "seconds": 0.004441943000074389,
+      "log": "stage_01.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "verify.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.414853869000126,
+      "log": "stage_02.log"
+    }
+  ],
+  "execution_kind": "RESEARCH_REPLAY",
+  "research_state": "COMPLETED",
+  "fresh_products": [
+    {
+      "path": "results.csv",
+      "sha256": "f946eebb7fa1ec8d5da7ade32302045acd5caeabcfe1648c52739e6dd88bb06a",
+      "bytes": 214,
+      "changed_bytes": true
+    },
+    {
+      "path": "ym97",
+      "sha256": "d34d4dd90ffe05b12840e107dbd17957ca3426dc6d93ee030539a61a42b9bc75",
+      "bytes": 27632,
+      "changed_bytes": true
+    }
+  ],
+  "retained_inputs": "Original archived inputs are present; prior outputs are never NHC evidence.",
+  "integration_version": "0.31.0",
+  "request_sha256": "766da6e994dfb2cc976a04a05857b668bc8bbc40306f97b236434db5d7165bbe",
+  "elapsed_s": 1.1491613700000016,
+  "work": "/workspace/scratch/29260dd54a60/validation/ym_panel/ym97_svjetlost/runs/20261128T114036_5afc521e"
+}

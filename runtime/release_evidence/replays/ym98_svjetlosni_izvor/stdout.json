@@ -1,0 +1,93 @@
+{
+  "module": "ym98_svjetlosni_izvor",
+  "archive_sha256": "88960fa85a3b2438ecffad3fe155592b3f7f1e0f42f503df18f07f42e12f7304",
+  "status": "UNKNOWN",
+  "physical_validation": false,
+  "verified_claims": [],
+  "nhc": {
+    "state": "NO_GENERAL_RESEARCH_VERIFIER"
+  },
+  "nemesis": {
+    "state": "NO_GENERAL_RESEARCH_CHALLENGE"
+  },
+  "stages": [
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "prepare.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.06429459099990709,
+      "log": "stage_00.log"
+    },
+    {
+      "argv": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "ym98.cpp",
+        "-o",
+        "ym98"
+      ],
+      "returncode": 0,
+      "seconds": 0.6155564250002499,
+      "log": "stage_01.log"
+    },
+    {
+      "argv": [
+        "./ym98"
+      ],
+      "returncode": 0,
+      "seconds": 0.6653927290003594,
+      "log": "stage_02.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "verify.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.6191825669998252,
+      "log": "stage_03.log"
+    }
+  ],
+  "execution_kind": "RESEARCH_REPLAY",
+  "research_state": "COMPLETED",
+  "fresh_products": [
+    {
+      "path": "best_spectrum.csv",
+      "sha256": "1a280a765448d647d566407822b1e47bf6e6b79bd3f01703361357d18efbdcdb",
+      "bytes": 2081,
+      "changed_bytes": false
+    },
+    {
+      "path": "channels.csv",
+      "sha256": "de47be861498b5b99b98f93d424c0025627c73242ec6cb9bd90a8ab143506ec0",
+      "bytes": 862,
+      "changed_bytes": false
+    },
+    {
+      "path": "ym98",
+      "sha256": "d8105a1e6666be87dbcb2094c0180ce19a02348fa0e0b22fc97c3f531eed4827",
+      "bytes": 22064,
+      "changed_bytes": true
+    },
+    {
+      "path": "matrix.txt",
+      "sha256": "cfe375b7fef5a60fc6bc45ed26f8ca313b6e1c5da634eb5f81bbd1c3cb8ae1c6",
+      "bytes": 6232,
+      "changed_bytes": false
+    },
+    {
+      "path": "results.csv",
+      "sha256": "0ab4cedee25a6ef254cd677263890ab42ea411d43d1426374a444b7cfaa36ccc",
+      "bytes": 1213,
+      "changed_bytes": false
+    }
+  ],
+  "retained_inputs": "Original archived inputs are present; prior outputs are never NHC evidence.",
+  "integration_version": "0.31.0",
+  "request_sha256": "2bc93e3c7929e5b60945059238c03e9a10874dcee9b85ec1c5aa4fbf46dc81b0",
+  "elapsed_s": 1.9786774270000933,
+  "work": "/workspace/scratch/29260dd54a60/validation/ym_panel/ym98_svjetlosni_izvor/runs/20261128T114038_e0563934"
+}

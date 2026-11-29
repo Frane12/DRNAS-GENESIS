@@ -1,0 +1,27 @@
+{
+  "status": "ARCHIVE_REPLAY",
+  "claim": "ym86 original source replay",
+  "certificate": {
+    "module": "ym86",
+    "scripts": [
+      "vacuum86.py",
+      "gap_shift86.py",
+      "cert84.py"
+    ],
+    "results": "replay_results.json",
+    "checks": {
+      "stress_rank": true,
+      "null_rank": true
+    },
+    "source_files": 20
+  },
+  "assumptions": [
+    "original archived premises apply",
+    "replayed assertions are not an independent formal proof",
+    "no new data; source unchanged"
+  ],
+  "metrics": {
+    "scripts_executed": 3,
+    "checks_pass": true
+  }
+}

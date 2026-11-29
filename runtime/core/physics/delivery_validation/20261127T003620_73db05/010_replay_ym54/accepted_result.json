@@ -1,0 +1,37 @@
+{
+  "status": "ARCHIVE_REPLAY",
+  "claim": "ym54 original source replay",
+  "certificate": {
+    "module": "ym54",
+    "scripts": [
+      "discover54.py"
+    ],
+    "results": "replay_results.json",
+    "checks": {
+      "kg_coefficients": true,
+      "dirac_sets": true
+    },
+    "source_files": 13
+  },
+  "assumptions": [
+    "original archived premises apply",
+    "replayed assertions are not an independent formal proof",
+    "no new data; source unchanged"
+  ],
+  "metrics": {
+    "scripts_executed": 1,
+    "checks_pass": true
+  },
+  "audit": {
+    "accepted": true,
+    "checks": 5,
+    "failed_indices": [],
+    "scope": "source-pinned replay and output checks; original scientific assumptions NOT independently formalized"
+  },
+  "id": "replay_ym54",
+  "kind": "legacy",
+  "task_hash": "7e1d01fe558ad46b5bf9c8397b882699df99deec90b60477147b8f4b4c993414",
+  "source_hash": "28dcdc92673b3598ebfb682644566f57c5f013bb956f8b6b925be3ef2ca0b09c",
+  "elapsed_s": 4.51777631799996,
+  "work": "20261127T003620_73db05/010_replay_ym54"
+}

@@ -1,0 +1,208 @@
+DIMENSIONS 4782969 short 214 operators 900
+DYNAMICS {'basis': ['c', 'a*k', 'a*b*gamma', 'a**2*lam', 'a**3*gamma**2'], 'primitive_candidates': 1441, 'conserved': 0, 'dissipative': 1, 'not_certified': 1440} {'basis': ['b**2', 'a*c', 'a**2*k', 'a**2*b*gamma', 'a**3*lam', 'a**4*gamma**2'], 'primitive_candidates': 7448, 'conserved': 1, 'dissipative': 0, 'not_certified': 7447}
+{
+  "dimensional_count": 4782969,
+  "dimension_catalog_sha256_int8": "de119f7d3c9d289a65db211c332ed2c16e2750271056395ba69787978c639330",
+  "dimension_catalog_order": [
+    "m",
+    "ell",
+    "tau",
+    "v",
+    "acc",
+    "F",
+    "p",
+    "E0",
+    "P",
+    "omega",
+    "k",
+    "hbar",
+    "G",
+    "pressure",
+    "rho",
+    "c_light",
+    "nu"
+  ],
+  "short_count": 214,
+  "complexity_histogram": {
+    "1": 1,
+    "2": 7,
+    "3": 35,
+    "4": 171,
+    "5": 714,
+    "6": 2504,
+    "7": 7281,
+    "8": 17773,
+    "9": 37603,
+    "10": 69331,
+    "11": 112286,
+    "12": 163301,
+    "13": 215395,
+    "14": 260716,
+    "15": 295132,
+    "16": 316081,
+    "17": 324275,
+    "18": 321642,
+    "19": 310651,
+    "20": 292837,
+    "21": 271074,
+    "22": 247042,
+    "23": 221717,
+    "24": 196785,
+    "25": 172503,
+    "26": 149705,
+    "27": 128935,
+    "28": 110488,
+    "29": 93857,
+    "30": 79381,
+    "31": 67080,
+    "32": 56026,
+    "33": 46869,
+    "34": 38817,
+    "35": 32087,
+    "36": 26180,
+    "37": 21284,
+    "38": 17089,
+    "39": 13727,
+    "40": 10795,
+    "41": 8478,
+    "42": 6561,
+    "43": 5024,
+    "44": 3773,
+    "45": 2890,
+    "46": 2103,
+    "47": 1517,
+    "48": 1084,
+    "49": 793,
+    "50": 539,
+    "51": 371,
+    "52": 233,
+    "53": 167,
+    "54": 106,
+    "55": 65,
+    "56": 35,
+    "57": 27,
+    "58": 11,
+    "59": 8,
+    "60": 4,
+    "61": 2,
+    "63": 1
+  },
+  "operator_count": 900,
+  "energy_search": {
+    "basis": [
+      "c",
+      "a*k",
+      "a*b*gamma",
+      "a**2*lam",
+      "a**3*gamma**2"
+    ],
+    "primitive_candidates": 1441,
+    "conserved": 0,
+    "dissipative": 1,
+    "not_certified": 1440
+  },
+  "invariant_search": {
+    "basis": [
+      "b**2",
+      "a*c",
+      "a**2*k",
+      "a**2*b*gamma",
+      "a**3*lam",
+      "a**4*gamma**2"
+    ],
+    "primitive_candidates": 7448,
+    "conserved": 1,
+    "dissipative": 0,
+    "not_certified": 7447
+  },
+  "E": "a**2*lam/4 + a*k/2 + c/2",
+  "Edot": "-b**2*gamma",
+  "J2": "a*c - b**2",
+  "J2dot": "0",
+  "radial_energy": "(a**3*lam + 2*a**2*k + 2*b**2 + 2*j)/(4*a)",
+  "effective_potential": "(a**3*lam + 2*a**2*k + 2*j)/(4*a)",
+  "stationary_equation_zero": "a**3*lam + a**2*k - j",
+  "perturbation_J2dot": "-2*h*u**2*y**2 + 4*h*u*v*x*y - 2*h*v**2*x**2",
+  "composition": [
+    {
+      "formula": "a**2*lam/4 + a*k/2 + c/2",
+      "f": "e",
+      "derivative": "1",
+      "classification": "INCREASING"
+    },
+    {
+      "formula": "(a**2*lam/4 + a*k/2 + c/2)**2/Eref",
+      "f": "e**2",
+      "derivative": "2*e",
+      "classification": "INCREASING"
+    },
+    {
+      "formula": "sqrt(Eref)*sqrt(a**2*lam/4 + a*k/2 + c/2)",
+      "f": "sqrt(e)",
+      "derivative": "1/(2*sqrt(e))",
+      "classification": "INCREASING"
+    },
+    {
+      "formula": "Eref*log(1 + (a**2*lam/4 + a*k/2 + c/2)/Eref)",
+      "f": "log(e + 1)",
+      "derivative": "1/(e + 1)",
+      "classification": "INCREASING"
+    },
+    {
+      "formula": "Eref*(1 - exp(-(a**2*lam/4 + a*k/2 + c/2)/Eref))",
+      "f": "1 - exp(-e)",
+      "derivative": "exp(-e)",
+      "classification": "INCREASING"
+    },
+    {
+      "formula": "Eref/(1 + (a**2*lam/4 + a*k/2 + c/2)/Eref)",
+      "f": "1/(e + 1)",
+      "derivative": "-1/(e + 1)**2",
+      "classification": "DECREASING"
+    },
+    {
+      "formula": "Eref*sin((a**2*lam/4 + a*k/2 + c/2)/Eref)",
+      "f": "sin(e)",
+      "derivative": "cos(e)",
+      "classification": "NOT_GLOBAL_MONOTONE"
+    },
+    {
+      "formula": "Eref*cos((a**2*lam/4 + a*k/2 + c/2)/Eref)",
+      "f": "cos(e)",
+      "derivative": "-sin(e)",
+      "classification": "NOT_GLOBAL_MONOTONE"
+    },
+    {
+      "formula": "Eref*exp((a**2*lam/4 + a*k/2 + c/2)/Eref)",
+      "f": "exp(e)",
+      "derivative": "exp(e)",
+      "classification": "INCREASING"
+    },
+    {
+      "formula": "(a**2*lam/4 + a*k/2 + c/2)/(1 + (a**2*lam/4 + a*k/2 + c/2)/Eref)",
+      "f": "e/(e + 1)",
+      "derivative": "(e + 1)**(-2)",
+      "classification": "INCREASING"
+    }
+  ],
+  "holdout_states": 4096,
+  "max_audit_error": [
+    4.973799150320701e-14,
+    2.657780155493763e-13
+  ],
+  "trajectory_count": 32,
+  "max_relative_energy_error": 3.894638901539115e-09,
+  "max_relative_radius_sq_error": 2.774119012804017e-09,
+  "max_J2_drift": 2.5607005404992833e-08,
+  "example": {
+    "id": 0,
+    "initial_energy": 1.478595854270921,
+    "predicted_energy": 1.1424518918185036,
+    "final_energy": 1.1424518937306791,
+    "predicted_a": 0.6146166261861837,
+    "final_a": 0.6146166270632248,
+    "relative_energy_error": 1.6737470896781868e-09,
+    "relative_radius_sq_error": 1.4269726347113435e-09,
+    "max_J2_drift": 3.149432381555073e-09
+  }
+}

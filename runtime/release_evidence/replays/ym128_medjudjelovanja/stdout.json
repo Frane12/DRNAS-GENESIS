@@ -1,0 +1,111 @@
+{
+  "module": "ym128_medjudjelovanja",
+  "archive_sha256": "a6840e21e37b49faf6ce9939231621adcf97c5615a15a33d2e30f6a102ca2955",
+  "status": "UNKNOWN",
+  "physical_validation": false,
+  "verified_claims": [],
+  "nhc": {
+    "state": "NO_GENERAL_RESEARCH_VERIFIER"
+  },
+  "nemesis": {
+    "state": "NO_GENERAL_RESEARCH_CHALLENGE"
+  },
+  "stages": [
+    {
+      "argv": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "engine.cpp",
+        "-o",
+        "engine"
+      ],
+      "returncode": 0,
+      "seconds": 2.1207407569995667,
+      "log": "stage_00.log"
+    },
+    {
+      "argv": [
+        "./engine"
+      ],
+      "returncode": 0,
+      "seconds": 0.06426037699975495,
+      "log": "stage_01.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "verify.py"
+      ],
+      "returncode": 0,
+      "seconds": 3.5756345290001263,
+      "log": "stage_02.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "physical_examples.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.3672318010003437,
+      "log": "stage_03.log"
+    }
+  ],
+  "execution_kind": "RESEARCH_REPLAY",
+  "research_state": "COMPLETED",
+  "fresh_products": [
+    {
+      "path": "formal_cross.tsv",
+      "sha256": "ed0c39255cd1bc5b8d7087a53ab3618d3ab867f39ddc47ab2a64edd4720fb848",
+      "bytes": 627801,
+      "changed_bytes": false
+    },
+    {
+      "path": "triples.tsv",
+      "sha256": "6b4f12678be1656ed4a3dc1f839d8800420d3c6685465846cbfbd150966f1637",
+      "bytes": 3422355,
+      "changed_bytes": false
+    },
+    {
+      "path": "formal_derivatives.tsv",
+      "sha256": "424b3fa906c047ed90d5c0cf219cf581e664714ece7e0b1473423ce705d83467",
+      "bytes": 402212,
+      "changed_bytes": false
+    },
+    {
+      "path": "verification.json",
+      "sha256": "7fd54fbcdd6b645eebda8731c9fcbd7bce168514fdf54bc3019578b7d3dd523c",
+      "bytes": 610,
+      "changed_bytes": false
+    },
+    {
+      "path": "couplings.tsv",
+      "sha256": "bc5c728fc4bb793ec289e7d69c610b6203380ecf9462d8fb226bd799ea7932f9",
+      "bytes": 80896,
+      "changed_bytes": false
+    },
+    {
+      "path": "physical_examples.json",
+      "sha256": "8fc88f7db73697a9087bafe7338d58232facdce5f6cfb6a094560d318e3485d8",
+      "bytes": 1226,
+      "changed_bytes": false
+    },
+    {
+      "path": "engine",
+      "sha256": "50892dbdead40aef5609c7818000414a0e90f3ff62b09935ea8d147da8f342d4",
+      "bytes": 62688,
+      "changed_bytes": true
+    },
+    {
+      "path": "cycle_audit.tsv",
+      "sha256": "52bdfe2217fb6db6e1ac3049cc553699c218cc504342c47052e640335b20065a",
+      "bytes": 4033,
+      "changed_bytes": false
+    }
+  ],
+  "retained_inputs": "Original archived inputs are present; prior outputs are never NHC evidence.",
+  "integration_version": "0.31.0",
+  "request_sha256": "23a6e37a2371f4f5db8cc34819897df31aaf634d65e534ec123a2a4cb9d58102",
+  "elapsed_s": 6.163270116000149,
+  "work": "/workspace/scratch/29260dd54a60/validation/ym_panel/ym128_medjudjelovanja/runs/20261128T113933_b7e869e6"
+}

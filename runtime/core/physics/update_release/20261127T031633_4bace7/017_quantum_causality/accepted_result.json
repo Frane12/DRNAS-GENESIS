@@ -1,0 +1,169 @@
+{
+  "status": "NUMERICAL_CHECK",
+  "claim": "No-signalling stress panel with an exact witness of ensemble dependence in a hypothetical nonlinear rule",
+  "certificate": {
+    "file": "causality_panel.npz",
+    "sha256": "79d148bc25b3fbfc68381a3126651ef42a1d2c0d2e8e25cc6133f787810d3820",
+    "seed": 2026112705,
+    "cases": 4096,
+    "axes": 64,
+    "epsilons": [
+      0.0,
+      0.01,
+      0.1,
+      0.25,
+      0.5,
+      0.75
+    ],
+    "nonlinear": [
+      {
+        "epsilon": 0.0,
+        "pairs": 2016,
+        "positive_above_1e_minus12": 0,
+        "max_distance": 0.0,
+        "best_axes": [
+          0,
+          1
+        ],
+        "xz_distance": 0.0
+      },
+      {
+        "epsilon": 0.01,
+        "pairs": 2016,
+        "positive_above_1e_minus12": 2015,
+        "max_distance": 0.004999750018748438,
+        "best_axes": [
+          0,
+          2
+        ],
+        "xz_distance": 0.004999750018748438
+      },
+      {
+        "epsilon": 0.1,
+        "pairs": 2016,
+        "positive_above_1e_minus12": 2015,
+        "max_distance": 0.04981005865670223,
+        "best_axes": [
+          32,
+          48
+        ],
+        "xz_distance": 0.049751859510499465
+      },
+      {
+        "epsilon": 0.25,
+        "pairs": 2016,
+        "positive_above_1e_minus12": 2015,
+        "max_distance": 0.12294939967466587,
+        "best_axes": [
+          8,
+          30
+        ],
+        "xz_distance": 0.12126781251816648
+      },
+      {
+        "epsilon": 0.5,
+        "pairs": 2016,
+        "positive_above_1e_minus12": 2015,
+        "max_distance": 0.23737292090334924,
+        "best_axes": [
+          18,
+          33
+        ],
+        "xz_distance": 0.22360679774997896
+      },
+      {
+        "epsilon": 0.75,
+        "pairs": 2016,
+        "positive_above_1e_minus12": 2015,
+        "max_distance": 0.3438629186410986,
+        "best_axes": [
+          43,
+          51
+        ],
+        "xz_distance": 0.3
+      }
+    ],
+    "postselection": {
+      "outcome_probabilities": [
+        0.4999999999999999,
+        0.4999999999999999
+      ],
+      "conditional_trace_distances": [
+        0.5,
+        0.5
+      ],
+      "unconditional_trace_distance": 1.1102230246251565e-16,
+      "classical_outcome_label_required": true
+    },
+    "exact_witness": {
+      "epsilon": "3/4",
+      "ensemble_Z_mean_before": [
+        "0",
+        "0",
+        "0"
+      ],
+      "ensemble_X_mean_before": [
+        "0",
+        "0",
+        "0"
+      ],
+      "Z_transformed_states": [
+        [
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "0",
+          "-1"
+        ]
+      ],
+      "X_transformed_states": [
+        [
+          "4/5",
+          "0",
+          "3/5"
+        ],
+        [
+          "-4/5",
+          "0",
+          "3/5"
+        ]
+      ],
+      "probability_zero_after_Z": "1/2",
+      "probability_zero_after_X": "4/5",
+      "trace_distance": "3/10",
+      "premise": "Hypothetical deterministic pure-state nonlinear rule, averaged branch-wise over remotely prepared ensembles"
+    }
+  },
+  "metrics": {
+    "standard_cases": 4096,
+    "standard_max_trace_distance": 6.938893903907231e-16,
+    "standard_violations_above_1e_minus12": 0,
+    "nonlinear_basis_pairs": 12096,
+    "nonlinear_largest_distance": 0.3438629186410986,
+    "postselected_apparent_distance": 0.5,
+    "postselected_unconditional_distance": 1.1102230246251565e-16
+  },
+  "assumptions": [
+    "Two qubits; tensor-product systems and Born measurement rule",
+    "Standard branch: local completely positive trace-preserving maps on Bob; all outcomes retained",
+    "No direct interaction or classical outcome message to Alice",
+    "Double-precision standard panel, independently recomputed by tensor contraction",
+    "Nonlinear branch: supplied pure-state map plus branch-wise ensemble extension; not a standard quantum operation or observed law",
+    "Random panel is not a proof over all physical possibilities; exact witness only establishes the stated conditional incompatibility"
+  ],
+  "audit": {
+    "accepted": true,
+    "checks": 74,
+    "failed_indices": [],
+    "scope": "Independent tensor contraction on saved panel, exact Fraction witness, 60-digit analytic control; conditional mathematics, not laboratory evidence"
+  },
+  "id": "quantum_causality",
+  "kind": "causality",
+  "task_hash": "bd92f22573f6d8ff4af43ac26c050d5cfcfc1892d9d411c5fd897cb19bfdd7fc",
+  "source_hash": "bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770",
+  "elapsed_s": 1.2965167059992382,
+  "work": "20261127T031633_4bace7/017_quantum_causality"
+}

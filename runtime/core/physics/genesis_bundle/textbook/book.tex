@@ -1,0 +1,411 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[croatian]{babel}
+\usepackage{lmodern,amsmath,amssymb,mathtools,graphicx,booktabs,array,tabularx,xcolor,geometry,fancyhdr,hyperref,microtype,enumitem}
+\geometry{top=24mm,bottom=23mm,left=21mm,right=21mm}
+\definecolor{navy}{HTML}{203449}\definecolor{teal}{HTML}{087B72}\definecolor{muted}{HTML}{566779}\definecolor{pale}{HTML}{EAF4F2}\definecolor{orange}{HTML}{A9542D}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={DRNAS GENESIS - Prolaz i prijenos valne energije},pdfauthor={DRNAS istraživački projekt}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\setlength{\headheight}{15pt}\setlength{\emergencystretch}{2em}\renewcommand{\arraystretch}{1.22}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily\color{navy}DRNAS GENESIS}\fancyhead[R]{\small\sffamily\color{muted} STUDIJSKI UDŽBENIK / 0.15}\fancyfoot[L]{\small\sffamily\color{muted} Model dvaju skalarnih polja}\fancyfoot[R]{\small\sffamily\color{navy}\thepage}\renewcommand{\headrulewidth}{0.35pt}
+\newcommand{\chapter}[2]{\clearpage\section{#1}\vspace{-2pt}{\small\sffamily\color{teal}#2}\par\vspace{3pt}}
+\newcommand{\key}[2]{\par\vspace{3pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep}{\textbf{\color{teal}#1}\par\smallskip #2}}\par\vspace{3pt}}
+\newcommand{\fig}[3]{\begin{center}\includegraphics[width=#2\linewidth]{#1.pdf}\par\vspace{1pt}{\small\color{muted}#3}\end{center}}
+\newcommand{\dd}{\mathrm d}\newcommand{\e}{\mathrm e}\newcommand{\Lagr}{\mathcal L}\newcommand{\vect}[1]{\boldsymbol{#1}}
+\begin{document}
+\begin{titlepage}\thispagestyle{empty}
+{\sffamily\color{teal}\large DRNAS / GENESIS\hfill\small STUDIJSKA EDICIJA 01}\par\vspace{13mm}
+{\color{navy}\sffamily\bfseries\fontsize{35}{39}\selectfont Prolaz i prijenos\\valne energije\par}
+\vspace{5mm}{\Large\color{muted} Od prvih načela do nelinearne simulacije dvaju skalarnih polja}\par
+\vspace{8mm}\rule{\linewidth}{0.8pt}\par
+{\sffamily\large\color{teal}GENESIS 0.13--0.15}\par
+{\large Kinetičke interakcije, luminalne plohe, fazna konverzija, zakoni očuvanja i samostalna dinamika.}\par\vspace{3mm}
+\includegraphics[width=\linewidth]{conversion.pdf}\par
+{\small\color{muted} Numerički udjeli dvaju polja pri upravljanoj interakciji. Svaka točka označava zaseban dovršen pokus.}\par\vspace{8mm}
+\begin{tabularx}{\linewidth}{@{}X X@{}}
+\textbf{99,9936\,\%} & \textbf{0\,\%}\cr
+Udio izlazne valne energije u drugom polju, uz vanjsku kontrolu & Prijenos pri točno nultom početnom drugom polju, bez vanjske pobude\cr
+\end{tabularx}\par\vfill
+{\small\color{muted} 27. studenoga 2026.\par Istraživački udžbenik, a ne potvrđena nova fizikalna teorija.\par Normalizirani klasični model; bez identificirane fizičke realizacije.}
+\end{titlepage}
+\thispagestyle{fancy}
+\section*{Kako čitati ovaj udžbenik}
+Ovaj tekst vodi od značenja vala do izvođenja jednadžbi, stvarno izvršenih numeričkih pokusa i otvorenih istraživačkih pitanja. Namijenjen je čitatelju koji poznaje osnovnu algebru, ali želi postupno razumjeti parcijalne derivacije, matrice i varijacijski račun. U svim numeričkim primjerima veličine su normalizirane; brzina svjetlosti služi kao jedinica brzine.
+\key{Glavni zaključak}{Valna energija može gotovo potpuno prijeći između dvaju hipotetskih polja u linearnom modelu s propisanim vremenskim upravljanjem. To nije dokaz slobodne konverzije bez izvora. U izvornom nelinearnom modelu postoji egzaktna simetrijska zapreka spontanom pobuđivanju točno praznog drugog polja. Pokusi s malim početnim pobudama nisu pokazali značajan prijenos.}
+\textbf{Tri razine tvrdnji:} izvedeno iz zadane akcije (matematički rezultat); izračunato na konačnom numeričkom uzorku (simulacija); otvoreno (potrebna dodatna teorija ili pokus). Ni jedno od polja nije identificirano s elektromagnetskim poljem, gravitonom ili stvarnim materijalom.
+\begingroup\small\setlength{\parskip}{0pt}\makeatletter\renewcommand*{\l@section}{\@dottedtocline{1}{0em}{2.2em}}\makeatother\tableofcontents\endgroup
+\chapter{Osnove: što je val i što je energija?}{POČETNIČKA RAZINA / 01}
+Val je promjena neke fizikalne veličine koja se širi kroz prostor ili vrijeme. Primjer je pomak užeta. Ako je njegov pomak $u(x,t)$, simbol $x$ predstavlja položaj, a $t$ vrijeme. Val može nositi energiju iako se materijalne točke ne pomiču zajedno s njim na velike udaljenosti.
+Jednostavni harmonijski val pišemo
+\begin{equation}u(x,t)=A\cos(kx-\omega t+\delta).\end{equation}
+$A$ je amplituda, $\delta$ početna faza, $k=2\pi/\lambda$ valni broj i $\omega=2\pi f$ kutna frekvencija. Za nedisperzivni mod vrijedi $\omega=vk$; fazna brzina je $v=\omega/k$, dok je grupna brzina $v_g=\dd\omega/\dd k$.
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}l X l@{}}\toprule
+Simbol & Značenje & Jedinica u SI\\\midrule
+$\lambda$ & valna duljina & m\\
+$f$ & broj oscilacija u sekundi & Hz\\
+$\omega$ & kutna frekvencija & rad/s\\
+$\partial_t u$ & lokalna vremenska promjena & ovisi o $u$ / s\\
+$\partial_x u$ & lokalna prostorna promjena & ovisi o $u$ / m\\
+$E$ & ukupna energija & J\\
+$\mathcal J$ & tok energije po površini u 3D & W/m$^2$\\\bottomrule\end{tabularx}
+\end{center}
+Za idealizirano jedno slobodno skalarno polje u jedinicama $c=1$ valna jednadžba glasi
+\begin{equation}\partial_t^2 u-\partial_x^2u=0.\end{equation}
+Gustoća energije i tok energije slijede iz iste dinamike:
+\begin{equation}\mathcal E=\tfrac12\left[(\partial_tu)^2+(\partial_xu)^2\right],\qquad \mathcal J=-\partial_tu\,\partial_xu.\end{equation}
+Množenjem jednadžbe vala s $\partial_tu$ i korištenjem pravila deriviranja produkta dobivamo lokalni zakon očuvanja
+\begin{equation}\partial_t\mathcal E+\partial_x\mathcal J=0.\end{equation}
+Ako sustav ima periodične rubove, energija koja izlazi na jednom kraju ulazi na drugom. Integriranjem po prostoru ukupna energija ostaje stalna. Ako val ulazi u otvoreno područje, moraju se posebno izmjeriti ulazni i izlazni tokovi.
+\key{Intuicija}{Promjena brzine vala ne mora značiti promjenu njegove energije. Usporavanje, kašnjenje faze, refleksija i prijenos u drugi mod različite su pojave.}
+\chapter{Dvije veličine koje zajedno čine polje}{MODEL / 02}
+Neka su $\phi(x^\mu)$ i $\chi(x^\mu)$ dva realna skalarna polja. Skalar znači da polje ima jednu vrijednost u svakoj točki prostor-vremena. Dva polja mogu međudjelovati, ali nisu unaprijed određena kao električno i gravitacijsko polje.
+Koristimo metriku ravnog prostor-vremena $\eta_{\mu\nu}=\mathrm{diag}(1,-1,-1,-1)$ i Einsteinovu konvenciju zbrajanja po ponovljenom indeksu. U jedinicama $c=1$ definiramo
+\begin{align}
+X&=\partial_\mu\phi\,\partial^\mu\phi, &Y&=\partial_\mu\chi\,\partial^\mu\chi,\\
+Z&=\partial_\mu\phi\,\partial^\mu\chi, &S&=X+Y,\qquad D=XY-Z^2.
+\end{align}
+U jednoj prostornoj dimenziji, primjerice, $X=\dot\phi^2-\phi_x^2$. Vremenska i prostorna derivacija nose različite predznake zbog metrike. $D$ je determinanta Gramove matrice dvaju gradijenata:
+\begin{equation}\mathbf G_{\mathrm{Gram}}=\begin{pmatrix}X&Z\\Z&Y\end{pmatrix},\qquad D=\det\mathbf G_{\mathrm{Gram}}.\end{equation}
+Kada su gradijenti proporcionalni, $D=0$. To ne znači da svi efekti člana koji sadrži $D$ nestaju: druga derivacija akcije po poremećajima može biti nenulta i kad je sama vrijednost $D$ nula.
+\subsection*{Simetrije}
+Ortogonalan zakret dvaju polja mijenja njihove komponente, ali ostavlja trag $S$ i determinantu $D$ nepromijenjenima. Akcija koja ovisi samo o $S,D$ ima unutarnju $O(2)$ simetriju, uključujući refleksiju $\chi\mapsto-\chi$. Također je neovisna o konstantnim pomacima $\phi\mapsto\phi+b_1$, $\chi\mapsto\chi+b_2$.
+\subsection*{Domena matematičke garancije}
+U određenom inercijskom sustavu definira se euklidska norma svih gradijenata
+\begin{equation}B=\sum_{\mu=0}^{3}\big[(\partial_\mu\phi)^2+(\partial_\mu\chi)^2\big]\leq 1.\end{equation}
+Taj uvjet ograničava odabrane pozadine. Sama akcija jest Lorentzov skalar, ali ovaj dovoljni uvjet nije Lorentz-invarijantna domena. U 1+1 dimenziji $D=-(\dot\phi\chi_x-\dot\chi\phi_x)^2\leq0$. U 3+1 dimenzija $D$ općenito može imati oba predznaka.
+\key{Zašto normalizacija?}{Uvođenjem fizikalne skale gradijenata $Q_*$, npr. $S=S_{\rm phys}/Q_*^2$, potrebno je dimenzijski obnoviti i $D$ i gustoću akcije. Projekt još nije odredio $Q_*$ ni stvarnu vezu s mjerenjima; brojevi $0{,}25$ i $0{,}875$ nisu SI vrijednosti.}
+\chapter{Kako je GENESIS konstruirao akciju}{GENERATOR / 03}
+U verziji 0.13 zadana je obitelj klasičnih kinetičkih akcija
+\begin{equation}\boxed{\Lagr=F(S)-aD\,w(S)},\qquad F(S)=\frac S2+aC(S),\quad w=g^4.\end{equation}
+Program je istražio 120 kombinacija. Mijenjao je racionalne korijene $r_1,r_2$ na mreži osmina, dodatni faktor $(1+S)^j$ za $j\in\{0,1\}$ te dvije težine u dovoljnom kriteriju stabilnosti. Cilj je bio maksimizirati najmanji pad kvadrata poprečne brzine na tri odabrane međutočke. Prostor akcija i cilj postavio je istraživač, a program je generirao i rangirao parametre.
+Najbolje rangirani član konačne pretrage glasi
+\begin{align}
+g(S)&=(1+S)(S-\tfrac14)(S-\tfrac78)\\
+&=S^3-\tfrac18 S^2-\tfrac{29}{32} S+\tfrac7{32},\\
+C''(S)&=g(S)^2\left[18g(S)^2+12g'(S)^2+\tfrac18 g''(S)^2\right],\\
+C'(S)&=\int_0^S C''(u)\,\dd u,\qquad C(S)=\int_0^S C'(u)\,\dd u,\\
+a&=\frac{768}{23209}\simeq 0{,}03309.
+\end{align}
+Ove jednadžbe potpuno određuju akciju. Derivacije $g',g''$ su obične derivacije po $S$, ne vremenske derivacije. Korekcija $C$ dobivena je dvostrukim integriranjem polinoma. To omogućuje egzaktno računanje racionalnim koeficijentima.
+\subsection*{Zašto dvije posebne vrijednosti?}
+Ako je $g(r)=0$, tada za $w=g^4$ vrijedi $w(r)=w'(r)=w''(r)=0$. Iz konstrukcije vrijedi i $C''(r)=0$. Stoga u glavnom simbolu jednadžbe nestaju anizotropni članovi. Oba karakteristična moda imaju brzinu $c$ na pozadinama s $S=r$ u definiranoj domeni. Dva unutarnja korijena su $r_1=1/4$ i $r_2=7/8$; treći je $S=-1$ na rubu.
+\key{Nije dovoljno da $D=0$ ili $w=0$}{Glavni simbol ovisi o drugom redu derivacija akcije. Kod obične kvadratne nultočke $w''(r)$ može ostati nenula. Na nehomogenim pozadinama s $D\ne0$ to može spriječiti povratak obaju modova na $c$. Četvrta potencija rješava tu zapreku u navedenoj analitičkoj obitelji; nije opći teorem za sve moguće teorije polja.}
+\chapter{Od Lagrangeove gustoće do jednadžbi gibanja}{VARIJACIJSKI RAČUN / 04}
+Akcija je integral Lagrangeove gustoće po prostor-vremenu, $\mathcal A=\int \Lagr\,\dd^4x$. Fizikalni put u klasičnom modelu zadovoljava uvjet stacionarnosti $\delta\mathcal A=0$. Variranjem $\phi$ uz nestajuće rubne varijacije i integracijom po dijelovima dobivamo Euler--Lagrangeovu jednadžbu
+\begin{equation}\partial_\mu\left(\frac{\partial\Lagr}{\partial(\partial_\mu\phi)}\right)=\frac{\partial\Lagr}{\partial\phi}=0.\end{equation}
+Isto vrijedi za $\chi$. Desna strana je nula zato što akcija nema eksplicitnu ovisnost o vrijednostima polja, nego samo o gradijentima. Primjer lanca deriviranja:
+\begin{align}
+\frac{\partial S}{\partial(\partial_\mu\phi)}&=2\partial^\mu\phi,\\
+\frac{\partial D}{\partial(\partial_\mu\phi)}&=2Y\partial^\mu\phi-2Z\partial^\mu\chi.
+\end{align}
+Označimo $A_S=F'(S)-aDw'(S)$. To je parcijalna derivacija $\Lagr$ po $S$ kada $D$ držimo stalnim. Tada je puni sustav
+\begin{align}
+J_\phi^\mu&=2(A_S-aYw)\partial^\mu\phi+2aZw\partial^\mu\chi,\\
+J_\chi^\mu&=2(A_S-aXw)\partial^\mu\chi+2aZw\partial^\mu\phi,\\
+\boxed{\partial_\mu J_\phi^\mu=0},&\qquad \boxed{\partial_\mu J_\chi^\mu=0}.
+\end{align}
+Zbog produkata gradijenata ovo je nelinearan sustav parcijalnih diferencijalnih jednadžbi. $J^\mu_i$ su struje pomaka polja, a ne električne struje. One imaju očuvane prostorne integrale pri periodičnim ili prikladnim rubnim uvjetima.
+\subsection*{Hessijeva matrica i brzine}
+Hessijeva matrica je matrica drugih derivacija:
+\begin{equation} H_{i\mu,j\nu}=\frac{\partial^2\Lagr}{\partial(\partial_\mu\Phi_i)\,\partial(\partial_\nu\Phi_j)},\qquad \Phi=(\phi,\chi).\end{equation}
+Za kratkovalne, male poremećaje oko pozadine glavni simbol je $H_{i\mu,j\nu}\xi_\mu\xi_\nu$. Dopušteni karakteristični kovektori $\xi$ zadovoljavaju da determinanta tog simbola nestane. To određuje lokalne karakteristične brzine. U nehomogenoj pozadini one ovise o položaju i smjeru širenja; ne određuju same po sebi konačni prijenos energije.
+\key{Razlika između razina}{Puna jednadžba opisuje uzajamni utjecaj polja. Linearizacija dopušta račun malih valova na zadanoj pozadini. Propisana pozadina ne mora biti rješenje jednadžbi bez izvora. To je ključna razlika između pokusa 0.14 i 0.15.}
+\chapter{Stabilnost i granica brzine svjetlosti}{DOKAZ / 05}
+Neka je $H_0=\mathrm{diag}(\eta,\eta)$ slobodna gradijentna Hessijeva matrica. Za model 0.13, na domeni $B\leq1$, konstrukcija daje dovoljni uvjet $\|H-H_0\|_2\leq aH_*$. Egzaktne polinomske granice iz računalnog certifikata su:
+\begin{center}\begin{tabular}{@{}llr@{}}\toprule
+Oznaka & Ograničena funkcija na $[-1,1]$ & Gornja granica apsolutne vrijednosti\\\midrule
+$b_0$ & $w$ & $37/512$\\
+$b_1$ & $w'$ & $43/128$\\
+$b_2$ & $w''$ & $2747/1024$\\
+$c_1$ & $C'$ & $427/256$\\
+$c_2$ & $C''$ & $3401/1024$\\\bottomrule\end{tabular}\end{center}
+\begin{equation}H_*=7b_0+\tfrac{17}{2}b_1+b_2+2c_1+4c_2=\frac{23209}{1024}.\end{equation}
+Zato je $1-aH_*=1/4$. Vremenski blok $K$ i negativni prostorni blok Hessijana pozitivno su definitni s donjom granicom $1/4$. To je lokalna kvadratna energetska rezerva, ne globalni dokaz stabilnosti svakog nelinearnog rješenja.
+Za jedinični prostorni smjer glavni simbol pišemo kao simetrični matrični polinom
+\begin{equation}P(v)=Kv^2-Mv-G,\qquad K>0,\quad G>0.\end{equation}
+Pozitivnost $P(1)$ i $P(-1)$ proizlazi iz kvadratnog identiteta i Youngove nejednakosti, detaljno u dodatku A. Za $|v|>1$ vrijedi
+\begin{equation}P(v)=|v|P(\mathrm{sgn}\,v)+(v^2-|v|)K+(|v|-1)G>0.\end{equation}
+Stoga ondje nema nultih svojstvenih vrijednosti. Uz $K,G>0$, karakteristični korijeni su realni: za eventualni kompleksni korijen pomnožimo jednadžbu s hermitskim konjugatom pripadnog nenultog vektora. Dobije se skalarna kvadratna jednadžba s realnim koeficijentima i pozitivnom diskriminantom.
+\begin{center}\begin{tabularx}{\linewidth}{@{}X r@{}}\toprule
+Provjera iz 0.13 & Rezultat\\\midrule
+Egzaktne granice polinoma, Sturmova provjera & 10/10\\
+Pozadine i smjerovi (numerički uzorak) & 518 / 4144\\
+Prolazi pri zadanoj toleranciji $10^{-9}$ & 4144/4144\\
+Najmanja uzorkovana energetska svojstvena vrijednost & 0,568978\\
+Egzaktne kontrole luminalnog povratka & 40/40\\\bottomrule\end{tabularx}\end{center}
+\key{Doseg dokaza}{Lokalne karakteristike na ograničenoj domeni nisu dokaz kvantne konzistentnosti, UV dovršenja, opće globalne egzistencije ni fizičke realizacije. Numerički uzorak samo dodatno kontrolira analitičku konstrukciju.}
+\chapter{Brzina uzdužnog i poprečnog moda}{LINEARIZACIJA / 06}
+Za homogenu vremensku pozadinu neka je $\dot{\vect\Phi}_0=\sqrt S\,\vect n$ s jediničnim vektorom $\vect n=(\cos\theta,\sin\theta)$. Prostorni gradijenti pozadine nestaju i $D=0$. Uzdužni mod paralelan je $\vect n$, a poprečni mu je okomit u prostoru polja. Ovdje se ne misli na prostornu polarizaciju elektromagnetskog vala.
+Definiramo projektor $P_n=\vect n\vect n^T$. Razvoj akcije do drugog reda u poremećaju $\vect q$ daje matrice
+\begin{align}K&=2F'I+4SF''P_n,\\G&=2F'I-2aSw(I-P_n).\end{align}
+Za Fourierov val s valnim brojem $k$ vrijedi $\omega^2K\vect q=k^2G\vect q$ kad su koeficijenti stalni. Njihove svojstvene vrijednosti daju
+\begin{equation}\boxed{v_\parallel^2=\frac{F'}{F'+2SF''}},\qquad \boxed{v_\perp^2=1-\frac{aSw}{F'}}.\end{equation}
+\fig{speeds}{0.97}{Slika 1. Brzine iz odabrane akcije 0.13; dvije unutarnje luminalne vrijednosti označene su isprekidanim crtama.}
+\fig{small_dip}{0.91}{Slika 2. Uvećan prikaz malog pada kvadrata poprečne brzine; na korijenima je pad točno nula u matematičkom modelu.}
+\chapter{Zašto različite brzine omogućuju konverziju?}{FAZA / 07}
+Zamislimo dva neovisna oscilatora iste početne faze. Ako imaju različite frekvencije, njihova se fazna razlika povećava. U prostoru dvaju polja oscilatorni modovi su povezani s orijentacijom pozadine. Razlika faza može promijeniti izlazni sastav vala kad se promatra u izvornoj bazi $(\phi,\chi)$.
+\begin{equation}\Delta\varphi=\Delta\omega\,T=k(v_\perp-v_\parallel)T.\end{equation}
+U idealnom modelu jedinične energijske normalizacije, bez refleksije, pojačanja i dodatne dinamike rampi, rotiramo bazu kutom $\theta$:
+\begin{equation}R(\theta)=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}.\end{equation}
+Ako početni val ima vektor $(1,0)^T$, onda nakon faznog razvoja i povratka u početnu bazu
+\begin{equation}\vect q_{\rm out}=R(\theta)\begin{pmatrix}e^{-i\omega_\parallel T}&0\\0&e^{-i\omega_\perp T}\end{pmatrix}R(\theta)^T\begin{pmatrix}1\\0\end{pmatrix}.\end{equation}
+Druga komponenta proporcionalna je $\sin\theta\cos\theta(e^{-i\omega_\parallel T}-e^{-i\omega_\perp T})$. Kvadrat njezine apsolutne vrijednosti daje idealizirani udio
+\begin{equation}\boxed{\eta_\chi=\sin^2(2\theta)\sin^2(\Delta\varphi/2)}.\end{equation}
+Potpuna konverzija u toj aproksimaciji nastaje kad $\theta=45^\circ$ i $\Delta\varphi=(2n+1)\pi$. Ako je $\theta=0$, ili su brzine cijelo vrijeme jednake, nema ovakve konverzije.
+\begin{center}\begin{tabular}{@{}lll@{}}\toprule
+$\theta$ & $\Delta\varphi$ & Idealni $\eta_\chi$\\\midrule
+$0^\circ$ & $\pi$ & 0\\
+$22{,}5^\circ$ & $\pi$ & $1/2$\\
+$45^\circ$ & $\pi/2$ & $1/2$\\
+$45^\circ$ & $\pi$ & 1\\
+$45^\circ$ & $2\pi$ & 0\\\bottomrule\end{tabular}\end{center}
+\key{Poznata analogija}{Ovo je matematički analogno faznoj retardaciji u dvolomnoj optici, osobito poluvalnoj pločici. Takav fazni mehanizam je poznat; posebnost istraživanja je zadana hipotetska akcija i njezine luminalne vrijednosti, ne samo postojanje fazne konverzije.}
+Stvarna simulacija 0.14 koristi matricu $K$ i $G$ te puni kanonski razvoj; gornja formula služi razumijevanju, ne zamjeni numeričkog rješenja.
+\chapter{Upravljani pokus: GENESIS 0.14}{NUMERIČKA METODA / 08}
+Linearni kompleksni Fourierov mod ima kvadratnu Lagrangeovu funkciju
+\begin{equation}L_2=\tfrac12(\dot q^\dagger K\dot q-k^2 q^\dagger Gq).\end{equation}
+Za realno polje kompleksna amplituda predstavlja par konjugiranih Fourierovih komponenti. Kanonski impuls $p=K\dot q$ daje jednadžbe, valjane i za vremenski promjenjiv $K$:
+\begin{equation}\boxed{\dot q=K^{-1}p,\qquad \dot p=-k^2Gq.}\end{equation}
+U početku je $S=1/8$, $\theta=0$, a pozitivnofrekvencijski val u $\phi$ normaliziran je na energiju 1. U 0.14 propisano je pet etapa: podizanje $S$, rotacija, plato, povratna rotacija, podizanje $S$ do $15/16$. Svaka rampa ima trajanje 16. Za rampu od $A$ prema $B$ koristi se glatka funkcija $h(t)=[1-\cos(\pi t/16)]/2$, pa su parametri $(1-h)A+hB$.
+\fig{profile}{0.98}{Slika 3. Upravljana pozadina. Kut je u prostoru polja, ne u fizičkom prostoru. Rampa najprije prelazi $S=1/4$, a posljednja $S=7/8$.}
+\begin{center}\begin{tabularx}{\linewidth}{@{}X r@{}}\toprule
+Odabrani parametar & Vrijednost\\\midrule
+Valni broj $k_0$ & $2\pi$\\
+Jakost platoa & 0,75\\
+Kut platoa & $45^\circ$\\
+$v_\parallel$, $v_\perp$ pri $S=0{,}75$ & 0,99605887; 0,99999646\\
+Idealno poluvrijeme faznog otklona $\pi/(k|\Delta v|)$ & 126,981\, (približno)\\
+Odabrano trajanje platoa & 107,93406839\\
+Ukupno trajanje (četiri rampe i plato) & 171,93406839\\\bottomrule\end{tabularx}\end{center}
+Pretraženo je osam jakosti platoa, 401 trajanje po skupu i dodatne kontrole kuta. Rampama se integrira metodom DOP853, a plato se rješava egzaktnom matričnom formulom oscilatora s konstantnim koeficijentima. Optimalno trajanje ovisi o fazi koju val skupi i za vrijeme rampi; zato se razlikuje od idealnih 126,98.
+\chapter{Rezultat pretvorbe i kontrolni pokusi}{REZULTATI 0.14 / 09}
+\fig{conversion}{0.99}{Slika 4. Udio izlazne energije u dvama poljima ovisno o duljini platoa. Ovo nije jedna putanja u vremenu, nego niz dovršenih simulacija s različitim trajanjem.}
+\begin{center}\begin{tabularx}{\linewidth}{@{}X r@{}}\toprule
+Izlazna veličina & Vrijednost\\\midrule
+$E_\phi$ & 0,00006378439193\\
+$E_\chi$ & 1,00082860458441\\
+$E_{\rm out}$ & 1,00089238897634\\
+$E_\chi/E_{\rm out}$ & 99,99362725\,\%\\\bottomrule\end{tabularx}\end{center}
+Dijagonalnost $K$ i $G$ na ulazu i izlazu dopušta nedvosmisleno pridruživanje kvadratne energije komponentama. Tijekom rotacije pojavljuju se miješani članovi pa se ne može proizvoljno tvrditi da je točno određeni postotak u svakom polju u svakom trenutku.
+\subsection*{Kontrole i odabir}
+\begin{center}\begin{tabularx}{\linewidth}{@{}X l@{}}\toprule
+Kontrola & Izlazni udio $\chi$\\\midrule
+Pozadina ne rotira & 0 (do zaokruživanja)\\
+Rotacija pri $S=1/4$, gdje $K=G=2F'I$ & 0 (do zaokruživanja)\\
+Rotacija pri $S=0{,}75$ uz odabrano trajanje & 99,9936\,\%\\\bottomrule\end{tabularx}\end{center}
+Prva kontrola potvrđuje da bez miješanja nema konverzije. Druga je posebno važna: u izotropnoj točki nema razlike brzina, pa sam zakret označavanja pozadine ne može uzrokovati prijenos. Pretraga je birala plato s najranijim uzorkovanim postizanjem najmanje 99\,\%, zatim najbolje uzorkovano trajanje za taj plato. Nije riječ o dokazu globalnog optimuma.
+\key{Što je izmjereno?}{Ovo je udio valne energije na izlazu, ne omjer korisne energije uređaja prema svim njegovim ulazima. Simulacija nema vanjski trošak izrade ni održavanja pozadine.}
+\chapter{Zakon očuvanja: gdje ulazi vanjska energija?}{ENERGIJSKA BILANCA / 10}
+Za linearni mod definiramo kvadratnu energiju
+\begin{equation}E_2=\tfrac12\left(p^\dagger K^{-1}p+k^2q^\dagger Gq\right).\end{equation}
+Deriviranjem i korištenjem kanonskih jednadžbi članovi s $\dot p$ i $\dot q$ međusobno se poništavaju. Preostaje eksplicitna vremenska ovisnost matrica:
+\begin{equation}\boxed{\frac{\dd E_2}{\dd t}=\tfrac12\big(-\dot q^\dagger\dot K\dot q+k^2q^\dagger\dot Gq\big).}\end{equation}
+Kad su $K,G$ stalni, energija vala je stalna. Za propisanu vremensku pozadinu integral desne strane predstavlja neto rad na linearnim poremećajima, $W_{\rm ext}$. To nije puni rad koji zahtijeva izvor pozadine.
+\fig{work}{0.98}{Slika 5. Promjena energije vala na krajevima etapa. Na platou energija ostaje stalna. Izvor može rad obavljati u oba smjera.}
+\begin{center}\begin{tabularx}{\linewidth}{@{}X r@{}}\toprule
+Etapa & Neto rad na valu\\\midrule
+Rampa 1 & $-0{,}00304994910824$\\
+Rampa 2 & $+0{,}00195546537425$\\
+Plato & 0 (do numeričkog zaokruživanja)\\
+Rampa 3 & $+0{,}00198539217203$\\
+Rampa 4 & $+0{,}00000148055173$\\\midrule
+$W_{\rm ext}$ & $+0{,}00089238898978$\\
+$E_{\rm out}-E_{\rm in}-W_{\rm ext}$ & $-1{,}34\times10^{-11}$\\\bottomrule\end{tabularx}\end{center}
+Bilanca je numerički konzistentna. Izlazna energija vala malo je veća od početne jer je vanjska pobuda obavila pozitivan neto rad. Da bismo govorili o energetskoj učinkovitosti realnog pretvarača, trebamo uzeti u obzir rad na pozadini, energiju izvora, gubitke, ulazni i izlazni tok te regeneraciju pozadine.
+\chapter{Valni paket: što ako val nije jedne frekvencije?}{SPEKTAR / 11}
+Valni paket je superpozicija Fourierovih komponenti. Ako je sustav prostorno homogen i lineariziran, različiti valni brojevi razvijaju se neovisno. U pokusu 0.14 integrirano je 121 komponenti za $k/k_0$ od 0,4 do 1,6 u koraku 0,01. Za svaku se koristi isti kontrolni profil, bez ponovnog prilagođavanja platoa.
+\fig{bandwidth}{0.98}{Slika 6. Konverzija pojedinačnih komponenti. Vrh je blizu središnje frekvencije; fazni otklon se mijenja s valnim brojem.}
+Za diskretne ulazne spektralne energijske težine $w_i$, normalizirane tako da $\sum_iw_i=1$, definiran je ukupni udio
+\begin{equation}\eta_{\rm paket}=\frac{\sum_iw_iE_{\chi,i}}{\sum_iw_i(E_{\phi,i}+E_{\chi,i})}.\end{equation}
+Težine se dobivaju iz Gaussove funkcije omjera valnog broja, uz polovične težine na krajevima mreže. Tablica prikazuje rezultat po zadanim relativnim RMS širinama.
+\begin{center}\begin{tabular}{@{}lr@{}}\toprule
+Zadana relativna širina spektra & Udio izlazne energije u $\chi$\\\midrule
+1\,\% & 99,9692\,\%\\
+5\,\% & 99,3870\,\%\\
+10\,\% & 97,6109\,\%\\
+20\,\% & 91,2963\,\%\\\bottomrule\end{tabular}\end{center}
+Širi spektar daje slabiju konverziju jer sve komponente ne skupe jednaku relativnu fazu. Pri širini 1\,\% korak diskretizacije je grub, a pri većim širinama konačni interval odsijeca repove Gaussove funkcije. Ovi rezultati stoga nisu dokaz kontinuiranog limesa. Ne uključuju raspršenje na prostornim granicama, materijalne gubitke ili mjerni šum.
+\key{Praktična lekcija}{Skoro 100\,\% konverzije jedne frekvencije ne jamči 100\,\% za signal s velikom širinom pojasa. Konverzija je osjetljiva na fazu, a ne samo na lokalnu vrijednost brzine.}
+\chapter{Može li sam val izazvati promjenu pozadine?}{GENESIS 0.15 / EGZAKTNA ZAPREKA / 12}
+Pitanje je može li se vanjska pobuda iz 0.14 potpuno ukloniti. Prvo promatramo homogenu pozadinu bez valova. Kako $D=0$, prostorne derivacije nestaju, a jednadžbe struja svode se na
+\begin{equation}\frac{\dd}{\dd t}\big(2F'(S)\dot{\vect\Phi}_0\big)=0.\end{equation}
+Kanonski impuls je konstantan. Budući da je $F'>0$ na dopuštenoj domeni, smjer vektora brzine pozadine ne može se sam zakretati. Pozitivna Hessijeva matrica daje lokalnu jednoznačnost veze impulsa i brzine, pa homogeno rješenje bez izvora ima stalnu brzinu pozadine. Propisani profil iz 0.14 zato zahtijeva izvor (ili drugi dinamički mehanizam koji nije dio tog homogenog sustava).
+\subsection*{Egzaktna zapreka spontanom nastanku $\chi$}
+Sada dopustimo nehomogeni $\phi$. Ako je $\chi(x,0)=0$ i $\dot\chi(x,0)=0$, onda konfiguracija $\chi\equiv0$ ima $Y=Z=D=0$. U punim jednadžbama iz poglavlja 4 vrijedi $J_\chi^\mu=0$, a preostala jednadžba glasi
+\begin{equation}\partial_\mu\big(2F'(X)\partial^\mu\phi\big)=0.\end{equation}
+Drugo polje zato nije izvorno prisiljeno na nenulto stanje. Ako je evolucija glatka i jednoznačna, točno nulto drugo polje ostaje nulto. Rezultat slijedi iz refleksijske simetrije, ne iz male vrijednosti parametra $a$.
+\subsection*{Što ako već postoji malena pobuda?}
+Na proizvoljnoj pozadini čistog $\phi$ razvoj do drugog reda po $\chi$ daje
+\begin{equation}\Lagr_{\chi,2}=(F'(X)-aXw(X))\,\partial_\mu\chi\,\partial^\mu\chi+a w(X)(\partial_\mu\phi\,\partial^\mu\chi)^2.\end{equation}
+To jest linearna jednadžba za mali $\chi$, ali s koeficijentima koje određuje potencijalno nehomogeni, vremenski promjenjivi val $\phi$. Zato se mogućnost parametarskog pojačanja nenulte pobude ne može općenito isključiti iz simetrije. Potrebno je testirati stabilnost, fazno usklađivanje i povratni utjecaj na $\phi$.
+\key{Precizna tvrdnja}{Bez vanjskog izvora, točno prazno drugo polje ne nastaje samo od sebe u klasičnoj glatkoj dinamici s jednoznačnim rješenjem. Taj dokaz ne isključuje pojačanje već postojeće perturbacije, drugačije početne pozadine ili kvantne procese, koji ovdje nisu modelirani.}
+\chapter{Kako je izvedena zatvorena nelinearna simulacija}{GALERKINOVA METODA / 13}
+U 1+1 dimenziji definiramo $\vect v=\partial_t\vect\Phi$, $\vect z=\partial_x\vect\Phi$, $W=v_\phi z_\chi-v_\chi z_\phi$. Tada $S=|\vect v|^2-|\vect z|^2$, $D=-W^2$ i
+\begin{equation}\Lagr=F(S)+aW^2w(S).\end{equation}
+Umjesto propisivanja pozadine, oba polja razvijamo iz punog Lagrangiana, na periodičnom intervalu $x\in[0,1]$. Konačnu Fourierovu bazu činimo od $b_0=1$, $b_{2j-1}=\sqrt2\cos(2\pi jx)$ i $b_{2j}=\sqrt2\sin(2\pi jx)$ za $j=1,\dots,N$. Koeficijenti ovise o vremenu:
+\begin{equation}\vect\Phi(x,t)=\sum_{j=0}^{2N}b_j(x)\vect Q_j(t).\end{equation}
+Nulti mod $\vect Q_0$ jest dinamička homogena komponenta; nije nametnut. Prostorne derivacije dobivamo deriviranjem baze. Za diskretiziranu akciju $L_d=\langle\Lagr\rangle$ Euler--Lagrange daje
+\begin{equation}\frac{\dd}{\dd t}\langle b_i\Lagr_{\vect v}\rangle=\langle b_i'\Lagr_{\vect z}\rangle.\end{equation}
+Raščlanjivanjem vremenske derivacije dobivamo linearni sustav za ubrzanja $\ddot Q_{j,\beta}$ u svakom koraku ODE integracije:
+\begin{align}M_{i\alpha,j\beta}&=\langle b_i b_j\Lagr_{v_\alpha v_\beta}\rangle,\\
+R_{i\alpha}&=\langle b_i'\Lagr_{z_\alpha}-b_i\Lagr_{v_\alpha z_\beta}\,\partial_x v_\beta\rangle,\\
+M\ddot Q&=R.\end{align}
+Prosjek $\langle\cdot\rangle$ računa se na jednoliko raspoređenim točkama. U skripti su analitičke derivacije uspoređene s Hessijanom 0.13 na 80 pozadina (maksimalna razlika $2{,}22\times10^{-16}$), a prve derivacije kontrolirane centralnim konačnim razlikama (maks. $2{,}43\times10^{-11}$). To je provjera implementacije, ne neovisan fizikalni pokus.
+\subsection*{Početni uvjeti}
+\begin{align}
+\phi(x,0)&=\tfrac A{k_0}\cos(k_0x), &\dot\phi(x,0)&=\sqrt{S_0}+Av_\parallel\sin(k_0x),\\
+\chi(x,0)&=\tfrac{A\epsilon}{k_0}\cos(k_0x), &\dot\chi(x,0)&=\pm A\epsilon v_\perp\sin(k_0x).
+\end{align}
+$A$ je amplituda prostornog gradijenta, $\epsilon$ relativna početna amplituda drugog polja, $k_0=2\pi$. Brzine su iz referentne homogene pozadine $S_0$. Predznak minus mijenja smjer putovanja drugog vala. Integrira se DOP853, do $T=110$, s 401 spremljenim vremenom. Koriste se $N=2$ ili $3$, 96 ili 128 kvadraturnih točaka; to nije puna kontinuirana PDE simulacija.
+\chapter{Zatvorena energijska bilanca i mjerenje udjela}{DIJAGNOSTIKA / 14}
+U nelinearnom modelu ukupna energija (prostorni prosjek na periodi duljine 1) jest
+\begin{equation}E=\left\langle\vect v\cdot\Lagr_{\vect v}-\Lagr\right\rangle.\end{equation}
+Puna jednadžba $\partial_t\Lagr_{\vect v}+\partial_x\Lagr_{\vect z}=0$ daje
+\begin{align}\partial_t\mathcal E&=\vect v\cdot\partial_t\Lagr_{\vect v}-\Lagr_{\vect z}\cdot\partial_x\vect v\\
+&=-\partial_x(\vect v\cdot\Lagr_{\vect z}).\end{align}
+Zato je $\mathcal J=\vect v\cdot\Lagr_{\vect z}$ energijski tok. Na periodičnom intervalu $\dd E/\dd t=0$. Iz pomakne i rotacijske simetrije proizlaze dodatne očuvane veličine
+\begin{equation}\vect P=\langle\Lagr_{\vect v}\rangle,\qquad Q_{O(2)}=\langle\phi\,p_\chi-\chi\,p_\phi\rangle.\end{equation}
+Ove veličine nisu proizvoljno nametnute numerički; služe kontroli razvoja. U interakciji nelinearnog sustava ne postoji jedinstvena podjela ukupne energije na dva polja bez dodatne konvencije. Zato se za nenulte prostorne modove upotrebljava \emph{dijagnostička} kvadratna energija oko referentne homogene pozadine $S_0$:
+\begin{equation}e_i^{\rm ref}=\tfrac12\left(K_{ii}(S_0)\sum_{j>0}\dot Q_{j,i}^2+G_{ii}(S_0)\langle(\partial_x\Phi_i)^2\rangle\right).\end{equation}
+Dijagnostički udio je $f_\chi=e_\chi^{\rm ref}/(e_\phi^{\rm ref}+e_\chi^{\rm ref})$. On mjeri valne, ne homogene komponente. Ukupna očuvana energija $E$ uključuje pozadinu, valove i interakciju. Ta dva izraza zato ne smijemo izjednačiti.
+\fig{drift}{0.98}{Slika 7. Odstupanje ukupne nelinearne energije u tri pokusa. Os je pomnožena s $10^{10}$; drift je numerički malen.}
+\key{Provjera nije dokaz konvergencije}{Malen drift očuvanih veličina potvrđuje dosljednost integracije konačnog modela, ali sam po sebi ne jamči da dovoljno harmonika opisuje punu PDE evoluciju. Potrebni su dodatni testovi prostorne rezolucije, vremena i inicijalnih uvjeta.}
+\chapter{Rezultati bez vanjske pobude}{USPOREDBA / 15}
+U osnovnom panelu $S_0=0{,}75$ provedeno je pet pokusa. Tablica prikazuje dijagnostički udio $f_\chi$ kao bezdimenzijski omjer, ne kao postotak. $B_{\max}$ je najveći zabilježeni kvadrat euklidske norme gradijenata na spremljenoj mreži i vremenima.
+\begin{center}\small\begin{tabular}{@{}rrrrrr@{}}\toprule
+$N$ & $A$ & $\epsilon$ & $f_\chi(0)$ & $f_\chi(110)$ & $B_{\max}$\\\midrule
+2 & 0,03 & 0 & 0 & 0 & 0,80375\\
+2 & 0,03 & 0,001 & $9{,}99992\cdot10^{-7}$ & $1{,}00001\cdot10^{-6}$ & 0,80375\\
+2 & 0,06 & 0,001 & $9{,}99992\cdot10^{-7}$ & $9{,}99984\cdot10^{-7}$ & 0,86099\\
+2 & 0,06 & 0,01$^*$ & $9{,}99893\cdot10^{-5}$ & $9{,}99843\cdot10^{-5}$ & 0,86099\\
+3 & 0,06 & 0,001 & $9{,}99992\cdot10^{-7}$ & $9{,}99900\cdot10^{-7}$ & 0,87834\\\bottomrule\end{tabular}\par\smallskip\footnotesize $^*$ Suprotan početni smjer putovanja drugog vala.\end{center}
+\fig{seed}{0.82}{Slika 8. Promjena udjela drugog polja u milijuntim dijelovima vlastitog početnog udjela (ppm). Velika vizualna promjena na uvećanoj osi ne predstavlja značajan prijenos. Nulti slučaj izostavljen je jer relativni omjer nije definiran.}
+Najveći uzorkovani kut zakreta homogene brzine u pet pokusa iznosio je samo $3{,}13\times10^{-7}$ rad, u slučaju s $\epsilon=0{,}01$. Najveće odstupanje ukupne energije bilo je $1{,}15\times10^{-10}$, a norme očuvanog impulsa $3{,}46\times10^{-11}$. S tri harmonika rezultat ostaje kvalitativno isti, iako se detaljni prostorni raspon razlikuje.
+\fig{domain}{0.69}{Slika 9. Uzorkovani minimum i maksimum lokalnog $S$ za $A=0{,}06$, $\epsilon=0{,}001$. Pozadina se mijenja zbog vala, ali ne razvija upravljanu rotaciju.}
+\chapter{Što ako sam val prelazi luminalnu plohu?}{DODATNI POKUS / 16}
+Osnovni pokusi bili su usred područja između dviju posebnih vrijednosti. Zato su dodana dva testa s početnom homogenom vrijednošću blizu pojedinog korijena. Nelinearna dinamika i valni gradijenti sada stvaraju lokalni raspon $S(x,t)$ koji obuhvaća korijen. U oba slučaja drugo polje ima početnu amplitudu $\epsilon=0{,}001$, zadržavaju se tri prostorna harmonika i integrira do $T=110$.
+\fig{crossings}{0.99}{Slika 10. Raspon lokalnog $S$ i luminalni korijen. Na svih 401 spremljenih trenutaka u svakom pokusu uzorkovane su vrijednosti s obje strane pripadnog korijena. To nisu praćene putanje pojedinačnih valnih zraka.}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}Xrr@{}}\toprule
+Veličina & Donji korijen & Gornji korijen\\\midrule
+$S_0$ & 0,30 & 0,85\\
+$A$ & 0,07 & 0,03\\
+Luminalna vrijednost & 0,25 & 0,875\\
+Uzorkovani raspon $S$ & 0,22333--0,37842 & 0,78473--0,91932\\
+Najveći $B$ & 0,38867 & 0,92216\\
+$f_\chi(0)$ & $9{,}99999\cdot10^{-7}$ & $9{,}99999\cdot10^{-7}$\\
+$f_\chi(110)$ & $9{,}99970\cdot10^{-7}$ & $1{,}00007\cdot10^{-6}$\\
+Najveći drift $E$ & $2{,}61\cdot10^{-11}$ & $4{,}53\cdot10^{-11}$\\\bottomrule\end{tabularx}\end{center}
+Lokalni prelazak preko korijena jest postignut bez izvora, ali ne dolazi do značajnog povećanja dijagnostičkog udjela $\chi$. U gornjem slučaju najveći zabilježeni udio iznosio je približno $0{,}0001000072\,\%$ ukupne referentne valne energije, u odnosu na početnih $0{,}0000999999\,\%$. To nije dokaz relevantnog pojačanja.
+\key{Novi zaključak iz pokusa}{Promjena jakosti $S$ koju proizvodi sam val nije dovoljna da reproducira vanjski zakret i faznu konverziju iz 0.14. U sedam odabranih zatvorenih pokusa nema značajne samostalne konverzije. Zaključak za proizvoljne pozadine, druge valne brojeve i dulja vremena ostaje otvoren.}
+\chapter{Što još ne znamo: od vremena prema stvarnom prolasku}{ISTRAŽIVAČKI PLAN / 17}
+Dosadašnja verzija 0.14 opisuje \emph{vremensku} modulaciju prostorno homogene pozadine. U takvom linearnom problemu $k$ je očuvan jer je prostor homogen, ali se frekvencija može mijenjati. Stvarni prolaz kroz stacionarni prostorni sloj drukčiji je: vrijeme je homogeno pa se čuva frekvencija $\omega$, dok se lokalni valni broj mijenja. Refleksija i transmisija moraju biti dio rješenja.
+Za jednostavnu stacionarnu pozadinu bez miješanih vremensko-prostornih članova, valna jednadžba je
+\begin{equation}K(x)\partial_t^2q-\partial_x[G(x)\partial_xq]=0.\end{equation}
+Pri $q(x,t)=u(x)e^{-i\omega t}$ dobiva se
+\begin{equation}\partial_x(G u')+\omega^2K u=0.\end{equation}
+Za realne simetrične $K,G$ očuvani prosječni tok realnog harmonijskog vala jest $\overline{\mathcal J}=\tfrac{\omega}{2}\operatorname{Im}(u^\dagger G u')$. Na sučelju bez singularnog izvora spajaju se $u$ i $Gu'$. Potrebno je razdvojiti incidente, reflektirane i transmitirane modove, te izračunati udio toka u drugom polju. Puni GENESIS model s prostornim gradijentima može imati i miješani blok Hessijana; tada ovaj pojednostavljeni sustav nije dovoljan.
+\subsection*{Što bi bio smislen idući test?}
+\begin{enumerate}[leftmargin=*,itemsep=3pt]
+\item Naći stvarno rješenje punih jednadžbi s promjenjivim gradijentima, bez umjetno propisanog $\theta(t)$, ili jasno uključiti dinamiku izvora.
+\item Na čistoj pumpi $\phi$ ispitati linearnu stabilnost malog $\chi$ iz jednadžbe u poglavlju 12; kod periodične pozadine izračunati Floquetove multiplikatore. Tražiti rast i odgovarajuću faznu rezonanciju.
+\item Proširiti nelinearne simulacije na više valnih brojeva, suprotno putujuće valove, lokalizirane pakete i veće $N$. Kontrolirati gradijente, energiju i konvergenciju.
+\item Ako se nađe konverzija, povezati normalizirani model s fizikalnim skalama i mjerljivim poljima. Usporediti s poznatim spregnutim modovima i optičkim konverterima.
+\end{enumerate}
+\key{Otvorena pitanja za katalog}{G015-U01: parametarska nestabilnost nenulte pobude. G015-U02: izvorno konzistentan prostorni pretvarač. G015-U03: dimenzijska skala i fizikalna realizacija. Nijedno nije zatvoreno potvrđenim rezultatom.}
+\chapter{Dodatak A: detalji dokaza svjetlosnog stošca}{NAPREDNA MATEMATIKA / 18}
+Ovdje slijedi obrazloženje pozitivnosti glavnog simbola na svjetlosnim kovektorima za model 0.13. Poljski prostor možemo ortogonalno zakrenuti tako da testirana polarizacija djeluje samo na prvi gradijent. Za nul-kovektor $\ell$ vrijedi $\ell\cdot\ell=0$. Ako se prvi gradijent mijenja kao $\partial\phi\mapsto\partial\phi+\varepsilon\ell$, označimo $z=\partial\phi\cdot\ell$, $u=\partial\chi\cdot\ell$. Tada
+\begin{align}X(\varepsilon)&=X+2z\varepsilon,\quad Y(\varepsilon)=Y,\quad Z(\varepsilon)=Z+u\varepsilon,\\S(\varepsilon)&=S+2z\varepsilon,\\D(\varepsilon)&=D+2(Yz-Zu)\varepsilon-u^2\varepsilon^2.
+\end{align}
+Uvrstimo u $\Lagr=S/2+aC(S)-aDg(S)^4$ i izdvojimo koeficijent drugog reda u $\varepsilon$. Za $C''=g^2\mathcal K$ dobiva se identitet
+\begin{align}\frac{[\varepsilon^2]\Lagr}{a}&=(g^2u+8Zgg'z)^2\\&\quad+g^2z^2\big[2\mathcal K-16Ygg'-2D(12(g')^2+4gg'')-64Z^2(g')^2\big].\end{align}
+Oznaka $[\varepsilon^2]\Lagr$ znači koeficijent uz $\varepsilon^2$ u Taylorovu razvoju, tj. polovinu odgovarajućeg drugog usmjerenog deriviranja. Za $B\leq1$ vrijedi $|Y|\leq1, |Z|\leq1/2, |D|\leq1/4$. Posljednja granica slijedi iz Lagrangeova identiteta za Gramovu determinantu i euklidske norme vanjskog produkta. Za dovoljnu pozitivnost uglate zagrade tražimo
+\begin{equation}\mathcal K\geq8|gg'|+11(g')^2+|gg''|.\end{equation}
+Youngova nejednakost $2|ab|\leq t a^2+b^2/t$ za $t>0$ daje konstrukciju
+\begin{equation}\mathcal K=(4t+u_*/2)g^2+(11+4/t)(g')^2+(g'')^2/(2u_*),\end{equation}
+za pozitivne parametre $t,u_*$. Odabrani parametri su $t=u_*=4$. Prvi član identiteta jest kvadrat, a drugi je nenegativan. Zato je simbol pozitivan semidefinitan na oba svjetlosna kovektora.
+\textbf{Energetska granica.} S obzirom na normu $B\leq1$, gradijenti $dS,dD$ imaju norme najviše 2, a Hessijani $d^2S,d^2D$ norme najviše 2 i 7. Primjenom lančanog pravila na $D w(S)$ dobije se procjena iz poglavlja 5. Racionalne granice iz tablice potvrđene su na intervalu $[-1,1]$ pomoću Sturmovih certifikata. Ovaj dokaz daje dovoljan, ne nužno optimalan uvjet.
+\chapter{Dodatak B: simboli i matematički operatori}{KAZALO OZNAKA / 19}
+\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule
+Oznaka & Značenje u ovom udžbeniku\\\midrule
+$\phi,\chi$ & dva realna skalarna polja\\
+$\Phi$ & vektor polja $(\phi,\chi)^T$\\
+$\partial_\mu$ & parcijalna derivacija po koordinati prostor-vremena\\
+$\eta_{\mu\nu}$ & Minkowskijeva metrika predznaka $(+,-,-,-)$\\
+$X,Y,Z,S,D$ & kinetičke invarijante i Gramova determinanta\\
+$B$ & kvadrat euklidske norme gradijenata u odabranom okviru\\
+$F,C,g,w,a$ & funkcije i bezdimenzijski parametar akcije\\
+$\Lagr,\mathcal A$ & Lagrangeova gustoća i akcija\\
+$J_i^\mu$ & struja pomakne simetrije polja $i$\\
+$H$ & Hessijan akcije po gradijentima\\
+$K,G$ & vremenska i prostorna matrica lineariziranog vala\\
+$P_n$ & ortogonalni projektor na smjer pozadine\\
+$\theta$ & kut u unutarnjem prostoru polja\\
+$\omega,k$ & kutna frekvencija i valni broj\\
+$q,p$ & amplituda i kanonski impuls Fourierova moda\\
+$E_2,E$ & kvadratna energija perturbacije i puna nelinearna energija\\
+$e_i^{\rm ref},f_\chi$ & referentna dijagnostika valne energije i udio\\
+$W$ & determinantni izraz gradijenata u 1+1 dimenziji\\
+$W_{\rm ext}$ & neto rad na linearnom valu pri vanjskom upravljanju\\
+$Q_j,N$ & Fourierovi koeficijenti i broj zadržanih harmonika\\
+$A,\epsilon$ & amplituda gradijenta i relativna amplituda početnog $\chi$\\
+$\langle\cdot\rangle$ & prostorni prosjek po jednoj periodi\\
+$\dagger$ & hermitski konjugat (transponiranje i kompleksno konjugiranje)\\
+$\det$ & determinanta; nula znači da matrica ima nenulti nul-vektor\\
+$\|\cdot\|_2$ & euklidska norma vektora ili inducirana operatorska norma matrice\\
+$\delta$ & mala varijacija, npr. $\delta\mathcal A=0$\\
+$\prime$ & derivacija po argumentu funkcije, u $F'$ po $S$\\
+$\dot{\ }$ & vremenska derivacija\\
+\bottomrule\end{tabularx}
+\chapter{Dodatak C: kako ponoviti istraživanje}{KOD I PROVJERE / 20}
+Uz udžbenik isporučuje se ZIP s povijesnim paketom 0.14, izvornim kodom 0.15, JSON rezultatima, grafovima i sažetkom otvorenih pitanja. Ovisnosti su Python 3, NumPy, SymPy i SciPy (za grafove Matplotlib). U raspakiranom paketu prethodne mape moraju stajati jedna uz drugu.
+\begin{verbatim}
+# Raspakiraj DRNAS_GENESIS_0.15.0.zip.
+# Izvorni paket 0.14 već je uključen u korijenu.
+# Nove skripte su u GENESIS_wave_0_15/.
+cd GENESIS_wave_0_15
+python audit_local.py
+python self_wave.py 110
+python root_crossings.py
+\end{verbatim}
+\textbf{Datoteke izvornog pokusa 0.14:} \texttt{wave\_transfer.py}, \texttt{wave\_results.json}, \texttt{bandwidth.py}, \texttt{bandwidth\_results.json}.\par
+\textbf{Datoteke 0.15:} \texttt{self\_wave.py}, \texttt{self\_results.json}, \texttt{root\_crossings.py}, \texttt{root\_results.json}, \texttt{audit\_local.py}, \texttt{audit.json}. U JSON-u su spremljene početne i završne vrijednosti, krivulje i kontrolne veličine. Za osnovni panel $S_0=0{,}75$ je zadana vrijednost ako nije posebno zapisana u starijem rezultatu.
+\begin{center}\begin{tabularx}{\linewidth}{@{}X X@{}}\toprule
+Kontrola & Što treba provjeriti\\\midrule
+Derivacije akcije & slaganje Hessijana i konačnih razlika\\
+Refleksijska simetrija & slučaj $\epsilon=0$ ostaje nula\\
+Očuvana energija & najveći drift tijekom simulacije\\
+Pomakna i rotacijska simetrija & očuvanje $\vect P$ i $Q_{O(2)}$\\
+Domena & uzorkovane vrijednosti $B\leq1$\\
+Rezolucija & usporedi $N=2$ i $3$, zatim veći $N$\\
+Prijenos & odvoji dijagnostički udio od pune energije\\\bottomrule\end{tabularx}\end{center}
+\textbf{Ograničenja automatizacije.} Istraživački problem, početni uvjeti, izbor sedam zatvorenih pokusa, simetrijski dokaz i numeričku diskretizaciju odredio je asistent. Program je proveo integracije i evaluaciju. Nema dokaza da GENESIS samostalno smišlja cijelu novu fizikalnu teoriju niti da je ovaj pokus integriran u native DRNAS CORE ili GitHub.
+\subsection*{Zadaci za čitatelja}
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item Izračunaj $g(1/4)$, $g(7/8)$, $w''(1/4)$ i objasni zašto oba moda imaju brzinu $c$.
+\item Izvedi formulu $\sin^2(2\theta)\sin^2(\Delta\varphi/2)$ množenjem rotacijskih matrica.
+\item Pokaži da se energija vala na platou ne mijenja i zbroji četiri rada iz tablice u poglavlju 10.
+\item Izvedi $J_\chi^\mu$ i pokaži da za $\chi=0$ nestaje identički. Objasni zašto to ne isključuje rast male nenulte pobude.
+\end{enumerate}
+\chapter{Literatura, izvori i konačna interpretacija}{ZNANSTVENI KONTEKST / 21}
+\textbf{Primarni računalni izvori ovog udžbenika}
+\begin{enumerate}[leftmargin=*,label={[D\arabic*]}]
+\item DRNAS GENESIS 0.13.0, \texttt{unknown\_search.py}, \texttt{results.json}, \texttt{audit\_unknown.py}, README, 27. studenoga 2026. Konstrukcija, egzaktne granice i lokalne karakteristike.
+\item DRNAS GENESIS 0.14.0, \texttt{wave\_results.json}, \texttt{bandwidth\_results.json}, \texttt{wave\_transfer.py}, README, 27. studenoga 2026. Upravljana linearna konverzija i neto rad.
+\item GENESIS 0.15, \texttt{self\_wave.py}, \texttt{root\_crossings.py}, rezultati i audit, 27. studenoga 2026. Novi zatvoreni nelinearni Galerkinovi pokusi.
+\end{enumerate}
+\textbf{Vanjska literatura za usporedbu}
+\begin{enumerate}[leftmargin=*,label={[\arabic*]}]
+\item D. Langlois i S. Renaux-Petel, ``Perturbations in generalized multi-field inflation'', \emph{JCAP} 04 (2008) 017. \href{https://doi.org/10.1088/1475-7516/2008/04/017}{doi:10.1088/1475-7516/2008/04/017}. Razlaganje perturbacija na adijabatski i entropijski mod i različite brzine širenja.
+\item D. Langlois, S. Renaux-Petel, D. A. Steer i T. Tanaka, ``Primordial perturbations and non-Gaussianities in DBI and general multifield inflation'', \emph{Phys. Rev. D} 78, 063523 (2008). \href{https://doi.org/10.1103/PhysRevD.78.063523}{doi:10.1103/PhysRevD.78.063523}. Višepoljni DBI modeli i kvadratna akcija perturbacija.
+\item MIT OpenCourseWare, \emph{Fundamentals of Photonics: Quantum Electronics}, Spring 2006, Chapter 2: Classical Electromagnetism and Optics, odjeljak 2.9, poluvalna pločica i fazna retardacija. \href{https://ocw.mit.edu/courses/6-974-fundamentals-of-photonics-quantum-electronics-spring-2006/}{Stranica kolegija}. Analogija fazne konverzije, ne izvor akcije GENESIS.
+\end{enumerate}
+\vspace{2mm}
+\begin{tabularx}{\linewidth}{@{}X X@{}}\toprule
+\textbf{Što imamo} & \textbf{Što još nemamo}\\\midrule
+Egzaktna konstrukcija s dvije luminalne plohe unutar ograničene domene & Dokaz fizičke realizacije ili znanstvene novosti\\
+99,9936\,\% izlaznog udjela u idealiziranoj upravljanoj simulaciji & Stvarni prostorni pretvarač i ukupna učinkovitost uređaja\\
+Egzaktna simetrijska zapreka spontanom nastanku praznog drugog polja & Opći dokaz o rastu ili nerastu nenulte perturbacije\\
+Sedam zatvorenih pokusa bez značajne konverzije & Konvergirana kontinuirana simulacija i neovisna validacija\\\bottomrule\end{tabularx}
+\key{Konačna poruka}{Neobične luminalne vrijednosti same nisu izvor prijenosa energije. Najzanimljiviji smjer jest tražiti stvarni dinamički mehanizam koji stvara miješanje i faznu razliku, uz zatvorenu energijsku bilancu. Zadržavanje negativnog rezultata jednako je važno kao i pronalaženje pozitivnog.}
+\end{document}

@@ -1,0 +1,72 @@
+{
+  "complete": false,
+  "counts": {
+    "enumerated": 10,
+    "energy_passed": 10
+  },
+  "best_by_family": {
+    "uniform_quadratic": {
+      "a": "5/512",
+      "theta": "0",
+      "coefficients": [
+        "0",
+        "0",
+        "245/8192",
+        "0",
+        "0"
+      ],
+      "root": "1/2",
+      "energy_lower": "217/512",
+      "dip_c2_at_r_over_3": "40/112797"
+    }
+  },
+  "proof": {
+    "Q": [
+      [
+        "2*(-6*X*Y*a - 4*Y**2*a + 4*Y*a*r + 2*Z**2*a + Subs(Derivative(F(_xi_1), (_xi_1, 2)), _xi_1, X + Y))",
+        "-4*Z*a*(-X - Y + r)"
+      ],
+      [
+        "-4*Z*a*(-X - Y + r)",
+        "a*(-X - Y + r)**2"
+      ]
+    ],
+    "required_F_second_over_2": "-a*(-3*X*Y - 2*Y**2 + 2*Y*r - 3*Z**2)",
+    "W": "3*X*Y + 2*Y**2 - 2*Y*r + 3*Z**2",
+    "gram_majorant": "-3*S**2/4 + 6*S*Y - 4*Y**2 - 2*Y*r + 3/4",
+    "maximizer_Y": "3*S/4 - r/4",
+    "envelope": "3*S**2/2 - 3*S*r/2 + r**2/4 + 3/4",
+    "square_gap": "(-3*S + 4*Y + r)**2/4",
+    "uniform_max": "49/16",
+    "conditional_background_polynomial": "S**4/4 - S**3/4 + 13*S**2/16"
+  },
+  "diagnosis": {
+    "incompatible_requirements": [
+      "exact_homogeneous_invisibility",
+      "nontrivial_analytic_interior_reentry",
+      "subluminality_on_neighbourhood"
+    ],
+    "scope": "L=S/2+D*f(S)+O(D^2); positive-energy homogeneous neighbourhood; isolated zero of f",
+    "old_leading_null_determinant": "b**6*(f(b*u)*Subs(Derivative(f(_xi_1), (_xi_1, 2)), _xi_1, b*u) - 2*Subs(Derivative(f(_xi_1), _xi_1), _xi_1, b*u)**2)/8",
+    "analytic_root_factor": "-n*(n+1)*C**2 for root order n>=1",
+    "relaxation_policy": "retain reentry and bounded stability/causality; relax invisibility",
+    "other_branch": "retain invisibility, remove reentry (constant negative f); bounded analytic certificate and exact audit"
+  },
+  "previous_sha256": "dbba17cf9ea1c93e75de9bcacd9756f06d18722d420bed25fc77bd26edf152e1",
+  "reference_sha256": "bc9efe23d6723f83dcc78b2b003eed12ec4b6082503a1b607ccdbdc89d0bddbd",
+  "uniform_shape": [
+    "0",
+    "0",
+    "49/16"
+  ],
+  "conditional_shape": [
+    "0",
+    "0",
+    "13/16",
+    "-1/4",
+    "1/4"
+  ],
+  "status": "UNKNOWN",
+  "task_sha256": "0beefcb8718d641a7b05b93a7a6a6c256e70d2e84d38be98a077842ab88a5c3d",
+  "source_sha256": "a65265a49a0e11a7f12558a77e717ea0574defca312ced327ab254fc440919c2"
+}

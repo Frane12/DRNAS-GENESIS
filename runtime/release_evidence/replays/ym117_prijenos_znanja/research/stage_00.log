@@ -1,0 +1,10 @@
+SOURCE_GROUPS 7 MEMORY_FEATURES_TRIED 41580 SKIPPED 6 VALID_FEATURES 41760 BASELINE 186
+# tests=167040 candidates=1
+WINNER {'feature': '3536', 'cost': '4', 'target_transform': '1', 'm': '1', 'b': '1', 'error': '4.1868551225410316e-16'} {'source': 0, 'source_ids': [0, 3, 9], 'source_expr': '4*x/(x + 1)**2', 'a': 1, 'p': 2, 'r': -1, 'q': 0, 'c': -1, 'phase': 'sin(p)^2', 'cost': 4}
+HOLDOUT A {'n': 1024, 'max_abs_error': 5.551115123125783e-16, 'rmse': 1.4056333071602545e-16, 'passed': True}
+HOLDOUT B {'n': 1024, 'max_abs_error': 9.992007221626409e-16, 'rmse': 2.3307373787787426e-16, 'passed': True}
+HOLDOUT C {'n': 1024, 'max_abs_error': 1.1102230246251565e-15, 'rmse': 2.2646006691940974e-16, 'passed': True}
+HOLDOUT D {'n': 1024, 'max_abs_error': 0.6861383308113042, 'rmse': 0.20641160859063865, 'passed': False}
+HOLDOUT E {'n': 1024, 'max_abs_error': 0.17918335073317604, 'rmse': 0.09499776957818025, 'passed': False}
+HOLDOUT F {'n': 1024, 'max_abs_error': 0.783673742966636, 'rmse': 0.20298453019641485, 'passed': False}
+SYMBOLIC 1/((-1 + (x**2 + 1)**2/(4*x**2))*sin(phi)**2 + 1) difference 0

@@ -1,0 +1,115 @@
+{
+  "module": "ym113_uvjetne_zakonitosti",
+  "archive_sha256": "bc099ec462892454a277dc3e26eebbff6f24cc82c18ac67095bfd3ecfd3a0c45",
+  "status": "UNKNOWN",
+  "physical_validation": false,
+  "verified_claims": [],
+  "nhc": {
+    "state": "NO_GENERAL_RESEARCH_VERIFIER"
+  },
+  "nemesis": {
+    "state": "NO_GENERAL_RESEARCH_CHALLENGE"
+  },
+  "stages": [
+    {
+      "argv": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "engine.cpp",
+        "-o",
+        "engine"
+      ],
+      "returncode": 0,
+      "seconds": 4.735244350000357,
+      "log": "stage_00.log"
+    },
+    {
+      "argv": [
+        "./engine",
+        "candidates.tsv"
+      ],
+      "returncode": 0,
+      "seconds": 3.5793261909998364,
+      "log": "stage_01.log"
+    },
+    {
+      "argv": [
+        "./engine",
+        "demo.tsv"
+      ],
+      "returncode": 0,
+      "seconds": 0.003946742000152881,
+      "log": "stage_02.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "verify.py"
+      ],
+      "returncode": 0,
+      "seconds": 3.5317362650002906,
+      "log": "stage_03.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "verify_demo.py"
+      ],
+      "returncode": 0,
+      "seconds": 1.1680471519998719,
+      "log": "stage_04.log"
+    }
+  ],
+  "execution_kind": "RESEARCH_REPLAY",
+  "research_state": "COMPLETED",
+  "fresh_products": [
+    {
+      "path": "YM113/candidates_cond.tsv",
+      "sha256": "2a4de290ed60bcf00a8a51c441ce8610645a5b097a64746c87e6e089c09a5903",
+      "bytes": 6952388,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM113/demo_summary.json",
+      "sha256": "0a5651ed93a8b2a6964008044be90de5c0e08633a3d5880303e2dc7fb871fdff",
+      "bytes": 203,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM113/transfer_summary.json",
+      "sha256": "4ad5689d204c8acfe1072844fe75e1370860ecfdb14f25092d801fcac78a2d8c",
+      "bytes": 232,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM113/demo_candidates.tsv",
+      "sha256": "5d03d85ef66c4c62b4095f3529573012556cc980510f1cbbab5ed3b50180b678",
+      "bytes": 8592,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM113/demo_audit.tsv",
+      "sha256": "a42f7716d7d138a330eeed9977fe97a4225f5af3727100d881d72a209f240c29",
+      "bytes": 10288,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM113/audit.tsv",
+      "sha256": "a78501996895de70aec9f2435161d014a3c5c186f77b26408aff923ce31a307d",
+      "bytes": 40487,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM113/engine",
+      "sha256": "cb50c3e2bfeb69ca9189d4d94c2e3905b5bb0557c52d3937bc466e7de3d4376c",
+      "bytes": 160888,
+      "changed_bytes": true
+    }
+  ],
+  "retained_inputs": "Original archived inputs are present; prior outputs are never NHC evidence.",
+  "integration_version": "0.31.0",
+  "request_sha256": "a1f0436568396fb7d62182ed234521badcb427f0df69d7201c38ebec7335d9ba",
+  "elapsed_s": 13.063323412000045,
+  "work": "/workspace/scratch/29260dd54a60/validation/ym_panel/ym113_uvjetne_zakonitosti/runs/20261128T113905_be2fa853"
+}

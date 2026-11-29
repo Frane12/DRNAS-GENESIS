@@ -1,0 +1,151 @@
+{
+  "schema": 1,
+  "catalog_type": "pilot_research_registry_not_complete_or_autonomous",
+  "entries": [
+    {
+      "id": "G013-U01",
+      "type": "model",
+      "status": "MATHEMATICALLY_CERTIFIED_BOUNDED_CLASSICAL_CANDIDATE",
+      "question": "Can both characteristic modes return exactly to the metric light cone on two nonzero kinetic-invariant surfaces, including spatial gradients?",
+      "evidence": [
+        "results.json",
+        "audit_0_13.json"
+      ],
+      "novelty": "unestablished",
+      "physical_validation": "none",
+      "next": [
+        "derive observable dynamics on backgrounds crossing both surfaces",
+        "review general multifield EFT literature",
+        "test larger domain and quantum consistency"
+      ]
+    },
+    {
+      "id": "G013-U02",
+      "type": "structural_condition",
+      "status": "ANALYTIC_OBSERVATION_WITH_STATED_ASSUMPTIONS",
+      "question": "Within L=F(S)-a*D*w(S), w nonnegative analytic and r an isolated positive interior zero, why does a double zero fail full luminality for all backgrounds?",
+      "condition": "F''(r)=0 and w''(r)=0 necessary, hence multiplicity at least four; for a nonnegative analytic w. Applies only with homogeneous and inhomogeneous backgrounds available inside the norm ball.",
+      "evidence": [
+        "README.md"
+      ],
+      "novelty": "unestablished"
+    },
+    {
+      "id": "G013-U03",
+      "type": "research_question",
+      "status": "OPEN",
+      "question": "Can stronger proof tactics and new polynomial shapes increase the minimum characteristic speed modulation by a factor 100 under the same positive-energy margin and domain?",
+      "success_metric": "minimum of three transverse squared-speed dips at midpoint probes >= 100 times G013-U01 score, same two positive roots or revised comparable root grid, exact bound verification",
+      "evidence": [
+        "results.json"
+      ]
+    },
+    {
+      "id": "G013-U04",
+      "type": "research_question",
+      "status": "OPEN",
+      "question": "Can the finite-root construction be generalized to more return surfaces and to an EFT with a physical interaction scale and defensible observables?",
+      "novelty": "unestablished"
+    },
+    {
+      "id": "G016-OBS01",
+      "type": "structural_condition",
+      "status": "PROVED_LOCAL_TENSOR_NORM",
+      "question": "Can a zero Lorentz contraction hide a nonzero tensor?",
+      "condition": "For a real tensor and a unit timelike observer u, the full contraction with h^ab=g^ab+2u^a u^b on each index is positive definite. This is coordinate invariant for fixed u, but observer dependent.",
+      "evidence": [
+        "observer_results.json",
+        "observer_policy.json"
+      ],
+      "novelty": "known mathematical construction",
+      "next": [
+        "covariant transport along observer trajectories",
+        "causal history integrals",
+        "dynamical backreaction; not inferred from a norm alone"
+      ]
+    },
+    {
+      "id": "G017-REL01",
+      "type": "research_question",
+      "status": "OPEN",
+      "question": "Can causal two-point tensor transport and state-dependent quantum correlations jointly distinguish physically different gravitational histories with the same external photon observations?",
+      "evidence": [
+        "relational_results.json",
+        "gravity_transport_results.json"
+      ],
+      "novelty": "unestablished",
+      "physical_validation": "none",
+      "next": [
+        "transport on specified causal worldlines",
+        "Hadamard state on curved geometry",
+        "observer-conditioned curvature memory and backreaction"
+      ]
+    },
+    {
+      "id": "G018-CAUSAL01",
+      "type": "research_question",
+      "status": "OPEN",
+      "question": "Can causal observer-conditioned tensor and quantum-state memory be coupled to a conserved 3+1 gravitational source without unstable degrees of freedom?",
+      "evidence": [
+        "causal_results.json"
+      ],
+      "known": "Exact retarded scalar response in prescribed conformal 1+1 geometry; equal local densitized source can give different history response.",
+      "next": [
+        "3+1 retarded Green functions with curvature tails",
+        "transported tensor-valued sources",
+        "self-consistent backreaction",
+        "Hadamard-state two-point functions"
+      ],
+      "physical_validation": "none",
+      "novelty": "unestablished"
+    },
+    {
+      "id": "G019-CAUSAL4-01",
+      "type": "research_question",
+      "status": "OPEN",
+      "question": "Which nonlocal scalar or tensor responses with curvature tails admit conserved self-consistent backreaction in a collapsing 3+1 spacetime?",
+      "known": "Exact retarded scalar response on prescribed Minkowski and planar de Sitter backgrounds; minimal coupling retains a tail; conformal coupling has no tail.",
+      "evidence": [
+        "causal4_results.json",
+        "example_causal4.json",
+        "certificate_causal4.json"
+      ],
+      "next": [
+        "general curved Green functions and spatially extended sources",
+        "tensor-valued bitensors and scattering on black-hole backgrounds",
+        "coupled metric dynamics and perturbative stability"
+      ],
+      "novelty": "known Green kernels; no physical validation",
+      "physical_validation": "none"
+    },
+    {
+      "id": "G020-U01",
+      "type": "obstruction",
+      "status": "ANALYTIC_RESTRICTED_CLASS",
+      "question": "Can a dynamical curvature-memory model avoid both collapse and degeneration of the effective gravitational coefficient, beyond flat canonical scalar-tensor dust?",
+      "evidence": [
+        "backreaction_results.json",
+        "backreaction_symbolic.log",
+        "../README_0_20.md"
+      ],
+      "novelty": "not established"
+    },
+    {
+      "id": "G021-CON01",
+      "type": "structural_condition",
+      "status": "PROVED_WITHIN_CLOSED_DUST_LAMBDA_FLRW",
+      "question": "Can homogeneous contraction reverse with fixed G and nonnegative matter density without NEC violation?",
+      "condition": "For k=+1, Lambda=3lambda>0, rho=3mu/a^3, outer contracting branch, simple positive root exists if 27 lambda mu^2 <4 and a0 lies beyond the root. At equality a double root is approached asymptotically. Curvature bounded by 108 lambda^2.",
+      "novelty": "known Friedmann dynamics; not a novel gravity theory",
+      "evidence": [
+        "constraint_results.json",
+        "constraint_symbolic_results.json"
+      ],
+      "next": [
+        "derive spherically matched interior and junction stress",
+        "test inhomogeneous perturbations",
+        "derive vacuum source from a causal field instead of assuming Lambda"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+Q01_commutator True DERIVED 0.098s
+Q02_anticommutator True DERIVED 0.002s
+Q03_density True DERIVED 0.008s
+Q04_purity True DERIVED 0.006s
+Q05_expectation True DERIVED 0.005s
+Q06_variance True DERIVED 0.004s
+Q07_Robertson True DERIVED 0.035s
+Q08_Gram True DERIVED 0.009s
+Q09_unitary True DERIVED 0.002s
+Q10_Heisenberg True DERIVED 0.015s
+Q11_spectrum True DERIVED 0.002s
+Q12_energy_gradient True DERIVED 0.079s
+Q13_energy_hessian True DERIVED 0.092s
+G01_polar_flat True DERIVED 0.024s
+G02_metric_compatibility True DERIVED 0.019s
+G03_radial_divergence True DERIVED 0.018s
+G04_covector True DERIVED 0.018s
+G05_polar_geodesic True DERIVED 0.077s
+G06_sphere_scalar True DERIVED 0.500s
+G07_hyperbolic_scalar True DERIVED 0.052s
+G08_hyperbolic_Ricci True DERIVED 0.045s
+G09_Rindler_flat True DERIVED 0.020s
+G10_FLRW_scalar True DERIVED 0.079s
+G11_FLRW_Einstein True DERIVED 0.084s
+G12_Schwarzschild_Ricci True DERIVED 1.011s
+V01_oscillator True DERIVED 0.024s
+V02_momentum True DERIVED 0.004s
+V03_energy True DERIVED 0.020s
+V04_Klein_Gordon True DERIVED 0.027s
+V05_Schrodinger_action True DERIVED 0.129s
+TQ0 True DERIVED 0.006s
+TQ1 True DERIVED 0.005s
+TQ2 True DERIVED 0.006s
+TQ3 True DERIVED 0.006s
+TQ4 True DERIVED 0.006s
+TQ5 True DERIVED 0.006s
+TQ6 True DERIVED 0.007s
+TQ7 True DERIVED 0.007s
+TG0 True DERIVED 0.059s
+TG1 True DERIVED 0.051s
+TG2 True DERIVED 0.049s
+TG3 True DERIVED 0.053s
+TG4 True DERIVED 0.053s
+TG5 True DERIVED 0.054s
+TG6 True DERIVED 0.050s
+TG7 True DERIVED 0.053s
+TV0 True DERIVED 0.018s
+TV1 True DERIVED 0.019s
+TV2 True DERIVED 0.019s
+TV3 True DERIVED 0.014s
+TV4 True DERIVED 0.016s
+TV5 True DERIVED 0.020s
+TV6 True DERIVED 0.018s
+TV7 True DERIVED 0.021s
+ROUTE Q05_expectation True
+ROUTE G05_polar_geodesic True
+ROUTE G06_sphere_scalar True
+ROUTE G07_hyperbolic_scalar True
+ROUTE G10_FLRW_scalar True
+CONTROL non_normalized True normalized Hilbert state required
+CONTROL nonhermitian_expectation True no reachable proof
+CONTROL dimension_mismatch True no reachable proof
+CONTROL negative_hbar True positive hbar required
+CONTROL missing_time_condition True no reachable proof
+CONTROL singular_metric True singular metric
+CONTROL nonsymmetric_metric True real symmetric metric, 1-4 coordinates
+CONTROL unspecified_chart True nondegenerate chart condition required
+CONTROL unsafe_division_cancelled True unproved nonzero denominator
+CONTROL unsafe_expression True unsupported expression syntax
+CONTROL missing_variation_assumption True no reachable proof
+CONTROL missing_complex_variation_assumption True formal complex fields require explicit independent variation condition
+CONTROL missing_source True no reachable proof
+CONTROL nonreal_coordinate True real coordinates required
+CONTROL forged_result True
+CONTROL forged_hash True
+CONTROL forged_step True
+CONTROL forged_operator True
+CONTROL wrong_step_inputs True
+CONTROL missing_parent True
+CONTROL excluded_proof True
+SUMMARY {"development": {"passed": 30, "total": 30}, "transfer": {"passed": 24, "total": 24}, "alternate_routes": {"passed": 5, "total": 5}, "controls": {"passed": 21, "total": 21}}

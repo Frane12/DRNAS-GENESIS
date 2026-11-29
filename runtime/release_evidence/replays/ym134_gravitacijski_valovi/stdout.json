@@ -1,0 +1,72 @@
+{
+  "module": "ym134_gravitacijski_valovi",
+  "archive_sha256": "7061f9e533a117db8238f8e89f300aae2e0abd11a0e498c8cbfedeef636135b7",
+  "status": "UNKNOWN",
+  "physical_validation": false,
+  "verified_claims": [],
+  "nhc": {
+    "state": "NO_GENERAL_RESEARCH_VERIFIER"
+  },
+  "nemesis": {
+    "state": "NO_GENERAL_RESEARCH_CHALLENGE"
+  },
+  "stages": [
+    {
+      "argv": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "scan.cpp",
+        "-o",
+        "scan"
+      ],
+      "returncode": 0,
+      "seconds": 0.5654787970001962,
+      "log": "stage_00.log"
+    },
+    {
+      "argv": [
+        "./scan"
+      ],
+      "returncode": 0,
+      "seconds": 0.06426137299968104,
+      "log": "stage_01.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "verify.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.4655301740003779,
+      "log": "stage_02.log"
+    }
+  ],
+  "execution_kind": "RESEARCH_REPLAY",
+  "research_state": "COMPLETED",
+  "fresh_products": [
+    {
+      "path": "scan",
+      "sha256": "21aa26274ec8961bb38a959f218767624e1e56eb3443e50630d996f088f28541",
+      "bytes": 21512,
+      "changed_bytes": true
+    },
+    {
+      "path": "benchmarks.csv",
+      "sha256": "aadaac9b9051c7a276b341f3abdf4390ea5fe1e12b524e2858d8e04359694335",
+      "bytes": 1406,
+      "changed_bytes": false
+    },
+    {
+      "path": "phase.csv",
+      "sha256": "ccc99d134cc8922b5b690b81548c9f2293027342366fc2a010b86da3d644d6de",
+      "bytes": 640,
+      "changed_bytes": false
+    }
+  ],
+  "retained_inputs": "Original archived inputs are present; prior outputs are never NHC evidence.",
+  "integration_version": "0.31.0",
+  "request_sha256": "05a50175115dd9e2e425f84e0ebbfddf2fb98152603c36b821a7c7b21faf57ae",
+  "elapsed_s": 1.1045530450001024,
+  "work": "/workspace/scratch/29260dd54a60/validation/ym_panel/ym134_gravitacijski_valovi/runs/20261128T113948_c7861fb8"
+}

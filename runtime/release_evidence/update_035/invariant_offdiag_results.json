@@ -1,0 +1,163 @@
+{
+  "passed": 6,
+  "total": 6,
+  "rows": [
+    {
+      "name": "correct_cross_coefficient",
+      "ok": true
+    },
+    {
+      "name": "roundtrip",
+      "ok": true
+    },
+    {
+      "name": "exact",
+      "ok": true
+    },
+    {
+      "name": "missing_factor_rejected",
+      "ok": true
+    },
+    {
+      "name": "source",
+      "ok": true
+    },
+    {
+      "name": "transfer",
+      "ok": true
+    }
+  ],
+  "source": {
+    "nhc_version": "0.2.0",
+    "engine": "invariant",
+    "task_sha256": "3ae4a6248e9a55384c600ee91a15b7a085a323f099efa5d218a1efeaa086ee57",
+    "status": "PASS",
+    "reason": "SCOPED_CERTIFICATES_VERIFIED",
+    "verified_claims": [
+      {
+        "claim": "INVARIANT_CERTIFIED",
+        "scope": "Exact commutator of a real symmetric observable with supplied rational real symmetric Hamiltonian or real skew generator. No full quantum, spectral or empirical validation.",
+        "candidate_sha256": "700d987ec2bc395a913ea9c81904b76ded4437b4987ff751747e5119964c683d",
+        "certificate_sha256": "700d987ec2bc395a913ea9c81904b76ded4437b4987ff751747e5119964c683d",
+        "verifier": "invariant",
+        "certificate": {
+          "task_sha256": "3ae4a6248e9a55384c600ee91a15b7a085a323f099efa5d218a1efeaa086ee57",
+          "status": "INVARIANT_CERTIFIED",
+          "candidate": [
+            [
+              "1",
+              "1",
+              "0"
+            ],
+            [
+              "1",
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0"
+            ]
+          ]
+        }
+      }
+    ],
+    "physical_validation": false,
+    "rejected_certificates": 0,
+    "incomplete_checks": 0,
+    "invariant_research": {
+      "source": "FRESH_PORTFOLIO",
+      "trace": [
+        {
+          "method": "nemesis",
+          "state": "NO_WITNESS_FOUND",
+          "tested": 9
+        },
+        {
+          "method": "nemesis",
+          "state": "NO_WITNESS_FOUND",
+          "tested": 9
+        },
+        {
+          "method": "full",
+          "state": "VERIFIED"
+        },
+        {
+          "method": "memory_write",
+          "state": "VERIFIED"
+        }
+      ],
+      "policy_is_evidence": false
+    }
+  },
+  "target": {
+    "nhc_version": "0.2.0",
+    "engine": "invariant",
+    "task_sha256": "e1e962a3e6d4f3115e7c6087821488a9f1e843bcd9fab85a5b625561ec7c9fdf",
+    "status": "PASS",
+    "reason": "SCOPED_CERTIFICATES_VERIFIED",
+    "verified_claims": [
+      {
+        "claim": "INVARIANT_CERTIFIED",
+        "scope": "Exact polynomial first integral, or refutation by nonzero Lie derivative, for the supplied autonomous rational ODE only. No stability, empirical or global-existence claim.",
+        "candidate_sha256": "db96f90efc952369fc8ccf24c8094975cb6d703a80e8e5b9bed772641603a2fe",
+        "certificate_sha256": "db96f90efc952369fc8ccf24c8094975cb6d703a80e8e5b9bed772641603a2fe",
+        "verifier": "invariant",
+        "certificate": {
+          "task_sha256": "e1e962a3e6d4f3115e7c6087821488a9f1e843bcd9fab85a5b625561ec7c9fdf",
+          "status": "INVARIANT_CERTIFIED",
+          "candidate": [
+            [
+              "1",
+              [
+                0,
+                2,
+                0
+              ]
+            ],
+            [
+              "2",
+              [
+                1,
+                1,
+                0
+              ]
+            ],
+            [
+              "1",
+              [
+                2,
+                0,
+                0
+              ]
+            ]
+          ]
+        }
+      }
+    ],
+    "physical_validation": false,
+    "rejected_certificates": 0,
+    "incomplete_checks": 0,
+    "invariant_research": {
+      "source": "VERIFIED_TRANSFER",
+      "trace": [
+        {
+          "method": "nemesis",
+          "state": "NO_WITNESS_FOUND",
+          "tested": 64
+        },
+        {
+          "method": "OPERATOR_TO_QUADRATIC",
+          "state": "VERIFIED",
+          "source_sha256": "3ae4a6248e9a55384c600ee91a15b7a085a323f099efa5d218a1efeaa086ee57"
+        },
+        {
+          "method": "memory_write",
+          "state": "VERIFIED"
+        }
+      ],
+      "policy_is_evidence": false
+    }
+  }
+}

@@ -1,0 +1,169 @@
+<!doctype html><html lang="hr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DRNAS CORE · Fizikalna fuzija</title><style>body{margin:0;background:#f3f1e9;color:#172c36;font:17px/1.55 system-ui}main{max-width:1120px;margin:auto;padding:30px}h1{font-size:clamp(30px,5vw,52px);line-height:1.1}h2{font-size:25px}.eyebrow{letter-spacing:.12em;color:#148779;font-weight:700}.card{background:white;border-radius:14px;padding:24px;margin:20px 0;border:1px solid #d7ded9}.grid{display:flex;gap:14px;flex-wrap:wrap}.metric{flex:1;min-width:150px}.metric b{font-size:32px;display:block}.pill{font-size:13px;padding:6px 8px;background:#e3eee8;border-radius:5px;display:inline-block}table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:12px 8px;border-bottom:1px solid #e0e7e2;vertical-align:top}pre{max-width:700px;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.5 ui-monospace}input{padding:12px;width:90%;border:1px solid #b7c8bf;border-radius:8px}svg{max-width:550px;width:100%}.muted{color:#586c73}a{color:#14766c}</style><main><div class="eyebrow">DRNAS CORE / ISTRAŽIVAČKI LABORATORIJ</div><h1>Relativnost, kvanti i<br>provjerljivo zaključivanje</h1><p>Objedinjeni izvršni sloj postojećeg CORE-a i šest fizikalnih paketa. Verzija 0.2.2-physics.1</p><div class="grid"><div class="card metric"><b>1161</b>pregledanih datoteka/paketa</div><div class="card metric"><b>1</b>izvedenih zadataka ovog pokretanja</div><div class="card metric"><b>1</b>prihvaćenih provjera</div></div><div class="card"><h2>Što rezultat znači</h2><p>Točni algebraički rezultati vrijede uz navedene pretpostavke. Numeričke simulacije, povijesni zapisi i usporedbe s objavljenim mjerenjima imaju odvojene oznake. Ovdje nije dokazana nova fizikalna teorija, pobijena relativnost niti riješen Yang–Millsov problem.</p><p><b>Stvarni prijenos:</b> YM54 → pronađene Diracove matrice → zasebna algebraička provjera → racionalni operator → izvorni CORE i njegov neovisni provjerivač. Bellov operator također prelazi u CORE-ovu PSD provjeru.</p><p>E² = p²c² + m²c⁴ &nbsp; · &nbsp; H² = (p²c² + m²c⁴)I &nbsp; · &nbsp; R<sub>μν</sub> = 0</p></div><div class="card"><h2>Sloboda koju sustav izvršava</h2><p>Izbor i redoslijed dostupnih metoda, pretraga zadane gramatike, provjera izmijenjenih hipoteza, konstrukcija protuprimjera, povećavanje rezolucije, prijenos rezultata među modulima i trajni zapis provjera. Budžet uključuje provjeru i vanjski prekid cijele grupe procesa.</p><p class="muted">Nema neograničenog izmišljanja algoritama, univerzalnog razumijevanja razgovora ili jamstva da će svaki problem biti riješen. Stara mjerenja nisu novi slijepi testovi. Memorija raspoređuje metode; njezini zapisi nisu dokaz.</p></div><div class="card"><h2>Izvedeni zadaci</h2><input id="filter" placeholder="Filtriraj: dirac, bell, replay, TIMEOUT…"><div style="overflow:auto"><table><thead><tr><th>Zadatak</th><th>Status</th><th>Vrijeme</th><th>Dokazni trag</th></tr></thead><tbody><tr data-search="quantum_causality numerical_check"><td>quantum_causality</td><td><span class="pill">Numerička provjera</span></td><td>1.361 s</td><td><details><summary>Rezultat i pretpostavke</summary><pre>{
+  &quot;status&quot;: &quot;NUMERICAL_CHECK&quot;,
+  &quot;claim&quot;: &quot;No-signalling stress panel with an exact witness of ensemble dependence in a hypothetical nonlinear rule&quot;,
+  &quot;certificate&quot;: {
+    &quot;file&quot;: &quot;causality_panel.npz&quot;,
+    &quot;sha256&quot;: &quot;79d148bc25b3fbfc68381a3126651ef42a1d2c0d2e8e25cc6133f787810d3820&quot;,
+    &quot;seed&quot;: 2026112705,
+    &quot;cases&quot;: 4096,
+    &quot;axes&quot;: 64,
+    &quot;epsilons&quot;: [
+      0.0,
+      0.01,
+      0.1,
+      0.25,
+      0.5,
+      0.75
+    ],
+    &quot;nonlinear&quot;: [
+      {
+        &quot;epsilon&quot;: 0.0,
+        &quot;pairs&quot;: 2016,
+        &quot;positive_above_1e_minus12&quot;: 0,
+        &quot;max_distance&quot;: 0.0,
+        &quot;best_axes&quot;: [
+          0,
+          1
+        ],
+        &quot;xz_distance&quot;: 0.0
+      },
+      {
+        &quot;epsilon&quot;: 0.01,
+        &quot;pairs&quot;: 2016,
+        &quot;positive_above_1e_minus12&quot;: 2015,
+        &quot;max_distance&quot;: 0.004999750018748438,
+        &quot;best_axes&quot;: [
+          0,
+          2
+        ],
+        &quot;xz_distance&quot;: 0.004999750018748438
+      },
+      {
+        &quot;epsilon&quot;: 0.1,
+        &quot;pairs&quot;: 2016,
+        &quot;positive_above_1e_minus12&quot;: 2015,
+        &quot;max_distance&quot;: 0.04981005865670223,
+        &quot;best_axes&quot;: [
+          32,
+          48
+        ],
+        &quot;xz_distance&quot;: 0.049751859510499465
+      },
+      {
+        &quot;epsilon&quot;: 0.25,
+        &quot;pairs&quot;: 2016,
+        &quot;positive_above_1e_minus12&quot;: 2015,
+        &quot;max_distance&quot;: 0.12294939967466587,
+        &quot;best_axes&quot;: [
+          8,
+          30
+        ],
+        &quot;xz_distance&quot;: 0.12126781251816648
+      },
+      {
+        &quot;epsilon&quot;: 0.5,
+        &quot;pairs&quot;: 2016,
+        &quot;positive_above_1e_minus12&quot;: 2015,
+        &quot;max_distance&quot;: 0.23737292090334924,
+        &quot;best_axes&quot;: [
+          18,
+          33
+        ],
+        &quot;xz_distance&quot;: 0.22360679774997896
+      },
+      {
+        &quot;epsilon&quot;: 0.75,
+        &quot;pairs&quot;: 2016,
+        &quot;positive_above_1e_minus12&quot;: 2015,
+        &quot;max_distance&quot;: 0.3438629186410986,
+        &quot;best_axes&quot;: [
+          43,
+          51
+        ],
+        &quot;xz_distance&quot;: 0.3
+      }
+    ],
+    &quot;postselection&quot;: {
+      &quot;outcome_probabilities&quot;: [
+        0.4999999999999999,
+        0.4999999999999999
+      ],
+      &quot;conditional_trace_distances&quot;: [
+        0.5,
+        0.5
+      ],
+      &quot;unconditional_trace_distance&quot;: 1.1102230246251565e-16,
+      &quot;classical_outcome_label_required&quot;: true
+    },
+    &quot;exact_witness&quot;: {
+      &quot;epsilon&quot;: &quot;3/4&quot;,
+      &quot;ensemble_Z_mean_before&quot;: [
+        &quot;0&quot;,
+        &quot;0&quot;,
+        &quot;0&quot;
+      ],
+      &quot;ensemble_X_mean_before&quot;: [
+        &quot;0&quot;,
+        &quot;0&quot;,
+        &quot;0&quot;
+      ],
+      &quot;Z_transformed_states&quot;: [
+        [
+          &quot;0&quot;,
+          &quot;0&quot;,
+          &quot;1&quot;
+        ],
+        [
+          &quot;0&quot;,
+          &quot;0&quot;,
+          &quot;-1&quot;
+        ]
+      ],
+      &quot;X_transformed_states&quot;: [
+        [
+          &quot;4/5&quot;,
+          &quot;0&quot;,
+          &quot;3/5&quot;
+        ],
+        [
+          &quot;-4/5&quot;,
+          &quot;0&quot;,
+          &quot;3/5&quot;
+        ]
+      ],
+      &quot;probability_zero_after_Z&quot;: &quot;1/2&quot;,
+      &quot;probability_zero_after_X&quot;: &quot;4/5&quot;,
+      &quot;trace_distance&quot;: &quot;3/10&quot;,
+      &quot;premise&quot;: &quot;Hypothetical deterministic pure-state nonlinear rule, averaged branch-wise over remotely prepared ensembles&quot;
+    }
+  },
+  &quot;metrics&quot;: {
+    &quot;standard_cases&quot;: 4096,
+    &quot;standard_max_trace_distance&quot;: 6.938893903907231e-16,
+    &quot;standard_violations_above_1e_minus12&quot;: 0,
+    &quot;nonlinear_basis_pairs&quot;: 12096,
+    &quot;nonlinear_largest_distance&quot;: 0.3438629186410986,
+    &quot;postselected_apparent_distance&quot;: 0.5,
+    &quot;postselected_unconditional_distance&quot;: 1.1102230246251565e-16
+  },
+  &quot;assumptions&quot;: [
+    &quot;Two qubits; tensor-product systems and Born measurement rule&quot;,
+    &quot;Standard branch: local completely positive trace-preserving maps on Bob; all outcomes retained&quot;,
+    &quot;No direct interaction or classical outcome message to Alice&quot;,
+    &quot;Double-precision standard panel, independently recomputed by tensor contraction&quot;,
+    &quot;Nonlinear branch: supplied pure-state map plus branch-wise ensemble extension; not a standard quantum operation or observed law&quot;,
+    &quot;Random panel is not a proof over all physical possibilities; exact witness only establishes the stated conditional incompatibility&quot;
+  ],
+  &quot;audit&quot;: {
+    &quot;accepted&quot;: true,
+    &quot;checks&quot;: 74,
+    &quot;failed_indices&quot;: [],
+    &quot;scope&quot;: &quot;Independent tensor contraction on saved panel, exact Fraction witness, 60-digit analytic control; conditional mathematics, not laboratory evidence&quot;
+  },
+  &quot;id&quot;: &quot;quantum_causality&quot;,
+  &quot;kind&quot;: &quot;causality&quot;,
+  &quot;task_hash&quot;: &quot;bd92f22573f6d8ff4af43ac26c050d5cfcfc1892d9d411c5fd897cb19bfdd7fc&quot;,
+  &quot;source_hash&quot;: &quot;46712c2125722770a4155833bb5439ed18c03d3e6e5a1c2f63166d8f3e5a82fa&quot;,
+  &quot;elapsed_s&quot;: 1.36142130799999,
+  &quot;work&quot;: &quot;20261127T023853_b08b26/000_quantum_causality&quot;
+}</pre></details></td></tr></tbody></table></div></div><div class="card"><h2>Opseg povijesnog pregleda</h2><p>19486 različitih tekstualnih zapisa i 1054134 redaka CSV datoteka obuhvaćeno je automatskim sadržajnim pregledom. To nisu zasebno potvrđeni pokusi. Nisu dohvaćeni svi udaljeni CI zapisi. Opseg i eventualno izostavljeni sadržaji navedeni su u inventaru pregleda. U paketu je točan inventar s SHA-256 vezama.</p><p>Objavljena mjerenja: <a href="https://doi.org/10.1038/268301a0">Bailey i sur., 1977</a>; <a href="https://arxiv.org/html/1508.05949v1">Hensen i sur., 2015</a>. Usporedba koristi sažete podatke, bez novog prikupljanja mjerenja.</p></div><p class="muted">Samostalan izvještaj bez mrežnih skripti. Pokretanje: 20261127T023853_b08b26</p></main><script>document.querySelector('#filter').oninput=function(){const q=this.value.toLowerCase();document.querySelectorAll('tbody tr').forEach(x=>x.style.display=x.dataset.search.includes(q)?'':'none')}</script></html>

@@ -1,0 +1,5621 @@
+{
+  "stats": {
+    "matches": 52,
+    "unknown": 8,
+    "discovered": 44,
+    "invariant_tasks": 28,
+    "monomial_tasks": 0,
+    "asymptotic_tasks": 16,
+    "baseline_strict": 8,
+    "lasalle_tasks": 8
+  },
+  "certificates": 64,
+  "tampered_rejected": 200,
+  "rows": [
+    {
+      "family": "Hamiltonian",
+      "expected": "invariant",
+      "task": {
+        "n": 2,
+        "degree": 4,
+        "field": [
+          [
+            [
+              "89",
+              [
+                0,
+                1
+              ]
+            ]
+          ],
+          [
+            [
+              "-96",
+              [
+                3,
+                0
+              ]
+            ],
+            [
+              "-1",
+              [
+                1,
+                0
+              ]
+            ]
+          ]
+        ]
+      },
+      "result": {
+        "status": "CERTIFIED_DISCOVERIES",
+        "certificates": [
+          {
+            "task_sha256": "1db4cc6604fe189a0c1af20a61b0fb2dddd9b78e6c03459b9119db09fede2156",
+            "kind": "invariant",
+            "polynomial": [
+              [
+                "1",
+                [
+                  4,
+                  0
+                ]
+              ],
+              [
+                "1/48",
+                [
+                  2,
+                  0
+                ]
+              ],
+              [
+                "89/48",
+                [
+                  0,
+                  2
+                ]
+              ]
+            ],
+            "lie": []
+          },
+          {
+            "task_sha256": "1db4cc6604fe189a0c1af20a61b0fb2dddd9b78e6c03459b9119db09fede2156",
+            "kind": "lyapunov",
+            "polynomial": [
+              [
+                "48/49",
+                [
+                  4,
+                  0
+                ]
+              ],
+              [
+                "1/49",
+                [
+                  2,
+                  0
+                ]
+              ],
+              [
+                "89/49",
+                [
+                  0,
+                  2
+                ]
+              ]
+            ],
+            "lie": [],
+            "claim": "global_stable",
+            "chain": []
+          }
+        ],
+        "work": 18,
+        "basis_dimension": 1,
+        "monomial_invariants": 0
+      },
+      "expected_match": true,
+      "baseline_strict": false
+    },
+    {
+      "family": "damped Hamiltonian",
+      "expected": "global_asymptotic",
+      "task": {
+        "n": 2,
+        "degree": 4,
+        "field": [
+          [
+            [
+              "89",
+              [
+                0,
+                1
+              ]
+            ]
+          ],
+          [
+            [
+              "-96",
+              [
+                3,
+                0
+              ]
+            ],
+            [
+              "-1",
+              [
+                1,
+                0
+              ]
+            ],
+            [
+              "-1",
+              [
+                0,
+                1
+              ]
+            ]
+          ]
+        ]
+      },
+      "result": {
+        "status": "CERTIFIED_DISCOVERIES",
+        "certificates": [
+          {
+            "task_sha256": "870f6fa179b61c2a68057f2f2e5a6859f7ecb32bef9a8c9457441b562a62a5ae",
+            "kind": "lyapunov",
+            "polynomial": [
+              [
+                "48/49",
+                [
+                  4,
+                  0
+                ]
+              ],
+              [
+                "1/49",
+                [
+                  2,
+                  0
+                ]
+              ],
+              [
+                "89/49",
+                [
+                  0,
+                  2
+                ]
+              ]
+            ],
+            "lie": [
+              [
+                "-178/49",
+                [
+                  0,
+                  2
+                ]
+              ]
+            ],
+            "claim": "global_asymptotic",
+            "chain": [
+              [
+                1,
+                0,
+                -1
+              ]
+            ]
+          }
+        ],
+        "work": 18,
+        "basis_dimension": 0,
+        "monomial_invariants": 0
+      },
+      "expected_match": true,
+      "baseline_strict": false
+    },
+    {
+      "family": "nonhyperbolic",
+      "expected": "global_asymptotic",
+      "task": {
+        "n": 3,
+        "degree": 4,
+        "field": [
+          [
+            [
+              "-89",
+              [
+                3,
+                0,
+                0
+              ]
+            ],
+            [
+              "-1",
+              [
+                1,
+                2,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              "-1",
+              [
+                0,
+                3,
+                0
+              ]
+            ],
+            [
+              "-96",
+              [
+                0,
+                1,
+                2
+              ]
+            ]
+          ],
+          [
+            [
+              "-96",
+              [
+                0,
+                0,
+                5
+              ]
+            ]
+          ]
+        ]
+      },
+      "result": {
+        "status": "CERTIFIED_DISCOVERIES",
+        "certificates": [
+          {
+            "task_sha256": "d5f12de54b86071d42b73ded819371948122e622994e3643ab5d72211f91ebc0",
+            "kind": "lyapunov",
+            "polynomial": [
+              [
+                "1",
+                [
+                  2,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "1",
+                [
+                  0,
+                  2,
+                  0
+                ]
+              ],
+              [
+                "1",
+                [
+                  0,
+                  0,
+                  2
+                ]
+              ]
+            ],
+            "lie": [
+              [
+                "-178",
+                [
+                  4,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "-2",
+                [
+                  2,
+                  2,
+                  0
+                ]
+              ],
+              [
+                "-2",
+                [
+                  0,
+                  4,
+                  0
+                ]
+              ],
+              [
+                "-192",
+                [
+                  0,
+                  2,
+                  2
+                ]
+              ],
+              [
+                "-192",
+                [
+                  0,
+                  0,
+                  6
+                ]
+              ]
+            ],
+            "claim": "global_asymptotic",
+            "chain": []
+          }
+        ],
+        "work": 36,
+        "basis_dimension": 0,
+        "monomial_invariants": 0
+      },
+      "expected_match": true,
+      "baseline_strict": true
+    },
+    {
+      "family": "mixed-coordinate oscillator",
+      "expected": "invariant",
+      "task": {
+        "n": 2,
+        "degree": 2,
+        "field": [
+          [
+            [
+              "-89",
+              [
+                1,
+                0
+              ]
+            ],
+            [
+              "89",
+              [
+                0,
+                1
+              ]
+            ]
+          ],
+          [
+            [
+              "-90",
+              [
+                1,
+                0
+              ]
+            ],
+            [
+              "89",
+              [
+                0,
+                1
+              ]
+            ]
+          ]
+        ]
+      },
+      "result": {
+        "status": "CERTIFIED_DISCOVERIES",
+        "certificates": [
+          {
+            "task_sha256": "b8e93294564cb7cdc346e54e701d3c8de8d0333cd90d5c4842c6ce2a7db20a5e",
+            "kind": "invariant",
+            "polynomial": [
+              [
+                "1",
+                [
+                  2,
+                  0
+                ]
+              ],
+              [
+                "-89/45",
+                [
+                  1,
+                  1
+                ]
+              ],
+              [
+                "89/90",
+                [
+                  0,
+                  2
+                ]
+              ]
+            ],
+            "lie": []
+          }
+        ],
+        "work": 9,
+        "basis_dimension": 1,
+        "monomial_invariants": 0
+      },
+      "expected_match": true,
+      "baseline_strict": false
+    },
+    {
+      "family": "population balance",
+      "expected": "invariant",
+      "task": {
+        "n": 3,
+        "degree": 2,
+        "field": [
+          [
+            [
+              "-89",
+              [
+                1,
+                1,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              "89",
+              [
+                1,
+                1,
+                0
+              ]
+            ],
+            [
+              "-1",
+              [
+                0,
+                1,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              "1",
+              [
+                0,
+                1,
+                0
+              ]
+            ]
+          ]
+        ]
+      },
+      "result": {
+        "status": "CERTIFIED_DISCOVERIES",
+        "certificates": [
+          {
+            "task_sha256": "674ca065a459e0f43502404c8124ea3eab419207d2091d2fe3fe70b3cdc6b2c9",
+            "kind": "invariant",
+            "polynomial": [
+              [
+                "1",
+                [
+                  1,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "1",
+                [
+                  0,
+                  1,
+                  0
+                ]
+              ],
+              [
+                "1",
+                [
+                  0,
+                  0,
+                  1
+                ]
+              ]
+            ],
+            "lie": []
+          },
+          {
+            "task_sha256": "674ca065a459e0f43502404c8124ea3eab419207d2091d2fe3fe70b3cdc6b2c9",
+            "kind": "invariant",
+            "polynomial": [
+              [
+                "1",
+                [
+                  2,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "2",
+                [
+                  1,
+                  1,
+                  0
+                ]
+              ],
+              [
+                "2",
+                [
+                  1,
+                  0,
+                  1
+                ]
+              ],
+              [
+                "1",
+                [
+                  0,
+                  2,
+                  0
+                ]
+              ],
+              [
+                "2",
+                [
+                  0,
+                  1,
+                  1
+                ]
+              ],
+              [
+                "1",
+                [
+                  0,
+                  0,
+                  2
+                ]
+              ]
+            ],
+            "lie": []
+          }
+        ],
+        "work": 14,
+        "basis_dimension": 2,
+        "monomial_invariants": 0
+      },
+      "expected_match": true,
+      "baseline_strict": false
+    },
+    {
+      "family": "expanding negative control",
+      "expected": "unknown",
+      "task": {
+        "n": 2,
+        "degree": 4,
+        "field": [
+          [
+            [
+              "89",
+              [
+                1,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              "96",
+              [
+                0,
+                3
+              ]
+            ],
+            [
+              "1",
+              [
+                0,
+                1
+              ]
+            ]
+          ]
+        ]
+      },
+      "result": {
+        "status": "UNKNOWN",
+        "certificates": [],
+        "work": 17,
+        "basis_dimension": 0,
+        "monomial_invariants": 0
+      },
+      "expected_match": true,
+      "baseline_strict": false
+    },
+    {
+      "family": "Hamiltonian",
+      "expected": "invariant",
+      "task": {
+        "n": 2,
+        "degree": 4,
+        "field": [
+          [
+            [
+              "48",
+              [
+                0,
+                1
+              ]
+            ]
+          ],
+          [
+            [
+              "-79",
+              [
+                3,
+                0
+              ]
+            ],
+            [
+              "-81",
+              [
+                1,
+                0
+              ]
+            ]
+          ]
+        ]
+      },
+      "result": {
+        "status": "CERTIFIED_DISCOVERIES",
+        "certificates": [
+          {
+            "task_sha256": "eae685669a8b27d7d75f1d97fea26abe9f82caf61427e7df5413c8fd5eec47d9",
+            "kind": "invariant",
+            "polynomial": [
+              [
+                "1",
+                [
+                  4,
+                  0
+                ]
+              ],
+              [
+                "162/79",
+                [
+                  2,
+                  0
+                ]
+              ],
+              [
+                "96/79",
+                [
+                  0,
+                  2
+                ]
+              ]
+            ],
+            "lie": []
+          },
+          {
+            "task_sha256": "eae685669a8b27d7d75f1d97fea26abe9f82caf61427e7df5413c8fd5eec47d9",
+            "kind": "lyapunov",
+            "polynomial": [
+              [
+                "79/96",
+                [
+                  4,
+                  0
+                ]
+              ],
+              [
+                "27/16",
+                [
+                  2,
+                  0
+                ]
+              ],
+              [
+                "1",
+                [
+                  0,
+                  2
+                ]
+              ]
+            ],
+            "lie": [],
+            "claim": "global_stable",
+            "chain": []
+          }
+        ],
+        "work": 18,
+        "basis_dimension": 1,
+        "monomial_invariants": 0
+      },
+      "expected_match": true,
+      "baseline_strict": false
+    },
+    {
+      "family": "damped Hamiltonian",
+      "expected": "global_asymptotic",
+      "task": {
+        "n": 2,
+        "degree": 4,
+        "field": [
+          [
+            [
+              "48",
+              [
+                0,
+                1
+              ]
+            ]
+          ],
+          [
+            [
+              "-79",
+              [
+                3,
+                0
+              ]
+            ],
+            [
+              "-81",
+              [
+                1,
+                0
+              ]
+            ],
+            [
+              "-2",
+              [
+                0,
+                1
+              ]
+            ]
+          ]
+        ]
+      },
+      "result": {
+        "status": "CERTIFIED_DISCOVERIES",
+        "certificates": [
+          {
+            "task_sha256": "ed1d8b3836463a912a9e854086f36e1c0b12923087624bc7bddc9dfc5b2f86cd",
+            "kind": "lyapunov",
+            "polynomial": [
+              [
+                "79/96",
+                [
+                  4,
+                  0
+                ]
+              ],
+              [
+                "27/16",
+                [
+                  2,
+                  0
+                ]
+              ],
+              [
+                "1",
+                [
+                  0,
+                  2
+                ]
+              ]
+            ],
+            "lie": [
+              [
+                "-4",
+                [
+                  0,
+                  2
+                ]
+              ]
+            ],
+            "claim": "global_asymptotic",
+            "chain": [
+              [
+                1,
+                0,
+                -1
+              ]
+            ]
+          }
+        ],
+        "work": 18,
+        "basis_dimension": 0,
+        "monomial_invariants": 0
+      },
+      "expected_match": true,
+      "baseline_strict": false
+    },
+    {
+      "family": "nonhyperbolic",
+      "expected": "global_asymptotic",
+      "task": {
+        "n": 3,
+        "degree": 4,
+        "field": [
+          [
+            [
+              "-48",
+              [
+                3,
+                0,
+                0
+              ]
+            ],
+            [
+              "-81",
+              [
+                1,
+                2,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              "-81",
+              [
+                0,
+                3,
+                0
+              ]
+            ],
+            [
+              "-79",
+              [
+                0,
+                1,
+                2
+              ]
+            ]
+          ],
+          [
+            [
+              "-79",
+              [
+                0,
+                0,
+                5
+              ]
+            ]
+          ]
+        ]
+      },
+      "result": {
+        "status": "CERTIFIED_DISCOVERIES",
+        "certificates": [
+          {
+            "task_sha256": "3bbb0ea9b5cf954a4859b093a15a904ebf07804a3d134026d6993826c56cf977",
+            "kind": "lyapunov",
+            "polynomial": [
+              [
+                "1",
+                [
+                  2,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "1",
+                [
+                  0,
+                  2,
+                  0
+                ]
+              ],
+              [
+                "1",
+                [
+                  0,
+                  0,
+                  2
+                ]
+              ]
+            ],
+            "lie": [
+              [
+                "-96",
+                [
+                  4,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "-162",
+                [
+                  2,
+                  2,
+                  0
+                ]
+              ],
+              [
+                "-162",
+                [
+                  0,
+                  4,
+                  0
+                ]
+              ],
+              [
+                "-158",
+                [
+                  0,
+                  2,
+                  2
+                ]
+              ],
+              [
+                "-158",
+                [
+                  0,
+                  0,
+                  6
+                ]
+              ]
+            ],
+            "claim": "global_asymptotic",
+            "chain": []
+          }
+        ],
+        "work": 36,
+        "basis_dimension": 0,
+        "monomial_invariants": 0
+      },
+      "expected_match": true,
+      "baseline_strict": true
+    },
+    {
+      "family": "mixed-coordinate oscillator",
+      "expected": "invariant",
+      "task": {
+        "n": 2,
+        "degree": 2,
+        "field": [
+          [
+            [
+              "-96",
+              [
+                1,
+                0
+              ]
+            ],
+            [
+              "48",
+              [
+                0,
+                1
+              ]
+            ]
+          ],
+          [
+            [
+              "-273",
+              [
+                1,
+                0
+              ]
+            ],
+            [
+              "96",
+              [
+                0,
+                1
+              ]
+            ]
+          ]
+        ]
+      },
+      "result": {
+        "status": "CERTIFIED_DISCOVERIES",
+        "certificates": [
+          {
+            "task_sha256": "4f745cf5550b81822559011960bf16758cf2ac66442eed1d2ad38771eb869194",
+            "kind": "invariant",
+            "polynomial": [
+              [
+                "1",
+                [
+                  2,
+                  0
+                ]
+              ],
+              [
+                "-64/91",
+                [
+                  1,
+                  1
+                ]
+              ],
+              [
+                "16/91",
+                [
+                  0,
+                  2
+                ]
+              ]
+            ],
+            "lie": []
+          }
+        ],
+        "work": 9,
+        "basis_dimension": 1,
+        "monomial_invariants": 0
+      },
+      "expected_match": true,
+      "baseline_strict": false
+    },
+    {
+      "family": "population balance",
+      "expected": "invariant",
+      "task": {
+        "n": 3,
+        "degree": 2,
+        "field": [
+          [
+            [
+              "-48",
+              [
+                1,
+                1,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              "48",
+              [
+                1,
+                1,
+                0
+              ]
+            ],
+            [
+              "-81",
+              [
+                0,
+                1,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              "81",
+              [
+                0,
+                1,
+                0
+              ]
+            ]
+          ]
+        ]
+      },
+      "result": {
+        "status": "CERTIFIED_DISCOVERIES",
+        "certificates": [
+          {
+            "task_sha256": "0026b231d89549f9e56d9c4c7fb00ccea762187713c5d3f2f892b353767c4e60",
+            "kind": "invariant",
+            "polynomial": [
+              [
+                "1",
+                [
+                  1,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "1",
+                [
+                  0,
+                  1,
+                  0
+                ]
+              ],
+              [
+                "1",
+                [
+                  0,
+                  0,
+                  1
+                ]
+              ]
+            ],
+            "lie": []
+          },
+          {
+            "task_sha256": "0026b231d89549f9e56d9c4c7fb00ccea762187713c5d3f2f892b353767c4e60",
+            "kind": "invariant",
+            "polynomial": [
+              [
+                "1",
+                [
+                  2,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "2",
+                [
+                  1,
+                  1,
+                  0
+                ]
+              ],
+              [
+                "2",
+                [
+                  1,
+                  0,
+                  1
+                ]
+              ],
+              [
+                "1",
+                [
+                  0,
+                  2,
+                  0
+                ]
+              ],
+              [
+                "2",
+                [
+                  0,
+                  1,
+                  1
+                ]
+              ],
+              [
+                "1",
+                [
+                  0,
+                  0,
+                  2
+                ]
+              ]
+            ],
+            "lie": []
+          }
+        ],
+        "work": 14,
+        "basis_dimension": 2,
+        "monomial_invariants": 0
+      },
+      "expected_match": true,
+      "baseline_strict": false
+    },
+    {
+      "family": "expanding negative control",
+      "expected": "unknown",
+      "task": {
+        "n": 2,
+        "degree": 4,
+        "field": [
+          [
+            [
+              "48",
+              [
+                1,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              "79",
+              [
+                0,
+                3
+              ]
+            ],
+            [
+              "81",
+              [
+                0,
+                1
+              ]
+            ]
+          ]
+        ]
+      },
+      "result": {
+        "status": "UNKNOWN",
+        "certificates": [],
+        "work": 17,
+        "basis_dimension": 0,
+        "monomial_invariants": 0
+      },
+      "expected_match": true,
+      "baseline_strict": false
+    },
+    {
+      "family": "Hamiltonian",
+      "expected": "invariant",
+      "task": {
+        "n": 2,
+        "degree": 4,
+        "field": [
+          [
+            [
+              "56",
+              [
+                0,
+                1
+              ]
+            ]
+          ],
+          [
+            [
+              "-21",
+              [
+                3,
+                0
+              ]
+            ],
+            [
+              "-90",
+              [
+                1,
+                0
+              ]
+            ]
+          ]
+        ]
+      },
+      "result": {
+        "status": "CERTIFIED_DISCOVERIES",
+        "certificates": [
+          {
+            "task_sha256": "af0e66f8ed53a3a83b57ce63c55773ceb6c042fb433956ca655eba18327dee8b",
+            "kind": "invariant",
+            "polynomial": [
+              [
+                "1",
+                [
+                  4,
+                  0
+                ]
+              ],
+              [
+                "60/7",
+                [
+                  2,
+                  0
+                ]
+              ],
+              [
+                "16/3",
+                [
+                  0,
+                  2
+                ]
+              ]
+            ],
+            "lie": []
+          },
+          {
+            "task_sha256": "af0e66f8ed53a3a83b57ce63c55773ceb6c042fb433956ca655eba18327dee8b",
+            "kind": "lyapunov",
+            "polynomial": [
+              [
+                "3/16",
+                [
+                  4,
+                  0
+                ]
+              ],
+              [
+                "45/28",
+                [
+                  2,
+                  0
+                ]
+              ],
+              [
+                "1",
+                [
+                  0,
+                  2
+                ]
+              ]
+            ],
+            "lie": [],
+            "claim": "global_stable",
+            "chain": []
+          }
+        ],
+        "work": 18,
+        "basis_dimension": 1,
+        "monomial_invariants": 0
+      },
+      "expected_match": true,
+      "baseline_strict": false
+    },
+    {
+      "family": "damped Hamiltonian",
+      "expected": "global_asymptotic",
+      "task": {
+        "n": 2,
+        "degree": 4,
+        "field": [
+          [
+            [
+              "56",
+              [
+                0,
+                1
+              ]
+            ]
+          ],
+          [
+            [
+              "-21",
+              [
+                3,
+                0
+              ]
+            ],
+            [
+              "-90",
+              [
+                1,
+                0
+              ]
+            ],
+            [
+              "-3",
+              [
+                0,
+                1
+              ]
+            ]
+          ]
+        ]
+      },
+      "result": {
+        "status": "CERTIFIED_DISCOVERIES",
+        "certificates": [
+          {
+            "task_sha256": "8a85066d54ffa6251d7230a27a95317174c9aeb0eb5a4633313c5fb23bb82fcb",
+            "kind": "lyapunov",
+            "polynomial": [
+              [
+                "3/16",
+                [
+                  4,
+                  0
+                ]
+              ],
+              [
+                "45/28",
+                [
+                  2,
+                  0
+                ]
+              ],
+              [
+                "1",
+                [
+                  0,
+                  2
+                ]
+              ]
+            ],
+            "lie": [
+              [
+                "-6",
+                [
+                  0,
+                  2
+                ]
+              ]
+            ],
+            "claim": "global_asymptotic",
+            "chain": [
+              [
+                1,
+                0,
+                -1
+              ]
+            ]
+          }
+        ],
+        "work": 18,
+        "basis_dimension": 0,
+        "monomial_invariants": 0
+      },
+      "expected_match": true,
+      "baseline_strict": false
+    },
+    {
+      "family": "nonhyperbolic",
+      "expected": "global_asymptotic",
+      "task": {
+        "n": 3,
+        "degree": 4,
+        "field": [
+          [
+            [
+              "-56",
+              [
+                3,
+                0,
+                0
+              ]
+            ],
+            [
+              "-90",
+              [
+                1,
+                2,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              "-90",
+              [
+                0,
+                3,
+                0
+              ]
+            ],
+            [
+              "-21",
+              [
+                0,
+                1,
+                2
+              ]
+            ]
+          ],
+          [
+            [
+              "-21",
+              [
+                0,
+                0,
+                5
+              ]
+            ]
+          ]
+        ]
+      },
+      "result": {
+        "status": "CERTIFIED_DISCOVERIES",
+        "certificates": [
+          {
+            "task_sha256": "139d094208aadf6292bc26544a80e3fbcfaa99b1dcd5b04eda15881e44b5b386",
+            "kind": "lyapunov",
+            "polynomial": [
+              [
+                "1",
+                [
+                  2,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "1",
+                [
+                  0,
+                  2,
+                  0
+                ]
+              ],
+              [
+                "1",
+                [
+                  0,
+                  0,
+                  2
+                ]
+              ]
+            ],
+            "lie": [
+              [
+                "-112",
+                [
+                  4,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "-180",
+                [
+                  2,
+                  2,
+                  0
+                ]
+              ],
+              [
+                "-180",
+                [
+                  0,
+                  4,
+                  0
+                ]
+              ],
+              [
+                "-42",
+                [
+                  0,
+                  2,
+                  2
+                ]
+              ],
+              [
+                "-42",
+                [
+                  0,
+                  0,
+                  6
+                ]
+              ]
+            ],
+            "claim": "global_asymptotic",
+            "chain": []
+          }
+        ],
+        "work": 36,
+        "basis_dimension": 0,
+        "monomial_invariants": 0
+      },
+      "expected_match": true,
+      "baseline_strict": true
+    },
+    {
+      "family": "mixed-coordinate oscillator",
+      "expected": "invariant",
+      "task": {
+        "n": 2,
+        "degree": 2,
+        "field": [
+          [
+            [
+              "-168",
+              [
+                1,
+                0
+              ]
+            ],
+            [
+              "56",
+              [
+                0,
+                1
+              ]
+            ]
+          ],
+          [
+            [
+              "-594",
+              [
+                1,
+                0
+              ]
+            ],
+            [
+              "168",
+              [
+                0,
+                1
+              ]
+            ]
+          ]
+        ]
+      },
+      "result": {
+        "status": "CERTIFIED_DISCOVERIES",
+        "certificates": [
+          {
+            "task_sha256": "b08e9bf1137306d7e820f0380ea5beeedbef8366e2acf4fc35a5c35e9e7fb2bc",
+            "kind": "invariant",
+            "polynomial": [
+              [
+                "1",
+                [
+                  2,
+                  0
+                ]
+              ],
+              [
+                "-56/99",
+                [
+                  1,
+                  1
+                ]
+              ],
+              [
+                "28/297",
+                [
+                  0,
+                  2
+                ]
+              ]
+            ],
+            "lie": []
+          }
+        ],
+        "work": 9,
+        "basis_dimension": 1,
+        "monomial_invariants": 0
+      },
+      "expected_match": true,
+      "baseline_strict": false
+    },
+    {
+      "family": "population balance",
+      "expected": "invariant",
+      "task": {
+        "n": 3,
+        "degree": 2,
+        "field": [
+          [
+            [
+              "-56",
+              [
+                1,
+                1,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              "56",
+              [
+                1,
+                1,
+                0
+              ]
+            ],
+            [
+              "-90",
+              [
+                0,
+                1,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              "90",
+              [
+                0,
+                1,
+                0
+              ]
+            ]
+          ]
+        ]
+      },
+      "result": {
+        "status": "CERTIFIED_DISCOVERIES",
+        "certificates": [
+          {
+            "task_sha256": "06bd5fe8b1d70887cf1d313dbf4306487341de59d9b53299978436d025d17425",
+            "kind": "invariant",
+            "polynomial": [
+              [
+                "1",
+                [
+                  1,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "1",
+                [
+                  0,
+                  1,
+                  0
+                ]
+              ],
+              [
+                "1",
+                [
+                  0,
+                  0,
+                  1
+                ]
+              ]
+            ],
+            "lie": []
+          },
+          {
+            "task_sha256": "06bd5fe8b1d70887cf1d313dbf4306487341de59d9b53299978436d025d17425",
+            "kind": "invariant",
+            "polynomial": [
+              [
+                "1",
+                [
+                  2,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "2",
+                [
+                  1,
+                  1,
+                  0
+                ]
+              ],
+              [
+                "2",
+                [
+                  1,
+                  0,
+                  1
+                ]
+              ],
+              [
+                "1",
+                [
+                  0,
+                  2,
+                  0
+                ]
+              ],
+              [
+                "2",
+                [
+                  0,
+                  1,
+                  1
+                ]
+              ],
+              [
+                "1",
+                [
+                  0,
+                  0,
+                  2
+                ]
+              ]
+            ],
+            "lie": []
+          }
+        ],
+        "work": 14,
+        "basis_dimension": 2,
+        "monomial_invariants": 0
+      },
+      "expected_match": true,
+      "baseline_strict": false
+    },
+    {
+      "family": "expanding negative control",
+      "expected": "unknown",
+      "task": {
+        "n": 2,
+        "degree": 4,
+        "field": [
+          [
+            [
+              "56",
+              [
+                1,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              "21",
+              [
+                0,
+                3
+              ]
+            ],
+            [
+              "90",
+              [
+                0,
+                1
+              ]
+            ]
+          ]
+        ]
+      },
+      "result": {
+        "status": "UNKNOWN",
+        "certificates": [],
+        "work": 17,
+        "basis_dimension": 0,
+        "monomial_invariants": 0
+      },
+      "expected_match": true,
+      "baseline_strict": false
+    },
+    {
+      "family": "Hamiltonian",
+      "expected": "invariant",
+      "task": {
+        "n": 2,
+        "degree": 4,
+        "field": [
+          [
+            [
+              "80",
+              [
+                0,
+                1
+              ]
+            ]
+          ],
+          [
+            [
+              "-26",
+              [
+                3,
+                0
+              ]
+            ],
+            [
+              "-51",
+              [
+                1,
+                0
+              ]
+            ]
+          ]
+        ]
+      },
+      "result": {
+        "status": "CERTIFIED_DISCOVERIES",
+        "certificates": [
+          {
+            "task_sha256": "c6bbf624082edf83b016edc3321a24675eb7d9ee145de73d3f51bbc94adaaab5",
+            "kind": "invariant",
+            "polynomial": [
+              [
+                "1",
+                [
+                  4,
+                  0
+                ]
+              ],
+              [
+                "51/13",
+                [
+                  2,
+                  0
+                ]
+              ],
+              [
+                "80/13",
+                [
+                  0,
+                  2
+                ]
+              ]
+            ],
+            "lie": []
+          },
+          {
+            "task_sha256": "c6bbf624082edf83b016edc3321a24675eb7d9ee145de73d3f51bbc94adaaab5",
+            "kind": "lyapunov",
+            "polynomial": [
+              [
+                "13/64",
+                [
+                  4,
+                  0
+                ]
+              ],
+              [
+                "51/64",
+                [
+                  2,
+                  0
+                ]
+              ],
+              [
+                "5/4",
+                [
+                  0,
+                  2
+                ]
+              ]
+            ],
+            "lie": [],
+            "claim": "global_stable",
+            "chain": []
+          }
+        ],
+        "work": 18,
+        "basis_dimension": 1,
+        "monomial_invariants": 0
+      },
+      "expected_match": true,
+      "baseline_strict": false
+    },
+    {
+      "family": "damped Hamiltonian",
+      "expected": "global_asymptotic",
+      "task": {
+        "n": 2,
+        "degree": 4,
+        "field": [
+          [
+            [
+              "80",
+              [
+                0,
+                1
+              ]
+            ]
+          ],
+          [
+            [
+              "-26",
+              [
+                3,
+                0
+              ]
+            ],
+            [
+              "-51",
+              [
+                1,
+                0
+              ]
+            ],
+            [
+              "-4",
+              [
+                0,
+                1
+              ]
+            ]
+          ]
+        ]
+      },
+      "result": {
+        "status": "CERTIFIED_DISCOVERIES",
+        "certificates": [
+          {
+            "task_sha256": "1368402bbdab0090eebb30c6b4744b318af5fef4ff961657c8a6463365804c10",
+            "kind": "lyapunov",
+            "polynomial": [
+              [
+                "13/64",
+                [
+                  4,
+                  0
+                ]
+              ],
+              [
+                "51/64",
+                [
+                  2,
+                  0
+                ]
+              ],
+              [
+                "5/4",
+                [
+                  0,
+                  2
+                ]
+              ]
+            ],
+            "lie": [
+              [
+                "-10",
+                [
+                  0,
+                  2
+                ]
+              ]
+            ],
+            "claim": "global_asymptotic",
+            "chain": [
+              [
+                1,
+                0,
+                -1
+              ]
+            ]
+          }
+        ],
+        "work": 18,
+        "basis_dimension": 0,
+        "monomial_invariants": 0
+      },
+      "expected_match": true,
+      "baseline_strict": false
+    },
+    {
+      "family": "nonhyperbolic",
+      "expected": "global_asymptotic",
+      "task": {
+        "n": 3,
+        "degree": 4,
+        "field": [
+          [
+            [
+              "-80",
+              [
+                3,
+                0,
+                0
+              ]
+            ],
+            [
+              "-51",
+              [
+                1,
+                2,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              "-51",
+              [
+                0,
+                3,
+                0
+              ]
+            ],
+            [
+              "-26",
+              [
+                0,
+                1,
+                2
+              ]
+            ]
+          ],
+          [
+            [
+              "-26",
+              [
+                0,
+                0,
+                5
+              ]
+            ]
+          ]
+        ]
+      },
+      "result": {
+        "status": "CERTIFIED_DISCOVERIES",
+        "certificates": [
+          {
+            "task_sha256": "454ec5ad14dfa212732e6a116796c9e37f296a13c322c54b1707e86277fe2b75",
+            "kind": "lyapunov",
+            "polynomial": [
+              [
+                "1",
+                [
+                  2,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "1",
+                [
+                  0,
+                  2,
+                  0
+                ]
+              ],
+              [
+                "1",
+                [
+                  0,
+                  0,
+                  2
+                ]
+              ]
+            ],
+            "lie": [
+              [
+                "-160",
+                [
+                  4,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "-102",
+                [
+                  2,
+                  2,
+                  0
+                ]
+              ],
+              [
+                "-102",
+                [
+                  0,
+                  4,
+                  0
+                ]
+              ],
+              [
+                "-52",
+                [
+                  0,
+                  2,
+                  2
+                ]
+              ],
+              [
+                "-52",
+                [
+                  0,
+                  0,
+                  6
+                ]
+              ]
+            ],
+            "claim": "global_asymptotic",
+            "chain": []
+          }
+        ],
+        "work": 36,
+        "basis_dimension": 0,
+        "monomial_invariants": 0
+      },
+      "expected_match": true,
+      "baseline_strict": true
+    },
+    {
+      "family": "mixed-coordinate oscillator",
+      "expected": "invariant",
+      "task": {
+        "n": 2,
+        "degree": 2,
+        "field": [
+          [
+            [
+              "-320",
+              [
+                1,
+                0
+              ]
+            ],
+            [
+              "80",
+              [
+                0,
+                1
+              ]
+            ]
+          ],
+          [
+            [
+              "-1331",
+              [
+                1,
+                0
+              ]
+            ],
+            [
+              "320",
+              [
+                0,
+                1
+              ]
+            ]
+          ]
+        ]
+      },
+      "result": {
+        "status": "CERTIFIED_DISCOVERIES",
+        "certificates": [
+          {
+            "task_sha256": "f8d7365405dfa82c54254a74231be969cf7e69064db1a1482be04b6fd9213e5d",
+            "kind": "invariant",
+            "polynomial": [
+              [
+                "1",
+                [
+                  2,
+                  0
+                ]
+              ],
+              [
+                "-640/1331",
+                [
+                  1,
+                  1
+                ]
+              ],
+              [
+                "80/1331",
+                [
+                  0,
+                  2
+                ]
+              ]
+            ],
+            "lie": []
+          }
+        ],
+        "work": 9,
+        "basis_dimension": 1,
+        "monomial_invariants": 0
+      },
+      "expected_match": true,
+      "baseline_strict": false
+    },
+    {
+      "family": "population balance",
+      "expected": "invariant",
+      "task": {
+        "n": 3,
+        "degree": 2,
+        "field": [
+          [
+            [
+              "-80",
+              [
+                1,
+                1,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              "80",
+              [
+                1,
+                1,
+                0
+              ]
+            ],
+            [
+              "-51",
+              [
+                0,
+                1,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              "51",
+              [
+                0,
+                1,
+                0
+              ]
+            ]
+          ]
+        ]
+      },
+      "result": {
+        "status": "CERTIFIED_DISCOVERIES",
+        "certificates": [
+          {
+            "task_sha256": "62f60b5f13711965b53d614666023ce19d49de917cb5ef042b787a5f979cfd50",
+            "kind": "invariant",
+            "polynomial": [
+              [
+                "1",
+                [
+                  1,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "1",
+                [
+                  0,
+                  1,
+                  0
+                ]
+              ],
+              [
+                "1",
+                [
+                  0,
+                  0,
+                  1
+                ]
+              ]
+            ],
+            "lie": []
+          },
+          {
+            "task_sha256": "62f60b5f13711965b53d614666023ce19d49de917cb5ef042b787a5f979cfd50",
+            "kind": "invariant",
+            "polynomial": [
+              [
+                "1",
+                [
+                  2,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "2",
+                [
+                  1,
+                  1,
+                  0
+                ]
+              ],
+              [
+                "2",
+                [
+                  1,
+                  0,
+                  1
+                ]
+              ],
+              [
+                "1",
+                [
+                  0,
+                  2,
+                  0
+                ]
+              ],
+              [
+                "2",
+                [
+                  0,
+                  1,
+                  1
+                ]
+              ],
+              [
+                "1",
+                [
+                  0,
+                  0,
+                  2
+                ]
+              ]
+            ],
+            "lie": []
+          }
+        ],
+        "work": 14,
+        "basis_dimension": 2,
+        "monomial_invariants": 0
+      },
+      "expected_match": true,
+      "baseline_strict": false
+    },
+    {
+      "family": "expanding negative control",
+      "expected": "unknown",
+      "task": {
+        "n": 2,
+        "degree": 4,
+        "field": [
+          [
+            [
+              "80",
+              [
+                1,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              "26",
+              [
+                0,
+                3
+              ]
+            ],
+            [
+              "51",
+              [
+                0,
+                1
+              ]
+            ]
+          ]
+        ]
+      },
+      "result": {
+        "status": "UNKNOWN",
+        "certificates": [],
+        "work": 17,
+        "basis_dimension": 0,
+        "monomial_invariants": 0
+      },
+      "expected_match": true,
+      "baseline_strict": false
+    },
+    {
+      "family": "Hamiltonian",
+      "expected": "invariant",
+      "task": {
+        "n": 2,
+        "degree": 4,
+        "field": [
+          [
+            [
+              "47",
+              [
+                0,
+                1
+              ]
+            ]
+          ],
+          [
+            [
+              "-66",
+              [
+                3,
+                0
+              ]
+            ],
+            [
+              "-10",
+              [
+                1,
+                0
+              ]
+            ]
+          ]
+        ]
+      },
+      "result": {
+        "status": "CERTIFIED_DISCOVERIES",
+        "certificates": [
+          {
+            "task_sha256": "c03cef6c88a81a5e4078a932653f328d8dcdb8fa3796e1e9cb0274e2fb5e8f4d",
+            "kind": "invariant",
+            "polynomial": [
+              [
+                "1",
+                [
+                  4,
+                  0
+                ]
+              ],
+              [
+                "10/33",
+                [
+                  2,
+                  0
+                ]
+              ],
+              [
+                "47/33",
+                [
+                  0,
+                  2
+                ]
+              ]
+            ],
+            "lie": []
+          },
+          {
+            "task_sha256": "c03cef6c88a81a5e4078a932653f328d8dcdb8fa3796e1e9cb0274e2fb5e8f4d",
+            "kind": "lyapunov",
+            "polynomial": [
+              [
+                "33/43",
+                [
+                  4,
+                  0
+                ]
+              ],
+              [
+                "10/43",
+                [
+                  2,
+                  0
+                ]
+              ],
+              [
+                "47/43",
+                [
+                  0,
+                  2
+                ]
+              ]
+            ],
+            "lie": [],
+            "claim": "global_stable",
+            "chain": []
+          }
+        ],
+        "work": 18,
+        "basis_dimension": 1,
+        "monomial_invariants": 0
+      },
+      "expected_match": true,
+      "baseline_strict": false
+    },
+    {
+      "family": "damped Hamiltonian",
+      "expected": "global_asymptotic",
+      "task": {
+        "n": 2,
+        "degree": 4,
+        "field": [
+          [
+            [
+              "47",
+              [
+                0,
+                1
+              ]
+            ]
+          ],
+          [
+            [
+              "-66",
+              [
+                3,
+                0
+              ]
+            ],
+            [
+              "-10",
+              [
+                1,
+                0
+              ]
+            ],
+            [
+              "-5",
+              [
+                0,
+                1
+              ]
+            ]
+          ]
+        ]
+      },
+      "result": {
+        "status": "CERTIFIED_DISCOVERIES",
+        "certificates": [
+          {
+            "task_sha256": "a62dd4320fc10379e165341b791e950a56e1d3962491ff7658df98fd9b0965f9",
+            "kind": "lyapunov",
+            "polynomial": [
+              [
+                "33/43",
+                [
+                  4,
+                  0
+                ]
+              ],
+              [
+                "10/43",
+                [
+                  2,
+                  0
+                ]
+              ],
+              [
+                "47/43",
+                [
+                  0,
+                  2
+                ]
+              ]
+            ],
+            "lie": [
+              [
+                "-470/43",
+                [
+                  0,
+                  2
+                ]
+              ]
+            ],
+            "claim": "global_asymptotic",
+            "chain": [
+              [
+                1,
+                0,
+                -1
+              ]
+            ]
+          }
+        ],
+        "work": 18,
+        "basis_dimension": 0,
+        "monomial_invariants": 0
+      },
+      "expected_match": true,
+      "baseline_strict": false
+    },
+    {
+      "family": "nonhyperbolic",
+      "expected": "global_asymptotic",
+      "task": {
+        "n": 3,
+        "degree": 4,
+        "field": [
+          [
+            [
+              "-47",
+              [
+                3,
+                0,
+                0
+              ]
+            ],
+            [
+              "-10",
+              [
+                1,
+                2,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              "-10",
+              [
+                0,
+                3,
+                0
+              ]
+            ],
+            [
+              "-66",
+              [
+                0,
+                1,
+                2
+              ]
+            ]
+          ],
+          [
+            [
+              "-66",
+              [
+                0,
+                0,
+                5
+              ]
+            ]
+          ]
+        ]
+      },
+      "result": {
+        "status": "CERTIFIED_DISCOVERIES",
+        "certificates": [
+          {
+            "task_sha256": "c5ccfbb1956fcdeecbd6c085ea92c2ce4df5531be74e2ad4052ed1dd6400491f",
+            "kind": "lyapunov",
+            "polynomial": [
+              [
+                "1",
+                [
+                  2,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "1",
+                [
+                  0,
+                  2,
+                  0
+                ]
+              ],
+              [
+                "1",
+                [
+                  0,
+                  0,
+                  2
+                ]
+              ]
+            ],
+            "lie": [
+              [
+                "-94",
+                [
+                  4,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "-20",
+                [
+                  2,
+                  2,
+                  0
+                ]
+              ],
+              [
+                "-20",
+                [
+                  0,
+                  4,
+                  0
+                ]
+              ],
+              [
+                "-132",
+                [
+                  0,
+                  2,
+                  2
+                ]
+              ],
+              [
+                "-132",
+                [
+                  0,
+                  0,
+                  6
+                ]
+              ]
+            ],
+            "claim": "global_asymptotic",
+            "chain": []
+          }
+        ],
+        "work": 36,
+        "basis_dimension": 0,
+        "monomial_invariants": 0
+      },
+      "expected_match": true,
+      "baseline_strict": true
+    },
+    {
+      "family": "mixed-coordinate oscillator",
+      "expected": "invariant",
+      "task": {
+        "n": 2,
+        "degree": 2,
+        "field": [
+          [
+            [
+              "-235",
+              [
+                1,
+                0
+              ]
+            ],
+            [
+              "47",
+              [
+                0,
+                1
+              ]
+            ]
+          ],
+          [
+            [
+              "-1185",
+              [
+                1,
+                0
+              ]
+            ],
+            [
+              "235",
+              [
+                0,
+                1
+              ]
+            ]
+          ]
+        ]
+      },
+      "result": {
+        "status": "CERTIFIED_DISCOVERIES",
+        "certificates": [
+          {
+            "task_sha256": "399eb5087c3d0f4d20938252fbed791847426a3dc105c37455ba1b24cc2f820b",
+            "kind": "invariant",
+            "polynomial": [
+              [
+                "1",
+                [
+                  2,
+                  0
+                ]
+              ],
+              [
+                "-94/237",
+                [
+                  1,
+                  1
+                ]
+              ],
+              [
+                "47/1185",
+                [
+                  0,
+                  2
+                ]
+              ]
+            ],
+            "lie": []
+          }
+        ],
+        "work": 9,
+        "basis_dimension": 1,
+        "monomial_invariants": 0
+      },
+      "expected_match": true,
+      "baseline_strict": false
+    },
+    {
+      "family": "population balance",
+      "expected": "invariant",
+      "task": {
+        "n": 3,
+        "degree": 2,
+        "field": [
+          [
+            [
+              "-47",
+              [
+                1,
+                1,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              "47",
+              [
+                1,
+                1,
+                0
+              ]
+            ],
+            [
+              "-10",
+              [
+                0,
+                1,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              "10",
+              [
+                0,
+                1,
+                0
+              ]
+            ]
+          ]
+        ]
+      },
+      "result": {
+        "status": "CERTIFIED_DISCOVERIES",
+        "certificates": [
+          {
+            "task_sha256": "7ef89ea0bdc8631ebc4e78047c3d50446564de8e0b9cf04a76ccb64a91f20637",
+            "kind": "invariant",
+            "polynomial": [
+              [
+                "1",
+                [
+                  1,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "1",
+                [
+                  0,
+                  1,
+                  0
+                ]
+              ],
+              [
+                "1",
+                [
+                  0,
+                  0,
+                  1
+                ]
+              ]
+            ],
+            "lie": []
+          },
+          {
+            "task_sha256": "7ef89ea0bdc8631ebc4e78047c3d50446564de8e0b9cf04a76ccb64a91f20637",
+            "kind": "invariant",
+            "polynomial": [
+              [
+                "1",
+                [
+                  2,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "2",
+                [
+                  1,
+                  1,
+                  0
+                ]
+              ],
+              [
+                "2",
+                [
+                  1,
+                  0,
+                  1
+                ]
+              ],
+              [
+                "1",
+                [
+                  0,
+                  2,
+                  0
+                ]
+              ],
+              [
+                "2",
+                [
+                  0,
+                  1,
+                  1
+                ]
+              ],
+              [
+                "1",
+                [
+                  0,
+                  0,
+                  2
+                ]
+              ]
+            ],
+            "lie": []
+          }
+        ],
+        "work": 14,
+        "basis_dimension": 2,
+        "monomial_invariants": 0
+      },
+      "expected_match": true,
+      "baseline_strict": false
+    },
+    {
+      "family": "expanding negative control",
+      "expected": "unknown",
+      "task": {
+        "n": 2,
+        "degree": 4,
+        "field": [
+          [
+            [
+              "47",
+              [
+                1,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              "66",
+              [
+                0,
+                3
+              ]
+            ],
+            [
+              "10",
+              [
+                0,
+                1
+              ]
+            ]
+          ]
+        ]
+      },
+      "result": {
+        "status": "UNKNOWN",
+        "certificates": [],
+        "work": 17,
+        "basis_dimension": 0,
+        "monomial_invariants": 0
+      },
+      "expected_match": true,
+      "baseline_strict": false
+    },
+    {
+      "family": "Hamiltonian",
+      "expected": "invariant",
+      "task": {
+        "n": 2,
+        "degree": 4,
+        "field": [
+          [
+            [
+              "25",
+              [
+                0,
+                1
+              ]
+            ]
+          ],
+          [
+            [
+              "-85",
+              [
+                3,
+                0
+              ]
+            ],
+            [
+              "-20",
+              [
+                1,
+                0
+              ]
+            ]
+          ]
+        ]
+      },
+      "result": {
+        "status": "CERTIFIED_DISCOVERIES",
+        "certificates": [
+          {
+            "task_sha256": "ef9a99fc3a1f05b5645d4e4683c52ed5169b8d233b49d7e3602bb063ec544988",
+            "kind": "invariant",
+            "polynomial": [
+              [
+                "1",
+                [
+                  4,
+                  0
+                ]
+              ],
+              [
+                "8/17",
+                [
+                  2,
+                  0
+                ]
+              ],
+              [
+                "10/17",
+                [
+                  0,
+                  2
+                ]
+              ]
+            ],
+            "lie": []
+          },
+          {
+            "task_sha256": "ef9a99fc3a1f05b5645d4e4683c52ed5169b8d233b49d7e3602bb063ec544988",
+            "kind": "lyapunov",
+            "polynomial": [
+              [
+                "17/10",
+                [
+                  4,
+                  0
+                ]
+              ],
+              [
+                "4/5",
+                [
+                  2,
+                  0
+                ]
+              ],
+              [
+                "1",
+                [
+                  0,
+                  2
+                ]
+              ]
+            ],
+            "lie": [],
+            "claim": "global_stable",
+            "chain": []
+          }
+        ],
+        "work": 18,
+        "basis_dimension": 1,
+        "monomial_invariants": 0
+      },
+      "expected_match": true,
+      "baseline_strict": false
+    },
+    {
+      "family": "damped Hamiltonian",
+      "expected": "global_asymptotic",
+      "task": {
+        "n": 2,
+        "degree": 4,
+        "field": [
+          [
+            [
+              "25",
+              [
+                0,
+                1
+              ]
+            ]
+          ],
+          [
+            [
+              "-85",
+              [
+                3,
+                0
+              ]
+            ],
+            [
+              "-20",
+              [
+                1,
+                0
+              ]
+            ],
+            [
+              "-6",
+              [
+                0,
+                1
+              ]
+            ]
+          ]
+        ]
+      },
+      "result": {
+        "status": "CERTIFIED_DISCOVERIES",
+        "certificates": [
+          {
+            "task_sha256": "bd421e4e1d8f5e1fb0947a31a31853f352b1dd6faf191fa96cab487893a917f7",
+            "kind": "lyapunov",
+            "polynomial": [
+              [
+                "17/10",
+                [
+                  4,
+                  0
+                ]
+              ],
+              [
+                "4/5",
+                [
+                  2,
+                  0
+                ]
+              ],
+              [
+                "1",
+                [
+                  0,
+                  2
+                ]
+              ]
+            ],
+            "lie": [
+              [
+                "-12",
+                [
+                  0,
+                  2
+                ]
+              ]
+            ],
+            "claim": "global_asymptotic",
+            "chain": [
+              [
+                1,
+                0,
+                -1
+              ]
+            ]
+          }
+        ],
+        "work": 18,
+        "basis_dimension": 0,
+        "monomial_invariants": 0
+      },
+      "expected_match": true,
+      "baseline_strict": false
+    },
+    {
+      "family": "nonhyperbolic",
+      "expected": "global_asymptotic",
+      "task": {
+        "n": 3,
+        "degree": 4,
+        "field": [
+          [
+            [
+              "-25",
+              [
+                3,
+                0,
+                0
+              ]
+            ],
+            [
+              "-20",
+              [
+                1,
+                2,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              "-20",
+              [
+                0,
+                3,
+                0
+              ]
+            ],
+            [
+              "-85",
+              [
+                0,
+                1,
+                2
+              ]
+            ]
+          ],
+          [
+            [
+              "-85",
+              [
+                0,
+                0,
+                5
+              ]
+            ]
+          ]
+        ]
+      },
+      "result": {
+        "status": "CERTIFIED_DISCOVERIES",
+        "certificates": [
+          {
+            "task_sha256": "aa29e0cd26e9c6429be55536c5f0e13f2aaeecdb83e1191922b89ea96fa30a66",
+            "kind": "lyapunov",
+            "polynomial": [
+              [
+                "1",
+                [
+                  2,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "1",
+                [
+                  0,
+                  2,
+                  0
+                ]
+              ],
+              [
+                "1",
+                [
+                  0,
+                  0,
+                  2
+                ]
+              ]
+            ],
+            "lie": [
+              [
+                "-50",
+                [
+                  4,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "-40",
+                [
+                  2,
+                  2,
+                  0
+                ]
+              ],
+              [
+                "-40",
+                [
+                  0,
+                  4,
+                  0
+                ]
+              ],
+              [
+                "-170",
+                [
+                  0,
+                  2,
+                  2
+                ]
+              ],
+              [
+                "-170",
+                [
+                  0,
+                  0,
+                  6
+                ]
+              ]
+            ],
+            "claim": "global_asymptotic",
+            "chain": []
+          }
+        ],
+        "work": 36,
+        "basis_dimension": 0,
+        "monomial_invariants": 0
+      },
+      "expected_match": true,
+      "baseline_strict": true
+    },
+    {
+      "family": "mixed-coordinate oscillator",
+      "expected": "invariant",
+      "task": {
+        "n": 2,
+        "degree": 2,
+        "field": [
+          [
+            [
+              "-150",
+              [
+                1,
+                0
+              ]
+            ],
+            [
+              "25",
+              [
+                0,
+                1
+              ]
+            ]
+          ],
+          [
+            [
+              "-920",
+              [
+                1,
+                0
+              ]
+            ],
+            [
+              "150",
+              [
+                0,
+                1
+              ]
+            ]
+          ]
+        ]
+      },
+      "result": {
+        "status": "CERTIFIED_DISCOVERIES",
+        "certificates": [
+          {
+            "task_sha256": "f9741344dfd73f1626f831970b604c90ec3b8b165c3b85df020f9897df5af084",
+            "kind": "invariant",
+            "polynomial": [
+              [
+                "1",
+                [
+                  2,
+                  0
+                ]
+              ],
+              [
+                "-15/46",
+                [
+                  1,
+                  1
+                ]
+              ],
+              [
+                "5/184",
+                [
+                  0,
+                  2
+                ]
+              ]
+            ],
+            "lie": []
+          }
+        ],
+        "work": 9,
+        "basis_dimension": 1,
+        "monomial_invariants": 0
+      },
+      "expected_match": true,
+      "baseline_strict": false
+    },
+    {
+      "family": "population balance",
+      "expected": "invariant",
+      "task": {
+        "n": 3,
+        "degree": 2,
+        "field": [
+          [
+            [
+              "-25",
+              [
+                1,
+                1,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              "25",
+              [
+                1,
+                1,
+                0
+              ]
+            ],
+            [
+              "-20",
+              [
+                0,
+                1,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              "20",
+              [
+                0,
+                1,
+                0
+              ]
+            ]
+          ]
+        ]
+      },
+      "result": {
+        "status": "CERTIFIED_DISCOVERIES",
+        "certificates": [
+          {
+            "task_sha256": "7c1fd02446610c12d7c2ef7b1a1aac5b54459080fbee58ece35127bf67ebd1b7",
+            "kind": "invariant",
+            "polynomial": [
+              [
+                "1",
+                [
+                  1,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "1",
+                [
+                  0,
+                  1,
+                  0
+                ]
+              ],
+              [
+                "1",
+                [
+                  0,
+                  0,
+                  1
+                ]
+              ]
+            ],
+            "lie": []
+          },
+          {
+            "task_sha256": "7c1fd02446610c12d7c2ef7b1a1aac5b54459080fbee58ece35127bf67ebd1b7",
+            "kind": "invariant",
+            "polynomial": [
+              [
+                "1",
+                [
+                  2,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "2",
+                [
+                  1,
+                  1,
+                  0
+                ]
+              ],
+              [
+                "2",
+                [
+                  1,
+                  0,
+                  1
+                ]
+              ],
+              [
+                "1",
+                [
+                  0,
+                  2,
+                  0
+                ]
+              ],
+              [
+                "2",
+                [
+                  0,
+                  1,
+                  1
+                ]
+              ],
+              [
+                "1",
+                [
+                  0,
+                  0,
+                  2
+                ]
+              ]
+            ],
+            "lie": []
+          }
+        ],
+        "work": 14,
+        "basis_dimension": 2,
+        "monomial_invariants": 0
+      },
+      "expected_match": true,
+      "baseline_strict": false
+    },
+    {
+      "family": "expanding negative control",
+      "expected": "unknown",
+      "task": {
+        "n": 2,
+        "degree": 4,
+        "field": [
+          [
+            [
+              "25",
+              [
+                1,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              "85",
+              [
+                0,
+                3
+              ]
+            ],
+            [
+              "20",
+              [
+                0,
+                1
+              ]
+            ]
+          ]
+        ]
+      },
+      "result": {
+        "status": "UNKNOWN",
+        "certificates": [],
+        "work": 17,
+        "basis_dimension": 0,
+        "monomial_invariants": 0
+      },
+      "expected_match": true,
+      "baseline_strict": false
+    },
+    {
+      "family": "Hamiltonian",
+      "expected": "invariant",
+      "task": {
+        "n": 2,
+        "degree": 4,
+        "field": [
+          [
+            [
+              "37",
+              [
+                0,
+                1
+              ]
+            ]
+          ],
+          [
+            [
+              "-78",
+              [
+                3,
+                0
+              ]
+            ],
+            [
+              "-81",
+              [
+                1,
+                0
+              ]
+            ]
+          ]
+        ]
+      },
+      "result": {
+        "status": "CERTIFIED_DISCOVERIES",
+        "certificates": [
+          {
+            "task_sha256": "d939b8d04a7f382fbf775baa01c685937370c356e344224349175acdfeba582e",
+            "kind": "invariant",
+            "polynomial": [
+              [
+                "1",
+                [
+                  4,
+                  0
+                ]
+              ],
+              [
+                "27/13",
+                [
+                  2,
+                  0
+                ]
+              ],
+              [
+                "37/39",
+                [
+                  0,
+                  2
+                ]
+              ]
+            ],
+            "lie": []
+          },
+          {
+            "task_sha256": "d939b8d04a7f382fbf775baa01c685937370c356e344224349175acdfeba582e",
+            "kind": "lyapunov",
+            "polynomial": [
+              [
+                "39/37",
+                [
+                  4,
+                  0
+                ]
+              ],
+              [
+                "81/37",
+                [
+                  2,
+                  0
+                ]
+              ],
+              [
+                "1",
+                [
+                  0,
+                  2
+                ]
+              ]
+            ],
+            "lie": [],
+            "claim": "global_stable",
+            "chain": []
+          }
+        ],
+        "work": 18,
+        "basis_dimension": 1,
+        "monomial_invariants": 0
+      },
+      "expected_match": true,
+      "baseline_strict": false
+    },
+    {
+      "family": "damped Hamiltonian",
+      "expected": "global_asymptotic",
+      "task": {
+        "n": 2,
+        "degree": 4,
+        "field": [
+          [
+            [
+              "37",
+              [
+                0,
+                1
+              ]
+            ]
+          ],
+          [
+            [
+              "-78",
+              [
+                3,
+                0
+              ]
+            ],
+            [
+              "-81",
+              [
+                1,
+                0
+              ]
+            ],
+            [
+              "-7",
+              [
+                0,
+                1
+              ]
+            ]
+          ]
+        ]
+      },
+      "result": {
+        "status": "CERTIFIED_DISCOVERIES",
+        "certificates": [
+          {
+            "task_sha256": "682a35e911375938aebad91c61903805b483d69a070c578b5e7eee8f5286da75",
+            "kind": "lyapunov",
+            "polynomial": [
+              [
+                "39/37",
+                [
+                  4,
+                  0
+                ]
+              ],
+              [
+                "81/37",
+                [
+                  2,
+                  0
+                ]
+              ],
+              [
+                "1",
+                [
+                  0,
+                  2
+                ]
+              ]
+            ],
+            "lie": [
+              [
+                "-14",
+                [
+                  0,
+                  2
+                ]
+              ]
+            ],
+            "claim": "global_asymptotic",
+            "chain": [
+              [
+                1,
+                0,
+                -1
+              ]
+            ]
+          }
+        ],
+        "work": 18,
+        "basis_dimension": 0,
+        "monomial_invariants": 0
+      },
+      "expected_match": true,
+      "baseline_strict": false
+    },
+    {
+      "family": "nonhyperbolic",
+      "expected": "global_asymptotic",
+      "task": {
+        "n": 3,
+        "degree": 4,
+        "field": [
+          [
+            [
+              "-37",
+              [
+                3,
+                0,
+                0
+              ]
+            ],
+            [
+              "-81",
+              [
+                1,
+                2,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              "-81",
+              [
+                0,
+                3,
+                0
+              ]
+            ],
+            [
+              "-78",
+              [
+                0,
+                1,
+                2
+              ]
+            ]
+          ],
+          [
+            [
+              "-78",
+              [
+                0,
+                0,
+                5
+              ]
+            ]
+          ]
+        ]
+      },
+      "result": {
+        "status": "CERTIFIED_DISCOVERIES",
+        "certificates": [
+          {
+            "task_sha256": "b80b5ac3b9d2fe13e215f6391f1e5a4168f1c4363f4b10bdb29a8779ab68ef1d",
+            "kind": "lyapunov",
+            "polynomial": [
+              [
+                "1",
+                [
+                  2,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "1",
+                [
+                  0,
+                  2,
+                  0
+                ]
+              ],
+              [
+                "1",
+                [
+                  0,
+                  0,
+                  2
+                ]
+              ]
+            ],
+            "lie": [
+              [
+                "-74",
+                [
+                  4,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "-162",
+                [
+                  2,
+                  2,
+                  0
+                ]
+              ],
+              [
+                "-162",
+                [
+                  0,
+                  4,
+                  0
+                ]
+              ],
+              [
+                "-156",
+                [
+                  0,
+                  2,
+                  2
+                ]
+              ],
+              [
+                "-156",
+                [
+                  0,
+                  0,
+                  6
+                ]
+              ]
+            ],
+            "claim": "global_asymptotic",
+            "chain": []
+          }
+        ],
+        "work": 36,
+        "basis_dimension": 0,
+        "monomial_invariants": 0
+      },
+      "expected_match": true,
+      "baseline_strict": true
+    },
+    {
+      "family": "mixed-coordinate oscillator",
+      "expected": "invariant",
+      "task": {
+        "n": 2,
+        "degree": 2,
+        "field": [
+          [
+            [
+              "-259",
+              [
+                1,
+                0
+              ]
+            ],
+            [
+              "37",
+              [
+                0,
+                1
+              ]
+            ]
+          ],
+          [
+            [
+              "-1894",
+              [
+                1,
+                0
+              ]
+            ],
+            [
+              "259",
+              [
+                0,
+                1
+              ]
+            ]
+          ]
+        ]
+      },
+      "result": {
+        "status": "CERTIFIED_DISCOVERIES",
+        "certificates": [
+          {
+            "task_sha256": "7b05b062ef11aee15856264cc35ddf67aa116edb583232639083f5ae520a5faa",
+            "kind": "invariant",
+            "polynomial": [
+              [
+                "1",
+                [
+                  2,
+                  0
+                ]
+              ],
+              [
+                "-259/947",
+                [
+                  1,
+                  1
+                ]
+              ],
+              [
+                "37/1894",
+                [
+                  0,
+                  2
+                ]
+              ]
+            ],
+            "lie": []
+          }
+        ],
+        "work": 9,
+        "basis_dimension": 1,
+        "monomial_invariants": 0
+      },
+      "expected_match": true,
+      "baseline_strict": false
+    },
+    {
+      "family": "population balance",
+      "expected": "invariant",
+      "task": {
+        "n": 3,
+        "degree": 2,
+        "field": [
+          [
+            [
+              "-37",
+              [
+                1,
+                1,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              "37",
+              [
+                1,
+                1,
+                0
+              ]
+            ],
+            [
+              "-81",
+              [
+                0,
+                1,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              "81",
+              [
+                0,
+                1,
+                0
+              ]
+            ]
+          ]
+        ]
+      },
+      "result": {
+        "status": "CERTIFIED_DISCOVERIES",
+        "certificates": [
+          {
+            "task_sha256": "3b6f2ce8c8dd9d06eb32abfa792fd4405e998c195275310281cbbd0bb083e325",
+            "kind": "invariant",
+            "polynomial": [
+              [
+                "1",
+                [
+                  1,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "1",
+                [
+                  0,
+                  1,
+                  0
+                ]
+              ],
+              [
+                "1",
+                [
+                  0,
+                  0,
+                  1
+                ]
+              ]
+            ],
+            "lie": []
+          },
+          {
+            "task_sha256": "3b6f2ce8c8dd9d06eb32abfa792fd4405e998c195275310281cbbd0bb083e325",
+            "kind": "invariant",
+            "polynomial": [
+              [
+                "1",
+                [
+                  2,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "2",
+                [
+                  1,
+                  1,
+                  0
+                ]
+              ],
+              [
+                "2",
+                [
+                  1,
+                  0,
+                  1
+                ]
+              ],
+              [
+                "1",
+                [
+                  0,
+                  2,
+                  0
+                ]
+              ],
+              [
+                "2",
+                [
+                  0,
+                  1,
+                  1
+                ]
+              ],
+              [
+                "1",
+                [
+                  0,
+                  0,
+                  2
+                ]
+              ]
+            ],
+            "lie": []
+          }
+        ],
+        "work": 14,
+        "basis_dimension": 2,
+        "monomial_invariants": 0
+      },
+      "expected_match": true,
+      "baseline_strict": false
+    },
+    {
+      "family": "expanding negative control",
+      "expected": "unknown",
+      "task": {
+        "n": 2,
+        "degree": 4,
+        "field": [
+          [
+            [
+              "37",
+              [
+                1,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              "78",
+              [
+                0,
+                3
+              ]
+            ],
+            [
+              "81",
+              [
+                0,
+                1
+              ]
+            ]
+          ]
+        ]
+      },
+      "result": {
+        "status": "UNKNOWN",
+        "certificates": [],
+        "work": 17,
+        "basis_dimension": 0,
+        "monomial_invariants": 0
+      },
+      "expected_match": true,
+      "baseline_strict": false
+    },
+    {
+      "family": "Hamiltonian",
+      "expected": "invariant",
+      "task": {
+        "n": 2,
+        "degree": 4,
+        "field": [
+          [
+            [
+              "95",
+              [
+                0,
+                1
+              ]
+            ]
+          ],
+          [
+            [
+              "-12",
+              [
+                3,
+                0
+              ]
+            ],
+            [
+              "-80",
+              [
+                1,
+                0
+              ]
+            ]
+          ]
+        ]
+      },
+      "result": {
+        "status": "CERTIFIED_DISCOVERIES",
+        "certificates": [
+          {
+            "task_sha256": "521612c8097c0d3d762967c83790a5b580063ed4081d26633191088800cb5a7f",
+            "kind": "invariant",
+            "polynomial": [
+              [
+                "1",
+                [
+                  4,
+                  0
+                ]
+              ],
+              [
+                "40/3",
+                [
+                  2,
+                  0
+                ]
+              ],
+              [
+                "95/6",
+                [
+                  0,
+                  2
+                ]
+              ]
+            ],
+            "lie": []
+          },
+          {
+            "task_sha256": "521612c8097c0d3d762967c83790a5b580063ed4081d26633191088800cb5a7f",
+            "kind": "lyapunov",
+            "polynomial": [
+              [
+                "3/43",
+                [
+                  4,
+                  0
+                ]
+              ],
+              [
+                "40/43",
+                [
+                  2,
+                  0
+                ]
+              ],
+              [
+                "95/86",
+                [
+                  0,
+                  2
+                ]
+              ]
+            ],
+            "lie": [],
+            "claim": "global_stable",
+            "chain": []
+          }
+        ],
+        "work": 18,
+        "basis_dimension": 1,
+        "monomial_invariants": 0
+      },
+      "expected_match": true,
+      "baseline_strict": false
+    },
+    {
+      "family": "damped Hamiltonian",
+      "expected": "global_asymptotic",
+      "task": {
+        "n": 2,
+        "degree": 4,
+        "field": [
+          [
+            [
+              "95",
+              [
+                0,
+                1
+              ]
+            ]
+          ],
+          [
+            [
+              "-12",
+              [
+                3,
+                0
+              ]
+            ],
+            [
+              "-80",
+              [
+                1,
+                0
+              ]
+            ],
+            [
+              "-8",
+              [
+                0,
+                1
+              ]
+            ]
+          ]
+        ]
+      },
+      "result": {
+        "status": "CERTIFIED_DISCOVERIES",
+        "certificates": [
+          {
+            "task_sha256": "d39c7bbe5413591b2cb428eb289e4825b8e1922e109b092508845d153f69df68",
+            "kind": "lyapunov",
+            "polynomial": [
+              [
+                "3/43",
+                [
+                  4,
+                  0
+                ]
+              ],
+              [
+                "40/43",
+                [
+                  2,
+                  0
+                ]
+              ],
+              [
+                "95/86",
+                [
+                  0,
+                  2
+                ]
+              ]
+            ],
+            "lie": [
+              [
+                "-760/43",
+                [
+                  0,
+                  2
+                ]
+              ]
+            ],
+            "claim": "global_asymptotic",
+            "chain": [
+              [
+                1,
+                0,
+                -1
+              ]
+            ]
+          }
+        ],
+        "work": 18,
+        "basis_dimension": 0,
+        "monomial_invariants": 0
+      },
+      "expected_match": true,
+      "baseline_strict": false
+    },
+    {
+      "family": "nonhyperbolic",
+      "expected": "global_asymptotic",
+      "task": {
+        "n": 3,
+        "degree": 4,
+        "field": [
+          [
+            [
+              "-95",
+              [
+                3,
+                0,
+                0
+              ]
+            ],
+            [
+              "-80",
+              [
+                1,
+                2,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              "-80",
+              [
+                0,
+                3,
+                0
+              ]
+            ],
+            [
+              "-12",
+              [
+                0,
+                1,
+                2
+              ]
+            ]
+          ],
+          [
+            [
+              "-12",
+              [
+                0,
+                0,
+                5
+              ]
+            ]
+          ]
+        ]
+      },
+      "result": {
+        "status": "CERTIFIED_DISCOVERIES",
+        "certificates": [
+          {
+            "task_sha256": "7d9f3e356d9fab3a46e741ea363b7d575a3e3dac6f9833fdeefb96db91e0a559",
+            "kind": "lyapunov",
+            "polynomial": [
+              [
+                "1",
+                [
+                  2,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "1",
+                [
+                  0,
+                  2,
+                  0
+                ]
+              ],
+              [
+                "1",
+                [
+                  0,
+                  0,
+                  2
+                ]
+              ]
+            ],
+            "lie": [
+              [
+                "-190",
+                [
+                  4,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "-160",
+                [
+                  2,
+                  2,
+                  0
+                ]
+              ],
+              [
+                "-160",
+                [
+                  0,
+                  4,
+                  0
+                ]
+              ],
+              [
+                "-24",
+                [
+                  0,
+                  2,
+                  2
+                ]
+              ],
+              [
+                "-24",
+                [
+                  0,
+                  0,
+                  6
+                ]
+              ]
+            ],
+            "claim": "global_asymptotic",
+            "chain": []
+          }
+        ],
+        "work": 36,
+        "basis_dimension": 0,
+        "monomial_invariants": 0
+      },
+      "expected_match": true,
+      "baseline_strict": true
+    },
+    {
+      "family": "mixed-coordinate oscillator",
+      "expected": "invariant",
+      "task": {
+        "n": 2,
+        "degree": 2,
+        "field": [
+          [
+            [
+              "-760",
+              [
+                1,
+                0
+              ]
+            ],
+            [
+              "95",
+              [
+                0,
+                1
+              ]
+            ]
+          ],
+          [
+            [
+              "-6160",
+              [
+                1,
+                0
+              ]
+            ],
+            [
+              "760",
+              [
+                0,
+                1
+              ]
+            ]
+          ]
+        ]
+      },
+      "result": {
+        "status": "CERTIFIED_DISCOVERIES",
+        "certificates": [
+          {
+            "task_sha256": "080753a0e8abcc2066b30d969ae9826b0f6d1b79d9f3b849a514a4865c1b94cc",
+            "kind": "invariant",
+            "polynomial": [
+              [
+                "1",
+                [
+                  2,
+                  0
+                ]
+              ],
+              [
+                "-19/77",
+                [
+                  1,
+                  1
+                ]
+              ],
+              [
+                "19/1232",
+                [
+                  0,
+                  2
+                ]
+              ]
+            ],
+            "lie": []
+          }
+        ],
+        "work": 9,
+        "basis_dimension": 1,
+        "monomial_invariants": 0
+      },
+      "expected_match": true,
+      "baseline_strict": false
+    },
+    {
+      "family": "population balance",
+      "expected": "invariant",
+      "task": {
+        "n": 3,
+        "degree": 2,
+        "field": [
+          [
+            [
+              "-95",
+              [
+                1,
+                1,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              "95",
+              [
+                1,
+                1,
+                0
+              ]
+            ],
+            [
+              "-80",
+              [
+                0,
+                1,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              "80",
+              [
+                0,
+                1,
+                0
+              ]
+            ]
+          ]
+        ]
+      },
+      "result": {
+        "status": "CERTIFIED_DISCOVERIES",
+        "certificates": [
+          {
+            "task_sha256": "95e241a5b129285f59db19e09f7e2313a5e5803322bde3009fdf753c23c8eba8",
+            "kind": "invariant",
+            "polynomial": [
+              [
+                "1",
+                [
+                  1,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "1",
+                [
+                  0,
+                  1,
+                  0
+                ]
+              ],
+              [
+                "1",
+                [
+                  0,
+                  0,
+                  1
+                ]
+              ]
+            ],
+            "lie": []
+          },
+          {
+            "task_sha256": "95e241a5b129285f59db19e09f7e2313a5e5803322bde3009fdf753c23c8eba8",
+            "kind": "invariant",
+            "polynomial": [
+              [
+                "1",
+                [
+                  2,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "2",
+                [
+                  1,
+                  1,
+                  0
+                ]
+              ],
+              [
+                "2",
+                [
+                  1,
+                  0,
+                  1
+                ]
+              ],
+              [
+                "1",
+                [
+                  0,
+                  2,
+                  0
+                ]
+              ],
+              [
+                "2",
+                [
+                  0,
+                  1,
+                  1
+                ]
+              ],
+              [
+                "1",
+                [
+                  0,
+                  0,
+                  2
+                ]
+              ]
+            ],
+            "lie": []
+          }
+        ],
+        "work": 14,
+        "basis_dimension": 2,
+        "monomial_invariants": 0
+      },
+      "expected_match": true,
+      "baseline_strict": false
+    },
+    {
+      "family": "expanding negative control",
+      "expected": "unknown",
+      "task": {
+        "n": 2,
+        "degree": 4,
+        "field": [
+          [
+            [
+              "95",
+              [
+                1,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              "12",
+              [
+                0,
+                3
+              ]
+            ],
+            [
+              "80",
+              [
+                0,
+                1
+              ]
+            ]
+          ]
+        ]
+      },
+      "result": {
+        "status": "UNKNOWN",
+        "certificates": [],
+        "work": 17,
+        "basis_dimension": 0,
+        "monomial_invariants": 0
+      },
+      "expected_match": true,
+      "baseline_strict": false
+    },
+    {
+      "family": "coupled Hamiltonian 4D",
+      "expected": "invariant",
+      "task": {
+        "n": 4,
+        "degree": 2,
+        "field": [
+          [
+            [
+              "1",
+              [
+                0,
+                0,
+                1,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              "1",
+              [
+                0,
+                0,
+                0,
+                1
+              ]
+            ]
+          ],
+          [
+            [
+              "-11",
+              [
+                1,
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              "7",
+              [
+                0,
+                1,
+                0,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              "7",
+              [
+                1,
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              "-19",
+              [
+                0,
+                1,
+                0,
+                0
+              ]
+            ]
+          ]
+        ]
+      },
+      "result": {
+        "status": "CERTIFIED_DISCOVERIES",
+        "certificates": [
+          {
+            "task_sha256": "a5f0d84bc376ab390a831135754db3a83462f11aed42fad663717816b94416fd",
+            "kind": "invariant",
+            "polynomial": [
+              [
+                "1",
+                [
+                  1,
+                  1,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "-4/7",
+                [
+                  0,
+                  2,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "7/320",
+                [
+                  0,
+                  0,
+                  2,
+                  0
+                ]
+              ],
+              [
+                "11/160",
+                [
+                  0,
+                  0,
+                  1,
+                  1
+                ]
+              ],
+              [
+                "-39/2240",
+                [
+                  0,
+                  0,
+                  0,
+                  2
+                ]
+              ]
+            ],
+            "lie": []
+          },
+          {
+            "task_sha256": "a5f0d84bc376ab390a831135754db3a83462f11aed42fad663717816b94416fd",
+            "kind": "invariant",
+            "polynomial": [
+              [
+                "1",
+                [
+                  2,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "1",
+                [
+                  0,
+                  2,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "19/160",
+                [
+                  0,
+                  0,
+                  2,
+                  0
+                ]
+              ],
+              [
+                "7/80",
+                [
+                  0,
+                  0,
+                  1,
+                  1
+                ]
+              ],
+              [
+                "11/160",
+                [
+                  0,
+                  0,
+                  0,
+                  2
+                ]
+              ]
+            ],
+            "lie": []
+          }
+        ],
+        "work": 19,
+        "basis_dimension": 2,
+        "monomial_invariants": 0
+      },
+      "expected_match": true,
+      "baseline_strict": false
+    },
+    {
+      "family": "coupled Hamiltonian 4D",
+      "expected": "invariant",
+      "task": {
+        "n": 4,
+        "degree": 2,
+        "field": [
+          [
+            [
+              "1",
+              [
+                0,
+                0,
+                1,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              "1",
+              [
+                0,
+                0,
+                0,
+                1
+              ]
+            ]
+          ],
+          [
+            [
+              "-12",
+              [
+                1,
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              "7",
+              [
+                0,
+                1,
+                0,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              "7",
+              [
+                1,
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              "-23",
+              [
+                0,
+                1,
+                0,
+                0
+              ]
+            ]
+          ]
+        ]
+      },
+      "result": {
+        "status": "CERTIFIED_DISCOVERIES",
+        "certificates": [
+          {
+            "task_sha256": "766aa8624b600f47be5266f0295df734f262bafaff642414ef369ea8550b68aa",
+            "kind": "invariant",
+            "polynomial": [
+              [
+                "1",
+                [
+                  1,
+                  1,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "-11/14",
+                [
+                  0,
+                  2,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "7/454",
+                [
+                  0,
+                  0,
+                  2,
+                  0
+                ]
+              ],
+              [
+                "12/227",
+                [
+                  0,
+                  0,
+                  1,
+                  1
+                ]
+              ],
+              [
+                "-83/3178",
+                [
+                  0,
+                  0,
+                  0,
+                  2
+                ]
+              ]
+            ],
+            "lie": []
+          },
+          {
+            "task_sha256": "766aa8624b600f47be5266f0295df734f262bafaff642414ef369ea8550b68aa",
+            "kind": "invariant",
+            "polynomial": [
+              [
+                "1",
+                [
+                  2,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "1",
+                [
+                  0,
+                  2,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "23/227",
+                [
+                  0,
+                  0,
+                  2,
+                  0
+                ]
+              ],
+              [
+                "14/227",
+                [
+                  0,
+                  0,
+                  1,
+                  1
+                ]
+              ],
+              [
+                "12/227",
+                [
+                  0,
+                  0,
+                  0,
+                  2
+                ]
+              ]
+            ],
+            "lie": []
+          }
+        ],
+        "work": 19,
+        "basis_dimension": 2,
+        "monomial_invariants": 0
+      },
+      "expected_match": true,
+      "baseline_strict": false
+    },
+    {
+      "family": "coupled Hamiltonian 4D",
+      "expected": "invariant",
+      "task": {
+        "n": 4,
+        "degree": 2,
+        "field": [
+          [
+            [
+              "1",
+              [
+                0,
+                0,
+                1,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              "1",
+              [
+                0,
+                0,
+                0,
+                1
+              ]
+            ]
+          ],
+          [
+            [
+              "-20",
+              [
+                1,
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              "18",
+              [
+                0,
+                1,
+                0,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              "18",
+              [
+                1,
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              "-25",
+              [
+                0,
+                1,
+                0,
+                0
+              ]
+            ]
+          ]
+        ]
+      },
+      "result": {
+        "status": "CERTIFIED_DISCOVERIES",
+        "certificates": [
+          {
+            "task_sha256": "22c2fb9b68c5b7d09fd83a746ef70f97d59692d5ab4f503b61079159692c7677",
+            "kind": "invariant",
+            "polynomial": [
+              [
+                "1",
+                [
+                  1,
+                  1,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "-5/36",
+                [
+                  0,
+                  2,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "9/176",
+                [
+                  0,
+                  0,
+                  2,
+                  0
+                ]
+              ],
+              [
+                "5/44",
+                [
+                  0,
+                  0,
+                  1,
+                  1
+                ]
+              ],
+              [
+                "7/198",
+                [
+                  0,
+                  0,
+                  0,
+                  2
+                ]
+              ]
+            ],
+            "lie": []
+          },
+          {
+            "task_sha256": "22c2fb9b68c5b7d09fd83a746ef70f97d59692d5ab4f503b61079159692c7677",
+            "kind": "invariant",
+            "polynomial": [
+              [
+                "1",
+                [
+                  2,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "1",
+                [
+                  0,
+                  2,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "25/176",
+                [
+                  0,
+                  0,
+                  2,
+                  0
+                ]
+              ],
+              [
+                "9/44",
+                [
+                  0,
+                  0,
+                  1,
+                  1
+                ]
+              ],
+              [
+                "5/44",
+                [
+                  0,
+                  0,
+                  0,
+                  2
+                ]
+              ]
+            ],
+            "lie": []
+          }
+        ],
+        "work": 19,
+        "basis_dimension": 2,
+        "monomial_invariants": 0
+      },
+      "expected_match": true,
+      "baseline_strict": false
+    },
+    {
+      "family": "coupled Hamiltonian 4D",
+      "expected": "invariant",
+      "task": {
+        "n": 4,
+        "degree": 2,
+        "field": [
+          [
+            [
+              "1",
+              [
+                0,
+                0,
+                1,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              "1",
+              [
+                0,
+                0,
+                0,
+                1
+              ]
+            ]
+          ],
+          [
+            [
+              "-22",
+              [
+                1,
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              "6",
+              [
+                0,
+                1,
+                0,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              "6",
+              [
+                1,
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              "-7",
+              [
+                0,
+                1,
+                0,
+                0
+              ]
+            ]
+          ]
+        ]
+      },
+      "result": {
+        "status": "CERTIFIED_DISCOVERIES",
+        "certificates": [
+          {
+            "task_sha256": "b46fb5fe279f1f7118e86e864f5b7478f0c68b20f7c29e947882d23c64cd3abd",
+            "kind": "invariant",
+            "polynomial": [
+              [
+                "1",
+                [
+                  1,
+                  1,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "5/4",
+                [
+                  0,
+                  2,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "3/118",
+                [
+                  0,
+                  0,
+                  2,
+                  0
+                ]
+              ],
+              [
+                "11/59",
+                [
+                  0,
+                  0,
+                  1,
+                  1
+                ]
+              ],
+              [
+                "61/236",
+                [
+                  0,
+                  0,
+                  0,
+                  2
+                ]
+              ]
+            ],
+            "lie": []
+          },
+          {
+            "task_sha256": "b46fb5fe279f1f7118e86e864f5b7478f0c68b20f7c29e947882d23c64cd3abd",
+            "kind": "invariant",
+            "polynomial": [
+              [
+                "1",
+                [
+                  2,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "1",
+                [
+                  0,
+                  2,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "7/118",
+                [
+                  0,
+                  0,
+                  2,
+                  0
+                ]
+              ],
+              [
+                "6/59",
+                [
+                  0,
+                  0,
+                  1,
+                  1
+                ]
+              ],
+              [
+                "11/59",
+                [
+                  0,
+                  0,
+                  0,
+                  2
+                ]
+              ]
+            ],
+            "lie": []
+          }
+        ],
+        "work": 19,
+        "basis_dimension": 2,
+        "monomial_invariants": 0
+      },
+      "expected_match": true,
+      "baseline_strict": false
+    }
+  ],
+  "source_hashes": {
+    "discovery_engine.py": "cc1e57f0e13ccfa4315739913a1c18c9f6a6dd8dce213cc1f4d0ba4302279351",
+    "audit_discovery.py": "e400fc0974c224c7b1989349a3449637d0ff31511cb3b5a9a79c1f4542904270",
+    "benchmark_discovery.py": "85eb432909572270cbafca0b35feff8906a9d83ccb836809c52731b8474fb2ed"
+  }
+}

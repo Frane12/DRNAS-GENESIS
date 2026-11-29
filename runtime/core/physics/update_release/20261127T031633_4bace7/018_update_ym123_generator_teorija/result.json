@@ -1,0 +1,49 @@
+{
+  "status": "ARCHIVE_REPLAY",
+  "claim": "YM123 · generator i sinteza izraza — executable CORE adapter",
+  "certificate": {
+    "component": "ym123_generator_teorija",
+    "archive_sha256": "6a6f1d3a493d6832e5dca5de8b2e5882d447cb725f6ba1eb40824445c952d657",
+    "source_library_version": "0",
+    "products": {
+      "results.json": {
+        "path": "replay/YM123/results.json",
+        "sha256": "50c27b0eaa396ec98b78b095a42c0a95c669ad08aebd1589c1a35d8be50e2f28",
+        "bytes": 6760
+      },
+      "trajectory.csv": {
+        "path": "replay/YM123/trajectory.csv",
+        "sha256": "bc832adec591218614dc4fe150e4e846aff9bd1de918bc0e3c5f970510fbeb44",
+        "bytes": 25182
+      }
+    },
+    "steps": [
+      {
+        "argv": [
+          "@python",
+          "run.py"
+        ],
+        "returncode": 0,
+        "seconds": 1.2341378290002467
+      }
+    ],
+    "removed_archived_outputs": {
+      "results.json": "50c27b0eaa396ec98b78b095a42c0a95c669ad08aebd1589c1a35d8be50e2f28",
+      "trajectory.csv": "bc832adec591218614dc4fe150e4e846aff9bd1de918bc0e3c5f970510fbeb44"
+    },
+    "validation_scope": "Source replay plus component-specific audit; original scientific assumptions and synthetic fixtures remain in force",
+    "operator_file": "generated_energy.op",
+    "operator_sha256": "6a452c736158abba7d8eeacb036355cba8831c817e3abdf9850f3df460c48c96"
+  },
+  "assumptions": [
+    "Original source archive unchanged; original licences and assumptions apply",
+    "Expected outputs deleted before execution; no old output accepted as a new run",
+    "Re-execution of known synthetic fixtures, not a new blind panel or physical validation",
+    "All subprocesses share the external CORE process-group deadline"
+  ],
+  "metrics": {
+    "steps_executed": 1,
+    "fresh_products": 2,
+    "native_operator_bridge": true
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "status": "PUBLISHED_DATA_COMPARISON",
+  "claim": "Published muon lifetime and CHSH summaries",
+  "certificate": {
+    "muon": {
+      "gamma": 29.327,
+      "sigma_gamma": 0.004,
+      "rest_us": 2.19711,
+      "sigma_rest_us": 8e-05,
+      "observed_us": 64.419,
+      "sigma_observed_us": 0.058,
+      "predicted_us": 64.43464497,
+      "residual_z": -0.2664835470800533
+    },
+    "bell": {
+      "S": 2.42,
+      "sigma": 0.2,
+      "trials": 245,
+      "local_bound": 2,
+      "published_p": 0.039
+    }
+  },
+  "assumptions": [
+    "historical rounded summary values",
+    "independent errors assumed for descriptive muon residual",
+    "no raw-event likelihood recomputation",
+    "Bell local bound differs from imperfect-device quantum prediction"
+  ],
+  "metrics": {
+    "muon_residual_z": -0.2664835470800533,
+    "bell_excess_over_local": 0.42
+  },
+  "sources": [
+    "https://doi.org/10.1038/268301a0",
+    "https://cds.cern.ch/record/133509/files/cer-000044091.pdf",
+    "https://arxiv.org/html/1508.05949v1"
+  ],
+  "audit": {
+    "accepted": true,
+    "checks": 3,
+    "failed_indices": [],
+    "scope": "arithmetic audit of transcribed published summaries; not raw-data replication"
+  },
+  "id": "published_measurements",
+  "kind": "measurements",
+  "task_hash": "3222be0fbb6bf2be1406295c1a9de5040a76d216ba8b2d256f092a2e80abed55",
+  "source_hash": "28dcdc92673b3598ebfb682644566f57c5f013bb956f8b6b925be3ef2ca0b09c",
+  "elapsed_s": 0.6111523039999156,
+  "work": "20261127T003620_73db05/004_published_measurements"
+}

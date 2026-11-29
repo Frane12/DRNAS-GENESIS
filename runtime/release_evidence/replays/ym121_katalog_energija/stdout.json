@@ -1,0 +1,132 @@
+{
+  "module": "ym121_katalog_energija",
+  "archive_sha256": "559806b9db19d9bad33f011b9381d7b069bcbacf887ad79374bcd0ccdba3f02d",
+  "status": "UNKNOWN",
+  "physical_validation": false,
+  "verified_claims": [],
+  "nhc": {
+    "state": "NO_GENERAL_RESEARCH_VERIFIER"
+  },
+  "nemesis": {
+    "state": "NO_GENERAL_RESEARCH_CHALLENGE"
+  },
+  "stages": [
+    {
+      "argv": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "generate.cpp",
+        "-o",
+        "generate"
+      ],
+      "returncode": 0,
+      "seconds": 0.5670457710002665,
+      "log": "stage_00.log"
+    },
+    {
+      "argv": [
+        "./generate"
+      ],
+      "returncode": 0,
+      "seconds": 0.0038868439996804227,
+      "log": "stage_01.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "run.py"
+      ],
+      "returncode": 0,
+      "seconds": 3.381372924000061,
+      "log": "stage_02.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "reverse.py"
+      ],
+      "returncode": 0,
+      "seconds": 4.58991211700004,
+      "log": "stage_03.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "verify_selected.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.46543178799993257,
+      "log": "stage_04.log"
+    }
+  ],
+  "execution_kind": "RESEARCH_REPLAY",
+  "research_state": "COMPLETED",
+  "fresh_products": [
+    {
+      "path": "generate",
+      "sha256": "ffef14d930b87407b9867f5c7d929e4d496f8ffd81957608fe3683da31759e27",
+      "bytes": 31328,
+      "changed_bytes": true
+    },
+    {
+      "path": "selected_dynamics.csv",
+      "sha256": "1393f63e022b6d63c4b928299ccb2f8fce7e7cf397fa72fd4cf3ecfd0001d720",
+      "bytes": 582,
+      "changed_bytes": false
+    },
+    {
+      "path": "numerical.csv",
+      "sha256": "c8b5e67dd4722f04eb49f9d8bf5a889a733ce26149f9fc9de84697e72b16fc44",
+      "bytes": 500,
+      "changed_bytes": false
+    },
+    {
+      "path": "generated_catalog.csv",
+      "sha256": "a45f82bde56edc077a54204b397a8460d21eceb1962c57ed34fcde0a216db630",
+      "bytes": 23916,
+      "changed_bytes": false
+    },
+    {
+      "path": "proof_audit.csv",
+      "sha256": "28b16f31124e7c724fbede4b2a63766940363de97252bf2ecf5c586b276b7888",
+      "bytes": 372,
+      "changed_bytes": false
+    },
+    {
+      "path": "results.csv",
+      "sha256": "d3a8fd96fbe314d569aa2593283ab3379b3da4a9a047dbc1c456bc4d1b8d87c0",
+      "bytes": 1242,
+      "changed_bytes": false
+    },
+    {
+      "path": "reverse_summary.json",
+      "sha256": "cc3c33f546e4aa604b00a9ae5dd7b62a495afea63fbe1c0ccd929204f269877d",
+      "bytes": 472,
+      "changed_bytes": false
+    },
+    {
+      "path": "summary.json",
+      "sha256": "c31a7975fcbed27a810431d5b163c4589204de9ad32f0b03c8a2563449a9f8ed",
+      "bytes": 376,
+      "changed_bytes": false
+    },
+    {
+      "path": "unknown_analysis.csv",
+      "sha256": "569b3acd3a012d07d5115a9fe2da37cb8d97db664a2b102d57e737c2d6ba9dc3",
+      "bytes": 45124,
+      "changed_bytes": false
+    },
+    {
+      "path": "selected_verification.json",
+      "sha256": "3224b55424a79018cbfb79b2cacc819b76d5f909831140fa99377201826ec3dd",
+      "bytes": 625,
+      "changed_bytes": false
+    }
+  ],
+  "retained_inputs": "Original archived inputs are present; prior outputs are never NHC evidence.",
+  "integration_version": "0.31.0",
+  "request_sha256": "3f14cf4499945bc6b543f3ccc4137db0188d7022a5363c5d9d18d0385c9a2e5d",
+  "elapsed_s": 9.020102813999983,
+  "work": "/workspace/scratch/29260dd54a60/validation/ym_panel/ym121_katalog_energija/runs/20261128T113920_8d9a6764"
+}

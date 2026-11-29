@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0",
+  "action": "execute",
+  "user_message": "Izračunaj RG2 koeficijente za ovaj specificirani spektar.",
+  "summary": "Izračunaj RG2 koeficijente za ovaj specificirani spektar.",
+  "assumptions": [
+    "Fiksni sadržaj i normiranje iz priloženog spectrum_task.",
+    "Tri identične kopije, epsilon=1/100; bez empirijske tvrdnje."
+  ],
+  "task": {
+    "kind": "genesis",
+    "engine": "rg2",
+    "task": {
+      "spectrum_task": {
+        "mode": "check",
+        "reps": [
+          "s",
+          "l",
+          "c",
+          "q",
+          "cb",
+          "qb"
+        ],
+        "charges": [
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "n": 5,
+        "chiral": true,
+        "require_color": true,
+        "require_weak": true,
+        "require_charged": true,
+        "higgs_charge": 3,
+        "spectrum": [
+          [
+            "s",
+            6
+          ],
+          [
+            "l",
+            -3
+          ],
+          [
+            "q",
+            1
+          ],
+          [
+            "cb",
+            -4
+          ],
+          [
+            "cb",
+            2
+          ]
+        ]
+      },
+      "copies": 3,
+      "epsilon": "1/100",
+      "pairs": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "require": "analysis"
+    }
+  }
+}

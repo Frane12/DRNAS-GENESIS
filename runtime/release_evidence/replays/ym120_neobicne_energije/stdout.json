@@ -1,0 +1,100 @@
+{
+  "module": "ym120_neobicne_energije",
+  "archive_sha256": "1a74f4ac87c3286cced3c404ed9f4d75be67770d3b89f80c5ae557c4dcb0e94b",
+  "status": "UNKNOWN",
+  "physical_validation": false,
+  "verified_claims": [],
+  "nhc": {
+    "state": "NO_GENERAL_RESEARCH_VERIFIER"
+  },
+  "nemesis": {
+    "state": "NO_GENERAL_RESEARCH_CHALLENGE"
+  },
+  "stages": [
+    {
+      "argv": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "pair.cpp",
+        "-o",
+        "pair"
+      ],
+      "returncode": 0,
+      "seconds": 0.866792176999752,
+      "log": "stage_00.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "run.py"
+      ],
+      "returncode": 0,
+      "seconds": 2.3228745619999245,
+      "log": "stage_01.log"
+    }
+  ],
+  "execution_kind": "RESEARCH_REPLAY",
+  "research_state": "COMPLETED",
+  "fresh_products": [
+    {
+      "path": "YM120/threshold_matches.csv",
+      "sha256": "3b49a1fb873430f02ecd3c04a769ad16b411d12d2c918347ee94ad0adc2eba52",
+      "bytes": 213,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM120/checks.json",
+      "sha256": "900d536a17d3a3cc0338f35273fa2a88eeb6ea28f6de37982f88db0dd3df2749",
+      "bytes": 1606,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM120/pairs.csv",
+      "sha256": "aab8b4637604908f409b90712fc50739773cc55328c0969449741ee1fe3adc0f",
+      "bytes": 22579,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM120/audit.csv",
+      "sha256": "2eb392d3eabf3affa511ee77452880a870edac57b1184852113c12e3aa0561ee",
+      "bytes": 6450,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM120/pair",
+      "sha256": "31024247c66ab58b806945c1931b968db6314e72adc1d56c0abc5f1252dacced",
+      "bytes": 31736,
+      "changed_bytes": true
+    },
+    {
+      "path": "YM120/invariants.csv",
+      "sha256": "d0d6c6dc88c418ce783a0bdf8a7d941e0ef53466d878af8dbb71b17f42defbdf",
+      "bytes": 1210,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM120/groups.tsv",
+      "sha256": "8f9ae267ada6f74913130a6ecd7cf9f6291b53cc514d687a5abdc7ad864836eb",
+      "bytes": 10395,
+      "changed_bytes": true
+    },
+    {
+      "path": "YM120/models.csv",
+      "sha256": "a1922d2ce7357c3e83fabf4e41139ce3c0b279af8b7bd3a5fee48c92d56f96a6",
+      "bytes": 163,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM120/pairs.tsv",
+      "sha256": "7ab5a985f0e048d7ca11ce6f97089f35233f9a7fcb34d048d2b73e8822d130d8",
+      "bytes": 8884,
+      "changed_bytes": true
+    }
+  ],
+  "retained_inputs": "Original archived inputs are present; prior outputs are never NHC evidence.",
+  "integration_version": "0.31.0",
+  "request_sha256": "27035d7ffa7aec3b35e0db13653b80e3a72cecb3790581f2b5ef9ee4f2a9f3c6",
+  "elapsed_s": 3.2057888210001693,
+  "work": "/workspace/scratch/29260dd54a60/validation/ym_retry/ym120_neobicne_energije/runs/20261128T114221_8ec7900c"
+}

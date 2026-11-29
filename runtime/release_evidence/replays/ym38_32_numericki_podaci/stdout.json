@@ -1,0 +1,55 @@
+{
+  "module": "ym38_32_numericki_podaci",
+  "archive_sha256": "dc1113620916525d8124eb76192be1a917562a619afdacad11255b764194576d",
+  "status": "UNKNOWN",
+  "physical_validation": false,
+  "verified_claims": [],
+  "nhc": {
+    "state": "NO_GENERAL_RESEARCH_VERIFIER"
+  },
+  "nemesis": {
+    "state": "NO_GENERAL_RESEARCH_CHALLENGE"
+  },
+  "stages": [
+    {
+      "argv": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "ym38_vacuum32.cpp",
+        "-fopenmp",
+        "-o",
+        "simulate"
+      ],
+      "returncode": 0,
+      "seconds": 1.1188988600001721,
+      "log": "stage_00.log"
+    },
+    {
+      "argv": [
+        "./simulate",
+        "4",
+        "2",
+        "4"
+      ],
+      "returncode": 0,
+      "seconds": 0.00807313300038004,
+      "log": "stage_01.log"
+    }
+  ],
+  "execution_kind": "REDUCED_SMOKE",
+  "research_state": "COMPLETED",
+  "fresh_products": [
+    {
+      "path": "simulate",
+      "sha256": "ade55bd4b7b1b12d9c21bb48bccef9c2b6d94d1dad36ac94bbf759906774eb4e",
+      "bytes": 37768,
+      "changed_bytes": true
+    }
+  ],
+  "retained_inputs": "Original archived inputs are present; prior outputs are never NHC evidence.",
+  "integration_version": "0.31.0",
+  "request_sha256": "793115ae5502f7544b4ccd6c7146e11f3eca7f530086cb22d5e5d4167d66bdaa",
+  "elapsed_s": 1.149272509000184,
+  "work": "/workspace/scratch/29260dd54a60/validation/ym_panel/ym38_32_numericki_podaci/runs/20261128T113955_fb3e57dd"
+}

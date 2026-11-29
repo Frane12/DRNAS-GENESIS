@@ -1,0 +1,43 @@
+Q01_commutator True DERIVED 0.088s
+Q02_anticommutator True DERIVED 0.002s
+Q03_density True DERIVED 0.007s
+Q04_purity True DERIVED 0.005s
+Q05_expectation True DERIVED 0.004s
+Q06_variance True DERIVED 0.003s
+Q07_Robertson True DERIVED 0.030s
+Q08_Gram True DERIVED 0.009s
+Q09_unitary True DERIVED 0.002s
+Q10_Heisenberg True DERIVED 0.014s
+Q11_spectrum True DERIVED 0.002s
+Q12_energy_gradient True DERIVED 0.066s
+Q13_energy_hessian True DERIVED 0.065s
+G01_polar_flat True DERIVED 0.024s
+G02_metric_compatibility True DERIVED 0.018s
+G03_radial_divergence True DERIVED 0.018s
+G04_covector True DERIVED 0.017s
+G05_polar_geodesic True DERIVED 0.067s
+G06_sphere_scalar True DERIVED 0.461s
+G07_hyperbolic_scalar True DERIVED 0.050s
+G08_hyperbolic_Ricci True DERIVED 0.045s
+G09_Rindler_flat True DERIVED 0.020s
+G10_FLRW_scalar True DERIVED 0.071s
+G11_FLRW_Einstein True DERIVED 0.076s
+Traceback (most recent call last):
+  File "/mnt/data/DRNAS_GENESIS_0_6/benchmark_advanced.py", line 113, in <module>
+    if __name__=='__main__':raise SystemExit(main())
+                                             ~~~~^^
+  File "/mnt/data/DRNAS_GENESIS_0_6/benchmark_advanced.py", line 86, in main
+    dev=run_cases(cases());gen=run_cases(generated());by={x['id']:x for x in dev};cross=[]
+  File "/mnt/data/DRNAS_GENESIS_0_6/benchmark_advanced.py", line 81, in run_cases
+    start=time.monotonic();r=solve(c['task'],seconds=30,budget=2000);ok=matches(c['task'],r,c['expected']);rows.append({**c,'pass':ok,'certificate':r,'wall_s':time.monotonic()-start});print(c['id'],ok,r.get('status'),f'{rows[-1]["wall_s"]:.3f}s',flush=True)
+                             ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/DRNAS_GENESIS_0_6/advanced.py", line 266, in solve
+    d,cond=inputs(task);goal=task['goal'];check(isinstance(goal,str),'goal')
+           ~~~~~~^^^^^^
+  File "/mnt/data/DRNAS_GENESIS_0_6/advanced.py", line 106, in inputs
+    check(1<=n<=4 and g.shape==(n,n) and eq(g,g.T) and all(v.is_real is True for v in g),'real symmetric metric, 1-4 coordinates')
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/DRNAS_GENESIS_0_6/advanced.py", line 25, in check
+    if not b:raise DomainError(msg)
+             ^^^^^^^^^^^^^^^^^^^^^^
+advanced.DomainError: real symmetric metric, 1-4 coordinates

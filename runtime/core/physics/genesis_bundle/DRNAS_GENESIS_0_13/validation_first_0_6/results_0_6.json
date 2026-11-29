@@ -1,0 +1,7874 @@
+{
+  "version": "0.6.0",
+  "seed": 2026112706,
+  "freeze": {
+    "advanced.py": "c617b8afe31104e85e458648da7d5258797d3aa0a40646acac4117c0b0011fc9",
+    "benchmark_advanced.py": "27f2171bc8c1cfa7acec63979e0d9864ea46f750dd82e3a18339464d4f33cde4",
+    "run_advanced.py": "811d2bd515b2939eef4cbbf1a0c4b8a8041f49fc8d398c74d99d6f6ad61f134b"
+  },
+  "catalog": [
+    {
+      "id": "adjoint_A",
+      "needs": [
+        "A"
+      ],
+      "out": "adjoint_A",
+      "cost": 1,
+      "domain": "quantum",
+      "conditions": []
+    },
+    {
+      "id": "commutator_AB",
+      "needs": [
+        "A",
+        "B"
+      ],
+      "out": "commutator",
+      "cost": 2,
+      "domain": "quantum",
+      "conditions": []
+    },
+    {
+      "id": "anticommutator_AB",
+      "needs": [
+        "A",
+        "B"
+      ],
+      "out": "anticommutator",
+      "cost": 2,
+      "domain": "quantum",
+      "conditions": []
+    },
+    {
+      "id": "density_from_ket",
+      "needs": [
+        "state"
+      ],
+      "out": "density",
+      "cost": 2,
+      "domain": "quantum",
+      "conditions": []
+    },
+    {
+      "id": "purity_trace",
+      "needs": [
+        "density"
+      ],
+      "out": "purity",
+      "cost": 2,
+      "domain": "quantum",
+      "conditions": []
+    },
+    {
+      "id": "expectation_ket_A",
+      "needs": [
+        "A",
+        "state"
+      ],
+      "out": "expectation_A",
+      "cost": 2,
+      "domain": "quantum",
+      "conditions": []
+    },
+    {
+      "id": "expectation_trace_A",
+      "needs": [
+        "A",
+        "density"
+      ],
+      "out": "expectation_A",
+      "cost": 2,
+      "domain": "quantum",
+      "conditions": []
+    },
+    {
+      "id": "expectation_ket_B",
+      "needs": [
+        "B",
+        "state"
+      ],
+      "out": "expectation_B",
+      "cost": 2,
+      "domain": "quantum",
+      "conditions": []
+    },
+    {
+      "id": "variance_A",
+      "needs": [
+        "A",
+        "state",
+        "expectation_A"
+      ],
+      "out": "variance_A",
+      "cost": 2,
+      "domain": "quantum",
+      "conditions": []
+    },
+    {
+      "id": "variance_B",
+      "needs": [
+        "B",
+        "state",
+        "expectation_B"
+      ],
+      "out": "variance_B",
+      "cost": 2,
+      "domain": "quantum",
+      "conditions": []
+    },
+    {
+      "id": "commutator_mean",
+      "needs": [
+        "commutator",
+        "state"
+      ],
+      "out": "commutator_mean",
+      "cost": 2,
+      "domain": "quantum",
+      "conditions": []
+    },
+    {
+      "id": "robertson_gap",
+      "needs": [
+        "variance_A",
+        "variance_B",
+        "commutator_mean"
+      ],
+      "out": "robertson_gap",
+      "cost": 1,
+      "domain": "quantum",
+      "conditions": []
+    },
+    {
+      "id": "gram_gap",
+      "needs": [
+        "A",
+        "B",
+        "state",
+        "expectation_A",
+        "expectation_B"
+      ],
+      "out": "schrodinger_gap",
+      "cost": 3,
+      "domain": "quantum",
+      "conditions": []
+    },
+    {
+      "id": "unitarity_defect",
+      "needs": [
+        "U"
+      ],
+      "out": "unitarity_defect",
+      "cost": 2,
+      "domain": "quantum",
+      "conditions": []
+    },
+    {
+      "id": "heisenberg_commutator",
+      "needs": [
+        "H",
+        "A"
+      ],
+      "out": "HA_commutator",
+      "cost": 2,
+      "domain": "quantum",
+      "conditions": []
+    },
+    {
+      "id": "heisenberg_rate_no_explicit_time",
+      "needs": [
+        "HA_commutator",
+        "hbar"
+      ],
+      "out": "heisenberg_rate",
+      "cost": 1,
+      "domain": "quantum",
+      "conditions": [
+        "no_explicit_operator_time_dependence"
+      ]
+    },
+    {
+      "id": "expectation_energy",
+      "needs": [
+        "H",
+        "state"
+      ],
+      "out": "energy_expectation",
+      "cost": 2,
+      "domain": "quantum",
+      "conditions": []
+    },
+    {
+      "id": "variational_energy_gradient",
+      "needs": [
+        "energy_expectation",
+        "parameters"
+      ],
+      "out": "energy_gradient",
+      "cost": 2,
+      "domain": "bridge",
+      "conditions": []
+    },
+    {
+      "id": "variational_energy_hessian",
+      "needs": [
+        "energy_gradient",
+        "parameters"
+      ],
+      "out": "energy_hessian",
+      "cost": 2,
+      "domain": "bridge",
+      "conditions": []
+    },
+    {
+      "id": "spectral_values_A",
+      "needs": [
+        "A"
+      ],
+      "out": "spectrum_A",
+      "cost": 4,
+      "domain": "quantum",
+      "conditions": []
+    },
+    {
+      "id": "invert_metric",
+      "needs": [
+        "metric"
+      ],
+      "out": "inverse_metric",
+      "cost": 2,
+      "domain": "geometry",
+      "conditions": []
+    },
+    {
+      "id": "levi_civita",
+      "needs": [
+        "metric",
+        "inverse_metric",
+        "coords"
+      ],
+      "out": "connection",
+      "cost": 4,
+      "domain": "geometry",
+      "conditions": []
+    },
+    {
+      "id": "riemann_from_connection",
+      "needs": [
+        "connection",
+        "coords"
+      ],
+      "out": "riemann",
+      "cost": 8,
+      "domain": "geometry",
+      "conditions": []
+    },
+    {
+      "id": "ricci_contraction",
+      "needs": [
+        "riemann"
+      ],
+      "out": "ricci",
+      "cost": 2,
+      "domain": "geometry",
+      "conditions": []
+    },
+    {
+      "id": "ricci_direct",
+      "needs": [
+        "connection",
+        "coords"
+      ],
+      "out": "ricci",
+      "cost": 5,
+      "domain": "geometry",
+      "conditions": []
+    },
+    {
+      "id": "scalar_curvature",
+      "needs": [
+        "inverse_metric",
+        "ricci"
+      ],
+      "out": "scalar_curvature",
+      "cost": 2,
+      "domain": "geometry",
+      "conditions": []
+    },
+    {
+      "id": "einstein_tensor",
+      "needs": [
+        "metric",
+        "ricci",
+        "scalar_curvature"
+      ],
+      "out": "einstein_tensor",
+      "cost": 2,
+      "domain": "geometry",
+      "conditions": []
+    },
+    {
+      "id": "covariant_vector",
+      "needs": [
+        "connection",
+        "coords",
+        "vector"
+      ],
+      "out": "covariant_vector",
+      "cost": 3,
+      "domain": "geometry",
+      "conditions": []
+    },
+    {
+      "id": "covariant_covector",
+      "needs": [
+        "connection",
+        "coords",
+        "covector"
+      ],
+      "out": "covariant_covector",
+      "cost": 3,
+      "domain": "geometry",
+      "conditions": []
+    },
+    {
+      "id": "covariant_metric",
+      "needs": [
+        "metric",
+        "connection",
+        "coords"
+      ],
+      "out": "covariant_metric",
+      "cost": 4,
+      "domain": "geometry",
+      "conditions": []
+    },
+    {
+      "id": "divergence_trace",
+      "needs": [
+        "covariant_vector"
+      ],
+      "out": "covariant_divergence",
+      "cost": 1,
+      "domain": "geometry",
+      "conditions": []
+    },
+    {
+      "id": "geodesic_from_connection",
+      "needs": [
+        "connection",
+        "velocity"
+      ],
+      "out": "geodesic_acceleration",
+      "cost": 3,
+      "domain": "geometry",
+      "conditions": []
+    },
+    {
+      "id": "euler_lagrange_mechanics",
+      "needs": [
+        "lagrangian",
+        "q",
+        "dq",
+        "ddq",
+        "time"
+      ],
+      "out": "euler_lagrange",
+      "cost": 4,
+      "domain": "variation",
+      "conditions": [
+        "fixed_endpoint_variation"
+      ]
+    },
+    {
+      "id": "geodesic_lagrangian",
+      "needs": [
+        "metric",
+        "velocity"
+      ],
+      "out": "geodesic_lagrangian",
+      "cost": 2,
+      "domain": "bridge",
+      "conditions": []
+    },
+    {
+      "id": "geodesic_variational_equations",
+      "needs": [
+        "geodesic_lagrangian",
+        "coords",
+        "velocity",
+        "acceleration"
+      ],
+      "out": "geodesic_EL",
+      "cost": 4,
+      "domain": "bridge",
+      "conditions": [
+        "fixed_endpoint_variation"
+      ]
+    },
+    {
+      "id": "geodesic_EL_solve",
+      "needs": [
+        "geodesic_EL",
+        "inverse_metric",
+        "acceleration"
+      ],
+      "out": "geodesic_acceleration",
+      "cost": 3,
+      "domain": "bridge",
+      "conditions": [
+        "fixed_endpoint_variation"
+      ]
+    },
+    {
+      "id": "canonical_momentum",
+      "needs": [
+        "lagrangian",
+        "dq"
+      ],
+      "out": "canonical_momentum",
+      "cost": 2,
+      "domain": "variation",
+      "conditions": []
+    },
+    {
+      "id": "lagrangian_energy",
+      "needs": [
+        "lagrangian",
+        "canonical_momentum",
+        "dq"
+      ],
+      "out": "lagrangian_energy",
+      "cost": 2,
+      "domain": "variation",
+      "conditions": []
+    },
+    {
+      "id": "field_euler_lagrange",
+      "needs": [
+        "field_lagrangian",
+        "coords",
+        "fields",
+        "field_jets",
+        "field_hessians"
+      ],
+      "out": "field_EL",
+      "cost": 6,
+      "domain": "variation",
+      "conditions": [
+        "fixed_endpoint_variation"
+      ]
+    }
+  ],
+  "development": [
+    {
+      "id": "Q01_commutator",
+      "task": {
+        "schema": 1,
+        "goal": "commutator",
+        "symbols": {},
+        "conditions": [],
+        "inputs": {
+          "A": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "B": [
+            [
+              0,
+              "-I"
+            ],
+            [
+              "I",
+              0
+            ]
+          ]
+        },
+        "exclude_rules": []
+      },
+      "expected": {
+        "matrix": [
+          [
+            "2*I",
+            0
+          ],
+          [
+            0,
+            "-2*I"
+          ]
+        ]
+      },
+      "group": "quantum",
+      "pass": true,
+      "certificate": {
+        "version": "0.6.0",
+        "task_sha256": "da7f47306d60037744bf9fd9982c2f008f00815405afa6eb761e965522730090",
+        "catalog_sha256": "62cf0e78f3a8f93fcb0719bb56523ced3665831ee6336526e0347342c52552a8",
+        "status": "DERIVED",
+        "goal": "commutator",
+        "result": {
+          "matrix": [
+            [
+              "2*I",
+              "0"
+            ],
+            [
+              "0",
+              "-2*I"
+            ]
+          ]
+        },
+        "trace": [
+          {
+            "rule": "commutator_AB",
+            "needs": [
+              "A",
+              "B"
+            ],
+            "out": "commutator",
+            "value": {
+              "matrix": [
+                [
+                  "2*I",
+                  "0"
+                ],
+                [
+                  "0",
+                  "-2*I"
+                ]
+              ]
+            }
+          }
+        ],
+        "attempts": 1,
+        "cost": 2,
+        "failures": [],
+        "elapsed_s": 0.09465581400036172,
+        "excluded": [],
+        "audit": "VERIFIED"
+      },
+      "wall_s": 0.09765713700016931
+    },
+    {
+      "id": "Q02_anticommutator",
+      "task": {
+        "schema": 1,
+        "goal": "anticommutator",
+        "symbols": {},
+        "conditions": [],
+        "inputs": {
+          "A": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "B": [
+            [
+              0,
+              "-I"
+            ],
+            [
+              "I",
+              0
+            ]
+          ]
+        },
+        "exclude_rules": []
+      },
+      "expected": {
+        "matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "group": "quantum",
+      "pass": true,
+      "certificate": {
+        "version": "0.6.0",
+        "task_sha256": "8e162f9e21f590c5acc7763a204ff033bff83448bbc8f8da2ff0868c864a44ea",
+        "catalog_sha256": "62cf0e78f3a8f93fcb0719bb56523ced3665831ee6336526e0347342c52552a8",
+        "status": "DERIVED",
+        "goal": "anticommutator",
+        "result": {
+          "matrix": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ]
+        },
+        "trace": [
+          {
+            "rule": "anticommutator_AB",
+            "needs": [
+              "A",
+              "B"
+            ],
+            "out": "anticommutator",
+            "value": {
+              "matrix": [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0"
+                ]
+              ]
+            }
+          }
+        ],
+        "attempts": 1,
+        "cost": 2,
+        "failures": [],
+        "elapsed_s": 0.0010608300003696058,
+        "excluded": [],
+        "audit": "VERIFIED"
+      },
+      "wall_s": 0.001755720999881305
+    },
+    {
+      "id": "Q03_density",
+      "task": {
+        "schema": 1,
+        "goal": "density",
+        "symbols": {},
+        "conditions": [],
+        "inputs": {
+          "state": [
+            "1/sqrt(2)",
+            "I/sqrt(2)"
+          ]
+        },
+        "exclude_rules": []
+      },
+      "expected": {
+        "matrix": [
+          [
+            "1/2",
+            "-I/2"
+          ],
+          [
+            "I/2",
+            "1/2"
+          ]
+        ]
+      },
+      "group": "quantum",
+      "pass": true,
+      "certificate": {
+        "version": "0.6.0",
+        "task_sha256": "548a7776f0852b5279412e9fd07dd4316d7611fbb118a95dc18978de12566901",
+        "catalog_sha256": "62cf0e78f3a8f93fcb0719bb56523ced3665831ee6336526e0347342c52552a8",
+        "status": "DERIVED",
+        "goal": "density",
+        "result": {
+          "matrix": [
+            [
+              "1/2",
+              "-I/2"
+            ],
+            [
+              "I/2",
+              "1/2"
+            ]
+          ]
+        },
+        "trace": [
+          {
+            "rule": "density_from_ket",
+            "needs": [
+              "state"
+            ],
+            "out": "density",
+            "value": {
+              "matrix": [
+                [
+                  "1/2",
+                  "-I/2"
+                ],
+                [
+                  "I/2",
+                  "1/2"
+                ]
+              ]
+            }
+          }
+        ],
+        "attempts": 1,
+        "cost": 2,
+        "failures": [],
+        "elapsed_s": 0.005543721000321966,
+        "excluded": [],
+        "audit": "VERIFIED"
+      },
+      "wall_s": 0.008434290999957739
+    },
+    {
+      "id": "Q04_purity",
+      "task": {
+        "schema": 1,
+        "goal": "purity",
+        "symbols": {},
+        "conditions": [],
+        "inputs": {
+          "state": [
+            "1/sqrt(2)",
+            "I/sqrt(2)"
+          ]
+        },
+        "exclude_rules": []
+      },
+      "expected": 1,
+      "group": "quantum",
+      "pass": true,
+      "certificate": {
+        "version": "0.6.0",
+        "task_sha256": "7bc4e259dae37da4c94185c449138453ba9448d68c9d111a47c05fc6b871f068",
+        "catalog_sha256": "62cf0e78f3a8f93fcb0719bb56523ced3665831ee6336526e0347342c52552a8",
+        "status": "DERIVED",
+        "goal": "purity",
+        "result": "1",
+        "trace": [
+          {
+            "rule": "density_from_ket",
+            "needs": [
+              "state"
+            ],
+            "out": "density",
+            "value": {
+              "matrix": [
+                [
+                  "1/2",
+                  "-I/2"
+                ],
+                [
+                  "I/2",
+                  "1/2"
+                ]
+              ]
+            }
+          },
+          {
+            "rule": "purity_trace",
+            "needs": [
+              "density"
+            ],
+            "out": "purity",
+            "value": "1"
+          }
+        ],
+        "attempts": 2,
+        "cost": 4,
+        "failures": [],
+        "elapsed_s": 0.003578792000098474,
+        "excluded": [],
+        "audit": "VERIFIED"
+      },
+      "wall_s": 0.006244210999739153
+    },
+    {
+      "id": "Q05_expectation",
+      "task": {
+        "schema": 1,
+        "goal": "expectation_A",
+        "symbols": {},
+        "conditions": [],
+        "inputs": {
+          "A": [
+            [
+              0,
+              "-I"
+            ],
+            [
+              "I",
+              0
+            ]
+          ],
+          "state": [
+            "1/sqrt(2)",
+            "I/sqrt(2)"
+          ]
+        },
+        "exclude_rules": []
+      },
+      "expected": 1,
+      "group": "quantum",
+      "pass": true,
+      "certificate": {
+        "version": "0.6.0",
+        "task_sha256": "3ae5562fc746882c541ae1a5dbdce92adfb0eaf0bdafaf2c42011e26092970f2",
+        "catalog_sha256": "62cf0e78f3a8f93fcb0719bb56523ced3665831ee6336526e0347342c52552a8",
+        "status": "DERIVED",
+        "goal": "expectation_A",
+        "result": "1",
+        "trace": [
+          {
+            "rule": "expectation_ket_A",
+            "needs": [
+              "A",
+              "state"
+            ],
+            "out": "expectation_A",
+            "value": "1"
+          }
+        ],
+        "attempts": 4,
+        "cost": 2,
+        "failures": [],
+        "elapsed_s": 0.003891792000104033,
+        "excluded": [],
+        "audit": "VERIFIED"
+      },
+      "wall_s": 0.004508109000198601
+    },
+    {
+      "id": "Q06_variance",
+      "task": {
+        "schema": 1,
+        "goal": "variance_A",
+        "symbols": {},
+        "conditions": [],
+        "inputs": {
+          "A": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              -1
+            ]
+          ],
+          "state": [
+            "1/sqrt(2)",
+            "1/sqrt(2)"
+          ]
+        },
+        "exclude_rules": []
+      },
+      "expected": 1,
+      "group": "quantum",
+      "pass": true,
+      "certificate": {
+        "version": "0.6.0",
+        "task_sha256": "c11479379b7676d464a8da26205bd5517273b3e8928c46a1be0a50bc53156caf",
+        "catalog_sha256": "62cf0e78f3a8f93fcb0719bb56523ced3665831ee6336526e0347342c52552a8",
+        "status": "DERIVED",
+        "goal": "variance_A",
+        "result": "1",
+        "trace": [
+          {
+            "rule": "expectation_ket_A",
+            "needs": [
+              "A",
+              "state"
+            ],
+            "out": "expectation_A",
+            "value": "0"
+          },
+          {
+            "rule": "variance_A",
+            "needs": [
+              "A",
+              "state",
+              "expectation_A"
+            ],
+            "out": "variance_A",
+            "value": "1"
+          }
+        ],
+        "attempts": 7,
+        "cost": 4,
+        "failures": [],
+        "elapsed_s": 0.0029401330002656323,
+        "excluded": [],
+        "audit": "VERIFIED"
+      },
+      "wall_s": 0.003909477999968658
+    },
+    {
+      "id": "Q07_Robertson",
+      "task": {
+        "schema": 1,
+        "goal": "robertson_gap",
+        "symbols": {},
+        "conditions": [],
+        "inputs": {
+          "A": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "B": [
+            [
+              0,
+              "-I"
+            ],
+            [
+              "I",
+              0
+            ]
+          ],
+          "state": [
+            1,
+            0
+          ]
+        },
+        "exclude_rules": []
+      },
+      "expected": 0,
+      "group": "quantum",
+      "pass": true,
+      "certificate": {
+        "version": "0.6.0",
+        "task_sha256": "423dde65ae9dba74e554cf6bdbd70a08d376cd5d7f58611074e7d545944777a8",
+        "catalog_sha256": "62cf0e78f3a8f93fcb0719bb56523ced3665831ee6336526e0347342c52552a8",
+        "status": "DERIVED",
+        "goal": "robertson_gap",
+        "result": "0",
+        "trace": [
+          {
+            "rule": "commutator_AB",
+            "needs": [
+              "A",
+              "B"
+            ],
+            "out": "commutator",
+            "value": {
+              "matrix": [
+                [
+                  "2*I",
+                  "0"
+                ],
+                [
+                  "0",
+                  "-2*I"
+                ]
+              ]
+            }
+          },
+          {
+            "rule": "expectation_ket_A",
+            "needs": [
+              "A",
+              "state"
+            ],
+            "out": "expectation_A",
+            "value": "0"
+          },
+          {
+            "rule": "expectation_ket_B",
+            "needs": [
+              "B",
+              "state"
+            ],
+            "out": "expectation_B",
+            "value": "0"
+          },
+          {
+            "rule": "variance_A",
+            "needs": [
+              "A",
+              "state",
+              "expectation_A"
+            ],
+            "out": "variance_A",
+            "value": "1"
+          },
+          {
+            "rule": "variance_B",
+            "needs": [
+              "B",
+              "state",
+              "expectation_B"
+            ],
+            "out": "variance_B",
+            "value": "1"
+          },
+          {
+            "rule": "commutator_mean",
+            "needs": [
+              "commutator",
+              "state"
+            ],
+            "out": "commutator_mean",
+            "value": "2*I"
+          },
+          {
+            "rule": "robertson_gap",
+            "needs": [
+              "variance_A",
+              "variance_B",
+              "commutator_mean"
+            ],
+            "out": "robertson_gap",
+            "value": "0"
+          }
+        ],
+        "attempts": 145,
+        "cost": 13,
+        "failures": [],
+        "elapsed_s": 0.03148912699998618,
+        "excluded": [],
+        "audit": "VERIFIED"
+      },
+      "wall_s": 0.03542941099976815
+    },
+    {
+      "id": "Q08_Gram",
+      "task": {
+        "schema": 1,
+        "goal": "schrodinger_gap",
+        "symbols": {},
+        "conditions": [],
+        "inputs": {
+          "A": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "B": [
+            [
+              0,
+              "-I"
+            ],
+            [
+              "I",
+              0
+            ]
+          ],
+          "state": [
+            "1/sqrt(2)",
+            "I/sqrt(2)"
+          ]
+        },
+        "exclude_rules": []
+      },
+      "expected": 0,
+      "group": "quantum",
+      "pass": true,
+      "certificate": {
+        "version": "0.6.0",
+        "task_sha256": "b9070d3a68d8b8eef5b94da46614b20f6ffe171de8f303952b81e09fb7167c38",
+        "catalog_sha256": "62cf0e78f3a8f93fcb0719bb56523ced3665831ee6336526e0347342c52552a8",
+        "status": "DERIVED",
+        "goal": "schrodinger_gap",
+        "result": "0",
+        "trace": [
+          {
+            "rule": "expectation_ket_A",
+            "needs": [
+              "A",
+              "state"
+            ],
+            "out": "expectation_A",
+            "value": "0"
+          },
+          {
+            "rule": "expectation_ket_B",
+            "needs": [
+              "B",
+              "state"
+            ],
+            "out": "expectation_B",
+            "value": "1"
+          },
+          {
+            "rule": "gram_gap",
+            "needs": [
+              "A",
+              "B",
+              "state",
+              "expectation_A",
+              "expectation_B"
+            ],
+            "out": "schrodinger_gap",
+            "value": "0"
+          }
+        ],
+        "attempts": 16,
+        "cost": 7,
+        "failures": [],
+        "elapsed_s": 0.008049784999911935,
+        "excluded": [],
+        "audit": "VERIFIED"
+      },
+      "wall_s": 0.009361723999973037
+    },
+    {
+      "id": "Q09_unitary",
+      "task": {
+        "schema": 1,
+        "goal": "unitarity_defect",
+        "symbols": {},
+        "conditions": [],
+        "inputs": {
+          "U": [
+            [
+              "1/sqrt(2)",
+              "1/sqrt(2)"
+            ],
+            [
+              "1/sqrt(2)",
+              "-1/sqrt(2)"
+            ]
+          ]
+        },
+        "exclude_rules": []
+      },
+      "expected": {
+        "matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "group": "quantum",
+      "pass": true,
+      "certificate": {
+        "version": "0.6.0",
+        "task_sha256": "9ffee3a50073b959cf6150fe42a27f5f207ab2ac675de74463e50661a7ee49a4",
+        "catalog_sha256": "62cf0e78f3a8f93fcb0719bb56523ced3665831ee6336526e0347342c52552a8",
+        "status": "DERIVED",
+        "goal": "unitarity_defect",
+        "result": {
+          "matrix": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ]
+        },
+        "trace": [
+          {
+            "rule": "unitarity_defect",
+            "needs": [
+              "U"
+            ],
+            "out": "unitarity_defect",
+            "value": {
+              "matrix": [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0"
+                ]
+              ]
+            }
+          }
+        ],
+        "attempts": 1,
+        "cost": 2,
+        "failures": [],
+        "elapsed_s": 0.00115064200008419,
+        "excluded": [],
+        "audit": "VERIFIED"
+      },
+      "wall_s": 0.0017711139998937142
+    },
+    {
+      "id": "Q10_Heisenberg",
+      "task": {
+        "schema": 1,
+        "goal": "heisenberg_rate",
+        "symbols": {
+          "h": "positive",
+          "w": "real"
+        },
+        "conditions": [
+          "no_explicit_operator_time_dependence"
+        ],
+        "inputs": {
+          "H": [
+            [
+              "h*w/2",
+              0
+            ],
+            [
+              0,
+              "-h*w/2"
+            ]
+          ],
+          "A": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "hbar": "h"
+        },
+        "exclude_rules": []
+      },
+      "expected": {
+        "matrix": [
+          [
+            0,
+            "I*w"
+          ],
+          [
+            "-I*w",
+            0
+          ]
+        ]
+      },
+      "group": "quantum",
+      "pass": true,
+      "certificate": {
+        "version": "0.6.0",
+        "task_sha256": "5efbcf103f3d065db9563e1afe31140c841b29fadc92566be6b5a7e54a5dce55",
+        "catalog_sha256": "62cf0e78f3a8f93fcb0719bb56523ced3665831ee6336526e0347342c52552a8",
+        "status": "DERIVED",
+        "goal": "heisenberg_rate",
+        "result": {
+          "matrix": [
+            [
+              "0",
+              "I*w"
+            ],
+            [
+              "-I*w",
+              "0"
+            ]
+          ]
+        },
+        "trace": [
+          {
+            "rule": "heisenberg_commutator",
+            "needs": [
+              "H",
+              "A"
+            ],
+            "out": "HA_commutator",
+            "value": {
+              "matrix": [
+                [
+                  "0",
+                  "h*w"
+                ],
+                [
+                  "-h*w",
+                  "0"
+                ]
+              ]
+            }
+          },
+          {
+            "rule": "heisenberg_rate_no_explicit_time",
+            "needs": [
+              "HA_commutator",
+              "hbar"
+            ],
+            "out": "heisenberg_rate",
+            "value": {
+              "matrix": [
+                [
+                  "0",
+                  "I*w"
+                ],
+                [
+                  "-I*w",
+                  "0"
+                ]
+              ]
+            }
+          }
+        ],
+        "attempts": 2,
+        "cost": 3,
+        "failures": [],
+        "elapsed_s": 0.009864272999948298,
+        "excluded": [],
+        "audit": "VERIFIED"
+      },
+      "wall_s": 0.014922750999630807
+    },
+    {
+      "id": "Q11_spectrum",
+      "task": {
+        "schema": 1,
+        "goal": "spectrum_A",
+        "symbols": {},
+        "conditions": [],
+        "inputs": {
+          "A": [
+            [
+              0,
+              "-I"
+            ],
+            [
+              "I",
+              0
+            ]
+          ]
+        },
+        "exclude_rules": []
+      },
+      "expected": [
+        -1,
+        1
+      ],
+      "group": "quantum",
+      "pass": true,
+      "certificate": {
+        "version": "0.6.0",
+        "task_sha256": "23ac0807be93ff647cec51bce8e7b7368de895a5c1020181ccc672f86da2464b",
+        "catalog_sha256": "62cf0e78f3a8f93fcb0719bb56523ced3665831ee6336526e0347342c52552a8",
+        "status": "DERIVED",
+        "goal": "spectrum_A",
+        "result": [
+          "-1",
+          "1"
+        ],
+        "trace": [
+          {
+            "rule": "spectral_values_A",
+            "needs": [
+              "A"
+            ],
+            "out": "spectrum_A",
+            "value": [
+              "-1",
+              "1"
+            ]
+          }
+        ],
+        "attempts": 1,
+        "cost": 4,
+        "failures": [],
+        "elapsed_s": 0.0012260019998393545,
+        "excluded": [],
+        "audit": "VERIFIED"
+      },
+      "wall_s": 0.002148629000203073
+    },
+    {
+      "id": "Q12_energy_gradient",
+      "task": {
+        "schema": 1,
+        "goal": "energy_gradient",
+        "symbols": {
+          "a": "real"
+        },
+        "conditions": [],
+        "inputs": {
+          "H": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              -1
+            ]
+          ],
+          "state": [
+            "cos(a)",
+            "sin(a)"
+          ],
+          "parameters": [
+            "a"
+          ]
+        },
+        "exclude_rules": []
+      },
+      "expected": [
+        "-2*sin(2*a)"
+      ],
+      "group": "bridge",
+      "pass": true,
+      "certificate": {
+        "version": "0.6.0",
+        "task_sha256": "76e6c6793a6c5a1ba21f509b77c63ebf6c3e971c4090a26f9660a25217940a11",
+        "catalog_sha256": "62cf0e78f3a8f93fcb0719bb56523ced3665831ee6336526e0347342c52552a8",
+        "status": "DERIVED",
+        "goal": "energy_gradient",
+        "result": [
+          "-2*sin(2*a)"
+        ],
+        "trace": [
+          {
+            "rule": "expectation_energy",
+            "needs": [
+              "H",
+              "state"
+            ],
+            "out": "energy_expectation",
+            "value": "cos(2*a)"
+          },
+          {
+            "rule": "variational_energy_gradient",
+            "needs": [
+              "energy_expectation",
+              "parameters"
+            ],
+            "out": "energy_gradient",
+            "value": [
+              "-2*sin(2*a)"
+            ]
+          }
+        ],
+        "attempts": 2,
+        "cost": 4,
+        "failures": [],
+        "elapsed_s": 0.0501120069998251,
+        "excluded": [],
+        "audit": "VERIFIED"
+      },
+      "wall_s": 0.07874870100022235
+    },
+    {
+      "id": "Q13_energy_hessian",
+      "task": {
+        "schema": 1,
+        "goal": "energy_hessian",
+        "symbols": {
+          "a": "real"
+        },
+        "conditions": [],
+        "inputs": {
+          "H": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              -1
+            ]
+          ],
+          "state": [
+            "cos(a)",
+            "sin(a)"
+          ],
+          "parameters": [
+            "a"
+          ]
+        },
+        "exclude_rules": []
+      },
+      "expected": {
+        "matrix": [
+          [
+            "-4*cos(2*a)"
+          ]
+        ]
+      },
+      "group": "bridge",
+      "pass": true,
+      "certificate": {
+        "version": "0.6.0",
+        "task_sha256": "aa17617ec4f6a969ecf171e46ccfe754b2ff18962e6621821a746e55a1bd2029",
+        "catalog_sha256": "62cf0e78f3a8f93fcb0719bb56523ced3665831ee6336526e0347342c52552a8",
+        "status": "DERIVED",
+        "goal": "energy_hessian",
+        "result": {
+          "matrix": [
+            [
+              "-4*cos(2*a)"
+            ]
+          ]
+        },
+        "trace": [
+          {
+            "rule": "expectation_energy",
+            "needs": [
+              "H",
+              "state"
+            ],
+            "out": "energy_expectation",
+            "value": "cos(2*a)"
+          },
+          {
+            "rule": "variational_energy_gradient",
+            "needs": [
+              "energy_expectation",
+              "parameters"
+            ],
+            "out": "energy_gradient",
+            "value": [
+              "-2*sin(2*a)"
+            ]
+          },
+          {
+            "rule": "variational_energy_hessian",
+            "needs": [
+              "energy_gradient",
+              "parameters"
+            ],
+            "out": "energy_hessian",
+            "value": {
+              "matrix": [
+                [
+                  "-4*cos(2*a)"
+                ]
+              ]
+            }
+          }
+        ],
+        "attempts": 3,
+        "cost": 6,
+        "failures": [],
+        "elapsed_s": 0.04969541600030425,
+        "excluded": [],
+        "audit": "VERIFIED"
+      },
+      "wall_s": 0.09207174999983181
+    },
+    {
+      "id": "G01_polar_flat",
+      "task": {
+        "schema": 1,
+        "goal": "scalar_curvature",
+        "symbols": {
+          "r": "positive",
+          "p": "real",
+          "u": "real",
+          "v": "real",
+          "a": "real",
+          "b": "real"
+        },
+        "conditions": [],
+        "inputs": {
+          "coords": [
+            "r",
+            "p"
+          ],
+          "metric": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              "r**2"
+            ]
+          ]
+        },
+        "exclude_rules": []
+      },
+      "expected": 0,
+      "group": "geometry",
+      "pass": true,
+      "certificate": {
+        "version": "0.6.0",
+        "task_sha256": "27ab0420cad6fc528138f49fe2f6cb450cff406bb9438d7202a56e2211cb4341",
+        "catalog_sha256": "62cf0e78f3a8f93fcb0719bb56523ced3665831ee6336526e0347342c52552a8",
+        "status": "DERIVED",
+        "goal": "scalar_curvature",
+        "result": "0",
+        "trace": [
+          {
+            "rule": "invert_metric",
+            "needs": [
+              "metric"
+            ],
+            "out": "inverse_metric",
+            "value": {
+              "matrix": [
+                [
+                  "1",
+                  "0"
+                ],
+                [
+                  "0",
+                  "r**(-2)"
+                ]
+              ]
+            }
+          },
+          {
+            "rule": "levi_civita",
+            "needs": [
+              "metric",
+              "inverse_metric",
+              "coords"
+            ],
+            "out": "connection",
+            "value": [
+              [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "-r"
+                ]
+              ],
+              [
+                [
+                  "0",
+                  "1/r"
+                ],
+                [
+                  "1/r",
+                  "0"
+                ]
+              ]
+            ]
+          },
+          {
+            "rule": "ricci_direct",
+            "needs": [
+              "connection",
+              "coords"
+            ],
+            "out": "ricci",
+            "value": {
+              "matrix": [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0"
+                ]
+              ]
+            }
+          },
+          {
+            "rule": "scalar_curvature",
+            "needs": [
+              "inverse_metric",
+              "ricci"
+            ],
+            "out": "scalar_curvature",
+            "value": "0"
+          }
+        ],
+        "attempts": 6,
+        "cost": 13,
+        "failures": [],
+        "elapsed_s": 0.01601194199974998,
+        "excluded": [],
+        "audit": "VERIFIED"
+      },
+      "wall_s": 0.02445354299970859
+    },
+    {
+      "id": "G02_metric_compatibility",
+      "task": {
+        "schema": 1,
+        "goal": "covariant_metric",
+        "symbols": {
+          "r": "positive",
+          "p": "real",
+          "u": "real",
+          "v": "real",
+          "a": "real",
+          "b": "real"
+        },
+        "conditions": [],
+        "inputs": {
+          "coords": [
+            "r",
+            "p"
+          ],
+          "metric": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              "r**2"
+            ]
+          ]
+        },
+        "exclude_rules": []
+      },
+      "expected": [
+        {
+          "matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "group": "geometry",
+      "pass": true,
+      "certificate": {
+        "version": "0.6.0",
+        "task_sha256": "a1f258b858c2cd3d3316903d60dee5d7f6681661f4b703b926b944f84180337b",
+        "catalog_sha256": "62cf0e78f3a8f93fcb0719bb56523ced3665831ee6336526e0347342c52552a8",
+        "status": "DERIVED",
+        "goal": "covariant_metric",
+        "result": [
+          {
+            "matrix": [
+              [
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0"
+              ]
+            ]
+          },
+          {
+            "matrix": [
+              [
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0"
+              ]
+            ]
+          }
+        ],
+        "trace": [
+          {
+            "rule": "invert_metric",
+            "needs": [
+              "metric"
+            ],
+            "out": "inverse_metric",
+            "value": {
+              "matrix": [
+                [
+                  "1",
+                  "0"
+                ],
+                [
+                  "0",
+                  "r**(-2)"
+                ]
+              ]
+            }
+          },
+          {
+            "rule": "levi_civita",
+            "needs": [
+              "metric",
+              "inverse_metric",
+              "coords"
+            ],
+            "out": "connection",
+            "value": [
+              [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "-r"
+                ]
+              ],
+              [
+                [
+                  "0",
+                  "1/r"
+                ],
+                [
+                  "1/r",
+                  "0"
+                ]
+              ]
+            ]
+          },
+          {
+            "rule": "covariant_metric",
+            "needs": [
+              "metric",
+              "connection",
+              "coords"
+            ],
+            "out": "covariant_metric",
+            "value": [
+              {
+                "matrix": [
+                  [
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0"
+                  ]
+                ]
+              },
+              {
+                "matrix": [
+                  [
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0"
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        "attempts": 3,
+        "cost": 10,
+        "failures": [],
+        "elapsed_s": 0.009838344999934634,
+        "excluded": [],
+        "audit": "VERIFIED"
+      },
+      "wall_s": 0.01934858799995709
+    },
+    {
+      "id": "G03_radial_divergence",
+      "task": {
+        "schema": 1,
+        "goal": "covariant_divergence",
+        "symbols": {
+          "r": "positive",
+          "p": "real",
+          "u": "real",
+          "v": "real",
+          "a": "real",
+          "b": "real"
+        },
+        "conditions": [],
+        "inputs": {
+          "coords": [
+            "r",
+            "p"
+          ],
+          "metric": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              "r**2"
+            ]
+          ],
+          "vector": [
+            "r",
+            0
+          ]
+        },
+        "exclude_rules": []
+      },
+      "expected": 2,
+      "group": "geometry",
+      "pass": true,
+      "certificate": {
+        "version": "0.6.0",
+        "task_sha256": "91498792f79d14d1d84655f88c142c03ad054fa6a0152506633744670476f36e",
+        "catalog_sha256": "62cf0e78f3a8f93fcb0719bb56523ced3665831ee6336526e0347342c52552a8",
+        "status": "DERIVED",
+        "goal": "covariant_divergence",
+        "result": "2",
+        "trace": [
+          {
+            "rule": "invert_metric",
+            "needs": [
+              "metric"
+            ],
+            "out": "inverse_metric",
+            "value": {
+              "matrix": [
+                [
+                  "1",
+                  "0"
+                ],
+                [
+                  "0",
+                  "r**(-2)"
+                ]
+              ]
+            }
+          },
+          {
+            "rule": "levi_civita",
+            "needs": [
+              "metric",
+              "inverse_metric",
+              "coords"
+            ],
+            "out": "connection",
+            "value": [
+              [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "-r"
+                ]
+              ],
+              [
+                [
+                  "0",
+                  "1/r"
+                ],
+                [
+                  "1/r",
+                  "0"
+                ]
+              ]
+            ]
+          },
+          {
+            "rule": "covariant_vector",
+            "needs": [
+              "connection",
+              "coords",
+              "vector"
+            ],
+            "out": "covariant_vector",
+            "value": {
+              "matrix": [
+                [
+                  "1",
+                  "0"
+                ],
+                [
+                  "0",
+                  "1"
+                ]
+              ]
+            }
+          },
+          {
+            "rule": "divergence_trace",
+            "needs": [
+              "covariant_vector"
+            ],
+            "out": "covariant_divergence",
+            "value": "2"
+          }
+        ],
+        "attempts": 4,
+        "cost": 10,
+        "failures": [],
+        "elapsed_s": 0.009464625999953569,
+        "excluded": [],
+        "audit": "VERIFIED"
+      },
+      "wall_s": 0.017801604000396765
+    },
+    {
+      "id": "G04_covector",
+      "task": {
+        "schema": 1,
+        "goal": "covariant_covector",
+        "symbols": {
+          "r": "positive",
+          "p": "real",
+          "u": "real",
+          "v": "real",
+          "a": "real",
+          "b": "real"
+        },
+        "conditions": [],
+        "inputs": {
+          "coords": [
+            "r",
+            "p"
+          ],
+          "metric": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              "r**2"
+            ]
+          ],
+          "covector": [
+            1,
+            0
+          ]
+        },
+        "exclude_rules": []
+      },
+      "expected": {
+        "matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            "r"
+          ]
+        ]
+      },
+      "group": "geometry",
+      "pass": true,
+      "certificate": {
+        "version": "0.6.0",
+        "task_sha256": "b3da2a36cd0b735d67014a14930a246dbaf7b21ae57f4d3f1e3aee225e0c10a7",
+        "catalog_sha256": "62cf0e78f3a8f93fcb0719bb56523ced3665831ee6336526e0347342c52552a8",
+        "status": "DERIVED",
+        "goal": "covariant_covector",
+        "result": {
+          "matrix": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "r"
+            ]
+          ]
+        },
+        "trace": [
+          {
+            "rule": "invert_metric",
+            "needs": [
+              "metric"
+            ],
+            "out": "inverse_metric",
+            "value": {
+              "matrix": [
+                [
+                  "1",
+                  "0"
+                ],
+                [
+                  "0",
+                  "r**(-2)"
+                ]
+              ]
+            }
+          },
+          {
+            "rule": "levi_civita",
+            "needs": [
+              "metric",
+              "inverse_metric",
+              "coords"
+            ],
+            "out": "connection",
+            "value": [
+              [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "-r"
+                ]
+              ],
+              [
+                [
+                  "0",
+                  "1/r"
+                ],
+                [
+                  "1/r",
+                  "0"
+                ]
+              ]
+            ]
+          },
+          {
+            "rule": "covariant_covector",
+            "needs": [
+              "connection",
+              "coords",
+              "covector"
+            ],
+            "out": "covariant_covector",
+            "value": {
+              "matrix": [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "r"
+                ]
+              ]
+            }
+          }
+        ],
+        "attempts": 3,
+        "cost": 9,
+        "failures": [],
+        "elapsed_s": 0.008480398999836325,
+        "excluded": [],
+        "audit": "VERIFIED"
+      },
+      "wall_s": 0.017561339999701886
+    },
+    {
+      "id": "G05_polar_geodesic",
+      "task": {
+        "schema": 1,
+        "goal": "geodesic_acceleration",
+        "symbols": {
+          "r": "positive",
+          "p": "real",
+          "u": "real",
+          "v": "real",
+          "a": "real",
+          "b": "real"
+        },
+        "conditions": [
+          "fixed_endpoint_variation"
+        ],
+        "inputs": {
+          "coords": [
+            "r",
+            "p"
+          ],
+          "metric": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              "r**2"
+            ]
+          ],
+          "velocity": [
+            "u",
+            "v"
+          ],
+          "acceleration": [
+            "a",
+            "b"
+          ]
+        },
+        "exclude_rules": []
+      },
+      "expected": [
+        "r*v**2",
+        "-2*u*v/r"
+      ],
+      "group": "bridge",
+      "pass": true,
+      "certificate": {
+        "version": "0.6.0",
+        "task_sha256": "4c2c69da67c2904bdc969c974ff3790c52ceb46f7f51a030065ef04f5e1145e8",
+        "catalog_sha256": "62cf0e78f3a8f93fcb0719bb56523ced3665831ee6336526e0347342c52552a8",
+        "status": "DERIVED",
+        "goal": "geodesic_acceleration",
+        "result": [
+          "r*v**2",
+          "-2*u*v/r"
+        ],
+        "trace": [
+          {
+            "rule": "invert_metric",
+            "needs": [
+              "metric"
+            ],
+            "out": "inverse_metric",
+            "value": {
+              "matrix": [
+                [
+                  "1",
+                  "0"
+                ],
+                [
+                  "0",
+                  "r**(-2)"
+                ]
+              ]
+            }
+          },
+          {
+            "rule": "levi_civita",
+            "needs": [
+              "metric",
+              "inverse_metric",
+              "coords"
+            ],
+            "out": "connection",
+            "value": [
+              [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "-r"
+                ]
+              ],
+              [
+                [
+                  "0",
+                  "1/r"
+                ],
+                [
+                  "1/r",
+                  "0"
+                ]
+              ]
+            ]
+          },
+          {
+            "rule": "geodesic_from_connection",
+            "needs": [
+              "connection",
+              "velocity"
+            ],
+            "out": "geodesic_acceleration",
+            "value": [
+              "r*v**2",
+              "-2*u*v/r"
+            ]
+          }
+        ],
+        "attempts": 15,
+        "cost": 9,
+        "failures": [],
+        "elapsed_s": 0.06393625299961059,
+        "excluded": [],
+        "audit": "VERIFIED"
+      },
+      "wall_s": 0.07711794300030306
+    },
+    {
+      "id": "G06_sphere_scalar",
+      "task": {
+        "schema": 1,
+        "goal": "scalar_curvature",
+        "symbols": {
+          "R": "positive",
+          "t": "real",
+          "p": "real"
+        },
+        "conditions": [
+          "local_expression_domain",
+          "local_nondegenerate_chart"
+        ],
+        "inputs": {
+          "coords": [
+            "t",
+            "p"
+          ],
+          "metric": [
+            [
+              "R**2",
+              0
+            ],
+            [
+              0,
+              "R**2*sin(t)**2"
+            ]
+          ]
+        },
+        "exclude_rules": []
+      },
+      "expected": "2/R**2",
+      "group": "geometry",
+      "pass": true,
+      "certificate": {
+        "version": "0.6.0",
+        "task_sha256": "c8ea3c8e29ff9024a0db68706e2fb9bcdb8a4966a54c6d05d20463d2c7bd35d2",
+        "catalog_sha256": "62cf0e78f3a8f93fcb0719bb56523ced3665831ee6336526e0347342c52552a8",
+        "status": "DERIVED",
+        "goal": "scalar_curvature",
+        "result": "2/R**2",
+        "trace": [
+          {
+            "rule": "invert_metric",
+            "needs": [
+              "metric"
+            ],
+            "out": "inverse_metric",
+            "value": {
+              "matrix": [
+                [
+                  "R**(-2)",
+                  "0"
+                ],
+                [
+                  "0",
+                  "1/(R**2*sin(t)**2)"
+                ]
+              ]
+            }
+          },
+          {
+            "rule": "levi_civita",
+            "needs": [
+              "metric",
+              "inverse_metric",
+              "coords"
+            ],
+            "out": "connection",
+            "value": [
+              [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "-sin(2*t)/2"
+                ]
+              ],
+              [
+                [
+                  "0",
+                  "1/tan(t)"
+                ],
+                [
+                  "1/tan(t)",
+                  "0"
+                ]
+              ]
+            ]
+          },
+          {
+            "rule": "ricci_direct",
+            "needs": [
+              "connection",
+              "coords"
+            ],
+            "out": "ricci",
+            "value": {
+              "matrix": [
+                [
+                  "1",
+                  "0"
+                ],
+                [
+                  "0",
+                  "sin(2*t)/(2*tan(t)) - cos(2*t)"
+                ]
+              ]
+            }
+          },
+          {
+            "rule": "scalar_curvature",
+            "needs": [
+              "inverse_metric",
+              "ricci"
+            ],
+            "out": "scalar_curvature",
+            "value": "2/R**2"
+          }
+        ],
+        "attempts": 6,
+        "cost": 13,
+        "failures": [],
+        "elapsed_s": 0.3465454129996033,
+        "excluded": [],
+        "audit": "VERIFIED"
+      },
+      "wall_s": 0.4996257020002304
+    },
+    {
+      "id": "G07_hyperbolic_scalar",
+      "task": {
+        "schema": 1,
+        "goal": "scalar_curvature",
+        "symbols": {
+          "x": "real",
+          "y": "positive"
+        },
+        "conditions": [],
+        "inputs": {
+          "coords": [
+            "x",
+            "y"
+          ],
+          "metric": [
+            [
+              "1/y**2",
+              0
+            ],
+            [
+              0,
+              "1/y**2"
+            ]
+          ]
+        },
+        "exclude_rules": []
+      },
+      "expected": -2,
+      "group": "geometry",
+      "pass": true,
+      "certificate": {
+        "version": "0.6.0",
+        "task_sha256": "4be144a4729f801b4b8ecdf71ef67b8100a0c96f13e982aa6caa288439cc3911",
+        "catalog_sha256": "62cf0e78f3a8f93fcb0719bb56523ced3665831ee6336526e0347342c52552a8",
+        "status": "DERIVED",
+        "goal": "scalar_curvature",
+        "result": "-2",
+        "trace": [
+          {
+            "rule": "invert_metric",
+            "needs": [
+              "metric"
+            ],
+            "out": "inverse_metric",
+            "value": {
+              "matrix": [
+                [
+                  "y**2",
+                  "0"
+                ],
+                [
+                  "0",
+                  "y**2"
+                ]
+              ]
+            }
+          },
+          {
+            "rule": "levi_civita",
+            "needs": [
+              "metric",
+              "inverse_metric",
+              "coords"
+            ],
+            "out": "connection",
+            "value": [
+              [
+                [
+                  "0",
+                  "-1/y"
+                ],
+                [
+                  "-1/y",
+                  "0"
+                ]
+              ],
+              [
+                [
+                  "1/y",
+                  "0"
+                ],
+                [
+                  "0",
+                  "-1/y"
+                ]
+              ]
+            ]
+          },
+          {
+            "rule": "ricci_direct",
+            "needs": [
+              "connection",
+              "coords"
+            ],
+            "out": "ricci",
+            "value": {
+              "matrix": [
+                [
+                  "-1/y**2",
+                  "0"
+                ],
+                [
+                  "0",
+                  "-1/y**2"
+                ]
+              ]
+            }
+          },
+          {
+            "rule": "scalar_curvature",
+            "needs": [
+              "inverse_metric",
+              "ricci"
+            ],
+            "out": "scalar_curvature",
+            "value": "-2"
+          }
+        ],
+        "attempts": 6,
+        "cost": 13,
+        "failures": [],
+        "elapsed_s": 0.0340697110000292,
+        "excluded": [],
+        "audit": "VERIFIED"
+      },
+      "wall_s": 0.051502271000117616
+    },
+    {
+      "id": "G08_hyperbolic_Ricci",
+      "task": {
+        "schema": 1,
+        "goal": "ricci",
+        "symbols": {
+          "x": "real",
+          "y": "positive"
+        },
+        "conditions": [],
+        "inputs": {
+          "coords": [
+            "x",
+            "y"
+          ],
+          "metric": [
+            [
+              "1/y**2",
+              0
+            ],
+            [
+              0,
+              "1/y**2"
+            ]
+          ]
+        },
+        "exclude_rules": []
+      },
+      "expected": {
+        "matrix": [
+          [
+            "-1/y**2",
+            0
+          ],
+          [
+            0,
+            "-1/y**2"
+          ]
+        ]
+      },
+      "group": "geometry",
+      "pass": true,
+      "certificate": {
+        "version": "0.6.0",
+        "task_sha256": "797507bd2352a3222b66aa80681936ab65c0c49dccf7275e81fa5bdc9fc456d6",
+        "catalog_sha256": "62cf0e78f3a8f93fcb0719bb56523ced3665831ee6336526e0347342c52552a8",
+        "status": "DERIVED",
+        "goal": "ricci",
+        "result": {
+          "matrix": [
+            [
+              "-1/y**2",
+              "0"
+            ],
+            [
+              "0",
+              "-1/y**2"
+            ]
+          ]
+        },
+        "trace": [
+          {
+            "rule": "invert_metric",
+            "needs": [
+              "metric"
+            ],
+            "out": "inverse_metric",
+            "value": {
+              "matrix": [
+                [
+                  "y**2",
+                  "0"
+                ],
+                [
+                  "0",
+                  "y**2"
+                ]
+              ]
+            }
+          },
+          {
+            "rule": "levi_civita",
+            "needs": [
+              "metric",
+              "inverse_metric",
+              "coords"
+            ],
+            "out": "connection",
+            "value": [
+              [
+                [
+                  "0",
+                  "-1/y"
+                ],
+                [
+                  "-1/y",
+                  "0"
+                ]
+              ],
+              [
+                [
+                  "1/y",
+                  "0"
+                ],
+                [
+                  "0",
+                  "-1/y"
+                ]
+              ]
+            ]
+          },
+          {
+            "rule": "ricci_direct",
+            "needs": [
+              "connection",
+              "coords"
+            ],
+            "out": "ricci",
+            "value": {
+              "matrix": [
+                [
+                  "-1/y**2",
+                  "0"
+                ],
+                [
+                  "0",
+                  "-1/y**2"
+                ]
+              ]
+            }
+          }
+        ],
+        "attempts": 4,
+        "cost": 11,
+        "failures": [],
+        "elapsed_s": 0.027098342000044795,
+        "excluded": [],
+        "audit": "VERIFIED"
+      },
+      "wall_s": 0.04538613999966401
+    },
+    {
+      "id": "G09_Rindler_flat",
+      "task": {
+        "schema": 1,
+        "goal": "scalar_curvature",
+        "symbols": {
+          "r": "positive",
+          "t": "real"
+        },
+        "conditions": [],
+        "inputs": {
+          "coords": [
+            "t",
+            "r"
+          ],
+          "metric": [
+            [
+              "-r**2",
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        "exclude_rules": []
+      },
+      "expected": 0,
+      "group": "geometry",
+      "pass": true,
+      "certificate": {
+        "version": "0.6.0",
+        "task_sha256": "f8e956877291aaf992a0a9a444be3b7ce658d3aeb359eae920a87cbb764a58aa",
+        "catalog_sha256": "62cf0e78f3a8f93fcb0719bb56523ced3665831ee6336526e0347342c52552a8",
+        "status": "DERIVED",
+        "goal": "scalar_curvature",
+        "result": "0",
+        "trace": [
+          {
+            "rule": "invert_metric",
+            "needs": [
+              "metric"
+            ],
+            "out": "inverse_metric",
+            "value": {
+              "matrix": [
+                [
+                  "-1/r**2",
+                  "0"
+                ],
+                [
+                  "0",
+                  "1"
+                ]
+              ]
+            }
+          },
+          {
+            "rule": "levi_civita",
+            "needs": [
+              "metric",
+              "inverse_metric",
+              "coords"
+            ],
+            "out": "connection",
+            "value": [
+              [
+                [
+                  "0",
+                  "1/r"
+                ],
+                [
+                  "1/r",
+                  "0"
+                ]
+              ],
+              [
+                [
+                  "r",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0"
+                ]
+              ]
+            ]
+          },
+          {
+            "rule": "ricci_direct",
+            "needs": [
+              "connection",
+              "coords"
+            ],
+            "out": "ricci",
+            "value": {
+              "matrix": [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0"
+                ]
+              ]
+            }
+          },
+          {
+            "rule": "scalar_curvature",
+            "needs": [
+              "inverse_metric",
+              "ricci"
+            ],
+            "out": "scalar_curvature",
+            "value": "0"
+          }
+        ],
+        "attempts": 6,
+        "cost": 13,
+        "failures": [],
+        "elapsed_s": 0.011930721000226185,
+        "excluded": [],
+        "audit": "VERIFIED"
+      },
+      "wall_s": 0.01975867000010112
+    },
+    {
+      "id": "G10_FLRW_scalar",
+      "task": {
+        "schema": 1,
+        "goal": "scalar_curvature",
+        "symbols": {
+          "t": "positive",
+          "x": "real",
+          "y": "real",
+          "z": "real"
+        },
+        "conditions": [],
+        "inputs": {
+          "coords": [
+            "t",
+            "x",
+            "y",
+            "z"
+          ],
+          "metric": [
+            [
+              -1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              "t**2",
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              "t**2",
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              "t**2"
+            ]
+          ]
+        },
+        "exclude_rules": []
+      },
+      "expected": "6/t**2",
+      "group": "geometry",
+      "pass": true,
+      "certificate": {
+        "version": "0.6.0",
+        "task_sha256": "320a799a39430cbe484934d0e902bf8e4429fb67f97bd084d86cf4cbca78da92",
+        "catalog_sha256": "62cf0e78f3a8f93fcb0719bb56523ced3665831ee6336526e0347342c52552a8",
+        "status": "DERIVED",
+        "goal": "scalar_curvature",
+        "result": "6/t**2",
+        "trace": [
+          {
+            "rule": "invert_metric",
+            "needs": [
+              "metric"
+            ],
+            "out": "inverse_metric",
+            "value": {
+              "matrix": [
+                [
+                  "-1",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "t**(-2)",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "t**(-2)",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "t**(-2)"
+                ]
+              ]
+            }
+          },
+          {
+            "rule": "levi_civita",
+            "needs": [
+              "metric",
+              "inverse_metric",
+              "coords"
+            ],
+            "out": "connection",
+            "value": [
+              [
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "t",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "t",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "t"
+                ]
+              ],
+              [
+                [
+                  "0",
+                  "1/t",
+                  "0",
+                  "0"
+                ],
+                [
+                  "1/t",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "0"
+                ]
+              ],
+              [
+                [
+                  "0",
+                  "0",
+                  "1/t",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "1/t",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "0"
+                ]
+              ],
+              [
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "1/t"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "1/t",
+                  "0",
+                  "0",
+                  "0"
+                ]
+              ]
+            ]
+          },
+          {
+            "rule": "ricci_direct",
+            "needs": [
+              "connection",
+              "coords"
+            ],
+            "out": "ricci",
+            "value": {
+              "matrix": [
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "2",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "2",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "2"
+                ]
+              ]
+            }
+          },
+          {
+            "rule": "scalar_curvature",
+            "needs": [
+              "inverse_metric",
+              "ricci"
+            ],
+            "out": "scalar_curvature",
+            "value": "6/t**2"
+          }
+        ],
+        "attempts": 6,
+        "cost": 13,
+        "failures": [],
+        "elapsed_s": 0.047621806999814,
+        "excluded": [],
+        "audit": "VERIFIED"
+      },
+      "wall_s": 0.07936153199989349
+    },
+    {
+      "id": "G11_FLRW_Einstein",
+      "task": {
+        "schema": 1,
+        "goal": "einstein_tensor",
+        "symbols": {
+          "t": "positive",
+          "x": "real",
+          "y": "real",
+          "z": "real"
+        },
+        "conditions": [],
+        "inputs": {
+          "coords": [
+            "t",
+            "x",
+            "y",
+            "z"
+          ],
+          "metric": [
+            [
+              -1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              "t**2",
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              "t**2",
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              "t**2"
+            ]
+          ]
+        },
+        "exclude_rules": []
+      },
+      "expected": {
+        "matrix": [
+          [
+            "3/t**2",
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            -1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            -1
+          ]
+        ]
+      },
+      "group": "geometry",
+      "pass": true,
+      "certificate": {
+        "version": "0.6.0",
+        "task_sha256": "0d3aaba4d1e32d657c6a727caf98330cf55521af2dab5a3d38804770895dafed",
+        "catalog_sha256": "62cf0e78f3a8f93fcb0719bb56523ced3665831ee6336526e0347342c52552a8",
+        "status": "DERIVED",
+        "goal": "einstein_tensor",
+        "result": {
+          "matrix": [
+            [
+              "3/t**2",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "-1",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "-1",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "-1"
+            ]
+          ]
+        },
+        "trace": [
+          {
+            "rule": "invert_metric",
+            "needs": [
+              "metric"
+            ],
+            "out": "inverse_metric",
+            "value": {
+              "matrix": [
+                [
+                  "-1",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "t**(-2)",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "t**(-2)",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "t**(-2)"
+                ]
+              ]
+            }
+          },
+          {
+            "rule": "levi_civita",
+            "needs": [
+              "metric",
+              "inverse_metric",
+              "coords"
+            ],
+            "out": "connection",
+            "value": [
+              [
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "t",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "t",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "t"
+                ]
+              ],
+              [
+                [
+                  "0",
+                  "1/t",
+                  "0",
+                  "0"
+                ],
+                [
+                  "1/t",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "0"
+                ]
+              ],
+              [
+                [
+                  "0",
+                  "0",
+                  "1/t",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "1/t",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "0"
+                ]
+              ],
+              [
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "1/t"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "1/t",
+                  "0",
+                  "0",
+                  "0"
+                ]
+              ]
+            ]
+          },
+          {
+            "rule": "ricci_direct",
+            "needs": [
+              "connection",
+              "coords"
+            ],
+            "out": "ricci",
+            "value": {
+              "matrix": [
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "2",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "2",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "2"
+                ]
+              ]
+            }
+          },
+          {
+            "rule": "scalar_curvature",
+            "needs": [
+              "inverse_metric",
+              "ricci"
+            ],
+            "out": "scalar_curvature",
+            "value": "6/t**2"
+          },
+          {
+            "rule": "einstein_tensor",
+            "needs": [
+              "metric",
+              "ricci",
+              "scalar_curvature"
+            ],
+            "out": "einstein_tensor",
+            "value": {
+              "matrix": [
+                [
+                  "3/t**2",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "-1",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "-1",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "-1"
+                ]
+              ]
+            }
+          }
+        ],
+        "attempts": 10,
+        "cost": 15,
+        "failures": [],
+        "elapsed_s": 0.04907929000000877,
+        "excluded": [],
+        "audit": "VERIFIED"
+      },
+      "wall_s": 0.08441482200032624
+    },
+    {
+      "id": "G12_Schwarzschild_Ricci",
+      "task": {
+        "schema": 1,
+        "goal": "ricci",
+        "symbols": {
+          "t": "real",
+          "r": "positive",
+          "th": "real",
+          "ph": "real",
+          "M": "positive"
+        },
+        "conditions": [
+          "local_expression_domain",
+          "local_nondegenerate_chart"
+        ],
+        "inputs": {
+          "coords": [
+            "t",
+            "r",
+            "th",
+            "ph"
+          ],
+          "metric": [
+            [
+              "-(1-2*M/r)",
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              "1/(1-2*M/r)",
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              "r**2",
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              "r**2*sin(th)**2"
+            ]
+          ]
+        },
+        "exclude_rules": []
+      },
+      "expected": {
+        "matrix": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "group": "geometry",
+      "pass": true,
+      "certificate": {
+        "version": "0.6.0",
+        "task_sha256": "0238d47d36c9a13c11b76cc3323f6ac03827f8c48c26099e0fbb3bd5f49e5990",
+        "catalog_sha256": "62cf0e78f3a8f93fcb0719bb56523ced3665831ee6336526e0347342c52552a8",
+        "status": "DERIVED",
+        "goal": "ricci",
+        "result": {
+          "matrix": [
+            [
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "0"
+            ]
+          ]
+        },
+        "trace": [
+          {
+            "rule": "invert_metric",
+            "needs": [
+              "metric"
+            ],
+            "out": "inverse_metric",
+            "value": {
+              "matrix": [
+                [
+                  "r/(2*M - r)",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "(-2*M + r)/r",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "r**(-2)",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "1/(r**2*sin(th)**2)"
+                ]
+              ]
+            }
+          },
+          {
+            "rule": "levi_civita",
+            "needs": [
+              "metric",
+              "inverse_metric",
+              "coords"
+            ],
+            "out": "connection",
+            "value": [
+              [
+                [
+                  "0",
+                  "M/(r*(-2*M + r))",
+                  "0",
+                  "0"
+                ],
+                [
+                  "M/(r*(-2*M + r))",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "0"
+                ]
+              ],
+              [
+                [
+                  "M*(-2*M + r)/r**3",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "M/(r*(2*M - r))",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "2*M - r",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "(2*M - r)*sin(th)**2"
+                ]
+              ],
+              [
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "1/r",
+                  "0"
+                ],
+                [
+                  "0",
+                  "1/r",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "-sin(2*th)/2"
+                ]
+              ],
+              [
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "1/r"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "1/tan(th)"
+                ],
+                [
+                  "0",
+                  "1/r",
+                  "1/tan(th)",
+                  "0"
+                ]
+              ]
+            ]
+          },
+          {
+            "rule": "ricci_direct",
+            "needs": [
+              "connection",
+              "coords"
+            ],
+            "out": "ricci",
+            "value": {
+              "matrix": [
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "0"
+                ]
+              ]
+            }
+          }
+        ],
+        "attempts": 4,
+        "cost": 11,
+        "failures": [],
+        "elapsed_s": 0.8229437179998058,
+        "excluded": [],
+        "audit": "VERIFIED"
+      },
+      "wall_s": 1.0108811750001223
+    },
+    {
+      "id": "V01_oscillator",
+      "task": {
+        "schema": 1,
+        "goal": "euler_lagrange",
+        "symbols": {
+          "t": "real",
+          "q": "real",
+          "v": "real",
+          "a": "real",
+          "m": "positive",
+          "k": "positive"
+        },
+        "conditions": [
+          "fixed_endpoint_variation"
+        ],
+        "inputs": {
+          "q": [
+            "q"
+          ],
+          "dq": [
+            "v"
+          ],
+          "ddq": [
+            "a"
+          ],
+          "time": "t",
+          "lagrangian": "m*v**2/2-k*q**2/2"
+        },
+        "exclude_rules": []
+      },
+      "expected": [
+        "-m*a-k*q"
+      ],
+      "group": "variation",
+      "pass": true,
+      "certificate": {
+        "version": "0.6.0",
+        "task_sha256": "ad131dbb46f95c87d3a8d21f4cfb246e3f17152ec3222ed0db9b6d53633c9a65",
+        "catalog_sha256": "62cf0e78f3a8f93fcb0719bb56523ced3665831ee6336526e0347342c52552a8",
+        "status": "DERIVED",
+        "goal": "euler_lagrange",
+        "result": [
+          "-a*m - k*q"
+        ],
+        "trace": [
+          {
+            "rule": "euler_lagrange_mechanics",
+            "needs": [
+              "lagrangian",
+              "q",
+              "dq",
+              "ddq",
+              "time"
+            ],
+            "out": "euler_lagrange",
+            "value": [
+              "-a*m - k*q"
+            ]
+          }
+        ],
+        "attempts": 1,
+        "cost": 4,
+        "failures": [],
+        "elapsed_s": 0.01467421600000307,
+        "excluded": [],
+        "audit": "VERIFIED"
+      },
+      "wall_s": 0.024157257999831927
+    },
+    {
+      "id": "V02_momentum",
+      "task": {
+        "schema": 1,
+        "goal": "canonical_momentum",
+        "symbols": {
+          "t": "real",
+          "q": "real",
+          "v": "real",
+          "a": "real",
+          "m": "positive",
+          "k": "positive"
+        },
+        "conditions": [],
+        "inputs": {
+          "q": [
+            "q"
+          ],
+          "dq": [
+            "v"
+          ],
+          "ddq": [
+            "a"
+          ],
+          "time": "t",
+          "lagrangian": "m*v**2/2-k*q**2/2"
+        },
+        "exclude_rules": []
+      },
+      "expected": [
+        "m*v"
+      ],
+      "group": "variation",
+      "pass": true,
+      "certificate": {
+        "version": "0.6.0",
+        "task_sha256": "15f41fd275f220a8325de9271d6b3e9522e06a4f4d52d0b94c5365dd60045e7a",
+        "catalog_sha256": "62cf0e78f3a8f93fcb0719bb56523ced3665831ee6336526e0347342c52552a8",
+        "status": "DERIVED",
+        "goal": "canonical_momentum",
+        "result": [
+          "m*v"
+        ],
+        "trace": [
+          {
+            "rule": "canonical_momentum",
+            "needs": [
+              "lagrangian",
+              "dq"
+            ],
+            "out": "canonical_momentum",
+            "value": [
+              "m*v"
+            ]
+          }
+        ],
+        "attempts": 1,
+        "cost": 2,
+        "failures": [],
+        "elapsed_s": 0.0023804400002518378,
+        "excluded": [],
+        "audit": "VERIFIED"
+      },
+      "wall_s": 0.003921155000170984
+    },
+    {
+      "id": "V03_energy",
+      "task": {
+        "schema": 1,
+        "goal": "lagrangian_energy",
+        "symbols": {
+          "t": "real",
+          "q": "real",
+          "v": "real",
+          "a": "real",
+          "m": "positive",
+          "k": "positive"
+        },
+        "conditions": [],
+        "inputs": {
+          "q": [
+            "q"
+          ],
+          "dq": [
+            "v"
+          ],
+          "ddq": [
+            "a"
+          ],
+          "time": "t",
+          "lagrangian": "m*v**2/2-k*q**2/2"
+        },
+        "exclude_rules": []
+      },
+      "expected": "(m*v**2+k*q**2)/2",
+      "group": "variation",
+      "pass": true,
+      "certificate": {
+        "version": "0.6.0",
+        "task_sha256": "470ceef1d147ef2cd293ae8b4ef3774e388cbeb6f0ab76cf63423df1a34dc1a6",
+        "catalog_sha256": "62cf0e78f3a8f93fcb0719bb56523ced3665831ee6336526e0347342c52552a8",
+        "status": "DERIVED",
+        "goal": "lagrangian_energy",
+        "result": "k*q**2/2 + m*v**2/2",
+        "trace": [
+          {
+            "rule": "canonical_momentum",
+            "needs": [
+              "lagrangian",
+              "dq"
+            ],
+            "out": "canonical_momentum",
+            "value": [
+              "m*v"
+            ]
+          },
+          {
+            "rule": "lagrangian_energy",
+            "needs": [
+              "lagrangian",
+              "canonical_momentum",
+              "dq"
+            ],
+            "out": "lagrangian_energy",
+            "value": "k*q**2/2 + m*v**2/2"
+          }
+        ],
+        "attempts": 2,
+        "cost": 4,
+        "failures": [],
+        "elapsed_s": 0.011944431000301847,
+        "excluded": [],
+        "audit": "VERIFIED"
+      },
+      "wall_s": 0.01955350800017186
+    },
+    {
+      "id": "V04_Klein_Gordon",
+      "task": {
+        "schema": 1,
+        "goal": "field_EL",
+        "symbols": {
+          "t": "real",
+          "x": "real",
+          "p": "real",
+          "pt": "real",
+          "px": "real",
+          "ptt": "real",
+          "ptx": "real",
+          "pxx": "real",
+          "m": "positive"
+        },
+        "conditions": [
+          "fixed_endpoint_variation"
+        ],
+        "inputs": {
+          "coords": [
+            "t",
+            "x"
+          ],
+          "fields": [
+            "p"
+          ],
+          "field_jets": [
+            [
+              "pt",
+              "px"
+            ]
+          ],
+          "field_hessians": [
+            [
+              [
+                "ptt",
+                "ptx"
+              ],
+              [
+                "ptx",
+                "pxx"
+              ]
+            ]
+          ],
+          "field_lagrangian": "(pt**2-px**2-m**2*p**2)/2"
+        },
+        "exclude_rules": []
+      },
+      "expected": [
+        "-ptt+pxx-m**2*p"
+      ],
+      "group": "variation",
+      "pass": true,
+      "certificate": {
+        "version": "0.6.0",
+        "task_sha256": "cc128f7db89a9e854fc674a7b1163b570e0db8f3b223171ecd3ffd51e2db8217",
+        "catalog_sha256": "62cf0e78f3a8f93fcb0719bb56523ced3665831ee6336526e0347342c52552a8",
+        "status": "DERIVED",
+        "goal": "field_EL",
+        "result": [
+          "-m**2*p - ptt + pxx"
+        ],
+        "trace": [
+          {
+            "rule": "field_euler_lagrange",
+            "needs": [
+              "field_lagrangian",
+              "coords",
+              "fields",
+              "field_jets",
+              "field_hessians"
+            ],
+            "out": "field_EL",
+            "value": [
+              "-m**2*p - ptt + pxx"
+            ]
+          }
+        ],
+        "attempts": 1,
+        "cost": 6,
+        "failures": [],
+        "elapsed_s": 0.016848020999987057,
+        "excluded": [],
+        "audit": "VERIFIED"
+      },
+      "wall_s": 0.026715708999745402
+    },
+    {
+      "id": "V05_Schrodinger_action",
+      "task": {
+        "schema": 1,
+        "goal": "field_EL",
+        "symbols": {
+          "t": "real",
+          "x": "real",
+          "h": "positive",
+          "m": "positive",
+          "V": "real",
+          "p": "formal",
+          "b": "formal",
+          "pt": "formal",
+          "px": "formal",
+          "bt": "formal",
+          "bx": "formal",
+          "ptt": "formal",
+          "ptx": "formal",
+          "pxx": "formal",
+          "btt": "formal",
+          "btx": "formal",
+          "bxx": "formal"
+        },
+        "conditions": [
+          "fixed_endpoint_variation",
+          "independent_complex_fields"
+        ],
+        "inputs": {
+          "coords": [
+            "t",
+            "x"
+          ],
+          "fields": [
+            "p",
+            "b"
+          ],
+          "field_jets": [
+            [
+              "pt",
+              "px"
+            ],
+            [
+              "bt",
+              "bx"
+            ]
+          ],
+          "field_hessians": [
+            [
+              [
+                "ptt",
+                "ptx"
+              ],
+              [
+                "ptx",
+                "pxx"
+              ]
+            ],
+            [
+              [
+                "btt",
+                "btx"
+              ],
+              [
+                "btx",
+                "bxx"
+              ]
+            ]
+          ],
+          "field_lagrangian": "I*h*(b*pt-p*bt)/2-h**2*bx*px/(2*m)-V*b*p"
+        },
+        "exclude_rules": []
+      },
+      "expected": [
+        "-I*h*bt+h**2*bxx/(2*m)-V*b",
+        "I*h*pt+h**2*pxx/(2*m)-V*p"
+      ],
+      "group": "variation",
+      "pass": true,
+      "certificate": {
+        "version": "0.6.0",
+        "task_sha256": "a0c14a7e55bad00b59a2dbd132a313a41c8f03689594386c8cbfa3053cfa3b45",
+        "catalog_sha256": "62cf0e78f3a8f93fcb0719bb56523ced3665831ee6336526e0347342c52552a8",
+        "status": "DERIVED",
+        "goal": "field_EL",
+        "result": [
+          "-V*b - I*bt*h + bxx*h**2/(2*m)",
+          "-V*p + h**2*pxx/(2*m) + I*h*pt"
+        ],
+        "trace": [
+          {
+            "rule": "field_euler_lagrange",
+            "needs": [
+              "field_lagrangian",
+              "coords",
+              "fields",
+              "field_jets",
+              "field_hessians"
+            ],
+            "out": "field_EL",
+            "value": [
+              "-V*b - I*bt*h + bxx*h**2/(2*m)",
+              "-V*p + h**2*pxx/(2*m) + I*h*pt"
+            ]
+          }
+        ],
+        "attempts": 1,
+        "cost": 6,
+        "failures": [],
+        "elapsed_s": 0.08380689799969332,
+        "excluded": [],
+        "audit": "VERIFIED"
+      },
+      "wall_s": 0.12925859500001025
+    }
+  ],
+  "transfer": [
+    {
+      "id": "TQ0",
+      "group": "transfer_quantum",
+      "task": {
+        "schema": 1,
+        "goal": "commutator",
+        "symbols": {},
+        "conditions": [],
+        "inputs": {
+          "A": [
+            [
+              0,
+              16
+            ],
+            [
+              16,
+              0
+            ]
+          ],
+          "B": [
+            [
+              0,
+              "-10*I"
+            ],
+            [
+              "10*I",
+              0
+            ]
+          ]
+        },
+        "exclude_rules": []
+      },
+      "expected": {
+        "matrix": [
+          [
+            "320*I",
+            0
+          ],
+          [
+            0,
+            "-320*I"
+          ]
+        ]
+      },
+      "pass": true,
+      "certificate": {
+        "version": "0.6.0",
+        "task_sha256": "a7c83e9c62bc336de4491d62113ed3eb842d5f261245318077cdf71f142812fb",
+        "catalog_sha256": "62cf0e78f3a8f93fcb0719bb56523ced3665831ee6336526e0347342c52552a8",
+        "status": "DERIVED",
+        "goal": "commutator",
+        "result": {
+          "matrix": [
+            [
+              "320*I",
+              "0"
+            ],
+            [
+              "0",
+              "-320*I"
+            ]
+          ]
+        },
+        "trace": [
+          {
+            "rule": "commutator_AB",
+            "needs": [
+              "A",
+              "B"
+            ],
+            "out": "commutator",
+            "value": {
+              "matrix": [
+                [
+                  "320*I",
+                  "0"
+                ],
+                [
+                  "0",
+                  "-320*I"
+                ]
+              ]
+            }
+          }
+        ],
+        "attempts": 1,
+        "cost": 2,
+        "failures": [],
+        "elapsed_s": 0.0036785190000045986,
+        "excluded": [],
+        "audit": "VERIFIED"
+      },
+      "wall_s": 0.005808248999983334
+    },
+    {
+      "id": "TQ1",
+      "group": "transfer_quantum",
+      "task": {
+        "schema": 1,
+        "goal": "commutator",
+        "symbols": {},
+        "conditions": [],
+        "inputs": {
+          "A": [
+            [
+              0,
+              16
+            ],
+            [
+              16,
+              0
+            ]
+          ],
+          "B": [
+            [
+              0,
+              "-15*I"
+            ],
+            [
+              "15*I",
+              0
+            ]
+          ]
+        },
+        "exclude_rules": []
+      },
+      "expected": {
+        "matrix": [
+          [
+            "480*I",
+            0
+          ],
+          [
+            0,
+            "-480*I"
+          ]
+        ]
+      },
+      "pass": true,
+      "certificate": {
+        "version": "0.6.0",
+        "task_sha256": "cd1e361abcdc55fd59527687f542aeecc47965f8893a35530358ba67d2db49af",
+        "catalog_sha256": "62cf0e78f3a8f93fcb0719bb56523ced3665831ee6336526e0347342c52552a8",
+        "status": "DERIVED",
+        "goal": "commutator",
+        "result": {
+          "matrix": [
+            [
+              "480*I",
+              "0"
+            ],
+            [
+              "0",
+              "-480*I"
+            ]
+          ]
+        },
+        "trace": [
+          {
+            "rule": "commutator_AB",
+            "needs": [
+              "A",
+              "B"
+            ],
+            "out": "commutator",
+            "value": {
+              "matrix": [
+                [
+                  "480*I",
+                  "0"
+                ],
+                [
+                  "0",
+                  "-480*I"
+                ]
+              ]
+            }
+          }
+        ],
+        "attempts": 1,
+        "cost": 2,
+        "failures": [],
+        "elapsed_s": 0.0032513699998162338,
+        "excluded": [],
+        "audit": "VERIFIED"
+      },
+      "wall_s": 0.005428129999927478
+    },
+    {
+      "id": "TQ2",
+      "group": "transfer_quantum",
+      "task": {
+        "schema": 1,
+        "goal": "commutator",
+        "symbols": {},
+        "conditions": [],
+        "inputs": {
+          "A": [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          "B": [
+            [
+              0,
+              "-14*I"
+            ],
+            [
+              "14*I",
+              0
+            ]
+          ]
+        },
+        "exclude_rules": []
+      },
+      "expected": {
+        "matrix": [
+          [
+            "56*I",
+            0
+          ],
+          [
+            0,
+            "-56*I"
+          ]
+        ]
+      },
+      "pass": true,
+      "certificate": {
+        "version": "0.6.0",
+        "task_sha256": "9f46cbb5f70bff9bd99774e5c09f0a8ee11851fbd79d5661423d7b37b6321315",
+        "catalog_sha256": "62cf0e78f3a8f93fcb0719bb56523ced3665831ee6336526e0347342c52552a8",
+        "status": "DERIVED",
+        "goal": "commutator",
+        "result": {
+          "matrix": [
+            [
+              "56*I",
+              "0"
+            ],
+            [
+              "0",
+              "-56*I"
+            ]
+          ]
+        },
+        "trace": [
+          {
+            "rule": "commutator_AB",
+            "needs": [
+              "A",
+              "B"
+            ],
+            "out": "commutator",
+            "value": {
+              "matrix": [
+                [
+                  "56*I",
+                  "0"
+                ],
+                [
+                  "0",
+                  "-56*I"
+                ]
+              ]
+            }
+          }
+        ],
+        "attempts": 1,
+        "cost": 2,
+        "failures": [],
+        "elapsed_s": 0.0035860719999618595,
+        "excluded": [],
+        "audit": "VERIFIED"
+      },
+      "wall_s": 0.006439086999762367
+    },
+    {
+      "id": "TQ3",
+      "group": "transfer_quantum",
+      "task": {
+        "schema": 1,
+        "goal": "commutator",
+        "symbols": {},
+        "conditions": [],
+        "inputs": {
+          "A": [
+            [
+              0,
+              14
+            ],
+            [
+              14,
+              0
+            ]
+          ],
+          "B": [
+            [
+              0,
+              "-3*I"
+            ],
+            [
+              "3*I",
+              0
+            ]
+          ]
+        },
+        "exclude_rules": []
+      },
+      "expected": {
+        "matrix": [
+          [
+            "84*I",
+            0
+          ],
+          [
+            0,
+            "-84*I"
+          ]
+        ]
+      },
+      "pass": true,
+      "certificate": {
+        "version": "0.6.0",
+        "task_sha256": "c75fc15131ccc06ad2e680aff8761289181d3ba13906b5701939a1b3904286bd",
+        "catalog_sha256": "62cf0e78f3a8f93fcb0719bb56523ced3665831ee6336526e0347342c52552a8",
+        "status": "DERIVED",
+        "goal": "commutator",
+        "result": {
+          "matrix": [
+            [
+              "84*I",
+              "0"
+            ],
+            [
+              "0",
+              "-84*I"
+            ]
+          ]
+        },
+        "trace": [
+          {
+            "rule": "commutator_AB",
+            "needs": [
+              "A",
+              "B"
+            ],
+            "out": "commutator",
+            "value": {
+              "matrix": [
+                [
+                  "84*I",
+                  "0"
+                ],
+                [
+                  "0",
+                  "-84*I"
+                ]
+              ]
+            }
+          }
+        ],
+        "attempts": 1,
+        "cost": 2,
+        "failures": [],
+        "elapsed_s": 0.0035033610001846682,
+        "excluded": [],
+        "audit": "VERIFIED"
+      },
+      "wall_s": 0.005636727999899449
+    },
+    {
+      "id": "TQ4",
+      "group": "transfer_quantum",
+      "task": {
+        "schema": 1,
+        "goal": "commutator",
+        "symbols": {},
+        "conditions": [],
+        "inputs": {
+          "A": [
+            [
+              0,
+              9
+            ],
+            [
+              9,
+              0
+            ]
+          ],
+          "B": [
+            [
+              0,
+              "-7*I"
+            ],
+            [
+              "7*I",
+              0
+            ]
+          ]
+        },
+        "exclude_rules": []
+      },
+      "expected": {
+        "matrix": [
+          [
+            "126*I",
+            0
+          ],
+          [
+            0,
+            "-126*I"
+          ]
+        ]
+      },
+      "pass": true,
+      "certificate": {
+        "version": "0.6.0",
+        "task_sha256": "31a388783febb8f785ea779d5cba7aebc8289e9fd9d5a70761d5f094e93e37a1",
+        "catalog_sha256": "62cf0e78f3a8f93fcb0719bb56523ced3665831ee6336526e0347342c52552a8",
+        "status": "DERIVED",
+        "goal": "commutator",
+        "result": {
+          "matrix": [
+            [
+              "126*I",
+              "0"
+            ],
+            [
+              "0",
+              "-126*I"
+            ]
+          ]
+        },
+        "trace": [
+          {
+            "rule": "commutator_AB",
+            "needs": [
+              "A",
+              "B"
+            ],
+            "out": "commutator",
+            "value": {
+              "matrix": [
+                [
+                  "126*I",
+                  "0"
+                ],
+                [
+                  "0",
+                  "-126*I"
+                ]
+              ]
+            }
+          }
+        ],
+        "attempts": 1,
+        "cost": 2,
+        "failures": [],
+        "elapsed_s": 0.003652440000223578,
+        "excluded": [],
+        "audit": "VERIFIED"
+      },
+      "wall_s": 0.006143683000118472
+    },
+    {
+      "id": "TQ5",
+      "group": "transfer_quantum",
+      "task": {
+        "schema": 1,
+        "goal": "commutator",
+        "symbols": {},
+        "conditions": [],
+        "inputs": {
+          "A": [
+            [
+              0,
+              3
+            ],
+            [
+              3,
+              0
+            ]
+          ],
+          "B": [
+            [
+              0,
+              "-7*I"
+            ],
+            [
+              "7*I",
+              0
+            ]
+          ]
+        },
+        "exclude_rules": []
+      },
+      "expected": {
+        "matrix": [
+          [
+            "42*I",
+            0
+          ],
+          [
+            0,
+            "-42*I"
+          ]
+        ]
+      },
+      "pass": true,
+      "certificate": {
+        "version": "0.6.0",
+        "task_sha256": "02e5e72e04086526417d4e79dd8a1f71366dfc158dd0481e4d7631a175e82915",
+        "catalog_sha256": "62cf0e78f3a8f93fcb0719bb56523ced3665831ee6336526e0347342c52552a8",
+        "status": "DERIVED",
+        "goal": "commutator",
+        "result": {
+          "matrix": [
+            [
+              "42*I",
+              "0"
+            ],
+            [
+              "0",
+              "-42*I"
+            ]
+          ]
+        },
+        "trace": [
+          {
+            "rule": "commutator_AB",
+            "needs": [
+              "A",
+              "B"
+            ],
+            "out": "commutator",
+            "value": {
+              "matrix": [
+                [
+                  "42*I",
+                  "0"
+                ],
+                [
+                  "0",
+                  "-42*I"
+                ]
+              ]
+            }
+          }
+        ],
+        "attempts": 1,
+        "cost": 2,
+        "failures": [],
+        "elapsed_s": 0.003417615000216756,
+        "excluded": [],
+        "audit": "VERIFIED"
+      },
+      "wall_s": 0.005753790000198933
+    },
+    {
+      "id": "TQ6",
+      "group": "transfer_quantum",
+      "task": {
+        "schema": 1,
+        "goal": "commutator",
+        "symbols": {},
+        "conditions": [],
+        "inputs": {
+          "A": [
+            [
+              0,
+              12
+            ],
+            [
+              12,
+              0
+            ]
+          ],
+          "B": [
+            [
+              0,
+              "-11*I"
+            ],
+            [
+              "11*I",
+              0
+            ]
+          ]
+        },
+        "exclude_rules": []
+      },
+      "expected": {
+        "matrix": [
+          [
+            "264*I",
+            0
+          ],
+          [
+            0,
+            "-264*I"
+          ]
+        ]
+      },
+      "pass": true,
+      "certificate": {
+        "version": "0.6.0",
+        "task_sha256": "c3470a17ad4742e5436b604de450a803fb9ea64145e250dd07170e2940b47810",
+        "catalog_sha256": "62cf0e78f3a8f93fcb0719bb56523ced3665831ee6336526e0347342c52552a8",
+        "status": "DERIVED",
+        "goal": "commutator",
+        "result": {
+          "matrix": [
+            [
+              "264*I",
+              "0"
+            ],
+            [
+              "0",
+              "-264*I"
+            ]
+          ]
+        },
+        "trace": [
+          {
+            "rule": "commutator_AB",
+            "needs": [
+              "A",
+              "B"
+            ],
+            "out": "commutator",
+            "value": {
+              "matrix": [
+                [
+                  "264*I",
+                  "0"
+                ],
+                [
+                  "0",
+                  "-264*I"
+                ]
+              ]
+            }
+          }
+        ],
+        "attempts": 1,
+        "cost": 2,
+        "failures": [],
+        "elapsed_s": 0.004248356000061904,
+        "excluded": [],
+        "audit": "VERIFIED"
+      },
+      "wall_s": 0.00692852700012736
+    },
+    {
+      "id": "TQ7",
+      "group": "transfer_quantum",
+      "task": {
+        "schema": 1,
+        "goal": "commutator",
+        "symbols": {},
+        "conditions": [],
+        "inputs": {
+          "A": [
+            [
+              0,
+              9
+            ],
+            [
+              9,
+              0
+            ]
+          ],
+          "B": [
+            [
+              0,
+              "-3*I"
+            ],
+            [
+              "3*I",
+              0
+            ]
+          ]
+        },
+        "exclude_rules": []
+      },
+      "expected": {
+        "matrix": [
+          [
+            "54*I",
+            0
+          ],
+          [
+            0,
+            "-54*I"
+          ]
+        ]
+      },
+      "pass": true,
+      "certificate": {
+        "version": "0.6.0",
+        "task_sha256": "d3b61395044459a7800c58a40be59b06a40051c8d8cc52bdf19820534a8f9465",
+        "catalog_sha256": "62cf0e78f3a8f93fcb0719bb56523ced3665831ee6336526e0347342c52552a8",
+        "status": "DERIVED",
+        "goal": "commutator",
+        "result": {
+          "matrix": [
+            [
+              "54*I",
+              "0"
+            ],
+            [
+              "0",
+              "-54*I"
+            ]
+          ]
+        },
+        "trace": [
+          {
+            "rule": "commutator_AB",
+            "needs": [
+              "A",
+              "B"
+            ],
+            "out": "commutator",
+            "value": {
+              "matrix": [
+                [
+                  "54*I",
+                  "0"
+                ],
+                [
+                  "0",
+                  "-54*I"
+                ]
+              ]
+            }
+          }
+        ],
+        "attempts": 1,
+        "cost": 2,
+        "failures": [],
+        "elapsed_s": 0.003974793999987014,
+        "excluded": [],
+        "audit": "VERIFIED"
+      },
+      "wall_s": 0.0067129400003977935
+    },
+    {
+      "id": "TG0",
+      "group": "transfer_geometry",
+      "task": {
+        "schema": 1,
+        "goal": "scalar_curvature",
+        "symbols": {
+          "r": "positive",
+          "p": "real"
+        },
+        "conditions": [],
+        "inputs": {
+          "coords": [
+            "r",
+            "p"
+          ],
+          "metric": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              "16*r**4"
+            ]
+          ]
+        },
+        "exclude_rules": []
+      },
+      "expected": "-4/r**2",
+      "pass": true,
+      "certificate": {
+        "version": "0.6.0",
+        "task_sha256": "a968452432942138ec21d6e21455b4d3986e52d50e6d8df8d5aa20ea1c97ba41",
+        "catalog_sha256": "62cf0e78f3a8f93fcb0719bb56523ced3665831ee6336526e0347342c52552a8",
+        "status": "DERIVED",
+        "goal": "scalar_curvature",
+        "result": "-4/r**2",
+        "trace": [
+          {
+            "rule": "invert_metric",
+            "needs": [
+              "metric"
+            ],
+            "out": "inverse_metric",
+            "value": {
+              "matrix": [
+                [
+                  "1",
+                  "0"
+                ],
+                [
+                  "0",
+                  "1/(16*r**4)"
+                ]
+              ]
+            }
+          },
+          {
+            "rule": "levi_civita",
+            "needs": [
+              "metric",
+              "inverse_metric",
+              "coords"
+            ],
+            "out": "connection",
+            "value": [
+              [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "-32*r**3"
+                ]
+              ],
+              [
+                [
+                  "0",
+                  "2/r"
+                ],
+                [
+                  "2/r",
+                  "0"
+                ]
+              ]
+            ]
+          },
+          {
+            "rule": "ricci_direct",
+            "needs": [
+              "connection",
+              "coords"
+            ],
+            "out": "ricci",
+            "value": {
+              "matrix": [
+                [
+                  "-2/r**2",
+                  "0"
+                ],
+                [
+                  "0",
+                  "-32*r**2"
+                ]
+              ]
+            }
+          },
+          {
+            "rule": "scalar_curvature",
+            "needs": [
+              "inverse_metric",
+              "ricci"
+            ],
+            "out": "scalar_curvature",
+            "value": "-4/r**2"
+          }
+        ],
+        "attempts": 6,
+        "cost": 13,
+        "failures": [],
+        "elapsed_s": 0.039911859999847366,
+        "excluded": [],
+        "audit": "VERIFIED"
+      },
+      "wall_s": 0.05929959600007351
+    },
+    {
+      "id": "TG1",
+      "group": "transfer_geometry",
+      "task": {
+        "schema": 1,
+        "goal": "scalar_curvature",
+        "symbols": {
+          "r": "positive",
+          "p": "real"
+        },
+        "conditions": [],
+        "inputs": {
+          "coords": [
+            "r",
+            "p"
+          ],
+          "metric": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              "49*r**4"
+            ]
+          ]
+        },
+        "exclude_rules": []
+      },
+      "expected": "-4/r**2",
+      "pass": true,
+      "certificate": {
+        "version": "0.6.0",
+        "task_sha256": "411bd4770617aab3b86028bf254d2d5edf3deda37e4fc08ed8a34a2e86422763",
+        "catalog_sha256": "62cf0e78f3a8f93fcb0719bb56523ced3665831ee6336526e0347342c52552a8",
+        "status": "DERIVED",
+        "goal": "scalar_curvature",
+        "result": "-4/r**2",
+        "trace": [
+          {
+            "rule": "invert_metric",
+            "needs": [
+              "metric"
+            ],
+            "out": "inverse_metric",
+            "value": {
+              "matrix": [
+                [
+                  "1",
+                  "0"
+                ],
+                [
+                  "0",
+                  "1/(49*r**4)"
+                ]
+              ]
+            }
+          },
+          {
+            "rule": "levi_civita",
+            "needs": [
+              "metric",
+              "inverse_metric",
+              "coords"
+            ],
+            "out": "connection",
+            "value": [
+              [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "-98*r**3"
+                ]
+              ],
+              [
+                [
+                  "0",
+                  "2/r"
+                ],
+                [
+                  "2/r",
+                  "0"
+                ]
+              ]
+            ]
+          },
+          {
+            "rule": "ricci_direct",
+            "needs": [
+              "connection",
+              "coords"
+            ],
+            "out": "ricci",
+            "value": {
+              "matrix": [
+                [
+                  "-2/r**2",
+                  "0"
+                ],
+                [
+                  "0",
+                  "-98*r**2"
+                ]
+              ]
+            }
+          },
+          {
+            "rule": "scalar_curvature",
+            "needs": [
+              "inverse_metric",
+              "ricci"
+            ],
+            "out": "scalar_curvature",
+            "value": "-4/r**2"
+          }
+        ],
+        "attempts": 6,
+        "cost": 13,
+        "failures": [],
+        "elapsed_s": 0.03351651899993158,
+        "excluded": [],
+        "audit": "VERIFIED"
+      },
+      "wall_s": 0.05146079099995404
+    },
+    {
+      "id": "TG2",
+      "group": "transfer_geometry",
+      "task": {
+        "schema": 1,
+        "goal": "scalar_curvature",
+        "symbols": {
+          "r": "positive",
+          "p": "real"
+        },
+        "conditions": [],
+        "inputs": {
+          "coords": [
+            "r",
+            "p"
+          ],
+          "metric": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              "16*r**4"
+            ]
+          ]
+        },
+        "exclude_rules": []
+      },
+      "expected": "-4/r**2",
+      "pass": true,
+      "certificate": {
+        "version": "0.6.0",
+        "task_sha256": "a968452432942138ec21d6e21455b4d3986e52d50e6d8df8d5aa20ea1c97ba41",
+        "catalog_sha256": "62cf0e78f3a8f93fcb0719bb56523ced3665831ee6336526e0347342c52552a8",
+        "status": "DERIVED",
+        "goal": "scalar_curvature",
+        "result": "-4/r**2",
+        "trace": [
+          {
+            "rule": "invert_metric",
+            "needs": [
+              "metric"
+            ],
+            "out": "inverse_metric",
+            "value": {
+              "matrix": [
+                [
+                  "1",
+                  "0"
+                ],
+                [
+                  "0",
+                  "1/(16*r**4)"
+                ]
+              ]
+            }
+          },
+          {
+            "rule": "levi_civita",
+            "needs": [
+              "metric",
+              "inverse_metric",
+              "coords"
+            ],
+            "out": "connection",
+            "value": [
+              [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "-32*r**3"
+                ]
+              ],
+              [
+                [
+                  "0",
+                  "2/r"
+                ],
+                [
+                  "2/r",
+                  "0"
+                ]
+              ]
+            ]
+          },
+          {
+            "rule": "ricci_direct",
+            "needs": [
+              "connection",
+              "coords"
+            ],
+            "out": "ricci",
+            "value": {
+              "matrix": [
+                [
+                  "-2/r**2",
+                  "0"
+                ],
+                [
+                  "0",
+                  "-32*r**2"
+                ]
+              ]
+            }
+          },
+          {
+            "rule": "scalar_curvature",
+            "needs": [
+              "inverse_metric",
+              "ricci"
+            ],
+            "out": "scalar_curvature",
+            "value": "-4/r**2"
+          }
+        ],
+        "attempts": 6,
+        "cost": 13,
+        "failures": [],
+        "elapsed_s": 0.03115137099985077,
+        "excluded": [],
+        "audit": "VERIFIED"
+      },
+      "wall_s": 0.048873867000111204
+    },
+    {
+      "id": "TG3",
+      "group": "transfer_geometry",
+      "task": {
+        "schema": 1,
+        "goal": "scalar_curvature",
+        "symbols": {
+          "r": "positive",
+          "p": "real"
+        },
+        "conditions": [],
+        "inputs": {
+          "coords": [
+            "r",
+            "p"
+          ],
+          "metric": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              "1*r**6"
+            ]
+          ]
+        },
+        "exclude_rules": []
+      },
+      "expected": "-12/r**2",
+      "pass": true,
+      "certificate": {
+        "version": "0.6.0",
+        "task_sha256": "abdeae3685628fb3cd8fce55fe6453fa05d79ab78b5f45bad8b912764c4fd780",
+        "catalog_sha256": "62cf0e78f3a8f93fcb0719bb56523ced3665831ee6336526e0347342c52552a8",
+        "status": "DERIVED",
+        "goal": "scalar_curvature",
+        "result": "-12/r**2",
+        "trace": [
+          {
+            "rule": "invert_metric",
+            "needs": [
+              "metric"
+            ],
+            "out": "inverse_metric",
+            "value": {
+              "matrix": [
+                [
+                  "1",
+                  "0"
+                ],
+                [
+                  "0",
+                  "r**(-6)"
+                ]
+              ]
+            }
+          },
+          {
+            "rule": "levi_civita",
+            "needs": [
+              "metric",
+              "inverse_metric",
+              "coords"
+            ],
+            "out": "connection",
+            "value": [
+              [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "-3*r**5"
+                ]
+              ],
+              [
+                [
+                  "0",
+                  "3/r"
+                ],
+                [
+                  "3/r",
+                  "0"
+                ]
+              ]
+            ]
+          },
+          {
+            "rule": "ricci_direct",
+            "needs": [
+              "connection",
+              "coords"
+            ],
+            "out": "ricci",
+            "value": {
+              "matrix": [
+                [
+                  "-6/r**2",
+                  "0"
+                ],
+                [
+                  "0",
+                  "-6*r**4"
+                ]
+              ]
+            }
+          },
+          {
+            "rule": "scalar_curvature",
+            "needs": [
+              "inverse_metric",
+              "ricci"
+            ],
+            "out": "scalar_curvature",
+            "value": "-12/r**2"
+          }
+        ],
+        "attempts": 6,
+        "cost": 13,
+        "failures": [],
+        "elapsed_s": 0.033484990999568254,
+        "excluded": [],
+        "audit": "VERIFIED"
+      },
+      "wall_s": 0.052887758999986545
+    },
+    {
+      "id": "TG4",
+      "group": "transfer_geometry",
+      "task": {
+        "schema": 1,
+        "goal": "scalar_curvature",
+        "symbols": {
+          "r": "positive",
+          "p": "real"
+        },
+        "conditions": [],
+        "inputs": {
+          "coords": [
+            "r",
+            "p"
+          ],
+          "metric": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              "100*r**6"
+            ]
+          ]
+        },
+        "exclude_rules": []
+      },
+      "expected": "-12/r**2",
+      "pass": true,
+      "certificate": {
+        "version": "0.6.0",
+        "task_sha256": "24661f5a91c3198acd1ab496fd0ac313f6be099461c4fc81f84ffbc4482ea4dd",
+        "catalog_sha256": "62cf0e78f3a8f93fcb0719bb56523ced3665831ee6336526e0347342c52552a8",
+        "status": "DERIVED",
+        "goal": "scalar_curvature",
+        "result": "-12/r**2",
+        "trace": [
+          {
+            "rule": "invert_metric",
+            "needs": [
+              "metric"
+            ],
+            "out": "inverse_metric",
+            "value": {
+              "matrix": [
+                [
+                  "1",
+                  "0"
+                ],
+                [
+                  "0",
+                  "1/(100*r**6)"
+                ]
+              ]
+            }
+          },
+          {
+            "rule": "levi_civita",
+            "needs": [
+              "metric",
+              "inverse_metric",
+              "coords"
+            ],
+            "out": "connection",
+            "value": [
+              [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "-300*r**5"
+                ]
+              ],
+              [
+                [
+                  "0",
+                  "3/r"
+                ],
+                [
+                  "3/r",
+                  "0"
+                ]
+              ]
+            ]
+          },
+          {
+            "rule": "ricci_direct",
+            "needs": [
+              "connection",
+              "coords"
+            ],
+            "out": "ricci",
+            "value": {
+              "matrix": [
+                [
+                  "-6/r**2",
+                  "0"
+                ],
+                [
+                  "0",
+                  "-600*r**4"
+                ]
+              ]
+            }
+          },
+          {
+            "rule": "scalar_curvature",
+            "needs": [
+              "inverse_metric",
+              "ricci"
+            ],
+            "out": "scalar_curvature",
+            "value": "-12/r**2"
+          }
+        ],
+        "attempts": 6,
+        "cost": 13,
+        "failures": [],
+        "elapsed_s": 0.035283266000078584,
+        "excluded": [],
+        "audit": "VERIFIED"
+      },
+      "wall_s": 0.05270248599981642
+    },
+    {
+      "id": "TG5",
+      "group": "transfer_geometry",
+      "task": {
+        "schema": 1,
+        "goal": "scalar_curvature",
+        "symbols": {
+          "r": "positive",
+          "p": "real"
+        },
+        "conditions": [],
+        "inputs": {
+          "coords": [
+            "r",
+            "p"
+          ],
+          "metric": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              "16*r**4"
+            ]
+          ]
+        },
+        "exclude_rules": []
+      },
+      "expected": "-4/r**2",
+      "pass": true,
+      "certificate": {
+        "version": "0.6.0",
+        "task_sha256": "a968452432942138ec21d6e21455b4d3986e52d50e6d8df8d5aa20ea1c97ba41",
+        "catalog_sha256": "62cf0e78f3a8f93fcb0719bb56523ced3665831ee6336526e0347342c52552a8",
+        "status": "DERIVED",
+        "goal": "scalar_curvature",
+        "result": "-4/r**2",
+        "trace": [
+          {
+            "rule": "invert_metric",
+            "needs": [
+              "metric"
+            ],
+            "out": "inverse_metric",
+            "value": {
+              "matrix": [
+                [
+                  "1",
+                  "0"
+                ],
+                [
+                  "0",
+                  "1/(16*r**4)"
+                ]
+              ]
+            }
+          },
+          {
+            "rule": "levi_civita",
+            "needs": [
+              "metric",
+              "inverse_metric",
+              "coords"
+            ],
+            "out": "connection",
+            "value": [
+              [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "-32*r**3"
+                ]
+              ],
+              [
+                [
+                  "0",
+                  "2/r"
+                ],
+                [
+                  "2/r",
+                  "0"
+                ]
+              ]
+            ]
+          },
+          {
+            "rule": "ricci_direct",
+            "needs": [
+              "connection",
+              "coords"
+            ],
+            "out": "ricci",
+            "value": {
+              "matrix": [
+                [
+                  "-2/r**2",
+                  "0"
+                ],
+                [
+                  "0",
+                  "-32*r**2"
+                ]
+              ]
+            }
+          },
+          {
+            "rule": "scalar_curvature",
+            "needs": [
+              "inverse_metric",
+              "ricci"
+            ],
+            "out": "scalar_curvature",
+            "value": "-4/r**2"
+          }
+        ],
+        "attempts": 6,
+        "cost": 13,
+        "failures": [],
+        "elapsed_s": 0.034813023999959114,
+        "excluded": [],
+        "audit": "VERIFIED"
+      },
+      "wall_s": 0.05412216400009129
+    },
+    {
+      "id": "TG6",
+      "group": "transfer_geometry",
+      "task": {
+        "schema": 1,
+        "goal": "scalar_curvature",
+        "symbols": {
+          "r": "positive",
+          "p": "real"
+        },
+        "conditions": [],
+        "inputs": {
+          "coords": [
+            "r",
+            "p"
+          ],
+          "metric": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              "100*r**4"
+            ]
+          ]
+        },
+        "exclude_rules": []
+      },
+      "expected": "-4/r**2",
+      "pass": true,
+      "certificate": {
+        "version": "0.6.0",
+        "task_sha256": "16568811788fba175212fc3f5c95f6b41d183085b85280bccf5974bf5f542a68",
+        "catalog_sha256": "62cf0e78f3a8f93fcb0719bb56523ced3665831ee6336526e0347342c52552a8",
+        "status": "DERIVED",
+        "goal": "scalar_curvature",
+        "result": "-4/r**2",
+        "trace": [
+          {
+            "rule": "invert_metric",
+            "needs": [
+              "metric"
+            ],
+            "out": "inverse_metric",
+            "value": {
+              "matrix": [
+                [
+                  "1",
+                  "0"
+                ],
+                [
+                  "0",
+                  "1/(100*r**4)"
+                ]
+              ]
+            }
+          },
+          {
+            "rule": "levi_civita",
+            "needs": [
+              "metric",
+              "inverse_metric",
+              "coords"
+            ],
+            "out": "connection",
+            "value": [
+              [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "-200*r**3"
+                ]
+              ],
+              [
+                [
+                  "0",
+                  "2/r"
+                ],
+                [
+                  "2/r",
+                  "0"
+                ]
+              ]
+            ]
+          },
+          {
+            "rule": "ricci_direct",
+            "needs": [
+              "connection",
+              "coords"
+            ],
+            "out": "ricci",
+            "value": {
+              "matrix": [
+                [
+                  "-2/r**2",
+                  "0"
+                ],
+                [
+                  "0",
+                  "-200*r**2"
+                ]
+              ]
+            }
+          },
+          {
+            "rule": "scalar_curvature",
+            "needs": [
+              "inverse_metric",
+              "ricci"
+            ],
+            "out": "scalar_curvature",
+            "value": "-4/r**2"
+          }
+        ],
+        "attempts": 6,
+        "cost": 13,
+        "failures": [],
+        "elapsed_s": 0.03278212800023539,
+        "excluded": [],
+        "audit": "VERIFIED"
+      },
+      "wall_s": 0.05045271899962245
+    },
+    {
+      "id": "TG7",
+      "group": "transfer_geometry",
+      "task": {
+        "schema": 1,
+        "goal": "scalar_curvature",
+        "symbols": {
+          "r": "positive",
+          "p": "real"
+        },
+        "conditions": [],
+        "inputs": {
+          "coords": [
+            "r",
+            "p"
+          ],
+          "metric": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              "9*r**4"
+            ]
+          ]
+        },
+        "exclude_rules": []
+      },
+      "expected": "-4/r**2",
+      "pass": true,
+      "certificate": {
+        "version": "0.6.0",
+        "task_sha256": "f317fbf05e8e4c01b713e8bf33029f7960a86955fca93d3dd5ea9b9d389c008a",
+        "catalog_sha256": "62cf0e78f3a8f93fcb0719bb56523ced3665831ee6336526e0347342c52552a8",
+        "status": "DERIVED",
+        "goal": "scalar_curvature",
+        "result": "-4/r**2",
+        "trace": [
+          {
+            "rule": "invert_metric",
+            "needs": [
+              "metric"
+            ],
+            "out": "inverse_metric",
+            "value": {
+              "matrix": [
+                [
+                  "1",
+                  "0"
+                ],
+                [
+                  "0",
+                  "1/(9*r**4)"
+                ]
+              ]
+            }
+          },
+          {
+            "rule": "levi_civita",
+            "needs": [
+              "metric",
+              "inverse_metric",
+              "coords"
+            ],
+            "out": "connection",
+            "value": [
+              [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "-18*r**3"
+                ]
+              ],
+              [
+                [
+                  "0",
+                  "2/r"
+                ],
+                [
+                  "2/r",
+                  "0"
+                ]
+              ]
+            ]
+          },
+          {
+            "rule": "ricci_direct",
+            "needs": [
+              "connection",
+              "coords"
+            ],
+            "out": "ricci",
+            "value": {
+              "matrix": [
+                [
+                  "-2/r**2",
+                  "0"
+                ],
+                [
+                  "0",
+                  "-18*r**2"
+                ]
+              ]
+            }
+          },
+          {
+            "rule": "scalar_curvature",
+            "needs": [
+              "inverse_metric",
+              "ricci"
+            ],
+            "out": "scalar_curvature",
+            "value": "-4/r**2"
+          }
+        ],
+        "attempts": 6,
+        "cost": 13,
+        "failures": [],
+        "elapsed_s": 0.03364703999977792,
+        "excluded": [],
+        "audit": "VERIFIED"
+      },
+      "wall_s": 0.053224543999931484
+    },
+    {
+      "id": "TV0",
+      "group": "transfer_variation",
+      "task": {
+        "schema": 1,
+        "goal": "euler_lagrange",
+        "symbols": {
+          "t": "real",
+          "q": "real",
+          "v": "real",
+          "a": "real"
+        },
+        "conditions": [
+          "fixed_endpoint_variation"
+        ],
+        "inputs": {
+          "q": [
+            "q"
+          ],
+          "dq": [
+            "v"
+          ],
+          "ddq": [
+            "a"
+          ],
+          "time": "t",
+          "lagrangian": "2*v**2/2-11*q**2"
+        },
+        "exclude_rules": []
+      },
+      "expected": [
+        "-2*a-22*q**1"
+      ],
+      "pass": true,
+      "certificate": {
+        "version": "0.6.0",
+        "task_sha256": "9a36a922135806115f17f5506c89af2bc7085c5ba92dea0de6ece0d5a0a5a1a7",
+        "catalog_sha256": "62cf0e78f3a8f93fcb0719bb56523ced3665831ee6336526e0347342c52552a8",
+        "status": "DERIVED",
+        "goal": "euler_lagrange",
+        "result": [
+          "-2*a - 22*q"
+        ],
+        "trace": [
+          {
+            "rule": "euler_lagrange_mechanics",
+            "needs": [
+              "lagrangian",
+              "q",
+              "dq",
+              "ddq",
+              "time"
+            ],
+            "out": "euler_lagrange",
+            "value": [
+              "-2*a - 22*q"
+            ]
+          }
+        ],
+        "attempts": 1,
+        "cost": 4,
+        "failures": [],
+        "elapsed_s": 0.011170302999744308,
+        "excluded": [],
+        "audit": "VERIFIED"
+      },
+      "wall_s": 0.01751751499978127
+    },
+    {
+      "id": "TV1",
+      "group": "transfer_variation",
+      "task": {
+        "schema": 1,
+        "goal": "euler_lagrange",
+        "symbols": {
+          "t": "real",
+          "q": "real",
+          "v": "real",
+          "a": "real"
+        },
+        "conditions": [
+          "fixed_endpoint_variation"
+        ],
+        "inputs": {
+          "q": [
+            "q"
+          ],
+          "dq": [
+            "v"
+          ],
+          "ddq": [
+            "a"
+          ],
+          "time": "t",
+          "lagrangian": "15*v**2/2-2*q**4"
+        },
+        "exclude_rules": []
+      },
+      "expected": [
+        "-15*a-8*q**3"
+      ],
+      "pass": true,
+      "certificate": {
+        "version": "0.6.0",
+        "task_sha256": "82a3b5234fc061d666f3560c9b86e6908a629fdb42ee1297c5d97c5ba24dfa27",
+        "catalog_sha256": "62cf0e78f3a8f93fcb0719bb56523ced3665831ee6336526e0347342c52552a8",
+        "status": "DERIVED",
+        "goal": "euler_lagrange",
+        "result": [
+          "-15*a - 8*q**3"
+        ],
+        "trace": [
+          {
+            "rule": "euler_lagrange_mechanics",
+            "needs": [
+              "lagrangian",
+              "q",
+              "dq",
+              "ddq",
+              "time"
+            ],
+            "out": "euler_lagrange",
+            "value": [
+              "-15*a - 8*q**3"
+            ]
+          }
+        ],
+        "attempts": 1,
+        "cost": 4,
+        "failures": [],
+        "elapsed_s": 0.0110146749998421,
+        "excluded": [],
+        "audit": "VERIFIED"
+      },
+      "wall_s": 0.019192237999959616
+    },
+    {
+      "id": "TV2",
+      "group": "transfer_variation",
+      "task": {
+        "schema": 1,
+        "goal": "euler_lagrange",
+        "symbols": {
+          "t": "real",
+          "q": "real",
+          "v": "real",
+          "a": "real"
+        },
+        "conditions": [
+          "fixed_endpoint_variation"
+        ],
+        "inputs": {
+          "q": [
+            "q"
+          ],
+          "dq": [
+            "v"
+          ],
+          "ddq": [
+            "a"
+          ],
+          "time": "t",
+          "lagrangian": "8*v**2/2-10*q**3"
+        },
+        "exclude_rules": []
+      },
+      "expected": [
+        "-8*a-30*q**2"
+      ],
+      "pass": true,
+      "certificate": {
+        "version": "0.6.0",
+        "task_sha256": "96cf11347baade5bfefce799b340286b1494e966e290915a399384197aca358e",
+        "catalog_sha256": "62cf0e78f3a8f93fcb0719bb56523ced3665831ee6336526e0347342c52552a8",
+        "status": "DERIVED",
+        "goal": "euler_lagrange",
+        "result": [
+          "-8*a - 30*q**2"
+        ],
+        "trace": [
+          {
+            "rule": "euler_lagrange_mechanics",
+            "needs": [
+              "lagrangian",
+              "q",
+              "dq",
+              "ddq",
+              "time"
+            ],
+            "out": "euler_lagrange",
+            "value": [
+              "-8*a - 30*q**2"
+            ]
+          }
+        ],
+        "attempts": 1,
+        "cost": 4,
+        "failures": [],
+        "elapsed_s": 0.011456744000042818,
+        "excluded": [],
+        "audit": "VERIFIED"
+      },
+      "wall_s": 0.019499930000165477
+    },
+    {
+      "id": "TV3",
+      "group": "transfer_variation",
+      "task": {
+        "schema": 1,
+        "goal": "euler_lagrange",
+        "symbols": {
+          "t": "real",
+          "q": "real",
+          "v": "real",
+          "a": "real"
+        },
+        "conditions": [
+          "fixed_endpoint_variation"
+        ],
+        "inputs": {
+          "q": [
+            "q"
+          ],
+          "dq": [
+            "v"
+          ],
+          "ddq": [
+            "a"
+          ],
+          "time": "t",
+          "lagrangian": "2*v**2/2-11*q**2"
+        },
+        "exclude_rules": []
+      },
+      "expected": [
+        "-2*a-22*q**1"
+      ],
+      "pass": true,
+      "certificate": {
+        "version": "0.6.0",
+        "task_sha256": "9a36a922135806115f17f5506c89af2bc7085c5ba92dea0de6ece0d5a0a5a1a7",
+        "catalog_sha256": "62cf0e78f3a8f93fcb0719bb56523ced3665831ee6336526e0347342c52552a8",
+        "status": "DERIVED",
+        "goal": "euler_lagrange",
+        "result": [
+          "-2*a - 22*q"
+        ],
+        "trace": [
+          {
+            "rule": "euler_lagrange_mechanics",
+            "needs": [
+              "lagrangian",
+              "q",
+              "dq",
+              "ddq",
+              "time"
+            ],
+            "out": "euler_lagrange",
+            "value": [
+              "-2*a - 22*q"
+            ]
+          }
+        ],
+        "attempts": 1,
+        "cost": 4,
+        "failures": [],
+        "elapsed_s": 0.0072395440001855604,
+        "excluded": [],
+        "audit": "VERIFIED"
+      },
+      "wall_s": 0.013748925000072632
+    },
+    {
+      "id": "TV4",
+      "group": "transfer_variation",
+      "task": {
+        "schema": 1,
+        "goal": "euler_lagrange",
+        "symbols": {
+          "t": "real",
+          "q": "real",
+          "v": "real",
+          "a": "real"
+        },
+        "conditions": [
+          "fixed_endpoint_variation"
+        ],
+        "inputs": {
+          "q": [
+            "q"
+          ],
+          "dq": [
+            "v"
+          ],
+          "ddq": [
+            "a"
+          ],
+          "time": "t",
+          "lagrangian": "8*v**2/2-15*q**2"
+        },
+        "exclude_rules": []
+      },
+      "expected": [
+        "-8*a-30*q**1"
+      ],
+      "pass": true,
+      "certificate": {
+        "version": "0.6.0",
+        "task_sha256": "cc765da24ea65076175f43f4c5a774cb4eda4cceff4dafbda8a99c1d99554700",
+        "catalog_sha256": "62cf0e78f3a8f93fcb0719bb56523ced3665831ee6336526e0347342c52552a8",
+        "status": "DERIVED",
+        "goal": "euler_lagrange",
+        "result": [
+          "-8*a - 30*q"
+        ],
+        "trace": [
+          {
+            "rule": "euler_lagrange_mechanics",
+            "needs": [
+              "lagrangian",
+              "q",
+              "dq",
+              "ddq",
+              "time"
+            ],
+            "out": "euler_lagrange",
+            "value": [
+              "-8*a - 30*q"
+            ]
+          }
+        ],
+        "attempts": 1,
+        "cost": 4,
+        "failures": [],
+        "elapsed_s": 0.0096164179999505,
+        "excluded": [],
+        "audit": "VERIFIED"
+      },
+      "wall_s": 0.016313174000060826
+    },
+    {
+      "id": "TV5",
+      "group": "transfer_variation",
+      "task": {
+        "schema": 1,
+        "goal": "euler_lagrange",
+        "symbols": {
+          "t": "real",
+          "q": "real",
+          "v": "real",
+          "a": "real"
+        },
+        "conditions": [
+          "fixed_endpoint_variation"
+        ],
+        "inputs": {
+          "q": [
+            "q"
+          ],
+          "dq": [
+            "v"
+          ],
+          "ddq": [
+            "a"
+          ],
+          "time": "t",
+          "lagrangian": "17*v**2/2-6*q**4"
+        },
+        "exclude_rules": []
+      },
+      "expected": [
+        "-17*a-24*q**3"
+      ],
+      "pass": true,
+      "certificate": {
+        "version": "0.6.0",
+        "task_sha256": "5b352b6a9a703f740324f48303a22a895172aa635139855d0eaf74e358e9ddc4",
+        "catalog_sha256": "62cf0e78f3a8f93fcb0719bb56523ced3665831ee6336526e0347342c52552a8",
+        "status": "DERIVED",
+        "goal": "euler_lagrange",
+        "result": [
+          "-17*a - 24*q**3"
+        ],
+        "trace": [
+          {
+            "rule": "euler_lagrange_mechanics",
+            "needs": [
+              "lagrangian",
+              "q",
+              "dq",
+              "ddq",
+              "time"
+            ],
+            "out": "euler_lagrange",
+            "value": [
+              "-17*a - 24*q**3"
+            ]
+          }
+        ],
+        "attempts": 1,
+        "cost": 4,
+        "failures": [],
+        "elapsed_s": 0.011651049999727547,
+        "excluded": [],
+        "audit": "VERIFIED"
+      },
+      "wall_s": 0.019517746000019542
+    },
+    {
+      "id": "TV6",
+      "group": "transfer_variation",
+      "task": {
+        "schema": 1,
+        "goal": "euler_lagrange",
+        "symbols": {
+          "t": "real",
+          "q": "real",
+          "v": "real",
+          "a": "real"
+        },
+        "conditions": [
+          "fixed_endpoint_variation"
+        ],
+        "inputs": {
+          "q": [
+            "q"
+          ],
+          "dq": [
+            "v"
+          ],
+          "ddq": [
+            "a"
+          ],
+          "time": "t",
+          "lagrangian": "4*v**2/2-7*q**2"
+        },
+        "exclude_rules": []
+      },
+      "expected": [
+        "-4*a-14*q**1"
+      ],
+      "pass": true,
+      "certificate": {
+        "version": "0.6.0",
+        "task_sha256": "af7efc72321e05b13cd8432ba92fdebbf08a5056c4c6bebd4c54ae4c891bc47d",
+        "catalog_sha256": "62cf0e78f3a8f93fcb0719bb56523ced3665831ee6336526e0347342c52552a8",
+        "status": "DERIVED",
+        "goal": "euler_lagrange",
+        "result": [
+          "-4*a - 14*q"
+        ],
+        "trace": [
+          {
+            "rule": "euler_lagrange_mechanics",
+            "needs": [
+              "lagrangian",
+              "q",
+              "dq",
+              "ddq",
+              "time"
+            ],
+            "out": "euler_lagrange",
+            "value": [
+              "-4*a - 14*q"
+            ]
+          }
+        ],
+        "attempts": 1,
+        "cost": 4,
+        "failures": [],
+        "elapsed_s": 0.010534939000081067,
+        "excluded": [],
+        "audit": "VERIFIED"
+      },
+      "wall_s": 0.018261519000134285
+    },
+    {
+      "id": "TV7",
+      "group": "transfer_variation",
+      "task": {
+        "schema": 1,
+        "goal": "euler_lagrange",
+        "symbols": {
+          "t": "real",
+          "q": "real",
+          "v": "real",
+          "a": "real"
+        },
+        "conditions": [
+          "fixed_endpoint_variation"
+        ],
+        "inputs": {
+          "q": [
+            "q"
+          ],
+          "dq": [
+            "v"
+          ],
+          "ddq": [
+            "a"
+          ],
+          "time": "t",
+          "lagrangian": "6*v**2/2-17*q**3"
+        },
+        "exclude_rules": []
+      },
+      "expected": [
+        "-6*a-51*q**2"
+      ],
+      "pass": true,
+      "certificate": {
+        "version": "0.6.0",
+        "task_sha256": "7dd2c31f2d884ec2c3c42c3e1bfaf7439b7afdb8c30adb57988d637286895d60",
+        "catalog_sha256": "62cf0e78f3a8f93fcb0719bb56523ced3665831ee6336526e0347342c52552a8",
+        "status": "DERIVED",
+        "goal": "euler_lagrange",
+        "result": [
+          "-6*a - 51*q**2"
+        ],
+        "trace": [
+          {
+            "rule": "euler_lagrange_mechanics",
+            "needs": [
+              "lagrangian",
+              "q",
+              "dq",
+              "ddq",
+              "time"
+            ],
+            "out": "euler_lagrange",
+            "value": [
+              "-6*a - 51*q**2"
+            ]
+          }
+        ],
+        "attempts": 1,
+        "cost": 4,
+        "failures": [],
+        "elapsed_s": 0.012450937000267004,
+        "excluded": [],
+        "audit": "VERIFIED"
+      },
+      "wall_s": 0.02053766600010931
+    }
+  ],
+  "alternate_routes": [
+    {
+      "id": "Q05_expectation",
+      "blocked": "expectation_ket_A",
+      "task": {
+        "schema": 1,
+        "goal": "expectation_A",
+        "symbols": {},
+        "conditions": [],
+        "inputs": {
+          "A": [
+            [
+              0,
+              "-I"
+            ],
+            [
+              "I",
+              0
+            ]
+          ],
+          "state": [
+            "1/sqrt(2)",
+            "I/sqrt(2)"
+          ]
+        },
+        "exclude_rules": [
+          "expectation_ket_A"
+        ]
+      },
+      "expected": 1,
+      "certificate": {
+        "version": "0.6.0",
+        "task_sha256": "fc78ed3420205e1a50f36d56f6604fc4fdf4f3250c280a096f89c25c4855363a",
+        "catalog_sha256": "62cf0e78f3a8f93fcb0719bb56523ced3665831ee6336526e0347342c52552a8",
+        "status": "DERIVED",
+        "goal": "expectation_A",
+        "result": "1",
+        "trace": [
+          {
+            "rule": "density_from_ket",
+            "needs": [
+              "state"
+            ],
+            "out": "density",
+            "value": {
+              "matrix": [
+                [
+                  "1/2",
+                  "-I/2"
+                ],
+                [
+                  "I/2",
+                  "1/2"
+                ]
+              ]
+            }
+          },
+          {
+            "rule": "expectation_trace_A",
+            "needs": [
+              "A",
+              "density"
+            ],
+            "out": "expectation_A",
+            "value": "1"
+          }
+        ],
+        "attempts": 2,
+        "cost": 4,
+        "failures": [],
+        "elapsed_s": 0.004996176000076957,
+        "excluded": [
+          "expectation_ket_A"
+        ],
+        "audit": "VERIFIED"
+      },
+      "pass": true
+    },
+    {
+      "id": "G05_polar_geodesic",
+      "blocked": "geodesic_from_connection",
+      "task": {
+        "schema": 1,
+        "goal": "geodesic_acceleration",
+        "symbols": {
+          "r": "positive",
+          "p": "real",
+          "u": "real",
+          "v": "real",
+          "a": "real",
+          "b": "real"
+        },
+        "conditions": [
+          "fixed_endpoint_variation"
+        ],
+        "inputs": {
+          "coords": [
+            "r",
+            "p"
+          ],
+          "metric": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              "r**2"
+            ]
+          ],
+          "velocity": [
+            "u",
+            "v"
+          ],
+          "acceleration": [
+            "a",
+            "b"
+          ]
+        },
+        "exclude_rules": [
+          "geodesic_from_connection"
+        ]
+      },
+      "expected": [
+        "r*v**2",
+        "-2*u*v/r"
+      ],
+      "certificate": {
+        "version": "0.6.0",
+        "task_sha256": "218f00da3d243f492464ed3f1b3ecd6b0857c0a4cc185c910cc2aac7821cb36c",
+        "catalog_sha256": "62cf0e78f3a8f93fcb0719bb56523ced3665831ee6336526e0347342c52552a8",
+        "status": "DERIVED",
+        "goal": "geodesic_acceleration",
+        "result": [
+          "r*v**2",
+          "-2*u*v/r"
+        ],
+        "trace": [
+          {
+            "rule": "invert_metric",
+            "needs": [
+              "metric"
+            ],
+            "out": "inverse_metric",
+            "value": {
+              "matrix": [
+                [
+                  "1",
+                  "0"
+                ],
+                [
+                  "0",
+                  "r**(-2)"
+                ]
+              ]
+            }
+          },
+          {
+            "rule": "geodesic_lagrangian",
+            "needs": [
+              "metric",
+              "velocity"
+            ],
+            "out": "geodesic_lagrangian",
+            "value": "r**2*v**2/2 + u**2/2"
+          },
+          {
+            "rule": "geodesic_variational_equations",
+            "needs": [
+              "geodesic_lagrangian",
+              "coords",
+              "velocity",
+              "acceleration"
+            ],
+            "out": "geodesic_EL",
+            "value": [
+              "-a + r*v**2",
+              "-r*(b*r + 2*u*v)"
+            ]
+          },
+          {
+            "rule": "geodesic_EL_solve",
+            "needs": [
+              "geodesic_EL",
+              "inverse_metric",
+              "acceleration"
+            ],
+            "out": "geodesic_acceleration",
+            "value": [
+              "r*v**2",
+              "-2*u*v/r"
+            ]
+          }
+        ],
+        "attempts": 8,
+        "cost": 11,
+        "failures": [],
+        "elapsed_s": 0.04270167300001049,
+        "excluded": [
+          "geodesic_from_connection"
+        ],
+        "audit": "VERIFIED"
+      },
+      "pass": true
+    },
+    {
+      "id": "G06_sphere_scalar",
+      "blocked": "ricci_direct",
+      "task": {
+        "schema": 1,
+        "goal": "scalar_curvature",
+        "symbols": {
+          "R": "positive",
+          "t": "real",
+          "p": "real"
+        },
+        "conditions": [
+          "local_expression_domain",
+          "local_nondegenerate_chart"
+        ],
+        "inputs": {
+          "coords": [
+            "t",
+            "p"
+          ],
+          "metric": [
+            [
+              "R**2",
+              0
+            ],
+            [
+              0,
+              "R**2*sin(t)**2"
+            ]
+          ]
+        },
+        "exclude_rules": [
+          "ricci_direct"
+        ]
+      },
+      "expected": "2/R**2",
+      "certificate": {
+        "version": "0.6.0",
+        "task_sha256": "0b3aa535b008b7c1454ca148f52ed6ca052cb9be3362ed4143201cbcc12bd2c0",
+        "catalog_sha256": "62cf0e78f3a8f93fcb0719bb56523ced3665831ee6336526e0347342c52552a8",
+        "status": "DERIVED",
+        "goal": "scalar_curvature",
+        "result": "2/R**2",
+        "trace": [
+          {
+            "rule": "invert_metric",
+            "needs": [
+              "metric"
+            ],
+            "out": "inverse_metric",
+            "value": {
+              "matrix": [
+                [
+                  "R**(-2)",
+                  "0"
+                ],
+                [
+                  "0",
+                  "1/(R**2*sin(t)**2)"
+                ]
+              ]
+            }
+          },
+          {
+            "rule": "levi_civita",
+            "needs": [
+              "metric",
+              "inverse_metric",
+              "coords"
+            ],
+            "out": "connection",
+            "value": [
+              [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "-sin(2*t)/2"
+                ]
+              ],
+              [
+                [
+                  "0",
+                  "1/tan(t)"
+                ],
+                [
+                  "1/tan(t)",
+                  "0"
+                ]
+              ]
+            ]
+          },
+          {
+            "rule": "riemann_from_connection",
+            "needs": [
+              "connection",
+              "coords"
+            ],
+            "out": "riemann",
+            "value": [
+              [
+                [
+                  [
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0"
+                  ]
+                ],
+                [
+                  [
+                    "0",
+                    "sin(2*t)/(2*tan(t)) - cos(2*t)"
+                  ],
+                  [
+                    "-sin(2*t)/(2*tan(t)) + cos(2*t)",
+                    "0"
+                  ]
+                ]
+              ],
+              [
+                [
+                  [
+                    "0",
+                    "-1"
+                  ],
+                  [
+                    "1",
+                    "0"
+                  ]
+                ],
+                [
+                  [
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0"
+                  ]
+                ]
+              ]
+            ]
+          },
+          {
+            "rule": "ricci_contraction",
+            "needs": [
+              "riemann"
+            ],
+            "out": "ricci",
+            "value": {
+              "matrix": [
+                [
+                  "1",
+                  "0"
+                ],
+                [
+                  "0",
+                  "sin(2*t)/(2*tan(t)) - cos(2*t)"
+                ]
+              ]
+            }
+          },
+          {
+            "rule": "scalar_curvature",
+            "needs": [
+              "inverse_metric",
+              "ricci"
+            ],
+            "out": "scalar_curvature",
+            "value": "2/R**2"
+          }
+        ],
+        "attempts": 5,
+        "cost": 18,
+        "failures": [],
+        "elapsed_s": 0.3626489789999141,
+        "excluded": [
+          "ricci_direct"
+        ],
+        "audit": "VERIFIED"
+      },
+      "pass": true
+    },
+    {
+      "id": "G07_hyperbolic_scalar",
+      "blocked": "ricci_direct",
+      "task": {
+        "schema": 1,
+        "goal": "scalar_curvature",
+        "symbols": {
+          "x": "real",
+          "y": "positive"
+        },
+        "conditions": [],
+        "inputs": {
+          "coords": [
+            "x",
+            "y"
+          ],
+          "metric": [
+            [
+              "1/y**2",
+              0
+            ],
+            [
+              0,
+              "1/y**2"
+            ]
+          ]
+        },
+        "exclude_rules": [
+          "ricci_direct"
+        ]
+      },
+      "expected": -2,
+      "certificate": {
+        "version": "0.6.0",
+        "task_sha256": "19138520868895f692194092d9f471f2fe76e67bcb9234990d286212ef253102",
+        "catalog_sha256": "62cf0e78f3a8f93fcb0719bb56523ced3665831ee6336526e0347342c52552a8",
+        "status": "DERIVED",
+        "goal": "scalar_curvature",
+        "result": "-2",
+        "trace": [
+          {
+            "rule": "invert_metric",
+            "needs": [
+              "metric"
+            ],
+            "out": "inverse_metric",
+            "value": {
+              "matrix": [
+                [
+                  "y**2",
+                  "0"
+                ],
+                [
+                  "0",
+                  "y**2"
+                ]
+              ]
+            }
+          },
+          {
+            "rule": "levi_civita",
+            "needs": [
+              "metric",
+              "inverse_metric",
+              "coords"
+            ],
+            "out": "connection",
+            "value": [
+              [
+                [
+                  "0",
+                  "-1/y"
+                ],
+                [
+                  "-1/y",
+                  "0"
+                ]
+              ],
+              [
+                [
+                  "1/y",
+                  "0"
+                ],
+                [
+                  "0",
+                  "-1/y"
+                ]
+              ]
+            ]
+          },
+          {
+            "rule": "riemann_from_connection",
+            "needs": [
+              "connection",
+              "coords"
+            ],
+            "out": "riemann",
+            "value": [
+              [
+                [
+                  [
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0"
+                  ]
+                ],
+                [
+                  [
+                    "0",
+                    "-1/y**2"
+                  ],
+                  [
+                    "y**(-2)",
+                    "0"
+                  ]
+                ]
+              ],
+              [
+                [
+                  [
+                    "0",
+                    "y**(-2)"
+                  ],
+                  [
+                    "-1/y**2",
+                    "0"
+                  ]
+                ],
+                [
+                  [
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0"
+                  ]
+                ]
+              ]
+            ]
+          },
+          {
+            "rule": "ricci_contraction",
+            "needs": [
+              "riemann"
+            ],
+            "out": "ricci",
+            "value": {
+              "matrix": [
+                [
+                  "-1/y**2",
+                  "0"
+                ],
+                [
+                  "0",
+                  "-1/y**2"
+                ]
+              ]
+            }
+          },
+          {
+            "rule": "scalar_curvature",
+            "needs": [
+              "inverse_metric",
+              "ricci"
+            ],
+            "out": "scalar_curvature",
+            "value": "-2"
+          }
+        ],
+        "attempts": 5,
+        "cost": 18,
+        "failures": [],
+        "elapsed_s": 0.027376902000014525,
+        "excluded": [
+          "ricci_direct"
+        ],
+        "audit": "VERIFIED"
+      },
+      "pass": true
+    },
+    {
+      "id": "G10_FLRW_scalar",
+      "blocked": "ricci_direct",
+      "task": {
+        "schema": 1,
+        "goal": "scalar_curvature",
+        "symbols": {
+          "t": "positive",
+          "x": "real",
+          "y": "real",
+          "z": "real"
+        },
+        "conditions": [],
+        "inputs": {
+          "coords": [
+            "t",
+            "x",
+            "y",
+            "z"
+          ],
+          "metric": [
+            [
+              -1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              "t**2",
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              "t**2",
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              "t**2"
+            ]
+          ]
+        },
+        "exclude_rules": [
+          "ricci_direct"
+        ]
+      },
+      "expected": "6/t**2",
+      "certificate": {
+        "version": "0.6.0",
+        "task_sha256": "b5f33c82f7eef56faac3939799f9e647580f181653e801ba0af77f3ad8ef4629",
+        "catalog_sha256": "62cf0e78f3a8f93fcb0719bb56523ced3665831ee6336526e0347342c52552a8",
+        "status": "DERIVED",
+        "goal": "scalar_curvature",
+        "result": "6/t**2",
+        "trace": [
+          {
+            "rule": "invert_metric",
+            "needs": [
+              "metric"
+            ],
+            "out": "inverse_metric",
+            "value": {
+              "matrix": [
+                [
+                  "-1",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "t**(-2)",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "t**(-2)",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "t**(-2)"
+                ]
+              ]
+            }
+          },
+          {
+            "rule": "levi_civita",
+            "needs": [
+              "metric",
+              "inverse_metric",
+              "coords"
+            ],
+            "out": "connection",
+            "value": [
+              [
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "t",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "t",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "t"
+                ]
+              ],
+              [
+                [
+                  "0",
+                  "1/t",
+                  "0",
+                  "0"
+                ],
+                [
+                  "1/t",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "0"
+                ]
+              ],
+              [
+                [
+                  "0",
+                  "0",
+                  "1/t",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "1/t",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "0"
+                ]
+              ],
+              [
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "1/t"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "1/t",
+                  "0",
+                  "0",
+                  "0"
+                ]
+              ]
+            ]
+          },
+          {
+            "rule": "riemann_from_connection",
+            "needs": [
+              "connection",
+              "coords"
+            ],
+            "out": "riemann",
+            "value": [
+              [
+                [
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0"
+                  ]
+                ],
+                [
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0"
+                  ]
+                ],
+                [
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0"
+                  ]
+                ],
+                [
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0"
+                  ]
+                ]
+              ],
+              [
+                [
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0"
+                  ]
+                ],
+                [
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0"
+                  ]
+                ],
+                [
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "1",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "-1",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0"
+                  ]
+                ],
+                [
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "-1",
+                    "0",
+                    "0"
+                  ]
+                ]
+              ],
+              [
+                [
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0"
+                  ]
+                ],
+                [
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "-1",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "1",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0"
+                  ]
+                ],
+                [
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0"
+                  ]
+                ],
+                [
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "-1",
+                    "0"
+                  ]
+                ]
+              ],
+              [
+                [
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0"
+                  ]
+                ],
+                [
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "-1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "1",
+                    "0",
+                    "0"
+                  ]
+                ],
+                [
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "-1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "1",
+                    "0"
+                  ]
+                ],
+                [
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0"
+                  ]
+                ]
+              ]
+            ]
+          },
+          {
+            "rule": "ricci_contraction",
+            "needs": [
+              "riemann"
+            ],
+            "out": "ricci",
+            "value": {
+              "matrix": [
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "2",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "2",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "2"
+                ]
+              ]
+            }
+          },
+          {
+            "rule": "scalar_curvature",
+            "needs": [
+              "inverse_metric",
+              "ricci"
+            ],
+            "out": "scalar_curvature",
+            "value": "6/t**2"
+          }
+        ],
+        "attempts": 5,
+        "cost": 18,
+        "failures": [],
+        "elapsed_s": 0.04554126899984112,
+        "excluded": [
+          "ricci_direct"
+        ],
+        "audit": "VERIFIED"
+      },
+      "pass": true
+    }
+  ],
+  "controls": [
+    {
+      "id": "non_normalized",
+      "pass": true,
+      "reason": "normalized Hilbert state required"
+    },
+    {
+      "id": "nonhermitian_expectation",
+      "pass": true,
+      "reason": "no reachable proof"
+    },
+    {
+      "id": "dimension_mismatch",
+      "pass": true,
+      "reason": "no reachable proof"
+    },
+    {
+      "id": "negative_hbar",
+      "pass": true,
+      "reason": "positive hbar required"
+    },
+    {
+      "id": "missing_time_condition",
+      "pass": true,
+      "reason": "no reachable proof"
+    },
+    {
+      "id": "singular_metric",
+      "pass": true,
+      "reason": "singular metric"
+    },
+    {
+      "id": "nonsymmetric_metric",
+      "pass": true,
+      "reason": "real symmetric metric, 1-4 coordinates"
+    },
+    {
+      "id": "unspecified_chart",
+      "pass": true,
+      "reason": "nondegenerate chart condition required"
+    },
+    {
+      "id": "unsafe_division_cancelled",
+      "pass": true,
+      "reason": "unproved nonzero denominator"
+    },
+    {
+      "id": "unsafe_expression",
+      "pass": true,
+      "reason": "unsupported expression syntax"
+    },
+    {
+      "id": "missing_variation_assumption",
+      "pass": true,
+      "reason": "no reachable proof"
+    },
+    {
+      "id": "missing_complex_variation_assumption",
+      "pass": true,
+      "reason": "formal complex fields require explicit independent variation condition"
+    },
+    {
+      "id": "missing_source",
+      "pass": true,
+      "reason": "no reachable proof"
+    },
+    {
+      "id": "nonreal_coordinate",
+      "pass": true,
+      "reason": "real coordinates required"
+    },
+    {
+      "id": "forged_result",
+      "pass": true
+    },
+    {
+      "id": "forged_hash",
+      "pass": true
+    },
+    {
+      "id": "forged_step",
+      "pass": true
+    },
+    {
+      "id": "forged_operator",
+      "pass": true
+    },
+    {
+      "id": "wrong_step_inputs",
+      "pass": true
+    },
+    {
+      "id": "missing_parent",
+      "pass": true
+    },
+    {
+      "id": "excluded_proof",
+      "pass": true
+    }
+  ]
+}

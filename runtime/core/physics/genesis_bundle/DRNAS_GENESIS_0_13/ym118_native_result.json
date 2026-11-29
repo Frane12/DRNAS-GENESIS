@@ -1,0 +1,125 @@
+{
+  "module": "YM118",
+  "status": "UNKNOWN",
+  "physical_validation": false,
+  "verified_claims": [],
+  "research_only": true,
+  "stages": [
+    {
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "run.py"
+      ],
+      "returncode": 0,
+      "seconds": 1.81948,
+      "raw_log_prefix": "{\n  \"stage1\": {\n    \"tested\": 41,\n    \"rejected\": 36,\n    \"accepted\": 5,\n    \"basis\": \"1 * sin(phi)**2\",\n    \"nonzero\": 10,\n    \"features\": 30,\n    \"train_error\": 3.552713678800501e-15,\n    \"expression\": \"-x**2*sin(phi)**2/4 + x**2*sin(phi)**2/(4*z) - z*sin(phi)**2/4 + z/4 + sin(phi)**2/2 - 1/2 - sin(phi)**2/(4*z) + 1/(4*z) + z*sin(phi)**2/(4*x**2) - sin(phi)**2/(4*x**2)\"\n  },\n  \"stage2\": {\n    \"tested\": 45,\n    \"rejected\": 42,\n    \"accepted\": 3,\n    \"basis\": \"sinh(a)**2 * sinh(2*a)\",\n    \"nonzero\": 9,\n    \"features\": 30,\n    \"train_error\": 1.2434497875801753e-14,\n    \"expression\": \"x**2*sinh(a)**2/(4*z) + x*sinh(2*a)/4 + x*sinh(2*a)/(4*z) + z*sinh(a)**2/4 + sinh(a)**2 + sinh(a)**2/(4*z) + z*sinh(2*a)/(4*x) + sinh(2*a)/(4*x) + z*sinh(a)**2/(4*x**2)\"\n  },\n  \"phase_probe_max\": 1.4210854715202004e-14,\n  \"learned_inverse\": \"(x**4*sin(phi)**2 + x**4*sinh(a)**2 + x**3*z*sinh(2*a) + x**3*sinh(2*a) - x**2*z**2*sin(phi)**2 + x**2*z**2*sinh(a)**2 + x**2*z**2 + 4*x**2*z*sinh(a)**2 + 2*x**2*z - x**2*sin(phi)**2 + x**2*sinh(a)**2 + x**2 + x*z**2*sinh(2*a) + x*z*sinh(2*a) + z**2*sin(phi)**2 + z**2*sinh(a)**2)/(4*x**2*z)\",\n  \"symbolic_difference\": \"0\",\n  \"holdouts\": {\n    \"symmetric\": {\n      \"n\": 2048,\n      \"old_max\": 1.5543122344752192e-15,\n      \"old_rmse\": 2.5706268889626313e-16,\n      \"max\": 1.5543122344752192e-15,\n      \"rmse\": 2.6386645497204694e-16,\n      \"passes\": 2048,\n      \"passivity_max_violation\": 1.5543122344752192e-15\n    },\n    \"asymmetric\": {\n      \"n\": 2048,\n      \"old_max\": 0.7956778564600315,\n      \"old_rmse\": 0.3166914322235991,\n      \"max\": 1.7763568394002505e-15,\n      \"rmse\": 2.401804806367325e-16,\n      \"passes\": 2048,\n      \"passivity_max_violation\": 2.220446049250313e-15\n    },\n    \"loss_and_asymmetry\": {\n      \"n\": 2048,\n      \"old_max\": 0.997648431757546,\n      \"old_rmse\": 0.5222995595684671,\n      \"max\": 2.7200464103316335e-15,\n      \"rmse\": 1.1455380796352452e-16,\n      \"passes\": 2048,\n      \"passivity_max_violation\": 0.0\n    },\n    \"incoherent\": {\n      \"n\": 2048,\n      \"old_max\": 0.9927777671754869,\n      \"old_rmse\": 0.5091813687044539,\n      \"max\": 0.45519390839362905,\n      \"rmse\": 0.04133870427307928,\n      \"passes\": 0,\n      \"passivity_max_violation\": null\n    },\n    \"complex_characteristic_impedance\": {\n      \"n\": 2048,\n      \"old_max\": 0.9946579527018804,\n      \"old_rmse\": 0.506382173450263,\n      \"max\": 0.14257212937490693,\n      \"rmse\": 0.01738842192003603,\n      \"passes\": 0,\n      \"passivity_max_violation\": null\n    }\n  },\n  \"quarter_wave_deficit\": \"(x**2 - z)**2/(4*x**2*z)\",\n  \"quarter_wave_roots\": [\n    \"sqrt(z)\"\n  ],\n  \"example\": {\n    \"1\": 0.64,\n    \"2\": 1.0,\n    \"4\": 0.64\n  },\n  \"loss_example\": 0.6950524521782117\n}\n"
+    },
+    {
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "phase_transfer.py"
+      ],
+      "returncode": 0,
+      "seconds": 1.46821,
+      "raw_log_prefix": "{\n  \"training_n\": 128,\n  \"tested\": 42,\n  \"accepted\": 1,\n  \"winner\": {\n    \"indices\": [\n      0,\n      2\n    ],\n    \"mean\": \"geometric\",\n    \"train_max\": 2.220446049250313e-16\n  },\n  \"holdout_n\": 4096,\n  \"holdout_max\": 4.163336342344337e-16,\n  \"holdout_rmse\": 6.122544372113523e-17,\n  \"passed\": 4096,\n  \"symbolic_squared_difference\": \"0\",\n  \"phase_integral\": \"1/(sqrt(u)*sqrt(v))\",\n  \"example\": {\n    \"x\": 2,\n    \"z\": 4,\n    \"a\": 0,\n    \"T0\": 0.64,\n    \"T90\": 1.0,\n    \"T_incoherent\": 0.8\n  }\n}\n"
+    }
+  ],
+  "archive_sha256": "756b7fc8c9f05d72092ba188acea59691c7e17c30978e9fbb3749d904de66603",
+  "outputs": {
+    "summary.json": {
+      "sha256": "fc023cc517e7c906f92598f4ddbcbe7b7bb785ef846a6209c8194f3e09fa584c",
+      "bytes": 2696
+    },
+    "phase_summary.json": {
+      "sha256": "1d3bf4677ce0aef589ed0ef9f1efea184ea64b31bd11ab4562651c1f8607945a",
+      "bytes": 493
+    },
+    "holdout_phase_averaged.csv": {
+      "sha256": "65c0e6383cd96cc1fe6be786e0ddcc84f609d4aedcb218469990d76053d11bd5",
+      "bytes": 614445
+    }
+  },
+  "research_state": "COMPLETED",
+  "unverified_report": {
+    "stage1": {
+      "tested": 41,
+      "rejected": 36,
+      "accepted": 5,
+      "basis": "1 * sin(phi)**2",
+      "nonzero": 10,
+      "features": 30,
+      "train_error": 3.552713678800501e-15,
+      "expression": "-x**2*sin(phi)**2/4 + x**2*sin(phi)**2/(4*z) - z*sin(phi)**2/4 + z/4 + sin(phi)**2/2 - 1/2 - sin(phi)**2/(4*z) + 1/(4*z) + z*sin(phi)**2/(4*x**2) - sin(phi)**2/(4*x**2)"
+    },
+    "stage2": {
+      "tested": 45,
+      "rejected": 42,
+      "accepted": 3,
+      "basis": "sinh(a)**2 * sinh(2*a)",
+      "nonzero": 9,
+      "features": 30,
+      "train_error": 1.2434497875801753e-14,
+      "expression": "x**2*sinh(a)**2/(4*z) + x*sinh(2*a)/4 + x*sinh(2*a)/(4*z) + z*sinh(a)**2/4 + sinh(a)**2 + sinh(a)**2/(4*z) + z*sinh(2*a)/(4*x) + sinh(2*a)/(4*x) + z*sinh(a)**2/(4*x**2)"
+    },
+    "phase_probe_max": 1.4210854715202004e-14,
+    "learned_inverse": "(x**4*sin(phi)**2 + x**4*sinh(a)**2 + x**3*z*sinh(2*a) + x**3*sinh(2*a) - x**2*z**2*sin(phi)**2 + x**2*z**2*sinh(a)**2 + x**2*z**2 + 4*x**2*z*sinh(a)**2 + 2*x**2*z - x**2*sin(phi)**2 + x**2*sinh(a)**2 + x**2 + x*z**2*sinh(2*a) + x*z*sinh(2*a) + z**2*sin(phi)**2 + z**2*sinh(a)**2)/(4*x**2*z)",
+    "symbolic_difference": "0",
+    "holdouts": {
+      "symmetric": {
+        "n": 2048,
+        "old_max": 1.5543122344752192e-15,
+        "old_rmse": 2.5706268889626313e-16,
+        "max": 1.5543122344752192e-15,
+        "rmse": 2.6386645497204694e-16,
+        "passes": 2048,
+        "passivity_max_violation": 1.5543122344752192e-15
+      },
+      "asymmetric": {
+        "n": 2048,
+        "old_max": 0.7956778564600315,
+        "old_rmse": 0.3166914322235991,
+        "max": 1.7763568394002505e-15,
+        "rmse": 2.401804806367325e-16,
+        "passes": 2048,
+        "passivity_max_violation": 2.220446049250313e-15
+      },
+      "loss_and_asymmetry": {
+        "n": 2048,
+        "old_max": 0.997648431757546,
+        "old_rmse": 0.5222995595684671,
+        "max": 2.7200464103316335e-15,
+        "rmse": 1.1455380796352452e-16,
+        "passes": 2048,
+        "passivity_max_violation": 0.0
+      },
+      "incoherent": {
+        "n": 2048,
+        "old_max": 0.9927777671754869,
+        "old_rmse": 0.5091813687044539,
+        "max": 0.45519390839362905,
+        "rmse": 0.04133870427307928,
+        "passes": 0,
+        "passivity_max_violation": null
+      },
+      "complex_characteristic_impedance": {
+        "n": 2048,
+        "old_max": 0.9946579527018804,
+        "old_rmse": 0.506382173450263,
+        "max": 0.14257212937490693,
+        "rmse": 0.01738842192003603,
+        "passes": 0,
+        "passivity_max_violation": null
+      }
+    },
+    "quarter_wave_deficit": "(x**2 - z)**2/(4*x**2*z)",
+    "quarter_wave_roots": [
+      "sqrt(z)"
+    ],
+    "example": {
+      "1": 0.64,
+      "2": 1.0,
+      "4": 0.64
+    },
+    "loss_example": 0.6950524521782117
+  }
+}

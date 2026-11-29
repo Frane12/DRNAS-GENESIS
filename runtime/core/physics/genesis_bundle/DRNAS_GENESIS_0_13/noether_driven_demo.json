@@ -1,0 +1,94 @@
+{
+  "nhc_version": "0.2.0",
+  "engine": "noether",
+  "task_sha256": "66f222531f548ce63210d8450585e8da82af94b5dc925dba4e6c7cbbcf9edf74",
+  "status": "PASS",
+  "reason": "SCOPED_CERTIFICATES_VERIFIED",
+  "verified_claims": [
+    {
+      "claim": "NOETHER_IDENTITY_CERTIFIED",
+      "scope": "Exact off-shell local divergence identity D_t Jt + D_x Jx + Q Euler(L)=0, or refutation of the specified identity, for the supplied rational scalar first-jet Lagrangian in 1+1 dimensions. No global charge without boundary conditions, PDE existence, physical stability or empirical validation.",
+      "candidate_sha256": "c41cf9841a2b9ad30391d127550011e0cd773aa3cdb5302e273701602168f95e",
+      "certificate_sha256": "c41cf9841a2b9ad30391d127550011e0cd773aa3cdb5302e273701602168f95e",
+      "verifier": "noether",
+      "certificate": {
+        "task_sha256": "66f222531f548ce63210d8450585e8da82af94b5dc925dba4e6c7cbbcf9edf74",
+        "status": "NOETHER_IDENTITY_CERTIFIED",
+        "candidate": {
+          "Q": [
+            [
+              "1",
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          ],
+          "Jt": [
+            [
+              "-1/2",
+              [
+                2,
+                1,
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              "1",
+              [
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            ]
+          ],
+          "Jx": [
+            [
+              "-1",
+              [
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            ]
+          ]
+        }
+      }
+    }
+  ],
+  "physical_validation": false,
+  "rejected_certificates": 0,
+  "incomplete_checks": 0,
+  "noether_research": {
+    "source": "FRESH_PORTFOLIO",
+    "trace": [
+      {
+        "method": "shift",
+        "state": "NO_VERIFIED_CANDIDATE"
+      },
+      {
+        "method": "translations",
+        "state": "NO_VERIFIED_CANDIDATE"
+      },
+      {
+        "method": "nemesis",
+        "state": "NO_WITNESS_FOUND",
+        "tested": 64
+      },
+      {
+        "method": "kernel",
+        "state": "VERIFIED"
+      }
+    ],
+    "policy_is_evidence": false
+  }
+}

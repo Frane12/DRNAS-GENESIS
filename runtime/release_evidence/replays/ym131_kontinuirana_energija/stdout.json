@@ -1,0 +1,108 @@
+{
+  "module": "ym131_kontinuirana_energija",
+  "archive_sha256": "cdf70cbdf5bd1b7240cab5e5b31b85a6946fc1646bc475646b0ba69dae940d94",
+  "status": "UNKNOWN",
+  "physical_validation": false,
+  "verified_claims": [],
+  "nhc": {
+    "state": "NO_GENERAL_RESEARCH_VERIFIER"
+  },
+  "nemesis": {
+    "state": "NO_GENERAL_RESEARCH_CHALLENGE"
+  },
+  "stages": [
+    {
+      "argv": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "engine.cpp",
+        "-o",
+        "engine"
+      ],
+      "returncode": 0,
+      "seconds": 1.9215643359998467,
+      "log": "stage_00.log"
+    },
+    {
+      "argv": [
+        "./engine"
+      ],
+      "returncode": 0,
+      "seconds": 6.5455516830002125,
+      "log": "stage_01.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "verify.py"
+      ],
+      "returncode": 0,
+      "seconds": 19.97500916199988,
+      "log": "stage_02.log"
+    }
+  ],
+  "execution_kind": "RESEARCH_REPLAY",
+  "research_state": "COMPLETED",
+  "fresh_products": [
+    {
+      "path": "trajectory.csv",
+      "sha256": "f9d76d01245be0980f77e9530857f51f533f22d0743e02d84154fa58353c02b7",
+      "bytes": 96439,
+      "changed_bytes": false
+    },
+    {
+      "path": "fine.csv",
+      "sha256": "c3879428ca2c89b530352621c1c4a637dc60240ab4a5bc925325ff6939d96b7d",
+      "bytes": 29015,
+      "changed_bytes": false
+    },
+    {
+      "path": "anomalies.csv",
+      "sha256": "2c28f39a92227baffc41555464e5880f35731dd66d9a0e0b0e28febe561317ef",
+      "bytes": 205,
+      "changed_bytes": false
+    },
+    {
+      "path": "policy.csv",
+      "sha256": "5f0690fb88f6fa10a4332cb54243bf8564b9dd8178d85453d29cc69cf12b97ba",
+      "bytes": 331,
+      "changed_bytes": false
+    },
+    {
+      "path": "search.csv",
+      "sha256": "abf07cc0588a15711b4b2cfe432419ab4ea61097eb86f363557726730ba09373",
+      "bytes": 703283,
+      "changed_bytes": false
+    },
+    {
+      "path": "verification.json",
+      "sha256": "4ab2fbb92c82157569d49caf5ec4692b388d996108e0e361ed2282f800ba7f0f",
+      "bytes": 427,
+      "changed_bytes": false
+    },
+    {
+      "path": "verification.csv",
+      "sha256": "b8af87dfa9f04365934ae7842a809e70a716a74aa52965163d684cdacf153b32",
+      "bytes": 1757,
+      "changed_bytes": false
+    },
+    {
+      "path": "engine",
+      "sha256": "0133077798f317180da64bbf7e7182bff4b02352da222ceaadd921f88d4dab56",
+      "bytes": 35880,
+      "changed_bytes": true
+    },
+    {
+      "path": "holdout.csv",
+      "sha256": "3b4d674e7f790dc7b7cf8769f35c85439bf26bbeea5832f66c95461cc176f6f5",
+      "bytes": 10458,
+      "changed_bytes": false
+    }
+  ],
+  "retained_inputs": "Original archived inputs are present; prior outputs are never NHC evidence.",
+  "integration_version": "0.31.0",
+  "request_sha256": "b14903970a43757dc6411d012f74f61cd8c3917f1997b9b3655ffbfe2c237b09",
+  "elapsed_s": 28.46459312900015,
+  "work": "/workspace/scratch/29260dd54a60/validation/ym_retry/ym131_kontinuirana_energija/runs/20261128T114221_b4399bbf"
+}

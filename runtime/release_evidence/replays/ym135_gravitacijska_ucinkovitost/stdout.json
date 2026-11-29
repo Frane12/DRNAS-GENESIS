@@ -1,0 +1,78 @@
+{
+  "module": "ym135_gravitacijska_ucinkovitost",
+  "archive_sha256": "487c5db0d8704911e76a33daa28a1e736dee0531b89016c7ff87350ab8647c5d",
+  "status": "UNKNOWN",
+  "physical_validation": false,
+  "verified_claims": [],
+  "nhc": {
+    "state": "NO_GENERAL_RESEARCH_VERIFIER"
+  },
+  "nemesis": {
+    "state": "NO_GENERAL_RESEARCH_CHALLENGE"
+  },
+  "stages": [
+    {
+      "argv": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "search.cpp",
+        "-o",
+        "search"
+      ],
+      "returncode": 0,
+      "seconds": 0.6679583390000516,
+      "log": "stage_00.log"
+    },
+    {
+      "argv": [
+        "./search"
+      ],
+      "returncode": 0,
+      "seconds": 0.032164460999865696,
+      "log": "stage_01.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "verify.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.6671634059998723,
+      "log": "stage_02.log"
+    }
+  ],
+  "execution_kind": "RESEARCH_REPLAY",
+  "research_state": "COMPLETED",
+  "fresh_products": [
+    {
+      "path": "anomalies.csv",
+      "sha256": "e1d6d4a9b6fa7b07c58cc33706401357f421c963ddf2801353bd9eb241fa8dac",
+      "bytes": 445,
+      "changed_bytes": false
+    },
+    {
+      "path": "best.csv",
+      "sha256": "3b5a53a0ef0896f6c39f19e2209a8e065fdc971296b3e919315e8b68da7a1bc6",
+      "bytes": 5448,
+      "changed_bytes": false
+    },
+    {
+      "path": "search",
+      "sha256": "6d67cc1a845d5a2f72088ea86936561ff9ef8b3a88c04af578d628e6e6a50081",
+      "bytes": 22520,
+      "changed_bytes": true
+    },
+    {
+      "path": "results.csv",
+      "sha256": "6ebf4299cdfd464efaf26cb0c71f29213c3aea4aed8282e4948e119b36c38964",
+      "bytes": 1133487,
+      "changed_bytes": false
+    }
+  ],
+  "retained_inputs": "Original archived inputs are present; prior outputs are never NHC evidence.",
+  "integration_version": "0.31.0",
+  "request_sha256": "e4602ff9fdb2f884a54f0a4a40754640d3cdef1d8a19ed025cc8960a24e9598c",
+  "elapsed_s": 1.383341214000211,
+  "work": "/workspace/scratch/29260dd54a60/validation/ym_panel/ym135_gravitacijska_ucinkovitost/runs/20261128T113950_ea48a663"
+}

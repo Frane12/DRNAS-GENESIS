@@ -1,0 +1,107 @@
+{
+  "nhc_version": "0.2.0",
+  "engine": "reasoning",
+  "task_sha256": "88241d38b8094b597f86a7a79aec172a8d945e60d783100c2fd849330ad8596b",
+  "status": "PASS",
+  "reason": "SCOPED_CERTIFICATES_VERIFIED",
+  "verified_claims": [
+    {
+      "claim": "CERTIFIED_NONNEGATIVE",
+      "scope": "Polynomial on the specified rational box only.",
+      "candidate_sha256": "858aa5efb2435fd9429289de65cd78e069afe2d9f8556246383ec2c709f023c3",
+      "certificate_sha256": "858aa5efb2435fd9429289de65cd78e069afe2d9f8556246383ec2c709f023c3",
+      "verifier": "reasoning",
+      "certificate": {
+        "task_sha256": "88241d38b8094b597f86a7a79aec172a8d945e60d783100c2fd849330ad8596b",
+        "status": "CERTIFIED_NONNEGATIVE",
+        "proof": {
+          "op": "affine_transfer",
+          "proof": {
+            "op": "sos",
+            "squares": [
+              [
+                "1/9",
+                [
+                  [
+                    "-3",
+                    [
+                      1
+                    ]
+                  ],
+                  [
+                    "1",
+                    [
+                      0
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "physical_validation": false,
+  "rejected_certificates": 0,
+  "incomplete_checks": 0,
+  "adaptive": {
+    "source": "FRESH_PORTFOLIO",
+    "trace": [
+      {
+        "method": "nemesis",
+        "state": "BUDGET_EXHAUSTED",
+        "tested_points": 32
+      },
+      {
+        "method": "transfer",
+        "state": "NO_VERIFIED_SOURCE"
+      },
+      {
+        "method": "even",
+        "state": "NO_CANDIDATE"
+      },
+      {
+        "method": "bernstein",
+        "state": "NO_CANDIDATE"
+      },
+      {
+        "method": "quadratic_sos",
+        "state": "VERIFIED"
+      },
+      {
+        "method": "normalized_memory",
+        "state": "STORED"
+      }
+    ],
+    "policy_is_evidence": false
+  },
+  "memory": {
+    "source": "ADAPTIVE",
+    "write": "VERIFIED"
+  },
+  "proof_stage": {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/29260dd54a60/DRNAS_INTEGRATED_0.32.0/core/physics/genesis_bundle/DRNAS_GENESIS_0_13/run_all.py",
+      "reasoning",
+      "/workspace/scratch/29260dd54a60/validation035/legacy_memory/seed_032/20261128T123959_e1f2118a/task.json",
+      "--seconds",
+      "23.19987106135997",
+      "--nemesis-seconds",
+      "1",
+      "--memory-seconds",
+      "4.799973323039994",
+      "--adaptive",
+      "--memory",
+      "/workspace/scratch/29260dd54a60/validation035/legacy_memory/knowledge.sqlite"
+    ],
+    "returncode": 0,
+    "seconds": 1.3229031370001394,
+    "log": "proof_stderr.log"
+  },
+  "integration_version": "0.32.0",
+  "request_sha256": "744029316ee6fdf9b7b72ad70fa37c4d1d88d93867d69ff210f32bf3793b4daf",
+  "elapsed_s": 1.3242449170002146,
+  "work": "/workspace/scratch/29260dd54a60/validation035/legacy_memory/seed_032/20261128T123959_e1f2118a"
+}

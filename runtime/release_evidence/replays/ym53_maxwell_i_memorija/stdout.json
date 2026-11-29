@@ -1,0 +1,48 @@
+{
+  "module": "ym53_maxwell_i_memorija",
+  "archive_sha256": "15ce1cd487e90c5e288a34a7fbb5c52491bb4049520a2ff503615a5c92f7f189",
+  "status": "UNKNOWN",
+  "physical_validation": false,
+  "verified_claims": [],
+  "nhc": {
+    "state": "NO_GENERAL_RESEARCH_VERIFIER"
+  },
+  "nemesis": {
+    "state": "NO_GENERAL_RESEARCH_CHALLENGE"
+  },
+  "stages": [
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "maxwell53.py"
+      ],
+      "returncode": 0,
+      "seconds": 1.4262500890004048,
+      "log": "stage_00.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "memory53.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.06436621400007425,
+      "log": "stage_01.log"
+    }
+  ],
+  "execution_kind": "RESEARCH_REPLAY",
+  "research_state": "COMPLETED",
+  "fresh_products": [
+    {
+      "path": "YM53/maxwell_summary.json",
+      "sha256": "1919b62820367ee59b533676deb082005bd08302660b72f0f893a8f961400586",
+      "bytes": 2006,
+      "changed_bytes": false
+    }
+  ],
+  "retained_inputs": "Original archived inputs are present; prior outputs are never NHC evidence.",
+  "integration_version": "0.31.0",
+  "request_sha256": "9d1f9e4a2b7efaba57af3814a0fbe7e00a83cd932518a91fb8e14b8ca9679f6c",
+  "elapsed_s": 1.8894072699999924,
+  "work": "/workspace/scratch/29260dd54a60/validation/ym_panel/ym53_maxwell_i_memorija/runs/20261128T114000_f2733877"
+}

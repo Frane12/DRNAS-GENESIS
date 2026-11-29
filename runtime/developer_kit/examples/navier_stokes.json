@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "action": "execute",
+  "user_message": "Provjeri globalnu regularnost periodičkog NS57 polja za j=17.",
+  "summary": "Navier–Stokes na periodičkom trotorusu s dva reda rekonstrukcije.",
+  "assumptions": ["Nestišljiv fluid, srednja vrijednost nula, bez vanjske sile, period 2π."],
+  "task": {
+    "kind": "navier_stokes",
+    "viscosity": 1,
+    "max_order": 2,
+    "modes": [
+      {"k": [1, 0, 0], "wave": "sin", "amplitude": [0, 2, 0]},
+      {"k": [0, 0, 17], "wave": "sin", "amplitude": [8, 0, 0]},
+      {"k": [0, 1, 17], "wave": "sin", "amplitude": [8, 0, 0]},
+      {"k": [1, 0, 17], "wave": "sin", "amplitude": [0, 8, 0]}
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "status": "EXACT_CONDITIONAL",
+  "claim": "Identifiability of specified linear observation map",
+  "certificate": {
+    "matrix": [
+      [
+        1,
+        1
+      ]
+    ],
+    "rank": 1,
+    "nullspace": [
+      [
+        "-1",
+        "1"
+      ]
+    ],
+    "suggestions": [
+      {
+        "row": [
+          1,
+          0
+        ],
+        "rank": 2
+      },
+      {
+        "row": [
+          0,
+          1
+        ],
+        "rank": 2
+      }
+    ]
+  },
+  "assumptions": [
+    "given linear forward model",
+    "hypothetical added rows may not be experimentally available",
+    "non-identifiability is model-specific"
+  ],
+  "metrics": {
+    "rank": 1,
+    "unknowns": 2,
+    "unidentified_directions": 1
+  },
+  "audit": {
+    "accepted": true,
+    "checks": 9,
+    "failed_indices": [],
+    "scope": "independently recomputed check within declared premises"
+  },
+  "id": "hidden_energy_sources",
+  "kind": "identifiability",
+  "task_hash": "0c09427300b26429585db2322f80e7cb432a33d29b8ddbda20b5957a8afaeb06",
+  "source_hash": "f5c277570d82d4ac988064c810281a21096f5fac6c09a837dbd82471d7ea962a",
+  "elapsed_s": 0.5946848549992865,
+  "work": "20261127T004910_6e9b87/001_hidden_energy_sources"
+}

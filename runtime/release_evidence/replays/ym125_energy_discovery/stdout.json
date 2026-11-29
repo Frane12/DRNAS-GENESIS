@@ -1,0 +1,78 @@
+{
+  "module": "ym125_energy_discovery",
+  "archive_sha256": "e0f36ebea197641075583175e72daad3581bda015cb42c3f8a4d357f8b4d5066",
+  "status": "UNKNOWN",
+  "physical_validation": false,
+  "verified_claims": [],
+  "nhc": {
+    "state": "NO_GENERAL_RESEARCH_VERIFIER"
+  },
+  "nemesis": {
+    "state": "NO_GENERAL_RESEARCH_CHALLENGE"
+  },
+  "stages": [
+    {
+      "argv": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "search.cpp",
+        "-o",
+        "search"
+      ],
+      "returncode": 0,
+      "seconds": 1.7741172219998589,
+      "log": "stage_00.log"
+    },
+    {
+      "argv": [
+        "./search"
+      ],
+      "returncode": 0,
+      "seconds": 0.008078684999873076,
+      "log": "stage_01.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "verify.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.06437940899968453,
+      "log": "stage_02.log"
+    }
+  ],
+  "execution_kind": "RESEARCH_REPLAY",
+  "research_state": "COMPLETED",
+  "fresh_products": [
+    {
+      "path": "ledger.csv",
+      "sha256": "40915710d742d095d13dc71a4408af896dc499f2a0670b7be99b34b748b9b403",
+      "bytes": 899,
+      "changed_bytes": false
+    },
+    {
+      "path": "anomalies.csv",
+      "sha256": "57c1f4793ed0f2733ff3a4cdcb7b69a9ec19487a5db8109271f1b7bf14ffd5fd",
+      "bytes": 333,
+      "changed_bytes": false
+    },
+    {
+      "path": "best.csv",
+      "sha256": "581d4c7df9d6399a848b87f91d3f3925c777d69a335e06116c505e886225bc98",
+      "bytes": 1364,
+      "changed_bytes": false
+    },
+    {
+      "path": "search",
+      "sha256": "f2465afd5ad87f098c9fc98fcc0d01201dcbe528e1c605bd1ed814ee8460087b",
+      "bytes": 36840,
+      "changed_bytes": true
+    }
+  ],
+  "retained_inputs": "Original archived inputs are present; prior outputs are never NHC evidence.",
+  "integration_version": "0.31.0",
+  "request_sha256": "225ac1693d73d9b77a8cd660d39b587cc99216df9cffd1c02eb43979c68ac4cf",
+  "elapsed_s": 1.8575244360004035,
+  "work": "/workspace/scratch/29260dd54a60/validation/ym_panel/ym125_energy_discovery/runs/20261128T113929_777aad2e"
+}

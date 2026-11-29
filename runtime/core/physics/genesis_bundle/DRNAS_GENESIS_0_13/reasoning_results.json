@@ -1,0 +1,7239 @@
+{
+  "scope": "fixed synthetic developmental generator; not blind",
+  "hashes": {
+    "reasoning_engine.py": "0c2f935f91ae14e531345cad4130754382d40f98b587f23b4489b2406061135b",
+    "audit_reasoning.py": "89d32e7eef4601d96b4c29873117be031a8169575d68cd13949ed39fca27e511",
+    "benchmark_reasoning.py": "0f3bb53255e5b4e545884fb026ffb8a85780b74d59016516a83d66d04b3c37af",
+    "reasoning_panel.json": "11aa180f3072cf6381bddfe39930492194052da422122d511752e60b19329f37"
+  },
+  "cases": [
+    {
+      "name": "positive0",
+      "task": {
+        "kind": "nonnegative",
+        "n": 2,
+        "box": [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        "polynomial": [
+          [
+            "1",
+            [
+              2,
+              0
+            ]
+          ],
+          [
+            "-10/7",
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            "1",
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            "549/980",
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      "expected": "CERTIFIED_NONNEGATIVE",
+      "result": {
+        "task_sha256": "dcb98b5ab354f3e1b3d00ad17c3a1dd49584a4daf66dd404958e84feb96646ca",
+        "status": "CERTIFIED_NONNEGATIVE",
+        "proof": {
+          "op": "split",
+          "axis": 0,
+          "children": [
+            {
+              "op": "split",
+              "axis": 1,
+              "children": [
+                {
+                  "op": "bernstein"
+                },
+                {
+                  "op": "bernstein"
+                }
+              ]
+            },
+            {
+              "op": "split",
+              "axis": 1,
+              "children": [
+                {
+                  "op": "split",
+                  "axis": 0,
+                  "children": [
+                    {
+                      "op": "bernstein"
+                    },
+                    {
+                      "op": "split",
+                      "axis": 1,
+                      "children": [
+                        {
+                          "op": "bernstein"
+                        },
+                        {
+                          "op": "split",
+                          "axis": 0,
+                          "children": [
+                            {
+                              "op": "bernstein"
+                            },
+                            {
+                              "op": "bernstein"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "split",
+                  "axis": 0,
+                  "children": [
+                    {
+                      "op": "bernstein"
+                    },
+                    {
+                      "op": "split",
+                      "axis": 1,
+                      "children": [
+                        {
+                          "op": "split",
+                          "axis": 0,
+                          "children": [
+                            {
+                              "op": "bernstein"
+                            },
+                            {
+                              "op": "bernstein"
+                            }
+                          ]
+                        },
+                        {
+                          "op": "bernstein"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "work": 19
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": false
+    },
+    {
+      "name": "zero_set0",
+      "task": {
+        "kind": "nonnegative",
+        "n": 2,
+        "box": [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        "polynomial": [
+          [
+            "1/2",
+            [
+              3,
+              1
+            ]
+          ],
+          [
+            "1",
+            [
+              2,
+              2
+            ]
+          ],
+          [
+            "-5/7",
+            [
+              2,
+              1
+            ]
+          ],
+          [
+            "2",
+            [
+              2,
+              0
+            ]
+          ],
+          [
+            "1/2",
+            [
+              1,
+              3
+            ]
+          ],
+          [
+            "-5/7",
+            [
+              1,
+              2
+            ]
+          ],
+          [
+            "417/98",
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            "-20/7",
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            "2",
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            "-20/7",
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            "50/49",
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      "expected": "CERTIFIED_NONNEGATIVE",
+      "result": {
+        "task_sha256": "ea92ab108c1fab149d0acd9202f8f99f0992c2ba1053e9f56e5baafcf14dd41a",
+        "status": "CERTIFIED_NONNEGATIVE",
+        "proof": {
+          "op": "square_factor",
+          "factors": [
+            [
+              [
+                "7",
+                [
+                  1,
+                  0
+                ]
+              ],
+              [
+                "7",
+                [
+                  0,
+                  1
+                ]
+              ],
+              [
+                "-5",
+                [
+                  0,
+                  0
+                ]
+              ]
+            ]
+          ],
+          "residual": [
+            [
+              "1/98",
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              "2/49",
+              [
+                0,
+                0
+              ]
+            ]
+          ],
+          "proof": {
+            "op": "bernstein"
+          }
+        },
+        "work": 2
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": false
+    },
+    {
+      "name": "negative0",
+      "task": {
+        "kind": "nonnegative",
+        "n": 2,
+        "box": [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        "polynomial": [
+          [
+            "1",
+            [
+              2,
+              0
+            ]
+          ],
+          [
+            "-10/7",
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            "1",
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            "451/980",
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      "expected": "CERTIFIED_COUNTEREXAMPLE",
+      "result": {
+        "task_sha256": "5852afa95c670e9a518e2241ce320e7b8774d0b546ba56137d8e2b451fd9e44f",
+        "status": "CERTIFIED_COUNTEREXAMPLE",
+        "proof": {
+          "op": "witness",
+          "point": [
+            "1/2",
+            "0"
+          ]
+        },
+        "work": 5
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": false
+    },
+    {
+      "name": "nonlinear0",
+      "task": {
+        "kind": "nonlinear",
+        "n": 2,
+        "radius": "1/1000",
+        "field": [
+          [
+            [
+              "1/10",
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              "-5",
+              [
+                1,
+                0
+              ]
+            ],
+            [
+              "5",
+              [
+                0,
+                1
+              ]
+            ]
+          ],
+          [
+            [
+              "1/10",
+              [
+                0,
+                2
+              ]
+            ],
+            [
+              "-4",
+              [
+                0,
+                1
+              ]
+            ]
+          ]
+        ]
+      },
+      "expected": "CERTIFIED_LOCAL_ASYMPTOTIC",
+      "result": {
+        "task_sha256": "52ba4203f477cbc5d4d36d057c36df398103018a6ca6e90f29d2fe99432b7646",
+        "status": "CERTIFIED_LOCAL_ASYMPTOTIC",
+        "method": "identity",
+        "P": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "epsilon": "1",
+        "tail": "1/2500",
+        "work": 1
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": null
+    },
+    {
+      "name": "inconsistent0",
+      "task": {
+        "kind": "algebra",
+        "n": 2,
+        "equations": [
+          [
+            [
+              "1",
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              "-7",
+              [
+                0,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              "1",
+              [
+                1,
+                0
+              ]
+            ]
+          ]
+        ]
+      },
+      "expected": "CERTIFIED_INCONSISTENT",
+      "result": {
+        "task_sha256": "8c6142346462428392ec3d42f1fd10fdbde46d1bb5f939a7d482e0cd7029a5a2",
+        "status": "CERTIFIED_INCONSISTENT",
+        "method": "macaulay_combination",
+        "multipliers": [
+          [
+            [
+              "-1/7",
+              [
+                0,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              "1/7",
+              [
+                0,
+                1
+              ]
+            ]
+          ]
+        ],
+        "work": 2
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": null
+    },
+    {
+      "name": "cubic0",
+      "task": {
+        "kind": "linear",
+        "system": {
+          "A": [
+            [
+              0,
+              0,
+              8
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ]
+        }
+      },
+      "expected": "CERTIFIED_NOT_STRICTLY_STABLE",
+      "result": {
+        "task_sha256": "a7b0f0af308af76203c6c3fd1c650593222dd09cff14e0bc54ffeda68485c234",
+        "status": "CERTIFIED_NOT_STRICTLY_STABLE",
+        "method": "routh_hurwitz",
+        "coefficients": [
+          "1",
+          "0",
+          "0",
+          "-8"
+        ],
+        "minors": [
+          "0",
+          "8",
+          "-64"
+        ],
+        "work": 1
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": null
+    },
+    {
+      "name": "discrete0",
+      "task": {
+        "kind": "linear",
+        "system": {
+          "B": [
+            [
+              "1/2",
+              7,
+              0
+            ],
+            [
+              0,
+              "1/3",
+              7
+            ],
+            [
+              0,
+              0,
+              "-1/2"
+            ]
+          ]
+        }
+      },
+      "expected": "CERTIFIED_STABLE",
+      "result": {
+        "task_sha256": "59788ad6697d105bfcb7573671302e643b5624c5f30b94ed896bebfee92ab5a3",
+        "status": "CERTIFIED_STABLE",
+        "method": "routh_hurwitz",
+        "coefficients": [
+          "1",
+          "23/6",
+          "8/3",
+          "1/2"
+        ],
+        "minors": [
+          "23/6",
+          "175/18",
+          "175/36"
+        ],
+        "work": 1
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": null
+    },
+    {
+      "name": "positive1",
+      "task": {
+        "kind": "nonnegative",
+        "n": 2,
+        "box": [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        "polynomial": [
+          [
+            "1",
+            [
+              2,
+              0
+            ]
+          ],
+          [
+            "10/7",
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            "1",
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            "-6/7",
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            "827/980",
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      "expected": "CERTIFIED_NONNEGATIVE",
+      "result": {
+        "task_sha256": "23292fc0d016916ec93833e7c60db9f44df1af046c7f6ae2a077601844b53a3a",
+        "status": "CERTIFIED_NONNEGATIVE",
+        "proof": {
+          "op": "split",
+          "axis": 0,
+          "children": [
+            {
+              "op": "split",
+              "axis": 1,
+              "children": [
+                {
+                  "op": "bernstein"
+                },
+                {
+                  "op": "split",
+                  "axis": 0,
+                  "children": [
+                    {
+                      "op": "split",
+                      "axis": 1,
+                      "children": [
+                        {
+                          "op": "bernstein"
+                        },
+                        {
+                          "op": "bernstein"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "split",
+                      "axis": 1,
+                      "children": [
+                        {
+                          "op": "bernstein"
+                        },
+                        {
+                          "op": "bernstein"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "split",
+              "axis": 1,
+              "children": [
+                {
+                  "op": "bernstein"
+                },
+                {
+                  "op": "bernstein"
+                }
+              ]
+            }
+          ]
+        },
+        "work": 13
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": false
+    },
+    {
+      "name": "zero_set1",
+      "task": {
+        "kind": "nonnegative",
+        "n": 2,
+        "box": [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        "polynomial": [
+          [
+            "1/2",
+            [
+              3,
+              1
+            ]
+          ],
+          [
+            "1",
+            [
+              2,
+              2
+            ]
+          ],
+          [
+            "5/7",
+            [
+              2,
+              1
+            ]
+          ],
+          [
+            "2",
+            [
+              2,
+              0
+            ]
+          ],
+          [
+            "1/2",
+            [
+              1,
+              3
+            ]
+          ],
+          [
+            "5/7",
+            [
+              1,
+              2
+            ]
+          ],
+          [
+            "417/98",
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            "20/7",
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            "2",
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            "20/7",
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            "50/49",
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      "expected": "CERTIFIED_NONNEGATIVE",
+      "result": {
+        "task_sha256": "4067c7de70bfa60a36f41b72655a5b63abfaec9cdc02822b4bc35d7528171112",
+        "status": "CERTIFIED_NONNEGATIVE",
+        "proof": {
+          "op": "square_factor",
+          "factors": [
+            [
+              [
+                "7",
+                [
+                  1,
+                  0
+                ]
+              ],
+              [
+                "7",
+                [
+                  0,
+                  1
+                ]
+              ],
+              [
+                "5",
+                [
+                  0,
+                  0
+                ]
+              ]
+            ]
+          ],
+          "residual": [
+            [
+              "1/98",
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              "2/49",
+              [
+                0,
+                0
+              ]
+            ]
+          ],
+          "proof": {
+            "op": "bernstein"
+          }
+        },
+        "work": 2
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": false
+    },
+    {
+      "name": "negative1",
+      "task": {
+        "kind": "nonnegative",
+        "n": 2,
+        "box": [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        "polynomial": [
+          [
+            "1",
+            [
+              2,
+              0
+            ]
+          ],
+          [
+            "10/7",
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            "1",
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            "-6/7",
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            "533/980",
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      "expected": "CERTIFIED_COUNTEREXAMPLE",
+      "result": {
+        "task_sha256": "a6ccf902f40248561926a61c5ade81cc0fa4c7bacc478b5d527318525d7e301a",
+        "status": "CERTIFIED_COUNTEREXAMPLE",
+        "proof": {
+          "op": "witness",
+          "point": [
+            "-1/2",
+            "1/2"
+          ]
+        },
+        "work": 10
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": false
+    },
+    {
+      "name": "nonlinear1",
+      "task": {
+        "kind": "nonlinear",
+        "n": 2,
+        "radius": "1/1000",
+        "field": [
+          [
+            [
+              "1/10",
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              "-2",
+              [
+                1,
+                0
+              ]
+            ],
+            [
+              "4",
+              [
+                0,
+                1
+              ]
+            ]
+          ],
+          [
+            [
+              "1/10",
+              [
+                0,
+                2
+              ]
+            ],
+            [
+              "-4",
+              [
+                0,
+                1
+              ]
+            ]
+          ]
+        ]
+      },
+      "expected": "CERTIFIED_LOCAL_ASYMPTOTIC",
+      "result": {
+        "task_sha256": "0bd0626ccb24c1431b5bb7cee6b4416d56b0f5348fbd554bbed5ae40a6661ff3",
+        "status": "CERTIFIED_LOCAL_ASYMPTOTIC",
+        "method": "identity",
+        "P": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "epsilon": "1",
+        "tail": "1/2500",
+        "work": 1
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": null
+    },
+    {
+      "name": "inconsistent1",
+      "task": {
+        "kind": "algebra",
+        "n": 2,
+        "equations": [
+          [
+            [
+              "1",
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              "-5",
+              [
+                0,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              "1",
+              [
+                1,
+                0
+              ]
+            ]
+          ]
+        ]
+      },
+      "expected": "CERTIFIED_INCONSISTENT",
+      "result": {
+        "task_sha256": "380f8152a0bbf0e4802b2a179066c296250a9e6ea49e5b418dce8674a8b2c833",
+        "status": "CERTIFIED_INCONSISTENT",
+        "method": "macaulay_combination",
+        "multipliers": [
+          [
+            [
+              "-1/5",
+              [
+                0,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              "1/5",
+              [
+                0,
+                1
+              ]
+            ]
+          ]
+        ],
+        "work": 2
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": null
+    },
+    {
+      "name": "cubic1",
+      "task": {
+        "kind": "linear",
+        "system": {
+          "A": [
+            [
+              0,
+              0,
+              6
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ]
+        }
+      },
+      "expected": "CERTIFIED_NOT_STRICTLY_STABLE",
+      "result": {
+        "task_sha256": "259abd681cacf92667ece1100daa115778e1e9776a23545e5598c82071b73f32",
+        "status": "CERTIFIED_NOT_STRICTLY_STABLE",
+        "method": "routh_hurwitz",
+        "coefficients": [
+          "1",
+          "0",
+          "0",
+          "-6"
+        ],
+        "minors": [
+          "0",
+          "6",
+          "-36"
+        ],
+        "work": 1
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": null
+    },
+    {
+      "name": "discrete1",
+      "task": {
+        "kind": "linear",
+        "system": {
+          "B": [
+            [
+              "1/2",
+              5,
+              0
+            ],
+            [
+              0,
+              "1/3",
+              5
+            ],
+            [
+              0,
+              0,
+              "-1/2"
+            ]
+          ]
+        }
+      },
+      "expected": "CERTIFIED_STABLE",
+      "result": {
+        "task_sha256": "9482dbde161ed5e8047183afed28ce2ce1310da917458784c661e45c27ce057c",
+        "status": "CERTIFIED_STABLE",
+        "method": "routh_hurwitz",
+        "coefficients": [
+          "1",
+          "23/6",
+          "8/3",
+          "1/2"
+        ],
+        "minors": [
+          "23/6",
+          "175/18",
+          "175/36"
+        ],
+        "work": 1
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": null
+    },
+    {
+      "name": "positive2",
+      "task": {
+        "kind": "nonnegative",
+        "n": 2,
+        "box": [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        "polynomial": [
+          [
+            "1",
+            [
+              2,
+              0
+            ]
+          ],
+          [
+            "-8/7",
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            "1",
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            "-2/7",
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            "134/245",
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      "expected": "CERTIFIED_NONNEGATIVE",
+      "result": {
+        "task_sha256": "0925e6df142e778fc08a6948c91699ac3a9e23761dc3fd70ee7c634fbfcc2e48",
+        "status": "CERTIFIED_NONNEGATIVE",
+        "proof": {
+          "op": "split",
+          "axis": 0,
+          "children": [
+            {
+              "op": "split",
+              "axis": 1,
+              "children": [
+                {
+                  "op": "bernstein"
+                },
+                {
+                  "op": "bernstein"
+                }
+              ]
+            },
+            {
+              "op": "split",
+              "axis": 1,
+              "children": [
+                {
+                  "op": "split",
+                  "axis": 0,
+                  "children": [
+                    {
+                      "op": "bernstein"
+                    },
+                    {
+                      "op": "bernstein"
+                    }
+                  ]
+                },
+                {
+                  "op": "split",
+                  "axis": 0,
+                  "children": [
+                    {
+                      "op": "bernstein"
+                    },
+                    {
+                      "op": "bernstein"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "work": 11
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": false
+    },
+    {
+      "name": "zero_set2",
+      "task": {
+        "kind": "nonnegative",
+        "n": 2,
+        "box": [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        "polynomial": [
+          [
+            "1/2",
+            [
+              3,
+              1
+            ]
+          ],
+          [
+            "1",
+            [
+              2,
+              2
+            ]
+          ],
+          [
+            "-4/7",
+            [
+              2,
+              1
+            ]
+          ],
+          [
+            "2",
+            [
+              2,
+              0
+            ]
+          ],
+          [
+            "1/2",
+            [
+              1,
+              3
+            ]
+          ],
+          [
+            "-4/7",
+            [
+              1,
+              2
+            ]
+          ],
+          [
+            "204/49",
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            "-16/7",
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            "2",
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            "-16/7",
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            "32/49",
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      "expected": "CERTIFIED_NONNEGATIVE",
+      "result": {
+        "task_sha256": "ebb051b5b2a744f513de641f2db4857cc49cb24830d1cb8994781a4049a48b7d",
+        "status": "CERTIFIED_NONNEGATIVE",
+        "proof": {
+          "op": "square_factor",
+          "factors": [
+            [
+              [
+                "7",
+                [
+                  1,
+                  0
+                ]
+              ],
+              [
+                "7",
+                [
+                  0,
+                  1
+                ]
+              ],
+              [
+                "-4",
+                [
+                  0,
+                  0
+                ]
+              ]
+            ]
+          ],
+          "residual": [
+            [
+              "1/98",
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              "2/49",
+              [
+                0,
+                0
+              ]
+            ]
+          ],
+          "proof": {
+            "op": "bernstein"
+          }
+        },
+        "work": 2
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": false
+    },
+    {
+      "name": "negative2",
+      "task": {
+        "kind": "nonnegative",
+        "n": 2,
+        "box": [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        "polynomial": [
+          [
+            "1",
+            [
+              2,
+              0
+            ]
+          ],
+          [
+            "-8/7",
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            "1",
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            "-2/7",
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            "36/245",
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      "expected": "CERTIFIED_COUNTEREXAMPLE",
+      "result": {
+        "task_sha256": "881cb9accdae289ffbe8f07e84a61820958b7566ad4e0ff63edcc668ecb88438",
+        "status": "CERTIFIED_COUNTEREXAMPLE",
+        "proof": {
+          "op": "witness",
+          "point": [
+            "1/2",
+            "0"
+          ]
+        },
+        "work": 5
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": false
+    },
+    {
+      "name": "nonlinear2",
+      "task": {
+        "kind": "nonlinear",
+        "n": 2,
+        "radius": "1/1000",
+        "field": [
+          [
+            [
+              "1/10",
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              "-3",
+              [
+                1,
+                0
+              ]
+            ],
+            [
+              "5",
+              [
+                0,
+                1
+              ]
+            ]
+          ],
+          [
+            [
+              "1/10",
+              [
+                0,
+                2
+              ]
+            ],
+            [
+              "-3",
+              [
+                0,
+                1
+              ]
+            ]
+          ]
+        ]
+      },
+      "expected": "CERTIFIED_LOCAL_ASYMPTOTIC",
+      "result": {
+        "task_sha256": "81c8a1ef6c78dd378a88184a5a4a042ba41c704ded445ef6f1aeb84c7a8858c3",
+        "status": "CERTIFIED_LOCAL_ASYMPTOTIC",
+        "method": "identity",
+        "P": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "epsilon": "1/2",
+        "tail": "1/2500",
+        "work": 1
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": null
+    },
+    {
+      "name": "inconsistent2",
+      "task": {
+        "kind": "algebra",
+        "n": 2,
+        "equations": [
+          [
+            [
+              "1",
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              "-5",
+              [
+                0,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              "1",
+              [
+                1,
+                0
+              ]
+            ]
+          ]
+        ]
+      },
+      "expected": "CERTIFIED_INCONSISTENT",
+      "result": {
+        "task_sha256": "380f8152a0bbf0e4802b2a179066c296250a9e6ea49e5b418dce8674a8b2c833",
+        "status": "CERTIFIED_INCONSISTENT",
+        "method": "macaulay_combination",
+        "multipliers": [
+          [
+            [
+              "-1/5",
+              [
+                0,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              "1/5",
+              [
+                0,
+                1
+              ]
+            ]
+          ]
+        ],
+        "work": 2
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": null
+    },
+    {
+      "name": "cubic2",
+      "task": {
+        "kind": "linear",
+        "system": {
+          "A": [
+            [
+              0,
+              0,
+              6
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ]
+        }
+      },
+      "expected": "CERTIFIED_NOT_STRICTLY_STABLE",
+      "result": {
+        "task_sha256": "259abd681cacf92667ece1100daa115778e1e9776a23545e5598c82071b73f32",
+        "status": "CERTIFIED_NOT_STRICTLY_STABLE",
+        "method": "routh_hurwitz",
+        "coefficients": [
+          "1",
+          "0",
+          "0",
+          "-6"
+        ],
+        "minors": [
+          "0",
+          "6",
+          "-36"
+        ],
+        "work": 1
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": null
+    },
+    {
+      "name": "discrete2",
+      "task": {
+        "kind": "linear",
+        "system": {
+          "B": [
+            [
+              "1/2",
+              5,
+              0
+            ],
+            [
+              0,
+              "1/3",
+              5
+            ],
+            [
+              0,
+              0,
+              "-1/2"
+            ]
+          ]
+        }
+      },
+      "expected": "CERTIFIED_STABLE",
+      "result": {
+        "task_sha256": "9482dbde161ed5e8047183afed28ce2ce1310da917458784c661e45c27ce057c",
+        "status": "CERTIFIED_STABLE",
+        "method": "routh_hurwitz",
+        "coefficients": [
+          "1",
+          "23/6",
+          "8/3",
+          "1/2"
+        ],
+        "minors": [
+          "23/6",
+          "175/18",
+          "175/36"
+        ],
+        "work": 1
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": null
+    },
+    {
+      "name": "positive3",
+      "task": {
+        "kind": "nonnegative",
+        "n": 2,
+        "box": [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        "polynomial": [
+          [
+            "1",
+            [
+              2,
+              0
+            ]
+          ],
+          [
+            "1",
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            "-2/7",
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            "59/490",
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      "expected": "CERTIFIED_NONNEGATIVE",
+      "result": {
+        "task_sha256": "d8d798f009576b2e15fe62a12a4fa18e06d583dc88f6d7a75817cfed961b9422",
+        "status": "CERTIFIED_NONNEGATIVE",
+        "proof": {
+          "op": "split",
+          "axis": 0,
+          "children": [
+            {
+              "op": "split",
+              "axis": 1,
+              "children": [
+                {
+                  "op": "bernstein"
+                },
+                {
+                  "op": "split",
+                  "axis": 0,
+                  "children": [
+                    {
+                      "op": "bernstein"
+                    },
+                    {
+                      "op": "split",
+                      "axis": 1,
+                      "children": [
+                        {
+                          "op": "bernstein"
+                        },
+                        {
+                          "op": "bernstein"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "split",
+              "axis": 1,
+              "children": [
+                {
+                  "op": "bernstein"
+                },
+                {
+                  "op": "split",
+                  "axis": 0,
+                  "children": [
+                    {
+                      "op": "split",
+                      "axis": 1,
+                      "children": [
+                        {
+                          "op": "bernstein"
+                        },
+                        {
+                          "op": "bernstein"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "bernstein"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "work": 15
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": false
+    },
+    {
+      "name": "zero_set3",
+      "task": {
+        "kind": "nonnegative",
+        "n": 2,
+        "box": [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        "polynomial": [
+          [
+            "1/2",
+            [
+              3,
+              1
+            ]
+          ],
+          [
+            "1",
+            [
+              2,
+              2
+            ]
+          ],
+          [
+            "2",
+            [
+              2,
+              0
+            ]
+          ],
+          [
+            "1/2",
+            [
+              1,
+              3
+            ]
+          ],
+          [
+            "4",
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            "2",
+            [
+              0,
+              2
+            ]
+          ]
+        ]
+      },
+      "expected": "CERTIFIED_NONNEGATIVE",
+      "result": {
+        "task_sha256": "2738df0d34d44adb19db14d049b9dad7b9ca0fdb978d8919b25fc51429869104",
+        "status": "CERTIFIED_NONNEGATIVE",
+        "proof": {
+          "op": "square_factor",
+          "factors": [
+            [
+              [
+                "1",
+                [
+                  1,
+                  0
+                ]
+              ],
+              [
+                "1",
+                [
+                  0,
+                  1
+                ]
+              ]
+            ]
+          ],
+          "residual": [
+            [
+              "1/2",
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              "2",
+              [
+                0,
+                0
+              ]
+            ]
+          ],
+          "proof": {
+            "op": "bernstein"
+          }
+        },
+        "work": 2
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": false
+    },
+    {
+      "name": "negative3",
+      "task": {
+        "kind": "nonnegative",
+        "n": 2,
+        "box": [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        "polynomial": [
+          [
+            "1",
+            [
+              2,
+              0
+            ]
+          ],
+          [
+            "1",
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            "-2/7",
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            "-39/490",
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      "expected": "CERTIFIED_COUNTEREXAMPLE",
+      "result": {
+        "task_sha256": "8b757ad15a2f5ff30827d66b1248c249b266cd38372bdf2a0485a5d2ad7748f7",
+        "status": "CERTIFIED_COUNTEREXAMPLE",
+        "proof": {
+          "op": "witness",
+          "point": [
+            "0",
+            "0"
+          ]
+        },
+        "work": 1
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": false
+    },
+    {
+      "name": "nonlinear3",
+      "task": {
+        "kind": "nonlinear",
+        "n": 2,
+        "radius": "1/1000",
+        "field": [
+          [
+            [
+              "1/10",
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              "-4",
+              [
+                1,
+                0
+              ]
+            ],
+            [
+              "7",
+              [
+                0,
+                1
+              ]
+            ]
+          ],
+          [
+            [
+              "1/10",
+              [
+                0,
+                2
+              ]
+            ],
+            [
+              "-2",
+              [
+                0,
+                1
+              ]
+            ]
+          ]
+        ]
+      },
+      "expected": "CERTIFIED_LOCAL_ASYMPTOTIC",
+      "result": {
+        "task_sha256": "b7d5ac1b176d212c5ada05085c7544b46993b3ac90375feed34cf6f1f7493ae9",
+        "status": "CERTIFIED_LOCAL_ASYMPTOTIC",
+        "method": "linearized_lyapunov",
+        "P": [
+          [
+            "1/8",
+            "7/48"
+          ],
+          [
+            "7/48",
+            "73/96"
+          ]
+        ],
+        "epsilon": "1/2",
+        "tail": "113/480000",
+        "work": 2
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": null
+    },
+    {
+      "name": "inconsistent3",
+      "task": {
+        "kind": "algebra",
+        "n": 2,
+        "equations": [
+          [
+            [
+              "1",
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              "-4",
+              [
+                0,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              "1",
+              [
+                1,
+                0
+              ]
+            ]
+          ]
+        ]
+      },
+      "expected": "CERTIFIED_INCONSISTENT",
+      "result": {
+        "task_sha256": "e291f6d8de83678b784de7b8c0ab960e0e2b9f49544baac5295947005682daea",
+        "status": "CERTIFIED_INCONSISTENT",
+        "method": "macaulay_combination",
+        "multipliers": [
+          [
+            [
+              "-1/4",
+              [
+                0,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              "1/4",
+              [
+                0,
+                1
+              ]
+            ]
+          ]
+        ],
+        "work": 2
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": null
+    },
+    {
+      "name": "cubic3",
+      "task": {
+        "kind": "linear",
+        "system": {
+          "A": [
+            [
+              0,
+              0,
+              5
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ]
+        }
+      },
+      "expected": "CERTIFIED_NOT_STRICTLY_STABLE",
+      "result": {
+        "task_sha256": "8b6eee036626599fd1f8c8637aff5b94baf833e3ca045cd1f8548eb26c1dd1e2",
+        "status": "CERTIFIED_NOT_STRICTLY_STABLE",
+        "method": "routh_hurwitz",
+        "coefficients": [
+          "1",
+          "0",
+          "0",
+          "-5"
+        ],
+        "minors": [
+          "0",
+          "5",
+          "-25"
+        ],
+        "work": 1
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": null
+    },
+    {
+      "name": "discrete3",
+      "task": {
+        "kind": "linear",
+        "system": {
+          "B": [
+            [
+              "1/2",
+              4,
+              0
+            ],
+            [
+              0,
+              "1/3",
+              4
+            ],
+            [
+              0,
+              0,
+              "-1/2"
+            ]
+          ]
+        }
+      },
+      "expected": "CERTIFIED_STABLE",
+      "result": {
+        "task_sha256": "8fd6bba45abd087ac9567f736b52cf5b2f0ed64c3c3a3d9439ab1aba598ab4bd",
+        "status": "CERTIFIED_STABLE",
+        "method": "routh_hurwitz",
+        "coefficients": [
+          "1",
+          "23/6",
+          "8/3",
+          "1/2"
+        ],
+        "minors": [
+          "23/6",
+          "175/18",
+          "175/36"
+        ],
+        "work": 1
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": null
+    },
+    {
+      "name": "positive4",
+      "task": {
+        "kind": "nonnegative",
+        "n": 2,
+        "box": [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        "polynomial": [
+          [
+            "1",
+            [
+              2,
+              0
+            ]
+          ],
+          [
+            "-2/7",
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            "1",
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            "-4/7",
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            "247/980",
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      "expected": "CERTIFIED_NONNEGATIVE",
+      "result": {
+        "task_sha256": "59e4170accbb523f1cea1f9200ce833c77579906af229d2c51a22992f0796a51",
+        "status": "CERTIFIED_NONNEGATIVE",
+        "proof": {
+          "op": "split",
+          "axis": 0,
+          "children": [
+            {
+              "op": "split",
+              "axis": 1,
+              "children": [
+                {
+                  "op": "bernstein"
+                },
+                {
+                  "op": "split",
+                  "axis": 0,
+                  "children": [
+                    {
+                      "op": "bernstein"
+                    },
+                    {
+                      "op": "split",
+                      "axis": 1,
+                      "children": [
+                        {
+                          "op": "bernstein"
+                        },
+                        {
+                          "op": "bernstein"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "split",
+              "axis": 1,
+              "children": [
+                {
+                  "op": "bernstein"
+                },
+                {
+                  "op": "split",
+                  "axis": 0,
+                  "children": [
+                    {
+                      "op": "split",
+                      "axis": 1,
+                      "children": [
+                        {
+                          "op": "bernstein"
+                        },
+                        {
+                          "op": "bernstein"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "bernstein"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "work": 15
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": false
+    },
+    {
+      "name": "zero_set4",
+      "task": {
+        "kind": "nonnegative",
+        "n": 2,
+        "box": [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        "polynomial": [
+          [
+            "1/2",
+            [
+              3,
+              1
+            ]
+          ],
+          [
+            "1",
+            [
+              2,
+              2
+            ]
+          ],
+          [
+            "-1/7",
+            [
+              2,
+              1
+            ]
+          ],
+          [
+            "2",
+            [
+              2,
+              0
+            ]
+          ],
+          [
+            "1/2",
+            [
+              1,
+              3
+            ]
+          ],
+          [
+            "-1/7",
+            [
+              1,
+              2
+            ]
+          ],
+          [
+            "393/98",
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            "-4/7",
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            "2",
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            "-4/7",
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            "2/49",
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      "expected": "CERTIFIED_NONNEGATIVE",
+      "result": {
+        "task_sha256": "ad1032a1d1f282d7aebf0d465effeaa3b852da314b417323b85cb2fddbd75582",
+        "status": "CERTIFIED_NONNEGATIVE",
+        "proof": {
+          "op": "square_factor",
+          "factors": [
+            [
+              [
+                "7",
+                [
+                  1,
+                  0
+                ]
+              ],
+              [
+                "7",
+                [
+                  0,
+                  1
+                ]
+              ],
+              [
+                "-1",
+                [
+                  0,
+                  0
+                ]
+              ]
+            ]
+          ],
+          "residual": [
+            [
+              "1/98",
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              "2/49",
+              [
+                0,
+                0
+              ]
+            ]
+          ],
+          "proof": {
+            "op": "bernstein"
+          }
+        },
+        "work": 2
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": false
+    },
+    {
+      "name": "negative4",
+      "task": {
+        "kind": "nonnegative",
+        "n": 2,
+        "box": [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        "polynomial": [
+          [
+            "1",
+            [
+              2,
+              0
+            ]
+          ],
+          [
+            "-2/7",
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            "1",
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            "-4/7",
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            "-47/980",
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      "expected": "CERTIFIED_COUNTEREXAMPLE",
+      "result": {
+        "task_sha256": "12fb75e1fe632d30c7ce565db065c5716559867d55211a48012132a31772f551",
+        "status": "CERTIFIED_COUNTEREXAMPLE",
+        "proof": {
+          "op": "witness",
+          "point": [
+            "0",
+            "0"
+          ]
+        },
+        "work": 1
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": false
+    },
+    {
+      "name": "nonlinear4",
+      "task": {
+        "kind": "nonlinear",
+        "n": 2,
+        "radius": "1/1000",
+        "field": [
+          [
+            [
+              "1/10",
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              "-1",
+              [
+                1,
+                0
+              ]
+            ],
+            [
+              "4",
+              [
+                0,
+                1
+              ]
+            ]
+          ],
+          [
+            [
+              "1/10",
+              [
+                0,
+                2
+              ]
+            ],
+            [
+              "-3",
+              [
+                0,
+                1
+              ]
+            ]
+          ]
+        ]
+      },
+      "expected": "CERTIFIED_LOCAL_ASYMPTOTIC",
+      "result": {
+        "task_sha256": "0cc2c846d4c2e40216171df49604a4ccab57309df40378704a941537ada41ca6",
+        "status": "CERTIFIED_LOCAL_ASYMPTOTIC",
+        "method": "linearized_lyapunov",
+        "P": [
+          [
+            "1/2",
+            "1/2"
+          ],
+          [
+            "1/2",
+            "5/6"
+          ]
+        ],
+        "epsilon": "1/2",
+        "tail": "7/15000",
+        "work": 2
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": null
+    },
+    {
+      "name": "inconsistent4",
+      "task": {
+        "kind": "algebra",
+        "n": 2,
+        "equations": [
+          [
+            [
+              "1",
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              "-5",
+              [
+                0,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              "1",
+              [
+                1,
+                0
+              ]
+            ]
+          ]
+        ]
+      },
+      "expected": "CERTIFIED_INCONSISTENT",
+      "result": {
+        "task_sha256": "380f8152a0bbf0e4802b2a179066c296250a9e6ea49e5b418dce8674a8b2c833",
+        "status": "CERTIFIED_INCONSISTENT",
+        "method": "macaulay_combination",
+        "multipliers": [
+          [
+            [
+              "-1/5",
+              [
+                0,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              "1/5",
+              [
+                0,
+                1
+              ]
+            ]
+          ]
+        ],
+        "work": 2
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": null
+    },
+    {
+      "name": "cubic4",
+      "task": {
+        "kind": "linear",
+        "system": {
+          "A": [
+            [
+              0,
+              0,
+              6
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ]
+        }
+      },
+      "expected": "CERTIFIED_NOT_STRICTLY_STABLE",
+      "result": {
+        "task_sha256": "259abd681cacf92667ece1100daa115778e1e9776a23545e5598c82071b73f32",
+        "status": "CERTIFIED_NOT_STRICTLY_STABLE",
+        "method": "routh_hurwitz",
+        "coefficients": [
+          "1",
+          "0",
+          "0",
+          "-6"
+        ],
+        "minors": [
+          "0",
+          "6",
+          "-36"
+        ],
+        "work": 1
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": null
+    },
+    {
+      "name": "discrete4",
+      "task": {
+        "kind": "linear",
+        "system": {
+          "B": [
+            [
+              "1/2",
+              5,
+              0
+            ],
+            [
+              0,
+              "1/3",
+              5
+            ],
+            [
+              0,
+              0,
+              "-1/2"
+            ]
+          ]
+        }
+      },
+      "expected": "CERTIFIED_STABLE",
+      "result": {
+        "task_sha256": "9482dbde161ed5e8047183afed28ce2ce1310da917458784c661e45c27ce057c",
+        "status": "CERTIFIED_STABLE",
+        "method": "routh_hurwitz",
+        "coefficients": [
+          "1",
+          "23/6",
+          "8/3",
+          "1/2"
+        ],
+        "minors": [
+          "23/6",
+          "175/18",
+          "175/36"
+        ],
+        "work": 1
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": null
+    },
+    {
+      "name": "positive5",
+      "task": {
+        "kind": "nonnegative",
+        "n": 2,
+        "box": [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        "polynomial": [
+          [
+            "1",
+            [
+              2,
+              0
+            ]
+          ],
+          [
+            "-4/7",
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            "1",
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            "-10/7",
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            "165/196",
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      "expected": "CERTIFIED_NONNEGATIVE",
+      "result": {
+        "task_sha256": "42af30f7a46a0ed130753de44270de6c79223ac0b67dd7937386eaa68bf2edd5",
+        "status": "CERTIFIED_NONNEGATIVE",
+        "proof": {
+          "op": "split",
+          "axis": 0,
+          "children": [
+            {
+              "op": "split",
+              "axis": 1,
+              "children": [
+                {
+                  "op": "bernstein"
+                },
+                {
+                  "op": "bernstein"
+                }
+              ]
+            },
+            {
+              "op": "split",
+              "axis": 1,
+              "children": [
+                {
+                  "op": "bernstein"
+                },
+                {
+                  "op": "split",
+                  "axis": 0,
+                  "children": [
+                    {
+                      "op": "split",
+                      "axis": 1,
+                      "children": [
+                        {
+                          "op": "bernstein"
+                        },
+                        {
+                          "op": "bernstein"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "bernstein"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "work": 11
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": false
+    },
+    {
+      "name": "zero_set5",
+      "task": {
+        "kind": "nonnegative",
+        "n": 2,
+        "box": [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        "polynomial": [
+          [
+            "1/2",
+            [
+              3,
+              1
+            ]
+          ],
+          [
+            "1",
+            [
+              2,
+              2
+            ]
+          ],
+          [
+            "-2/7",
+            [
+              2,
+              1
+            ]
+          ],
+          [
+            "2",
+            [
+              2,
+              0
+            ]
+          ],
+          [
+            "1/2",
+            [
+              1,
+              3
+            ]
+          ],
+          [
+            "-2/7",
+            [
+              1,
+              2
+            ]
+          ],
+          [
+            "198/49",
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            "-8/7",
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            "2",
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            "-8/7",
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            "8/49",
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      "expected": "CERTIFIED_NONNEGATIVE",
+      "result": {
+        "task_sha256": "1e91e4f9b7bb3090e74fe9138dc30922427f79c18f9278bf6ffa435ce287c76d",
+        "status": "CERTIFIED_NONNEGATIVE",
+        "proof": {
+          "op": "square_factor",
+          "factors": [
+            [
+              [
+                "7",
+                [
+                  1,
+                  0
+                ]
+              ],
+              [
+                "7",
+                [
+                  0,
+                  1
+                ]
+              ],
+              [
+                "-2",
+                [
+                  0,
+                  0
+                ]
+              ]
+            ]
+          ],
+          "residual": [
+            [
+              "1/98",
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              "2/49",
+              [
+                0,
+                0
+              ]
+            ]
+          ],
+          "proof": {
+            "op": "bernstein"
+          }
+        },
+        "work": 2
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": false
+    },
+    {
+      "name": "negative5",
+      "task": {
+        "kind": "nonnegative",
+        "n": 2,
+        "box": [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        "polynomial": [
+          [
+            "1",
+            [
+              2,
+              0
+            ]
+          ],
+          [
+            "-4/7",
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            "1",
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            "-10/7",
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            "67/196",
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      "expected": "CERTIFIED_COUNTEREXAMPLE",
+      "result": {
+        "task_sha256": "165f01a0306c2d7bcb22c14fcf8f9ac4e612dc4345d6a9bd604962e05a89bbce",
+        "status": "CERTIFIED_COUNTEREXAMPLE",
+        "proof": {
+          "op": "witness",
+          "point": [
+            "0",
+            "1"
+          ]
+        },
+        "work": 2
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": false
+    },
+    {
+      "name": "nonlinear5",
+      "task": {
+        "kind": "nonlinear",
+        "n": 2,
+        "radius": "1/1000",
+        "field": [
+          [
+            [
+              "1/10",
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              "-5",
+              [
+                1,
+                0
+              ]
+            ],
+            [
+              "6",
+              [
+                0,
+                1
+              ]
+            ]
+          ],
+          [
+            [
+              "1/10",
+              [
+                0,
+                2
+              ]
+            ],
+            [
+              "-4",
+              [
+                0,
+                1
+              ]
+            ]
+          ]
+        ]
+      },
+      "expected": "CERTIFIED_LOCAL_ASYMPTOTIC",
+      "result": {
+        "task_sha256": "64d69bf89b450b5b19f583f5f32055586d068cd70b8a84c5fdbabdfacbbd26d4",
+        "status": "CERTIFIED_LOCAL_ASYMPTOTIC",
+        "method": "identity",
+        "P": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "epsilon": "1",
+        "tail": "1/2500",
+        "work": 1
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": null
+    },
+    {
+      "name": "inconsistent5",
+      "task": {
+        "kind": "algebra",
+        "n": 2,
+        "equations": [
+          [
+            [
+              "1",
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              "-1",
+              [
+                0,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              "1",
+              [
+                1,
+                0
+              ]
+            ]
+          ]
+        ]
+      },
+      "expected": "CERTIFIED_INCONSISTENT",
+      "result": {
+        "task_sha256": "0505eaa024b44d1105474b6c6dfd19c5640c06fc00db913410823e61fb54a84f",
+        "status": "CERTIFIED_INCONSISTENT",
+        "method": "macaulay_combination",
+        "multipliers": [
+          [
+            [
+              "-1",
+              [
+                0,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              "1",
+              [
+                0,
+                1
+              ]
+            ]
+          ]
+        ],
+        "work": 2
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": null
+    },
+    {
+      "name": "cubic5",
+      "task": {
+        "kind": "linear",
+        "system": {
+          "A": [
+            [
+              0,
+              0,
+              2
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ]
+        }
+      },
+      "expected": "CERTIFIED_NOT_STRICTLY_STABLE",
+      "result": {
+        "task_sha256": "4e2914264819dc66b194f5323beb276af43900d715e25548539cc08423cf40ea",
+        "status": "CERTIFIED_NOT_STRICTLY_STABLE",
+        "method": "routh_hurwitz",
+        "coefficients": [
+          "1",
+          "0",
+          "0",
+          "-2"
+        ],
+        "minors": [
+          "0",
+          "2",
+          "-4"
+        ],
+        "work": 1
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": null
+    },
+    {
+      "name": "discrete5",
+      "task": {
+        "kind": "linear",
+        "system": {
+          "B": [
+            [
+              "1/2",
+              1,
+              0
+            ],
+            [
+              0,
+              "1/3",
+              1
+            ],
+            [
+              0,
+              0,
+              "-1/2"
+            ]
+          ]
+        }
+      },
+      "expected": "CERTIFIED_STABLE",
+      "result": {
+        "task_sha256": "3c3e68b31e218cd1c31d62855193152cb51068aabe45f613f27f50e7770c16f6",
+        "status": "CERTIFIED_STABLE",
+        "method": "routh_hurwitz",
+        "coefficients": [
+          "1",
+          "23/6",
+          "8/3",
+          "1/2"
+        ],
+        "minors": [
+          "23/6",
+          "175/18",
+          "175/36"
+        ],
+        "work": 1
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": null
+    },
+    {
+      "name": "positive6",
+      "task": {
+        "kind": "nonnegative",
+        "n": 2,
+        "box": [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        "polynomial": [
+          [
+            "1",
+            [
+              2,
+              0
+            ]
+          ],
+          [
+            "-10/7",
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            "1",
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            "-6/7",
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            "389/490",
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      "expected": "CERTIFIED_NONNEGATIVE",
+      "result": {
+        "task_sha256": "f6c4b69b06b9071a18397bb86a8664b4195ffac48ad943f28b16abe1c4c70d77",
+        "status": "CERTIFIED_NONNEGATIVE",
+        "proof": {
+          "op": "split",
+          "axis": 0,
+          "children": [
+            {
+              "op": "split",
+              "axis": 1,
+              "children": [
+                {
+                  "op": "bernstein"
+                },
+                {
+                  "op": "bernstein"
+                }
+              ]
+            },
+            {
+              "op": "split",
+              "axis": 1,
+              "children": [
+                {
+                  "op": "bernstein"
+                },
+                {
+                  "op": "split",
+                  "axis": 0,
+                  "children": [
+                    {
+                      "op": "split",
+                      "axis": 1,
+                      "children": [
+                        {
+                          "op": "bernstein"
+                        },
+                        {
+                          "op": "bernstein"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "split",
+                      "axis": 1,
+                      "children": [
+                        {
+                          "op": "bernstein"
+                        },
+                        {
+                          "op": "bernstein"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "work": 13
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": false
+    },
+    {
+      "name": "zero_set6",
+      "task": {
+        "kind": "nonnegative",
+        "n": 2,
+        "box": [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        "polynomial": [
+          [
+            "1/2",
+            [
+              3,
+              1
+            ]
+          ],
+          [
+            "1",
+            [
+              2,
+              2
+            ]
+          ],
+          [
+            "-5/7",
+            [
+              2,
+              1
+            ]
+          ],
+          [
+            "2",
+            [
+              2,
+              0
+            ]
+          ],
+          [
+            "1/2",
+            [
+              1,
+              3
+            ]
+          ],
+          [
+            "-5/7",
+            [
+              1,
+              2
+            ]
+          ],
+          [
+            "417/98",
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            "-20/7",
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            "2",
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            "-20/7",
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            "50/49",
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      "expected": "CERTIFIED_NONNEGATIVE",
+      "result": {
+        "task_sha256": "ea92ab108c1fab149d0acd9202f8f99f0992c2ba1053e9f56e5baafcf14dd41a",
+        "status": "CERTIFIED_NONNEGATIVE",
+        "proof": {
+          "op": "square_factor",
+          "factors": [
+            [
+              [
+                "7",
+                [
+                  1,
+                  0
+                ]
+              ],
+              [
+                "7",
+                [
+                  0,
+                  1
+                ]
+              ],
+              [
+                "-5",
+                [
+                  0,
+                  0
+                ]
+              ]
+            ]
+          ],
+          "residual": [
+            [
+              "1/98",
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              "2/49",
+              [
+                0,
+                0
+              ]
+            ]
+          ],
+          "proof": {
+            "op": "bernstein"
+          }
+        },
+        "work": 2
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": false
+    },
+    {
+      "name": "negative6",
+      "task": {
+        "kind": "nonnegative",
+        "n": 2,
+        "box": [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        "polynomial": [
+          [
+            "1",
+            [
+              2,
+              0
+            ]
+          ],
+          [
+            "-10/7",
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            "1",
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            "-6/7",
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            "291/490",
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      "expected": "CERTIFIED_COUNTEREXAMPLE",
+      "result": {
+        "task_sha256": "cfa8ad1144a4c79b53e64aac958b436a6656428fae03abddff3de1e0e92dbc24",
+        "status": "CERTIFIED_COUNTEREXAMPLE",
+        "proof": {
+          "op": "witness",
+          "point": [
+            "1/2",
+            "1/2"
+          ]
+        },
+        "work": 9
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": false
+    },
+    {
+      "name": "nonlinear6",
+      "task": {
+        "kind": "nonlinear",
+        "n": 2,
+        "radius": "1/1000",
+        "field": [
+          [
+            [
+              "1/10",
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              "-5",
+              [
+                1,
+                0
+              ]
+            ],
+            [
+              "6",
+              [
+                0,
+                1
+              ]
+            ]
+          ],
+          [
+            [
+              "1/10",
+              [
+                0,
+                2
+              ]
+            ],
+            [
+              "-1",
+              [
+                0,
+                1
+              ]
+            ]
+          ]
+        ]
+      },
+      "expected": "CERTIFIED_LOCAL_ASYMPTOTIC",
+      "result": {
+        "task_sha256": "5c3404e5a16810ddc4c507c2846859704536dd23a4ee3c4c012a3499300434f6",
+        "status": "CERTIFIED_LOCAL_ASYMPTOTIC",
+        "method": "linearized_lyapunov",
+        "P": [
+          [
+            "1/10",
+            "1/10"
+          ],
+          [
+            "1/10",
+            "11/10"
+          ]
+        ],
+        "epsilon": "1/2",
+        "tail": "7/25000",
+        "work": 2
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": null
+    },
+    {
+      "name": "inconsistent6",
+      "task": {
+        "kind": "algebra",
+        "n": 2,
+        "equations": [
+          [
+            [
+              "1",
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              "-6",
+              [
+                0,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              "1",
+              [
+                1,
+                0
+              ]
+            ]
+          ]
+        ]
+      },
+      "expected": "CERTIFIED_INCONSISTENT",
+      "result": {
+        "task_sha256": "019651bdac32013230d44f0753cf1b3be6f9065ee183ed79287c2160c278efad",
+        "status": "CERTIFIED_INCONSISTENT",
+        "method": "macaulay_combination",
+        "multipliers": [
+          [
+            [
+              "-1/6",
+              [
+                0,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              "1/6",
+              [
+                0,
+                1
+              ]
+            ]
+          ]
+        ],
+        "work": 2
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": null
+    },
+    {
+      "name": "cubic6",
+      "task": {
+        "kind": "linear",
+        "system": {
+          "A": [
+            [
+              0,
+              0,
+              7
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ]
+        }
+      },
+      "expected": "CERTIFIED_NOT_STRICTLY_STABLE",
+      "result": {
+        "task_sha256": "9ae82d35ee2884a26731a76ed3fb102fd55b9f14960f48f05cb42080ed85edf8",
+        "status": "CERTIFIED_NOT_STRICTLY_STABLE",
+        "method": "routh_hurwitz",
+        "coefficients": [
+          "1",
+          "0",
+          "0",
+          "-7"
+        ],
+        "minors": [
+          "0",
+          "7",
+          "-49"
+        ],
+        "work": 1
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": null
+    },
+    {
+      "name": "discrete6",
+      "task": {
+        "kind": "linear",
+        "system": {
+          "B": [
+            [
+              "1/2",
+              6,
+              0
+            ],
+            [
+              0,
+              "1/3",
+              6
+            ],
+            [
+              0,
+              0,
+              "-1/2"
+            ]
+          ]
+        }
+      },
+      "expected": "CERTIFIED_STABLE",
+      "result": {
+        "task_sha256": "acd06a32818344f91b5a3a44418e4a6af7f687ba56ba5167ea3fd3ba4818a8c0",
+        "status": "CERTIFIED_STABLE",
+        "method": "routh_hurwitz",
+        "coefficients": [
+          "1",
+          "23/6",
+          "8/3",
+          "1/2"
+        ],
+        "minors": [
+          "23/6",
+          "175/18",
+          "175/36"
+        ],
+        "work": 1
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": null
+    },
+    {
+      "name": "positive7",
+      "task": {
+        "kind": "nonnegative",
+        "n": 2,
+        "box": [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        "polynomial": [
+          [
+            "1",
+            [
+              2,
+              0
+            ]
+          ],
+          [
+            "-6/7",
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            "1",
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            "-6/7",
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            "121/196",
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      "expected": "CERTIFIED_NONNEGATIVE",
+      "result": {
+        "task_sha256": "954678dc9ab9a8e692779696e314f668eeb3d10aa3186e290e77531a3f7afa03",
+        "status": "CERTIFIED_NONNEGATIVE",
+        "proof": {
+          "op": "split",
+          "axis": 0,
+          "children": [
+            {
+              "op": "split",
+              "axis": 1,
+              "children": [
+                {
+                  "op": "bernstein"
+                },
+                {
+                  "op": "bernstein"
+                }
+              ]
+            },
+            {
+              "op": "split",
+              "axis": 1,
+              "children": [
+                {
+                  "op": "bernstein"
+                },
+                {
+                  "op": "split",
+                  "axis": 0,
+                  "children": [
+                    {
+                      "op": "split",
+                      "axis": 1,
+                      "children": [
+                        {
+                          "op": "bernstein"
+                        },
+                        {
+                          "op": "bernstein"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "bernstein"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "work": 11
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": false
+    },
+    {
+      "name": "zero_set7",
+      "task": {
+        "kind": "nonnegative",
+        "n": 2,
+        "box": [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        "polynomial": [
+          [
+            "1/2",
+            [
+              3,
+              1
+            ]
+          ],
+          [
+            "1",
+            [
+              2,
+              2
+            ]
+          ],
+          [
+            "-3/7",
+            [
+              2,
+              1
+            ]
+          ],
+          [
+            "2",
+            [
+              2,
+              0
+            ]
+          ],
+          [
+            "1/2",
+            [
+              1,
+              3
+            ]
+          ],
+          [
+            "-3/7",
+            [
+              1,
+              2
+            ]
+          ],
+          [
+            "401/98",
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            "-12/7",
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            "2",
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            "-12/7",
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            "18/49",
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      "expected": "CERTIFIED_NONNEGATIVE",
+      "result": {
+        "task_sha256": "16ca2189736e5912c6bccfd14ea8800a72e42eb8a8b73725a3fc19d71855ff07",
+        "status": "CERTIFIED_NONNEGATIVE",
+        "proof": {
+          "op": "square_factor",
+          "factors": [
+            [
+              [
+                "7",
+                [
+                  1,
+                  0
+                ]
+              ],
+              [
+                "7",
+                [
+                  0,
+                  1
+                ]
+              ],
+              [
+                "-3",
+                [
+                  0,
+                  0
+                ]
+              ]
+            ]
+          ],
+          "residual": [
+            [
+              "1/98",
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              "2/49",
+              [
+                0,
+                0
+              ]
+            ]
+          ],
+          "proof": {
+            "op": "bernstein"
+          }
+        },
+        "work": 2
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": false
+    },
+    {
+      "name": "negative7",
+      "task": {
+        "kind": "nonnegative",
+        "n": 2,
+        "box": [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        "polynomial": [
+          [
+            "1",
+            [
+              2,
+              0
+            ]
+          ],
+          [
+            "-6/7",
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            "1",
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            "-6/7",
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            "23/196",
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      "expected": "CERTIFIED_COUNTEREXAMPLE",
+      "result": {
+        "task_sha256": "9f8947de5237a29c9eeb4e02ee89c0ca6b34fbce2d64c0dea53b2aadd40ba17f",
+        "status": "CERTIFIED_COUNTEREXAMPLE",
+        "proof": {
+          "op": "witness",
+          "point": [
+            "0",
+            "1/2"
+          ]
+        },
+        "work": 7
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": false
+    },
+    {
+      "name": "nonlinear7",
+      "task": {
+        "kind": "nonlinear",
+        "n": 2,
+        "radius": "1/1000",
+        "field": [
+          [
+            [
+              "1/10",
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              "-5",
+              [
+                1,
+                0
+              ]
+            ],
+            [
+              "9",
+              [
+                0,
+                1
+              ]
+            ]
+          ],
+          [
+            [
+              "1/10",
+              [
+                0,
+                2
+              ]
+            ],
+            [
+              "-4",
+              [
+                0,
+                1
+              ]
+            ]
+          ]
+        ]
+      },
+      "expected": "CERTIFIED_LOCAL_ASYMPTOTIC",
+      "result": {
+        "task_sha256": "976bed60c75ec3594587256b4d970059dd488d48a2d387015454d45921f6b7c3",
+        "status": "CERTIFIED_LOCAL_ASYMPTOTIC",
+        "method": "linearized_lyapunov",
+        "P": [
+          [
+            "1/10",
+            "1/10"
+          ],
+          [
+            "1/10",
+            "7/20"
+          ]
+        ],
+        "epsilon": "1/2",
+        "tail": "13/100000",
+        "work": 2
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": null
+    },
+    {
+      "name": "inconsistent7",
+      "task": {
+        "kind": "algebra",
+        "n": 2,
+        "equations": [
+          [
+            [
+              "1",
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              "-7",
+              [
+                0,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              "1",
+              [
+                1,
+                0
+              ]
+            ]
+          ]
+        ]
+      },
+      "expected": "CERTIFIED_INCONSISTENT",
+      "result": {
+        "task_sha256": "8c6142346462428392ec3d42f1fd10fdbde46d1bb5f939a7d482e0cd7029a5a2",
+        "status": "CERTIFIED_INCONSISTENT",
+        "method": "macaulay_combination",
+        "multipliers": [
+          [
+            [
+              "-1/7",
+              [
+                0,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              "1/7",
+              [
+                0,
+                1
+              ]
+            ]
+          ]
+        ],
+        "work": 2
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": null
+    },
+    {
+      "name": "cubic7",
+      "task": {
+        "kind": "linear",
+        "system": {
+          "A": [
+            [
+              0,
+              0,
+              8
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ]
+        }
+      },
+      "expected": "CERTIFIED_NOT_STRICTLY_STABLE",
+      "result": {
+        "task_sha256": "a7b0f0af308af76203c6c3fd1c650593222dd09cff14e0bc54ffeda68485c234",
+        "status": "CERTIFIED_NOT_STRICTLY_STABLE",
+        "method": "routh_hurwitz",
+        "coefficients": [
+          "1",
+          "0",
+          "0",
+          "-8"
+        ],
+        "minors": [
+          "0",
+          "8",
+          "-64"
+        ],
+        "work": 1
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": null
+    },
+    {
+      "name": "discrete7",
+      "task": {
+        "kind": "linear",
+        "system": {
+          "B": [
+            [
+              "1/2",
+              7,
+              0
+            ],
+            [
+              0,
+              "1/3",
+              7
+            ],
+            [
+              0,
+              0,
+              "-1/2"
+            ]
+          ]
+        }
+      },
+      "expected": "CERTIFIED_STABLE",
+      "result": {
+        "task_sha256": "59788ad6697d105bfcb7573671302e643b5624c5f30b94ed896bebfee92ab5a3",
+        "status": "CERTIFIED_STABLE",
+        "method": "routh_hurwitz",
+        "coefficients": [
+          "1",
+          "23/6",
+          "8/3",
+          "1/2"
+        ],
+        "minors": [
+          "23/6",
+          "175/18",
+          "175/36"
+        ],
+        "work": 1
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": null
+    },
+    {
+      "name": "positive8",
+      "task": {
+        "kind": "nonnegative",
+        "n": 2,
+        "box": [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        "polynomial": [
+          [
+            "1",
+            [
+              2,
+              0
+            ]
+          ],
+          [
+            "8/7",
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            "1",
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            "-2/7",
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            "487/980",
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      "expected": "CERTIFIED_NONNEGATIVE",
+      "result": {
+        "task_sha256": "a9409cd95330ab61c734753c2b24cd0fc6ebc2cf3c4ff0909687fbc78bf14c62",
+        "status": "CERTIFIED_NONNEGATIVE",
+        "proof": {
+          "op": "split",
+          "axis": 0,
+          "children": [
+            {
+              "op": "split",
+              "axis": 1,
+              "children": [
+                {
+                  "op": "split",
+                  "axis": 0,
+                  "children": [
+                    {
+                      "op": "bernstein"
+                    },
+                    {
+                      "op": "bernstein"
+                    }
+                  ]
+                },
+                {
+                  "op": "split",
+                  "axis": 0,
+                  "children": [
+                    {
+                      "op": "split",
+                      "axis": 1,
+                      "children": [
+                        {
+                          "op": "bernstein"
+                        },
+                        {
+                          "op": "bernstein"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "bernstein"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "split",
+              "axis": 1,
+              "children": [
+                {
+                  "op": "bernstein"
+                },
+                {
+                  "op": "bernstein"
+                }
+              ]
+            }
+          ]
+        },
+        "work": 13
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": false
+    },
+    {
+      "name": "zero_set8",
+      "task": {
+        "kind": "nonnegative",
+        "n": 2,
+        "box": [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        "polynomial": [
+          [
+            "1/2",
+            [
+              3,
+              1
+            ]
+          ],
+          [
+            "1",
+            [
+              2,
+              2
+            ]
+          ],
+          [
+            "4/7",
+            [
+              2,
+              1
+            ]
+          ],
+          [
+            "2",
+            [
+              2,
+              0
+            ]
+          ],
+          [
+            "1/2",
+            [
+              1,
+              3
+            ]
+          ],
+          [
+            "4/7",
+            [
+              1,
+              2
+            ]
+          ],
+          [
+            "204/49",
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            "16/7",
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            "2",
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            "16/7",
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            "32/49",
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      "expected": "CERTIFIED_NONNEGATIVE",
+      "result": {
+        "task_sha256": "2fff6db71a65272799f1b78f6a7e81fba7eb1aeb85f75c413f324b467c5f5275",
+        "status": "CERTIFIED_NONNEGATIVE",
+        "proof": {
+          "op": "square_factor",
+          "factors": [
+            [
+              [
+                "7",
+                [
+                  1,
+                  0
+                ]
+              ],
+              [
+                "7",
+                [
+                  0,
+                  1
+                ]
+              ],
+              [
+                "4",
+                [
+                  0,
+                  0
+                ]
+              ]
+            ]
+          ],
+          "residual": [
+            [
+              "1/98",
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              "2/49",
+              [
+                0,
+                0
+              ]
+            ]
+          ],
+          "proof": {
+            "op": "bernstein"
+          }
+        },
+        "work": 2
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": false
+    },
+    {
+      "name": "negative8",
+      "task": {
+        "kind": "nonnegative",
+        "n": 2,
+        "box": [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        "polynomial": [
+          [
+            "1",
+            [
+              2,
+              0
+            ]
+          ],
+          [
+            "8/7",
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            "1",
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            "-2/7",
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            "193/980",
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      "expected": "CERTIFIED_COUNTEREXAMPLE",
+      "result": {
+        "task_sha256": "26077cf01f393a8aaaddc2a746d64cd530f9787403d585343fe80d7a1bbc633c",
+        "status": "CERTIFIED_COUNTEREXAMPLE",
+        "proof": {
+          "op": "witness",
+          "point": [
+            "-1/2",
+            "0"
+          ]
+        },
+        "work": 2
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": false
+    },
+    {
+      "name": "nonlinear8",
+      "task": {
+        "kind": "nonlinear",
+        "n": 2,
+        "radius": "1/1000",
+        "field": [
+          [
+            [
+              "1/10",
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              "-1",
+              [
+                1,
+                0
+              ]
+            ],
+            [
+              "8",
+              [
+                0,
+                1
+              ]
+            ]
+          ],
+          [
+            [
+              "1/10",
+              [
+                0,
+                2
+              ]
+            ],
+            [
+              "-3",
+              [
+                0,
+                1
+              ]
+            ]
+          ]
+        ]
+      },
+      "expected": "CERTIFIED_LOCAL_ASYMPTOTIC",
+      "result": {
+        "task_sha256": "0deed1884b80838d0c64cd7c371a7946d4d4a0e6c037b99bcfe3cedcf3435def",
+        "status": "CERTIFIED_LOCAL_ASYMPTOTIC",
+        "method": "linearized_lyapunov",
+        "P": [
+          [
+            "1/2",
+            "1"
+          ],
+          [
+            "1",
+            "17/6"
+          ]
+        ],
+        "epsilon": "1/2",
+        "tail": "2/1875",
+        "work": 2
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": null
+    },
+    {
+      "name": "inconsistent8",
+      "task": {
+        "kind": "algebra",
+        "n": 2,
+        "equations": [
+          [
+            [
+              "1",
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              "-1",
+              [
+                0,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              "1",
+              [
+                1,
+                0
+              ]
+            ]
+          ]
+        ]
+      },
+      "expected": "CERTIFIED_INCONSISTENT",
+      "result": {
+        "task_sha256": "0505eaa024b44d1105474b6c6dfd19c5640c06fc00db913410823e61fb54a84f",
+        "status": "CERTIFIED_INCONSISTENT",
+        "method": "macaulay_combination",
+        "multipliers": [
+          [
+            [
+              "-1",
+              [
+                0,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              "1",
+              [
+                0,
+                1
+              ]
+            ]
+          ]
+        ],
+        "work": 2
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": null
+    },
+    {
+      "name": "cubic8",
+      "task": {
+        "kind": "linear",
+        "system": {
+          "A": [
+            [
+              0,
+              0,
+              2
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ]
+        }
+      },
+      "expected": "CERTIFIED_NOT_STRICTLY_STABLE",
+      "result": {
+        "task_sha256": "4e2914264819dc66b194f5323beb276af43900d715e25548539cc08423cf40ea",
+        "status": "CERTIFIED_NOT_STRICTLY_STABLE",
+        "method": "routh_hurwitz",
+        "coefficients": [
+          "1",
+          "0",
+          "0",
+          "-2"
+        ],
+        "minors": [
+          "0",
+          "2",
+          "-4"
+        ],
+        "work": 1
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": null
+    },
+    {
+      "name": "discrete8",
+      "task": {
+        "kind": "linear",
+        "system": {
+          "B": [
+            [
+              "1/2",
+              1,
+              0
+            ],
+            [
+              0,
+              "1/3",
+              1
+            ],
+            [
+              0,
+              0,
+              "-1/2"
+            ]
+          ]
+        }
+      },
+      "expected": "CERTIFIED_STABLE",
+      "result": {
+        "task_sha256": "3c3e68b31e218cd1c31d62855193152cb51068aabe45f613f27f50e7770c16f6",
+        "status": "CERTIFIED_STABLE",
+        "method": "routh_hurwitz",
+        "coefficients": [
+          "1",
+          "23/6",
+          "8/3",
+          "1/2"
+        ],
+        "minors": [
+          "23/6",
+          "175/18",
+          "175/36"
+        ],
+        "work": 1
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": null
+    },
+    {
+      "name": "positive9",
+      "task": {
+        "kind": "nonnegative",
+        "n": 2,
+        "box": [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        "polynomial": [
+          [
+            "1",
+            [
+              2,
+              0
+            ]
+          ],
+          [
+            "10/7",
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            "1",
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            "8/7",
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            "254/245",
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      "expected": "CERTIFIED_NONNEGATIVE",
+      "result": {
+        "task_sha256": "696324d7a91dc763f660f073003d4a3eaf4ce4871c2c097690a8aa4b8e54e560",
+        "status": "CERTIFIED_NONNEGATIVE",
+        "proof": {
+          "op": "split",
+          "axis": 0,
+          "children": [
+            {
+              "op": "split",
+              "axis": 1,
+              "children": [
+                {
+                  "op": "split",
+                  "axis": 0,
+                  "children": [
+                    {
+                      "op": "split",
+                      "axis": 1,
+                      "children": [
+                        {
+                          "op": "bernstein"
+                        },
+                        {
+                          "op": "bernstein"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "bernstein"
+                    }
+                  ]
+                },
+                {
+                  "op": "bernstein"
+                }
+              ]
+            },
+            {
+              "op": "bernstein"
+            }
+          ]
+        },
+        "work": 9
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": false
+    },
+    {
+      "name": "zero_set9",
+      "task": {
+        "kind": "nonnegative",
+        "n": 2,
+        "box": [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        "polynomial": [
+          [
+            "1/2",
+            [
+              3,
+              1
+            ]
+          ],
+          [
+            "1",
+            [
+              2,
+              2
+            ]
+          ],
+          [
+            "5/7",
+            [
+              2,
+              1
+            ]
+          ],
+          [
+            "2",
+            [
+              2,
+              0
+            ]
+          ],
+          [
+            "1/2",
+            [
+              1,
+              3
+            ]
+          ],
+          [
+            "5/7",
+            [
+              1,
+              2
+            ]
+          ],
+          [
+            "417/98",
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            "20/7",
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            "2",
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            "20/7",
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            "50/49",
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      "expected": "CERTIFIED_NONNEGATIVE",
+      "result": {
+        "task_sha256": "4067c7de70bfa60a36f41b72655a5b63abfaec9cdc02822b4bc35d7528171112",
+        "status": "CERTIFIED_NONNEGATIVE",
+        "proof": {
+          "op": "square_factor",
+          "factors": [
+            [
+              [
+                "7",
+                [
+                  1,
+                  0
+                ]
+              ],
+              [
+                "7",
+                [
+                  0,
+                  1
+                ]
+              ],
+              [
+                "5",
+                [
+                  0,
+                  0
+                ]
+              ]
+            ]
+          ],
+          "residual": [
+            [
+              "1/98",
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              "2/49",
+              [
+                0,
+                0
+              ]
+            ]
+          ],
+          "proof": {
+            "op": "bernstein"
+          }
+        },
+        "work": 2
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": false
+    },
+    {
+      "name": "negative9",
+      "task": {
+        "kind": "nonnegative",
+        "n": 2,
+        "box": [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        "polynomial": [
+          [
+            "1",
+            [
+              2,
+              0
+            ]
+          ],
+          [
+            "10/7",
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            "1",
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            "8/7",
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            "156/245",
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      "expected": "CERTIFIED_COUNTEREXAMPLE",
+      "result": {
+        "task_sha256": "6d5374ca17f58bbcea9852ad6d4c0320bd3d7b38706d27e8df9de6ac01401cf3",
+        "status": "CERTIFIED_COUNTEREXAMPLE",
+        "proof": {
+          "op": "witness",
+          "point": [
+            "-1/2",
+            "-1/2"
+          ]
+        },
+        "work": 3
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": false
+    },
+    {
+      "name": "nonlinear9",
+      "task": {
+        "kind": "nonlinear",
+        "n": 2,
+        "radius": "1/1000",
+        "field": [
+          [
+            [
+              "1/10",
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              "-1",
+              [
+                1,
+                0
+              ]
+            ],
+            [
+              "6",
+              [
+                0,
+                1
+              ]
+            ]
+          ],
+          [
+            [
+              "1/10",
+              [
+                0,
+                2
+              ]
+            ],
+            [
+              "-4",
+              [
+                0,
+                1
+              ]
+            ]
+          ]
+        ]
+      },
+      "expected": "CERTIFIED_LOCAL_ASYMPTOTIC",
+      "result": {
+        "task_sha256": "8294f989d44820d53fd26c7cc0939353adafe8602232658e8234f0c3317d0ecd",
+        "status": "CERTIFIED_LOCAL_ASYMPTOTIC",
+        "method": "linearized_lyapunov",
+        "P": [
+          [
+            "1/2",
+            "3/5"
+          ],
+          [
+            "3/5",
+            "41/40"
+          ]
+        ],
+        "epsilon": "1/2",
+        "tail": "109/200000",
+        "work": 2
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": null
+    },
+    {
+      "name": "inconsistent9",
+      "task": {
+        "kind": "algebra",
+        "n": 2,
+        "equations": [
+          [
+            [
+              "1",
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              "-5",
+              [
+                0,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              "1",
+              [
+                1,
+                0
+              ]
+            ]
+          ]
+        ]
+      },
+      "expected": "CERTIFIED_INCONSISTENT",
+      "result": {
+        "task_sha256": "380f8152a0bbf0e4802b2a179066c296250a9e6ea49e5b418dce8674a8b2c833",
+        "status": "CERTIFIED_INCONSISTENT",
+        "method": "macaulay_combination",
+        "multipliers": [
+          [
+            [
+              "-1/5",
+              [
+                0,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              "1/5",
+              [
+                0,
+                1
+              ]
+            ]
+          ]
+        ],
+        "work": 2
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": null
+    },
+    {
+      "name": "cubic9",
+      "task": {
+        "kind": "linear",
+        "system": {
+          "A": [
+            [
+              0,
+              0,
+              6
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ]
+        }
+      },
+      "expected": "CERTIFIED_NOT_STRICTLY_STABLE",
+      "result": {
+        "task_sha256": "259abd681cacf92667ece1100daa115778e1e9776a23545e5598c82071b73f32",
+        "status": "CERTIFIED_NOT_STRICTLY_STABLE",
+        "method": "routh_hurwitz",
+        "coefficients": [
+          "1",
+          "0",
+          "0",
+          "-6"
+        ],
+        "minors": [
+          "0",
+          "6",
+          "-36"
+        ],
+        "work": 1
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": null
+    },
+    {
+      "name": "discrete9",
+      "task": {
+        "kind": "linear",
+        "system": {
+          "B": [
+            [
+              "1/2",
+              5,
+              0
+            ],
+            [
+              0,
+              "1/3",
+              5
+            ],
+            [
+              0,
+              0,
+              "-1/2"
+            ]
+          ]
+        }
+      },
+      "expected": "CERTIFIED_STABLE",
+      "result": {
+        "task_sha256": "9482dbde161ed5e8047183afed28ce2ce1310da917458784c661e45c27ce057c",
+        "status": "CERTIFIED_STABLE",
+        "method": "routh_hurwitz",
+        "coefficients": [
+          "1",
+          "23/6",
+          "8/3",
+          "1/2"
+        ],
+        "minors": [
+          "23/6",
+          "175/18",
+          "175/36"
+        ],
+        "work": 1
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": null
+    },
+    {
+      "name": "positive10",
+      "task": {
+        "kind": "nonnegative",
+        "n": 2,
+        "box": [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        "polynomial": [
+          [
+            "1",
+            [
+              2,
+              0
+            ]
+          ],
+          [
+            "-6/7",
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            "1",
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            "-2/7",
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            "149/490",
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      "expected": "CERTIFIED_NONNEGATIVE",
+      "result": {
+        "task_sha256": "8dcd1fc4be4cfcef7aea21f9897e4cd3381c1d0140b7e415c2752b612f7ac086",
+        "status": "CERTIFIED_NONNEGATIVE",
+        "proof": {
+          "op": "split",
+          "axis": 0,
+          "children": [
+            {
+              "op": "split",
+              "axis": 1,
+              "children": [
+                {
+                  "op": "bernstein"
+                },
+                {
+                  "op": "bernstein"
+                }
+              ]
+            },
+            {
+              "op": "split",
+              "axis": 1,
+              "children": [
+                {
+                  "op": "split",
+                  "axis": 0,
+                  "children": [
+                    {
+                      "op": "bernstein"
+                    },
+                    {
+                      "op": "bernstein"
+                    }
+                  ]
+                },
+                {
+                  "op": "split",
+                  "axis": 0,
+                  "children": [
+                    {
+                      "op": "split",
+                      "axis": 1,
+                      "children": [
+                        {
+                          "op": "bernstein"
+                        },
+                        {
+                          "op": "bernstein"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "split",
+                      "axis": 1,
+                      "children": [
+                        {
+                          "op": "bernstein"
+                        },
+                        {
+                          "op": "bernstein"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "work": 15
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": false
+    },
+    {
+      "name": "zero_set10",
+      "task": {
+        "kind": "nonnegative",
+        "n": 2,
+        "box": [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        "polynomial": [
+          [
+            "1/2",
+            [
+              3,
+              1
+            ]
+          ],
+          [
+            "1",
+            [
+              2,
+              2
+            ]
+          ],
+          [
+            "-3/7",
+            [
+              2,
+              1
+            ]
+          ],
+          [
+            "2",
+            [
+              2,
+              0
+            ]
+          ],
+          [
+            "1/2",
+            [
+              1,
+              3
+            ]
+          ],
+          [
+            "-3/7",
+            [
+              1,
+              2
+            ]
+          ],
+          [
+            "401/98",
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            "-12/7",
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            "2",
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            "-12/7",
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            "18/49",
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      "expected": "CERTIFIED_NONNEGATIVE",
+      "result": {
+        "task_sha256": "16ca2189736e5912c6bccfd14ea8800a72e42eb8a8b73725a3fc19d71855ff07",
+        "status": "CERTIFIED_NONNEGATIVE",
+        "proof": {
+          "op": "square_factor",
+          "factors": [
+            [
+              [
+                "7",
+                [
+                  1,
+                  0
+                ]
+              ],
+              [
+                "7",
+                [
+                  0,
+                  1
+                ]
+              ],
+              [
+                "-3",
+                [
+                  0,
+                  0
+                ]
+              ]
+            ]
+          ],
+          "residual": [
+            [
+              "1/98",
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              "2/49",
+              [
+                0,
+                0
+              ]
+            ]
+          ],
+          "proof": {
+            "op": "bernstein"
+          }
+        },
+        "work": 2
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": false
+    },
+    {
+      "name": "negative10",
+      "task": {
+        "kind": "nonnegative",
+        "n": 2,
+        "box": [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        "polynomial": [
+          [
+            "1",
+            [
+              2,
+              0
+            ]
+          ],
+          [
+            "-6/7",
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            "1",
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            "-2/7",
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            "51/490",
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      "expected": "CERTIFIED_COUNTEREXAMPLE",
+      "result": {
+        "task_sha256": "0505a8d592a64febe6101c7b3cee952a8b91235f8bc9098913158e24f212e844",
+        "status": "CERTIFIED_COUNTEREXAMPLE",
+        "proof": {
+          "op": "witness",
+          "point": [
+            "1/2",
+            "0"
+          ]
+        },
+        "work": 9
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": false
+    },
+    {
+      "name": "nonlinear10",
+      "task": {
+        "kind": "nonlinear",
+        "n": 2,
+        "radius": "1/1000",
+        "field": [
+          [
+            [
+              "1/10",
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              "-2",
+              [
+                1,
+                0
+              ]
+            ],
+            [
+              "6",
+              [
+                0,
+                1
+              ]
+            ]
+          ],
+          [
+            [
+              "1/10",
+              [
+                0,
+                2
+              ]
+            ],
+            [
+              "-1",
+              [
+                0,
+                1
+              ]
+            ]
+          ]
+        ]
+      },
+      "expected": "CERTIFIED_LOCAL_ASYMPTOTIC",
+      "result": {
+        "task_sha256": "a161c9f9c363caa9638591f0fc7e91fffe4747ac44980a103a974633e06bbd9d",
+        "status": "CERTIFIED_LOCAL_ASYMPTOTIC",
+        "method": "linearized_lyapunov",
+        "P": [
+          [
+            "1/4",
+            "1/2"
+          ],
+          [
+            "1/2",
+            "7/2"
+          ]
+        ],
+        "epsilon": "1/2",
+        "tail": "19/20000",
+        "work": 2
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": null
+    },
+    {
+      "name": "inconsistent10",
+      "task": {
+        "kind": "algebra",
+        "n": 2,
+        "equations": [
+          [
+            [
+              "1",
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              "-5",
+              [
+                0,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              "1",
+              [
+                1,
+                0
+              ]
+            ]
+          ]
+        ]
+      },
+      "expected": "CERTIFIED_INCONSISTENT",
+      "result": {
+        "task_sha256": "380f8152a0bbf0e4802b2a179066c296250a9e6ea49e5b418dce8674a8b2c833",
+        "status": "CERTIFIED_INCONSISTENT",
+        "method": "macaulay_combination",
+        "multipliers": [
+          [
+            [
+              "-1/5",
+              [
+                0,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              "1/5",
+              [
+                0,
+                1
+              ]
+            ]
+          ]
+        ],
+        "work": 2
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": null
+    },
+    {
+      "name": "cubic10",
+      "task": {
+        "kind": "linear",
+        "system": {
+          "A": [
+            [
+              0,
+              0,
+              6
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ]
+        }
+      },
+      "expected": "CERTIFIED_NOT_STRICTLY_STABLE",
+      "result": {
+        "task_sha256": "259abd681cacf92667ece1100daa115778e1e9776a23545e5598c82071b73f32",
+        "status": "CERTIFIED_NOT_STRICTLY_STABLE",
+        "method": "routh_hurwitz",
+        "coefficients": [
+          "1",
+          "0",
+          "0",
+          "-6"
+        ],
+        "minors": [
+          "0",
+          "6",
+          "-36"
+        ],
+        "work": 1
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": null
+    },
+    {
+      "name": "discrete10",
+      "task": {
+        "kind": "linear",
+        "system": {
+          "B": [
+            [
+              "1/2",
+              5,
+              0
+            ],
+            [
+              0,
+              "1/3",
+              5
+            ],
+            [
+              0,
+              0,
+              "-1/2"
+            ]
+          ]
+        }
+      },
+      "expected": "CERTIFIED_STABLE",
+      "result": {
+        "task_sha256": "9482dbde161ed5e8047183afed28ce2ce1310da917458784c661e45c27ce057c",
+        "status": "CERTIFIED_STABLE",
+        "method": "routh_hurwitz",
+        "coefficients": [
+          "1",
+          "23/6",
+          "8/3",
+          "1/2"
+        ],
+        "minors": [
+          "23/6",
+          "175/18",
+          "175/36"
+        ],
+        "work": 1
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": null
+    },
+    {
+      "name": "positive11",
+      "task": {
+        "kind": "nonnegative",
+        "n": 2,
+        "box": [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        "polynomial": [
+          [
+            "1",
+            [
+              2,
+              0
+            ]
+          ],
+          [
+            "4/7",
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            "1",
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            "8/7",
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            "249/490",
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      "expected": "CERTIFIED_NONNEGATIVE",
+      "result": {
+        "task_sha256": "65a031b3ff813b8936c80737720cc6a47f6bcd4e5c97846bbd4e29423b5ef73e",
+        "status": "CERTIFIED_NONNEGATIVE",
+        "proof": {
+          "op": "split",
+          "axis": 0,
+          "children": [
+            {
+              "op": "split",
+              "axis": 1,
+              "children": [
+                {
+                  "op": "split",
+                  "axis": 0,
+                  "children": [
+                    {
+                      "op": "split",
+                      "axis": 1,
+                      "children": [
+                        {
+                          "op": "bernstein"
+                        },
+                        {
+                          "op": "bernstein"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "split",
+                      "axis": 1,
+                      "children": [
+                        {
+                          "op": "bernstein"
+                        },
+                        {
+                          "op": "bernstein"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "bernstein"
+                }
+              ]
+            },
+            {
+              "op": "split",
+              "axis": 1,
+              "children": [
+                {
+                  "op": "split",
+                  "axis": 0,
+                  "children": [
+                    {
+                      "op": "split",
+                      "axis": 1,
+                      "children": [
+                        {
+                          "op": "bernstein"
+                        },
+                        {
+                          "op": "bernstein"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "bernstein"
+                    }
+                  ]
+                },
+                {
+                  "op": "bernstein"
+                }
+              ]
+            }
+          ]
+        },
+        "work": 17
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": false
+    },
+    {
+      "name": "zero_set11",
+      "task": {
+        "kind": "nonnegative",
+        "n": 2,
+        "box": [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        "polynomial": [
+          [
+            "1/2",
+            [
+              3,
+              1
+            ]
+          ],
+          [
+            "1",
+            [
+              2,
+              2
+            ]
+          ],
+          [
+            "2/7",
+            [
+              2,
+              1
+            ]
+          ],
+          [
+            "2",
+            [
+              2,
+              0
+            ]
+          ],
+          [
+            "1/2",
+            [
+              1,
+              3
+            ]
+          ],
+          [
+            "2/7",
+            [
+              1,
+              2
+            ]
+          ],
+          [
+            "198/49",
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            "8/7",
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            "2",
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            "8/7",
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            "8/49",
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      "expected": "CERTIFIED_NONNEGATIVE",
+      "result": {
+        "task_sha256": "2eb055b602833b552d33bc67d12b06b2323a291e72c7ea3c2b5019159f6bfb7a",
+        "status": "CERTIFIED_NONNEGATIVE",
+        "proof": {
+          "op": "square_factor",
+          "factors": [
+            [
+              [
+                "7",
+                [
+                  1,
+                  0
+                ]
+              ],
+              [
+                "7",
+                [
+                  0,
+                  1
+                ]
+              ],
+              [
+                "2",
+                [
+                  0,
+                  0
+                ]
+              ]
+            ]
+          ],
+          "residual": [
+            [
+              "1/98",
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              "2/49",
+              [
+                0,
+                0
+              ]
+            ]
+          ],
+          "proof": {
+            "op": "bernstein"
+          }
+        },
+        "work": 2
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": false
+    },
+    {
+      "name": "negative11",
+      "task": {
+        "kind": "nonnegative",
+        "n": 2,
+        "box": [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        "polynomial": [
+          [
+            "1",
+            [
+              2,
+              0
+            ]
+          ],
+          [
+            "4/7",
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            "1",
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            "8/7",
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            "151/490",
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      "expected": "CERTIFIED_COUNTEREXAMPLE",
+      "result": {
+        "task_sha256": "9e2acb264ddb5548e66c49df02f8defd1397fc3bd9b0e6962d281367ae56be65",
+        "status": "CERTIFIED_COUNTEREXAMPLE",
+        "proof": {
+          "op": "witness",
+          "point": [
+            "-1/2",
+            "-1/2"
+          ]
+        },
+        "work": 3
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": false
+    },
+    {
+      "name": "nonlinear11",
+      "task": {
+        "kind": "nonlinear",
+        "n": 2,
+        "radius": "1/1000",
+        "field": [
+          [
+            [
+              "1/10",
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              "-3",
+              [
+                1,
+                0
+              ]
+            ],
+            [
+              "8",
+              [
+                0,
+                1
+              ]
+            ]
+          ],
+          [
+            [
+              "1/10",
+              [
+                0,
+                2
+              ]
+            ],
+            [
+              "-1",
+              [
+                0,
+                1
+              ]
+            ]
+          ]
+        ]
+      },
+      "expected": "CERTIFIED_LOCAL_ASYMPTOTIC",
+      "result": {
+        "task_sha256": "05f4d08660f9ed60a398a8b805ec5b4263761175390fee5556b5c77a4f28a374",
+        "status": "CERTIFIED_LOCAL_ASYMPTOTIC",
+        "method": "linearized_lyapunov",
+        "P": [
+          [
+            "1/6",
+            "1/3"
+          ],
+          [
+            "1/3",
+            "19/6"
+          ]
+        ],
+        "epsilon": "1/2",
+        "tail": "1/1250",
+        "work": 2
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": null
+    },
+    {
+      "name": "inconsistent11",
+      "task": {
+        "kind": "algebra",
+        "n": 2,
+        "equations": [
+          [
+            [
+              "1",
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              "-4",
+              [
+                0,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              "1",
+              [
+                1,
+                0
+              ]
+            ]
+          ]
+        ]
+      },
+      "expected": "CERTIFIED_INCONSISTENT",
+      "result": {
+        "task_sha256": "e291f6d8de83678b784de7b8c0ab960e0e2b9f49544baac5295947005682daea",
+        "status": "CERTIFIED_INCONSISTENT",
+        "method": "macaulay_combination",
+        "multipliers": [
+          [
+            [
+              "-1/4",
+              [
+                0,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              "1/4",
+              [
+                0,
+                1
+              ]
+            ]
+          ]
+        ],
+        "work": 2
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": null
+    },
+    {
+      "name": "cubic11",
+      "task": {
+        "kind": "linear",
+        "system": {
+          "A": [
+            [
+              0,
+              0,
+              5
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ]
+        }
+      },
+      "expected": "CERTIFIED_NOT_STRICTLY_STABLE",
+      "result": {
+        "task_sha256": "8b6eee036626599fd1f8c8637aff5b94baf833e3ca045cd1f8548eb26c1dd1e2",
+        "status": "CERTIFIED_NOT_STRICTLY_STABLE",
+        "method": "routh_hurwitz",
+        "coefficients": [
+          "1",
+          "0",
+          "0",
+          "-5"
+        ],
+        "minors": [
+          "0",
+          "5",
+          "-25"
+        ],
+        "work": 1
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": null
+    },
+    {
+      "name": "discrete11",
+      "task": {
+        "kind": "linear",
+        "system": {
+          "B": [
+            [
+              "1/2",
+              4,
+              0
+            ],
+            [
+              0,
+              "1/3",
+              4
+            ],
+            [
+              0,
+              0,
+              "-1/2"
+            ]
+          ]
+        }
+      },
+      "expected": "CERTIFIED_STABLE",
+      "result": {
+        "task_sha256": "8fd6bba45abd087ac9567f736b52cf5b2f0ed64c3c3a3d9439ab1aba598ab4bd",
+        "status": "CERTIFIED_STABLE",
+        "method": "routh_hurwitz",
+        "coefficients": [
+          "1",
+          "23/6",
+          "8/3",
+          "1/2"
+        ],
+        "minors": [
+          "23/6",
+          "175/18",
+          "175/36"
+        ],
+        "work": 1
+      },
+      "verified": true,
+      "correct": true,
+      "tampered_rejected": [
+        true,
+        true
+      ],
+      "single_bernstein": null
+    },
+    {
+      "name": "nonlinear_nonhyperbolic",
+      "task": {
+        "kind": "nonlinear",
+        "n": 1,
+        "radius": 1,
+        "field": [
+          [
+            [
+              -1,
+              [
+                3
+              ]
+            ]
+          ]
+        ]
+      },
+      "expected": "UNKNOWN",
+      "result": {
+        "task_sha256": "4b4ce1e188de01836b4db30b7592043df20a454775cb77bc4dcb3c6910155472",
+        "status": "UNKNOWN",
+        "work": 2
+      },
+      "verified": false,
+      "correct": true,
+      "tampered_rejected": [],
+      "single_bernstein": null
+    },
+    {
+      "name": "consistent_equations",
+      "task": {
+        "kind": "algebra",
+        "n": 2,
+        "equations": [
+          [
+            [
+              "1",
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              "-1",
+              [
+                0,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              "1",
+              [
+                1,
+                0
+              ]
+            ],
+            [
+              "-1",
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        ]
+      },
+      "expected": "UNKNOWN",
+      "result": {
+        "task_sha256": "077c89632cf3aa067dddcaf03ceea3b93593129c3ad48ad62173fe158970ba6e",
+        "status": "UNKNOWN",
+        "work": 5
+      },
+      "verified": false,
+      "correct": true,
+      "tampered_rejected": [],
+      "single_bernstein": null
+    },
+    {
+      "name": "nonlinear_unstable",
+      "task": {
+        "kind": "nonlinear",
+        "n": 1,
+        "radius": 1,
+        "field": [
+          [
+            [
+              1,
+              [
+                1
+              ]
+            ]
+          ]
+        ]
+      },
+      "expected": "UNKNOWN",
+      "result": {
+        "task_sha256": "9a9613481a2899e78d9e6461157382bec208053de7ace845abec202fbffdd0b3",
+        "status": "UNKNOWN",
+        "work": 2
+      },
+      "verified": false,
+      "correct": true,
+      "tampered_rejected": [],
+      "single_bernstein": null
+    }
+  ]
+}

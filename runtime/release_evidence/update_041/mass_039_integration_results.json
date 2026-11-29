@@ -1,0 +1,357 @@
+{
+  "passed": 12,
+  "total": 12,
+  "groups": {
+    "dispatcher": 12
+  },
+  "seconds": 1.3685037190007279,
+  "rows": [
+    {
+      "group": "dispatcher",
+      "name": "fresh",
+      "ok": true
+    },
+    {
+      "group": "dispatcher",
+      "name": "replay",
+      "ok": true
+    },
+    {
+      "group": "dispatcher",
+      "name": "changed_task",
+      "ok": true
+    },
+    {
+      "group": "dispatcher",
+      "name": "sample",
+      "ok": true
+    },
+    {
+      "group": "dispatcher",
+      "name": "poisoned_memory",
+      "ok": true
+    },
+    {
+      "group": "dispatcher",
+      "name": "repair",
+      "ok": true
+    },
+    {
+      "group": "dispatcher",
+      "name": "nemesis",
+      "ok": true
+    },
+    {
+      "group": "dispatcher",
+      "name": "replay_obstruction",
+      "ok": true
+    },
+    {
+      "group": "dispatcher",
+      "name": "generator_obstruction",
+      "ok": true
+    },
+    {
+      "group": "dispatcher",
+      "name": "manual_bad_audit",
+      "ok": true
+    },
+    {
+      "group": "dispatcher",
+      "name": "low_budget",
+      "ok": true
+    },
+    {
+      "group": "dispatcher",
+      "name": "SM_scope",
+      "ok": true
+    }
+  ],
+  "examples": {
+    "fresh": {
+      "nhc_version": "0.2.0",
+      "engine": "mass",
+      "task_sha256": "82372771e190d542b26f914358236e6f0b021c0e3ea459cb8c0b49e25d194206",
+      "status": "PASS",
+      "reason": "SCOPED_CERTIFICATES_VERIFIED",
+      "verified_claims": [
+        {
+          "claim": "MASS_STRUCTURE_CERTIFIED",
+          "scope": "Exact tree-level Yukawa mass matrices in the specified chiral Weyl spectrum, one colorless Higgs doublet with nonzero charge and m2<0, lambda>0; canonical kinetic terms and independent allowed real coefficients. Generic rank is maximal possible, not measured mass. Nonzero Gram polynomial roots times vev_squared are squared Dirac masses, with color multiplicities; zero Weyl components are counted separately. Obstruction is conditional on this field content and renormalizable Yukawa sector. No radiative masses, physical stability beyond specified scalar minimum, empirical exclusion or full theory validation.",
+          "candidate_sha256": "f2a799f5e7b1206947ff19a0e7bf90ef9499a9b0e97e0619279e874a27422eae",
+          "certificate_sha256": "f2a799f5e7b1206947ff19a0e7bf90ef9499a9b0e97e0619279e874a27422eae",
+          "verifier": "mass",
+          "certificate": {
+            "task_sha256": "82372771e190d542b26f914358236e6f0b021c0e3ea459cb8c0b49e25d194206",
+            "status": "MASS_STRUCTURE_CERTIFIED",
+            "vev_squared": "1",
+            "higgs_mass_squared": 4,
+            "unbroken_dimension": 1,
+            "weyl_components": 24,
+            "generic_massless": 0,
+            "sample_massless": -1,
+            "blocks": [
+              {
+                "sector": [
+                  1,
+                  -4
+                ],
+                "rows": [
+                  [
+                    0,
+                    -1
+                  ]
+                ],
+                "columns": [
+                  5
+                ],
+                "generic_rank": 1
+              },
+              {
+                "sector": [
+                  1,
+                  -2
+                ],
+                "rows": [
+                  [
+                    1,
+                    -1
+                  ]
+                ],
+                "columns": [
+                  4
+                ],
+                "generic_rank": 1
+              },
+              {
+                "sector": [
+                  1,
+                  2
+                ],
+                "rows": [
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                "columns": [
+                  3
+                ],
+                "generic_rank": 1
+              },
+              {
+                "sector": [
+                  1,
+                  4
+                ],
+                "rows": [
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                "columns": [
+                  2
+                ],
+                "generic_rank": 1
+              }
+            ]
+          }
+        }
+      ],
+      "physical_validation": false,
+      "rejected_certificates": 0,
+      "incomplete_checks": 0,
+      "nemesis": {
+        "state": "NOT_REQUESTED",
+        "tested_points": 0
+      },
+      "memory": {
+        "source": "FRESH",
+        "write": "VERIFIED"
+      }
+    },
+    "sample": {
+      "nhc_version": "0.2.0",
+      "engine": "mass",
+      "task_sha256": "0e5740a2fda4f882a32833e979d114908c05edbc844f254004d3d445407cc493",
+      "status": "PASS",
+      "reason": "SCOPED_CERTIFICATES_VERIFIED",
+      "verified_claims": [
+        {
+          "claim": "MASS_SPECTRUM_CERTIFIED",
+          "scope": "Exact tree-level Yukawa mass matrices in the specified chiral Weyl spectrum, one colorless Higgs doublet with nonzero charge and m2<0, lambda>0; canonical kinetic terms and independent allowed real coefficients. Generic rank is maximal possible, not measured mass. Nonzero Gram polynomial roots times vev_squared are squared Dirac masses, with color multiplicities; zero Weyl components are counted separately. Obstruction is conditional on this field content and renormalizable Yukawa sector. No radiative masses, physical stability beyond specified scalar minimum, empirical exclusion or full theory validation.",
+          "candidate_sha256": "8687a40e571c2eef8a88fab92d12a435074cf1b0951cfc57659a93bfa081aff8",
+          "certificate_sha256": "8687a40e571c2eef8a88fab92d12a435074cf1b0951cfc57659a93bfa081aff8",
+          "verifier": "mass",
+          "certificate": {
+            "task_sha256": "0e5740a2fda4f882a32833e979d114908c05edbc844f254004d3d445407cc493",
+            "status": "MASS_SPECTRUM_CERTIFIED",
+            "vev_squared": "1",
+            "higgs_mass_squared": 4,
+            "unbroken_dimension": 1,
+            "weyl_components": 24,
+            "generic_massless": 0,
+            "sample_massless": 0,
+            "blocks": [
+              {
+                "sector": [
+                  1,
+                  -4
+                ],
+                "rows": [
+                  [
+                    0,
+                    -1
+                  ]
+                ],
+                "columns": [
+                  5
+                ],
+                "generic_rank": 1,
+                "matrix": [
+                  [
+                    2
+                  ]
+                ],
+                "gram_polynomial": [
+                  "1",
+                  "-4"
+                ],
+                "sample_rank": 1
+              },
+              {
+                "sector": [
+                  1,
+                  -2
+                ],
+                "rows": [
+                  [
+                    1,
+                    -1
+                  ]
+                ],
+                "columns": [
+                  4
+                ],
+                "generic_rank": 1,
+                "matrix": [
+                  [
+                    4
+                  ]
+                ],
+                "gram_polynomial": [
+                  "1",
+                  "-16"
+                ],
+                "sample_rank": 1
+              },
+              {
+                "sector": [
+                  1,
+                  2
+                ],
+                "rows": [
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                "columns": [
+                  3
+                ],
+                "generic_rank": 1,
+                "matrix": [
+                  [
+                    1
+                  ]
+                ],
+                "gram_polynomial": [
+                  "1",
+                  "-1"
+                ],
+                "sample_rank": 1
+              },
+              {
+                "sector": [
+                  1,
+                  4
+                ],
+                "rows": [
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                "columns": [
+                  2
+                ],
+                "generic_rank": 1,
+                "matrix": [
+                  [
+                    3
+                  ]
+                ],
+                "gram_polynomial": [
+                  "1",
+                  "-9"
+                ],
+                "sample_rank": 1
+              }
+            ]
+          }
+        }
+      ],
+      "physical_validation": false,
+      "rejected_certificates": 0,
+      "incomplete_checks": 0,
+      "nemesis": {
+        "state": "NOT_REQUESTED",
+        "tested_points": 0
+      },
+      "memory": {
+        "source": "FRESH",
+        "write": "VERIFIED"
+      }
+    },
+    "nemesis": {
+      "nhc_version": "0.2.0",
+      "engine": "mass",
+      "task_sha256": "0385238f0bca7d5381668ff8db2a771f89ed54e870c68d7b0629341282b3b359",
+      "status": "PASS",
+      "reason": "SCOPED_CERTIFICATES_VERIFIED",
+      "verified_claims": [
+        {
+          "claim": "FULL_MASS_OBSTRUCTED",
+          "scope": "Exact tree-level Yukawa mass matrices in the specified chiral Weyl spectrum, one colorless Higgs doublet with nonzero charge and m2<0, lambda>0; canonical kinetic terms and independent allowed real coefficients. Generic rank is maximal possible, not measured mass. Nonzero Gram polynomial roots times vev_squared are squared Dirac masses, with color multiplicities; zero Weyl components are counted separately. Obstruction is conditional on this field content and renormalizable Yukawa sector. No radiative masses, physical stability beyond specified scalar minimum, empirical exclusion or full theory validation.",
+          "candidate_sha256": "4e1c3a1f5bfcb5e14aa03fc86b74638d2ea970bbdfeda6e39374dfaefc1ebc7e",
+          "certificate_sha256": "4e1c3a1f5bfcb5e14aa03fc86b74638d2ea970bbdfeda6e39374dfaefc1ebc7e",
+          "verifier": "mass",
+          "certificate": {
+            "task_sha256": "0385238f0bca7d5381668ff8db2a771f89ed54e870c68d7b0629341282b3b359",
+            "status": "FULL_MASS_OBSTRUCTED",
+            "witness": [
+              0,
+              0,
+              1,
+              1,
+              0
+            ]
+          }
+        }
+      ],
+      "physical_validation": false,
+      "rejected_certificates": 0,
+      "incomplete_checks": 0,
+      "nemesis": {
+        "state": "VERIFIED_COUNTEREXAMPLE",
+        "tested_points": 2
+      },
+      "memory": {
+        "source": "FRESH",
+        "write": "VERIFIED"
+      }
+    }
+  },
+  "summaries": {}
+}

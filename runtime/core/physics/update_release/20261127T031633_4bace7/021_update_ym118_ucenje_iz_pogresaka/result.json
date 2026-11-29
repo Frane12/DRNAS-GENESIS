@@ -1,0 +1,91 @@
+{
+  "status": "ARCHIVE_REPLAY",
+  "claim": "YM118 · korekcije iz reziduala — executable CORE adapter",
+  "certificate": {
+    "component": "ym118_ucenje_iz_pogresaka",
+    "archive_sha256": "756b7fc8c9f05d72092ba188acea59691c7e17c30978e9fbb3749d904de66603",
+    "source_library_version": "1",
+    "products": {
+      "summary.json": {
+        "path": "replay/summary.json",
+        "sha256": "fc023cc517e7c906f92598f4ddbcbe7b7bb785ef846a6209c8194f3e09fa584c",
+        "bytes": 2696
+      },
+      "phase_summary.json": {
+        "path": "replay/phase_summary.json",
+        "sha256": "1d3bf4677ce0aef589ed0ef9f1efea184ea64b31bd11ab4562651c1f8607945a",
+        "bytes": 493
+      },
+      "holdout_symmetric.csv": {
+        "path": "replay/holdout_symmetric.csv",
+        "sha256": "09c44bde5b77c4c764a8ead6052358ba1d87582b27a1bd8755082be6455c7491",
+        "bytes": 359151
+      },
+      "holdout_asymmetric.csv": {
+        "path": "replay/holdout_asymmetric.csv",
+        "sha256": "812288399b7890463ee646488f8f6cc9781a986d4e57abf7c3de8049cc7e8d5e",
+        "bytes": 359135
+      },
+      "holdout_loss_and_asymmetry.csv": {
+        "path": "replay/holdout_loss_and_asymmetry.csv",
+        "sha256": "74c75a03233169c0a39df5f5222104b6605769049ab283d0d1e7deac6fc71dd0",
+        "bytes": 359138
+      },
+      "holdout_incoherent.csv": {
+        "path": "replay/holdout_incoherent.csv",
+        "sha256": "0f99a409918da36dd40dc49d74dd2625b10ded41665adbbd780890263b1ef617",
+        "bytes": 359156
+      },
+      "holdout_complex_characteristic_impedance.csv": {
+        "path": "replay/holdout_complex_characteristic_impedance.csv",
+        "sha256": "80bd31b1e77016f4fdb5c06df38396598089866dbdd1efe5f437c589c5bbd835",
+        "bytes": 359141
+      },
+      "holdout_phase_averaged.csv": {
+        "path": "replay/holdout_phase_averaged.csv",
+        "sha256": "65c0e6383cd96cc1fe6be786e0ddcc84f609d4aedcb218469990d76053d11bd5",
+        "bytes": 614445
+      }
+    },
+    "steps": [
+      {
+        "argv": [
+          "@python",
+          "run.py"
+        ],
+        "returncode": 0,
+        "seconds": 1.168204814001001
+      },
+      {
+        "argv": [
+          "@python",
+          "phase_transfer.py"
+        ],
+        "returncode": 0,
+        "seconds": 0.6169111850012996
+      }
+    ],
+    "removed_archived_outputs": {
+      "summary.json": "fc023cc517e7c906f92598f4ddbcbe7b7bb785ef846a6209c8194f3e09fa584c",
+      "phase_summary.json": "1d3bf4677ce0aef589ed0ef9f1efea184ea64b31bd11ab4562651c1f8607945a",
+      "holdout_symmetric.csv": "09c44bde5b77c4c764a8ead6052358ba1d87582b27a1bd8755082be6455c7491",
+      "holdout_asymmetric.csv": "812288399b7890463ee646488f8f6cc9781a986d4e57abf7c3de8049cc7e8d5e",
+      "holdout_loss_and_asymmetry.csv": "74c75a03233169c0a39df5f5222104b6605769049ab283d0d1e7deac6fc71dd0",
+      "holdout_incoherent.csv": "0f99a409918da36dd40dc49d74dd2625b10ded41665adbbd780890263b1ef617",
+      "holdout_complex_characteristic_impedance.csv": "80bd31b1e77016f4fdb5c06df38396598089866dbdd1efe5f437c589c5bbd835",
+      "holdout_phase_averaged.csv": "65c0e6383cd96cc1fe6be786e0ddcc84f609d4aedcb218469990d76053d11bd5"
+    },
+    "validation_scope": "Source replay plus component-specific audit; original scientific assumptions and synthetic fixtures remain in force"
+  },
+  "assumptions": [
+    "Original source archive unchanged; original licences and assumptions apply",
+    "Expected outputs deleted before execution; no old output accepted as a new run",
+    "Re-execution of known synthetic fixtures, not a new blind panel or physical validation",
+    "All subprocesses share the external CORE process-group deadline"
+  ],
+  "metrics": {
+    "steps_executed": 2,
+    "fresh_products": 8,
+    "native_operator_bridge": false
+  }
+}

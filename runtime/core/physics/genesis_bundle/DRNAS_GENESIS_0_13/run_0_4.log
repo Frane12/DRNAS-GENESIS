@@ -1,0 +1,56 @@
+joule_power True DERIVED current**2*resistance 7 0.012
+capacitor_charge_energy True DERIVED charge**2/(2*capacitance) 7 0.012
+photon_wavelength True DERIVED hplanck*wave_v/lambda_w 7 0.016
+photon_hbar_wavelength True DERIVED 2*pi*hbar*wave_v/lambda_w 21 0.034
+photon_period True DERIVED hplanck/period 16 0.025
+oscillation_period True DERIVED 2*pi*sqrt(m)/sqrt(ks) 36 0.048
+gravity_acceleration True DERIVED G*Mbody/r**2 12 0.026
+escape_speed True DERIVED sqrt(2)*sqrt(G)*sqrt(Mbody)/sqrt(r) 8 0.014
+buoyancy_gravity True DERIVED G*Mbody*rho*volume/r**2 26 0.041
+relativistic_energy True DERIVED c**2*gamma*m 7 0.01
+reversible_engine_work True DERIVED (-Qhot*Tcold + Qhot*Thot)/Thot 7 0.017
+gray_surface_power True DERIVED area*emissivity*sigma*temp**4 7 0.012
+gas_mass True DERIVED Rg*m*temp/(mass_molar*volume) 8 0.018
+gas_constant_relation True DERIVED N_A*kb 41 0.072
+vacuum_alpha True DERIVED echarge**2*sqrt(mu0)/(4*pi*sqrt(eps0)*hbar) 7 0.015
+rotational_energy_momentum True DERIVED angular_momentum**2/(2*inertia) 7 0.013
+kinetic_momentum True DERIVED p**2/(2*m) 8 0.013
+light_energy_density True DERIVED c*efield**2*eps0 8 0.017
+velocity_from_position True
+position_from_velocity True
+inverse_square_limit True
+phase_taylor True
+expand_energy True
+factor_energy True
+substitute_velocity True
+gradient_potential True
+laplacian_potential True
+divergence_velocity True
+curl_velocity True
+jacobian True
+dot True
+cross True
+matrix_multiplication True
+determinant True
+trace True
+hessian True
+buckingham_pi True {'basis': [{'m': '1', 'ks': '-1', 'omega': '2'}], 'rank': 2, 'scope': 'dimensional candidates only; no dynamical or empirical claim'}
+dimensional_gravity_wave_scale True {'basis': [], 'rank': 2, 'scope': 'dimensional candidates only; no dynamical or empirical claim', 'status': 'DIMENSIONAL_CANDIDATE', 'particular': {'c': '5', 'G': '-1'}, 'formula': 'target monomial times an arbitrary dimensionless function of basis monomials; domains of powers must be checked'}
+dimensional_oscillator True {'basis': [], 'rank': 2, 'scope': 'dimensional candidates only; no dynamical or empirical claim', 'status': 'DIMENSIONAL_CANDIDATE', 'particular': {'m': '1/2', 'ks': '-1/2'}, 'formula': 'target monomial times an arbitrary dimensionless function of basis monomials; domains of powers must be checked'}
+wrong_addition True
+unsafe_division True
+dimensionful_exponential True
+dimensionful_log True
+invalid_sqrt True
+invalid_limit True
+bad_substitution True
+negative_positive_substitution True
+unsafe_syntax True
+bad_laplacian True
+missing_law_conditions True
+excluded_law True
+no_energy_from_unrelated_laws True
+tampered_expression True
+tampered_catalog True
+tampered_trace True
+SUMMARY {'derivation': {'passed': 18, 'total': 18}, 'operator': {'passed': 21, 'total': 21}, 'negative': {'passed': 16, 'total': 16}}

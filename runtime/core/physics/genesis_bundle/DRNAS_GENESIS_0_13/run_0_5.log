@@ -1,0 +1,32 @@
+oscillator DERIVED True 13 -k*q/m 
+oscillator_energy DERIVED True 182 0 
+spring_work DERIVED True 2 -k*x -X**2*k/2
+wave_E0 DERIVED True 62 E0__xx*c**2 + E0__yy*c**2 + E0__zz*c**2 
+wave_E1 DERIVED True 62 E1__xx*c**2 + E1__yy*c**2 + E1__zz*c**2 
+wave_E2 DERIVED True 62 E2__xx*c**2 + E2__yy*c**2 + E2__zz*c**2 
+wave_B0 DERIVED True 61 B0__xx*c**2 + B0__yy*c**2 + B0__zz*c**2 
+wave_B1 DERIVED True 61 B1__xx*c**2 + B1__yy*c**2 + B1__zz*c**2 
+wave_B2 DERIVED True 61 B2__xx*c**2 + B2__yy*c**2 + B2__zz*c**2 
+pressure_acceleration_0 DERIVED True 55 -pres__x/density 
+pressure_acceleration_1 DERIVED True 55 -pres__y/density 
+pressure_acceleration_2 DERIVED True 55 -pres__z/density 
+heat DERIVED True 23 (K*Temp__xx + K*Temp__yy + K*Temp__zz)/(cp*density) 
+heat_storage DERIVED True 34 K*Temp__xx + K*Temp__yy + K*Temp__zz 
+mass_continuity DERIVED True 23 -rhof*u0__x - rhof*u1__y - rhof*u2__z - rhof__x*u0 - rhof__y*u1 - rhof__z*u2 
+stress_trace DERIVED True 17 3*lambdaL*strain00 + 3*lambdaL*strain11 + 3*lambdaL*strain22 + 2*shear*strain00 + 2*shear*strain11 + 2*shear*strain22 
+stress_from_displacement DERIVED True 21 disp0__y*shear + disp1__x*shear 
+trace_transpose DERIVED True 17 sigma00 + sigma11 + sigma22 
+stress_contraction DERIVED True 29 3*pres**2 
+RLC DERIVED True 29 (-C*I*R + C*Vdrive - Q)/(C*L) 
+power DERIVED True 5 I**2*R 
+capacitor_energy_rate DERIVED True 17 I*Q/C 
+parallel_limit DERIVED True 5 R1*R2/(R1 + R2) R1
+poynting_balance DERIVED True 76 0 
+divergence_of_curl DERIVED True 5 0 
+oscillator_energy_catalog_selection DERIVED True 189 0 
+wave_E0_catalog_selection DERIVED True 67 E0__xx*c**2 + E0__yy*c**2 + E0__zz*c**2 
+heat_catalog_selection DERIVED True 23 (K*Temp__xx + K*Temp__yy + K*Temp__zz)/(cp*density) 
+stress_trace_catalog_selection DERIVED True 28 3*lambdaL*strain00 + 3*lambdaL*strain11 + 3*lambdaL*strain22 + 2*shear*strain00 + 2*shear*strain11 + 2*shear*strain22 
+RLC_catalog_selection DERIVED True 33 (-C*I*R + C*Vdrive - Q)/(C*L) 
+poynting_balance_catalog_selection DERIVED True 126 0 
+{'total': 31, 'correct': 31, 'statuses': {'DERIVED': 31}}

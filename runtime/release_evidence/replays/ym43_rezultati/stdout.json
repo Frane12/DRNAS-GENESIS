@@ -1,0 +1,82 @@
+{
+  "module": "ym43_rezultati",
+  "archive_sha256": "f253ddb6be4747dbaec946646c0ec639f4ce6303479ac412833579ab00131ca7",
+  "status": "UNKNOWN",
+  "physical_validation": false,
+  "verified_claims": [],
+  "nhc": {
+    "state": "NO_GENERAL_RESEARCH_VERIFIER"
+  },
+  "nemesis": {
+    "state": "NO_GENERAL_RESEARCH_CHALLENGE"
+  },
+  "stages": [
+    {
+      "argv": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "check_rup.cpp",
+        "-o",
+        "check-rup"
+      ],
+      "returncode": 0,
+      "seconds": 1.823549130000174,
+      "log": "stage_00.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "analyze43.py"
+      ],
+      "returncode": 0,
+      "seconds": 1.9795422199999848,
+      "log": "stage_01.log"
+    }
+  ],
+  "execution_kind": "ARCHIVED_DATA_REANALYSIS",
+  "research_state": "COMPLETED",
+  "fresh_products": [
+    {
+      "path": "YM43/parity_counterexample.drup",
+      "sha256": "409d821d3f7a8ab87fc981a058a7c1b356ef2f38855f21e38123612a467da92d",
+      "bytes": 1713,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM43/results43.json",
+      "sha256": "528b61318f0e6dc41644e970d53ff37fc41a5a2e148174e77121f21d1fdb4771",
+      "bytes": 58014,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM43/check-rup",
+      "sha256": "243627fe3aae6ac455fbef3ad2057ff782b32c4557a7b29e2ed6b7276026153d",
+      "bytes": 48712,
+      "changed_bytes": true
+    },
+    {
+      "path": "YM43/parity_counterexample.cnf",
+      "sha256": "c63eac2290c54677acaee10acba3012e83e756aec021dc0eaf36059462b712f2",
+      "bytes": 896,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM43/frozen_selection.json",
+      "sha256": "f44c64d8ce78124a11033c050879a7a5a33aecd60082324a005203a632e47c99",
+      "bytes": 34684,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM43/__pycache__/atlas_deduction.cpython-312.pyc",
+      "sha256": "7bf93259c5e824d9e0b2bfe85f1ee49bc95c229134af5bb38b3998048ba47ccc",
+      "bytes": 6535,
+      "changed_bytes": true
+    }
+  ],
+  "retained_inputs": "Original archived inputs are present; prior outputs are never NHC evidence.",
+  "integration_version": "0.31.0",
+  "request_sha256": "3b9110d51927014a47bf778648f3b1251a885e6a2789ae665af9f16908ee2db5",
+  "elapsed_s": 3.9933562909996,
+  "work": "/workspace/scratch/29260dd54a60/validation/ym_retry/ym43_rezultati/runs/20261128T114227_163180d4"
+}

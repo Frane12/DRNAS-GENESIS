@@ -1,0 +1,221 @@
+#!/usr/bin/env python3
+"""Exercise the public command and its evidence handling using a fresh run directory."""
+
+import json
+import hashlib
+from copy import deepcopy
+from itertools import combinations
+from pathlib import Path
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+import unittest
+
+
+ROOT = Path(__file__).resolve().parents[1]
+RUNTIME = ROOT / "runtime"
+
+
+class TaskEntrypointTests(unittest.TestCase):
+    def execute(self, *args, exit_code=0, seconds=45):
+        with TemporaryDirectory() as directory:
+            result = subprocess.run(
+                [sys.executable, str(ROOT / "drnas.py"), "--seconds", str(seconds), "--out", directory, *args],
+                cwd=directory, capture_output=True, text=True, timeout=seconds + 15,
+            )
+            self.assertEqual(result.returncode, exit_code, result.stdout + result.stderr)
+            data = json.loads(result.stdout)
+            return data
+
+    def task(self, task):
+        return json.dumps({
+            "schema_version": "1.0", "action": "execute", "user_message": "Provjeri ovaj model.",
+            "summary": "Provjera modela.", "assumptions": [], "task": task,
+        })
+
+    def test_matrix_counterexample(self):
+        result = self.execute("--", "Provjeri je li matrica [[1,2],[2,1]] pozitivno semidefinitna.")
+        self.assertEqual(result["verdict"], "VERIFIED_COUNTEREXAMPLE")
+        self.assertEqual(result["claims"][0]["claim"], "COUNTEREXAMPLE")
+        self.assertEqual(result["nemesis"]["state"], "VERIFIED_COUNTEREXAMPLE")
+        self.assertIn("proof.json", {item["name"] for item in result["evidence"]})
+
+    def test_genesis_certificate(self):
+        result = self.execute("--file", str(RUNTIME / "developer_kit/examples/genesis_rg2.json"))
+        self.assertEqual(result["verdict"], "VERIFIED_CLAIMS")
+        self.assertEqual(result["claims"][0]["claim"], "RG2_COEFFICIENTS_CERTIFIED")
+        self.assertFalse(result["physical_validation"])
+
+    def test_nemesis_witness(self):
+        result = self.execute(self.task({"kind": "genesis", "engine": "structure", "task": {
+            "mode": "contradiction", "rows": [
+                {"a": {"x": 1}, "b": "3/2", "sense": "="},
+                {"a": {"x": 1}, "b": 2, "sense": "<="},
+            ],
+        }}))
+        self.assertEqual(result["verdict"], "VERIFIED_COUNTEREXAMPLE")
+        self.assertEqual(result["claims"][0]["claim"], "AFFINE_FEASIBLE_MODEL")
+        self.assertEqual(result["claims"][0]["certificate"]["point"], {"x": "3/2"})
+
+    def test_ym_research_scope(self):
+        result = self.execute(self.task({"kind": "ym", "module": "ym139_gravitacijska_sprega"}))
+        self.assertEqual(result["job_state"], "COMPLETED")
+        self.assertEqual(result["verdict"], "RESEARCH_ONLY")
+        self.assertEqual(result["claims"], [])
+
+    def test_ambiguous_prompt_waits_for_input(self):
+        result = self.execute("--", "Istraži ponašanje fluida.")
+        self.assertEqual(result["job_state"], "AWAITING_INPUT")
+        self.assertEqual(result["verdict"], "NOT_RUN")
+
+    def test_invalid_matrix_is_rejected(self):
+        result = self.execute("--", "Provjeri je li matrica [[1,2],[3,1]] pozitivno semidefinitna.", exit_code=1)
+        self.assertEqual(result["job_state"], "REJECTED")
+
+    def assess(self, engine, task, certificate):
+        genesis = RUNTIME / "core/physics/genesis_bundle/DRNAS_GENESIS_0_13"
+        with TemporaryDirectory() as work:
+            r = subprocess.run(
+                [sys.executable, "-B", str(genesis / "nhc_verify.py")],
+                input=json.dumps({"engine": engine, "task": task, "certificate": certificate}),
+                cwd=work, capture_output=True, text=True, timeout=30, check=True,
+            )
+        return json.loads(r.stdout)["accepted"]
+
+    def test_math_routes_and_modified_certificate(self):
+        work = [
+            ({"op": "inertia", "matrix": [[0, 1], [1, 0]]}, "matrix_inertia", "RATIONAL_MATRIX_INERTIA"),
+            ({"op": "congruence", "matrix": [[2, 1], [1, 2]], "transforms": [[[1, 1], [0, 1]]]},
+             "matrix_congruence", "INERTIA_PRESERVING_CONGRUENCE"),
+            ({"op": "ode_stability", "n": 2, "field": [[["-1", [1, 0]]], [["-1", [0, 1]]]]},
+             "ode_lyapunov", "GLOBAL_ASYMPTOTIC_STABILITY"),
+        ]
+        for task, engine, expected in work:
+            with self.subTest(engine=engine):
+                result = self.execute(self.task({"kind": "math", "task": task}))
+                self.assertEqual(result["verdict"], "VERIFIED_CLAIMS")
+                claim = result["claims"][0]
+                self.assertEqual(claim["claim"], expected)
+                proof = deepcopy(claim["certificate"])
+                proof["invented_evidence"] = True
+                self.assertFalse(self.assess(engine, {k: v for k, v in task.items() if k != "op"}, proof))
+        self.assertEqual(
+            self.execute(self.task({"kind": "math", "task": {"op": "congruence", "matrix": [[1, 0], [0, 1]],
+                                                             "transforms": [[[1, 0], [0, 0]]]}}))["verdict"],
+            "UNKNOWN",
+        )
+
+    def test_autonomous_ode_reroutes_to_nemesis(self):
+        task = {"kind": "math", "task": {"op": "ode_stability", "n": 2,
+                "field": [[["1", [1, 0]]], [["-1", [0, 1]]]]}}
+        result = self.execute(self.task({"kind": "autonomous", "problem": task}))
+        self.assertEqual(result["verdict"], "VERIFIED_COUNTEREXAMPLE")
+        self.assertEqual(result["claims"][0]["claim"], "UNSTABLE")
+        self.assertEqual(result["nemesis"]["state"], "VERIFIED_COUNTEREXAMPLE")
+        self.assertEqual([a["strategy"] for a in result["autonomy"]["attempts"]], ["ode_lyapunov", "ar_dynamics"])
+        self.assertEqual(result["autonomy"]["selected_attempt"], 1)
+
+    def test_ar07_and_ar08_claim_scopes(self):
+        for task, expected in [
+            ({"kind": "invariants", "variables": ["x", "y"], "field": [[["-1", [0, 1]]], [["1", [1, 0]]]],
+              "max_degree": 2}, "BOUNDED_POLYNOMIAL_BASIS_AND_VERIFIED_LAWS"),
+            ({"kind": "reduction", "variables": ["x", "y"], "field": [[["-1", [1, 0]]], [["-2", [0, 1]]]],
+              "initial": ["1", "0"], "max_degree": 2}, "EXACT_INVARIANT_GRAPH_REDUCTION"),
+        ]:
+            with self.subTest(kind=task["kind"]):
+                result = self.execute(self.task({"kind": "genesis", "engine": "ar_dynamics", "task": task}))
+                claim = result["claims"][0]
+                self.assertEqual(claim["claim"], expected)
+                self.assertIn("scope", claim["details"])
+
+    def test_rup_hall_source_and_invalid_prefix(self):
+        clauses = [[1, 2, 3], [4, 5, 6], [7, 8, 9], [10, 11, 12]]
+        variable = 13
+        for column in ([1, 4, 7, 10], [2, 5, 8, 11], [3, 6, 9, 12]):
+            for a, b in combinations(column, 2):
+                clauses.extend(([-a, variable], [-variable, -b]))
+                variable += 1
+
+        def dimacs(rows):
+            return f"p cnf {variable} {len(rows)}\n" + "".join(" ".join(map(str, row)) + " 0\n" for row in rows)
+
+        source = dimacs(clauses)
+        task = {"kind": "core", "mode": "rup-hall", "source_text": source}
+        result = self.execute(self.task(task))
+        self.assertEqual(result["verdict"], "VERIFIED_CLAIMS")
+        self.assertEqual(result["claims"][0]["claim"], "UNSAT")
+        cert = deepcopy(result["claims"][0]["certificate"])
+        evidence = json.loads(cert["evidence"])
+        self.assertEqual(evidence["format"], "drnas-rup-subset-hall-v1")
+        self.assertEqual(len(evidence["alo_groups"]), 4)
+        self.assertEqual(len(evidence["resource_cliques"]), 3)
+        sat_source = dimacs(clauses[:-1])
+        inner = {"mode": "rup-hall", "source_text": sat_source}
+        evidence["source_sha256"] = hashlib.sha256(sat_source.encode()).hexdigest()
+        cert["task_sha256"] = hashlib.sha256(json.dumps(inner, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+        cert["evidence"] = json.dumps(evidence)
+        self.assertFalse(self.assess("core_native", inner, cert))
+        self.assertEqual(self.execute(self.task(dict(task, source_text=sat_source)))["verdict"], "UNKNOWN")
+
+    def test_ns60_through_ns63_gated_public_routes(self):
+        def mode(k, amplitude):
+            return {"k": k, "wave": "sin", "amplitude": amplitude}
+
+        for method, j in [("vector_abel", 16), ("time_ordered", 13), ("local_bootstrap", 11), ("shear_switch", 10)]:
+            with self.subTest(method=method):
+                task = {"kind": "navier_stokes", "method": method, "max_order": 3, "viscosity": 1,
+                        "modes": [mode([1, 0, 0], [0, 2, 0]), mode([0, 0, j], [8, 0, 0]),
+                                  mode([0, 1, j], [8, 0, 0]), mode([1, 0, j], [0, 8, 0])]}
+                result = self.execute(self.task(task))
+                self.assertEqual(result["verdict"], "VERIFIED_CLAIMS", result["reason"])
+                self.assertEqual(result["claims"][0]["claim"], "NS_PERIODIC_REGULARITY_CERTIFIED")
+                c = deepcopy(result["claims"][0]["certificate"])
+                if method == "vector_abel":
+                    c["ratio_upper_ppm"] = 0
+                elif method == "time_ordered":
+                    c["proof"]["ratio_upper_ppm"] = 0
+                elif method == "local_bootstrap":
+                    c["proof"]["schedule"][-1]["peak_ppm"] += 1
+                else:
+                    c["proof"]["jump"] = "0"
+                self.assertFalse(self.assess("navier_stokes", task, c))
+
+    def test_autonomous_preserves_open_cnf_and_rejects_nested_control(self):
+        source = "p cnf 1 2\n1 0\n-1 0\n"
+        task = {"kind": "autonomous", "problem": {"kind": "core", "source_text": source}}
+        result = self.execute(self.task(task), seconds=0.000001, exit_code=1)
+        self.assertEqual(result["job_state"], "TIMED_OUT")
+        self.assertEqual(result["claims"], [])
+        self.assertEqual(result["autonomy"]["open_structural_case"]["source_sha256"], hashlib.sha256(source.encode()).hexdigest())
+        result = self.execute(self.task({"kind": "autonomous", "problem": task}), exit_code=1)
+        self.assertEqual(result["job_state"], "REJECTED")
+
+    def test_portfolio_keeps_item_evidence_and_research_status(self):
+        result = self.execute("--file", str(RUNTIME / "developer_kit/examples/autonomous_portfolio.json"))
+        self.assertEqual(result["verdict"], "BATCH_RESULTS")
+        self.assertEqual(result["claims"], [])
+        self.assertEqual(result["portfolio"]["pending"], [])
+        per_item = {i["input_index"]: i["result"] for i in result["portfolio"]["results"]}
+        self.assertEqual([per_item[i]["verdict"] for i in range(4)],
+                         ["VERIFIED_CLAIMS", "VERIFIED_CLAIMS", "VERIFIED_CLAIMS", "RESEARCH_ONLY"])
+        self.assertEqual(per_item[3]["memory"]["write"], "NOT_STORED")
+
+    def test_ym40_control_replay(self):
+        result = self.execute(self.task({"kind": "ym", "module": "ym40_variational_controls"}))
+        self.assertEqual(result["job_state"], "COMPLETED")
+        self.assertEqual(result["verdict"], "RESEARCH_ONLY")
+        self.assertEqual(result["claims"], [])
+
+    def test_math_memory_replays_audited_proof(self):
+        with TemporaryDirectory() as directory:
+            memory = str(Path(directory) / "proof.sqlite")
+            task = {"kind": "math", "task": {"op": "inertia", "matrix": [[0, 1], [1, 0]]}}
+            fresh = self.execute("--memory", memory, self.task(task))
+            self.assertEqual(fresh["memory"]["write"], "VERIFIED")
+            repeat = self.execute("--memory", memory, self.task(dict(task, memory_only=True)))
+            self.assertEqual(repeat["memory"]["source"], "REPLAY")
+            self.assertEqual(fresh["claims"], repeat["claims"])
+
+
+if __name__ == "__main__":
+    unittest.main()

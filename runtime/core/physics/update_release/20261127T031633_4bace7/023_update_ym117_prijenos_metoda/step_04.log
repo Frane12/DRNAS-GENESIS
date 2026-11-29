@@ -1,0 +1,16 @@
+baseline {'VERIFIED': 2, 'UNKNOWN': 12, 'REJECTED': 0} trials 261 holdout 256
+memory {'VERIFIED': 12, 'UNKNOWN': 2, 'REJECTED': 0} trials 28569 holdout 1536
+T01 thermal RC cooling VERIFIED 3*exp(-2*x) 0.0
+T02 fluid relaxation VERIFIED 2 - exp(-3*x) 0.0
+T03 mechanical oscillator VERIFIED sin(2*x) + 2*cos(2*x) 0.0
+T04 LC oscillation VERIFIED -2*sin(3*x) + cos(3*x) 0.0
+T05 spherical flux VERIFIED 2/x**2 0.0
+T06 radial potential VERIFIED 3/x 0.0
+T07 variable diffusion decay VERIFIED 2*exp(-2*x**2) 0.0
+T08 heat source plus decay VERIFIED 1 + 2*exp(-x) 0.0
+T09 driven oscillator VERIFIED cos(2*x) + exp(-x) 0.0
+T10 radiative profile VERIFIED 1 + exp(-x**2) 0.0
+T11 polynomial control VERIFIED x**2 + 1 0.0
+T12 unsupported exponential growth UNKNOWN  
+T13 unsupported Airy UNKNOWN  
+T14 constant control VERIFIED 3 0.0

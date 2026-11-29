@@ -1,0 +1,34 @@
+{
+  "status": "ARCHIVE_REPLAY",
+  "claim": "RC5 frozen policy first archived test case replay",
+  "certificate": {
+    "module": "rc5",
+    "results": "replay_results.json",
+    "source_files": 8
+  },
+  "assumptions": [
+    "synthetic atmospheric scenarios",
+    "one known held-out case replayed",
+    "not a new holdout or material validation"
+  ],
+  "metrics": {
+    "selected_method": "tail",
+    "utility": -7.98465780990988,
+    "power": -7.48465780990988,
+    "positive_scenarios": 3,
+    "dp_calls": 7,
+    "training_examples": 48
+  },
+  "audit": {
+    "accepted": true,
+    "checks": 6,
+    "failed_indices": [],
+    "scope": "source-pinned replay and output checks; original scientific assumptions NOT independently formalized"
+  },
+  "id": "replay_rc5",
+  "kind": "legacy",
+  "task_hash": "c2a4068f179d85d550b127ebb53428c1c0f1c691608736208740400e3c51a447",
+  "source_hash": "28dcdc92673b3598ebfb682644566f57c5f013bb956f8b6b925be3ef2ca0b09c",
+  "elapsed_s": 0.9017526090001411,
+  "work": "20261127T003620_73db05/012_replay_rc5"
+}

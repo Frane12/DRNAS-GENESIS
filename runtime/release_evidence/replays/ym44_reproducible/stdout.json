@@ -1,0 +1,67 @@
+{
+  "module": "ym44_reproducible",
+  "archive_sha256": "0f6f2902da44f3168f89973a77710b54eda06b27c3f569e838ddd7eb55fea3c6",
+  "status": "UNKNOWN",
+  "physical_validation": false,
+  "verified_claims": [],
+  "nhc": {
+    "state": "NO_GENERAL_RESEARCH_VERIFIER"
+  },
+  "nemesis": {
+    "state": "NO_GENERAL_RESEARCH_CHALLENGE"
+  },
+  "stages": [
+    {
+      "argv": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "vac.cpp",
+        "-o",
+        "vac"
+      ],
+      "returncode": 0,
+      "seconds": 1.3695787469996503,
+      "log": "stage_00.log"
+    },
+    {
+      "argv": [
+        "./vac",
+        "5",
+        "44101",
+        "8",
+        "16",
+        ".125",
+        "hot",
+        "0.0416666666666667",
+        "0",
+        "0",
+        "0"
+      ],
+      "returncode": 0,
+      "seconds": 0.008085631999620091,
+      "log": "stage_01.log"
+    }
+  ],
+  "execution_kind": "REDUCED_SMOKE",
+  "research_state": "COMPLETED",
+  "fresh_products": [
+    {
+      "path": "ym44/vac",
+      "sha256": "7d72a5a684422ec5ab301eb10cb3232cb4eb7ec3447f0cd9d019685dc6343f28",
+      "bytes": 58144,
+      "changed_bytes": true
+    },
+    {
+      "path": "ym44/smoke.csv",
+      "sha256": "28c6a9d668811c4f2dde08d6d162185aefb16b310cbad3dab355877f97b6d6eb",
+      "bytes": 4072,
+      "changed_bytes": true
+    }
+  ],
+  "retained_inputs": "Original archived inputs are present; prior outputs are never NHC evidence.",
+  "integration_version": "0.31.0",
+  "request_sha256": "df761a66ffc6c2a41ef66a70e95d9a297b0f74734b8dd0a67b305dacac8eb8ae",
+  "elapsed_s": 1.3866815659998792,
+  "work": "/workspace/scratch/29260dd54a60/validation/ym_retry/ym44_reproducible/runs/20261128T114234_5bf49a31"
+}

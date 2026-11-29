@@ -1,0 +1,3449 @@
+{
+  "version": "0.3.0-physics.1",
+  "run_id": "20261127T031633_4bace7",
+  "source_hash": "bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770",
+  "results": [
+    {
+      "status": "EXACT_CONDITIONAL",
+      "claim": "Lorentz metric invariance and exponent selection in supplied ansatz",
+      "certificate": {
+        "u_domain": "-1<u<1",
+        "exponents": [
+          "-2",
+          "-3/2",
+          "-1",
+          "-1/2",
+          "0",
+          "1/2",
+          "1",
+          "3/2",
+          "2"
+        ],
+        "accepted": [
+          "-1/2"
+        ],
+        "rejected": [
+          "-2",
+          "-3/2",
+          "-1",
+          "0",
+          "1/2",
+          "1",
+          "3/2",
+          "2"
+        ],
+        "identity_numerators": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      "assumptions": [
+        "1+1 inertial coordinates",
+        "c=1",
+        "linear symmetric boost ansatz",
+        "Minkowski metric (-,+)"
+      ],
+      "metrics": {
+        "candidates": 9,
+        "accepted": 1
+      },
+      "audit": {
+        "accepted": true,
+        "checks": 4,
+        "failed_indices": [],
+        "scope": "independently recomputed check within declared premises"
+      },
+      "id": "lorentz",
+      "kind": "lorentz",
+      "task_hash": "ba7ce6968773a7195fda329f0ebfbf41bd041cc668df6ec18aa971c6ea75279e",
+      "source_hash": "bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770",
+      "elapsed_s": 0.6484142230001453,
+      "work": "20261127T031633_4bace7/000_lorentz"
+    },
+    {
+      "status": "EXACT_CONDITIONAL",
+      "claim": "Vacuum Ricci tensor of specified static spherical metric",
+      "certificate": {
+        "epsilon": "0",
+        "ricci": [
+          [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        ],
+        "witness_r5_M1": [
+          [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        ],
+        "vacuum": true
+      },
+      "assumptions": [
+        "specified metric ansatz",
+        "r>2M, M>0, 0<theta<pi",
+        "vacuum Einstein equation without Lambda",
+        "nonzero Ricci may require matter; not a disproof of general relativity"
+      ],
+      "metrics": {
+        "nonzero_components": 0
+      },
+      "audit": {
+        "accepted": true,
+        "checks": 4,
+        "failed_indices": [],
+        "scope": "independently recomputed check within declared premises"
+      },
+      "id": "gr_vacuum",
+      "kind": "schwarzschild",
+      "task_hash": "b464021db89c0e9b6ca1711e65683e7cfd4e273858c50babbec6b00a9ad7dc2f",
+      "source_hash": "bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770",
+      "elapsed_s": 0.8355253440004162,
+      "work": "20261127T031633_4bace7/001_gr_vacuum"
+    },
+    {
+      "status": "COUNTEREXAMPLE_IN_MODEL",
+      "claim": "Vacuum Ricci tensor of specified static spherical metric",
+      "certificate": {
+        "epsilon": "1",
+        "ricci": [
+          [
+            "M**2*(M**2 - 2*M*r + r**2)/r**6",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "-M**2/(r**2*(M - r)**2)",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "M**2/r**2",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "M**2*sin(theta)**2/r**2"
+          ]
+        ],
+        "witness_r5_M1": [
+          [
+            "16/15625",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "-1/400",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1/25",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "1/25"
+          ]
+        ],
+        "vacuum": false
+      },
+      "assumptions": [
+        "specified metric ansatz",
+        "r>2M, M>0, 0<theta<pi",
+        "vacuum Einstein equation without Lambda",
+        "nonzero Ricci may require matter; not a disproof of general relativity"
+      ],
+      "metrics": {
+        "nonzero_components": 4
+      },
+      "audit": {
+        "accepted": true,
+        "checks": 4,
+        "failed_indices": [],
+        "scope": "independently recomputed check within declared premises"
+      },
+      "id": "gr_deformation",
+      "kind": "schwarzschild",
+      "task_hash": "8d628a3721aa4e08493b24b8a9864252f63c72bfebf087e27d34f35c87a45242",
+      "source_hash": "bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770",
+      "elapsed_s": 1.1566770039989933,
+      "work": "20261127T031633_4bace7/002_gr_deformation"
+    },
+    {
+      "status": "EXACT_CONDITIONAL",
+      "claim": "CHSH finite quantum correlations and no-signalling controls",
+      "certificate": {
+        "local_values": [
+          2,
+          2,
+          -2,
+          -2,
+          2,
+          -2,
+          2,
+          -2,
+          -2,
+          2,
+          -2,
+          2,
+          -2,
+          -2,
+          2,
+          2
+        ],
+        "quantum": "2*sqrt(2)",
+        "square_eigenvalues": [
+          0,
+          8
+        ],
+        "no_signalling": [
+          true,
+          true,
+          true
+        ],
+        "operator_file": "bell.op",
+        "operator_sha256": "df4d9582b0cc797dea2e645c6ee0f37be17e877b7af9d0745ce86af84533eb09"
+      },
+      "assumptions": [
+        "two qubits and specified projectors",
+        "Born rule",
+        "non-selective remote measurement",
+        "local hidden-variable bound also assumes measurement independence"
+      ],
+      "metrics": {
+        "local_bound": 2,
+        "quantum_value": 2.8284271247461903,
+        "no_signalling_controls": 3
+      },
+      "audit": {
+        "accepted": true,
+        "checks": 10,
+        "failed_indices": [],
+        "scope": "independently recomputed check within declared premises"
+      },
+      "id": "bell",
+      "kind": "bell",
+      "task_hash": "85cc5a6460e61876c13f1024401219cbf1d597a0fdd77155237037374276f8c7",
+      "source_hash": "bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770",
+      "elapsed_s": 0.8270590029987943,
+      "work": "20261127T031633_4bace7/003_bell"
+    },
+    {
+      "status": "NUMERICAL_CHECK",
+      "claim": "Periodic free Schrodinger evolution: finite differences vs Fourier evolution",
+      "certificate": {
+        "N": 64,
+        "file": "evolution.npz",
+        "sha256": "a08fd70617f53422a43854e12b4661def0a92ef84c282a1c1655dc9fb2426667",
+        "error": 0.015537926394184403,
+        "norm_drift": 2.886579864025407e-15,
+        "energy_drift": 4.385402905739406e-15
+      },
+      "assumptions": [
+        "free nonrelativistic scalar wavefunction",
+        "periodic finite box",
+        "dimensionless hbar=m=1",
+        "grid convergence is numerical evidence"
+      ],
+      "metrics": {
+        "N": 64,
+        "error": 0.015537926394184403,
+        "norm_drift": 2.886579864025407e-15,
+        "energy_drift": 4.385402905739406e-15
+      },
+      "suggested_refinement": 128,
+      "audit": {
+        "accepted": true,
+        "checks": 6,
+        "failed_indices": [],
+        "scope": "independent discrete Fourier/CN comparison; floating-point validation, no continuum proof"
+      },
+      "id": "schrodinger_N64",
+      "kind": "evolution",
+      "task_hash": "d10c93fe662e5bb9e18f756436ab3383e8f8bc2d242e59ef0e417dff766859cf",
+      "source_hash": "bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770",
+      "elapsed_s": 0.7599049870004819,
+      "work": "20261127T031633_4bace7/004_schrodinger_N64"
+    },
+    {
+      "status": "EXACT_CONDITIONAL",
+      "claim": "Nonrelativistic limit of positive free relativistic energy",
+      "certificate": {
+        "kinetic_coefficient": "1/(2*m)",
+        "series": "-p**4/(8*c**2*m**3) + p**2/(2*m) + O(p**6)"
+      },
+      "assumptions": [
+        "m>0,c>0",
+        "p/(mc) tends to zero",
+        "positive energy branch"
+      ],
+      "metrics": {
+        "leading_power": 2
+      },
+      "audit": {
+        "accepted": true,
+        "checks": 2,
+        "failed_indices": [],
+        "scope": "independently recomputed check within declared premises"
+      },
+      "id": "nonrelativistic_limit",
+      "kind": "limits",
+      "task_hash": "9cc07ffa2e9b18bc29b98c06844fcf3b7206ba8fdfbc2a0d380c42adb921b6b4",
+      "source_hash": "bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770",
+      "elapsed_s": 0.6003569719996449,
+      "work": "20261127T031633_4bace7/005_nonrelativistic_limit"
+    },
+    {
+      "status": "PUBLISHED_DATA_COMPARISON",
+      "claim": "Published muon lifetime and CHSH summaries",
+      "certificate": {
+        "muon": {
+          "gamma": 29.327,
+          "sigma_gamma": 0.004,
+          "rest_us": 2.19711,
+          "sigma_rest_us": 8e-05,
+          "observed_us": 64.419,
+          "sigma_observed_us": 0.058,
+          "predicted_us": 64.43464497,
+          "residual_z": -0.2664835470800533
+        },
+        "bell": {
+          "S": 2.42,
+          "sigma": 0.2,
+          "trials": 245,
+          "local_bound": 2,
+          "published_p": 0.039
+        }
+      },
+      "assumptions": [
+        "historical rounded summary values",
+        "independent errors assumed for descriptive muon residual",
+        "no raw-event likelihood recomputation",
+        "Bell local bound differs from imperfect-device quantum prediction"
+      ],
+      "metrics": {
+        "muon_residual_z": -0.2664835470800533,
+        "bell_excess_over_local": 0.42
+      },
+      "sources": [
+        "https://doi.org/10.1038/268301a0",
+        "https://cds.cern.ch/record/133509/files/cer-000044091.pdf",
+        "https://arxiv.org/html/1508.05949v1"
+      ],
+      "audit": {
+        "accepted": true,
+        "checks": 3,
+        "failed_indices": [],
+        "scope": "arithmetic audit of transcribed published summaries; not raw-data replication"
+      },
+      "id": "published_measurements",
+      "kind": "measurements",
+      "task_hash": "3222be0fbb6bf2be1406295c1a9de5040a76d216ba8b2d256f092a2e80abed55",
+      "source_hash": "bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770",
+      "elapsed_s": 0.5570704470010241,
+      "work": "20261127T031633_4bace7/006_published_measurements"
+    },
+    {
+      "status": "EXACT_CONDITIONAL",
+      "claim": "Dimensional monomial compatibility; not identification of a physical law",
+      "certificate": {
+        "names": [
+          "hbar",
+          "c",
+          "G"
+        ],
+        "dimensions": [
+          [
+            1,
+            2,
+            -1
+          ],
+          [
+            0,
+            1,
+            -1
+          ],
+          [
+            -1,
+            3,
+            -2
+          ]
+        ],
+        "target": [
+          0,
+          1,
+          0
+        ],
+        "solution": [
+          "1/2",
+          "-3/2",
+          "1/2"
+        ],
+        "nullspace": [],
+        "rank": 3,
+        "possible": true
+      },
+      "assumptions": [
+        "listed base units",
+        "monomial grammar",
+        "normalization constants not inferred"
+      ],
+      "metrics": {
+        "rank": 3,
+        "dimensionless_directions": 0,
+        "possible": true
+      },
+      "audit": {
+        "accepted": true,
+        "checks": 8,
+        "failed_indices": [],
+        "scope": "independently recomputed check within declared premises"
+      },
+      "id": "dimension_planck",
+      "kind": "dimensions",
+      "task_hash": "aebbc5857aa5dc2b83bb8b3301896659360c3c7141ed1bc3f75b4bb5d5f37902",
+      "source_hash": "bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770",
+      "elapsed_s": 0.6284011360003205,
+      "work": "20261127T031633_4bace7/007_dimension_planck"
+    },
+    {
+      "status": "EXACT_CONDITIONAL",
+      "claim": "Identifiability of specified linear observation map",
+      "certificate": {
+        "matrix": [
+          [
+            8,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            "1/8",
+            1,
+            1
+          ]
+        ],
+        "rank": 2,
+        "nullspace": [
+          [
+            "0",
+            "-1",
+            "1"
+          ]
+        ],
+        "suggestions": [
+          {
+            "row": [
+              27,
+              1,
+              1
+            ],
+            "rank": 2
+          },
+          {
+            "row": [
+              0,
+              1,
+              0
+            ],
+            "rank": 3
+          }
+        ]
+      },
+      "assumptions": [
+        "given linear forward model",
+        "hypothetical added rows may not be experimentally available",
+        "non-identifiability is model-specific"
+      ],
+      "metrics": {
+        "rank": 2,
+        "unknowns": 3,
+        "unidentified_directions": 1
+      },
+      "audit": {
+        "accepted": true,
+        "checks": 9,
+        "failed_indices": [],
+        "scope": "independently recomputed check within declared premises"
+      },
+      "id": "vacuum_identifiability",
+      "kind": "identifiability",
+      "task_hash": "4785f571aaab527b08d4ccd7f5fb5bed4ad3126be8a97fbb88327d8626989dc8",
+      "source_hash": "bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770",
+      "elapsed_s": 0.558038535000378,
+      "work": "20261127T031633_4bace7/008_vacuum_identifiability"
+    },
+    {
+      "status": "CONDITIONAL_CANDIDATE",
+      "claim": "Lowest-degree exact training fit, evaluated on withheld supplied x values",
+      "certificate": {
+        "spec": {
+          "id": "dispersion_synthesis",
+          "kind": "infer",
+          "train": [
+            [
+              0,
+              16
+            ],
+            [
+              1,
+              17
+            ],
+            [
+              4,
+              20
+            ],
+            [
+              9,
+              25
+            ]
+          ],
+          "holdout": [
+            [
+              2,
+              18
+            ],
+            [
+              7,
+              23
+            ],
+            [
+              25,
+              41
+            ]
+          ],
+          "max_degree": 4
+        },
+        "degrees": [
+          0,
+          1
+        ],
+        "coefficients": [
+          "16",
+          "1"
+        ],
+        "holdout_residuals": [
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      "assumptions": [
+        "bounded supplied polynomial grammar",
+        "data provenance and physics are external premises",
+        "zero holdout error is not a theorem or independent measurement"
+      ],
+      "metrics": {
+        "degree": 1,
+        "train_points": 4,
+        "holdout_points": 3,
+        "holdout_max_abs": 0.0
+      },
+      "audit": {
+        "accepted": true,
+        "checks": 4,
+        "failed_indices": [],
+        "scope": "exact arithmetic replay of fit and holdout residuals; candidate, not physical law"
+      },
+      "id": "dispersion_synthesis",
+      "kind": "infer",
+      "task_hash": "9712a8ba202978067548a04710fe4ae9d7b53d7f3f1f939cf602d32c624b066b",
+      "source_hash": "bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770",
+      "elapsed_s": 0.5842667199995049,
+      "work": "20261127T031633_4bace7/009_dispersion_synthesis"
+    },
+    {
+      "status": "ARCHIVE_REPLAY",
+      "claim": "ym54 original source replay",
+      "certificate": {
+        "module": "ym54",
+        "scripts": [
+          "discover54.py"
+        ],
+        "results": "replay_results.json",
+        "checks": {
+          "kg_coefficients": true,
+          "dirac_sets": true
+        },
+        "source_files": 13
+      },
+      "assumptions": [
+        "original archived premises apply",
+        "replayed assertions are not an independent formal proof",
+        "no new data; source unchanged"
+      ],
+      "metrics": {
+        "scripts_executed": 1,
+        "checks_pass": true
+      },
+      "audit": {
+        "accepted": true,
+        "checks": 5,
+        "failed_indices": [],
+        "scope": "source-pinned replay and output checks; original scientific assumptions NOT independently formalized"
+      },
+      "id": "replay_ym54",
+      "kind": "legacy",
+      "task_hash": "7e1d01fe558ad46b5bf9c8397b882699df99deec90b60477147b8f4b4c993414",
+      "source_hash": "bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770",
+      "elapsed_s": 4.216860462000113,
+      "work": "20261127T031633_4bace7/010_replay_ym54"
+    },
+    {
+      "status": "ARCHIVE_REPLAY",
+      "claim": "ym86 original source replay",
+      "certificate": {
+        "module": "ym86",
+        "scripts": [
+          "vacuum86.py",
+          "gap_shift86.py",
+          "cert84.py"
+        ],
+        "results": "replay_results.json",
+        "checks": {
+          "stress_rank": true,
+          "null_rank": true
+        },
+        "source_files": 20
+      },
+      "assumptions": [
+        "original archived premises apply",
+        "replayed assertions are not an independent formal proof",
+        "no new data; source unchanged"
+      ],
+      "metrics": {
+        "scripts_executed": 3,
+        "checks_pass": true
+      },
+      "audit": {
+        "accepted": true,
+        "checks": 3,
+        "failed_indices": [],
+        "scope": "source-pinned replay and output checks; original scientific assumptions NOT independently formalized"
+      },
+      "id": "replay_ym86",
+      "kind": "legacy",
+      "task_hash": "b05947c9b7da618873f58baf75e65f25ebba8228e333ebb2a12d9ba4fe58a7be",
+      "source_hash": "bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770",
+      "elapsed_s": 1.7961082019992318,
+      "work": "20261127T031633_4bace7/011_replay_ym86"
+    },
+    {
+      "status": "ARCHIVE_REPLAY",
+      "claim": "RC5 frozen policy first archived test case replay",
+      "certificate": {
+        "module": "rc5",
+        "results": "replay_results.json",
+        "source_files": 8
+      },
+      "assumptions": [
+        "synthetic atmospheric scenarios",
+        "one known held-out case replayed",
+        "not a new holdout or material validation"
+      ],
+      "metrics": {
+        "selected_method": "tail",
+        "utility": -7.98465780990988,
+        "power": -7.48465780990988,
+        "positive_scenarios": 3,
+        "dp_calls": 7,
+        "training_examples": 48
+      },
+      "audit": {
+        "accepted": true,
+        "checks": 6,
+        "failed_indices": [],
+        "scope": "source-pinned replay and output checks; original scientific assumptions NOT independently formalized"
+      },
+      "id": "replay_rc5",
+      "kind": "legacy",
+      "task_hash": "c2a4068f179d85d550b127ebb53428c1c0f1c691608736208740400e3c51a447",
+      "source_hash": "bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770",
+      "elapsed_s": 0.8283680029999232,
+      "work": "20261127T031633_4bace7/012_replay_rc5"
+    },
+    {
+      "status": "ARCHIVE_REPLAY",
+      "claim": "carnot original source replay",
+      "certificate": {
+        "module": "carnot",
+        "scripts": [
+          "drnas_carnot01.py",
+          "drnas_carnot01_verify.py",
+          "drnas_carnot02.py",
+          "drnas_carnot03.py",
+          "drnas_carnot23_verify.py"
+        ],
+        "results": "replay_results.json",
+        "checks": {},
+        "source_files": 11
+      },
+      "assumptions": [
+        "original archived premises apply",
+        "replayed assertions are not an independent formal proof",
+        "no new data; source unchanged"
+      ],
+      "metrics": {
+        "scripts_executed": 5,
+        "checks_pass": true
+      },
+      "audit": {
+        "accepted": true,
+        "checks": 3,
+        "failed_indices": [],
+        "scope": "source-pinned replay and output checks; original scientific assumptions NOT independently formalized"
+      },
+      "id": "replay_carnot",
+      "kind": "legacy",
+      "task_hash": "c5be374696d859541b31150bb3ef952131f73967a9c31fc87e94a9b6b6cac66f",
+      "source_hash": "bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770",
+      "elapsed_s": 2.4300473380008043,
+      "work": "20261127T031633_4bace7/013_replay_carnot"
+    },
+    {
+      "status": "ARCHIVE_REPLAY",
+      "claim": "dg5 original source replay",
+      "certificate": {
+        "module": "dg5",
+        "scripts": [
+          "dg5.py",
+          "refine.py"
+        ],
+        "results": "replay_results.json",
+        "checks": {
+          "dg4_memory_loaded": true,
+          "positive_BAO_covariance": true,
+          "lcdm_growth_reference": true,
+          "lcdm_k_independence": true,
+          "rk4_convergence_viable": true,
+          "affine_lagrangian_density": true,
+          "affine_lagrangian_pressure": true,
+          "all_finite_growth": true
+        },
+        "source_files": 11
+      },
+      "assumptions": [
+        "original archived premises apply",
+        "replayed assertions are not an independent formal proof",
+        "no new data; source unchanged"
+      ],
+      "metrics": {
+        "scripts_executed": 2,
+        "checks_pass": true
+      },
+      "audit": {
+        "accepted": true,
+        "checks": 3,
+        "failed_indices": [],
+        "scope": "source-pinned replay and output checks; original scientific assumptions NOT independently formalized"
+      },
+      "id": "replay_dg5",
+      "kind": "legacy",
+      "task_hash": "b2ef5555b85bfb6751ebe8abddb797ac305f73d52316f8dab0520f2b40832d53",
+      "source_hash": "bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770",
+      "elapsed_s": 12.347006055999373,
+      "work": "20261127T031633_4bace7/014_replay_dg5"
+    },
+    {
+      "status": "ARCHIVE_REPLAY",
+      "claim": "k07 original source replay",
+      "certificate": {
+        "module": "k07",
+        "scripts": [
+          "logicki_izvor.py"
+        ],
+        "results": "replay_results.json",
+        "checks": {},
+        "source_files": 15
+      },
+      "assumptions": [
+        "original archived premises apply",
+        "replayed assertions are not an independent formal proof",
+        "no new data; source unchanged"
+      ],
+      "metrics": {
+        "scripts_executed": 1,
+        "checks_pass": true
+      },
+      "audit": {
+        "accepted": true,
+        "checks": 4,
+        "failed_indices": [],
+        "scope": "source-pinned replay and output checks; original scientific assumptions NOT independently formalized"
+      },
+      "id": "replay_k07",
+      "kind": "legacy",
+      "task_hash": "1f78fbc1e2580580358b67e0857869fd499b9cdba1f99f71bf44a3daf93346e9",
+      "source_hash": "bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770",
+      "elapsed_s": 0.9604893010000524,
+      "work": "20261127T031633_4bace7/015_replay_k07"
+    },
+    {
+      "status": "EXACT_CONDITIONAL",
+      "claim": "Finite target-first energy search and resource reconstruction in eight supplied model families",
+      "certificate": {
+        "file": "candidates.json",
+        "sha256": "813138eb7080da4bab9312db5fab722e8d32bf5c02e9bac0b1b424253d5d2983",
+        "summary": {
+          "candidates": 3774,
+          "target_hits": 1266,
+          "families": {
+            "heat_pump": {
+              "candidates": 75,
+              "target_hits": 75,
+              "best_id": "E00054",
+              "best_raw_ratio": "61",
+              "repeatable_candidates": 0,
+              "repeatable_gain_hits": 0
+            },
+            "external_converter": {
+              "candidates": 36,
+              "target_hits": 35,
+              "best_id": "E00110",
+              "best_raw_ratio": "90",
+              "repeatable_candidates": 0,
+              "repeatable_gain_hits": 0
+            },
+            "external_heat_engine": {
+              "candidates": 96,
+              "target_hits": 90,
+              "best_id": "E00158",
+              "best_raw_ratio": "620/9",
+              "repeatable_candidates": 0,
+              "repeatable_gain_hits": 0
+            },
+            "stored_energy": {
+              "candidates": 27,
+              "target_hits": 18,
+              "best_id": "E00215",
+              "best_raw_ratio": "95",
+              "repeatable_candidates": 0,
+              "repeatable_gain_hits": 0
+            },
+            "motor_generator_loop": {
+              "candidates": 100,
+              "target_hits": 0,
+              "best_id": "E00330",
+              "best_raw_ratio": "1",
+              "repeatable_candidates": 100,
+              "repeatable_gain_hits": 0
+            },
+            "heat_pump_engine_loop": {
+              "candidates": 300,
+              "target_hits": 0,
+              "best_id": "E00353",
+              "best_raw_ratio": "1",
+              "repeatable_candidates": 300,
+              "repeatable_gain_hits": 0
+            },
+            "qubit_pulses": {
+              "candidates": 3125,
+              "target_hits": 1036,
+              "best_id": "E03196",
+              "best_raw_ratio": "100",
+              "repeatable_candidates": 1053,
+              "repeatable_gain_hits": 0
+            },
+            "apparent_meter": {
+              "candidates": 15,
+              "target_hits": 12,
+              "best_id": "E03759",
+              "best_raw_ratio": "10",
+              "repeatable_candidates": 0,
+              "repeatable_gain_hits": 0
+            }
+          },
+          "total_energy_gain_hits": 0,
+          "repeatable_gain_hits": 0,
+          "maximum_balance_residual": "0",
+          "target_ids": [
+            "E00000",
+            "E00001",
+            "E00002",
+            "E00003",
+            "E00004",
+            "E00005",
+            "E00006",
+            "E00007",
+            "E00008",
+            "E00009",
+            "E00010",
+            "E00011",
+            "E00012",
+            "E00013",
+            "E00014",
+            "E00015",
+            "E00016",
+            "E00017",
+            "E00018",
+            "E00019",
+            "E00020",
+            "E00021",
+            "E00022",
+            "E00023",
+            "E00024",
+            "E00025",
+            "E00026",
+            "E00027",
+            "E00028",
+            "E00029",
+            "E00030",
+            "E00031",
+            "E00032",
+            "E00033",
+            "E00034",
+            "E00035",
+            "E00036",
+            "E00037",
+            "E00038",
+            "E00039",
+            "E00040",
+            "E00041",
+            "E00042",
+            "E00043",
+            "E00044",
+            "E00045",
+            "E00046",
+            "E00047",
+            "E00048",
+            "E00049",
+            "E00050",
+            "E00051",
+            "E00052",
+            "E00053",
+            "E00054",
+            "E00055",
+            "E00056",
+            "E00057",
+            "E00058",
+            "E00059",
+            "E00060",
+            "E00061",
+            "E00062",
+            "E00063",
+            "E00064",
+            "E00065",
+            "E00066",
+            "E00067",
+            "E00068",
+            "E00069",
+            "E00070",
+            "E00071",
+            "E00072",
+            "E00073",
+            "E00074",
+            "E00076",
+            "E00077",
+            "E00078",
+            "E00079",
+            "E00080",
+            "E00081",
+            "E00082",
+            "E00083",
+            "E00084",
+            "E00085",
+            "E00086",
+            "E00087",
+            "E00088",
+            "E00089",
+            "E00090",
+            "E00091",
+            "E00092",
+            "E00093",
+            "E00094",
+            "E00095",
+            "E00096",
+            "E00097",
+            "E00098",
+            "E00099",
+            "E00100",
+            "E00101",
+            "E00102",
+            "E00103",
+            "E00104",
+            "E00105",
+            "E00106",
+            "E00107",
+            "E00108",
+            "E00109",
+            "E00110",
+            "E00112",
+            "E00113",
+            "E00115",
+            "E00116",
+            "E00117",
+            "E00118",
+            "E00119",
+            "E00120",
+            "E00121",
+            "E00122",
+            "E00124",
+            "E00125",
+            "E00126",
+            "E00127",
+            "E00128",
+            "E00129",
+            "E00130",
+            "E00131",
+            "E00132",
+            "E00133",
+            "E00134",
+            "E00135",
+            "E00136",
+            "E00137",
+            "E00138",
+            "E00139",
+            "E00140",
+            "E00141",
+            "E00142",
+            "E00143",
+            "E00144",
+            "E00145",
+            "E00146",
+            "E00147",
+            "E00148",
+            "E00149",
+            "E00150",
+            "E00151",
+            "E00152",
+            "E00153",
+            "E00154",
+            "E00155",
+            "E00156",
+            "E00157",
+            "E00158",
+            "E00160",
+            "E00161",
+            "E00163",
+            "E00164",
+            "E00165",
+            "E00166",
+            "E00167",
+            "E00168",
+            "E00169",
+            "E00170",
+            "E00172",
+            "E00173",
+            "E00174",
+            "E00175",
+            "E00176",
+            "E00177",
+            "E00178",
+            "E00179",
+            "E00180",
+            "E00181",
+            "E00182",
+            "E00183",
+            "E00184",
+            "E00185",
+            "E00186",
+            "E00187",
+            "E00188",
+            "E00189",
+            "E00190",
+            "E00191",
+            "E00192",
+            "E00193",
+            "E00194",
+            "E00195",
+            "E00196",
+            "E00197",
+            "E00198",
+            "E00199",
+            "E00200",
+            "E00201",
+            "E00202",
+            "E00203",
+            "E00204",
+            "E00205",
+            "E00206",
+            "E00210",
+            "E00211",
+            "E00212",
+            "E00213",
+            "E00214",
+            "E00215",
+            "E00219",
+            "E00220",
+            "E00221",
+            "E00222",
+            "E00223",
+            "E00224",
+            "E00228",
+            "E00229",
+            "E00230",
+            "E00231",
+            "E00232",
+            "E00233",
+            "E02510",
+            "E02511",
+            "E02512",
+            "E02514",
+            "E02515",
+            "E02516",
+            "E02518",
+            "E02519",
+            "E02520",
+            "E02522",
+            "E02523",
+            "E02524",
+            "E02526",
+            "E02527",
+            "E02528",
+            "E02530",
+            "E02531",
+            "E02532",
+            "E02534",
+            "E02535",
+            "E02536",
+            "E02538",
+            "E02539",
+            "E02540",
+            "E02541",
+            "E02542",
+            "E02543",
+            "E02544",
+            "E02545",
+            "E02546",
+            "E02547",
+            "E02548",
+            "E02550",
+            "E02551",
+            "E02552",
+            "E02554",
+            "E02555",
+            "E02556",
+            "E02558",
+            "E02559",
+            "E02560",
+            "E02562",
+            "E02563",
+            "E02564",
+            "E02565",
+            "E02566",
+            "E02567",
+            "E02568",
+            "E02570",
+            "E02571",
+            "E02572",
+            "E02574",
+            "E02575",
+            "E02576",
+            "E02577",
+            "E02578",
+            "E02579",
+            "E02580",
+            "E02582",
+            "E02583",
+            "E02584",
+            "E02586",
+            "E02587",
+            "E02588",
+            "E02590",
+            "E02591",
+            "E02592",
+            "E02594",
+            "E02595",
+            "E02596",
+            "E02597",
+            "E02598",
+            "E02599",
+            "E02600",
+            "E02601",
+            "E02602",
+            "E02603",
+            "E02604",
+            "E02606",
+            "E02607",
+            "E02608",
+            "E02610",
+            "E02611",
+            "E02612",
+            "E02614",
+            "E02615",
+            "E02616",
+            "E02618",
+            "E02619",
+            "E02620",
+            "E02622",
+            "E02623",
+            "E02624",
+            "E02626",
+            "E02627",
+            "E02628",
+            "E02630",
+            "E02631",
+            "E02632",
+            "E02634",
+            "E02635",
+            "E02636",
+            "E02638",
+            "E02639",
+            "E02640",
+            "E02641",
+            "E02642",
+            "E02643",
+            "E02644",
+            "E02645",
+            "E02646",
+            "E02647",
+            "E02648",
+            "E02650",
+            "E02651",
+            "E02652",
+            "E02654",
+            "E02655",
+            "E02656",
+            "E02658",
+            "E02659",
+            "E02660",
+            "E02661",
+            "E02662",
+            "E02663",
+            "E02664",
+            "E02665",
+            "E02666",
+            "E02667",
+            "E02668",
+            "E02669",
+            "E02670",
+            "E02671",
+            "E02672",
+            "E02673",
+            "E02674",
+            "E02675",
+            "E02676",
+            "E02678",
+            "E02679",
+            "E02680",
+            "E02681",
+            "E02682",
+            "E02683",
+            "E02684",
+            "E02685",
+            "E02686",
+            "E02687",
+            "E02688",
+            "E02689",
+            "E02690",
+            "E02691",
+            "E02692",
+            "E02693",
+            "E02694",
+            "E02695",
+            "E02696",
+            "E02698",
+            "E02699",
+            "E02700",
+            "E02702",
+            "E02703",
+            "E02704",
+            "E02705",
+            "E02706",
+            "E02707",
+            "E02708",
+            "E02710",
+            "E02711",
+            "E02712",
+            "E02714",
+            "E02715",
+            "E02716",
+            "E02718",
+            "E02719",
+            "E02720",
+            "E02722",
+            "E02723",
+            "E02724",
+            "E02726",
+            "E02727",
+            "E02728",
+            "E02730",
+            "E02731",
+            "E02732",
+            "E02734",
+            "E02735",
+            "E02736",
+            "E02738",
+            "E02739",
+            "E02740",
+            "E02741",
+            "E02742",
+            "E02743",
+            "E02744",
+            "E02745",
+            "E02746",
+            "E02747",
+            "E02748",
+            "E02750",
+            "E02751",
+            "E02752",
+            "E02754",
+            "E02755",
+            "E02756",
+            "E02758",
+            "E02759",
+            "E02760",
+            "E02762",
+            "E02763",
+            "E02764",
+            "E02765",
+            "E02766",
+            "E02767",
+            "E02768",
+            "E02770",
+            "E02771",
+            "E02772",
+            "E02774",
+            "E02775",
+            "E02776",
+            "E02777",
+            "E02778",
+            "E02779",
+            "E02780",
+            "E02782",
+            "E02783",
+            "E02784",
+            "E02785",
+            "E02786",
+            "E02787",
+            "E02788",
+            "E02789",
+            "E02790",
+            "E02791",
+            "E02792",
+            "E02793",
+            "E02794",
+            "E02795",
+            "E02796",
+            "E02798",
+            "E02799",
+            "E02800",
+            "E02802",
+            "E02803",
+            "E02804",
+            "E02805",
+            "E02806",
+            "E02807",
+            "E02808",
+            "E02810",
+            "E02811",
+            "E02812",
+            "E02814",
+            "E02815",
+            "E02816",
+            "E02818",
+            "E02819",
+            "E02820",
+            "E02822",
+            "E02823",
+            "E02824",
+            "E02826",
+            "E02827",
+            "E02828",
+            "E02830",
+            "E02831",
+            "E02832",
+            "E02834",
+            "E02835",
+            "E02836",
+            "E02837",
+            "E02838",
+            "E02839",
+            "E02840",
+            "E02842",
+            "E02843",
+            "E02844",
+            "E02846",
+            "E02847",
+            "E02848",
+            "E02849",
+            "E02850",
+            "E02851",
+            "E02852",
+            "E02853",
+            "E02854",
+            "E02855",
+            "E02856",
+            "E02857",
+            "E02858",
+            "E02859",
+            "E02860",
+            "E02862",
+            "E02863",
+            "E02864",
+            "E02865",
+            "E02866",
+            "E02867",
+            "E02868",
+            "E02870",
+            "E02871",
+            "E02872",
+            "E02874",
+            "E02875",
+            "E02876",
+            "E02877",
+            "E02878",
+            "E02879",
+            "E02880",
+            "E02882",
+            "E02883",
+            "E02884",
+            "E02886",
+            "E02887",
+            "E02888",
+            "E02890",
+            "E02891",
+            "E02892",
+            "E02894",
+            "E02895",
+            "E02896",
+            "E02897",
+            "E02898",
+            "E02899",
+            "E02900",
+            "E02901",
+            "E02902",
+            "E02903",
+            "E02904",
+            "E02906",
+            "E02907",
+            "E02908",
+            "E02910",
+            "E02911",
+            "E02912",
+            "E02914",
+            "E02915",
+            "E02916",
+            "E02918",
+            "E02919",
+            "E02920",
+            "E02922",
+            "E02923",
+            "E02924",
+            "E02926",
+            "E02927",
+            "E02928",
+            "E02930",
+            "E02931",
+            "E02932",
+            "E02934",
+            "E02935",
+            "E02936",
+            "E02937",
+            "E02938",
+            "E02939",
+            "E02940",
+            "E02942",
+            "E02943",
+            "E02944",
+            "E02946",
+            "E02947",
+            "E02948",
+            "E02949",
+            "E02950",
+            "E02951",
+            "E02952",
+            "E02953",
+            "E02954",
+            "E02955",
+            "E02956",
+            "E02957",
+            "E02958",
+            "E02959",
+            "E02960",
+            "E02961",
+            "E02962",
+            "E02963",
+            "E02964",
+            "E02966",
+            "E02967",
+            "E02968",
+            "E02969",
+            "E02970",
+            "E02971",
+            "E02972",
+            "E02973",
+            "E02974",
+            "E02975",
+            "E02976",
+            "E02977",
+            "E02978",
+            "E02979",
+            "E02980",
+            "E02981",
+            "E02982",
+            "E02983",
+            "E02984",
+            "E02986",
+            "E02987",
+            "E02988",
+            "E02990",
+            "E02991",
+            "E02992",
+            "E02994",
+            "E02995",
+            "E02996",
+            "E02997",
+            "E02998",
+            "E02999",
+            "E03000",
+            "E03001",
+            "E03002",
+            "E03003",
+            "E03004",
+            "E03006",
+            "E03007",
+            "E03008",
+            "E03010",
+            "E03011",
+            "E03012",
+            "E03014",
+            "E03015",
+            "E03016",
+            "E03018",
+            "E03019",
+            "E03020",
+            "E03022",
+            "E03023",
+            "E03024",
+            "E03026",
+            "E03027",
+            "E03028",
+            "E03030",
+            "E03031",
+            "E03032",
+            "E03034",
+            "E03035",
+            "E03036",
+            "E03038",
+            "E03039",
+            "E03040",
+            "E03041",
+            "E03042",
+            "E03043",
+            "E03044",
+            "E03045",
+            "E03046",
+            "E03047",
+            "E03048",
+            "E03050",
+            "E03051",
+            "E03052",
+            "E03054",
+            "E03055",
+            "E03056",
+            "E03058",
+            "E03059",
+            "E03060",
+            "E03062",
+            "E03063",
+            "E03064",
+            "E03065",
+            "E03066",
+            "E03067",
+            "E03068",
+            "E03070",
+            "E03071",
+            "E03072",
+            "E03074",
+            "E03075",
+            "E03076",
+            "E03077",
+            "E03078",
+            "E03079",
+            "E03080",
+            "E03082",
+            "E03083",
+            "E03084",
+            "E03086",
+            "E03087",
+            "E03088",
+            "E03090",
+            "E03091",
+            "E03092",
+            "E03094",
+            "E03095",
+            "E03096",
+            "E03097",
+            "E03098",
+            "E03099",
+            "E03100",
+            "E03101",
+            "E03102",
+            "E03103",
+            "E03104",
+            "E03106",
+            "E03107",
+            "E03108",
+            "E03110",
+            "E03111",
+            "E03112",
+            "E03114",
+            "E03115",
+            "E03116",
+            "E03118",
+            "E03119",
+            "E03120",
+            "E03122",
+            "E03123",
+            "E03124",
+            "E03126",
+            "E03127",
+            "E03128",
+            "E03130",
+            "E03131",
+            "E03132",
+            "E03135",
+            "E03136",
+            "E03137",
+            "E03139",
+            "E03140",
+            "E03141",
+            "E03143",
+            "E03144",
+            "E03145",
+            "E03147",
+            "E03148",
+            "E03149",
+            "E03151",
+            "E03152",
+            "E03153",
+            "E03155",
+            "E03156",
+            "E03157",
+            "E03159",
+            "E03160",
+            "E03161",
+            "E03163",
+            "E03164",
+            "E03165",
+            "E03166",
+            "E03167",
+            "E03168",
+            "E03169",
+            "E03170",
+            "E03171",
+            "E03172",
+            "E03173",
+            "E03175",
+            "E03176",
+            "E03177",
+            "E03179",
+            "E03180",
+            "E03181",
+            "E03183",
+            "E03184",
+            "E03185",
+            "E03187",
+            "E03188",
+            "E03189",
+            "E03190",
+            "E03191",
+            "E03192",
+            "E03193",
+            "E03195",
+            "E03196",
+            "E03197",
+            "E03199",
+            "E03200",
+            "E03201",
+            "E03202",
+            "E03203",
+            "E03204",
+            "E03205",
+            "E03207",
+            "E03208",
+            "E03209",
+            "E03211",
+            "E03212",
+            "E03213",
+            "E03215",
+            "E03216",
+            "E03217",
+            "E03219",
+            "E03220",
+            "E03221",
+            "E03222",
+            "E03223",
+            "E03224",
+            "E03225",
+            "E03226",
+            "E03227",
+            "E03228",
+            "E03229",
+            "E03231",
+            "E03232",
+            "E03233",
+            "E03235",
+            "E03236",
+            "E03237",
+            "E03239",
+            "E03240",
+            "E03241",
+            "E03243",
+            "E03244",
+            "E03245",
+            "E03247",
+            "E03248",
+            "E03249",
+            "E03251",
+            "E03252",
+            "E03253",
+            "E03255",
+            "E03256",
+            "E03257",
+            "E03259",
+            "E03260",
+            "E03261",
+            "E03263",
+            "E03264",
+            "E03265",
+            "E03266",
+            "E03267",
+            "E03268",
+            "E03269",
+            "E03270",
+            "E03271",
+            "E03272",
+            "E03273",
+            "E03275",
+            "E03276",
+            "E03277",
+            "E03279",
+            "E03280",
+            "E03281",
+            "E03283",
+            "E03284",
+            "E03285",
+            "E03286",
+            "E03287",
+            "E03288",
+            "E03289",
+            "E03290",
+            "E03291",
+            "E03292",
+            "E03293",
+            "E03294",
+            "E03295",
+            "E03296",
+            "E03297",
+            "E03298",
+            "E03299",
+            "E03300",
+            "E03301",
+            "E03303",
+            "E03304",
+            "E03305",
+            "E03306",
+            "E03307",
+            "E03308",
+            "E03309",
+            "E03310",
+            "E03311",
+            "E03312",
+            "E03313",
+            "E03314",
+            "E03315",
+            "E03316",
+            "E03317",
+            "E03318",
+            "E03319",
+            "E03320",
+            "E03321",
+            "E03323",
+            "E03324",
+            "E03325",
+            "E03327",
+            "E03328",
+            "E03329",
+            "E03330",
+            "E03331",
+            "E03332",
+            "E03333",
+            "E03335",
+            "E03336",
+            "E03337",
+            "E03339",
+            "E03340",
+            "E03341",
+            "E03343",
+            "E03344",
+            "E03345",
+            "E03347",
+            "E03348",
+            "E03349",
+            "E03351",
+            "E03352",
+            "E03353",
+            "E03355",
+            "E03356",
+            "E03357",
+            "E03359",
+            "E03360",
+            "E03361",
+            "E03363",
+            "E03364",
+            "E03365",
+            "E03366",
+            "E03367",
+            "E03368",
+            "E03369",
+            "E03370",
+            "E03371",
+            "E03372",
+            "E03373",
+            "E03375",
+            "E03376",
+            "E03377",
+            "E03379",
+            "E03380",
+            "E03381",
+            "E03383",
+            "E03384",
+            "E03385",
+            "E03387",
+            "E03388",
+            "E03389",
+            "E03390",
+            "E03391",
+            "E03392",
+            "E03393",
+            "E03395",
+            "E03396",
+            "E03397",
+            "E03399",
+            "E03400",
+            "E03401",
+            "E03402",
+            "E03403",
+            "E03404",
+            "E03405",
+            "E03407",
+            "E03408",
+            "E03409",
+            "E03410",
+            "E03411",
+            "E03412",
+            "E03413",
+            "E03414",
+            "E03415",
+            "E03416",
+            "E03417",
+            "E03418",
+            "E03419",
+            "E03420",
+            "E03421",
+            "E03423",
+            "E03424",
+            "E03425",
+            "E03427",
+            "E03428",
+            "E03429",
+            "E03430",
+            "E03431",
+            "E03432",
+            "E03433",
+            "E03435",
+            "E03436",
+            "E03437",
+            "E03439",
+            "E03440",
+            "E03441",
+            "E03443",
+            "E03444",
+            "E03445",
+            "E03447",
+            "E03448",
+            "E03449",
+            "E03451",
+            "E03452",
+            "E03453",
+            "E03455",
+            "E03456",
+            "E03457",
+            "E03459",
+            "E03460",
+            "E03461",
+            "E03462",
+            "E03463",
+            "E03464",
+            "E03465",
+            "E03467",
+            "E03468",
+            "E03469",
+            "E03471",
+            "E03472",
+            "E03473",
+            "E03474",
+            "E03475",
+            "E03476",
+            "E03477",
+            "E03478",
+            "E03479",
+            "E03480",
+            "E03481",
+            "E03482",
+            "E03483",
+            "E03484",
+            "E03485",
+            "E03487",
+            "E03488",
+            "E03489",
+            "E03490",
+            "E03491",
+            "E03492",
+            "E03493",
+            "E03495",
+            "E03496",
+            "E03497",
+            "E03499",
+            "E03500",
+            "E03501",
+            "E03502",
+            "E03503",
+            "E03504",
+            "E03505",
+            "E03507",
+            "E03508",
+            "E03509",
+            "E03511",
+            "E03512",
+            "E03513",
+            "E03515",
+            "E03516",
+            "E03517",
+            "E03519",
+            "E03520",
+            "E03521",
+            "E03522",
+            "E03523",
+            "E03524",
+            "E03525",
+            "E03526",
+            "E03527",
+            "E03528",
+            "E03529",
+            "E03531",
+            "E03532",
+            "E03533",
+            "E03535",
+            "E03536",
+            "E03537",
+            "E03539",
+            "E03540",
+            "E03541",
+            "E03543",
+            "E03544",
+            "E03545",
+            "E03547",
+            "E03548",
+            "E03549",
+            "E03551",
+            "E03552",
+            "E03553",
+            "E03555",
+            "E03556",
+            "E03557",
+            "E03559",
+            "E03560",
+            "E03561",
+            "E03562",
+            "E03563",
+            "E03564",
+            "E03565",
+            "E03567",
+            "E03568",
+            "E03569",
+            "E03571",
+            "E03572",
+            "E03573",
+            "E03574",
+            "E03575",
+            "E03576",
+            "E03577",
+            "E03578",
+            "E03579",
+            "E03580",
+            "E03581",
+            "E03582",
+            "E03583",
+            "E03584",
+            "E03585",
+            "E03586",
+            "E03587",
+            "E03588",
+            "E03589",
+            "E03591",
+            "E03592",
+            "E03593",
+            "E03594",
+            "E03595",
+            "E03596",
+            "E03597",
+            "E03598",
+            "E03599",
+            "E03600",
+            "E03601",
+            "E03602",
+            "E03603",
+            "E03604",
+            "E03605",
+            "E03606",
+            "E03607",
+            "E03608",
+            "E03609",
+            "E03611",
+            "E03612",
+            "E03613",
+            "E03615",
+            "E03616",
+            "E03617",
+            "E03619",
+            "E03620",
+            "E03621",
+            "E03622",
+            "E03623",
+            "E03624",
+            "E03625",
+            "E03626",
+            "E03627",
+            "E03628",
+            "E03629",
+            "E03631",
+            "E03632",
+            "E03633",
+            "E03635",
+            "E03636",
+            "E03637",
+            "E03639",
+            "E03640",
+            "E03641",
+            "E03643",
+            "E03644",
+            "E03645",
+            "E03647",
+            "E03648",
+            "E03649",
+            "E03651",
+            "E03652",
+            "E03653",
+            "E03655",
+            "E03656",
+            "E03657",
+            "E03659",
+            "E03660",
+            "E03661",
+            "E03663",
+            "E03664",
+            "E03665",
+            "E03666",
+            "E03667",
+            "E03668",
+            "E03669",
+            "E03670",
+            "E03671",
+            "E03672",
+            "E03673",
+            "E03675",
+            "E03676",
+            "E03677",
+            "E03679",
+            "E03680",
+            "E03681",
+            "E03683",
+            "E03684",
+            "E03685",
+            "E03687",
+            "E03688",
+            "E03689",
+            "E03690",
+            "E03691",
+            "E03692",
+            "E03693",
+            "E03695",
+            "E03696",
+            "E03697",
+            "E03699",
+            "E03700",
+            "E03701",
+            "E03702",
+            "E03703",
+            "E03704",
+            "E03705",
+            "E03707",
+            "E03708",
+            "E03709",
+            "E03711",
+            "E03712",
+            "E03713",
+            "E03715",
+            "E03716",
+            "E03717",
+            "E03719",
+            "E03720",
+            "E03721",
+            "E03722",
+            "E03723",
+            "E03724",
+            "E03725",
+            "E03726",
+            "E03727",
+            "E03728",
+            "E03729",
+            "E03731",
+            "E03732",
+            "E03733",
+            "E03735",
+            "E03736",
+            "E03737",
+            "E03739",
+            "E03740",
+            "E03741",
+            "E03743",
+            "E03744",
+            "E03745",
+            "E03747",
+            "E03748",
+            "E03749",
+            "E03751",
+            "E03752",
+            "E03753",
+            "E03755",
+            "E03756",
+            "E03757",
+            "E03759",
+            "E03760",
+            "E03761",
+            "E03762",
+            "E03763",
+            "E03764",
+            "E03765",
+            "E03766",
+            "E03767",
+            "E03768",
+            "E03769",
+            "E03770"
+          ]
+        },
+        "grammar": "energy_ports_v1"
+      },
+      "assumptions": [
+        "Explicit finite grammar; no laboratory measurements or exhaustive search over physics",
+        "Supplied converter efficiencies and heat-engine/heat-pump constitutive relations",
+        "Work, transferred heat and apparent VA-time are kept distinct",
+        "Ideal external reservoirs and phenomenological efficiencies; no power, size or cost optimization",
+        "Qubit: H=diag(0,1), four rational real unitary pulses; all positive drive work counted, overhead=0.01 gap units",
+        "State restoration energy is a lower bound, not a full entropy/control implementation cost",
+        "Reconstruction identifies the supplied candidate model, not a unique inverse solution from output alone"
+      ],
+      "metrics": {
+        "candidates": 3774,
+        "target_hits": 1266,
+        "total_energy_gain_hits": 0,
+        "repeatable_gain_hits": 0,
+        "maximum_balance_residual": "0"
+      },
+      "audit": {
+        "accepted": true,
+        "checks": 30,
+        "failed_indices": [],
+        "scope": "Exact independent rational replay and full finite-grid coverage; assumptions of supplied models remain external premises"
+      },
+      "id": "energy_inverse",
+      "kind": "energy_inverse",
+      "task_hash": "b88c2be78bcd09953abc1f40fbd431db01a1ef14e6ed3936cdeb60ea60605a77",
+      "source_hash": "bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770",
+      "elapsed_s": 1.7900131869992038,
+      "work": "20261127T031633_4bace7/016_energy_inverse"
+    },
+    {
+      "status": "NUMERICAL_CHECK",
+      "claim": "No-signalling stress panel with an exact witness of ensemble dependence in a hypothetical nonlinear rule",
+      "certificate": {
+        "file": "causality_panel.npz",
+        "sha256": "79d148bc25b3fbfc68381a3126651ef42a1d2c0d2e8e25cc6133f787810d3820",
+        "seed": 2026112705,
+        "cases": 4096,
+        "axes": 64,
+        "epsilons": [
+          0.0,
+          0.01,
+          0.1,
+          0.25,
+          0.5,
+          0.75
+        ],
+        "nonlinear": [
+          {
+            "epsilon": 0.0,
+            "pairs": 2016,
+            "positive_above_1e_minus12": 0,
+            "max_distance": 0.0,
+            "best_axes": [
+              0,
+              1
+            ],
+            "xz_distance": 0.0
+          },
+          {
+            "epsilon": 0.01,
+            "pairs": 2016,
+            "positive_above_1e_minus12": 2015,
+            "max_distance": 0.004999750018748438,
+            "best_axes": [
+              0,
+              2
+            ],
+            "xz_distance": 0.004999750018748438
+          },
+          {
+            "epsilon": 0.1,
+            "pairs": 2016,
+            "positive_above_1e_minus12": 2015,
+            "max_distance": 0.04981005865670223,
+            "best_axes": [
+              32,
+              48
+            ],
+            "xz_distance": 0.049751859510499465
+          },
+          {
+            "epsilon": 0.25,
+            "pairs": 2016,
+            "positive_above_1e_minus12": 2015,
+            "max_distance": 0.12294939967466587,
+            "best_axes": [
+              8,
+              30
+            ],
+            "xz_distance": 0.12126781251816648
+          },
+          {
+            "epsilon": 0.5,
+            "pairs": 2016,
+            "positive_above_1e_minus12": 2015,
+            "max_distance": 0.23737292090334924,
+            "best_axes": [
+              18,
+              33
+            ],
+            "xz_distance": 0.22360679774997896
+          },
+          {
+            "epsilon": 0.75,
+            "pairs": 2016,
+            "positive_above_1e_minus12": 2015,
+            "max_distance": 0.3438629186410986,
+            "best_axes": [
+              43,
+              51
+            ],
+            "xz_distance": 0.3
+          }
+        ],
+        "postselection": {
+          "outcome_probabilities": [
+            0.4999999999999999,
+            0.4999999999999999
+          ],
+          "conditional_trace_distances": [
+            0.5,
+            0.5
+          ],
+          "unconditional_trace_distance": 1.1102230246251565e-16,
+          "classical_outcome_label_required": true
+        },
+        "exact_witness": {
+          "epsilon": "3/4",
+          "ensemble_Z_mean_before": [
+            "0",
+            "0",
+            "0"
+          ],
+          "ensemble_X_mean_before": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Z_transformed_states": [
+            [
+              "0",
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "0",
+              "-1"
+            ]
+          ],
+          "X_transformed_states": [
+            [
+              "4/5",
+              "0",
+              "3/5"
+            ],
+            [
+              "-4/5",
+              "0",
+              "3/5"
+            ]
+          ],
+          "probability_zero_after_Z": "1/2",
+          "probability_zero_after_X": "4/5",
+          "trace_distance": "3/10",
+          "premise": "Hypothetical deterministic pure-state nonlinear rule, averaged branch-wise over remotely prepared ensembles"
+        }
+      },
+      "metrics": {
+        "standard_cases": 4096,
+        "standard_max_trace_distance": 6.938893903907231e-16,
+        "standard_violations_above_1e_minus12": 0,
+        "nonlinear_basis_pairs": 12096,
+        "nonlinear_largest_distance": 0.3438629186410986,
+        "postselected_apparent_distance": 0.5,
+        "postselected_unconditional_distance": 1.1102230246251565e-16
+      },
+      "assumptions": [
+        "Two qubits; tensor-product systems and Born measurement rule",
+        "Standard branch: local completely positive trace-preserving maps on Bob; all outcomes retained",
+        "No direct interaction or classical outcome message to Alice",
+        "Double-precision standard panel, independently recomputed by tensor contraction",
+        "Nonlinear branch: supplied pure-state map plus branch-wise ensemble extension; not a standard quantum operation or observed law",
+        "Random panel is not a proof over all physical possibilities; exact witness only establishes the stated conditional incompatibility"
+      ],
+      "audit": {
+        "accepted": true,
+        "checks": 74,
+        "failed_indices": [],
+        "scope": "Independent tensor contraction on saved panel, exact Fraction witness, 60-digit analytic control; conditional mathematics, not laboratory evidence"
+      },
+      "id": "quantum_causality",
+      "kind": "causality",
+      "task_hash": "bd92f22573f6d8ff4af43ac26c050d5cfcfc1892d9d411c5fd897cb19bfdd7fc",
+      "source_hash": "bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770",
+      "elapsed_s": 1.2965167059992382,
+      "work": "20261127T031633_4bace7/017_quantum_causality"
+    },
+    {
+      "status": "ARCHIVE_REPLAY",
+      "claim": "YM123 · generator i sinteza izraza — executable CORE adapter",
+      "certificate": {
+        "component": "ym123_generator_teorija",
+        "archive_sha256": "6a6f1d3a493d6832e5dca5de8b2e5882d447cb725f6ba1eb40824445c952d657",
+        "source_library_version": "0",
+        "products": {
+          "results.json": {
+            "path": "replay/YM123/results.json",
+            "sha256": "50c27b0eaa396ec98b78b095a42c0a95c669ad08aebd1589c1a35d8be50e2f28",
+            "bytes": 6760
+          },
+          "trajectory.csv": {
+            "path": "replay/YM123/trajectory.csv",
+            "sha256": "bc832adec591218614dc4fe150e4e846aff9bd1de918bc0e3c5f970510fbeb44",
+            "bytes": 25182
+          }
+        },
+        "steps": [
+          {
+            "argv": [
+              "@python",
+              "run.py"
+            ],
+            "returncode": 0,
+            "seconds": 1.2341378290002467
+          }
+        ],
+        "removed_archived_outputs": {
+          "results.json": "50c27b0eaa396ec98b78b095a42c0a95c669ad08aebd1589c1a35d8be50e2f28",
+          "trajectory.csv": "bc832adec591218614dc4fe150e4e846aff9bd1de918bc0e3c5f970510fbeb44"
+        },
+        "validation_scope": "Source replay plus component-specific audit; original scientific assumptions and synthetic fixtures remain in force",
+        "operator_file": "generated_energy.op",
+        "operator_sha256": "6a452c736158abba7d8eeacb036355cba8831c817e3abdf9850f3df460c48c96"
+      },
+      "assumptions": [
+        "Original source archive unchanged; original licences and assumptions apply",
+        "Expected outputs deleted before execution; no old output accepted as a new run",
+        "Re-execution of known synthetic fixtures, not a new blind panel or physical validation",
+        "All subprocesses share the external CORE process-group deadline"
+      ],
+      "metrics": {
+        "steps_executed": 1,
+        "fresh_products": 2,
+        "native_operator_bridge": true
+      },
+      "audit": {
+        "accepted": true,
+        "checks": 92,
+        "failed_indices": [],
+        "scope": "Exact independent eigenvector/quadratic reconstruction plus trajectory checks; native PSD proof is a separate follow-up"
+      },
+      "id": "update_ym123_generator_teorija",
+      "kind": "component",
+      "task_hash": "60b6425f85d8437503c216259fd0982ee179bc9348c90ea95c47cef66dfd1998",
+      "source_hash": "bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770",
+      "elapsed_s": 2.000835521999761,
+      "work": "20261127T031633_4bace7/018_update_ym123_generator_teorija"
+    },
+    {
+      "status": "ARCHIVE_REPLAY",
+      "claim": "YM124 · rekonstrukcija brijega i opruge — executable CORE adapter",
+      "certificate": {
+        "component": "ym124_mehanizam",
+        "archive_sha256": "f14e8c7a82ba299e31c7a29382c2170783364bc1c25e80fdad29f45113514879",
+        "source_library_version": "0",
+        "products": {
+          "results.csv": {
+            "path": "replay/YM124/results.csv",
+            "sha256": "d1246b809f0c6e78025a66787f390090397b56c50cc63ac550addd8dba9045c5",
+            "bytes": 9482682
+          },
+          "audit.json": {
+            "path": "replay/YM124/audit.json",
+            "sha256": "015f9490aa520dd486f4f0865a0eb6af43437a8cf612964118aee109c278d785",
+            "bytes": 903
+          },
+          "tolerances.csv": {
+            "path": "replay/YM124/tolerances.csv",
+            "sha256": "8b5cca5665f049d8120f6721fffbe7c6d4f66e937c5eaf47d32688d4b833bd02",
+            "bytes": 1121
+          },
+          "cam_profile.csv": {
+            "path": "replay/YM124/cam_profile.csv",
+            "sha256": "5e38a519e35f76d2399c06bfd37ff895b2abb548fa56a0686496d1f5a52906a7",
+            "bytes": 17008
+          }
+        },
+        "steps": [
+          {
+            "argv": [
+              "g++",
+              "-std=c++17",
+              "-O2",
+              "search.cpp",
+              "-o",
+              "search"
+            ],
+            "returncode": 0,
+            "seconds": 0.707635475000643
+          },
+          {
+            "argv": [
+              "./search"
+            ],
+            "returncode": 0,
+            "seconds": 1.3058962480008631
+          },
+          {
+            "argv": [
+              "@python",
+              "verify.py"
+            ],
+            "returncode": 0,
+            "seconds": 1.1056961590002174
+          }
+        ],
+        "removed_archived_outputs": {
+          "results.csv": "d1246b809f0c6e78025a66787f390090397b56c50cc63ac550addd8dba9045c5",
+          "audit.json": "015f9490aa520dd486f4f0865a0eb6af43437a8cf612964118aee109c278d785",
+          "tolerances.csv": "8b5cca5665f049d8120f6721fffbe7c6d4f66e937c5eaf47d32688d4b833bd02",
+          "cam_profile.csv": "5e38a519e35f76d2399c06bfd37ff895b2abb548fa56a0686496d1f5a52906a7"
+        },
+        "validation_scope": "Source replay plus component-specific audit; original scientific assumptions and synthetic fixtures remain in force"
+      },
+      "assumptions": [
+        "Original source archive unchanged; original licences and assumptions apply",
+        "Expected outputs deleted before execution; no old output accepted as a new run",
+        "Re-execution of known synthetic fixtures, not a new blind panel or physical validation",
+        "All subprocesses share the external CORE process-group deadline"
+      ],
+      "metrics": {
+        "steps_executed": 3,
+        "fresh_products": 4,
+        "native_operator_bridge": false
+      },
+      "audit": {
+        "accepted": true,
+        "checks": 102,
+        "failed_indices": [],
+        "scope": "Independent work/tolerance arithmetic and winner selection; curvature sampled, not certified manufacturing geometry"
+      },
+      "id": "update_ym124_mehanizam",
+      "kind": "component",
+      "task_hash": "c109d59ee2709985dd11a84db5933677defbc5367e702dbdbefa8434874fd411",
+      "source_hash": "bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770",
+      "elapsed_s": 4.087585082999794,
+      "work": "20261127T031633_4bace7/019_update_ym124_mehanizam"
+    },
+    {
+      "status": "ARCHIVE_REPLAY",
+      "claim": "ENERGY03 · toplinsko prikupljanje energije — executable CORE adapter",
+      "certificate": {
+        "component": "energy03",
+        "archive_sha256": "4c87f8262b6d66b3cdd6a95d63853f2e8205df1f5a17c5859195f9e600a85dce",
+        "source_library_version": "0",
+        "products": {
+          "results.json": {
+            "path": "replay/results.json",
+            "sha256": "abde41d1ecbbaaf64c8ae7f277a567e054def404bea9c3a9ab6281cb784bb7fb",
+            "bytes": 4969
+          },
+          "designs.csv": {
+            "path": "replay/designs.csv",
+            "sha256": "b3f0b1f0377c6621182dfd28e0802124d698f8e5faa8f0c657c882aa8b2ffae2",
+            "bytes": 308516
+          },
+          "holdout.csv": {
+            "path": "replay/holdout.csv",
+            "sha256": "4fae60a871065e76277d127f17e4a9d3193787925bf2c71db5646a40cc85309d",
+            "bytes": 58246
+          },
+          "verification.json": {
+            "path": "replay/verification.json",
+            "sha256": "965f03fea71513ba378768b0440f9740e5cb5678cc98d3feeaacb33f54675feb",
+            "bytes": 338
+          }
+        },
+        "steps": [
+          {
+            "argv": [
+              "@python",
+              "energy03.py"
+            ],
+            "returncode": 0,
+            "seconds": 4.156857677000517
+          },
+          {
+            "argv": [
+              "@python",
+              "verify.py"
+            ],
+            "returncode": 0,
+            "seconds": 0.4108109949993377
+          }
+        ],
+        "removed_archived_outputs": {
+          "results.json": "abde41d1ecbbaaf64c8ae7f277a567e054def404bea9c3a9ab6281cb784bb7fb",
+          "designs.csv": "b3f0b1f0377c6621182dfd28e0802124d698f8e5faa8f0c657c882aa8b2ffae2",
+          "holdout.csv": "4fae60a871065e76277d127f17e4a9d3193787925bf2c71db5646a40cc85309d",
+          "verification.json": "965f03fea71513ba378768b0440f9740e5cb5678cc98d3feeaacb33f54675feb"
+        },
+        "validation_scope": "Source replay plus component-specific audit; original scientific assumptions and synthetic fixtures remain in force"
+      },
+      "assumptions": [
+        "Original source archive unchanged; original licences and assumptions apply",
+        "Expected outputs deleted before execution; no old output accepted as a new run",
+        "Re-execution of known synthetic fixtures, not a new blind panel or physical validation",
+        "All subprocesses share the external CORE process-group deadline"
+      ],
+      "metrics": {
+        "steps_executed": 2,
+        "fresh_products": 4,
+        "native_operator_bridge": false
+      },
+      "audit": {
+        "accepted": true,
+        "checks": 32,
+        "failed_indices": [],
+        "scope": "Fresh original vector/scalar coupled-root cross-check and summary recomputation; synthetic scenarios only"
+      },
+      "id": "update_energy03",
+      "kind": "component",
+      "task_hash": "c55f586ca85f124bd13f7a98afed5b5b5c23e7b6cb7e1de5915b21d836601ad7",
+      "source_hash": "bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770",
+      "elapsed_s": 5.162326530999053,
+      "work": "20261127T031633_4bace7/020_update_energy03"
+    },
+    {
+      "status": "ARCHIVE_REPLAY",
+      "claim": "YM118 · korekcije iz reziduala — executable CORE adapter",
+      "certificate": {
+        "component": "ym118_ucenje_iz_pogresaka",
+        "archive_sha256": "756b7fc8c9f05d72092ba188acea59691c7e17c30978e9fbb3749d904de66603",
+        "source_library_version": "1",
+        "products": {
+          "summary.json": {
+            "path": "replay/summary.json",
+            "sha256": "fc023cc517e7c906f92598f4ddbcbe7b7bb785ef846a6209c8194f3e09fa584c",
+            "bytes": 2696
+          },
+          "phase_summary.json": {
+            "path": "replay/phase_summary.json",
+            "sha256": "1d3bf4677ce0aef589ed0ef9f1efea184ea64b31bd11ab4562651c1f8607945a",
+            "bytes": 493
+          },
+          "holdout_symmetric.csv": {
+            "path": "replay/holdout_symmetric.csv",
+            "sha256": "09c44bde5b77c4c764a8ead6052358ba1d87582b27a1bd8755082be6455c7491",
+            "bytes": 359151
+          },
+          "holdout_asymmetric.csv": {
+            "path": "replay/holdout_asymmetric.csv",
+            "sha256": "812288399b7890463ee646488f8f6cc9781a986d4e57abf7c3de8049cc7e8d5e",
+            "bytes": 359135
+          },
+          "holdout_loss_and_asymmetry.csv": {
+            "path": "replay/holdout_loss_and_asymmetry.csv",
+            "sha256": "74c75a03233169c0a39df5f5222104b6605769049ab283d0d1e7deac6fc71dd0",
+            "bytes": 359138
+          },
+          "holdout_incoherent.csv": {
+            "path": "replay/holdout_incoherent.csv",
+            "sha256": "0f99a409918da36dd40dc49d74dd2625b10ded41665adbbd780890263b1ef617",
+            "bytes": 359156
+          },
+          "holdout_complex_characteristic_impedance.csv": {
+            "path": "replay/holdout_complex_characteristic_impedance.csv",
+            "sha256": "80bd31b1e77016f4fdb5c06df38396598089866dbdd1efe5f437c589c5bbd835",
+            "bytes": 359141
+          },
+          "holdout_phase_averaged.csv": {
+            "path": "replay/holdout_phase_averaged.csv",
+            "sha256": "65c0e6383cd96cc1fe6be786e0ddcc84f609d4aedcb218469990d76053d11bd5",
+            "bytes": 614445
+          }
+        },
+        "steps": [
+          {
+            "argv": [
+              "@python",
+              "run.py"
+            ],
+            "returncode": 0,
+            "seconds": 1.168204814001001
+          },
+          {
+            "argv": [
+              "@python",
+              "phase_transfer.py"
+            ],
+            "returncode": 0,
+            "seconds": 0.6169111850012996
+          }
+        ],
+        "removed_archived_outputs": {
+          "summary.json": "fc023cc517e7c906f92598f4ddbcbe7b7bb785ef846a6209c8194f3e09fa584c",
+          "phase_summary.json": "1d3bf4677ce0aef589ed0ef9f1efea184ea64b31bd11ab4562651c1f8607945a",
+          "holdout_symmetric.csv": "09c44bde5b77c4c764a8ead6052358ba1d87582b27a1bd8755082be6455c7491",
+          "holdout_asymmetric.csv": "812288399b7890463ee646488f8f6cc9781a986d4e57abf7c3de8049cc7e8d5e",
+          "holdout_loss_and_asymmetry.csv": "74c75a03233169c0a39df5f5222104b6605769049ab283d0d1e7deac6fc71dd0",
+          "holdout_incoherent.csv": "0f99a409918da36dd40dc49d74dd2625b10ded41665adbbd780890263b1ef617",
+          "holdout_complex_characteristic_impedance.csv": "80bd31b1e77016f4fdb5c06df38396598089866dbdd1efe5f437c589c5bbd835",
+          "holdout_phase_averaged.csv": "65c0e6383cd96cc1fe6be786e0ddcc84f609d4aedcb218469990d76053d11bd5"
+        },
+        "validation_scope": "Source replay plus component-specific audit; original scientific assumptions and synthetic fixtures remain in force"
+      },
+      "assumptions": [
+        "Original source archive unchanged; original licences and assumptions apply",
+        "Expected outputs deleted before execution; no old output accepted as a new run",
+        "Re-execution of known synthetic fixtures, not a new blind panel or physical validation",
+        "All subprocesses share the external CORE process-group deadline"
+      ],
+      "metrics": {
+        "steps_executed": 2,
+        "fresh_products": 8,
+        "native_operator_bridge": false
+      },
+      "audit": {
+        "accepted": true,
+        "checks": 50,
+        "failed_indices": [],
+        "scope": "Source-pinned replay, fresh outputs, independent adapter checks; not new physical validation"
+      },
+      "id": "update_ym118_ucenje_iz_pogresaka",
+      "kind": "component",
+      "task_hash": "3be895daae2851ea0711eb2a7bcec00b5625e3b56a408a492f204ccfe32a38c4",
+      "source_hash": "bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770",
+      "elapsed_s": 2.5017647679997026,
+      "work": "20261127T031633_4bace7/021_update_ym118_ucenje_iz_pogresaka"
+    },
+    {
+      "status": "ARCHIVE_REPLAY",
+      "claim": "YM118 · adaptivni razvoj i granica pogreške — executable CORE adapter",
+      "certificate": {
+        "component": "ym118_adaptivna_rekurzija",
+        "archive_sha256": "b275720c1a664ba8ce822a445a0b984e9fc8bd400dd10c3ef8f0d510741283b9",
+        "source_library_version": "0",
+        "products": {
+          "replay.csv": {
+            "path": "replay/replay.csv",
+            "sha256": "963a9585fb1c93a085cf959a50d23fa37b4ca66d487049130d3cffd3b6613682",
+            "bytes": 1787
+          },
+          "results.csv": {
+            "path": "replay/results.csv",
+            "sha256": "2199852c5edfe274457e79ca5f43a859812ffbefddd25d7a5e33029b70f4e5df",
+            "bytes": 782
+          },
+          "adaptation.csv": {
+            "path": "replay/adaptation.csv",
+            "sha256": "8ced4b574f70563be4cbc80ca14dbb9c525483b31a690950d414ad2840f7f3c7",
+            "bytes": 577
+          },
+          "certificates.json": {
+            "path": "replay/certificates.json",
+            "sha256": "3d62aaa22a2f616a33391452194b9288c220f3013c56fbc38c20f68d5fbe0c8c",
+            "bytes": 18147
+          },
+          "tasks.json": {
+            "path": "replay/tasks.json",
+            "sha256": "4815163d1bfe97bf46dbae808f8fe6132ceee32da0a60ee671434dc09d35d063",
+            "bytes": 2308
+          }
+        },
+        "steps": [
+          {
+            "argv": [
+              "g++",
+              "-std=c++17",
+              "-O2",
+              "previous/engine.cpp",
+              "-o",
+              "old_engine"
+            ],
+            "returncode": 0,
+            "seconds": 1.7024413680010184
+          },
+          {
+            "argv": [
+              "./old_engine"
+            ],
+            "returncode": 0,
+            "seconds": 0.017062621998775285
+          },
+          {
+            "argv": [
+              "g++",
+              "-std=c++17",
+              "-O2",
+              "engine.cpp",
+              "-o",
+              "engine"
+            ],
+            "returncode": 0,
+            "seconds": 3.410390885999732
+          },
+          {
+            "argv": [
+              "@python",
+              "test.py"
+            ],
+            "returncode": 0,
+            "seconds": 1.1926663129997905
+          }
+        ],
+        "removed_archived_outputs": {
+          "replay.csv": "963a9585fb1c93a085cf959a50d23fa37b4ca66d487049130d3cffd3b6613682",
+          "results.csv": "2199852c5edfe274457e79ca5f43a859812ffbefddd25d7a5e33029b70f4e5df",
+          "adaptation.csv": "8ced4b574f70563be4cbc80ca14dbb9c525483b31a690950d414ad2840f7f3c7",
+          "certificates.json": "3d62aaa22a2f616a33391452194b9288c220f3013c56fbc38c20f68d5fbe0c8c",
+          "tasks.json": "4815163d1bfe97bf46dbae808f8fe6132ceee32da0a60ee671434dc09d35d063"
+        },
+        "validation_scope": "Source replay plus component-specific audit; original scientific assumptions and synthetic fixtures remain in force"
+      },
+      "assumptions": [
+        "Original source archive unchanged; original licences and assumptions apply",
+        "Expected outputs deleted before execution; no old output accepted as a new run",
+        "Re-execution of known synthetic fixtures, not a new blind panel or physical validation",
+        "All subprocesses share the external CORE process-group deadline"
+      ],
+      "metrics": {
+        "steps_executed": 4,
+        "fresh_products": 5,
+        "native_operator_bridge": false
+      },
+      "audit": {
+        "accepted": true,
+        "checks": 154,
+        "failed_indices": [],
+        "scope": "Independent exact Fraction residual and truncation-bound reconstruction; assumes initial derivative cap and polynomial ODE model"
+      },
+      "id": "update_ym118_adaptivna_rekurzija",
+      "kind": "component",
+      "task_hash": "81f1d5ed388a851fed52bb86ffa01431cbeabc7fbe2b227971467ed3d354f165",
+      "source_hash": "bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770",
+      "elapsed_s": 6.9789159439988,
+      "work": "20261127T031633_4bace7/022_update_ym118_adaptivna_rekurzija"
+    },
+    {
+      "status": "ARCHIVE_REPLAY",
+      "claim": "YM117 · prijenos baze metoda — executable CORE adapter",
+      "certificate": {
+        "component": "ym117_prijenos_metoda",
+        "archive_sha256": "bc9830f5c90582b97ad686c90163b62382b25cb93ba921d5f43ad8b81234e2af",
+        "source_library_version": "0",
+        "products": {
+          "basis.json": {
+            "path": "replay/basis.json",
+            "sha256": "afc8fae0550eae39d4248df8b5c65fd7d589c68b7a655f027fd691f19c17601f",
+            "bytes": 11811
+          },
+          "input.txt": {
+            "path": "replay/input.txt",
+            "sha256": "bcd0f59070ad8d7772b8a7483067106c739e542c1b07694980c1d083d8b0b3bb",
+            "bytes": 333039
+          },
+          "tasks.json": {
+            "path": "replay/tasks.json",
+            "sha256": "bda7f2c07171ddb9b727eefbfc9e7457c45b8f89a48e2ba991e08be51070194c",
+            "bytes": 3227
+          },
+          "results.csv": {
+            "path": "replay/results.csv",
+            "sha256": "963a9585fb1c93a085cf959a50d23fa37b4ca66d487049130d3cffd3b6613682",
+            "bytes": 1787
+          },
+          "repeat.csv": {
+            "path": "replay/repeat.csv",
+            "sha256": "963a9585fb1c93a085cf959a50d23fa37b4ca66d487049130d3cffd3b6613682",
+            "bytes": 1787
+          },
+          "audit.csv": {
+            "path": "replay/audit.csv",
+            "sha256": "129dd95410b143570f3ca0e19737efa5029a5455397193f3f75c392b0de07a0d",
+            "bytes": 1968
+          }
+        },
+        "steps": [
+          {
+            "argv": [
+              "@python",
+              "prepare.py"
+            ],
+            "returncode": 0,
+            "seconds": 2.1589529440007027
+          },
+          {
+            "argv": [
+              "g++",
+              "-std=c++17",
+              "-O2",
+              "engine.cpp",
+              "-o",
+              "engine"
+            ],
+            "returncode": 0,
+            "seconds": 1.2905706109995663
+          },
+          {
+            "argv": [
+              "./engine"
+            ],
+            "returncode": 0,
+            "seconds": 0.01768334600092203
+          },
+          {
+            "argv": [
+              "./engine"
+            ],
+            "returncode": 0,
+            "seconds": 0.016874828999789315
+          },
+          {
+            "argv": [
+              "@python",
+              "verify.py"
+            ],
+            "returncode": 0,
+            "seconds": 0.6024216120003985
+          }
+        ],
+        "removed_archived_outputs": {
+          "basis.json": "afc8fae0550eae39d4248df8b5c65fd7d589c68b7a655f027fd691f19c17601f",
+          "input.txt": "bcd0f59070ad8d7772b8a7483067106c739e542c1b07694980c1d083d8b0b3bb",
+          "tasks.json": "bda7f2c07171ddb9b727eefbfc9e7457c45b8f89a48e2ba991e08be51070194c",
+          "results.csv": "963a9585fb1c93a085cf959a50d23fa37b4ca66d487049130d3cffd3b6613682",
+          "repeat.csv": "963a9585fb1c93a085cf959a50d23fa37b4ca66d487049130d3cffd3b6613682",
+          "audit.csv": "129dd95410b143570f3ca0e19737efa5029a5455397193f3f75c392b0de07a0d"
+        },
+        "validation_scope": "Source replay plus component-specific audit; original scientific assumptions and synthetic fixtures remain in force"
+      },
+      "assumptions": [
+        "Original source archive unchanged; original licences and assumptions apply",
+        "Expected outputs deleted before execution; no old output accepted as a new run",
+        "Re-execution of known synthetic fixtures, not a new blind panel or physical validation",
+        "All subprocesses share the external CORE process-group deadline"
+      ],
+      "metrics": {
+        "steps_executed": 5,
+        "fresh_products": 6,
+        "native_operator_bridge": false
+      },
+      "audit": {
+        "accepted": true,
+        "checks": 103,
+        "failed_indices": [],
+        "scope": "Fresh original symbolic verifier and result consistency; fixed illustrative tasks, not a general solver comparison"
+      },
+      "id": "update_ym117_prijenos_metoda",
+      "kind": "component",
+      "task_hash": "638a2d648d39fcaa7625d335f09eea782c6d1867873f7315392b5e516229ca51",
+      "source_hash": "bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770",
+      "elapsed_s": 4.64731148699866,
+      "work": "20261127T031633_4bace7/023_update_ym117_prijenos_metoda"
+    },
+    {
+      "status": "ARCHIVE_REPLAY",
+      "claim": "YM122 · grupiranje termoelektričnih modula — executable CORE adapter",
+      "certificate": {
+        "component": "ym122_optimalna_pretvorba",
+        "archive_sha256": "0cc4541c43d9f044a0f8e666229ed99712c6a9c7d5e32ce0092d696b6918feff",
+        "source_library_version": "1",
+        "products": {
+          "summary.json": {
+            "path": "replay/YM122/summary.json",
+            "sha256": "407bd1568094c3db505131c06e78910e58015e222f1560681758a17577e753c8",
+            "bytes": 6424
+          },
+          "bypass_summary.json": {
+            "path": "replay/YM122/bypass_summary.json",
+            "sha256": "6ba92191da9f33f81201c9347193e08e36611c5fd7a2dc6862eb4f049222f061",
+            "bytes": 2101
+          },
+          "holdout.csv": {
+            "path": "replay/YM122/holdout.csv",
+            "sha256": "47228f5c322f9ab7d932d6e03cd1453f0a10198530e7a4301bb6d3cafeadc2a4",
+            "bytes": 1847380
+          },
+          "partition_audit.csv": {
+            "path": "replay/YM122/partition_audit.csv",
+            "sha256": "bfaac07f9c16347dfa51abc3e466feaf9611c19776a2a3ab2d475f7183959824",
+            "bytes": 4060
+          },
+          "system_sweep.csv": {
+            "path": "replay/YM122/system_sweep.csv",
+            "sha256": "6070e287508908bd0f6d69e5db26b9e2311a120bba06d330155f320e83cfb062",
+            "bytes": 76864
+          },
+          "bypass_sweep.csv": {
+            "path": "replay/YM122/bypass_sweep.csv",
+            "sha256": "394e6781e8af845e2e7603b5873b205089ba085337a53ea8fd199ff51c0bcdd1",
+            "bytes": 64042
+          }
+        },
+        "steps": [
+          {
+            "argv": [
+              "@python",
+              "run.py"
+            ],
+            "returncode": 0,
+            "seconds": 1.9117289270016045
+          },
+          {
+            "argv": [
+              "@python",
+              "audit_bypass.py"
+            ],
+            "returncode": 0,
+            "seconds": 1.0669983620009589
+          }
+        ],
+        "removed_archived_outputs": {
+          "summary.json": "407bd1568094c3db505131c06e78910e58015e222f1560681758a17577e753c8",
+          "bypass_summary.json": "6ba92191da9f33f81201c9347193e08e36611c5fd7a2dc6862eb4f049222f061",
+          "holdout.csv": "47228f5c322f9ab7d932d6e03cd1453f0a10198530e7a4301bb6d3cafeadc2a4",
+          "partition_audit.csv": "bfaac07f9c16347dfa51abc3e466feaf9611c19776a2a3ab2d475f7183959824",
+          "system_sweep.csv": "6070e287508908bd0f6d69e5db26b9e2311a120bba06d330155f320e83cfb062",
+          "bypass_sweep.csv": "394e6781e8af845e2e7603b5873b205089ba085337a53ea8fd199ff51c0bcdd1"
+        },
+        "validation_scope": "Source replay plus component-specific audit; original scientific assumptions and synthetic fixtures remain in force"
+      },
+      "assumptions": [
+        "Original source archive unchanged; original licences and assumptions apply",
+        "Expected outputs deleted before execution; no old output accepted as a new run",
+        "Re-execution of known synthetic fixtures, not a new blind panel or physical validation",
+        "All subprocesses share the external CORE process-group deadline"
+      ],
+      "metrics": {
+        "steps_executed": 2,
+        "fresh_products": 6,
+        "native_operator_bridge": false
+      },
+      "audit": {
+        "accepted": true,
+        "checks": 34,
+        "failed_indices": [],
+        "scope": "Source-pinned replay, fresh outputs, independent adapter checks; not new physical validation"
+      },
+      "id": "update_ym122_optimalna_pretvorba",
+      "kind": "component",
+      "task_hash": "4ac11a7d6e37e224eaed95cbf297b3ca75af237cfe5c1aad85d53a9643c7ba86",
+      "source_hash": "bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770",
+      "elapsed_s": 3.627176767000492,
+      "work": "20261127T031633_4bace7/024_update_ym122_optimalna_pretvorba"
+    },
+    {
+      "status": "ARCHIVE_REPLAY",
+      "claim": "YM122 · povezivanje potencijala i optički model — executable CORE adapter",
+      "certificate": {
+        "component": "ym122_fizikalno_povezivanje",
+        "archive_sha256": "b1388ea797ebc829634e622a220c7e6fef5655739cfacb5bc85907c88de939f6",
+        "source_library_version": "0",
+        "products": {
+          "summary.json": {
+            "path": "replay/summary.json",
+            "sha256": "7528a306bf18cd05c7b42dad142f338f87e4ca243620b4f70d8775854084c553",
+            "bytes": 860
+          },
+          "gaussian_summary.json": {
+            "path": "replay/gaussian_summary.json",
+            "sha256": "5f978ecb38eb88519bbc8dc2052ab184d08f861bc7ddbd7e7e857541346a5836",
+            "bytes": 695
+          },
+          "verification.json": {
+            "path": "replay/verification.json",
+            "sha256": "2202d3b02a905d57cf7bf4bfd03a03080b498bf35a50d454f6b06d18350546e6",
+            "bytes": 312
+          },
+          "matches.csv": {
+            "path": "replay/matches.csv",
+            "sha256": "091378ea70219bc5424dd0ba6d5136b7a17d270c56b1890407b900ff8150956d",
+            "bytes": 679
+          },
+          "gravity.csv": {
+            "path": "replay/gravity.csv",
+            "sha256": "06575455d4c65abcf4ec17a36c6265954be125f0bdc1a26387a4ad34b02b90a8",
+            "bytes": 839
+          },
+          "optical.csv": {
+            "path": "replay/optical.csv",
+            "sha256": "86279445c6a50ea1221ffbdfdd20d303fde95141f2a80134e3545aeeb907ca57",
+            "bytes": 46451
+          },
+          "gaussian.csv": {
+            "path": "replay/gaussian.csv",
+            "sha256": "4d02ac86158dafcc6c214b2a668fb1c6d88b183db3ea5bd4fe069558060d768c",
+            "bytes": 135571
+          }
+        },
+        "steps": [
+          {
+            "argv": [
+              "@python",
+              "run.py"
+            ],
+            "returncode": 0,
+            "seconds": 1.484770668001147
+          },
+          {
+            "argv": [
+              "@python",
+              "gaussian.py"
+            ],
+            "returncode": 0,
+            "seconds": 1.3562441939993732
+          },
+          {
+            "argv": [
+              "@python",
+              "verify.py"
+            ],
+            "returncode": 0,
+            "seconds": 1.2670142460010538
+          }
+        ],
+        "removed_archived_outputs": {
+          "summary.json": "7528a306bf18cd05c7b42dad142f338f87e4ca243620b4f70d8775854084c553",
+          "gaussian_summary.json": "5f978ecb38eb88519bbc8dc2052ab184d08f861bc7ddbd7e7e857541346a5836",
+          "verification.json": "2202d3b02a905d57cf7bf4bfd03a03080b498bf35a50d454f6b06d18350546e6",
+          "matches.csv": "091378ea70219bc5424dd0ba6d5136b7a17d270c56b1890407b900ff8150956d",
+          "gravity.csv": "06575455d4c65abcf4ec17a36c6265954be125f0bdc1a26387a4ad34b02b90a8",
+          "optical.csv": "86279445c6a50ea1221ffbdfdd20d303fde95141f2a80134e3545aeeb907ca57",
+          "gaussian.csv": "4d02ac86158dafcc6c214b2a668fb1c6d88b183db3ea5bd4fe069558060d768c"
+        },
+        "validation_scope": "Source replay plus component-specific audit; original scientific assumptions and synthetic fixtures remain in force"
+      },
+      "assumptions": [
+        "Original source archive unchanged; original licences and assumptions apply",
+        "Expected outputs deleted before execution; no old output accepted as a new run",
+        "Re-execution of known synthetic fixtures, not a new blind panel or physical validation",
+        "All subprocesses share the external CORE process-group deadline"
+      ],
+      "metrics": {
+        "steps_executed": 3,
+        "fresh_products": 7,
+        "native_operator_bridge": false
+      },
+      "audit": {
+        "accepted": true,
+        "checks": 38,
+        "failed_indices": [],
+        "scope": "Source-pinned replay, fresh outputs, independent adapter checks; not new physical validation"
+      },
+      "id": "update_ym122_fizikalno_povezivanje",
+      "kind": "component",
+      "task_hash": "7ef20b6895d6e73a8e83b16cf9a35625e70b1a687d183d6678c4537a6ebb72b2",
+      "source_hash": "bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770",
+      "elapsed_s": 4.754532396998911,
+      "work": "20261127T031633_4bace7/025_update_ym122_fizikalno_povezivanje"
+    },
+    {
+      "status": "ARCHIVE_REPLAY",
+      "claim": "K12 · EW2 i konvencije masa — executable CORE adapter",
+      "certificate": {
+        "component": "k12_ew2_i_konvencije",
+        "archive_sha256": "df7e085de532189dd0ea0751e0ed44180478fef11b35bec77678f1e47a065519",
+        "source_library_version": "0",
+        "products": {
+          "results.json": {
+            "path": "replay/DRNAS_K12/results.json",
+            "sha256": "20ac24479d0e8ee3ff07c1eb7fe9dc33d9edfeb2708eb11ca96e4ff566a6b94f",
+            "bytes": 2553
+          }
+        },
+        "steps": [
+          {
+            "argv": [
+              "@python",
+              "run.py"
+            ],
+            "returncode": 0,
+            "seconds": 0.6726934339985746
+          }
+        ],
+        "removed_archived_outputs": {
+          "results.json": "20ac24479d0e8ee3ff07c1eb7fe9dc33d9edfeb2708eb11ca96e4ff566a6b94f"
+        },
+        "validation_scope": "Source replay plus component-specific audit; original scientific assumptions and synthetic fixtures remain in force"
+      },
+      "assumptions": [
+        "Original source archive unchanged; original licences and assumptions apply",
+        "Expected outputs deleted before execution; no old output accepted as a new run",
+        "Re-execution of known synthetic fixtures, not a new blind panel or physical validation",
+        "All subprocesses share the external CORE process-group deadline",
+        "Nested K10 hadronic/QCD kernel is fixed input; not recomputed by this adapter"
+      ],
+      "metrics": {
+        "steps_executed": 1,
+        "fresh_products": 1,
+        "native_operator_bridge": false
+      },
+      "audit": {
+        "accepted": true,
+        "checks": 18,
+        "failed_indices": [],
+        "scope": "Arithmetic/convention audit of a partial archived EW calculation; inherited QCD input not recomputed, no full theory-error claim"
+      },
+      "id": "update_k12_ew2_i_konvencije",
+      "kind": "component",
+      "task_hash": "a9b4fa604bb473e2ed713545434ef405f97f5594a53bf96437f7fa16d3e5869e",
+      "source_hash": "bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770",
+      "elapsed_s": 1.2565039020009863,
+      "work": "20261127T031633_4bace7/026_update_k12_ew2_i_konvencije"
+    },
+    {
+      "status": "CORE_VERIFIED",
+      "claim": "Native CORE PSD upper bound for specified CHSH operator",
+      "certificate": {
+        "native": {
+          "status": "PROVED",
+          "mode": "default",
+          "budget_s": 5.0,
+          "solve_s": 0.006043506000423804,
+          "returncode": 30,
+          "telemetry": {
+            "domain": "operator",
+            "method": "exact_congruence",
+            "certificate": "OPERATOR_EXACT"
+          },
+          "certificate": "OPERATOR_EXACT",
+          "task": "psd",
+          "ground": "0",
+          "gap_lower": "0",
+          "audit_s": 0.03301991999978782
+        },
+        "input": "input.op",
+        "proof": "gap.cert",
+        "source_sha256": "df4d9582b0cc797dea2e645c6ee0f37be17e877b7af9d0745ce86af84533eb09"
+      },
+      "assumptions": [
+        "finite rational real symmetric matrix",
+        "operator-specific semantics encoded in the checked input",
+        "native verifier contract, not a continuum field-theory claim"
+      ],
+      "metrics": {
+        "accepted": true
+      },
+      "audit": {
+        "accepted": true,
+        "checks": 3,
+        "failed_indices": [],
+        "scope": "original independent CORE rational operator checker"
+      },
+      "id": "native_bell",
+      "kind": "core_gap",
+      "task_hash": "5bd90b42b73ae751250d570fedb2f4aae4c1693b161d920b992c7b7b761acb0a",
+      "source_hash": "bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770",
+      "elapsed_s": 0.6950994020007784,
+      "work": "20261127T031633_4bace7/027_native_bell"
+    },
+    {
+      "status": "NUMERICAL_CHECK",
+      "claim": "Periodic free Schrodinger evolution: finite differences vs Fourier evolution",
+      "certificate": {
+        "N": 128,
+        "file": "evolution.npz",
+        "sha256": "1d19bcd1cbd94569180ccb18cc138f29783e363b6ff5c7baadbcda7d584a30cc",
+        "error": 0.003972273109933083,
+        "norm_drift": 7.438494264988549e-15,
+        "energy_drift": 7.216463004077918e-15
+      },
+      "assumptions": [
+        "free nonrelativistic scalar wavefunction",
+        "periodic finite box",
+        "dimensionless hbar=m=1",
+        "grid convergence is numerical evidence"
+      ],
+      "metrics": {
+        "N": 128,
+        "error": 0.003972273109933083,
+        "norm_drift": 7.438494264988549e-15,
+        "energy_drift": 7.216463004077918e-15
+      },
+      "suggested_refinement": 256,
+      "audit": {
+        "accepted": true,
+        "checks": 6,
+        "failed_indices": [],
+        "scope": "independent discrete Fourier/CN comparison; floating-point validation, no continuum proof"
+      },
+      "id": "schrodinger_N128",
+      "kind": "evolution",
+      "task_hash": "fae658dc92fc3de54dd715d72e6c217c35f23582eb48df74ff909bcce40dd502",
+      "source_hash": "bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770",
+      "elapsed_s": 0.7775139380009932,
+      "work": "20261127T031633_4bace7/028_schrodinger_N128"
+    },
+    {
+      "status": "EXACT_CONDITIONAL",
+      "claim": "Dirac Clifford factorization from Pauli candidate library",
+      "certificate": {
+        "words": [
+          "XI",
+          "YX",
+          "YY",
+          "ZI"
+        ],
+        "searched": 1365,
+        "anticommuting_sets": 30,
+        "operator_file": "dirac.op",
+        "operator_sha256": "ecc96fd23423ec469030a03ee21cc363527750d23c0ffbb64389d47668fa48c0"
+      },
+      "assumptions": [
+        "free Hermitian first-order Hamiltonian",
+        "supplied Pauli tensor grammar",
+        "natural units for finite native example",
+        "finite 2x2 gap is not the Yang-Mills gap"
+      ],
+      "metrics": {
+        "candidate_sets": 1365,
+        "valid_sets": 30
+      },
+      "audit": {
+        "accepted": true,
+        "checks": 8,
+        "failed_indices": [],
+        "scope": "independently recomputed check within declared premises"
+      },
+      "id": "dirac_from_YM54",
+      "kind": "dirac",
+      "task_hash": "528da4c029eb3a502a6908aa04e513a9f808262aca7d4b866ac5af06719addf8",
+      "source_hash": "bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770",
+      "elapsed_s": 1.076780315999713,
+      "work": "20261127T031633_4bace7/029_dirac_from_YM54"
+    },
+    {
+      "status": "CORE_VERIFIED",
+      "claim": "Native CORE PSD proof of the synthesized three-mass quadratic energy at k=2, g=3",
+      "certificate": {
+        "native": {
+          "status": "PROVED",
+          "mode": "default",
+          "budget_s": 5.0,
+          "solve_s": 0.005840985999384429,
+          "returncode": 30,
+          "telemetry": {
+            "domain": "operator",
+            "method": "exact_congruence",
+            "certificate": "OPERATOR_EXACT"
+          },
+          "certificate": "OPERATOR_EXACT",
+          "task": "psd",
+          "ground": "0",
+          "gap_lower": "0",
+          "audit_s": 0.03940955799953372
+        },
+        "input": "input.op",
+        "proof": "gap.cert",
+        "source_sha256": "6a452c736158abba7d8eeacb036355cba8831c817e3abdf9850f3df460c48c96"
+      },
+      "assumptions": [
+        "finite rational real symmetric matrix",
+        "operator-specific semantics encoded in the checked input",
+        "native verifier contract, not a continuum field-theory claim"
+      ],
+      "metrics": {
+        "accepted": true
+      },
+      "audit": {
+        "accepted": true,
+        "checks": 3,
+        "failed_indices": [],
+        "scope": "original independent CORE rational operator checker"
+      },
+      "id": "native_generated_energy",
+      "kind": "core_gap",
+      "task_hash": "68e49a9a6e1dac568f42e67cf82e4eb8c233e4ef30ab0e4dca1e484fb8e3d20a",
+      "source_hash": "bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770",
+      "elapsed_s": 0.7359362560000591,
+      "work": "20261127T031633_4bace7/030_native_generated_energy"
+    },
+    {
+      "status": "NUMERICAL_CHECK",
+      "claim": "Periodic free Schrodinger evolution: finite differences vs Fourier evolution",
+      "certificate": {
+        "N": 256,
+        "file": "evolution.npz",
+        "sha256": "2c2fc0e1e73e0a37df4edefd2b9d3ed1939b0ac131cf26fb9a994ab4b79b363a",
+        "error": 0.0009985443917165427,
+        "norm_drift": 1.3322676295501878e-15,
+        "energy_drift": 2.2256386271679506e-15
+      },
+      "assumptions": [
+        "free nonrelativistic scalar wavefunction",
+        "periodic finite box",
+        "dimensionless hbar=m=1",
+        "grid convergence is numerical evidence"
+      ],
+      "metrics": {
+        "N": 256,
+        "error": 0.0009985443917165427,
+        "norm_drift": 1.3322676295501878e-15,
+        "energy_drift": 2.2256386271679506e-15
+      },
+      "suggested_refinement": null,
+      "audit": {
+        "accepted": true,
+        "checks": 6,
+        "failed_indices": [],
+        "scope": "independent discrete Fourier/CN comparison; floating-point validation, no continuum proof"
+      },
+      "id": "schrodinger_N256",
+      "kind": "evolution",
+      "task_hash": "89f5e09dd7b386e7bde96b6766430aeebf6835ef2f2f6e9405c0dfbea20b4c5f",
+      "source_hash": "bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770",
+      "elapsed_s": 0.8744903709994105,
+      "work": "20261127T031633_4bace7/031_schrodinger_N256"
+    },
+    {
+      "status": "CORE_VERIFIED",
+      "claim": "Native CORE finite Dirac gap >=10",
+      "certificate": {
+        "native": {
+          "status": "PROVED",
+          "mode": "default",
+          "budget_s": 5.0,
+          "solve_s": 0.005607040000541019,
+          "returncode": 30,
+          "telemetry": {
+            "domain": "operator",
+            "method": "discover_rational_ground",
+            "certificate": "OPERATOR_EXACT"
+          },
+          "certificate": "OPERATOR_EXACT",
+          "task": "auto-gap",
+          "ground": "0",
+          "gap_lower": "10",
+          "audit_s": 0.03414398700078891
+        },
+        "input": "input.op",
+        "proof": "gap.cert",
+        "source_sha256": "ecc96fd23423ec469030a03ee21cc363527750d23c0ffbb64389d47668fa48c0"
+      },
+      "assumptions": [
+        "finite rational real symmetric matrix",
+        "operator-specific semantics encoded in the checked input",
+        "native verifier contract, not a continuum field-theory claim"
+      ],
+      "metrics": {
+        "accepted": true
+      },
+      "audit": {
+        "accepted": true,
+        "checks": 3,
+        "failed_indices": [],
+        "scope": "original independent CORE rational operator checker"
+      },
+      "id": "native_dirac",
+      "kind": "core_gap",
+      "task_hash": "ddfa114cfd8675bdfc623bc24165cf76056813bb6f147f88e13f762d510709fc",
+      "source_hash": "bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770",
+      "elapsed_s": 0.7242265879995102,
+      "work": "20261127T031633_4bace7/032_native_dirac"
+    }
+  ],
+  "pending": [],
+  "elapsed_s": 72.86305965300016,
+  "budget_s": 1200.0
+}

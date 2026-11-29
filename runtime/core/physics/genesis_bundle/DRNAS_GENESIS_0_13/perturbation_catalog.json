@@ -1,0 +1,62 @@
+[
+  {
+    "id": "hurwitz",
+    "domain": "linear",
+    "evidence": "exact",
+    "prerequisites": "Autonomous real constant matrix; strict exponential stability iff all Hurwitz minors positive."
+  },
+  {
+    "id": "lyapunov",
+    "domain": "linear",
+    "evidence": "exact",
+    "prerequisites": "Autonomous real constant matrix; solve A^T P+PA=-I and test P positive definite."
+  },
+  {
+    "id": "symmetric_energy",
+    "domain": "linear",
+    "evidence": "sufficient",
+    "prerequisites": "Negative definite symmetric part gives contraction of Euclidean norm."
+  },
+  {
+    "id": "gershgorin",
+    "domain": "linear",
+    "evidence": "sufficient",
+    "prerequisites": "All row disks strictly in left half-plane."
+  },
+  {
+    "id": "trace_det",
+    "domain": "linear",
+    "evidence": "exact",
+    "prerequisites": "Only 2x2 autonomous real constant matrix."
+  },
+  {
+    "id": "horizon_roots",
+    "domain": "horizon",
+    "evidence": "exact",
+    "prerequisites": "Static effective spherical metric f=1-2M/r+C/r^4; algebraic roots only."
+  },
+  {
+    "id": "inner_blueshift",
+    "domain": "horizon",
+    "evidence": "conditional",
+    "prerequisites": "Two simple positive roots; exponential inner-horizon blueshift proxy in fixed static geometry."
+  },
+  {
+    "id": "scalar_exterior_energy",
+    "domain": "horizon",
+    "evidence": "sufficient",
+    "prerequisites": "Massless minimally coupled test scalar, static exterior, l>=0; nonnegative radial potential outside outer simple root."
+  },
+  {
+    "id": "closed_junction",
+    "domain": "closed",
+    "evidence": "exact",
+    "prerequisites": "Closed FLRW dust plus Lambda outer bounce, matched Kottler exterior; junction classification."
+  },
+  {
+    "id": "floquet",
+    "domain": "periodic",
+    "evidence": "numeric",
+    "prerequisites": "Prescribed smooth periodic oscillator; two independent integrators, no backreaction."
+  }
+]

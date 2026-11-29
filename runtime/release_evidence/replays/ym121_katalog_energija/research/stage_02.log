@@ -1,0 +1,45 @@
+linear_spring PROVED_GRAMMAR 3*q**2/2
+duffing PROVED_GRAMMAR 3*q**4/4 + q**2
+softening_log PROVED_GRAMMAR log(q**2 + 1)/2
+bounded_force PROVED_GRAMMAR sqrt(q**2 + 1) - 1
+exponential_spring PROVED_GRAMMAR exp(q**2) - 1
+saturating_force PROVED_GRAMMAR atan(q)
+inverse_cubic_force PROVED_GRAMMAR 1 - 1/(q**2 + 1)
+pendulum PROVED_GRAMMAR 1 - cos(q)
+mixed_nonlinear PROVED_GRAMMAR log(q**2 + 1)/2 - 2*cos(q) + 2
+outside_initial_grammar PROVED_INTEGRAL log(q**8 + 1)/8
+inverse_power_force PROVED_INTEGRAL 1 - 1/sqrt(q**2 + 1)
+{
+  "old_catalog": 408,
+  "anchor_ids": [
+    "13"
+  ],
+  "raw": 396,
+  "unique": 383,
+  "matched": 9,
+  "unknown": 374,
+  "models": 13,
+  "statuses": {
+    "PROVED_GRAMMAR": 9,
+    "PROVED_INTEGRAL": 2,
+    "UNKNOWN_NONCONSERVATIVE": 2
+  },
+  "screening": 296825,
+  "proofs_checked": 10,
+  "proofs_passed": 10,
+  "numeric_points": 3333,
+  "max_drift": 8.313905119905485e-13
+}
+['linear_spring', '-3*q', 'PROVED_GRAMMAR', '3*q**2/2', '3*q**2/2 + u**2/2', '0', 383]
+['duffing', '-3*q**3 - 2*q', 'PROVED_GRAMMAR', '3*q**4/4 + q**2', '3*q**4/4 + q**2 + u**2/2', '0', 73536]
+['softening_log', '-q/(q**2 + 1)', 'PROVED_GRAMMAR', 'log(q**2 + 1)/2', 'u**2/2 + log(q**2 + 1)/2', '0', 383]
+['bounded_force', '-q/sqrt(q**2 + 1)', 'PROVED_GRAMMAR', 'sqrt(q**2 + 1) - 1', 'u**2/2 + sqrt(q**2 + 1) - 1', '0', 383]
+['exponential_spring', '-2*q*exp(q**2)', 'PROVED_GRAMMAR', 'exp(q**2) - 1', 'u**2/2 + exp(q**2) - 1', '0', 383]
+['saturating_force', '-1/(q**2 + 1)', 'PROVED_GRAMMAR', 'atan(q)', 'u**2/2 + atan(q)', '0', 383]
+['inverse_cubic_force', '-2*q/(q**2 + 1)**2', 'PROVED_GRAMMAR', '1 - 1/(q**2 + 1)', 'u**2/2 + 1 - 1/(q**2 + 1)', '0', 383]
+['pendulum', '-sin(q)', 'PROVED_GRAMMAR', '1 - cos(q)', 'u**2/2 - cos(q) + 1', '0', 383]
+['mixed_nonlinear', '-q/(q**2 + 1) - 2*sin(q)', 'PROVED_GRAMMAR', 'log(q**2 + 1)/2 - 2*cos(q) + 2', 'u**2/2 + log(q**2 + 1)/2 - 2*cos(q) + 2', '0', 73536]
+['outside_initial_grammar', '-q**7/(q**8 + 1)', 'PROVED_INTEGRAL', 'log(q**8 + 1)/8', 'u**2/2 + log(q**8 + 1)/8', '0', 73536]
+['viscous_drag', '-q - u', 'UNKNOWN_NONCONSERVATIVE', '', '', '', 0]
+['external_drive', '-q + sin(t)', 'UNKNOWN_NONCONSERVATIVE', '', '', '', 0]
+['inverse_power_force', '-q/(q**2 + 1)**(3/2)', 'PROVED_INTEGRAL', '1 - 1/sqrt(q**2 + 1)', 'u**2/2 + 1 - 1/sqrt(q**2 + 1)', '0', 73536]

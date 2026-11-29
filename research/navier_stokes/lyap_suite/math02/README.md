@@ -1,0 +1,3 @@
+# DRNAS-MATH 0.2
+
+Research-only bounded polynomial AST and symbolic nullspace search. Separate Fraction-based auditor imports no SymPy. Up to 4 variables and polynomial degree 4; sufficient sign check uses nonnegative even monomials and positive pure powers. Not a complete positivity or stability solver. No proof memory or main NHC promotion. Run `python test_math02.py` and `python benchmark.py` in this directory with SymPy 1.14.0. Local tests: eight unittest groups including 32 model cases, plus 64 post-development seeded cases and 50 tampered receipts rejected. The model families are known, not a blind benchmark. Git blobs match locally executed sources. Full checkout CI and runtime registration pending.

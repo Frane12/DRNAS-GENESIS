@@ -1,0 +1,1319 @@
+{
+  "version": 1,
+  "parameters": {
+    "m": {
+      "dimension": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "positive": true
+    },
+    "k": {
+      "dimension": [
+        1,
+        0,
+        -2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "positive": true
+    },
+    "c": {
+      "dimension": [
+        0,
+        1,
+        -1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "positive": true
+    },
+    "density": {
+      "dimension": [
+        1,
+        -3,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "positive": true
+    },
+    "cp": {
+      "dimension": [
+        0,
+        2,
+        -2,
+        0,
+        -1,
+        0,
+        0
+      ],
+      "positive": true
+    },
+    "K": {
+      "dimension": [
+        1,
+        1,
+        -3,
+        0,
+        -1,
+        0,
+        0
+      ],
+      "positive": true
+    },
+    "epsilon": {
+      "dimension": [
+        -1,
+        -3,
+        4,
+        2,
+        0,
+        0,
+        0
+      ],
+      "positive": true
+    },
+    "mu": {
+      "dimension": [
+        1,
+        1,
+        -2,
+        -2,
+        0,
+        0,
+        0
+      ],
+      "positive": true
+    },
+    "R": {
+      "dimension": [
+        1,
+        2,
+        -3,
+        -2,
+        0,
+        0,
+        0
+      ],
+      "positive": true
+    },
+    "R1": {
+      "dimension": [
+        1,
+        2,
+        -3,
+        -2,
+        0,
+        0,
+        0
+      ],
+      "positive": true
+    },
+    "R2": {
+      "dimension": [
+        1,
+        2,
+        -3,
+        -2,
+        0,
+        0,
+        0
+      ],
+      "positive": true
+    },
+    "C": {
+      "dimension": [
+        -1,
+        -2,
+        4,
+        2,
+        0,
+        0,
+        0
+      ],
+      "positive": true
+    },
+    "L": {
+      "dimension": [
+        1,
+        2,
+        -2,
+        -2,
+        0,
+        0,
+        0
+      ],
+      "positive": true
+    },
+    "X": {
+      "dimension": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "positive": true
+    },
+    "lambdaL": {
+      "dimension": [
+        1,
+        -1,
+        -2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "positive": true
+    },
+    "shear": {
+      "dimension": [
+        1,
+        -1,
+        -2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "positive": true
+    },
+    "N": {
+      "dimension": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        -1,
+        0
+      ],
+      "positive": true
+    },
+    "Gpar": {
+      "dimension": [
+        -1,
+        -2,
+        3,
+        2,
+        0,
+        0,
+        0
+      ],
+      "positive": true
+    },
+    "Rpar": {
+      "dimension": [
+        1,
+        2,
+        -3,
+        -2,
+        0,
+        0,
+        0
+      ],
+      "positive": true
+    }
+  },
+  "fields": {
+    "q": {
+      "dimension": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "depends": [
+        "t"
+      ],
+      "shape": [],
+      "positive": false
+    },
+    "vel": {
+      "dimension": [
+        0,
+        1,
+        -1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "depends": [
+        "t"
+      ],
+      "shape": [],
+      "positive": false
+    },
+    "Force": {
+      "dimension": [
+        1,
+        1,
+        -2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "depends": [
+        "t"
+      ],
+      "shape": [],
+      "positive": false
+    },
+    "kinetic": {
+      "dimension": [
+        1,
+        2,
+        -2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "depends": [
+        "t"
+      ],
+      "shape": [],
+      "positive": false
+    },
+    "potential": {
+      "dimension": [
+        1,
+        2,
+        -2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "depends": [
+        "t"
+      ],
+      "shape": [],
+      "positive": false
+    },
+    "H": {
+      "dimension": [
+        1,
+        2,
+        -2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "depends": [
+        "t"
+      ],
+      "shape": [],
+      "positive": false
+    },
+    "workrate": {
+      "dimension": [
+        1,
+        1,
+        -2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "depends": [
+        "x"
+      ],
+      "shape": [],
+      "positive": false
+    },
+    "E": {
+      "dimension": [
+        1,
+        1,
+        -3,
+        -1,
+        0,
+        0,
+        0
+      ],
+      "depends": [
+        "x",
+        "y",
+        "z",
+        "t"
+      ],
+      "shape": [
+        3
+      ],
+      "positive": false
+    },
+    "B": {
+      "dimension": [
+        1,
+        0,
+        -2,
+        -1,
+        0,
+        0,
+        0
+      ],
+      "depends": [
+        "x",
+        "y",
+        "z",
+        "t"
+      ],
+      "shape": [
+        3
+      ],
+      "positive": false
+    },
+    "U": {
+      "dimension": [
+        1,
+        -1,
+        -2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "depends": [
+        "x",
+        "y",
+        "z",
+        "t"
+      ],
+      "shape": [],
+      "positive": false
+    },
+    "Sflux": {
+      "dimension": [
+        1,
+        0,
+        -3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "depends": [
+        "x",
+        "y",
+        "z",
+        "t"
+      ],
+      "shape": [
+        3
+      ],
+      "positive": false
+    },
+    "Temp": {
+      "dimension": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "depends": [
+        "x",
+        "y",
+        "z",
+        "t"
+      ],
+      "shape": [],
+      "positive": true
+    },
+    "Jheat": {
+      "dimension": [
+        1,
+        0,
+        -3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "depends": [
+        "x",
+        "y",
+        "z",
+        "t"
+      ],
+      "shape": [
+        3
+      ],
+      "positive": false
+    },
+    "u": {
+      "dimension": [
+        0,
+        1,
+        -1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "depends": [
+        "x",
+        "y",
+        "z",
+        "t"
+      ],
+      "shape": [
+        3
+      ],
+      "positive": false
+    },
+    "pres": {
+      "dimension": [
+        1,
+        -1,
+        -2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "depends": [
+        "x",
+        "y",
+        "z",
+        "t"
+      ],
+      "shape": [],
+      "positive": false
+    },
+    "sigma": {
+      "dimension": [
+        1,
+        -1,
+        -2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "depends": [
+        "x",
+        "y",
+        "z",
+        "t"
+      ],
+      "shape": [
+        3,
+        3
+      ],
+      "positive": false
+    },
+    "disp": {
+      "dimension": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "depends": [
+        "x",
+        "y",
+        "z",
+        "t"
+      ],
+      "shape": [
+        3
+      ],
+      "positive": false
+    },
+    "strain": {
+      "dimension": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "depends": [
+        "x",
+        "y",
+        "z",
+        "t"
+      ],
+      "shape": [
+        3,
+        3
+      ],
+      "positive": false
+    },
+    "stressTrace": {
+      "dimension": [
+        1,
+        -1,
+        -2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "depends": [
+        "x",
+        "y",
+        "z",
+        "t"
+      ],
+      "shape": [],
+      "positive": false
+    },
+    "rhof": {
+      "dimension": [
+        1,
+        -3,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "depends": [
+        "x",
+        "y",
+        "z",
+        "t"
+      ],
+      "shape": [],
+      "positive": true
+    },
+    "massFlux": {
+      "dimension": [
+        1,
+        -2,
+        -1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "depends": [
+        "x",
+        "y",
+        "z",
+        "t"
+      ],
+      "shape": [
+        3
+      ],
+      "positive": false
+    },
+    "Q": {
+      "dimension": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "depends": [
+        "t"
+      ],
+      "shape": [],
+      "positive": false
+    },
+    "I": {
+      "dimension": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "depends": [
+        "t"
+      ],
+      "shape": [],
+      "positive": false
+    },
+    "Vres": {
+      "dimension": [
+        1,
+        2,
+        -3,
+        -1,
+        0,
+        0,
+        0
+      ],
+      "depends": [
+        "t"
+      ],
+      "shape": [],
+      "positive": false
+    },
+    "Vcap": {
+      "dimension": [
+        1,
+        2,
+        -3,
+        -1,
+        0,
+        0,
+        0
+      ],
+      "depends": [
+        "t"
+      ],
+      "shape": [],
+      "positive": false
+    },
+    "Vcoil": {
+      "dimension": [
+        1,
+        2,
+        -3,
+        -1,
+        0,
+        0,
+        0
+      ],
+      "depends": [
+        "t"
+      ],
+      "shape": [],
+      "positive": false
+    },
+    "Vdrive": {
+      "dimension": [
+        1,
+        2,
+        -3,
+        -1,
+        0,
+        0,
+        0
+      ],
+      "depends": [
+        "t"
+      ],
+      "shape": [],
+      "positive": false
+    },
+    "Pow": {
+      "dimension": [
+        1,
+        2,
+        -3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "depends": [
+        "t"
+      ],
+      "shape": [],
+      "positive": false
+    },
+    "Joule": {
+      "dimension": [
+        1,
+        2,
+        -2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "depends": [
+        "t"
+      ],
+      "shape": [],
+      "positive": false
+    },
+    "uHeat": {
+      "dimension": [
+        1,
+        -1,
+        -2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "depends": [
+        "x",
+        "y",
+        "z",
+        "t"
+      ],
+      "shape": [],
+      "positive": false
+    },
+    "sigmaSq": {
+      "dimension": [
+        2,
+        -2,
+        -4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "depends": [
+        "x",
+        "y",
+        "z",
+        "t"
+      ],
+      "shape": [],
+      "positive": false
+    },
+    "Mstress": {
+      "dimension": [
+        1,
+        -1,
+        -2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "depends": [
+        "x",
+        "y",
+        "z",
+        "t"
+      ],
+      "shape": [
+        3,
+        3
+      ],
+      "positive": false
+    },
+    "Atrace": {
+      "dimension": [
+        1,
+        -1,
+        -2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "depends": [
+        "x",
+        "y",
+        "z",
+        "t"
+      ],
+      "shape": [],
+      "positive": false
+    },
+    "Balance": {
+      "dimension": [
+        1,
+        -1,
+        -3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "depends": [
+        "x",
+        "y",
+        "z",
+        "t"
+      ],
+      "shape": [],
+      "positive": false
+    },
+    "divCurlE": {
+      "dimension": [
+        1,
+        -1,
+        -3,
+        -1,
+        0,
+        0,
+        0
+      ],
+      "depends": [
+        "x",
+        "y",
+        "z",
+        "t"
+      ],
+      "shape": [],
+      "positive": false
+    }
+  },
+  "laws": [
+    {
+      "id": "osc.force",
+      "domain": "mechanics",
+      "legacy": "M01",
+      "bindings": {
+        "F": "Force",
+        "m": "m",
+        "a": "d(vel,t)"
+      },
+      "conditions": [
+        "smooth",
+        "newtonian_constant_mass"
+      ]
+    },
+    {
+      "id": "osc.hooke",
+      "domain": "mechanics",
+      "legacy": "M05",
+      "bindings": {
+        "F": "Force",
+        "ks": "k",
+        "x": "q"
+      },
+      "conditions": [
+        "smooth",
+        "hooke_signed_displacement"
+      ]
+    },
+    {
+      "id": "osc.kinetic",
+      "domain": "mechanics",
+      "legacy": "M03",
+      "bindings": {
+        "Ek": "kinetic",
+        "m": "m",
+        "v": "vel"
+      },
+      "conditions": [
+        "smooth",
+        "newtonian_translation"
+      ]
+    },
+    {
+      "id": "osc.total",
+      "domain": "mechanics",
+      "legacy": "M07",
+      "bindings": {
+        "Etotal": "H",
+        "Ek": "kinetic",
+        "Ep": "potential"
+      },
+      "conditions": [
+        "smooth",
+        "only_kinetic_and_potential"
+      ]
+    },
+    {
+      "id": "osc.kinematics",
+      "domain": "mechanics",
+      "lhs": "d(q,t)",
+      "rhs": "vel",
+      "conditions": [
+        "smooth"
+      ]
+    },
+    {
+      "id": "osc.potential",
+      "domain": "mechanics",
+      "lhs": "potential",
+      "rhs": "k*q**2/2",
+      "conditions": [
+        "smooth",
+        "hooke_signed_displacement",
+        "zero_potential_at_equilibrium"
+      ]
+    },
+    {
+      "id": "work.hooke",
+      "domain": "mechanics",
+      "lhs": "workrate",
+      "rhs": "-k*x",
+      "conditions": [
+        "smooth",
+        "hooke_signed_displacement"
+      ]
+    },
+    {
+      "id": "em.ampere",
+      "domain": "electromagnetism",
+      "lhs": "d(E,t)",
+      "rhs": "c**2*curl(B)",
+      "conditions": [
+        "smooth",
+        "vacuum_source_free",
+        "cartesian"
+      ]
+    },
+    {
+      "id": "em.faraday",
+      "domain": "electromagnetism",
+      "lhs": "d(B,t)",
+      "rhs": "-curl(E)",
+      "conditions": [
+        "smooth",
+        "vacuum_source_free",
+        "cartesian"
+      ]
+    },
+    {
+      "id": "em.gaussE",
+      "domain": "electromagnetism",
+      "lhs": "div(E)",
+      "rhs": "0",
+      "conditions": [
+        "smooth",
+        "vacuum_source_free",
+        "cartesian"
+      ]
+    },
+    {
+      "id": "em.gaussB",
+      "domain": "electromagnetism",
+      "lhs": "div(B)",
+      "rhs": "0",
+      "conditions": [
+        "smooth",
+        "vacuum_source_free",
+        "cartesian"
+      ]
+    },
+    {
+      "id": "em.energy",
+      "domain": "electromagnetism",
+      "lhs": "U",
+      "rhs": "epsilon*dot(E,E)/2+dot(B,B)/(2*mu)",
+      "conditions": [
+        "smooth",
+        "vacuum_linear",
+        "cartesian"
+      ]
+    },
+    {
+      "id": "em.flux",
+      "domain": "electromagnetism",
+      "lhs": "Sflux",
+      "rhs": "cross(E,B)/mu",
+      "conditions": [
+        "smooth",
+        "vacuum_linear",
+        "cartesian"
+      ]
+    },
+    {
+      "id": "em.balance_observable",
+      "domain": "electromagnetism",
+      "lhs": "Balance",
+      "rhs": "d(U,t)+div(Sflux)",
+      "conditions": [
+        "smooth",
+        "cartesian",
+        "energy_balance_observable"
+      ]
+    },
+    {
+      "id": "em.ampere_material",
+      "domain": "electromagnetism",
+      "lhs": "d(E,t)",
+      "rhs": "curl(B)/(epsilon*mu)",
+      "conditions": [
+        "smooth",
+        "vacuum_source_free",
+        "vacuum_linear",
+        "cartesian"
+      ]
+    },
+    {
+      "id": "em.divcurl_observable",
+      "domain": "electromagnetism",
+      "lhs": "divCurlE",
+      "rhs": "div(curl(E))",
+      "conditions": [
+        "smooth",
+        "cartesian"
+      ]
+    },
+    {
+      "id": "em.speed",
+      "domain": "electromagnetism",
+      "lhs": "c**2*epsilon*mu",
+      "rhs": "1",
+      "conditions": [
+        "vacuum_linear"
+      ]
+    },
+    {
+      "id": "heat.fourier",
+      "domain": "thermodynamics",
+      "lhs": "Jheat",
+      "rhs": "-K*grad(Temp)",
+      "conditions": [
+        "smooth",
+        "constant_isotropic_thermal_conductivity",
+        "cartesian"
+      ]
+    },
+    {
+      "id": "heat.balance",
+      "domain": "thermodynamics",
+      "lhs": "density*cp*d(Temp,t)",
+      "rhs": "-div(Jheat)",
+      "conditions": [
+        "smooth",
+        "constant_volumetric_heat_capacity",
+        "no_heat_sources",
+        "cartesian"
+      ]
+    },
+    {
+      "id": "heat.storage",
+      "domain": "thermodynamics",
+      "lhs": "uHeat",
+      "rhs": "density*cp*Temp",
+      "conditions": [
+        "smooth",
+        "constant_volumetric_heat_capacity",
+        "reference_energy_zero"
+      ]
+    },
+    {
+      "id": "fluid.mass",
+      "domain": "fluid",
+      "lhs": "d(rhof,t)",
+      "rhs": "-div(massFlux)",
+      "conditions": [
+        "smooth",
+        "mass_conservation",
+        "cartesian"
+      ]
+    },
+    {
+      "id": "fluid.flux",
+      "domain": "fluid",
+      "lhs": "massFlux",
+      "rhs": "rhof*u",
+      "conditions": [
+        "smooth",
+        "cartesian"
+      ]
+    },
+    {
+      "id": "fluid.momentum",
+      "domain": "fluid",
+      "lhs": "density*d(u,t)",
+      "rhs": "div(sigma)",
+      "conditions": [
+        "smooth",
+        "linearized_momentum",
+        "constant_density",
+        "no_body_force",
+        "cartesian"
+      ]
+    },
+    {
+      "id": "fluid.pressure",
+      "domain": "fluid",
+      "lhs": "sigma",
+      "rhs": "-pres*eye(3)",
+      "conditions": [
+        "smooth",
+        "isotropic_pressure_only",
+        "cartesian"
+      ]
+    },
+    {
+      "id": "solid.strain",
+      "domain": "elasticity",
+      "lhs": "strain",
+      "rhs": "symgrad(disp)",
+      "conditions": [
+        "smooth",
+        "small_strain",
+        "cartesian"
+      ]
+    },
+    {
+      "id": "solid.hooke",
+      "domain": "elasticity",
+      "lhs": "sigma",
+      "rhs": "2*shear*strain+lambdaL*trace(strain)*eye(3)",
+      "conditions": [
+        "smooth",
+        "isotropic_linear_elasticity",
+        "cartesian"
+      ]
+    },
+    {
+      "id": "solid.trace",
+      "domain": "elasticity",
+      "lhs": "stressTrace",
+      "rhs": "trace(sigma)",
+      "conditions": [
+        "smooth",
+        "cartesian"
+      ]
+    },
+    {
+      "id": "solid.contract",
+      "domain": "elasticity",
+      "lhs": "sigmaSq",
+      "rhs": "contract(sigma,sigma)",
+      "conditions": [
+        "smooth",
+        "cartesian"
+      ]
+    },
+    {
+      "id": "solid.transpose",
+      "domain": "elasticity",
+      "lhs": "Mstress",
+      "rhs": "transpose(sigma)",
+      "conditions": [
+        "smooth",
+        "cartesian"
+      ]
+    },
+    {
+      "id": "solid.matrix_trace",
+      "domain": "elasticity",
+      "lhs": "Atrace",
+      "rhs": "trace(Mstress)",
+      "conditions": [
+        "smooth",
+        "cartesian"
+      ]
+    },
+    {
+      "id": "circuit.ohm",
+      "domain": "circuits",
+      "legacy": "C01",
+      "bindings": {
+        "voltage": "Vres",
+        "resistance": "R",
+        "current": "I"
+      },
+      "conditions": [
+        "smooth",
+        "ohmic_resistor"
+      ]
+    },
+    {
+      "id": "circuit.cap",
+      "domain": "circuits",
+      "legacy": "C03",
+      "bindings": {
+        "charge": "Q",
+        "capacitance": "C",
+        "voltage": "Vcap"
+      },
+      "conditions": [
+        "smooth",
+        "ideal_capacitor"
+      ]
+    },
+    {
+      "id": "circuit.power",
+      "domain": "circuits",
+      "legacy": "C02",
+      "bindings": {
+        "P": "Pow",
+        "voltage": "Vres",
+        "current": "I"
+      },
+      "conditions": [
+        "smooth",
+        "instantaneous_dc_power"
+      ]
+    },
+    {
+      "id": "circuit.energy",
+      "domain": "circuits",
+      "legacy": "C04",
+      "bindings": {
+        "Ee": "Joule",
+        "capacitance": "C",
+        "voltage": "Vcap"
+      },
+      "conditions": [
+        "smooth",
+        "ideal_capacitor"
+      ]
+    },
+    {
+      "id": "circuit.current",
+      "domain": "circuits",
+      "lhs": "d(Q,t)",
+      "rhs": "I",
+      "conditions": [
+        "smooth"
+      ]
+    },
+    {
+      "id": "circuit.inductor",
+      "domain": "circuits",
+      "lhs": "Vcoil",
+      "rhs": "L*d(I,t)",
+      "conditions": [
+        "smooth",
+        "ideal_inductor"
+      ]
+    },
+    {
+      "id": "circuit.kvl",
+      "domain": "circuits",
+      "lhs": "Vdrive",
+      "rhs": "Vres+Vcap+Vcoil",
+      "conditions": [
+        "smooth",
+        "series_rlc",
+        "passive_sign_convention"
+      ]
+    },
+    {
+      "id": "parallel.g",
+      "domain": "circuits",
+      "lhs": "Gpar",
+      "rhs": "1/R1+1/R2",
+      "conditions": [
+        "ideal_parallel_resistors"
+      ]
+    },
+    {
+      "id": "parallel.r",
+      "domain": "circuits",
+      "lhs": "Rpar*Gpar",
+      "rhs": "1",
+      "conditions": [
+        "ideal_parallel_resistors"
+      ]
+    }
+  ]
+}

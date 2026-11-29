@@ -1,0 +1,109 @@
+{
+  "module": "ym118_adaptivna_rekurzija",
+  "archive_sha256": "b275720c1a664ba8ce822a445a0b984e9fc8bd400dd10c3ef8f0d510741283b9",
+  "status": "UNKNOWN",
+  "physical_validation": false,
+  "verified_claims": [],
+  "nhc": {
+    "state": "NO_GENERAL_RESEARCH_VERIFIER"
+  },
+  "nemesis": {
+    "state": "NO_GENERAL_RESEARCH_CHALLENGE"
+  },
+  "stages": [
+    {
+      "argv": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "previous/engine.cpp",
+        "-o",
+        "old_engine"
+      ],
+      "returncode": 0,
+      "seconds": 1.4741482070003258,
+      "log": "stage_00.log"
+    },
+    {
+      "argv": [
+        "./old_engine"
+      ],
+      "returncode": 0,
+      "seconds": 0.03245836199994301,
+      "log": "stage_01.log"
+    },
+    {
+      "argv": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "engine.cpp",
+        "-o",
+        "engine"
+      ],
+      "returncode": 0,
+      "seconds": 4.280392677999771,
+      "log": "stage_02.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "test.py"
+      ],
+      "returncode": 0,
+      "seconds": 1.3270895450000353,
+      "log": "stage_03.log"
+    }
+  ],
+  "execution_kind": "RESEARCH_REPLAY",
+  "research_state": "COMPLETED",
+  "fresh_products": [
+    {
+      "path": "old_engine",
+      "sha256": "726534f8f4023c4c29efcc85a0560c6130966e19eae82553c9747bbdf873175c",
+      "bytes": 27392,
+      "changed_bytes": true
+    },
+    {
+      "path": "tasks.json",
+      "sha256": "4815163d1bfe97bf46dbae808f8fe6132ceee32da0a60ee671434dc09d35d063",
+      "bytes": 2308,
+      "changed_bytes": false
+    },
+    {
+      "path": "adaptation.csv",
+      "sha256": "8ced4b574f70563be4cbc80ca14dbb9c525483b31a690950d414ad2840f7f3c7",
+      "bytes": 577,
+      "changed_bytes": false
+    },
+    {
+      "path": "engine",
+      "sha256": "20094de7efebbc58af7f26c8cc3e0434973ae4d191a408abd7af8d00ac7c22ed",
+      "bytes": 139312,
+      "changed_bytes": true
+    },
+    {
+      "path": "results.csv",
+      "sha256": "2199852c5edfe274457e79ca5f43a859812ffbefddd25d7a5e33029b70f4e5df",
+      "bytes": 782,
+      "changed_bytes": false
+    },
+    {
+      "path": "replay.csv",
+      "sha256": "963a9585fb1c93a085cf959a50d23fa37b4ca66d487049130d3cffd3b6613682",
+      "bytes": 1787,
+      "changed_bytes": false
+    },
+    {
+      "path": "certificates.json",
+      "sha256": "3d62aaa22a2f616a33391452194b9288c220f3013c56fbc38c20f68d5fbe0c8c",
+      "bytes": 18147,
+      "changed_bytes": false
+    }
+  ],
+  "retained_inputs": "Original archived inputs are present; prior outputs are never NHC evidence.",
+  "integration_version": "0.31.0",
+  "request_sha256": "8427ae2d659aaa3ffa785fe04912555808d6f1eddefcfbeda1cc008442241393",
+  "elapsed_s": 7.128725224999926,
+  "work": "/workspace/scratch/29260dd54a60/validation/ym_panel/ym118_adaptivna_rekurzija/runs/20261128T113916_048f4b2f"
+}

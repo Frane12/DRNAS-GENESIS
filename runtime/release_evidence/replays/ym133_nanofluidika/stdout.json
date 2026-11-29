@@ -1,0 +1,114 @@
+{
+  "module": "ym133_nanofluidika",
+  "archive_sha256": "4c95530bbfcba82f0d2c7b0fedd5f414380f22cb1abbcf6c7c232ecf9d93b1e9",
+  "status": "UNKNOWN",
+  "physical_validation": false,
+  "verified_claims": [],
+  "nhc": {
+    "state": "NO_GENERAL_RESEARCH_VERIFIER"
+  },
+  "nemesis": {
+    "state": "NO_GENERAL_RESEARCH_CHALLENGE"
+  },
+  "stages": [
+    {
+      "argv": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "engine.cpp",
+        "-o",
+        "engine"
+      ],
+      "returncode": 0,
+      "seconds": 0.7699496640002508,
+      "log": "stage_00.log"
+    },
+    {
+      "argv": [
+        "./engine"
+      ],
+      "returncode": 0,
+      "seconds": 0.8721698729996206,
+      "log": "stage_01.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "verify.py"
+      ],
+      "returncode": 0,
+      "seconds": 7.605376387999968,
+      "log": "stage_02.log"
+    }
+  ],
+  "execution_kind": "RESEARCH_REPLAY",
+  "research_state": "COMPLETED",
+  "fresh_products": [
+    {
+      "path": "anomalies.csv",
+      "sha256": "2cff98a2911054f8548d85f860e28eff269bd124a29c3fafc8d83793a6f047ec",
+      "bytes": 577,
+      "changed_bytes": false
+    },
+    {
+      "path": "best.csv",
+      "sha256": "2a1daf78b6eabc3dbafb3b4276a00e94949783e11a0310d242b5e4ddca400553",
+      "bytes": 5825,
+      "changed_bytes": false
+    },
+    {
+      "path": "counts.csv",
+      "sha256": "545c4280e64329a56548aad2639c5d3b629d0824f31b2e6054c35a438563784a",
+      "bytes": 493,
+      "changed_bytes": false
+    },
+    {
+      "path": "samples.csv",
+      "sha256": "21c098e4da236fe6789aabcc41fc4993ee936dcb76520bd6482957c161a10d68",
+      "bytes": 317710,
+      "changed_bytes": false
+    },
+    {
+      "path": "unexpected_anomalies.csv",
+      "sha256": "8fee9f41bb9fd76959b1dcf9c245ad93acc8d952649c22b8ad143f5a84807b15",
+      "bytes": 208,
+      "changed_bytes": false
+    },
+    {
+      "path": "scenarios.csv",
+      "sha256": "12948f42071b4378e3fe7ce97bfe91160000113b0ad3895b7fcee4c7b8af4831",
+      "bytes": 513,
+      "changed_bytes": false
+    },
+    {
+      "path": "verification.json",
+      "sha256": "494d8bc0dee84842a3499be6a1e9ed4cfac1c1e8da3e3f3a560448952df3fff6",
+      "bytes": 912,
+      "changed_bytes": false
+    },
+    {
+      "path": "verification.csv",
+      "sha256": "7d157739f59b101532683049d380a9174d9e2a3fa0f036a0ab1a239a5a5bcf31",
+      "bytes": 1179,
+      "changed_bytes": false
+    },
+    {
+      "path": "engine",
+      "sha256": "4e0b023899cd75f5ed45b9574b0573fe824a30931d301611540867fa0a05aad8",
+      "bytes": 36176,
+      "changed_bytes": true
+    },
+    {
+      "path": "holdout.csv",
+      "sha256": "102a8f3e284990e11901e1537f00a74234bb88010d7a12ab65b482750f21f486",
+      "bytes": 5276,
+      "changed_bytes": false
+    }
+  ],
+  "retained_inputs": "Original archived inputs are present; prior outputs are never NHC evidence.",
+  "integration_version": "0.31.0",
+  "request_sha256": "0d807c0eebbce5c2ba7a0db41953204896ddbcf7cd8dc7ae143336b0fad9eb2e",
+  "elapsed_s": 9.263194139000007,
+  "work": "/workspace/scratch/29260dd54a60/validation/ym_panel/ym133_nanofluidika/runs/20261128T113948_32acc239"
+}

@@ -1,0 +1,64 @@
+name: DRNAS zadatak
+on:
+  workflow_dispatch:
+    inputs:
+      zadatak:
+        description: 'Strukturirani JSON ili podupirani hrvatski upit za matricu'
+        required: true
+        type: string
+        default: 'Provjeri je li matrica [[1,2],[2,1]] pozitivno semidefinitna.'
+  pull_request:
+    paths:
+      - 'runtime/**'
+      - 'drnas.py'
+      - 'research/navier_stokes/lyap_suite/**'
+      - 'migration/check_lyap*.py'
+      - 'migration/check_math03_native.py'
+      - '.github/workflows/zadatak.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  izvrsi:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Provjeri sadržaj instalacije
+        run: python runtime/verify_installation.py
+      - name: Instaliraj ovisnosti
+        run: python -m pip install -r runtime/requirements.txt
+      - name: Provjeri zajednički ulaz
+        run: python migration/check_task_entrypoint.py
+      - name: Provjeri Navier–Stokes rutu
+        run: python migration/check_navier_stokes.py
+      - name: Provjeri LYAP i DRNAS-MATH
+        run: |
+          python migration/check_lyap_suite.py -v
+          python migration/check_lyap_robustness.py -v
+          python migration/check_lyap02.py -v
+          python research/navier_stokes/lyap_suite/lyap06/test_lyap06.py
+          python research/navier_stokes/lyap_suite/math02/test_math02.py
+          python -m unittest research.navier_stokes.lyap_suite.math02.test_math03 -v
+          python migration/check_math03_native.py -v
+      - name: Izvrši zadani problem
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          DRNAS_TASK: ${{ inputs.zadatak }}
+        run: |
+          mkdir -p runs
+          set -o pipefail
+          python drnas.py --out runs -- "$DRNAS_TASK" | tee runs/odgovor.json
+      - uses: actions/upload-artifact@v4
+        if: always() && github.event_name == 'workflow_dispatch'
+        with:
+          name: drnas-rezultat
+          path: runs/
+          if-no-files-found: ignore

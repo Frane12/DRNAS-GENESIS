@@ -1,0 +1,204 @@
+{
+  "module": "ym103_opticki_filter",
+  "archive_sha256": "0addd3abcc1d8c27ceb526a48ff20daa043f8e74950ed4cc3c76d229ab396cdc",
+  "status": "UNKNOWN",
+  "physical_validation": false,
+  "verified_claims": [],
+  "nhc": {
+    "state": "NO_GENERAL_RESEARCH_VERIFIER"
+  },
+  "nemesis": {
+    "state": "NO_GENERAL_RESEARCH_CHALLENGE"
+  },
+  "stages": [
+    {
+      "argv": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "ym103.cpp",
+        "-o",
+        "ym103"
+      ],
+      "returncode": 0,
+      "seconds": 1.875339716000326,
+      "log": "stage_00.log"
+    },
+    {
+      "argv": [
+        "./ym103"
+      ],
+      "returncode": 0,
+      "seconds": 1.780552833999991,
+      "log": "stage_01.log"
+    },
+    {
+      "argv": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "robust.cpp",
+        "-o",
+        "robust"
+      ],
+      "returncode": 0,
+      "seconds": 1.6728245519998381,
+      "log": "stage_02.log"
+    },
+    {
+      "argv": [
+        "./robust"
+      ],
+      "returncode": 0,
+      "seconds": 1.8719876669997575,
+      "log": "stage_03.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "verify.py"
+      ],
+      "returncode": 0,
+      "seconds": 5.937045771999692,
+      "log": "stage_04.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "verify_robust.py"
+      ],
+      "returncode": 0,
+      "seconds": 3.272217789000024,
+      "log": "stage_05.log"
+    }
+  ],
+  "execution_kind": "RESEARCH_REPLAY",
+  "research_state": "COMPLETED",
+  "fresh_products": [
+    {
+      "path": "robust_search.csv",
+      "sha256": "e162991f3e6e4e689d270aa2e65ff6434b62c2bdb0ca27933765ae2e9f287b85",
+      "bytes": 274,
+      "changed_bytes": false
+    },
+    {
+      "path": "robust_grid.txt",
+      "sha256": "a214e4383e114a825c1651848dfde3314d185a785839c738508b85471364690c",
+      "bytes": 403,
+      "changed_bytes": false
+    },
+    {
+      "path": "robust_verified.csv",
+      "sha256": "53d431ea3dde2f7f859c6db1871076e5b698f642c48a0e7b7252318b08e840eb",
+      "bytes": 277,
+      "changed_bytes": false
+    },
+    {
+      "path": "spectrum.csv",
+      "sha256": "159955bdf5f0fed844e35fb7e792d0c2d8f7ad36b2cc1afe9f0504d97306a4d6",
+      "bytes": 69382,
+      "changed_bytes": false
+    },
+    {
+      "path": "robust5.txt",
+      "sha256": "ae1c8e9edb6c4eacfb8405d9eab7003956da5ca3b91a45e65a75692140426fbb",
+      "bytes": 407,
+      "changed_bytes": false
+    },
+    {
+      "path": "bare.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "changed_bytes": false
+    },
+    {
+      "path": "quarter.txt",
+      "sha256": "dee741ae30916f4d3b4ef05f61b21072432488e8b788f9b6103d07983a4c3f48",
+      "bytes": 680,
+      "changed_bytes": false
+    },
+    {
+      "path": "seed3.txt",
+      "sha256": "1ca8ead815fc03ee89354315ca95203c0b74265a84e498471caf1ce2122b2aed",
+      "bytes": 677,
+      "changed_bytes": false
+    },
+    {
+      "path": "ym103",
+      "sha256": "cc2cad7c3434ffe6f807e9f8001c6e55d83d1e0913bc9f10fe0a635bcd98b2cd",
+      "bytes": 38096,
+      "changed_bytes": true
+    },
+    {
+      "path": "search.csv",
+      "sha256": "a80c411042ae9d8f917d1298c9b45ecba3f22232ef0e340b90490dc1fcd9b8fb",
+      "bytes": 461,
+      "changed_bytes": false
+    },
+    {
+      "path": "robust",
+      "sha256": "2797b2b4705483a70ccefbc624561549fb533c5f9cf5de49573d907808968980",
+      "bytes": 38000,
+      "changed_bytes": true
+    },
+    {
+      "path": "seed1.txt",
+      "sha256": "b338b442e6134a68bc01172a10f575708cef6a9a39a8ca7f0300c7ed5d5170af",
+      "bytes": 676,
+      "changed_bytes": false
+    },
+    {
+      "path": "robust4.txt",
+      "sha256": "a53c71d88ce6c3fe3de7ffe8139705c32ed9a5460aa2f90d2a509de74c3c9fab",
+      "bytes": 407,
+      "changed_bytes": false
+    },
+    {
+      "path": "seed2.txt",
+      "sha256": "499a276b11ed9adb5873f7ed7d6ed649ae695dcc6caee1aad8ae8d5cbde1ad57",
+      "bytes": 677,
+      "changed_bytes": false
+    },
+    {
+      "path": "robust_tolerance.csv",
+      "sha256": "86db3bf049a5b8598c761176d90ac90bc52706b1b73a8e8741bf89abb08486dc",
+      "bytes": 613,
+      "changed_bytes": false
+    },
+    {
+      "path": "chirped.txt",
+      "sha256": "3ae2db546ce304a57ab95d34f93266c882c3aac5d25974c86aa4c7a730901f32",
+      "bytes": 678,
+      "changed_bytes": false
+    },
+    {
+      "path": "verified.csv",
+      "sha256": "24efa2093e621cdbddc2e35d5ecf20055ae1ae1ad6436bb2031580afc832ae40",
+      "bytes": 490,
+      "changed_bytes": false
+    },
+    {
+      "path": "tolerance.csv",
+      "sha256": "6b9673b29cae210b88b75c309845f02aeb152f5f8bdd0baafc1e4012d076e304",
+      "bytes": 613,
+      "changed_bytes": false
+    },
+    {
+      "path": "robust_spectrum.csv",
+      "sha256": "91b7637e85752de3cfa14b3831ce680b1734bfd63d1fe0aa37fb51c6c58fa13b",
+      "bytes": 69382,
+      "changed_bytes": false
+    },
+    {
+      "path": "__pycache__/verify.cpython-312.pyc",
+      "sha256": "dcb611f9ce8a7b0a64606f6c276e2a0e13b8581f7581a78cbf56736411c5440c",
+      "bytes": 9068,
+      "changed_bytes": true
+    }
+  ],
+  "retained_inputs": "Original archived inputs are present; prior outputs are never NHC evidence.",
+  "integration_version": "0.31.0",
+  "request_sha256": "e207c332500889148faf64cf3f410d3fc74eba166c5e108cb51a7f7980078376",
+  "elapsed_s": 16.433921016999648,
+  "work": "/workspace/scratch/29260dd54a60/validation/ym_panel/ym103_opticki_filter/runs/20261128T113849_77ff8e2a"
+}

@@ -1,0 +1,91 @@
+{
+  "status": "ARCHIVE_REPLAY",
+  "claim": "YM122 · grupiranje termoelektričnih modula — executable CORE adapter",
+  "certificate": {
+    "component": "ym122_optimalna_pretvorba",
+    "archive_sha256": "0cc4541c43d9f044a0f8e666229ed99712c6a9c7d5e32ce0092d696b6918feff",
+    "source_library_version": "1",
+    "products": {
+      "summary.json": {
+        "path": "replay/YM122/summary.json",
+        "sha256": "407bd1568094c3db505131c06e78910e58015e222f1560681758a17577e753c8",
+        "bytes": 6424
+      },
+      "bypass_summary.json": {
+        "path": "replay/YM122/bypass_summary.json",
+        "sha256": "6ba92191da9f33f81201c9347193e08e36611c5fd7a2dc6862eb4f049222f061",
+        "bytes": 2101
+      },
+      "holdout.csv": {
+        "path": "replay/YM122/holdout.csv",
+        "sha256": "47228f5c322f9ab7d932d6e03cd1453f0a10198530e7a4301bb6d3cafeadc2a4",
+        "bytes": 1847380
+      },
+      "partition_audit.csv": {
+        "path": "replay/YM122/partition_audit.csv",
+        "sha256": "bfaac07f9c16347dfa51abc3e466feaf9611c19776a2a3ab2d475f7183959824",
+        "bytes": 4060
+      },
+      "system_sweep.csv": {
+        "path": "replay/YM122/system_sweep.csv",
+        "sha256": "6070e287508908bd0f6d69e5db26b9e2311a120bba06d330155f320e83cfb062",
+        "bytes": 76864
+      },
+      "bypass_sweep.csv": {
+        "path": "replay/YM122/bypass_sweep.csv",
+        "sha256": "394e6781e8af845e2e7603b5873b205089ba085337a53ea8fd199ff51c0bcdd1",
+        "bytes": 64042
+      }
+    },
+    "steps": [
+      {
+        "argv": [
+          "@python",
+          "run.py"
+        ],
+        "returncode": 0,
+        "seconds": 1.9117289270016045
+      },
+      {
+        "argv": [
+          "@python",
+          "audit_bypass.py"
+        ],
+        "returncode": 0,
+        "seconds": 1.0669983620009589
+      }
+    ],
+    "removed_archived_outputs": {
+      "summary.json": "407bd1568094c3db505131c06e78910e58015e222f1560681758a17577e753c8",
+      "bypass_summary.json": "6ba92191da9f33f81201c9347193e08e36611c5fd7a2dc6862eb4f049222f061",
+      "holdout.csv": "47228f5c322f9ab7d932d6e03cd1453f0a10198530e7a4301bb6d3cafeadc2a4",
+      "partition_audit.csv": "bfaac07f9c16347dfa51abc3e466feaf9611c19776a2a3ab2d475f7183959824",
+      "system_sweep.csv": "6070e287508908bd0f6d69e5db26b9e2311a120bba06d330155f320e83cfb062",
+      "bypass_sweep.csv": "394e6781e8af845e2e7603b5873b205089ba085337a53ea8fd199ff51c0bcdd1"
+    },
+    "validation_scope": "Source replay plus component-specific audit; original scientific assumptions and synthetic fixtures remain in force"
+  },
+  "assumptions": [
+    "Original source archive unchanged; original licences and assumptions apply",
+    "Expected outputs deleted before execution; no old output accepted as a new run",
+    "Re-execution of known synthetic fixtures, not a new blind panel or physical validation",
+    "All subprocesses share the external CORE process-group deadline"
+  ],
+  "metrics": {
+    "steps_executed": 2,
+    "fresh_products": 6,
+    "native_operator_bridge": false
+  },
+  "audit": {
+    "accepted": true,
+    "checks": 34,
+    "failed_indices": [],
+    "scope": "Source-pinned replay, fresh outputs, independent adapter checks; not new physical validation"
+  },
+  "id": "update_ym122_optimalna_pretvorba",
+  "kind": "component",
+  "task_hash": "4ac11a7d6e37e224eaed95cbf297b3ca75af237cfe5c1aad85d53a9643c7ba86",
+  "source_hash": "bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770",
+  "elapsed_s": 3.627176767000492,
+  "work": "20261127T031633_4bace7/024_update_ym122_optimalna_pretvorba"
+}

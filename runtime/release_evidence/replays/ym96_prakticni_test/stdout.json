@@ -1,0 +1,68 @@
+{
+  "module": "ym96_prakticni_test",
+  "archive_sha256": "b88ae30179b7aed2bd8e61f23f7a399ac06a6dfe808de3dea14078a03ea58808",
+  "status": "UNKNOWN",
+  "physical_validation": false,
+  "verified_claims": [],
+  "nhc": {
+    "state": "NO_GENERAL_RESEARCH_VERIFIER"
+  },
+  "nemesis": {
+    "state": "NO_GENERAL_RESEARCH_CHALLENGE"
+  },
+  "stages": [
+    {
+      "argv": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "beam.cpp",
+        "-o",
+        "beam"
+      ],
+      "returncode": 0,
+      "seconds": 4.380287154000143,
+      "log": "stage_00.log"
+    },
+    {
+      "argv": [
+        "./beam",
+        "96",
+        "100000"
+      ],
+      "returncode": 0,
+      "seconds": 0.36509298600003603,
+      "log": "stage_01.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "verify.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.06424583300031372,
+      "log": "stage_02.log"
+    }
+  ],
+  "execution_kind": "REDUCED_SMOKE",
+  "research_state": "COMPLETED",
+  "fresh_products": [
+    {
+      "path": "beam",
+      "sha256": "bce6dfcf67c8aee315b31c6a0b82e9562b34f208fff9558544e07f7021646ee1",
+      "bytes": 148904,
+      "changed_bytes": true
+    },
+    {
+      "path": "trace_96.csv",
+      "sha256": "8cd6add65040f8e79c2e5eb05396b205ebf496898402cd291c8f87f34368e74d",
+      "bytes": 1471,
+      "changed_bytes": false
+    }
+  ],
+  "retained_inputs": "Original archived inputs are present; prior outputs are never NHC evidence.",
+  "integration_version": "0.31.0",
+  "request_sha256": "c36d0be27126ae336e27b1f45a66b527401e78c97d9373693cabd5592d8a4013",
+  "elapsed_s": 4.824769867999748,
+  "work": "/workspace/scratch/29260dd54a60/validation/ym_panel/ym96_prakticni_test/runs/20261128T114031_fd6568e5"
+}

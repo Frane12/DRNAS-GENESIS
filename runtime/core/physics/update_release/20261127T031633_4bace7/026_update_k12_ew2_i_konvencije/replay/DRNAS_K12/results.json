@@ -1,0 +1,69 @@
+{
+  "stage": "K12",
+  "coefficients": {
+    "A_DeltaAlpha_per_alpha": 8.125750100167341,
+    "B_EW1_without_DeltaAlpha_per_alpha": -3.973417098614731,
+    "C_reducible_per_alpha_squared": 1.453825916219003
+  },
+  "target_free_partial": {
+    "K11_inverse": 136.6574924149887,
+    "with_reducible_inverse": 136.66746815445498,
+    "shift": 0.009975739466284494,
+    "reducible_at_solution": 7.783628660815788e-05,
+    "synthetic_scaling": [
+      {
+        "alpha": 0.004,
+        "DeltaAlpha": 0.03250300040066936,
+        "EW1_without_DeltaAlpha": -0.015893668394458924,
+        "reducible": 2.326121465950405e-05
+      },
+      {
+        "alpha": 0.008,
+        "DeltaAlpha": 0.06500600080133873,
+        "EW1_without_DeltaAlpha": -0.03178733678891785,
+        "reducible": 9.30448586380162e-05
+      },
+      {
+        "alpha": 0.012,
+        "DeltaAlpha": 0.09750900120200809,
+        "EW1_without_DeltaAlpha": -0.04768100518337677,
+        "reducible": 0.00020935093193553644
+      }
+    ]
+  },
+  "conditional_fit_audit": {
+    "expansion_anchor_r0": 0.003354,
+    "at_current_masses_reference_normalization": 0.0028284646358732943,
+    "included_in_inference": false,
+    "reason": "alpha reference and independent full EW2 benchmark not established; polynomial alone is not a new target-free implementation"
+  },
+  "mass_convention": {
+    "published_Z_example": {
+      "running_mass": 91.1876,
+      "width": 2.4952,
+      "pole_mass": 91.15348061918276,
+      "shift_GeV": -0.03411938081724486,
+      "expanded_pole_mass": 91.1534614601108
+    },
+    "W_predicted_width": {
+      "running_mass": 80.3692,
+      "width": 2.0965931130146966,
+      "pole_mass": 80.3418670143011,
+      "shift_GeV": -0.027332985698905077,
+      "expanded_pole_mass": 80.34185306434841
+    },
+    "Z_current_mass_fixed_paper_width": {
+      "running_mass": 91.188,
+      "width": 2.4952,
+      "pole_mass": 91.15388076868085,
+      "shift_GeV": -0.03411923131915273,
+      "expanded_pole_mass": 91.15386160986095
+    },
+    "Kpole_over_Krunning": 0.999082859161468,
+    "delta_running_partial": 0.034583604961405,
+    "delta_pole_algebraically_equivalent": 0.033634746086419254,
+    "delta_conversion": -0.0009488588749857474,
+    "warning": "Only convention audit. Do not substitute pole masses without corresponding loop/counterterm conversion. Z width held at historical paper value."
+  },
+  "next": "Recover original EW2 reference normalization and matched pole convention; validate full correction at published benchmark, then propagate total uncertainty."
+}

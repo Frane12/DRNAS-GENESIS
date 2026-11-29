@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "action": "execute",
+  "user_message": "Izvrši zajednički pokus za SAT, matematiku i fiziku.",
+  "summary": "Zajednički budžet za četiri formalizirana zadatka.",
+  "assumptions": [],
+  "task": {
+    "kind": "portfolio",
+    "per_task_seconds": 12,
+    "tasks": [
+      {"kind": "autonomous", "problem": {"kind": "core", "source_text": "p cnf 1 2\n1 0\n-1 0\n"}},
+      {"kind": "math", "task": {"op": "inertia", "matrix": [[0, 1], [1, 0]]}},
+      {
+        "kind": "navier_stokes",
+        "viscosity": 1,
+        "modes": [{"k": [1, 0, 0], "wave": "sin", "amplitude": [0, 1, 0]}]
+      },
+      {"kind": "research_replay", "module": "LYAP06"}
+    ]
+  }
+}

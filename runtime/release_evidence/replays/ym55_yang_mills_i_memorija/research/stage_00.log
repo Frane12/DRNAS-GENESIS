@@ -1,0 +1,126 @@
+memory (405701,) (6,) (46,)
+{
+  "assumptions": [
+    "local U(1)/SU(2) gauge transformation",
+    "Hermitian generators T=sigma/2",
+    "connection convention D=d-igA",
+    "local first-order covariant derivative; antisymmetric curvature ansatz with one derivative and quadratic term",
+    "quadratic Euclidean gauge action; no matter source in YM EOM",
+    "4D canonical mass dimensions, real singlet scalar for interaction enumeration"
+  ],
+  "SI_connection_powers_q_hbar": [
+    "1",
+    "-1"
+  ],
+  "D_coefficient": -1,
+  "F_quadratic_coefficient": 1,
+  "EOM_nonlinear_coefficient": 1,
+  "train_jets": 16,
+  "independent_holdout_jets": 64,
+  "gauge_covariance_pass": 64,
+  "eom_variation_pass": 64,
+  "bianchi_pass": 64,
+  "commutator_max_error": 0.0,
+  "wrong_F_coefficients_rejected": {
+    "-2": 64,
+    "-1": 64,
+    "0": 64,
+    "2": 64,
+    "3": 64
+  },
+  "wrong_EOM_coefficients_rejected": {
+    "-1": 64,
+    "0": 64,
+    "2": 64
+  },
+  "abelian_curvature_pass": 64,
+  "finite_gauge_max_error": 7.771638615002563e-16,
+  "pure_gauge_max_error": 8.882263011438802e-16,
+  "plaquette_convergence": [
+    [
+      0.2,
+      0.13704918474720623
+    ],
+    [
+      0.1,
+      0.06895229026441246
+    ],
+    [
+      0.05,
+      0.034529991027780094
+    ],
+    [
+      0.025,
+      0.017271738284731757
+    ],
+    [
+      0.0125,
+      0.00863671236512507
+    ],
+    [
+      0.00625,
+      0.0043184615971798715
+    ]
+  ],
+  "matter_covariance_pass": 64,
+  "matter_covariance_max_error": 1.0724755854502912e-14,
+  "Dirac_gauge_covariance_max_error": 1.4238583238573986e-14,
+  "interaction_candidates": [
+    {
+      "scalar_power": 0,
+      "fermion_bilinear_power": 0,
+      "field_strength_squared_power": 1,
+      "dimension": 4,
+      "coupling_dimension": 0
+    },
+    {
+      "scalar_power": 0,
+      "fermion_bilinear_power": 1,
+      "field_strength_squared_power": 0,
+      "dimension": 3,
+      "coupling_dimension": 1
+    },
+    {
+      "scalar_power": 1,
+      "fermion_bilinear_power": 0,
+      "field_strength_squared_power": 0,
+      "dimension": 1,
+      "coupling_dimension": 3
+    },
+    {
+      "scalar_power": 1,
+      "fermion_bilinear_power": 1,
+      "field_strength_squared_power": 0,
+      "dimension": 4,
+      "coupling_dimension": 0
+    },
+    {
+      "scalar_power": 2,
+      "fermion_bilinear_power": 0,
+      "field_strength_squared_power": 0,
+      "dimension": 2,
+      "coupling_dimension": 2
+    },
+    {
+      "scalar_power": 3,
+      "fermion_bilinear_power": 0,
+      "field_strength_squared_power": 0,
+      "dimension": 3,
+      "coupling_dimension": 1
+    },
+    {
+      "scalar_power": 4,
+      "fermion_bilinear_power": 0,
+      "field_strength_squared_power": 0,
+      "dimension": 4,
+      "coupling_dimension": 0
+    }
+  ],
+  "memory_links": [
+    "YM52-Schrodinger",
+    "YM53-Maxwell",
+    "YM54-Dirac",
+    "YM54-Klein-Gordon"
+  ],
+  "limitations": "Conditional reconstruction, not new laws. No full real-time interacting simulation, quantum continuum construction or mass gap proof. ATLAS/CORE not executed. No claim of exhaustive interactions."
+}

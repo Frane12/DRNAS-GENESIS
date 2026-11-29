@@ -1,0 +1,38 @@
+{
+  "status": "ARCHIVE_REPLAY",
+  "claim": "carnot original source replay",
+  "certificate": {
+    "module": "carnot",
+    "scripts": [
+      "drnas_carnot01.py",
+      "drnas_carnot01_verify.py",
+      "drnas_carnot02.py",
+      "drnas_carnot03.py",
+      "drnas_carnot23_verify.py"
+    ],
+    "results": "replay_results.json",
+    "checks": {},
+    "source_files": 11
+  },
+  "assumptions": [
+    "original archived premises apply",
+    "replayed assertions are not an independent formal proof",
+    "no new data; source unchanged"
+  ],
+  "metrics": {
+    "scripts_executed": 5,
+    "checks_pass": true
+  },
+  "audit": {
+    "accepted": true,
+    "checks": 3,
+    "failed_indices": [],
+    "scope": "source-pinned replay and output checks; original scientific assumptions NOT independently formalized"
+  },
+  "id": "replay_carnot",
+  "kind": "legacy",
+  "task_hash": "c5be374696d859541b31150bb3ef952131f73967a9c31fc87e94a9b6b6cac66f",
+  "source_hash": "28dcdc92673b3598ebfb682644566f57c5f013bb956f8b6b925be3ef2ca0b09c",
+  "elapsed_s": 2.342383706999499,
+  "work": "20261127T003620_73db05/013_replay_carnot"
+}

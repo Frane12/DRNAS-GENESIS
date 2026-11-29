@@ -1,0 +1,35 @@
+{
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "packages": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0"
+  },
+  "upstream_commit": "9bed67436e462e66e4fbade406ba1376186c2655",
+  "native_tests": {
+    "command": "python3 core/tests.py",
+    "returncode": 0,
+    "observed_output": {
+      "truth_table_formulas": 420,
+      "accepted_runs": 484,
+      "certificates": {
+        "MODEL": 353,
+        "GF2": 1,
+        "DRUP": 112
+      },
+      "gf3_signed_permutations": 16,
+      "negative_tests": 12,
+      "factor_cases": 81,
+      "factor_rup_lines": 398,
+      "word_lift_forms": 2
+    }
+  },
+  "operator_tests": {
+    "command": "python3 core/operator_tests.py",
+    "returncode": 0,
+    "observed_output": "operator_cases=15 PASS"
+  },
+  "build": "bash core/build.sh with Boost 1.74 headers extracted from Debian libboost1.74-dev_1.74.0+ds1-21_amd64.deb; native sources unmodified"
+}

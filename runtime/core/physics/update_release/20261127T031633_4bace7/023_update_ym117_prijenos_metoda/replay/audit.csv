@@ -1,0 +1,29 @@
+task,name,mode,trials,status,formula,ode,initial,fixture,holdout,max_error
+0,T01 thermal RC cooling,baseline,21,UNKNOWN,,,,,0,
+0,T01 thermal RC cooling,memory,38,VERIFIED,3*exp(-2*x),True,True,True,128,0.0
+1,T02 fluid relaxation,baseline,21,UNKNOWN,,,,,0,
+1,T02 fluid relaxation,memory,148,VERIFIED,2 - exp(-3*x),True,True,True,128,0.0
+2,T03 mechanical oscillator,baseline,21,UNKNOWN,,,,,0,
+2,T03 mechanical oscillator,memory,4787,VERIFIED,sin(2*x) + 2*cos(2*x),True,True,True,128,0.0
+3,T04 LC oscillation,baseline,21,UNKNOWN,,,,,0,
+3,T04 LC oscillation,memory,4994,VERIFIED,-2*sin(3*x) + cos(3*x),True,True,True,128,0.0
+4,T05 spherical flux,baseline,21,UNKNOWN,,,,,0,
+4,T05 spherical flux,memory,8,VERIFIED,2/x**2,True,True,True,128,0.0
+5,T06 radial potential,baseline,21,UNKNOWN,,,,,0,
+5,T06 radial potential,memory,7,VERIFIED,3/x,True,True,True,128,0.0
+6,T07 variable diffusion decay,baseline,21,UNKNOWN,,,,,0,
+6,T07 variable diffusion decay,memory,39,VERIFIED,2*exp(-2*x**2),True,True,True,128,0.0
+7,T08 heat source plus decay,baseline,21,UNKNOWN,,,,,0,
+7,T08 heat source plus decay,memory,142,VERIFIED,1 + 2*exp(-x),True,True,True,128,0.0
+8,T09 driven oscillator,baseline,21,UNKNOWN,,,,,0,
+8,T09 driven oscillator,memory,3620,VERIFIED,cos(2*x) + exp(-x),True,True,True,128,0.0
+9,T10 radiative profile,baseline,21,UNKNOWN,,,,,0,
+9,T10 radiative profile,memory,143,VERIFIED,1 + exp(-x**2),True,True,True,128,0.0
+10,T11 polynomial control,baseline,8,VERIFIED,x**2 + 1,True,True,True,128,0.0
+10,T11 polynomial control,memory,122,VERIFIED,x**2 + 1,True,True,True,128,0.0
+11,T12 unsupported exponential growth,baseline,21,UNKNOWN,,,,,0,
+11,T12 unsupported exponential growth,memory,7260,UNKNOWN,,,,,0,
+12,T13 unsupported Airy,baseline,21,UNKNOWN,,,,,0,
+12,T13 unsupported Airy,memory,7260,UNKNOWN,,,,,0,
+13,T14 constant control,baseline,1,VERIFIED,3,True,True,True,128,0.0
+13,T14 constant control,memory,1,VERIFIED,3,True,True,True,128,0.0

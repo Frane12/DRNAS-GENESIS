@@ -1,0 +1,71 @@
+{
+  "status": "EXACT_CONDITIONAL",
+  "claim": "Identifiability of specified linear observation map",
+  "certificate": {
+    "matrix": [
+      [
+        8,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        "1/8",
+        1,
+        1
+      ]
+    ],
+    "rank": 2,
+    "nullspace": [
+      [
+        "0",
+        "-1",
+        "1"
+      ]
+    ],
+    "suggestions": [
+      {
+        "row": [
+          27,
+          1,
+          1
+        ],
+        "rank": 2
+      },
+      {
+        "row": [
+          0,
+          1,
+          0
+        ],
+        "rank": 3
+      }
+    ]
+  },
+  "assumptions": [
+    "given linear forward model",
+    "hypothetical added rows may not be experimentally available",
+    "non-identifiability is model-specific"
+  ],
+  "metrics": {
+    "rank": 2,
+    "unknowns": 3,
+    "unidentified_directions": 1
+  },
+  "audit": {
+    "accepted": true,
+    "checks": 9,
+    "failed_indices": [],
+    "scope": "independently recomputed check within declared premises"
+  },
+  "id": "vacuum_identifiability",
+  "kind": "identifiability",
+  "task_hash": "4785f571aaab527b08d4ccd7f5fb5bed4ad3126be8a97fbb88327d8626989dc8",
+  "source_hash": "28dcdc92673b3598ebfb682644566f57c5f013bb956f8b6b925be3ef2ca0b09c",
+  "elapsed_s": 0.5558919129998685,
+  "work": "20261127T003620_73db05/006_vacuum_identifiability"
+}

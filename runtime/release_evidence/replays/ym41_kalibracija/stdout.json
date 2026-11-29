@@ -1,0 +1,82 @@
+{
+  "module": "ym41_kalibracija",
+  "archive_sha256": "e1cd47670dc8cd316545f18e8948ada2ce62aac0b7af0f84d85b962e503cf5ee",
+  "status": "UNKNOWN",
+  "physical_validation": false,
+  "verified_claims": [],
+  "nhc": {
+    "state": "NO_GENERAL_RESEARCH_VERIFIER"
+  },
+  "nemesis": {
+    "state": "NO_GENERAL_RESEARCH_CHALLENGE"
+  },
+  "stages": [
+    {
+      "argv": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "check_rup.cpp",
+        "-o",
+        "check-rup"
+      ],
+      "returncode": 0,
+      "seconds": 1.8791394610002499,
+      "log": "stage_00.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "analyze41.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.866712538000229,
+      "log": "stage_01.log"
+    }
+  ],
+  "execution_kind": "ARCHIVED_DATA_REANALYSIS",
+  "research_state": "COMPLETED",
+  "fresh_products": [
+    {
+      "path": "YM41/check-rup",
+      "sha256": "243627fe3aae6ac455fbef3ad2057ff782b32c4557a7b29e2ed6b7276026153d",
+      "bytes": 48712,
+      "changed_bytes": true
+    },
+    {
+      "path": "YM41/results41.json",
+      "sha256": "4cac66419db7cec5f9f90a21b674a0457cba90472944b7cf35c1cf5307ecd59b",
+      "bytes": 64526,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM41/continuum_gate.cnf",
+      "sha256": "4dd04e47e63abca66ef0b24e09f6d4eedecd4c5885a4bb349855aa7db18600f6",
+      "bytes": 829,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM41/continuum_gate.drup",
+      "sha256": "082f1b30dfd690d2eb56f15099a07810daa4555b553e0f0a8f7cb61e5f0aff94",
+      "bytes": 3,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM41/__pycache__/ym40_analysis.cpython-312.pyc",
+      "sha256": "1690e443dd1f83290b165c9839b0060210f126cc3acdddc70f0ccf43cb95dd89",
+      "bytes": 8331,
+      "changed_bytes": true
+    },
+    {
+      "path": "YM41/__pycache__/atlas_deduction.cpython-312.pyc",
+      "sha256": "d012dd992b8ac3a9451b6f9158bd75c3bd4c80b9c430476ea587a5549e48982e",
+      "bytes": 6537,
+      "changed_bytes": true
+    }
+  ],
+  "retained_inputs": "Original archived inputs are present; prior outputs are never NHC evidence.",
+  "integration_version": "0.31.0",
+  "request_sha256": "9f75ead895a255e536f89479cea7bf7770f662313bb2c19baf050292b098cb78",
+  "elapsed_s": 2.7852199710000605,
+  "work": "/workspace/scratch/29260dd54a60/validation/ym_retry/ym41_kalibracija/runs/20261128T114224_c910d7b6"
+}

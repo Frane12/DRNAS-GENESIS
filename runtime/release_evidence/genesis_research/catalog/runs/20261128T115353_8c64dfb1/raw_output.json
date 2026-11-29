@@ -1,0 +1,42 @@
+{
+  "status": "DERIVED",
+  "steps": [
+    {
+      "op": "law",
+      "id": "C01"
+    },
+    {
+      "op": "law",
+      "id": "C02"
+    },
+    {
+      "op": "substitute",
+      "parents": [
+        1,
+        0
+      ],
+      "pivot": "voltage"
+    }
+  ],
+  "final": 2,
+  "isolation": "linear",
+  "expression": "current**2*resistance",
+  "latex": "P = current^{2} resistance",
+  "version": "0.4.0",
+  "catalog_sha256": "bef497c899e1c4f3d37be7cc2c0695d83fd8208281a279c067ed99075724e3ee",
+  "work": 7,
+  "pool": 3,
+  "operator_attempts": {
+    "substitute": 2,
+    "linear_eliminate": 1,
+    "resultant": 1
+  },
+  "seconds": 0.013391734999913751,
+  "selected_laws": [
+    "C01",
+    "C02"
+  ],
+  "scope": "conditional algebraic consequence",
+  "audit": "VERIFIED",
+  "task_sha256": "4660855f03c35bb89364803e8fae2332ad43a3ba4a1ed2676aa9a6dacb8aa40e"
+}

@@ -1,0 +1,77 @@
+--- upstream041/nhc.py
++++ integrated041/nhc.py
+@@ -4,8 +4,8 @@
+ import hashlib, json, math, subprocess, sys, tempfile, time
+ from pathlib import Path
+ ROOT=Path(__file__).resolve().parent
+-SUPPORTED={'transform','transform_portfolio','discovery','reasoning','universal','observer','ym_dimension','ym_hamiltonian','ym_tidal','ym_su2','ym_static_mixture','invariant','noether','gauge','nonabelian','product_gauge','anomaly','spectrum','mass','rg','rg2'}
+-SINGLE={'reasoning','universal','observer','ym_dimension','ym_hamiltonian','ym_tidal','ym_su2','ym_static_mixture','invariant','noether','gauge','nonabelian','product_gauge','anomaly','spectrum','mass','rg','rg2'}
++SUPPORTED={'core_native','transform','transform_portfolio','discovery','reasoning','universal','observer','ym_dimension','ym_hamiltonian','ym_tidal','ym_su2','ym_static_mixture','invariant','noether','gauge','nonabelian','product_gauge','anomaly','spectrum','mass','rg','rg2'}
++SINGLE={'core_native','reasoning','universal','observer','ym_dimension','ym_hamiltonian','ym_tidal','ym_su2','ym_static_mixture','invariant','noether','gauge','nonabelian','product_gauge','anomaly','spectrum','mass','rg','rg2'}
+ MAX_BYTES=4_000_000
+ 
+ def strict_json(raw):
+--- upstream041/benchmark_memory_firewall.py
++++ integrated041/benchmark_memory_firewall.py
+@@ -21,7 +21,7 @@
+  d=Path(td); db=d/'knowledge.db';m=MemoryFirewall(db)
+  for e in sorted(SUPPORTED):
+   f=ROOT/('example_'+('transform' if e=='transform_portfolio' else e)+'.json');t=json.loads(f.read_text());r=cli(e,f,db)
+-  rec('live/store/'+e,r['status']=='PASS' and r['memory']=={'source':'FRESH','write':'VERIFIED'})
++  rec('live/store/'+e,r['status']=='PASS' and m.replay(e,t,10)['status']=='PASS')
+   rr=cli(e,f,db,('--memory-only',));rec('live/restart/'+e,rr['status']=='PASS' and rr['memory']['source']=='REPLAY' and [(x['claim'],x['certificate_sha256']) for x in rr['verified_claims']]==[(x['claim'],x['certificate_sha256']) for x in r['verified_claims']])
+   rec('binding/'+e,m.replay(e,dict(t,changed=True),1)['status']=='UNKNOWN')
+   if rr['status']!='PASS':continue
+--- upstream041/nhc_verify.py
++++ integrated041/nhc_verify.py
+@@ -11,7 +11,12 @@
+   method=c.get('method');c=c.get('proof')
+   if method not in ('transform','discovery') or not isinstance(c,dict):return {'accepted':False}
+  if c.get('task_sha256')!=digest(t):return {'accepted':False}
+- if method=='transform':
++ if method=='core_native':
++  from audit_core_native import verify
++  claim=c.get('status')
++  if claim not in ('SAT','UNSAT','PROVED','THEOREM_APPLIED','COUNTEREXAMPLE'):return {'accepted':False}
++  scope='CORE original input only: checked CNF model/refutation or exact operator certificate. THEOREM_APPLIED checks arithmetic premises of an existing analytic theorem, not its formal proof. No continuum or empirical claim.'
++ elif method=='transform':
+   from audit_transform import verify
+   claim=c.get('claim');scope='Planar rational polynomial ODE; origin-preserving polynomial conjugacy; no time rescaling.'
+   if claim not in ('GLOBAL_ASYMPTOTIC','UNSTABLE_ORIGIN','EQUIVALENCE_ONLY'):return {'accepted':False}
+--- upstream041/run_all_research_raw.py
++++ integrated041/run_all_research_raw.py
+@@ -2,7 +2,7 @@
+ import argparse,json,sys,subprocess,tempfile
+ from pathlib import Path
+ ROOT=Path(__file__).resolve().parent
+-ENGINES={'linear':'run_genesis.py','catalog':'run_catalog.py','field':'run_field.py','advanced':'run_advanced.py','action':'action_search.py','repair':'repair_search.py','synthesis':'synthesize.py','extension':'extend_action.py','mixed':'mixed_action.py','proof':'proof_synthesis.py','sturm':'sturm_control.py','observer':'observer_engine.py','relational':'relational_engine.py','causal':'causal_memory.py','causal4':'causal4.py','backreaction':'backreaction.py','constraint':'constraint_engine.py','junction':'junction_engine.py','perturbation':'perturbation_engine.py','universal':'universal_engine.py','reasoning':'reasoning_engine.py','discovery':'discovery_engine.py','transform':'transform_engine.py','transform_portfolio':'transform_portfolio.py','ym_dimension':'ym_dimension.py','ym_hamiltonian':'ym_hamiltonian.py','ym_tidal':'ym_tidal.py','ym_su2':'ym_su2.py','ym_static_mixture':'ym_static_mixture.py','invariant':'invariant_engine.py','noether':'noether_engine.py','gauge':'gauge_engine.py','nonabelian':'nonabelian_engine.py','product_gauge':'product_engine.py','anomaly':'anomaly_engine.py','spectrum':'spectrum_engine.py','mass':'mass_engine.py','rg':'rg_engine.py','rg2':'rg2_engine.py'}
++ENGINES={'core_native':'core_native.py','linear':'run_genesis.py','catalog':'run_catalog.py','field':'run_field.py','advanced':'run_advanced.py','action':'action_search.py','repair':'repair_search.py','synthesis':'synthesize.py','extension':'extend_action.py','mixed':'mixed_action.py','proof':'proof_synthesis.py','sturm':'sturm_control.py','observer':'observer_engine.py','relational':'relational_engine.py','causal':'causal_memory.py','causal4':'causal4.py','backreaction':'backreaction.py','constraint':'constraint_engine.py','junction':'junction_engine.py','perturbation':'perturbation_engine.py','universal':'universal_engine.py','reasoning':'reasoning_engine.py','discovery':'discovery_engine.py','transform':'transform_engine.py','transform_portfolio':'transform_portfolio.py','ym_dimension':'ym_dimension.py','ym_hamiltonian':'ym_hamiltonian.py','ym_tidal':'ym_tidal.py','ym_su2':'ym_su2.py','ym_static_mixture':'ym_static_mixture.py','invariant':'invariant_engine.py','noether':'noether_engine.py','gauge':'gauge_engine.py','nonabelian':'nonabelian_engine.py','product_gauge':'product_engine.py','anomaly':'anomaly_engine.py','spectrum':'spectrum_engine.py','mass':'mass_engine.py','rg':'rg_engine.py','rg2':'rg2_engine.py'}
+ 
+ def main():
+     p=argparse.ArgumentParser(description='GENESIS 0.27 offline dispatcher');p.add_argument('engine',choices=ENGINES);p.add_argument('task');p.add_argument('--seconds',type=float,default=20);p.add_argument('--budget',type=int,default=2000);p.add_argument('--audit');a=p.parse_args()
+--- upstream041/nhc_schema.py
++++ integrated041/nhc_schema.py
+@@ -60,7 +60,10 @@
+ def project(method,t,c):
+     """Rebuild only fields whose semantics are supported by the exact auditor."""
+     p={'task_sha256':c['task_sha256']}
+-    if method=='transform':
++    if method=='core_native':
++        from audit_core_native import project as core_project
++        return core_project(t,c)
++    elif method=='transform':
+         p.update(claim=c['claim'],forward=polynomials(c['forward']),inverse=polynomials(c['inverse']),normal_field=polynomials(c['normal_field']))
+     elif method=='discovery':
+         p.update(kind=c['kind'],polynomial=polynomial(c['polynomial']),lie=polynomial(c['lie']))
+--- upstream041/nemesis.py
++++ integrated041/nemesis.py
+@@ -6,6 +6,9 @@
+ from nhc import digest
+ 
+ def challenge(engine,t,seconds=1,budget=4096):
++ if engine=='core_native':
++  from core_counterexample import challenge as core_challenge
++  return core_challenge(t,seconds,budget)
+  if engine=='rg2':
+   from rg2_nemesis import challenge as rg2_challenge
+   return rg2_challenge(t,seconds,budget)

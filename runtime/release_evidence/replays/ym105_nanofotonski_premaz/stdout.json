@@ -1,0 +1,123 @@
+{
+  "module": "ym105_nanofotonski_premaz",
+  "archive_sha256": "13c4016d4b183d57d9006d11642cbd989382992f6172de7449e2e6d194beda30",
+  "status": "UNKNOWN",
+  "physical_validation": false,
+  "verified_claims": [],
+  "nhc": {
+    "state": "NO_GENERAL_RESEARCH_VERIFIER"
+  },
+  "nemesis": {
+    "state": "NO_GENERAL_RESEARCH_CHALLENGE"
+  },
+  "stages": [
+    {
+      "argv": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "ym105.cpp",
+        "-o",
+        "ym105"
+      ],
+      "returncode": 0,
+      "seconds": 2.3913611259999925,
+      "log": "stage_00.log"
+    },
+    {
+      "argv": [
+        "./ym105"
+      ],
+      "returncode": 0,
+      "seconds": 0.769091607000064,
+      "log": "stage_01.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "verify.py"
+      ],
+      "returncode": 0,
+      "seconds": 2.0693038370000068,
+      "log": "stage_02.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "refine.py"
+      ],
+      "returncode": 0,
+      "seconds": 7.138304722000157,
+      "log": "stage_03.log"
+    }
+  ],
+  "execution_kind": "RESEARCH_REPLAY",
+  "research_state": "COMPLETED",
+  "fresh_products": [
+    {
+      "path": "spectrum.csv",
+      "sha256": "69b68d4422e8579f63091f03cec66200e4401aea6c4765b83ed86d20b68daded",
+      "bytes": 254278,
+      "changed_bytes": false
+    },
+    {
+      "path": "refine.csv",
+      "sha256": "abe60536b44a4e90bf84aa8aee8928be4173b555525e6371181667f045fcc215",
+      "bytes": 24807,
+      "changed_bytes": false
+    },
+    {
+      "path": "refined_tolerance.csv",
+      "sha256": "22185e6129ae2e160a5a6eafc6cf9cd389a3ce97859a95d754e228a4d19e2f22",
+      "bytes": 5457,
+      "changed_bytes": false
+    },
+    {
+      "path": "sensitivity.csv",
+      "sha256": "1c5b762b55f63bd65659226bb7e986c2cf7e5aefe7a12e14410a8a62402cbc73",
+      "bytes": 4703,
+      "changed_bytes": false
+    },
+    {
+      "path": "search.csv",
+      "sha256": "ca1bca9ca0a3d27a96d15d804ebb80fb2c8bcdf61730b21aa19e8077fdb03d0c",
+      "bytes": 1681,
+      "changed_bytes": false
+    },
+    {
+      "path": "best_refined_spectrum.csv",
+      "sha256": "d4d8a9feb8433bbc2cbdbc5e654f73ada4811db7dab33dd3d532a4e456f1db92",
+      "bytes": 254278,
+      "changed_bytes": false
+    },
+    {
+      "path": "ym105",
+      "sha256": "846bb592da82e58e27473759070744a085e167b45578e4cd71c93453562f2706",
+      "bytes": 43104,
+      "changed_bytes": true
+    },
+    {
+      "path": "verified.csv",
+      "sha256": "d27af305f7bf3867bb71b1d3fb2db9fe11794123bbcb12447c5420fad2d0c339",
+      "bytes": 2185,
+      "changed_bytes": false
+    },
+    {
+      "path": "refine_verified.csv",
+      "sha256": "407076e79c64182e3db37e25883c6ca7799fdf389b4eba7802ae7141ff9118d9",
+      "bytes": 14307,
+      "changed_bytes": false
+    },
+    {
+      "path": "__pycache__/metrics.cpython-312.pyc",
+      "sha256": "f174afa63c6e17f02e2a696492c4c0de45ed5ff8bc858f67c0705c672cfbad6b",
+      "bytes": 9733,
+      "changed_bytes": true
+    }
+  ],
+  "retained_inputs": "Original archived inputs are present; prior outputs are never NHC evidence.",
+  "integration_version": "0.31.0",
+  "request_sha256": "5da463bfdc849679b8e2d287b23bc5d53ecc191ad0ec27100e2bb018c26d28d8",
+  "elapsed_s": 12.398181595000096,
+  "work": "/workspace/scratch/29260dd54a60/validation/ym_panel/ym105_nanofotonski_premaz/runs/20261128T113850_7fcac536"
+}

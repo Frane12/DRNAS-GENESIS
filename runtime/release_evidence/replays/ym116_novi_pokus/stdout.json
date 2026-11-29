@@ -1,0 +1,115 @@
+{
+  "module": "ym116_novi_pokus",
+  "archive_sha256": "7d3d25d3ac3181ff4ee27ed5d1b8f896347f26ebe19545719fdbf6d8f55a3c61",
+  "status": "UNKNOWN",
+  "physical_validation": false,
+  "verified_claims": [],
+  "nhc": {
+    "state": "NO_GENERAL_RESEARCH_VERIFIER"
+  },
+  "nemesis": {
+    "state": "NO_GENERAL_RESEARCH_CHALLENGE"
+  },
+  "stages": [
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "generate.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.11420780599974023,
+      "log": "stage_00.log"
+    },
+    {
+      "argv": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "engine.cpp",
+        "-o",
+        "engine"
+      ],
+      "returncode": 0,
+      "seconds": 1.4267137560000265,
+      "log": "stage_01.log"
+    },
+    {
+      "argv": [
+        "./engine",
+        "train.txt"
+      ],
+      "returncode": 0,
+      "seconds": 0.01604873799988127,
+      "log": "stage_02.log"
+    },
+    {
+      "argv": [
+        "./engine",
+        "train.txt"
+      ],
+      "returncode": 0,
+      "seconds": 0.01589254299960885,
+      "log": "stage_03.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "verify.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.7658965759997045,
+      "log": "stage_04.log"
+    }
+  ],
+  "execution_kind": "RESEARCH_REPLAY",
+  "research_state": "COMPLETED",
+  "fresh_products": [
+    {
+      "path": "audit.json",
+      "sha256": "486f52459645933b6d4dd69bb28eb5c22b83af0b8997f07bc0ef79a9178a4045",
+      "bytes": 15783,
+      "changed_bytes": false
+    },
+    {
+      "path": "candidates.csv",
+      "sha256": "e41dbef23b950f577c89b41fbc756ee711c443f4663b753272ff43a49d05087e",
+      "bytes": 2372,
+      "changed_bytes": false
+    },
+    {
+      "path": "train.txt",
+      "sha256": "2921ea3890399a48a500cd38fdce44682c0b132c8dd4a7edfcd54a804688eedb",
+      "bytes": 643550,
+      "changed_bytes": true
+    },
+    {
+      "path": "verified.csv",
+      "sha256": "bab3a6213446e1f642928a9627d4fdc05c619a26c42b2d9a3c40ad9fe6f3b547",
+      "bytes": 4245,
+      "changed_bytes": false
+    },
+    {
+      "path": "truth.json",
+      "sha256": "83dddcddda2bebd2532e6c43bb3b7eeaf24bff4c5296b61b30cb0e427624e98a",
+      "bytes": 1299,
+      "changed_bytes": false
+    },
+    {
+      "path": "repeat.csv",
+      "sha256": "e41dbef23b950f577c89b41fbc756ee711c443f4663b753272ff43a49d05087e",
+      "bytes": 2372,
+      "changed_bytes": false
+    },
+    {
+      "path": "engine",
+      "sha256": "924ae7ba21509d3f837d4aad7babe9b382fc843a85ca9a4de7bc94ca52b85ab9",
+      "bytes": 27088,
+      "changed_bytes": true
+    }
+  ],
+  "retained_inputs": "Original archived inputs are present; prior outputs are never NHC evidence.",
+  "integration_version": "0.31.0",
+  "request_sha256": "f7163cc9885967eb750cd75f74f6d89a5b2576745a101ac14d46971e62b874cf",
+  "elapsed_s": 2.351058813000236,
+  "work": "/workspace/scratch/29260dd54a60/validation/ym_panel/ym116_novi_pokus/runs/20261128T113910_bc63e453"
+}

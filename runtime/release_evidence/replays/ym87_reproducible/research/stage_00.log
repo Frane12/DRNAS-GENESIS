@@ -1,0 +1,209 @@
+{
+  "generic_spherical": {
+    "G_mixed_diagonal": [
+      "(r*Derivative(f(r), r) + f(r) - 1)/r**2",
+      "(r*Derivative(f(r), r) + f(r) - 1)/r**2",
+      "Derivative(f(r), (r, 2))/2 + Derivative(f(r), r)/r",
+      "Derivative(f(r), (r, 2))/2 + Derivative(f(r), r)/r"
+    ],
+    "R": "(-r**2*Derivative(f(r), (r, 2)) - 4*r*Derivative(f(r), r) - 2*f(r) + 2)/r**2"
+  },
+  "derived_metric": "C1/r - Lambda*r**2/3 + Q**2/r**2 + 1",
+  "controls": [
+    {
+      "name": "Minkowski",
+      "exact_zero": true,
+      "expected_zero": true,
+      "pass": true,
+      "residual_diagonal": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "name": "Schwarzschild",
+      "exact_zero": true,
+      "expected_zero": true,
+      "pass": true,
+      "residual_diagonal": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "name": "de_Sitter",
+      "exact_zero": true,
+      "expected_zero": true,
+      "pass": true,
+      "residual_diagonal": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "name": "Reissner_Nordstrom",
+      "exact_zero": true,
+      "expected_zero": true,
+      "pass": true,
+      "residual_diagonal": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "name": "RN_de_Sitter",
+      "exact_zero": true,
+      "expected_zero": true,
+      "pass": true,
+      "residual_diagonal": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "name": "wrong_charge_sign",
+      "exact_zero": false,
+      "expected_zero": false,
+      "pass": true,
+      "residual_diagonal": [
+        "2*Q**2/r**4",
+        "2*Q**2/r**4",
+        "-2*Q**2/r**4",
+        "-2*Q**2/r**4"
+      ]
+    },
+    {
+      "name": "linear_term",
+      "exact_zero": false,
+      "expected_zero": false,
+      "pass": true,
+      "residual_diagonal": [
+        "2*b/r",
+        "2*b/r",
+        "b/r",
+        "b/r"
+      ]
+    },
+    {
+      "name": "wrong_Lambda_sign",
+      "exact_zero": false,
+      "expected_zero": false,
+      "pass": true,
+      "residual_diagonal": [
+        "2*Lambda",
+        "2*Lambda",
+        "2*Lambda",
+        "2*Lambda"
+      ]
+    },
+    {
+      "name": "extra_inverse_cube",
+      "exact_zero": false,
+      "expected_zero": false,
+      "pass": true,
+      "residual_diagonal": [
+        "-2*b/r**5",
+        "-2*b/r**5",
+        "3*b/r**5",
+        "3*b/r**5"
+      ]
+    }
+  ],
+  "laurent_search": {
+    "powers": [
+      -5,
+      -4,
+      -3,
+      -2,
+      -1,
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "solution": [
+      {
+        "u0": "0",
+        "u1": "0",
+        "u2": "0",
+        "u3": "Q**2",
+        "u5": "0",
+        "u6": "0",
+        "u7": "-Lambda/3",
+        "u8": "0",
+        "u9": "0"
+      }
+    ],
+    "metric": "-Lambda*r**2/3 + Q**2/r**2 + 1 + u4/r",
+    "free_coefficients": [
+      "u4"
+    ]
+  },
+  "einstein_discovery": {
+    "rank": 1,
+    "basis": [
+      [
+        "-2",
+        "1"
+      ]
+    ],
+    "spherical_audit": [
+      "0",
+      "0",
+      "0",
+      "0"
+    ]
+  },
+  "quadratic_discovery": {
+    "basis_terms": [
+      "R Ric",
+      "R^2 g",
+      "Hessian(R)",
+      "g Box(R)"
+    ],
+    "rank": 3,
+    "nullspace": [
+      [
+        "1",
+        "-1/4",
+        "-1",
+        "1"
+      ]
+    ],
+    "spherical_audit": [
+      [
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    ],
+    "tested_nonzero_integer_tuples": 6560,
+    "conserved_tuples": [
+      [
+        -4,
+        1,
+        4,
+        -4
+      ],
+      [
+        4,
+        -1,
+        -4,
+        4
+      ]
+    ]
+  },
+  "runtime_s": 3.504
+}

@@ -1,0 +1,80 @@
+{
+  "module": "YM127",
+  "status": "UNKNOWN",
+  "physical_validation": false,
+  "verified_claims": [],
+  "research_only": true,
+  "stages": [
+    {
+      "command": [
+        "g++",
+        "-O2",
+        "-std=c++17",
+        "engine.cpp",
+        "-o",
+        "engine"
+      ],
+      "returncode": 0,
+      "seconds": 3.52394,
+      "raw_log_prefix": ""
+    },
+    {
+      "command": [
+        "./engine"
+      ],
+      "returncode": 0,
+      "seconds": 0.16444,
+      "raw_log_prefix": "second_generation 900\nobjects 48 trials 1125184 definitions 2091\ndimensionless 557\nenergy 848\npower 686\nsteps 6324 routes 1550 cycles 695 total_uJ 30280000 input_uJ 308000000\n"
+    },
+    {
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "verify.py"
+      ],
+      "returncode": 0,
+      "seconds": 4.18032,
+      "raw_log_prefix": "{\n  \"objects\": 48,\n  \"domains\": 22,\n  \"enumerated\": 1125184,\n  \"definitions\": 2091,\n  \"second_generation\": 900,\n  \"prior_unknown\": 374,\n  \"routes\": 1550,\n  \"steps\": 6324,\n  \"cycle_paths\": 695,\n  \"ledger_steps\": 7227,\n  \"controls\": 10,\n  \"plan_checks\": 4,\n  \"best_uJ\": 30280000,\n  \"direct_uJ\": 26150000,\n  \"input_uJ\": 308000000,\n  \"max_cycle_return_uJ\": 748000,\n  \"min_cycle_return_uJ\": 342,\n  \"route_types\": 27,\n  \"pending\": 14\n}\n"
+    }
+  ],
+  "archive_sha256": "267f4fbceace473686cde5bb43ad1d5a0869cddcc198e80ac6f98d354d15898a",
+  "outputs": {
+    "verification.json": {
+      "sha256": "363fb1c1d7108ab095877595c1fc6d59c9922735472c5245f84b3b63cb308ad3",
+      "bytes": 430
+    },
+    "definitions.tsv": {
+      "sha256": "67732b3eb51528b25f24fed44385b91a492db26ee9af5c449a8e3c97d3e4e38b",
+      "bytes": 214812
+    },
+    "derived.tsv": {
+      "sha256": "52e1ce999d5b5cbb30897bd0a711a3cce5f015cfbaad188724e5abafa3477e68",
+      "bytes": 100416
+    },
+    "ledger.tsv": {
+      "sha256": "54d06f06d914e7641fe8d2dc2f025208c4f54ddf5aee2a25e3fff872c46e06de",
+      "bytes": 671399
+    }
+  },
+  "research_state": "COMPLETED",
+  "unverified_report": {
+    "objects": 48,
+    "domains": 22,
+    "enumerated": 1125184,
+    "definitions": 2091,
+    "second_generation": 900,
+    "prior_unknown": 374,
+    "routes": 1550,
+    "steps": 6324,
+    "cycle_paths": 695,
+    "ledger_steps": 7227,
+    "controls": 10,
+    "plan_checks": 4,
+    "best_uJ": 30280000,
+    "direct_uJ": 26150000,
+    "input_uJ": 308000000,
+    "max_cycle_return_uJ": 748000,
+    "min_cycle_return_uJ": 342,
+    "route_types": 27,
+    "pending": 14
+  }
+}

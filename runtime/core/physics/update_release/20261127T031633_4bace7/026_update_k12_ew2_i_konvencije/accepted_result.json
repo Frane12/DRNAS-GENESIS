@@ -1,0 +1,54 @@
+{
+  "status": "ARCHIVE_REPLAY",
+  "claim": "K12 · EW2 i konvencije masa — executable CORE adapter",
+  "certificate": {
+    "component": "k12_ew2_i_konvencije",
+    "archive_sha256": "df7e085de532189dd0ea0751e0ed44180478fef11b35bec77678f1e47a065519",
+    "source_library_version": "0",
+    "products": {
+      "results.json": {
+        "path": "replay/DRNAS_K12/results.json",
+        "sha256": "20ac24479d0e8ee3ff07c1eb7fe9dc33d9edfeb2708eb11ca96e4ff566a6b94f",
+        "bytes": 2553
+      }
+    },
+    "steps": [
+      {
+        "argv": [
+          "@python",
+          "run.py"
+        ],
+        "returncode": 0,
+        "seconds": 0.6726934339985746
+      }
+    ],
+    "removed_archived_outputs": {
+      "results.json": "20ac24479d0e8ee3ff07c1eb7fe9dc33d9edfeb2708eb11ca96e4ff566a6b94f"
+    },
+    "validation_scope": "Source replay plus component-specific audit; original scientific assumptions and synthetic fixtures remain in force"
+  },
+  "assumptions": [
+    "Original source archive unchanged; original licences and assumptions apply",
+    "Expected outputs deleted before execution; no old output accepted as a new run",
+    "Re-execution of known synthetic fixtures, not a new blind panel or physical validation",
+    "All subprocesses share the external CORE process-group deadline",
+    "Nested K10 hadronic/QCD kernel is fixed input; not recomputed by this adapter"
+  ],
+  "metrics": {
+    "steps_executed": 1,
+    "fresh_products": 1,
+    "native_operator_bridge": false
+  },
+  "audit": {
+    "accepted": true,
+    "checks": 18,
+    "failed_indices": [],
+    "scope": "Arithmetic/convention audit of a partial archived EW calculation; inherited QCD input not recomputed, no full theory-error claim"
+  },
+  "id": "update_k12_ew2_i_konvencije",
+  "kind": "component",
+  "task_hash": "a9b4fa604bb473e2ed713545434ef405f97f5594a53bf96437f7fa16d3e5869e",
+  "source_hash": "bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770",
+  "elapsed_s": 1.2565039020009863,
+  "work": "20261127T031633_4bace7/026_update_k12_ew2_i_konvencije"
+}

@@ -1,0 +1,5538 @@
+[
+  {
+    "id": "ym1",
+    "ym_number": 1,
+    "archive_name": "DRNAS-YM1.zip",
+    "archive_sha256": "84547053f1f31c6692fcc93db0b46ffd33992c00e89d8b6c72e6827aa07b2ddd",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "ym1.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 3
+  },
+  {
+    "id": "ym2",
+    "ym_number": 2,
+    "archive_name": "DRNAS-YM2.zip",
+    "archive_sha256": "f43c87db55faf937a282ff94f7548af78661ce9fd27fa1d5816fc11a98a6adda",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "ym2.py"
+          ]
+        },
+        {
+          "argv": [
+            "@python",
+            "verify.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 7
+  },
+  {
+    "id": "ym3",
+    "ym_number": 3,
+    "archive_name": "DRNAS-YM3.zip",
+    "archive_sha256": "6dd8c095a0d236946a083a17d03d35c77933ef3f15abe3dbb83d7bd58c953a3c",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "ym3.py"
+          ]
+        },
+        {
+          "argv": [
+            "@python",
+            "verify.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 6
+  },
+  {
+    "id": "ym4",
+    "ym_number": 4,
+    "archive_name": "DRNAS-YM4.zip",
+    "archive_sha256": "d30e445d43a926b82a0367282f20ccd6f9cf7656df12a91847534c750abe79e0",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "ym4.py"
+          ]
+        },
+        {
+          "argv": [
+            "@python",
+            "verify.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 7
+  },
+  {
+    "id": "ym5",
+    "ym_number": 5,
+    "archive_name": "DRNAS-YM5.zip",
+    "archive_sha256": "fffe1a26bef330a871edb1390fb025c244b5f608fb4cc0ba3aee4fc5910ed1b8",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "ym5.py"
+          ]
+        },
+        {
+          "argv": [
+            "@python",
+            "verify.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 6
+  },
+  {
+    "id": "ym6",
+    "ym_number": 6,
+    "archive_name": "DRNAS-YM6.zip",
+    "archive_sha256": "e4207f4d1662856847ce04d11936a62a084bc06ec0cc511e3970f35d364a7258",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": "ym6",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "ym6.py"
+          ]
+        },
+        {
+          "argv": [
+            "@python",
+            "invariants.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 6
+  },
+  {
+    "id": "core_yangmills_pretraga",
+    "ym_number": null,
+    "archive_name": "DRNAS_CORE_YangMills_pretraga.zip",
+    "archive_sha256": "d182e187e32ca1278ec9beccadc883c70ccebff59529106380e3321adc184b86",
+    "source_state": "PRESERVED",
+    "plan": null,
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 195
+  },
+  {
+    "id": "ym100_fotonski_procesi",
+    "ym_number": 100,
+    "archive_name": "DRNAS_YM100_fotonski_procesi.zip",
+    "archive_sha256": "588fe7a37160308b70bd3a67fd47aa2bfb39db239316ef3863d58db9ba884021",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "g++",
+            "-std=c++17",
+            "-O2",
+            "ym100.cpp",
+            "-o",
+            "ym100"
+          ]
+        },
+        {
+          "argv": [
+            "./ym100"
+          ],
+          "stdout": "actions.csv"
+        },
+        {
+          "argv": [
+            "@python",
+            "verify.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 8
+  },
+  {
+    "id": "ym101_materijali",
+    "ym_number": 101,
+    "archive_name": "DRNAS_YM101_materijali.zip",
+    "archive_sha256": "e3ec49d3268594cdebe57a220bef731987537e8a65cba707d654a3400f712235",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "g++",
+            "-std=c++17",
+            "-O2",
+            "ym101.cpp",
+            "-o",
+            "ym101"
+          ]
+        },
+        {
+          "argv": [
+            "./ym101"
+          ],
+          "stdout": "results.csv"
+        },
+        {
+          "argv": [
+            "@python",
+            "verify.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 7
+  },
+  {
+    "id": "ym102_recikliranje",
+    "ym_number": 102,
+    "archive_name": "DRNAS_YM102_recikliranje.zip",
+    "archive_sha256": "c9e7fbe8a4b10f48423813083a2976c9ab4a18ed2854ef767f0da688007cb773",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "g++",
+            "-std=c++17",
+            "-O2",
+            "ym102.cpp",
+            "-o",
+            "ym102"
+          ]
+        },
+        {
+          "argv": [
+            "./ym102"
+          ],
+          "stdout": "results.csv"
+        },
+        {
+          "argv": [
+            "@python",
+            "verify.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 6
+  },
+  {
+    "id": "ym103_opticki_filter",
+    "ym_number": 103,
+    "archive_name": "DRNAS_YM103_opticki_filter.zip",
+    "archive_sha256": "0addd3abcc1d8c27ceb526a48ff20daa043f8e74950ed4cc3c76d229ab396cdc",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "g++",
+            "-std=c++17",
+            "-O2",
+            "ym103.cpp",
+            "-o",
+            "ym103"
+          ]
+        },
+        {
+          "argv": [
+            "./ym103"
+          ],
+          "stdout": "search.csv"
+        },
+        {
+          "argv": [
+            "g++",
+            "-std=c++17",
+            "-O2",
+            "robust.cpp",
+            "-o",
+            "robust"
+          ]
+        },
+        {
+          "argv": [
+            "./robust"
+          ],
+          "stdout": "robust_search.csv"
+        },
+        {
+          "argv": [
+            "@python",
+            "verify.py"
+          ]
+        },
+        {
+          "argv": [
+            "@python",
+            "verify_robust.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 26
+  },
+  {
+    "id": "ym104_selektivni_emiter",
+    "ym_number": 104,
+    "archive_name": "DRNAS_YM104_selektivni_emiter.zip",
+    "archive_sha256": "fbcf08657088b2574ba8817c2c5c30fe4fb7abcb5ab51a8d0c0d4ebb4cb186cd",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "prepare.py"
+          ]
+        },
+        {
+          "argv": [
+            "g++",
+            "-std=c++17",
+            "-O2",
+            "ym104.cpp",
+            "-o",
+            "ym104"
+          ]
+        },
+        {
+          "argv": [
+            "./ym104"
+          ],
+          "stdout": "results.csv"
+        },
+        {
+          "argv": [
+            "./ym104",
+            "fine.csv",
+            "results.csv"
+          ],
+          "stdout": "verified_cpp.csv"
+        },
+        {
+          "argv": [
+            "@python",
+            "audit.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 17
+  },
+  {
+    "id": "ym105_nanofotonski_premaz",
+    "ym_number": 105,
+    "archive_name": "DRNAS_YM105_nanofotonski_premaz.zip",
+    "archive_sha256": "13c4016d4b183d57d9006d11642cbd989382992f6172de7449e2e6d194beda30",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "g++",
+            "-std=c++17",
+            "-O2",
+            "ym105.cpp",
+            "-o",
+            "ym105"
+          ]
+        },
+        {
+          "argv": [
+            "./ym105"
+          ],
+          "stdout": "search.csv"
+        },
+        {
+          "argv": [
+            "@python",
+            "verify.py"
+          ]
+        },
+        {
+          "argv": [
+            "@python",
+            "refine.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 19
+  },
+  {
+    "id": "ym106_fotonski_kristali",
+    "ym_number": 106,
+    "archive_name": "DRNAS_YM106_fotonski_kristali.zip",
+    "archive_sha256": "ac9aa7fc798a23dae03e5b9833d62f439ef3ee3fd200b89bd99a43e85efe955c",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "g++",
+            "-std=c++17",
+            "-O2",
+            "bands.cpp",
+            "-llapack",
+            "-lblas",
+            "-o",
+            "bands"
+          ]
+        },
+        {
+          "argv": [
+            "./bands"
+          ],
+          "stdout": "search.csv"
+        },
+        {
+          "argv": [
+            "@python",
+            "verify.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 16
+  },
+  {
+    "id": "ym107_zajednicki_pojas",
+    "ym_number": 107,
+    "archive_name": "DRNAS_YM107_zajednicki_pojas.zip",
+    "archive_sha256": "f5cad38f0d3114ed2368b46fb2f7f8a588a1a319000a72926910139d91f25c77",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "g++",
+            "-std=c++17",
+            "-O2",
+            "search.cpp",
+            "-llapack",
+            "-lblas",
+            "-o",
+            "search"
+          ]
+        },
+        {
+          "argv": [
+            "./search"
+          ],
+          "stdout": "coarse.csv"
+        },
+        {
+          "argv": [
+            "@python",
+            "refine.py"
+          ]
+        },
+        {
+          "argv": [
+            "@python",
+            "verify.py"
+          ]
+        },
+        {
+          "argv": [
+            "@python",
+            "energy.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 13
+  },
+  {
+    "id": "ym108_kombinirani_test",
+    "ym_number": 108,
+    "archive_name": "DRNAS_YM108_kombinirani_test.zip",
+    "archive_sha256": "6b22409b61a8b52e19a633e3b0ddbefeaa19705d138b981ea61e1d49801d97f6",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "prepare.py"
+          ]
+        },
+        {
+          "argv": [
+            "g++",
+            "-std=c++17",
+            "-O2",
+            "ym108.cpp",
+            "-o",
+            "ym108"
+          ]
+        },
+        {
+          "argv": [
+            "./ym108"
+          ],
+          "stdout": "results.csv"
+        },
+        {
+          "argv": [
+            "@python",
+            "verify.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 11
+  },
+  {
+    "id": "ym109_slobodni_spektar",
+    "ym_number": 109,
+    "archive_name": "DRNAS_YM109_slobodni_spektar.zip",
+    "archive_sha256": "85a12b229f8a47f153ad7a5cf4833b23a706341fa5d9edb65140dc3997d74561",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "search.py"
+          ]
+        },
+        {
+          "argv": [
+            "g++",
+            "-std=c++17",
+            "-O2",
+            "verify.cpp",
+            "-o",
+            "verify"
+          ]
+        },
+        {
+          "argv": [
+            "./verify"
+          ],
+          "stdout": "audit.csv"
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 9
+  },
+  {
+    "id": "ym110_autonomni_automat",
+    "ym_number": 110,
+    "archive_name": "DRNAS_YM110_autonomni_automat.zip",
+    "archive_sha256": "0a1acf35d7c06dfec6e5bda16176f27deafd6685a25dbf5c6419d93d19b3c69d",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": "YM110",
+      "steps": [
+        {
+          "argv": [
+            "g++",
+            "-std=c++17",
+            "-O2",
+            "engine.cpp",
+            "-o",
+            "engine"
+          ]
+        },
+        {
+          "argv": [
+            "@python",
+            "demo.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 87
+  },
+  {
+    "id": "ym111_kompozicijski_automat",
+    "ym_number": 111,
+    "archive_name": "DRNAS_YM111_kompozicijski_automat.zip",
+    "archive_sha256": "af7d9620c5b20c9c1799723f4a646a373f5dd4bfba2a13c7fdc2b5aaf4f86fbc",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": "YM111",
+      "steps": [
+        {
+          "argv": [
+            "g++",
+            "-std=c++17",
+            "-O2",
+            "engine.cpp",
+            "-o",
+            "engine"
+          ]
+        },
+        {
+          "argv": [
+            "@python",
+            "demo.py"
+          ]
+        },
+        {
+          "argv": [
+            "@python",
+            "portfolio.py"
+          ]
+        },
+        {
+          "argv": [
+            "@python",
+            "audit.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 96
+  },
+  {
+    "id": "ym112_mreza_teorema",
+    "ym_number": 112,
+    "archive_name": "DRNAS_YM112_mreza_teorema.zip",
+    "archive_sha256": "6fa355a8de3f0fe5bf5044d81faa56432173dd0c860a0c81fd8e899b195c86ac",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": "YM112",
+      "steps": [
+        {
+          "argv": [
+            "g++",
+            "-std=c++17",
+            "-O2",
+            "engine.cpp",
+            "-o",
+            "engine"
+          ]
+        },
+        {
+          "argv": [
+            "./engine",
+            "memory.txt",
+            "fresh.txt"
+          ],
+          "stdout": "candidates.tsv"
+        },
+        {
+          "argv": [
+            "@python",
+            "verify.py"
+          ]
+        },
+        {
+          "argv": [
+            "@python",
+            "network.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 14
+  },
+  {
+    "id": "ym113_uvjetne_zakonitosti",
+    "ym_number": 113,
+    "archive_name": "DRNAS_YM113_uvjetne_zakonitosti.zip",
+    "archive_sha256": "bc099ec462892454a277dc3e26eebbff6f24cc82c18ac67095bfd3ecfd3a0c45",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": "YM113",
+      "steps": [
+        {
+          "argv": [
+            "g++",
+            "-std=c++17",
+            "-O2",
+            "engine.cpp",
+            "-o",
+            "engine"
+          ]
+        },
+        {
+          "argv": [
+            "./engine",
+            "candidates.tsv"
+          ],
+          "stdout": "candidates_cond.tsv"
+        },
+        {
+          "argv": [
+            "./engine",
+            "demo.tsv"
+          ],
+          "stdout": "demo_candidates.tsv"
+        },
+        {
+          "argv": [
+            "@python",
+            "verify.py"
+          ]
+        },
+        {
+          "argv": [
+            "@python",
+            "verify_demo.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 17
+  },
+  {
+    "id": "ym114_granice_teorija",
+    "ym_number": 114,
+    "archive_name": "DRNAS_YM114_granice_teorija.zip",
+    "archive_sha256": "e60fb7ae17508681528db3eb5d45c012719055adef7c19d07e110bdb500ed0b1",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": "YM114",
+      "steps": [
+        {
+          "argv": [
+            "g++",
+            "-std=c++17",
+            "-O2",
+            "engine.cpp",
+            "-o",
+            "engine"
+          ]
+        },
+        {
+          "argv": [
+            "./engine"
+          ],
+          "stdout": "results.csv"
+        },
+        {
+          "argv": [
+            "@python",
+            "discover.py"
+          ]
+        },
+        {
+          "argv": [
+            "@python",
+            "verify.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 11
+  },
+  {
+    "id": "ym115_bezdimenzijski_parametri",
+    "ym_number": 115,
+    "archive_name": "DRNAS_YM115_bezdimenzijski_parametri.zip",
+    "archive_sha256": "659cd655c4d702f8f8b446b2c58d31c9a786d4a7a80896ae9d78b807992d1e9d",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": "YM115",
+      "steps": [
+        {
+          "argv": [
+            "bash",
+            "run.sh"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 49
+  },
+  {
+    "id": "ym116_novi_pokus",
+    "ym_number": 116,
+    "archive_name": "DRNAS_YM116_Novi_pokus.zip",
+    "archive_sha256": "7d3d25d3ac3181ff4ee27ed5d1b8f896347f26ebe19545719fdbf6d8f55a3c61",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "generate.py"
+          ]
+        },
+        {
+          "argv": [
+            "g++",
+            "-std=c++17",
+            "-O2",
+            "engine.cpp",
+            "-o",
+            "engine"
+          ]
+        },
+        {
+          "argv": [
+            "./engine",
+            "train.txt"
+          ],
+          "stdout": "candidates.csv"
+        },
+        {
+          "argv": [
+            "./engine",
+            "train.txt"
+          ],
+          "stdout": "repeat.csv"
+        },
+        {
+          "argv": [
+            "@python",
+            "verify.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 10
+  },
+  {
+    "id": "ym116_matematicke_analogije",
+    "ym_number": 116,
+    "archive_name": "DRNAS_YM116_matematicke_analogije.zip",
+    "archive_sha256": "82be7023f65a1ede8f8b020aabf8bd634e02ec6c5cf57967ec052dae962c2bea",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "bash",
+            "run.sh"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 11
+  },
+  {
+    "id": "ym117_prijenos_metoda",
+    "ym_number": 117,
+    "archive_name": "DRNAS_YM117_prijenos_metoda.zip",
+    "archive_sha256": "bc9830f5c90582b97ad686c90163b62382b25cb93ba921d5f43ad8b81234e2af",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "prepare.py"
+          ]
+        },
+        {
+          "argv": [
+            "g++",
+            "-std=c++17",
+            "-O2",
+            "engine.cpp",
+            "-o",
+            "engine"
+          ]
+        },
+        {
+          "argv": [
+            "./engine"
+          ],
+          "stdin": "input.txt",
+          "stdout": "results.csv"
+        },
+        {
+          "argv": [
+            "./engine"
+          ],
+          "stdin": "input.txt",
+          "stdout": "repeat.csv"
+        },
+        {
+          "argv": [
+            "@python",
+            "verify.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "products": [
+        "basis.json",
+        "input.txt",
+        "tasks.json",
+        "results.csv",
+        "repeat.csv",
+        "audit.csv"
+      ],
+      "note": "Original CORE component adapter."
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 14
+  },
+  {
+    "id": "ym117_prijenos_znanja",
+    "ym_number": 117,
+    "archive_name": "DRNAS_YM117_prijenos_znanja.zip",
+    "archive_sha256": "591e44798b4679ab94f8b7ada058f181b509b4d8f003b2ea5ff706c629026832",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": "YM117",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "run.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 19
+  },
+  {
+    "id": "ym118_adaptivna_rekurzija",
+    "ym_number": 118,
+    "archive_name": "DRNAS_YM118_adaptivna_rekurzija.zip",
+    "archive_sha256": "b275720c1a664ba8ce822a445a0b984e9fc8bd400dd10c3ef8f0d510741283b9",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "g++",
+            "-std=c++17",
+            "-O2",
+            "previous/engine.cpp",
+            "-o",
+            "old_engine"
+          ]
+        },
+        {
+          "argv": [
+            "./old_engine"
+          ],
+          "stdin": "previous/input.txt",
+          "stdout": "replay.csv"
+        },
+        {
+          "argv": [
+            "g++",
+            "-std=c++17",
+            "-O2",
+            "engine.cpp",
+            "-o",
+            "engine"
+          ]
+        },
+        {
+          "argv": [
+            "@python",
+            "test.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "products": [
+        "replay.csv",
+        "results.csv",
+        "adaptation.csv",
+        "certificates.json",
+        "tasks.json"
+      ],
+      "note": "Original CORE component adapter."
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 24
+  },
+  {
+    "id": "ym118_ucenje_iz_pogresaka",
+    "ym_number": 118,
+    "archive_name": "DRNAS_YM118_ucenje_iz_pogresaka.zip",
+    "archive_sha256": "756b7fc8c9f05d72092ba188acea59691c7e17c30978e9fbb3749d904de66603",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "run.py"
+          ]
+        },
+        {
+          "argv": [
+            "@python",
+            "phase_transfer.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "products": [
+        "summary.json",
+        "phase_summary.json",
+        "holdout_symmetric.csv",
+        "holdout_asymmetric.csv",
+        "holdout_loss_and_asymmetry.csv",
+        "holdout_incoherent.csv",
+        "holdout_complex_characteristic_impedance.csv",
+        "holdout_phase_averaged.csv"
+      ],
+      "note": "Original CORE component adapter."
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 23
+  },
+  {
+    "id": "ym119_energetski_identitet",
+    "ym_number": 119,
+    "archive_name": "DRNAS_YM119_energetski_identitet.zip",
+    "archive_sha256": "c9faa192038efa378b057c393fa367f8d783f15b8408e7ea0dd7daf46c1bf0ac",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": "YM119",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "discover.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 7
+  },
+  {
+    "id": "ym119_energija",
+    "ym_number": 119,
+    "archive_name": "DRNAS_YM119_energija.zip",
+    "archive_sha256": "399cb77c3f4b08c9b7b1ea807e9587f26b72ec61c10a69227f85d561ea43e3a1",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "bash",
+            "run.sh"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 17
+  },
+  {
+    "id": "ym120_dvosmjerna_energija",
+    "ym_number": 120,
+    "archive_name": "DRNAS_YM120_dvosmjerna_energija.zip",
+    "archive_sha256": "1181ed4782493f6be71418ff075835b834d27fb2120dc6e89fce807810f0306a",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": "YM120",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "run.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 8
+  },
+  {
+    "id": "ym120_neobicne_energije",
+    "ym_number": 120,
+    "archive_name": "DRNAS_YM120_neobicne_energije.zip",
+    "archive_sha256": "1a74f4ac87c3286cced3c404ed9f4d75be67770d3b89f80c5ae557c4dcb0e94b",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": "YM120",
+      "steps": [
+        {
+          "argv": [
+            "g++",
+            "-std=c++17",
+            "-O2",
+            "pair.cpp",
+            "-o",
+            "pair"
+          ]
+        },
+        {
+          "argv": [
+            "@python",
+            "run.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 13
+  },
+  {
+    "id": "ym121_katalog_energija",
+    "ym_number": 121,
+    "archive_name": "DRNAS_YM121_katalog_energija.zip",
+    "archive_sha256": "559806b9db19d9bad33f011b9381d7b069bcbacf887ad79374bcd0ccdba3f02d",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "g++",
+            "-std=c++17",
+            "-O2",
+            "generate.cpp",
+            "-o",
+            "generate"
+          ]
+        },
+        {
+          "argv": [
+            "./generate"
+          ]
+        },
+        {
+          "argv": [
+            "@python",
+            "run.py"
+          ]
+        },
+        {
+          "argv": [
+            "@python",
+            "reverse.py"
+          ]
+        },
+        {
+          "argv": [
+            "@python",
+            "verify_selected.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 17
+  },
+  {
+    "id": "ym121_toplinska_energija",
+    "ym_number": 121,
+    "archive_name": "DRNAS_YM121_toplinska_energija.zip",
+    "archive_sha256": "28076921d293c7969996a75572a696e67967a68a33daf15055709a1bf21d503a",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": "YM121",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "run.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 8
+  },
+  {
+    "id": "ym122_fizikalno_povezivanje",
+    "ym_number": 122,
+    "archive_name": "DRNAS_YM122_fizikalno_povezivanje.zip",
+    "archive_sha256": "b1388ea797ebc829634e622a220c7e6fef5655739cfacb5bc85907c88de939f6",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "run.py"
+          ]
+        },
+        {
+          "argv": [
+            "@python",
+            "gaussian.py"
+          ]
+        },
+        {
+          "argv": [
+            "@python",
+            "verify.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "products": [
+        "summary.json",
+        "gaussian_summary.json",
+        "verification.json",
+        "matches.csv",
+        "gravity.csv",
+        "optical.csv",
+        "gaussian.csv"
+      ],
+      "note": "Original CORE component adapter."
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 12
+  },
+  {
+    "id": "ym122_optimalna_pretvorba",
+    "ym_number": 122,
+    "archive_name": "DRNAS_YM122_optimalna_pretvorba.zip",
+    "archive_sha256": "0cc4541c43d9f044a0f8e666229ed99712c6a9c7d5e32ce0092d696b6918feff",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": "YM122",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "run.py"
+          ]
+        },
+        {
+          "argv": [
+            "@python",
+            "audit_bypass.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "products": [
+        "summary.json",
+        "bypass_summary.json",
+        "holdout.csv",
+        "partition_audit.csv",
+        "system_sweep.csv",
+        "bypass_sweep.csv"
+      ],
+      "note": "Original CORE component adapter."
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 15
+  },
+  {
+    "id": "ym123_generator_teorija",
+    "ym_number": 123,
+    "archive_name": "DRNAS_YM123_generator_teorija.zip",
+    "archive_sha256": "6a6f1d3a493d6832e5dca5de8b2e5882d447cb725f6ba1eb40824445c952d657",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": "YM123",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "run.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "products": [
+        "results.json",
+        "trajectory.csv"
+      ],
+      "note": "Original CORE component adapter."
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 6
+  },
+  {
+    "id": "ym123_prakticne_primjene",
+    "ym_number": 123,
+    "archive_name": "DRNAS_YM123_prakticne_primjene.zip",
+    "archive_sha256": "04c954bc8e6681dc5c732f25a9a5f7b72089e3aaa01e6bc632c39beaf8f1825b",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "rank.py"
+          ]
+        },
+        {
+          "argv": [
+            "@python",
+            "verify.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 11
+  },
+  {
+    "id": "ym124_generator_teorija",
+    "ym_number": 124,
+    "archive_name": "DRNAS_YM124_generator_teorija.zip",
+    "archive_sha256": "dda766b559a0adaa4a8439938c0dced340b4dfb590aaac609cc0e7d5da4539e1",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": "YM124",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "run.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 11
+  },
+  {
+    "id": "ym124_mehanizam",
+    "ym_number": 124,
+    "archive_name": "DRNAS_YM124_mehanizam.zip",
+    "archive_sha256": "f14e8c7a82ba299e31c7a29382c2170783364bc1c25e80fdad29f45113514879",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": "YM124",
+      "steps": [
+        {
+          "argv": [
+            "g++",
+            "-std=c++17",
+            "-O2",
+            "search.cpp",
+            "-o",
+            "search"
+          ]
+        },
+        {
+          "argv": [
+            "./search"
+          ],
+          "stdout": "results.csv"
+        },
+        {
+          "argv": [
+            "@python",
+            "verify.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "products": [
+        "results.csv",
+        "audit.json",
+        "tolerances.csv",
+        "cam_profile.csv"
+      ],
+      "note": "Original CORE component adapter."
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 10
+  },
+  {
+    "id": "ym125_energy_discovery",
+    "ym_number": 125,
+    "archive_name": "DRNAS_YM125_energy_discovery.zip",
+    "archive_sha256": "e0f36ebea197641075583175e72daad3581bda015cb42c3f8a4d357f8b4d5066",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "g++",
+            "-std=c++17",
+            "-O2",
+            "search.cpp",
+            "-o",
+            "search"
+          ]
+        },
+        {
+          "argv": [
+            "./search"
+          ]
+        },
+        {
+          "argv": [
+            "@python",
+            "verify.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 10
+  },
+  {
+    "id": "ym126_ciklusi",
+    "ym_number": 126,
+    "archive_name": "DRNAS_YM126_ciklusi.zip",
+    "archive_sha256": "6ee3591a0c9b9ceedca2a8ea6a8d84997e268416ac53b53f474024df4a4daafa",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "g++",
+            "-std=c++17",
+            "-O2",
+            "generate.cpp",
+            "-o",
+            "generate"
+          ]
+        },
+        {
+          "argv": [
+            "./generate"
+          ]
+        },
+        {
+          "argv": [
+            "@python",
+            "analyze.py"
+          ]
+        },
+        {
+          "argv": [
+            "@python",
+            "certify.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 15
+  },
+  {
+    "id": "ym126_gravitacijske_jednadzbe",
+    "ym_number": 126,
+    "archive_name": "DRNAS_YM126_gravitacijske_jednadzbe.zip",
+    "archive_sha256": "d9cadecf9905a91d48b9200d757964de09a522164fa10b20bc341c474a6cd221",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": "YM126",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "run.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 12
+  },
+  {
+    "id": "ym127_gravitacija_energija_geometrija",
+    "ym_number": 127,
+    "archive_name": "DRNAS_YM127_gravitacija_energija_geometrija.zip",
+    "archive_sha256": "1bd91420c6e36ad5251bc095fbd0b38887d85b5e7e27230b37e930995914168c",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": "YM127",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "run.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 9
+  },
+  {
+    "id": "ym127_univerzalna_jezgra",
+    "ym_number": 127,
+    "archive_name": "DRNAS_YM127_univerzalna_jezgra.zip",
+    "archive_sha256": "267f4fbceace473686cde5bb43ad1d5a0869cddcc198e80ac6f98d354d15898a",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "make_catalog.py"
+          ]
+        },
+        {
+          "argv": [
+            "g++",
+            "-std=c++17",
+            "-O2",
+            "engine.cpp",
+            "-o",
+            "engine"
+          ]
+        },
+        {
+          "argv": [
+            "./engine"
+          ]
+        },
+        {
+          "argv": [
+            "@python",
+            "verify.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 26
+  },
+  {
+    "id": "ym128_medjudjelovanja",
+    "ym_number": 128,
+    "archive_name": "DRNAS_YM128_medjudjelovanja.zip",
+    "archive_sha256": "a6840e21e37b49faf6ce9939231621adcf97c5615a15a33d2e30f6a102ca2955",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "g++",
+            "-std=c++17",
+            "-O2",
+            "engine.cpp",
+            "-o",
+            "engine"
+          ]
+        },
+        {
+          "argv": [
+            "./engine"
+          ]
+        },
+        {
+          "argv": [
+            "@python",
+            "verify.py"
+          ]
+        },
+        {
+          "argv": [
+            "@python",
+            "physical_examples.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 21
+  },
+  {
+    "id": "ym128_nelokalna_gravitacija",
+    "ym_number": 128,
+    "archive_name": "DRNAS_YM128_nelokalna_gravitacija.zip",
+    "archive_sha256": "4c1d641bb71d54b8ef11d1adcc7f36432d7d6bfdc9dc53c5a1b0e7aaedcf6146",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "run.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 11
+  },
+  {
+    "id": "ym129_nelinearna_dinamika",
+    "ym_number": 129,
+    "archive_name": "DRNAS_YM129_nelinearna_dinamika.zip",
+    "archive_sha256": "74009af5ae36d0ec677ee71d322a51d2029e84cae471718ac73ee0e6f119c517",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "g++",
+            "-std=c++17",
+            "-O2",
+            "engine_coarse.cpp",
+            "-o",
+            "engine_coarse"
+          ]
+        },
+        {
+          "argv": [
+            "./engine_coarse"
+          ]
+        },
+        {
+          "argv": [
+            "g++",
+            "-std=c++17",
+            "-O2",
+            "engine.cpp",
+            "-o",
+            "engine"
+          ]
+        },
+        {
+          "argv": [
+            "./engine"
+          ]
+        },
+        {
+          "argv": [
+            "@python",
+            "verify.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 16
+  },
+  {
+    "id": "ym129_tenzorska_gravitacija",
+    "ym_number": 129,
+    "archive_name": "DRNAS_YM129_tenzorska_gravitacija.zip",
+    "archive_sha256": "8bd38f55ab3af72e64fe4a5de91f8657cc20f4a44890e90ec88e9239e51d2837",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": "YM129",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "generate.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 6
+  },
+  {
+    "id": "ym130_adaptivno_istrazivanje",
+    "ym_number": 130,
+    "archive_name": "DRNAS_YM130_adaptivno_istrazivanje.zip",
+    "archive_sha256": "81a904d0be2cfcb222bca591bfcbaa3b4a5432e37e55af323743b8af7c5f9405",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "g++",
+            "-std=c++17",
+            "-O2",
+            "engine.cpp",
+            "-o",
+            "engine"
+          ]
+        },
+        {
+          "argv": [
+            "./engine"
+          ]
+        },
+        {
+          "argv": [
+            "@python",
+            "verify.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 20
+  },
+  {
+    "id": "ym130_sinteza_gravitacije",
+    "ym_number": 130,
+    "archive_name": "DRNAS_YM130_sinteza_gravitacije.zip",
+    "archive_sha256": "85adeefd8dc56068042de17a6419fe9e0496e040dd2363d60927a4a373419e46",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": "YM130",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "run.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 13
+  },
+  {
+    "id": "ym131_deset_gravitacijskih_kandidata",
+    "ym_number": 131,
+    "archive_name": "DRNAS_YM131_deset_gravitacijskih_kandidata.zip",
+    "archive_sha256": "ae51618eba6e6bc7f3d96be37dda6e899f9de0a95d7ef97ca6419aa08ad0c0ab",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": "YM131",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "run.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 9
+  },
+  {
+    "id": "ym131_kontinuirana_energija",
+    "ym_number": 131,
+    "archive_name": "DRNAS_YM131_kontinuirana_energija.zip",
+    "archive_sha256": "cdf70cbdf5bd1b7240cab5e5b31b85a6946fc1646bc475646b0ba69dae940d94",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "g++",
+            "-std=c++17",
+            "-O2",
+            "engine.cpp",
+            "-o",
+            "engine"
+          ]
+        },
+        {
+          "argv": [
+            "./engine"
+          ]
+        },
+        {
+          "argv": [
+            "@python",
+            "verify.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 15
+  },
+  {
+    "id": "ym132_gravitacija_graviton",
+    "ym_number": 132,
+    "archive_name": "DRNAS_YM132_gravitacija_graviton.zip",
+    "archive_sha256": "1175c3dcb32973ee6dfdfc0d44e95158657870598513ad3490bf527b1300c66c",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": "YM132",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "run.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 11
+  },
+  {
+    "id": "ym132_vlaznost_i_hladenje",
+    "ym_number": 132,
+    "archive_name": "DRNAS_YM132_vlaznost_i_hladenje.zip",
+    "archive_sha256": "950f6c7e766e08156e9f601135a661d820c4ae1d861b7ad90d04b7dd79342581",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "g++",
+            "-std=c++17",
+            "-O2",
+            "engine.cpp",
+            "-o",
+            "engine"
+          ]
+        },
+        {
+          "argv": [
+            "./engine"
+          ]
+        },
+        {
+          "argv": [
+            "@python",
+            "verify.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 15
+  },
+  {
+    "id": "ym133_gravitacijska_rezonancija",
+    "ym_number": 133,
+    "archive_name": "DRNAS_YM133_gravitacijska_rezonancija.zip",
+    "archive_sha256": "a949a8a1204ca59769d64cee5b4e7ee4b4ae2c6bb72ff3a14e341ffa00590aa1",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": "YM133",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "run.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 8
+  },
+  {
+    "id": "ym133_nanofluidika",
+    "ym_number": 133,
+    "archive_name": "DRNAS_YM133_nanofluidika.zip",
+    "archive_sha256": "4c95530bbfcba82f0d2c7b0fedd5f414380f22cb1abbcf6c7c232ecf9d93b1e9",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "g++",
+            "-std=c++17",
+            "-O2",
+            "engine.cpp",
+            "-o",
+            "engine"
+          ]
+        },
+        {
+          "argv": [
+            "./engine"
+          ]
+        },
+        {
+          "argv": [
+            "@python",
+            "verify.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 16
+  },
+  {
+    "id": "ym134_gravitacijski_valovi",
+    "ym_number": 134,
+    "archive_name": "DRNAS_YM134_gravitacijski_valovi.zip",
+    "archive_sha256": "7061f9e533a117db8238f8e89f300aae2e0abd11a0e498c8cbfedeef636135b7",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "g++",
+            "-std=c++17",
+            "-O2",
+            "scan.cpp",
+            "-o",
+            "scan"
+          ]
+        },
+        {
+          "argv": [
+            "./scan"
+          ]
+        },
+        {
+          "argv": [
+            "@python",
+            "verify.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 6
+  },
+  {
+    "id": "ym135_gravitacijska_ucinkovitost",
+    "ym_number": 135,
+    "archive_name": "DRNAS_YM135_gravitacijska_ucinkovitost.zip",
+    "archive_sha256": "487c5db0d8704911e76a33daa28a1e736dee0531b89016c7ff87350ab8647c5d",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "g++",
+            "-std=c++17",
+            "-O2",
+            "search.cpp",
+            "-o",
+            "search"
+          ]
+        },
+        {
+          "argv": [
+            "./search"
+          ]
+        },
+        {
+          "argv": [
+            "@python",
+            "verify.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 8
+  },
+  {
+    "id": "ym135_pretvorba_gravitacija",
+    "ym_number": 135,
+    "archive_name": "DRNAS_YM135_pretvorba_gravitacija.zip",
+    "archive_sha256": "658d4c06759345a8a6be3793341a24a3c9cd6f275eed2ec9190aba988fdce0f4",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": "YM135",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "search.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 2
+  },
+  {
+    "id": "ym136_nove_gravitacijske_sprege",
+    "ym_number": 136,
+    "archive_name": "DRNAS_YM136_nove_gravitacijske_sprege.zip",
+    "archive_sha256": "d5c37af2179d6f701e60dffc051ad2a62e48df7f92121b37397990b212a9c243",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": "YM136",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "ym136.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 7
+  },
+  {
+    "id": "ym137_rezonantna_pretvorba",
+    "ym_number": 137,
+    "archive_name": "DRNAS_YM137_rezonantna_pretvorba.zip",
+    "archive_sha256": "670fca659934f41cf7218cf6cf4d56bbf1082b4b9dbea35a2c60423801a593c6",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": "YM137",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "ym137.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 5
+  },
+  {
+    "id": "ym138_kvantne_gravitacijske_sprege",
+    "ym_number": 138,
+    "archive_name": "DRNAS_YM138_kvantne_gravitacijske_sprege.zip",
+    "archive_sha256": "3b5b36f1bbb8576a97325c93b06f018c6590bc8ec310054969fe6c19985b10bb",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": "YM138",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "ym138.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 9
+  },
+  {
+    "id": "ym139_gravitacijska_sprega",
+    "ym_number": 139,
+    "archive_name": "DRNAS_YM139_gravitacijska_sprega.zip",
+    "archive_sha256": "13dbd2d04226eddce354a407091027b8bfe14d934324aa06269845e100bbac90",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": "YM139",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "ym139.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 9
+  },
+  {
+    "id": "ym38_32_numericki_podaci",
+    "ym_number": 38,
+    "archive_name": "DRNAS_YM38_32_numericki_podaci.zip",
+    "archive_sha256": "dc1113620916525d8124eb76192be1a917562a619afdacad11255b764194576d",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "g++",
+            "-std=c++17",
+            "-O2",
+            "ym38_vacuum32.cpp",
+            "-fopenmp",
+            "-o",
+            "simulate"
+          ]
+        },
+        {
+          "argv": [
+            "./simulate",
+            "4",
+            "2",
+            "4"
+          ]
+        }
+      ],
+      "execution_kind": "REDUCED_SMOKE",
+      "note": "Reduced lattice 4, warmup 2, frames 4; not archived 32-lattice experiment."
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 5
+  },
+  {
+    "id": "ym38_64_numericki_podaci",
+    "ym_number": 38,
+    "archive_name": "DRNAS_YM38_64_numericki_podaci.zip",
+    "archive_sha256": "5154ed8417d837094fbfdf7dd7a78782e4d9f4021ce89e0d8dcbcedc68f630c2",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "g++",
+            "-std=c++17",
+            "-O2",
+            "ym38_vacuum64.cpp",
+            "-fopenmp",
+            "-o",
+            "simulate"
+          ]
+        },
+        {
+          "argv": [
+            "./simulate",
+            "4",
+            "2",
+            "4"
+          ]
+        }
+      ],
+      "execution_kind": "REDUCED_SMOKE",
+      "note": "Reduced lattice 4, warmup 2, frames 4; not archived 64-lattice experiment."
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 12
+  },
+  {
+    "id": "ym40_numericki_podaci",
+    "ym_number": 40,
+    "archive_name": "DRNAS_YM40_numericki_podaci.zip",
+    "archive_sha256": "f873e51450a919af747f2334de2b5e51562943d56fb69d6b0dbab50455128875",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "analyze.py"
+          ]
+        }
+      ],
+      "execution_kind": "ARCHIVED_DATA_REANALYSIS",
+      "note": "Original analysis on archived lattice measurements; no new Monte Carlo samples."
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 15
+  },
+  {
+    "id": "ym41_kalibracija",
+    "ym_number": 41,
+    "archive_name": "DRNAS_YM41_kalibracija.zip",
+    "archive_sha256": "e1cd47670dc8cd316545f18e8948ada2ce62aac0b7af0f84d85b962e503cf5ee",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": "YM41",
+      "steps": [
+        {
+          "argv": [
+            "g++",
+            "-std=c++17",
+            "-O2",
+            "check_rup.cpp",
+            "-o",
+            "check-rup"
+          ]
+        },
+        {
+          "argv": [
+            "@python",
+            "analyze41.py"
+          ]
+        }
+      ],
+      "execution_kind": "ARCHIVED_DATA_REANALYSIS",
+      "note": "Original analysis on archived lattice measurements; no new Monte Carlo samples."
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 80
+  },
+  {
+    "id": "ym42_rezultati",
+    "ym_number": 42,
+    "archive_name": "DRNAS_YM42_rezultati.zip",
+    "archive_sha256": "9bf1d22b6fa555f7590566a0711295e6b6a2747e66843c1023c51fbacc49dd82",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": "YM42",
+      "steps": [
+        {
+          "argv": [
+            "g++",
+            "-std=c++17",
+            "-O2",
+            "check_rup.cpp",
+            "-o",
+            "check-rup"
+          ]
+        },
+        {
+          "argv": [
+            "@python",
+            "analyze42.py"
+          ]
+        }
+      ],
+      "execution_kind": "ARCHIVED_DATA_REANALYSIS",
+      "note": "Original analysis on archived lattice measurements; no new Monte Carlo samples."
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 48
+  },
+  {
+    "id": "ym43_rezultati",
+    "ym_number": 43,
+    "archive_name": "DRNAS_YM43_rezultati.zip",
+    "archive_sha256": "f253ddb6be4747dbaec946646c0ec639f4ce6303479ac412833579ab00131ca7",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": "YM43",
+      "steps": [
+        {
+          "argv": [
+            "g++",
+            "-std=c++17",
+            "-O2",
+            "check_rup.cpp",
+            "-o",
+            "check-rup"
+          ]
+        },
+        {
+          "argv": [
+            "@python",
+            "analyze43.py"
+          ]
+        }
+      ],
+      "execution_kind": "ARCHIVED_DATA_REANALYSIS",
+      "note": "Original analysis on archived lattice measurements; no new Monte Carlo samples."
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 31
+  },
+  {
+    "id": "ym44_rezultati",
+    "ym_number": 44,
+    "archive_name": "DRNAS_YM44_rezultati.zip",
+    "archive_sha256": "1a3bb86cebf4e5740c259f7e6b65630a57cfca7ee32221d0f8e388bada2ac049",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": "YM44",
+      "steps": [
+        {
+          "argv": [
+            "g++",
+            "-std=c++17",
+            "-O2",
+            "check_rup.cpp",
+            "-o",
+            "check-rup"
+          ]
+        },
+        {
+          "argv": [
+            "@python",
+            "catalog44.py"
+          ]
+        },
+        {
+          "argv": [
+            "@python",
+            "select44.py",
+            "validate"
+          ]
+        }
+      ],
+      "execution_kind": "ARCHIVED_DATA_REANALYSIS",
+      "note": "Selection from archived measurements."
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 64
+  },
+  {
+    "id": "ym45_rezultati",
+    "ym_number": 45,
+    "archive_name": "DRNAS_YM45_rezultati.zip",
+    "archive_sha256": "7b34f020992efbcb212fbdc30df814b1d7fd0b4d38493b507851964882069925",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": "YM45",
+      "steps": [
+        {
+          "argv": [
+            "g++",
+            "-std=c++17",
+            "-O2",
+            "check_rup.cpp",
+            "-o",
+            "check-rup"
+          ]
+        },
+        {
+          "argv": [
+            "@python",
+            "analyze45.py",
+            "validate"
+          ]
+        }
+      ],
+      "execution_kind": "ARCHIVED_DATA_REANALYSIS",
+      "note": "Original analysis on archived lattice measurements; no new Monte Carlo samples."
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 46
+  },
+  {
+    "id": "ym46_rezultati",
+    "ym_number": 46,
+    "archive_name": "DRNAS_YM46_rezultati.zip",
+    "archive_sha256": "55271ea11ac39cb90513a29d029515bb0a0969edfa19ceb7916cba3819035687",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": "YM46",
+      "steps": [
+        {
+          "argv": [
+            "g++",
+            "-std=c++17",
+            "-O2",
+            "check_rup.cpp",
+            "-o",
+            "check-rup"
+          ]
+        },
+        {
+          "argv": [
+            "@python",
+            "analyze46.py",
+            "validate"
+          ]
+        }
+      ],
+      "execution_kind": "ARCHIVED_DATA_REANALYSIS",
+      "note": "Original analysis on archived lattice measurements; no new Monte Carlo samples."
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 70
+  },
+  {
+    "id": "ym47_rezultati",
+    "ym_number": 47,
+    "archive_name": "DRNAS_YM47_rezultati.zip",
+    "archive_sha256": "f48367cf7fefa3b46a62a7ca98177643c6e92088027f7ac3d47cde5f235c1104",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "analyze47.py"
+          ]
+        }
+      ],
+      "execution_kind": "ARCHIVED_DATA_REANALYSIS",
+      "note": "Original analysis on archived lattice measurements; no new Monte Carlo samples."
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 12
+  },
+  {
+    "id": "ym48_rezultati",
+    "ym_number": 48,
+    "archive_name": "DRNAS_YM48_rezultati.zip",
+    "archive_sha256": "c5c64cd21d4235f085e59f785264f0c8a122e95e269474949418af4383614ca4",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "analyze48.py"
+          ]
+        }
+      ],
+      "execution_kind": "ARCHIVED_DATA_REANALYSIS",
+      "note": "Original analysis on archived lattice measurements; no new Monte Carlo samples."
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 13
+  },
+  {
+    "id": "ym49_rezultati",
+    "ym_number": 49,
+    "archive_name": "DRNAS_YM49_rezultati.zip",
+    "archive_sha256": "c9cece283f03cd7d333a52e6617db50c366f35548c9f6cfc2e38517a9d1c2f66",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "analyze49.py"
+          ]
+        }
+      ],
+      "execution_kind": "ARCHIVED_DATA_REANALYSIS",
+      "note": "Original analysis on archived lattice measurements; no new Monte Carlo samples."
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 15
+  },
+  {
+    "id": "ym50_dimenzijska_analiza",
+    "ym_number": 50,
+    "archive_name": "DRNAS_YM50_dimenzijska_analiza.zip",
+    "archive_sha256": "bd6504f0888e1b74762812bcfd93d368f003c62f3114f58ebd56464e5847bc1d",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "discover.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 4
+  },
+  {
+    "id": "ym51_relacije",
+    "ym_number": 51,
+    "archive_name": "DRNAS_YM51_relacije.zip",
+    "archive_sha256": "c81853fb90429341a9b8bdc253141e326426b1b40288e22fff39fbfc87a6c1ac",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "discover51.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 5
+  },
+  {
+    "id": "ym51_slaganje_formula",
+    "ym_number": 51,
+    "archive_name": "DRNAS_YM51_slaganje_formula.zip",
+    "archive_sha256": "92a0652c6323b427b28aa07a55611cdccd3c6116666398cc8aecafefb8e82395",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "check.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 6
+  },
+  {
+    "id": "ym52_discovery",
+    "ym_number": 52,
+    "archive_name": "DRNAS_YM52_discovery.zip",
+    "archive_sha256": "833a8414324ab7920283ce7ed8c10d41c6c0b788ff551c72e6da3d1f25ff5ba6",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "discover52.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 7
+  },
+  {
+    "id": "ym53_maxwell_i_memorija",
+    "ym_number": 53,
+    "archive_name": "DRNAS_YM53_Maxwell_i_memorija.zip",
+    "archive_sha256": "15ce1cd487e90c5e288a34a7fbb5c52491bb4049520a2ff503615a5c92f7f189",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": "YM53",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "maxwell53.py"
+          ]
+        },
+        {
+          "argv": [
+            "@python",
+            "memory53.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 9
+  },
+  {
+    "id": "ym53_povijesne_arhive",
+    "ym_number": 53,
+    "archive_name": "DRNAS_YM53_povijesne_arhive.zip",
+    "archive_sha256": "1cb8ad5c592e97aeafd5ff15a7084e970f5358e24e4e24d03bf879da1fc4857e",
+    "source_state": "PRESERVED",
+    "plan": null,
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 15
+  },
+  {
+    "id": "ym54_relativnost_i_memorija",
+    "ym_number": 54,
+    "archive_name": "DRNAS_YM54_relativnost_i_memorija.zip",
+    "archive_sha256": "1a519963c940277dd94aaf522cab736ace127decb90996dcf543d6fe4dc859e8",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": "YM54",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "discover54.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 13
+  },
+  {
+    "id": "ym55_yang_mills_i_memorija",
+    "ym_number": 55,
+    "archive_name": "DRNAS_YM55_Yang_Mills_i_memorija.zip",
+    "archive_sha256": "47eb7d3546aba0e075b7a2533db3013e0bf90c80e5065f39713ba5f50f599f20",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": "YM55",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "discover55.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 17
+  },
+  {
+    "id": "ym56_lagrangiani_i_memorija",
+    "ym_number": 56,
+    "archive_name": "DRNAS_YM56_Lagrangiani_i_memorija.zip",
+    "archive_sha256": "b51480f675b0754cd2c72a3a020d1542208203ab58af1914d9a5ba74c71af95e",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": "YM56",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "discover56.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 24
+  },
+  {
+    "id": "ym57_relativnost_i_vakuum",
+    "ym_number": 57,
+    "archive_name": "DRNAS_YM57_relativnost_i_vakuum.zip",
+    "archive_sha256": "82c71e7946907ebaec745f7e56fa6f45540bb51e818c6d83b062c098c255a015",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": "YM57",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "discover57.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 29
+  },
+  {
+    "id": "ym58_povratna_sprega",
+    "ym_number": 58,
+    "archive_name": "DRNAS_YM58_povratna_sprega.zip",
+    "archive_sha256": "62b0a0e97518ab62448364e20261e07bbee4137e8d4fb8a4674449dadaa60b5e",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "discover58.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 33
+  },
+  {
+    "id": "ym59_prijelazi_i_pobude",
+    "ym_number": 59,
+    "archive_name": "DRNAS_YM59_prijelazi_i_pobude.zip",
+    "archive_sha256": "13b3482ed3d4141ef5de1f1f8ed39593d4e684b1917e4ef5e2dc5d30972a34ef",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "discover59.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 40
+  },
+  {
+    "id": "ym60_gravitacijske_relacije",
+    "ym_number": 60,
+    "archive_name": "DRNAS_YM60_gravitacijske_relacije.zip",
+    "archive_sha256": "04e1f171e3dd691c18b89a596678484e86283c659e31620473959324013e735e",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "discover60.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 48
+  },
+  {
+    "id": "ym61_gravitacijska_rezonancija",
+    "ym_number": 61,
+    "archive_name": "DRNAS_YM61_gravitacijska_rezonancija.zip",
+    "archive_sha256": "a068ff3c32951c5b4c1addc898924f5d508a423836f0e60728ceb85ca77fa80f",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "discover61.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 77
+  },
+  {
+    "id": "ym62_einstein_maxwell_i_memorija",
+    "ym_number": 62,
+    "archive_name": "DRNAS_YM62_Einstein_Maxwell_i_memorija.zip",
+    "archive_sha256": "17e63aea7db95c6bbdd7f236b1bbd8a727099f89e0a2fb13a8383adb9f46049c",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "discover62.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 82
+  },
+  {
+    "id": "ym63_em_gravitacija",
+    "ym_number": 63,
+    "archive_name": "DRNAS_YM63_EM_gravitacija.zip",
+    "archive_sha256": "3a2e7bc10d698d62248224d8958ee801b926eeb506f5867c4f09a4c61840726d",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "discover63.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 87
+  },
+  {
+    "id": "ym64_prostorna_gravitacija",
+    "ym_number": 64,
+    "archive_name": "DRNAS_YM64_prostorna_gravitacija.zip",
+    "archive_sha256": "1ca63b98b00fefe308e0b4acd8a83c412b171a934cd0b2d7768435199a80073c",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "discover64.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 9
+  },
+  {
+    "id": "ym65_gravitomagnetizam",
+    "ym_number": 65,
+    "archive_name": "DRNAS_YM65_gravitomagnetizam.zip",
+    "archive_sha256": "584c166892a5a0c7580ca6c96811384d95d1fd0112ed956d17e105e5c43143c1",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "discover65.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 11
+  },
+  {
+    "id": "ym66_polarizacija_vakuuma",
+    "ym_number": 66,
+    "archive_name": "DRNAS_YM66_polarizacija_vakuuma.zip",
+    "archive_sha256": "10246be33ecfe7af1b2fca617d5075a8dc03367b7544a1ad66ed4c405c33bb55",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "discover66.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 6
+  },
+  {
+    "id": "ym67_fundamentalne_konstante",
+    "ym_number": 67,
+    "archive_name": "DRNAS_YM67_fundamentalne_konstante.zip",
+    "archive_sha256": "89321cde403f0b785f082f2839457ce2221bccf2eaf341e583748fb726c4b6a5",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "discover67.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 7
+  },
+  {
+    "id": "ym68_elektroslaba_simetrija",
+    "ym_number": 68,
+    "archive_name": "DRNAS_YM68_elektroslaba_simetrija.zip",
+    "archive_sha256": "8fc3158cef1877ae699babf0dcae96b8678b870d2721b9f5cd498a6af201150d",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "discover68.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 10
+  },
+  {
+    "id": "ym69_ujedinjenje_sprega",
+    "ym_number": 69,
+    "archive_name": "DRNAS_YM69_ujedinjenje_sprega.zip",
+    "archive_sha256": "038e572a7b1798ee105d81fc6a92cbf935889025c90f160e177881658f6cf23c",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "discover69.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 7
+  },
+  {
+    "id": "ym70_geometrija_higgs_gravitacija",
+    "ym_number": 70,
+    "archive_name": "DRNAS_YM70_geometrija_Higgs_gravitacija.zip",
+    "archive_sha256": "afa82231ee6c0c7448ed5487f23a134c03b160b319865ef8d85b1a1066eff5e6",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "discover70.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 7
+  },
+  {
+    "id": "ym71_fiksne_tocke_i_vakuum",
+    "ym_number": 71,
+    "archive_name": "DRNAS_YM71_fiksne_tocke_i_vakuum.zip",
+    "archive_sha256": "8917091f48c08982c5ba776fe96996166886b19438f3683361e725f54a384a63",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "discover71.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 7
+  },
+  {
+    "id": "ym87_reproducible",
+    "ym_number": 87,
+    "archive_name": "DRNAS_YM87_reproducible.zip",
+    "archive_sha256": "8d0aded1033014210f22849b706c6150f17d8029d572b06ce9659b36107777b8",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": "YM87",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "ym87.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 5
+  },
+  {
+    "id": "ym88_reproducible",
+    "ym_number": 88,
+    "archive_name": "DRNAS_YM88_reproducible.zip",
+    "archive_sha256": "9b63b1859513c6b133c087fe3bac1b82280cdb01175d6cbf5dbaf109a3ea8890",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": "YM88",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "ym88.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 5
+  },
+  {
+    "id": "ym89_reproducible",
+    "ym_number": 89,
+    "archive_name": "DRNAS_YM89_reproducible.zip",
+    "archive_sha256": "514daabbf58f025a597e033456a22ef506d7506771736cfd9b99c0c78c2b6829",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": "YM89",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "ym89.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 5
+  },
+  {
+    "id": "ym90_reproducible",
+    "ym_number": 90,
+    "archive_name": "DRNAS_YM90_reproducible.zip",
+    "archive_sha256": "14c2aebf28b11e46778bca0bca86c8e3137e40bd9918cb731a09e86dbc0a95e9",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": "YM90",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "ym90.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 6
+  },
+  {
+    "id": "ym91_reproducible",
+    "ym_number": 91,
+    "archive_name": "DRNAS_YM91_reproducible.zip",
+    "archive_sha256": "a50b443683f13acb587c27db43217d0c989feb5a6a6a8108c7af58af1560f3de",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": "YM91",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "test.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 9
+  },
+  {
+    "id": "ym92_reproducible",
+    "ym_number": 92,
+    "archive_name": "DRNAS_YM92_reproducible.zip",
+    "archive_sha256": "2f56a43b7a47905a95dcf906ea718c3c45328121fd0c7abab8dfa21a7ed62349",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "ym92.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 9
+  },
+  {
+    "id": "ym93_reproducible",
+    "ym_number": 93,
+    "archive_name": "DRNAS_YM93_reproducible.zip",
+    "archive_sha256": "37333545b109320a251518c3f11b987741aa30f889ab42dde1301906bf7162ae",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "ym93.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 9
+  },
+  {
+    "id": "ym94_reproducible",
+    "ym_number": 94,
+    "archive_name": "DRNAS_YM94_reproducible.zip",
+    "archive_sha256": "1e4b4c24d989307905439cc057741d3d2514dfa4317cd7edc96831a4292ee2d4",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": "YM94",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "ym94.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 5
+  },
+  {
+    "id": "ym94_reprodukcijski_paket",
+    "ym_number": 94,
+    "archive_name": "DRNAS_YM94_reprodukcijski_paket.zip",
+    "archive_sha256": "a0a097984822c6c30130316915dba499b31b901e9acba5e72a4c123a8f5f79b3",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "YM94_pilot.py"
+          ]
+        },
+        {
+          "argv": [
+            "@python",
+            "verify.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 9
+  },
+  {
+    "id": "ym95_cpp_paket",
+    "ym_number": 95,
+    "archive_name": "DRNAS_YM95_CPP_paket.zip",
+    "archive_sha256": "efe531f8957098bd019daf3f9b9a14147fb23040100895445816d4fa34978c9e",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": "YM95_cpp",
+      "steps": [
+        {
+          "argv": [
+            "g++",
+            "-std=c++17",
+            "-O2",
+            "ym95.cpp",
+            "-o",
+            "ym95"
+          ]
+        },
+        {
+          "argv": [
+            "./ym95",
+            "10000",
+            "952026"
+          ]
+        },
+        {
+          "argv": [
+            "@python",
+            "verify.py",
+            "candidates.tsv"
+          ]
+        }
+      ],
+      "execution_kind": "REDUCED_SMOKE",
+      "note": "Single archived seed and budget, not all historical arms."
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 10
+  },
+  {
+    "id": "ym95_reproducible",
+    "ym_number": 95,
+    "archive_name": "DRNAS_YM95_reproducible.zip",
+    "archive_sha256": "05b637b805f9acfe767feaa98aabbd5e6950790737378fa5b5a44100a76a8f93",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": "YM95",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "ym95.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 5
+  },
+  {
+    "id": "ym96_prakticni_test",
+    "ym_number": 96,
+    "archive_name": "DRNAS_YM96_prakticni_test.zip",
+    "archive_sha256": "b88ae30179b7aed2bd8e61f23f7a399ac06a6dfe808de3dea14078a03ea58808",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "g++",
+            "-std=c++17",
+            "-O2",
+            "beam.cpp",
+            "-o",
+            "beam"
+          ]
+        },
+        {
+          "argv": [
+            "./beam",
+            "96",
+            "100000"
+          ]
+        },
+        {
+          "argv": [
+            "@python",
+            "verify.py"
+          ]
+        }
+      ],
+      "execution_kind": "REDUCED_SMOKE",
+      "note": "One freshly executed seed; verifier can also reference archived other seeds."
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 11
+  },
+  {
+    "id": "ym96_reproducible",
+    "ym_number": 96,
+    "archive_name": "DRNAS_YM96_reproducible.zip",
+    "archive_sha256": "a5f00cf8e6271314beb58958bce9ed4c68515917e65a9da5e0eef3f14ffce7dd",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": "YM96",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "ym96.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 3
+  },
+  {
+    "id": "ym97_reproducible",
+    "ym_number": 97,
+    "archive_name": "DRNAS_YM97_reproducible.zip",
+    "archive_sha256": "42d3f3a213506c0d5e7fba6fad6ea85a8a5716a610fa038888123916eed25a7a",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "test.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 2
+  },
+  {
+    "id": "ym97_svjetlost",
+    "ym_number": 97,
+    "archive_name": "DRNAS_YM97_svjetlost.zip",
+    "archive_sha256": "c6d65ba16f4ba55693a1b78ceba389dea6304a3dc1f6d601c107bde73d149c50",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "g++",
+            "-std=c++17",
+            "-O2",
+            "ym97.cpp",
+            "-o",
+            "ym97"
+          ]
+        },
+        {
+          "argv": [
+            "./ym97"
+          ],
+          "stdout": "results.csv"
+        },
+        {
+          "argv": [
+            "@python",
+            "verify.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 6
+  },
+  {
+    "id": "ym98_svjetlosni_izvor",
+    "ym_number": 98,
+    "archive_name": "DRNAS_YM98_svjetlosni_izvor.zip",
+    "archive_sha256": "88960fa85a3b2438ecffad3fe155592b3f7f1e0f42f503df18f07f42e12f7304",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "prepare.py"
+          ]
+        },
+        {
+          "argv": [
+            "g++",
+            "-std=c++17",
+            "-O2",
+            "ym98.cpp",
+            "-o",
+            "ym98"
+          ]
+        },
+        {
+          "argv": [
+            "./ym98"
+          ],
+          "stdout": "results.csv"
+        },
+        {
+          "argv": [
+            "@python",
+            "verify.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 10
+  },
+  {
+    "id": "ym99_mehanizmi",
+    "ym_number": 99,
+    "archive_name": "DRNAS_YM99_mehanizmi.zip",
+    "archive_sha256": "82fb5bed7eec4e98c6f8b8485be8ecca32ff3d3e73650ab1a5c26894add10117",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "prepare.py"
+          ]
+        },
+        {
+          "argv": [
+            "g++",
+            "-std=c++17",
+            "-O2",
+            "ym99.cpp",
+            "-o",
+            "ym99"
+          ]
+        },
+        {
+          "argv": [
+            "./ym99"
+          ],
+          "stdout": "results.csv"
+        },
+        {
+          "argv": [
+            "@python",
+            "verify.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 12
+  },
+  {
+    "id": "ym_udzbenik_izvori_i_reprodukcija",
+    "ym_number": null,
+    "archive_name": "DRNAS_YM_Udzbenik_izvori_i_reprodukcija.zip",
+    "archive_sha256": "1bd688ef2075feb8ca977c65dd25b755d50ea7d69e1502b1927dddefd2d4357c",
+    "source_state": "PRESERVED",
+    "plan": null,
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 126
+  },
+  {
+    "id": "ym40_su2_test_energije",
+    "ym_number": 40,
+    "archive_name": "YM40_SU2_test_energije.zip",
+    "archive_sha256": "f8ea56f0e4a4b455dc036b62efacc4629b4efe3fb7aea972764f9ce3d176cdba",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "provjera.py"
+          ]
+        }
+      ],
+      "execution_kind": "ARCHIVED_DATA_REANALYSIS",
+      "note": "Original analysis on archived lattice measurements; no new Monte Carlo samples."
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 3
+  },
+  {
+    "id": "ym41_su2_povezanost_vakuuma",
+    "ym_number": 41,
+    "archive_name": "YM41_SU2_povezanost_vakuuma.zip",
+    "archive_sha256": "30feed846800ae2867b7839e55b4f057a326533ef1baf7230d5325d8b6158639",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "rezultati.py"
+          ]
+        }
+      ],
+      "execution_kind": "ARCHIVED_DATA_REANALYSIS",
+      "note": "Original analysis on archived lattice measurements; no new Monte Carlo samples."
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 23
+  },
+  {
+    "id": "ym44_reproducible",
+    "ym_number": 44,
+    "archive_name": "YM44_reproducible.zip",
+    "archive_sha256": "0f6f2902da44f3168f89973a77710b54eda06b27c3f569e838ddd7eb55fea3c6",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": "ym44",
+      "steps": [
+        {
+          "argv": [
+            "g++",
+            "-std=c++17",
+            "-O2",
+            "vac.cpp",
+            "-o",
+            "vac"
+          ]
+        },
+        {
+          "argv": [
+            "./vac",
+            "5",
+            "44101",
+            "8",
+            "16",
+            ".125",
+            "hot",
+            "0.0416666666666667",
+            "0",
+            "0",
+            "0"
+          ],
+          "stdout": "smoke.csv"
+        }
+      ],
+      "execution_kind": "REDUCED_SMOKE",
+      "note": "Archived measurements absent. Fresh 5^3 lattice, 8 warmup and 16 samples only; not the historical full run."
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 8
+  },
+  {
+    "id": "ym45_reproducible",
+    "ym_number": 45,
+    "archive_name": "YM45_reproducible.zip",
+    "archive_sha256": "f41cfaa934a8023982f7a56a000d699c42bbc7e2615b6b6e37c1daa728c78701",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": "ym45",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "analyze.py"
+          ]
+        }
+      ],
+      "execution_kind": "ARCHIVED_DATA_REANALYSIS",
+      "note": "Original analysis on archived lattice measurements; no new Monte Carlo samples."
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 30
+  },
+  {
+    "id": "ym46_reproducible",
+    "ym_number": 46,
+    "archive_name": "YM46_reproducible.zip",
+    "archive_sha256": "507db32fe42b486b4260a4d92fe05e4f3d5eb4a8bfb2342d81b6cf875d25a536",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": "ym46",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "analyze.py"
+          ]
+        }
+      ],
+      "execution_kind": "ARCHIVED_DATA_REANALYSIS",
+      "note": "Original analysis on archived lattice measurements; no new Monte Carlo samples."
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 22
+  },
+  {
+    "id": "ym50_reproducible",
+    "ym_number": 50,
+    "archive_name": "YM50_reproducible.zip",
+    "archive_sha256": "be98539424785fdc630eeb9dda87b91e9a889d0988acf9a971286c387af60943",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": "ym50",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "automaton.py"
+          ]
+        },
+        {
+          "argv": [
+            "@python",
+            "transfer.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 7
+  },
+  {
+    "id": "ym51_reproducible",
+    "ym_number": 51,
+    "archive_name": "YM51_reproducible.zip",
+    "archive_sha256": "b093be40bd17b4f830dc5d136c65d4ec1fbffe4c9d02ca828f29199b52ca01f8",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": "ym51",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "automaton.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 4
+  },
+  {
+    "id": "ym52_reproducible",
+    "ym_number": 52,
+    "archive_name": "YM52_reproducible.zip",
+    "archive_sha256": "db2fb1d2d8f23ee0935b4d604a2cf6a579b1bd4094631e48fb5944f704a427e9",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": "ym52",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "automaton.py"
+          ]
+        },
+        {
+          "argv": [
+            "@python",
+            "exact_audit.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 7
+  },
+  {
+    "id": "ym53_reproducible",
+    "ym_number": 53,
+    "archive_name": "YM53_reproducible.zip",
+    "archive_sha256": "04a807718369f5bc1d32c6cd34701d124a5c656c9acf49df2b094a07c98b37f0",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": "ym53",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "automaton.py"
+          ]
+        },
+        {
+          "argv": [
+            "@python",
+            "audit_and_limit.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 6
+  },
+  {
+    "id": "ym54_reproducible",
+    "ym_number": 54,
+    "archive_name": "YM54_reproducible.zip",
+    "archive_sha256": "23235d883d4f1e7bd6adc29c0693b1e1ba80fcc499a9500696f8e304b3d63ff3",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": "ym54",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "automaton.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 5
+  },
+  {
+    "id": "ym55_reproducible",
+    "ym_number": 55,
+    "archive_name": "YM55_reproducible.zip",
+    "archive_sha256": "88fd40fb010fc4fe253065daa824cc15d7a288bfeb498865fe1c06028e9906f0",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "automaton.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 5
+  },
+  {
+    "id": "ym56_reproducible",
+    "ym_number": 56,
+    "archive_name": "YM56_reproducible.zip",
+    "archive_sha256": "efc0fc9dd86257f0c737d67688cdb5b3bf5cb5bf807a1e85c93ad4cc2738ffe9",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "automaton.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 5
+  },
+  {
+    "id": "ym57_reproducible",
+    "ym_number": 57,
+    "archive_name": "YM57_reproducible.zip",
+    "archive_sha256": "4969f30a4bceeb914e17223ecae246017129eb6a83353ee3196d0c7b3bc2fae1",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "automaton.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 9
+  },
+  {
+    "id": "ym58_reproducible",
+    "ym_number": 58,
+    "archive_name": "YM58_reproducible.zip",
+    "archive_sha256": "2b4591ebed7df2a6145b2e735a8b681fd0d1ad4fd953ec0e18488f260023a734",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": "ym58",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "automaton.py"
+          ]
+        },
+        {
+          "argv": [
+            "@python",
+            "check.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 6
+  },
+  {
+    "id": "ym59_reproducible",
+    "ym_number": 59,
+    "archive_name": "YM59_reproducible.zip",
+    "archive_sha256": "0d175be604f55789bdfc1a3afc81809e013c6ae8346382cf17521a5eb08e4b5c",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": "ym59",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "automaton.py"
+          ]
+        },
+        {
+          "argv": [
+            "@python",
+            "check.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 8
+  },
+  {
+    "id": "ym60_reproducible",
+    "ym_number": 60,
+    "archive_name": "YM60_reproducible.zip",
+    "archive_sha256": "8524b5bbcd8714086d27d1ede351bf0631204682071287e23dbed17f55750013",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": "ym60",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "automaton.py"
+          ]
+        },
+        {
+          "argv": [
+            "@python",
+            "verify.py"
+          ]
+        }
+      ],
+      "execution_kind": "RESEARCH_REPLAY",
+      "note": ""
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 8
+  },
+  {
+    "id": "ym61_reproducible",
+    "ym_number": 61,
+    "archive_name": "YM61_reproducible.zip",
+    "archive_sha256": "84a1fcec473930c7b6b2dc81d05f235cf9abf67596d8f8ee5195fc47fc869207",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "analyze.py"
+          ]
+        }
+      ],
+      "execution_kind": "ARCHIVED_DATA_REANALYSIS",
+      "note": "Original analysis uses preserved inputs/measurements; no claim of a full fresh simulation."
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 19
+  },
+  {
+    "id": "ym62_reproducible",
+    "ym_number": 62,
+    "archive_name": "YM62_reproducible.zip",
+    "archive_sha256": "1501f446b60f0a76e6c4930cbadec216ab801d5aca75facd740c5d23277c7e28",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "audit.py"
+          ]
+        }
+      ],
+      "execution_kind": "ARCHIVED_DATA_REANALYSIS",
+      "note": "Original analysis uses preserved inputs/measurements; no claim of a full fresh simulation."
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 22
+  },
+  {
+    "id": "ym63_reproducible",
+    "ym_number": 63,
+    "archive_name": "YM63_reproducible.zip",
+    "archive_sha256": "f8f3516403c63e4bc30d07760e45fd99cf4a0a10ca9a46a67abfaf1e4248c82c",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "verify.py"
+          ]
+        }
+      ],
+      "execution_kind": "ARCHIVED_DATA_REANALYSIS",
+      "note": "Original analysis uses preserved inputs/measurements; no claim of a full fresh simulation."
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 18
+  },
+  {
+    "id": "ym64_formula_catalog",
+    "ym_number": 64,
+    "archive_name": "YM64_formula_catalog.zip",
+    "archive_sha256": "bf54450e35c0f7cb7c75ca39a24c283e198264f3449b137c0fe0985ce09f469b",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "audit.py"
+          ]
+        }
+      ],
+      "execution_kind": "ARCHIVED_DATA_REANALYSIS",
+      "note": "Original analysis uses preserved inputs/measurements; no claim of a full fresh simulation."
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 25
+  },
+  {
+    "id": "ym65_reproducible",
+    "ym_number": 65,
+    "archive_name": "YM65_reproducible.zip",
+    "archive_sha256": "2cdec6240617f7fcdb2e7ff792946ea879be90d025cc6df60e129c0bbb6472d7",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "analyze.py"
+          ]
+        }
+      ],
+      "execution_kind": "ARCHIVED_DATA_REANALYSIS",
+      "note": "Original analysis uses preserved inputs/measurements; no claim of a full fresh simulation."
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 15
+  },
+  {
+    "id": "ym66_reproducible",
+    "ym_number": 66,
+    "archive_name": "YM66_reproducible.zip",
+    "archive_sha256": "06d34d924259f0ed39c73abc08ad619088593bd78d0db11e88be6cfc01e50cd9",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "assess.py",
+            "train"
+          ]
+        },
+        {
+          "argv": [
+            "@python",
+            "assess.py",
+            "test"
+          ]
+        },
+        {
+          "argv": [
+            "@python",
+            "spectral.py"
+          ]
+        }
+      ],
+      "execution_kind": "ARCHIVED_DATA_REANALYSIS",
+      "note": "Original analysis uses preserved inputs/measurements; no claim of a full fresh simulation."
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 30
+  },
+  {
+    "id": "ym67_reproducible",
+    "ym_number": 67,
+    "archive_name": "YM67_reproducible.zip",
+    "archive_sha256": "80eea734a70ff85cb2df97370726cb92ba7571ba1a8d52c5001d5c6f3ba6894e",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "analyze.py"
+          ]
+        }
+      ],
+      "execution_kind": "ARCHIVED_DATA_REANALYSIS",
+      "note": "Original analysis uses preserved inputs/measurements; no claim of a full fresh simulation."
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 27
+  },
+  {
+    "id": "ym68_reproducible",
+    "ym_number": 68,
+    "archive_name": "YM68_reproducible.zip",
+    "archive_sha256": "428b44f14b21c87076144c720589865a64c7bb6f1356ad64a3cf47a08fa05f8b",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "analyze.py"
+          ]
+        }
+      ],
+      "execution_kind": "ARCHIVED_DATA_REANALYSIS",
+      "note": "Original analysis uses preserved inputs/measurements; no claim of a full fresh simulation."
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 18
+  },
+  {
+    "id": "ym69_reproducible",
+    "ym_number": 69,
+    "archive_name": "YM69_reproducible.zip",
+    "archive_sha256": "87c4bd387ca94e97330829767329153a91d0e283cba6b2f4f2b32ab81be8d912",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "analyze.py"
+          ]
+        }
+      ],
+      "execution_kind": "ARCHIVED_DATA_REANALYSIS",
+      "note": "Original analysis uses preserved inputs/measurements; no claim of a full fresh simulation."
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 15
+  },
+  {
+    "id": "ym70_reproducible",
+    "ym_number": 70,
+    "archive_name": "YM70_reproducible.zip",
+    "archive_sha256": "f43a2d1f301ea91ff37681332da928423daedbf84e0ae1231bdf9100f215c594",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "analyze.py"
+          ]
+        }
+      ],
+      "execution_kind": "ARCHIVED_DATA_REANALYSIS",
+      "note": "Original analysis uses preserved inputs/measurements; no claim of a full fresh simulation."
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 39
+  },
+  {
+    "id": "ym71_reproducible",
+    "ym_number": 71,
+    "archive_name": "YM71_reproducible.zip",
+    "archive_sha256": "09d85fca5aeba0d49cd05b1db1e6c13f6bc771662b0e439a7b3fd5506a445f1c",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "analyze.py"
+          ]
+        }
+      ],
+      "execution_kind": "ARCHIVED_DATA_REANALYSIS",
+      "note": "Original analysis uses preserved inputs/measurements; no claim of a full fresh simulation."
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 22
+  },
+  {
+    "id": "ym72_reproducible_1",
+    "ym_number": 72,
+    "archive_name": "YM72_reproducible(1).zip",
+    "archive_sha256": "640cb101899d5f05bbec8363daece265eb8f5d614d009759b6e07ffa121a46f0",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "analyze.py"
+          ]
+        }
+      ],
+      "execution_kind": "ARCHIVED_DATA_REANALYSIS",
+      "note": "Original analysis uses preserved inputs/measurements; no claim of a full fresh simulation."
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 26
+  },
+  {
+    "id": "ym72_reproducible",
+    "ym_number": 72,
+    "archive_name": "YM72_reproducible.zip",
+    "archive_sha256": "70cedf2c88ef151d90d3297eecc048c81efd0850364f30e3b40a483a6847d38a",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": "YM72",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "analyze.py"
+          ]
+        }
+      ],
+      "execution_kind": "ARCHIVED_DATA_REANALYSIS",
+      "note": "Original analysis uses preserved inputs/measurements; no claim of a full fresh simulation."
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 25
+  },
+  {
+    "id": "ym73_reproducible",
+    "ym_number": 73,
+    "archive_name": "YM73_reproducible.zip",
+    "archive_sha256": "08ce553587c1fa3f764cc65a66070982a9a5271f9430bd1217350a8c2ff00ddc",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "analyze.py"
+          ]
+        }
+      ],
+      "execution_kind": "ARCHIVED_DATA_REANALYSIS",
+      "note": "Original analysis uses preserved inputs/measurements; no claim of a full fresh simulation."
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 43
+  },
+  {
+    "id": "ym74_reproducible",
+    "ym_number": 74,
+    "archive_name": "YM74_reproducible.zip",
+    "archive_sha256": "8819e5ac4621344ee4a5245acdb182f5620f852c88734a6a6ad8540c7d30d6b2",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "study74.py"
+          ]
+        }
+      ],
+      "execution_kind": "ARCHIVED_DATA_REANALYSIS",
+      "note": "Original analysis uses preserved inputs/measurements; no claim of a full fresh simulation."
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 39
+  },
+  {
+    "id": "ym75_reproducible",
+    "ym_number": 75,
+    "archive_name": "YM75_reproducible.zip",
+    "archive_sha256": "6dcab6a056322a5bee07e17a6f78e3366174221d67c1942c40713933688076be",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "study75.py",
+            "75"
+          ]
+        }
+      ],
+      "execution_kind": "ARCHIVED_DATA_REANALYSIS",
+      "note": "Original analysis uses preserved inputs/measurements; no claim of a full fresh simulation."
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 34
+  },
+  {
+    "id": "ym76_reproducible",
+    "ym_number": 76,
+    "archive_name": "YM76_reproducible.zip",
+    "archive_sha256": "8b964eabab2c0bb648c12f0ea1f30144eb41f4db8cca328b6086a7bd8e9c6ef9",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "study76.py",
+            "76"
+          ]
+        }
+      ],
+      "execution_kind": "ARCHIVED_DATA_REANALYSIS",
+      "note": "Original analysis uses preserved inputs/measurements; no claim of a full fresh simulation."
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 45
+  },
+  {
+    "id": "ym77_reproducible",
+    "ym_number": 77,
+    "archive_name": "YM77_reproducible.zip",
+    "archive_sha256": "ab484e5cdf37653b6c69005be309e70efca8ef3a21f97e225054693acc058388",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "study77.py",
+            "test"
+          ]
+        }
+      ],
+      "execution_kind": "ARCHIVED_DATA_REANALYSIS",
+      "note": "Original analysis uses preserved inputs/measurements; no claim of a full fresh simulation."
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 51
+  },
+  {
+    "id": "ym78_reproducible",
+    "ym_number": 78,
+    "archive_name": "YM78_reproducible.zip",
+    "archive_sha256": "9ac3651e84a0ea242323706c28eb6ee641fce44f5a427af449ee9b8e6868bd50",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "study78.py",
+            "test"
+          ]
+        }
+      ],
+      "execution_kind": "ARCHIVED_DATA_REANALYSIS",
+      "note": "Original analysis uses preserved inputs/measurements; no claim of a full fresh simulation."
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 30
+  },
+  {
+    "id": "ym79_reproducible",
+    "ym_number": 79,
+    "archive_name": "YM79_reproducible.zip",
+    "archive_sha256": "b8a6bc03ea860de63e18f327df15c13e5357c67a28f7fc7e2b75e1b686c3869a",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "bash",
+            "replay79.sh"
+          ]
+        }
+      ],
+      "execution_kind": "ARCHIVED_DATA_REANALYSIS",
+      "note": "Original analysis uses preserved inputs/measurements; no claim of a full fresh simulation."
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 38
+  },
+  {
+    "id": "ym80_reproducible",
+    "ym_number": 80,
+    "archive_name": "YM80_reproducible.zip",
+    "archive_sha256": "0e7d87ec9e67ff5d87456e719ef5cb2aeaaaccd00104d5828a7b2c9963a8d50c",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "bash",
+            "replay80.sh"
+          ]
+        }
+      ],
+      "execution_kind": "ARCHIVED_DATA_REANALYSIS",
+      "note": "Original analysis uses preserved inputs/measurements; no claim of a full fresh simulation."
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 65
+  },
+  {
+    "id": "ym81_reproducible",
+    "ym_number": 81,
+    "archive_name": "YM81_reproducible.zip",
+    "archive_sha256": "ed14440b294aaa3f9cedb520714fed8008b3d4a0bdd0bece6a5746e9d452286d",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "bash",
+            "replay81.sh"
+          ]
+        }
+      ],
+      "execution_kind": "ARCHIVED_DATA_REANALYSIS",
+      "note": "Original analysis uses preserved inputs/measurements; no claim of a full fresh simulation."
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 45
+  },
+  {
+    "id": "ym82_reproducible",
+    "ym_number": 82,
+    "archive_name": "YM82_reproducible.zip",
+    "archive_sha256": "9df32f2ce4f210dceefa9b667c3ac95856ba46ea2252aa82623eb0c1e4412277",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "bash",
+            "replay82.sh"
+          ]
+        }
+      ],
+      "execution_kind": "ARCHIVED_DATA_REANALYSIS",
+      "note": "Original analysis uses preserved inputs/measurements; no claim of a full fresh simulation."
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 53
+  },
+  {
+    "id": "ym83_reproducible",
+    "ym_number": 83,
+    "archive_name": "YM83_reproducible.zip",
+    "archive_sha256": "c7342d8abf338d4e8c0b44aaabd367c3fe8a6cf679a4f0c18f8eb0e982cf50e4",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "bash",
+            "replay83.sh"
+          ]
+        }
+      ],
+      "execution_kind": "ARCHIVED_DATA_REANALYSIS",
+      "note": "Original analysis uses preserved inputs/measurements; no claim of a full fresh simulation."
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 63
+  },
+  {
+    "id": "ym84_reproducible",
+    "ym_number": 84,
+    "archive_name": "YM84_reproducible.zip",
+    "archive_sha256": "27c4cd63c507ae55ab0cf5f9f47da25d77e1f2ef788ed6a5d18a227847da6b44",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "bash",
+            "replay84.sh"
+          ]
+        }
+      ],
+      "execution_kind": "ARCHIVED_DATA_REANALYSIS",
+      "note": "Original analysis uses preserved inputs/measurements; no claim of a full fresh simulation."
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 33
+  },
+  {
+    "id": "ym85_reproducible",
+    "ym_number": 85,
+    "archive_name": "YM85_reproducible.zip",
+    "archive_sha256": "586d357b1432a3d0b597f7611fa029ba889f75f6a4d86f28abe0d062c5db9183",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "bash",
+            "replay85.sh"
+          ]
+        }
+      ],
+      "execution_kind": "ARCHIVED_DATA_REANALYSIS",
+      "note": "Original analysis uses preserved inputs/measurements; no claim of a full fresh simulation."
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 14
+  },
+  {
+    "id": "ym86_desi_union3_supernove",
+    "ym_number": 86,
+    "archive_name": "YM86_DESI_Union3_supernove.zip",
+    "archive_sha256": "ae909badceeca1f8d5d2dab3b4a187d1d4e2f9170149ec381ddc461300ba0989",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": "sn_check",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "supernova_test.py"
+          ]
+        }
+      ],
+      "execution_kind": "ARCHIVED_DATA_REANALYSIS",
+      "note": "Archived observational input; no new data download."
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 13
+  },
+  {
+    "id": "ym86_desi_pokus",
+    "ym_number": 86,
+    "archive_name": "YM86_DESI_pokus.zip",
+    "archive_sha256": "62daa0bdb368d294e13b14894d74f5b38a04150049f51529d810bbd2821ca439",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": "trial",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "experiment.py"
+          ]
+        }
+      ],
+      "execution_kind": "ARCHIVED_DATA_REANALYSIS",
+      "note": "Archived observational input; no new data download."
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 8
+  },
+  {
+    "id": "ym86_reproducible",
+    "ym_number": 86,
+    "archive_name": "YM86_reproducible.zip",
+    "archive_sha256": "9133e6ce9bf61f0423f955492955b1e8dcc39c579d4e942b245230f56c6a1781",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "bash",
+            "replay86.sh"
+          ]
+        }
+      ],
+      "execution_kind": "ARCHIVED_DATA_REANALYSIS",
+      "note": "Original analysis uses preserved inputs/measurements; no claim of a full fresh simulation."
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 26
+  },
+  {
+    "id": "ym86_tamna_energija_usporedba",
+    "ym_number": 86,
+    "archive_name": "YM86_tamna_energija_usporedba.zip",
+    "archive_sha256": "639e7ab4bf68de5c33116c82377e6b66d54fd9b1507873521dc1343ae1de527a",
+    "source_state": "PRESERVED",
+    "plan": {
+      "cwd": "sn_check",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "cpl_test.py"
+          ]
+        }
+      ],
+      "execution_kind": "ARCHIVED_DATA_REANALYSIS",
+      "note": "Archived observational input; no new data download."
+    },
+    "nhc_status": "RESEARCH_ONLY_UNLESS_EXPLICIT_BRIDGE",
+    "files": 15
+  },
+  {
+    "id": "ym7_core",
+    "ym_number": 7,
+    "origin": "CORE",
+    "source_state": "PRESERVED",
+    "archive_name": null,
+    "archive_sha256": null,
+    "files": 1,
+    "nhc_status": "RESEARCH_TESTS_NOT_A_GENERIC_PROOF",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "operator_rule_tests.py"
+          ]
+        }
+      ],
+      "execution_kind": "CORE_REGRESSION",
+      "note": "Original CORE/YM tests and archived-data analysis. Accepted per-task certificates remain scoped."
+    }
+  },
+  {
+    "id": "ym8_core",
+    "ym_number": 8,
+    "origin": "CORE",
+    "source_state": "PRESERVED",
+    "archive_name": null,
+    "archive_sha256": null,
+    "files": 1,
+    "nhc_status": "RESEARCH_TESTS_NOT_A_GENERIC_PROOF",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "symbolic_gap_tests.py"
+          ]
+        }
+      ],
+      "execution_kind": "CORE_REGRESSION",
+      "note": "Original CORE/YM tests and archived-data analysis. Accepted per-task certificates remain scoped."
+    }
+  },
+  {
+    "id": "ym9_core",
+    "ym_number": 9,
+    "origin": "CORE",
+    "source_state": "PRESERVED",
+    "archive_name": null,
+    "archive_sha256": null,
+    "files": 1,
+    "nhc_status": "RESEARCH_TESTS_NOT_A_GENERIC_PROOF",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "noncommuting_gap_tests.py"
+          ]
+        }
+      ],
+      "execution_kind": "CORE_REGRESSION",
+      "note": "Original CORE/YM tests and archived-data analysis. Accepted per-task certificates remain scoped."
+    }
+  },
+  {
+    "id": "ym10_core",
+    "ym_number": 10,
+    "origin": "CORE",
+    "source_state": "PRESERVED",
+    "archive_name": null,
+    "archive_sha256": null,
+    "files": 1,
+    "nhc_status": "RESEARCH_TESTS_NOT_A_GENERIC_PROOF",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "stabilizer_gap_tests.py"
+          ]
+        }
+      ],
+      "execution_kind": "CORE_REGRESSION",
+      "note": "Original CORE/YM tests and archived-data analysis. Accepted per-task certificates remain scoped."
+    }
+  },
+  {
+    "id": "ym11_core",
+    "ym_number": 11,
+    "origin": "CORE",
+    "source_state": "PRESERVED",
+    "archive_name": null,
+    "archive_sha256": null,
+    "files": 1,
+    "nhc_status": "RESEARCH_TESTS_NOT_A_GENERIC_PROOF",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "interval_gap_tests.py"
+          ]
+        }
+      ],
+      "execution_kind": "CORE_REGRESSION",
+      "note": "Original CORE/YM tests and archived-data analysis. Accepted per-task certificates remain scoped."
+    }
+  },
+  {
+    "id": "ym12_core",
+    "ym_number": 12,
+    "origin": "CORE",
+    "source_state": "PRESERVED",
+    "archive_name": null,
+    "archive_sha256": null,
+    "files": 1,
+    "nhc_status": "RESEARCH_TESTS_NOT_A_GENERIC_PROOF",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "rotor_gap_tests.py"
+          ]
+        }
+      ],
+      "execution_kind": "CORE_REGRESSION",
+      "note": "Original CORE/YM tests and archived-data analysis. Accepted per-task certificates remain scoped."
+    }
+  },
+  {
+    "id": "ym13_core",
+    "ym_number": 13,
+    "origin": "CORE",
+    "source_state": "PRESERVED",
+    "archive_name": null,
+    "archive_sha256": null,
+    "files": 1,
+    "nhc_status": "RESEARCH_TESTS_NOT_A_GENERIC_PROOF",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "gauge_gap_tests.py"
+          ]
+        }
+      ],
+      "execution_kind": "CORE_REGRESSION",
+      "note": "Original CORE/YM tests and archived-data analysis. Accepted per-task certificates remain scoped."
+    }
+  },
+  {
+    "id": "ym14_core",
+    "ym_number": 14,
+    "origin": "CORE",
+    "source_state": "PRESERVED",
+    "archive_name": null,
+    "archive_sha256": null,
+    "files": 1,
+    "nhc_status": "RESEARCH_TESTS_NOT_A_GENERIC_PROOF",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "gauge_stability_tests.py"
+          ]
+        }
+      ],
+      "execution_kind": "CORE_REGRESSION",
+      "note": "Original CORE/YM tests and archived-data analysis. Accepted per-task certificates remain scoped."
+    }
+  },
+  {
+    "id": "ym15_core",
+    "ym_number": 15,
+    "origin": "CORE",
+    "source_state": "PRESERVED",
+    "archive_name": null,
+    "archive_sha256": null,
+    "files": 2,
+    "nhc_status": "RESEARCH_TESTS_NOT_A_GENERIC_PROOF",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "atlas_decimation_tests.py",
+            "@atlas"
+          ]
+        },
+        {
+          "argv": [
+            "@python",
+            "ks_loop_tests.py"
+          ]
+        }
+      ],
+      "execution_kind": "CORE_REGRESSION",
+      "note": "Original CORE/YM tests and archived-data analysis. Accepted per-task certificates remain scoped."
+    }
+  },
+  {
+    "id": "ym16_core",
+    "ym_number": 16,
+    "origin": "CORE",
+    "source_state": "PRESERVED",
+    "archive_name": null,
+    "archive_sha256": null,
+    "files": 2,
+    "nhc_status": "RESEARCH_TESTS_NOT_A_GENERIC_PROOF",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "atlas_multiscale_tests.py",
+            "@atlas"
+          ]
+        },
+        {
+          "argv": [
+            "@python",
+            "ks_pair_tests.py"
+          ]
+        }
+      ],
+      "execution_kind": "CORE_REGRESSION",
+      "note": "Original CORE/YM tests and archived-data analysis. Accepted per-task certificates remain scoped."
+    }
+  },
+  {
+    "id": "ym17_core",
+    "ym_number": 17,
+    "origin": "CORE",
+    "source_state": "PRESERVED",
+    "archive_name": null,
+    "archive_sha256": null,
+    "files": 2,
+    "nhc_status": "RESEARCH_TESTS_NOT_A_GENERIC_PROOF",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "atlas_gauge_block_tests.py",
+            "@atlas"
+          ]
+        },
+        {
+          "argv": [
+            "@python",
+            "ks_ladder_tests.py"
+          ]
+        }
+      ],
+      "execution_kind": "CORE_REGRESSION",
+      "note": "Original CORE/YM tests and archived-data analysis. Accepted per-task certificates remain scoped."
+    }
+  },
+  {
+    "id": "ym18_core",
+    "ym_number": 18,
+    "origin": "CORE",
+    "source_state": "PRESERVED",
+    "archive_name": null,
+    "archive_sha256": null,
+    "files": 2,
+    "nhc_status": "RESEARCH_TESTS_NOT_A_GENERIC_PROOF",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "tree_gauge_tests.py",
+            "@atlas"
+          ]
+        },
+        {
+          "argv": [
+            "@python",
+            "ks_bouquet_tests.py"
+          ]
+        }
+      ],
+      "execution_kind": "CORE_REGRESSION",
+      "note": "Original CORE/YM tests and archived-data analysis. Accepted per-task certificates remain scoped."
+    }
+  },
+  {
+    "id": "ym19_core",
+    "ym_number": 19,
+    "origin": "CORE",
+    "source_state": "PRESERVED",
+    "archive_name": null,
+    "archive_sha256": null,
+    "files": 1,
+    "nhc_status": "RESEARCH_TESTS_NOT_A_GENERIC_PROOF",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "tree_locality_tests.py",
+            "@atlas"
+          ]
+        }
+      ],
+      "execution_kind": "CORE_REGRESSION",
+      "note": "Original CORE/YM tests and archived-data analysis. Accepted per-task certificates remain scoped."
+    }
+  },
+  {
+    "id": "ym20_core",
+    "ym_number": 20,
+    "origin": "CORE",
+    "source_state": "PRESERVED",
+    "archive_name": null,
+    "archive_sha256": null,
+    "files": 1,
+    "nhc_status": "RESEARCH_TESTS_NOT_A_GENERIC_PROOF",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "forest_gauge_tests.py",
+            "@atlas"
+          ]
+        }
+      ],
+      "execution_kind": "CORE_REGRESSION",
+      "note": "Original CORE/YM tests and archived-data analysis. Accepted per-task certificates remain scoped."
+    }
+  },
+  {
+    "id": "ym21_core",
+    "ym_number": 21,
+    "origin": "CORE",
+    "source_state": "PRESERVED",
+    "archive_name": null,
+    "archive_sha256": null,
+    "files": 2,
+    "nhc_status": "RESEARCH_TESTS_NOT_A_GENERIC_PROOF",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "gauge_parent_tests.py"
+          ]
+        },
+        {
+          "argv": [
+            "@python",
+            "gauge_parent_volume_tests.py",
+            "@atlas"
+          ]
+        }
+      ],
+      "execution_kind": "CORE_REGRESSION",
+      "note": "Original CORE/YM tests and archived-data analysis. Accepted per-task certificates remain scoped."
+    }
+  },
+  {
+    "id": "ym22_core",
+    "ym_number": 22,
+    "origin": "CORE",
+    "source_state": "PRESERVED",
+    "archive_name": null,
+    "archive_sha256": null,
+    "files": 1,
+    "nhc_status": "RESEARCH_TESTS_NOT_A_GENERIC_PROOF",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "gauge_vacuum2_tests.py",
+            "@atlas"
+          ]
+        }
+      ],
+      "execution_kind": "CORE_REGRESSION",
+      "note": "Original CORE/YM tests and archived-data analysis. Accepted per-task certificates remain scoped."
+    }
+  },
+  {
+    "id": "ym23_core",
+    "ym_number": 23,
+    "origin": "CORE",
+    "source_state": "PRESERVED",
+    "archive_name": null,
+    "archive_sha256": null,
+    "files": 1,
+    "nhc_status": "RESEARCH_TESTS_NOT_A_GENERIC_PROOF",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "vacuum_series_tests.py"
+          ]
+        }
+      ],
+      "execution_kind": "CORE_REGRESSION",
+      "note": "Original CORE/YM tests and archived-data analysis. Accepted per-task certificates remain scoped."
+    }
+  },
+  {
+    "id": "ym24_core",
+    "ym_number": 24,
+    "origin": "CORE",
+    "source_state": "PRESERVED",
+    "archive_name": null,
+    "archive_sha256": null,
+    "files": 1,
+    "nhc_status": "RESEARCH_TESTS_NOT_A_GENERIC_PROOF",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "gauge_local_vacuum_tests.py",
+            "@atlas"
+          ]
+        }
+      ],
+      "execution_kind": "CORE_REGRESSION",
+      "note": "Original CORE/YM tests and archived-data analysis. Accepted per-task certificates remain scoped."
+    }
+  },
+  {
+    "id": "ym25_core",
+    "ym_number": 25,
+    "origin": "CORE",
+    "source_state": "PRESERVED",
+    "archive_name": null,
+    "archive_sha256": null,
+    "files": 1,
+    "nhc_status": "RESEARCH_TESTS_NOT_A_GENERIC_PROOF",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "gauge_vacuum_continue_tests.py"
+          ]
+        }
+      ],
+      "execution_kind": "CORE_REGRESSION",
+      "note": "Original CORE/YM tests and archived-data analysis. Accepted per-task certificates remain scoped."
+    }
+  },
+  {
+    "id": "ym26_core",
+    "ym_number": 26,
+    "origin": "CORE",
+    "source_state": "PRESERVED",
+    "archive_name": null,
+    "archive_sha256": null,
+    "files": 1,
+    "nhc_status": "RESEARCH_TESTS_NOT_A_GENERIC_PROOF",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "gauge_vacuum_inverse_tests.py"
+          ]
+        }
+      ],
+      "execution_kind": "CORE_REGRESSION",
+      "note": "Original CORE/YM tests and archived-data analysis. Accepted per-task certificates remain scoped."
+    }
+  },
+  {
+    "id": "ym27_core",
+    "ym_number": 27,
+    "origin": "CORE",
+    "source_state": "PRESERVED",
+    "archive_name": null,
+    "archive_sha256": null,
+    "files": 1,
+    "nhc_status": "RESEARCH_TESTS_NOT_A_GENERIC_PROOF",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "gauge_vacuum_path_tests.py"
+          ]
+        }
+      ],
+      "execution_kind": "CORE_REGRESSION",
+      "note": "Original CORE/YM tests and archived-data analysis. Accepted per-task certificates remain scoped."
+    }
+  },
+  {
+    "id": "ym28_core",
+    "ym_number": 28,
+    "origin": "CORE",
+    "source_state": "PRESERVED",
+    "archive_name": null,
+    "archive_sha256": null,
+    "files": 1,
+    "nhc_status": "RESEARCH_TESTS_NOT_A_GENERIC_PROOF",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "gauge_dual_norm_tests.py"
+          ]
+        }
+      ],
+      "execution_kind": "CORE_REGRESSION",
+      "note": "Original CORE/YM tests and archived-data analysis. Accepted per-task certificates remain scoped."
+    }
+  },
+  {
+    "id": "ym29_core",
+    "ym_number": 29,
+    "origin": "CORE",
+    "source_state": "PRESERVED",
+    "archive_name": null,
+    "archive_sha256": null,
+    "files": 1,
+    "nhc_status": "RESEARCH_TESTS_NOT_A_GENERIC_PROOF",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "gauge_direct_hessian_tests.py"
+          ]
+        }
+      ],
+      "execution_kind": "CORE_REGRESSION",
+      "note": "Original CORE/YM tests and archived-data analysis. Accepted per-task certificates remain scoped."
+    }
+  },
+  {
+    "id": "ym30_core",
+    "ym_number": 30,
+    "origin": "CORE",
+    "source_state": "PRESERVED",
+    "archive_name": null,
+    "archive_sha256": null,
+    "files": 1,
+    "nhc_status": "RESEARCH_TESTS_NOT_A_GENERIC_PROOF",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "collective_tests.py",
+            "@atlas"
+          ]
+        }
+      ],
+      "execution_kind": "CORE_REGRESSION",
+      "note": "Original CORE/YM tests and archived-data analysis. Accepted per-task certificates remain scoped."
+    }
+  },
+  {
+    "id": "ym31_core",
+    "ym_number": 31,
+    "origin": "CORE",
+    "source_state": "PRESERVED",
+    "archive_name": null,
+    "archive_sha256": null,
+    "files": 2,
+    "nhc_status": "RESEARCH_TESTS_NOT_A_GENERIC_PROOF",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "matrix_valley_tests.py",
+            "@atlas"
+          ]
+        },
+        {
+          "argv": [
+            "@python",
+            "cochain_tests.py"
+          ]
+        }
+      ],
+      "execution_kind": "CORE_REGRESSION",
+      "note": "Original CORE/YM tests and archived-data analysis. Accepted per-task certificates remain scoped."
+    }
+  },
+  {
+    "id": "ym32_core",
+    "ym_number": 32,
+    "origin": "CORE",
+    "source_state": "PRESERVED",
+    "archive_name": null,
+    "archive_sha256": null,
+    "files": 1,
+    "nhc_status": "RESEARCH_TESTS_NOT_A_GENERIC_PROOF",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "flat_words_tests.py",
+            "@atlas"
+          ]
+        }
+      ],
+      "execution_kind": "CORE_REGRESSION",
+      "note": "Original CORE/YM tests and archived-data analysis. Accepted per-task certificates remain scoped."
+    }
+  },
+  {
+    "id": "ym33_core",
+    "ym_number": 33,
+    "origin": "CORE",
+    "source_state": "PRESERVED",
+    "archive_name": null,
+    "archive_sha256": null,
+    "files": 1,
+    "nhc_status": "RESEARCH_TESTS_NOT_A_GENERIC_PROOF",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "ym33_torus_tests.py"
+          ]
+        }
+      ],
+      "execution_kind": "CORE_REGRESSION",
+      "note": "Original CORE/YM tests and archived-data analysis. Accepted per-task certificates remain scoped."
+    }
+  },
+  {
+    "id": "ym34_core",
+    "ym_number": 34,
+    "origin": "CORE",
+    "source_state": "PRESERVED",
+    "archive_name": null,
+    "archive_sha256": null,
+    "files": 1,
+    "nhc_status": "RESEARCH_TESTS_NOT_A_GENERIC_PROOF",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "ym34_local_tests.py"
+          ]
+        }
+      ],
+      "execution_kind": "CORE_REGRESSION",
+      "note": "Original CORE/YM tests and archived-data analysis. Accepted per-task certificates remain scoped."
+    }
+  },
+  {
+    "id": "ym35_core",
+    "ym_number": 35,
+    "origin": "CORE",
+    "source_state": "PRESERVED",
+    "archive_name": null,
+    "archive_sha256": null,
+    "files": 1,
+    "nhc_status": "RESEARCH_TESTS_NOT_A_GENERIC_PROOF",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "ym35_volume_tests.py"
+          ]
+        }
+      ],
+      "execution_kind": "CORE_REGRESSION",
+      "note": "Original CORE/YM tests and archived-data analysis. Accepted per-task certificates remain scoped."
+    }
+  },
+  {
+    "id": "ym36_core",
+    "ym_number": 36,
+    "origin": "CORE",
+    "source_state": "PRESERVED",
+    "archive_name": null,
+    "archive_sha256": null,
+    "files": 1,
+    "nhc_status": "RESEARCH_TESTS_NOT_A_GENERIC_PROOF",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "ym36_pair_tests.py"
+          ]
+        }
+      ],
+      "execution_kind": "CORE_REGRESSION",
+      "note": "Original CORE/YM tests and archived-data analysis. Accepted per-task certificates remain scoped."
+    }
+  },
+  {
+    "id": "ym37_core",
+    "ym_number": 37,
+    "origin": "CORE",
+    "source_state": "PRESERVED",
+    "archive_name": null,
+    "archive_sha256": null,
+    "files": 1,
+    "nhc_status": "RESEARCH_TESTS_NOT_A_GENERIC_PROOF",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "ym37_collective_tests.py"
+          ]
+        }
+      ],
+      "execution_kind": "CORE_REGRESSION",
+      "note": "Original CORE/YM tests and archived-data analysis. Accepted per-task certificates remain scoped."
+    }
+  },
+  {
+    "id": "ym38_core",
+    "ym_number": 38,
+    "origin": "CORE",
+    "source_state": "PRESERVED",
+    "archive_name": null,
+    "archive_sha256": null,
+    "files": 1,
+    "nhc_status": "RESEARCH_TESTS_NOT_A_GENERIC_PROOF",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "ym38/controls.py"
+          ]
+        }
+      ],
+      "execution_kind": "ARCHIVED_DATA_REANALYSIS",
+      "note": "Original CORE/YM tests and archived-data analysis. Accepted per-task certificates remain scoped."
+    }
+  },
+  {
+    "id": "ym39_core",
+    "ym_number": 39,
+    "origin": "CORE",
+    "source_state": "PRESERVED",
+    "archive_name": null,
+    "archive_sha256": null,
+    "files": 1,
+    "nhc_status": "RESEARCH_TESTS_NOT_A_GENERIC_PROOF",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "ym39/controls.py"
+          ]
+        }
+      ],
+      "execution_kind": "ARCHIVED_DATA_REANALYSIS",
+      "note": "Original CORE/YM tests and archived-data analysis. Accepted per-task certificates remain scoped."
+    }
+  },
+  {
+    "id": "ym40_variational_controls",
+    "ym_number": 40,
+    "origin": "CORE",
+    "source_state": "PRESERVED",
+    "archive_name": null,
+    "archive_sha256": null,
+    "files": 2,
+    "nhc_status": "RESEARCH_TESTS_NOT_A_GENERIC_PROOF",
+    "plan": {
+      "cwd": "ym40",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "analyze.py"
+          ]
+        },
+        {
+          "argv": [
+            "c++",
+            "-O2",
+            "-std=c++17",
+            "basis.cpp",
+            "-o",
+            "check_basis"
+          ]
+        },
+        {
+          "argv": [
+            "./check_basis",
+            "4",
+            "12",
+            "4040",
+            "0",
+            "0",
+            "check",
+            "2.35"
+          ]
+        }
+      ],
+      "products": [
+        "check_basis"
+      ],
+      "execution_kind": "CORE_REGRESSION",
+      "note": "Finite numerical variational and gauge-invariance controls from the YM40 branch."
+    }
+  },
+  {
+    "id": "ym49_core",
+    "ym_number": 49,
+    "origin": "CORE",
+    "source_state": "PRESERVED",
+    "archive_name": null,
+    "archive_sha256": null,
+    "files": 2,
+    "nhc_status": "RESEARCH_TESTS_NOT_A_GENERIC_PROOF",
+    "plan": {
+      "cwd": ".",
+      "steps": [
+        {
+          "argv": [
+            "@python",
+            "ym_search/search.py"
+          ]
+        },
+        {
+          "argv": [
+            "@python",
+            "ym_search/check_search.py"
+          ]
+        }
+      ],
+      "execution_kind": "ARCHIVED_DATA_REANALYSIS",
+      "note": "Original CORE/YM tests and archived-data analysis. Accepted per-task certificates remain scoped."
+    }
+  }
+]

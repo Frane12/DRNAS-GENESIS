@@ -1,0 +1,48 @@
+{
+  "module": "ym60_reproducible",
+  "archive_sha256": "8524b5bbcd8714086d27d1ede351bf0631204682071287e23dbed17f55750013",
+  "status": "UNKNOWN",
+  "physical_validation": false,
+  "verified_claims": [],
+  "nhc": {
+    "state": "NO_GENERAL_RESEARCH_VERIFIER"
+  },
+  "nemesis": {
+    "state": "NO_GENERAL_RESEARCH_CHALLENGE"
+  },
+  "stages": [
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "automaton.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.06454558199993699,
+      "log": "stage_00.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "verify.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.315669034000166,
+      "log": "stage_01.log"
+    }
+  ],
+  "execution_kind": "RESEARCH_REPLAY",
+  "research_state": "COMPLETED",
+  "fresh_products": [
+    {
+      "path": "ym60/certificate.json",
+      "sha256": "d84f895c0e4e3b273d2672313687fd69cb7fa74c3a73eb31c83da7a0970bab0e",
+      "bytes": 7887,
+      "changed_bytes": false
+    }
+  ],
+  "retained_inputs": "Original archived inputs are present; prior outputs are never NHC evidence.",
+  "integration_version": "0.31.0",
+  "request_sha256": "95bd1712c936664eddad8f807fe7ef9c18d637d57df9c1ed5fd619fa260f5505",
+  "elapsed_s": 0.39159376099996734,
+  "work": "/workspace/scratch/29260dd54a60/validation/ym_panel/ym60_reproducible/runs/20261128T114050_8b400e00"
+}

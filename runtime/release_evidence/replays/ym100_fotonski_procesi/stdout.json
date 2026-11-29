@@ -1,0 +1,72 @@
+{
+  "module": "ym100_fotonski_procesi",
+  "archive_sha256": "588fe7a37160308b70bd3a67fd47aa2bfb39db239316ef3863d58db9ba884021",
+  "status": "UNKNOWN",
+  "physical_validation": false,
+  "verified_claims": [],
+  "nhc": {
+    "state": "NO_GENERAL_RESEARCH_VERIFIER"
+  },
+  "nemesis": {
+    "state": "NO_GENERAL_RESEARCH_CHALLENGE"
+  },
+  "stages": [
+    {
+      "argv": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "ym100.cpp",
+        "-o",
+        "ym100"
+      ],
+      "returncode": 0,
+      "seconds": 0.46544804399991335,
+      "log": "stage_00.log"
+    },
+    {
+      "argv": [
+        "./ym100"
+      ],
+      "returncode": 0,
+      "seconds": 0.004105952000372781,
+      "log": "stage_01.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "verify.py"
+      ],
+      "returncode": 0,
+      "seconds": 1.3252499509999325,
+      "log": "stage_02.log"
+    }
+  ],
+  "execution_kind": "RESEARCH_REPLAY",
+  "research_state": "COMPLETED",
+  "fresh_products": [
+    {
+      "path": "actions.csv",
+      "sha256": "f0511fdbd1e76b980cfec943d5e2dbef8f6e8c9dddd2dc14c24d6a9185c6ae7c",
+      "bytes": 18410,
+      "changed_bytes": false
+    },
+    {
+      "path": "ym100",
+      "sha256": "6d92c066e785238388c9e45f8526c0fe732600649f66192fb4aface714ae0ffe",
+      "bytes": 17528,
+      "changed_bytes": true
+    },
+    {
+      "path": "results.json",
+      "sha256": "0e1dadce7c4ae13214a9d782bfabbdb7e9af655c61861408406d8b0e87e85b30",
+      "bytes": 76891,
+      "changed_bytes": false
+    }
+  ],
+  "retained_inputs": "Original archived inputs are present; prior outputs are never NHC evidence.",
+  "integration_version": "0.31.0",
+  "request_sha256": "82908d8c5fc01c45730af71e142807d43264633a7de8c40751073f23e8b2b91e",
+  "elapsed_s": 1.8063728879997143,
+  "work": "/workspace/scratch/29260dd54a60/validation/ym_panel/ym100_fotonski_procesi/runs/20261128T113847_a88df051"
+}

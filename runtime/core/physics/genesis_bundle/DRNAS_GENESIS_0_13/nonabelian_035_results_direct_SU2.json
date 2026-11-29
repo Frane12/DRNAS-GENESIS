@@ -1,0 +1,2020 @@
+{
+  "part": "direct",
+  "group": "SU2",
+  "passed": 346,
+  "total": 346,
+  "seconds": 2.403738437999891,
+  "categories": {
+    "fixed_synthesis": {
+      "passed": 8,
+      "total": 8
+    },
+    "certificate_mutation": {
+      "passed": 72,
+      "total": 72
+    },
+    "nemesis": {
+      "passed": 72,
+      "total": 72
+    },
+    "witness_mutation": {
+      "passed": 72,
+      "total": 72
+    },
+    "schema_binding": {
+      "passed": 32,
+      "total": 32
+    },
+    "valid_check": {
+      "passed": 8,
+      "total": 8
+    },
+    "wrong_task": {
+      "passed": 8,
+      "total": 8
+    },
+    "symbolic_family": {
+      "passed": 2,
+      "total": 2
+    },
+    "family_mutation": {
+      "passed": 54,
+      "total": 54
+    },
+    "family_schema_binding": {
+      "passed": 8,
+      "total": 8
+    },
+    "family_specialization": {
+      "passed": 6,
+      "total": 6
+    },
+    "invalid_task": {
+      "passed": 4,
+      "total": 4
+    }
+  },
+  "examples": {
+    "SU2/4/2/3": {
+      "task": {
+        "group": "SU2",
+        "dimension": 4,
+        "mode": "synthesize",
+        "coupling": "2/3"
+      },
+      "certificate": {
+        "task_sha256": "f69a81e1368041e4e0f7bcbffad6ed35357703bcc28219ed8aa538aa354456ed",
+        "status": "YM_PAIR_CERTIFIED",
+        "tensor": [
+          "1",
+          "-1",
+          "2/3"
+        ],
+        "action": [
+          "1/2",
+          "-1",
+          "1/2",
+          "2/3",
+          "-2/3",
+          "2/9"
+        ],
+        "ranks": [
+          2,
+          5
+        ]
+      }
+    },
+    "SU2/2/symbolic": {
+      "task": {
+        "group": "SU2",
+        "dimension": 2,
+        "mode": "family"
+      },
+      "certificate": {
+        "task_sha256": "5f115423c13ab71035e719a3f3cea381c12cd1567965474b05bc5576f627c091",
+        "status": "YM_FAMILY_CERTIFIED",
+        "tensor_family": [
+          [
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "-1",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "0"
+          ]
+        ],
+        "action_family": [
+          [
+            "1/2",
+            "0",
+            "0"
+          ],
+          [
+            "-1",
+            "0",
+            "0"
+          ],
+          [
+            "1/2",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "-1",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1/2"
+          ]
+        ]
+      }
+    },
+    "SU2/4/symbolic": {
+      "task": {
+        "group": "SU2",
+        "dimension": 4,
+        "mode": "family"
+      },
+      "certificate": {
+        "task_sha256": "c88cd61fe13520d79094eb133e06a92c88673b27e9cb37b04a9501b0d38cc191",
+        "status": "YM_FAMILY_CERTIFIED",
+        "tensor_family": [
+          [
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "-1",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "0"
+          ]
+        ],
+        "action_family": [
+          [
+            "1/2",
+            "0",
+            "0"
+          ],
+          [
+            "-1",
+            "0",
+            "0"
+          ],
+          [
+            "1/2",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "-1",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1/2"
+          ]
+        ]
+      }
+    }
+  },
+  "rows": [
+    {
+      "category": "fixed_synthesis",
+      "name": "SU2/2/0",
+      "ok": true,
+      "seconds": 0.14047772100002476
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/2/0/tensor/0",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/2/0/tensor/0",
+      "ok": true,
+      "tested_points": 1
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/2/0/tensor/0",
+      "ok": true
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/2/0/tensor/1",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/2/0/tensor/1",
+      "ok": true,
+      "tested_points": 1
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/2/0/tensor/1",
+      "ok": true
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/2/0/tensor/2",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/2/0/tensor/2",
+      "ok": true,
+      "tested_points": 1
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/2/0/tensor/2",
+      "ok": true
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/2/0/action/0",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/2/0/action/0",
+      "ok": true,
+      "tested_points": 2
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/2/0/action/0",
+      "ok": true
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/2/0/action/1",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/2/0/action/1",
+      "ok": true,
+      "tested_points": 1
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/2/0/action/1",
+      "ok": true
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/2/0/action/2",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/2/0/action/2",
+      "ok": true,
+      "tested_points": 2
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/2/0/action/2",
+      "ok": true
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/2/0/action/3",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/2/0/action/3",
+      "ok": true,
+      "tested_points": 1
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/2/0/action/3",
+      "ok": true
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/2/0/action/4",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/2/0/action/4",
+      "ok": true,
+      "tested_points": 1
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/2/0/action/4",
+      "ok": true
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/2/0/action/5",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/2/0/action/5",
+      "ok": true,
+      "tested_points": 1
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/2/0/action/5",
+      "ok": true
+    },
+    {
+      "category": "schema_binding",
+      "name": "SU2/2/0/ranks/[2, 4]",
+      "ok": true
+    },
+    {
+      "category": "schema_binding",
+      "name": "SU2/2/0/task_sha256/0000000000000000000000000000000000000000000000000000000000000000",
+      "ok": true
+    },
+    {
+      "category": "schema_binding",
+      "name": "SU2/2/0/assertion/mass gap proved",
+      "ok": true
+    },
+    {
+      "category": "schema_binding",
+      "name": "SU2/2/0/ranks/[True, 5]",
+      "ok": true
+    },
+    {
+      "category": "valid_check",
+      "name": "SU2/2/0",
+      "ok": true
+    },
+    {
+      "category": "wrong_task",
+      "name": "SU2/2/0",
+      "ok": true
+    },
+    {
+      "category": "fixed_synthesis",
+      "name": "SU2/4/0",
+      "ok": true,
+      "seconds": 0.07103315799940901
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/4/0/tensor/0",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/4/0/tensor/0",
+      "ok": true,
+      "tested_points": 1
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/4/0/tensor/0",
+      "ok": true
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/4/0/tensor/1",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/4/0/tensor/1",
+      "ok": true,
+      "tested_points": 1
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/4/0/tensor/1",
+      "ok": true
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/4/0/tensor/2",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/4/0/tensor/2",
+      "ok": true,
+      "tested_points": 1
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/4/0/tensor/2",
+      "ok": true
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/4/0/action/0",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/4/0/action/0",
+      "ok": true,
+      "tested_points": 2
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/4/0/action/0",
+      "ok": true
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/4/0/action/1",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/4/0/action/1",
+      "ok": true,
+      "tested_points": 1
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/4/0/action/1",
+      "ok": true
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/4/0/action/2",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/4/0/action/2",
+      "ok": true,
+      "tested_points": 2
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/4/0/action/2",
+      "ok": true
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/4/0/action/3",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/4/0/action/3",
+      "ok": true,
+      "tested_points": 1
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/4/0/action/3",
+      "ok": true
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/4/0/action/4",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/4/0/action/4",
+      "ok": true,
+      "tested_points": 1
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/4/0/action/4",
+      "ok": true
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/4/0/action/5",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/4/0/action/5",
+      "ok": true,
+      "tested_points": 1
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/4/0/action/5",
+      "ok": true
+    },
+    {
+      "category": "schema_binding",
+      "name": "SU2/4/0/ranks/[2, 4]",
+      "ok": true
+    },
+    {
+      "category": "schema_binding",
+      "name": "SU2/4/0/task_sha256/0000000000000000000000000000000000000000000000000000000000000000",
+      "ok": true
+    },
+    {
+      "category": "schema_binding",
+      "name": "SU2/4/0/assertion/mass gap proved",
+      "ok": true
+    },
+    {
+      "category": "schema_binding",
+      "name": "SU2/4/0/ranks/[True, 5]",
+      "ok": true
+    },
+    {
+      "category": "valid_check",
+      "name": "SU2/4/0",
+      "ok": true
+    },
+    {
+      "category": "wrong_task",
+      "name": "SU2/4/0",
+      "ok": true
+    },
+    {
+      "category": "fixed_synthesis",
+      "name": "SU2/2/2/3",
+      "ok": true,
+      "seconds": 0.11558755299938639
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/2/2/3/tensor/0",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/2/2/3/tensor/0",
+      "ok": true,
+      "tested_points": 1
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/2/2/3/tensor/0",
+      "ok": true
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/2/2/3/tensor/1",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/2/2/3/tensor/1",
+      "ok": true,
+      "tested_points": 1
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/2/2/3/tensor/1",
+      "ok": true
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/2/2/3/tensor/2",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/2/2/3/tensor/2",
+      "ok": true,
+      "tested_points": 1
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/2/2/3/tensor/2",
+      "ok": true
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/2/2/3/action/0",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/2/2/3/action/0",
+      "ok": true,
+      "tested_points": 1
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/2/2/3/action/0",
+      "ok": true
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/2/2/3/action/1",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/2/2/3/action/1",
+      "ok": true,
+      "tested_points": 1
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/2/2/3/action/1",
+      "ok": true
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/2/2/3/action/2",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/2/2/3/action/2",
+      "ok": true,
+      "tested_points": 1
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/2/2/3/action/2",
+      "ok": true
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/2/2/3/action/3",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/2/2/3/action/3",
+      "ok": true,
+      "tested_points": 1
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/2/2/3/action/3",
+      "ok": true
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/2/2/3/action/4",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/2/2/3/action/4",
+      "ok": true,
+      "tested_points": 1
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/2/2/3/action/4",
+      "ok": true
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/2/2/3/action/5",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/2/2/3/action/5",
+      "ok": true,
+      "tested_points": 1
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/2/2/3/action/5",
+      "ok": true
+    },
+    {
+      "category": "schema_binding",
+      "name": "SU2/2/2/3/ranks/[2, 4]",
+      "ok": true
+    },
+    {
+      "category": "schema_binding",
+      "name": "SU2/2/2/3/task_sha256/0000000000000000000000000000000000000000000000000000000000000000",
+      "ok": true
+    },
+    {
+      "category": "schema_binding",
+      "name": "SU2/2/2/3/assertion/mass gap proved",
+      "ok": true
+    },
+    {
+      "category": "schema_binding",
+      "name": "SU2/2/2/3/ranks/[True, 5]",
+      "ok": true
+    },
+    {
+      "category": "valid_check",
+      "name": "SU2/2/2/3",
+      "ok": true
+    },
+    {
+      "category": "wrong_task",
+      "name": "SU2/2/2/3",
+      "ok": true
+    },
+    {
+      "category": "fixed_synthesis",
+      "name": "SU2/4/2/3",
+      "ok": true,
+      "seconds": 0.07363041000007797
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/4/2/3/tensor/0",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/4/2/3/tensor/0",
+      "ok": true,
+      "tested_points": 1
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/4/2/3/tensor/0",
+      "ok": true
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/4/2/3/tensor/1",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/4/2/3/tensor/1",
+      "ok": true,
+      "tested_points": 1
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/4/2/3/tensor/1",
+      "ok": true
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/4/2/3/tensor/2",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/4/2/3/tensor/2",
+      "ok": true,
+      "tested_points": 1
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/4/2/3/tensor/2",
+      "ok": true
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/4/2/3/action/0",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/4/2/3/action/0",
+      "ok": true,
+      "tested_points": 1
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/4/2/3/action/0",
+      "ok": true
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/4/2/3/action/1",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/4/2/3/action/1",
+      "ok": true,
+      "tested_points": 1
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/4/2/3/action/1",
+      "ok": true
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/4/2/3/action/2",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/4/2/3/action/2",
+      "ok": true,
+      "tested_points": 1
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/4/2/3/action/2",
+      "ok": true
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/4/2/3/action/3",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/4/2/3/action/3",
+      "ok": true,
+      "tested_points": 1
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/4/2/3/action/3",
+      "ok": true
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/4/2/3/action/4",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/4/2/3/action/4",
+      "ok": true,
+      "tested_points": 1
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/4/2/3/action/4",
+      "ok": true
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/4/2/3/action/5",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/4/2/3/action/5",
+      "ok": true,
+      "tested_points": 1
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/4/2/3/action/5",
+      "ok": true
+    },
+    {
+      "category": "schema_binding",
+      "name": "SU2/4/2/3/ranks/[2, 4]",
+      "ok": true
+    },
+    {
+      "category": "schema_binding",
+      "name": "SU2/4/2/3/task_sha256/0000000000000000000000000000000000000000000000000000000000000000",
+      "ok": true
+    },
+    {
+      "category": "schema_binding",
+      "name": "SU2/4/2/3/assertion/mass gap proved",
+      "ok": true
+    },
+    {
+      "category": "schema_binding",
+      "name": "SU2/4/2/3/ranks/[True, 5]",
+      "ok": true
+    },
+    {
+      "category": "valid_check",
+      "name": "SU2/4/2/3",
+      "ok": true
+    },
+    {
+      "category": "wrong_task",
+      "name": "SU2/4/2/3",
+      "ok": true
+    },
+    {
+      "category": "fixed_synthesis",
+      "name": "SU2/2/-5/4",
+      "ok": true,
+      "seconds": 0.12974550800026918
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/2/-5/4/tensor/0",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/2/-5/4/tensor/0",
+      "ok": true,
+      "tested_points": 1
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/2/-5/4/tensor/0",
+      "ok": true
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/2/-5/4/tensor/1",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/2/-5/4/tensor/1",
+      "ok": true,
+      "tested_points": 1
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/2/-5/4/tensor/1",
+      "ok": true
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/2/-5/4/tensor/2",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/2/-5/4/tensor/2",
+      "ok": true,
+      "tested_points": 1
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/2/-5/4/tensor/2",
+      "ok": true
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/2/-5/4/action/0",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/2/-5/4/action/0",
+      "ok": true,
+      "tested_points": 1
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/2/-5/4/action/0",
+      "ok": true
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/2/-5/4/action/1",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/2/-5/4/action/1",
+      "ok": true,
+      "tested_points": 1
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/2/-5/4/action/1",
+      "ok": true
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/2/-5/4/action/2",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/2/-5/4/action/2",
+      "ok": true,
+      "tested_points": 1
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/2/-5/4/action/2",
+      "ok": true
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/2/-5/4/action/3",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/2/-5/4/action/3",
+      "ok": true,
+      "tested_points": 1
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/2/-5/4/action/3",
+      "ok": true
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/2/-5/4/action/4",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/2/-5/4/action/4",
+      "ok": true,
+      "tested_points": 1
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/2/-5/4/action/4",
+      "ok": true
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/2/-5/4/action/5",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/2/-5/4/action/5",
+      "ok": true,
+      "tested_points": 1
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/2/-5/4/action/5",
+      "ok": true
+    },
+    {
+      "category": "schema_binding",
+      "name": "SU2/2/-5/4/ranks/[2, 4]",
+      "ok": true
+    },
+    {
+      "category": "schema_binding",
+      "name": "SU2/2/-5/4/task_sha256/0000000000000000000000000000000000000000000000000000000000000000",
+      "ok": true
+    },
+    {
+      "category": "schema_binding",
+      "name": "SU2/2/-5/4/assertion/mass gap proved",
+      "ok": true
+    },
+    {
+      "category": "schema_binding",
+      "name": "SU2/2/-5/4/ranks/[True, 5]",
+      "ok": true
+    },
+    {
+      "category": "valid_check",
+      "name": "SU2/2/-5/4",
+      "ok": true
+    },
+    {
+      "category": "wrong_task",
+      "name": "SU2/2/-5/4",
+      "ok": true
+    },
+    {
+      "category": "fixed_synthesis",
+      "name": "SU2/4/-5/4",
+      "ok": true,
+      "seconds": 0.07429093699920486
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/4/-5/4/tensor/0",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/4/-5/4/tensor/0",
+      "ok": true,
+      "tested_points": 1
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/4/-5/4/tensor/0",
+      "ok": true
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/4/-5/4/tensor/1",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/4/-5/4/tensor/1",
+      "ok": true,
+      "tested_points": 1
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/4/-5/4/tensor/1",
+      "ok": true
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/4/-5/4/tensor/2",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/4/-5/4/tensor/2",
+      "ok": true,
+      "tested_points": 1
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/4/-5/4/tensor/2",
+      "ok": true
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/4/-5/4/action/0",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/4/-5/4/action/0",
+      "ok": true,
+      "tested_points": 1
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/4/-5/4/action/0",
+      "ok": true
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/4/-5/4/action/1",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/4/-5/4/action/1",
+      "ok": true,
+      "tested_points": 1
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/4/-5/4/action/1",
+      "ok": true
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/4/-5/4/action/2",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/4/-5/4/action/2",
+      "ok": true,
+      "tested_points": 1
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/4/-5/4/action/2",
+      "ok": true
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/4/-5/4/action/3",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/4/-5/4/action/3",
+      "ok": true,
+      "tested_points": 1
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/4/-5/4/action/3",
+      "ok": true
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/4/-5/4/action/4",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/4/-5/4/action/4",
+      "ok": true,
+      "tested_points": 1
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/4/-5/4/action/4",
+      "ok": true
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/4/-5/4/action/5",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/4/-5/4/action/5",
+      "ok": true,
+      "tested_points": 1
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/4/-5/4/action/5",
+      "ok": true
+    },
+    {
+      "category": "schema_binding",
+      "name": "SU2/4/-5/4/ranks/[2, 4]",
+      "ok": true
+    },
+    {
+      "category": "schema_binding",
+      "name": "SU2/4/-5/4/task_sha256/0000000000000000000000000000000000000000000000000000000000000000",
+      "ok": true
+    },
+    {
+      "category": "schema_binding",
+      "name": "SU2/4/-5/4/assertion/mass gap proved",
+      "ok": true
+    },
+    {
+      "category": "schema_binding",
+      "name": "SU2/4/-5/4/ranks/[True, 5]",
+      "ok": true
+    },
+    {
+      "category": "valid_check",
+      "name": "SU2/4/-5/4",
+      "ok": true
+    },
+    {
+      "category": "wrong_task",
+      "name": "SU2/4/-5/4",
+      "ok": true
+    },
+    {
+      "category": "fixed_synthesis",
+      "name": "SU2/2/3",
+      "ok": true,
+      "seconds": 0.11442502400041121
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/2/3/tensor/0",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/2/3/tensor/0",
+      "ok": true,
+      "tested_points": 1
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/2/3/tensor/0",
+      "ok": true
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/2/3/tensor/1",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/2/3/tensor/1",
+      "ok": true,
+      "tested_points": 1
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/2/3/tensor/1",
+      "ok": true
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/2/3/tensor/2",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/2/3/tensor/2",
+      "ok": true,
+      "tested_points": 1
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/2/3/tensor/2",
+      "ok": true
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/2/3/action/0",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/2/3/action/0",
+      "ok": true,
+      "tested_points": 1
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/2/3/action/0",
+      "ok": true
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/2/3/action/1",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/2/3/action/1",
+      "ok": true,
+      "tested_points": 1
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/2/3/action/1",
+      "ok": true
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/2/3/action/2",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/2/3/action/2",
+      "ok": true,
+      "tested_points": 1
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/2/3/action/2",
+      "ok": true
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/2/3/action/3",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/2/3/action/3",
+      "ok": true,
+      "tested_points": 1
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/2/3/action/3",
+      "ok": true
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/2/3/action/4",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/2/3/action/4",
+      "ok": true,
+      "tested_points": 1
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/2/3/action/4",
+      "ok": true
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/2/3/action/5",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/2/3/action/5",
+      "ok": true,
+      "tested_points": 1
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/2/3/action/5",
+      "ok": true
+    },
+    {
+      "category": "schema_binding",
+      "name": "SU2/2/3/ranks/[2, 4]",
+      "ok": true
+    },
+    {
+      "category": "schema_binding",
+      "name": "SU2/2/3/task_sha256/0000000000000000000000000000000000000000000000000000000000000000",
+      "ok": true
+    },
+    {
+      "category": "schema_binding",
+      "name": "SU2/2/3/assertion/mass gap proved",
+      "ok": true
+    },
+    {
+      "category": "schema_binding",
+      "name": "SU2/2/3/ranks/[True, 5]",
+      "ok": true
+    },
+    {
+      "category": "valid_check",
+      "name": "SU2/2/3",
+      "ok": true
+    },
+    {
+      "category": "wrong_task",
+      "name": "SU2/2/3",
+      "ok": true
+    },
+    {
+      "category": "fixed_synthesis",
+      "name": "SU2/4/3",
+      "ok": true,
+      "seconds": 0.0698247000000265
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/4/3/tensor/0",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/4/3/tensor/0",
+      "ok": true,
+      "tested_points": 1
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/4/3/tensor/0",
+      "ok": true
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/4/3/tensor/1",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/4/3/tensor/1",
+      "ok": true,
+      "tested_points": 1
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/4/3/tensor/1",
+      "ok": true
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/4/3/tensor/2",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/4/3/tensor/2",
+      "ok": true,
+      "tested_points": 1
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/4/3/tensor/2",
+      "ok": true
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/4/3/action/0",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/4/3/action/0",
+      "ok": true,
+      "tested_points": 1
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/4/3/action/0",
+      "ok": true
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/4/3/action/1",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/4/3/action/1",
+      "ok": true,
+      "tested_points": 1
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/4/3/action/1",
+      "ok": true
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/4/3/action/2",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/4/3/action/2",
+      "ok": true,
+      "tested_points": 1
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/4/3/action/2",
+      "ok": true
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/4/3/action/3",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/4/3/action/3",
+      "ok": true,
+      "tested_points": 1
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/4/3/action/3",
+      "ok": true
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/4/3/action/4",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/4/3/action/4",
+      "ok": true,
+      "tested_points": 1
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/4/3/action/4",
+      "ok": true
+    },
+    {
+      "category": "certificate_mutation",
+      "name": "SU2/4/3/action/5",
+      "ok": true
+    },
+    {
+      "category": "nemesis",
+      "name": "SU2/4/3/action/5",
+      "ok": true,
+      "tested_points": 1
+    },
+    {
+      "category": "witness_mutation",
+      "name": "SU2/4/3/action/5",
+      "ok": true
+    },
+    {
+      "category": "schema_binding",
+      "name": "SU2/4/3/ranks/[2, 4]",
+      "ok": true
+    },
+    {
+      "category": "schema_binding",
+      "name": "SU2/4/3/task_sha256/0000000000000000000000000000000000000000000000000000000000000000",
+      "ok": true
+    },
+    {
+      "category": "schema_binding",
+      "name": "SU2/4/3/assertion/mass gap proved",
+      "ok": true
+    },
+    {
+      "category": "schema_binding",
+      "name": "SU2/4/3/ranks/[True, 5]",
+      "ok": true
+    },
+    {
+      "category": "valid_check",
+      "name": "SU2/4/3",
+      "ok": true
+    },
+    {
+      "category": "wrong_task",
+      "name": "SU2/4/3",
+      "ok": true
+    },
+    {
+      "category": "symbolic_family",
+      "name": "SU2/2/symbolic",
+      "ok": true
+    },
+    {
+      "category": "family_mutation",
+      "name": "SU2/2/symbolic/tensor_family/0/0",
+      "ok": true
+    },
+    {
+      "category": "family_mutation",
+      "name": "SU2/2/symbolic/tensor_family/0/1",
+      "ok": true
+    },
+    {
+      "category": "family_mutation",
+      "name": "SU2/2/symbolic/tensor_family/0/2",
+      "ok": true
+    },
+    {
+      "category": "family_mutation",
+      "name": "SU2/2/symbolic/tensor_family/1/0",
+      "ok": true
+    },
+    {
+      "category": "family_mutation",
+      "name": "SU2/2/symbolic/tensor_family/1/1",
+      "ok": true
+    },
+    {
+      "category": "family_mutation",
+      "name": "SU2/2/symbolic/tensor_family/1/2",
+      "ok": true
+    },
+    {
+      "category": "family_mutation",
+      "name": "SU2/2/symbolic/tensor_family/2/0",
+      "ok": true
+    },
+    {
+      "category": "family_mutation",
+      "name": "SU2/2/symbolic/tensor_family/2/1",
+      "ok": true
+    },
+    {
+      "category": "family_mutation",
+      "name": "SU2/2/symbolic/tensor_family/2/2",
+      "ok": true
+    },
+    {
+      "category": "family_mutation",
+      "name": "SU2/2/symbolic/action_family/0/0",
+      "ok": true
+    },
+    {
+      "category": "family_mutation",
+      "name": "SU2/2/symbolic/action_family/0/1",
+      "ok": true
+    },
+    {
+      "category": "family_mutation",
+      "name": "SU2/2/symbolic/action_family/0/2",
+      "ok": true
+    },
+    {
+      "category": "family_mutation",
+      "name": "SU2/2/symbolic/action_family/1/0",
+      "ok": true
+    },
+    {
+      "category": "family_mutation",
+      "name": "SU2/2/symbolic/action_family/1/1",
+      "ok": true
+    },
+    {
+      "category": "family_mutation",
+      "name": "SU2/2/symbolic/action_family/1/2",
+      "ok": true
+    },
+    {
+      "category": "family_mutation",
+      "name": "SU2/2/symbolic/action_family/2/0",
+      "ok": true
+    },
+    {
+      "category": "family_mutation",
+      "name": "SU2/2/symbolic/action_family/2/1",
+      "ok": true
+    },
+    {
+      "category": "family_mutation",
+      "name": "SU2/2/symbolic/action_family/2/2",
+      "ok": true
+    },
+    {
+      "category": "family_mutation",
+      "name": "SU2/2/symbolic/action_family/3/0",
+      "ok": true
+    },
+    {
+      "category": "family_mutation",
+      "name": "SU2/2/symbolic/action_family/3/1",
+      "ok": true
+    },
+    {
+      "category": "family_mutation",
+      "name": "SU2/2/symbolic/action_family/3/2",
+      "ok": true
+    },
+    {
+      "category": "family_mutation",
+      "name": "SU2/2/symbolic/action_family/4/0",
+      "ok": true
+    },
+    {
+      "category": "family_mutation",
+      "name": "SU2/2/symbolic/action_family/4/1",
+      "ok": true
+    },
+    {
+      "category": "family_mutation",
+      "name": "SU2/2/symbolic/action_family/4/2",
+      "ok": true
+    },
+    {
+      "category": "family_mutation",
+      "name": "SU2/2/symbolic/action_family/5/0",
+      "ok": true
+    },
+    {
+      "category": "family_mutation",
+      "name": "SU2/2/symbolic/action_family/5/1",
+      "ok": true
+    },
+    {
+      "category": "family_mutation",
+      "name": "SU2/2/symbolic/action_family/5/2",
+      "ok": true
+    },
+    {
+      "category": "family_schema_binding",
+      "name": "SU2/2/symbolic/tensor_family",
+      "ok": true
+    },
+    {
+      "category": "family_schema_binding",
+      "name": "SU2/2/symbolic/action_family",
+      "ok": true
+    },
+    {
+      "category": "family_schema_binding",
+      "name": "SU2/2/symbolic/claim",
+      "ok": true
+    },
+    {
+      "category": "family_schema_binding",
+      "name": "SU2/2/symbolic/task_sha256",
+      "ok": true
+    },
+    {
+      "category": "family_specialization",
+      "name": "SU2/2/symbolic/7/11",
+      "ok": true
+    },
+    {
+      "category": "family_specialization",
+      "name": "SU2/2/symbolic/-9/7",
+      "ok": true
+    },
+    {
+      "category": "family_specialization",
+      "name": "SU2/2/symbolic/11",
+      "ok": true
+    },
+    {
+      "category": "symbolic_family",
+      "name": "SU2/4/symbolic",
+      "ok": true
+    },
+    {
+      "category": "family_mutation",
+      "name": "SU2/4/symbolic/tensor_family/0/0",
+      "ok": true
+    },
+    {
+      "category": "family_mutation",
+      "name": "SU2/4/symbolic/tensor_family/0/1",
+      "ok": true
+    },
+    {
+      "category": "family_mutation",
+      "name": "SU2/4/symbolic/tensor_family/0/2",
+      "ok": true
+    },
+    {
+      "category": "family_mutation",
+      "name": "SU2/4/symbolic/tensor_family/1/0",
+      "ok": true
+    },
+    {
+      "category": "family_mutation",
+      "name": "SU2/4/symbolic/tensor_family/1/1",
+      "ok": true
+    },
+    {
+      "category": "family_mutation",
+      "name": "SU2/4/symbolic/tensor_family/1/2",
+      "ok": true
+    },
+    {
+      "category": "family_mutation",
+      "name": "SU2/4/symbolic/tensor_family/2/0",
+      "ok": true
+    },
+    {
+      "category": "family_mutation",
+      "name": "SU2/4/symbolic/tensor_family/2/1",
+      "ok": true
+    },
+    {
+      "category": "family_mutation",
+      "name": "SU2/4/symbolic/tensor_family/2/2",
+      "ok": true
+    },
+    {
+      "category": "family_mutation",
+      "name": "SU2/4/symbolic/action_family/0/0",
+      "ok": true
+    },
+    {
+      "category": "family_mutation",
+      "name": "SU2/4/symbolic/action_family/0/1",
+      "ok": true
+    },
+    {
+      "category": "family_mutation",
+      "name": "SU2/4/symbolic/action_family/0/2",
+      "ok": true
+    },
+    {
+      "category": "family_mutation",
+      "name": "SU2/4/symbolic/action_family/1/0",
+      "ok": true
+    },
+    {
+      "category": "family_mutation",
+      "name": "SU2/4/symbolic/action_family/1/1",
+      "ok": true
+    },
+    {
+      "category": "family_mutation",
+      "name": "SU2/4/symbolic/action_family/1/2",
+      "ok": true
+    },
+    {
+      "category": "family_mutation",
+      "name": "SU2/4/symbolic/action_family/2/0",
+      "ok": true
+    },
+    {
+      "category": "family_mutation",
+      "name": "SU2/4/symbolic/action_family/2/1",
+      "ok": true
+    },
+    {
+      "category": "family_mutation",
+      "name": "SU2/4/symbolic/action_family/2/2",
+      "ok": true
+    },
+    {
+      "category": "family_mutation",
+      "name": "SU2/4/symbolic/action_family/3/0",
+      "ok": true
+    },
+    {
+      "category": "family_mutation",
+      "name": "SU2/4/symbolic/action_family/3/1",
+      "ok": true
+    },
+    {
+      "category": "family_mutation",
+      "name": "SU2/4/symbolic/action_family/3/2",
+      "ok": true
+    },
+    {
+      "category": "family_mutation",
+      "name": "SU2/4/symbolic/action_family/4/0",
+      "ok": true
+    },
+    {
+      "category": "family_mutation",
+      "name": "SU2/4/symbolic/action_family/4/1",
+      "ok": true
+    },
+    {
+      "category": "family_mutation",
+      "name": "SU2/4/symbolic/action_family/4/2",
+      "ok": true
+    },
+    {
+      "category": "family_mutation",
+      "name": "SU2/4/symbolic/action_family/5/0",
+      "ok": true
+    },
+    {
+      "category": "family_mutation",
+      "name": "SU2/4/symbolic/action_family/5/1",
+      "ok": true
+    },
+    {
+      "category": "family_mutation",
+      "name": "SU2/4/symbolic/action_family/5/2",
+      "ok": true
+    },
+    {
+      "category": "family_schema_binding",
+      "name": "SU2/4/symbolic/tensor_family",
+      "ok": true
+    },
+    {
+      "category": "family_schema_binding",
+      "name": "SU2/4/symbolic/action_family",
+      "ok": true
+    },
+    {
+      "category": "family_schema_binding",
+      "name": "SU2/4/symbolic/claim",
+      "ok": true
+    },
+    {
+      "category": "family_schema_binding",
+      "name": "SU2/4/symbolic/task_sha256",
+      "ok": true
+    },
+    {
+      "category": "family_specialization",
+      "name": "SU2/4/symbolic/7/11",
+      "ok": true
+    },
+    {
+      "category": "family_specialization",
+      "name": "SU2/4/symbolic/-9/7",
+      "ok": true
+    },
+    {
+      "category": "family_specialization",
+      "name": "SU2/4/symbolic/11",
+      "ok": true
+    },
+    {
+      "category": "invalid_task",
+      "name": "{'group': 'SU4', 'dimension': 4, 'mode': 'family'}",
+      "ok": true
+    },
+    {
+      "category": "invalid_task",
+      "name": "{'group': 'SU2', 'dimension': 3, 'mode': 'family'}",
+      "ok": true
+    },
+    {
+      "category": "invalid_task",
+      "name": "{'group': 'SU2', 'dimension': 4, 'mode': 'family', 'coupling': '1'}",
+      "ok": true
+    },
+    {
+      "category": "invalid_task",
+      "name": "{'group': 'SU2', 'dimension': 4, 'mode': 'synthesize', 'coupling': 0.1}",
+      "ok": true
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "status": "CORE_VERIFIED",
+  "claim": "Native CORE finite Dirac gap >=10",
+  "certificate": {
+    "native": {
+      "status": "PROVED",
+      "mode": "default",
+      "budget_s": 5.0,
+      "solve_s": 0.005358796000109578,
+      "returncode": 30,
+      "telemetry": {
+        "domain": "operator",
+        "method": "discover_rational_ground",
+        "certificate": "OPERATOR_EXACT"
+      },
+      "certificate": "OPERATOR_EXACT",
+      "task": "auto-gap",
+      "ground": "0",
+      "gap_lower": "10",
+      "audit_s": 0.03286859200034087
+    },
+    "input": "input.op",
+    "proof": "gap.cert",
+    "source_sha256": "ecc96fd23423ec469030a03ee21cc363527750d23c0ffbb64389d47668fa48c0"
+  },
+  "assumptions": [
+    "finite rational real symmetric matrix",
+    "ground-state shift of a two-state free Dirac example",
+    "native verifier contract, not a continuum mass gap"
+  ],
+  "metrics": {
+    "accepted": true
+  },
+  "audit": {
+    "accepted": true,
+    "checks": 3,
+    "failed_indices": [],
+    "scope": "original independent CORE rational operator checker"
+  },
+  "id": "native_dirac",
+  "kind": "core_gap",
+  "task_hash": "1c12da246d68c2adb799bb163ba4c99731bca72cfc2020b5a7354bfc54673c23",
+  "source_hash": "28dcdc92673b3598ebfb682644566f57c5f013bb956f8b6b925be3ef2ca0b09c",
+  "elapsed_s": 0.6548948050003673,
+  "work": "20261127T003620_73db05/020_native_dirac"
+}

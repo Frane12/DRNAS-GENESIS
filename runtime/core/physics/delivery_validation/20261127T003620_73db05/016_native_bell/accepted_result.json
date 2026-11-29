@@ -1,0 +1,46 @@
+{
+  "status": "CORE_VERIFIED",
+  "claim": "Native CORE PSD upper bound for specified CHSH operator",
+  "certificate": {
+    "native": {
+      "status": "PROVED",
+      "mode": "default",
+      "budget_s": 5.0,
+      "solve_s": 0.0053893009999228525,
+      "returncode": 30,
+      "telemetry": {
+        "domain": "operator",
+        "method": "exact_congruence",
+        "certificate": "OPERATOR_EXACT"
+      },
+      "certificate": "OPERATOR_EXACT",
+      "task": "psd",
+      "ground": "0",
+      "gap_lower": "0",
+      "audit_s": 0.03248214999985066
+    },
+    "input": "input.op",
+    "proof": "gap.cert",
+    "source_sha256": "df4d9582b0cc797dea2e645c6ee0f37be17e877b7af9d0745ce86af84533eb09"
+  },
+  "assumptions": [
+    "finite rational real symmetric matrix",
+    "ground-state shift of a two-state free Dirac example",
+    "native verifier contract, not a continuum mass gap"
+  ],
+  "metrics": {
+    "accepted": true
+  },
+  "audit": {
+    "accepted": true,
+    "checks": 3,
+    "failed_indices": [],
+    "scope": "original independent CORE rational operator checker"
+  },
+  "id": "native_bell",
+  "kind": "core_gap",
+  "task_hash": "3688b2c643c6f77f0892bcf90e8e9cb535c91e5a7f37698d27776977dd20f190",
+  "source_hash": "28dcdc92673b3598ebfb682644566f57c5f013bb956f8b6b925be3ef2ca0b09c",
+  "elapsed_s": 0.8269431780008745,
+  "work": "20261127T003620_73db05/016_native_bell"
+}

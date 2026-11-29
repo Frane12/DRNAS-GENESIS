@@ -1,0 +1,1018 @@
+<!doctype html><html lang="hr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DRNAS CORE · Fizikalna fuzija</title><style>body{margin:0;background:#f3f1e9;color:#172c36;font:17px/1.55 system-ui}main{max-width:1120px;margin:auto;padding:30px}h1{font-size:clamp(30px,5vw,52px);line-height:1.1}h2{font-size:25px}.eyebrow{letter-spacing:.12em;color:#148779;font-weight:700}.card{background:white;border-radius:14px;padding:24px;margin:20px 0;border:1px solid #d7ded9}.grid{display:flex;gap:14px;flex-wrap:wrap}.metric{flex:1;min-width:150px}.metric b{font-size:32px;display:block}.pill{font-size:13px;padding:6px 8px;background:#e3eee8;border-radius:5px;display:inline-block}table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:12px 8px;border-bottom:1px solid #e0e7e2;vertical-align:top}pre{max-width:700px;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.5 ui-monospace}input{padding:12px;width:90%;border:1px solid #b7c8bf;border-radius:8px}svg{max-width:550px;width:100%}.muted{color:#586c73}a{color:#14766c}</style><main><div class="eyebrow">DRNAS CORE / ISTRAŽIVAČKI LABORATORIJ</div><h1>Relativnost, kvanti i<br>provjerljivo zaključivanje</h1><p>Objedinjeni izvršni sloj postojećeg CORE-a i šest fizikalnih paketa. Verzija 0.2.0-physics.1</p><div class="grid"><div class="card metric"><b>1161</b>pregledanih datoteka/paketa</div><div class="card metric"><b>21</b>izvedenih zadataka ovog pokretanja</div><div class="card metric"><b>21</b>prihvaćenih provjera</div></div><div class="card"><h2>Što rezultat znači</h2><p>Točni algebraički rezultati vrijede uz navedene pretpostavke. Numeričke simulacije, povijesni zapisi i usporedbe s objavljenim mjerenjima imaju odvojene oznake. Ovdje nije dokazana nova fizikalna teorija, pobijena relativnost niti riješen Yang–Millsov problem.</p><p><b>Stvarni prijenos:</b> YM54 → pronađene Diracove matrice → zasebna algebraička provjera → racionalni operator → izvorni CORE i njegov neovisni provjerivač. Bellov operator također prelazi u CORE-ovu PSD provjeru.</p><p>E² = p²c² + m²c⁴ &nbsp; · &nbsp; H² = (p²c² + m²c⁴)I &nbsp; · &nbsp; R<sub>μν</sub> = 0</p></div><div class="card"><h2>Sloboda koju sustav izvršava</h2><p>Izbor i redoslijed dostupnih metoda, pretraga zadane gramatike, provjera izmijenjenih hipoteza, konstrukcija protuprimjera, povećavanje rezolucije, prijenos rezultata među modulima i trajni zapis provjera. Budžet uključuje provjeru i vanjski prekid cijele grupe procesa.</p><p class="muted">Nema neograničenog izmišljanja algoritama, univerzalnog razumijevanja razgovora ili jamstva da će svaki problem biti riješen. Stara mjerenja nisu novi slijepi testovi. Memorija raspoređuje metode; njezini zapisi nisu dokaz.</p></div><div class="card"><h2>Automatsko preciziranje mreže</h2><p>Razlika prema neovisnoj Fourierovoj evoluciji; okomita skala je logaritamska.</p><svg viewBox="0 0 480 240" role="img" aria-label="Numerička pogreška po mreži"><circle cx="70" cy="60.00" r="5" fill="#148779"/><text x="70" y="215" text-anchor="middle">N=64</text><text x="70" y="48.00" text-anchor="middle">0.0155</text><circle cx="220" cy="119.63" r="5" fill="#148779"/><text x="220" y="215" text-anchor="middle">N=128</text><text x="220" y="107.63" text-anchor="middle">0.00397</text><circle cx="370" cy="180.00" r="5" fill="#148779"/><text x="370" y="215" text-anchor="middle">N=256</text><text x="370" y="168.00" text-anchor="middle">0.000999</text></svg><h2>Izvedeni zadaci</h2><input id="filter" placeholder="Filtriraj: dirac, bell, replay, TIMEOUT…"><div style="overflow:auto"><table><thead><tr><th>Zadatak</th><th>Status</th><th>Vrijeme</th><th>Dokazni trag</th></tr></thead><tbody><tr data-search="lorentz exact_conditional"><td>lorentz</td><td><span class="pill">Točno uz pretpostavke</span></td><td>0.948 s</td><td><details><summary>Rezultat i pretpostavke</summary><pre>{
+  &quot;status&quot;: &quot;EXACT_CONDITIONAL&quot;,
+  &quot;claim&quot;: &quot;Lorentz metric invariance and exponent selection in supplied ansatz&quot;,
+  &quot;certificate&quot;: {
+    &quot;u_domain&quot;: &quot;-1&lt;u&lt;1&quot;,
+    &quot;exponents&quot;: [
+      &quot;-2&quot;,
+      &quot;-3/2&quot;,
+      &quot;-1&quot;,
+      &quot;-1/2&quot;,
+      &quot;0&quot;,
+      &quot;1/2&quot;,
+      &quot;1&quot;,
+      &quot;3/2&quot;,
+      &quot;2&quot;
+    ],
+    &quot;accepted&quot;: [
+      &quot;-1/2&quot;
+    ],
+    &quot;rejected&quot;: [
+      &quot;-2&quot;,
+      &quot;-3/2&quot;,
+      &quot;-1&quot;,
+      &quot;0&quot;,
+      &quot;1/2&quot;,
+      &quot;1&quot;,
+      &quot;3/2&quot;,
+      &quot;2&quot;
+    ],
+    &quot;identity_numerators&quot;: [
+      &quot;0&quot;,
+      &quot;0&quot;,
+      &quot;0&quot;,
+      &quot;0&quot;
+    ]
+  },
+  &quot;assumptions&quot;: [
+    &quot;1+1 inertial coordinates&quot;,
+    &quot;c=1&quot;,
+    &quot;linear symmetric boost ansatz&quot;,
+    &quot;Minkowski metric (-,+)&quot;
+  ],
+  &quot;metrics&quot;: {
+    &quot;candidates&quot;: 9,
+    &quot;accepted&quot;: 1
+  },
+  &quot;audit&quot;: {
+    &quot;accepted&quot;: true,
+    &quot;checks&quot;: 4,
+    &quot;failed_indices&quot;: [],
+    &quot;scope&quot;: &quot;independently recomputed check within declared premises&quot;
+  },
+  &quot;id&quot;: &quot;lorentz&quot;,
+  &quot;kind&quot;: &quot;lorentz&quot;,
+  &quot;task_hash&quot;: &quot;ba7ce6968773a7195fda329f0ebfbf41bd041cc668df6ec18aa971c6ea75279e&quot;,
+  &quot;source_hash&quot;: &quot;28dcdc92673b3598ebfb682644566f57c5f013bb956f8b6b925be3ef2ca0b09c&quot;,
+  &quot;elapsed_s&quot;: 0.9478111469998112,
+  &quot;work&quot;: &quot;20261127T003620_73db05/000_lorentz&quot;
+}</pre></details></td></tr><tr data-search="bell exact_conditional"><td>bell</td><td><span class="pill">Točno uz pretpostavke</span></td><td>0.892 s</td><td><details><summary>Rezultat i pretpostavke</summary><pre>{
+  &quot;status&quot;: &quot;EXACT_CONDITIONAL&quot;,
+  &quot;claim&quot;: &quot;CHSH finite quantum correlations and no-signalling controls&quot;,
+  &quot;certificate&quot;: {
+    &quot;local_values&quot;: [
+      2,
+      2,
+      -2,
+      -2,
+      2,
+      -2,
+      2,
+      -2,
+      -2,
+      2,
+      -2,
+      2,
+      -2,
+      -2,
+      2,
+      2
+    ],
+    &quot;quantum&quot;: &quot;2*sqrt(2)&quot;,
+    &quot;square_eigenvalues&quot;: [
+      0,
+      8
+    ],
+    &quot;no_signalling&quot;: [
+      true,
+      true,
+      true
+    ],
+    &quot;operator_file&quot;: &quot;bell.op&quot;,
+    &quot;operator_sha256&quot;: &quot;df4d9582b0cc797dea2e645c6ee0f37be17e877b7af9d0745ce86af84533eb09&quot;
+  },
+  &quot;assumptions&quot;: [
+    &quot;two qubits and specified projectors&quot;,
+    &quot;Born rule&quot;,
+    &quot;non-selective remote measurement&quot;,
+    &quot;local hidden-variable bound also assumes measurement independence&quot;
+  ],
+  &quot;metrics&quot;: {
+    &quot;local_bound&quot;: 2,
+    &quot;quantum_value&quot;: 2.8284271247461903,
+    &quot;no_signalling_controls&quot;: 3
+  },
+  &quot;audit&quot;: {
+    &quot;accepted&quot;: true,
+    &quot;checks&quot;: 10,
+    &quot;failed_indices&quot;: [],
+    &quot;scope&quot;: &quot;independently recomputed check within declared premises&quot;
+  },
+  &quot;id&quot;: &quot;bell&quot;,
+  &quot;kind&quot;: &quot;bell&quot;,
+  &quot;task_hash&quot;: &quot;85cc5a6460e61876c13f1024401219cbf1d597a0fdd77155237037374276f8c7&quot;,
+  &quot;source_hash&quot;: &quot;28dcdc92673b3598ebfb682644566f57c5f013bb956f8b6b925be3ef2ca0b09c&quot;,
+  &quot;elapsed_s&quot;: 0.8923707370004195,
+  &quot;work&quot;: &quot;20261127T003620_73db05/001_bell&quot;
+}</pre></details></td></tr><tr data-search="schrodinger_n64 numerical_check"><td>schrodinger_N64</td><td><span class="pill">Numerička provjera</span></td><td>0.805 s</td><td><details><summary>Rezultat i pretpostavke</summary><pre>{
+  &quot;status&quot;: &quot;NUMERICAL_CHECK&quot;,
+  &quot;claim&quot;: &quot;Periodic free Schrodinger evolution: finite differences vs Fourier evolution&quot;,
+  &quot;certificate&quot;: {
+    &quot;N&quot;: 64,
+    &quot;file&quot;: &quot;evolution.npz&quot;,
+    &quot;sha256&quot;: &quot;a08fd70617f53422a43854e12b4661def0a92ef84c282a1c1655dc9fb2426667&quot;,
+    &quot;error&quot;: 0.015537926394184403,
+    &quot;norm_drift&quot;: 2.886579864025407e-15,
+    &quot;energy_drift&quot;: 4.385402905739406e-15
+  },
+  &quot;assumptions&quot;: [
+    &quot;free nonrelativistic scalar wavefunction&quot;,
+    &quot;periodic finite box&quot;,
+    &quot;dimensionless hbar=m=1&quot;,
+    &quot;grid convergence is numerical evidence&quot;
+  ],
+  &quot;metrics&quot;: {
+    &quot;N&quot;: 64,
+    &quot;error&quot;: 0.015537926394184403,
+    &quot;norm_drift&quot;: 2.886579864025407e-15,
+    &quot;energy_drift&quot;: 4.385402905739406e-15
+  },
+  &quot;suggested_refinement&quot;: 128,
+  &quot;audit&quot;: {
+    &quot;accepted&quot;: true,
+    &quot;checks&quot;: 6,
+    &quot;failed_indices&quot;: [],
+    &quot;scope&quot;: &quot;independent discrete Fourier/CN comparison; floating-point validation, no continuum proof&quot;
+  },
+  &quot;id&quot;: &quot;schrodinger_N64&quot;,
+  &quot;kind&quot;: &quot;evolution&quot;,
+  &quot;task_hash&quot;: &quot;d10c93fe662e5bb9e18f756436ab3383e8f8bc2d242e59ef0e417dff766859cf&quot;,
+  &quot;source_hash&quot;: &quot;28dcdc92673b3598ebfb682644566f57c5f013bb956f8b6b925be3ef2ca0b09c&quot;,
+  &quot;elapsed_s&quot;: 0.8051305150002008,
+  &quot;work&quot;: &quot;20261127T003620_73db05/002_schrodinger_N64&quot;
+}</pre></details></td></tr><tr data-search="nonrelativistic_limit exact_conditional"><td>nonrelativistic_limit</td><td><span class="pill">Točno uz pretpostavke</span></td><td>0.703 s</td><td><details><summary>Rezultat i pretpostavke</summary><pre>{
+  &quot;status&quot;: &quot;EXACT_CONDITIONAL&quot;,
+  &quot;claim&quot;: &quot;Nonrelativistic limit of positive free relativistic energy&quot;,
+  &quot;certificate&quot;: {
+    &quot;kinetic_coefficient&quot;: &quot;1/(2*m)&quot;,
+    &quot;series&quot;: &quot;-p**4/(8*c**2*m**3) + p**2/(2*m) + O(p**6)&quot;
+  },
+  &quot;assumptions&quot;: [
+    &quot;m&gt;0,c&gt;0&quot;,
+    &quot;p/(mc) tends to zero&quot;,
+    &quot;positive energy branch&quot;
+  ],
+  &quot;metrics&quot;: {
+    &quot;leading_power&quot;: 2
+  },
+  &quot;audit&quot;: {
+    &quot;accepted&quot;: true,
+    &quot;checks&quot;: 2,
+    &quot;failed_indices&quot;: [],
+    &quot;scope&quot;: &quot;independently recomputed check within declared premises&quot;
+  },
+  &quot;id&quot;: &quot;nonrelativistic_limit&quot;,
+  &quot;kind&quot;: &quot;limits&quot;,
+  &quot;task_hash&quot;: &quot;9cc07ffa2e9b18bc29b98c06844fcf3b7206ba8fdfbc2a0d380c42adb921b6b4&quot;,
+  &quot;source_hash&quot;: &quot;28dcdc92673b3598ebfb682644566f57c5f013bb956f8b6b925be3ef2ca0b09c&quot;,
+  &quot;elapsed_s&quot;: 0.7028287330003877,
+  &quot;work&quot;: &quot;20261127T003620_73db05/003_nonrelativistic_limit&quot;
+}</pre></details></td></tr><tr data-search="published_measurements published_data_comparison"><td>published_measurements</td><td><span class="pill">Objavljena mjerenja</span></td><td>0.611 s</td><td><details><summary>Rezultat i pretpostavke</summary><pre>{
+  &quot;status&quot;: &quot;PUBLISHED_DATA_COMPARISON&quot;,
+  &quot;claim&quot;: &quot;Published muon lifetime and CHSH summaries&quot;,
+  &quot;certificate&quot;: {
+    &quot;muon&quot;: {
+      &quot;gamma&quot;: 29.327,
+      &quot;sigma_gamma&quot;: 0.004,
+      &quot;rest_us&quot;: 2.19711,
+      &quot;sigma_rest_us&quot;: 8e-05,
+      &quot;observed_us&quot;: 64.419,
+      &quot;sigma_observed_us&quot;: 0.058,
+      &quot;predicted_us&quot;: 64.43464497,
+      &quot;residual_z&quot;: -0.2664835470800533
+    },
+    &quot;bell&quot;: {
+      &quot;S&quot;: 2.42,
+      &quot;sigma&quot;: 0.2,
+      &quot;trials&quot;: 245,
+      &quot;local_bound&quot;: 2,
+      &quot;published_p&quot;: 0.039
+    }
+  },
+  &quot;assumptions&quot;: [
+    &quot;historical rounded summary values&quot;,
+    &quot;independent errors assumed for descriptive muon residual&quot;,
+    &quot;no raw-event likelihood recomputation&quot;,
+    &quot;Bell local bound differs from imperfect-device quantum prediction&quot;
+  ],
+  &quot;metrics&quot;: {
+    &quot;muon_residual_z&quot;: -0.2664835470800533,
+    &quot;bell_excess_over_local&quot;: 0.42
+  },
+  &quot;sources&quot;: [
+    &quot;https://doi.org/10.1038/268301a0&quot;,
+    &quot;https://cds.cern.ch/record/133509/files/cer-000044091.pdf&quot;,
+    &quot;https://arxiv.org/html/1508.05949v1&quot;
+  ],
+  &quot;audit&quot;: {
+    &quot;accepted&quot;: true,
+    &quot;checks&quot;: 3,
+    &quot;failed_indices&quot;: [],
+    &quot;scope&quot;: &quot;arithmetic audit of transcribed published summaries; not raw-data replication&quot;
+  },
+  &quot;id&quot;: &quot;published_measurements&quot;,
+  &quot;kind&quot;: &quot;measurements&quot;,
+  &quot;task_hash&quot;: &quot;3222be0fbb6bf2be1406295c1a9de5040a76d216ba8b2d256f092a2e80abed55&quot;,
+  &quot;source_hash&quot;: &quot;28dcdc92673b3598ebfb682644566f57c5f013bb956f8b6b925be3ef2ca0b09c&quot;,
+  &quot;elapsed_s&quot;: 0.6111523039999156,
+  &quot;work&quot;: &quot;20261127T003620_73db05/004_published_measurements&quot;
+}</pre></details></td></tr><tr data-search="dimension_planck exact_conditional"><td>dimension_planck</td><td><span class="pill">Točno uz pretpostavke</span></td><td>0.63 s</td><td><details><summary>Rezultat i pretpostavke</summary><pre>{
+  &quot;status&quot;: &quot;EXACT_CONDITIONAL&quot;,
+  &quot;claim&quot;: &quot;Dimensional monomial compatibility; not identification of a physical law&quot;,
+  &quot;certificate&quot;: {
+    &quot;names&quot;: [
+      &quot;hbar&quot;,
+      &quot;c&quot;,
+      &quot;G&quot;
+    ],
+    &quot;dimensions&quot;: [
+      [
+        1,
+        2,
+        -1
+      ],
+      [
+        0,
+        1,
+        -1
+      ],
+      [
+        -1,
+        3,
+        -2
+      ]
+    ],
+    &quot;target&quot;: [
+      0,
+      1,
+      0
+    ],
+    &quot;solution&quot;: [
+      &quot;1/2&quot;,
+      &quot;-3/2&quot;,
+      &quot;1/2&quot;
+    ],
+    &quot;nullspace&quot;: [],
+    &quot;rank&quot;: 3,
+    &quot;possible&quot;: true
+  },
+  &quot;assumptions&quot;: [
+    &quot;listed base units&quot;,
+    &quot;monomial grammar&quot;,
+    &quot;normalization constants not inferred&quot;
+  ],
+  &quot;metrics&quot;: {
+    &quot;rank&quot;: 3,
+    &quot;dimensionless_directions&quot;: 0,
+    &quot;possible&quot;: true
+  },
+  &quot;audit&quot;: {
+    &quot;accepted&quot;: true,
+    &quot;checks&quot;: 8,
+    &quot;failed_indices&quot;: [],
+    &quot;scope&quot;: &quot;independently recomputed check within declared premises&quot;
+  },
+  &quot;id&quot;: &quot;dimension_planck&quot;,
+  &quot;kind&quot;: &quot;dimensions&quot;,
+  &quot;task_hash&quot;: &quot;aebbc5857aa5dc2b83bb8b3301896659360c3c7141ed1bc3f75b4bb5d5f37902&quot;,
+  &quot;source_hash&quot;: &quot;28dcdc92673b3598ebfb682644566f57c5f013bb956f8b6b925be3ef2ca0b09c&quot;,
+  &quot;elapsed_s&quot;: 0.6304597560001639,
+  &quot;work&quot;: &quot;20261127T003620_73db05/005_dimension_planck&quot;
+}</pre></details></td></tr><tr data-search="vacuum_identifiability exact_conditional"><td>vacuum_identifiability</td><td><span class="pill">Točno uz pretpostavke</span></td><td>0.556 s</td><td><details><summary>Rezultat i pretpostavke</summary><pre>{
+  &quot;status&quot;: &quot;EXACT_CONDITIONAL&quot;,
+  &quot;claim&quot;: &quot;Identifiability of specified linear observation map&quot;,
+  &quot;certificate&quot;: {
+    &quot;matrix&quot;: [
+      [
+        8,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        &quot;1/8&quot;,
+        1,
+        1
+      ]
+    ],
+    &quot;rank&quot;: 2,
+    &quot;nullspace&quot;: [
+      [
+        &quot;0&quot;,
+        &quot;-1&quot;,
+        &quot;1&quot;
+      ]
+    ],
+    &quot;suggestions&quot;: [
+      {
+        &quot;row&quot;: [
+          27,
+          1,
+          1
+        ],
+        &quot;rank&quot;: 2
+      },
+      {
+        &quot;row&quot;: [
+          0,
+          1,
+          0
+        ],
+        &quot;rank&quot;: 3
+      }
+    ]
+  },
+  &quot;assumptions&quot;: [
+    &quot;given linear forward model&quot;,
+    &quot;hypothetical added rows may not be experimentally available&quot;,
+    &quot;non-identifiability is model-specific&quot;
+  ],
+  &quot;metrics&quot;: {
+    &quot;rank&quot;: 2,
+    &quot;unknowns&quot;: 3,
+    &quot;unidentified_directions&quot;: 1
+  },
+  &quot;audit&quot;: {
+    &quot;accepted&quot;: true,
+    &quot;checks&quot;: 9,
+    &quot;failed_indices&quot;: [],
+    &quot;scope&quot;: &quot;independently recomputed check within declared premises&quot;
+  },
+  &quot;id&quot;: &quot;vacuum_identifiability&quot;,
+  &quot;kind&quot;: &quot;identifiability&quot;,
+  &quot;task_hash&quot;: &quot;4785f571aaab527b08d4ccd7f5fb5bed4ad3126be8a97fbb88327d8626989dc8&quot;,
+  &quot;source_hash&quot;: &quot;28dcdc92673b3598ebfb682644566f57c5f013bb956f8b6b925be3ef2ca0b09c&quot;,
+  &quot;elapsed_s&quot;: 0.5558919129998685,
+  &quot;work&quot;: &quot;20261127T003620_73db05/006_vacuum_identifiability&quot;
+}</pre></details></td></tr><tr data-search="dispersion_synthesis conditional_candidate"><td>dispersion_synthesis</td><td><span class="pill">Uvjetni kandidat</span></td><td>0.585 s</td><td><details><summary>Rezultat i pretpostavke</summary><pre>{
+  &quot;status&quot;: &quot;CONDITIONAL_CANDIDATE&quot;,
+  &quot;claim&quot;: &quot;Lowest-degree exact training fit, evaluated on withheld supplied x values&quot;,
+  &quot;certificate&quot;: {
+    &quot;spec&quot;: {
+      &quot;id&quot;: &quot;dispersion_synthesis&quot;,
+      &quot;kind&quot;: &quot;infer&quot;,
+      &quot;train&quot;: [
+        [
+          0,
+          16
+        ],
+        [
+          1,
+          17
+        ],
+        [
+          4,
+          20
+        ],
+        [
+          9,
+          25
+        ]
+      ],
+      &quot;holdout&quot;: [
+        [
+          2,
+          18
+        ],
+        [
+          7,
+          23
+        ],
+        [
+          25,
+          41
+        ]
+      ],
+      &quot;max_degree&quot;: 4
+    },
+    &quot;degrees&quot;: [
+      0,
+      1
+    ],
+    &quot;coefficients&quot;: [
+      &quot;16&quot;,
+      &quot;1&quot;
+    ],
+    &quot;holdout_residuals&quot;: [
+      &quot;0&quot;,
+      &quot;0&quot;,
+      &quot;0&quot;
+    ]
+  },
+  &quot;assumptions&quot;: [
+    &quot;bounded supplied polynomial grammar&quot;,
+    &quot;data provenance and physics are external premises&quot;,
+    &quot;zero holdout error is not a theorem or independent measurement&quot;
+  ],
+  &quot;metrics&quot;: {
+    &quot;degree&quot;: 1,
+    &quot;train_points&quot;: 4,
+    &quot;holdout_points&quot;: 3,
+    &quot;holdout_max_abs&quot;: 0.0
+  },
+  &quot;audit&quot;: {
+    &quot;accepted&quot;: true,
+    &quot;checks&quot;: 4,
+    &quot;failed_indices&quot;: [],
+    &quot;scope&quot;: &quot;exact arithmetic replay of fit and holdout residuals; candidate, not physical law&quot;
+  },
+  &quot;id&quot;: &quot;dispersion_synthesis&quot;,
+  &quot;kind&quot;: &quot;infer&quot;,
+  &quot;task_hash&quot;: &quot;9712a8ba202978067548a04710fe4ae9d7b53d7f3f1f939cf602d32c624b066b&quot;,
+  &quot;source_hash&quot;: &quot;28dcdc92673b3598ebfb682644566f57c5f013bb956f8b6b925be3ef2ca0b09c&quot;,
+  &quot;elapsed_s&quot;: 0.585109344000557,
+  &quot;work&quot;: &quot;20261127T003620_73db05/007_dispersion_synthesis&quot;
+}</pre></details></td></tr><tr data-search="gr_vacuum exact_conditional"><td>gr_vacuum</td><td><span class="pill">Točno uz pretpostavke</span></td><td>0.878 s</td><td><details><summary>Rezultat i pretpostavke</summary><pre>{
+  &quot;status&quot;: &quot;EXACT_CONDITIONAL&quot;,
+  &quot;claim&quot;: &quot;Vacuum Ricci tensor of specified static spherical metric&quot;,
+  &quot;certificate&quot;: {
+    &quot;epsilon&quot;: &quot;0&quot;,
+    &quot;ricci&quot;: [
+      [
+        &quot;0&quot;,
+        &quot;0&quot;,
+        &quot;0&quot;,
+        &quot;0&quot;
+      ],
+      [
+        &quot;0&quot;,
+        &quot;0&quot;,
+        &quot;0&quot;,
+        &quot;0&quot;
+      ],
+      [
+        &quot;0&quot;,
+        &quot;0&quot;,
+        &quot;0&quot;,
+        &quot;0&quot;
+      ],
+      [
+        &quot;0&quot;,
+        &quot;0&quot;,
+        &quot;0&quot;,
+        &quot;0&quot;
+      ]
+    ],
+    &quot;witness_r5_M1&quot;: [
+      [
+        &quot;0&quot;,
+        &quot;0&quot;,
+        &quot;0&quot;,
+        &quot;0&quot;
+      ],
+      [
+        &quot;0&quot;,
+        &quot;0&quot;,
+        &quot;0&quot;,
+        &quot;0&quot;
+      ],
+      [
+        &quot;0&quot;,
+        &quot;0&quot;,
+        &quot;0&quot;,
+        &quot;0&quot;
+      ],
+      [
+        &quot;0&quot;,
+        &quot;0&quot;,
+        &quot;0&quot;,
+        &quot;0&quot;
+      ]
+    ],
+    &quot;vacuum&quot;: true
+  },
+  &quot;assumptions&quot;: [
+    &quot;specified metric ansatz&quot;,
+    &quot;r&gt;2M, M&gt;0, 0&lt;theta&lt;pi&quot;,
+    &quot;vacuum Einstein equation without Lambda&quot;,
+    &quot;nonzero Ricci may require matter; not a disproof of general relativity&quot;
+  ],
+  &quot;metrics&quot;: {
+    &quot;nonzero_components&quot;: 0
+  },
+  &quot;audit&quot;: {
+    &quot;accepted&quot;: true,
+    &quot;checks&quot;: 4,
+    &quot;failed_indices&quot;: [],
+    &quot;scope&quot;: &quot;independently recomputed check within declared premises&quot;
+  },
+  &quot;id&quot;: &quot;gr_vacuum&quot;,
+  &quot;kind&quot;: &quot;schwarzschild&quot;,
+  &quot;task_hash&quot;: &quot;b464021db89c0e9b6ca1711e65683e7cfd4e273858c50babbec6b00a9ad7dc2f&quot;,
+  &quot;source_hash&quot;: &quot;28dcdc92673b3598ebfb682644566f57c5f013bb956f8b6b925be3ef2ca0b09c&quot;,
+  &quot;elapsed_s&quot;: 0.8780616989997725,
+  &quot;work&quot;: &quot;20261127T003620_73db05/008_gr_vacuum&quot;
+}</pre></details></td></tr><tr data-search="gr_deformation counterexample_in_model"><td>gr_deformation</td><td><span class="pill">Protuprimjer u modelu</span></td><td>1.106 s</td><td><details><summary>Rezultat i pretpostavke</summary><pre>{
+  &quot;status&quot;: &quot;COUNTEREXAMPLE_IN_MODEL&quot;,
+  &quot;claim&quot;: &quot;Vacuum Ricci tensor of specified static spherical metric&quot;,
+  &quot;certificate&quot;: {
+    &quot;epsilon&quot;: &quot;1&quot;,
+    &quot;ricci&quot;: [
+      [
+        &quot;M**2*(M**2 - 2*M*r + r**2)/r**6&quot;,
+        &quot;0&quot;,
+        &quot;0&quot;,
+        &quot;0&quot;
+      ],
+      [
+        &quot;0&quot;,
+        &quot;-M**2/(r**2*(M - r)**2)&quot;,
+        &quot;0&quot;,
+        &quot;0&quot;
+      ],
+      [
+        &quot;0&quot;,
+        &quot;0&quot;,
+        &quot;M**2/r**2&quot;,
+        &quot;0&quot;
+      ],
+      [
+        &quot;0&quot;,
+        &quot;0&quot;,
+        &quot;0&quot;,
+        &quot;M**2*sin(theta)**2/r**2&quot;
+      ]
+    ],
+    &quot;witness_r5_M1&quot;: [
+      [
+        &quot;16/15625&quot;,
+        &quot;0&quot;,
+        &quot;0&quot;,
+        &quot;0&quot;
+      ],
+      [
+        &quot;0&quot;,
+        &quot;-1/400&quot;,
+        &quot;0&quot;,
+        &quot;0&quot;
+      ],
+      [
+        &quot;0&quot;,
+        &quot;0&quot;,
+        &quot;1/25&quot;,
+        &quot;0&quot;
+      ],
+      [
+        &quot;0&quot;,
+        &quot;0&quot;,
+        &quot;0&quot;,
+        &quot;1/25&quot;
+      ]
+    ],
+    &quot;vacuum&quot;: false
+  },
+  &quot;assumptions&quot;: [
+    &quot;specified metric ansatz&quot;,
+    &quot;r&gt;2M, M&gt;0, 0&lt;theta&lt;pi&quot;,
+    &quot;vacuum Einstein equation without Lambda&quot;,
+    &quot;nonzero Ricci may require matter; not a disproof of general relativity&quot;
+  ],
+  &quot;metrics&quot;: {
+    &quot;nonzero_components&quot;: 4
+  },
+  &quot;audit&quot;: {
+    &quot;accepted&quot;: true,
+    &quot;checks&quot;: 4,
+    &quot;failed_indices&quot;: [],
+    &quot;scope&quot;: &quot;independently recomputed check within declared premises&quot;
+  },
+  &quot;id&quot;: &quot;gr_deformation&quot;,
+  &quot;kind&quot;: &quot;schwarzschild&quot;,
+  &quot;task_hash&quot;: &quot;8d628a3721aa4e08493b24b8a9864252f63c72bfebf087e27d34f35c87a45242&quot;,
+  &quot;source_hash&quot;: &quot;28dcdc92673b3598ebfb682644566f57c5f013bb956f8b6b925be3ef2ca0b09c&quot;,
+  &quot;elapsed_s&quot;: 1.1062680539998837,
+  &quot;work&quot;: &quot;20261127T003620_73db05/009_gr_deformation&quot;
+}</pre></details></td></tr><tr data-search="replay_ym54 archive_replay"><td>replay_ym54</td><td><span class="pill">Ponovljen arhivirani kod</span></td><td>4.518 s</td><td><details><summary>Rezultat i pretpostavke</summary><pre>{
+  &quot;status&quot;: &quot;ARCHIVE_REPLAY&quot;,
+  &quot;claim&quot;: &quot;ym54 original source replay&quot;,
+  &quot;certificate&quot;: {
+    &quot;module&quot;: &quot;ym54&quot;,
+    &quot;scripts&quot;: [
+      &quot;discover54.py&quot;
+    ],
+    &quot;results&quot;: &quot;replay_results.json&quot;,
+    &quot;checks&quot;: {
+      &quot;kg_coefficients&quot;: true,
+      &quot;dirac_sets&quot;: true
+    },
+    &quot;source_files&quot;: 13
+  },
+  &quot;assumptions&quot;: [
+    &quot;original archived premises apply&quot;,
+    &quot;replayed assertions are not an independent formal proof&quot;,
+    &quot;no new data; source unchanged&quot;
+  ],
+  &quot;metrics&quot;: {
+    &quot;scripts_executed&quot;: 1,
+    &quot;checks_pass&quot;: true
+  },
+  &quot;audit&quot;: {
+    &quot;accepted&quot;: true,
+    &quot;checks&quot;: 5,
+    &quot;failed_indices&quot;: [],
+    &quot;scope&quot;: &quot;source-pinned replay and output checks; original scientific assumptions NOT independently formalized&quot;
+  },
+  &quot;id&quot;: &quot;replay_ym54&quot;,
+  &quot;kind&quot;: &quot;legacy&quot;,
+  &quot;task_hash&quot;: &quot;7e1d01fe558ad46b5bf9c8397b882699df99deec90b60477147b8f4b4c993414&quot;,
+  &quot;source_hash&quot;: &quot;28dcdc92673b3598ebfb682644566f57c5f013bb956f8b6b925be3ef2ca0b09c&quot;,
+  &quot;elapsed_s&quot;: 4.51777631799996,
+  &quot;work&quot;: &quot;20261127T003620_73db05/010_replay_ym54&quot;
+}</pre></details></td></tr><tr data-search="replay_ym86 archive_replay"><td>replay_ym86</td><td><span class="pill">Ponovljen arhivirani kod</span></td><td>1.84 s</td><td><details><summary>Rezultat i pretpostavke</summary><pre>{
+  &quot;status&quot;: &quot;ARCHIVE_REPLAY&quot;,
+  &quot;claim&quot;: &quot;ym86 original source replay&quot;,
+  &quot;certificate&quot;: {
+    &quot;module&quot;: &quot;ym86&quot;,
+    &quot;scripts&quot;: [
+      &quot;vacuum86.py&quot;,
+      &quot;gap_shift86.py&quot;,
+      &quot;cert84.py&quot;
+    ],
+    &quot;results&quot;: &quot;replay_results.json&quot;,
+    &quot;checks&quot;: {
+      &quot;stress_rank&quot;: true,
+      &quot;null_rank&quot;: true
+    },
+    &quot;source_files&quot;: 20
+  },
+  &quot;assumptions&quot;: [
+    &quot;original archived premises apply&quot;,
+    &quot;replayed assertions are not an independent formal proof&quot;,
+    &quot;no new data; source unchanged&quot;
+  ],
+  &quot;metrics&quot;: {
+    &quot;scripts_executed&quot;: 3,
+    &quot;checks_pass&quot;: true
+  },
+  &quot;audit&quot;: {
+    &quot;accepted&quot;: true,
+    &quot;checks&quot;: 3,
+    &quot;failed_indices&quot;: [],
+    &quot;scope&quot;: &quot;source-pinned replay and output checks; original scientific assumptions NOT independently formalized&quot;
+  },
+  &quot;id&quot;: &quot;replay_ym86&quot;,
+  &quot;kind&quot;: &quot;legacy&quot;,
+  &quot;task_hash&quot;: &quot;b05947c9b7da618873f58baf75e65f25ebba8228e333ebb2a12d9ba4fe58a7be&quot;,
+  &quot;source_hash&quot;: &quot;28dcdc92673b3598ebfb682644566f57c5f013bb956f8b6b925be3ef2ca0b09c&quot;,
+  &quot;elapsed_s&quot;: 1.84043135399952,
+  &quot;work&quot;: &quot;20261127T003620_73db05/011_replay_ym86&quot;
+}</pre></details></td></tr><tr data-search="replay_rc5 archive_replay"><td>replay_rc5</td><td><span class="pill">Ponovljen arhivirani kod</span></td><td>0.902 s</td><td><details><summary>Rezultat i pretpostavke</summary><pre>{
+  &quot;status&quot;: &quot;ARCHIVE_REPLAY&quot;,
+  &quot;claim&quot;: &quot;RC5 frozen policy first archived test case replay&quot;,
+  &quot;certificate&quot;: {
+    &quot;module&quot;: &quot;rc5&quot;,
+    &quot;results&quot;: &quot;replay_results.json&quot;,
+    &quot;source_files&quot;: 8
+  },
+  &quot;assumptions&quot;: [
+    &quot;synthetic atmospheric scenarios&quot;,
+    &quot;one known held-out case replayed&quot;,
+    &quot;not a new holdout or material validation&quot;
+  ],
+  &quot;metrics&quot;: {
+    &quot;selected_method&quot;: &quot;tail&quot;,
+    &quot;utility&quot;: -7.98465780990988,
+    &quot;power&quot;: -7.48465780990988,
+    &quot;positive_scenarios&quot;: 3,
+    &quot;dp_calls&quot;: 7,
+    &quot;training_examples&quot;: 48
+  },
+  &quot;audit&quot;: {
+    &quot;accepted&quot;: true,
+    &quot;checks&quot;: 6,
+    &quot;failed_indices&quot;: [],
+    &quot;scope&quot;: &quot;source-pinned replay and output checks; original scientific assumptions NOT independently formalized&quot;
+  },
+  &quot;id&quot;: &quot;replay_rc5&quot;,
+  &quot;kind&quot;: &quot;legacy&quot;,
+  &quot;task_hash&quot;: &quot;c2a4068f179d85d550b127ebb53428c1c0f1c691608736208740400e3c51a447&quot;,
+  &quot;source_hash&quot;: &quot;28dcdc92673b3598ebfb682644566f57c5f013bb956f8b6b925be3ef2ca0b09c&quot;,
+  &quot;elapsed_s&quot;: 0.9017526090001411,
+  &quot;work&quot;: &quot;20261127T003620_73db05/012_replay_rc5&quot;
+}</pre></details></td></tr><tr data-search="replay_carnot archive_replay"><td>replay_carnot</td><td><span class="pill">Ponovljen arhivirani kod</span></td><td>2.342 s</td><td><details><summary>Rezultat i pretpostavke</summary><pre>{
+  &quot;status&quot;: &quot;ARCHIVE_REPLAY&quot;,
+  &quot;claim&quot;: &quot;carnot original source replay&quot;,
+  &quot;certificate&quot;: {
+    &quot;module&quot;: &quot;carnot&quot;,
+    &quot;scripts&quot;: [
+      &quot;drnas_carnot01.py&quot;,
+      &quot;drnas_carnot01_verify.py&quot;,
+      &quot;drnas_carnot02.py&quot;,
+      &quot;drnas_carnot03.py&quot;,
+      &quot;drnas_carnot23_verify.py&quot;
+    ],
+    &quot;results&quot;: &quot;replay_results.json&quot;,
+    &quot;checks&quot;: {},
+    &quot;source_files&quot;: 11
+  },
+  &quot;assumptions&quot;: [
+    &quot;original archived premises apply&quot;,
+    &quot;replayed assertions are not an independent formal proof&quot;,
+    &quot;no new data; source unchanged&quot;
+  ],
+  &quot;metrics&quot;: {
+    &quot;scripts_executed&quot;: 5,
+    &quot;checks_pass&quot;: true
+  },
+  &quot;audit&quot;: {
+    &quot;accepted&quot;: true,
+    &quot;checks&quot;: 3,
+    &quot;failed_indices&quot;: [],
+    &quot;scope&quot;: &quot;source-pinned replay and output checks; original scientific assumptions NOT independently formalized&quot;
+  },
+  &quot;id&quot;: &quot;replay_carnot&quot;,
+  &quot;kind&quot;: &quot;legacy&quot;,
+  &quot;task_hash&quot;: &quot;c5be374696d859541b31150bb3ef952131f73967a9c31fc87e94a9b6b6cac66f&quot;,
+  &quot;source_hash&quot;: &quot;28dcdc92673b3598ebfb682644566f57c5f013bb956f8b6b925be3ef2ca0b09c&quot;,
+  &quot;elapsed_s&quot;: 2.342383706999499,
+  &quot;work&quot;: &quot;20261127T003620_73db05/013_replay_carnot&quot;
+}</pre></details></td></tr><tr data-search="replay_dg5 archive_replay"><td>replay_dg5</td><td><span class="pill">Ponovljen arhivirani kod</span></td><td>12.638 s</td><td><details><summary>Rezultat i pretpostavke</summary><pre>{
+  &quot;status&quot;: &quot;ARCHIVE_REPLAY&quot;,
+  &quot;claim&quot;: &quot;dg5 original source replay&quot;,
+  &quot;certificate&quot;: {
+    &quot;module&quot;: &quot;dg5&quot;,
+    &quot;scripts&quot;: [
+      &quot;dg5.py&quot;,
+      &quot;refine.py&quot;
+    ],
+    &quot;results&quot;: &quot;replay_results.json&quot;,
+    &quot;checks&quot;: {
+      &quot;dg4_memory_loaded&quot;: true,
+      &quot;positive_BAO_covariance&quot;: true,
+      &quot;lcdm_growth_reference&quot;: true,
+      &quot;lcdm_k_independence&quot;: true,
+      &quot;rk4_convergence_viable&quot;: true,
+      &quot;affine_lagrangian_density&quot;: true,
+      &quot;affine_lagrangian_pressure&quot;: true,
+      &quot;all_finite_growth&quot;: true
+    },
+    &quot;source_files&quot;: 11
+  },
+  &quot;assumptions&quot;: [
+    &quot;original archived premises apply&quot;,
+    &quot;replayed assertions are not an independent formal proof&quot;,
+    &quot;no new data; source unchanged&quot;
+  ],
+  &quot;metrics&quot;: {
+    &quot;scripts_executed&quot;: 2,
+    &quot;checks_pass&quot;: true
+  },
+  &quot;audit&quot;: {
+    &quot;accepted&quot;: true,
+    &quot;checks&quot;: 3,
+    &quot;failed_indices&quot;: [],
+    &quot;scope&quot;: &quot;source-pinned replay and output checks; original scientific assumptions NOT independently formalized&quot;
+  },
+  &quot;id&quot;: &quot;replay_dg5&quot;,
+  &quot;kind&quot;: &quot;legacy&quot;,
+  &quot;task_hash&quot;: &quot;b2ef5555b85bfb6751ebe8abddb797ac305f73d52316f8dab0520f2b40832d53&quot;,
+  &quot;source_hash&quot;: &quot;28dcdc92673b3598ebfb682644566f57c5f013bb956f8b6b925be3ef2ca0b09c&quot;,
+  &quot;elapsed_s&quot;: 12.637536318999992,
+  &quot;work&quot;: &quot;20261127T003620_73db05/014_replay_dg5&quot;
+}</pre></details></td></tr><tr data-search="replay_k07 archive_replay"><td>replay_k07</td><td><span class="pill">Ponovljen arhivirani kod</span></td><td>0.973 s</td><td><details><summary>Rezultat i pretpostavke</summary><pre>{
+  &quot;status&quot;: &quot;ARCHIVE_REPLAY&quot;,
+  &quot;claim&quot;: &quot;k07 original source replay&quot;,
+  &quot;certificate&quot;: {
+    &quot;module&quot;: &quot;k07&quot;,
+    &quot;scripts&quot;: [
+      &quot;logicki_izvor.py&quot;
+    ],
+    &quot;results&quot;: &quot;replay_results.json&quot;,
+    &quot;checks&quot;: {},
+    &quot;source_files&quot;: 15
+  },
+  &quot;assumptions&quot;: [
+    &quot;original archived premises apply&quot;,
+    &quot;replayed assertions are not an independent formal proof&quot;,
+    &quot;no new data; source unchanged&quot;
+  ],
+  &quot;metrics&quot;: {
+    &quot;scripts_executed&quot;: 1,
+    &quot;checks_pass&quot;: true
+  },
+  &quot;audit&quot;: {
+    &quot;accepted&quot;: true,
+    &quot;checks&quot;: 4,
+    &quot;failed_indices&quot;: [],
+    &quot;scope&quot;: &quot;source-pinned replay and output checks; original scientific assumptions NOT independently formalized&quot;
+  },
+  &quot;id&quot;: &quot;replay_k07&quot;,
+  &quot;kind&quot;: &quot;legacy&quot;,
+  &quot;task_hash&quot;: &quot;1f78fbc1e2580580358b67e0857869fd499b9cdba1f99f71bf44a3daf93346e9&quot;,
+  &quot;source_hash&quot;: &quot;28dcdc92673b3598ebfb682644566f57c5f013bb956f8b6b925be3ef2ca0b09c&quot;,
+  &quot;elapsed_s&quot;: 0.9728598299998339,
+  &quot;work&quot;: &quot;20261127T003620_73db05/015_replay_k07&quot;
+}</pre></details></td></tr><tr data-search="native_bell core_verified"><td>native_bell</td><td><span class="pill">CORE certifikat</span></td><td>0.827 s</td><td><details><summary>Rezultat i pretpostavke</summary><pre>{
+  &quot;status&quot;: &quot;CORE_VERIFIED&quot;,
+  &quot;claim&quot;: &quot;Native CORE PSD upper bound for specified CHSH operator&quot;,
+  &quot;certificate&quot;: {
+    &quot;native&quot;: {
+      &quot;status&quot;: &quot;PROVED&quot;,
+      &quot;mode&quot;: &quot;default&quot;,
+      &quot;budget_s&quot;: 5.0,
+      &quot;solve_s&quot;: 0.0053893009999228525,
+      &quot;returncode&quot;: 30,
+      &quot;telemetry&quot;: {
+        &quot;domain&quot;: &quot;operator&quot;,
+        &quot;method&quot;: &quot;exact_congruence&quot;,
+        &quot;certificate&quot;: &quot;OPERATOR_EXACT&quot;
+      },
+      &quot;certificate&quot;: &quot;OPERATOR_EXACT&quot;,
+      &quot;task&quot;: &quot;psd&quot;,
+      &quot;ground&quot;: &quot;0&quot;,
+      &quot;gap_lower&quot;: &quot;0&quot;,
+      &quot;audit_s&quot;: 0.03248214999985066
+    },
+    &quot;input&quot;: &quot;input.op&quot;,
+    &quot;proof&quot;: &quot;gap.cert&quot;,
+    &quot;source_sha256&quot;: &quot;df4d9582b0cc797dea2e645c6ee0f37be17e877b7af9d0745ce86af84533eb09&quot;
+  },
+  &quot;assumptions&quot;: [
+    &quot;finite rational real symmetric matrix&quot;,
+    &quot;ground-state shift of a two-state free Dirac example&quot;,
+    &quot;native verifier contract, not a continuum mass gap&quot;
+  ],
+  &quot;metrics&quot;: {
+    &quot;accepted&quot;: true
+  },
+  &quot;audit&quot;: {
+    &quot;accepted&quot;: true,
+    &quot;checks&quot;: 3,
+    &quot;failed_indices&quot;: [],
+    &quot;scope&quot;: &quot;original independent CORE rational operator checker&quot;
+  },
+  &quot;id&quot;: &quot;native_bell&quot;,
+  &quot;kind&quot;: &quot;core_gap&quot;,
+  &quot;task_hash&quot;: &quot;3688b2c643c6f77f0892bcf90e8e9cb535c91e5a7f37698d27776977dd20f190&quot;,
+  &quot;source_hash&quot;: &quot;28dcdc92673b3598ebfb682644566f57c5f013bb956f8b6b925be3ef2ca0b09c&quot;,
+  &quot;elapsed_s&quot;: 0.8269431780008745,
+  &quot;work&quot;: &quot;20261127T003620_73db05/016_native_bell&quot;
+}</pre></details></td></tr><tr data-search="schrodinger_n128 numerical_check"><td>schrodinger_N128</td><td><span class="pill">Numerička provjera</span></td><td>0.846 s</td><td><details><summary>Rezultat i pretpostavke</summary><pre>{
+  &quot;status&quot;: &quot;NUMERICAL_CHECK&quot;,
+  &quot;claim&quot;: &quot;Periodic free Schrodinger evolution: finite differences vs Fourier evolution&quot;,
+  &quot;certificate&quot;: {
+    &quot;N&quot;: 128,
+    &quot;file&quot;: &quot;evolution.npz&quot;,
+    &quot;sha256&quot;: &quot;1d19bcd1cbd94569180ccb18cc138f29783e363b6ff5c7baadbcda7d584a30cc&quot;,
+    &quot;error&quot;: 0.003972273109933083,
+    &quot;norm_drift&quot;: 7.438494264988549e-15,
+    &quot;energy_drift&quot;: 7.216463004077918e-15
+  },
+  &quot;assumptions&quot;: [
+    &quot;free nonrelativistic scalar wavefunction&quot;,
+    &quot;periodic finite box&quot;,
+    &quot;dimensionless hbar=m=1&quot;,
+    &quot;grid convergence is numerical evidence&quot;
+  ],
+  &quot;metrics&quot;: {
+    &quot;N&quot;: 128,
+    &quot;error&quot;: 0.003972273109933083,
+    &quot;norm_drift&quot;: 7.438494264988549e-15,
+    &quot;energy_drift&quot;: 7.216463004077918e-15
+  },
+  &quot;suggested_refinement&quot;: 256,
+  &quot;audit&quot;: {
+    &quot;accepted&quot;: true,
+    &quot;checks&quot;: 6,
+    &quot;failed_indices&quot;: [],
+    &quot;scope&quot;: &quot;independent discrete Fourier/CN comparison; floating-point validation, no continuum proof&quot;
+  },
+  &quot;id&quot;: &quot;schrodinger_N128&quot;,
+  &quot;kind&quot;: &quot;evolution&quot;,
+  &quot;task_hash&quot;: &quot;91f00b8951b14a28e7571a05fd7d0a8a480d80889feb9567bad988340b114c34&quot;,
+  &quot;source_hash&quot;: &quot;28dcdc92673b3598ebfb682644566f57c5f013bb956f8b6b925be3ef2ca0b09c&quot;,
+  &quot;elapsed_s&quot;: 0.8458992539999599,
+  &quot;work&quot;: &quot;20261127T003620_73db05/017_schrodinger_N128&quot;
+}</pre></details></td></tr><tr data-search="dirac_from_ym54 exact_conditional"><td>dirac_from_YM54</td><td><span class="pill">Točno uz pretpostavke</span></td><td>0.934 s</td><td><details><summary>Rezultat i pretpostavke</summary><pre>{
+  &quot;status&quot;: &quot;EXACT_CONDITIONAL&quot;,
+  &quot;claim&quot;: &quot;Dirac Clifford factorization from Pauli candidate library&quot;,
+  &quot;certificate&quot;: {
+    &quot;words&quot;: [
+      &quot;XI&quot;,
+      &quot;YX&quot;,
+      &quot;YY&quot;,
+      &quot;ZI&quot;
+    ],
+    &quot;searched&quot;: 1365,
+    &quot;anticommuting_sets&quot;: 30,
+    &quot;operator_file&quot;: &quot;dirac.op&quot;,
+    &quot;operator_sha256&quot;: &quot;ecc96fd23423ec469030a03ee21cc363527750d23c0ffbb64389d47668fa48c0&quot;
+  },
+  &quot;assumptions&quot;: [
+    &quot;free Hermitian first-order Hamiltonian&quot;,
+    &quot;supplied Pauli tensor grammar&quot;,
+    &quot;natural units for finite native example&quot;,
+    &quot;finite 2x2 gap is not the Yang-Mills gap&quot;
+  ],
+  &quot;metrics&quot;: {
+    &quot;candidate_sets&quot;: 1365,
+    &quot;valid_sets&quot;: 30
+  },
+  &quot;audit&quot;: {
+    &quot;accepted&quot;: true,
+    &quot;checks&quot;: 8,
+    &quot;failed_indices&quot;: [],
+    &quot;scope&quot;: &quot;independently recomputed check within declared premises&quot;
+  },
+  &quot;id&quot;: &quot;dirac_from_YM54&quot;,
+  &quot;kind&quot;: &quot;dirac&quot;,
+  &quot;task_hash&quot;: &quot;e6a258970ee9f8fd70eff919f75fd092572606884cf4e84f4659ac858c9c6345&quot;,
+  &quot;source_hash&quot;: &quot;28dcdc92673b3598ebfb682644566f57c5f013bb956f8b6b925be3ef2ca0b09c&quot;,
+  &quot;elapsed_s&quot;: 0.9336171939994529,
+  &quot;work&quot;: &quot;20261127T003620_73db05/018_dirac_from_YM54&quot;
+}</pre></details></td></tr><tr data-search="schrodinger_n256 numerical_check"><td>schrodinger_N256</td><td><span class="pill">Numerička provjera</span></td><td>0.716 s</td><td><details><summary>Rezultat i pretpostavke</summary><pre>{
+  &quot;status&quot;: &quot;NUMERICAL_CHECK&quot;,
+  &quot;claim&quot;: &quot;Periodic free Schrodinger evolution: finite differences vs Fourier evolution&quot;,
+  &quot;certificate&quot;: {
+    &quot;N&quot;: 256,
+    &quot;file&quot;: &quot;evolution.npz&quot;,
+    &quot;sha256&quot;: &quot;2c2fc0e1e73e0a37df4edefd2b9d3ed1939b0ac131cf26fb9a994ab4b79b363a&quot;,
+    &quot;error&quot;: 0.0009985443917165427,
+    &quot;norm_drift&quot;: 1.3322676295501878e-15,
+    &quot;energy_drift&quot;: 2.2256386271679506e-15
+  },
+  &quot;assumptions&quot;: [
+    &quot;free nonrelativistic scalar wavefunction&quot;,
+    &quot;periodic finite box&quot;,
+    &quot;dimensionless hbar=m=1&quot;,
+    &quot;grid convergence is numerical evidence&quot;
+  ],
+  &quot;metrics&quot;: {
+    &quot;N&quot;: 256,
+    &quot;error&quot;: 0.0009985443917165427,
+    &quot;norm_drift&quot;: 1.3322676295501878e-15,
+    &quot;energy_drift&quot;: 2.2256386271679506e-15
+  },
+  &quot;suggested_refinement&quot;: null,
+  &quot;audit&quot;: {
+    &quot;accepted&quot;: true,
+    &quot;checks&quot;: 6,
+    &quot;failed_indices&quot;: [],
+    &quot;scope&quot;: &quot;independent discrete Fourier/CN comparison; floating-point validation, no continuum proof&quot;
+  },
+  &quot;id&quot;: &quot;schrodinger_N256&quot;,
+  &quot;kind&quot;: &quot;evolution&quot;,
+  &quot;task_hash&quot;: &quot;d70dd7bfecfa5b6bb71fde18d3e8420508a1c4c79be7a63719335e107d6200c2&quot;,
+  &quot;source_hash&quot;: &quot;28dcdc92673b3598ebfb682644566f57c5f013bb956f8b6b925be3ef2ca0b09c&quot;,
+  &quot;elapsed_s&quot;: 0.7156613659999493,
+  &quot;work&quot;: &quot;20261127T003620_73db05/019_schrodinger_N256&quot;
+}</pre></details></td></tr><tr data-search="native_dirac core_verified"><td>native_dirac</td><td><span class="pill">CORE certifikat</span></td><td>0.655 s</td><td><details><summary>Rezultat i pretpostavke</summary><pre>{
+  &quot;status&quot;: &quot;CORE_VERIFIED&quot;,
+  &quot;claim&quot;: &quot;Native CORE finite Dirac gap &gt;=10&quot;,
+  &quot;certificate&quot;: {
+    &quot;native&quot;: {
+      &quot;status&quot;: &quot;PROVED&quot;,
+      &quot;mode&quot;: &quot;default&quot;,
+      &quot;budget_s&quot;: 5.0,
+      &quot;solve_s&quot;: 0.005358796000109578,
+      &quot;returncode&quot;: 30,
+      &quot;telemetry&quot;: {
+        &quot;domain&quot;: &quot;operator&quot;,
+        &quot;method&quot;: &quot;discover_rational_ground&quot;,
+        &quot;certificate&quot;: &quot;OPERATOR_EXACT&quot;
+      },
+      &quot;certificate&quot;: &quot;OPERATOR_EXACT&quot;,
+      &quot;task&quot;: &quot;auto-gap&quot;,
+      &quot;ground&quot;: &quot;0&quot;,
+      &quot;gap_lower&quot;: &quot;10&quot;,
+      &quot;audit_s&quot;: 0.03286859200034087
+    },
+    &quot;input&quot;: &quot;input.op&quot;,
+    &quot;proof&quot;: &quot;gap.cert&quot;,
+    &quot;source_sha256&quot;: &quot;ecc96fd23423ec469030a03ee21cc363527750d23c0ffbb64389d47668fa48c0&quot;
+  },
+  &quot;assumptions&quot;: [
+    &quot;finite rational real symmetric matrix&quot;,
+    &quot;ground-state shift of a two-state free Dirac example&quot;,
+    &quot;native verifier contract, not a continuum mass gap&quot;
+  ],
+  &quot;metrics&quot;: {
+    &quot;accepted&quot;: true
+  },
+  &quot;audit&quot;: {
+    &quot;accepted&quot;: true,
+    &quot;checks&quot;: 3,
+    &quot;failed_indices&quot;: [],
+    &quot;scope&quot;: &quot;original independent CORE rational operator checker&quot;
+  },
+  &quot;id&quot;: &quot;native_dirac&quot;,
+  &quot;kind&quot;: &quot;core_gap&quot;,
+  &quot;task_hash&quot;: &quot;1c12da246d68c2adb799bb163ba4c99731bca72cfc2020b5a7354bfc54673c23&quot;,
+  &quot;source_hash&quot;: &quot;28dcdc92673b3598ebfb682644566f57c5f013bb956f8b6b925be3ef2ca0b09c&quot;,
+  &quot;elapsed_s&quot;: 0.6548948050003673,
+  &quot;work&quot;: &quot;20261127T003620_73db05/020_native_dirac&quot;
+}</pre></details></td></tr></tbody></table></div></div><div class="card"><h2>Opseg povijesnog pregleda</h2><p>19486 različitih tekstualnih zapisa i 1054134 redaka CSV datoteka obuhvaćeno je automatskim sadržajnim pregledom. To nisu zasebno potvrđeni pokusi. Nisu dohvaćeni svi udaljeni CI zapisi. Opseg i eventualno izostavljeni sadržaji navedeni su u inventaru pregleda. U paketu je točan inventar s SHA-256 vezama.</p><p>Objavljena mjerenja: <a href="https://doi.org/10.1038/268301a0">Bailey i sur., 1977</a>; <a href="https://arxiv.org/html/1508.05949v1">Hensen i sur., 2015</a>. Usporedba koristi sažete podatke, bez novog prikupljanja mjerenja.</p></div><p class="muted">Samostalan izvještaj bez mrežnih skripti. Pokretanje: 20261127T003620_73db05</p></main><script>document.querySelector('#filter').oninput=function(){const q=this.value.toLowerCase();document.querySelectorAll('tbody tr').forEach(x=>x.style.display=x.dataset.search.includes(q)?'':'none')}</script></html>

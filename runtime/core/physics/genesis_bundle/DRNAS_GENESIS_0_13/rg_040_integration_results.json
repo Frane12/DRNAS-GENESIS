@@ -1,0 +1,171 @@
+{
+  "passed": 12,
+  "total": 12,
+  "groups": {
+    "dispatcher": {
+      "passed": 12,
+      "total": 12
+    }
+  },
+  "seconds": 1.2135039670010883,
+  "summaries": {},
+  "examples": {
+    "fresh": {
+      "nhc_version": "0.2.0",
+      "engine": "rg",
+      "task_sha256": "1f8dee63b60106a3c019adb968f85bfc0348c5c8fe354ce0dd1443eae2b4128e",
+      "status": "PASS",
+      "reason": "SCOPED_CERTIFICATES_VERIFIED",
+      "verified_claims": [
+        {
+          "claim": "RG_ONE_LOOP_CERTIFIED",
+          "scope": "Exact rational one-loop gauge beta coefficients and formal fixed-content running in U(1)_Y, SU(2), SU(3) order, Y_H=1/2, one complex Higgs doublet, identical Weyl copies, tau=ln(mu/mu0)/(2*pi). AF refers only to negative leading coefficient. Window bound is stipulated inverse-alpha floor, not an accuracy certificate. Formal pole/extrapolation is not physical proof. No threshold matching, two-loop, Yukawa or scalar running, vacuum stability, UV completion or empirical validation.",
+          "candidate_sha256": "d525c604a7a88c57e2f7270d998f557f754135f6906565880d4c043f2be56caf",
+          "certificate_sha256": "d525c604a7a88c57e2f7270d998f557f754135f6906565880d4c043f2be56caf",
+          "verifier": "rg",
+          "certificate": {
+            "task_sha256": "1f8dee63b60106a3c019adb968f85bfc0348c5c8fe354ce0dd1443eae2b4128e",
+            "status": "RG_ONE_LOOP_CERTIFIED",
+            "betas": [
+              "41/6",
+              "-19/6",
+              "-7"
+            ],
+            "inverse_end_formal": [
+              "383/6",
+              "275/6",
+              "43"
+            ],
+            "asymptotically_free": [
+              false,
+              true,
+              true
+            ],
+            "window_ok": [
+              true,
+              true,
+              true
+            ],
+            "floor_tau": [
+              "558/41",
+              null,
+              null
+            ],
+            "landau_tau": [
+              "588/41",
+              null,
+              null
+            ]
+          }
+        }
+      ],
+      "physical_validation": false,
+      "rejected_certificates": 0,
+      "incomplete_checks": 0,
+      "nemesis": {
+        "state": "NOT_REQUESTED",
+        "tested_points": 0
+      },
+      "memory": {
+        "source": "FRESH",
+        "write": "VERIFIED"
+      }
+    },
+    "nemesis": {
+      "nhc_version": "0.2.0",
+      "engine": "rg",
+      "task_sha256": "7202f454f6c13771c644d332480845f385110b818e8f054453583b0348a25853",
+      "status": "PASS",
+      "reason": "SCOPED_CERTIFICATES_VERIFIED",
+      "verified_claims": [
+        {
+          "claim": "RG_REQUIREMENT_REFUTED",
+          "scope": "Exact rational one-loop gauge beta coefficients and formal fixed-content running in U(1)_Y, SU(2), SU(3) order, Y_H=1/2, one complex Higgs doublet, identical Weyl copies, tau=ln(mu/mu0)/(2*pi). AF refers only to negative leading coefficient. Window bound is stipulated inverse-alpha floor, not an accuracy certificate. Formal pole/extrapolation is not physical proof. No threshold matching, two-loop, Yukawa or scalar running, vacuum stability, UV completion or empirical validation.",
+          "candidate_sha256": "e774e8161d4fe1799eb0dd306712433e83c68f621dabd5698725716c359be3f3",
+          "certificate_sha256": "e774e8161d4fe1799eb0dd306712433e83c68f621dabd5698725716c359be3f3",
+          "verifier": "rg",
+          "certificate": {
+            "task_sha256": "7202f454f6c13771c644d332480845f385110b818e8f054453583b0348a25853",
+            "status": "RG_REQUIREMENT_REFUTED",
+            "group": 1,
+            "criterion": "AF",
+            "value": "5/6"
+          }
+        }
+      ],
+      "physical_validation": false,
+      "rejected_certificates": 0,
+      "incomplete_checks": 0,
+      "nemesis": {
+        "state": "VERIFIED_COUNTEREXAMPLE",
+        "tested_points": 2
+      },
+      "memory": {
+        "source": "FRESH",
+        "write": "VERIFIED"
+      }
+    }
+  },
+  "rows": [
+    {
+      "group": "dispatcher",
+      "name": "fresh",
+      "ok": true
+    },
+    {
+      "group": "dispatcher",
+      "name": "replay",
+      "ok": true
+    },
+    {
+      "group": "dispatcher",
+      "name": "changed_task",
+      "ok": true
+    },
+    {
+      "group": "dispatcher",
+      "name": "nemesis",
+      "ok": true
+    },
+    {
+      "group": "dispatcher",
+      "name": "generator_obstruction",
+      "ok": true
+    },
+    {
+      "group": "dispatcher",
+      "name": "audit",
+      "ok": true
+    },
+    {
+      "group": "dispatcher",
+      "name": "mutated_audit",
+      "ok": true
+    },
+    {
+      "group": "dispatcher",
+      "name": "poison_injected",
+      "ok": true
+    },
+    {
+      "group": "dispatcher",
+      "name": "poisoned_memory",
+      "ok": true
+    },
+    {
+      "group": "dispatcher",
+      "name": "repaired",
+      "ok": true
+    },
+    {
+      "group": "dispatcher",
+      "name": "small_budget",
+      "ok": true
+    },
+    {
+      "group": "dispatcher",
+      "name": "invalid",
+      "ok": true
+    }
+  ]
+}

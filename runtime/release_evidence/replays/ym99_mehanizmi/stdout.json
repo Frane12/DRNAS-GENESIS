@@ -1,0 +1,99 @@
+{
+  "module": "ym99_mehanizmi",
+  "archive_sha256": "82fb5bed7eec4e98c6f8b8485be8ecca32ff3d3e73650ab1a5c26894add10117",
+  "status": "UNKNOWN",
+  "physical_validation": false,
+  "verified_claims": [],
+  "nhc": {
+    "state": "NO_GENERAL_RESEARCH_VERIFIER"
+  },
+  "nemesis": {
+    "state": "NO_GENERAL_RESEARCH_CHALLENGE"
+  },
+  "stages": [
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "prepare.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.5699947699999939,
+      "log": "stage_00.log"
+    },
+    {
+      "argv": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "ym99.cpp",
+        "-o",
+        "ym99"
+      ],
+      "returncode": 0,
+      "seconds": 1.4767548359996,
+      "log": "stage_01.log"
+    },
+    {
+      "argv": [
+        "./ym99"
+      ],
+      "returncode": 0,
+      "seconds": 0.6158876959998452,
+      "log": "stage_02.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "verify.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.5650857149998956,
+      "log": "stage_03.log"
+    }
+  ],
+  "execution_kind": "RESEARCH_REPLAY",
+  "research_state": "COMPLETED",
+  "fresh_products": [
+    {
+      "path": "verified.json",
+      "sha256": "e95c824276fa087f9f06481452cfab629a6005127bb9d218a05527695aa58d6b",
+      "bytes": 6683,
+      "changed_bytes": false
+    },
+    {
+      "path": "model.json",
+      "sha256": "4b11ad11563a2091d821e64fcf4a181ccde04b834d86231926e85f77c337225a",
+      "bytes": 5370,
+      "changed_bytes": false
+    },
+    {
+      "path": "ym99",
+      "sha256": "56f10ffa9f8a7deac195af38d5b5e23a4e0c6fd1c9abbe92a043294630455b4f",
+      "bytes": 31648,
+      "changed_bytes": true
+    },
+    {
+      "path": "input.txt",
+      "sha256": "30b9fdfb579aecb66116a6829d0b5eb5ff2cc9832f9129e038e92115640b41a9",
+      "bytes": 235933,
+      "changed_bytes": true
+    },
+    {
+      "path": "spectra.npz",
+      "sha256": "77be9c2845e9eb4d84f09f1b4762b1b3451009681d880c075bce34c71b95477b",
+      "bytes": 23338,
+      "changed_bytes": false
+    },
+    {
+      "path": "results.csv",
+      "sha256": "529db027ca957d7a45695f50115608992d51db64aba0bb828f61ebf9e4223136",
+      "bytes": 6999,
+      "changed_bytes": false
+    }
+  ],
+  "retained_inputs": "Original archived inputs are present; prior outputs are never NHC evidence.",
+  "integration_version": "0.31.0",
+  "request_sha256": "3dc9cffe732971e2dde29c31aeb846f3b38b3eb2b70ef33df76be52b2b9b51d7",
+  "elapsed_s": 3.238763384000322,
+  "work": "/workspace/scratch/29260dd54a60/validation/ym_panel/ym99_mehanizmi/runs/20261128T114039_56ef3996"
+}

@@ -1,0 +1,3407 @@
+<!doctype html><html lang="hr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DRNAS CORE · Fizikalna fuzija</title><style>body{margin:0;background:#f3f1e9;color:#172c36;font:17px/1.55 system-ui}main{max-width:1120px;margin:auto;padding:30px}h1{font-size:clamp(30px,5vw,52px);line-height:1.1}h2{font-size:25px}.eyebrow{letter-spacing:.12em;color:#148779;font-weight:700}.card{background:white;border-radius:14px;padding:24px;margin:20px 0;border:1px solid #d7ded9}.grid{display:flex;gap:14px;flex-wrap:wrap}.metric{flex:1;min-width:150px}.metric b{font-size:32px;display:block}.pill{font-size:13px;padding:6px 8px;background:#e3eee8;border-radius:5px;display:inline-block}table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:12px 8px;border-bottom:1px solid #e0e7e2;vertical-align:top}pre{max-width:700px;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.5 ui-monospace}input{padding:12px;width:90%;border:1px solid #b7c8bf;border-radius:8px}svg{max-width:550px;width:100%}.muted{color:#586c73}a{color:#14766c}</style><main><div class="eyebrow">DRNAS CORE / ISTRAŽIVAČKI LABORATORIJ</div><h1>Relativnost, kvanti i<br>provjerljivo zaključivanje</h1><p>Objedinjeni izvršni sloj postojećeg CORE-a i šest fizikalnih paketa. Verzija 0.3.0-physics.1</p><div class="grid"><div class="card metric"><b>1161</b>pregledanih datoteka/paketa</div><div class="card metric"><b>33</b>izvedenih zadataka ovog pokretanja</div><div class="card metric"><b>33</b>prihvaćenih provjera</div></div><div class="card"><h2>Što rezultat znači</h2><p>Točni algebraički rezultati vrijede uz navedene pretpostavke. Numeričke simulacije, povijesni zapisi i usporedbe s objavljenim mjerenjima imaju odvojene oznake. Ovdje nije dokazana nova fizikalna teorija, pobijena relativnost niti riješen Yang–Millsov problem.</p><p><b>Stvarni prijenos:</b> YM54 → pronađene Diracove matrice → zasebna algebraička provjera → racionalni operator → izvorni CORE i njegov neovisni provjerivač. Bellov operator također prelazi u CORE-ovu PSD provjeru.</p><p>E² = p²c² + m²c⁴ &nbsp; · &nbsp; H² = (p²c² + m²c⁴)I &nbsp; · &nbsp; R<sub>μν</sub> = 0</p></div><div class="card"><h2>Sloboda koju sustav izvršava</h2><p>Izbor i redoslijed dostupnih metoda, pretraga zadane gramatike, provjera izmijenjenih hipoteza, konstrukcija protuprimjera, povećavanje rezolucije, prijenos rezultata među modulima i trajni zapis provjera. Budžet uključuje provjeru i vanjski prekid cijele grupe procesa.</p><p class="muted">Nema neograničenog izmišljanja algoritama, univerzalnog razumijevanja razgovora ili jamstva da će svaki problem biti riješen. Stara mjerenja nisu novi slijepi testovi. Memorija raspoređuje metode; njezini zapisi nisu dokaz.</p></div><div class="card"><h2>Automatsko preciziranje mreže</h2><p>Razlika prema neovisnoj Fourierovoj evoluciji; okomita skala je logaritamska.</p><svg viewBox="0 0 480 240" role="img" aria-label="Numerička pogreška po mreži"><circle cx="70" cy="60.00" r="5" fill="#148779"/><text x="70" y="215" text-anchor="middle">N=64</text><text x="70" y="48.00" text-anchor="middle">0.0155</text><circle cx="220" cy="119.63" r="5" fill="#148779"/><text x="220" y="215" text-anchor="middle">N=128</text><text x="220" y="107.63" text-anchor="middle">0.00397</text><circle cx="370" cy="180.00" r="5" fill="#148779"/><text x="370" y="215" text-anchor="middle">N=256</text><text x="370" y="168.00" text-anchor="middle">0.000999</text></svg><h2>Izvedeni zadaci</h2><input id="filter" placeholder="Filtriraj: dirac, bell, replay, TIMEOUT…"><div style="overflow:auto"><table><thead><tr><th>Zadatak</th><th>Status</th><th>Vrijeme</th><th>Dokazni trag</th></tr></thead><tbody><tr data-search="lorentz exact_conditional"><td>lorentz</td><td><span class="pill">Točno uz pretpostavke</span></td><td>0.648 s</td><td><details><summary>Rezultat i pretpostavke</summary><pre>{
+  &quot;status&quot;: &quot;EXACT_CONDITIONAL&quot;,
+  &quot;claim&quot;: &quot;Lorentz metric invariance and exponent selection in supplied ansatz&quot;,
+  &quot;certificate&quot;: {
+    &quot;u_domain&quot;: &quot;-1&lt;u&lt;1&quot;,
+    &quot;exponents&quot;: [
+      &quot;-2&quot;,
+      &quot;-3/2&quot;,
+      &quot;-1&quot;,
+      &quot;-1/2&quot;,
+      &quot;0&quot;,
+      &quot;1/2&quot;,
+      &quot;1&quot;,
+      &quot;3/2&quot;,
+      &quot;2&quot;
+    ],
+    &quot;accepted&quot;: [
+      &quot;-1/2&quot;
+    ],
+    &quot;rejected&quot;: [
+      &quot;-2&quot;,
+      &quot;-3/2&quot;,
+      &quot;-1&quot;,
+      &quot;0&quot;,
+      &quot;1/2&quot;,
+      &quot;1&quot;,
+      &quot;3/2&quot;,
+      &quot;2&quot;
+    ],
+    &quot;identity_numerators&quot;: [
+      &quot;0&quot;,
+      &quot;0&quot;,
+      &quot;0&quot;,
+      &quot;0&quot;
+    ]
+  },
+  &quot;assumptions&quot;: [
+    &quot;1+1 inertial coordinates&quot;,
+    &quot;c=1&quot;,
+    &quot;linear symmetric boost ansatz&quot;,
+    &quot;Minkowski metric (-,+)&quot;
+  ],
+  &quot;metrics&quot;: {
+    &quot;candidates&quot;: 9,
+    &quot;accepted&quot;: 1
+  },
+  &quot;audit&quot;: {
+    &quot;accepted&quot;: true,
+    &quot;checks&quot;: 4,
+    &quot;failed_indices&quot;: [],
+    &quot;scope&quot;: &quot;independently recomputed check within declared premises&quot;
+  },
+  &quot;id&quot;: &quot;lorentz&quot;,
+  &quot;kind&quot;: &quot;lorentz&quot;,
+  &quot;task_hash&quot;: &quot;ba7ce6968773a7195fda329f0ebfbf41bd041cc668df6ec18aa971c6ea75279e&quot;,
+  &quot;source_hash&quot;: &quot;bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770&quot;,
+  &quot;elapsed_s&quot;: 0.6484142230001453,
+  &quot;work&quot;: &quot;20261127T031633_4bace7/000_lorentz&quot;
+}</pre></details></td></tr><tr data-search="gr_vacuum exact_conditional"><td>gr_vacuum</td><td><span class="pill">Točno uz pretpostavke</span></td><td>0.836 s</td><td><details><summary>Rezultat i pretpostavke</summary><pre>{
+  &quot;status&quot;: &quot;EXACT_CONDITIONAL&quot;,
+  &quot;claim&quot;: &quot;Vacuum Ricci tensor of specified static spherical metric&quot;,
+  &quot;certificate&quot;: {
+    &quot;epsilon&quot;: &quot;0&quot;,
+    &quot;ricci&quot;: [
+      [
+        &quot;0&quot;,
+        &quot;0&quot;,
+        &quot;0&quot;,
+        &quot;0&quot;
+      ],
+      [
+        &quot;0&quot;,
+        &quot;0&quot;,
+        &quot;0&quot;,
+        &quot;0&quot;
+      ],
+      [
+        &quot;0&quot;,
+        &quot;0&quot;,
+        &quot;0&quot;,
+        &quot;0&quot;
+      ],
+      [
+        &quot;0&quot;,
+        &quot;0&quot;,
+        &quot;0&quot;,
+        &quot;0&quot;
+      ]
+    ],
+    &quot;witness_r5_M1&quot;: [
+      [
+        &quot;0&quot;,
+        &quot;0&quot;,
+        &quot;0&quot;,
+        &quot;0&quot;
+      ],
+      [
+        &quot;0&quot;,
+        &quot;0&quot;,
+        &quot;0&quot;,
+        &quot;0&quot;
+      ],
+      [
+        &quot;0&quot;,
+        &quot;0&quot;,
+        &quot;0&quot;,
+        &quot;0&quot;
+      ],
+      [
+        &quot;0&quot;,
+        &quot;0&quot;,
+        &quot;0&quot;,
+        &quot;0&quot;
+      ]
+    ],
+    &quot;vacuum&quot;: true
+  },
+  &quot;assumptions&quot;: [
+    &quot;specified metric ansatz&quot;,
+    &quot;r&gt;2M, M&gt;0, 0&lt;theta&lt;pi&quot;,
+    &quot;vacuum Einstein equation without Lambda&quot;,
+    &quot;nonzero Ricci may require matter; not a disproof of general relativity&quot;
+  ],
+  &quot;metrics&quot;: {
+    &quot;nonzero_components&quot;: 0
+  },
+  &quot;audit&quot;: {
+    &quot;accepted&quot;: true,
+    &quot;checks&quot;: 4,
+    &quot;failed_indices&quot;: [],
+    &quot;scope&quot;: &quot;independently recomputed check within declared premises&quot;
+  },
+  &quot;id&quot;: &quot;gr_vacuum&quot;,
+  &quot;kind&quot;: &quot;schwarzschild&quot;,
+  &quot;task_hash&quot;: &quot;b464021db89c0e9b6ca1711e65683e7cfd4e273858c50babbec6b00a9ad7dc2f&quot;,
+  &quot;source_hash&quot;: &quot;bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770&quot;,
+  &quot;elapsed_s&quot;: 0.8355253440004162,
+  &quot;work&quot;: &quot;20261127T031633_4bace7/001_gr_vacuum&quot;
+}</pre></details></td></tr><tr data-search="gr_deformation counterexample_in_model"><td>gr_deformation</td><td><span class="pill">Protuprimjer u modelu</span></td><td>1.157 s</td><td><details><summary>Rezultat i pretpostavke</summary><pre>{
+  &quot;status&quot;: &quot;COUNTEREXAMPLE_IN_MODEL&quot;,
+  &quot;claim&quot;: &quot;Vacuum Ricci tensor of specified static spherical metric&quot;,
+  &quot;certificate&quot;: {
+    &quot;epsilon&quot;: &quot;1&quot;,
+    &quot;ricci&quot;: [
+      [
+        &quot;M**2*(M**2 - 2*M*r + r**2)/r**6&quot;,
+        &quot;0&quot;,
+        &quot;0&quot;,
+        &quot;0&quot;
+      ],
+      [
+        &quot;0&quot;,
+        &quot;-M**2/(r**2*(M - r)**2)&quot;,
+        &quot;0&quot;,
+        &quot;0&quot;
+      ],
+      [
+        &quot;0&quot;,
+        &quot;0&quot;,
+        &quot;M**2/r**2&quot;,
+        &quot;0&quot;
+      ],
+      [
+        &quot;0&quot;,
+        &quot;0&quot;,
+        &quot;0&quot;,
+        &quot;M**2*sin(theta)**2/r**2&quot;
+      ]
+    ],
+    &quot;witness_r5_M1&quot;: [
+      [
+        &quot;16/15625&quot;,
+        &quot;0&quot;,
+        &quot;0&quot;,
+        &quot;0&quot;
+      ],
+      [
+        &quot;0&quot;,
+        &quot;-1/400&quot;,
+        &quot;0&quot;,
+        &quot;0&quot;
+      ],
+      [
+        &quot;0&quot;,
+        &quot;0&quot;,
+        &quot;1/25&quot;,
+        &quot;0&quot;
+      ],
+      [
+        &quot;0&quot;,
+        &quot;0&quot;,
+        &quot;0&quot;,
+        &quot;1/25&quot;
+      ]
+    ],
+    &quot;vacuum&quot;: false
+  },
+  &quot;assumptions&quot;: [
+    &quot;specified metric ansatz&quot;,
+    &quot;r&gt;2M, M&gt;0, 0&lt;theta&lt;pi&quot;,
+    &quot;vacuum Einstein equation without Lambda&quot;,
+    &quot;nonzero Ricci may require matter; not a disproof of general relativity&quot;
+  ],
+  &quot;metrics&quot;: {
+    &quot;nonzero_components&quot;: 4
+  },
+  &quot;audit&quot;: {
+    &quot;accepted&quot;: true,
+    &quot;checks&quot;: 4,
+    &quot;failed_indices&quot;: [],
+    &quot;scope&quot;: &quot;independently recomputed check within declared premises&quot;
+  },
+  &quot;id&quot;: &quot;gr_deformation&quot;,
+  &quot;kind&quot;: &quot;schwarzschild&quot;,
+  &quot;task_hash&quot;: &quot;8d628a3721aa4e08493b24b8a9864252f63c72bfebf087e27d34f35c87a45242&quot;,
+  &quot;source_hash&quot;: &quot;bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770&quot;,
+  &quot;elapsed_s&quot;: 1.1566770039989933,
+  &quot;work&quot;: &quot;20261127T031633_4bace7/002_gr_deformation&quot;
+}</pre></details></td></tr><tr data-search="bell exact_conditional"><td>bell</td><td><span class="pill">Točno uz pretpostavke</span></td><td>0.827 s</td><td><details><summary>Rezultat i pretpostavke</summary><pre>{
+  &quot;status&quot;: &quot;EXACT_CONDITIONAL&quot;,
+  &quot;claim&quot;: &quot;CHSH finite quantum correlations and no-signalling controls&quot;,
+  &quot;certificate&quot;: {
+    &quot;local_values&quot;: [
+      2,
+      2,
+      -2,
+      -2,
+      2,
+      -2,
+      2,
+      -2,
+      -2,
+      2,
+      -2,
+      2,
+      -2,
+      -2,
+      2,
+      2
+    ],
+    &quot;quantum&quot;: &quot;2*sqrt(2)&quot;,
+    &quot;square_eigenvalues&quot;: [
+      0,
+      8
+    ],
+    &quot;no_signalling&quot;: [
+      true,
+      true,
+      true
+    ],
+    &quot;operator_file&quot;: &quot;bell.op&quot;,
+    &quot;operator_sha256&quot;: &quot;df4d9582b0cc797dea2e645c6ee0f37be17e877b7af9d0745ce86af84533eb09&quot;
+  },
+  &quot;assumptions&quot;: [
+    &quot;two qubits and specified projectors&quot;,
+    &quot;Born rule&quot;,
+    &quot;non-selective remote measurement&quot;,
+    &quot;local hidden-variable bound also assumes measurement independence&quot;
+  ],
+  &quot;metrics&quot;: {
+    &quot;local_bound&quot;: 2,
+    &quot;quantum_value&quot;: 2.8284271247461903,
+    &quot;no_signalling_controls&quot;: 3
+  },
+  &quot;audit&quot;: {
+    &quot;accepted&quot;: true,
+    &quot;checks&quot;: 10,
+    &quot;failed_indices&quot;: [],
+    &quot;scope&quot;: &quot;independently recomputed check within declared premises&quot;
+  },
+  &quot;id&quot;: &quot;bell&quot;,
+  &quot;kind&quot;: &quot;bell&quot;,
+  &quot;task_hash&quot;: &quot;85cc5a6460e61876c13f1024401219cbf1d597a0fdd77155237037374276f8c7&quot;,
+  &quot;source_hash&quot;: &quot;bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770&quot;,
+  &quot;elapsed_s&quot;: 0.8270590029987943,
+  &quot;work&quot;: &quot;20261127T031633_4bace7/003_bell&quot;
+}</pre></details></td></tr><tr data-search="schrodinger_n64 numerical_check"><td>schrodinger_N64</td><td><span class="pill">Numerička provjera</span></td><td>0.76 s</td><td><details><summary>Rezultat i pretpostavke</summary><pre>{
+  &quot;status&quot;: &quot;NUMERICAL_CHECK&quot;,
+  &quot;claim&quot;: &quot;Periodic free Schrodinger evolution: finite differences vs Fourier evolution&quot;,
+  &quot;certificate&quot;: {
+    &quot;N&quot;: 64,
+    &quot;file&quot;: &quot;evolution.npz&quot;,
+    &quot;sha256&quot;: &quot;a08fd70617f53422a43854e12b4661def0a92ef84c282a1c1655dc9fb2426667&quot;,
+    &quot;error&quot;: 0.015537926394184403,
+    &quot;norm_drift&quot;: 2.886579864025407e-15,
+    &quot;energy_drift&quot;: 4.385402905739406e-15
+  },
+  &quot;assumptions&quot;: [
+    &quot;free nonrelativistic scalar wavefunction&quot;,
+    &quot;periodic finite box&quot;,
+    &quot;dimensionless hbar=m=1&quot;,
+    &quot;grid convergence is numerical evidence&quot;
+  ],
+  &quot;metrics&quot;: {
+    &quot;N&quot;: 64,
+    &quot;error&quot;: 0.015537926394184403,
+    &quot;norm_drift&quot;: 2.886579864025407e-15,
+    &quot;energy_drift&quot;: 4.385402905739406e-15
+  },
+  &quot;suggested_refinement&quot;: 128,
+  &quot;audit&quot;: {
+    &quot;accepted&quot;: true,
+    &quot;checks&quot;: 6,
+    &quot;failed_indices&quot;: [],
+    &quot;scope&quot;: &quot;independent discrete Fourier/CN comparison; floating-point validation, no continuum proof&quot;
+  },
+  &quot;id&quot;: &quot;schrodinger_N64&quot;,
+  &quot;kind&quot;: &quot;evolution&quot;,
+  &quot;task_hash&quot;: &quot;d10c93fe662e5bb9e18f756436ab3383e8f8bc2d242e59ef0e417dff766859cf&quot;,
+  &quot;source_hash&quot;: &quot;bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770&quot;,
+  &quot;elapsed_s&quot;: 0.7599049870004819,
+  &quot;work&quot;: &quot;20261127T031633_4bace7/004_schrodinger_N64&quot;
+}</pre></details></td></tr><tr data-search="nonrelativistic_limit exact_conditional"><td>nonrelativistic_limit</td><td><span class="pill">Točno uz pretpostavke</span></td><td>0.6 s</td><td><details><summary>Rezultat i pretpostavke</summary><pre>{
+  &quot;status&quot;: &quot;EXACT_CONDITIONAL&quot;,
+  &quot;claim&quot;: &quot;Nonrelativistic limit of positive free relativistic energy&quot;,
+  &quot;certificate&quot;: {
+    &quot;kinetic_coefficient&quot;: &quot;1/(2*m)&quot;,
+    &quot;series&quot;: &quot;-p**4/(8*c**2*m**3) + p**2/(2*m) + O(p**6)&quot;
+  },
+  &quot;assumptions&quot;: [
+    &quot;m&gt;0,c&gt;0&quot;,
+    &quot;p/(mc) tends to zero&quot;,
+    &quot;positive energy branch&quot;
+  ],
+  &quot;metrics&quot;: {
+    &quot;leading_power&quot;: 2
+  },
+  &quot;audit&quot;: {
+    &quot;accepted&quot;: true,
+    &quot;checks&quot;: 2,
+    &quot;failed_indices&quot;: [],
+    &quot;scope&quot;: &quot;independently recomputed check within declared premises&quot;
+  },
+  &quot;id&quot;: &quot;nonrelativistic_limit&quot;,
+  &quot;kind&quot;: &quot;limits&quot;,
+  &quot;task_hash&quot;: &quot;9cc07ffa2e9b18bc29b98c06844fcf3b7206ba8fdfbc2a0d380c42adb921b6b4&quot;,
+  &quot;source_hash&quot;: &quot;bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770&quot;,
+  &quot;elapsed_s&quot;: 0.6003569719996449,
+  &quot;work&quot;: &quot;20261127T031633_4bace7/005_nonrelativistic_limit&quot;
+}</pre></details></td></tr><tr data-search="published_measurements published_data_comparison"><td>published_measurements</td><td><span class="pill">Objavljena mjerenja</span></td><td>0.557 s</td><td><details><summary>Rezultat i pretpostavke</summary><pre>{
+  &quot;status&quot;: &quot;PUBLISHED_DATA_COMPARISON&quot;,
+  &quot;claim&quot;: &quot;Published muon lifetime and CHSH summaries&quot;,
+  &quot;certificate&quot;: {
+    &quot;muon&quot;: {
+      &quot;gamma&quot;: 29.327,
+      &quot;sigma_gamma&quot;: 0.004,
+      &quot;rest_us&quot;: 2.19711,
+      &quot;sigma_rest_us&quot;: 8e-05,
+      &quot;observed_us&quot;: 64.419,
+      &quot;sigma_observed_us&quot;: 0.058,
+      &quot;predicted_us&quot;: 64.43464497,
+      &quot;residual_z&quot;: -0.2664835470800533
+    },
+    &quot;bell&quot;: {
+      &quot;S&quot;: 2.42,
+      &quot;sigma&quot;: 0.2,
+      &quot;trials&quot;: 245,
+      &quot;local_bound&quot;: 2,
+      &quot;published_p&quot;: 0.039
+    }
+  },
+  &quot;assumptions&quot;: [
+    &quot;historical rounded summary values&quot;,
+    &quot;independent errors assumed for descriptive muon residual&quot;,
+    &quot;no raw-event likelihood recomputation&quot;,
+    &quot;Bell local bound differs from imperfect-device quantum prediction&quot;
+  ],
+  &quot;metrics&quot;: {
+    &quot;muon_residual_z&quot;: -0.2664835470800533,
+    &quot;bell_excess_over_local&quot;: 0.42
+  },
+  &quot;sources&quot;: [
+    &quot;https://doi.org/10.1038/268301a0&quot;,
+    &quot;https://cds.cern.ch/record/133509/files/cer-000044091.pdf&quot;,
+    &quot;https://arxiv.org/html/1508.05949v1&quot;
+  ],
+  &quot;audit&quot;: {
+    &quot;accepted&quot;: true,
+    &quot;checks&quot;: 3,
+    &quot;failed_indices&quot;: [],
+    &quot;scope&quot;: &quot;arithmetic audit of transcribed published summaries; not raw-data replication&quot;
+  },
+  &quot;id&quot;: &quot;published_measurements&quot;,
+  &quot;kind&quot;: &quot;measurements&quot;,
+  &quot;task_hash&quot;: &quot;3222be0fbb6bf2be1406295c1a9de5040a76d216ba8b2d256f092a2e80abed55&quot;,
+  &quot;source_hash&quot;: &quot;bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770&quot;,
+  &quot;elapsed_s&quot;: 0.5570704470010241,
+  &quot;work&quot;: &quot;20261127T031633_4bace7/006_published_measurements&quot;
+}</pre></details></td></tr><tr data-search="dimension_planck exact_conditional"><td>dimension_planck</td><td><span class="pill">Točno uz pretpostavke</span></td><td>0.628 s</td><td><details><summary>Rezultat i pretpostavke</summary><pre>{
+  &quot;status&quot;: &quot;EXACT_CONDITIONAL&quot;,
+  &quot;claim&quot;: &quot;Dimensional monomial compatibility; not identification of a physical law&quot;,
+  &quot;certificate&quot;: {
+    &quot;names&quot;: [
+      &quot;hbar&quot;,
+      &quot;c&quot;,
+      &quot;G&quot;
+    ],
+    &quot;dimensions&quot;: [
+      [
+        1,
+        2,
+        -1
+      ],
+      [
+        0,
+        1,
+        -1
+      ],
+      [
+        -1,
+        3,
+        -2
+      ]
+    ],
+    &quot;target&quot;: [
+      0,
+      1,
+      0
+    ],
+    &quot;solution&quot;: [
+      &quot;1/2&quot;,
+      &quot;-3/2&quot;,
+      &quot;1/2&quot;
+    ],
+    &quot;nullspace&quot;: [],
+    &quot;rank&quot;: 3,
+    &quot;possible&quot;: true
+  },
+  &quot;assumptions&quot;: [
+    &quot;listed base units&quot;,
+    &quot;monomial grammar&quot;,
+    &quot;normalization constants not inferred&quot;
+  ],
+  &quot;metrics&quot;: {
+    &quot;rank&quot;: 3,
+    &quot;dimensionless_directions&quot;: 0,
+    &quot;possible&quot;: true
+  },
+  &quot;audit&quot;: {
+    &quot;accepted&quot;: true,
+    &quot;checks&quot;: 8,
+    &quot;failed_indices&quot;: [],
+    &quot;scope&quot;: &quot;independently recomputed check within declared premises&quot;
+  },
+  &quot;id&quot;: &quot;dimension_planck&quot;,
+  &quot;kind&quot;: &quot;dimensions&quot;,
+  &quot;task_hash&quot;: &quot;aebbc5857aa5dc2b83bb8b3301896659360c3c7141ed1bc3f75b4bb5d5f37902&quot;,
+  &quot;source_hash&quot;: &quot;bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770&quot;,
+  &quot;elapsed_s&quot;: 0.6284011360003205,
+  &quot;work&quot;: &quot;20261127T031633_4bace7/007_dimension_planck&quot;
+}</pre></details></td></tr><tr data-search="vacuum_identifiability exact_conditional"><td>vacuum_identifiability</td><td><span class="pill">Točno uz pretpostavke</span></td><td>0.558 s</td><td><details><summary>Rezultat i pretpostavke</summary><pre>{
+  &quot;status&quot;: &quot;EXACT_CONDITIONAL&quot;,
+  &quot;claim&quot;: &quot;Identifiability of specified linear observation map&quot;,
+  &quot;certificate&quot;: {
+    &quot;matrix&quot;: [
+      [
+        8,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        &quot;1/8&quot;,
+        1,
+        1
+      ]
+    ],
+    &quot;rank&quot;: 2,
+    &quot;nullspace&quot;: [
+      [
+        &quot;0&quot;,
+        &quot;-1&quot;,
+        &quot;1&quot;
+      ]
+    ],
+    &quot;suggestions&quot;: [
+      {
+        &quot;row&quot;: [
+          27,
+          1,
+          1
+        ],
+        &quot;rank&quot;: 2
+      },
+      {
+        &quot;row&quot;: [
+          0,
+          1,
+          0
+        ],
+        &quot;rank&quot;: 3
+      }
+    ]
+  },
+  &quot;assumptions&quot;: [
+    &quot;given linear forward model&quot;,
+    &quot;hypothetical added rows may not be experimentally available&quot;,
+    &quot;non-identifiability is model-specific&quot;
+  ],
+  &quot;metrics&quot;: {
+    &quot;rank&quot;: 2,
+    &quot;unknowns&quot;: 3,
+    &quot;unidentified_directions&quot;: 1
+  },
+  &quot;audit&quot;: {
+    &quot;accepted&quot;: true,
+    &quot;checks&quot;: 9,
+    &quot;failed_indices&quot;: [],
+    &quot;scope&quot;: &quot;independently recomputed check within declared premises&quot;
+  },
+  &quot;id&quot;: &quot;vacuum_identifiability&quot;,
+  &quot;kind&quot;: &quot;identifiability&quot;,
+  &quot;task_hash&quot;: &quot;4785f571aaab527b08d4ccd7f5fb5bed4ad3126be8a97fbb88327d8626989dc8&quot;,
+  &quot;source_hash&quot;: &quot;bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770&quot;,
+  &quot;elapsed_s&quot;: 0.558038535000378,
+  &quot;work&quot;: &quot;20261127T031633_4bace7/008_vacuum_identifiability&quot;
+}</pre></details></td></tr><tr data-search="dispersion_synthesis conditional_candidate"><td>dispersion_synthesis</td><td><span class="pill">Uvjetni kandidat</span></td><td>0.584 s</td><td><details><summary>Rezultat i pretpostavke</summary><pre>{
+  &quot;status&quot;: &quot;CONDITIONAL_CANDIDATE&quot;,
+  &quot;claim&quot;: &quot;Lowest-degree exact training fit, evaluated on withheld supplied x values&quot;,
+  &quot;certificate&quot;: {
+    &quot;spec&quot;: {
+      &quot;id&quot;: &quot;dispersion_synthesis&quot;,
+      &quot;kind&quot;: &quot;infer&quot;,
+      &quot;train&quot;: [
+        [
+          0,
+          16
+        ],
+        [
+          1,
+          17
+        ],
+        [
+          4,
+          20
+        ],
+        [
+          9,
+          25
+        ]
+      ],
+      &quot;holdout&quot;: [
+        [
+          2,
+          18
+        ],
+        [
+          7,
+          23
+        ],
+        [
+          25,
+          41
+        ]
+      ],
+      &quot;max_degree&quot;: 4
+    },
+    &quot;degrees&quot;: [
+      0,
+      1
+    ],
+    &quot;coefficients&quot;: [
+      &quot;16&quot;,
+      &quot;1&quot;
+    ],
+    &quot;holdout_residuals&quot;: [
+      &quot;0&quot;,
+      &quot;0&quot;,
+      &quot;0&quot;
+    ]
+  },
+  &quot;assumptions&quot;: [
+    &quot;bounded supplied polynomial grammar&quot;,
+    &quot;data provenance and physics are external premises&quot;,
+    &quot;zero holdout error is not a theorem or independent measurement&quot;
+  ],
+  &quot;metrics&quot;: {
+    &quot;degree&quot;: 1,
+    &quot;train_points&quot;: 4,
+    &quot;holdout_points&quot;: 3,
+    &quot;holdout_max_abs&quot;: 0.0
+  },
+  &quot;audit&quot;: {
+    &quot;accepted&quot;: true,
+    &quot;checks&quot;: 4,
+    &quot;failed_indices&quot;: [],
+    &quot;scope&quot;: &quot;exact arithmetic replay of fit and holdout residuals; candidate, not physical law&quot;
+  },
+  &quot;id&quot;: &quot;dispersion_synthesis&quot;,
+  &quot;kind&quot;: &quot;infer&quot;,
+  &quot;task_hash&quot;: &quot;9712a8ba202978067548a04710fe4ae9d7b53d7f3f1f939cf602d32c624b066b&quot;,
+  &quot;source_hash&quot;: &quot;bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770&quot;,
+  &quot;elapsed_s&quot;: 0.5842667199995049,
+  &quot;work&quot;: &quot;20261127T031633_4bace7/009_dispersion_synthesis&quot;
+}</pre></details></td></tr><tr data-search="replay_ym54 archive_replay"><td>replay_ym54</td><td><span class="pill">Ponovljen arhivirani kod</span></td><td>4.217 s</td><td><details><summary>Rezultat i pretpostavke</summary><pre>{
+  &quot;status&quot;: &quot;ARCHIVE_REPLAY&quot;,
+  &quot;claim&quot;: &quot;ym54 original source replay&quot;,
+  &quot;certificate&quot;: {
+    &quot;module&quot;: &quot;ym54&quot;,
+    &quot;scripts&quot;: [
+      &quot;discover54.py&quot;
+    ],
+    &quot;results&quot;: &quot;replay_results.json&quot;,
+    &quot;checks&quot;: {
+      &quot;kg_coefficients&quot;: true,
+      &quot;dirac_sets&quot;: true
+    },
+    &quot;source_files&quot;: 13
+  },
+  &quot;assumptions&quot;: [
+    &quot;original archived premises apply&quot;,
+    &quot;replayed assertions are not an independent formal proof&quot;,
+    &quot;no new data; source unchanged&quot;
+  ],
+  &quot;metrics&quot;: {
+    &quot;scripts_executed&quot;: 1,
+    &quot;checks_pass&quot;: true
+  },
+  &quot;audit&quot;: {
+    &quot;accepted&quot;: true,
+    &quot;checks&quot;: 5,
+    &quot;failed_indices&quot;: [],
+    &quot;scope&quot;: &quot;source-pinned replay and output checks; original scientific assumptions NOT independently formalized&quot;
+  },
+  &quot;id&quot;: &quot;replay_ym54&quot;,
+  &quot;kind&quot;: &quot;legacy&quot;,
+  &quot;task_hash&quot;: &quot;7e1d01fe558ad46b5bf9c8397b882699df99deec90b60477147b8f4b4c993414&quot;,
+  &quot;source_hash&quot;: &quot;bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770&quot;,
+  &quot;elapsed_s&quot;: 4.216860462000113,
+  &quot;work&quot;: &quot;20261127T031633_4bace7/010_replay_ym54&quot;
+}</pre></details></td></tr><tr data-search="replay_ym86 archive_replay"><td>replay_ym86</td><td><span class="pill">Ponovljen arhivirani kod</span></td><td>1.796 s</td><td><details><summary>Rezultat i pretpostavke</summary><pre>{
+  &quot;status&quot;: &quot;ARCHIVE_REPLAY&quot;,
+  &quot;claim&quot;: &quot;ym86 original source replay&quot;,
+  &quot;certificate&quot;: {
+    &quot;module&quot;: &quot;ym86&quot;,
+    &quot;scripts&quot;: [
+      &quot;vacuum86.py&quot;,
+      &quot;gap_shift86.py&quot;,
+      &quot;cert84.py&quot;
+    ],
+    &quot;results&quot;: &quot;replay_results.json&quot;,
+    &quot;checks&quot;: {
+      &quot;stress_rank&quot;: true,
+      &quot;null_rank&quot;: true
+    },
+    &quot;source_files&quot;: 20
+  },
+  &quot;assumptions&quot;: [
+    &quot;original archived premises apply&quot;,
+    &quot;replayed assertions are not an independent formal proof&quot;,
+    &quot;no new data; source unchanged&quot;
+  ],
+  &quot;metrics&quot;: {
+    &quot;scripts_executed&quot;: 3,
+    &quot;checks_pass&quot;: true
+  },
+  &quot;audit&quot;: {
+    &quot;accepted&quot;: true,
+    &quot;checks&quot;: 3,
+    &quot;failed_indices&quot;: [],
+    &quot;scope&quot;: &quot;source-pinned replay and output checks; original scientific assumptions NOT independently formalized&quot;
+  },
+  &quot;id&quot;: &quot;replay_ym86&quot;,
+  &quot;kind&quot;: &quot;legacy&quot;,
+  &quot;task_hash&quot;: &quot;b05947c9b7da618873f58baf75e65f25ebba8228e333ebb2a12d9ba4fe58a7be&quot;,
+  &quot;source_hash&quot;: &quot;bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770&quot;,
+  &quot;elapsed_s&quot;: 1.7961082019992318,
+  &quot;work&quot;: &quot;20261127T031633_4bace7/011_replay_ym86&quot;
+}</pre></details></td></tr><tr data-search="replay_rc5 archive_replay"><td>replay_rc5</td><td><span class="pill">Ponovljen arhivirani kod</span></td><td>0.828 s</td><td><details><summary>Rezultat i pretpostavke</summary><pre>{
+  &quot;status&quot;: &quot;ARCHIVE_REPLAY&quot;,
+  &quot;claim&quot;: &quot;RC5 frozen policy first archived test case replay&quot;,
+  &quot;certificate&quot;: {
+    &quot;module&quot;: &quot;rc5&quot;,
+    &quot;results&quot;: &quot;replay_results.json&quot;,
+    &quot;source_files&quot;: 8
+  },
+  &quot;assumptions&quot;: [
+    &quot;synthetic atmospheric scenarios&quot;,
+    &quot;one known held-out case replayed&quot;,
+    &quot;not a new holdout or material validation&quot;
+  ],
+  &quot;metrics&quot;: {
+    &quot;selected_method&quot;: &quot;tail&quot;,
+    &quot;utility&quot;: -7.98465780990988,
+    &quot;power&quot;: -7.48465780990988,
+    &quot;positive_scenarios&quot;: 3,
+    &quot;dp_calls&quot;: 7,
+    &quot;training_examples&quot;: 48
+  },
+  &quot;audit&quot;: {
+    &quot;accepted&quot;: true,
+    &quot;checks&quot;: 6,
+    &quot;failed_indices&quot;: [],
+    &quot;scope&quot;: &quot;source-pinned replay and output checks; original scientific assumptions NOT independently formalized&quot;
+  },
+  &quot;id&quot;: &quot;replay_rc5&quot;,
+  &quot;kind&quot;: &quot;legacy&quot;,
+  &quot;task_hash&quot;: &quot;c2a4068f179d85d550b127ebb53428c1c0f1c691608736208740400e3c51a447&quot;,
+  &quot;source_hash&quot;: &quot;bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770&quot;,
+  &quot;elapsed_s&quot;: 0.8283680029999232,
+  &quot;work&quot;: &quot;20261127T031633_4bace7/012_replay_rc5&quot;
+}</pre></details></td></tr><tr data-search="replay_carnot archive_replay"><td>replay_carnot</td><td><span class="pill">Ponovljen arhivirani kod</span></td><td>2.43 s</td><td><details><summary>Rezultat i pretpostavke</summary><pre>{
+  &quot;status&quot;: &quot;ARCHIVE_REPLAY&quot;,
+  &quot;claim&quot;: &quot;carnot original source replay&quot;,
+  &quot;certificate&quot;: {
+    &quot;module&quot;: &quot;carnot&quot;,
+    &quot;scripts&quot;: [
+      &quot;drnas_carnot01.py&quot;,
+      &quot;drnas_carnot01_verify.py&quot;,
+      &quot;drnas_carnot02.py&quot;,
+      &quot;drnas_carnot03.py&quot;,
+      &quot;drnas_carnot23_verify.py&quot;
+    ],
+    &quot;results&quot;: &quot;replay_results.json&quot;,
+    &quot;checks&quot;: {},
+    &quot;source_files&quot;: 11
+  },
+  &quot;assumptions&quot;: [
+    &quot;original archived premises apply&quot;,
+    &quot;replayed assertions are not an independent formal proof&quot;,
+    &quot;no new data; source unchanged&quot;
+  ],
+  &quot;metrics&quot;: {
+    &quot;scripts_executed&quot;: 5,
+    &quot;checks_pass&quot;: true
+  },
+  &quot;audit&quot;: {
+    &quot;accepted&quot;: true,
+    &quot;checks&quot;: 3,
+    &quot;failed_indices&quot;: [],
+    &quot;scope&quot;: &quot;source-pinned replay and output checks; original scientific assumptions NOT independently formalized&quot;
+  },
+  &quot;id&quot;: &quot;replay_carnot&quot;,
+  &quot;kind&quot;: &quot;legacy&quot;,
+  &quot;task_hash&quot;: &quot;c5be374696d859541b31150bb3ef952131f73967a9c31fc87e94a9b6b6cac66f&quot;,
+  &quot;source_hash&quot;: &quot;bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770&quot;,
+  &quot;elapsed_s&quot;: 2.4300473380008043,
+  &quot;work&quot;: &quot;20261127T031633_4bace7/013_replay_carnot&quot;
+}</pre></details></td></tr><tr data-search="replay_dg5 archive_replay"><td>replay_dg5</td><td><span class="pill">Ponovljen arhivirani kod</span></td><td>12.347 s</td><td><details><summary>Rezultat i pretpostavke</summary><pre>{
+  &quot;status&quot;: &quot;ARCHIVE_REPLAY&quot;,
+  &quot;claim&quot;: &quot;dg5 original source replay&quot;,
+  &quot;certificate&quot;: {
+    &quot;module&quot;: &quot;dg5&quot;,
+    &quot;scripts&quot;: [
+      &quot;dg5.py&quot;,
+      &quot;refine.py&quot;
+    ],
+    &quot;results&quot;: &quot;replay_results.json&quot;,
+    &quot;checks&quot;: {
+      &quot;dg4_memory_loaded&quot;: true,
+      &quot;positive_BAO_covariance&quot;: true,
+      &quot;lcdm_growth_reference&quot;: true,
+      &quot;lcdm_k_independence&quot;: true,
+      &quot;rk4_convergence_viable&quot;: true,
+      &quot;affine_lagrangian_density&quot;: true,
+      &quot;affine_lagrangian_pressure&quot;: true,
+      &quot;all_finite_growth&quot;: true
+    },
+    &quot;source_files&quot;: 11
+  },
+  &quot;assumptions&quot;: [
+    &quot;original archived premises apply&quot;,
+    &quot;replayed assertions are not an independent formal proof&quot;,
+    &quot;no new data; source unchanged&quot;
+  ],
+  &quot;metrics&quot;: {
+    &quot;scripts_executed&quot;: 2,
+    &quot;checks_pass&quot;: true
+  },
+  &quot;audit&quot;: {
+    &quot;accepted&quot;: true,
+    &quot;checks&quot;: 3,
+    &quot;failed_indices&quot;: [],
+    &quot;scope&quot;: &quot;source-pinned replay and output checks; original scientific assumptions NOT independently formalized&quot;
+  },
+  &quot;id&quot;: &quot;replay_dg5&quot;,
+  &quot;kind&quot;: &quot;legacy&quot;,
+  &quot;task_hash&quot;: &quot;b2ef5555b85bfb6751ebe8abddb797ac305f73d52316f8dab0520f2b40832d53&quot;,
+  &quot;source_hash&quot;: &quot;bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770&quot;,
+  &quot;elapsed_s&quot;: 12.347006055999373,
+  &quot;work&quot;: &quot;20261127T031633_4bace7/014_replay_dg5&quot;
+}</pre></details></td></tr><tr data-search="replay_k07 archive_replay"><td>replay_k07</td><td><span class="pill">Ponovljen arhivirani kod</span></td><td>0.96 s</td><td><details><summary>Rezultat i pretpostavke</summary><pre>{
+  &quot;status&quot;: &quot;ARCHIVE_REPLAY&quot;,
+  &quot;claim&quot;: &quot;k07 original source replay&quot;,
+  &quot;certificate&quot;: {
+    &quot;module&quot;: &quot;k07&quot;,
+    &quot;scripts&quot;: [
+      &quot;logicki_izvor.py&quot;
+    ],
+    &quot;results&quot;: &quot;replay_results.json&quot;,
+    &quot;checks&quot;: {},
+    &quot;source_files&quot;: 15
+  },
+  &quot;assumptions&quot;: [
+    &quot;original archived premises apply&quot;,
+    &quot;replayed assertions are not an independent formal proof&quot;,
+    &quot;no new data; source unchanged&quot;
+  ],
+  &quot;metrics&quot;: {
+    &quot;scripts_executed&quot;: 1,
+    &quot;checks_pass&quot;: true
+  },
+  &quot;audit&quot;: {
+    &quot;accepted&quot;: true,
+    &quot;checks&quot;: 4,
+    &quot;failed_indices&quot;: [],
+    &quot;scope&quot;: &quot;source-pinned replay and output checks; original scientific assumptions NOT independently formalized&quot;
+  },
+  &quot;id&quot;: &quot;replay_k07&quot;,
+  &quot;kind&quot;: &quot;legacy&quot;,
+  &quot;task_hash&quot;: &quot;1f78fbc1e2580580358b67e0857869fd499b9cdba1f99f71bf44a3daf93346e9&quot;,
+  &quot;source_hash&quot;: &quot;bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770&quot;,
+  &quot;elapsed_s&quot;: 0.9604893010000524,
+  &quot;work&quot;: &quot;20261127T031633_4bace7/015_replay_k07&quot;
+}</pre></details></td></tr><tr data-search="energy_inverse exact_conditional"><td>energy_inverse</td><td><span class="pill">Točno uz pretpostavke</span></td><td>1.79 s</td><td><details><summary>Rezultat i pretpostavke</summary><pre>{
+  &quot;status&quot;: &quot;EXACT_CONDITIONAL&quot;,
+  &quot;claim&quot;: &quot;Finite target-first energy search and resource reconstruction in eight supplied model families&quot;,
+  &quot;certificate&quot;: {
+    &quot;file&quot;: &quot;candidates.json&quot;,
+    &quot;sha256&quot;: &quot;813138eb7080da4bab9312db5fab722e8d32bf5c02e9bac0b1b424253d5d2983&quot;,
+    &quot;summary&quot;: {
+      &quot;candidates&quot;: 3774,
+      &quot;target_hits&quot;: 1266,
+      &quot;families&quot;: {
+        &quot;heat_pump&quot;: {
+          &quot;candidates&quot;: 75,
+          &quot;target_hits&quot;: 75,
+          &quot;best_id&quot;: &quot;E00054&quot;,
+          &quot;best_raw_ratio&quot;: &quot;61&quot;,
+          &quot;repeatable_candidates&quot;: 0,
+          &quot;repeatable_gain_hits&quot;: 0
+        },
+        &quot;external_converter&quot;: {
+          &quot;candidates&quot;: 36,
+          &quot;target_hits&quot;: 35,
+          &quot;best_id&quot;: &quot;E00110&quot;,
+          &quot;best_raw_ratio&quot;: &quot;90&quot;,
+          &quot;repeatable_candidates&quot;: 0,
+          &quot;repeatable_gain_hits&quot;: 0
+        },
+        &quot;external_heat_engine&quot;: {
+          &quot;candidates&quot;: 96,
+          &quot;target_hits&quot;: 90,
+          &quot;best_id&quot;: &quot;E00158&quot;,
+          &quot;best_raw_ratio&quot;: &quot;620/9&quot;,
+          &quot;repeatable_candidates&quot;: 0,
+          &quot;repeatable_gain_hits&quot;: 0
+        },
+        &quot;stored_energy&quot;: {
+          &quot;candidates&quot;: 27,
+          &quot;target_hits&quot;: 18,
+          &quot;best_id&quot;: &quot;E00215&quot;,
+          &quot;best_raw_ratio&quot;: &quot;95&quot;,
+          &quot;repeatable_candidates&quot;: 0,
+          &quot;repeatable_gain_hits&quot;: 0
+        },
+        &quot;motor_generator_loop&quot;: {
+          &quot;candidates&quot;: 100,
+          &quot;target_hits&quot;: 0,
+          &quot;best_id&quot;: &quot;E00330&quot;,
+          &quot;best_raw_ratio&quot;: &quot;1&quot;,
+          &quot;repeatable_candidates&quot;: 100,
+          &quot;repeatable_gain_hits&quot;: 0
+        },
+        &quot;heat_pump_engine_loop&quot;: {
+          &quot;candidates&quot;: 300,
+          &quot;target_hits&quot;: 0,
+          &quot;best_id&quot;: &quot;E00353&quot;,
+          &quot;best_raw_ratio&quot;: &quot;1&quot;,
+          &quot;repeatable_candidates&quot;: 300,
+          &quot;repeatable_gain_hits&quot;: 0
+        },
+        &quot;qubit_pulses&quot;: {
+          &quot;candidates&quot;: 3125,
+          &quot;target_hits&quot;: 1036,
+          &quot;best_id&quot;: &quot;E03196&quot;,
+          &quot;best_raw_ratio&quot;: &quot;100&quot;,
+          &quot;repeatable_candidates&quot;: 1053,
+          &quot;repeatable_gain_hits&quot;: 0
+        },
+        &quot;apparent_meter&quot;: {
+          &quot;candidates&quot;: 15,
+          &quot;target_hits&quot;: 12,
+          &quot;best_id&quot;: &quot;E03759&quot;,
+          &quot;best_raw_ratio&quot;: &quot;10&quot;,
+          &quot;repeatable_candidates&quot;: 0,
+          &quot;repeatable_gain_hits&quot;: 0
+        }
+      },
+      &quot;total_energy_gain_hits&quot;: 0,
+      &quot;repeatable_gain_hits&quot;: 0,
+      &quot;maximum_balance_residual&quot;: &quot;0&quot;,
+      &quot;target_ids&quot;: [
+        &quot;E00000&quot;,
+        &quot;E00001&quot;,
+        &quot;E00002&quot;,
+        &quot;E00003&quot;,
+        &quot;E00004&quot;,
+        &quot;E00005&quot;,
+        &quot;E00006&quot;,
+        &quot;E00007&quot;,
+        &quot;E00008&quot;,
+        &quot;E00009&quot;,
+        &quot;E00010&quot;,
+        &quot;E00011&quot;,
+        &quot;E00012&quot;,
+        &quot;E00013&quot;,
+        &quot;E00014&quot;,
+        &quot;E00015&quot;,
+        &quot;E00016&quot;,
+        &quot;E00017&quot;,
+        &quot;E00018&quot;,
+        &quot;E00019&quot;,
+        &quot;E00020&quot;,
+        &quot;E00021&quot;,
+        &quot;E00022&quot;,
+        &quot;E00023&quot;,
+        &quot;E00024&quot;,
+        &quot;E00025&quot;,
+        &quot;E00026&quot;,
+        &quot;E00027&quot;,
+        &quot;E00028&quot;,
+        &quot;E00029&quot;,
+        &quot;E00030&quot;,
+        &quot;E00031&quot;,
+        &quot;E00032&quot;,
+        &quot;E00033&quot;,
+        &quot;E00034&quot;,
+        &quot;E00035&quot;,
+        &quot;E00036&quot;,
+        &quot;E00037&quot;,
+        &quot;E00038&quot;,
+        &quot;E00039&quot;,
+        &quot;E00040&quot;,
+        &quot;E00041&quot;,
+        &quot;E00042&quot;,
+        &quot;E00043&quot;,
+        &quot;E00044&quot;,
+        &quot;E00045&quot;,
+        &quot;E00046&quot;,
+        &quot;E00047&quot;,
+        &quot;E00048&quot;,
+        &quot;E00049&quot;,
+        &quot;E00050&quot;,
+        &quot;E00051&quot;,
+        &quot;E00052&quot;,
+        &quot;E00053&quot;,
+        &quot;E00054&quot;,
+        &quot;E00055&quot;,
+        &quot;E00056&quot;,
+        &quot;E00057&quot;,
+        &quot;E00058&quot;,
+        &quot;E00059&quot;,
+        &quot;E00060&quot;,
+        &quot;E00061&quot;,
+        &quot;E00062&quot;,
+        &quot;E00063&quot;,
+        &quot;E00064&quot;,
+        &quot;E00065&quot;,
+        &quot;E00066&quot;,
+        &quot;E00067&quot;,
+        &quot;E00068&quot;,
+        &quot;E00069&quot;,
+        &quot;E00070&quot;,
+        &quot;E00071&quot;,
+        &quot;E00072&quot;,
+        &quot;E00073&quot;,
+        &quot;E00074&quot;,
+        &quot;E00076&quot;,
+        &quot;E00077&quot;,
+        &quot;E00078&quot;,
+        &quot;E00079&quot;,
+        &quot;E00080&quot;,
+        &quot;E00081&quot;,
+        &quot;E00082&quot;,
+        &quot;E00083&quot;,
+        &quot;E00084&quot;,
+        &quot;E00085&quot;,
+        &quot;E00086&quot;,
+        &quot;E00087&quot;,
+        &quot;E00088&quot;,
+        &quot;E00089&quot;,
+        &quot;E00090&quot;,
+        &quot;E00091&quot;,
+        &quot;E00092&quot;,
+        &quot;E00093&quot;,
+        &quot;E00094&quot;,
+        &quot;E00095&quot;,
+        &quot;E00096&quot;,
+        &quot;E00097&quot;,
+        &quot;E00098&quot;,
+        &quot;E00099&quot;,
+        &quot;E00100&quot;,
+        &quot;E00101&quot;,
+        &quot;E00102&quot;,
+        &quot;E00103&quot;,
+        &quot;E00104&quot;,
+        &quot;E00105&quot;,
+        &quot;E00106&quot;,
+        &quot;E00107&quot;,
+        &quot;E00108&quot;,
+        &quot;E00109&quot;,
+        &quot;E00110&quot;,
+        &quot;E00112&quot;,
+        &quot;E00113&quot;,
+        &quot;E00115&quot;,
+        &quot;E00116&quot;,
+        &quot;E00117&quot;,
+        &quot;E00118&quot;,
+        &quot;E00119&quot;,
+        &quot;E00120&quot;,
+        &quot;E00121&quot;,
+        &quot;E00122&quot;,
+        &quot;E00124&quot;,
+        &quot;E00125&quot;,
+        &quot;E00126&quot;,
+        &quot;E00127&quot;,
+        &quot;E00128&quot;,
+        &quot;E00129&quot;,
+        &quot;E00130&quot;,
+        &quot;E00131&quot;,
+        &quot;E00132&quot;,
+        &quot;E00133&quot;,
+        &quot;E00134&quot;,
+        &quot;E00135&quot;,
+        &quot;E00136&quot;,
+        &quot;E00137&quot;,
+        &quot;E00138&quot;,
+        &quot;E00139&quot;,
+        &quot;E00140&quot;,
+        &quot;E00141&quot;,
+        &quot;E00142&quot;,
+        &quot;E00143&quot;,
+        &quot;E00144&quot;,
+        &quot;E00145&quot;,
+        &quot;E00146&quot;,
+        &quot;E00147&quot;,
+        &quot;E00148&quot;,
+        &quot;E00149&quot;,
+        &quot;E00150&quot;,
+        &quot;E00151&quot;,
+        &quot;E00152&quot;,
+        &quot;E00153&quot;,
+        &quot;E00154&quot;,
+        &quot;E00155&quot;,
+        &quot;E00156&quot;,
+        &quot;E00157&quot;,
+        &quot;E00158&quot;,
+        &quot;E00160&quot;,
+        &quot;E00161&quot;,
+        &quot;E00163&quot;,
+        &quot;E00164&quot;,
+        &quot;E00165&quot;,
+        &quot;E00166&quot;,
+        &quot;E00167&quot;,
+        &quot;E00168&quot;,
+        &quot;E00169&quot;,
+        &quot;E00170&quot;,
+        &quot;E00172&quot;,
+        &quot;E00173&quot;,
+        &quot;E00174&quot;,
+        &quot;E00175&quot;,
+        &quot;E00176&quot;,
+        &quot;E00177&quot;,
+        &quot;E00178&quot;,
+        &quot;E00179&quot;,
+        &quot;E00180&quot;,
+        &quot;E00181&quot;,
+        &quot;E00182&quot;,
+        &quot;E00183&quot;,
+        &quot;E00184&quot;,
+        &quot;E00185&quot;,
+        &quot;E00186&quot;,
+        &quot;E00187&quot;,
+        &quot;E00188&quot;,
+        &quot;E00189&quot;,
+        &quot;E00190&quot;,
+        &quot;E00191&quot;,
+        &quot;E00192&quot;,
+        &quot;E00193&quot;,
+        &quot;E00194&quot;,
+        &quot;E00195&quot;,
+        &quot;E00196&quot;,
+        &quot;E00197&quot;,
+        &quot;E00198&quot;,
+        &quot;E00199&quot;,
+        &quot;E00200&quot;,
+        &quot;E00201&quot;,
+        &quot;E00202&quot;,
+        &quot;E00203&quot;,
+        &quot;E00204&quot;,
+        &quot;E00205&quot;,
+        &quot;E00206&quot;,
+        &quot;E00210&quot;,
+        &quot;E00211&quot;,
+        &quot;E00212&quot;,
+        &quot;E00213&quot;,
+        &quot;E00214&quot;,
+        &quot;E00215&quot;,
+        &quot;E00219&quot;,
+        &quot;E00220&quot;,
+        &quot;E00221&quot;,
+        &quot;E00222&quot;,
+        &quot;E00223&quot;,
+        &quot;E00224&quot;,
+        &quot;E00228&quot;,
+        &quot;E00229&quot;,
+        &quot;E00230&quot;,
+        &quot;E00231&quot;,
+        &quot;E00232&quot;,
+        &quot;E00233&quot;,
+        &quot;E02510&quot;,
+        &quot;E02511&quot;,
+        &quot;E02512&quot;,
+        &quot;E02514&quot;,
+        &quot;E02515&quot;,
+        &quot;E02516&quot;,
+        &quot;E02518&quot;,
+        &quot;E02519&quot;,
+        &quot;E02520&quot;,
+        &quot;E02522&quot;,
+        &quot;E02523&quot;,
+        &quot;E02524&quot;,
+        &quot;E02526&quot;,
+        &quot;E02527&quot;,
+        &quot;E02528&quot;,
+        &quot;E02530&quot;,
+        &quot;E02531&quot;,
+        &quot;E02532&quot;,
+        &quot;E02534&quot;,
+        &quot;E02535&quot;,
+        &quot;E02536&quot;,
+        &quot;E02538&quot;,
+        &quot;E02539&quot;,
+        &quot;E02540&quot;,
+        &quot;E02541&quot;,
+        &quot;E02542&quot;,
+        &quot;E02543&quot;,
+        &quot;E02544&quot;,
+        &quot;E02545&quot;,
+        &quot;E02546&quot;,
+        &quot;E02547&quot;,
+        &quot;E02548&quot;,
+        &quot;E02550&quot;,
+        &quot;E02551&quot;,
+        &quot;E02552&quot;,
+        &quot;E02554&quot;,
+        &quot;E02555&quot;,
+        &quot;E02556&quot;,
+        &quot;E02558&quot;,
+        &quot;E02559&quot;,
+        &quot;E02560&quot;,
+        &quot;E02562&quot;,
+        &quot;E02563&quot;,
+        &quot;E02564&quot;,
+        &quot;E02565&quot;,
+        &quot;E02566&quot;,
+        &quot;E02567&quot;,
+        &quot;E02568&quot;,
+        &quot;E02570&quot;,
+        &quot;E02571&quot;,
+        &quot;E02572&quot;,
+        &quot;E02574&quot;,
+        &quot;E02575&quot;,
+        &quot;E02576&quot;,
+        &quot;E02577&quot;,
+        &quot;E02578&quot;,
+        &quot;E02579&quot;,
+        &quot;E02580&quot;,
+        &quot;E02582&quot;,
+        &quot;E02583&quot;,
+        &quot;E02584&quot;,
+        &quot;E02586&quot;,
+        &quot;E02587&quot;,
+        &quot;E02588&quot;,
+        &quot;E02590&quot;,
+        &quot;E02591&quot;,
+        &quot;E02592&quot;,
+        &quot;E02594&quot;,
+        &quot;E02595&quot;,
+        &quot;E02596&quot;,
+        &quot;E02597&quot;,
+        &quot;E02598&quot;,
+        &quot;E02599&quot;,
+        &quot;E02600&quot;,
+        &quot;E02601&quot;,
+        &quot;E02602&quot;,
+        &quot;E02603&quot;,
+        &quot;E02604&quot;,
+        &quot;E02606&quot;,
+        &quot;E02607&quot;,
+        &quot;E02608&quot;,
+        &quot;E02610&quot;,
+        &quot;E02611&quot;,
+        &quot;E02612&quot;,
+        &quot;E02614&quot;,
+        &quot;E02615&quot;,
+        &quot;E02616&quot;,
+        &quot;E02618&quot;,
+        &quot;E02619&quot;,
+        &quot;E02620&quot;,
+        &quot;E02622&quot;,
+        &quot;E02623&quot;,
+        &quot;E02624&quot;,
+        &quot;E02626&quot;,
+        &quot;E02627&quot;,
+        &quot;E02628&quot;,
+        &quot;E02630&quot;,
+        &quot;E02631&quot;,
+        &quot;E02632&quot;,
+        &quot;E02634&quot;,
+        &quot;E02635&quot;,
+        &quot;E02636&quot;,
+        &quot;E02638&quot;,
+        &quot;E02639&quot;,
+        &quot;E02640&quot;,
+        &quot;E02641&quot;,
+        &quot;E02642&quot;,
+        &quot;E02643&quot;,
+        &quot;E02644&quot;,
+        &quot;E02645&quot;,
+        &quot;E02646&quot;,
+        &quot;E02647&quot;,
+        &quot;E02648&quot;,
+        &quot;E02650&quot;,
+        &quot;E02651&quot;,
+        &quot;E02652&quot;,
+        &quot;E02654&quot;,
+        &quot;E02655&quot;,
+        &quot;E02656&quot;,
+        &quot;E02658&quot;,
+        &quot;E02659&quot;,
+        &quot;E02660&quot;,
+        &quot;E02661&quot;,
+        &quot;E02662&quot;,
+        &quot;E02663&quot;,
+        &quot;E02664&quot;,
+        &quot;E02665&quot;,
+        &quot;E02666&quot;,
+        &quot;E02667&quot;,
+        &quot;E02668&quot;,
+        &quot;E02669&quot;,
+        &quot;E02670&quot;,
+        &quot;E02671&quot;,
+        &quot;E02672&quot;,
+        &quot;E02673&quot;,
+        &quot;E02674&quot;,
+        &quot;E02675&quot;,
+        &quot;E02676&quot;,
+        &quot;E02678&quot;,
+        &quot;E02679&quot;,
+        &quot;E02680&quot;,
+        &quot;E02681&quot;,
+        &quot;E02682&quot;,
+        &quot;E02683&quot;,
+        &quot;E02684&quot;,
+        &quot;E02685&quot;,
+        &quot;E02686&quot;,
+        &quot;E02687&quot;,
+        &quot;E02688&quot;,
+        &quot;E02689&quot;,
+        &quot;E02690&quot;,
+        &quot;E02691&quot;,
+        &quot;E02692&quot;,
+        &quot;E02693&quot;,
+        &quot;E02694&quot;,
+        &quot;E02695&quot;,
+        &quot;E02696&quot;,
+        &quot;E02698&quot;,
+        &quot;E02699&quot;,
+        &quot;E02700&quot;,
+        &quot;E02702&quot;,
+        &quot;E02703&quot;,
+        &quot;E02704&quot;,
+        &quot;E02705&quot;,
+        &quot;E02706&quot;,
+        &quot;E02707&quot;,
+        &quot;E02708&quot;,
+        &quot;E02710&quot;,
+        &quot;E02711&quot;,
+        &quot;E02712&quot;,
+        &quot;E02714&quot;,
+        &quot;E02715&quot;,
+        &quot;E02716&quot;,
+        &quot;E02718&quot;,
+        &quot;E02719&quot;,
+        &quot;E02720&quot;,
+        &quot;E02722&quot;,
+        &quot;E02723&quot;,
+        &quot;E02724&quot;,
+        &quot;E02726&quot;,
+        &quot;E02727&quot;,
+        &quot;E02728&quot;,
+        &quot;E02730&quot;,
+        &quot;E02731&quot;,
+        &quot;E02732&quot;,
+        &quot;E02734&quot;,
+        &quot;E02735&quot;,
+        &quot;E02736&quot;,
+        &quot;E02738&quot;,
+        &quot;E02739&quot;,
+        &quot;E02740&quot;,
+        &quot;E02741&quot;,
+        &quot;E02742&quot;,
+        &quot;E02743&quot;,
+        &quot;E02744&quot;,
+        &quot;E02745&quot;,
+        &quot;E02746&quot;,
+        &quot;E02747&quot;,
+        &quot;E02748&quot;,
+        &quot;E02750&quot;,
+        &quot;E02751&quot;,
+        &quot;E02752&quot;,
+        &quot;E02754&quot;,
+        &quot;E02755&quot;,
+        &quot;E02756&quot;,
+        &quot;E02758&quot;,
+        &quot;E02759&quot;,
+        &quot;E02760&quot;,
+        &quot;E02762&quot;,
+        &quot;E02763&quot;,
+        &quot;E02764&quot;,
+        &quot;E02765&quot;,
+        &quot;E02766&quot;,
+        &quot;E02767&quot;,
+        &quot;E02768&quot;,
+        &quot;E02770&quot;,
+        &quot;E02771&quot;,
+        &quot;E02772&quot;,
+        &quot;E02774&quot;,
+        &quot;E02775&quot;,
+        &quot;E02776&quot;,
+        &quot;E02777&quot;,
+        &quot;E02778&quot;,
+        &quot;E02779&quot;,
+        &quot;E02780&quot;,
+        &quot;E02782&quot;,
+        &quot;E02783&quot;,
+        &quot;E02784&quot;,
+        &quot;E02785&quot;,
+        &quot;E02786&quot;,
+        &quot;E02787&quot;,
+        &quot;E02788&quot;,
+        &quot;E02789&quot;,
+        &quot;E02790&quot;,
+        &quot;E02791&quot;,
+        &quot;E02792&quot;,
+        &quot;E02793&quot;,
+        &quot;E02794&quot;,
+        &quot;E02795&quot;,
+        &quot;E02796&quot;,
+        &quot;E02798&quot;,
+        &quot;E02799&quot;,
+        &quot;E02800&quot;,
+        &quot;E02802&quot;,
+        &quot;E02803&quot;,
+        &quot;E02804&quot;,
+        &quot;E02805&quot;,
+        &quot;E02806&quot;,
+        &quot;E02807&quot;,
+        &quot;E02808&quot;,
+        &quot;E02810&quot;,
+        &quot;E02811&quot;,
+        &quot;E02812&quot;,
+        &quot;E02814&quot;,
+        &quot;E02815&quot;,
+        &quot;E02816&quot;,
+        &quot;E02818&quot;,
+        &quot;E02819&quot;,
+        &quot;E02820&quot;,
+        &quot;E02822&quot;,
+        &quot;E02823&quot;,
+        &quot;E02824&quot;,
+        &quot;E02826&quot;,
+        &quot;E02827&quot;,
+        &quot;E02828&quot;,
+        &quot;E02830&quot;,
+        &quot;E02831&quot;,
+        &quot;E02832&quot;,
+        &quot;E02834&quot;,
+        &quot;E02835&quot;,
+        &quot;E02836&quot;,
+        &quot;E02837&quot;,
+        &quot;E02838&quot;,
+        &quot;E02839&quot;,
+        &quot;E02840&quot;,
+        &quot;E02842&quot;,
+        &quot;E02843&quot;,
+        &quot;E02844&quot;,
+        &quot;E02846&quot;,
+        &quot;E02847&quot;,
+        &quot;E02848&quot;,
+        &quot;E02849&quot;,
+        &quot;E02850&quot;,
+        &quot;E02851&quot;,
+        &quot;E02852&quot;,
+        &quot;E02853&quot;,
+        &quot;E02854&quot;,
+        &quot;E02855&quot;,
+        &quot;E02856&quot;,
+        &quot;E02857&quot;,
+        &quot;E02858&quot;,
+        &quot;E02859&quot;,
+        &quot;E02860&quot;,
+        &quot;E02862&quot;,
+        &quot;E02863&quot;,
+        &quot;E02864&quot;,
+        &quot;E02865&quot;,
+        &quot;E02866&quot;,
+        &quot;E02867&quot;,
+        &quot;E02868&quot;,
+        &quot;E02870&quot;,
+        &quot;E02871&quot;,
+        &quot;E02872&quot;,
+        &quot;E02874&quot;,
+        &quot;E02875&quot;,
+        &quot;E02876&quot;,
+        &quot;E02877&quot;,
+        &quot;E02878&quot;,
+        &quot;E02879&quot;,
+        &quot;E02880&quot;,
+        &quot;E02882&quot;,
+        &quot;E02883&quot;,
+        &quot;E02884&quot;,
+        &quot;E02886&quot;,
+        &quot;E02887&quot;,
+        &quot;E02888&quot;,
+        &quot;E02890&quot;,
+        &quot;E02891&quot;,
+        &quot;E02892&quot;,
+        &quot;E02894&quot;,
+        &quot;E02895&quot;,
+        &quot;E02896&quot;,
+        &quot;E02897&quot;,
+        &quot;E02898&quot;,
+        &quot;E02899&quot;,
+        &quot;E02900&quot;,
+        &quot;E02901&quot;,
+        &quot;E02902&quot;,
+        &quot;E02903&quot;,
+        &quot;E02904&quot;,
+        &quot;E02906&quot;,
+        &quot;E02907&quot;,
+        &quot;E02908&quot;,
+        &quot;E02910&quot;,
+        &quot;E02911&quot;,
+        &quot;E02912&quot;,
+        &quot;E02914&quot;,
+        &quot;E02915&quot;,
+        &quot;E02916&quot;,
+        &quot;E02918&quot;,
+        &quot;E02919&quot;,
+        &quot;E02920&quot;,
+        &quot;E02922&quot;,
+        &quot;E02923&quot;,
+        &quot;E02924&quot;,
+        &quot;E02926&quot;,
+        &quot;E02927&quot;,
+        &quot;E02928&quot;,
+        &quot;E02930&quot;,
+        &quot;E02931&quot;,
+        &quot;E02932&quot;,
+        &quot;E02934&quot;,
+        &quot;E02935&quot;,
+        &quot;E02936&quot;,
+        &quot;E02937&quot;,
+        &quot;E02938&quot;,
+        &quot;E02939&quot;,
+        &quot;E02940&quot;,
+        &quot;E02942&quot;,
+        &quot;E02943&quot;,
+        &quot;E02944&quot;,
+        &quot;E02946&quot;,
+        &quot;E02947&quot;,
+        &quot;E02948&quot;,
+        &quot;E02949&quot;,
+        &quot;E02950&quot;,
+        &quot;E02951&quot;,
+        &quot;E02952&quot;,
+        &quot;E02953&quot;,
+        &quot;E02954&quot;,
+        &quot;E02955&quot;,
+        &quot;E02956&quot;,
+        &quot;E02957&quot;,
+        &quot;E02958&quot;,
+        &quot;E02959&quot;,
+        &quot;E02960&quot;,
+        &quot;E02961&quot;,
+        &quot;E02962&quot;,
+        &quot;E02963&quot;,
+        &quot;E02964&quot;,
+        &quot;E02966&quot;,
+        &quot;E02967&quot;,
+        &quot;E02968&quot;,
+        &quot;E02969&quot;,
+        &quot;E02970&quot;,
+        &quot;E02971&quot;,
+        &quot;E02972&quot;,
+        &quot;E02973&quot;,
+        &quot;E02974&quot;,
+        &quot;E02975&quot;,
+        &quot;E02976&quot;,
+        &quot;E02977&quot;,
+        &quot;E02978&quot;,
+        &quot;E02979&quot;,
+        &quot;E02980&quot;,
+        &quot;E02981&quot;,
+        &quot;E02982&quot;,
+        &quot;E02983&quot;,
+        &quot;E02984&quot;,
+        &quot;E02986&quot;,
+        &quot;E02987&quot;,
+        &quot;E02988&quot;,
+        &quot;E02990&quot;,
+        &quot;E02991&quot;,
+        &quot;E02992&quot;,
+        &quot;E02994&quot;,
+        &quot;E02995&quot;,
+        &quot;E02996&quot;,
+        &quot;E02997&quot;,
+        &quot;E02998&quot;,
+        &quot;E02999&quot;,
+        &quot;E03000&quot;,
+        &quot;E03001&quot;,
+        &quot;E03002&quot;,
+        &quot;E03003&quot;,
+        &quot;E03004&quot;,
+        &quot;E03006&quot;,
+        &quot;E03007&quot;,
+        &quot;E03008&quot;,
+        &quot;E03010&quot;,
+        &quot;E03011&quot;,
+        &quot;E03012&quot;,
+        &quot;E03014&quot;,
+        &quot;E03015&quot;,
+        &quot;E03016&quot;,
+        &quot;E03018&quot;,
+        &quot;E03019&quot;,
+        &quot;E03020&quot;,
+        &quot;E03022&quot;,
+        &quot;E03023&quot;,
+        &quot;E03024&quot;,
+        &quot;E03026&quot;,
+        &quot;E03027&quot;,
+        &quot;E03028&quot;,
+        &quot;E03030&quot;,
+        &quot;E03031&quot;,
+        &quot;E03032&quot;,
+        &quot;E03034&quot;,
+        &quot;E03035&quot;,
+        &quot;E03036&quot;,
+        &quot;E03038&quot;,
+        &quot;E03039&quot;,
+        &quot;E03040&quot;,
+        &quot;E03041&quot;,
+        &quot;E03042&quot;,
+        &quot;E03043&quot;,
+        &quot;E03044&quot;,
+        &quot;E03045&quot;,
+        &quot;E03046&quot;,
+        &quot;E03047&quot;,
+        &quot;E03048&quot;,
+        &quot;E03050&quot;,
+        &quot;E03051&quot;,
+        &quot;E03052&quot;,
+        &quot;E03054&quot;,
+        &quot;E03055&quot;,
+        &quot;E03056&quot;,
+        &quot;E03058&quot;,
+        &quot;E03059&quot;,
+        &quot;E03060&quot;,
+        &quot;E03062&quot;,
+        &quot;E03063&quot;,
+        &quot;E03064&quot;,
+        &quot;E03065&quot;,
+        &quot;E03066&quot;,
+        &quot;E03067&quot;,
+        &quot;E03068&quot;,
+        &quot;E03070&quot;,
+        &quot;E03071&quot;,
+        &quot;E03072&quot;,
+        &quot;E03074&quot;,
+        &quot;E03075&quot;,
+        &quot;E03076&quot;,
+        &quot;E03077&quot;,
+        &quot;E03078&quot;,
+        &quot;E03079&quot;,
+        &quot;E03080&quot;,
+        &quot;E03082&quot;,
+        &quot;E03083&quot;,
+        &quot;E03084&quot;,
+        &quot;E03086&quot;,
+        &quot;E03087&quot;,
+        &quot;E03088&quot;,
+        &quot;E03090&quot;,
+        &quot;E03091&quot;,
+        &quot;E03092&quot;,
+        &quot;E03094&quot;,
+        &quot;E03095&quot;,
+        &quot;E03096&quot;,
+        &quot;E03097&quot;,
+        &quot;E03098&quot;,
+        &quot;E03099&quot;,
+        &quot;E03100&quot;,
+        &quot;E03101&quot;,
+        &quot;E03102&quot;,
+        &quot;E03103&quot;,
+        &quot;E03104&quot;,
+        &quot;E03106&quot;,
+        &quot;E03107&quot;,
+        &quot;E03108&quot;,
+        &quot;E03110&quot;,
+        &quot;E03111&quot;,
+        &quot;E03112&quot;,
+        &quot;E03114&quot;,
+        &quot;E03115&quot;,
+        &quot;E03116&quot;,
+        &quot;E03118&quot;,
+        &quot;E03119&quot;,
+        &quot;E03120&quot;,
+        &quot;E03122&quot;,
+        &quot;E03123&quot;,
+        &quot;E03124&quot;,
+        &quot;E03126&quot;,
+        &quot;E03127&quot;,
+        &quot;E03128&quot;,
+        &quot;E03130&quot;,
+        &quot;E03131&quot;,
+        &quot;E03132&quot;,
+        &quot;E03135&quot;,
+        &quot;E03136&quot;,
+        &quot;E03137&quot;,
+        &quot;E03139&quot;,
+        &quot;E03140&quot;,
+        &quot;E03141&quot;,
+        &quot;E03143&quot;,
+        &quot;E03144&quot;,
+        &quot;E03145&quot;,
+        &quot;E03147&quot;,
+        &quot;E03148&quot;,
+        &quot;E03149&quot;,
+        &quot;E03151&quot;,
+        &quot;E03152&quot;,
+        &quot;E03153&quot;,
+        &quot;E03155&quot;,
+        &quot;E03156&quot;,
+        &quot;E03157&quot;,
+        &quot;E03159&quot;,
+        &quot;E03160&quot;,
+        &quot;E03161&quot;,
+        &quot;E03163&quot;,
+        &quot;E03164&quot;,
+        &quot;E03165&quot;,
+        &quot;E03166&quot;,
+        &quot;E03167&quot;,
+        &quot;E03168&quot;,
+        &quot;E03169&quot;,
+        &quot;E03170&quot;,
+        &quot;E03171&quot;,
+        &quot;E03172&quot;,
+        &quot;E03173&quot;,
+        &quot;E03175&quot;,
+        &quot;E03176&quot;,
+        &quot;E03177&quot;,
+        &quot;E03179&quot;,
+        &quot;E03180&quot;,
+        &quot;E03181&quot;,
+        &quot;E03183&quot;,
+        &quot;E03184&quot;,
+        &quot;E03185&quot;,
+        &quot;E03187&quot;,
+        &quot;E03188&quot;,
+        &quot;E03189&quot;,
+        &quot;E03190&quot;,
+        &quot;E03191&quot;,
+        &quot;E03192&quot;,
+        &quot;E03193&quot;,
+        &quot;E03195&quot;,
+        &quot;E03196&quot;,
+        &quot;E03197&quot;,
+        &quot;E03199&quot;,
+        &quot;E03200&quot;,
+        &quot;E03201&quot;,
+        &quot;E03202&quot;,
+        &quot;E03203&quot;,
+        &quot;E03204&quot;,
+        &quot;E03205&quot;,
+        &quot;E03207&quot;,
+        &quot;E03208&quot;,
+        &quot;E03209&quot;,
+        &quot;E03211&quot;,
+        &quot;E03212&quot;,
+        &quot;E03213&quot;,
+        &quot;E03215&quot;,
+        &quot;E03216&quot;,
+        &quot;E03217&quot;,
+        &quot;E03219&quot;,
+        &quot;E03220&quot;,
+        &quot;E03221&quot;,
+        &quot;E03222&quot;,
+        &quot;E03223&quot;,
+        &quot;E03224&quot;,
+        &quot;E03225&quot;,
+        &quot;E03226&quot;,
+        &quot;E03227&quot;,
+        &quot;E03228&quot;,
+        &quot;E03229&quot;,
+        &quot;E03231&quot;,
+        &quot;E03232&quot;,
+        &quot;E03233&quot;,
+        &quot;E03235&quot;,
+        &quot;E03236&quot;,
+        &quot;E03237&quot;,
+        &quot;E03239&quot;,
+        &quot;E03240&quot;,
+        &quot;E03241&quot;,
+        &quot;E03243&quot;,
+        &quot;E03244&quot;,
+        &quot;E03245&quot;,
+        &quot;E03247&quot;,
+        &quot;E03248&quot;,
+        &quot;E03249&quot;,
+        &quot;E03251&quot;,
+        &quot;E03252&quot;,
+        &quot;E03253&quot;,
+        &quot;E03255&quot;,
+        &quot;E03256&quot;,
+        &quot;E03257&quot;,
+        &quot;E03259&quot;,
+        &quot;E03260&quot;,
+        &quot;E03261&quot;,
+        &quot;E03263&quot;,
+        &quot;E03264&quot;,
+        &quot;E03265&quot;,
+        &quot;E03266&quot;,
+        &quot;E03267&quot;,
+        &quot;E03268&quot;,
+        &quot;E03269&quot;,
+        &quot;E03270&quot;,
+        &quot;E03271&quot;,
+        &quot;E03272&quot;,
+        &quot;E03273&quot;,
+        &quot;E03275&quot;,
+        &quot;E03276&quot;,
+        &quot;E03277&quot;,
+        &quot;E03279&quot;,
+        &quot;E03280&quot;,
+        &quot;E03281&quot;,
+        &quot;E03283&quot;,
+        &quot;E03284&quot;,
+        &quot;E03285&quot;,
+        &quot;E03286&quot;,
+        &quot;E03287&quot;,
+        &quot;E03288&quot;,
+        &quot;E03289&quot;,
+        &quot;E03290&quot;,
+        &quot;E03291&quot;,
+        &quot;E03292&quot;,
+        &quot;E03293&quot;,
+        &quot;E03294&quot;,
+        &quot;E03295&quot;,
+        &quot;E03296&quot;,
+        &quot;E03297&quot;,
+        &quot;E03298&quot;,
+        &quot;E03299&quot;,
+        &quot;E03300&quot;,
+        &quot;E03301&quot;,
+        &quot;E03303&quot;,
+        &quot;E03304&quot;,
+        &quot;E03305&quot;,
+        &quot;E03306&quot;,
+        &quot;E03307&quot;,
+        &quot;E03308&quot;,
+        &quot;E03309&quot;,
+        &quot;E03310&quot;,
+        &quot;E03311&quot;,
+        &quot;E03312&quot;,
+        &quot;E03313&quot;,
+        &quot;E03314&quot;,
+        &quot;E03315&quot;,
+        &quot;E03316&quot;,
+        &quot;E03317&quot;,
+        &quot;E03318&quot;,
+        &quot;E03319&quot;,
+        &quot;E03320&quot;,
+        &quot;E03321&quot;,
+        &quot;E03323&quot;,
+        &quot;E03324&quot;,
+        &quot;E03325&quot;,
+        &quot;E03327&quot;,
+        &quot;E03328&quot;,
+        &quot;E03329&quot;,
+        &quot;E03330&quot;,
+        &quot;E03331&quot;,
+        &quot;E03332&quot;,
+        &quot;E03333&quot;,
+        &quot;E03335&quot;,
+        &quot;E03336&quot;,
+        &quot;E03337&quot;,
+        &quot;E03339&quot;,
+        &quot;E03340&quot;,
+        &quot;E03341&quot;,
+        &quot;E03343&quot;,
+        &quot;E03344&quot;,
+        &quot;E03345&quot;,
+        &quot;E03347&quot;,
+        &quot;E03348&quot;,
+        &quot;E03349&quot;,
+        &quot;E03351&quot;,
+        &quot;E03352&quot;,
+        &quot;E03353&quot;,
+        &quot;E03355&quot;,
+        &quot;E03356&quot;,
+        &quot;E03357&quot;,
+        &quot;E03359&quot;,
+        &quot;E03360&quot;,
+        &quot;E03361&quot;,
+        &quot;E03363&quot;,
+        &quot;E03364&quot;,
+        &quot;E03365&quot;,
+        &quot;E03366&quot;,
+        &quot;E03367&quot;,
+        &quot;E03368&quot;,
+        &quot;E03369&quot;,
+        &quot;E03370&quot;,
+        &quot;E03371&quot;,
+        &quot;E03372&quot;,
+        &quot;E03373&quot;,
+        &quot;E03375&quot;,
+        &quot;E03376&quot;,
+        &quot;E03377&quot;,
+        &quot;E03379&quot;,
+        &quot;E03380&quot;,
+        &quot;E03381&quot;,
+        &quot;E03383&quot;,
+        &quot;E03384&quot;,
+        &quot;E03385&quot;,
+        &quot;E03387&quot;,
+        &quot;E03388&quot;,
+        &quot;E03389&quot;,
+        &quot;E03390&quot;,
+        &quot;E03391&quot;,
+        &quot;E03392&quot;,
+        &quot;E03393&quot;,
+        &quot;E03395&quot;,
+        &quot;E03396&quot;,
+        &quot;E03397&quot;,
+        &quot;E03399&quot;,
+        &quot;E03400&quot;,
+        &quot;E03401&quot;,
+        &quot;E03402&quot;,
+        &quot;E03403&quot;,
+        &quot;E03404&quot;,
+        &quot;E03405&quot;,
+        &quot;E03407&quot;,
+        &quot;E03408&quot;,
+        &quot;E03409&quot;,
+        &quot;E03410&quot;,
+        &quot;E03411&quot;,
+        &quot;E03412&quot;,
+        &quot;E03413&quot;,
+        &quot;E03414&quot;,
+        &quot;E03415&quot;,
+        &quot;E03416&quot;,
+        &quot;E03417&quot;,
+        &quot;E03418&quot;,
+        &quot;E03419&quot;,
+        &quot;E03420&quot;,
+        &quot;E03421&quot;,
+        &quot;E03423&quot;,
+        &quot;E03424&quot;,
+        &quot;E03425&quot;,
+        &quot;E03427&quot;,
+        &quot;E03428&quot;,
+        &quot;E03429&quot;,
+        &quot;E03430&quot;,
+        &quot;E03431&quot;,
+        &quot;E03432&quot;,
+        &quot;E03433&quot;,
+        &quot;E03435&quot;,
+        &quot;E03436&quot;,
+        &quot;E03437&quot;,
+        &quot;E03439&quot;,
+        &quot;E03440&quot;,
+        &quot;E03441&quot;,
+        &quot;E03443&quot;,
+        &quot;E03444&quot;,
+        &quot;E03445&quot;,
+        &quot;E03447&quot;,
+        &quot;E03448&quot;,
+        &quot;E03449&quot;,
+        &quot;E03451&quot;,
+        &quot;E03452&quot;,
+        &quot;E03453&quot;,
+        &quot;E03455&quot;,
+        &quot;E03456&quot;,
+        &quot;E03457&quot;,
+        &quot;E03459&quot;,
+        &quot;E03460&quot;,
+        &quot;E03461&quot;,
+        &quot;E03462&quot;,
+        &quot;E03463&quot;,
+        &quot;E03464&quot;,
+        &quot;E03465&quot;,
+        &quot;E03467&quot;,
+        &quot;E03468&quot;,
+        &quot;E03469&quot;,
+        &quot;E03471&quot;,
+        &quot;E03472&quot;,
+        &quot;E03473&quot;,
+        &quot;E03474&quot;,
+        &quot;E03475&quot;,
+        &quot;E03476&quot;,
+        &quot;E03477&quot;,
+        &quot;E03478&quot;,
+        &quot;E03479&quot;,
+        &quot;E03480&quot;,
+        &quot;E03481&quot;,
+        &quot;E03482&quot;,
+        &quot;E03483&quot;,
+        &quot;E03484&quot;,
+        &quot;E03485&quot;,
+        &quot;E03487&quot;,
+        &quot;E03488&quot;,
+        &quot;E03489&quot;,
+        &quot;E03490&quot;,
+        &quot;E03491&quot;,
+        &quot;E03492&quot;,
+        &quot;E03493&quot;,
+        &quot;E03495&quot;,
+        &quot;E03496&quot;,
+        &quot;E03497&quot;,
+        &quot;E03499&quot;,
+        &quot;E03500&quot;,
+        &quot;E03501&quot;,
+        &quot;E03502&quot;,
+        &quot;E03503&quot;,
+        &quot;E03504&quot;,
+        &quot;E03505&quot;,
+        &quot;E03507&quot;,
+        &quot;E03508&quot;,
+        &quot;E03509&quot;,
+        &quot;E03511&quot;,
+        &quot;E03512&quot;,
+        &quot;E03513&quot;,
+        &quot;E03515&quot;,
+        &quot;E03516&quot;,
+        &quot;E03517&quot;,
+        &quot;E03519&quot;,
+        &quot;E03520&quot;,
+        &quot;E03521&quot;,
+        &quot;E03522&quot;,
+        &quot;E03523&quot;,
+        &quot;E03524&quot;,
+        &quot;E03525&quot;,
+        &quot;E03526&quot;,
+        &quot;E03527&quot;,
+        &quot;E03528&quot;,
+        &quot;E03529&quot;,
+        &quot;E03531&quot;,
+        &quot;E03532&quot;,
+        &quot;E03533&quot;,
+        &quot;E03535&quot;,
+        &quot;E03536&quot;,
+        &quot;E03537&quot;,
+        &quot;E03539&quot;,
+        &quot;E03540&quot;,
+        &quot;E03541&quot;,
+        &quot;E03543&quot;,
+        &quot;E03544&quot;,
+        &quot;E03545&quot;,
+        &quot;E03547&quot;,
+        &quot;E03548&quot;,
+        &quot;E03549&quot;,
+        &quot;E03551&quot;,
+        &quot;E03552&quot;,
+        &quot;E03553&quot;,
+        &quot;E03555&quot;,
+        &quot;E03556&quot;,
+        &quot;E03557&quot;,
+        &quot;E03559&quot;,
+        &quot;E03560&quot;,
+        &quot;E03561&quot;,
+        &quot;E03562&quot;,
+        &quot;E03563&quot;,
+        &quot;E03564&quot;,
+        &quot;E03565&quot;,
+        &quot;E03567&quot;,
+        &quot;E03568&quot;,
+        &quot;E03569&quot;,
+        &quot;E03571&quot;,
+        &quot;E03572&quot;,
+        &quot;E03573&quot;,
+        &quot;E03574&quot;,
+        &quot;E03575&quot;,
+        &quot;E03576&quot;,
+        &quot;E03577&quot;,
+        &quot;E03578&quot;,
+        &quot;E03579&quot;,
+        &quot;E03580&quot;,
+        &quot;E03581&quot;,
+        &quot;E03582&quot;,
+        &quot;E03583&quot;,
+        &quot;E03584&quot;,
+        &quot;E03585&quot;,
+        &quot;E03586&quot;,
+        &quot;E03587&quot;,
+        &quot;E03588&quot;,
+        &quot;E03589&quot;,
+        &quot;E03591&quot;,
+        &quot;E03592&quot;,
+        &quot;E03593&quot;,
+        &quot;E03594&quot;,
+        &quot;E03595&quot;,
+        &quot;E03596&quot;,
+        &quot;E03597&quot;,
+        &quot;E03598&quot;,
+        &quot;E03599&quot;,
+        &quot;E03600&quot;,
+        &quot;E03601&quot;,
+        &quot;E03602&quot;,
+        &quot;E03603&quot;,
+        &quot;E03604&quot;,
+        &quot;E03605&quot;,
+        &quot;E03606&quot;,
+        &quot;E03607&quot;,
+        &quot;E03608&quot;,
+        &quot;E03609&quot;,
+        &quot;E03611&quot;,
+        &quot;E03612&quot;,
+        &quot;E03613&quot;,
+        &quot;E03615&quot;,
+        &quot;E03616&quot;,
+        &quot;E03617&quot;,
+        &quot;E03619&quot;,
+        &quot;E03620&quot;,
+        &quot;E03621&quot;,
+        &quot;E03622&quot;,
+        &quot;E03623&quot;,
+        &quot;E03624&quot;,
+        &quot;E03625&quot;,
+        &quot;E03626&quot;,
+        &quot;E03627&quot;,
+        &quot;E03628&quot;,
+        &quot;E03629&quot;,
+        &quot;E03631&quot;,
+        &quot;E03632&quot;,
+        &quot;E03633&quot;,
+        &quot;E03635&quot;,
+        &quot;E03636&quot;,
+        &quot;E03637&quot;,
+        &quot;E03639&quot;,
+        &quot;E03640&quot;,
+        &quot;E03641&quot;,
+        &quot;E03643&quot;,
+        &quot;E03644&quot;,
+        &quot;E03645&quot;,
+        &quot;E03647&quot;,
+        &quot;E03648&quot;,
+        &quot;E03649&quot;,
+        &quot;E03651&quot;,
+        &quot;E03652&quot;,
+        &quot;E03653&quot;,
+        &quot;E03655&quot;,
+        &quot;E03656&quot;,
+        &quot;E03657&quot;,
+        &quot;E03659&quot;,
+        &quot;E03660&quot;,
+        &quot;E03661&quot;,
+        &quot;E03663&quot;,
+        &quot;E03664&quot;,
+        &quot;E03665&quot;,
+        &quot;E03666&quot;,
+        &quot;E03667&quot;,
+        &quot;E03668&quot;,
+        &quot;E03669&quot;,
+        &quot;E03670&quot;,
+        &quot;E03671&quot;,
+        &quot;E03672&quot;,
+        &quot;E03673&quot;,
+        &quot;E03675&quot;,
+        &quot;E03676&quot;,
+        &quot;E03677&quot;,
+        &quot;E03679&quot;,
+        &quot;E03680&quot;,
+        &quot;E03681&quot;,
+        &quot;E03683&quot;,
+        &quot;E03684&quot;,
+        &quot;E03685&quot;,
+        &quot;E03687&quot;,
+        &quot;E03688&quot;,
+        &quot;E03689&quot;,
+        &quot;E03690&quot;,
+        &quot;E03691&quot;,
+        &quot;E03692&quot;,
+        &quot;E03693&quot;,
+        &quot;E03695&quot;,
+        &quot;E03696&quot;,
+        &quot;E03697&quot;,
+        &quot;E03699&quot;,
+        &quot;E03700&quot;,
+        &quot;E03701&quot;,
+        &quot;E03702&quot;,
+        &quot;E03703&quot;,
+        &quot;E03704&quot;,
+        &quot;E03705&quot;,
+        &quot;E03707&quot;,
+        &quot;E03708&quot;,
+        &quot;E03709&quot;,
+        &quot;E03711&quot;,
+        &quot;E03712&quot;,
+        &quot;E03713&quot;,
+        &quot;E03715&quot;,
+        &quot;E03716&quot;,
+        &quot;E03717&quot;,
+        &quot;E03719&quot;,
+        &quot;E03720&quot;,
+        &quot;E03721&quot;,
+        &quot;E03722&quot;,
+        &quot;E03723&quot;,
+        &quot;E03724&quot;,
+        &quot;E03725&quot;,
+        &quot;E03726&quot;,
+        &quot;E03727&quot;,
+        &quot;E03728&quot;,
+        &quot;E03729&quot;,
+        &quot;E03731&quot;,
+        &quot;E03732&quot;,
+        &quot;E03733&quot;,
+        &quot;E03735&quot;,
+        &quot;E03736&quot;,
+        &quot;E03737&quot;,
+        &quot;E03739&quot;,
+        &quot;E03740&quot;,
+        &quot;E03741&quot;,
+        &quot;E03743&quot;,
+        &quot;E03744&quot;,
+        &quot;E03745&quot;,
+        &quot;E03747&quot;,
+        &quot;E03748&quot;,
+        &quot;E03749&quot;,
+        &quot;E03751&quot;,
+        &quot;E03752&quot;,
+        &quot;E03753&quot;,
+        &quot;E03755&quot;,
+        &quot;E03756&quot;,
+        &quot;E03757&quot;,
+        &quot;E03759&quot;,
+        &quot;E03760&quot;,
+        &quot;E03761&quot;,
+        &quot;E03762&quot;,
+        &quot;E03763&quot;,
+        &quot;E03764&quot;,
+        &quot;E03765&quot;,
+        &quot;E03766&quot;,
+        &quot;E03767&quot;,
+        &quot;E03768&quot;,
+        &quot;E03769&quot;,
+        &quot;E03770&quot;
+      ]
+    },
+    &quot;grammar&quot;: &quot;energy_ports_v1&quot;
+  },
+  &quot;assumptions&quot;: [
+    &quot;Explicit finite grammar; no laboratory measurements or exhaustive search over physics&quot;,
+    &quot;Supplied converter efficiencies and heat-engine/heat-pump constitutive relations&quot;,
+    &quot;Work, transferred heat and apparent VA-time are kept distinct&quot;,
+    &quot;Ideal external reservoirs and phenomenological efficiencies; no power, size or cost optimization&quot;,
+    &quot;Qubit: H=diag(0,1), four rational real unitary pulses; all positive drive work counted, overhead=0.01 gap units&quot;,
+    &quot;State restoration energy is a lower bound, not a full entropy/control implementation cost&quot;,
+    &quot;Reconstruction identifies the supplied candidate model, not a unique inverse solution from output alone&quot;
+  ],
+  &quot;metrics&quot;: {
+    &quot;candidates&quot;: 3774,
+    &quot;target_hits&quot;: 1266,
+    &quot;total_energy_gain_hits&quot;: 0,
+    &quot;repeatable_gain_hits&quot;: 0,
+    &quot;maximum_balance_residual&quot;: &quot;0&quot;
+  },
+  &quot;audit&quot;: {
+    &quot;accepted&quot;: true,
+    &quot;checks&quot;: 30,
+    &quot;failed_indices&quot;: [],
+    &quot;scope&quot;: &quot;Exact independent rational replay and full finite-grid coverage; assumptions of supplied models remain external premises&quot;
+  },
+  &quot;id&quot;: &quot;energy_inverse&quot;,
+  &quot;kind&quot;: &quot;energy_inverse&quot;,
+  &quot;task_hash&quot;: &quot;b88c2be78bcd09953abc1f40fbd431db01a1ef14e6ed3936cdeb60ea60605a77&quot;,
+  &quot;source_hash&quot;: &quot;bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770&quot;,
+  &quot;elapsed_s&quot;: 1.7900131869992038,
+  &quot;work&quot;: &quot;20261127T031633_4bace7/016_energy_inverse&quot;
+}</pre></details></td></tr><tr data-search="quantum_causality numerical_check"><td>quantum_causality</td><td><span class="pill">Numerička provjera</span></td><td>1.297 s</td><td><details><summary>Rezultat i pretpostavke</summary><pre>{
+  &quot;status&quot;: &quot;NUMERICAL_CHECK&quot;,
+  &quot;claim&quot;: &quot;No-signalling stress panel with an exact witness of ensemble dependence in a hypothetical nonlinear rule&quot;,
+  &quot;certificate&quot;: {
+    &quot;file&quot;: &quot;causality_panel.npz&quot;,
+    &quot;sha256&quot;: &quot;79d148bc25b3fbfc68381a3126651ef42a1d2c0d2e8e25cc6133f787810d3820&quot;,
+    &quot;seed&quot;: 2026112705,
+    &quot;cases&quot;: 4096,
+    &quot;axes&quot;: 64,
+    &quot;epsilons&quot;: [
+      0.0,
+      0.01,
+      0.1,
+      0.25,
+      0.5,
+      0.75
+    ],
+    &quot;nonlinear&quot;: [
+      {
+        &quot;epsilon&quot;: 0.0,
+        &quot;pairs&quot;: 2016,
+        &quot;positive_above_1e_minus12&quot;: 0,
+        &quot;max_distance&quot;: 0.0,
+        &quot;best_axes&quot;: [
+          0,
+          1
+        ],
+        &quot;xz_distance&quot;: 0.0
+      },
+      {
+        &quot;epsilon&quot;: 0.01,
+        &quot;pairs&quot;: 2016,
+        &quot;positive_above_1e_minus12&quot;: 2015,
+        &quot;max_distance&quot;: 0.004999750018748438,
+        &quot;best_axes&quot;: [
+          0,
+          2
+        ],
+        &quot;xz_distance&quot;: 0.004999750018748438
+      },
+      {
+        &quot;epsilon&quot;: 0.1,
+        &quot;pairs&quot;: 2016,
+        &quot;positive_above_1e_minus12&quot;: 2015,
+        &quot;max_distance&quot;: 0.04981005865670223,
+        &quot;best_axes&quot;: [
+          32,
+          48
+        ],
+        &quot;xz_distance&quot;: 0.049751859510499465
+      },
+      {
+        &quot;epsilon&quot;: 0.25,
+        &quot;pairs&quot;: 2016,
+        &quot;positive_above_1e_minus12&quot;: 2015,
+        &quot;max_distance&quot;: 0.12294939967466587,
+        &quot;best_axes&quot;: [
+          8,
+          30
+        ],
+        &quot;xz_distance&quot;: 0.12126781251816648
+      },
+      {
+        &quot;epsilon&quot;: 0.5,
+        &quot;pairs&quot;: 2016,
+        &quot;positive_above_1e_minus12&quot;: 2015,
+        &quot;max_distance&quot;: 0.23737292090334924,
+        &quot;best_axes&quot;: [
+          18,
+          33
+        ],
+        &quot;xz_distance&quot;: 0.22360679774997896
+      },
+      {
+        &quot;epsilon&quot;: 0.75,
+        &quot;pairs&quot;: 2016,
+        &quot;positive_above_1e_minus12&quot;: 2015,
+        &quot;max_distance&quot;: 0.3438629186410986,
+        &quot;best_axes&quot;: [
+          43,
+          51
+        ],
+        &quot;xz_distance&quot;: 0.3
+      }
+    ],
+    &quot;postselection&quot;: {
+      &quot;outcome_probabilities&quot;: [
+        0.4999999999999999,
+        0.4999999999999999
+      ],
+      &quot;conditional_trace_distances&quot;: [
+        0.5,
+        0.5
+      ],
+      &quot;unconditional_trace_distance&quot;: 1.1102230246251565e-16,
+      &quot;classical_outcome_label_required&quot;: true
+    },
+    &quot;exact_witness&quot;: {
+      &quot;epsilon&quot;: &quot;3/4&quot;,
+      &quot;ensemble_Z_mean_before&quot;: [
+        &quot;0&quot;,
+        &quot;0&quot;,
+        &quot;0&quot;
+      ],
+      &quot;ensemble_X_mean_before&quot;: [
+        &quot;0&quot;,
+        &quot;0&quot;,
+        &quot;0&quot;
+      ],
+      &quot;Z_transformed_states&quot;: [
+        [
+          &quot;0&quot;,
+          &quot;0&quot;,
+          &quot;1&quot;
+        ],
+        [
+          &quot;0&quot;,
+          &quot;0&quot;,
+          &quot;-1&quot;
+        ]
+      ],
+      &quot;X_transformed_states&quot;: [
+        [
+          &quot;4/5&quot;,
+          &quot;0&quot;,
+          &quot;3/5&quot;
+        ],
+        [
+          &quot;-4/5&quot;,
+          &quot;0&quot;,
+          &quot;3/5&quot;
+        ]
+      ],
+      &quot;probability_zero_after_Z&quot;: &quot;1/2&quot;,
+      &quot;probability_zero_after_X&quot;: &quot;4/5&quot;,
+      &quot;trace_distance&quot;: &quot;3/10&quot;,
+      &quot;premise&quot;: &quot;Hypothetical deterministic pure-state nonlinear rule, averaged branch-wise over remotely prepared ensembles&quot;
+    }
+  },
+  &quot;metrics&quot;: {
+    &quot;standard_cases&quot;: 4096,
+    &quot;standard_max_trace_distance&quot;: 6.938893903907231e-16,
+    &quot;standard_violations_above_1e_minus12&quot;: 0,
+    &quot;nonlinear_basis_pairs&quot;: 12096,
+    &quot;nonlinear_largest_distance&quot;: 0.3438629186410986,
+    &quot;postselected_apparent_distance&quot;: 0.5,
+    &quot;postselected_unconditional_distance&quot;: 1.1102230246251565e-16
+  },
+  &quot;assumptions&quot;: [
+    &quot;Two qubits; tensor-product systems and Born measurement rule&quot;,
+    &quot;Standard branch: local completely positive trace-preserving maps on Bob; all outcomes retained&quot;,
+    &quot;No direct interaction or classical outcome message to Alice&quot;,
+    &quot;Double-precision standard panel, independently recomputed by tensor contraction&quot;,
+    &quot;Nonlinear branch: supplied pure-state map plus branch-wise ensemble extension; not a standard quantum operation or observed law&quot;,
+    &quot;Random panel is not a proof over all physical possibilities; exact witness only establishes the stated conditional incompatibility&quot;
+  ],
+  &quot;audit&quot;: {
+    &quot;accepted&quot;: true,
+    &quot;checks&quot;: 74,
+    &quot;failed_indices&quot;: [],
+    &quot;scope&quot;: &quot;Independent tensor contraction on saved panel, exact Fraction witness, 60-digit analytic control; conditional mathematics, not laboratory evidence&quot;
+  },
+  &quot;id&quot;: &quot;quantum_causality&quot;,
+  &quot;kind&quot;: &quot;causality&quot;,
+  &quot;task_hash&quot;: &quot;bd92f22573f6d8ff4af43ac26c050d5cfcfc1892d9d411c5fd897cb19bfdd7fc&quot;,
+  &quot;source_hash&quot;: &quot;bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770&quot;,
+  &quot;elapsed_s&quot;: 1.2965167059992382,
+  &quot;work&quot;: &quot;20261127T031633_4bace7/017_quantum_causality&quot;
+}</pre></details></td></tr><tr data-search="update_ym123_generator_teorija archive_replay"><td>update_ym123_generator_teorija</td><td><span class="pill">Ponovljen arhivirani kod</span></td><td>2.001 s</td><td><details><summary>Rezultat i pretpostavke</summary><pre>{
+  &quot;status&quot;: &quot;ARCHIVE_REPLAY&quot;,
+  &quot;claim&quot;: &quot;YM123 · generator i sinteza izraza — executable CORE adapter&quot;,
+  &quot;certificate&quot;: {
+    &quot;component&quot;: &quot;ym123_generator_teorija&quot;,
+    &quot;archive_sha256&quot;: &quot;6a6f1d3a493d6832e5dca5de8b2e5882d447cb725f6ba1eb40824445c952d657&quot;,
+    &quot;source_library_version&quot;: &quot;0&quot;,
+    &quot;products&quot;: {
+      &quot;results.json&quot;: {
+        &quot;path&quot;: &quot;replay/YM123/results.json&quot;,
+        &quot;sha256&quot;: &quot;50c27b0eaa396ec98b78b095a42c0a95c669ad08aebd1589c1a35d8be50e2f28&quot;,
+        &quot;bytes&quot;: 6760
+      },
+      &quot;trajectory.csv&quot;: {
+        &quot;path&quot;: &quot;replay/YM123/trajectory.csv&quot;,
+        &quot;sha256&quot;: &quot;bc832adec591218614dc4fe150e4e846aff9bd1de918bc0e3c5f970510fbeb44&quot;,
+        &quot;bytes&quot;: 25182
+      }
+    },
+    &quot;steps&quot;: [
+      {
+        &quot;argv&quot;: [
+          &quot;@python&quot;,
+          &quot;run.py&quot;
+        ],
+        &quot;returncode&quot;: 0,
+        &quot;seconds&quot;: 1.2341378290002467
+      }
+    ],
+    &quot;removed_archived_outputs&quot;: {
+      &quot;results.json&quot;: &quot;50c27b0eaa396ec98b78b095a42c0a95c669ad08aebd1589c1a35d8be50e2f28&quot;,
+      &quot;trajectory.csv&quot;: &quot;bc832adec591218614dc4fe150e4e846aff9bd1de918bc0e3c5f970510fbeb44&quot;
+    },
+    &quot;validation_scope&quot;: &quot;Source replay plus component-specific audit; original scientific assumptions and synthetic fixtures remain in force&quot;,
+    &quot;operator_file&quot;: &quot;generated_energy.op&quot;,
+    &quot;operator_sha256&quot;: &quot;6a452c736158abba7d8eeacb036355cba8831c817e3abdf9850f3df460c48c96&quot;
+  },
+  &quot;assumptions&quot;: [
+    &quot;Original source archive unchanged; original licences and assumptions apply&quot;,
+    &quot;Expected outputs deleted before execution; no old output accepted as a new run&quot;,
+    &quot;Re-execution of known synthetic fixtures, not a new blind panel or physical validation&quot;,
+    &quot;All subprocesses share the external CORE process-group deadline&quot;
+  ],
+  &quot;metrics&quot;: {
+    &quot;steps_executed&quot;: 1,
+    &quot;fresh_products&quot;: 2,
+    &quot;native_operator_bridge&quot;: true
+  },
+  &quot;audit&quot;: {
+    &quot;accepted&quot;: true,
+    &quot;checks&quot;: 92,
+    &quot;failed_indices&quot;: [],
+    &quot;scope&quot;: &quot;Exact independent eigenvector/quadratic reconstruction plus trajectory checks; native PSD proof is a separate follow-up&quot;
+  },
+  &quot;id&quot;: &quot;update_ym123_generator_teorija&quot;,
+  &quot;kind&quot;: &quot;component&quot;,
+  &quot;task_hash&quot;: &quot;60b6425f85d8437503c216259fd0982ee179bc9348c90ea95c47cef66dfd1998&quot;,
+  &quot;source_hash&quot;: &quot;bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770&quot;,
+  &quot;elapsed_s&quot;: 2.000835521999761,
+  &quot;work&quot;: &quot;20261127T031633_4bace7/018_update_ym123_generator_teorija&quot;
+}</pre></details></td></tr><tr data-search="update_ym124_mehanizam archive_replay"><td>update_ym124_mehanizam</td><td><span class="pill">Ponovljen arhivirani kod</span></td><td>4.088 s</td><td><details><summary>Rezultat i pretpostavke</summary><pre>{
+  &quot;status&quot;: &quot;ARCHIVE_REPLAY&quot;,
+  &quot;claim&quot;: &quot;YM124 · rekonstrukcija brijega i opruge — executable CORE adapter&quot;,
+  &quot;certificate&quot;: {
+    &quot;component&quot;: &quot;ym124_mehanizam&quot;,
+    &quot;archive_sha256&quot;: &quot;f14e8c7a82ba299e31c7a29382c2170783364bc1c25e80fdad29f45113514879&quot;,
+    &quot;source_library_version&quot;: &quot;0&quot;,
+    &quot;products&quot;: {
+      &quot;results.csv&quot;: {
+        &quot;path&quot;: &quot;replay/YM124/results.csv&quot;,
+        &quot;sha256&quot;: &quot;d1246b809f0c6e78025a66787f390090397b56c50cc63ac550addd8dba9045c5&quot;,
+        &quot;bytes&quot;: 9482682
+      },
+      &quot;audit.json&quot;: {
+        &quot;path&quot;: &quot;replay/YM124/audit.json&quot;,
+        &quot;sha256&quot;: &quot;015f9490aa520dd486f4f0865a0eb6af43437a8cf612964118aee109c278d785&quot;,
+        &quot;bytes&quot;: 903
+      },
+      &quot;tolerances.csv&quot;: {
+        &quot;path&quot;: &quot;replay/YM124/tolerances.csv&quot;,
+        &quot;sha256&quot;: &quot;8b5cca5665f049d8120f6721fffbe7c6d4f66e937c5eaf47d32688d4b833bd02&quot;,
+        &quot;bytes&quot;: 1121
+      },
+      &quot;cam_profile.csv&quot;: {
+        &quot;path&quot;: &quot;replay/YM124/cam_profile.csv&quot;,
+        &quot;sha256&quot;: &quot;5e38a519e35f76d2399c06bfd37ff895b2abb548fa56a0686496d1f5a52906a7&quot;,
+        &quot;bytes&quot;: 17008
+      }
+    },
+    &quot;steps&quot;: [
+      {
+        &quot;argv&quot;: [
+          &quot;g++&quot;,
+          &quot;-std=c++17&quot;,
+          &quot;-O2&quot;,
+          &quot;search.cpp&quot;,
+          &quot;-o&quot;,
+          &quot;search&quot;
+        ],
+        &quot;returncode&quot;: 0,
+        &quot;seconds&quot;: 0.707635475000643
+      },
+      {
+        &quot;argv&quot;: [
+          &quot;./search&quot;
+        ],
+        &quot;returncode&quot;: 0,
+        &quot;seconds&quot;: 1.3058962480008631
+      },
+      {
+        &quot;argv&quot;: [
+          &quot;@python&quot;,
+          &quot;verify.py&quot;
+        ],
+        &quot;returncode&quot;: 0,
+        &quot;seconds&quot;: 1.1056961590002174
+      }
+    ],
+    &quot;removed_archived_outputs&quot;: {
+      &quot;results.csv&quot;: &quot;d1246b809f0c6e78025a66787f390090397b56c50cc63ac550addd8dba9045c5&quot;,
+      &quot;audit.json&quot;: &quot;015f9490aa520dd486f4f0865a0eb6af43437a8cf612964118aee109c278d785&quot;,
+      &quot;tolerances.csv&quot;: &quot;8b5cca5665f049d8120f6721fffbe7c6d4f66e937c5eaf47d32688d4b833bd02&quot;,
+      &quot;cam_profile.csv&quot;: &quot;5e38a519e35f76d2399c06bfd37ff895b2abb548fa56a0686496d1f5a52906a7&quot;
+    },
+    &quot;validation_scope&quot;: &quot;Source replay plus component-specific audit; original scientific assumptions and synthetic fixtures remain in force&quot;
+  },
+  &quot;assumptions&quot;: [
+    &quot;Original source archive unchanged; original licences and assumptions apply&quot;,
+    &quot;Expected outputs deleted before execution; no old output accepted as a new run&quot;,
+    &quot;Re-execution of known synthetic fixtures, not a new blind panel or physical validation&quot;,
+    &quot;All subprocesses share the external CORE process-group deadline&quot;
+  ],
+  &quot;metrics&quot;: {
+    &quot;steps_executed&quot;: 3,
+    &quot;fresh_products&quot;: 4,
+    &quot;native_operator_bridge&quot;: false
+  },
+  &quot;audit&quot;: {
+    &quot;accepted&quot;: true,
+    &quot;checks&quot;: 102,
+    &quot;failed_indices&quot;: [],
+    &quot;scope&quot;: &quot;Independent work/tolerance arithmetic and winner selection; curvature sampled, not certified manufacturing geometry&quot;
+  },
+  &quot;id&quot;: &quot;update_ym124_mehanizam&quot;,
+  &quot;kind&quot;: &quot;component&quot;,
+  &quot;task_hash&quot;: &quot;c109d59ee2709985dd11a84db5933677defbc5367e702dbdbefa8434874fd411&quot;,
+  &quot;source_hash&quot;: &quot;bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770&quot;,
+  &quot;elapsed_s&quot;: 4.087585082999794,
+  &quot;work&quot;: &quot;20261127T031633_4bace7/019_update_ym124_mehanizam&quot;
+}</pre></details></td></tr><tr data-search="update_energy03 archive_replay"><td>update_energy03</td><td><span class="pill">Ponovljen arhivirani kod</span></td><td>5.162 s</td><td><details><summary>Rezultat i pretpostavke</summary><pre>{
+  &quot;status&quot;: &quot;ARCHIVE_REPLAY&quot;,
+  &quot;claim&quot;: &quot;ENERGY03 · toplinsko prikupljanje energije — executable CORE adapter&quot;,
+  &quot;certificate&quot;: {
+    &quot;component&quot;: &quot;energy03&quot;,
+    &quot;archive_sha256&quot;: &quot;4c87f8262b6d66b3cdd6a95d63853f2e8205df1f5a17c5859195f9e600a85dce&quot;,
+    &quot;source_library_version&quot;: &quot;0&quot;,
+    &quot;products&quot;: {
+      &quot;results.json&quot;: {
+        &quot;path&quot;: &quot;replay/results.json&quot;,
+        &quot;sha256&quot;: &quot;abde41d1ecbbaaf64c8ae7f277a567e054def404bea9c3a9ab6281cb784bb7fb&quot;,
+        &quot;bytes&quot;: 4969
+      },
+      &quot;designs.csv&quot;: {
+        &quot;path&quot;: &quot;replay/designs.csv&quot;,
+        &quot;sha256&quot;: &quot;b3f0b1f0377c6621182dfd28e0802124d698f8e5faa8f0c657c882aa8b2ffae2&quot;,
+        &quot;bytes&quot;: 308516
+      },
+      &quot;holdout.csv&quot;: {
+        &quot;path&quot;: &quot;replay/holdout.csv&quot;,
+        &quot;sha256&quot;: &quot;4fae60a871065e76277d127f17e4a9d3193787925bf2c71db5646a40cc85309d&quot;,
+        &quot;bytes&quot;: 58246
+      },
+      &quot;verification.json&quot;: {
+        &quot;path&quot;: &quot;replay/verification.json&quot;,
+        &quot;sha256&quot;: &quot;965f03fea71513ba378768b0440f9740e5cb5678cc98d3feeaacb33f54675feb&quot;,
+        &quot;bytes&quot;: 338
+      }
+    },
+    &quot;steps&quot;: [
+      {
+        &quot;argv&quot;: [
+          &quot;@python&quot;,
+          &quot;energy03.py&quot;
+        ],
+        &quot;returncode&quot;: 0,
+        &quot;seconds&quot;: 4.156857677000517
+      },
+      {
+        &quot;argv&quot;: [
+          &quot;@python&quot;,
+          &quot;verify.py&quot;
+        ],
+        &quot;returncode&quot;: 0,
+        &quot;seconds&quot;: 0.4108109949993377
+      }
+    ],
+    &quot;removed_archived_outputs&quot;: {
+      &quot;results.json&quot;: &quot;abde41d1ecbbaaf64c8ae7f277a567e054def404bea9c3a9ab6281cb784bb7fb&quot;,
+      &quot;designs.csv&quot;: &quot;b3f0b1f0377c6621182dfd28e0802124d698f8e5faa8f0c657c882aa8b2ffae2&quot;,
+      &quot;holdout.csv&quot;: &quot;4fae60a871065e76277d127f17e4a9d3193787925bf2c71db5646a40cc85309d&quot;,
+      &quot;verification.json&quot;: &quot;965f03fea71513ba378768b0440f9740e5cb5678cc98d3feeaacb33f54675feb&quot;
+    },
+    &quot;validation_scope&quot;: &quot;Source replay plus component-specific audit; original scientific assumptions and synthetic fixtures remain in force&quot;
+  },
+  &quot;assumptions&quot;: [
+    &quot;Original source archive unchanged; original licences and assumptions apply&quot;,
+    &quot;Expected outputs deleted before execution; no old output accepted as a new run&quot;,
+    &quot;Re-execution of known synthetic fixtures, not a new blind panel or physical validation&quot;,
+    &quot;All subprocesses share the external CORE process-group deadline&quot;
+  ],
+  &quot;metrics&quot;: {
+    &quot;steps_executed&quot;: 2,
+    &quot;fresh_products&quot;: 4,
+    &quot;native_operator_bridge&quot;: false
+  },
+  &quot;audit&quot;: {
+    &quot;accepted&quot;: true,
+    &quot;checks&quot;: 32,
+    &quot;failed_indices&quot;: [],
+    &quot;scope&quot;: &quot;Fresh original vector/scalar coupled-root cross-check and summary recomputation; synthetic scenarios only&quot;
+  },
+  &quot;id&quot;: &quot;update_energy03&quot;,
+  &quot;kind&quot;: &quot;component&quot;,
+  &quot;task_hash&quot;: &quot;c55f586ca85f124bd13f7a98afed5b5b5c23e7b6cb7e1de5915b21d836601ad7&quot;,
+  &quot;source_hash&quot;: &quot;bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770&quot;,
+  &quot;elapsed_s&quot;: 5.162326530999053,
+  &quot;work&quot;: &quot;20261127T031633_4bace7/020_update_energy03&quot;
+}</pre></details></td></tr><tr data-search="update_ym118_ucenje_iz_pogresaka archive_replay"><td>update_ym118_ucenje_iz_pogresaka</td><td><span class="pill">Ponovljen arhivirani kod</span></td><td>2.502 s</td><td><details><summary>Rezultat i pretpostavke</summary><pre>{
+  &quot;status&quot;: &quot;ARCHIVE_REPLAY&quot;,
+  &quot;claim&quot;: &quot;YM118 · korekcije iz reziduala — executable CORE adapter&quot;,
+  &quot;certificate&quot;: {
+    &quot;component&quot;: &quot;ym118_ucenje_iz_pogresaka&quot;,
+    &quot;archive_sha256&quot;: &quot;756b7fc8c9f05d72092ba188acea59691c7e17c30978e9fbb3749d904de66603&quot;,
+    &quot;source_library_version&quot;: &quot;1&quot;,
+    &quot;products&quot;: {
+      &quot;summary.json&quot;: {
+        &quot;path&quot;: &quot;replay/summary.json&quot;,
+        &quot;sha256&quot;: &quot;fc023cc517e7c906f92598f4ddbcbe7b7bb785ef846a6209c8194f3e09fa584c&quot;,
+        &quot;bytes&quot;: 2696
+      },
+      &quot;phase_summary.json&quot;: {
+        &quot;path&quot;: &quot;replay/phase_summary.json&quot;,
+        &quot;sha256&quot;: &quot;1d3bf4677ce0aef589ed0ef9f1efea184ea64b31bd11ab4562651c1f8607945a&quot;,
+        &quot;bytes&quot;: 493
+      },
+      &quot;holdout_symmetric.csv&quot;: {
+        &quot;path&quot;: &quot;replay/holdout_symmetric.csv&quot;,
+        &quot;sha256&quot;: &quot;09c44bde5b77c4c764a8ead6052358ba1d87582b27a1bd8755082be6455c7491&quot;,
+        &quot;bytes&quot;: 359151
+      },
+      &quot;holdout_asymmetric.csv&quot;: {
+        &quot;path&quot;: &quot;replay/holdout_asymmetric.csv&quot;,
+        &quot;sha256&quot;: &quot;812288399b7890463ee646488f8f6cc9781a986d4e57abf7c3de8049cc7e8d5e&quot;,
+        &quot;bytes&quot;: 359135
+      },
+      &quot;holdout_loss_and_asymmetry.csv&quot;: {
+        &quot;path&quot;: &quot;replay/holdout_loss_and_asymmetry.csv&quot;,
+        &quot;sha256&quot;: &quot;74c75a03233169c0a39df5f5222104b6605769049ab283d0d1e7deac6fc71dd0&quot;,
+        &quot;bytes&quot;: 359138
+      },
+      &quot;holdout_incoherent.csv&quot;: {
+        &quot;path&quot;: &quot;replay/holdout_incoherent.csv&quot;,
+        &quot;sha256&quot;: &quot;0f99a409918da36dd40dc49d74dd2625b10ded41665adbbd780890263b1ef617&quot;,
+        &quot;bytes&quot;: 359156
+      },
+      &quot;holdout_complex_characteristic_impedance.csv&quot;: {
+        &quot;path&quot;: &quot;replay/holdout_complex_characteristic_impedance.csv&quot;,
+        &quot;sha256&quot;: &quot;80bd31b1e77016f4fdb5c06df38396598089866dbdd1efe5f437c589c5bbd835&quot;,
+        &quot;bytes&quot;: 359141
+      },
+      &quot;holdout_phase_averaged.csv&quot;: {
+        &quot;path&quot;: &quot;replay/holdout_phase_averaged.csv&quot;,
+        &quot;sha256&quot;: &quot;65c0e6383cd96cc1fe6be786e0ddcc84f609d4aedcb218469990d76053d11bd5&quot;,
+        &quot;bytes&quot;: 614445
+      }
+    },
+    &quot;steps&quot;: [
+      {
+        &quot;argv&quot;: [
+          &quot;@python&quot;,
+          &quot;run.py&quot;
+        ],
+        &quot;returncode&quot;: 0,
+        &quot;seconds&quot;: 1.168204814001001
+      },
+      {
+        &quot;argv&quot;: [
+          &quot;@python&quot;,
+          &quot;phase_transfer.py&quot;
+        ],
+        &quot;returncode&quot;: 0,
+        &quot;seconds&quot;: 0.6169111850012996
+      }
+    ],
+    &quot;removed_archived_outputs&quot;: {
+      &quot;summary.json&quot;: &quot;fc023cc517e7c906f92598f4ddbcbe7b7bb785ef846a6209c8194f3e09fa584c&quot;,
+      &quot;phase_summary.json&quot;: &quot;1d3bf4677ce0aef589ed0ef9f1efea184ea64b31bd11ab4562651c1f8607945a&quot;,
+      &quot;holdout_symmetric.csv&quot;: &quot;09c44bde5b77c4c764a8ead6052358ba1d87582b27a1bd8755082be6455c7491&quot;,
+      &quot;holdout_asymmetric.csv&quot;: &quot;812288399b7890463ee646488f8f6cc9781a986d4e57abf7c3de8049cc7e8d5e&quot;,
+      &quot;holdout_loss_and_asymmetry.csv&quot;: &quot;74c75a03233169c0a39df5f5222104b6605769049ab283d0d1e7deac6fc71dd0&quot;,
+      &quot;holdout_incoherent.csv&quot;: &quot;0f99a409918da36dd40dc49d74dd2625b10ded41665adbbd780890263b1ef617&quot;,
+      &quot;holdout_complex_characteristic_impedance.csv&quot;: &quot;80bd31b1e77016f4fdb5c06df38396598089866dbdd1efe5f437c589c5bbd835&quot;,
+      &quot;holdout_phase_averaged.csv&quot;: &quot;65c0e6383cd96cc1fe6be786e0ddcc84f609d4aedcb218469990d76053d11bd5&quot;
+    },
+    &quot;validation_scope&quot;: &quot;Source replay plus component-specific audit; original scientific assumptions and synthetic fixtures remain in force&quot;
+  },
+  &quot;assumptions&quot;: [
+    &quot;Original source archive unchanged; original licences and assumptions apply&quot;,
+    &quot;Expected outputs deleted before execution; no old output accepted as a new run&quot;,
+    &quot;Re-execution of known synthetic fixtures, not a new blind panel or physical validation&quot;,
+    &quot;All subprocesses share the external CORE process-group deadline&quot;
+  ],
+  &quot;metrics&quot;: {
+    &quot;steps_executed&quot;: 2,
+    &quot;fresh_products&quot;: 8,
+    &quot;native_operator_bridge&quot;: false
+  },
+  &quot;audit&quot;: {
+    &quot;accepted&quot;: true,
+    &quot;checks&quot;: 50,
+    &quot;failed_indices&quot;: [],
+    &quot;scope&quot;: &quot;Source-pinned replay, fresh outputs, independent adapter checks; not new physical validation&quot;
+  },
+  &quot;id&quot;: &quot;update_ym118_ucenje_iz_pogresaka&quot;,
+  &quot;kind&quot;: &quot;component&quot;,
+  &quot;task_hash&quot;: &quot;3be895daae2851ea0711eb2a7bcec00b5625e3b56a408a492f204ccfe32a38c4&quot;,
+  &quot;source_hash&quot;: &quot;bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770&quot;,
+  &quot;elapsed_s&quot;: 2.5017647679997026,
+  &quot;work&quot;: &quot;20261127T031633_4bace7/021_update_ym118_ucenje_iz_pogresaka&quot;
+}</pre></details></td></tr><tr data-search="update_ym118_adaptivna_rekurzija archive_replay"><td>update_ym118_adaptivna_rekurzija</td><td><span class="pill">Ponovljen arhivirani kod</span></td><td>6.979 s</td><td><details><summary>Rezultat i pretpostavke</summary><pre>{
+  &quot;status&quot;: &quot;ARCHIVE_REPLAY&quot;,
+  &quot;claim&quot;: &quot;YM118 · adaptivni razvoj i granica pogreške — executable CORE adapter&quot;,
+  &quot;certificate&quot;: {
+    &quot;component&quot;: &quot;ym118_adaptivna_rekurzija&quot;,
+    &quot;archive_sha256&quot;: &quot;b275720c1a664ba8ce822a445a0b984e9fc8bd400dd10c3ef8f0d510741283b9&quot;,
+    &quot;source_library_version&quot;: &quot;0&quot;,
+    &quot;products&quot;: {
+      &quot;replay.csv&quot;: {
+        &quot;path&quot;: &quot;replay/replay.csv&quot;,
+        &quot;sha256&quot;: &quot;963a9585fb1c93a085cf959a50d23fa37b4ca66d487049130d3cffd3b6613682&quot;,
+        &quot;bytes&quot;: 1787
+      },
+      &quot;results.csv&quot;: {
+        &quot;path&quot;: &quot;replay/results.csv&quot;,
+        &quot;sha256&quot;: &quot;2199852c5edfe274457e79ca5f43a859812ffbefddd25d7a5e33029b70f4e5df&quot;,
+        &quot;bytes&quot;: 782
+      },
+      &quot;adaptation.csv&quot;: {
+        &quot;path&quot;: &quot;replay/adaptation.csv&quot;,
+        &quot;sha256&quot;: &quot;8ced4b574f70563be4cbc80ca14dbb9c525483b31a690950d414ad2840f7f3c7&quot;,
+        &quot;bytes&quot;: 577
+      },
+      &quot;certificates.json&quot;: {
+        &quot;path&quot;: &quot;replay/certificates.json&quot;,
+        &quot;sha256&quot;: &quot;3d62aaa22a2f616a33391452194b9288c220f3013c56fbc38c20f68d5fbe0c8c&quot;,
+        &quot;bytes&quot;: 18147
+      },
+      &quot;tasks.json&quot;: {
+        &quot;path&quot;: &quot;replay/tasks.json&quot;,
+        &quot;sha256&quot;: &quot;4815163d1bfe97bf46dbae808f8fe6132ceee32da0a60ee671434dc09d35d063&quot;,
+        &quot;bytes&quot;: 2308
+      }
+    },
+    &quot;steps&quot;: [
+      {
+        &quot;argv&quot;: [
+          &quot;g++&quot;,
+          &quot;-std=c++17&quot;,
+          &quot;-O2&quot;,
+          &quot;previous/engine.cpp&quot;,
+          &quot;-o&quot;,
+          &quot;old_engine&quot;
+        ],
+        &quot;returncode&quot;: 0,
+        &quot;seconds&quot;: 1.7024413680010184
+      },
+      {
+        &quot;argv&quot;: [
+          &quot;./old_engine&quot;
+        ],
+        &quot;returncode&quot;: 0,
+        &quot;seconds&quot;: 0.017062621998775285
+      },
+      {
+        &quot;argv&quot;: [
+          &quot;g++&quot;,
+          &quot;-std=c++17&quot;,
+          &quot;-O2&quot;,
+          &quot;engine.cpp&quot;,
+          &quot;-o&quot;,
+          &quot;engine&quot;
+        ],
+        &quot;returncode&quot;: 0,
+        &quot;seconds&quot;: 3.410390885999732
+      },
+      {
+        &quot;argv&quot;: [
+          &quot;@python&quot;,
+          &quot;test.py&quot;
+        ],
+        &quot;returncode&quot;: 0,
+        &quot;seconds&quot;: 1.1926663129997905
+      }
+    ],
+    &quot;removed_archived_outputs&quot;: {
+      &quot;replay.csv&quot;: &quot;963a9585fb1c93a085cf959a50d23fa37b4ca66d487049130d3cffd3b6613682&quot;,
+      &quot;results.csv&quot;: &quot;2199852c5edfe274457e79ca5f43a859812ffbefddd25d7a5e33029b70f4e5df&quot;,
+      &quot;adaptation.csv&quot;: &quot;8ced4b574f70563be4cbc80ca14dbb9c525483b31a690950d414ad2840f7f3c7&quot;,
+      &quot;certificates.json&quot;: &quot;3d62aaa22a2f616a33391452194b9288c220f3013c56fbc38c20f68d5fbe0c8c&quot;,
+      &quot;tasks.json&quot;: &quot;4815163d1bfe97bf46dbae808f8fe6132ceee32da0a60ee671434dc09d35d063&quot;
+    },
+    &quot;validation_scope&quot;: &quot;Source replay plus component-specific audit; original scientific assumptions and synthetic fixtures remain in force&quot;
+  },
+  &quot;assumptions&quot;: [
+    &quot;Original source archive unchanged; original licences and assumptions apply&quot;,
+    &quot;Expected outputs deleted before execution; no old output accepted as a new run&quot;,
+    &quot;Re-execution of known synthetic fixtures, not a new blind panel or physical validation&quot;,
+    &quot;All subprocesses share the external CORE process-group deadline&quot;
+  ],
+  &quot;metrics&quot;: {
+    &quot;steps_executed&quot;: 4,
+    &quot;fresh_products&quot;: 5,
+    &quot;native_operator_bridge&quot;: false
+  },
+  &quot;audit&quot;: {
+    &quot;accepted&quot;: true,
+    &quot;checks&quot;: 154,
+    &quot;failed_indices&quot;: [],
+    &quot;scope&quot;: &quot;Independent exact Fraction residual and truncation-bound reconstruction; assumes initial derivative cap and polynomial ODE model&quot;
+  },
+  &quot;id&quot;: &quot;update_ym118_adaptivna_rekurzija&quot;,
+  &quot;kind&quot;: &quot;component&quot;,
+  &quot;task_hash&quot;: &quot;81f1d5ed388a851fed52bb86ffa01431cbeabc7fbe2b227971467ed3d354f165&quot;,
+  &quot;source_hash&quot;: &quot;bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770&quot;,
+  &quot;elapsed_s&quot;: 6.9789159439988,
+  &quot;work&quot;: &quot;20261127T031633_4bace7/022_update_ym118_adaptivna_rekurzija&quot;
+}</pre></details></td></tr><tr data-search="update_ym117_prijenos_metoda archive_replay"><td>update_ym117_prijenos_metoda</td><td><span class="pill">Ponovljen arhivirani kod</span></td><td>4.647 s</td><td><details><summary>Rezultat i pretpostavke</summary><pre>{
+  &quot;status&quot;: &quot;ARCHIVE_REPLAY&quot;,
+  &quot;claim&quot;: &quot;YM117 · prijenos baze metoda — executable CORE adapter&quot;,
+  &quot;certificate&quot;: {
+    &quot;component&quot;: &quot;ym117_prijenos_metoda&quot;,
+    &quot;archive_sha256&quot;: &quot;bc9830f5c90582b97ad686c90163b62382b25cb93ba921d5f43ad8b81234e2af&quot;,
+    &quot;source_library_version&quot;: &quot;0&quot;,
+    &quot;products&quot;: {
+      &quot;basis.json&quot;: {
+        &quot;path&quot;: &quot;replay/basis.json&quot;,
+        &quot;sha256&quot;: &quot;afc8fae0550eae39d4248df8b5c65fd7d589c68b7a655f027fd691f19c17601f&quot;,
+        &quot;bytes&quot;: 11811
+      },
+      &quot;input.txt&quot;: {
+        &quot;path&quot;: &quot;replay/input.txt&quot;,
+        &quot;sha256&quot;: &quot;bcd0f59070ad8d7772b8a7483067106c739e542c1b07694980c1d083d8b0b3bb&quot;,
+        &quot;bytes&quot;: 333039
+      },
+      &quot;tasks.json&quot;: {
+        &quot;path&quot;: &quot;replay/tasks.json&quot;,
+        &quot;sha256&quot;: &quot;bda7f2c07171ddb9b727eefbfc9e7457c45b8f89a48e2ba991e08be51070194c&quot;,
+        &quot;bytes&quot;: 3227
+      },
+      &quot;results.csv&quot;: {
+        &quot;path&quot;: &quot;replay/results.csv&quot;,
+        &quot;sha256&quot;: &quot;963a9585fb1c93a085cf959a50d23fa37b4ca66d487049130d3cffd3b6613682&quot;,
+        &quot;bytes&quot;: 1787
+      },
+      &quot;repeat.csv&quot;: {
+        &quot;path&quot;: &quot;replay/repeat.csv&quot;,
+        &quot;sha256&quot;: &quot;963a9585fb1c93a085cf959a50d23fa37b4ca66d487049130d3cffd3b6613682&quot;,
+        &quot;bytes&quot;: 1787
+      },
+      &quot;audit.csv&quot;: {
+        &quot;path&quot;: &quot;replay/audit.csv&quot;,
+        &quot;sha256&quot;: &quot;129dd95410b143570f3ca0e19737efa5029a5455397193f3f75c392b0de07a0d&quot;,
+        &quot;bytes&quot;: 1968
+      }
+    },
+    &quot;steps&quot;: [
+      {
+        &quot;argv&quot;: [
+          &quot;@python&quot;,
+          &quot;prepare.py&quot;
+        ],
+        &quot;returncode&quot;: 0,
+        &quot;seconds&quot;: 2.1589529440007027
+      },
+      {
+        &quot;argv&quot;: [
+          &quot;g++&quot;,
+          &quot;-std=c++17&quot;,
+          &quot;-O2&quot;,
+          &quot;engine.cpp&quot;,
+          &quot;-o&quot;,
+          &quot;engine&quot;
+        ],
+        &quot;returncode&quot;: 0,
+        &quot;seconds&quot;: 1.2905706109995663
+      },
+      {
+        &quot;argv&quot;: [
+          &quot;./engine&quot;
+        ],
+        &quot;returncode&quot;: 0,
+        &quot;seconds&quot;: 0.01768334600092203
+      },
+      {
+        &quot;argv&quot;: [
+          &quot;./engine&quot;
+        ],
+        &quot;returncode&quot;: 0,
+        &quot;seconds&quot;: 0.016874828999789315
+      },
+      {
+        &quot;argv&quot;: [
+          &quot;@python&quot;,
+          &quot;verify.py&quot;
+        ],
+        &quot;returncode&quot;: 0,
+        &quot;seconds&quot;: 0.6024216120003985
+      }
+    ],
+    &quot;removed_archived_outputs&quot;: {
+      &quot;basis.json&quot;: &quot;afc8fae0550eae39d4248df8b5c65fd7d589c68b7a655f027fd691f19c17601f&quot;,
+      &quot;input.txt&quot;: &quot;bcd0f59070ad8d7772b8a7483067106c739e542c1b07694980c1d083d8b0b3bb&quot;,
+      &quot;tasks.json&quot;: &quot;bda7f2c07171ddb9b727eefbfc9e7457c45b8f89a48e2ba991e08be51070194c&quot;,
+      &quot;results.csv&quot;: &quot;963a9585fb1c93a085cf959a50d23fa37b4ca66d487049130d3cffd3b6613682&quot;,
+      &quot;repeat.csv&quot;: &quot;963a9585fb1c93a085cf959a50d23fa37b4ca66d487049130d3cffd3b6613682&quot;,
+      &quot;audit.csv&quot;: &quot;129dd95410b143570f3ca0e19737efa5029a5455397193f3f75c392b0de07a0d&quot;
+    },
+    &quot;validation_scope&quot;: &quot;Source replay plus component-specific audit; original scientific assumptions and synthetic fixtures remain in force&quot;
+  },
+  &quot;assumptions&quot;: [
+    &quot;Original source archive unchanged; original licences and assumptions apply&quot;,
+    &quot;Expected outputs deleted before execution; no old output accepted as a new run&quot;,
+    &quot;Re-execution of known synthetic fixtures, not a new blind panel or physical validation&quot;,
+    &quot;All subprocesses share the external CORE process-group deadline&quot;
+  ],
+  &quot;metrics&quot;: {
+    &quot;steps_executed&quot;: 5,
+    &quot;fresh_products&quot;: 6,
+    &quot;native_operator_bridge&quot;: false
+  },
+  &quot;audit&quot;: {
+    &quot;accepted&quot;: true,
+    &quot;checks&quot;: 103,
+    &quot;failed_indices&quot;: [],
+    &quot;scope&quot;: &quot;Fresh original symbolic verifier and result consistency; fixed illustrative tasks, not a general solver comparison&quot;
+  },
+  &quot;id&quot;: &quot;update_ym117_prijenos_metoda&quot;,
+  &quot;kind&quot;: &quot;component&quot;,
+  &quot;task_hash&quot;: &quot;638a2d648d39fcaa7625d335f09eea782c6d1867873f7315392b5e516229ca51&quot;,
+  &quot;source_hash&quot;: &quot;bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770&quot;,
+  &quot;elapsed_s&quot;: 4.64731148699866,
+  &quot;work&quot;: &quot;20261127T031633_4bace7/023_update_ym117_prijenos_metoda&quot;
+}</pre></details></td></tr><tr data-search="update_ym122_optimalna_pretvorba archive_replay"><td>update_ym122_optimalna_pretvorba</td><td><span class="pill">Ponovljen arhivirani kod</span></td><td>3.627 s</td><td><details><summary>Rezultat i pretpostavke</summary><pre>{
+  &quot;status&quot;: &quot;ARCHIVE_REPLAY&quot;,
+  &quot;claim&quot;: &quot;YM122 · grupiranje termoelektričnih modula — executable CORE adapter&quot;,
+  &quot;certificate&quot;: {
+    &quot;component&quot;: &quot;ym122_optimalna_pretvorba&quot;,
+    &quot;archive_sha256&quot;: &quot;0cc4541c43d9f044a0f8e666229ed99712c6a9c7d5e32ce0092d696b6918feff&quot;,
+    &quot;source_library_version&quot;: &quot;1&quot;,
+    &quot;products&quot;: {
+      &quot;summary.json&quot;: {
+        &quot;path&quot;: &quot;replay/YM122/summary.json&quot;,
+        &quot;sha256&quot;: &quot;407bd1568094c3db505131c06e78910e58015e222f1560681758a17577e753c8&quot;,
+        &quot;bytes&quot;: 6424
+      },
+      &quot;bypass_summary.json&quot;: {
+        &quot;path&quot;: &quot;replay/YM122/bypass_summary.json&quot;,
+        &quot;sha256&quot;: &quot;6ba92191da9f33f81201c9347193e08e36611c5fd7a2dc6862eb4f049222f061&quot;,
+        &quot;bytes&quot;: 2101
+      },
+      &quot;holdout.csv&quot;: {
+        &quot;path&quot;: &quot;replay/YM122/holdout.csv&quot;,
+        &quot;sha256&quot;: &quot;47228f5c322f9ab7d932d6e03cd1453f0a10198530e7a4301bb6d3cafeadc2a4&quot;,
+        &quot;bytes&quot;: 1847380
+      },
+      &quot;partition_audit.csv&quot;: {
+        &quot;path&quot;: &quot;replay/YM122/partition_audit.csv&quot;,
+        &quot;sha256&quot;: &quot;bfaac07f9c16347dfa51abc3e466feaf9611c19776a2a3ab2d475f7183959824&quot;,
+        &quot;bytes&quot;: 4060
+      },
+      &quot;system_sweep.csv&quot;: {
+        &quot;path&quot;: &quot;replay/YM122/system_sweep.csv&quot;,
+        &quot;sha256&quot;: &quot;6070e287508908bd0f6d69e5db26b9e2311a120bba06d330155f320e83cfb062&quot;,
+        &quot;bytes&quot;: 76864
+      },
+      &quot;bypass_sweep.csv&quot;: {
+        &quot;path&quot;: &quot;replay/YM122/bypass_sweep.csv&quot;,
+        &quot;sha256&quot;: &quot;394e6781e8af845e2e7603b5873b205089ba085337a53ea8fd199ff51c0bcdd1&quot;,
+        &quot;bytes&quot;: 64042
+      }
+    },
+    &quot;steps&quot;: [
+      {
+        &quot;argv&quot;: [
+          &quot;@python&quot;,
+          &quot;run.py&quot;
+        ],
+        &quot;returncode&quot;: 0,
+        &quot;seconds&quot;: 1.9117289270016045
+      },
+      {
+        &quot;argv&quot;: [
+          &quot;@python&quot;,
+          &quot;audit_bypass.py&quot;
+        ],
+        &quot;returncode&quot;: 0,
+        &quot;seconds&quot;: 1.0669983620009589
+      }
+    ],
+    &quot;removed_archived_outputs&quot;: {
+      &quot;summary.json&quot;: &quot;407bd1568094c3db505131c06e78910e58015e222f1560681758a17577e753c8&quot;,
+      &quot;bypass_summary.json&quot;: &quot;6ba92191da9f33f81201c9347193e08e36611c5fd7a2dc6862eb4f049222f061&quot;,
+      &quot;holdout.csv&quot;: &quot;47228f5c322f9ab7d932d6e03cd1453f0a10198530e7a4301bb6d3cafeadc2a4&quot;,
+      &quot;partition_audit.csv&quot;: &quot;bfaac07f9c16347dfa51abc3e466feaf9611c19776a2a3ab2d475f7183959824&quot;,
+      &quot;system_sweep.csv&quot;: &quot;6070e287508908bd0f6d69e5db26b9e2311a120bba06d330155f320e83cfb062&quot;,
+      &quot;bypass_sweep.csv&quot;: &quot;394e6781e8af845e2e7603b5873b205089ba085337a53ea8fd199ff51c0bcdd1&quot;
+    },
+    &quot;validation_scope&quot;: &quot;Source replay plus component-specific audit; original scientific assumptions and synthetic fixtures remain in force&quot;
+  },
+  &quot;assumptions&quot;: [
+    &quot;Original source archive unchanged; original licences and assumptions apply&quot;,
+    &quot;Expected outputs deleted before execution; no old output accepted as a new run&quot;,
+    &quot;Re-execution of known synthetic fixtures, not a new blind panel or physical validation&quot;,
+    &quot;All subprocesses share the external CORE process-group deadline&quot;
+  ],
+  &quot;metrics&quot;: {
+    &quot;steps_executed&quot;: 2,
+    &quot;fresh_products&quot;: 6,
+    &quot;native_operator_bridge&quot;: false
+  },
+  &quot;audit&quot;: {
+    &quot;accepted&quot;: true,
+    &quot;checks&quot;: 34,
+    &quot;failed_indices&quot;: [],
+    &quot;scope&quot;: &quot;Source-pinned replay, fresh outputs, independent adapter checks; not new physical validation&quot;
+  },
+  &quot;id&quot;: &quot;update_ym122_optimalna_pretvorba&quot;,
+  &quot;kind&quot;: &quot;component&quot;,
+  &quot;task_hash&quot;: &quot;4ac11a7d6e37e224eaed95cbf297b3ca75af237cfe5c1aad85d53a9643c7ba86&quot;,
+  &quot;source_hash&quot;: &quot;bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770&quot;,
+  &quot;elapsed_s&quot;: 3.627176767000492,
+  &quot;work&quot;: &quot;20261127T031633_4bace7/024_update_ym122_optimalna_pretvorba&quot;
+}</pre></details></td></tr><tr data-search="update_ym122_fizikalno_povezivanje archive_replay"><td>update_ym122_fizikalno_povezivanje</td><td><span class="pill">Ponovljen arhivirani kod</span></td><td>4.755 s</td><td><details><summary>Rezultat i pretpostavke</summary><pre>{
+  &quot;status&quot;: &quot;ARCHIVE_REPLAY&quot;,
+  &quot;claim&quot;: &quot;YM122 · povezivanje potencijala i optički model — executable CORE adapter&quot;,
+  &quot;certificate&quot;: {
+    &quot;component&quot;: &quot;ym122_fizikalno_povezivanje&quot;,
+    &quot;archive_sha256&quot;: &quot;b1388ea797ebc829634e622a220c7e6fef5655739cfacb5bc85907c88de939f6&quot;,
+    &quot;source_library_version&quot;: &quot;0&quot;,
+    &quot;products&quot;: {
+      &quot;summary.json&quot;: {
+        &quot;path&quot;: &quot;replay/summary.json&quot;,
+        &quot;sha256&quot;: &quot;7528a306bf18cd05c7b42dad142f338f87e4ca243620b4f70d8775854084c553&quot;,
+        &quot;bytes&quot;: 860
+      },
+      &quot;gaussian_summary.json&quot;: {
+        &quot;path&quot;: &quot;replay/gaussian_summary.json&quot;,
+        &quot;sha256&quot;: &quot;5f978ecb38eb88519bbc8dc2052ab184d08f861bc7ddbd7e7e857541346a5836&quot;,
+        &quot;bytes&quot;: 695
+      },
+      &quot;verification.json&quot;: {
+        &quot;path&quot;: &quot;replay/verification.json&quot;,
+        &quot;sha256&quot;: &quot;2202d3b02a905d57cf7bf4bfd03a03080b498bf35a50d454f6b06d18350546e6&quot;,
+        &quot;bytes&quot;: 312
+      },
+      &quot;matches.csv&quot;: {
+        &quot;path&quot;: &quot;replay/matches.csv&quot;,
+        &quot;sha256&quot;: &quot;091378ea70219bc5424dd0ba6d5136b7a17d270c56b1890407b900ff8150956d&quot;,
+        &quot;bytes&quot;: 679
+      },
+      &quot;gravity.csv&quot;: {
+        &quot;path&quot;: &quot;replay/gravity.csv&quot;,
+        &quot;sha256&quot;: &quot;06575455d4c65abcf4ec17a36c6265954be125f0bdc1a26387a4ad34b02b90a8&quot;,
+        &quot;bytes&quot;: 839
+      },
+      &quot;optical.csv&quot;: {
+        &quot;path&quot;: &quot;replay/optical.csv&quot;,
+        &quot;sha256&quot;: &quot;86279445c6a50ea1221ffbdfdd20d303fde95141f2a80134e3545aeeb907ca57&quot;,
+        &quot;bytes&quot;: 46451
+      },
+      &quot;gaussian.csv&quot;: {
+        &quot;path&quot;: &quot;replay/gaussian.csv&quot;,
+        &quot;sha256&quot;: &quot;4d02ac86158dafcc6c214b2a668fb1c6d88b183db3ea5bd4fe069558060d768c&quot;,
+        &quot;bytes&quot;: 135571
+      }
+    },
+    &quot;steps&quot;: [
+      {
+        &quot;argv&quot;: [
+          &quot;@python&quot;,
+          &quot;run.py&quot;
+        ],
+        &quot;returncode&quot;: 0,
+        &quot;seconds&quot;: 1.484770668001147
+      },
+      {
+        &quot;argv&quot;: [
+          &quot;@python&quot;,
+          &quot;gaussian.py&quot;
+        ],
+        &quot;returncode&quot;: 0,
+        &quot;seconds&quot;: 1.3562441939993732
+      },
+      {
+        &quot;argv&quot;: [
+          &quot;@python&quot;,
+          &quot;verify.py&quot;
+        ],
+        &quot;returncode&quot;: 0,
+        &quot;seconds&quot;: 1.2670142460010538
+      }
+    ],
+    &quot;removed_archived_outputs&quot;: {
+      &quot;summary.json&quot;: &quot;7528a306bf18cd05c7b42dad142f338f87e4ca243620b4f70d8775854084c553&quot;,
+      &quot;gaussian_summary.json&quot;: &quot;5f978ecb38eb88519bbc8dc2052ab184d08f861bc7ddbd7e7e857541346a5836&quot;,
+      &quot;verification.json&quot;: &quot;2202d3b02a905d57cf7bf4bfd03a03080b498bf35a50d454f6b06d18350546e6&quot;,
+      &quot;matches.csv&quot;: &quot;091378ea70219bc5424dd0ba6d5136b7a17d270c56b1890407b900ff8150956d&quot;,
+      &quot;gravity.csv&quot;: &quot;06575455d4c65abcf4ec17a36c6265954be125f0bdc1a26387a4ad34b02b90a8&quot;,
+      &quot;optical.csv&quot;: &quot;86279445c6a50ea1221ffbdfdd20d303fde95141f2a80134e3545aeeb907ca57&quot;,
+      &quot;gaussian.csv&quot;: &quot;4d02ac86158dafcc6c214b2a668fb1c6d88b183db3ea5bd4fe069558060d768c&quot;
+    },
+    &quot;validation_scope&quot;: &quot;Source replay plus component-specific audit; original scientific assumptions and synthetic fixtures remain in force&quot;
+  },
+  &quot;assumptions&quot;: [
+    &quot;Original source archive unchanged; original licences and assumptions apply&quot;,
+    &quot;Expected outputs deleted before execution; no old output accepted as a new run&quot;,
+    &quot;Re-execution of known synthetic fixtures, not a new blind panel or physical validation&quot;,
+    &quot;All subprocesses share the external CORE process-group deadline&quot;
+  ],
+  &quot;metrics&quot;: {
+    &quot;steps_executed&quot;: 3,
+    &quot;fresh_products&quot;: 7,
+    &quot;native_operator_bridge&quot;: false
+  },
+  &quot;audit&quot;: {
+    &quot;accepted&quot;: true,
+    &quot;checks&quot;: 38,
+    &quot;failed_indices&quot;: [],
+    &quot;scope&quot;: &quot;Source-pinned replay, fresh outputs, independent adapter checks; not new physical validation&quot;
+  },
+  &quot;id&quot;: &quot;update_ym122_fizikalno_povezivanje&quot;,
+  &quot;kind&quot;: &quot;component&quot;,
+  &quot;task_hash&quot;: &quot;7ef20b6895d6e73a8e83b16cf9a35625e70b1a687d183d6678c4537a6ebb72b2&quot;,
+  &quot;source_hash&quot;: &quot;bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770&quot;,
+  &quot;elapsed_s&quot;: 4.754532396998911,
+  &quot;work&quot;: &quot;20261127T031633_4bace7/025_update_ym122_fizikalno_povezivanje&quot;
+}</pre></details></td></tr><tr data-search="update_k12_ew2_i_konvencije archive_replay"><td>update_k12_ew2_i_konvencije</td><td><span class="pill">Ponovljen arhivirani kod</span></td><td>1.257 s</td><td><details><summary>Rezultat i pretpostavke</summary><pre>{
+  &quot;status&quot;: &quot;ARCHIVE_REPLAY&quot;,
+  &quot;claim&quot;: &quot;K12 · EW2 i konvencije masa — executable CORE adapter&quot;,
+  &quot;certificate&quot;: {
+    &quot;component&quot;: &quot;k12_ew2_i_konvencije&quot;,
+    &quot;archive_sha256&quot;: &quot;df7e085de532189dd0ea0751e0ed44180478fef11b35bec77678f1e47a065519&quot;,
+    &quot;source_library_version&quot;: &quot;0&quot;,
+    &quot;products&quot;: {
+      &quot;results.json&quot;: {
+        &quot;path&quot;: &quot;replay/DRNAS_K12/results.json&quot;,
+        &quot;sha256&quot;: &quot;20ac24479d0e8ee3ff07c1eb7fe9dc33d9edfeb2708eb11ca96e4ff566a6b94f&quot;,
+        &quot;bytes&quot;: 2553
+      }
+    },
+    &quot;steps&quot;: [
+      {
+        &quot;argv&quot;: [
+          &quot;@python&quot;,
+          &quot;run.py&quot;
+        ],
+        &quot;returncode&quot;: 0,
+        &quot;seconds&quot;: 0.6726934339985746
+      }
+    ],
+    &quot;removed_archived_outputs&quot;: {
+      &quot;results.json&quot;: &quot;20ac24479d0e8ee3ff07c1eb7fe9dc33d9edfeb2708eb11ca96e4ff566a6b94f&quot;
+    },
+    &quot;validation_scope&quot;: &quot;Source replay plus component-specific audit; original scientific assumptions and synthetic fixtures remain in force&quot;
+  },
+  &quot;assumptions&quot;: [
+    &quot;Original source archive unchanged; original licences and assumptions apply&quot;,
+    &quot;Expected outputs deleted before execution; no old output accepted as a new run&quot;,
+    &quot;Re-execution of known synthetic fixtures, not a new blind panel or physical validation&quot;,
+    &quot;All subprocesses share the external CORE process-group deadline&quot;,
+    &quot;Nested K10 hadronic/QCD kernel is fixed input; not recomputed by this adapter&quot;
+  ],
+  &quot;metrics&quot;: {
+    &quot;steps_executed&quot;: 1,
+    &quot;fresh_products&quot;: 1,
+    &quot;native_operator_bridge&quot;: false
+  },
+  &quot;audit&quot;: {
+    &quot;accepted&quot;: true,
+    &quot;checks&quot;: 18,
+    &quot;failed_indices&quot;: [],
+    &quot;scope&quot;: &quot;Arithmetic/convention audit of a partial archived EW calculation; inherited QCD input not recomputed, no full theory-error claim&quot;
+  },
+  &quot;id&quot;: &quot;update_k12_ew2_i_konvencije&quot;,
+  &quot;kind&quot;: &quot;component&quot;,
+  &quot;task_hash&quot;: &quot;a9b4fa604bb473e2ed713545434ef405f97f5594a53bf96437f7fa16d3e5869e&quot;,
+  &quot;source_hash&quot;: &quot;bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770&quot;,
+  &quot;elapsed_s&quot;: 1.2565039020009863,
+  &quot;work&quot;: &quot;20261127T031633_4bace7/026_update_k12_ew2_i_konvencije&quot;
+}</pre></details></td></tr><tr data-search="native_bell core_verified"><td>native_bell</td><td><span class="pill">CORE certifikat</span></td><td>0.695 s</td><td><details><summary>Rezultat i pretpostavke</summary><pre>{
+  &quot;status&quot;: &quot;CORE_VERIFIED&quot;,
+  &quot;claim&quot;: &quot;Native CORE PSD upper bound for specified CHSH operator&quot;,
+  &quot;certificate&quot;: {
+    &quot;native&quot;: {
+      &quot;status&quot;: &quot;PROVED&quot;,
+      &quot;mode&quot;: &quot;default&quot;,
+      &quot;budget_s&quot;: 5.0,
+      &quot;solve_s&quot;: 0.006043506000423804,
+      &quot;returncode&quot;: 30,
+      &quot;telemetry&quot;: {
+        &quot;domain&quot;: &quot;operator&quot;,
+        &quot;method&quot;: &quot;exact_congruence&quot;,
+        &quot;certificate&quot;: &quot;OPERATOR_EXACT&quot;
+      },
+      &quot;certificate&quot;: &quot;OPERATOR_EXACT&quot;,
+      &quot;task&quot;: &quot;psd&quot;,
+      &quot;ground&quot;: &quot;0&quot;,
+      &quot;gap_lower&quot;: &quot;0&quot;,
+      &quot;audit_s&quot;: 0.03301991999978782
+    },
+    &quot;input&quot;: &quot;input.op&quot;,
+    &quot;proof&quot;: &quot;gap.cert&quot;,
+    &quot;source_sha256&quot;: &quot;df4d9582b0cc797dea2e645c6ee0f37be17e877b7af9d0745ce86af84533eb09&quot;
+  },
+  &quot;assumptions&quot;: [
+    &quot;finite rational real symmetric matrix&quot;,
+    &quot;operator-specific semantics encoded in the checked input&quot;,
+    &quot;native verifier contract, not a continuum field-theory claim&quot;
+  ],
+  &quot;metrics&quot;: {
+    &quot;accepted&quot;: true
+  },
+  &quot;audit&quot;: {
+    &quot;accepted&quot;: true,
+    &quot;checks&quot;: 3,
+    &quot;failed_indices&quot;: [],
+    &quot;scope&quot;: &quot;original independent CORE rational operator checker&quot;
+  },
+  &quot;id&quot;: &quot;native_bell&quot;,
+  &quot;kind&quot;: &quot;core_gap&quot;,
+  &quot;task_hash&quot;: &quot;5bd90b42b73ae751250d570fedb2f4aae4c1693b161d920b992c7b7b761acb0a&quot;,
+  &quot;source_hash&quot;: &quot;bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770&quot;,
+  &quot;elapsed_s&quot;: 0.6950994020007784,
+  &quot;work&quot;: &quot;20261127T031633_4bace7/027_native_bell&quot;
+}</pre></details></td></tr><tr data-search="schrodinger_n128 numerical_check"><td>schrodinger_N128</td><td><span class="pill">Numerička provjera</span></td><td>0.778 s</td><td><details><summary>Rezultat i pretpostavke</summary><pre>{
+  &quot;status&quot;: &quot;NUMERICAL_CHECK&quot;,
+  &quot;claim&quot;: &quot;Periodic free Schrodinger evolution: finite differences vs Fourier evolution&quot;,
+  &quot;certificate&quot;: {
+    &quot;N&quot;: 128,
+    &quot;file&quot;: &quot;evolution.npz&quot;,
+    &quot;sha256&quot;: &quot;1d19bcd1cbd94569180ccb18cc138f29783e363b6ff5c7baadbcda7d584a30cc&quot;,
+    &quot;error&quot;: 0.003972273109933083,
+    &quot;norm_drift&quot;: 7.438494264988549e-15,
+    &quot;energy_drift&quot;: 7.216463004077918e-15
+  },
+  &quot;assumptions&quot;: [
+    &quot;free nonrelativistic scalar wavefunction&quot;,
+    &quot;periodic finite box&quot;,
+    &quot;dimensionless hbar=m=1&quot;,
+    &quot;grid convergence is numerical evidence&quot;
+  ],
+  &quot;metrics&quot;: {
+    &quot;N&quot;: 128,
+    &quot;error&quot;: 0.003972273109933083,
+    &quot;norm_drift&quot;: 7.438494264988549e-15,
+    &quot;energy_drift&quot;: 7.216463004077918e-15
+  },
+  &quot;suggested_refinement&quot;: 256,
+  &quot;audit&quot;: {
+    &quot;accepted&quot;: true,
+    &quot;checks&quot;: 6,
+    &quot;failed_indices&quot;: [],
+    &quot;scope&quot;: &quot;independent discrete Fourier/CN comparison; floating-point validation, no continuum proof&quot;
+  },
+  &quot;id&quot;: &quot;schrodinger_N128&quot;,
+  &quot;kind&quot;: &quot;evolution&quot;,
+  &quot;task_hash&quot;: &quot;fae658dc92fc3de54dd715d72e6c217c35f23582eb48df74ff909bcce40dd502&quot;,
+  &quot;source_hash&quot;: &quot;bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770&quot;,
+  &quot;elapsed_s&quot;: 0.7775139380009932,
+  &quot;work&quot;: &quot;20261127T031633_4bace7/028_schrodinger_N128&quot;
+}</pre></details></td></tr><tr data-search="dirac_from_ym54 exact_conditional"><td>dirac_from_YM54</td><td><span class="pill">Točno uz pretpostavke</span></td><td>1.077 s</td><td><details><summary>Rezultat i pretpostavke</summary><pre>{
+  &quot;status&quot;: &quot;EXACT_CONDITIONAL&quot;,
+  &quot;claim&quot;: &quot;Dirac Clifford factorization from Pauli candidate library&quot;,
+  &quot;certificate&quot;: {
+    &quot;words&quot;: [
+      &quot;XI&quot;,
+      &quot;YX&quot;,
+      &quot;YY&quot;,
+      &quot;ZI&quot;
+    ],
+    &quot;searched&quot;: 1365,
+    &quot;anticommuting_sets&quot;: 30,
+    &quot;operator_file&quot;: &quot;dirac.op&quot;,
+    &quot;operator_sha256&quot;: &quot;ecc96fd23423ec469030a03ee21cc363527750d23c0ffbb64389d47668fa48c0&quot;
+  },
+  &quot;assumptions&quot;: [
+    &quot;free Hermitian first-order Hamiltonian&quot;,
+    &quot;supplied Pauli tensor grammar&quot;,
+    &quot;natural units for finite native example&quot;,
+    &quot;finite 2x2 gap is not the Yang-Mills gap&quot;
+  ],
+  &quot;metrics&quot;: {
+    &quot;candidate_sets&quot;: 1365,
+    &quot;valid_sets&quot;: 30
+  },
+  &quot;audit&quot;: {
+    &quot;accepted&quot;: true,
+    &quot;checks&quot;: 8,
+    &quot;failed_indices&quot;: [],
+    &quot;scope&quot;: &quot;independently recomputed check within declared premises&quot;
+  },
+  &quot;id&quot;: &quot;dirac_from_YM54&quot;,
+  &quot;kind&quot;: &quot;dirac&quot;,
+  &quot;task_hash&quot;: &quot;528da4c029eb3a502a6908aa04e513a9f808262aca7d4b866ac5af06719addf8&quot;,
+  &quot;source_hash&quot;: &quot;bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770&quot;,
+  &quot;elapsed_s&quot;: 1.076780315999713,
+  &quot;work&quot;: &quot;20261127T031633_4bace7/029_dirac_from_YM54&quot;
+}</pre></details></td></tr><tr data-search="native_generated_energy core_verified"><td>native_generated_energy</td><td><span class="pill">CORE certifikat</span></td><td>0.736 s</td><td><details><summary>Rezultat i pretpostavke</summary><pre>{
+  &quot;status&quot;: &quot;CORE_VERIFIED&quot;,
+  &quot;claim&quot;: &quot;Native CORE PSD proof of the synthesized three-mass quadratic energy at k=2, g=3&quot;,
+  &quot;certificate&quot;: {
+    &quot;native&quot;: {
+      &quot;status&quot;: &quot;PROVED&quot;,
+      &quot;mode&quot;: &quot;default&quot;,
+      &quot;budget_s&quot;: 5.0,
+      &quot;solve_s&quot;: 0.005840985999384429,
+      &quot;returncode&quot;: 30,
+      &quot;telemetry&quot;: {
+        &quot;domain&quot;: &quot;operator&quot;,
+        &quot;method&quot;: &quot;exact_congruence&quot;,
+        &quot;certificate&quot;: &quot;OPERATOR_EXACT&quot;
+      },
+      &quot;certificate&quot;: &quot;OPERATOR_EXACT&quot;,
+      &quot;task&quot;: &quot;psd&quot;,
+      &quot;ground&quot;: &quot;0&quot;,
+      &quot;gap_lower&quot;: &quot;0&quot;,
+      &quot;audit_s&quot;: 0.03940955799953372
+    },
+    &quot;input&quot;: &quot;input.op&quot;,
+    &quot;proof&quot;: &quot;gap.cert&quot;,
+    &quot;source_sha256&quot;: &quot;6a452c736158abba7d8eeacb036355cba8831c817e3abdf9850f3df460c48c96&quot;
+  },
+  &quot;assumptions&quot;: [
+    &quot;finite rational real symmetric matrix&quot;,
+    &quot;operator-specific semantics encoded in the checked input&quot;,
+    &quot;native verifier contract, not a continuum field-theory claim&quot;
+  ],
+  &quot;metrics&quot;: {
+    &quot;accepted&quot;: true
+  },
+  &quot;audit&quot;: {
+    &quot;accepted&quot;: true,
+    &quot;checks&quot;: 3,
+    &quot;failed_indices&quot;: [],
+    &quot;scope&quot;: &quot;original independent CORE rational operator checker&quot;
+  },
+  &quot;id&quot;: &quot;native_generated_energy&quot;,
+  &quot;kind&quot;: &quot;core_gap&quot;,
+  &quot;task_hash&quot;: &quot;68e49a9a6e1dac568f42e67cf82e4eb8c233e4ef30ab0e4dca1e484fb8e3d20a&quot;,
+  &quot;source_hash&quot;: &quot;bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770&quot;,
+  &quot;elapsed_s&quot;: 0.7359362560000591,
+  &quot;work&quot;: &quot;20261127T031633_4bace7/030_native_generated_energy&quot;
+}</pre></details></td></tr><tr data-search="schrodinger_n256 numerical_check"><td>schrodinger_N256</td><td><span class="pill">Numerička provjera</span></td><td>0.874 s</td><td><details><summary>Rezultat i pretpostavke</summary><pre>{
+  &quot;status&quot;: &quot;NUMERICAL_CHECK&quot;,
+  &quot;claim&quot;: &quot;Periodic free Schrodinger evolution: finite differences vs Fourier evolution&quot;,
+  &quot;certificate&quot;: {
+    &quot;N&quot;: 256,
+    &quot;file&quot;: &quot;evolution.npz&quot;,
+    &quot;sha256&quot;: &quot;2c2fc0e1e73e0a37df4edefd2b9d3ed1939b0ac131cf26fb9a994ab4b79b363a&quot;,
+    &quot;error&quot;: 0.0009985443917165427,
+    &quot;norm_drift&quot;: 1.3322676295501878e-15,
+    &quot;energy_drift&quot;: 2.2256386271679506e-15
+  },
+  &quot;assumptions&quot;: [
+    &quot;free nonrelativistic scalar wavefunction&quot;,
+    &quot;periodic finite box&quot;,
+    &quot;dimensionless hbar=m=1&quot;,
+    &quot;grid convergence is numerical evidence&quot;
+  ],
+  &quot;metrics&quot;: {
+    &quot;N&quot;: 256,
+    &quot;error&quot;: 0.0009985443917165427,
+    &quot;norm_drift&quot;: 1.3322676295501878e-15,
+    &quot;energy_drift&quot;: 2.2256386271679506e-15
+  },
+  &quot;suggested_refinement&quot;: null,
+  &quot;audit&quot;: {
+    &quot;accepted&quot;: true,
+    &quot;checks&quot;: 6,
+    &quot;failed_indices&quot;: [],
+    &quot;scope&quot;: &quot;independent discrete Fourier/CN comparison; floating-point validation, no continuum proof&quot;
+  },
+  &quot;id&quot;: &quot;schrodinger_N256&quot;,
+  &quot;kind&quot;: &quot;evolution&quot;,
+  &quot;task_hash&quot;: &quot;89f5e09dd7b386e7bde96b6766430aeebf6835ef2f2f6e9405c0dfbea20b4c5f&quot;,
+  &quot;source_hash&quot;: &quot;bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770&quot;,
+  &quot;elapsed_s&quot;: 0.8744903709994105,
+  &quot;work&quot;: &quot;20261127T031633_4bace7/031_schrodinger_N256&quot;
+}</pre></details></td></tr><tr data-search="native_dirac core_verified"><td>native_dirac</td><td><span class="pill">CORE certifikat</span></td><td>0.724 s</td><td><details><summary>Rezultat i pretpostavke</summary><pre>{
+  &quot;status&quot;: &quot;CORE_VERIFIED&quot;,
+  &quot;claim&quot;: &quot;Native CORE finite Dirac gap &gt;=10&quot;,
+  &quot;certificate&quot;: {
+    &quot;native&quot;: {
+      &quot;status&quot;: &quot;PROVED&quot;,
+      &quot;mode&quot;: &quot;default&quot;,
+      &quot;budget_s&quot;: 5.0,
+      &quot;solve_s&quot;: 0.005607040000541019,
+      &quot;returncode&quot;: 30,
+      &quot;telemetry&quot;: {
+        &quot;domain&quot;: &quot;operator&quot;,
+        &quot;method&quot;: &quot;discover_rational_ground&quot;,
+        &quot;certificate&quot;: &quot;OPERATOR_EXACT&quot;
+      },
+      &quot;certificate&quot;: &quot;OPERATOR_EXACT&quot;,
+      &quot;task&quot;: &quot;auto-gap&quot;,
+      &quot;ground&quot;: &quot;0&quot;,
+      &quot;gap_lower&quot;: &quot;10&quot;,
+      &quot;audit_s&quot;: 0.03414398700078891
+    },
+    &quot;input&quot;: &quot;input.op&quot;,
+    &quot;proof&quot;: &quot;gap.cert&quot;,
+    &quot;source_sha256&quot;: &quot;ecc96fd23423ec469030a03ee21cc363527750d23c0ffbb64389d47668fa48c0&quot;
+  },
+  &quot;assumptions&quot;: [
+    &quot;finite rational real symmetric matrix&quot;,
+    &quot;operator-specific semantics encoded in the checked input&quot;,
+    &quot;native verifier contract, not a continuum field-theory claim&quot;
+  ],
+  &quot;metrics&quot;: {
+    &quot;accepted&quot;: true
+  },
+  &quot;audit&quot;: {
+    &quot;accepted&quot;: true,
+    &quot;checks&quot;: 3,
+    &quot;failed_indices&quot;: [],
+    &quot;scope&quot;: &quot;original independent CORE rational operator checker&quot;
+  },
+  &quot;id&quot;: &quot;native_dirac&quot;,
+  &quot;kind&quot;: &quot;core_gap&quot;,
+  &quot;task_hash&quot;: &quot;ddfa114cfd8675bdfc623bc24165cf76056813bb6f147f88e13f762d510709fc&quot;,
+  &quot;source_hash&quot;: &quot;bbd909d48aa060fd56b0a1eebed8db1446a36af81a9bca08efd33da677586770&quot;,
+  &quot;elapsed_s&quot;: 0.7242265879995102,
+  &quot;work&quot;: &quot;20261127T031633_4bace7/032_native_dirac&quot;
+}</pre></details></td></tr></tbody></table></div></div><div class="card"><h2>Opseg povijesnog pregleda</h2><p>19486 različitih tekstualnih zapisa i 1054134 redaka CSV datoteka obuhvaćeno je automatskim sadržajnim pregledom. To nisu zasebno potvrđeni pokusi. Nisu dohvaćeni svi udaljeni CI zapisi. Opseg i eventualno izostavljeni sadržaji navedeni su u inventaru pregleda. U paketu je točan inventar s SHA-256 vezama.</p><p>Objavljena mjerenja: <a href="https://doi.org/10.1038/268301a0">Bailey i sur., 1977</a>; <a href="https://arxiv.org/html/1508.05949v1">Hensen i sur., 2015</a>. Usporedba koristi sažete podatke, bez novog prikupljanja mjerenja.</p></div><p class="muted">Samostalan izvještaj bez mrežnih skripti. Pokretanje: 20261127T031633_4bace7</p></main><script>document.querySelector('#filter').oninput=function(){const q=this.value.toLowerCase();document.querySelectorAll('tbody tr').forEach(x=>x.style.display=x.dataset.search.includes(q)?'':'none')}</script></html>

@@ -1,0 +1,32 @@
+memory ('ok',) 405701 57 12
+{
+  "sr_checks": 64,
+  "metric": "Matrix([[-1, 0, 0, 0], [0, a(t)**2, 0, 0], [0, 0, a(t)**2, 0], [0, 0, 0, a(t)**2]])",
+  "Ricci_scalar": "6*(a(t)*Derivative(a(t), (t, 2)) + Derivative(a(t), t)**2)/a(t)**2",
+  "Einstein_00": "3*Derivative(a(t), t)**2/a(t)**2",
+  "Einstein_ii": "-2*a(t)*Derivative(a(t), (t, 2)) - Derivative(a(t), t)**2",
+  "models": 4900,
+  "phase_points": 63700,
+  "counts": {
+    "M": 11025,
+    "S+X": 417,
+    "X": 17105,
+    "S": 17105,
+    "O": 18048
+  },
+  "distinct_sequences": 39,
+  "radial_mass_matrix": "Matrix([[2*v**2, 0, 0], [0, 0, 0], [0, 0, B + k*v**2]])",
+  "mixed_mass_matrix": "Matrix([[2*v**2, 0, 2*k*v*w], [0, 0, 0], [2*k*v*w, 0, 2*w**2]])",
+  "gauge_mass_squared": "e^2 v^2",
+  "flrw": {
+    "steps": 201,
+    "max_friedmann_residual": 2.7133850721838826e-13,
+    "max_relative_charge_error": 2.016621868106139e-07,
+    "max_H_difference": 6.188605183865548e-11,
+    "initial_H": 0.8558502716597104,
+    "final_H": 0.7637626479185098,
+    "final_a": 2502.48495196616
+  },
+  "limits": "Classical homogeneous tree-level minima, fixed R scan, no self-consistent curvature in scan. Separate minimal FLRW test. No quantum effective potential, no SM fit, no new law. ATLAS/CORE not run."
+}
+examples [('X>S', {'a0': -1, 'b0': 0, 'xi': 2, 'zeta': -1, 'k': '0', 'sequence': ['X', 'S']}), ('X>O', {'a0': -1, 'b0': 0, 'xi': 1, 'zeta': 0, 'k': '0', 'sequence': ['X', 'O']}), ('X>M>S', {'a0': -1, 'b0': 0, 'xi': 0, 'zeta': -1, 'k': '1/2', 'sequence': ['X', 'M', 'S']}), ('X>O>S', {'a0': -1, 'b0': 1, 'xi': 1, 'zeta': -1, 'k': '0', 'sequence': ['X', 'O', 'S']}), ('S>M>X', {'a0': 0, 'b0': -1, 'xi': -1, 'zeta': 0, 'k': '1/2', 'sequence': ['S', 'M', 'X']}), ('O>X', {'a0': 0, 'b0': 0, 'xi': -1, 'zeta': 0, 'k': '0', 'sequence': ['O', 'X']}), ('S>O>X', {'a0': 1, 'b0': -1, 'xi': -1, 'zeta': 1, 'k': '0', 'sequence': ['S', 'O', 'X']})]

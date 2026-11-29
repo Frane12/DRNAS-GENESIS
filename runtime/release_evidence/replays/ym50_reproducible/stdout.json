@@ -1,0 +1,54 @@
+{
+  "module": "ym50_reproducible",
+  "archive_sha256": "be98539424785fdc630eeb9dda87b91e9a889d0988acf9a971286c387af60943",
+  "status": "UNKNOWN",
+  "physical_validation": false,
+  "verified_claims": [],
+  "nhc": {
+    "state": "NO_GENERAL_RESEARCH_VERIFIER"
+  },
+  "nemesis": {
+    "state": "NO_GENERAL_RESEARCH_CHALLENGE"
+  },
+  "stages": [
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "automaton.py"
+      ],
+      "returncode": 0,
+      "seconds": 1.5690940700001192,
+      "log": "stage_00.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "transfer.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.4656291539999984,
+      "log": "stage_01.log"
+    }
+  ],
+  "execution_kind": "RESEARCH_REPLAY",
+  "research_state": "COMPLETED",
+  "fresh_products": [
+    {
+      "path": "ym50/results.json",
+      "sha256": "bde7ed3a2bda84a614f61e33d4e4916ac938c4d6eae7c5a8712ca95aca202fa9",
+      "bytes": 55114,
+      "changed_bytes": false
+    },
+    {
+      "path": "ym50/transfer.json",
+      "sha256": "568ed53d4ac7ea5e7241dab8b6267fde6951288ee734effd3792a4191c968a30",
+      "bytes": 2014,
+      "changed_bytes": false
+    }
+  ],
+  "retained_inputs": "Original archived inputs are present; prior outputs are never NHC evidence.",
+  "integration_version": "0.31.0",
+  "request_sha256": "738c5def1f00466103346c002f1f22bcd769c78d74ab1ad4882bd6f54a687a55",
+  "elapsed_s": 2.045857563000027,
+  "work": "/workspace/scratch/29260dd54a60/validation/ym_panel/ym50_reproducible/runs/20261128T114041_b088e19e"
+}

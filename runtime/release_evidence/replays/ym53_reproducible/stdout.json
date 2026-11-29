@@ -1,0 +1,54 @@
+{
+  "module": "ym53_reproducible",
+  "archive_sha256": "04a807718369f5bc1d32c6cd34701d124a5c656c9acf49df2b094a07c98b37f0",
+  "status": "UNKNOWN",
+  "physical_validation": false,
+  "verified_claims": [],
+  "nhc": {
+    "state": "NO_GENERAL_RESEARCH_VERIFIER"
+  },
+  "nemesis": {
+    "state": "NO_GENERAL_RESEARCH_CHALLENGE"
+  },
+  "stages": [
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "automaton.py"
+      ],
+      "returncode": 0,
+      "seconds": 1.167562911999994,
+      "log": "stage_00.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "audit_and_limit.py"
+      ],
+      "returncode": 0,
+      "seconds": 1.8700902080004198,
+      "log": "stage_01.log"
+    }
+  ],
+  "execution_kind": "RESEARCH_REPLAY",
+  "research_state": "COMPLETED",
+  "fresh_products": [
+    {
+      "path": "ym53/audit_and_limit.txt",
+      "sha256": "f9c29b17176990e9b96acd6570896fb6c037ba0e3b9d60fc8ae680e048312239",
+      "bytes": 825,
+      "changed_bytes": false
+    },
+    {
+      "path": "ym53/results.json",
+      "sha256": "1907796960452082117ac7e530580aa196e30e30aaba7fe46bc8ed185d98aa7d",
+      "bytes": 10496,
+      "changed_bytes": false
+    }
+  ],
+  "retained_inputs": "Original archived inputs are present; prior outputs are never NHC evidence.",
+  "integration_version": "0.31.0",
+  "request_sha256": "8ae13db4efc554413056686cbc97ee4d07bfbddf94a2007dd9f7a70bc43408fc",
+  "elapsed_s": 3.0464056470000287,
+  "work": "/workspace/scratch/29260dd54a60/validation/ym_panel/ym53_reproducible/runs/20261128T114042_609fb0f8"
+}

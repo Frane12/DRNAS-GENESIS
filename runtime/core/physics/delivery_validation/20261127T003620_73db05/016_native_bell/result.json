@@ -1,0 +1,34 @@
+{
+  "status": "CORE_VERIFIED",
+  "claim": "Native CORE PSD upper bound for specified CHSH operator",
+  "certificate": {
+    "native": {
+      "status": "PROVED",
+      "mode": "default",
+      "budget_s": 5.0,
+      "solve_s": 0.0053893009999228525,
+      "returncode": 30,
+      "telemetry": {
+        "domain": "operator",
+        "method": "exact_congruence",
+        "certificate": "OPERATOR_EXACT"
+      },
+      "certificate": "OPERATOR_EXACT",
+      "task": "psd",
+      "ground": "0",
+      "gap_lower": "0",
+      "audit_s": 0.03248214999985066
+    },
+    "input": "input.op",
+    "proof": "gap.cert",
+    "source_sha256": "df4d9582b0cc797dea2e645c6ee0f37be17e877b7af9d0745ce86af84533eb09"
+  },
+  "assumptions": [
+    "finite rational real symmetric matrix",
+    "ground-state shift of a two-state free Dirac example",
+    "native verifier contract, not a continuum mass gap"
+  ],
+  "metrics": {
+    "accepted": true
+  }
+}

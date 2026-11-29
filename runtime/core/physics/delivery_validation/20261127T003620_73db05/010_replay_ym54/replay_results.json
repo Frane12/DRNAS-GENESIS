@@ -1,0 +1,105 @@
+{
+  "summary54.json": {
+    "KG": {
+      "status": "conditional_reconstruction",
+      "candidates": 5,
+      "train": 16,
+      "holdout": 64,
+      "exact_error": 0,
+      "time_coefficient": [
+        "2",
+        "0",
+        "0"
+      ],
+      "terms": [
+        {
+          "laplace_power": 0,
+          "powers": [
+            "0",
+            "2",
+            "4"
+          ],
+          "coefficient": "1"
+        },
+        {
+          "laplace_power": 1,
+          "powers": [
+            "2",
+            "0",
+            "2"
+          ],
+          "coefficient": "-1"
+        },
+        {
+          "laplace_power": 2,
+          "powers": [
+            "4",
+            "-2",
+            "0"
+          ],
+          "coefficient": "0"
+        },
+        {
+          "laplace_power": 3,
+          "powers": [
+            "6",
+            "-4",
+            "-2"
+          ],
+          "coefficient": "0"
+        },
+        {
+          "laplace_power": 4,
+          "powers": [
+            "8",
+            "-6",
+            "-4"
+          ],
+          "coefficient": "0"
+        }
+      ],
+      "equation": "(1/c^2)d_t^2 phi - Laplacian phi + (mc/hbar)^2 phi = 0",
+      "assumptions": [
+        "E^2=p^2 c^2+m^2 c^4",
+        "E=hbar omega; p=hbar k",
+        "plane-wave phase",
+        "linear isotropic scalar local ansatz"
+      ],
+      "max_relative_energy_drift": 2.220446049250313e-16
+    },
+    "Dirac": {
+      "status": "conditional_reconstruction",
+      "searched_sets": 1365,
+      "anticommuting_sets": 30,
+      "alpha": [
+        "XI",
+        "YX",
+        "YY"
+      ],
+      "beta": "ZI",
+      "gamma_clifford_controls": 16,
+      "exact_holdout": 64,
+      "matrix_square_error": 7.105427357601002e-15,
+      "max_norm_error": 2.220446049250313e-16,
+      "max_relative_residual": 2.3573379646654083e-16,
+      "max_continuity_residual": 9.825582188149884e-20,
+      "assumptions": [
+        "same relativistic dispersion",
+        "Hermitian linear first-order Hamiltonian",
+        "Pauli tensor product candidate library"
+      ],
+      "equation": "i hbar d_t psi=(-i hbar c alpha dot grad + mc^2 beta) psi",
+      "nonrelativistic_expansion": "p**2/(2*m) - p**4/(8*c**2*m**3)",
+      "memory_links": [
+        "YM52-Schrodinger",
+        "YM53-Maxwell"
+      ],
+      "maxwell_speed_squared": "c**2",
+      "development_note": "Initial matrix comparison needed exact symbolic simplification; corrected comparison, no changed physical model.",
+      "grid": 32768,
+      "times": 41
+    },
+    "relations_preserved": 405701,
+    "experiments": 4
+  }
+}

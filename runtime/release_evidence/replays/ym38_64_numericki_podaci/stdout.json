@@ -1,0 +1,67 @@
+{
+  "module": "ym38_64_numericki_podaci",
+  "archive_sha256": "5154ed8417d837094fbfdf7dd7a78782e4d9f4021ce89e0d8dcbcedc68f630c2",
+  "status": "UNKNOWN",
+  "physical_validation": false,
+  "verified_claims": [],
+  "nhc": {
+    "state": "NO_GENERAL_RESEARCH_VERIFIER"
+  },
+  "nemesis": {
+    "state": "NO_GENERAL_RESEARCH_CHALLENGE"
+  },
+  "stages": [
+    {
+      "argv": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "ym38_vacuum64.cpp",
+        "-fopenmp",
+        "-o",
+        "simulate"
+      ],
+      "returncode": 0,
+      "seconds": 0.8666989159996774,
+      "log": "stage_00.log"
+    },
+    {
+      "argv": [
+        "./simulate",
+        "4",
+        "2",
+        "4"
+      ],
+      "returncode": 0,
+      "seconds": 0.007768486999793822,
+      "log": "stage_01.log"
+    }
+  ],
+  "execution_kind": "REDUCED_SMOKE",
+  "research_state": "COMPLETED",
+  "fresh_products": [
+    {
+      "path": "stats.csv",
+      "sha256": "caa602ebe8a57c89fa2e935eab911f8d8572b2d8fc8e5c5ab0746ba104036f2e",
+      "bytes": 217,
+      "changed_bytes": true
+    },
+    {
+      "path": "fields.f32",
+      "sha256": "4a07dd394ba8e51fc58172c63c2d707cfb381a43f7a1da7e9c13d65937f7da63",
+      "bytes": 1024,
+      "changed_bytes": true
+    },
+    {
+      "path": "simulate",
+      "sha256": "02ba2b583b7035c7ef00674082600f49e759021b566a4b7542ee3cdcfe8df470",
+      "bytes": 37288,
+      "changed_bytes": true
+    }
+  ],
+  "retained_inputs": "Original archived inputs are present; prior outputs are never NHC evidence.",
+  "integration_version": "0.31.0",
+  "request_sha256": "2988b85e3ed2cbf4cbb14ce61357e53c6388a4cba8c47e3a014ef3111e036b12",
+  "elapsed_s": 0.9280936039999688,
+  "work": "/workspace/scratch/29260dd54a60/validation/ym_panel/ym38_64_numericki_podaci/runs/20261128T113955_f5f4434e"
+}

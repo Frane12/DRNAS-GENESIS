@@ -1,0 +1,102 @@
+{
+  "module": "ym132_vlaznost_i_hladenje",
+  "archive_sha256": "950f6c7e766e08156e9f601135a661d820c4ae1d861b7ad90d04b7dd79342581",
+  "status": "UNKNOWN",
+  "physical_validation": false,
+  "verified_claims": [],
+  "nhc": {
+    "state": "NO_GENERAL_RESEARCH_VERIFIER"
+  },
+  "nemesis": {
+    "state": "NO_GENERAL_RESEARCH_CHALLENGE"
+  },
+  "stages": [
+    {
+      "argv": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "engine.cpp",
+        "-o",
+        "engine"
+      ],
+      "returncode": 0,
+      "seconds": 0.7161452350001127,
+      "log": "stage_00.log"
+    },
+    {
+      "argv": [
+        "./engine"
+      ],
+      "returncode": 0,
+      "seconds": 0.16464279399997395,
+      "log": "stage_01.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "verify.py"
+      ],
+      "returncode": 0,
+      "seconds": 3.182913138999993,
+      "log": "stage_02.log"
+    }
+  ],
+  "execution_kind": "RESEARCH_REPLAY",
+  "research_state": "COMPLETED",
+  "fresh_products": [
+    {
+      "path": "anomalies.csv",
+      "sha256": "4605259883c335ed992915ff554e40c26d03b0a7766c047f0a2e42d901f74cb2",
+      "bytes": 509,
+      "changed_bytes": false
+    },
+    {
+      "path": "sensitivity.csv",
+      "sha256": "cfa13ed8b6f46e7e306bf21b8e396ea8d1844481e3d121d0c50b7dc6e9a1e9f8",
+      "bytes": 1634,
+      "changed_bytes": false
+    },
+    {
+      "path": "best.csv",
+      "sha256": "b11f38fc81088214bd1c5771b17983e3d938955a3dc244ef18696d8bbe12e120",
+      "bytes": 22402,
+      "changed_bytes": false
+    },
+    {
+      "path": "counts.csv",
+      "sha256": "d305e85355ba82cd3a3519e6581967a60b2913ac69e0c446fe2c02d6adfb68a2",
+      "bytes": 234,
+      "changed_bytes": false
+    },
+    {
+      "path": "scenarios.csv",
+      "sha256": "83016ec587e6278d2862ddde67c13ed695a52a44b192e25308ea0fb8a07c9c0b",
+      "bytes": 629,
+      "changed_bytes": false
+    },
+    {
+      "path": "fine_verification.csv",
+      "sha256": "bb857e1d0a5c3191860f5c01f2d5462e62063b7284d7f8f8aa923db648d039ed",
+      "bytes": 838,
+      "changed_bytes": false
+    },
+    {
+      "path": "verification.csv",
+      "sha256": "5aab2018b6f47f372b30ec70ab86f42e56a34147fc578658a8a36c292c4279b7",
+      "bytes": 3134,
+      "changed_bytes": false
+    },
+    {
+      "path": "engine",
+      "sha256": "84391504c7e181bd8634b5d4ad14088d2030fa0f3fa1ca512a40ecf7ef011585",
+      "bytes": 31128,
+      "changed_bytes": true
+    }
+  ],
+  "retained_inputs": "Original archived inputs are present; prior outputs are never NHC evidence.",
+  "integration_version": "0.31.0",
+  "request_sha256": "b004191c25e3e974481004ee5843f1ef4ef353b186bd67cd96b50afa1d189bbe",
+  "elapsed_s": 4.081502935000117,
+  "work": "/workspace/scratch/29260dd54a60/validation/ym_panel/ym132_vlaznost_i_hladenje/runs/20261128T113944_6676813c"
+}

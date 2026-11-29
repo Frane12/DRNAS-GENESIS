@@ -1,0 +1,87 @@
+{
+  "module": "ym114_granice_teorija",
+  "archive_sha256": "e60fb7ae17508681528db3eb5d45c012719055adef7c19d07e110bdb500ed0b1",
+  "status": "UNKNOWN",
+  "physical_validation": false,
+  "verified_claims": [],
+  "nhc": {
+    "state": "NO_GENERAL_RESEARCH_VERIFIER"
+  },
+  "nemesis": {
+    "state": "NO_GENERAL_RESEARCH_CHALLENGE"
+  },
+  "stages": [
+    {
+      "argv": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "engine.cpp",
+        "-o",
+        "engine"
+      ],
+      "returncode": 0,
+      "seconds": 0.7712021400002413,
+      "log": "stage_00.log"
+    },
+    {
+      "argv": [
+        "./engine"
+      ],
+      "returncode": 0,
+      "seconds": 0.06442283800015502,
+      "log": "stage_01.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "discover.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.9740863380002338,
+      "log": "stage_02.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "verify.py"
+      ],
+      "returncode": 0,
+      "seconds": 1.0706437670000923,
+      "log": "stage_03.log"
+    }
+  ],
+  "execution_kind": "RESEARCH_REPLAY",
+  "research_state": "COMPLETED",
+  "fresh_products": [
+    {
+      "path": "YM114/discovered.json",
+      "sha256": "03689ead94d6d6f1c8a3c632253e4a52fd28400e103ad25cca72a5065f2b8512",
+      "bytes": 1600,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM114/audit.json",
+      "sha256": "b2332ffd2fac7a42987bb59259093d9e21b826516672a7ea57e3288bfe147e28",
+      "bytes": 10661,
+      "changed_bytes": false
+    },
+    {
+      "path": "YM114/engine",
+      "sha256": "b0acba5bb0b36efbf9e0bf21435e0d56b46714b8d2f4b9a9c7350bedca6c12f3",
+      "bytes": 34024,
+      "changed_bytes": true
+    },
+    {
+      "path": "YM114/results.csv",
+      "sha256": "07abaf5f72a218273459235b8414ff60a3517b9455de59e2090a6b259269e9f0",
+      "bytes": 2493,
+      "changed_bytes": false
+    }
+  ],
+  "retained_inputs": "Original archived inputs are present; prior outputs are never NHC evidence.",
+  "integration_version": "0.31.0",
+  "request_sha256": "6bf7b9d171c083fc36781e53d13e77cadfbba1ccc84fc12d6b8a2e85c7a2bf11",
+  "elapsed_s": 2.8910466180000185,
+  "work": "/workspace/scratch/29260dd54a60/validation/ym_panel/ym114_granice_teorija/runs/20261128T113906_304cda56"
+}

@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "goal": "field_EL",
+  "symbols": {
+    "t": "real",
+    "x": "real",
+    "h": "positive",
+    "m": "positive",
+    "V": "real",
+    "p": "formal",
+    "b": "formal",
+    "pt": "formal",
+    "px": "formal",
+    "bt": "formal",
+    "bx": "formal",
+    "ptt": "formal",
+    "ptx": "formal",
+    "pxx": "formal",
+    "btt": "formal",
+    "btx": "formal",
+    "bxx": "formal"
+  },
+  "conditions": [
+    "fixed_endpoint_variation",
+    "independent_complex_fields"
+  ],
+  "inputs": {
+    "coords": [
+      "t",
+      "x"
+    ],
+    "fields": [
+      "p",
+      "b"
+    ],
+    "field_jets": [
+      [
+        "pt",
+        "px"
+      ],
+      [
+        "bt",
+        "bx"
+      ]
+    ],
+    "field_hessians": [
+      [
+        [
+          "ptt",
+          "ptx"
+        ],
+        [
+          "ptx",
+          "pxx"
+        ]
+      ],
+      [
+        [
+          "btt",
+          "btx"
+        ],
+        [
+          "btx",
+          "bxx"
+        ]
+      ]
+    ],
+    "field_lagrangian": "I*h*(b*pt-p*bt)/2-h**2*bx*px/(2*m)-V*b*p"
+  },
+  "exclude_rules": []
+}
