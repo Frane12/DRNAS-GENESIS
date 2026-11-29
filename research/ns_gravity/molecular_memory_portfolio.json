@@ -1,0 +1,275 @@
+{
+  "schema_version": "1.0",
+  "action": "execute",
+  "user_message": "NS-GRAV-07: provjeri stabilnost reduciranih operatora molekularne memorije nakon fitanja korelacije na dva MD uzorka; izdvoji negativnu kontrolu.",
+  "summary": "Egzaktna stabilnost racionalno zaokruženih 2D linearnih modela; nije certifikat molekularne dinamike ni PDE.",
+  "assumptions": [
+    "C'=z, z'=-a C-gamma z. Šest pozitivnih parova parametara dolazi iz zaokruženih empirijskih fitova modela Lennard-Jones, nije fizički izvedeni univerzalni zakon.",
+    "Negativna kontrola a=-2, gamma=1 ima rastući mod. Ne prenositi stabilnost ODE na nelinearni fluid."
+  ],
+  "task": {
+    "kind": "portfolio",
+    "per_task_seconds": 30,
+    "tasks": [
+      {
+        "kind": "autonomous",
+        "problem": {
+          "kind": "math",
+          "task": {
+            "op": "ode_stability",
+            "n": 2,
+            "field": [
+              [
+                [
+                  "1",
+                  [
+                    0,
+                    1
+                  ]
+                ]
+              ],
+              [
+                [
+                  "-1034/100",
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                [
+                  "-108/10",
+                  [
+                    0,
+                    1
+                  ]
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "kind": "autonomous",
+        "problem": {
+          "kind": "math",
+          "task": {
+            "op": "ode_stability",
+            "n": 2,
+            "field": [
+              [
+                [
+                  "1",
+                  [
+                    0,
+                    1
+                  ]
+                ]
+              ],
+              [
+                [
+                  "-4847/100",
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                [
+                  "-1534/100",
+                  [
+                    0,
+                    1
+                  ]
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "kind": "autonomous",
+        "problem": {
+          "kind": "math",
+          "task": {
+            "op": "ode_stability",
+            "n": 2,
+            "field": [
+              [
+                [
+                  "1",
+                  [
+                    0,
+                    1
+                  ]
+                ]
+              ],
+              [
+                [
+                  "-11133/100",
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                [
+                  "-1918/100",
+                  [
+                    0,
+                    1
+                  ]
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "kind": "autonomous",
+        "problem": {
+          "kind": "math",
+          "task": {
+            "op": "ode_stability",
+            "n": 2,
+            "field": [
+              [
+                [
+                  "1",
+                  [
+                    0,
+                    1
+                  ]
+                ]
+              ],
+              [
+                [
+                  "-17355/100",
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                [
+                  "-2165/100",
+                  [
+                    0,
+                    1
+                  ]
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "kind": "autonomous",
+        "problem": {
+          "kind": "math",
+          "task": {
+            "op": "ode_stability",
+            "n": 2,
+            "field": [
+              [
+                [
+                  "1",
+                  [
+                    0,
+                    1
+                  ]
+                ]
+              ],
+              [
+                [
+                  "-33925/100",
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                [
+                  "-2933/100",
+                  [
+                    0,
+                    1
+                  ]
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "kind": "autonomous",
+        "problem": {
+          "kind": "math",
+          "task": {
+            "op": "ode_stability",
+            "n": 2,
+            "field": [
+              [
+                [
+                  "1",
+                  [
+                    0,
+                    1
+                  ]
+                ]
+              ],
+              [
+                [
+                  "-44457/100",
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                [
+                  "-3612/100",
+                  [
+                    0,
+                    1
+                  ]
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "kind": "autonomous",
+        "problem": {
+          "kind": "math",
+          "task": {
+            "op": "ode_stability",
+            "n": 2,
+            "field": [
+              [
+                [
+                  "1",
+                  [
+                    0,
+                    1
+                  ]
+                ]
+              ],
+              [
+                [
+                  "2",
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                [
+                  "-1",
+                  [
+                    0,
+                    1
+                  ]
+                ]
+              ]
+            ]
+          }
+        }
+      }
+    ]
+  }
+}
