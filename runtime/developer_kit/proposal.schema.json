@@ -239,7 +239,9 @@
                   "enum": [
                     "inertia",
                     "congruence",
-                    "ode_stability"
+                    "ode_stability",
+                    "ode_polynomial",
+                    "ode_sos"
                   ]
                 }
               }
@@ -287,6 +289,10 @@
           "type": "number",
           "exclusiveMinimum": 0,
           "maximum": 600
+        },
+        "target_claim": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_]{0,79}$"
         }
       }
     },
@@ -322,6 +328,174 @@
           "maximum": 600
         }
       }
+    },
+    "researchCampaign": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "objective",
+        "target_claim"
+      ],
+      "properties": {
+        "kind": {
+          "const": "research_campaign"
+        },
+        "objective": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "target_claim": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_]{0,79}$"
+        },
+        "seeds": {
+          "type": "array",
+          "maxItems": 6,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "problem"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,48}$"
+              },
+              "problem": {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/directTask"
+                  },
+                  {
+                    "properties": {
+                      "kind": {
+                        "enum": [
+                          "core",
+                          "genesis",
+                          "math",
+                          "navier_stokes",
+                          "ym130_bridge"
+                        ]
+                      },
+                      "memory_only": {
+                        "const": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "sweep": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "template",
+            "lower",
+            "upper",
+            "prefer",
+            "samples"
+          ],
+          "properties": {
+            "template": {
+              "type": "object",
+              "required": [
+                "kind"
+              ]
+            },
+            "lower": {
+              "$ref": "#/$defs/nsRational"
+            },
+            "upper": {
+              "$ref": "#/$defs/nsRational"
+            },
+            "prefer": {
+              "enum": [
+                "higher",
+                "lower"
+              ]
+            },
+            "samples": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 16
+            }
+          }
+        },
+        "controls": {
+          "type": "array",
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "claim",
+              "problem"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,48}$"
+              },
+              "problem": {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/directTask"
+                  },
+                  {
+                    "properties": {
+                      "kind": {
+                        "enum": [
+                          "core",
+                          "genesis",
+                          "math",
+                          "navier_stokes",
+                          "ym130_bridge"
+                        ]
+                      },
+                      "memory_only": {
+                        "const": false
+                      }
+                    }
+                  }
+                ]
+              },
+              "claim": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]{0,79}$"
+              }
+            }
+          }
+        },
+        "per_trial_seconds": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 600
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "sweep"
+          ]
+        },
+        {
+          "required": [
+            "seeds"
+          ],
+          "properties": {
+            "seeds": {
+              "minItems": 1
+            }
+          }
+        }
+      ]
     }
   },
   "oneOf": [
@@ -372,6 +546,9 @@
             },
             {
               "$ref": "#/$defs/portfolioTask"
+            },
+            {
+              "$ref": "#/$defs/researchCampaign"
             }
           ]
         }

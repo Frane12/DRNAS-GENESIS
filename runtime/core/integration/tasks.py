@@ -10,7 +10,8 @@ FIELDS = {
     "navier_stokes": {"kind", "viscosity", "modes", "max_order", "method", "memory_only"},
     "math": {"kind", "task", "memory_only"},
     "research_replay": {"kind", "module"},
-    "autonomous": {"kind", "problem", "per_attempt_seconds"},
+    "autonomous": {"kind", "problem", "per_attempt_seconds", "target_claim"},
+    "research_campaign": {"kind", "objective", "target_claim", "seeds", "sweep", "controls", "per_trial_seconds"},
 }
 
 CORE_MODES = ("default", "memory", "no-share", "freedom", "regional", "regional2", "regional3", "regional4", "regional5", "rup-hall")
@@ -19,6 +20,8 @@ MATH_ENGINES = {
     "inertia": "matrix_inertia",
     "congruence": "matrix_congruence",
     "ode_stability": "ode_lyapunov",
+    "ode_polynomial": "ode_polynomial",
+    "ode_sos": "ode_sos",
 }
 
 
@@ -34,7 +37,7 @@ def check_fields(task):
 def math_request(task):
     """Translate a bounded DRNAS-MATH request without symbolic string evaluation."""
     if type(task) is not dict or type(task.get("op")) is not str or task["op"] not in MATH_ENGINES:
-        raise ValueError("Choose mathematical operation inertia, congruence or ode_stability")
+        raise ValueError("Choose a registered mathematical operation")
     engine = MATH_ENGINES[task["op"]]
     inner = {key: value for key, value in task.items() if key != "op"}
     return engine, inner

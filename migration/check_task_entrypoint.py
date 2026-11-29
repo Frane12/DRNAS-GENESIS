@@ -216,6 +216,72 @@ class TaskEntrypointTests(unittest.TestCase):
             self.assertEqual(repeat["memory"]["source"], "REPLAY")
             self.assertEqual(fresh["claims"], repeat["claims"])
 
+    def test_polynomial_and_sos_certificates(self):
+        cases = (
+            ("ode_polynomial", {"field": [[["1", [0, 1]], ["-1", [2, 0]]],
+              [["-3", [0, 1]], ["-2", [1, 0]], ["2", [1, 1]], ["3", [2, 0]], ["-6", [3, 0]]]]},
+             "LYAPUNOV_STABLE", "phi"),
+            ("ode_sos", {"vars": ["x", "y"], "field": [[["-1", [1, 0]]],
+              [["-2", [0, 1]], ["1", [2, 0]]]]},
+             "GLOBAL_ASYMPTOTIC_STABILITY", "eps_D"),
+        )
+        for engine, task, expected, field in cases:
+            with self.subTest(engine=engine):
+                result = self.execute(self.task({"kind": "math", "task": dict(task, op=engine)}))
+                claim = result["claims"][0]
+                self.assertEqual(claim["claim"], expected)
+                self.assertTrue(self.assess(engine, task, claim["certificate"]))
+                forged = dict(claim["certificate"], **{field: "0"})
+                self.assertFalse(self.assess(engine, task, forged))
+
+    def test_campaign_search_reproduction_and_control(self):
+        example = RUNTIME / "developer_kit/examples/research_campaign.json"
+        result = self.execute("--file", str(example))
+        dossier = result["campaign"]
+        self.assertEqual(result["verdict"], "RESEARCH_RESULTS")
+        self.assertEqual(result["claims"], [])
+        self.assertEqual(dossier["status"], "CONTROLLED_REPRODUCTION")
+        selection = dossier["selection"]
+        self.assertEqual(selection["discovery"]["parameter"], "-1/4")
+        self.assertEqual(selection["discovery"]["input_sha256"], selection["reproduction"]["input_sha256"])
+        self.assertEqual(dossier["next_experiment"]["parameter"], "-1/8")
+        self.assertIn("UNSTABLE", dossier["controls"][0]["observed_claims"])
+        self.assertIn("LYAPUNOV_STABLE", dossier["trials"][2]["observed_claims"])
+        self.assertEqual(dossier["trials"][2]["status"], "OPEN")
+        self.assertEqual(dossier["literature_review"], "PENDING")
+
+    def test_campaign_rejects_spoofed_and_reused_controls(self):
+        seed = {"kind": "math", "task": {"op": "inertia", "matrix": [[1]]}}
+        task = {"kind": "research_campaign", "objective": "Check a matrix",
+                "target_claim": "RATIONAL_MATRIX_INERTIA", "seeds": [{"id": "seed", "problem": seed}]}
+        reused = dict(task, controls=[{"id": "copied", "problem": seed, "claim": "RATIONAL_MATRIX_INERTIA"}])
+        self.assertEqual(self.execute(self.task(reused), exit_code=1)["job_state"], "REJECTED")
+        self.assertEqual(self.execute(self.task(dict(task, status="DISCOVERY")), exit_code=1)["job_state"], "REJECTED")
+
+    def test_assistant_uses_the_first_dossier_in_second_round(self):
+        kit = RUNTIME / "developer_kit"
+        with TemporaryDirectory() as directory:
+            tmp = Path(directory)
+            program = tmp / "planner.py"
+            program.write_text(
+                "import json,sys\n"
+                "packet=json.load(sys.stdin)\n"
+                "before=packet['previous_campaign']\n"
+                "point=2 if before is None else before['selection']['problem']['task']['matrix'][0][0]+1\n"
+                "problem={'kind':'math','task':{'op':'inertia','matrix':[[point]]}}\n"
+                "task={'kind':'research_campaign','objective':packet['brief'],'target_claim':'RATIONAL_MATRIX_INERTIA',"
+                "'seeds':[{'id':'matrix','problem':problem}]}\n"
+                "print(json.dumps({'schema_version':'1.0','action':'execute','user_message':packet['brief'],"
+                "'summary':'Probe','assumptions':[],'task':task}))\n"
+            )
+            result = subprocess.run([sys.executable, str(kit / "assistant.py"), "--program", str(program),
+                                     "--brief", "Matrix scan", "--rounds", "2", "--seconds", "40", "--out", directory],
+                                    cwd=directory, capture_output=True, text=True, timeout=50, check=True)
+            rounds = json.loads(result.stdout)["rounds"]
+            self.assertEqual(len(rounds), 2)
+            self.assertEqual([r["dossier"]["status"] for r in rounds], ["REPRODUCED", "REPRODUCED"])
+            self.assertEqual([r["dossier"]["selection"]["problem"]["task"]["matrix"] for r in rounds], [[[2]], [[3]]])
+
 
 if __name__ == "__main__":
     unittest.main()

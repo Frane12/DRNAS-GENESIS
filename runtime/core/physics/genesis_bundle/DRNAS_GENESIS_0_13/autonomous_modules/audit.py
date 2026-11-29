@@ -1,6 +1,6 @@
 """Publish exact claims from the independent arithmetic checkers."""
 
-from . import ar06_kernel, ar07_kernel, ar08_kernel, audit04, audit05, verify04
+from . import ar06_kernel, ar07_kernel, ar08_kernel, audit04, audit05, audit06, audit07, verify04
 
 
 AR_CHECKERS = {
@@ -24,8 +24,9 @@ def check(engine, task, certificate):
         claim = "INERTIA_PRESERVING_CONGRUENCE"
         scope = "The specified rational matrices are nonsingular and each computed TᵀAT preserves the inertia of its predecessor."
         details = {"steps": len(certificate["steps"])}
-    elif engine == "ode_lyapunov":
-        if not audit05.verify(task, certificate):
+    elif engine in ("ode_lyapunov", "ode_polynomial"):
+        verifier = audit05.verify if engine == "ode_lyapunov" else audit06.verify
+        if not verifier(task, certificate):
             return {"accepted": False}
         strict = certificate["claim"] == "STRICT_DECAY"
         claim = "GLOBAL_ASYMPTOTIC_STABILITY" if strict else "LYAPUNOV_STABLE"
@@ -35,6 +36,14 @@ def check(engine, task, certificate):
             "Lyapunov stability of the origin and bounded forward solutions of the supplied autonomous rational polynomial ODE."
         )
         details = {"decay": certificate["claim"], "coordinates": "original"}
+    elif engine == "ode_sos":
+        if not audit07.verify(task, certificate):
+            return {"accepted": False}
+        claim = certificate["claim"]
+        scope = "Forward boundedness of the supplied rational polynomial ODE certified by exact sums of weighted squares."
+        if claim == "GLOBAL_ASYMPTOTIC_STABILITY":
+            scope = "Global asymptotic stability of the origin for the supplied rational polynomial ODE via exact positive SOS margins."
+        details = {"minimum_energy_margin": certificate["eps_V"], "minimum_decay_margin": certificate["eps_D"]}
     elif engine == "ar_dynamics":
         details = AR_CHECKERS[task["kind"]](task, certificate)
         claim = details["claim"]

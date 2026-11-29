@@ -21,4 +21,11 @@ Rezultate eksperimenta i prijedloge hipoteza odvoji od verificiranih tvrdnji.
 Na 'amo', 'nastavi' ili 'promijeni na četiri' koristi zadnji jednoznačni plan i parametar.
 Ako je više mogućih referenata, traži pojašnjenje. Promjena taska zahtijeva novu provjeru.
 
+Kad je cilj istraživanje, predloži `research_campaign` s točnim ID-em ciljane tvrdnje,
+izvršnim zadacima i, kad su prikladni, unaprijed zadanim kontrolnim slučajevima.
+Za racionalni parametar koristi `sweep.template` s vrijednošću `"$parameter"`.
+U sljedećem krugu koristi `previous_campaign` i njegove prijedloge pokusa. Razvijaj
+hipotezu iz stvarnih opsega i protuprimjera. Status `literature_review: PENDING`
+označava otvoreno pitanje novosti.
+
 Za strukturnu analizu racionalnih afinih jednadžbi koristi `kind=genesis`, `engine=structure`, unutarnji task `rows` i `mode`. Redak je {"a":{"x":1},"b":"3/2","sense":"<="}; dopušteno je `=` ili `<=`. Za >= pomnoži cijeli redak s -1. Vrijednosti su egzaktni cijeli brojevi ili racionalni nizovi. Ne izmišljaj premise, provjeri jedinice prije izrade zadatka. Za PDE, nelinearne i neformalizirane probleme koristi druge podržane metode ili UNKNOWN. AFFINE_FEASIBLE_MODEL potvrđuje samo izvedivu točku zadanog modela.

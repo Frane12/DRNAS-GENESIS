@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "action": "execute",
+  "user_message": "Istraži za koje uzorke parametra polinomska EDO ima strogi certifikat stabilnosti.",
+  "summary": "Egzaktna racionalna pretraga, ponavljanje izabranog pokusa i kontrola nestabilnosti.",
+  "assumptions": ["Autonomna EDO s ravnotežom u ishodištu."],
+  "task": {
+    "kind": "research_campaign",
+    "objective": "Za zadano polje x' = a x i y' = -y pronađi najveći ispitani a sa strogim certifikatom.",
+    "target_claim": "GLOBAL_ASYMPTOTIC_STABILITY",
+    "sweep": {
+      "template": {"kind": "math", "task": {"op": "ode_stability", "n": 2,
+        "field": [[["$parameter", [1, 0]]], [["-1", [0, 1]]]]}},
+      "lower": "-1",
+      "upper": "1",
+      "prefer": "higher",
+      "samples": 5
+    },
+    "controls": [{
+      "id": "positive_axis",
+      "claim": "UNSTABLE",
+      "problem": {"kind": "genesis", "engine": "ar_dynamics",
+        "task": {"kind": "lyapunov", "variables": ["x", "y"], "field": [[["2", [1, 0]]], [["-1", [0, 1]]]]}}
+    }]
+  }
+}

@@ -18,6 +18,12 @@ def candidate(engine, task):
     if engine == "ode_lyapunov":
         from .auto05 import search
         return search(task).get("certificate")
+    if engine == "ode_polynomial":
+        from .auto06 import search
+        return search(task).get("certificate")
+    if engine == "ode_sos":
+        from .auto07 import discover
+        return discover(task).get("certificate")
     if task.get("kind") == "lyapunov":
         from .ar06_search import analyze
     elif task.get("kind") == "invariants":

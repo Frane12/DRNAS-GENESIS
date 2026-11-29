@@ -40,9 +40,14 @@ def strategies(problem):
             fallback = {"kind": "genesis", "engine": "ar_dynamics", "task": {
                 "kind": "lyapunov", "variables": ["x", "y", "z"][:n], "field": task["field"],
             }}
+            plan = [("ode_lyapunov", problem, 2), ("ar_dynamics", fallback, 2)]
+            if n == 2:
+                plan.append(("ode_polynomial", {"kind": "math", "task": {"op": "ode_polynomial", "field": task["field"]}}, 2))
+            plan.append(("ode_sos", {"kind": "math", "task": {"op": "ode_sos", "vars": ["x", "y", "z"][:n],
+                                                               "field": task["field"]}}, 4))
             if problem.get("memory_only"):
-                fallback["memory_only"] = True
-            return [("ode_lyapunov", problem, 3), ("ar_dynamics", fallback, 2)]
+                plan = [(label, dict(candidate, memory_only=True), weight) for label, candidate, weight in plan]
+            return plan
     label = problem.get("engine", problem.get("module", problem.get("method", problem.get("mode", kind))))
     return [(label, problem, 1)]
 
@@ -54,6 +59,8 @@ def run(controller, task, work, budget):
     attempts = []
     receipt = None
     proof_index = None
+    best_receipt = None
+    target = task.get("target_claim")
     for index, (strategy, candidate, weight) in enumerate(plan):
         try:
             left = budget.left()
@@ -70,13 +77,16 @@ def run(controller, task, work, budget):
             "elapsed_s": receipt["elapsed_s"], "directory": child.name,
         })
         if receipt["status"] == "PASS" and receipt.get("verified_claims"):
-            proof_index = index
-            break
+            matched = target is None or any(claim["claim"] == target for claim in receipt["verified_claims"])
+            if best_receipt is None or matched:
+                proof_index, best_receipt = index, receipt
+            if matched:
+                break
 
     if len(plan) == 1 and receipt is not None:
         result = dict(receipt)
-    elif proof_index is not None:
-        result = dict(receipt)
+    elif best_receipt is not None:
+        result = dict(best_receipt)
     else:
         result = {"status": "UNKNOWN", "verified_claims": [],
                   "reason": "GLOBAL_TIMEOUT" if len(attempts) < len(plan) else "NO_SCOPED_PROOF"}
