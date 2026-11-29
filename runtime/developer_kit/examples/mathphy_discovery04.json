@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "action": "execute",
+  "user_message": "Rekonstruiraj Liejevu algebru simetrija izotropnog linearnog polja.",
+  "summary": "Autonomni CORE: egzaktna konstrukcija operatorske algebre.",
+  "assumptions": [
+    "Bezdimenzijske koordinate, konstantna frekvencija w."
+  ],
+  "task": {
+    "kind": "autonomous",
+    "problem": {
+      "kind": "symbolic_research",
+      "task": {
+        "discovery_operators": true,
+        "discover_algebra": true,
+        "operator_degree": 1,
+        "variables": {
+          "x": [
+            0,
+            0,
+            0
+          ],
+          "y": [
+            0,
+            0,
+            0
+          ],
+          "w": [
+            0,
+            0,
+            -1
+          ]
+        },
+        "coordinates": [
+          "x",
+          "y"
+        ],
+        "field": [
+          [
+            "mul",
+            [
+              "var",
+              "w"
+            ],
+            [
+              "var",
+              "x"
+            ]
+          ],
+          [
+            "mul",
+            [
+              "var",
+              "w"
+            ],
+            [
+              "var",
+              "y"
+            ]
+          ]
+        ]
+      }
+    }
+  }
+}
