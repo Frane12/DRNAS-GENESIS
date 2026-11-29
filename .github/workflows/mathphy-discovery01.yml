@@ -1,0 +1,50 @@
+name: MATHPHY Discovery validation
+on:
+  pull_request:
+    paths:
+      - 'runtime/core/integration/symbolic_research.py'
+      - 'runtime/core/integration/test_symbolic_research.py'
+      - 'migration/check_mathphy_discovery01.py'
+      - 'migration/check_mathphy_discovery03.py'
+      - 'migration/check_mathphy_discovery04.py'
+      - 'migration/check_mathphy_physics_blind.py'
+      - 'migration/check_mathphy_auto05.py'
+      - 'migration/check_mathphy_evap01.py'
+      - 'runtime/core/integration/auto_discovery.py'
+      - 'runtime/developer_kit/bridge.py'
+      - 'runtime/core/integration/operator_discovery.py'
+      - '.github/workflows/mathphy-discovery01.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  discovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r runtime/requirements.txt
+      - run: PYTHONPATH=runtime/core python -m unittest integration.test_symbolic_research -v
+      - run: python migration/check_mathphy_discovery01.py
+      - run: python migration/check_mathphy_discovery03.py
+      - run: python migration/check_mathphy_discovery04.py
+      - name: Execute through central DRNAS CORE controller
+        run: |
+          python runtime/verify_installation.py
+          python drnas.py --file runtime/developer_kit/examples/mathphy_discovery03.json --seconds 60 --out discovery_runs > discovery_receipt.json
+          python -c 'import json; r=json.load(open("discovery_receipt.json")); assert r["job_state"]=="COMPLETED" and r["verdict"]=="RESEARCH_ONLY" and not r["claims"]; s=r["symbolic_research"]; assert s["module"]=="MATHPHY-DISCOVERY-03" and len(s["operator_candidates"])==2 and s["cdcl_calls"]==0; print(json.dumps(s))'
+      - name: Execute algebra construction through central DRNAS CORE
+        run: |
+          python drnas.py --file runtime/developer_kit/examples/mathphy_discovery04.json --seconds 60 --out algebra_runs > algebra_receipt.json
+          python -c 'import json; r=json.load(open("algebra_receipt.json")); assert r["job_state"]=="COMPLETED" and r["verdict"]=="RESEARCH_ONLY" and not r["claims"]; s=r["symbolic_research"]; a=s["operator_algebra"]; assert a["state"]=="CLOSED_EXACT_LOCAL" and a["dimension"]==4 and a["jacobi"]=="PASS" and not a["abelian"]; print(json.dumps(s))'
+      - name: Blind physical law recovery through central CORE
+        run: python migration/check_mathphy_physics_blind.py
+      - name: Autonomous cross-domain method selection through central CORE
+        run: python migration/check_mathphy_auto05.py
+      - name: EVAP-01 evaporative cooling through autonomous CORE
+        run: python migration/check_mathphy_evap01.py

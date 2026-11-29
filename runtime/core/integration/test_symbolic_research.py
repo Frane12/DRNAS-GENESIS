@@ -25,3 +25,25 @@ class SymbolicTest(unittest.TestCase):
             self.assertTrue(r["counterexamples"])
             self.assertEqual(r["claims"],[])
             self.assertEqual(r["memory"]["write"],"NOT_STORED")
+    def test_discovery01(self):
+        import copy
+        import json
+        from pathlib import Path
+        example_path=Path(__file__).resolve().parents[2]/"developer_kit/examples/mathphy_discovery01.json"
+        task=json.loads(example_path.read_text())["task"]["problem"]["task"]
+        with tempfile.TemporaryDirectory() as out:
+            r=run(task,out,30)
+            self.assertTrue(r["search_complete_within_basis"])
+            self.assertEqual(r["cdcl_calls"],0)
+            self.assertEqual(r["claims"],[])
+            self.assertEqual(r["memory"]["write"],"NOT_STORED")
+            self.assertEqual(len(r["invariant_candidates"]),1)
+            candidate=r["invariant_candidates"][0]
+            self.assertEqual(candidate["status"],"EXACT_SPARSE_REPLAY")
+            self.assertEqual({tuple(t["powers"]):t["coefficient"] for t in candidate["terms"]},{(0,2):"1",(2,0):"3",(4,0):"1"})
+            damped=copy.deepcopy(task)
+            damped["field"][1]=["sub",damped["field"][1],["mul",["var","w"],["var","v"]]]
+            self.assertEqual(run(damped,out,30)["invariant_candidates"],[])
+            invalid=copy.deepcopy(task)
+            invalid["field"][0]=["var","v"]
+            with self.assertRaises(ValueError):run(invalid,out,30)
