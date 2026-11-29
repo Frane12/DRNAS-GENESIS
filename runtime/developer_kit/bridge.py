@@ -27,6 +27,7 @@ def capabilities():
  'navier_stokes':{'version':NS_VERSION,'kind':'navier_stokes','max_modes':MAX_MODES,'max_wave_component':MAX_WAVE,'max_order':3,'methods':NS_METHODS},
  'math':{'operations':list(MATH_ENGINES)},
  'symbolic_research':{'kind':'symbolic_research','scope':'typed scalar/vector/matrix research; no certified claims'},
+ 'mathphy_discovery':{'kind':'symbolic_research','controller':'autonomous','modules':['MATHPHY-DISCOVERY-01','MATHPHY-DISCOVERY-02','MATHPHY-DISCOVERY-03','MATHPHY-DISCOVERY-04'],'flags':{'invariants':'discovery_degree','adaptive':'discovery_adaptive','operators':'discovery_operators','algebra':'discover_algebra'},'status':'RESEARCH_ONLY','proof_memory':False,'cdcl_fallback':False},
  'ar_dynamics':{'kind':'genesis','engine':'ar_dynamics','goals':['lyapunov','invariants','reduction']},
  'research_replay':sorted(replay_modules()),
  'autonomous':{'kind':'autonomous','core_modes':CORE_MODES,'single_shared_deadline':True,'stops_at_checked_claim':True,'target_claim_optional':True},
