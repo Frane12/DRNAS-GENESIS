@@ -1,0 +1,28 @@
+name: ASTRO-06 atlas
+on:
+  push:
+    branches: [main]
+    paths: ['research/astro/atlas*','research/astro/test_atlas.py','.github/workflows/astro06.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  atlas:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Analytic hyperbola regression
+        run: python -m unittest research.astro.test_atlas -v
+      - name: JPL 2D atlas
+        run: python drnas.py --atlas --seconds 600 --out runs/atlas
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: astro06-atlas
+          path: runs/atlas/
