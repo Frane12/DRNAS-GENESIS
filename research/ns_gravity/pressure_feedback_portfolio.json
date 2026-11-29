@@ -1,0 +1,745 @@
+{
+  "schema_version": "1.0",
+  "action": "execute",
+  "user_message": "NS-GRAV-13: exact pressure-Hessian counterexample, local-jet equality and opposite material stretching acceleration via the existing unified CORE.",
+  "summary": "Typed symbolic pressure contraction, registered rational-box reasoning controls and separate exact Fourier NS inputs.",
+  "assumptions": [
+    "Unforced incompressible periodic torus of side 2pi; normalized density and dimensionless variables. Initial u=(sin z+e*(5 sin y-4 sin 2y+sin 3y),sin x,2 sin y), pressure zero-mean. At origin omega=(2,1,1), H=diag(-12e/5,12e/5,0). Independent symbolic audit derives the pressure and local jets; this input checks derived contractions and rational sign boxes only.",
+    "Positive e and negative e fields with equal |e| have equal kinetic energy and Fourier modal energies. Their material alpha derivatives can differ although their local velocity jets agree up to order four. No assertion of global existence for either initial field.",
+    "NHC claims must remain confined to submitted polynomial boxes or the exact NS Fourier initial data. The pressure feedback identity and full PDE are not automatically certified by these tasks."
+  ],
+  "task": {
+    "kind": "portfolio",
+    "per_task_seconds": 40,
+    "tasks": [
+      {
+        "kind": "symbolic_research",
+        "task": {
+          "variables": {
+            "e": [
+              0,
+              0,
+              0
+            ],
+            "nu": [
+              0,
+              0,
+              0
+            ]
+          },
+          "expressions": [
+            [
+              "trace",
+              [
+                "matrix",
+                [
+                  [
+                    [
+                      "mul",
+                      [
+                        "const",
+                        -1
+                      ],
+                      [
+                        "mul",
+                        [
+                          "var",
+                          "e"
+                        ],
+                        [
+                          "const",
+                          "12/5"
+                        ]
+                      ]
+                    ],
+                    [
+                      "const",
+                      0
+                    ],
+                    [
+                      "const",
+                      0
+                    ]
+                  ],
+                  [
+                    [
+                      "const",
+                      0
+                    ],
+                    [
+                      "mul",
+                      [
+                        "var",
+                        "e"
+                      ],
+                      [
+                        "const",
+                        "12/5"
+                      ]
+                    ],
+                    [
+                      "const",
+                      0
+                    ]
+                  ],
+                  [
+                    [
+                      "const",
+                      0
+                    ],
+                    [
+                      "const",
+                      0
+                    ],
+                    [
+                      "const",
+                      0
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "mul",
+              [
+                "const",
+                -1
+              ],
+              [
+                "mul",
+                [
+                  "const",
+                  "1/6"
+                ],
+                [
+                  "dot",
+                  [
+                    "vector",
+                    [
+                      "const",
+                      2
+                    ],
+                    [
+                      "const",
+                      1
+                    ],
+                    [
+                      "const",
+                      1
+                    ]
+                  ],
+                  [
+                    "mul",
+                    [
+                      "matrix",
+                      [
+                        [
+                          [
+                            "mul",
+                            [
+                              "const",
+                              -1
+                            ],
+                            [
+                              "mul",
+                              [
+                                "var",
+                                "e"
+                              ],
+                              [
+                                "const",
+                                "12/5"
+                              ]
+                            ]
+                          ],
+                          [
+                            "const",
+                            0
+                          ],
+                          [
+                            "const",
+                            0
+                          ]
+                        ],
+                        [
+                          [
+                            "const",
+                            0
+                          ],
+                          [
+                            "mul",
+                            [
+                              "var",
+                              "e"
+                            ],
+                            [
+                              "const",
+                              "12/5"
+                            ]
+                          ],
+                          [
+                            "const",
+                            0
+                          ]
+                        ],
+                        [
+                          [
+                            "const",
+                            0
+                          ],
+                          [
+                            "const",
+                            0
+                          ],
+                          [
+                            "const",
+                            0
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      "vector",
+                      [
+                        "const",
+                        2
+                      ],
+                      [
+                        "const",
+                        1
+                      ],
+                      [
+                        "const",
+                        1
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "add",
+              [
+                "sub",
+                [
+                  "mul",
+                  [
+                    "const",
+                    -1
+                  ],
+                  [
+                    "mul",
+                    [
+                      "const",
+                      "1/6"
+                    ],
+                    [
+                      "dot",
+                      [
+                        "vector",
+                        [
+                          "const",
+                          2
+                        ],
+                        [
+                          "const",
+                          1
+                        ],
+                        [
+                          "const",
+                          1
+                        ]
+                      ],
+                      [
+                        "mul",
+                        [
+                          "matrix",
+                          [
+                            [
+                              [
+                                "mul",
+                                [
+                                  "const",
+                                  -1
+                                ],
+                                [
+                                  "mul",
+                                  [
+                                    "var",
+                                    "e"
+                                  ],
+                                  [
+                                    "const",
+                                    "12/5"
+                                  ]
+                                ]
+                              ],
+                              [
+                                "const",
+                                0
+                              ],
+                              [
+                                "const",
+                                0
+                              ]
+                            ],
+                            [
+                              [
+                                "const",
+                                0
+                              ],
+                              [
+                                "mul",
+                                [
+                                  "var",
+                                  "e"
+                                ],
+                                [
+                                  "const",
+                                  "12/5"
+                                ]
+                              ],
+                              [
+                                "const",
+                                0
+                              ]
+                            ],
+                            [
+                              [
+                                "const",
+                                0
+                              ],
+                              [
+                                "const",
+                                0
+                              ],
+                              [
+                                "const",
+                                0
+                              ]
+                            ]
+                          ]
+                        ],
+                        [
+                          "vector",
+                          [
+                            "const",
+                            2
+                          ],
+                          [
+                            "const",
+                            1
+                          ],
+                          [
+                            "const",
+                            1
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "var",
+                  "nu"
+                ]
+              ],
+              [
+                "const",
+                "-1/2"
+              ]
+            ],
+            [
+              "sub",
+              [
+                "add",
+                [
+                  "sub",
+                  [
+                    "mul",
+                    [
+                      "const",
+                      -1
+                    ],
+                    [
+                      "mul",
+                      [
+                        "const",
+                        "1/6"
+                      ],
+                      [
+                        "dot",
+                        [
+                          "vector",
+                          [
+                            "const",
+                            2
+                          ],
+                          [
+                            "const",
+                            1
+                          ],
+                          [
+                            "const",
+                            1
+                          ]
+                        ],
+                        [
+                          "mul",
+                          [
+                            "matrix",
+                            [
+                              [
+                                [
+                                  "mul",
+                                  [
+                                    "const",
+                                    -1
+                                  ],
+                                  [
+                                    "mul",
+                                    [
+                                      "var",
+                                      "e"
+                                    ],
+                                    [
+                                      "const",
+                                      "12/5"
+                                    ]
+                                  ]
+                                ],
+                                [
+                                  "const",
+                                  0
+                                ],
+                                [
+                                  "const",
+                                  0
+                                ]
+                              ],
+                              [
+                                [
+                                  "const",
+                                  0
+                                ],
+                                [
+                                  "mul",
+                                  [
+                                    "var",
+                                    "e"
+                                  ],
+                                  [
+                                    "const",
+                                    "12/5"
+                                  ]
+                                ],
+                                [
+                                  "const",
+                                  0
+                                ]
+                              ],
+                              [
+                                [
+                                  "const",
+                                  0
+                                ],
+                                [
+                                  "const",
+                                  0
+                                ],
+                                [
+                                  "const",
+                                  0
+                                ]
+                              ]
+                            ]
+                          ],
+                          [
+                            "vector",
+                            [
+                              "const",
+                              2
+                            ],
+                            [
+                              "const",
+                              1
+                            ],
+                            [
+                              "const",
+                              1
+                            ]
+                          ]
+                        ]
+                      ]
+                    ]
+                  ],
+                  [
+                    "var",
+                    "nu"
+                  ]
+                ],
+                [
+                  "const",
+                  "-1/2"
+                ]
+              ],
+              [
+                "add",
+                [
+                  "sub",
+                  [
+                    "mul",
+                    [
+                      "const",
+                      "6/5"
+                    ],
+                    [
+                      "var",
+                      "e"
+                    ]
+                  ],
+                  [
+                    "var",
+                    "nu"
+                  ]
+                ],
+                [
+                  "const",
+                  "-1/2"
+                ]
+              ]
+            ]
+          ],
+          "budget": 20,
+          "rounds": 1
+        }
+      },
+      {
+        "kind": "genesis",
+        "engine": "reasoning",
+        "task": {
+          "kind": "nonnegative",
+          "n": 2,
+          "polynomial": [
+            [
+              "6/5",
+              [
+                1,
+                0
+              ]
+            ],
+            [
+              "-1",
+              [
+                0,
+                1
+              ]
+            ],
+            [
+              "-1/2",
+              [
+                0,
+                0
+              ]
+            ]
+          ],
+          "box": [
+            [
+              "1",
+              "2"
+            ],
+            [
+              "1/100",
+              "1/10"
+            ]
+          ]
+        }
+      },
+      {
+        "kind": "genesis",
+        "engine": "reasoning",
+        "task": {
+          "kind": "nonnegative",
+          "n": 2,
+          "polynomial": [
+            [
+              "6/5",
+              [
+                1,
+                0
+              ]
+            ],
+            [
+              "-1",
+              [
+                0,
+                1
+              ]
+            ],
+            [
+              "-1/2",
+              [
+                0,
+                0
+              ]
+            ]
+          ],
+          "box": [
+            [
+              "-2",
+              "-1"
+            ],
+            [
+              "1/100",
+              "1/10"
+            ]
+          ]
+        }
+      },
+      {
+        "kind": "navier_stokes",
+        "viscosity": "1/100",
+        "modes": [
+          {
+            "k": [
+              0,
+              0,
+              1
+            ],
+            "wave": "sin",
+            "amplitude": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "k": [
+              1,
+              0,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "k": [
+              0,
+              1,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              5,
+              0,
+              2
+            ]
+          },
+          {
+            "k": [
+              0,
+              2,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              -4,
+              0,
+              0
+            ]
+          },
+          {
+            "k": [
+              0,
+              3,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "max_order": 3
+      },
+      {
+        "kind": "navier_stokes",
+        "viscosity": "1/100",
+        "modes": [
+          {
+            "k": [
+              0,
+              0,
+              1
+            ],
+            "wave": "sin",
+            "amplitude": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "k": [
+              1,
+              0,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "k": [
+              0,
+              1,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              -5,
+              0,
+              2
+            ]
+          },
+          {
+            "k": [
+              0,
+              2,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              4,
+              0,
+              0
+            ]
+          },
+          {
+            "k": [
+              0,
+              3,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              -1,
+              0,
+              0
+            ]
+          }
+        ],
+        "max_order": 3
+      }
+    ]
+  }
+}
