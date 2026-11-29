@@ -15,6 +15,8 @@ double dot(V a,V b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2];}
 double norm(V a){return sqrt(dot(a,a));}
 // Leading solar Schwarzschild test-particle 1PN term, heliocentric relative coordinates.
 constexpr double C=299792.458, PI=3.14159265358979323846;
+constexpr double CENTURY_SECONDS=36525.0*86400.0;
+static_assert(CENTURY_SECONDS==3155760000.0,"Julian century conversion");
 int pn_mode=0;
 S deriv(const S& s,const vector<double>& mu){
  S d(s.size());
@@ -68,7 +70,7 @@ int mercury(double h,int mode){
   s=z;t+=dt;
  }
  if(n<2)return 3;
- cout<<setprecision(17)<<n<<' '<<(angle1-angle0)*180/PI*3600*(36525*86400)/(last-first)<<'\n';return 0;
+ cout<<setprecision(17)<<n<<' '<<(angle1-angle0)*180/PI*3600*CENTURY_SECONDS/(last-first)<<'\n';return 0;
 }
 int main(int argc,char**argv)try{
  if(argc==4&&string(argv[1])=="mercury")return mercury(stod(argv[2]),stoi(argv[3]));
