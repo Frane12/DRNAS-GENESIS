@@ -2,6 +2,8 @@
 
 ## Ručno pokretanje kroz GitHub Actions
 
+Ako su tri izvorna ZIP-a već priložena u [izdanju `idemo`](https://github.com/Frane12/DRNAS-GENESIS/releases/tag/idemo), prijeđi na 3. korak. Workflow prihvaća nacrt i objavljeno izdanje s navedenim naslovom, uključujući završnu točku.
+
 1. Otvori [nacrt novog izdanja](https://github.com/Frane12/DRNAS-GENESIS/releases/new) i postavi naslov `DRNAS migration input 0.41.1`.
 2. Priloži izvorne datoteke `DRNAS_INTEGRATED_0.32.0_DIO_1.zip`, `DRNAS_INTEGRATED_0.32.0_DIO_2.zip` i `DRNAS_GIT_MIGRATION_KIT.zip` pod tim nazivima. Klikni **Save draft**.
 3. Otvori [Migracija DRNAS 0.41.1](https://github.com/Frane12/DRNAS-GENESIS/actions/workflows/migracija.yml), klikni **Run workflow** i odaberi granu `main`.
