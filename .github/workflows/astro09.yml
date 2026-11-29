@@ -1,0 +1,29 @@
+name: ASTRO-09 tidal dynamics
+on:
+  push:
+    branches: [main]
+    paths: ['research/astro/tide*','research/astro/test_tide.py','.github/workflows/astro09.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tide:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy matplotlib
+      - name: Analytic tide test
+        run: python -m unittest research.astro.test_tide -v
+      - name: JPL tidal loading and rigid spin
+        run: python drnas.py --tide --seconds 600 --out runs/tide
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: astro09-tide
+          path: runs/tide/
