@@ -10,6 +10,11 @@ on:
   pull_request:
     paths:
       - 'runtime/**'
+      - 'drnas.py'
+      - 'research/navier_stokes/lyap_suite/**'
+      - 'migration/check_lyap*.py'
+      - 'migration/check_math03_native.py'
+      - '.github/workflows/zadatak.yml'
 
 permissions:
   contents: read
@@ -34,6 +39,15 @@ jobs:
         run: python migration/check_task_entrypoint.py
       - name: Provjeri Navier–Stokes rutu
         run: python migration/check_navier_stokes.py
+      - name: Provjeri LYAP i DRNAS-MATH
+        run: |
+          python migration/check_lyap_suite.py -v
+          python migration/check_lyap_robustness.py -v
+          python migration/check_lyap02.py -v
+          python research/navier_stokes/lyap_suite/lyap06/test_lyap06.py
+          python research/navier_stokes/lyap_suite/math02/test_math02.py
+          python -m unittest research.navier_stokes.lyap_suite.math02.test_math03 -v
+          python migration/check_math03_native.py -v
       - name: Izvrši zadani problem
         if: github.event_name == 'workflow_dispatch'
         env:
