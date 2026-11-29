@@ -1,0 +1,14 @@
+# LYAP02 — scoped initial-time regression, 2026-11-29
+
+Source: project library `lyap02_ns_test.py`, created 2026-11-29 12:46:13 UTC. SHA-256 `7ef7b630b8cdba27abeb84eaa4195f6690849b2967d9159de4162a50bb3c170f`; Git blob `8533b64d0f894d8a89f68f3e588197db0df84d81`. Remote blob verified identical. Original executed independently without optimization flags under SymPy 1.14.0: all assertions passed (exit 0).
+
+Scope: smooth mean-zero divergence-free periodic fields, unforced incompressible NS, integer k >= 1 on the 2pi torus, positive A and viscosity. Exact spatial averages and initial-time derivatives; no trajectory integration. The symbolic k scaling also applies on a correspondingly rescaled torus. The two sign choices have the same initial energy, enstrophy and palinstrophy but opposite stretching. The additional transverse mode produces a genuinely three-coordinate-dependent field. The 28 integer (p,q) pairs with p=-3..3 and q=1..4 each have positive initial derivative of E^p Z^q in both families. This disproves universal monotonicity for those functionals; it does not establish singularity. The corrected expression is Z exp(c sqrt(E)/(nu k)); its negative derivative is checked only at the specified initial fields, not along all trajectories. The algebraic barrier is conditional on the stated differential inequality. No new global proof or NHC certificate is created by this experiment.
+
+## Reproduction
+
+- `python research/navier_stokes/lyap02/lyap02_ns_test.py` — original symbolic assertions, independently rerun successfully.
+- `python migration/check_lyap02.py -v` — proposed cross-check through the existing CORE/GENESIS entry point. Pending end-to-end execution. The test checks exact diagnostics and that failure of the order-zero sufficient bound returns UNKNOWN without publishing a claim. It does not alter the runtime manifest or proof memory.
+
+Base: integrated route commit `20594ecb145fb5af2201482b9eb1c1c54083614a`. CI run 46263556158 on that base passed installation verification (5485 files, zero mismatches), 6 entry-point tests and 8 NS tests. Those are baseline results, not results of this new regression. Existing workflow triggers on runtime path changes, so the test-only PR requires explicit CI execution or a reviewed workflow adjustment before promotion.
+
+NS54–57 are already accounted for in the integrated route provenance. NS58's four affine pilot cases were independently rerun (including NEMESIS feasible witnesses and hash tamper rejection); the affine premises do not constitute a PDE proof and the pilot reuses existing STRUCTURE modules. NS59 reuses these modules and changes proof-parameter search; the cited j=16 case already passes the integrated route. No duplicate engine import. Other candidate packages remain pending review; no full-library completeness claim.
