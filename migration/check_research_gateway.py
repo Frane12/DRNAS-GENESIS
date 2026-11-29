@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 from copy import deepcopy
 import json
+import os
 from pathlib import Path
 import sys
 import tempfile
@@ -30,11 +31,14 @@ class TestGateway(unittest.TestCase):
         self.req["context"]["hypotheses"].append("preserve this exact text")
         raw=json.dumps(self.req).encode()
         with tempfile.TemporaryDirectory() as tmp:
-            res=g.execute(self.req,raw,g.compile_request(self.req),Path(tmp),60)
+            binary=os.environ.get('DRNAS_NATIVE_FOURIER')
+            runner=g.native_parity_runner(binary) if binary else g.native_run
+            res=g.execute(self.req,raw,g.compile_request(self.req),Path(tmp),60,runner=runner)
             trial=res["phases"][0]["trials"][0]
             self.assertIn("NS_PLANAR_REDUCTION_VERIFIED",trial["verified_claim_ids"])
             packet=json.loads((Path(res["work"])/"researcher_feedback.json").read_text())
             self.assertEqual(packet["request"],self.req)
+            if binary:self.assertEqual(packet["responses"][trial["id"]]["native_fourier_preflight"]["status"],"EXACT_PARITY")
     def test_open_gate(self):
         phase={"depends_on":["x"],"when":"if_open","claim":"TARGET"}
         previous={"x":{"state":"COMPLETED","trials":[{"job_state":"COMPLETED","verdict":"UNKNOWN","verified_claim_ids":[]}]}}
