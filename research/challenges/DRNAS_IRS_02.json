@@ -1,0 +1,445 @@
+{
+  "schema_version": "1.0",
+  "action": "execute",
+  "user_message": "IRS-02: samostalno otkrij zakone rekonstrukcije skrivenog stanja iz opažanja i derivacije opažanja, provjeri invarijantne grafove, neopažljive kontrole i Fourierove repove. Ne promiči konačne certifikate u dokaz pune PDE.",
+  "summary": "12 integriranih zadataka za informacijsko podizanje, točnu rekonstrukciju i prepreke univerzalnoj rekonstrukciji.",
+  "assumptions": [
+    "Normalizirane bezdimenzijske ODE i periodički neforsirani NS s ν=1. ODE modeli su matematičke kontrole, ne empirijski novi zakoni.",
+    "U prvom zadatku treća varijabla je brzina promjene prve. Generator dobiva vektorsko polje, ne ciljnu relaciju. Invarijantna razina određuje rekonstrukciju.",
+    "Konačni AR08 dokazi vrijede na certificiranom invarijantnom grafu, ne na cijelom prostoru stanja. Stabilnost pojedinog sinusnog polja ne daje uniformnu ogradu za sva početna polja.",
+    "Puni 3D stresni problem ponavlja se neizmijenjen. Generički PDE rekonstruktor još nije implementiran."
+  ],
+  "task": {
+    "kind": "portfolio",
+    "per_task_seconds": 40,
+    "tasks": [
+      {
+        "kind": "autonomous",
+        "target_claim": "POLYNOMIAL_FIRST_INTEGRAL",
+        "problem": {
+          "kind": "genesis",
+          "engine": "discovery",
+          "task": {
+            "n": 3,
+            "degree": 2,
+            "field": [
+              [
+                [
+                  "1",
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              ],
+              [
+                [
+                  "-2",
+                  [
+                    0,
+                    1,
+                    0
+                  ]
+                ]
+              ],
+              [
+                [
+                  "-1",
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ],
+                [
+                  "6",
+                  [
+                    1,
+                    0,
+                    1
+                  ]
+                ],
+                [
+                  "-2",
+                  [
+                    0,
+                    1,
+                    0
+                  ]
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "kind": "genesis",
+        "engine": "ar_dynamics",
+        "task": {
+          "kind": "reduction",
+          "variables": [
+            "x",
+            "y"
+          ],
+          "field": [
+            [
+              [
+                "-1",
+                [
+                  1,
+                  0
+                ]
+              ]
+            ],
+            [
+              [
+                "-4",
+                [
+                  2,
+                  0
+                ]
+              ],
+              [
+                "-9",
+                [
+                  3,
+                  0
+                ]
+              ]
+            ]
+          ],
+          "initial": [
+            "1",
+            "5"
+          ],
+          "max_degree": 3
+        }
+      },
+      {
+        "kind": "genesis",
+        "engine": "ar_dynamics",
+        "task": {
+          "kind": "reduction",
+          "variables": [
+            "x",
+            "y"
+          ],
+          "field": [
+            [
+              [
+                "-1",
+                [
+                  1,
+                  0
+                ]
+              ]
+            ],
+            [
+              [
+                "-4",
+                [
+                  2,
+                  0
+                ]
+              ],
+              [
+                "-9",
+                [
+                  3,
+                  0
+                ]
+              ]
+            ]
+          ],
+          "initial": [
+            "1",
+            "6"
+          ],
+          "max_degree": 3
+        }
+      },
+      {
+        "kind": "genesis",
+        "engine": "ar_dynamics",
+        "task": {
+          "kind": "reduction",
+          "variables": [
+            "x",
+            "y"
+          ],
+          "field": [
+            [
+              [
+                "-1",
+                [
+                  1,
+                  0
+                ]
+              ]
+            ],
+            [
+              [
+                "1",
+                [
+                  0,
+                  1
+                ]
+              ],
+              [
+                "-6",
+                [
+                  2,
+                  0
+                ]
+              ],
+              [
+                "-12",
+                [
+                  3,
+                  0
+                ]
+              ]
+            ]
+          ],
+          "initial": [
+            "1",
+            "5"
+          ],
+          "max_degree": 3
+        }
+      },
+      {
+        "kind": "genesis",
+        "engine": "ar_dynamics",
+        "task": {
+          "kind": "reduction",
+          "variables": [
+            "x",
+            "y"
+          ],
+          "field": [
+            [
+              [
+                "1",
+                [
+                  2,
+                  0
+                ]
+              ]
+            ],
+            [
+              [
+                "2",
+                [
+                  3,
+                  0
+                ]
+              ]
+            ]
+          ],
+          "initial": [
+            "1",
+            "1"
+          ],
+          "max_degree": 2
+        }
+      },
+      {
+        "kind": "autonomous",
+        "target_claim": "POLYNOMIAL_FIRST_INTEGRAL",
+        "problem": {
+          "kind": "genesis",
+          "engine": "discovery",
+          "task": {
+            "n": 2,
+            "degree": 2,
+            "field": [
+              [
+                [
+                  "-1",
+                  [
+                    1,
+                    0
+                  ]
+                ]
+              ],
+              [
+                [
+                  "1",
+                  [
+                    0,
+                    1
+                  ]
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "kind": "navier_stokes",
+        "viscosity": 1,
+        "max_order": 0,
+        "modes": [
+          {
+            "k": [
+              4,
+              0,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              "1/2",
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "navier_stokes",
+        "viscosity": 1,
+        "max_order": 0,
+        "modes": [
+          {
+            "k": [
+              16,
+              0,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              "1/4",
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "navier_stokes",
+        "viscosity": 1,
+        "max_order": 0,
+        "modes": [
+          {
+            "k": [
+              64,
+              0,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              "1/8",
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "navier_stokes",
+        "viscosity": 1,
+        "max_order": 0,
+        "modes": [
+          {
+            "k": [
+              4,
+              0,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              "1",
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "navier_stokes",
+        "viscosity": 1,
+        "max_order": 0,
+        "modes": [
+          {
+            "k": [
+              64,
+              0,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              "1",
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "autonomous",
+        "problem": {
+          "kind": "navier_stokes",
+          "viscosity": 1,
+          "modes": [
+            {
+              "k": [
+                0,
+                1,
+                0
+              ],
+              "wave": "sin",
+              "amplitude": [
+                16,
+                0,
+                0
+              ]
+            },
+            {
+              "k": [
+                1,
+                0,
+                0
+              ],
+              "wave": "sin",
+              "amplitude": [
+                0,
+                0,
+                16
+              ]
+            },
+            {
+              "k": [
+                1,
+                1,
+                0
+              ],
+              "wave": "sin",
+              "amplitude": [
+                0,
+                0,
+                -16
+              ]
+            },
+            {
+              "k": [
+                0,
+                0,
+                1
+              ],
+              "wave": "sin",
+              "amplitude": [
+                1,
+                0,
+                0
+              ]
+            }
+          ],
+          "max_order": 3
+        },
+        "target_claim": "NS_PERIODIC_REGULARITY_CERTIFIED"
+      }
+    ]
+  }
+}
