@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.0",
+  "action": "execute",
+  "user_message": "Otkrij polinomske invarijante nelinearnog oscilatora.",
+  "summary": "MATHPHY Discovery 01: egzaktna relacijska rekonstrukcija bez CDCL.",
+  "assumptions": [
+    "x i v su bezdimenzijske koordinate, w je konstantan parametar frekvencije."
+  ],
+  "task": {
+    "kind": "autonomous",
+    "problem": {
+      "kind": "symbolic_research",
+      "task": {
+        "variables": {
+          "x": [
+            0,
+            0,
+            0
+          ],
+          "v": [
+            0,
+            0,
+            0
+          ],
+          "w": [
+            0,
+            0,
+            -1
+          ]
+        },
+        "coordinates": [
+          "x",
+          "v"
+        ],
+        "field": [
+          [
+            "mul",
+            [
+              "var",
+              "w"
+            ],
+            [
+              "var",
+              "v"
+            ]
+          ],
+          [
+            "mul",
+            [
+              "var",
+              "w"
+            ],
+            [
+              "add",
+              [
+                "mul",
+                [
+                  "const",
+                  -3
+                ],
+                [
+                  "var",
+                  "x"
+                ]
+              ],
+              [
+                "mul",
+                [
+                  "const",
+                  -2
+                ],
+                [
+                  "pow",
+                  [
+                    "var",
+                    "x"
+                  ],
+                  3
+                ]
+              ]
+            ]
+          ]
+        ],
+        "discovery_degree": 4,
+        "target_dimension": [
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  }
+}
