@@ -488,5 +488,90 @@ class TaskEntrypointTests(unittest.TestCase):
             for row in rows:
                 self.assertIn(row["verdict"],("VERIFIED_CLAIMS","UNKNOWN"))
 
+
+    def test_ns_global_03_continuation(self):
+        from fractions import Fraction as Q
+        from math import prod
+        source = ROOT / "research/challenges/DRNAS_NS_GLOBAL_03.json"
+        request = json.loads(source.read_text())
+        tasks = request["task"]["tasks"]
+        # Verify the finite-dimensional input translation using the shared
+        # exact Fourier algebra. This is not an alternate PDE solver.
+        sys.path.insert(0, str(RUNTIME / "core"))
+        try:
+            from integration import ns_fourier as ns
+            four = [([0,1,0],[1,0,0]),([1,0,0],[0,0,1]),
+                    ([1,1,0],[0,0,1]),([0,0,1],[1,0,0])]
+            tri = [([1,1,0],[0,0,1]),([0,0,1],[1,0,0]),
+                   ([1,1,1],[-1,2,-1])]
+            def field_value(field, x):
+                return [sum((Q(c)*prod(v**k for v,k in zip(x,e))
+                             for c,e in row),Q(0)) for row in field]
+            def fourier_value(basis, x, lam):
+                modes = [{"k":k,"wave":"sin",
+                          "amplitude":[str(a*v) for v in direction]}
+                         for a,(k,direction) in zip(x,basis)]
+                _,_,w = ns.parse({"kind":"navier_stokes","viscosity":1,
+                                  "modes":modes})
+                conv = ns.initial(ns.nonlinear(w,w))
+                out = [
+                    -2*ns.dot(direction,conv.get((tuple(k),1),ns.ZERO))
+                    /Q(ns.dot(direction,direction))
+                    -(ns.dot(k,k)+(lam if k[2] else 0))*a
+                    for a,(k,direction) in zip(x,basis)]
+                support = {tuple(k) for k,_ in basis}
+                support |= {tuple(-a for a in k) for k in support}
+                outside = sorted({k for (k,phase) in conv if k not in support})
+                return out, outside
+            for i, lam in enumerate(map(Q,["0","1","4","1/16","0"])):
+                basis = four if i<2 else tri
+                n = len(basis)
+                model = tasks[i]["problem"]["task"]["field"]
+                # Both expressions have degree <= 2 and zero constant.
+                # +/- basis and pair points recover every coefficient.
+                points = [[0]*n]
+                for k in range(n):
+                    points += [[s*int(j==k) for j in range(n)] for s in (-1,1)]
+                for j,k in combinations(range(n),2):
+                    points.append([int(l in (j,k)) for l in range(n)])
+                for x in points:
+                    actual,_ = fourier_value(basis,x,lam)
+                    self.assertEqual(actual, field_value(model,x),(i,x))
+            _,outside = fourier_value(four,[16,16,-16,1],Q(0))
+            self.assertTrue(outside,"Do not mislabel finite projection as closed PDE")
+        finally:
+            sys.path.pop(0)
+        with TemporaryDirectory() as directory:
+            proc = subprocess.run(
+                [sys.executable,str(ROOT/"drnas.py"),"--file",str(source),
+                 "--seconds","300","--out",directory],
+                cwd=directory,capture_output=True,text=True,timeout=330)
+            self.assertEqual(proc.returncode,0,proc.stdout+proc.stderr)
+            result=json.loads(proc.stdout)
+            self.assertEqual(result["verdict"],"BATCH_RESULTS")
+            self.assertEqual(result["portfolio"]["pending"],[])
+            rows=[]
+            for entry in sorted(result["portfolio"]["results"],key=lambda r:r["input_index"]):
+                i,r=entry["input_index"],entry["result"]
+                self.assertFalse(r["physical_validation"])
+                rows.append({"index":i,"verdict":r["verdict"],"reason":r.get("reason"),
+                             "elapsed_s":r.get("elapsed_s"),"claims":r["claims"]})
+            print("DRNAS_NS_GLOBAL_03 "+json.dumps({
+                "projection_audit":"EXACT_QUADRATIC_COEFFICIENTS",
+                "outside_initial_wavevectors":outside,
+                "finite_results_and_original_pde":rows},ensure_ascii=False),flush=True)
+            for row in rows[:5]:
+                self.assertEqual(row["verdict"],"VERIFIED_CLAIMS",row)
+                self.assertIn("GLOBAL_ASYMPTOTIC",[c["claim"] for c in row["claims"]])
+                claim=next(c for c in row["claims"] if c["claim"]=="GLOBAL_ASYMPTOTIC")
+                cert=deepcopy(claim["certificate"])
+                task=tasks[row["index"]]["problem"]["task"]
+                self.assertTrue(self.assess("discovery",task,cert))
+                cert["task_sha256"]="0"*64
+                self.assertFalse(self.assess("discovery",task,cert))
+            self.assertIn(rows[5]["verdict"],("UNKNOWN","VERIFIED_CLAIMS"))
+            for claim in rows[5]["claims"]:
+                self.assertEqual(claim["claim"],"NS_PERIODIC_REGULARITY_CERTIFIED")
+
 if __name__ == "__main__":
     unittest.main()
