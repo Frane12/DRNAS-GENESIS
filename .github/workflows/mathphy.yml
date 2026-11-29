@@ -39,3 +39,15 @@ jobs:
           name: ho05-weyl-certificate
           path: runs/ho05/
           if-no-files-found: warn
+      - name: HO06 — potpuna pretraga centralizatora kroz CORE
+        run: |
+          mkdir -p runs/ho06
+          set -o pipefail
+          python3 drnas.py --file runtime/developer_kit/examples/weyl_ho06.json --out runs/ho06 --seconds 240 | tee runs/ho06/odgovor.json
+          python3 -c 'import json; r=json.load(open("runs/ho06/odgovor.json")); rows=r["portfolio"]["results"]; assert len(rows)==5 and all(x["result"]["verdict"]=="VERIFIED_CLAIMS" and x["result"]["claims"][0]["claim"]=="WEYL_CENTRALIZER_BASIS" for x in rows); print("HO06",[(x["input_index"],x["result"]["claims"][0]["dimension"],x["result"]["claims"][0]["rank"]) for x in rows])'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ho06-centralizer-certificates
+          path: runs/ho06/
+          if-no-files-found: warn
