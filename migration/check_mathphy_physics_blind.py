@@ -20,9 +20,10 @@ def ast(p,coords):
             if k:term=mul(term,["var",str(x)] if k==1 else ["pow",["var",str(x)],k])
         terms.append(term)
     if not terms:return ["const",0]
-    result=terms[0]
-    for term in terms[1:]:result=add(result,term)
-    return result
+    # Balanced addition tree respects the CORE AST depth bound.
+    while len(terms)>1:
+        terms=[add(terms[i],terms[i+1]) if i+1<len(terms) else terms[i] for i in range(0,len(terms),2)]
+    return terms[0]
 def rank(polys,coords):
     if not polys:return 0
     ps=[S.Poly(p,*coords,domain=S.QQ) for p in polys]
