@@ -61,6 +61,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--file", type=Path, help="Putanja do JSON zadatka")
     parser.add_argument("--capabilities", action="store_true")
+    parser.add_argument("--eih", action="store_true", help="ASTRO-11.2 operator composition")
     parser.add_argument("--relativity", action="store_true", help="ASTRO-11 leading solar 1PN correction")
     parser.add_argument("--yarkovsky", action="store_true", help="ASTRO-10 transverse acceleration sensitivity")
     parser.add_argument("--tide", action="store_true", help="ASTRO-09 tidal loading and planar rotation")
@@ -77,8 +78,10 @@ def main():
     parser.add_argument("--seconds", type=float, default=60)
     parser.add_argument("zadatak", nargs="?")
     args = parser.parse_args()
-    if sum((args.file is not None, args.capabilities, args.zadatak is not None, args.lyap is not None, args.math is not None, args.astro, args.solar, args.keyhole, args.atlas, args.defense, args.chaos, args.tide, args.yarkovsky, args.relativity)) != 1:
+    if sum((args.file is not None, args.capabilities, args.zadatak is not None, args.lyap is not None, args.math is not None, args.astro, args.solar, args.keyhole, args.atlas, args.defense, args.chaos, args.tide, args.yarkovsky, args.relativity, args.eih)) != 1:
         parser.error("Zadaj jedan tekstualni zadatak, --file, --math, --lyap ili --capabilities.")
+    if args.eih or (args.zadatak is not None and args.zadatak.strip().lower() in {"astro-11.2","eih"}):
+        return astro_entry({}, args.out, args.seconds, eih=True)
     if args.relativity or (args.zadatak is not None and args.zadatak.strip().lower() in {"astro-11","relativity"}):
         return astro_entry({}, args.out, args.seconds, relativity=True)
     if args.yarkovsky or (args.zadatak is not None and args.zadatak.strip().lower() in {"astro-10","yarkovsky"}):
@@ -118,6 +121,7 @@ def main():
         if args.capabilities:
             result = bridge.capabilities()
             result["lyap_research_replay"] = {"command":"--lyap","modules":["LYAP01","LYAP02","LYAP03","LYAP04","LYAP05","LYAP06"],"verdict":"RESEARCH_ONLY"}
+            result["eih"] = {"command":"--eih","kind":"eih","module":"ASTRO-11.2","verdict":"RESEARCH_ONLY"}
             result["relativity"] = {"command":"--relativity","kind":"relativity","module":"ASTRO-11","verdict":"RESEARCH_ONLY"}
             result["yarkovsky"] = {"command":"--yarkovsky","kind":"yarkovsky","module":"ASTRO-10","verdict":"RESEARCH_ONLY"}
             result["tide"] = {"command":"--tide","kind":"tide","module":"ASTRO-09","verdict":"RESEARCH_ONLY"}
@@ -149,11 +153,11 @@ def main():
                 if len(content) > bridge.MAX_INPUT_BYTES:
                     raise ValueError("Zadatak prelazi 2 MB.")
                 proposal = bridge.strict_json(content)
-            if isinstance(proposal, dict) and proposal.get("action") == "execute" and isinstance(proposal.get("task"), dict) and proposal["task"].get("kind") in {"astro", "solar", "keyhole", "atlas", "defense", "chaos", "tide", "yarkovsky", "relativity"}:
+            if isinstance(proposal, dict) and proposal.get("action") == "execute" and isinstance(proposal.get("task"), dict) and proposal["task"].get("kind") in {"astro", "solar", "keyhole", "atlas", "defense", "chaos", "tide", "yarkovsky", "relativity", "eih"}:
                 task = proposal["task"]
                 if set(task) - {"kind", "parameters"} or proposal.get("schema_version") != "1.0":
                     raise ValueError("Invalid ASTRO-01 proposal")
-                return astro_entry(task.get("parameters", {}), args.out, args.seconds, solar=task["kind"]=="solar", keyhole=task["kind"]=="keyhole", atlas=task["kind"]=="atlas", defense=task["kind"]=="defense", chaos=task["kind"]=="chaos", tide=task["kind"]=="tide", yarkovsky=task["kind"]=="yarkovsky", relativity=task["kind"]=="relativity")
+                return astro_entry(task.get("parameters", {}), args.out, args.seconds, solar=task["kind"]=="solar", keyhole=task["kind"]=="keyhole", atlas=task["kind"]=="atlas", defense=task["kind"]=="defense", chaos=task["kind"]=="chaos", tide=task["kind"]=="tide", yarkovsky=task["kind"]=="yarkovsky", relativity=task["kind"]=="relativity", eih=task["kind"]=="eih")
             result = bridge.handle(proposal, args.out, args.memory, args.seconds)
     except (ValueError, TypeError, KeyError, OSError, RecursionError) as error:
         result = {"job_state": "REJECTED", "verdict": "NOT_RUN", "claims": [], "error": str(error)}
@@ -162,9 +166,11 @@ def main():
     return int(result.get("job_state") in {"REJECTED", "FAILED", "TIMED_OUT"})
 
 
-def astro_entry(task, out, seconds, solar=False, keyhole=False, atlas=False, defense=False, chaos=False, tide=False, yarkovsky=False, relativity=False):
+def astro_entry(task, out, seconds, solar=False, keyhole=False, atlas=False, defense=False, chaos=False, tide=False, yarkovsky=False, relativity=False, eih=False):
     import subprocess
-    if relativity:
+    if eih:
+        from research.astro.eih import run
+    elif relativity:
         from research.astro.relativity import run
     elif yarkovsky:
         from research.astro.yarkovsky import run
