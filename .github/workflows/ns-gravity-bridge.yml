@@ -1,0 +1,44 @@
+name: NS-GRAV-06 kinetic bridge checks
+on:
+  pull_request:
+    paths:
+      - 'research/ns_gravity/**'
+      - '.github/workflows/ns-gravity-bridge.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0 sympy==1.14.0
+      - run: python research/ns_gravity/audit_bridge.py
+  core:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r runtime/requirements.txt
+      - run: python runtime/verify_installation.py
+      - run: |
+          set -o pipefail
+          mkdir -p runs/bridge
+          python drnas.py --file research/ns_gravity/bridge_portfolio.json --seconds 300 --out runs/bridge | tee runs/bridge_output.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ns-grav-06-core
+          path: |
+            runs/bridge
+            runs/bridge_output.json
+          if-no-files-found: ignore
