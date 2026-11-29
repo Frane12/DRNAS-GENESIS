@@ -61,14 +61,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--file", type=Path, help="Putanja do JSON zadatka")
     parser.add_argument("--capabilities", action="store_true")
+    parser.add_argument("--math", type=Path, help="DRNAS-MATH 0.3 JSON task")
     parser.add_argument("--lyap", choices=["all","LYAP01","LYAP02","LYAP03","LYAP04","LYAP05"], help="Research-only LYAP regression replay")
     parser.add_argument("--out", type=Path, default=Path("runs"))
     parser.add_argument("--memory", type=Path)
     parser.add_argument("--seconds", type=float, default=60)
     parser.add_argument("zadatak", nargs="?")
     args = parser.parse_args()
-    if sum((args.file is not None, args.capabilities, args.zadatak is not None, args.lyap is not None)) != 1:
-        parser.error("Zadaj jedan tekstualni zadatak, --file ili --capabilities.")
+    if sum((args.file is not None, args.capabilities, args.zadatak is not None, args.lyap is not None, args.math is not None)) != 1:
+        parser.error("Zadaj jedan tekstualni zadatak, --file, --math, --lyap ili --capabilities.")
     if args.lyap is not None:
         from research.navier_stokes.lyap_suite.runner import run
         try:
@@ -90,6 +91,14 @@ def main():
         if args.capabilities:
             result = bridge.capabilities()
             result["lyap_research_replay"] = {"command":"--lyap","modules":["LYAP01","LYAP02","LYAP03","LYAP04","LYAP05"],"verdict":"RESEARCH_ONLY"}
+            result["drnas_math"] = {"version":"0.3","command":"--math","routes":["invariant","matrix_psd","matrix_pd"]}
+        elif args.math is not None:
+            from research.navier_stokes.lyap_suite.math02.math03 import run
+            with args.math.open("rb") as stream:
+                content = stream.read(bridge.MAX_INPUT_BYTES + 1)
+            if len(content) > bridge.MAX_INPUT_BYTES:
+                raise ValueError("Zadatak prelazi 2 MB.")
+            result = run(bridge.strict_json(content),bridge,args.out,args.memory,args.seconds)
         else:
             if args.file is None:
                 proposal = json_proposal(args.zadatak, bridge)
