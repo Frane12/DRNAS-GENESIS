@@ -7,6 +7,7 @@ on:
       - 'migration/check_mathphy_discovery01.py'
       - 'migration/check_mathphy_discovery03.py'
       - 'migration/check_mathphy_discovery04.py'
+      - 'migration/check_mathphy_physics_blind.py'
       - 'runtime/core/integration/operator_discovery.py'
       - '.github/workflows/mathphy-discovery01.yml'
   workflow_dispatch:
@@ -15,7 +16,7 @@ permissions:
 jobs:
   discovery:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -37,3 +38,5 @@ jobs:
         run: |
           python drnas.py --file runtime/developer_kit/examples/mathphy_discovery04.json --seconds 60 --out algebra_runs > algebra_receipt.json
           python -c 'import json; r=json.load(open("algebra_receipt.json")); assert r["job_state"]=="COMPLETED" and r["verdict"]=="RESEARCH_ONLY" and not r["claims"]; s=r["symbolic_research"]; a=s["operator_algebra"]; assert a["state"]=="CLOSED_EXACT_LOCAL" and a["dimension"]==4 and a["jacobi"]=="PASS" and not a["abelian"]; print(json.dumps(s))'
+      - name: Blind physical law recovery through central CORE
+        run: python migration/check_mathphy_physics_blind.py
