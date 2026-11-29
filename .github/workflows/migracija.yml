@@ -1,0 +1,120 @@
+name: Migracija DRNAS 0.41.1
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: drnas-runtime-0411-import
+  cancel-in-progress: false
+
+env:
+  MIGRATION_BRANCH: integration/full-runtime-0411
+  PYTHONDONTWRITEBYTECODE: '1'
+
+jobs:
+  import:
+    if: github.repository == 'Frane12/DRNAS-GENESIS' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: integration/full-runtime-0411
+          path: drnas
+          lfs: true
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Preuzmi izvore iz nacrta i rekonstruiraj jezgru
+        if: hashFiles('drnas/runtime/RELEASE_MANIFEST.json') == ''
+        working-directory: drnas
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          input=$(mktemp -d "$RUNNER_TEMP/drnas-input.XXXXXX")
+          trap 'rm -rf -- "$input"' EXIT
+          title='DRNAS migration input 0.41.1'
+          assets=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" |
+            jq -cse --arg title "$title" '
+              [.[][] | select(.draft == true and .name == $title)] |
+              if length == 1 then .[0].assets
+              else error("Potreban je jedan nacrt izdanja pod naslovom " + $title) end')
+
+          for filename in \
+              DRNAS_INTEGRATED_0.32.0_DIO_1.zip \
+              DRNAS_INTEGRATED_0.32.0_DIO_2.zip \
+              DRNAS_GIT_MIGRATION_KIT.zip; do
+            asset_id=$(jq -er --arg name "$filename" '
+              [.[] | select(.state == "uploaded" and .name == $name)] |
+              if length == 1 then .[0].id
+              else error("Nedostaje datoteka u nacrtu: " + $name) end' <<< "$assets")
+            echo "Preuzimam $filename"
+            gh api "repos/$GITHUB_REPOSITORY/releases/assets/$asset_id" \
+              -H 'Accept: application/octet-stream' > "$input/$filename"
+          done
+
+          (
+            cd "$input"
+            printf '%s\n' \
+              '5b714f999ff74f3f847c5581a8a4d77a34459d9ea72227e25ced6a2acc234923  DRNAS_INTEGRATED_0.32.0_DIO_1.zip' \
+              '18860462fce39460c0d6121cd46841fd8e44902b830a9a313522e9be3e8279bb  DRNAS_INTEGRATED_0.32.0_DIO_2.zip' \
+              '0bad02a4fc2a6e4a526eebc536360fa50e086274ec59c4aba6e3dcaf4816c9b3  DRNAS_GIT_MIGRATION_KIT.zip' \
+              | sha256sum --check
+          )
+          unzip -q "$input/DRNAS_GIT_MIGRATION_KIT.zip" -d "$input/kit"
+          python migration/prepare.py --base-zips "$input" --kit "$input/kit" --repo "$PWD"
+
+      - name: Provjeri jezgru i zadavanje problema
+        working-directory: drnas
+        run: |
+          python runtime/verify_installation.py
+          python -m pip install -r runtime/requirements.txt
+          python migration/check_task_entrypoint.py -v
+          python runtime/verify_installation.py
+
+      - name: Prenesi jezgru na migracijsku granu
+        id: push
+        working-directory: drnas
+        shell: bash
+        run: |
+          if ! git ls-files --error-unmatch runtime/RELEASE_MANIFEST.json >/dev/null 2>&1; then
+            git lfs install --local
+            git add -f -- runtime research/migration_candidates
+            git -c user.name='github-actions[bot]' \
+                -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+                commit -qm 'Import verified DRNAS 0.41.1 runtime and research archives'
+            git lfs fsck
+            git push origin "HEAD:refs/heads/$MIGRATION_BRANCH"
+          else
+            git lfs fsck
+          fi
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v4
+        with:
+          ref: integration/full-runtime-0411
+          path: verified
+          lfs: true
+          persist-credentials: false
+
+      - name: Provjeri svježi klon s GitHuba
+        working-directory: verified
+        env:
+          IMPORTED_COMMIT: ${{ steps.push.outputs.commit }}
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD)" = "$IMPORTED_COMMIT"
+          git lfs fsck
+          python runtime/verify_installation.py
+          python migration/check_task_entrypoint.py -v
+          python runtime/verify_installation.py
+          test -z "$(git status --porcelain)"
+          printf '%s\n' 'Prijenos i provjera svježeg klona su prošli.' \
+            "Commit: $IMPORTED_COMMIT" \
+            "PR: https://github.com/$GITHUB_REPOSITORY/pull/2" >> "$GITHUB_STEP_SUMMARY"
