@@ -67,6 +67,17 @@ python3 drnas.py --file runtime/developer_kit/examples/autonomous_portfolio.json
 
 Povezani projekti: [DRNAS-SAT](https://github.com/Frane12/DRNAS-SAT) · [AndroidGameTest](https://github.com/Frane12/AndroidGameTest).
 
+## DRNAS MathPhy C++
+
+MathPhy u integraciji 0.41.4 donosi egzaktne polinomske relacije, autonomno traženje zakona očuvanja i certificirana periodička smična strujanja. Pokreće se samostalno ili kroz isti `drnas.py` ulaz.
+
+```sh
+make -C runtime/core/mathphy
+python3 drnas.py --file runtime/developer_kit/examples/mathphy.json --seconds 20
+```
+
+[Formati zadataka, provjera i migracija modula](research/DRNAS_MATHPHY.md).
+
 ## English summary
 
 DRNAS-GENESIS combines structural reasoning, candidate generation, counterexample search, certificate checking and reusable proof memory. The local task controller runs bounded portfolios of supported SAT, mathematics and physics modules with scoped NHC certificates.

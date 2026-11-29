@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'core'))
 from integration.controller import Controller
-from integration import campaign
+from integration import campaign, mathphy
 from integration.runtime import Budget,GENESIS,digest,sha
 from integration.research import modules
 from integration.registered_replay import modules as replay_modules
@@ -17,7 +17,7 @@ from nhc import SUPPORTED,strict_json
 from run_all_research_raw import ENGINES
 VERSION='1.0'
 MAX_INPUT_BYTES=2_000_000
-REFUTATIONS={'AFFINE_FEASIBLE_MODEL','COUNTEREXAMPLE','UNSTABLE','UNSTABLE_ORIGIN','INVARIANT_REFUTED','NOETHER_IDENTITY_REFUTED','VARIATIONAL_SYMMETRY_REFUTED','YM_PAIR_REFUTED','GAUGE_POLYNOMIAL_REFUTED','CHARGE_ASSIGNMENT_REFUTED','SPECTRUM_REFUTED','FULL_MASS_OBSTRUCTED','RG_REQUIREMENT_REFUTED','RG2_SIGN_REFUTED'}
+REFUTATIONS={'POLYNOMIAL_RELATION_REFUTED','POLYNOMIAL_CONSERVATION_REFUTED','AFFINE_FEASIBLE_MODEL','COUNTEREXAMPLE','UNSTABLE','UNSTABLE_ORIGIN','INVARIANT_REFUTED','NOETHER_IDENTITY_REFUTED','VARIATIONAL_SYMMETRY_REFUTED','YM_PAIR_REFUTED','GAUGE_POLYNOMIAL_REFUTED','CHARGE_ASSIGNMENT_REFUTED','SPECTRUM_REFUTED','FULL_MASS_OBSTRUCTED','RG_REQUIREMENT_REFUTED','RG2_SIGN_REFUTED'}
 
 def capabilities():
  return {'bridge_version':VERSION,'integration_version':(ROOT/'INTEGRATION_VERSION').read_text().strip(),
@@ -26,6 +26,7 @@ def capabilities():
  'input':'proposal.schema.json','limits':{'input_bytes':MAX_INPUT_BYTES,'seconds_max':600,'max_portfolio_tasks':300},
  'navier_stokes':{'version':NS_VERSION,'kind':'navier_stokes','max_modes':MAX_MODES,'max_wave_component':MAX_WAVE,'max_order':3,'methods':NS_METHODS},
  'math':{'operations':list(MATH_ENGINES)},
+ 'mathphy':mathphy.capabilities(),
  'ar_dynamics':{'kind':'genesis','engine':'ar_dynamics','goals':['lyapunov','invariants','reduction']},
  'research_replay':sorted(replay_modules()),
  'autonomous':{'kind':'autonomous','core_modes':CORE_MODES,'single_shared_deadline':True,'stops_at_checked_claim':True,'target_claim_optional':True},
@@ -78,6 +79,7 @@ def validate_task(t):
  if k=='ym130_bridge':require(type(t.get('max_shapes',2)) is int and 1<=t.get('max_shapes',2)<=16,'max_shapes must be 1..16')
  if k=='navier_stokes':parse_navier_stokes(t)
  if k=='math':math_request(t.get('task'))
+ if k=='mathphy':mathphy.validate(t)
  if k=='research_replay':
   require(type(t.get('module')) is str and t['module'] in replay_modules(),'Exact research replay id required')
  if k=='autonomous':
@@ -109,7 +111,7 @@ def present(r):
   reply='Istraživačko izvođenje je završilo; rezultat nema dokazni status.' if verdict=='RESEARCH_ONLY' else 'Zadatak nije dao potvrđenu tvrdnju. To ne znači da je tvrdnja netočna.'
   claims=[]
  work=Path(r['work']);evidence=[]
- for name in ('request.json','result.json','proof.json','campaign.json'):
+ for name in ('request.json','result.json','proof.json','candidate.json','certificate.json','campaign.json'):
   f=work/name
   if f.is_file():evidence.append({'name':name,'sha256':sha(f),'bytes':f.stat().st_size})
  result={'verdict':verdict,'raw_status':status,'claims':claims,'reply_hr':reply,'physical_validation':False,
@@ -118,6 +120,7 @@ def present(r):
  'elapsed_s':r.get('elapsed_s'),'integration_version':r.get('integration_version'),
  'limitations':['Dokaz vrijedi samo za scope i pretpostavke pojedine tvrdnje.','Nije potvrđena empirijska valjanost fizikalnog modela.']}
  if 'navier_stokes' in r:result['navier_stokes']=r['navier_stokes']
+ if 'mathphy' in r:result['mathphy']=r['mathphy']
  if 'research_replay' in r:result['research_replay']=r['research_replay']
  if 'autonomy' in r:result['autonomy']=r['autonomy']
  if 'campaign' in r:

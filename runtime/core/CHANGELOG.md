@@ -1,3 +1,9 @@
+## 0.41.4 — DRNAS MathPhy
+
+- Added a C++20 runtime for exact polynomial relations, conservation laws, invariant discovery and periodic Navier–Stokes shear flow.
+- Registered native research tasks in the DRNAS bridge, portfolio and campaign controller.
+- Kept candidate generation and certificate replay in separate processes on the integrated route. Receipts link each checked claim to the exact request and certificate.
+
 ## 0.41.1+ns.1 — Navier–Stokes reconstruction
 
 - Added the integrated periodic Navier–Stokes route, NHC proof verification and checked proof-memory replay.

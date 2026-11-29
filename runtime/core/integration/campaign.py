@@ -11,7 +11,7 @@ from .tasks import check_fields
 MAX_SEEDS = 6
 MAX_SAMPLES = 16
 MAX_CONTROLS = 4
-PROOF_TASKS = ("core", "genesis", "math", "navier_stokes", "ym130_bridge")
+PROOF_TASKS = ("core", "genesis", "math", "navier_stokes", "ym130_bridge", "mathphy")
 PARAMETER = "$parameter"
 RATIONAL = re.compile(r"-?[0-9]{1,7}(?:/[1-9][0-9]{0,6})?")
 CLAIM = re.compile(r"[A-Z][A-Z0-9_]{0,79}")

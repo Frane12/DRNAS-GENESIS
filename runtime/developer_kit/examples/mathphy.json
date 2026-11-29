@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "action": "execute",
+  "user_message": "Istraži zakon očuvanja oscilatora i provjeri periodičko smično strujanje.",
+  "summary": "Egzaktni MathPhy pokusi.",
+  "assumptions": [],
+  "task": {
+    "kind": "portfolio",
+    "tasks": [
+      {
+        "kind": "mathphy",
+        "op": "discover_invariants",
+        "variables": ["q", "p"],
+        "field": [[["1", [0, 1]]], [["-4", [1, 0]]]],
+        "max_degree": 4
+      },
+      {
+        "kind": "mathphy",
+        "op": "periodic_shear",
+        "viscosity": "1/10",
+        "modes": [
+          {"k": [0, 2, 0], "wave": "sin", "amplitude": ["3/2", "0", "0"]},
+          {"k": [0, 0, -3], "wave": "cos", "amplitude": ["-1/7", "0", "0"]}
+        ]
+      }
+    ]
+  }
+}

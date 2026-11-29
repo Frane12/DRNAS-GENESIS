@@ -3,7 +3,7 @@ import csv,json,sqlite3,sys,time,uuid,math
 from pathlib import Path
 from fractions import Fraction
 from .runtime import CORE,GENESIS,INTEGRATION_VERSION,canonical,digest,execute,sha
-from . import autonomy, campaign, registered_replay, research
+from . import autonomy, campaign, mathphy, registered_replay, research
 from .tasks import check_fields, math_request
 sys.path.insert(0,str(GENESIS))
 from nhc import strict_json
@@ -55,6 +55,7 @@ class Controller:
             elif k=='ym130_bridge':r=self.bridge(task,work,budget)
             elif k=='portfolio':r=self.portfolio(task,work,budget)
             elif k=='navier_stokes':r=self.navier_stokes(task,work,budget)
+            elif k=='mathphy':r=mathphy.run(task,work,budget)
             elif k=='math':
                 engine,inner=math_request(task['task'])
                 r=self.prove(engine,inner,work,budget,task.get('memory_only',False))
