@@ -47,7 +47,7 @@ class Controller:
         try:
             if not isinstance(task,dict):raise ValueError('task object required')
             k=task.get('kind')
-            allowed={'core':{'kind','source_text','mode','memory_only'},'genesis':{'kind','engine','task','memory_only','adaptive'},'genesis_research':{'kind','engine','task'},'ym':{'kind','module'},'ym130_bridge':{'kind','max_shapes'},'portfolio':{'kind','tasks','per_task_seconds'}}
+            allowed={'core':{'kind','source_text','mode','memory_only'},'genesis':{'kind','engine','task','memory_only','adaptive'},'genesis_research':{'kind','engine','task'},'ym':{'kind','module'},'ym130_bridge':{'kind','max_shapes'},'portfolio':{'kind','tasks','per_task_seconds'},'navier_stokes':{'kind','viscosity','modes','max_order','memory_only'}}
             if k not in allowed or set(task)-allowed[k]:raise ValueError('unknown task kind or fields')
             if k=='core':
                 t={x:task[x] for x in ('source_text','mode') if x in task};r=self.prove('core_native',t,work,budget,task.get('memory_only',False))
@@ -56,11 +56,23 @@ class Controller:
             elif k=='ym':r=research.run(task['module'],work/'research',budget)
             elif k=='ym130_bridge':r=self.bridge(task,work,budget)
             elif k=='portfolio':r=self.portfolio(task,work,budget)
+            elif k=='navier_stokes':r=self.navier_stokes(task,work,budget)
         except TimeoutError:r.update(status='UNKNOWN',reason='GLOBAL_TIMEOUT')
         except Exception as e:r.update(status='UNKNOWN',reason='ERROR',diagnostic=str(e))
         r.update(integration_version='0.41.1',request_sha256=digest(task),elapsed_s=time.monotonic()-start,work=str(work))
         (work/'result.json').write_text(json.dumps(r,indent=2,ensure_ascii=False,allow_nan=False));self.note(task,r)
         return r
+    def navier_stokes(self,task,work,budget):
+        proof=work/'proof.json'
+        args=['@python','-m','integration.ns_job',str((work/'request.json').resolve()),'--seconds',str(budget.left()*0.95)]
+        if self.memory:
+            args.extend(('--memory',str(self.memory)))
+        stage=execute(args,CORE,budget,work/'proof_stderr.log',stdout=proof)
+        if stage['returncode'] or proof.stat().st_size>8_000_000:
+            raise ValueError('Navier–Stokes worker failed; see proof_stderr.log')
+        receipt=strict_json(proof.read_bytes())
+        receipt['proof_stage']=stage
+        return receipt
     def genesis_research(self,task,work,budget):
         from run_all_research_raw import ENGINES
         from nhc import SUPPORTED

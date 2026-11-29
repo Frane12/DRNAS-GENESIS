@@ -12,7 +12,7 @@ def reject(name,p):
  rec(name,ok)
 kit=Path(__file__).resolve().parent
 load=lambda n:json.loads((kit/'examples'/n).read_text())
-cap=bridge.capabilities();rec('22_nhc_routes',len(cap['nhc_engines'])==22);rec('40_total_routes',len(cap['research_engines'])==40);rec('196_YM_routes',sum(x['runnable'] for x in cap['ym_modules'])==196)
+cap=bridge.capabilities();rec('24_nhc_routes',len(cap['nhc_engines'])==24 and 'navier_stokes' in cap['nhc_engines']);rec('41_genesis_research_routes',len(cap['research_engines'])==41);rec('196_YM_routes',sum(x['runnable'] for x in cap['ym_modules'])==196)
 base=load('core_sat.json')
 for key,value in [('status','PASS'),('certificate',{}),('shell','echo injected'),('out','/tmp/escape'),('seconds',9999)]:
  p=copy.deepcopy(base);p[key]=value;reject('outer_'+key,p)
