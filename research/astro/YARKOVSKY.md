@@ -1,0 +1,2 @@
+# ASTRO-10 — Yarkovsky sensitivity
+Run `python drnas.py --yarkovsky --seconds 600 --out runs/yarkovsky` (g++, numpy, matplotlib). Illustrative transverse acceleration A2*(1 AU/r)^2 at 3e-14 AU/day², nine scenarios, sign changes after flyby as counterfactuals, two tolerances and gravity-only original-engine control. Outputs CSV, PNG, JSON and JPL provenance. Not a thermal model, orbit fit, or actual impact-risk prediction. No validated claims or memory promotion. CLI adapter only.

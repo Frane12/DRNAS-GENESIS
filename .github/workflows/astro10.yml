@@ -1,0 +1,29 @@
+name: ASTRO-10 Yarkovsky sensitivity
+on:
+  push:
+    branches: [main]
+    paths: ['research/astro/yarkovsky*','research/astro/test_yarkovsky.py','.github/workflows/astro10.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  yarkovsky:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy matplotlib
+      - name: Analytic acceleration scaling
+        run: python -m unittest research.astro.test_yarkovsky -v
+      - name: JPL non-gravitational sensitivity
+        run: python drnas.py --yarkovsky --seconds 600 --out runs/yarkovsky
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: astro10-yarkovsky
+          path: runs/yarkovsky/
