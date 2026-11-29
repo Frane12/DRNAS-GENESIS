@@ -1,0 +1,2 @@
+# ASTRO-07 — Planetary defense
+Run `python drnas.py --defense --seconds 600 --out runs/defense`. Six dates, two local axes, both signs, five sampled impulse magnitudes. Target 100000 km geocentric minimum in 2036 and no detected crossing through 2036. Nominal and counterfactual no-impulse controls, fine reruns of qualifying samples. CSV, SVG and JSON. No global optimization, mission design, real threat assessment, or certified clearance. CLI adapter only; internal autonomous controller not registered. No verified claims or memory promotion.

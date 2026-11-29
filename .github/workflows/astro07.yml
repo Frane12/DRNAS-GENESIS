@@ -1,0 +1,28 @@
+name: ASTRO-07 planetary defense
+on:
+  push:
+    branches: [main]
+    paths: ['research/astro/defense*','.github/workflows/astro07.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  defense:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Unit and analytic controls
+        run: python -m unittest research.astro.test_atlas -v
+      - name: JPL counterfactual defense experiment
+        run: python drnas.py --defense --seconds 600 --out runs/defense
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: astro07-defense
+          path: runs/defense/
