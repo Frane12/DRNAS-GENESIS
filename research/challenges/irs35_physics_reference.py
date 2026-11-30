@@ -180,20 +180,21 @@ def patch(state,x,i,n,a,check):
             reference_metrics=meta,correction=detail,screen=screen,physics_audit=audit,
             reference_terms=len(W),full_residual_terms=len(F),envelopes=env,**proof)
         if rows:
-            next_state,carried,end=objective.endpoint_info(W,x,i,n,rows,a.limit,check)
-            info.update(end)
+            from irs37_adaptive_handoff import from_config
+            next_state,carried,end,selected_limit,handoff=from_config(W,x,i,n,rows,a,check)
+            info.update(end,handoff_selection=handoff)
             key=objective.ranking(info)
             if winner is None or key<winner[0]:
                 winner=(key,W,witness,rows,proof,end,next_state,carried,info)
         short={k:info[k] for k in ("candidate","completed","endpoint_H1_error_upper","failure")}
-        if rows:short.update(end)
+        if rows:short.update(end,handoff_selection=handoff)
         tested.append(short)
         print("IRS35_CANDIDATE_RESULT "+json.dumps(short),flush=True)
         if rows and info["tail_gate"]:break
     if winner is None:
         return None,dict(start=i,requested=n,screen=screen,candidates=tested),None
     _,W,witness,rows,proof,end,next_state,carried,info=winner
-    cert=dict(start=i,requested=n,degree=a.degree,limit=a.limit,matrix=M,
+    cert=dict(start=i,requested=n,degree=a.degree,limit=info["handoff_selection"]["selected_limit"],matrix=M,
               policy=a.policy,state_sha256=prev.state_hash(state),incoming_H1=str(x),
               reference=base.encode(W),witness=witness,steps=rows,proof=proof,
               endpoint=end,next_state=prev.state_data(next_state))

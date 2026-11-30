@@ -147,14 +147,15 @@ def patch(state,x,i,n,a,check):
     info=dict(start=i,requested=n,policy=a.policy,reference_metrics=meta,
               reference_terms=len(P),full_residual_terms=len(R),envelopes=env,**proof)
     if not rows:return None,info,None
-    state1,carried,end=objective.endpoint_info(P,x,i,n,rows,a.limit,check)
-    cert=dict(start=i,requested=n,degree=a.degree,limit=a.limit,matrix=M,
+    from irs37_adaptive_handoff import from_config
+    state1,carried,end,selected_limit,handoff=from_config(P,x,i,n,rows,a,check)
+    cert=dict(start=i,requested=n,degree=a.degree,limit=selected_limit,matrix=M,
               policy=a.policy,state_sha256=prev.state_hash(state),incoming_H1=str(x),
               reference=serialized,witness=witness,steps=rows,proof=proof,
               endpoint=end,next_state=prev.state_data(state1))
     result=replay(cert,state,x,i,check)
     assert result==(state1,carried,end["end"])
-    info.update(end,replayed=True)
+    info.update(end,replayed=True,handoff_selection=handoff)
     return result,info,cert
 
 def selftest():
