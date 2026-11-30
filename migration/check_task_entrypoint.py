@@ -641,6 +641,113 @@ class TaskEntrypointTests(unittest.TestCase):
                 self.assertEqual(c["claim"],"NS_PERIODIC_REGULARITY_CERTIFIED")
 
 
+
+    def test_irs_04_observation_hierarchy(self):
+        from fractions import Fraction as Q
+        from math import comb
+        source=ROOT/"research/challenges/DRNAS_IRS_04.json"
+        tasks=json.loads(source.read_text())["task"]["tasks"]
+        sys.path.insert(0,str(RUNTIME/"core"))
+        try:
+            from integration import ns_fourier as ns
+            def heat(u):
+                return {key:tuple(-ns.dot(key[0],key[0])*a for a in v)
+                        for key,v in u.items()}
+            def lift(u):
+                return {(p,ns.dot(p,p),0,phase):v for (p,phase),v in u.items()}
+            def low(u):
+                return {key:v for key,v in u.items() if ns.dot(key[0],key[0])<=1}
+            def jet(task,order):
+                _,_,w=ns.parse(task)
+                jets=[ns.initial(w)]
+                for n in range(order):
+                    terms=[(1,heat(jets[n]))]
+                    for i in range(n+1):
+                        terms.append((comb(n,i),ns.initial(ns.nonlinear(
+                            lift(jets[i]),lift(jets[n-i])))))
+                    jets.append(ns.combine(*terms))
+                return jets
+            def observed(jet):
+                return jet.get(((0,1,0),1),ns.ZERO)[2]
+            def new_task(modes):
+                return {"kind":"navier_stokes","viscosity":1,"max_order":0,"modes":modes}
+            def scalar_mode(m,a):
+                return {"k":[-m,1,0],"wave":"sin","amplitude":[0,0,str(a)]}
+            base=tasks[0]["modes"][0]
+            records=[]
+            responses={}
+            for i,m in enumerate((1,2,3,4,8)):
+                plus,minus=(jet(tasks[2*i+j],max(m,4)) for j in (0,1))
+                mag=lambda w:{k:ns.dot(v,v) for k,v in w.items()}
+                self.assertEqual(mag(plus[0]),mag(minus[0]))
+                self.assertEqual([low(w) for w in plus[:m]],[low(w) for w in minus[:m]])
+                self.assertNotEqual(low(plus[m]),low(minus[m]))
+                expected=Q((-1)**(m+1),2**(m+1))
+                self.assertEqual(observed(plus[m]),expected)
+                self.assertEqual(observed(minus[m]),-expected)
+                responses[m]=[observed(w) for w in plus]
+                records.append({"hidden_distance":m,"first_different_order":m,
+                    "plus_coefficient":str(expected),"minus_coefficient":str(-expected),
+                    "same_modal_magnitudes":True})
+            # With known support and fixed shear, discover observation matrix
+            # from exact basis response; do not feed the inverse to DRNAS.
+            T=[[responses[m][j] for m in range(1,5)] for j in range(1,5)]
+            self.assertTrue(all(T[i][j]==0 for i in range(4) for j in range(i+1,4)))
+            self.assertTrue(all(T[i][i]!=0 for i in range(4)))
+            expected=[Q(2,3),Q(-3,5),Q(7,4),Q(-2)]
+            w=jet(new_task([base]+[scalar_mode(m,a)
+                                   for m,a in enumerate(expected,1)]),4)
+            y=[observed(v) for v in w[1:]]
+            self.assertEqual(y,[sum((a*b for a,b in zip(row,expected)),Q(0)) for row in T])
+            recovered=[]
+            for i in range(4):
+                recovered.append((y[i]-sum((T[i][j]*recovered[j]
+                                           for j in range(i)),Q(0)))/T[i][i])
+            self.assertEqual(recovered,expected)
+            gram=[[str(sum((T[k][i]*T[k][j] for k in range(4)),Q(0)))
+                   for j in range(4)] for i in range(4)]
+            invisible=[jet(tasks[i],8) for i in (10,11)]
+            self.assertNotEqual(invisible[0][0],invisible[1][0])
+            self.assertEqual([low(w) for w in invisible[0]],[low(w) for w in invisible[1]])
+            for idx in (10,11):
+                _,_,w=ns.parse(tasks[idx])
+                self.assertEqual(ns.nonlinear(w,w),{})
+        finally:
+            sys.path.pop(0)
+        # Rank certification through the existing public controller and NHC.
+        rank=self.execute(self.task({"kind":"math","task":{"op":"inertia","matrix":gram}}),seconds=45)
+        self.assertEqual(rank["verdict"],"VERIFIED_CLAIMS")
+        claim=next(c for c in rank["claims"] if c["claim"]=="RATIONAL_MATRIX_INERTIA")
+        self.assertEqual(claim["details"],{"positive":4,"negative":0,"zero":0})
+        with TemporaryDirectory() as directory:
+            proc=subprocess.run([sys.executable,str(ROOT/"drnas.py"),"--file",str(source),
+                                 "--seconds","390","--out",directory],
+                                cwd=directory,capture_output=True,text=True,timeout=420)
+            self.assertEqual(proc.returncode,0,proc.stdout+proc.stderr)
+            result=json.loads(proc.stdout)
+            self.assertEqual(result["verdict"],"BATCH_RESULTS")
+            rows=[]
+            for entry in sorted(result["portfolio"]["results"],key=lambda r:r["input_index"]):
+                i,r=entry["input_index"],entry["result"]
+                self.assertFalse(r["physical_validation"])
+                rows.append({"index":i,"verdict":r["verdict"],"reason":r.get("reason"),
+                             "elapsed_s":r.get("elapsed_s"),
+                             "claims":[c["claim"] for c in r["claims"]]})
+            print("DRNAS_IRS_04 "+json.dumps({"rows":rows,"derivative_collisions":records,
+                  "observation_matrix":[list(map(str,row)) for row in T],
+                  "rank_certificate":claim,"heldout_observations":list(map(str,y)),
+                  "reconstructed_amplitudes":list(map(str,recovered)),
+                  "invisible_control":"IDENTICAL_LOW_JETS_0_THROUGH_8_AND_ZERO_ADVECTION",
+                  "pending":result["portfolio"]["pending"],
+                  "scope":"Exact finite jets of specified smooth initial fields and finite-basis reconstruction. No unrestricted inverse or PDE regularity theorem."},ensure_ascii=False),flush=True)
+            self.assertEqual(result["portfolio"]["pending"],[])
+            self.assertEqual(len(rows),len(tasks))
+            for row in rows[:12]:
+                self.assertEqual(row["verdict"],"VERIFIED_CLAIMS",row)
+                self.assertIn("NS_PLANAR_REDUCTION_VERIFIED",row["claims"])
+            self.assertIn(rows[12]["verdict"],("UNKNOWN","VERIFIED_CLAIMS"))
+            self.assertTrue(all(c=="NS_PERIODIC_REGULARITY_CERTIFIED" for c in rows[12]["claims"]))
+
     def test_irs_02_reconstruction(self):
         from fractions import Fraction as Q
         source = ROOT / "research/challenges/DRNAS_IRS_02.json"
