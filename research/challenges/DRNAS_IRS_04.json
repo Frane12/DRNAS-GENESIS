@@ -1,0 +1,478 @@
+{
+  "schema_version": "1.0",
+  "action": "execute",
+  "user_message": "IRS-04: istraži hijerarhiju vremenskih derivacija niskih Fourierovih modova i njezine granice. Otkrivaj red na kojem se skrivena informacija pojavljuje, verificiraj rekonstrukciju u konačnoj poznatoj bazi, testiraj trajno neopažljive modove i ponovno pokušaj izvorni 3D slučaj.",
+  "summary": "13 zadataka kroz unified CORE, egzaktna rekurzija vremenskih derivacija, sinteza matrice opažanja i neovisni certifikat njenog ranga.",
+  "assumptions": [
+    "Periodički neforsirani nestlačivi NS, ν=1. Prvih 12 ulaza su točna 2D3C polja (tri komponente, neovisna o z).",
+    "Fiksna poznata smična komponenta sin(x)e_y; skrivena pasivna komponenta ±sin(-mx+y)e_z, m=1,2,3,4,8. Opažanje samo modova |k|²≤1.",
+    "Matrica opažanja gradi se egzaktnim računanjem derivacija i provjerava na nezavisnim amplitudama. Injektivnost vrijedi samo na specificiranoj konačnoj bazi uz poznati shear.",
+    "Posljednji par sin(-4x)e_z ne djeluje na niske modove ni kroz advekciju; primjer trajne neopažljivosti. Analitički argument vrijedi za sve t; test konačnih derivacija zaseban.",
+    "Bez promjene fizike. Ne izvodi se opći zaključak o 3D regularnosti iz 2D3C certifikata."
+  ],
+  "task": {
+    "kind": "portfolio",
+    "per_task_seconds": 30,
+    "tasks": [
+      {
+        "kind": "navier_stokes",
+        "viscosity": 1,
+        "max_order": 0,
+        "modes": [
+          {
+            "k": [
+              1,
+              0,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "k": [
+              -1,
+              1,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "navier_stokes",
+        "viscosity": 1,
+        "max_order": 0,
+        "modes": [
+          {
+            "k": [
+              1,
+              0,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "k": [
+              -1,
+              1,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              0,
+              -1
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "navier_stokes",
+        "viscosity": 1,
+        "max_order": 0,
+        "modes": [
+          {
+            "k": [
+              1,
+              0,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "k": [
+              -2,
+              1,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "navier_stokes",
+        "viscosity": 1,
+        "max_order": 0,
+        "modes": [
+          {
+            "k": [
+              1,
+              0,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "k": [
+              -2,
+              1,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              0,
+              -1
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "navier_stokes",
+        "viscosity": 1,
+        "max_order": 0,
+        "modes": [
+          {
+            "k": [
+              1,
+              0,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "k": [
+              -3,
+              1,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "navier_stokes",
+        "viscosity": 1,
+        "max_order": 0,
+        "modes": [
+          {
+            "k": [
+              1,
+              0,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "k": [
+              -3,
+              1,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              0,
+              -1
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "navier_stokes",
+        "viscosity": 1,
+        "max_order": 0,
+        "modes": [
+          {
+            "k": [
+              1,
+              0,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "k": [
+              -4,
+              1,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "navier_stokes",
+        "viscosity": 1,
+        "max_order": 0,
+        "modes": [
+          {
+            "k": [
+              1,
+              0,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "k": [
+              -4,
+              1,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              0,
+              -1
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "navier_stokes",
+        "viscosity": 1,
+        "max_order": 0,
+        "modes": [
+          {
+            "k": [
+              1,
+              0,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "k": [
+              -8,
+              1,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "navier_stokes",
+        "viscosity": 1,
+        "max_order": 0,
+        "modes": [
+          {
+            "k": [
+              1,
+              0,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "k": [
+              -8,
+              1,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              0,
+              -1
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "navier_stokes",
+        "viscosity": 1,
+        "max_order": 0,
+        "modes": [
+          {
+            "k": [
+              1,
+              0,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "k": [
+              -4,
+              0,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "navier_stokes",
+        "viscosity": 1,
+        "max_order": 0,
+        "modes": [
+          {
+            "k": [
+              1,
+              0,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "k": [
+              -4,
+              0,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              0,
+              -1
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "autonomous",
+        "problem": {
+          "kind": "navier_stokes",
+          "viscosity": 1,
+          "modes": [
+            {
+              "k": [
+                0,
+                1,
+                0
+              ],
+              "wave": "sin",
+              "amplitude": [
+                16,
+                0,
+                0
+              ]
+            },
+            {
+              "k": [
+                1,
+                0,
+                0
+              ],
+              "wave": "sin",
+              "amplitude": [
+                0,
+                0,
+                16
+              ]
+            },
+            {
+              "k": [
+                1,
+                1,
+                0
+              ],
+              "wave": "sin",
+              "amplitude": [
+                0,
+                0,
+                -16
+              ]
+            },
+            {
+              "k": [
+                0,
+                0,
+                1
+              ],
+              "wave": "sin",
+              "amplitude": [
+                1,
+                0,
+                0
+              ]
+            }
+          ],
+          "max_order": 3
+        },
+        "target_claim": "NS_PERIODIC_REGULARITY_CERTIFIED"
+      }
+    ]
+  }
+}
