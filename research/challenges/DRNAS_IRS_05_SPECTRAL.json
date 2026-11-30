@@ -1,0 +1,190 @@
+{
+  "schema_version": "1.0",
+  "action": "execute",
+  "user_message": "Egzaktno spektralno analiziraj izvorni UNKNOWN u IRS i NS-GLOBAL: rastavi početnu energiju, enstrofiju, disipaciju, prijenos po ljuskama |k|², izvore novih modova, z-neovisni i z-ovisni dio, vremenske derivacije spektra do 3. reda. Prati veličine B,J i razloge odbijanja dokaznih ograda. Usporedi s ravninskim i prethodno certificiranim 3D kontrolnim poljem. Ne tvrdi da je UNKNOWN singularnost.",
+  "summary": "IRS-05-SPECTRAL: original unmodified 3D stress field; exact shell transfer, newly generated modes, local jets and certificate-bottleneck diagnostics.",
+  "assumptions": [
+    "Periodic unforced incompressible NS on T³, viscosity 1; volume-normalized energy E=||u||²/2 and enstrophy Z=||curl u||².",
+    "Fourier derivatives at t=0, not a time trajectory or finite-time blowup test. No truncation of intermediate convolution.",
+    "B,J and candidate ratios are conservative sufficient-bound diagnostics, not physical instability indicators.",
+    "A planar control and a previously certified scale-separated 3D input are distinct initial conditions. No transfer of their global certificates to the original datum."
+  ],
+  "task": {
+    "kind": "portfolio",
+    "per_task_seconds": 60,
+    "tasks": [
+      {
+        "kind": "autonomous",
+        "problem": {
+          "kind": "navier_stokes",
+          "viscosity": 1,
+          "modes": [
+            {
+              "k": [
+                0,
+                1,
+                0
+              ],
+              "wave": "sin",
+              "amplitude": [
+                16,
+                0,
+                0
+              ]
+            },
+            {
+              "k": [
+                1,
+                0,
+                0
+              ],
+              "wave": "sin",
+              "amplitude": [
+                0,
+                0,
+                16
+              ]
+            },
+            {
+              "k": [
+                1,
+                1,
+                0
+              ],
+              "wave": "sin",
+              "amplitude": [
+                0,
+                0,
+                -16
+              ]
+            },
+            {
+              "k": [
+                0,
+                0,
+                1
+              ],
+              "wave": "sin",
+              "amplitude": [
+                1,
+                0,
+                0
+              ]
+            }
+          ],
+          "max_order": 3
+        },
+        "target_claim": "NS_PERIODIC_REGULARITY_CERTIFIED"
+      },
+      {
+        "kind": "navier_stokes",
+        "viscosity": 1,
+        "modes": [
+          {
+            "k": [
+              0,
+              1,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              16,
+              0,
+              0
+            ]
+          },
+          {
+            "k": [
+              1,
+              0,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              0,
+              16
+            ]
+          },
+          {
+            "k": [
+              1,
+              1,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              0,
+              -16
+            ]
+          }
+        ],
+        "max_order": 3
+      },
+      {
+        "kind": "autonomous",
+        "problem": {
+          "kind": "navier_stokes",
+          "viscosity": 1,
+          "modes": [
+            {
+              "k": [
+                1,
+                0,
+                0
+              ],
+              "wave": "sin",
+              "amplitude": [
+                0,
+                2,
+                0
+              ]
+            },
+            {
+              "k": [
+                0,
+                0,
+                10
+              ],
+              "wave": "sin",
+              "amplitude": [
+                8,
+                0,
+                0
+              ]
+            },
+            {
+              "k": [
+                0,
+                1,
+                10
+              ],
+              "wave": "sin",
+              "amplitude": [
+                8,
+                0,
+                0
+              ]
+            },
+            {
+              "k": [
+                1,
+                0,
+                10
+              ],
+              "wave": "sin",
+              "amplitude": [
+                0,
+                8,
+                0
+              ]
+            }
+          ],
+          "max_order": 3
+        },
+        "target_claim": "NS_PERIODIC_REGULARITY_CERTIFIED"
+      }
+    ]
+  }
+}
