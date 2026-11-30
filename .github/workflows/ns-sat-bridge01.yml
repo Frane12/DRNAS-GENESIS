@@ -1,0 +1,25 @@
+name: NS-SAT BRIDGE01 exact physical relations
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/ns_sat_bridge01.py'
+      - '.github/workflows/ns-sat-bridge01.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-core:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update && sudo apt-get install -y libssl-dev libboost-dev
+      - run: bash runtime/core/build.sh
+      - run: python3 research/challenges/ns_sat_bridge01.py --out ns_sat_results --seconds 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ns-sat-bridge01-evidence
+          path: ns_sat_results/
