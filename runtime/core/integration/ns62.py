@@ -3,6 +3,7 @@ from fractions import Fraction as F
 from math import ceil
 from . import ns61 as t61, ns60, ns_fourier as ns
 VERSION='ns62-local-bootstrap-v1'
+SIGNED_VERSION='ns62-signed-bootstrap-v1'
 PPM=10**6
 RESERVES=(F(1,16), F(1,64))
 REFINEMENTS=(1,2,4,8)
@@ -157,4 +158,38 @@ def search(task,w,check):
                            'refine':refine,'delta':str(delta),'peak_upper_ppm':peak,
                            'intervals':len(trace),'schedule':trace}
                     return proof,attempts
+    return None,attempts
+
+
+def signed_search(task,w,check):
+    """Opt-in signed interval method with replayable cap schedules."""
+    attempts=[]
+    try:
+        for a,b,refine in ((F(0),F(0),4),(F(1),F(0),4),(F(1),F(0),8),(F(1),F(1),4)):
+            ref=ns60.recipe(w,a,b,F(0),'none',check)
+            defect=ns60.direct_defect(ref,check)
+            intervals,comparison=signed_rows(ref,defect,w,refine,check)
+            old=[(t,end,F(row['old_mass']),F(row['old_J']))
+                 for (t,end,m,j),row in zip(intervals,comparison)]
+            for delta in RESERVES:
+                old_peak,old_trace=propagate(old,delta,check)
+                peak,trace=propagate(intervals,delta,check)
+                record={'alpha':str(a),'beta':str(b),'refine':refine,'delta':str(delta),
+                        'old_completed_intervals':len(old_trace),'completed_intervals':len(trace),
+                        'total_intervals':len(intervals),
+                        'old_peak_ppm':old_peak,'signed_peak_ppm':peak,
+                        'mass_improved_intervals':sum(F(x['selected_mass'])<F(x['old_mass']) for x in comparison),
+                        'J_improved_intervals':sum(F(x['selected_J'])<F(x['old_J']) for x in comparison),
+                        'first_interval':comparison[0],
+                        'first_failed_start':str(intervals[len(trace)][0]) if len(trace)<len(intervals) else None}
+                attempts.append(record)
+                if peak is not None:
+                    proof={'method':SIGNED_VERSION,'task_sha256':t61.digest(task),'alpha':str(a),
+                           'beta':str(b),'refine':refine,'delta':str(delta),
+                           'peak_upper_ppm':peak,'intervals':len(trace),'schedule':trace}
+                    return proof,attempts
+    except TimeoutError:
+        attempts.append({'status':'DEADLINE'})
+    except ns.WorkLimit:
+        attempts.append({'status':'FOURIER_WORK_LIMIT'})
     return None,attempts

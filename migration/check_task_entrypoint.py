@@ -1269,5 +1269,75 @@ class TaskEntrypointTests(unittest.TestCase):
             self.assertIn("NS_PLANAR_REDUCTION_VERIFIED",rows[1]["claims"])
             self.assertIn("NS_PERIODIC_REGULARITY_CERTIFIED",rows[2]["claims"])
 
+
+    def test_irs_07_signed_feedback(self):
+        from fractions import Fraction as Q
+        source=ROOT/"research/challenges/DRNAS_IRS_07_SIGNED_FEEDBACK.json"
+        tasks=json.loads(source.read_text())["task"]["tasks"]
+        self.assertEqual({k:v for k,v in tasks[0].items() if k!="method"},
+                         {k:v for k,v in tasks[2].items() if k!="method"})
+        sys.path.insert(0,str(RUNTIME/"core"))
+        try:
+            from integration import ns_fourier as ns, ns62
+            # Deliberate cross-power cancellation: e^-t-e^-2t-t e^-t.
+            # Its value and first derivative vanish at zero.
+            k=(1,0,0)
+            f={(k,1,0,0):(0,Q(1),0),(k,2,0,0):(0,Q(-1),0),
+               (k,1,1,0):(0,Q(-1),0)}
+            self.assertEqual(ns.initial(f),{})
+            self.assertEqual(ns.initial(ns62.time_derivative(f)),{})
+            upper=ns62.signed_interval_norm(f,Q(0),Q(1,64),False)
+            self.assertLess(upper,Q(1,500))
+            # Regression samples only; the Taylor theorem in the operator
+            # gives the rigorous enclosure throughout the interval.
+            for i in range(17):
+                t=Q(i,1024)
+                self.assertLessEqual(ns62.signed_interval_norm(f,t,t,False),upper)
+            print("DRNAS_IRS_07_CANCELLATION "+json.dumps({
+                "value_at_zero":"0","derivative_at_zero":"0",
+                "interval":["0","1/64"],"norm_upper":str(upper)}),flush=True)
+        finally:
+            sys.path.pop(0)
+        with TemporaryDirectory() as directory:
+            proc=subprocess.run([sys.executable,str(ROOT/"drnas.py"),"--file",str(source),
+                                 "--seconds","360","--out",directory],
+                                cwd=directory,capture_output=True,text=True,timeout=390)
+            self.assertEqual(proc.returncode,0,proc.stdout+proc.stderr)
+            result=json.loads(proc.stdout)
+            self.assertEqual(result["verdict"],"BATCH_RESULTS")
+            self.assertEqual(result["portfolio"]["pending"],[])
+            work=Path(result["local_work_directory"])
+            rows=[]
+            for item in sorted(result["portfolio"]["results"],key=lambda x:x["input_index"]):
+                i,r=item["input_index"],item["result"]
+                self.assertFalse(r["physical_validation"])
+                receipt=json.loads((work/f"item_{i:03}"/"result.json").read_text())
+                report=receipt.get("navier_stokes",{})
+                attempts=report.get("attempts",[])
+                if i<2:
+                    for a in attempts:
+                        if "first_interval" in a:
+                            x=a["first_interval"]
+                            self.assertLessEqual(Q(x["selected_mass"]),Q(x["old_mass"]))
+                            self.assertLessEqual(Q(x["selected_J"]),Q(x["old_J"]))
+                rows.append({"index":i,"verdict":r["verdict"],"reason":r.get("reason"),
+                             "elapsed_s":r.get("elapsed_s"),"attempts":attempts,
+                             "claims":r["claims"]})
+            print("DRNAS_IRS_07_SIGNED_FEEDBACK "+json.dumps({"rows":rows,
+                "scope":"Signed interval bounds and replayed scoped bootstrap; no claim for open inputs."},
+                ensure_ascii=False),flush=True)
+            self.assertEqual(len(rows),3)
+            for row in (rows[0],rows[2]):
+                self.assertIn(row["verdict"],("UNKNOWN","VERIFIED_CLAIMS"))
+            control=rows[1]
+            self.assertEqual(control["verdict"],"VERIFIED_CLAIMS",control)
+            c=next(c["certificate"] for c in control["claims"] if
+                   c["claim"]=="NS_PERIODIC_REGULARITY_CERTIFIED")
+            self.assertEqual(c["method"],"signed_bootstrap")
+            self.assertTrue(self.assess("navier_stokes",tasks[1],c))
+            modified=deepcopy(c)
+            modified["proof"]["schedule"][0]["peak_ppm"]+=1
+            self.assertFalse(self.assess("navier_stokes",tasks[1],modified))
+
 if __name__ == "__main__":
     unittest.main()
