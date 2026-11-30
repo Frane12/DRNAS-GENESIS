@@ -25,7 +25,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        worker: ${{ fromJSON(github.event_name == 'pull_request' && '["RELATION-GATE05","CROSS-THEORY","REALIZABILITY03"]' || '["AUTO"]') }}
+        worker: ${{ fromJSON(github.event_name == 'pull_request' && '["DB06-CONTROL","DB06-CYCLIC","DB06-REFINE","IRS06-CONTROL","IRS06-HARD"]' || '["AUTO"]') }}
     env:
       OMP_NUM_THREADS: '1'
       OPENBLAS_NUM_THREADS: '1'
@@ -71,7 +71,8 @@ jobs:
         if: always()
         run: |
           if test -f ns_orchestrator_results/worker.log; then
-            grep -E '^NS_(ORCH03|ORCH04|ORCH05|CROSS|05)_(SUMMARY|FIELD|WITNESS|CONDITIONAL|SAMPLED|RELATION)' ns_orchestrator_results/worker.log || true
+            grep -E '^NS_(ORCH03|ORCH04|ORCH05|ORCH06|CROSS|05)_(SUMMARY|FIELD|WITNESS|CONDITIONAL|SAMPLED|RELATION|DB_STEP|DB_SUMMARY|IRS_GATE)' ns_orchestrator_results/worker.log || true
+            grep -E '^IRS36_(SUMMARY|PATCH)' ns_orchestrator_results/worker.log || true
           fi
       - uses: actions/upload-artifact@v4
         if: always()
