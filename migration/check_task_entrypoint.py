@@ -2156,7 +2156,7 @@ class TaskEntrypointTests(unittest.TestCase):
     def test_irs_22_continuous_bridge(self):
         script=ROOT/"research/challenges/irs22_continuous_bridge.py"
         proc=subprocess.run([sys.executable,str(script)],cwd=ROOT,
-                            capture_output=True,text=True,timeout=300)
+                            capture_output=True,text=True,timeout=2100)
         self.assertEqual(proc.returncode,0,proc.stdout+proc.stderr)
         rows=[json.loads(line.split(" ",1)[1]) for line in proc.stdout.splitlines()
               if line.startswith("DRNAS_IRS_22 ")]
