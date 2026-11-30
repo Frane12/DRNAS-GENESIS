@@ -108,3 +108,33 @@ Normalization leaves the time integral invariant.
 This ceiling controls possible positive accumulation. Its sign does not
 establish damping. Extending through [0.139,0.150], and validating the late
 Fourier smallness criterion at t=4, require longer continuous estimates.
+
+## Analytic sign check on the starting field
+
+For the supplied family with positive A and B, all initial maxima of q are
+(0,π,π) and (π,π,0) modulo 2π. This follows by saturating the simultaneous
+componentwise bounds on ω, namely A, 2A+B and A. At both points
+q₀=(2A²+(2A+B)²)/2. Write g₁ and g₂ for the ball-average multipliers at
+|k|²=1 and 2. Direct differentiation of the four sine modes shows that
+the initial value of a_R at ν=1 is
+
+    [A³(2−3g₁+g₂) − A²B(1−g₂) − (9A²+5AB+B²)] / q₀.
+
+The final parenthesis is minus ω·Δω. To reproduce a sign enclosure using
+rationals, take l=(333/848)² and h=(22/56)², which enclose R².
+For m=1,2 use 1−mh/10 ≤ g_m ≤ 1−ml/10+(mh)²/280. These follow by averaging
+the second- and fourth-degree Taylor bounds on cosine over the ball.
+The expression decreases in g₁ and increases in g₂.
+
+| A, B | Rationally enclosed initial value (rounded outwards) |
+| --- | ---: |
+| 128, 1 | [−2.366, −2.336] |
+| 32, 16 | [−2.851, −2.844] |
+| 1024, 1 | [2.154, 2.380] |
+
+For the hard datum both maxima have strictly negative values. Smooth local
+existence and compactness imply negativity persists for some positive time:
+any sequence of maximizers at times decreasing to zero has subsequential
+limits among the two initial maximizing points. This argument gives no
+quantitative negative-sign duration. The replayed quantitative bound above
+allows both signs during its full interval.
