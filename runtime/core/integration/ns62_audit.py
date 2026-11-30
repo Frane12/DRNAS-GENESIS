@@ -6,14 +6,17 @@ from . import ns62,ns61,ns60,ns_fourier as ns
 def audit(task,cert,trace):
     try:
         if set(cert)!={'method','task_sha256','alpha','beta','refine','delta','peak_upper_ppm','intervals','schedule'}:return False
-        if cert['task_sha256']!=ns61.digest(task) or cert['method']!=ns62.VERSION:return False
+        version=ns62.SIGNED_VERSION if task.get('method')=='signed_bootstrap' else ns62.VERSION
+        if cert['task_sha256']!=ns61.digest(task) or cert['method']!=version:return False
         if type(trace) is not list or len(trace)>512 or any(type(cert[k]) is not int for k in ('refine','peak_upper_ppm','intervals')):return False
         _,order,w=ns.parse(task)
         a,b,d=(ns.rational(cert[k]) for k in ('alpha','beta','delta'))
         if order!=3 or d not in ns62.RESERVES or not ns60.valid_recipe(a,b,F(0),'none'):return False
         ref=ns60.recipe(w,a,b,F(0),'none')
         if ns.initial(ref)!=ns.initial(w) or any(ns.dot(k,v) for (k,_,_,_),v in ref.items()):return False
-        rows=ns62.rows(ref,ns60.direct_defect(ref),w,cert['refine'])
+        defect=ns60.direct_defect(ref)
+        rows=(ns62.signed_rows(ref,defect,w,cert['refine'])[0]
+              if version==ns62.SIGNED_VERSION else ns62.rows(ref,defect,w,cert['refine']))
         if len(rows)!=len(trace) or len(trace)!=cert['intervals']:return False
         x=F(0);mx=0
         for (start,end,m,j),record in zip(rows,trace):
