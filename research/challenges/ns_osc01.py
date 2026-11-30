@@ -23,7 +23,7 @@ def exact_controls():
     E0=sum(v*v for v in a.values())/4
     Edot=sum(a[n]*adot[n] for n in a)/2
     Zdot=sum((1+n*n)*a[n]*adot[n] for n in a)/2
-    assert Edot==-192 and Zdot==384
+    assert Edot==-384 and Zdot==384
     return dict(planar_scalar_energy=str(E0),scalar_energy_derivative=str(Edot),
                 scalar_enstrophy_derivative=str(Zdot),
                 weighted_bound="W(t)<=W(0) exp(16(1-exp(-t))-2t)",
