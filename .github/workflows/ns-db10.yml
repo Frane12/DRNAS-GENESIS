@@ -1,0 +1,44 @@
+name: NS-DB10 Taylor shell barrier and infinite tail
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/ns_db10_taylor_shells.py'
+      - 'research/challenges/DRNAS_NS_DB10.md'
+      - '.github/workflows/ns-db10.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {id: control, method: shell, case: shear, ratio: '1/10', K: 2, L: 3, orders: '3', H: 32}
+          - {id: r225, method: shell, case: cyclic, ratio: '9/4', K: 6, L: 8, orders: '5', H: 64}
+          - {id: r250, method: shell, case: cyclic, ratio: '5/2', K: 6, L: 8, orders: '5', H: 64}
+          - {id: r250fine, method: shell, case: cyclic, ratio: '5/2', K: 8, L: 10, orders: '5', H: 64}
+          - {id: r300, method: shell, case: cyclic, ratio: '3', K: 6, L: 8, orders: '5', H: 128}
+          - {id: r300fine, method: shell, case: cyclic, ratio: '3', K: 8, L: 10, orders: '5', H: 128}
+          - {id: scalar250, method: scalar, case: cyclic, ratio: '5/2', K: 8, L: 10, orders: '5', H: 64}
+          - {id: scalar300, method: scalar, case: cyclic, ratio: '3', K: 8, L: 10, orders: '5', H: 128}
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0 gmpy2
+      - run: python -m py_compile research/challenges/ns_db10_taylor_shells.py
+      - run: python research/challenges/ns_db10_taylor_shells.py --method ${{ matrix.method }} --case ${{ matrix.case }} --ratio ${{ matrix.ratio }} --K ${{ matrix.K }} --L ${{ matrix.L }} --orders ${{ matrix.orders }} --H ${{ matrix.H }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: db10-${{ matrix.id }}
+          path: ns_db10.json
