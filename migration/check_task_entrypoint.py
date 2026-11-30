@@ -1621,5 +1621,79 @@ class TaskEntrypointTests(unittest.TestCase):
                 bad=deepcopy(c);bad["proof"]["schedule"][1]["initial_bounds"]=["1","1"]
                 self.assertFalse(self.assess("navier_stokes",tasks[row["index"]],bad))
 
+    def test_irs_12_signed_energy_matrix(self):
+        from fractions import Fraction as Q
+        source=ROOT/"research/challenges/DRNAS_IRS_12_SIGNED_MATRIX.json"
+        tasks=json.loads(source.read_text())["task"]["tasks"]
+        sys.path.insert(0,str(RUNTIME/"core"))
+        try:
+            from integration import ns62,ns_fourier as ns,ns60
+            # Independent explicit multiplication of the signed numerator.
+            for p,k,a in [((1,1,0),(1,2,0),(2,0,-1)),((2,1,1),(1,0,1),(1,-1,2)),
+                          ((1,0,0),(0,1,0),(1,1,2)),((0,0,1),(1,1,1),(1,-1,2))]:
+                r=tuple(k[i]-p[i] for i in range(3))
+                k2,p2=ns.dot(k,k),ns.dot(p,p)
+                self.assertEqual(ns.dot(r,a),0)
+                P,Qp=ns62.energy_projection(k),ns62.energy_projection(p)
+                c=(k2-p2)*ns.dot(a,p)
+                N=[[c*(i==j)+k2*a[i]*r[j]+p2*r[i]*a[j] for j in range(3)] for i in range(3)]
+                exact=sum(sum(P[i][l]*N[l][m]*Qp[m][j] for l in range(3) for m in range(3))**2
+                          for i in range(3) for j in range(3))/Q(4*k2*p2)
+                self.assertEqual(ns62.energy_pair_squared(k,p,r,a),exact)
+            _,_,u=ns.parse(tasks[0])
+            _,_,v=ns.parse({"kind":"navier_stokes","viscosity":1,"modes":[
+                {"k":[1,1,0],"wave":"sin","amplitude":[1,-1,2]},
+                {"k":[0,1,1],"wave":"cos","amplitude":[2,1,-1]},
+                {"k":[3,1,0],"wave":"sin","amplitude":[1,-3,2]},
+                {"k":[0,2,3],"wave":"cos","amplitude":[1,3,-2]}]})
+            linear=ns.initial(ns.combine((1,ns60.nonlinear(u,v)),(1,ns60.nonlinear(v,u))))
+            V=ns.initial(v)
+            H1=sum(ns.dot(k,k)*ns.dot(a,a) for (k,p),a in V.items())
+            H2=sum(ns.dot(k,k)**2*ns.dot(a,a) for (k,p),a in V.items())
+            production=sum(ns.dot(k,k)*ns.dot(a,linear.get((k,p),ns.ZERO)) for (k,p),a in V.items())
+            out=[]
+            for M in (1,2):
+                ref=ns62.renewal_lift(ns.initial(u))
+                interval=ns62.energy_matrix_interval(ns62.energy_matrix_coefficients(ref,{},M),Q(1,128),M)
+                L,H,C,mu=ns62.energy_matrix_rate(interval,M,Q(1,2))
+                self.assertLessEqual(production-H2/2,mu*H1)
+                out.append({"split":M,"matrix":[[str(L),str(C)],[str(C),str(H)]],
+                            "mu":str(mu),"old_rate":str(interval[-2]*128)})
+            print("DRNAS_IRS_12_LOCAL "+json.dumps({"initial_operator":out,"sample_production":str(production),
+                "sample_h1_squared":str(H1),"scope":"Exact algebraic block check and finite energy sample."}),flush=True)
+        finally:
+            sys.path.pop(0)
+        with TemporaryDirectory() as directory:
+            proc=subprocess.run([sys.executable,str(ROOT/"drnas.py"),"--file",str(source),
+                                  "--seconds","300","--out",directory],
+                                 cwd=directory,capture_output=True,text=True,timeout=330)
+            self.assertEqual(proc.returncode,0,proc.stdout+proc.stderr)
+            result=json.loads(proc.stdout)
+            self.assertEqual(result["verdict"],"BATCH_RESULTS")
+            self.assertEqual(result["portfolio"]["pending"],[])
+            work=Path(result["local_work_directory"]);rows=[]
+            for item in sorted(result["portfolio"]["results"],key=lambda x:x["input_index"]):
+                i,r=item["input_index"],item["result"]
+                self.assertFalse(r["physical_validation"])
+                receipt=json.loads((work/f"item_{i:03}"/"result.json").read_text())
+                report=receipt.get("navier_stokes",{})
+                rows.append({"index":i,"verdict":r["verdict"],"reason":r.get("reason"),
+                             "elapsed_s":r.get("elapsed_s"),"attempts":report.get("attempts",[]),
+                             "claims":r["claims"]})
+            print("DRNAS_IRS_12_SIGNED_MATRIX "+json.dumps({"rows":rows,"irs10_best_reached":"17/512",
+                "irs11_best_reached":"21/1024","scope":"Signed quadratic form upper bound, full residual and tail required."}),flush=True)
+            self.assertEqual(len(rows),3)
+            for row in rows:self.assertIn(row["verdict"],("UNKNOWN","VERIFIED_CLAIMS"))
+            self.assertEqual(rows[2]["verdict"],"VERIFIED_CLAIMS",rows[2])
+            for row in rows:
+                if row["verdict"]!="VERIFIED_CLAIMS":continue
+                c=next(c["certificate"] for c in row["claims"] if c["claim"]=="NS_PERIODIC_REGULARITY_CERTIFIED")
+                self.assertEqual(c["method"],"energy_matrix_bootstrap")
+                self.assertTrue(self.assess("navier_stokes",tasks[row["index"]],c))
+                bad=deepcopy(c);bad["proof"]["schedule"][0]["mu_upper"]="-1000"
+                self.assertFalse(self.assess("navier_stokes",tasks[row["index"]],bad))
+                bad=deepcopy(c);bad["proof"]["schedule"][0]["next_bound"]="1"
+                self.assertFalse(self.assess("navier_stokes",tasks[row["index"]],bad))
+
 if __name__ == "__main__":
     unittest.main()

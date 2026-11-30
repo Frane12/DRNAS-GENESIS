@@ -8,6 +8,7 @@ STRAIN_VERSION='ns62-strain-h1-v1'
 ADAPTIVE_VERSION='ns62-adaptive-h1-v1'
 RENEWAL_VERSION='ns62-renewal-h1-v1'
 MATRIX_VERSION='ns62-matrix-h1-v1'
+ENERGY_MATRIX_VERSION='ns62-signed-energy-matrix-v1'
 STRAIN_CAP=F(1,16)
 STRAIN_REFINEMENTS=(8,16,32,64)
 PPM=10**6
@@ -807,5 +808,201 @@ def matrix_search(task,w,check):
         except ns.WorkLimit:
             attempts.append({'degree':degree,'mode_limit':limit,'max_step':str(max_step),'split':M,
                              'completed_stages':len(trace),'reached':str(t),'carried_bounds':list(map(str,x)),
+                             'last_interval':trace[-1] if trace else None,'status':'FOURIER_WORK_LIMIT'})
+    return None,attempts
+
+
+# IRS-12: signed symmetric energy operator and rigorous infinite complement.
+ENERGY_MATRIX_POLICIES=((4,32,F(1,128),1),(4,32,F(1,128),2),(3,24,F(1,128),1))
+
+@lru_cache(maxsize=8192)
+def energy_projection(k):
+    s=ns.dot(k,k)
+    if not s:raise ValueError("zero wavevector")
+    return tuple(tuple(F(i==j)-F(k[i]*k[j],s) for j in range(3)) for i in range(3))
+
+def energy_pair_squared(k,p,r,a):
+    """Squared Frobenius norm of one projected real numerator.
+
+    The normalized symmetric H1 block is -i N/(2 |k||p|).
+    The numerator combines both directions BEFORE taking any norm.
+    The imaginary reference phase obeys the same real numerator formula.
+    """
+    k2,p2=ns.dot(k,k),ns.dot(p,p)
+    if not k2 or not p2:raise ValueError("zero wavevector")
+    if tuple(k[i]-p[i] for i in range(3))!=r or ns.dot(r,a):
+        raise ValueError("inconsistent shift")
+    P,Q=energy_projection(k),energy_projection(p)
+    c=(k2-p2)*ns.dot(a,p)
+    # P N Q = c P Q + k²(Pa)(Qr)^T + p²(Pr)(Qa)^T.
+    pa=tuple(ns.dot(row,a) for row in P);pr=tuple(ns.dot(row,r) for row in P)
+    qa=tuple(ns.dot(row,a) for row in Q);qr=tuple(ns.dot(row,r) for row in Q)
+    # Frobenius inner products of projected rank-one terms.
+    pq2=1+F(ns.dot(k,p)**2,k2*p2)
+    result=(c*c*pq2+k2*k2*ns.dot(pa,pa)*ns.dot(qr,qr)
+            +p2*p2*ns.dot(pr,pr)*ns.dot(qa,qa)
+            +2*c*k2*sum((pa[i]*ns.dot(Q[i],qr) for i in range(3)),F(0))
+            +2*c*p2*sum((pr[i]*ns.dot(Q[i],qa) for i in range(3)),F(0))
+            +2*k2*p2*ns.dot(pa,pr)*ns.dot(qr,qa))
+    if result<0:raise ArithmeticError("negative projected Frobenius square")
+    return result/(4*k2*p2)
+
+def energy_matrix_coefficients(ref,defect,M,check=lambda:None):
+    """All signed low-low and low-high blocks plus analytic high-high bound.
+
+    Each coefficient at a given r,h combines real and imaginary components
+    in a squared Frobenius norm. Every crossing is enumerated from its low
+    endpoint. The high-high operator is controlled by the full strain bound.
+    """
+    from collections import defaultdict
+    low=matrix_low_modes(M);lowset=set(low)
+    grouped=defaultdict(lambda:[ns.ZERO,ns.ZERO])
+    high=defaultdict(F);force=defaultdict(F);old=defaultdict(F)
+    for (r,rate,h,phase),a in ref.items():
+        check()
+        if rate:raise ValueError("expected polynomial")
+        grouped[r,h][phase]=a
+        s=ns.dot(r,r);root=ns60.sqrt_upper(s);norm=ns60.sqrt_upper(ns.dot(a,a))
+        high[h]+=(root+F(s,M+1))*norm
+        old[h]+=(root+s)*norm
+    ll=defaultdict(lambda:defaultdict(F))
+    lh=defaultdict(lambda:defaultdict(F))
+    hl=defaultdict(lambda:defaultdict(F))
+    for (r,h),(a,b) in grouped.items():
+        check()
+        for p in low:
+            k=tuple(p[i]+r[i] for i in range(3))
+            if not any(k):continue
+            z=ns60.sqrt_upper(energy_pair_squared(k,p,r,a)+energy_pair_squared(k,p,r,b))
+            if not z:continue
+            if k in lowset:
+                ll[h][p]+=z
+            else:
+                lh[h][p]+=z;hl[h][k]+=z
+    for (k,r,h,p),a in defect.items():
+        check()
+        if r:raise ValueError("expected polynomial defect")
+        force[h]+=ns.dot(k,k)*ns.dot(a,a)
+    return ll,lh,hl,dict(high),dict(old),{h:ns60.sqrt_upper(v) for h,v in force.items()}
+
+def energy_matrix_interval(coeff,dt,M):
+    """Uniform row bounds on the local interval, retaining mode-wise diffusion."""
+    if dt<=0:raise ValueError("nonpositive interval")
+    ll,lh,hl,high,old,force=coeff
+    def rows(src):
+        out={}
+        for h,row in src.items():
+            for k,v in row.items():
+                out[k]=out.get(k,F(0))+v*dt**h
+        return {k:t61.up(v) for k,v in out.items()}
+    l=rows(ll);u=rows(lh);v=rows(hl)
+    cross=ns60.sqrt_upper(max(u.values(),default=F(0))*max(v.values(),default=F(0)))
+    Ghi=t61.up(sum((v*dt**h for h,v in high.items()),F(0)))
+    Gold=t61.up(sum((v*dt**(h+1)/(h+1) for h,v in old.items()),F(0)))
+    mass=t61.up(sum((v*dt**(h+1)/(h+1) for h,v in force.items()),F(0)))
+    return l,cross,Ghi,Gold,mass
+
+def energy_matrix_rate(interval,M,d):
+    low,cross,Ghi,Gold,mass=interval
+    L=max((low.get(k,F(0))-d*ns.dot(k,k) for k in matrix_low_modes(M)))
+    H=Ghi-d*(M+1)**2
+    # Exact 2x2 symmetric eigenvalue formula, rounded upward.
+    mu=t61.up((L+H+ns60.sqrt_upper((L-H)**2+4*cross*cross))/2)
+    return L,H,cross,mu
+
+def energy_matrix_step(x,t,end,interval,q,M,N):
+    if end<=t or q not in ADAPTIVE_CAPS or type(N) is not int or N not in ADAPTIVE_SPLITS:
+        return None
+    params=adaptive_parameters(q,N)
+    if params is None:return None
+    d,extra=params
+    low,cross,Ghi,Gold,mass=interval
+    if x+mass>=q:return None
+    L,H,C,mu=energy_matrix_rate(interval,M,d)
+    dt=end-t;rate=t61.up(mu+extra)
+    g=t61.up(max(F(0),rate)*dt)
+    e=exp_upper(g)
+    if e is None:return None
+    peak=t61.up((x+mass)*e)
+    # Preserve the sign of the logarithmic norm at the endpoint.
+    decay=t61.expneg(max(F(0),-rate)*dt)[1]
+    endpoint=t61.up((x*decay+mass)*e)
+    # Intersect the two sufficient bounds; if the old interval is valid,
+    # it independently bounds the same norm, with the same q and split.
+    oldrow=adaptive_step(x,t,end,mass,Gold,q,N)
+    if oldrow is not None:
+        peak=min(peak,F(oldrow['peak']))
+        endpoint=min(endpoint,F(oldrow['endpoint']))
+    if not peak<q:return None
+    return {'kind':'energy_matrix_renewal','start':str(t),'end':str(end),
+            'initial_bound':str(x),'cap':str(q),'split':N,'reserve':str(d),
+            'extra_rate':str(extra),'matrix':[[str(L),str(C)],[str(C),str(H)]],
+            'mu_upper':str(mu),'rate_upper':str(rate),'mass':str(mass),
+            'old_growth':str(Gold),'peak':str(peak),'endpoint':str(endpoint),
+            'scalar_peak':oldrow['peak'] if oldrow is not None else None}
+
+def energy_matrix_choose(x,t,end,interval,M,check=lambda:None):
+    best=None;score=None
+    for q in ADAPTIVE_CAPS:
+        if q<=x+interval[-1]:continue
+        for N in ADAPTIVE_SPLITS:
+            check()
+            row=energy_matrix_step(x,t,end,interval,q,M,N)
+            if row is None:continue
+            s=(F(row['endpoint']),F(row['peak']),q,N)
+            if score is None or s<score:best,score=row,s
+    return best
+
+def energy_matrix_search(task,w,check):
+    attempts=[]
+    for degree,limit,max_step,M in ENERGY_MATRIX_POLICIES:
+        trace=[];t=F(0);x=F(0);state=ns.initial(w);failure=None
+        try:
+            for stage in range(RENEWAL_MAX_STAGES+1):
+                check()
+                if stage>=2 and renewal_h1(state)<4:
+                    m,g=renewal_tail(state,check)
+                    row=renewal_choose(x,t,None,m,g,check)
+                    if row is not None:
+                        row.update(kind='heat_tail',initial_bound=str(x))
+                        trace.append(row)
+                        attempts.append({'degree':degree,'mode_limit':limit,'max_step':str(max_step),
+                            'matrix_split':M,'completed_stages':stage,'reached':'infinity','last_interval':row})
+                        return {'method':ENERGY_MATRIX_VERSION,'task_sha256':t61.digest(task),'degree':degree,
+                                'mode_limit':limit,'max_step':str(max_step),'matrix_split':M,
+                                'intervals':len(trace),'schedule':trace},attempts
+                if stage==RENEWAL_MAX_STAGES:
+                    failure={'reason':'STAGE_LIMIT','start':str(t)};break
+                ref,defect=renewal_recipe(state,degree,limit,check)
+                coeff=energy_matrix_coefficients(ref,defect,M,check);best=None
+                for j in range(6):
+                    dt=max_step/2**j;end=t+dt
+                    interval=energy_matrix_interval(coeff,dt,M)
+                    row=energy_matrix_choose(x,t,end,interval,M,check)
+                    if row is None:continue
+                    nxt,jump=renewal_endpoint(ref,dt,limit,check)
+                    carried=t61.up(F(row['endpoint'])+jump)
+                    if carried>=max(ADAPTIVE_CAPS):continue
+                    row.update(jump=str(jump),next_bound=str(carried),reference_terms=len(ref),
+                               residual_terms=len(defect),next_modes=len(nxt))
+                    best=(row,nxt,carried,end);break
+                if best is None:
+                    failure={'reason':'NO_SIGNED_ENERGY_CAP_CLOSED','start':str(t),
+                             'initial_bound':str(x),'mass_at_smallest_step':str(interval[-1]),
+                             'old_growth_at_smallest_step':str(interval[-2])}
+                    break
+                row,state,x,t=best;trace.append(row)
+            attempts.append({'degree':degree,'mode_limit':limit,'max_step':str(max_step),'matrix_split':M,
+                             'completed_stages':len(trace),'reached':str(t),'carried_bound':str(x),
+                             'matrix_better_rows':sum(r['scalar_peak'] is None or F(r['peak'])<F(r['scalar_peak']) for r in trace),
+                             'last_interval':trace[-1] if trace else None,'failure':failure})
+        except TimeoutError:
+            attempts.append({'degree':degree,'mode_limit':limit,'max_step':str(max_step),'matrix_split':M,
+                             'completed_stages':len(trace),'reached':str(t),'carried_bound':str(x),
+                             'last_interval':trace[-1] if trace else None,'status':'DEADLINE'})
+            break
+        except ns.WorkLimit:
+            attempts.append({'degree':degree,'mode_limit':limit,'max_step':str(max_step),'matrix_split':M,
+                             'completed_stages':len(trace),'reached':str(t),'carried_bound':str(x),
                              'last_interval':trace[-1] if trace else None,'status':'FOURIER_WORK_LIMIT'})
     return None,attempts
