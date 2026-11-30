@@ -111,7 +111,7 @@ def describe(rows):
     return {'initial_stretch_to_dissipation':float(ratio[0]),'final_stretch_to_dissipation':float(ratio[-1]),
             'peak_time_sample':float(t[peak]),'downcrossings':crossings,
             'initial_growth_and_later_decay_sampled':bool(rates[0]>0 and 0<peak<len(t)-1 and z[-1]<z[peak] and crossings),
-            'initial_amplitude_threshold_estimate':float(rows[0]['diss']/rows[0]['stretch']) if rows[0]['stretch']>0 else None,
+            'initial_relative_amplitude_threshold_estimate':float(rows[0]['diss']/rows[0]['stretch']) if rows[0]['stretch']>0 else None,
             'integrated_stretch_over_initial_Z':rows[-1]['integral_stretch']/z[0],
             'integrated_diss_over_initial_Z':rows[-1]['integral_diss']/z[0],
             'sampled_integral_omega_max':float(np.sum((omega[1:]+omega[:-1])*.5*np.diff(t))),
