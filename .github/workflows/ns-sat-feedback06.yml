@@ -1,0 +1,25 @@
+name: NS-SAT FEEDBACK06 combined physical feedback
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/ns_sat_feedback06.py'
+      - '.github/workflows/ns-sat-feedback06.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-feedback:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update && sudo apt-get install -y libssl-dev libboost-dev
+      - run: bash runtime/core/build.sh
+      - run: python3 research/challenges/ns_sat_feedback06.py --out nsfb06_results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nsfb06-evidence
+          path: nsfb06_results/
