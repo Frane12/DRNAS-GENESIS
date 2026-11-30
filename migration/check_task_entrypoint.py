@@ -2152,5 +2152,20 @@ class TaskEntrypointTests(unittest.TestCase):
                 bad=deepcopy(c);bad["proof"]["mode_limit"]=31
                 self.assertFalse(self.assess("navier_stokes",tasks[row["index"]],bad))
 
+
+    def test_irs_19_free_continuous_barrier(self):
+        script=ROOT/"research/challenges/irs19_continuous_free_barrier.py"
+        proc=subprocess.run([sys.executable,str(script)],cwd=ROOT,
+                            capture_output=True,text=True,timeout=300)
+        self.assertEqual(proc.returncode,0,proc.stdout+proc.stderr)
+        rows=[json.loads(line.split(" ",1)[1]) for line in proc.stdout.splitlines()
+              if line.startswith("DRNAS_IRS_19 ")]
+        self.assertEqual(len(rows),3)
+        self.assertEqual([r["index"] for r in rows],[0,1,2])
+        for row in rows:
+            self.assertIn(row["verdict"],("UNKNOWN","REPLAYED_SCOPED_CERTIFICATE"))
+            self.assertEqual(row["certificate"] is not None,row["verdict"]=="REPLAYED_SCOPED_CERTIFICATE")
+        print(proc.stdout,flush=True)
+
 if __name__ == "__main__":
     unittest.main()
