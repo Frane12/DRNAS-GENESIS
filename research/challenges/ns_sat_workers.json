@@ -1,0 +1,206 @@
+[
+  {
+    "id": "R3-COVER",
+    "sha": "e3b13cf48e41eb8833d2609df57be28b69bec35f",
+    "scope": "whole-space sufficient inequalities; not coverage of all data",
+    "args": [
+      "research/challenges/ns_r3_controlled_cover.py",
+      "--out",
+      "runs"
+    ],
+    "seconds": 120,
+    "deps": "none",
+    "native": false,
+    "outputs": [
+      "runs"
+    ]
+  },
+  {
+    "id": "SAT-BRIDGE",
+    "sha": "9500792b0391e5f67dad67153a40d081472110e3",
+    "scope": "finite encoded physical relations",
+    "args": [
+      "research/challenges/ns_sat_bridge01.py",
+      "--out",
+      "ns_sat_results",
+      "--seconds",
+      "10"
+    ],
+    "seconds": 900,
+    "deps": "none",
+    "native": true,
+    "outputs": [
+      "ns_sat_results"
+    ]
+  },
+  {
+    "id": "SAT-DYNAMICS",
+    "sha": "9500792b0391e5f67dad67153a40d081472110e3",
+    "scope": "exact finite periodic trajectories and jets",
+    "args": [
+      "research/challenges/ns_sat_dynamics02.py",
+      "--out",
+      "ns_dynamics_results"
+    ],
+    "seconds": 1200,
+    "deps": "none",
+    "native": true,
+    "outputs": [
+      "ns_dynamics_results"
+    ]
+  },
+  {
+    "id": "SAT-DISCOVERY",
+    "sha": "9500792b0391e5f67dad67153a40d081472110e3",
+    "scope": "finite Taylor jets, training and holdout",
+    "args": [
+      "research/challenges/ns_sat_dynamics03.py",
+      "--out",
+      "ns03_results",
+      "--train",
+      "48",
+      "--holdout",
+      "24"
+    ],
+    "seconds": 2400,
+    "deps": "none",
+    "native": true,
+    "outputs": [
+      "ns03_results"
+    ]
+  },
+  {
+    "id": "IRS36",
+    "sha": "2f811b73d838de2134c71670ab306353c6624998",
+    "scope": "specified unforced periodic initial datum only",
+    "args": [
+      "research/challenges/irs36_bulk_adaptive.py",
+      "--case",
+      "0",
+      "--route",
+      "balanced",
+      "--matrix",
+      "2",
+      "--window",
+      "32",
+      "--goal",
+      "2048",
+      "--seconds",
+      "9600",
+      "--attempt-seconds",
+      "720",
+      "--out",
+      "runs"
+    ],
+    "seconds": 10000,
+    "deps": "runtime",
+    "native": false,
+    "outputs": [
+      "runs"
+    ]
+  },
+  {
+    "id": "IRS37",
+    "sha": "37679f982b7396b9413a1957f1617b2690137250",
+    "scope": "specified periodic datum, adaptive handoff",
+    "args": [
+      "research/challenges/irs36_bulk_adaptive.py",
+      "--case",
+      "0",
+      "--route",
+      "taylor",
+      "--matrix",
+      "2",
+      "--window",
+      "16",
+      "--handoff-policy",
+      "adaptive",
+      "--handoff-max",
+      "88",
+      "--goal",
+      "2048",
+      "--seconds",
+      "9600",
+      "--attempt-seconds",
+      "720",
+      "--out",
+      "runs"
+    ],
+    "seconds": 10000,
+    "deps": "runtime",
+    "native": false,
+    "outputs": [
+      "runs"
+    ]
+  },
+  {
+    "id": "DB10",
+    "sha": "1c04254a6fa5c4534ad44a350d13b74be4c2a5e1",
+    "scope": "periodic Taylor shells and infinite-tail bound for specified datum",
+    "args": [
+      "research/challenges/ns_db10_taylor_shells.py",
+      "--method",
+      "shell",
+      "--case",
+      "cyclic",
+      "--ratio",
+      "3",
+      "--K",
+      "6",
+      "--L",
+      "8",
+      "--orders",
+      "5",
+      "--H",
+      "128"
+    ],
+    "seconds": 5000,
+    "deps": "numeric-exact",
+    "native": false,
+    "outputs": [
+      "ns_db10.json"
+    ]
+  },
+  {
+    "id": "SELF-ATTENUATION",
+    "sha": "296a3f72674606956f58af8194101c0b483b1472",
+    "scope": "numerical signed feedback diagnostic, not proof",
+    "args": [
+      "research/challenges/ns_self_attenuation.py",
+      "--case",
+      "irs",
+      "--n",
+      "32",
+      "--dt",
+      "0.001",
+      "--out",
+      "runs"
+    ],
+    "seconds": 1500,
+    "deps": "numeric",
+    "native": false,
+    "outputs": [
+      "runs"
+    ]
+  },
+  {
+    "id": "MHD-HARM",
+    "sha": "d2f6a91ed915486053375c895c95d650e9fd29f0",
+    "scope": "MHD numerical analogy only, not unforced NS theorem",
+    "args": [
+      "research/challenges/ns_mhd_harmonic.py",
+      "--case",
+      "cyclic",
+      "--direction",
+      "axial",
+      "--out",
+      "runs"
+    ],
+    "seconds": 8500,
+    "deps": "numeric",
+    "native": false,
+    "outputs": [
+      "runs"
+    ]
+  }
+]
