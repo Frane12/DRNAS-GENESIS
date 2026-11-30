@@ -5,6 +5,7 @@ from . import ns61 as t61, ns60, ns_fourier as ns
 VERSION='ns62-local-bootstrap-v1'
 SIGNED_VERSION='ns62-signed-bootstrap-v1'
 STRAIN_VERSION='ns62-strain-h1-v1'
+ADAPTIVE_VERSION='ns62-adaptive-h1-v1'
 STRAIN_CAP=F(1,16)
 STRAIN_REFINEMENTS=(8,16,32,64)
 PPM=10**6
@@ -289,5 +290,108 @@ def strain_search(task,w,check):
             attempts.append({'alpha':str(a),'beta':str(b),'refine':refine,
                              'completed_intervals':len(trace),
                              'reached':trace[-1]['end'] if trace else '0',
+                             'status':'FOURIER_WORK_LIMIT'})
+    return None,attempts
+
+
+# IRS-09. Frequency splitting and cap selection use exact rational arithmetic.
+# Existing strain_bootstrap and its replay contract remain unchanged.
+from functools import lru_cache
+ADAPTIVE_SPLITS=(0,1,2,4,8,16)
+ADAPTIVE_CAPS=tuple(map(F,('1/16','3/32','1/8','3/16','1/4','3/8','1/2','3/4','1','3/2','2','3','4')))
+
+@lru_cache(None)
+def adaptive_constants(M):
+    """A_M²=sum_{0<|k|_inf<=M}|k|^-2, B_M² bounds the complementary sum |k|^-4."""
+    if type(M) is not int or M not in ADAPTIVE_SPLITS:
+        raise ValueError("frequency split")
+    from collections import Counter
+    N=M or 8
+    counts=Counter(i*i+j*j+k*k for i in range(-N,N+1)
+                   for j in range(-N,N+1) for k in range(-N,N+1) if i or j or k)
+    # Round each positive shell contribution upward to avoid large denominators.
+    def upper(power):
+        return sum((F(ceil(F(n*10**8,s**power)),10**8) for s,n in counts.items()),F(0))
+    tail=F(24,N)+F(2,3*N**3)
+    return (F(0),ns60.sqrt_upper(upper(2)+tail)) if M==0 else (upper(1),ns60.sqrt_upper(tail))
+
+@lru_cache(None)
+def adaptive_parameters(q,M):
+    """Return positive dissipation reserve d and extra linear growth c*q²."""
+    A2,B=adaptive_constants(M)
+    slack=1-B*q
+    if slack<=0:return None
+    if M==0:return slack,F(0)
+    d=slack/2
+    return d,A2*q*q/(4*d)
+
+def adaptive_step(x,t,end,m,g,q,M):
+    if q not in ADAPTIVE_CAPS or type(M) is not int or M not in ADAPTIVE_SPLITS:
+        return None
+    params=adaptive_parameters(q,M)
+    if params is None:return None
+    d,extra=params
+    if end is None:
+        if extra:return None
+        dt=None
+        growth=g
+    else:
+        dt=end-t
+        if dt<=0:return None
+        growth=t61.up(g+extra*dt)
+    e=exp_upper(growth)
+    if e is None:return None
+    peak=t61.up((x+m)*e)
+    if not peak<q:return None
+    endpoint=peak if dt is None else t61.up((x*t61.expneg(d*dt)[1]+m)*e)
+    return {'start':str(t),'end':str(end) if end is not None else 'infinity',
+            'mass':str(m),'growth':str(g),'cap':str(q),'split':M,
+            'reserve':str(d),'extra_rate':str(extra),'peak':str(peak),
+            'endpoint':str(endpoint)}
+
+def adaptive_search(task,w,check):
+    attempts=[]
+    for a,b,refine in ((F(0),F(0),8),(F(1),F(0),16),(F(1),F(1),16),(F(1),F(1),32)):
+        trace=[];x=F(0);failure=None
+        try:
+            ref=ns60.recipe(w,a,b,F(0),'none',check)
+            defect=ns60.direct_defect(ref,check)
+            if ns.initial(ref)!=ns.initial(w) or any(ns.dot(k,v) for (k,_,_,_),v in ref.items()):
+                raise ArithmeticError("invalid reference")
+            for t,end,m,g,old_m,old_g in strain_rows(ref,defect,w,refine,check):
+                check();best=None;score=None
+                for q in ADAPTIVE_CAPS:
+                    if q<=x+m:continue
+                    for M in ADAPTIVE_SPLITS:
+                        check()
+                        row=adaptive_step(x,t,end,m,g,q,M)
+                        if row is None:continue
+                        s=(F(row['endpoint']),F(row['peak']),q,M)
+                        if score is None or s<score:best,score=row,s
+                if best is None:
+                    failure={'start':str(t),'end':str(end) if end is not None else 'infinity',
+                             'initial_bound':str(x),'mass':str(m),'growth':str(g),
+                             'reason':'NO_ADAPTIVE_CAP_CLOSED'}
+                    break
+                trace.append(best);x=F(best['endpoint'])
+            attempts.append({'alpha':str(a),'beta':str(b),'refine':refine,
+                             'completed_intervals':len(trace),
+                             'reached':trace[-1]['end'] if trace else '0',
+                             'max_cap':str(max((F(r['cap']) for r in trace),default=F(0))),
+                             'max_peak':str(max((F(r['peak']) for r in trace),default=F(0))),
+                             'split_counts':{str(M):sum(r['split']==M for r in trace) for M in ADAPTIVE_SPLITS},
+                             'last_interval':trace[-1] if trace else None,'failure':failure})
+            if failure is None and trace and trace[-1]['end']=='infinity':
+                return {'method':ADAPTIVE_VERSION,'task_sha256':t61.digest(task),
+                        'alpha':str(a),'beta':str(b),'refine':refine,
+                        'intervals':len(trace),'schedule':trace},attempts
+        except TimeoutError:
+            attempts.append({'alpha':str(a),'beta':str(b),'refine':refine,
+                             'completed_intervals':len(trace),'reached':trace[-1]['end'] if trace else '0',
+                             'status':'DEADLINE'})
+            break
+        except ns.WorkLimit:
+            attempts.append({'alpha':str(a),'beta':str(b),'refine':refine,
+                             'completed_intervals':len(trace),'reached':trace[-1]['end'] if trace else '0',
                              'status':'FOURIER_WORK_LIMIT'})
     return None,attempts
