@@ -203,7 +203,7 @@ def serialize(v):
     if v is None:return None
     return {k:str(x) if isinstance(x,F) else x for k,x in v.items()}
 
-def run(K,H,scale,steps,lam,N,stride,helper,out,replay):
+def run(K,H,scale,steps,lam,N,stride,helper,out,replay,proposal=None):
     assert 1<=K<=12 and lam in (4,16,64) and 1<=H<=16384
     assert N in (24,32,48) and 1<=stride<=32
     out.mkdir(parents=True,exist_ok=True)
@@ -215,7 +215,7 @@ def run(K,H,scale,steps,lam,N,stride,helper,out,replay):
     gate=old.tail_gate(B,ks,l,x,tail_const)
     success=dict(time="0",**gate) if gate["gate"]!="UNKNOWN" else None
     anchors=points=fallbacks=0
-    itr=(np.load(out/f"step_{i:04d}.npy",allow_pickle=False) for i in range(steps)) if replay else base.propose(K,H,scale,steps)
+    itr=(np.load(out/f"step_{i:04d}.npy",allow_pickle=False) for i in range(steps)) if replay else (base.propose(K,H,scale,steps) if proposal is None else proposal)
     for i,c in enumerate(itr):
         assert np.array_equal(c[0],B)
         if not replay:np.save(out/f"step_{i:04d}.npy",c,allow_pickle=False)
