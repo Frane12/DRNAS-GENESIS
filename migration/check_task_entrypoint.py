@@ -1420,5 +1420,57 @@ class TaskEntrypointTests(unittest.TestCase):
                     bad["proof"]["schedule"][0]["peak"]="1"
                 self.assertFalse(self.assess("navier_stokes",tasks[row["index"]],bad))
 
+
+    def test_ns_feedback_01_signed_growth(self):
+        """Issue #45: exact sign/scale falsification and full-PDE continuation attempts."""
+        from fractions import Fraction as Q
+        source=ROOT/"research/challenges/DRNAS_IRS_08_STRAIN.json"
+        base=json.loads(source.read_text())["task"]["tasks"][0]
+        rows=[]
+        for scale in (Q(1), Q(-1), Q(3,4), Q(4,5), Q(1,256)):
+            task=deepcopy(base)
+            for mode in task["modes"]:
+                mode["amplitude"]=[str(scale*Q(a)) for a in mode["amplitude"]]
+            with TemporaryDirectory() as directory:
+                proc=subprocess.run([sys.executable,str(ROOT/"drnas.py"),"--seconds","65","--out",directory,
+                                     "--",self.task(task)],cwd=directory,capture_output=True,text=True,timeout=80)
+                self.assertEqual(proc.returncode,0,proc.stdout+proc.stderr)
+                r=json.loads(proc.stdout)
+                report=r.get("navier_stokes",{})
+                d=report.get("diagnostics",{})
+                self.assertTrue(d, r.get("reason"))
+                s=Q(d["initial_nonlinear_enstrophy_rate"])
+                visc=Q(d["initial_viscous_enstrophy_rate"])
+                e=Q(d["enstrophy"])
+                self.assertEqual(s,2048*scale**3)
+                self.assertEqual(visc,-1537*scale**2)
+                self.assertEqual(e,Q(1025,2)*scale**2)
+                self.assertEqual(Q(d["enstrophy_rate"]),s+visc)
+                self.assertFalse(r["physical_validation"])
+                self.assertIn(r["verdict"],("UNKNOWN","VERIFIED_CLAIMS"))
+                if r["verdict"]=="VERIFIED_CLAIMS":
+                    c=next(c["certificate"] for c in r["claims"] if c["claim"]=="NS_PERIODIC_REGULARITY_CERTIFIED")
+                    self.assertTrue(self.assess("navier_stokes",task,c))
+                else:
+                    self.assertFalse(r["claims"])
+                attempts=report.get("attempts",[])
+                rows.append({"scale":str(scale),"enstrophy":str(e),"stretching":str(s),
+                             "viscous":str(visc),"initial_rate":str(s+visc),
+                             "log_enstrophy_rate":str((s+visc)/e),
+                             "verdict":r["verdict"],"reason":r.get("reason"),
+                             "reached":[a.get("reached") for a in attempts]})
+                print("DRNAS_NS_FEEDBACK_01_ROW "+json.dumps(rows[-1]),flush=True)
+        self.assertGreater(Q(rows[0]["initial_rate"]),0)
+        self.assertLess(Q(rows[1]["initial_rate"]),0)
+        self.assertLess(Q(rows[2]["initial_rate"]),0)
+        self.assertGreater(Q(rows[3]["initial_rate"]),0)
+        self.assertEqual(rows[-1]["verdict"],"VERIFIED_CLAIMS")
+        print("DRNAS_NS_FEEDBACK_01 "+json.dumps({"rows":rows,
+            "exact_positive_scale_threshold":"1537/2048",
+            "instantaneous_monotone_enstrophy":"REFUTED_ON_PERIODIC_DATA",
+            "global_3d_regular":"UNKNOWN",
+            "scope":"Initial signed exact Fourier rates and separately verified periodic continuation certificates; not R3, not a universal bound."}),flush=True)
+
+
 if __name__ == "__main__":
     unittest.main()
