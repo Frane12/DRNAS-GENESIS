@@ -47,14 +47,14 @@ class Taylor:
         v=int(x*y+self.bias)
         assert v>=0 and v.bit_length()<=128*self.n
         return np.frombuffer(v.to_bytes(16*self.n,'little'),dtype='<u8').reshape(2*self.p+1,self.block,2),bound
-    def residual(self,cs,H):
+    def residual(self,cs,H,shell_cut=None):
         s=self.s
         for c in cs:s.check(c)
         packed=[self.pack(cs,i) for i in range(3)]
         products={(i,j):self.product(packed[i],packed[j]) for i in range(3) for j in range(i,3)}
         full=[[[int(x) for x in v.ravel()] for v in np.pad(c,s.pad)] for c in cs]
         zero=[[0]*self.block for _ in range(3)]
-        norms=[]
+        norms=[];shell_rows=[];energy_rows=[]
         for d in range(2*self.p+1):
             tensors={}
             for ij,(words,bound) in products.items():
@@ -63,7 +63,7 @@ class Taylor:
                 tensors[ij]=vals
             curr=full[d] if d<=self.p else zero
             nxt=full[d+1] if d<self.p else zero
-            total=0;modes=0
+            total=0;modes=0;bands=[0]*(shell_cut+1) if shell_cut is not None else None;energy_sq=0
             for ix,(k,a) in enumerate(zip(s.coords,s.full_k2)):
                 if not a:
                     assert all(curr[i][ix]==nxt[i][ix]==0 for i in range(3))
@@ -80,8 +80,16 @@ class Taylor:
                 if sq:
                     modes+=1
                     total+=root_up(sq,D**4*a**3)
+                    if bands is not None:
+                        v=root_up(sq,D**4*a**2)
+                        bands[min(shell_cut,math.isqrt(a-1))]+=v
+                        energy_sq+=v*v
             norms.append((F(total,P),modes))
+            if bands is not None:
+                shell_rows.append(tuple(F(v,P) for v in bands))
+                energy_rows.append(F(root_up(energy_sq,P*P),P))
         V=sum(s.norms(c,D,False) for c in cs)
+        if shell_cut is not None:return V,norms,shell_rows,energy_rows
         return V,norms
     def control(self):
         s=self.s;s.control()
