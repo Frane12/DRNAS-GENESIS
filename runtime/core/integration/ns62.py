@@ -9,6 +9,7 @@ ADAPTIVE_VERSION='ns62-adaptive-h1-v1'
 RENEWAL_VERSION='ns62-renewal-h1-v1'
 MATRIX_VERSION='ns62-matrix-h1-v1'
 ENERGY_MATRIX_VERSION='ns62-signed-energy-matrix-v1'
+TRIAD_VERSION='ns62-vorticity-triad-v1'
 STRAIN_CAP=F(1,16)
 STRAIN_REFINEMENTS=(8,16,32,64)
 PPM=10**6
@@ -953,7 +954,7 @@ def energy_matrix_choose(x,t,end,interval,M,check=lambda:None):
             if score is None or s<score:best,score=row,s
     return best
 
-def energy_matrix_search(task,w,check):
+def energy_matrix_search(task,w,check,triad=False):
     attempts=[]
     for degree,limit,max_step,M in ENERGY_MATRIX_POLICIES:
         trace=[];t=F(0);x=F(0);state=ns.initial(w);failure=None
@@ -968,7 +969,7 @@ def energy_matrix_search(task,w,check):
                         trace.append(row)
                         attempts.append({'degree':degree,'mode_limit':limit,'max_step':str(max_step),
                             'matrix_split':M,'completed_stages':stage,'reached':'infinity','last_interval':row})
-                        return {'method':ENERGY_MATRIX_VERSION,'task_sha256':t61.digest(task),'degree':degree,
+                        return {'method':TRIAD_VERSION if triad else ENERGY_MATRIX_VERSION,'task_sha256':t61.digest(task),'degree':degree,
                                 'mode_limit':limit,'max_step':str(max_step),'matrix_split':M,
                                 'intervals':len(trace),'schedule':trace},attempts
                 if stage==RENEWAL_MAX_STAGES:
@@ -978,7 +979,8 @@ def energy_matrix_search(task,w,check):
                 for j in range(6):
                     dt=max_step/2**j;end=t+dt
                     interval=energy_matrix_interval(coeff,dt,M)
-                    row=energy_matrix_choose(x,t,end,interval,M,check)
+                    row=(triad_choose(x,t,end,interval,M,check) if triad else
+                         energy_matrix_choose(x,t,end,interval,M,check))
                     if row is None:continue
                     nxt,jump=renewal_endpoint(ref,dt,limit,check)
                     carried=t61.up(F(row['endpoint'])+jump)
@@ -995,6 +997,8 @@ def energy_matrix_search(task,w,check):
             attempts.append({'degree':degree,'mode_limit':limit,'max_step':str(max_step),'matrix_split':M,
                              'completed_stages':len(trace),'reached':str(t),'carried_bound':str(x),
                              'matrix_better_rows':sum(r['scalar_peak'] is None or F(r['peak'])<F(r['scalar_peak']) for r in trace),
+                             **({'triad_rows':sum(r['kind']=='triad_renewal' for r in trace),
+                                 'max_extra_rate':str(max((F(r['extra_rate']) for r in trace),default=F(0)))} if triad else {}),
                              'last_interval':trace[-1] if trace else None,'failure':failure})
         except TimeoutError:
             attempts.append({'degree':degree,'mode_limit':limit,'max_step':str(max_step),'matrix_split':M,
@@ -1006,3 +1010,127 @@ def energy_matrix_search(task,w,check):
                              'completed_stages':len(trace),'reached':str(t),'carried_bound':str(x),
                              'last_interval':trace[-1] if trace else None,'status':'FOURIER_WORK_LIMIT'})
     return None,attempts
+
+
+# IRS-13: exact signed triad ledger and an analytic bound for every triad,
+# including the infinite high-frequency complement.
+TRIAD_SPLITS=(0,1,2,4,6,8,12,16,24,32)
+
+def triad_ledger(state,M=1,check=lambda:None):
+    """Exact signed nonlinear modal energy exchange, grouped by triad.
+
+    Each record combines a closed wavevector triple and its conjugate.
+    Projection can be removed in the energy pairing with the solenoidal
+    target. Nonzero phase terms use the existing Fourier convolution sign.
+    This finite ledger diagnoses a supplied state, not unknown PDE modes.
+    """
+    from collections import defaultdict
+    groups=defaultdict(lambda:defaultdict(F))
+    for (p,ph),a in state.items():
+        check()
+        for (q,ps),b in state.items():
+            k=tuple(p[i]+q[i] for i in range(3))
+            if k==ns.ZERO:continue
+            factor=ns.dot(a,q)
+            if not factor:continue
+            j=(ph+ps-1)%4
+            target=state.get((k,j%2))
+            if target is None:continue
+            val=(-factor if j>=2 else factor)*ns.dot(b,target)
+            if not val:continue
+            tri=tuple(sorted((p,q,tuple(-i for i in k))))
+            reverse=tuple(sorted(tuple(-i for i in r) for r in tri))
+            key=min(tri,reverse);wave=max(k,tuple(-i for i in k))
+            groups[key][wave]+=val
+    records=[]
+    for key,transfers in sorted(groups.items()):
+        if sum(transfers.values())!=0:
+            raise ArithmeticError("triad kinetic energy does not close")
+        if not any(transfers.values()):continue
+        records.append({'waves':[list(k) for k in key],
+                        'high_legs':sum(band(k,M) for k in key),
+                        'nonplanar':any(k[2] for k in key),
+                        'transfers':[{'k':list(k),'energy_rate':str(v)}
+                                     for k,v in sorted(transfers.items())],
+                        'energy_sum':'0',
+                        'h1_production':str(sum(ns.dot(k,k)*v for k,v in transfers.items()))})
+    return records
+
+@lru_cache(None)
+def triad_constants(M):
+    """Return B_M (high velocity l-infinity), C_M (mixed vorticity triads).
+
+    Finite squared wave sums through cube radius 32 plus an analytic
+    cell-integral exterior tail. No actual Fourier modes are dropped.
+    """
+    from collections import Counter
+    if type(M) is not int or M not in TRIAD_SPLITS:
+        raise ValueError("triad split")
+    K=32;counts=Counter()
+    for i in range(K+1):
+        for j in range(K+1):
+            for k in range(K+1):
+                if max(i,j,k)<=M:continue
+                counts[i*i+j*j+k*k]+=(2 if i else 1)*(2 if j else 1)*(2 if k else 1)
+    finite=sum((F(ceil(F(n*10**10,s*s)),10**10) for s,n in counts.items()),F(0))
+    # Each unit cell centered at |k|_inf>K lies outside radius K+1/2.
+    # |x| <= (1+1/(K+1)) |k| throughout that cell. Integrate |x|^-4
+    # outside that sphere, using pi < 22/7.
+    tail=F(88,7)/(K+F(1,2))*(1+F(1,K+1))**4
+    n=(2*M+1)**3-1
+    B=ns60.sqrt_upper(finite+tail)
+    C=ns60.sqrt_upper(F(n,4))+ns60.sqrt_upper(F(5*n,8))
+    return B,C
+
+@lru_cache(None)
+def triad_parameters(q,N):
+    B,C=triad_constants(N)
+    d=1-B*q
+    if d<=0:return None
+    return d,C*q
+
+def triad_step(x,t,end,interval,q,M,N):
+    """H1 bound with the all-high triads paid by viscosity, mixed by X³."""
+    if end<=t or q not in ADAPTIVE_CAPS or type(N) is not int or N not in TRIAD_SPLITS:
+        return None
+    params=triad_parameters(q,N)
+    if params is None:return None
+    d,extra=params
+    low,cross,Ghi,Gold,mass=interval
+    if x+mass>=q:return None
+    L,H,C,mu=energy_matrix_rate(interval,M,d)
+    dt=end-t;rate=t61.up(mu+extra)
+    e=exp_upper(t61.up(max(F(0),rate)*dt))
+    if e is None:return None
+    peak=t61.up((x+mass)*e)
+    decay=t61.expneg(max(F(0),-rate)*dt)[1]
+    endpoint=t61.up((x*decay+mass)*e)
+    oldrow=adaptive_step(x,t,end,mass,Gold,q,N) if N in ADAPTIVE_SPLITS else None
+    if oldrow is not None:
+        peak=min(peak,F(oldrow['peak']))
+        endpoint=min(endpoint,F(oldrow['endpoint']))
+    if not peak<q:return None
+    B,mixed=triad_constants(N)
+    previous=adaptive_parameters(q,N) if N in ADAPTIVE_SPLITS else None
+    return {'kind':'triad_renewal','start':str(t),'end':str(end),
+            'initial_bound':str(x),'cap':str(q),'split':N,'reserve':str(d),
+            'extra_rate':str(extra),'high_B':str(B),'mixed_C':str(mixed),
+            'old_extra_same_split':str(previous[1]) if previous is not None else None,
+            'matrix':[[str(L),str(C)],[str(C),str(H)]],
+            'mu_upper':str(mu),'rate_upper':str(rate),'mass':str(mass),
+            'old_growth':str(Gold),'peak':str(peak),'endpoint':str(endpoint),
+            'scalar_peak':oldrow['peak'] if oldrow is not None else None}
+
+def triad_choose(x,t,end,interval,M,check=lambda:None):
+    # Preserve the established IRS-12 option on exactly the same reference.
+    best=energy_matrix_choose(x,t,end,interval,M,check)
+    score=(F(best['endpoint']),F(best['peak'])) if best is not None else None
+    for q in ADAPTIVE_CAPS:
+        if q<=x+interval[-1]:continue
+        for N in TRIAD_SPLITS:
+            check()
+            row=triad_step(x,t,end,interval,q,M,N)
+            if row is None:continue
+            s=(F(row['endpoint']),F(row['peak']))
+            if score is None or s<=score:best,score=row,s
+    return best

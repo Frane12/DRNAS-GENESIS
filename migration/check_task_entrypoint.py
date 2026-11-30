@@ -1695,5 +1695,101 @@ class TaskEntrypointTests(unittest.TestCase):
                 bad=deepcopy(c);bad["proof"]["schedule"][0]["next_bound"]="1"
                 self.assertFalse(self.assess("navier_stokes",tasks[row["index"]],bad))
 
+    def test_irs_13_nonlinear_triads(self):
+        from fractions import Fraction as Q
+        source=ROOT/"research/challenges/DRNAS_IRS_13_TRIADS.json"
+        tasks=json.loads(source.read_text())["task"]["tasks"]
+        sys.path.insert(0,str(RUNTIME/"core"))
+        try:
+            from integration import ns62,ns_fourier as ns,ns60
+            _,_,w=ns.parse(tasks[0]);initial=ns.initial(w)
+            ref,defect=ns62.renewal_recipe(initial,3,24)
+            next_state,jump=ns62.renewal_endpoint(ref,Q(1,128),24)
+            def prod(state):
+                w=ns62.renewal_lift(state)
+                b=ns.initial(ns60.nonlinear(w,w))
+                return sum(ns.dot(k,k)*ns.dot(v,b.get((k,p),ns.ZERO)) for (k,p),v in state.items())
+            rows=[]
+            for label,state in (("initial",initial),("reference_t_1_128",next_state)):
+                ledger=ns62.triad_ledger(state,1)
+                total=prod(state)
+                self.assertEqual(sum((Q(r["h1_production"]) for r in ledger),Q(0)),total)
+                self.assertTrue(all(r["energy_sum"]=="0" for r in ledger))
+                if label=="initial":
+                    self.assertEqual(total,1024)
+                    bymode={}
+                    for r in ledger:
+                        for v in r["transfers"]:
+                            k=tuple(v["k"]);bymode[k]=bymode.get(k,Q(0))+Q(v["energy_rate"])
+                    self.assertEqual(bymode[(1,0,0)],-1024)
+                    self.assertEqual(bymode[(1,1,0)],1024)
+                else:
+                    self.assertTrue(any(r["nonplanar"] for r in ledger))
+                X=ns62.renewal_h1(state)
+                bounds=[]
+                for M in (0,1,2,4,8,16):
+                    high={key:v for key,v in state.items() if ns62.band(key[0],M)}
+                    hh=prod(high)
+                    B,C=ns62.triad_constants(M)
+                    Y2=sum(ns.dot(k,k)**2*ns.dot(v,v) for (k,p),v in high.items())
+                    Xh=ns62.renewal_h1(high)
+                    self.assertLessEqual(abs(total-hh),C*X**3)
+                    self.assertLessEqual(abs(hh),B*Xh*Y2)
+                    bounds.append({"split":M,"high_production":str(hh),
+                                   "mixed_production":str(total-hh),"B":str(B),"C":str(C)})
+                strongest=sorted(ledger,key=lambda r:abs(Q(r["h1_production"])),reverse=True)
+                rows.append({"state":label,"active_triads":len(ledger),
+                             "nonplanar_triads":sum(r["nonplanar"] for r in ledger),
+                             "h1_production":str(total),"energy_sum":"0",
+                             "enstrophy_rate":str(2*total),"strongest":strongest[:8],
+                             "split_bounds":bounds})
+            constants=[]
+            q=Q(3,4)
+            for M in ns62.TRIAD_SPLITS:
+                B,C=ns62.triad_constants(M)
+                old=ns62.adaptive_parameters(q,M) if M in ns62.ADAPTIVE_SPLITS else None
+                new=ns62.triad_parameters(q,M)
+                constants.append({"split":M,"B":str(B),"C":str(C),
+                                  "q":str(q),"reserve":str(new[0]) if new else None,
+                                  "extra_rate":str(new[1]) if new else None,
+                                  "old_extra_rate":str(old[1]) if old else None})
+            self.assertTrue(any(r["extra_rate"] is not None and Q(r["extra_rate"])<Q(200)
+                                for r in constants))
+            print("DRNAS_IRS_13_TRIAD_LEDGER "+json.dumps({"states":rows,"constants":constants,
+                "scope":"Exact transfers for supplied finite states only; analytical bound covers infinite complement."}),flush=True)
+        finally:
+            sys.path.pop(0)
+        with TemporaryDirectory() as directory:
+            proc=subprocess.run([sys.executable,str(ROOT/"drnas.py"),"--file",str(source),
+                                  "--seconds","360","--out",directory],
+                                 cwd=directory,capture_output=True,text=True,timeout=390)
+            self.assertEqual(proc.returncode,0,proc.stdout+proc.stderr)
+            result=json.loads(proc.stdout)
+            self.assertEqual(result["verdict"],"BATCH_RESULTS")
+            self.assertEqual(result["portfolio"]["pending"],[])
+            work=Path(result["local_work_directory"]);rows=[]
+            for item in sorted(result["portfolio"]["results"],key=lambda x:x["input_index"]):
+                i,r=item["input_index"],item["result"]
+                self.assertFalse(r["physical_validation"])
+                receipt=json.loads((work/f"item_{i:03}"/"result.json").read_text())
+                report=receipt.get("navier_stokes",{})
+                rows.append({"index":i,"verdict":r["verdict"],"reason":r.get("reason"),
+                             "elapsed_s":r.get("elapsed_s"),"attempts":report.get("attempts",[]),
+                             "claims":r["claims"]})
+            print("DRNAS_IRS_13_TRIADS "+json.dumps({"rows":rows,"irs12_best_reached":"77/2048",
+                "scope":"Nonlinear triad sufficient bound; full residual, carried error and infinite tail required."}),flush=True)
+            self.assertEqual(len(rows),3)
+            for row in rows:self.assertIn(row["verdict"],("UNKNOWN","VERIFIED_CLAIMS"))
+            self.assertEqual(rows[2]["verdict"],"VERIFIED_CLAIMS",rows[2])
+            for row in rows:
+                if row["verdict"]!="VERIFIED_CLAIMS":continue
+                c=next(c["certificate"] for c in row["claims"] if c["claim"]=="NS_PERIODIC_REGULARITY_CERTIFIED")
+                self.assertEqual(c["method"],"triad_bootstrap")
+                self.assertTrue(self.assess("navier_stokes",tasks[row["index"]],c))
+                bad=deepcopy(c);bad["proof"]["schedule"][0]["extra_rate"]="-1"
+                self.assertFalse(self.assess("navier_stokes",tasks[row["index"]],bad))
+                bad=deepcopy(c);bad["proof"]["schedule"][1]["initial_bound"]="1"
+                self.assertFalse(self.assess("navier_stokes",tasks[row["index"]],bad))
+
 if __name__ == "__main__":
     unittest.main()

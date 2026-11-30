@@ -262,12 +262,14 @@ def audit_matrix(task,cert):
         return False
 
 
-def audit_energy_matrix(task,cert):
+def audit_energy_matrix(task,cert,triad=False):
     """Independent schedule replay; reconstruct signed blocks and full residual."""
     try:
         if set(cert)!={'method','task_sha256','degree','mode_limit','max_step','matrix_split','intervals','schedule'}:
             return False
-        if task.get('method')!='energy_matrix_bootstrap' or cert['method']!=ns62.ENERGY_MATRIX_VERSION:return False
+        method='triad_bootstrap' if triad else 'energy_matrix_bootstrap'
+        version=ns62.TRIAD_VERSION if triad else ns62.ENERGY_MATRIX_VERSION
+        if task.get('method')!=method or cert['method']!=version:return False
         if cert['task_sha256']!=ns61.digest(task):return False
         degree,limit,M=cert['degree'],cert['mode_limit'],cert['matrix_split']
         max_step=ns.rational(cert['max_step'])
@@ -289,7 +291,7 @@ def audit_energy_matrix(task,cert):
                 if expected is None:return False
                 expected.update(kind='heat_tail',initial_bound=str(x))
             else:
-                if record.get('kind')!='energy_matrix_renewal':return False
+                if record.get('kind') not in (('energy_matrix_renewal','triad_renewal') if triad else ('energy_matrix_renewal',)):return False
                 end=F(record['end']);dt=end-t
                 if dt not in tuple(max_step/2**j for j in range(6)):return False
                 ref,defect=ns62.renewal_recipe(state,degree,limit)
@@ -298,7 +300,8 @@ def audit_energy_matrix(task,cert):
                        ref.get((tuple(-j for j in k),r,h,p))!=tuple((-1)**p*z for z in v)
                        for (k,r,h,p),v in ref.items()):return False
                 interval=ns62.energy_matrix_interval(ns62.energy_matrix_coefficients(ref,defect,M),dt,M)
-                expected=ns62.energy_matrix_step(x,t,end,interval,q,M,N)
+                expected=(ns62.triad_step(x,t,end,interval,q,M,N) if record['kind']=='triad_renewal'
+                          else ns62.energy_matrix_step(x,t,end,interval,q,M,N))
                 if expected is None:return False
                 nxt,jump=ns62.renewal_endpoint(ref,dt,limit)
                 carried=ns61.up(F(expected['endpoint'])+jump)
