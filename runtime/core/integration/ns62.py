@@ -442,7 +442,7 @@ def renewal_h1(state):
 
 def renewal_recipe(state,degree,limit,check=lambda:None):
     """Local polynomial in elapsed time s. Preserve the exact starting state."""
-    if degree not in (3,4):
+    if degree not in (3,4,6):
         raise ValueError("renewal degree")
     if any(k==ns.ZERO or ns.dot(k,v) or
            state.get((tuple(-j for j in k),p))!=tuple((-1)**p*x for x in v)

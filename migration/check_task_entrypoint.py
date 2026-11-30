@@ -1270,6 +1270,35 @@ class TaskEntrypointTests(unittest.TestCase):
             self.assertIn("NS_PERIODIC_REGULARITY_CERTIFIED",rows[2]["claims"])
 
 
+    def test_irs28_finite_prefix(self):
+        from fractions import Fraction
+        sys.path.insert(0, str(RUNTIME / "core"))
+        try:
+            from integration import ns_signed_prefix as prefix
+            path = ROOT / "research/challenges/DRNAS_IRS28_FINITE_PREFIX.json"
+            task = json.loads(path.read_text())["task"]
+            with TemporaryDirectory() as tmp:
+                out = subprocess.run([sys.executable, str(ROOT / "drnas.py"), "--file", str(path),
+                                      "--seconds", "90", "--out", tmp], capture_output=True,
+                                     text=True, check=True, timeout=100)
+            receipt = json.loads(out.stdout)
+            self.assertEqual(receipt["verdict"], "UNKNOWN")
+            self.assertEqual(receipt["claims"], [])
+            report = receipt["navier_stokes"]
+            self.assertEqual(report["finite_prefix_replay"], "VERIFIED")
+            evidence = report["finite_prefix"]
+            self.assertGreaterEqual(Fraction(evidence["physical_end"]), Fraction(1, 256))
+            self.assertTrue(prefix.replay(task, evidence))
+            reduced = deepcopy(evidence)
+            reduced["schedule"][0][1] = "0"
+            self.assertFalse(prefix.replay(task, reduced))
+            altered = dict(evidence, near_viscous_integral_upper="0")
+            self.assertFalse(prefix.replay(task, altered))
+            self.assertFalse(prefix.replay(dict(task, viscosity=2), evidence))
+            self.assertFalse(prefix.replay(task, dict(evidence, scope="GLOBAL")))
+        finally:
+            sys.path.pop(0)
+
     def test_irs_07_signed_feedback(self):
         from fractions import Fraction as Q
         source=ROOT/"research/challenges/DRNAS_IRS_07_SIGNED_FEEDBACK.json"

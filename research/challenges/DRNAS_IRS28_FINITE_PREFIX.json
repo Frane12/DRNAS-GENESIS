@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0",
+  "action": "execute",
+  "user_message": "IRS-28. Pokreni raspoloživu egzaktno provjerljivu NS rutu kao početnu provjeru za istraživanje akumulacije bliskog istezanja s viskoznošću.",
+  "summary": "IRS-28 irs28, A=128, B=1.",
+  "assumptions": [
+    "T³=(R/2πZ)³, ν=1, f=0. Fazna kompenzacija oko pokretnih kontinuiranih maksimuma i završna provjera pri t=4 poseban su istraživački cilj."
+  ],
+  "task": {
+    "kind": "navier_stokes",
+    "viscosity": 1,
+    "max_order": 3,
+    "modes": [
+      {
+        "k": [
+          0,
+          1,
+          0
+        ],
+        "wave": "sin",
+        "amplitude": [
+          128,
+          0,
+          0
+        ]
+      },
+      {
+        "k": [
+          1,
+          0,
+          0
+        ],
+        "wave": "sin",
+        "amplitude": [
+          0,
+          0,
+          128
+        ]
+      },
+      {
+        "k": [
+          1,
+          1,
+          0
+        ],
+        "wave": "sin",
+        "amplitude": [
+          0,
+          0,
+          -128
+        ]
+      },
+      {
+        "k": [
+          0,
+          0,
+          1
+        ],
+        "wave": "sin",
+        "amplitude": [
+          1,
+          0,
+          0
+        ]
+      }
+    ],
+    "method": "signed_bootstrap"
+  }
+}
