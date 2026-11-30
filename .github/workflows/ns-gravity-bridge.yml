@@ -27,6 +27,8 @@ jobs:
       - run: python research/ns_gravity/filtered_loop.py 32 TG .04 2
       - run: python research/ns_gravity/gain_model.py 24 witness .025 1
       - run: python research/ns_gravity/audit_gain.py research/ns_gravity/witness_24.json
+      - run: python research/ns_gravity/pressure_gain.py
+      - run: python research/ns_gravity/cumulative_gain.py research/ns_gravity/witness_24.json
   core:
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -67,6 +69,10 @@ jobs:
           set -o pipefail
           mkdir -p runs/gain
           python drnas.py --file research/ns_gravity/gain_portfolio.json --seconds 180 --out runs/gain | tee runs/gain_output.json
+      - run: |
+          set -o pipefail
+          mkdir -p runs/cumulative_gain
+          python drnas.py --file research/ns_gravity/cumulative_gain_portfolio.json --seconds 180 --out runs/cumulative_gain | tee runs/cumulative_gain_output.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -86,4 +92,6 @@ jobs:
             runs/filtered_output.json
             runs/gain
             runs/gain_output.json
+            runs/cumulative_gain
+            runs/cumulative_gain_output.json
           if-no-files-found: ignore
