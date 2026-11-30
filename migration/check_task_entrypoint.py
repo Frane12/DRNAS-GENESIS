@@ -987,5 +987,151 @@ class TaskEntrypointTests(unittest.TestCase):
             for cert in certs:
                 self.assertTrue(self.assess("discovery",tasks[8]["problem"]["task"],cert))
 
+
+    def test_irs_05_unknown_spectrum(self):
+        from fractions import Fraction as Q
+        from math import comb
+        from collections import defaultdict
+        source=ROOT/"research/challenges/DRNAS_IRS_05_SPECTRAL.json"
+        tasks=json.loads(source.read_text())["task"]["tasks"]
+        sys.path.insert(0,str(RUNTIME/"core"))
+        try:
+            from integration import ns_fourier as ns, ns60
+            def lift(u):
+                return {(p,ns.dot(p,p),0,phase):v for (p,phase),v in u.items()}
+            def heat(u):
+                return {key:tuple(-ns.dot(key[0],key[0])*a for a in v)
+                        for key,v in u.items()}
+            def summarize(task,order):
+                nu,_,w=ns.parse(task)
+                self.assertEqual(nu,1)
+                u=ns.initial(w);nl=ns.initial(ns.nonlinear(w,w))
+                diag=ns.diagnostics(w,ns.nonlinear(w,w),nu)
+                shells=defaultdict(lambda:[Q(0)]*4)
+                for (k,p),v in u.items():
+                    m=ns.dot(k,k);e=ns.dot(v,v)/2
+                    shells[m][0]+=e
+                    shells[m][1]+=2*m*e
+                    shells[m][2]+=ns.dot(v,nl.get((k,p),ns.ZERO))
+                    shells[m][3]-=2*m*e
+                self.assertEqual(sum(v[2] for v in shells.values()),0)
+                self.assertEqual(sum(v[0] for v in shells.values()),Q(diag["energy"]))
+                self.assertEqual(sum(v[1] for v in shells.values()),Q(diag["enstrophy"]))
+                self.assertEqual(sum(2*m*(v[2]+v[3]) for m,v in shells.items()),Q(diag["enstrophy_rate"]))
+                flux=Q(0);shell_rows=[]
+                for m,(e,z,tr,diss) in sorted(shells.items()):
+                    flux-=tr
+                    shell_rows.append({"k_squared":m,"energy":str(e),"enstrophy":str(z),
+                        "nonlinear_energy_rate":str(tr),"viscous_energy_rate":str(diss),
+                        "enstrophy_rate":str(2*m*(tr+diss)),"outward_energy_flux":str(flux)})
+                # Full signed complex Fourier support; no cutoff in convolution.
+                support={k for k,p in u}
+                births=[]
+                for (k,p),v in sorted(nl.items()):
+                    if k in support or k<=ns.ZERO:continue
+                    real=tuple(2*a*(-1 if p else 1) for a in v)
+                    births.append({"k":list(k),"wave":"sin" if p else "cos",
+                                   "amplitude_derivative":list(map(str,real)),
+                                   "energy_second_derivative_component":str(ns.dot(real,real)/2),
+                                   "sector":"3D" if k[2] else "planar"})
+                jets=[u]
+                for n in range(order):
+                    terms=[(1,heat(jets[n]))]
+                    for j in range(n+1):
+                        terms.append((comb(n,j),ns.initial(ns60.nonlinear(lift(jets[j]),lift(jets[n-j])))))
+                    jets.append(ns.combine(*terms))
+                    self.assertTrue(all(ns.dot(k,v)==0 for (k,p),v in jets[-1].items()))
+                derivatives=[]
+                for n in range(order+1):
+                    # Exact Leibniz derivatives of physical shell energies.
+                    # ||d^n u||² is not E^(n); keep both distinct.
+                    sums=defaultdict(Q)
+                    for j in range(n+1):
+                        for key,v in jets[j].items():
+                            k,p=key
+                            sums[ns.dot(k,k),bool(k[2])]+=Q(comb(n,j),2)*ns.dot(v,jets[n-j].get(key,ns.ZERO))
+                    e=sum(sums.values(),Q(0))
+                    z=sum((2*m*v for (m,s),v in sums.items()),Q(0))
+                    e3=sum((v for (m,s),v in sums.items() if s),Q(0))
+                    z3=sum((2*m*v for (m,s),v in sums.items() if s),Q(0))
+                    p3=sum((ns.dot(k,k)**2*ns.dot(v,v) for (k,p),v in jets[n].items() if k[2]),Q(0))
+                    derivatives.append({"order":n,"wavevectors":len({k for k,p in jets[n]}),
+                        "max_k_squared":max((ns.dot(k,k) for k,p in jets[n]),default=0),
+                        "energy_derivative":str(e),"enstrophy_derivative":str(z),
+                        "3d_energy_derivative":str(e3),"3d_enstrophy_derivative":str(z3),
+                        "3d_jet_palinstrophy":str(p3),
+                        "shell_energy_derivatives":[{"k_squared":m,"sector":"3D" if s else "planar",
+                            "value":str(v)} for (m,s),v in sorted(sums.items()) if v]})
+                for j in range(1,len(derivatives)):
+                    self.assertEqual(Q(derivatives[j]["energy_derivative"]),-Q(derivatives[j-1]["enstrophy_derivative"]))
+                return w,{"initial_shells":shell_rows,"birth_modes":births,"jets":derivatives,
+                          "diagnostics":diag}
+            w,stress=summarize(tasks[0]["problem"],3)
+            _,planar=summarize(tasks[1],3)
+            cw,control=summarize(tasks[2]["problem"],2)
+            self.assertEqual(len(stress["birth_modes"]),4)
+            births={tuple(r["k"]):r for r in stress["birth_modes"]}
+            self.assertEqual(set(births),{(1,-1,0),(1,2,0),(1,1,1),(1,1,-1)})
+            self.assertEqual(births[(1,-1,0)]["amplitude_derivative"],["0","0","128"])
+            self.assertEqual(births[(1,2,0)]["amplitude_derivative"],["0","0","128"])
+            for k in ((1,1,1),(1,1,-1)):
+                self.assertEqual(births[k]["amplitude_derivative"],["8/3","-16/3",str(Q(8*k[2],3))])
+            self.assertEqual([r["nonlinear_energy_rate"] for r in stress["initial_shells"]],["-1024","1024"])
+            # Conservative certificate majorants for the existing heat and
+            # Duhamel reference recipes, using the actual NS60 implementation.
+            majorants=[]
+            for name,field in (("original",w),("scale_separated_control",cw)):
+                for n,(a,b) in enumerate(((0,0),(1,0),(1,1))):
+                    ref=ns60.recipe(field,Q(a),Q(b),Q(0),"none")
+                    defect=ns60.direct_defect(ref)
+                    B,J=ns60.majorants(ref,defect)
+                    scores=[(bound,cap) for cap in ns.CAPS if (bound:=ns.ratio_bound(B,J,cap)) is not None]
+                    best=min(scores) if scores else None
+                    majorants.append({"case":name,"order":n,"B":str(B),"J":str(J),
+                       "finite_ratio_caps":len(scores),"passing_caps":sum(bound<1 for bound,cap in scores),
+                       "best_ratio":str(best[0]) if best else None,"best_cap":str(best[1]) if best else None,
+                       "reference_terms":len(ref),"defect_terms":len(defect)})
+            self.assertEqual(Q(majorants[0]["J"]),Q(1921,2))
+            self.assertEqual(majorants[0]["finite_ratio_caps"],0)
+            print("DRNAS_IRS_05_SPECTRAL_LOCAL "+json.dumps({"original":stress,"planar_control":planar,
+                "scale_separated_control":control,"majorants":majorants,
+                "scope":"Exact initial Fourier diagnostics and time derivatives, not a trajectory or regularity certificate."}),flush=True)
+        finally:
+            sys.path.pop(0)
+        with TemporaryDirectory() as directory:
+            proc=subprocess.run([sys.executable,str(ROOT/"drnas.py"),"--file",str(source),
+                                 "--seconds","180","--out",directory],
+                                cwd=directory,capture_output=True,text=True,timeout=210)
+            self.assertEqual(proc.returncode,0,proc.stdout+proc.stderr)
+            result=json.loads(proc.stdout)
+            self.assertEqual(result["verdict"],"BATCH_RESULTS")
+            self.assertEqual(result["portfolio"]["pending"],[])
+            rows=[]
+            work=Path(result["local_work_directory"])
+            for item in sorted(result["portfolio"]["results"],key=lambda x:x["input_index"]):
+                i,r=item["input_index"],item["result"]
+                self.assertFalse(r["physical_validation"])
+                path=work/f"item_{i:03}"
+                receipt=json.loads((path/"result.json").read_text())
+                attempts=[]
+                for a in receipt.get("autonomy",{}).get("attempts",[]):
+                    child=path/a["directory"]/"result.json"
+                    if child.is_file():
+                        child_result=json.loads(child.read_text())
+                        report=child_result.get("navier_stokes",{})
+                        attempts.append({"strategy":a["strategy"],"status":child_result["status"],
+                            "reason":child_result.get("reason"),"orders":report.get("orders"),
+                            "search_limited":report.get("search_limited"),
+                            "prefix_intervals":report.get("prefix_intervals"),
+                            "attempt_count":len(report.get("attempts",[])),
+                            "first_attempts":report.get("attempts",[])[:3]})
+                rows.append({"index":i,"verdict":r["verdict"],"reason":r.get("reason"),
+                             "elapsed_s":r.get("elapsed_s"),"claims":[c["claim"] for c in r["claims"]],
+                             "attempts":attempts})
+            print("DRNAS_IRS_05_SPECTRAL "+json.dumps(rows,ensure_ascii=False),flush=True)
+            self.assertIn(rows[0]["verdict"],("UNKNOWN","VERIFIED_CLAIMS"))
+            self.assertIn("NS_PLANAR_REDUCTION_VERIFIED",rows[1]["claims"])
+            self.assertIn("NS_PERIODIC_REGULARITY_CERTIFIED",rows[2]["claims"])
+
 if __name__ == "__main__":
     unittest.main()
