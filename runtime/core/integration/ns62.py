@@ -11,6 +11,7 @@ MATRIX_VERSION='ns62-matrix-h1-v1'
 ENERGY_MATRIX_VERSION='ns62-signed-energy-matrix-v1'
 TRIAD_VERSION='ns62-vorticity-triad-v1'
 CONTINUOUS_VERSION='ns62-continuous-barrier-v1'
+RATIONAL_VERSION='ns62-rational-barrier-v1'
 STRAIN_CAP=F(1,16)
 STRAIN_REFINEMENTS=(8,16,32,64)
 PPM=10**6
@@ -1348,6 +1349,190 @@ def continuous_search(task,w,check):
                                  'G_max_coefficient':str(max(g)),'F_max_coefficient':str(max(f)),
                                  'reference_terms':len(ref),'residual_terms':len(defect),
                                  'status':'NO_CONTINUOUS_BARRIER'})
+    except TimeoutError:
+        attempts.append({'status':'DEADLINE'})
+    except ns.WorkLimit:
+        attempts.append({'status':'FOURIER_WORK_LIMIT'})
+    return None,attempts
+
+
+# IRS-15: global rational reference and rational supersolution.
+# Everything is reconstructed in the compact coordinate z=exp(-t/2).
+RATIONAL_RECIPES=((1,24,4),(1,24,16),(1,24,64),(2,24,4),(2,24,16),
+                  (2,24,64),(3,24,16),(3,24,64),(-1,24,0))
+RATIONAL_SHAPES=tuple((a,0,r) for a,r in CONTINUOUS_SHAPES)+(
+    (16,4,1),(64,16,1),(256,64,1),(64,16,2),(256,64,2),(256,128,4))
+
+def poly_derivative(p):
+    return [i*p[i] for i in range(1,len(p))] or [F(0)]
+
+def poly_pow(p,n):
+    out=[F(1)]
+    for _ in range(n):out=poly_mul(out,p)
+    return out
+
+def field_poly_mul(field,poly,check=lambda:None):
+    out=ns.vector_map()
+    for (k,r,h,p),v in field.items():
+        check()
+        if r:raise ValueError("expected compact polynomial")
+        for j,a in enumerate(poly):
+            if a:ns.accumulate(out,(k,0,h+j,p),v,a)
+    return ns.clean(out)
+
+def field_z_derivative(field):
+    out=ns.vector_map()
+    for (k,r,h,p),v in field.items():
+        if r:raise ValueError("expected compact polynomial")
+        if h:ns.accumulate(out,(k,0,h-1,p),v,h)
+    return ns.clean(out)
+
+def rational_reference_defect(P,D,check=lambda:None):
+    # D² R = B(P,P)+(z/2)(P_z D-P D_z)+D ΔP.
+    deriv=ns.combine((1,field_poly_mul(field_z_derivative(P),D,check)),
+                     (-1,field_poly_mul(P,poly_derivative(D),check)))
+    deriv={(k,r,h+1,p):tuple(x/2 for x in v) for (k,r,h,p),v in deriv.items()}
+    lap={key:tuple(-ns.dot(key[0],key[0])*x for x in v) for key,v in P.items()}
+    return ns.combine((1,ns60.nonlinear(P,P,check)),(1,deriv),(1,field_poly_mul(lap,D,check)))
+
+def rational_recipe(w,degree,limit,c,check=lambda:None):
+    """P/D: exact heat plus a rational, locally matched nonlinear correction."""
+    from math import comb
+    if any(type(x) is not int for x in (degree,limit,c)) or (degree,limit,c) not in RATIONAL_RECIPES:
+        raise ValueError("rational recipe")
+    heat,_=compact_recipe(w,-1,24,check)
+    if degree==-1:
+        P,D=heat,[F(1)]
+    else:
+        compact,_=compact_recipe(w,degree,limit,check)
+        corr=ns.combine((1,compact),(-1,heat))
+        # Extract coefficients in s=1-z of (compact-heat)/z² through degree.
+        ds=[F(comb(degree,j)*c**j) for j in range(degree+1)]
+        D=poly_pow([F(1+c),F(-c)],degree)
+        cs=[ns.vector_map() for _ in range(degree+1)]
+        for (k,r,h,p),v in corr.items():
+            check()
+            if r or h<2:raise ValueError("invalid correction")
+            for j in range(min(h-2,degree)+1):
+                ns.accumulate(cs[j],(k,p),v,(-1)**j*comb(h-2,j))
+        if ns.clean(cs[0]):raise ArithmeticError("nonzero initial correction")
+        terms=ns.vector_map()
+        # Truncate D(s)*correction(s) only in the reference generator.
+        for j in range(1,degree+1):
+            coeff=ns.combine(*[(ds[j-i],ns.clean(cs[i])) for i in range(1,j+1)])
+            for (k,p),v in coeff.items():
+                for h in range(j+1):
+                    ns.accumulate(terms,(k,0,h+2,p),v,(-1)**h*comb(j,h))
+        P=ns.combine((1,field_poly_mul(heat,D,check)),(1,ns.clean(terms)))
+    if poly_eval(D,F(1))!=1 or min(bernstein(D,len(D)-1))<=0:
+        raise ArithmeticError("unproved positive denominator")
+    if compact_at_one(P)!=ns.initial(w):
+        raise ArithmeticError("rational initial mismatch")
+    if any(k==ns.ZERO or r or h<2 or ns.dot(k,v) or
+           P.get((tuple(-i for i in k),r,h,p))!=tuple((-1)**p*x for x in v)
+           for (k,r,h,p),v in P.items()):
+        raise ArithmeticError("invalid rational reference")
+    return P,D,rational_reference_defect(P,D,check)
+
+def positive_ratio_upper(p,d,degree=0):
+    """Upper bound of p(z)/d(z), with strictly positive Bernstein d."""
+    n=max(degree,len(p)-1,len(d)-1)
+    pb,db=bernstein(p,n),bernstein(d,n)
+    if min(db)<=0:raise ValueError("denominator not proved positive")
+    return max(x/y for x,y in zip(pb,db))
+
+@lru_cache(None)
+def rational_shape(a,c,r):
+    if any(type(v) is not int for v in (a,c,r)) or (a,c,r) not in RATIONAL_SHAPES:
+        raise ValueError("rational barrier shape")
+    K=poly_pow([F(1+a),F(-a)],r)
+    E=poly_pow([F(1+c),F(-c)],r)
+    peak=positive_ratio_upper([F(0)]+K,E,32)
+    return K,E,peak
+
+def rational_margin(gp,fp,D,K,E,B,C):
+    D2=poly_mul(D,D); E2=poly_mul(E,E)
+    # D² E² times [b'-(G-1)b-(B+C)b²-F]/z
+    diff=poly_add(poly_mul([F(1-i)*v for i,v in enumerate(K)],E),
+                  [F(0)]+poly_mul(K,poly_derivative(E)))
+    return poly_add(poly_scale(poly_mul(D2,diff),F(1,2)),
+                    [F(0),F(0)]+poly_scale(poly_mul(poly_mul(poly_mul(gp,K),D),E),-1),
+                    [F(0)]+poly_scale(poly_mul(poly_mul(K,K),D2),-(B+C)),
+                    [F(0)]+poly_scale(poly_mul(fp,E2),-1))
+
+def rational_certificate_row(g,f,D,q,a,c,r,N,elevate):
+    if q not in CONTINUOUS_AMPS or type(N) is not int or N not in TRIAD_SPLITS:return None
+    if type(elevate) is not int or elevate not in CONTINUOUS_ELEVATIONS:return None
+    K,E,pmax=rational_shape(a,c,r)
+    K=poly_scale(K,q);bmax=q*pmax
+    dmin=min(bernstein(D,len(D)-1));emin=min(bernstein(E,len(E)-1))
+    if dmin<=0 or emin<=0:return None
+    B,C=triad_constants(N)
+    if B*bmax>=1:return None
+    margin=rational_margin(bernstein_power(g),bernstein_power(f),D,K,E,B,C)
+    deg=max(len(margin)-1,elevate)
+    lower=min(bernstein(margin,deg))
+    if lower<0:return None
+    return {'q':str(q),'shape_a':a,'shape_c':c,'shape_r':r,'split':N,'elevation':elevate,
+            'actual_degree':deg,'barrier_max_upper':str(bmax),'reserve':str(1-B*bmax),
+            'margin_lower':str(lower),'D_lower':str(dmin),'E_lower':str(emin),
+            'D_coefficients':list(map(str,D)),'E_coefficients':list(map(str,E)),
+            'B':str(B),'C':str(C),'G_coefficients':list(map(str,g)),'F_coefficients':list(map(str,f))}
+
+def rational_search(task,w,check):
+    attempts=[]
+    try:
+        for degree,limit,c in RATIONAL_RECIPES:
+            check()
+            try:P,D,R=rational_recipe(w,degree,limit,c,check)
+            except ns.WorkLimit:
+                attempts.append({'degree':degree,'mode_limit':limit,'denominator_scale':c,'status':'FOURIER_WORK_LIMIT'})
+                continue
+            D2=poly_mul(D,D)
+            for mode in ("strain","signed"):
+                check()
+                g,f=compact_envelopes(P,R,mode,check)
+                gp,fp=bernstein_power(g),bernstein_power(f)
+                # Sampling is solely a rejection screen, never the certificate.
+                zs=(F(0),F(1,4),F(1,2),F(3,4),F(7,8),F(15,16),F(63,64),F(1))
+                vals=[(z,poly_eval(gp,z)/poly_eval(D,z),poly_eval(fp,z)/poly_eval(D2,z)) for z in zs]
+                tested=0;passed=0;best=None
+                for a,bc,r in RATIONAL_SHAPES:
+                    check();K0,E,pmax=rational_shape(a,bc,r)
+                    der=poly_add(poly_mul([F(1-i)*v for i,v in enumerate(K0)],E),
+                                 [F(0)]+poly_mul(K0,poly_derivative(E)))
+                    # Pointwise normalized margin before clearing denominators.
+                    base=[]
+                    for z,G,F0 in vals:
+                        e=poly_eval(E,z);k=poly_eval(K0,z)
+                        base.append((poly_eval(der,z)/(2*e*e)-z*z*G*k/e,
+                                     z*(k/e)**2,z*F0))
+                    for q in CONTINUOUS_AMPS:
+                        for N in TRIAD_SPLITS:
+                            check();B,C=triad_constants(N)
+                            if B*q*pmax>=1:continue
+                            tested+=1
+                            minimum=min(q*v-(B+C)*q*q*s-rhs for v,s,rhs in base)
+                            if best is None or minimum>best:best=minimum
+                            if minimum<0:continue
+                            passed+=1
+                            for elevation in CONTINUOUS_ELEVATIONS:
+                                row=rational_certificate_row(g,f,D,q,a,bc,r,N,elevation)
+                                if row is not None:
+                                    attempts.append({'degree':degree,'mode_limit':limit,'denominator_scale':c,
+                                        'envelope':mode,'tested':tested,'sample_pass':passed,'status':'PASS',
+                                        'reference_terms':len(P),'residual_terms':len(R),'margin_lower':row['margin_lower']})
+                                    return {'method':RATIONAL_VERSION,'task_sha256':t61.digest(task),
+                                            'degree':degree,'mode_limit':limit,'denominator_scale':c,
+                                            'envelope':mode,'proof':row},attempts
+                attempts.append({'degree':degree,'mode_limit':limit,'denominator_scale':c,'envelope':mode,
+                                 'tested':tested,'sample_pass':passed,
+                                 'best_sample_minimum':str(best) if best is not None else None,
+                                 'G_at_initial_upper':str(g[-1]),'F_at_initial_upper':str(f[-1]),
+                                 'G_ratio_upper':str(t61.up(positive_ratio_upper(gp,D,32))),
+                                 'F_ratio_upper':str(t61.up(positive_ratio_upper(fp,D2,32))),
+                                 'sampled_F_envelope_max':str(max(z*z*R for z,G,R in vals)),
+                                 'reference_terms':len(P),'residual_terms':len(R),'status':'NO_RATIONAL_BARRIER'})
     except TimeoutError:
         attempts.append({'status':'DEADLINE'})
     except ns.WorkLimit:
