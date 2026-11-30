@@ -57,7 +57,7 @@ def exact_residual(c,K,H,helper):
     assert sum(abs(int(x)) for x in flat)<=(1<<50)
     msg=f"{K} {H}\n"+" ".join(str(int(x)) for x in flat)+"\n"
     p=subprocess.run([helper],input=msg,text=True,capture_output=True,check=True,timeout=180)
-    ss=[int(v) for v in p.stdout.split()]
+    ss=[int(v,16) for v in p.stdout.split()]
     assert len(ss)==7 and all(x>=0 for x in ss)
     mass=sum((F(ceil_sqrt(v),Q**2*H*(j+1)) for j,v in enumerate(ss)),F(0))
     return mass,ss

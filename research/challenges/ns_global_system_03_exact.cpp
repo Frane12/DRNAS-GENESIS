@@ -5,19 +5,45 @@
 #include <iostream>
 #include <stdexcept>
 #include <cstdint>
-#include <boost/multiprecision/cpp_int.hpp>
+#include <iomanip>
 using I=__int128_t;
 using U=__uint128_t;
-using boost::multiprecision::cpp_int;
 using V=std::array<I,3>;
 using K3=std::array<int,3>;
 I ab(I x){return x<0?-x:x;}
-cpp_int big(I x){
-    if(x<0)throw std::runtime_error("negative conversion");
-    U z=(U)x;
-    cpp_int hi=(uint64_t)(z>>64);
-    return (hi<<64)+(uint64_t)z;
-}
+// 320-bit unsigned accumulation with checked carries.
+// Each exact residual numerator is <2^120. Squaring, weighting and summing
+// all modes therefore fit easily; carries are checked even beyond this bound.
+struct Wide {
+    std::array<uint64_t,5> limb{};
+    void add64(uint64_t x,unsigned i){
+        while(x){
+            if(i>=limb.size())throw std::runtime_error("wide overflow");
+            U a=U(limb[i])+x;
+            limb[i++]=(uint64_t)a;
+            x=(uint64_t)(a>>64);
+        }
+    }
+    void add128(U x,unsigned i){
+        add64((uint64_t)x,i);
+        add64((uint64_t)(x>>64),i+1);
+    }
+    void weighted_square(I a,unsigned weight){
+        if(a<0)throw std::runtime_error("negative square input");
+        U z=(U)a;
+        uint64_t d[2]={(uint64_t)z,(uint64_t)(z>>64)};
+        for(unsigned i=0;i<2;i++)for(unsigned j=0;j<2;j++){
+            U p=U(d[i])*d[j];
+            add128(U((uint64_t)p)*weight,i+j);
+            add128(U((uint64_t)(p>>64))*weight,i+j+1);
+        }
+    }
+    void print()const{
+        std::cout<<std::hex<<std::setfill('0');
+        for(int i=4;i>=0;i--)std::cout<<std::setw(16)<<limb[i];
+        std::cout<<std::dec<<"\n";
+    }
+};
 struct Mode{K3 k;V c;};
 int main(){
   try{
@@ -58,7 +84,7 @@ int main(){
         for(int z=0;z<3;z++)v[z]+=d*q.c[z];
       }
     for(int j=0;j<7;j++){
-      cpp_int sum=0;
+      Wide sum;
       for(int a=-2*K;a<=2*K;a++)for(int b=-2*K;b<=2*K;b++)for(int c=-2*K;c<=2*K;c++){
         int kk=a*a+b*b+c*c;
         V v=n[j][ix(a,b,c)];
@@ -73,11 +99,10 @@ int main(){
           // Q^2 * R = lin - n + k(k.n)/|k|^2.
           I numerator=I(kk)*(lin-v[z])+I(k[z])*kd;
           I outward=(ab(numerator)+kk-1)/kk;
-          auto t=big(outward);
-          sum+=kk*t*t;
+          sum.weighted_square(outward,unsigned(kk));
         }
       }
-      std::cout<<sum<<"\n";
+      sum.print();
     }
   }catch(const std::exception& e){std::cerr<<e.what()<<"\n";return 1;}
 }
