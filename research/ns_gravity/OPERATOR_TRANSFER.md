@@ -1,0 +1,30 @@
+# NS-GRAV-20 — trajectory-dependent high-tail transfer operator
+
+Scope: smooth unforced incompressible 3D Navier–Stokes on the 2pi-periodic torus, constant nu>0, volume-normalized norms and orthogonal spherical Fourier projections. No new constitutive law or prescribed feedback. Continuation of NS-GRAV-19, same unified CORE branch.
+
+## Exact closed-loop representation
+
+Write l=P_{<=K}u, h=Q_K u, Q_K=P_{>K}; P denotes the Leray projector. Along an actual solution, define the nonautonomous linear operator on solenoidal high fields v
+A_K(t)v=nu Delta v-Q_K P[(u.grad)v+(v.grad)l],
+f_K(t)=-Q_K P[(l.grad)l].
+Then h'=A_K h+f_K exactly. A_K depends on the evolving solution. This is not the nonlinear tangent map: perturbing the full solution also changes A_K and f_K. In finite Galerkin truncation every projection is also restricted to the retained modes. Pressure is represented by P; no independent energetic pressure input.
+
+For solenoidal high v, Re<v,A_K v>=-nu||grad v||²-<v,S_l v>, with S_l=sym grad l (conjugate transpose in complexification). Advection by the full u is skew in L2; the Hermitian part only contains viscous damping and projected low strain. Skew transport nevertheless rotates v relative to the strain directions, so instantaneous logarithmic norm and finite-time singular-value gain are different diagnostics.
+
+Let Phi_K(t,s) be the evolution operator along the given coefficient path. Then h(t)=Phi_K(t,0)h(0)+integral Phi_K(t,s)f_K(s)ds. Since the product of two low fields has Fourier support |k|<=2K, the input f_K is supported on K<|k|<=2K. Denote the corresponding band projection by B_K. This yields the conditional operator small-gain criterion: define C_K=sup_t||Phi_K(t,0)|| and r_K=sup_t integral_0^t ||Phi_K(t,s) B_K|| b_K(s) ds, b_K=||f_K||/||P_{>K/2}u|| with zero quotient when denominator is zero. That convention is valid since low-low support then makes f_K=0. If C_K is uniformly bounded and r_K<=r<1/2 at all sufficiently large dyadic K on each finite time interval, variation of constants gives the same dyadic recurrence as NS-GRAV-19 and uniform H1 control, hence standard strong-solution continuation. Band restriction can sharpen a worst-case input estimate without removing any actual forcing. The required uniform bounds are NOT established. The condition is sufficient, not necessary. The numerical tests below do not evaluate r_K over all intervals.
+
+## Exact NEMESIS control
+
+At K=1 let l=sigma*(sin y,0,0), sigma=+/-1, and high test field
+h=(-b cos(2x+y+z), a cos(2x+z)+2b cos(2x+y+z),0).
+Both fields are solenoidal; a,b real. Exact integration gives ||h||²=a²/2+5b²/2, G=-<h,S_l h>=sigma ab/4, D=nu(5a²/2+15b²). For nu=1/100, G-D is represented in coordinates a,b by the rational symmetric matrix [[-1/40,sigma/8],[sigma/8,-3/20]]. Its determinant is -19/1600 for either sign, hence inertia (one positive, one negative). In orthonormal coordinates X=a/sqrt(2),Y=b sqrt(5/2), the compression of the Hermitian operator part is [[-1/20,sigma/(4sqrt(5))],[sigma/(4sqrt(5)),-3/50]]. Its largest eigenvalue is (sqrt(501)-11)/200 > 0. This is a rigorous lower bound on the full instantaneous logarithmic norm for either sign of the low field. The actual high state a=b=sigma yields initial amplitude logarithmic rates +.025 and -.141666...; a=1,b=sigma gives positive energy rate 3/40 for either low-field sign. Thus even a decaying realized state can coexist with an amplifying direction. Not a singularity counterexample.
+
+## Seven actual local numerical runs
+
+Spherical Fourier-Galerkin truncation |k|²<=6 or <=9, exact discrete convolution (no FFT aliasing), transverse orthonormal bases, RK4. For witness and reversed witness K=1, nu=.01, T=1, dt=.025 on both cutoffs; repeat shell 9 at dt=.0125. Also Taylor-Green (K=2, shell 9, dt=.025). The fundamental matrix and the forced particular solution are advanced with the same RK4 stage coefficient states as the full solution. This tests variation of constants in the finite system, not a validated continuum solution. Complexification of the real conjugation-symmetric high-field space has the same induced norm, so complex SVD is appropriate. At shell 9/K=1 the high space has 232 real degrees of freedom (122 full signed wavevectors, 116 high). At T=1, refined witness: actual ||h(T)||/||h(0)||=.9492437191, full Phi norm=1.3202906848, input-band norm=1.2579112191. Reversed: .8317985558, 1.5150513769, 1.3773652660. Both source terms vanish along these particular low fields. At shell 6, the gains differ materially (1.2454191,1.3864108), so spectral convergence is not established. TG starts with h=0 and ||f(0)||=.125; ||h(1)||=.1142499477, generated entirely by forcing. The TG cutoff is very coarse, not a resolved turbulent DNS.
+
+The local exact integration and 80 independent numerical complex-vector operator/Hermitian-form checks passed (max operator discrepancy 2.59e-16). Across all seven runs the max RK-stage high-equation residual was 8.50e-16, variation-of-constants reconstruction residual 1.12e-15, energy-rate residual 7.50e-16. Halving dt at shell 9 changes the sampled amplitude/operator metrics by at most 1.67e-8. Residuals and refinement are numerical consistency checks, not rigorous error bounds. No NHC or physical validation is asserted. No novelty claim.
+
+## Reproduce / existing CORE
+
+Run operator_model.py for the listed cutoffs, cases and steps, and audit_operator.py for the exact and numerical controls. See the bundled results. Execute drnas.py --file research/ns_gravity/operator_portfolio.json --seconds 180. The registered math inertia routes can certify the rational matrices; Fourier NS routes apply only to concrete initial fields. UNKNOWN is an acceptable outcome. The exact operator reduction is analytical, not a newly registered NHC theorem. Next objective: derive a uniform bound on the time-ordered, band-limited input response using the actual geometry/pressure feedback, rather than imposing a damping sign or claiming small-gain from finite cutoffs.
