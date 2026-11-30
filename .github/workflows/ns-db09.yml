@@ -1,0 +1,70 @@
+name: NS-DB09 harmonic dance and collapse-limit diagnostics
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/ns_db09_harmonic.py'
+      - 'research/challenges/DRNAS_NS_DB09.md'
+      - '.github/workflows/ns-db09.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {id: control, case: shear, ratio: '1/10', K: 2, orders: '3', H: 32}
+          - {id: r2, case: cyclic, ratio: '2', K: 4, orders: '4', H: 64}
+          - {id: r225, case: cyclic, ratio: '9/4', K: 6, orders: '4,5', H: 64}
+          - {id: r250, case: cyclic, ratio: '5/2', K: 6, orders: '3,5', H: 64}
+          - {id: r300, case: cyclic, ratio: '3', K: 6, orders: '4,5', H: 128}
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0 gmpy2
+      - run: python -m py_compile research/challenges/ns_db09_harmonic.py
+      - run: python research/challenges/ns_db09_harmonic.py --mode exact --case ${{ matrix.case }} --ratio ${{ matrix.ratio }} --K ${{ matrix.K }} --orders ${{ matrix.orders }} --H ${{ matrix.H }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: db09-exact-${{ matrix.id }}
+          path: ns_db09.json
+  physics:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {id: r2, case: cyclic, ratio: '2', N: 24}
+          - {id: r250, case: cyclic, ratio: '5/2', N: 24}
+          - {id: r300, case: cyclic, ratio: '3', N: 24}
+          - {id: r800, case: cyclic, ratio: '8', N: 24}
+          - {id: phase8, case: phase, ratio: '8', N: 24}
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0 gmpy2
+      - run: python research/challenges/ns_db09_harmonic.py --mode physics --case ${{ matrix.case }} --ratio ${{ matrix.ratio }} --N ${{ matrix.N }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: db09-physics-${{ matrix.id }}
+          path: ns_db09.json
