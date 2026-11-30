@@ -29,6 +29,18 @@ jobs:
       - run: python research/ns_gravity/audit_gain.py research/ns_gravity/witness_24.json
       - run: python research/ns_gravity/pressure_gain.py
       - run: python research/ns_gravity/cumulative_gain.py research/ns_gravity/witness_24.json
+      - name: NS-GRAV-20 operator controls
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: |
+          for case in witness minuswitness; do
+            python research/ns_gravity/operator_model.py 6 "$case" .025 1
+            python research/ns_gravity/operator_model.py 9 "$case" .025 1
+            python research/ns_gravity/operator_model.py 9 "$case" .0125 1
+          done
+          python research/ns_gravity/operator_model.py 9 TG .025 1 2
+          python research/ns_gravity/audit_operator.py
   core:
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -73,6 +85,10 @@ jobs:
           set -o pipefail
           mkdir -p runs/cumulative_gain
           python drnas.py --file research/ns_gravity/cumulative_gain_portfolio.json --seconds 180 --out runs/cumulative_gain | tee runs/cumulative_gain_output.json
+      - run: |
+          set -o pipefail
+          mkdir -p runs/operator
+          python drnas.py --file research/ns_gravity/operator_portfolio.json --seconds 180 --out runs/operator | tee runs/operator_output.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -94,4 +110,6 @@ jobs:
             runs/gain_output.json
             runs/cumulative_gain
             runs/cumulative_gain_output.json
+            runs/operator
+            runs/operator_output.json
           if-no-files-found: ignore
