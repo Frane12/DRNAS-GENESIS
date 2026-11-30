@@ -16,6 +16,7 @@ METHODS = {
     "triad_bootstrap": ns62.TRIAD_VERSION,
     "continuous_bootstrap": ns62.CONTINUOUS_VERSION,
     "rational_bootstrap": ns62.RATIONAL_VERSION,
+    "optimized_bootstrap": ns62.OPTIMIZED_VERSION,
     "shear_switch": "ns63-shear-switch-v1",
 }
 
@@ -80,6 +81,11 @@ def search(task, task_sha, field, check):
             report["attempts"] = attempts
             if attempts and attempts[-1].get("status") in ("DEADLINE","FOURIER_WORK_LIMIT"):
                 report["search_limited"] = attempts[-1]["status"]
+        elif method == "optimized_bootstrap":
+            proof, attempts = ns62.optimized_search(task, field, check)
+            report["attempts"] = attempts
+            if attempts and attempts[-1].get("status") in ("DEADLINE","FOURIER_WORK_LIMIT"):
+                report["search_limited"] = attempts[-1]["status"]
         else:
             proof, trace = ns63.search(task, field, check)
             report.update(trace)
@@ -130,4 +136,6 @@ def verify(task, certificate):
         return ns62_audit.audit_continuous(task, proof)
     if certificate["method"] == "rational_bootstrap":
         return ns62_audit.audit_rational(task, proof)
+    if certificate["method"] == "optimized_bootstrap":
+        return ns62_audit.audit_optimized(task, proof)
     return ns63_audit.verify(task, proof)

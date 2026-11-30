@@ -1,0 +1,198 @@
+{
+  "schema_version": "1.0",
+  "action": "execute",
+  "user_message": "IRS-16: globalno optimiziraj racionalnu Fourierovu referencu prema punom rezidualu. Odvoji numeričko traženje od egzaktnog dokaza; ne koristi vremensko koračanje. Isti originalni UNKNOWN i dvije male neovisne kontrole.",
+  "summary": "Whole-domain rational Fourier collocation optimization with all generated output modes, held-out diagnostics and exact all-time Bernstein replay.",
+  "assumptions": [
+    "Same normalized unforced mean-zero periodic incompressible NS; original initial datum unchanged.",
+    "The optimizer fits the odd sine correction on bounded support over compactified time. All pair-sum output modes participate in the objective. Holdout values are diagnostic, not proof.",
+    "Quantized candidate is reconstructed rationally with exact initial condition, conjugacy and solenoidality; every generated residual mode is included. Only full Bernstein positivity and strict cap yield a global certificate.",
+    "Optimization is finite sampled least squares, not a guarantee of the true global minimum. The global upper envelope is evaluated separately. Separate scaled controls cannot solve the original."
+  ],
+  "task": {
+    "kind": "portfolio",
+    "per_task_seconds": 90,
+    "tasks": [
+      {
+        "kind": "navier_stokes",
+        "viscosity": 1,
+        "modes": [
+          {
+            "k": [
+              0,
+              1,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              16,
+              0,
+              0
+            ]
+          },
+          {
+            "k": [
+              1,
+              0,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              0,
+              16
+            ]
+          },
+          {
+            "k": [
+              1,
+              1,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              0,
+              -16
+            ]
+          },
+          {
+            "k": [
+              0,
+              0,
+              1
+            ],
+            "wave": "sin",
+            "amplitude": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "max_order": 3,
+        "method": "optimized_bootstrap"
+      },
+      {
+        "kind": "navier_stokes",
+        "viscosity": 1,
+        "modes": [
+          {
+            "k": [
+              0,
+              1,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              "16/256",
+              0,
+              0
+            ]
+          },
+          {
+            "k": [
+              1,
+              0,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              0,
+              "16/256"
+            ]
+          },
+          {
+            "k": [
+              1,
+              1,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              0,
+              "-16/256"
+            ]
+          },
+          {
+            "k": [
+              0,
+              0,
+              1
+            ],
+            "wave": "sin",
+            "amplitude": [
+              "1/256",
+              0,
+              0
+            ]
+          }
+        ],
+        "max_order": 3,
+        "method": "optimized_bootstrap"
+      },
+      {
+        "kind": "navier_stokes",
+        "viscosity": 1,
+        "modes": [
+          {
+            "k": [
+              0,
+              1,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              "16/4096",
+              0,
+              0
+            ]
+          },
+          {
+            "k": [
+              1,
+              0,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              0,
+              "16/4096"
+            ]
+          },
+          {
+            "k": [
+              1,
+              1,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              0,
+              "-16/4096"
+            ]
+          },
+          {
+            "k": [
+              0,
+              0,
+              1
+            ],
+            "wave": "sin",
+            "amplitude": [
+              "1/4096",
+              0,
+              0
+            ]
+          }
+        ],
+        "max_order": 3,
+        "method": "optimized_bootstrap"
+      }
+    ]
+  }
+}

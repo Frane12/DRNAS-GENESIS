@@ -12,6 +12,7 @@ ENERGY_MATRIX_VERSION='ns62-signed-energy-matrix-v1'
 TRIAD_VERSION='ns62-vorticity-triad-v1'
 CONTINUOUS_VERSION='ns62-continuous-barrier-v1'
 RATIONAL_VERSION='ns62-rational-barrier-v1'
+OPTIMIZED_VERSION='ns62-global-residual-v1'
 STRAIN_CAP=F(1,16)
 STRAIN_REFINEMENTS=(8,16,32,64)
 PPM=10**6
@@ -1537,4 +1538,264 @@ def rational_search(task,w,check):
         attempts.append({'status':'DEADLINE'})
     except ns.WorkLimit:
         attempts.append({'status':'FOURIER_WORK_LIMIT'})
+    return None,attempts
+
+
+# IRS-16: global numerical candidate search, followed by exact all-time replay.
+# The numerical optimizer is never called by the verifier.
+OPTIMIZED_POLICIES=((4,12,8),(4,18,4),(1,0,0))
+OPTIMIZED_GRID=10**9
+
+def optimized_support(w,limit,check=lambda:None):
+    state=ns.initial(w)
+    if any(p!=1 for k,p in state):
+        return []
+    initial={k for k,p in state if k>ns.ZERO}
+    ref,_=renewal_recipe(state,3,24,check)
+    scores={}
+    for (k,r,h,p),v in ref.items():
+        if k>ns.ZERO and max(map(abs,k))<=16:
+            scores[k]=scores.get(k,F(0))+ns.dot(k,k)*ns.dot(v,v)*F(1,16)**(2*h)
+    ranked=sorted((k for k in scores if k not in initial),key=lambda k:(-scores[k],k))
+    if len(initial)>limit:return []
+    return sorted(initial|set(ranked[:limit-len(initial)]))
+
+def optimized_recipe(w,degree,limit,c,coefficients,check=lambda:None):
+    """Reconstruct an arbitrary bounded rational candidate, not the search."""
+    from math import comb
+    if any(type(x) is not int for x in (degree,limit,c)) or (degree,limit,c) not in OPTIMIZED_POLICIES:
+        raise ValueError("optimized policy")
+    if type(coefficients) is not list or len(coefficients)>limit:
+        raise ValueError("coefficient list")
+    H,_=compact_recipe(w,-1,24,check)
+    D=poly_pow([F(1+c),F(-c)],degree)
+    P=field_poly_mul(H,D,check)
+    terms=ns.vector_map();previous=ns.ZERO
+    # r=(1+c)(1-z)/(1+c(1-z)); 1-r=z/(1+c(1-z)).
+    for row in coefficients:
+        check()
+        if type(row) is not dict or set(row)!={"k","values"}:
+            raise ValueError("coefficient row")
+        if type(row["k"]) is not list or len(row["k"])!=3 or any(type(x) is not int or abs(x)>16 for x in row["k"]):
+            raise ValueError("wavevector")
+        k=tuple(row["k"])
+        if k<=previous:raise ValueError("unordered or nonpositive wavevector")
+        previous=k
+        values=row["values"]
+        if type(values) is not list or len(values)!=degree:raise ValueError("coefficient degree")
+        pivot=max(range(3),key=lambda i:abs(k[i]));other=[i for i in range(3) if i!=pivot]
+        for j,pair in enumerate(values,1):
+            if type(pair) is not list or len(pair)!=2 or any(type(x) is not int or abs(x)>10**12 for x in pair):
+                raise ValueError("coefficient bounds")
+            v=[F(0)]*3
+            for i,n in zip(other,pair):v[i]=F(n,OPTIMIZED_GRID)
+            v[pivot]=-sum(k[i]*v[i] for i in other)/k[pivot]
+            # z² D B_{j,d}(r), where D is the common denominator power.
+            poly=[F(0)]*(degree-j+2)+poly_scale(poly_pow([F(1+c),F(-(1+c))],j),comb(degree,j))
+            for h,a in enumerate(poly):
+                if a:
+                    ns.accumulate(terms,(k,0,h,1),v,a)
+                    ns.accumulate(terms,(tuple(-i for i in k),0,h,1),v,-a)
+    P=ns.combine((1,P),(1,ns.clean(terms)))
+    if compact_at_one(P)!=ns.initial(w) or poly_eval(D,F(1))!=1:
+        raise ArithmeticError("optimized initial mismatch")
+    if min(bernstein(D,len(D)-1))<=0:
+        raise ArithmeticError("nonpositive denominator")
+    if any(k==ns.ZERO or r or h<2 or ns.dot(k,v) or
+           P.get((tuple(-i for i in k),r,h,p))!=tuple((-1)**p*x for x in v)
+           for (k,r,h,p),v in P.items()):
+        raise ArithmeticError("optimized reference not real solenoidal")
+    R=rational_reference_defect(P,D,check)
+    return P,D,R
+
+def optimized_candidate(w,degree,limit,c,check=lambda:None):
+    """Fit a rational Fourier reference on the entire compact time domain.
+
+    Fit only odd (sine) corrections, as appropriate to the original stress
+    case. The complete pair-sum support, including modes outside the candidate
+    support, contributes to the sampled objective. The exact verifier ignores
+    the numerical objective and reconstructs every residual coefficient.
+    """
+    import numpy as np
+    from scipy.optimize import minimize
+    from math import comb
+    if not limit:return [],{"generator":"heat_control"}
+    state=ns.initial(w)
+    support=optimized_support(w,limit,check)
+    if not support:return None,{"generator":"unsupported_or_empty_odd_support"}
+    W=sorted(support+[tuple(-i for i in k) for k in support])
+    K=np.asarray(W,dtype=float);k2=(K*K).sum(axis=1)
+    index={k:i for i,k in enumerate(W)}
+    output=sorted(set(W)|{tuple(a+b for a,b in zip(p,q)) for p in W for q in W if any(a+b for a,b in zip(p,q))})
+    out_index={k:i for i,k in enumerate(output)}
+    O=np.asarray(output,dtype=float);o2=(O*O).sum(axis=1)
+    wi=np.asarray([out_index[k] for k in W],dtype=int)
+    pairs=[(i,j,out_index[s]) for i,p in enumerate(W) for j,q in enumerate(W)
+           if any(s:=tuple(a+b for a,b in zip(p,q)))]
+    ip,iq,io=np.asarray(pairs,dtype=int).T
+    Q=K[iq]
+    pos=np.asarray([index[k] for k in support],dtype=int)
+    neg=np.asarray([index[tuple(-j for j in k)] for k in support],dtype=int)
+    basis=np.zeros((len(support),2,3))
+    for i,k in enumerate(support):
+        pivot=max(range(3),key=lambda j:abs(k[j]))
+        for n,j in enumerate(j for j in range(3) if j!=pivot):
+            basis[i,n,j]=1
+            basis[i,n,pivot]=-k[j]/k[pivot]
+    amplitudes=np.asarray([[float(v) for v in state.get((k,1),ns.ZERO)] for k in W])
+    amp=float(np.max(np.abs(amplitudes)))
+    scale=max(1e-8,min(amp,amp*amp))
+    size=degree*len(support)*2
+    train=np.asarray(sorted(set([j/24 for j in range(25)]+[1-2**(-j) for j in range(2,9)])))
+    holdout=(train[1:]+train[:-1])/2
+    def build(z):
+        d=1+c*(1-z)
+        r=(1+c)*(1-z)/d;rp=-(1+c)/(d*d)
+        phi=[];dphi=[]
+        for j in range(1,degree+1):
+            h=degree-j;factor=comb(degree,j)
+            phi.append(factor*r**j*(1-r)**h)
+            dp=j*r**(j-1)*(1-r)**h
+            if h:dp-=h*r**j*(1-r)**(h-1)
+            dphi.append(factor*dp*rp)
+        phi=np.asarray(phi).T;dphi=np.asarray(dphi).T
+        linear=phi[:,:,None]*(1-k2)[None,None,:]+z[:,None,None]*dphi[:,:,None]/2
+        heat=z[:,None,None]**(2*k2[None,:,None]-2)*amplitudes[None,:,:]
+        weight=o2[None,:,None]/len(z)
+        z2=z[:,None,None]**2
+        def evaluate(flat,gradient=True):
+            check()
+            coords=flat.reshape(degree,len(support),2)*scale
+            vec=np.einsum("jpi,pic->jpc",coords,basis)
+            C=np.zeros((degree,len(W),3))
+            C[:,pos,:]=vec;C[:,neg,:]=-vec
+            v=heat+np.einsum("tj,jkc->tkc",phi,C)
+            left=v[:,ip,:];right=v[:,iq,:]
+            fac=np.einsum("tpc,pc->tp",left,Q)
+            nl=np.zeros((len(z),len(output),3))
+            np.add.at(nl,(slice(None),io,slice(None)),fac[:,:,None]*right)
+            nl-=np.sum(nl*O[None,:,:],axis=2)[:,:,None]*O[None,:,:]/o2[None,:,None]
+            # For odd fields the imaginary coefficient of B(v,v) has + sign.
+            residual=z2*nl
+            residual[:,wi,:]+=np.einsum("tjk,jkc->tkc",linear,C)
+            loss=float(np.sum(weight*residual**2))
+            if not gradient:return loss
+            g=2*weight*residual
+            gn=g*z2
+            gn-=np.sum(gn*O[None,:,:],axis=2)[:,:,None]*O[None,:,:]/o2[None,:,None]
+            go=gn[:,io,:]
+            gv=np.zeros_like(v)
+            np.add.at(gv,(slice(None),ip,slice(None)),np.sum(go*right,axis=2)[:,:,None]*Q[None,:,:])
+            np.add.at(gv,(slice(None),iq,slice(None)),fac[:,:,None]*go)
+            gc=np.einsum("tj,tkc->jkc",phi,gv)+np.einsum("tjk,tkc->jkc",linear,g[:,wi,:])
+            grad=scale*np.einsum("jpc,pic->jpi",gc[:,pos,:]-gc[:,neg,:],basis)
+            return loss,grad.ravel()
+        return evaluate
+    objective=build(train);validate=build(holdout)
+    zero=np.zeros(size)
+    loss0,grad0=objective(zero);hold0=validate(zero,False)
+    denom=max(loss0,1e-30)
+    # Directional derivative check catches sign/adjoint errors in the generator.
+    direction=np.sin(np.arange(1,size+1,dtype=float));direction/=np.linalg.norm(direction)
+    eps=1e-6
+    fd=(objective(eps*direction,False)-objective(-eps*direction,False))/(2*eps)
+    analytic=float(grad0@direction)
+    grad_error=abs(fd-analytic)/max(abs(fd),abs(analytic),denom,1e-30)
+    if not np.isfinite(grad_error) or grad_error>1e-4:
+        raise ArithmeticError("global residual optimizer gradient check")
+    def cost(x):
+        loss,grad=objective(x)
+        return loss/denom,grad/denom
+    result=minimize(cost,zero,jac=True,method="L-BFGS-B",
+                    bounds=[(-16,16)]*size,
+                    options={"maxiter":100,"maxfun":180,"ftol":1e-11,"gtol":1e-8})
+    check()
+    flat=result.x
+    if not np.all(np.isfinite(flat)):raise ArithmeticError("nonfinite optimizer")
+    # Quantize free transverse coordinates. The exact reconstruction computes
+    # the pivot coefficient rationally and enforces conjugacy.
+    rounded=np.rint(flat.reshape(degree,len(support),2)*scale*OPTIMIZED_GRID).astype(np.int64)
+    serialized=[{"k":list(k),"values":rounded[:,i,:].tolist()} for i,k in enumerate(support)]
+    quantized=rounded.astype(float).ravel()/(scale*OPTIMIZED_GRID)
+    loss=objective(quantized,False);held=validate(quantized,False)
+    if not np.isfinite(loss) or not np.isfinite(held):
+        raise ArithmeticError("nonfinite quantized objective")
+    return serialized,{"generator":"global_collocation_lbfgsb","train_nodes":len(train),
+                       "heldout_nodes":len(holdout),"positive_modes":len(support),
+                       "residual_wavevectors":len(output),"iterations":int(result.nit),
+                       "objective_calls":int(result.nfev),"converged":bool(result.success),
+                       "initial_sampled_rms":float(np.sqrt(loss0)),
+                       "optimized_sampled_rms":float(np.sqrt(loss)),
+                       "initial_heldout_rms":float(np.sqrt(hold0)),
+                       "optimized_heldout_rms":float(np.sqrt(held)),
+                       "gradient_check_relative_error":float(grad_error)}
+
+def optimized_barrier_search(g,f,D,check):
+    gp,fp=bernstein_power(g),bernstein_power(f)
+    D2=poly_mul(D,D)
+    zs=(F(0),F(1,4),F(1,2),F(3,4),F(7,8),F(15,16),F(63,64),F(1))
+    vals=[(z,poly_eval(gp,z)/poly_eval(D,z),poly_eval(fp,z)/poly_eval(D2,z)) for z in zs]
+    tested=passed=0;best=None
+    for a,bc,r in RATIONAL_SHAPES:
+        check();K0,E,pmax=rational_shape(a,bc,r)
+        der=poly_add(poly_mul([F(1-i)*v for i,v in enumerate(K0)],E),
+                     [F(0)]+poly_mul(K0,poly_derivative(E)))
+        base=[]
+        for z,G,F0 in vals:
+            e=poly_eval(E,z);k=poly_eval(K0,z)
+            base.append((poly_eval(der,z)/(2*e*e)-z*z*G*k/e,z*(k/e)**2,z*F0))
+        for q in CONTINUOUS_AMPS:
+            for N in TRIAD_SPLITS:
+                check();B,C=triad_constants(N)
+                if B*q*pmax>=1:continue
+                tested+=1
+                minimum=min(q*v-(B+C)*q*q*s-rhs for v,s,rhs in base)
+                if best is None or minimum>best:best=minimum
+                if minimum<0:continue
+                passed+=1
+                for elevation in CONTINUOUS_ELEVATIONS:
+                    row=rational_certificate_row(g,f,D,q,a,bc,r,N,elevation)
+                    if row is not None:
+                        return row,{"tested":tested,"sample_pass":passed,"margin_lower":row["margin_lower"]}
+    return None,{"tested":tested,"sample_pass":passed,"best_sample_minimum":str(best) if best is not None else None}
+
+def optimized_search(task,w,check):
+    attempts=[]
+    try:
+        for degree,limit,c in OPTIMIZED_POLICIES:
+            check()
+            try:
+                coeff,metrics=optimized_candidate(w,degree,limit,c,check)
+                if coeff is None:
+                    attempts.append(dict(metrics,degree=degree,mode_limit=limit,denominator_scale=c))
+                    continue
+                P,D,R=optimized_recipe(w,degree,limit,c,coeff,check)
+            except ns.WorkLimit:
+                attempts.append({'degree':degree,'mode_limit':limit,'denominator_scale':c,'status':'FOURIER_WORK_LIMIT'})
+                continue
+            except ArithmeticError as exc:
+                attempts.append({'degree':degree,'mode_limit':limit,'denominator_scale':c,'status':'CANDIDATE_REJECTED','reason':str(exc)})
+                continue
+            D2=poly_mul(D,D)
+            g,f=compact_envelopes(P,R,"strain",check)
+            fp=bernstein_power(f)
+            metrics.update({"degree":degree,"mode_limit":limit,"denominator_scale":c,
+                            "reference_terms":len(P),"full_residual_terms":len(R),
+                            "certified_F_over_z2_upper":str(t61.up(positive_ratio_upper(fp,D2,64))),
+                            "certified_F_upper":str(t61.up(positive_ratio_upper([F(0),F(0)]+fp,D2,64))),
+                            "initial_F_upper":str(f[-1])})
+            for mode in ("strain","signed"):
+                check()
+                if mode=="signed":g,f=compact_envelopes(P,R,mode,check)
+                proof,report=optimized_barrier_search(g,f,D,check)
+                attempts.append(dict(metrics,**report,envelope=mode,
+                                     status="PASS" if proof is not None else "NO_GLOBAL_BARRIER"))
+                if proof is not None:
+                    return {"method":OPTIMIZED_VERSION,"task_sha256":t61.digest(task),
+                            "degree":degree,"mode_limit":limit,"denominator_scale":c,
+                            "coefficients":coeff,"envelope":mode,"proof":proof},attempts
+    except TimeoutError:
+        attempts.append({"status":"DEADLINE"})
+    except ns.WorkLimit:
+        attempts.append({"status":"FOURIER_WORK_LIMIT"})
     return None,attempts

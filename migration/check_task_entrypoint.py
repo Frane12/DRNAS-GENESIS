@@ -1936,5 +1936,77 @@ class TaskEntrypointTests(unittest.TestCase):
                 bad=deepcopy(c);bad["proof"]["proof"]["margin_lower"]="100"
                 self.assertFalse(self.assess("navier_stokes",tasks[row["index"]],bad))
 
+    def test_irs_16_global_residual(self):
+        from fractions import Fraction as Q
+        source=ROOT/"research/challenges/DRNAS_IRS_16_OPTIMIZED.json"
+        tasks=json.loads(source.read_text())["task"]["tasks"]
+        sys.path.insert(0,str(RUNTIME/"core"))
+        try:
+            from integration import ns62,ns_fourier as ns,ns60
+            _,_,w=ns.parse(tasks[0])
+            # Nonzero independent transverse coefficient in a fixed policy.
+            coeff=[{"k":[0,1,0],"values":[[1000000000,0],[0,0],[0,0],[0,0]]}]
+            P,D,R=ns62.optimized_recipe(w,4,12,8,coeff)
+            self.assertEqual(ns62.compact_at_one(P),ns.initial(w))
+            self.assertTrue(all(ns.dot(k,v)==0 for (k,r,h,p),v in P.items()))
+            self.assertEqual(min(ns62.bernstein(D,len(D)-1)),1)
+            self.assertEqual(R,ns62.rational_reference_defect(P,D))
+            z=Q(2,3);den=ns62.poly_eval(D,z)
+            def at(field):
+                out=ns.vector_map()
+                for (k,r,h,p),v in field.items():ns.accumulate(out,(k,p),v,z**h)
+                return ns.clean(out)
+            pv=at(P);dv=at(ns62.field_z_derivative(P));dp=ns62.poly_eval(ns62.poly_derivative(D),z)
+            nl=ns.initial(ns60.nonlinear(ns62.renewal_lift(pv),ns62.renewal_lift(pv)))
+            lap={key:tuple(-ns.dot(key[0],key[0])*v for v in a) for key,a in pv.items()}
+            self.assertEqual(at(R),ns.combine((1,nl),(z*den/2,dv),(-z*dp/2,pv),(den,lap)))
+            with self.assertRaises(ValueError):
+                ns62.optimized_recipe(w,4,12,8,coeff+coeff)
+            H,D0,R0=ns62.optimized_recipe(w,1,0,0,[])
+            g0,f0=ns62.compact_envelopes(H,R0,"strain")
+            oldF=ns62.positive_ratio_upper([Q(0),Q(0)]+ns62.bernstein_power(f0),D0,64)
+            print("DRNAS_IRS_16_LOCAL "+json.dumps({"heat_certified_F_upper":str(oldF),
+                "reference_terms":len(P),"full_residual_terms":len(R),
+                "scope":"Independent quotient identity; exact verification is separate from optimization."}),flush=True)
+        finally:
+            sys.path.pop(0)
+        with TemporaryDirectory() as directory:
+            proc=subprocess.run([sys.executable,str(ROOT/"drnas.py"),"--file",str(source),
+                                 "--seconds","270","--out",directory],
+                                cwd=directory,capture_output=True,text=True,timeout=300)
+            self.assertEqual(proc.returncode,0,proc.stdout+proc.stderr)
+            result=json.loads(proc.stdout)
+            self.assertEqual(result["verdict"],"BATCH_RESULTS")
+            self.assertEqual(result["portfolio"]["pending"],[])
+            work=Path(result["local_work_directory"]);rows=[]
+            for item in sorted(result["portfolio"]["results"],key=lambda x:x["input_index"]):
+                i,r=item["input_index"],item["result"]
+                self.assertFalse(r["physical_validation"])
+                receipt=json.loads((work/f"item_{i:03}"/"result.json").read_text())
+                report=receipt.get("navier_stokes",{})
+                rows.append({"index":i,"verdict":r["verdict"],"reason":r.get("reason"),
+                             "elapsed_s":r.get("elapsed_s"),"attempts":report.get("attempts",[]),
+                             "claims":r["claims"]})
+            print("DRNAS_IRS_16_OPTIMIZED "+json.dumps({"rows":rows,
+                "scope":"Sampled optimization diagnostics, exact global envelope, and all-time certificate or UNKNOWN."}),flush=True)
+            self.assertEqual(len(rows),3)
+            for row in rows:self.assertIn(row["verdict"],("UNKNOWN","VERIFIED_CLAIMS"))
+            self.assertTrue(any(a.get("generator")=="global_collocation_lbfgsb" for row in rows for a in row["attempts"]))
+            self.assertEqual(rows[2]["verdict"],"VERIFIED_CLAIMS",rows[2])
+            for row in rows:
+                if row["verdict"]!="VERIFIED_CLAIMS":continue
+                c=next(c["certificate"] for c in row["claims"] if c["claim"]=="NS_PERIODIC_REGULARITY_CERTIFIED")
+                self.assertEqual(c["method"],"optimized_bootstrap")
+                self.assertNotIn("schedule",c["proof"])
+                self.assertTrue(self.assess("navier_stokes",tasks[row["index"]],c))
+                bad=deepcopy(c);bad["proof"]["proof"]["margin_lower"]="100"
+                self.assertFalse(self.assess("navier_stokes",tasks[row["index"]],bad))
+                bad=deepcopy(c)
+                if bad["proof"]["coefficients"]:
+                    bad["proof"]["coefficients"][0]["values"][0][0]+=1000000000
+                else:
+                    bad["proof"]["coefficients"]=[{"k":[1,0,0],"values":[[1,0]]}]
+                self.assertFalse(self.assess("navier_stokes",tasks[row["index"]],bad))
+
 if __name__ == "__main__":
     unittest.main()
