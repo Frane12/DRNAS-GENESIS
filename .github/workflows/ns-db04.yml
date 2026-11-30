@@ -1,0 +1,33 @@
+name: NS-DB04 exact higher Duhamel bridge
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/ns_db04_exact.py'
+      - 'research/challenges/DRNAS_NS_DB04.md'
+      - '.github/workflows/ns-db04.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {order: 3, ratio: '6/5'}
+          - {order: 4, ratio: '33/25'}
+          - {order: 5, ratio: '139/100'}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python research/challenges/ns_db04_exact.py --order ${{ matrix.order }} --ratio ${{ matrix.ratio }} --steps 3000
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ns-db04-order-${{ matrix.order }}
+          path: ns_db04_exact.json

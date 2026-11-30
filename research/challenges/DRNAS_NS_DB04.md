@@ -1,0 +1,15 @@
+# NS-DB04: higher-order finite Duhamel bridge
+
+Scope: unforced, mean-zero, incompressible Navier–Stokes on the 2π-periodic 3-torus, with cyclic initial data a(sin z,sin x,sin y). Dimensionless velocity u/ν and time s=νt. This is a sufficient family-specific regularity argument, not arbitrary-data regularity or a novelty claim. The analytic continuation lemmas are inherited from NS-DB02.
+
+Construct the finite reference v=Σ f_i(s) F_i, grouping by homogeneous order, Fourier Laplacian eigenvalue λ_i, and unordered forcing pair. F_0=U and f_0(0)=r=a/ν. For each unordered pair of lower-order groups, compute the exact full Fourier convolution B(F_p,F_q)+B(F_q,F_p) if p≠q, or B(F_p,F_p) otherwise, and split by eigenvalue. Each group solves f_i'+λ_i f_i=f_p f_q, f_i(0)=0. Thus all coefficients are nonnegative and every pair of total order ≤m cancels exactly in the reference residual. Only pairs with total order >m remain. All modes of these finite convolutions are retained, including modes outside the reference support. The representation uses imaginary odd Fourier coefficients; exact rational projection and conjugacy/divergence checks preserve real solenoidal fields.
+
+For a time slab of length h, nonnegative coefficients satisfy sup f_i≤A_i+h H_i and f_i(end)≤A_i/(1+λ_i h)+h H_i, where A_i bounds the initial value and H_i bounds its nonnegative forcing. This follows by the positive scalar heat kernel, e^(-λh)≤1/(1+λh), and the convolution kernel integral ≤h. Compute H_i in dependency order using the already bounded parent suprema. All rational arithmetic rounds upwards to multiples of 10^-12. Fourier norms use rational square-root upper bounds verified by squaring. Triangle inequalities give V≥sup X_0(v), R≥sup X_-1(v_s+Av-B(v,v)).
+
+The full-space error y=X_-1(u/ν-v), z=X_1(u/ν-v) obeys the DB02 inequality D⁺y+(1-y/2)z≤V√(yz)+R. For an incoming upper bound Y0, take cap c=Y0+1/100 and d=1-c/2>0. With q=V²/(4d), an outgoing bound Y1=ceil((Y0+hR)/(1-hq)) provides a linear supersolution throughout the slab, checked by hq<1, Y1≥Y0, Y1<c, (Y1-Y0)/h≥qY1+R. The first-exit bootstrap holds between slab endpoints. Retaining half the dissipative term also yields D⁺y+(d/2)z≤(V²/(2d))y+R, giving integrability of z and continuation of the smooth solution through the finite bridge. At the final time, if Σ A_i X_-1(F_i)+Y1<2, the DB02 small-data criterion applies. Positive dependence of the majorants on r means the certificate at each stated upper endpoint covers every nonnegative smaller amplitude.
+
+Local exact checks, 3000 steps of h=1/1000:
+- order 3, r=6/5, X_-1 upper=1691967371577/1000000000000;
+- order 4, r=33/25, X_-1 upper=451352215817/250000000000;
+- order 5, r=139/100, X_-1 upper=891898254319/500000000000.
+These are rigorous-arithmetic checks of the stated analytic bounds, subject to independent review of the analytic lemmas and implementation. They are not a formal proof-assistant verification, nor an NHC-registered certificate. Failure of an envelope is inconclusive, not blow-up. Higher order may fail due to triangle-inequality overestimation and combinatorial growth. General regularity remains UNKNOWN.
