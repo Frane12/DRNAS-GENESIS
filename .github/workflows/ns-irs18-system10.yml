@@ -1,0 +1,47 @@
+name: IRS18-SYSTEM10 paired reference bridge
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/ns_irs18_system10_bridge.py'
+      - 'research/challenges/ns_global_system_09.py'
+      - '.github/workflows/ns-irs18-system10.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  paired-reference:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    strategy:
+      fail-fast: false
+      matrix:
+        reference: [baseline, irs18]
+        case:
+          - {k: 3, h: 512, scale: '1/256', lam: 16, n: 24, stride: 4, steps: 16, label: small}
+          - {k: 2, h: 512, scale: 'shear', lam: 16, n: 24, stride: 4, steps: 16, label: shear}
+          - {k: 10, h: 1024, scale: '1', lam: 16, n: 32, stride: 8, steps: 1024, label: original-k10}
+          - {k: 12, h: 1024, scale: '1', lam: 16, n: 32, stride: 8, steps: 1024, label: original-k12}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 0ad8435c0398827418b97e3fa4ea60499470897f
+          path: pinned-core
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - run: g++ -std=c++17 -O3 research/challenges/ns_global_system_09_exact.cpp -o /tmp/ns-global-exact
+      - name: Same datum, independent full residual and energetic proof
+        run: python research/challenges/ns_irs18_system10_bridge.py --reference ${{ matrix.reference }} --core pinned-core --K ${{ matrix.case.k }} --H ${{ matrix.case.h }} --scale "${{ matrix.case.scale }}" --lam ${{ matrix.case.lam }} --N ${{ matrix.case.n }} --stride ${{ matrix.case.stride }} --steps ${{ matrix.case.steps }} --helper /tmp/ns-global-exact --out runs/proof
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bridge-${{ matrix.reference }}-${{ matrix.case.label }}
+          path: runs/
