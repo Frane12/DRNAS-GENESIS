@@ -1,0 +1,552 @@
+{
+  "schema_version": "1.0",
+  "action": "execute",
+  "user_message": "IRS-03: traži fazno osjetljivu relaciju koja rekonstruira prvi nelinearni odziv niskog moda, testiraj neovisne faze, više valnih brojeva i treću prostornu koordinatu. Ospori zatvorenje prvog reda protuprimjerom s jednakim spektrima i različitim drugim derivacijama. Pokušaj otkriti funkcional u egzaktnim Galerkinovim ODE i ponovno testiraj izvorni 3D NS.",
+  "summary": "10 zadataka kroz objedinjenu jezgru + egzaktna fazna regresija i provjera vremenskih derivacija u postojećoj CI provjeri.",
+  "assumptions": [
+    "Neforsirani periodički NS na T^3, ν=1; bezdimenzijski koeficijenti. Tri Galerkinova modela imaju zadržane modove a sin(mx)e_y, b sin(-mx+y)e_z, w sin(y)e_z. Kontrola bez viskoznosti je samo konačni Eulerov model, ne puni Euler PDE.",
+    "Fazna mapa u testu generira se iz egzaktnog Fourierova algebarskog odziva na četiri bazna pobuđenja, s bilinearnim rječnikom; ne daje opću zatvorenu dinamiku.",
+    "Dva polja sa skrivenim parovima m=2 i m=5 imaju iste spektralne magnitude i nulte niske početne koeficijente. Hipoteza: prva derivacija niske projekcije jednaka, druga različita. Treći smjer testiran zasebno, bez pretpostavke stabilnosti.",
+    "Puni 3D stresni datum ostaje neizmijenjen. Ni jedna konačna relacija ne promovira se u globalnu regularnost."
+  ],
+  "task": {
+    "kind": "portfolio",
+    "per_task_seconds": 45,
+    "tasks": [
+      {
+        "kind": "autonomous",
+        "target_claim": "GLOBAL_ASYMPTOTIC",
+        "problem": {
+          "kind": "genesis",
+          "engine": "discovery",
+          "task": {
+            "n": 3,
+            "degree": 2,
+            "field": [
+              [
+                [
+                  "-4",
+                  [
+                    1,
+                    0,
+                    0
+                  ]
+                ]
+              ],
+              [
+                [
+                  "-5",
+                  [
+                    0,
+                    1,
+                    0
+                  ]
+                ],
+                [
+                  "1/2",
+                  [
+                    1,
+                    0,
+                    1
+                  ]
+                ]
+              ],
+              [
+                [
+                  "-1",
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ],
+                [
+                  "-1/2",
+                  [
+                    1,
+                    1,
+                    0
+                  ]
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "kind": "autonomous",
+        "target_claim": "GLOBAL_ASYMPTOTIC",
+        "problem": {
+          "kind": "genesis",
+          "engine": "discovery",
+          "task": {
+            "n": 3,
+            "degree": 2,
+            "field": [
+              [
+                [
+                  "-25",
+                  [
+                    1,
+                    0,
+                    0
+                  ]
+                ]
+              ],
+              [
+                [
+                  "-26",
+                  [
+                    0,
+                    1,
+                    0
+                  ]
+                ],
+                [
+                  "1/2",
+                  [
+                    1,
+                    0,
+                    1
+                  ]
+                ]
+              ],
+              [
+                [
+                  "-1",
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ],
+                [
+                  "-1/2",
+                  [
+                    1,
+                    1,
+                    0
+                  ]
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "kind": "autonomous",
+        "target_claim": "GLOBAL_ASYMPTOTIC",
+        "problem": {
+          "kind": "genesis",
+          "engine": "discovery",
+          "task": {
+            "n": 3,
+            "degree": 2,
+            "field": [
+              [
+                [
+                  "-64",
+                  [
+                    1,
+                    0,
+                    0
+                  ]
+                ]
+              ],
+              [
+                [
+                  "-65",
+                  [
+                    0,
+                    1,
+                    0
+                  ]
+                ],
+                [
+                  "1/2",
+                  [
+                    1,
+                    0,
+                    1
+                  ]
+                ]
+              ],
+              [
+                [
+                  "-1",
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ],
+                [
+                  "-1/2",
+                  [
+                    1,
+                    1,
+                    0
+                  ]
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "kind": "autonomous",
+        "target_claim": "POLYNOMIAL_FIRST_INTEGRAL",
+        "problem": {
+          "kind": "genesis",
+          "engine": "discovery",
+          "task": {
+            "n": 3,
+            "degree": 2,
+            "field": [
+              [],
+              [
+                [
+                  "1/2",
+                  [
+                    1,
+                    0,
+                    1
+                  ]
+                ]
+              ],
+              [
+                [
+                  "-1/2",
+                  [
+                    1,
+                    1,
+                    0
+                  ]
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "kind": "navier_stokes",
+        "viscosity": 1,
+        "max_order": 0,
+        "modes": [
+          {
+            "k": [
+              2,
+              0,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "k": [
+              -2,
+              1,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "k": [
+              5,
+              0,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "k": [
+              -5,
+              1,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              0,
+              -1
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "navier_stokes",
+        "viscosity": 1,
+        "max_order": 0,
+        "modes": [
+          {
+            "k": [
+              2,
+              0,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "k": [
+              -2,
+              1,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "k": [
+              5,
+              0,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "k": [
+              -5,
+              1,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "autonomous",
+        "target_claim": "NS_PERIODIC_REGULARITY_CERTIFIED",
+        "problem": {
+          "kind": "navier_stokes",
+          "viscosity": 1,
+          "max_order": 3,
+          "modes": [
+            {
+              "k": [
+                3,
+                0,
+                1
+              ],
+              "wave": "sin",
+              "amplitude": [
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "k": [
+                -3,
+                1,
+                -1
+              ],
+              "wave": "cos",
+              "amplitude": [
+                1,
+                0,
+                -3
+              ]
+            },
+            {
+              "k": [
+                0,
+                0,
+                1
+              ],
+              "wave": "sin",
+              "amplitude": [
+                1,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "autonomous",
+        "target_claim": "NS_PERIODIC_REGULARITY_CERTIFIED",
+        "problem": {
+          "kind": "navier_stokes",
+          "viscosity": 1,
+          "max_order": 3,
+          "modes": [
+            {
+              "k": [
+                3,
+                0,
+                1
+              ],
+              "wave": "sin",
+              "amplitude": [
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "k": [
+                -3,
+                1,
+                -1
+              ],
+              "wave": "cos",
+              "amplitude": [
+                -1,
+                0,
+                3
+              ]
+            },
+            {
+              "k": [
+                0,
+                0,
+                1
+              ],
+              "wave": "sin",
+              "amplitude": [
+                1,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "autonomous",
+        "target_claim": "POLYNOMIAL_FIRST_INTEGRAL",
+        "problem": {
+          "kind": "genesis",
+          "engine": "discovery",
+          "task": {
+            "n": 4,
+            "degree": 3,
+            "field": [
+              [],
+              [],
+              [
+                [
+                  "1",
+                  [
+                    1,
+                    1,
+                    0,
+                    0
+                  ]
+                ]
+              ],
+              [
+                [
+                  "1",
+                  [
+                    0,
+                    0,
+                    1,
+                    0
+                  ]
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "kind": "autonomous",
+        "problem": {
+          "kind": "navier_stokes",
+          "viscosity": 1,
+          "modes": [
+            {
+              "k": [
+                0,
+                1,
+                0
+              ],
+              "wave": "sin",
+              "amplitude": [
+                16,
+                0,
+                0
+              ]
+            },
+            {
+              "k": [
+                1,
+                0,
+                0
+              ],
+              "wave": "sin",
+              "amplitude": [
+                0,
+                0,
+                16
+              ]
+            },
+            {
+              "k": [
+                1,
+                1,
+                0
+              ],
+              "wave": "sin",
+              "amplitude": [
+                0,
+                0,
+                -16
+              ]
+            },
+            {
+              "k": [
+                0,
+                0,
+                1
+              ],
+              "wave": "sin",
+              "amplitude": [
+                1,
+                0,
+                0
+              ]
+            }
+          ],
+          "max_order": 3
+        },
+        "target_claim": "NS_PERIODIC_REGULARITY_CERTIFIED"
+      }
+    ]
+  }
+}
