@@ -15,7 +15,8 @@ import irs34_numeric_reference as base
 import irs35_physics_reference as phys
 import irs32_integral_certificate as prev
 import irs29_taylor_harmonic_bridge as local
-from integration import ns61,ns_fourier as ns
+import irs37_adaptive_handoff as handoff
+from integration import ns60,ns61,ns_fourier as ns
 
 ROOT=prev.ROOT
 FINE=prev.FINE
@@ -78,7 +79,7 @@ def restore(out,state,x,i,check):
     return state,x,i,count,last
 
 def selftest():
-    phys.selftest()
+    phys.selftest();handoff.selftest()
     dummy=dict(tail_gate=False,critical_A_before_rounding_upper="2",critical_A_after_rounding_upper="3")
     result=lambda i,x:(({},Q(x),i),dummy,{})
     assert rank(result(10,"1"),0)<rank(result(9,"1/100"),1)
@@ -95,6 +96,8 @@ def main():
     p.add_argument("--window",type=int,choices=(8,16,32),default=32)
     p.add_argument("--seconds",type=int,default=9600)
     p.add_argument("--attempt-seconds",type=int,default=720)
+    p.add_argument("--handoff-policy",choices=("fixed","adaptive","maximal"),default="fixed")
+    p.add_argument("--handoff-max",type=int,choices=(64,72,80,88),default=88)
     p.add_argument("--out",type=Path,required=True)
     p.add_argument("--resume",action="store_true")
     p.add_argument("--replay-only",action="store_true")
@@ -113,7 +116,8 @@ def main():
     summary=a.out/"summary.json"; digest=ns61.digest(task)
     names=ROUTES[a.route];patch_count=0;last=None
     report=dict(case=a.case,route=a.route,task_sha256=digest,goal=a.goal,
-        target_time_approx=time_at(a.goal),certified_fine_steps=0,endpoint_z="1",
+        target_time_approx=time_at(a.goal),handoff_policy=a.handoff_policy,handoff_max=a.handoff_max,
+        certified_fine_steps=0,endpoint_z="1",
         endpoint_time_approx=0.,carried_H1_error_upper="0",attempts=[],patches=[],
         milestones=[],verdict="UNKNOWN",registered_nhc_certificate=False,
         universal_regularity="UNKNOWN",scope="specified unforced periodic initial datum only")
@@ -168,14 +172,24 @@ def main():
                         if br[1]["tail_gate"] or (good and index>=2 and patch_count%4!=0):
                             break
                         if good and index>=3:break
-                    conf=SimpleNamespace(matrix=a.matrix,**CONFIGS[name])
+                    conf=SimpleNamespace(matrix=a.matrix,handoff_policy=a.handoff_policy,
+                        handoff_max=a.handoff_max,**CONFIGS[name])
+                    incoming_pairs=len(state)//2
+                    # Preserve every carried mode in the starting state. A
+                    # larger handoff can require a smaller temporal degree to
+                    # stay inside the exhaustive convolution work budget.
+                    if conf.policy=="numeric" and incoming_pairs>conf.limit:
+                        upper_pairs=incoming_pairs+max(2,conf.limit//8)
+                        if (2*upper_pairs*(conf.degree+1))**2>ns60.PAIR_LIMIT:
+                            conf.degree=4
                     local_deadline=min(deadline,time.monotonic()+a.attempt_seconds)
                     def attempt_check():
                         check()
                         if time.monotonic()>=local_deadline:raise AttemptBudget("model attempt budget")
                     print("IRS36_ATTEMPT "+json.dumps(dict(start=i,requested=n,model=name,
                         incoming_H1=str(x),time_approx=time_at(i))),flush=True)
-                    record=dict(start=i,requested=n,model=name)
+                    record=dict(start=i,requested=n,model=name,actual_degree=conf.degree,
+                        incoming_pairs=incoming_pairs,handoff_policy=conf.handoff_policy)
                     try:
                         fn=phys.patch if conf.engine=="physics" else base.patch
                         result,info,cert=fn(state,x,i,n,conf,attempt_check)
@@ -186,7 +200,8 @@ def main():
                         if result is not None:
                             _,bx,bi=result
                             record.update(end=bi,carried_H1=str(bx),tail_gate=info["tail_gate"],
-                                candidate=info.get("candidate",name),replayed=True)
+                                candidate=info.get("candidate",name),replayed=True,
+                                handoff_selection=info.get("handoff_selection"))
                             br=(result,info,cert,name)
                             key=rank(br,index)
                             if best is None or key<best[0]:best=(key,br)
@@ -213,7 +228,8 @@ def main():
                 report["patches"].append(dict(start=i,end=new_i,model=name,
                     candidate=info.get("candidate",name),requested=n,carried_H1=str(new_x),
                     handoff_H1=last["handoff_H1_jump_upper"],tail_gate=last["tail_gate"],
-                    compared_models=len(round_rows),replayed=True))
+                    compared_models=len(round_rows),replayed=True,
+                    handoff_selection=info.get("handoff_selection")))
                 state,x,i=result;patch_count+=1;advanced=True
                 names=promote(names,name)
                 if last["tail_gate"]:report["verdict"]="REPLAYED_RESEARCH_BRIDGE"
@@ -221,7 +237,7 @@ def main():
                 refresh()
                 print("IRS36_PATCH "+json.dumps(dict(end=i,time_approx=time_at(i),model=name,
                     carried_H1=str(x),tail_gate=last["tail_gate"],replayed=True,
-                    milestones=report["milestones"])),flush=True)
+                    milestones=report["milestones"],handoff=info.get("handoff_selection"))),flush=True)
                 preferred=min(a.window,2*n) if info["completed"]==n else max(1,n//2)
             if not advanced:
                 report["stop_reason"]="NO_ACCEPTED_MODEL_AT_MINIMUM_WINDOW";break
