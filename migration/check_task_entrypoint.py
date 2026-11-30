@@ -739,5 +739,146 @@ class TaskEntrypointTests(unittest.TestCase):
             for c in rows[11]["claims"]:
                 self.assertEqual(c["claim"],"NS_PERIODIC_REGULARITY_CERTIFIED")
 
+
+    def test_irs_03_phase_transfer(self):
+        from fractions import Fraction as Q
+        from math import prod
+        source=ROOT/"research/challenges/DRNAS_IRS_03.json"
+        tasks=json.loads(source.read_text())["task"]["tasks"]
+        sys.path.insert(0,str(RUNTIME/"core"))
+        try:
+            from integration import ns_fourier as ns
+            def mode(k,phase,amp):
+                return {"k":list(k),"wave":phase,"amplitude":list(map(str,amp))}
+            def read(modes):
+                return ns.parse({"kind":"navier_stokes","viscosity":1,"modes":modes})[2]
+            k=(0,1,0)
+            def phase_sample(m,spatial,amps):
+                a,b,c,d=amps
+                p=(m,0,int(spatial));q=(-m,1,-int(spatial))
+                u=(0,1,0);v=(1,0,-m) if spatial else (0,0,1)
+                w=read([mode(p,"cos",[a*j for j in u]),mode(p,"sin",[b*j for j in u]),
+                        mode(q,"cos",[c*j for j in v]),mode(q,"sin",[d*j for j in v])]+
+                       ([mode((0,0,1),"sin",[1,0,0])] if spatial else []))
+                conv=ns.initial(ns.nonlinear(w,w))
+                return tuple(Q(ns.dot(v,conv.get((k,p),ns.ZERO)),ns.dot(v,v)) for p in (0,1))
+            # Discover the two signed quadrature response maps from a bilinear
+            # dictionary, not from a preloaded transfer formula. The basis
+            # evaluations determine all coefficients of the two-mode cross term.
+            features=[(0,2),(0,3),(1,2),(1,3)]
+            columns=[]
+            for i,j in features:
+                x=[0]*4;x[i]=x[j]=1
+                columns.append(phase_sample(2,False,x))
+            phase_checks=[]
+            for m,spatial in [(2,False),(5,False),(8,False),(3,True),(7,True)]:
+                for x in [(2,-3,5,1),(Q(1,3),Q(-2,5),Q(3,7),Q(1,2)),
+                          (0,1,0,-1),(1,0,0,1),(1,1,1,1)]:
+                    predicted=tuple(sum((x[i]*x[j]*col[p]
+                                          for (i,j),col in zip(features,columns)),Q(0))
+                                    for p in (0,1))
+                    actual=phase_sample(m,spatial,x)
+                    self.assertEqual(actual,predicted,(m,spatial,x))
+                    phase_checks.append({"m":m,"spatial":spatial,"input":list(map(str,x)),
+                                         "response":list(map(str,actual))})
+            # Check exact translation of the retained Galerkin vector field.
+            # Each projection is polynomial of degree <=2, so +/- unit vectors
+            # and pair sums suffice to recover all its coefficients.
+            points=[[0,0,0]]+[[s*int(i==j) for i in range(3)]
+                               for j in range(3) for s in (-1,1)]+[
+                               [int(l in (i,j)) for l in range(3)]
+                               for i,j in combinations(range(3),2)]
+            outside=[]
+            for idx,m in enumerate((2,5,8,2)):
+                basis=[((m,0,0),(0,1,0)),((-m,1,0),(0,0,1)),(k,(0,0,1))]
+                f=tasks[idx]["problem"]["task"]["field"]
+                for x in points+[[2,-3,5]]:
+                    w=read([mode(p,"sin",[a*j for j in v])
+                            for a,(p,v) in zip(x,basis)])
+                    conv=ns.initial(ns.nonlinear(w,w))
+                    actual=[-2*ns.dot(v,conv.get((p,1),ns.ZERO))/Q(ns.dot(v,v))
+                            -(ns.dot(p,p)*a if idx<3 else 0)
+                            for a,(p,v) in zip(x,basis)]
+                    expected=[sum((Q(c)*prod(v**e for v,e in zip(x,p))
+                                   for c,p in row),Q(0)) for row in f]
+                    self.assertEqual(actual,expected,(idx,x))
+                support={p for p,_ in basis}
+                support|={tuple(-j for j in p) for p in support}
+                outside.append(sorted({p for p,phase in conv if p not in support}))
+                self.assertTrue(outside[-1])
+            # Compare exact first and second time derivatives in the full
+            # untruncated Fourier algebra, not in the finite Galerkin ODE.
+            def viscous(u):
+                return {key:tuple(-ns.dot(key[0],key[0])*a for a in v)
+                        for key,v in u.items()}
+            def lift(u):
+                return {(p,ns.dot(p,p),0,phase):v for (p,phase),v in u.items()}
+            def low(u):
+                return {key:v for key,v in u.items() if ns.dot(key[0],key[0])<=1}
+            def serial(u):
+                return [{"k":list(p),"phase":phase,"coeff":list(map(str,v))}
+                        for (p,phase),v in sorted(u.items())]
+            collision=[]
+            for idx in (4,5):
+                nu,_,w=ns.parse(tasks[idx]);u=ns.initial(w);nl=ns.nonlinear(w,w)
+                first=ns.combine((1,viscous(u)),(1,ns.initial(nl)))
+                fw=lift(first)
+                second=ns.combine((1,viscous(first)),(1,ns.initial(ns.nonlinear(w,fw))),
+                                  (1,ns.initial(ns.nonlinear(fw,w))))
+                d=ns.diagnostics(w,nl,nu)
+                collision.append((d["energy"],d["enstrophy"],
+                    {key:ns.dot(v,v) for key,v in u.items()},low(u),low(first),low(second)))
+            self.assertEqual(collision[0][:5],collision[1][:5])
+            self.assertEqual(collision[0][3],{})
+            self.assertEqual(collision[0][4],{})
+            self.assertEqual(collision[0][5],ns.combine((-1,collision[1][5])))
+            self.assertEqual(collision[0][5][(k,1)],(0,0,Q(21,2)))
+            phase_record={"features":["AC","AD","BC","BD"],
+                          "columns_real_imag":[list(map(str,p)) for p in columns],
+                          "heldout":phase_checks,"galerkin_outside_wavevectors":outside,
+                          "same_energy":collision[0][0],"same_enstrophy":collision[0][1],
+                          "same_modal_magnitudes":True,"low_state":[],"low_first_derivative":[],
+                          "low_second_derivative":[serial(c[-1]) for c in collision]}
+        finally:
+            sys.path.pop(0)
+        with TemporaryDirectory() as directory:
+            proc=subprocess.run([sys.executable,str(ROOT/"drnas.py"),"--file",str(source),
+                                 "--seconds","450","--out",directory],
+                                cwd=directory,capture_output=True,text=True,timeout=480)
+            self.assertEqual(proc.returncode,0,proc.stdout+proc.stderr)
+            result=json.loads(proc.stdout)
+            self.assertEqual(result["verdict"],"BATCH_RESULTS")
+            rows=[]
+            for entry in sorted(result["portfolio"]["results"],key=lambda r:r["input_index"]):
+                i,r=entry["input_index"],entry["result"]
+                self.assertFalse(r["physical_validation"])
+                rows.append({"index":i,"verdict":r["verdict"],"reason":r.get("reason"),
+                             "elapsed_s":r.get("elapsed_s"),"claims":r["claims"]})
+            print("DRNAS_IRS_03 "+json.dumps({"phase_operator":phase_record,"rows":rows,
+                 "pending":result["portfolio"]["pending"],
+                 "scope":"Initial exact phase response, derivative collision, finite projected ODE and separate full PDE proof attempts. No uniform tail control."},ensure_ascii=False),flush=True)
+            self.assertEqual(result["portfolio"]["pending"],[])
+            self.assertEqual(len(rows),len(tasks))
+            for i in range(4):
+                row=rows[i]
+                self.assertEqual(row["verdict"],"VERIFIED_CLAIMS",row)
+                claim="GLOBAL_ASYMPTOTIC" if i<3 else "POLYNOMIAL_FIRST_INTEGRAL"
+                certs=[c["certificate"] for c in row["claims"] if c["claim"]==claim]
+                self.assertTrue(certs,row)
+                for cert in certs:
+                    self.assertTrue(self.assess("discovery",tasks[i]["problem"]["task"],cert))
+            for i in (4,5):
+                self.assertEqual(rows[i]["verdict"],"VERIFIED_CLAIMS",rows[i])
+                self.assertIn("NS_PLANAR_REDUCTION_VERIFIED",[c["claim"] for c in rows[i]["claims"]])
+            for i in (6,7,9):
+                self.assertIn(rows[i]["verdict"],("UNKNOWN","VERIFIED_CLAIMS"))
+                for claim in rows[i]["claims"]:
+                    self.assertEqual(claim["claim"],"NS_PERIODIC_REGULARITY_CERTIFIED")
+            self.assertEqual(rows[8]["verdict"],"VERIFIED_CLAIMS",rows[8])
+            certs=[c["certificate"] for c in rows[8]["claims"] if c["claim"]=="POLYNOMIAL_FIRST_INTEGRAL"]
+            self.assertTrue(certs)
+            for cert in certs:
+                self.assertTrue(self.assess("discovery",tasks[8]["problem"]["task"],cert))
+
 if __name__ == "__main__":
     unittest.main()
