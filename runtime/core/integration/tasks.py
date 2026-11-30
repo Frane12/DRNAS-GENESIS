@@ -16,7 +16,7 @@ FIELDS = {
 }
 
 CORE_MODES = ("default", "memory", "no-share", "freedom", "regional", "regional2", "regional3", "regional4", "regional5", "rup-hall")
-NS_METHODS = ("vector_abel", "time_ordered", "local_bootstrap", "shear_switch", "signed_bootstrap", "strain_bootstrap", "adaptive_bootstrap", "renewal_bootstrap", "matrix_bootstrap", "energy_matrix_bootstrap", "triad_bootstrap", "continuous_bootstrap")
+NS_METHODS = ("vector_abel", "time_ordered", "local_bootstrap", "shear_switch", "signed_bootstrap", "strain_bootstrap", "adaptive_bootstrap", "renewal_bootstrap", "matrix_bootstrap", "energy_matrix_bootstrap", "triad_bootstrap", "continuous_bootstrap", "rational_bootstrap")
 MATH_ENGINES = {
     "inertia": "matrix_inertia",
     "congruence": "matrix_congruence",

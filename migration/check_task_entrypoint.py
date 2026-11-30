@@ -1859,5 +1859,82 @@ class TaskEntrypointTests(unittest.TestCase):
                 bad=deepcopy(c);bad["proof"]["proof"]["reserve"]="0"
                 self.assertFalse(self.assess("navier_stokes",tasks[row["index"]],bad))
 
+    def test_irs_15_rational_reference(self):
+        from fractions import Fraction as Q
+        source=ROOT/"research/challenges/DRNAS_IRS_15_RATIONAL.json"
+        tasks=json.loads(source.read_text())["task"]["tasks"]
+        sys.path.insert(0,str(RUNTIME/"core"))
+        try:
+            from integration import ns62,ns_fourier as ns,ns60
+            _,_,w=ns.parse(tasks[0])
+            refs=[]
+            for degree,limit,c in ((1,24,4),(2,24,16)):
+                P,D,R=ns62.rational_recipe(w,degree,limit,c)
+                self.assertEqual(ns62.compact_at_one(P),ns.initial(w))
+                self.assertEqual(ns62.poly_eval(D,Q(1)),1)
+                self.assertGreaterEqual(min(ns62.bernstein(D,len(D)-1)),1)
+                # Independent evaluation of D² R at rational z.
+                for z in (Q(1),Q(1,2),Q(1,8)):
+                    def at(field):
+                        out=ns.vector_map()
+                        for (k,r,h,p),v in field.items():
+                            ns.accumulate(out,(k,p),v,z**h)
+                        return ns.clean(out)
+                    den=ns62.poly_eval(D,z);dp=ns62.poly_eval(ns62.poly_derivative(D),z)
+                    p=at(P);pprime=at(ns62.field_z_derivative(P))
+                    lap={key:tuple(-ns.dot(key[0],key[0])*a for a in v) for key,v in p.items()}
+                    nl=ns.initial(ns60.nonlinear(ns62.renewal_lift(p),ns62.renewal_lift(p)))
+                    self.assertEqual(at(R),ns.combine((1,nl),(z*den/2,pprime),(-z*dp/2,p),(den,lap)))
+                g,f=ns62.compact_envelopes(P,R,"strain")
+                bound=ns62.positive_ratio_upper(ns62.bernstein_power(f),ns62.poly_mul(D,D),32)
+                refs.append({"degree":degree,"denominator_scale":c,"reference_terms":len(P),
+                    "full_residual_terms":len(R),"D_min":str(min(ns62.bernstein(D,len(D)-1))),
+                    "F_ratio_upper":str(bound),"initial_F_upper":str(f[-1])})
+            D=[Q(5),Q(-4)]
+            row=ns62.rational_certificate_row([Q(0)],[Q(0)],D,Q(1,64),0,0,1,0,0)
+            self.assertIsNotNone(row)
+            self.assertIsNone(ns62.rational_certificate_row([Q(100)],[Q(100)],D,Q(1,64),0,0,1,0,0))
+            # D=E=1 must give the same polynomial margin as IRS-14.
+            old=ns62.compact_certificate_row([Q(0)],[Q(0)],Q(1,64),1,1,0,0)
+            new=ns62.rational_certificate_row([Q(0)],[Q(0)],[Q(1)],Q(1,64),1,0,1,0,0)
+            self.assertIsNotNone(old);self.assertIsNotNone(new)
+            self.assertEqual(old["margin_lower"],new["margin_lower"])
+            print("DRNAS_IRS_15_LOCAL "+json.dumps({"refs":refs,"zero_control":row,
+                "scope":"Exact rational numerator identity and whole-domain denominator/margin controls."}),flush=True)
+        finally:
+            sys.path.pop(0)
+        with TemporaryDirectory() as directory:
+            proc=subprocess.run([sys.executable,str(ROOT/"drnas.py"),"--file",str(source),
+                                  "--seconds","270","--out",directory],
+                                 cwd=directory,capture_output=True,text=True,timeout=300)
+            self.assertEqual(proc.returncode,0,proc.stdout+proc.stderr)
+            result=json.loads(proc.stdout)
+            self.assertEqual(result["verdict"],"BATCH_RESULTS")
+            self.assertEqual(result["portfolio"]["pending"],[])
+            work=Path(result["local_work_directory"]);rows=[]
+            for item in sorted(result["portfolio"]["results"],key=lambda x:x["input_index"]):
+                i,r=item["input_index"],item["result"]
+                self.assertFalse(r["physical_validation"])
+                receipt=json.loads((work/f"item_{i:03}"/"result.json").read_text())
+                report=receipt.get("navier_stokes",{})
+                rows.append({"index":i,"verdict":r["verdict"],"reason":r.get("reason"),
+                             "elapsed_s":r.get("elapsed_s"),"attempts":report.get("attempts",[]),
+                             "claims":r["claims"]})
+            print("DRNAS_IRS_15_RATIONAL "+json.dumps({"rows":rows,
+                "scope":"All-time rational barrier or UNKNOWN; no temporal schedule."}),flush=True)
+            self.assertEqual(len(rows),3)
+            for row in rows:self.assertIn(row["verdict"],("UNKNOWN","VERIFIED_CLAIMS"))
+            self.assertEqual(rows[2]["verdict"],"VERIFIED_CLAIMS",rows[2])
+            for row in rows:
+                if row["verdict"]!="VERIFIED_CLAIMS":continue
+                c=next(c["certificate"] for c in row["claims"] if c["claim"]=="NS_PERIODIC_REGULARITY_CERTIFIED")
+                self.assertEqual(c["method"],"rational_bootstrap")
+                self.assertNotIn("schedule",c["proof"])
+                self.assertTrue(self.assess("navier_stokes",tasks[row["index"]],c))
+                bad=deepcopy(c);bad["proof"]["proof"]["D_lower"]="0"
+                self.assertFalse(self.assess("navier_stokes",tasks[row["index"]],bad))
+                bad=deepcopy(c);bad["proof"]["proof"]["margin_lower"]="100"
+                self.assertFalse(self.assess("navier_stokes",tasks[row["index"]],bad))
+
 if __name__ == "__main__":
     unittest.main()
