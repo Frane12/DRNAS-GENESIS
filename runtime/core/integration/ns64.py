@@ -44,7 +44,7 @@ def residual_bounds(f,D):
     actual=t61.up(max(a/b for a,b in zip(actual,actual_den)))
     return normalized,actual
 
-def model(w,degree,support,c,check=lambda:None):
+def model(w,degree,support,c,check=lambda:None,max_degree=12):
     """Floating evaluation and adjoint of the Bernstein vector ratio bound.
 
     Exact polynomial product weights are converted to float only here.
@@ -77,7 +77,7 @@ def model(w,degree,support,c,check=lambda:None):
     amp=float(np.max(np.abs(amplitudes)));scale=max(1e-8,min(amp,amp*amp))
     D=h.poly_pow([F(1+c),F(-c)],degree);D2=h.poly_mul(D,D)
     m=degree+max((2*ns.dot(k,k)-2 for k,p in state),default=0)
-    if m>12:raise ns.WorkLimit("minimax model degree")
+    if m>max_degree:raise ns.WorkLimit("minimax model degree")
     n=max(ELEVATION,2*m+2)
     db=h.bernstein(D2,n);den=np.asarray(list(map(float,db)))
     if min(db)<=0:raise ArithmeticError("model denominator")
@@ -140,11 +140,11 @@ def model(w,degree,support,c,check=lambda:None):
         return value,grad.ravel()
     return evaluate,scale,{"bernstein_degree":n,"positive_modes":len(support),"residual_wavevectors":len(output)}
 
-def refine(w,d,limit,c,warm,check):
+def refine(w,d,limit,c,warm,check,*,max_degree=12,betas=(16,64,256),iterations=100,lock_first=False):
     import numpy as np
     from scipy.optimize import minimize
     support=[tuple(row["k"]) for row in warm]
-    evaluate,scale,metrics=model(w,d,support,c,check)
+    evaluate,scale,metrics=model(w,d,support,c,check,max_degree=max_degree)
     flat=np.asarray([row["values"] for row in warm],dtype=float).transpose(1,0,2).ravel()/(h.OPTIMIZED_GRID*scale)
     initial=float(np.max(evaluate(flat)));norm=max(initial,1e-30)
     beta=16
@@ -156,11 +156,14 @@ def refine(w,d,limit,c,warm,check):
     err=abs(fd-exact)/max(1.0,abs(fd),abs(exact))
     if not np.isfinite(err) or err>1e-4:raise ArithmeticError("minimax gradient check")
     best=flat.copy();best_value=initial;stages=[]
-    for beta in (16,64,256):
+    bounds=[(-16,16)]*len(flat)
+    if lock_first:
+        for i in range(2*len(support)):bounds[i]=(float(flat[i]),float(flat[i]))
+    for beta in betas:
         check()
         result=minimize(lambda x:evaluate(x,beta,norm),flat,jac=True,method="L-BFGS-B",
-                        bounds=[(-16,16)]*len(flat),
-                        options={"maxiter":100,"maxfun":140,"ftol":1e-11,"gtol":1e-8})
+                        bounds=bounds,
+                        options={"maxiter":iterations,"maxfun":iterations+40,"ftol":1e-11,"gtol":1e-8})
         if not np.all(np.isfinite(result.x)):raise ArithmeticError("nonfinite minimax")
         flat=result.x
         v=float(np.max(evaluate(flat)))
