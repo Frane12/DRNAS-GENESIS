@@ -202,5 +202,223 @@
     "outputs": [
       "runs"
     ]
+  },
+  {
+    "id": "CROSS-THEORY",
+    "sha": "5f13f354ffd9e3e0487ca2c2a604df1a6217a354",
+    "scope": "conditional exact real necessary conditions; no continuum existence",
+    "args": [
+      "research/challenges/ns_sat_cross_theory02.py",
+      "--out",
+      "ns_cross_results"
+    ],
+    "seconds": 600,
+    "deps": "none",
+    "native": true,
+    "outputs": [
+      "ns_cross_results"
+    ]
+  },
+  {
+    "id": "SAT-REAL05",
+    "sha": "f86afcecf8e78d2ca6a94a0c43c78d0ea67b6798",
+    "scope": "continuous linear pointwise theory; SAT relaxation is not PDE existence",
+    "args": [
+      "research/challenges/ns_sat_dynamics05.py",
+      "--out",
+      "ns05_results"
+    ],
+    "seconds": 600,
+    "deps": "none",
+    "native": true,
+    "outputs": [
+      "ns05_results"
+    ]
+  },
+  {
+    "id": "SAT-HOLDOUT04-0",
+    "sha": "4ae05914be878ba040524010727125cfcd98ac1e",
+    "scope": "one exact finite holdout shard; no aggregate or universal UNSAT",
+    "args": [
+      "research/challenges/ns_sat_dynamics04.py",
+      "--out",
+      "ns04_results",
+      "--shard",
+      "0"
+    ],
+    "seconds": 2400,
+    "deps": "none",
+    "native": true,
+    "outputs": [
+      "ns04_results"
+    ]
+  },
+  {
+    "id": "SAT-HOLDOUT04-1",
+    "sha": "4ae05914be878ba040524010727125cfcd98ac1e",
+    "scope": "one exact finite holdout shard; no aggregate or universal UNSAT",
+    "args": [
+      "research/challenges/ns_sat_dynamics04.py",
+      "--out",
+      "ns04_results",
+      "--shard",
+      "1"
+    ],
+    "seconds": 2400,
+    "deps": "none",
+    "native": true,
+    "outputs": [
+      "ns04_results"
+    ]
+  },
+  {
+    "id": "SAT-HOLDOUT04-2",
+    "sha": "4ae05914be878ba040524010727125cfcd98ac1e",
+    "scope": "one exact finite holdout shard; no aggregate or universal UNSAT",
+    "args": [
+      "research/challenges/ns_sat_dynamics04.py",
+      "--out",
+      "ns04_results",
+      "--shard",
+      "2"
+    ],
+    "seconds": 2400,
+    "deps": "none",
+    "native": true,
+    "outputs": [
+      "ns04_results"
+    ]
+  },
+  {
+    "id": "SAT-HOLDOUT04-3",
+    "sha": "4ae05914be878ba040524010727125cfcd98ac1e",
+    "scope": "one exact finite holdout shard; no aggregate or universal UNSAT",
+    "args": [
+      "research/challenges/ns_sat_dynamics04.py",
+      "--out",
+      "ns04_results",
+      "--shard",
+      "3"
+    ],
+    "seconds": 2400,
+    "deps": "none",
+    "native": true,
+    "outputs": [
+      "ns04_results"
+    ]
+  },
+  {
+    "id": "DB11",
+    "sha": "f3e9605fe3c89004d76251a8e5a8c1f02203b21e",
+    "scope": "specific cyclic periodic datum, Taylor degree 6, exact continuation",
+    "args": [
+      "research/challenges/ns_db10_taylor_shells.py",
+      "--method",
+      "scalar",
+      "--case",
+      "cyclic",
+      "--ratio",
+      "3",
+      "--K",
+      "8",
+      "--L",
+      "10",
+      "--orders",
+      "6",
+      "--H",
+      "128",
+      "--T",
+      "1",
+      "--maxsteps",
+      "768"
+    ],
+    "seconds": 10000,
+    "deps": "numeric-exact",
+    "native": false,
+    "outputs": [
+      "ns_db10.json"
+    ]
+  },
+  {
+    "id": "IRS35",
+    "sha": "ec6c720645759a7137e61b26fb2e1083391964cc",
+    "scope": "specific periodic datum; reference and viscosity-informed residual search; no automatic certificate promotion",
+    "args": [
+      "research/challenges/irs35_physics_reference.py",
+      "--case",
+      "0",
+      "--matrix",
+      "2",
+      "--window",
+      "4",
+      "--degree",
+      "4",
+      "--limit",
+      "24",
+      "--grid",
+      "24",
+      "--policy",
+      "numeric",
+      "--cut",
+      "9",
+      "--extra",
+      "4",
+      "--goal",
+      "336",
+      "--out",
+      "runs",
+      "--seconds",
+      "4500"
+    ],
+    "seconds": 4800,
+    "deps": "runtime",
+    "native": false,
+    "outputs": [
+      "runs"
+    ]
+  },
+  {
+    "id": "OSC04",
+    "sha": "38731eafd4e5d778f1d96f42811c7ea608a1b8f8",
+    "scope": "periodic numerical diagnostic and conditional energy-clock lemma",
+    "args": [
+      "research/challenges/ns_osc04.py",
+      "--scale",
+      "4",
+      "--N",
+      "48",
+      "--H",
+      "1024",
+      "--T",
+      "3",
+      "--out",
+      "runs"
+    ],
+    "seconds": 5000,
+    "deps": "numeric",
+    "native": false,
+    "outputs": [
+      "runs"
+    ]
+  },
+  {
+    "id": "OSC06",
+    "sha": "d30f0ed21869b041d61176dbca1fb79c44c16441",
+    "scope": "forced phase response numerical only; not unforced NS",
+    "args": [
+      "research/challenges/ns_osc06.py",
+      "--frequency",
+      "1",
+      "--amplitude",
+      "16",
+      "--out",
+      "runs"
+    ],
+    "seconds": 8000,
+    "deps": "numeric",
+    "native": false,
+    "outputs": [
+      "runs"
+    ]
   }
 ]
