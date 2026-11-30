@@ -130,7 +130,7 @@ class Bridge:
                 assert a>0
                 total+=root_up(q,scale*scale*(a if weighted else 1))
         return F(total,P)
-    def residual(self,u,mid,end,H):
+    def residual(self,u,mid,end,H,shell_cut=None):
         # Quadratic Bernstein controls, all over S=2D.
         S=2*D
         b=np.stack((2*u,4*mid-u-end,2*end))
@@ -149,7 +149,7 @@ class Bridge:
         # arithmetic: projection, derivative, products and squares below are
         # performed solely with built-in Python arbitrary-precision integers.
         full=[[[int(x) for x in c.ravel()] for c in np.pad(v,self.pad)] for v in b]
-        residuals=[]
+        residuals=[];band_controls=[]
         for l in range(5):
             tensors={}
             for i in range(3):
@@ -162,7 +162,7 @@ class Bridge:
                         conv+=w*c;bound+=w*m
                     tensors[i,j]=[int(x) for x in self.unpack(conv,bound).ravel()]
             pairs=[(p,l-p,C2[p]*C2[l-p]) for p in range(3) if 0<=l-p<3]
-            total=0
+            total=0;bands=[0]*(shell_cut+1) if shell_cut is not None else None
             for ix,(k,a) in enumerate(zip(self.coords,self.full_k2)):
                 if not a:
                     assert all(full[p][i][ix]==0 for p in range(3) for i in range(3))
@@ -180,8 +180,15 @@ class Bridge:
                 if sq:
                     den=4*C4[l]*S*S*a
                     total+=root_up(sq,den*den*a)
+                    if bands is not None:
+                        j=min(shell_cut,math.isqrt(a-1))
+                        bands[j]+=root_up(sq,den*den)
             residuals.append(F(total,P))
-        return V,self.norms(end,D,True),max(residuals)
+            if bands is not None:band_controls.append(bands)
+        result=(V,self.norms(end,D,True),max(residuals))
+        if shell_cut is not None:
+            return (*result,tuple(F(max(b[j] for b in band_controls),P) for j in range(shell_cut+1)))
+        return result
 
 def step_bound(y,V,R,h):
     cap=y+F(1,100);d=1-cap/2

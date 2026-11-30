@@ -1,0 +1,45 @@
+name: NS-DB07 exact shell error ledger
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/ns_db07_shells.py'
+      - 'research/challenges/DRNAS_NS_DB07.md'
+      - 'research/challenges/ns_db06_restart.py'
+      - '.github/workflows/ns-db07.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {id: control, case: shear, ratio: '1/10', K: 2, L: 3, H: 32}
+          - {id: r2-coarse, case: cyclic, ratio: '2', K: 4, L: 5, H: 64}
+          - {id: r2-fine, case: cyclic, ratio: '2', K: 6, L: 8, H: 128}
+          - {id: r225, case: cyclic, ratio: '9/4', K: 6, L: 8, H: 128}
+          - {id: r250, case: cyclic, ratio: '5/2', K: 6, L: 8, H: 128}
+          - {id: r250-fine, case: cyclic, ratio: '5/2', K: 8, L: 10, H: 128}
+          - {id: r300, case: cyclic, ratio: '3', K: 6, L: 8, H: 128}
+          - {id: r300-fine, case: cyclic, ratio: '3', K: 8, L: 10, H: 256}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy gmpy2
+      - run: python -m py_compile research/challenges/ns_db06_restart.py research/challenges/ns_db07_shells.py
+      - run: python research/challenges/ns_db07_shells.py --case ${{ matrix.case }} --ratio ${{ matrix.ratio }} --K ${{ matrix.K }} --L ${{ matrix.L }} --H ${{ matrix.H }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ns-db07-${{ matrix.id }}
+          path: ns_db07.json
