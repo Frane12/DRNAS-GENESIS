@@ -1,0 +1,42 @@
+name: NS-GLOBAL-SYSTEM-04 adaptive dissipative proof tube
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/ns_global_system_04*'
+      - 'research/challenges/DRNAS_NS_GLOBAL_SYSTEM_04.md'
+      - '.github/workflows/ns-global-system-04.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  adaptive-tube:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {k: 3, h: 512, scale: '1/256', lam: 16, steps: 16, label: small}
+          - {k: 2, h: 512, scale: 'shear', lam: 16, steps: 16, label: shear}
+          - {k: 6, h: 1024, scale: '1', lam: 0, steps: 256, label: original-unweighted}
+          - {k: 6, h: 1024, scale: '1', lam: 4, steps: 256, label: original-lambda4}
+          - {k: 6, h: 1024, scale: '1', lam: 16, steps: 256, label: original-lambda16}
+          - {k: 6, h: 1024, scale: '1', lam: 64, steps: 256, label: original-lambda64}
+          - {k: 8, h: 1024, scale: '1', lam: 16, steps: 256, label: original-k8}
+          - {k: 6, h: 1024, scale: '-1', lam: 16, steps: 256, label: reversed}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5
+      - run: g++ -std=c++17 -O3 research/challenges/ns_global_system_04_exact.cpp -o /tmp/ns-global-exact
+      - name: Exact adaptive weighted error tube
+        run: python research/challenges/ns_global_system_04.py --K ${{ matrix.k }} --H ${{ matrix.h }} --scale "${{ matrix.scale }}" --lam ${{ matrix.lam }} --steps ${{ matrix.steps }} --helper /tmp/ns-global-exact --out runs/proof
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ns-global-04-${{ matrix.label }}
+          path: runs/
