@@ -1339,5 +1339,86 @@ class TaskEntrypointTests(unittest.TestCase):
             modified["proof"]["schedule"][0]["peak_ppm"]+=1
             self.assertFalse(self.assess("navier_stokes",tasks[1],modified))
 
+
+    def test_irs_08_strain_operator(self):
+        from fractions import Fraction as Q
+        source=ROOT/"research/challenges/DRNAS_IRS_08_STRAIN.json"
+        tasks=json.loads(source.read_text())["task"]["tasks"]
+        sys.path.insert(0,str(RUNTIME/"core"))
+        try:
+            from integration import ns_fourier as ns, ns60, ns62
+            _,_,u=ns.parse(tasks[0])
+            _,_,v=ns.parse({"kind":"navier_stokes","viscosity":1,
+                "modes":[{"k":[1,1,1],"wave":"sin","amplitude":[1,2,-3]},
+                         {"k":[1,0,1],"wave":"cos","amplitude":[2,1,-2]},
+                         {"k":[0,1,1],"wave":"sin","amplitude":[3,1,-1]}]})
+            def derivative(field,j):
+                out=ns.vector_map()
+                for (k,r,h,p),value in field.items():
+                    ns.accumulate(out,(k,r,h,1-p),value,k[j]*(-1 if p else 1))
+                return ns.clean(out)
+            def inner(a,b,weight=0):
+                a,b=ns.initial(a),ns.initial(b)
+                return sum((ns.dot(k,k)**weight*ns.dot(value,b.get((k,p),ns.ZERO))
+                            for (k,p),value in a.items()),Q(0))
+            def B(a,b):return ns60.nonlinear(a,b)
+            linear=ns.combine((1,B(u,v)),(1,B(v,u)))
+            self.assertEqual(inner(v,B(u,v)),0)
+            self.assertEqual(inner(v,B(v,v)),0)
+            # Exact H1 product rule and skew cancellation.
+            terms=[Q(0)]*4
+            for j in range(3):
+                du,dv=derivative(u,j),derivative(v,j)
+                for i,b in enumerate((B(u,dv),B(du,v),B(dv,u),B(v,du))):
+                    terms[i]+=inner(dv,b)
+            self.assertEqual(terms[0],0)
+            self.assertEqual(sum(terms),inner(v,linear,1))
+            norm=inner(v,v,1)
+            bound=sum((ns60.sqrt_upper(ns.dot(k,k))+ns.dot(k,k))*ns60.sqrt_upper(ns.dot(a,a))
+                      for (k,r,h,p),a in u.items() if h==0)
+            self.assertLessEqual(abs(sum(terms)),bound*norm)
+            # Check the residual norm uses L2 rather than a sum of norms.
+            self.assertLessEqual(ns62.signed_interval_norm(u,Q(0),Q(1,64),False,l2=True),
+                                 ns62.signed_interval_norm(u,Q(0),Q(1,64),False))
+            print("DRNAS_IRS_08_OPERATOR "+json.dumps({"l2_transport":"0","l2_self":"0",
+                "h1_transport_commuted":str(terms[0]),"h1_terms":list(map(str,terms)),
+                "h1_linear_inner":str(sum(terms)),"h1_test_norm_squared":str(norm),
+                "initial_G_upper":str(bound),"scope":"Exact sample product-rule audit; analytic inequalities in specification."}),flush=True)
+        finally:
+            sys.path.pop(0)
+        with TemporaryDirectory() as directory:
+            proc=subprocess.run([sys.executable,str(ROOT/"drnas.py"),"--file",str(source),
+                                 "--seconds","300","--out",directory],
+                                cwd=directory,capture_output=True,text=True,timeout=330)
+            self.assertEqual(proc.returncode,0,proc.stdout+proc.stderr)
+            result=json.loads(proc.stdout)
+            self.assertEqual(result["verdict"],"BATCH_RESULTS")
+            self.assertEqual(result["portfolio"]["pending"],[])
+            work=Path(result["local_work_directory"]);rows=[]
+            for item in sorted(result["portfolio"]["results"],key=lambda r:r["input_index"]):
+                i,r=item["input_index"],item["result"]
+                self.assertFalse(r["physical_validation"])
+                receipt=json.loads((work/f"item_{i:03}"/"result.json").read_text())
+                report=receipt.get("navier_stokes",{})
+                rows.append({"index":i,"verdict":r["verdict"],"reason":r.get("reason"),
+                             "elapsed_s":r.get("elapsed_s"),"attempts":report.get("attempts",[]),
+                             "claims":r["claims"]})
+            print("DRNAS_IRS_08_STRAIN "+json.dumps({"rows":rows,
+                "scope":"H1 sufficient continuation bounds. Original datum is not declared solved unless full NHC audit passes."}),
+                flush=True)
+            self.assertEqual(len(rows),3)
+            for row in rows:
+                self.assertIn(row["verdict"],("UNKNOWN","VERIFIED_CLAIMS"))
+            self.assertEqual(rows[2]["verdict"],"VERIFIED_CLAIMS",rows[2])
+            for row in rows:
+                if row["verdict"]!="VERIFIED_CLAIMS":continue
+                c=next(c["certificate"] for c in row["claims"] if c["claim"]=="NS_PERIODIC_REGULARITY_CERTIFIED")
+                self.assertEqual(c["method"],"strain_bootstrap")
+                self.assertTrue(self.assess("navier_stokes",tasks[row["index"]],c))
+                bad=deepcopy(c);bad["proof"]["schedule"][0]["peak"]="0"
+                if bad["proof"]["schedule"][0]==c["proof"]["schedule"][0]:
+                    bad["proof"]["schedule"][0]["peak"]="1"
+                self.assertFalse(self.assess("navier_stokes",tasks[row["index"]],bad))
+
 if __name__ == "__main__":
     unittest.main()
