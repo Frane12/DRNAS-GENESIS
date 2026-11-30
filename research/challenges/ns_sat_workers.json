@@ -660,5 +660,159 @@
     "outputs": [
       "ns_relation_gate_results"
     ]
+  },
+  {
+    "id": "DB06-CONTROL",
+    "sha": "428f623b1d24ba1862dc47e644112a40e9ab5967",
+    "scope": "DB11 full rational Taylor residual, shell caps and infinite Fourier tail; finite prefix for specified T3 data",
+    "args": [
+      "research/challenges/ns_sat_db_continuation06.py",
+      "--out",
+      "ns_db_gate_results",
+      "--case",
+      "cyclic",
+      "--ratio",
+      "1/2",
+      "--K",
+      "3",
+      "--L",
+      "4",
+      "--H",
+      "128",
+      "--orders",
+      "3,4",
+      "--maxsteps",
+      "8"
+    ],
+    "seconds": 3600,
+    "deps": "numeric-exact",
+    "native": true,
+    "outputs": [
+      "ns_db_gate_results"
+    ]
+  },
+  {
+    "id": "DB06-CYCLIC",
+    "sha": "428f623b1d24ba1862dc47e644112a40e9ab5967",
+    "scope": "DB11 full rational Taylor residual, shell caps and infinite Fourier tail; finite prefix for specified T3 data",
+    "args": [
+      "research/challenges/ns_sat_db_continuation06.py",
+      "--out",
+      "ns_db_gate_results",
+      "--case",
+      "cyclic",
+      "--ratio",
+      "3",
+      "--K",
+      "3",
+      "--L",
+      "4",
+      "--H",
+      "128",
+      "--orders",
+      "3,4",
+      "--maxsteps",
+      "8"
+    ],
+    "seconds": 3600,
+    "deps": "numeric-exact",
+    "native": true,
+    "outputs": [
+      "ns_db_gate_results"
+    ]
+  },
+  {
+    "id": "DB06-REFINE",
+    "sha": "428f623b1d24ba1862dc47e644112a40e9ab5967",
+    "scope": "DB11 full rational Taylor residual, shell caps and infinite Fourier tail; finite prefix for specified T3 data",
+    "args": [
+      "research/challenges/ns_sat_db_continuation06.py",
+      "--out",
+      "ns_db_gate_results",
+      "--case",
+      "cyclic",
+      "--ratio",
+      "3",
+      "--K",
+      "4",
+      "--L",
+      "5",
+      "--H",
+      "256",
+      "--orders",
+      "4,5",
+      "--maxsteps",
+      "8"
+    ],
+    "seconds": 3600,
+    "deps": "numeric-exact",
+    "native": true,
+    "outputs": [
+      "ns_db_gate_results"
+    ]
+  },
+  {
+    "id": "IRS06-CONTROL",
+    "sha": "6a0b3bf5422639b279e5f67f37cd5e36f57d4e2b",
+    "scope": "IRS37 exact replay and native-gated H1 handoff; specified periodic datum only",
+    "args": [
+      "research/challenges/irs36_bulk_adaptive.py",
+      "--case",
+      "1",
+      "--route",
+      "control",
+      "--matrix",
+      "2",
+      "--window",
+      "8",
+      "--goal",
+      "8",
+      "--seconds",
+      "900",
+      "--attempt-seconds",
+      "240",
+      "--handoff-policy",
+      "adaptive",
+      "--out",
+      "runs"
+    ],
+    "seconds": 1200,
+    "deps": "runtime",
+    "native": true,
+    "outputs": [
+      "runs"
+    ]
+  },
+  {
+    "id": "IRS06-HARD",
+    "sha": "6a0b3bf5422639b279e5f67f37cd5e36f57d4e2b",
+    "scope": "IRS37 exact replay and native-gated H1 handoff; specified periodic datum only",
+    "args": [
+      "research/challenges/irs36_bulk_adaptive.py",
+      "--case",
+      "0",
+      "--route",
+      "taylor",
+      "--matrix",
+      "2",
+      "--window",
+      "8",
+      "--goal",
+      "4",
+      "--seconds",
+      "1500",
+      "--attempt-seconds",
+      "240",
+      "--handoff-policy",
+      "adaptive",
+      "--out",
+      "runs"
+    ],
+    "seconds": 1800,
+    "deps": "runtime",
+    "native": true,
+    "outputs": [
+      "runs"
+    ]
   }
 ]
