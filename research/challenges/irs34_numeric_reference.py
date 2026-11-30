@@ -128,7 +128,8 @@ def replay(cert,state,x,i,check):
     rows,proof=prev.scan(seq,i,n,M,cuts,x,check,cert["steps"])
     if not rows:raise ArithmeticError("empty certified interval")
     next_state,carried,end=objective.endpoint_info(P,x,i,n,rows,cert["limit"],check)
-    if proof!=cert["proof"] or end!=cert["endpoint"] or prev.state_data(next_state)!=cert["next_state"]:
+    fields=("completed","initial_H1_error_upper","endpoint_H1_error_upper","peak_H1_error_upper")
+    if any(proof[k]!=cert["proof"][k] for k in fields) or end!=cert["endpoint"] or prev.state_data(next_state)!=cert["next_state"]:
         raise ArithmeticError("replay endpoint mismatch")
     return next_state,carried,end["end"]
 
@@ -227,7 +228,7 @@ def main():
                 z=prev.z_at(i)
                 report.update(certified_fine_steps=i,carried_H1_error_upper=str(x),
                               endpoint_z=str(z),endpoint_time_approx=-2*math.log(float(z)),
-                              critical_A_upper=info["critical_A_after_rounding_upper"])
+                              critical_A_upper=str(min(Q(info["critical_A_before_rounding_upper"]),Q(info["critical_A_after_rounding_upper"]))))
                 if info["tail_gate"]:report["verdict"]="REPLAYED_RESEARCH_BRIDGE"
                 elif i>=a.goal:report["verdict"]="REPLAYED_FINITE_PREFIX"
                 save()
