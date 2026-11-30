@@ -79,7 +79,7 @@ def search_barrier(terms,Au,check):
     endpoint=(Q(1,3)-Au)/lattice
     if endpoint<=0:return None,0
     tries=0
-    for degree in (4,8,12,14):
+    for degree in (4,6,8,10,12,14):
         basis=[]
         for j in range(1,degree+1):
             v=[Q(0)]*(degree+1);v[j]=Q(1);basis.append(h.bernstein_power(v))
@@ -92,7 +92,7 @@ def search_barrier(terms,Au,check):
         L=[h.bernstein(v,n) for v in lin];H=[h.bernstein(v,n) for v in quad];rhs=h.bernstein(ff,n)
         for N in (0,1,2,4,8):
             B,C=h.triad_constants(N)
-            for ratio in (Q(1,4),Q(1,2),Q(9,10)):
+            for ratio in (Q(1,8),Q(1,4),Q(3,8),Q(1,2),Q(3,4),Q(9,10)):
                 check();tries+=1;cap=ratio/B
                 rows=[];bb=[]
                 for i in range(n+1):
@@ -160,6 +160,18 @@ def run(task,seconds):
                 candidate,_=a.refine(w,candidate,check)
                 cert=examine(candidate)
                 if cert:break
+                for target in (24,30):
+                    check()
+                    ranked,_=a.rank_missing(candidate["R"],candidate["D"],candidate["coeff"],check)
+                    extra=ranked[:max(0,target-len(candidate["coeff"]))]
+                    if not extra:break
+                    embedded=a.record_candidate(w,d,target,c,a.pad(candidate["coeff"],extra,d),check)
+                    if any(embedded[key]!=candidate[key] for key in ("P","D","R","bound")):
+                        raise ArithmeticError("zero embedding changed reference")
+                    candidate,_=a.refine(w,embedded,check)
+                    cert=examine(candidate)
+                    if cert:break
+                if cert:break
     except TimeoutError:attempts.append({"status":"DEADLINE"})
     except ns.WorkLimit as exc:attempts.append({"status":"WORK_LIMIT","reason":str(exc)})
     return {"verdict":"REPLAYED_RESEARCH_BRIDGE" if cert else "UNKNOWN",
@@ -181,4 +193,4 @@ if __name__=="__main__":
     selftest()
     tasks=json.loads((ROOT/"research/challenges/DRNAS_IRS_18_ADAPTIVE_SPECTRUM.json").read_text())["task"]["tasks"]
     for i,task in enumerate(tasks):
-        print("DRNAS_IRS_22 "+json.dumps({"index":i,**run(task,150 if i==0 else 35)}),flush=True)
+        print("DRNAS_IRS_22 "+json.dumps({"index":i,**run(task,1800 if i==0 else 60)}),flush=True)
