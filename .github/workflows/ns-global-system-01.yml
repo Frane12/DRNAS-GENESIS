@@ -1,0 +1,55 @@
+name: NS-GLOBAL-SYSTEM-01 whole-fluid proof campaign
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/ns_global_system_01.py'
+      - 'research/challenges/ns_r3_01.py'
+      - 'research/challenges/DRNAS_NS_GLOBAL_SYSTEM_01.*'
+      - '.github/workflows/ns-global-system-01.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exact global balance, pressure and concentration controls
+        run: |
+          mkdir -p runs
+          set -o pipefail
+          python research/challenges/ns_global_system_01.py | tee runs/global-audit.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ns-global-exact-audit
+          path: runs/
+  integrated-core:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python runtime/verify_installation.py
+      - run: python -m pip install -r runtime/requirements.txt
+      - name: Integrated CORE and NHC continuation controls
+        run: |
+          mkdir -p runs
+          set -o pipefail
+          python drnas.py --file research/challenges/DRNAS_NS_GLOBAL_SYSTEM_01.json --seconds 260 --out runs/core | tee runs/core-output.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ns-global-core-results
+          path: runs/
