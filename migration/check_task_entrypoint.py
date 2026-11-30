@@ -2152,5 +2152,71 @@ class TaskEntrypointTests(unittest.TestCase):
                 bad=deepcopy(c);bad["proof"]["mode_limit"]=31
                 self.assertFalse(self.assess("navier_stokes",tasks[row["index"]],bad))
 
+    def test_irs_19_temporal_enrichment(self):
+        from fractions import Fraction as Q
+        source=ROOT/"research/challenges/DRNAS_IRS_19_TEMPORAL.json"
+        tasks=json.loads(source.read_text())["task"]["tasks"]
+        sys.path.insert(0,str(RUNTIME/"core"))
+        try:
+            from integration import ns66,ns64,ns62,ns_fourier as ns
+            _,_,w=ns.parse(tasks[0])
+            support=ns62.optimized_support(w,18)
+            coeff=[{"k":list(k),"values":[[12000000*(i+1)*j,-12000000*j] for j in range(1,7)]}
+                   for i,k in enumerate(support)]
+            elevated,error=ns66.elevate(coeff,6,8)
+            self.assertLessEqual(error,Q(1,2*ns62.OPTIMIZED_GRID))
+            # Linear Bernstein controls elevate exactly for these integers.
+            self.assertEqual(error,0)
+            P,D,R=ns66.recipe(w,6,18,8,coeff)
+            PP,DD,RR=ns66.recipe(w,8,18,8,elevated)
+            self.assertEqual(ns62.field_poly_mul(P,DD),ns62.field_poly_mul(PP,D))
+            self.assertEqual(ns62.field_poly_mul(R,ns62.poly_mul(DD,DD)),
+                             ns62.field_poly_mul(RR,ns62.poly_mul(D,D)))
+            anchored=ns66.initial_jet(w,8,8,elevated)
+            _,AD,AR=ns66.recipe(w,8,18,8,anchored)
+            endpoint=ns62.renewal_h1(ns62.compact_at_one(AR))
+            prior=ns62.renewal_h1(ns62.compact_at_one(R))
+            self.assertLess(endpoint,prior)
+            print("DRNAS_IRS_19_LOCAL "+json.dumps({"degree_elevation_exact_for_test":True,
+                  "coordinate_rounding_upper":str(error),"initial_residual_before":str(prior),
+                  "initial_residual_after_anchor":str(endpoint),"support":len(support)}),flush=True)
+        finally:
+            sys.path.pop(0)
+        with TemporaryDirectory() as directory:
+            proc=subprocess.run([sys.executable,str(ROOT/"drnas.py"),"--file",str(source),
+                                 "--seconds","495","--out",directory],cwd=directory,
+                                 capture_output=True,text=True,timeout=525)
+            self.assertEqual(proc.returncode,0,proc.stdout+proc.stderr)
+            result=json.loads(proc.stdout)
+            self.assertEqual(result["verdict"],"BATCH_RESULTS")
+            self.assertEqual(result["portfolio"]["pending"],[])
+            work=Path(result["local_work_directory"]);rows=[]
+            for item in sorted(result["portfolio"]["results"],key=lambda x:x["input_index"]):
+                i,r=item["input_index"],item["result"]
+                self.assertFalse(r["physical_validation"])
+                receipt=json.loads((work/f"item_{i:03}"/"result.json").read_text())
+                report=receipt.get("navier_stokes",{})
+                rows.append({"index":i,"verdict":r["verdict"],"reason":r.get("reason"),
+                             "elapsed_s":r.get("elapsed_s"),"attempts":report.get("attempts",[]),
+                             "claims":r["claims"]})
+            print("DRNAS_IRS_19_TEMPORAL "+json.dumps({"rows":rows,
+                "irs18_F_over_z2_upper":25.125913819770176,
+                "scope":"Exact global residual bounds; higher temporal degree and jet-anchor candidates; full certificate or UNKNOWN."}),flush=True)
+            self.assertEqual(len(rows),3)
+            self.assertTrue(any(a.get("event")=="temporal_elevation" for a in rows[0]["attempts"]) or
+                            rows[0]["verdict"]=="VERIFIED_CLAIMS")
+            self.assertEqual(rows[2]["verdict"],"VERIFIED_CLAIMS",rows[2])
+            for row in rows:
+                self.assertIn(row["verdict"],("UNKNOWN","VERIFIED_CLAIMS"))
+                if row["verdict"]!="VERIFIED_CLAIMS":continue
+                c=next(c["certificate"] for c in row["claims"] if c["claim"]=="NS_PERIODIC_REGULARITY_CERTIFIED")
+                self.assertEqual(c["method"],"temporal_minimax_bootstrap")
+                self.assertNotIn("schedule",c["proof"])
+                self.assertTrue(self.assess("navier_stokes",tasks[row["index"]],c))
+                bad=deepcopy(c);bad["proof"]["proof"]["margin_lower"]="100"
+                self.assertFalse(self.assess("navier_stokes",tasks[row["index"]],bad))
+                bad=deepcopy(c);bad["proof"]["degree"]=13
+                self.assertFalse(self.assess("navier_stokes",tasks[row["index"]],bad))
+
 if __name__ == "__main__":
     unittest.main()
