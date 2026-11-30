@@ -4,6 +4,9 @@ from math import ceil
 from . import ns61 as t61, ns60, ns_fourier as ns
 VERSION='ns62-local-bootstrap-v1'
 SIGNED_VERSION='ns62-signed-bootstrap-v1'
+STRAIN_VERSION='ns62-strain-h1-v1'
+STRAIN_CAP=F(1,16)
+STRAIN_REFINEMENTS=(8,16,32,64)
 PPM=10**6
 RESERVES=(F(1,16), F(1,64))
 REFINEMENTS=(1,2,4,8)
@@ -30,7 +33,7 @@ def time_derivative(field):
     return ns.clean(out)
 
 
-def signed_interval_norm(field,a,b,weighted,check=lambda:None):
+def signed_interval_norm(field,a,b,weighted,check=lambda:None,l2=False):
     """Rigorous midpoint Taylor enclosure, preserving signed mode sums.
 
     For each complex vector f_k on [a,b], use
@@ -73,8 +76,9 @@ def signed_interval_norm(field,a,b,weighted,check=lambda:None):
     result=F(0)
     for k in f.keys()|g.keys()|j.keys():
         weight=ns.inverse_wave_bound(k) if weighted else F(1)
-        result+=weight*(f.get(k,0)+h*g.get(k,0)+h*h*j.get(k,0)/2)
-    return t61.up(result)
+        bound=weight*(f.get(k,0)+h*g.get(k,0)+h*h*j.get(k,0)/2)
+        result+=bound**2 if l2 else bound
+    return t61.up(ns60.sqrt_upper(result) if l2 else result)
 
 
 def signed_rows(ref,defect,w,refine,check=lambda:None):
@@ -192,4 +196,98 @@ def signed_search(task,w,check):
         attempts.append({'status':'DEADLINE'})
     except ns.WorkLimit:
         attempts.append({'status':'FOURIER_WORK_LIMIT'})
+    return None,attempts
+
+
+def strain_rows(ref,defect,w,refine,check=lambda:None):
+    """H1 perturbation estimate with cancellation of transport.
+
+    In normalized units, X=||grad(v)||_2 and Y=||Delta(v)||_2.
+    X X' + (1-8X)Y² <= G X² + F X,
+    G >= 2||sym grad U||_op,inf + ||D²U||_F,inf,
+    F >= ||grad(defect)||_2.  See IRS-08 specification.
+    Each finite row bounds the integrals of F and G.  The last row
+    covers the entire infinite tail.  No convolution is truncated.
+    """
+    if type(refine) is not int or refine not in STRAIN_REFINEMENTS:
+        raise ValueError("strain refinement")
+    # Treat real and imaginary parts separately for the strain tensor norm.
+    phases=[]
+    for ph in (0,1):
+        phases.append({(k,r,h,p):tuple((ns60.sqrt_upper(ns.dot(k,k))+ns.dot(k,k))*x for x in v)
+                       for (k,r,h,p),v in ref.items() if p==ph})
+    force={(k,r,h,p):tuple(ns60.sqrt_upper(ns.dot(k,k))*x for x in v)
+           for (k,r,h,p),v in defect.items()}
+    env_f=ns60.envelope(force,False,check)
+    env_g={}
+    for part in phases:
+        for key,value in ns60.envelope(part,False,check).items():
+            env_g[key]=env_g.get(key,F(0))+value
+    coarse=t61.partitions(w)
+    # Refine early intervals, then revert to the coarser partition. This is
+    # a search budget choice only; every interval is covered.
+    ts=[]
+    for a,b in zip(coarse,coarse[1:]):
+        n=refine if b<=F(1,4) else 1
+        ts.extend(a+(b-a)*F(i,n) for i in range(n))
+    ts.append(coarse[-1])
+    ft=t61.tail(env_f,ts[0]);gt=t61.tail(env_g,ts[0])
+    for i,a in enumerate(ts):
+        check()
+        b=ts[i+1] if i+1<len(ts) else None
+        fn=t61.tail(env_f,b) if b is not None else (F(0),F(0))
+        gn=t61.tail(env_g,b) if b is not None else (F(0),F(0))
+        mass=max(F(0),ft[1]-fn[0]);growth=max(F(0),gt[1]-gn[0])
+        old_mass,old_growth=mass,growth
+        if b is not None and b<=F(1,4):
+            dt=b-a
+            mass=min(mass,t61.up(dt*signed_interval_norm(force,a,b,False,check,l2=True)))
+            growth=min(growth,t61.up(dt*sum(signed_interval_norm(part,a,b,False,check)
+                                           for part in phases)))
+        yield (a,b,mass,growth,old_mass,old_growth)
+        ft,gt=fn,gn
+
+
+def strain_search(task,w,check):
+    """Try scoped H1 continuation; do not promote partial interval coverage."""
+    attempts=[]
+    for a,b,refine in ((F(0),F(0),8),(F(1),F(0),16),(F(1),F(1),16),(F(1),F(1),32)):
+        trace=[];x=F(0);failure=None
+        try:
+            ref=ns60.recipe(w,a,b,F(0),'none',check)
+            defect=ns60.direct_defect(ref,check)
+            if ns.initial(ref)!=ns.initial(w) or any(ns.dot(k,v) for (k,_,_,_),v in ref.items()):
+                raise ArithmeticError("invalid reference")
+            for t,end,m,g,old_m,old_g in strain_rows(ref,defect,w,refine,check):
+                check()
+                e=exp_upper(g)
+                peak=None if e is None else t61.up((x+m)*e)
+                row={'start':str(t),'end':str(end) if end is not None else 'infinity',
+                     'mass':str(m),'growth':str(g),'abel_mass':str(old_m),
+                     'abel_growth':str(old_g),'peak':str(peak) if peak is not None else None}
+                if peak is None or peak>=STRAIN_CAP:
+                    failure=dict(row,reason='H1_CAP_NOT_CLOSED');break
+                x=peak
+                trace.append(row)
+            attempts.append({'alpha':str(a),'beta':str(b),'refine':refine,
+                             'completed_intervals':len(trace),
+                             'reached':trace[-1]['end'] if trace else '0',
+                             'first_interval':trace[0] if trace else failure,
+                             'failure':failure})
+            if failure is None and trace and trace[-1]['end']=='infinity':
+                return {'method':STRAIN_VERSION,'task_sha256':t61.digest(task),
+                        'alpha':str(a),'beta':str(b),'refine':refine,
+                        'cap':str(STRAIN_CAP),'intervals':len(trace),
+                        'schedule':trace},attempts
+        except TimeoutError:
+            attempts.append({'alpha':str(a),'beta':str(b),'refine':refine,
+                             'completed_intervals':len(trace),
+                             'reached':trace[-1]['end'] if trace else '0',
+                             'status':'DEADLINE'})
+            break
+        except ns.WorkLimit:
+            attempts.append({'alpha':str(a),'beta':str(b),'refine':refine,
+                             'completed_intervals':len(trace),
+                             'reached':trace[-1]['end'] if trace else '0',
+                             'status':'FOURIER_WORK_LIMIT'})
     return None,attempts

@@ -35,3 +35,45 @@ def audit(task,cert,trace):
             mx=max(mx,ceil(peak*ns62.PPM))
         return mx==cert['peak_upper_ppm']
     except (ValueError,TypeError,KeyError,ArithmeticError):return False
+
+
+def audit_strain(task,cert):
+    """Replay supplied H1 cap schedule, without invoking candidate search."""
+    try:
+        if set(cert)!={'method','task_sha256','alpha','beta','refine','cap','intervals','schedule'}:
+            return False
+        if cert['method']!=ns62.STRAIN_VERSION or cert['task_sha256']!=ns61.digest(task):
+            return False
+        if task.get('method')!='strain_bootstrap' or F(cert['cap'])!=ns62.STRAIN_CAP:
+            return False
+        if type(cert['intervals']) is not int or not 1<=cert['intervals']<=1024:
+            return False
+        trace=cert['schedule']
+        if type(trace) is not list or len(trace)!=cert['intervals']:
+            return False
+        _,order,w=ns.parse(task)
+        a,b=map(ns.rational,(cert['alpha'],cert['beta']))
+        if order!=3 or not ns60.valid_recipe(a,b,F(0),'none'):
+            return False
+        ref=ns60.recipe(w,a,b,F(0),'none')
+        if ns.initial(ref)!=ns.initial(w) or any(ns.dot(k,v) for (k,_,_,_),v in ref.items()):
+            return False
+        if any(ref.get((tuple(-i for i in k),r,h,p))!=tuple((-1)**p*i for i in v)
+               for (k,r,h,p),v in ref.items()):
+            return False
+        defect=ns60.direct_defect(ref)
+        x=F(0);count=0;last=None
+        for t,end,m,g,old_m,old_g in ns62.strain_rows(ref,defect,w,cert['refine']):
+            if count>=len(trace):return False
+            e=ns62.exp_upper(g)
+            if e is None:return False
+            peak=ns61.up((x+m)*e)
+            if not peak<ns62.STRAIN_CAP:return False
+            expected={'start':str(t),'end':str(end) if end is not None else 'infinity',
+                      'mass':str(m),'growth':str(g),'abel_mass':str(old_m),
+                      'abel_growth':str(old_g),'peak':str(peak)}
+            if trace[count]!=expected:return False
+            x=peak;count+=1;last=end
+        return count==len(trace) and last is None
+    except (ValueError,TypeError,KeyError,ArithmeticError,IndexError):
+        return False

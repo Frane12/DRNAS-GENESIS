@@ -1,0 +1,197 @@
+{
+  "schema_version": "1.0",
+  "action": "execute",
+  "user_message": "IRS-08: zadrži transportna poništavanja u operatoru. Provjeri H1 ogradu s tenzorom deformacije i punim rezidualom za originalni UNKNOWN, te odvojene male 3D kontrole. Nema izmjene fizike.",
+  "summary": "Opt-in strain_bootstrap: rigorous cancellation-preserving H1 continuation criterion with exact rational interval replay.",
+  "assumptions": [
+    "Unforced incompressible mean-zero 2π-periodic NS, ν=1. All Fourier coefficients and interval enclosures are exact rational bounds.",
+    "Use H1 seminorm X and cap 1/16; discard no mode and keep the full nonlinear remainder. H1 boundedness is a sufficient continuation criterion, not a necessary one.",
+    "The 1/256 and 1/4096 amplitude controls are different data, not evidence for the original. Partial interval progress never implies global regularity."
+  ],
+  "task": {
+    "kind": "portfolio",
+    "per_task_seconds": 100,
+    "tasks": [
+      {
+        "kind": "navier_stokes",
+        "viscosity": 1,
+        "modes": [
+          {
+            "k": [
+              0,
+              1,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              16,
+              0,
+              0
+            ]
+          },
+          {
+            "k": [
+              1,
+              0,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              0,
+              16
+            ]
+          },
+          {
+            "k": [
+              1,
+              1,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              0,
+              -16
+            ]
+          },
+          {
+            "k": [
+              0,
+              0,
+              1
+            ],
+            "wave": "sin",
+            "amplitude": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "max_order": 3,
+        "method": "strain_bootstrap"
+      },
+      {
+        "kind": "navier_stokes",
+        "viscosity": 1,
+        "modes": [
+          {
+            "k": [
+              0,
+              1,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              "16/256",
+              0,
+              0
+            ]
+          },
+          {
+            "k": [
+              1,
+              0,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              0,
+              "16/256"
+            ]
+          },
+          {
+            "k": [
+              1,
+              1,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              0,
+              "-16/256"
+            ]
+          },
+          {
+            "k": [
+              0,
+              0,
+              1
+            ],
+            "wave": "sin",
+            "amplitude": [
+              "1/256",
+              0,
+              0
+            ]
+          }
+        ],
+        "max_order": 3,
+        "method": "strain_bootstrap"
+      },
+      {
+        "kind": "navier_stokes",
+        "viscosity": 1,
+        "modes": [
+          {
+            "k": [
+              0,
+              1,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              "16/4096",
+              0,
+              0
+            ]
+          },
+          {
+            "k": [
+              1,
+              0,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              0,
+              "16/4096"
+            ]
+          },
+          {
+            "k": [
+              1,
+              1,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              0,
+              "-16/4096"
+            ]
+          },
+          {
+            "k": [
+              0,
+              0,
+              1
+            ],
+            "wave": "sin",
+            "amplitude": [
+              "1/4096",
+              0,
+              0
+            ]
+          }
+        ],
+        "max_order": 3,
+        "method": "strain_bootstrap"
+      }
+    ]
+  }
+}
