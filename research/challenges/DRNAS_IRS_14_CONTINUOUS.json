@@ -1,0 +1,198 @@
+{
+  "schema_version": "1.0",
+  "action": "execute",
+  "user_message": "IRS-14: umjesto dokazivanja vremenskih koraka konstruiraj glatku referencu i jedan kontinuirani H1 barijerni dokaz za sva t>=0. Koristi kompaktifikaciju vremena, egzaktne Fourierove reziduale i Bernsteinovu pozitivnost na cijelom intervalu. Isti originalni UNKNOWN i dvije odvojene male kontrole.",
+  "summary": "All-time compactified polynomial reference and continuous H1 supersolution; single Bernstein positivity certificate rather than interval continuation.",
+  "assumptions": [
+    "Unforced mean-zero incompressible periodic NS, normalized viscosity 1; original input unchanged.",
+    "z=exp(-t/2) maps the whole half-line to (0,1]. Smooth reference matches input exactly; all convolution modes are included in its residual.",
+    "Use IRS-13 full infinite-complement triad inequality and IRS-08/12 strain or signed linear bounds. One nonnegative polynomial and strict cap certify the whole time domain. Samples only reject, never certify.",
+    "Bounded reference/barrier search may fail without implying blowup. Separate scaled controls do not establish the original case."
+  ],
+  "task": {
+    "kind": "portfolio",
+    "per_task_seconds": 120,
+    "tasks": [
+      {
+        "kind": "navier_stokes",
+        "viscosity": 1,
+        "modes": [
+          {
+            "k": [
+              0,
+              1,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              16,
+              0,
+              0
+            ]
+          },
+          {
+            "k": [
+              1,
+              0,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              0,
+              16
+            ]
+          },
+          {
+            "k": [
+              1,
+              1,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              0,
+              -16
+            ]
+          },
+          {
+            "k": [
+              0,
+              0,
+              1
+            ],
+            "wave": "sin",
+            "amplitude": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "max_order": 3,
+        "method": "continuous_bootstrap"
+      },
+      {
+        "kind": "navier_stokes",
+        "viscosity": 1,
+        "modes": [
+          {
+            "k": [
+              0,
+              1,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              "16/256",
+              0,
+              0
+            ]
+          },
+          {
+            "k": [
+              1,
+              0,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              0,
+              "16/256"
+            ]
+          },
+          {
+            "k": [
+              1,
+              1,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              0,
+              "-16/256"
+            ]
+          },
+          {
+            "k": [
+              0,
+              0,
+              1
+            ],
+            "wave": "sin",
+            "amplitude": [
+              "1/256",
+              0,
+              0
+            ]
+          }
+        ],
+        "max_order": 3,
+        "method": "continuous_bootstrap"
+      },
+      {
+        "kind": "navier_stokes",
+        "viscosity": 1,
+        "modes": [
+          {
+            "k": [
+              0,
+              1,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              "16/4096",
+              0,
+              0
+            ]
+          },
+          {
+            "k": [
+              1,
+              0,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              0,
+              "16/4096"
+            ]
+          },
+          {
+            "k": [
+              1,
+              1,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              0,
+              "-16/4096"
+            ]
+          },
+          {
+            "k": [
+              0,
+              0,
+              1
+            ],
+            "wave": "sin",
+            "amplitude": [
+              "1/4096",
+              0,
+              0
+            ]
+          }
+        ],
+        "max_order": 3,
+        "method": "continuous_bootstrap"
+      }
+    ]
+  }
+}
