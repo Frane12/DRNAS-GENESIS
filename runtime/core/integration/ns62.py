@@ -1560,10 +1560,10 @@ def optimized_support(w,limit,check=lambda:None):
     if len(initial)>limit:return []
     return sorted(initial|set(ranked[:limit-len(initial)]))
 
-def optimized_recipe(w,degree,limit,c,coefficients,check=lambda:None):
+def optimized_recipe(w,degree,limit,c,coefficients,check=lambda:None,policies=OPTIMIZED_POLICIES):
     """Reconstruct an arbitrary bounded rational candidate, not the search."""
     from math import comb
-    if any(type(x) is not int for x in (degree,limit,c)) or (degree,limit,c) not in OPTIMIZED_POLICIES:
+    if any(type(x) is not int for x in (degree,limit,c)) or (degree,limit,c) not in policies:
         raise ValueError("optimized policy")
     if type(coefficients) is not list or len(coefficients)>limit:
         raise ValueError("coefficient list")
