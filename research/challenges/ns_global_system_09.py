@@ -4,6 +4,8 @@ Floating FFT/eigenfactor candidates are untrusted. Exact arithmetic
 checks full residuals, matrix enclosure and all scalar acceptance gates."""
 import argparse,json,math,subprocess
 from fractions import Fraction as F
+from functools import lru_cache
+from itertools import product
 from pathlib import Path
 import numpy as np
 import ns_global_system_03 as base
@@ -41,6 +43,75 @@ def constants(lam):
         c[M]=(A2,B)
     return c
 
+RHOS=(1,4,16,64,256,1024)
+SPLITS=(0,1,2,4,8,16,24,32,48,64,96,128)
+
+@lru_cache(maxsize=None)
+def mixed_constants(lam):
+    # A rigorous upper bound for sum_{0<|k|_inf<=M} 1/(|k|^2+lam+rho).
+    # Upward fixed-point rounding term by term, then shell upper bounds.
+    hist={}
+    for k in product(range(-16,17),repeat=3):
+        n=max(map(abs,k))
+        if n:
+            key=(n,sum(v*v for v in k))
+            hist[key]=hist.get(key,0)+1
+    D=2**48
+    result={M:{} for M in SPLITS}
+    for rho in RHOS:
+        a=[0]*17
+        for (n,s),count in hist.items():
+            den=s+lam+rho
+            a[n]+=count*((D+den-1)//den)
+        total=0
+        for n in range(129):
+            if n<=16:
+                total+=a[n]
+            else:
+                den=n*n+lam+rho
+                total+=(24*n*n+2)*((D+den-1)//den)
+            if n in result:
+                result[n][rho]=F(total,D)
+    return result
+
+def low_mixed(M,lam,A2,q,L):
+    # Weighted Cauchy-Schwarz with E_W<=q^2, E_L2<=L^2:
+    # (sum |e_k|)^2 <= (q^2+rho L^2) sum 1/(|k|^2+lam+rho).
+    count=(2*M+1)**3-1
+    baseline=min(A2*q*q,count*L*L)
+    options=[(baseline,0)]
+    options.extend(((q*q+rho*L*L)*c,rho)
+                   for rho,c in mixed_constants(lam)[M].items())
+    bound,rho=min(options)
+    # Round up for compact comparison, preserving the original exact bound.
+    bound=min(baseline,up(bound))
+    return bound,rho,baseline
+
+def mixed_controls(lam):
+    cs=mixed_constants(lam)
+    assert set(cs)==set(SPLITS)
+    for M in (1,2,4):
+        ks=[sum(v*v for v in k) for k in product(range(-M,M+1),repeat=3) if any(k)]
+        for rho in RHOS:
+            exact=sum((F(1,s+lam+rho) for s in ks),F(0))
+            assert cs[M][rho]>=exact
+    # Independent rational amplitudes on a conjugate-symmetric pair of shells.
+    for a,b in ((F(1,7),F(3,8)),(F(2),F(1,11)),(F(0),F(3,7))):
+        L2=2*a*a+2*b*b
+        W2=2*(1+lam)*a*a+2*(9+lam)*b*b
+        for rho in RHOS:
+            assert (2*a+2*b)**2 <= (W2+rho*L2)*cs[4][rho]
+    for M,(A2,_) in constants(lam).items():
+        for q,L in ((F(5,8),F(68,1000)),(F(1,32),F(1,1000))):
+            val,_,base=low_mixed(M,lam,A2,q,L)
+            assert 0<=val<=base
+    if lam==0:
+        A2=constants(0)[16][0]
+        val,rho,base=low_mixed(16,0,A2,F(5,8),F(68,1000))
+        assert rho>0 and val<base
+        print("NS_GLOBAL_SYSTEM_10_MIXED_CONTROL "+json.dumps(dict(M=16,rho=rho,
+              baseline=str(base),bound=str(val),ratio=float(val/base))),flush=True)
+
 def grid_up(x,den=32):
     return F(math.ceil(x*den),den)
 
@@ -64,7 +135,7 @@ def choose(x,m,L,g,b,lam,h,const):
             count=(2*M+1)**3-1
             # Low frequencies: either weighted H1 or the independently
             # enclosed L2 norm. Retain the smaller squared bound.
-            low2=min(A2*q*q,count*L*L)
+            low2,rho,baseline_low2=low_mixed(M,lam,A2,q,L)
             for d in ((reserve,) if M==0 else (reserve/2,3*reserve/4,reserve/4)):
                 extra=F(0) if M==0 else low2/(4*(reserve-d))
                 opts=[]
@@ -88,10 +159,12 @@ def choose(x,m,L,g,b,lam,h,const):
                     key=(end,peak,q,M,d,method,k)
                     if best is None or key<best[0]:
                         best=(key,dict(end=end,peak=peak,method=method,M=M,cap=q,d=d,
-                                       extra=extra,k=k,low2=low2,a=a0))
+                                       extra=extra,k=k,low2=low2,a=a0,mixed_rho=rho,baseline_low2=baseline_low2))
     return None if best is None else best[1]
 
 def controls(helper,K,N,ks,table,lam,c0,cw):
+    mixed_controls(0)
+    mixed_controls(lam)
     mat.check(K,N,ks,table,lam)
     old.controls(K,ks,prior.constants(0))
     # Independently reproduce exact residual norms for each weight.
@@ -209,7 +282,7 @@ def run(K,H,scale,steps,lam,N,stride,helper,out,replay):
         exact_factor_points=points,gershgorin_points=fallbacks,failure=failure,initial_gate=gate,
         last_gate=last,tail_gate=success,datum_regularity="ANALYTIC_SUFFICIENT_BOUND_REPLAYED" if success else "UNKNOWN",
         universal_regularity="UNKNOWN",registered_nhc_certificate=False,
-        scope="Hybrid rational full residual and independent H1/weighted matrix-cubic continuation; independent review required.",rows=rows)
+        scope="SYSTEM-10 mixed spectral Cauchy-Schwarz plus hybrid rational full residual and independent H1/weighted matrix-cubic continuation; independent review required.",rows=rows)
     (out/"proof.json").write_text(json.dumps(report,indent=2))
     print("NS_GLOBAL_SYSTEM_09_SUMMARY "+json.dumps({k:v for k,v in report.items() if k!="rows"}),flush=True)
 
