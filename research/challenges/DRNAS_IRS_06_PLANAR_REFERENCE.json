@@ -1,0 +1,253 @@
+{
+  "schema_version": "1.0",
+  "action": "execute",
+  "user_message": "IRS-06: izdvoji točnu 2D3C referentnu dinamiku velikog ravninskog toka (shear + pasivni skalar), rekonstruiraj je linearnim Duhamelovim iteracijama. Zasebno rekonstruiraj 3D perturbaciju; izmjeri egzaktni rezidual, njegov ravninski i 3D dio, lokalne derivacije energije odstupanja i stvarne dovoljne ograde. Originalni UNKNOWN ostaje potpuno nepromijenjen.",
+  "summary": "IRS-06 planar reference, exact residual cancellation and perturbation feedback with unchanged full PDE control",
+  "assumptions": [
+    "Periodički neforsirani nestlačivi NS, ν=1. U=(16e^-t sin(y),0,W(x,y,t)), W_t+16e^-t sin(y) W_x=ΔW. V=u-U; V može sadržavati i z-neovisni drift.",
+    "Finite planar reference is built using exact untruncated Fourier/Duhamel algebra; scalar defect has an explicit linear form. L2 residual estimate for the planar reference does not control H1 of the full flow.",
+    "The candidate references are research diagnostics using existing NS60/NS62 bound arithmetic, not yet registered independent NHC proof recipes. Any sufficient-bound pass must be audited before promotion.",
+    "The two smaller 3D amplitudes are separate sensitivity controls; no inference to amplitude 1 from their outcomes."
+  ],
+  "task": {
+    "kind": "portfolio",
+    "per_task_seconds": 45,
+    "tasks": [
+      {
+        "kind": "autonomous",
+        "target_claim": "NS_PERIODIC_REGULARITY_CERTIFIED",
+        "problem": {
+          "kind": "navier_stokes",
+          "viscosity": 1,
+          "modes": [
+            {
+              "k": [
+                0,
+                1,
+                0
+              ],
+              "wave": "sin",
+              "amplitude": [
+                16,
+                0,
+                0
+              ]
+            },
+            {
+              "k": [
+                1,
+                0,
+                0
+              ],
+              "wave": "sin",
+              "amplitude": [
+                0,
+                0,
+                16
+              ]
+            },
+            {
+              "k": [
+                1,
+                1,
+                0
+              ],
+              "wave": "sin",
+              "amplitude": [
+                0,
+                0,
+                -16
+              ]
+            },
+            {
+              "k": [
+                0,
+                0,
+                1
+              ],
+              "wave": "sin",
+              "amplitude": [
+                1,
+                0,
+                0
+              ]
+            }
+          ],
+          "max_order": 3
+        }
+      },
+      {
+        "kind": "navier_stokes",
+        "viscosity": 1,
+        "modes": [
+          {
+            "k": [
+              0,
+              1,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              16,
+              0,
+              0
+            ]
+          },
+          {
+            "k": [
+              1,
+              0,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              0,
+              16
+            ]
+          },
+          {
+            "k": [
+              1,
+              1,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              0,
+              -16
+            ]
+          }
+        ],
+        "max_order": 3
+      },
+      {
+        "kind": "autonomous",
+        "target_claim": "NS_PERIODIC_REGULARITY_CERTIFIED",
+        "problem": {
+          "kind": "navier_stokes",
+          "viscosity": 1,
+          "modes": [
+            {
+              "k": [
+                0,
+                1,
+                0
+              ],
+              "wave": "sin",
+              "amplitude": [
+                16,
+                0,
+                0
+              ]
+            },
+            {
+              "k": [
+                1,
+                0,
+                0
+              ],
+              "wave": "sin",
+              "amplitude": [
+                0,
+                0,
+                16
+              ]
+            },
+            {
+              "k": [
+                1,
+                1,
+                0
+              ],
+              "wave": "sin",
+              "amplitude": [
+                0,
+                0,
+                -16
+              ]
+            },
+            {
+              "k": [
+                0,
+                0,
+                1
+              ],
+              "wave": "sin",
+              "amplitude": [
+                "1/16",
+                0,
+                0
+              ]
+            }
+          ],
+          "max_order": 3
+        }
+      },
+      {
+        "kind": "autonomous",
+        "target_claim": "NS_PERIODIC_REGULARITY_CERTIFIED",
+        "problem": {
+          "kind": "navier_stokes",
+          "viscosity": 1,
+          "modes": [
+            {
+              "k": [
+                0,
+                1,
+                0
+              ],
+              "wave": "sin",
+              "amplitude": [
+                16,
+                0,
+                0
+              ]
+            },
+            {
+              "k": [
+                1,
+                0,
+                0
+              ],
+              "wave": "sin",
+              "amplitude": [
+                0,
+                0,
+                16
+              ]
+            },
+            {
+              "k": [
+                1,
+                1,
+                0
+              ],
+              "wave": "sin",
+              "amplitude": [
+                0,
+                0,
+                -16
+              ]
+            },
+            {
+              "k": [
+                0,
+                0,
+                1
+              ],
+              "wave": "sin",
+              "amplitude": [
+                "1/256",
+                0,
+                0
+              ]
+            }
+          ],
+          "max_order": 3
+        }
+      }
+    ]
+  }
+}

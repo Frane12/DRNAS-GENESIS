@@ -642,6 +642,142 @@ class TaskEntrypointTests(unittest.TestCase):
 
 
 
+
+    def test_irs_06_planar_reference(self):
+        from fractions import Fraction as Q
+        from math import comb
+        source=ROOT/"research/challenges/DRNAS_IRS_06_PLANAR_REFERENCE.json"
+        tasks=json.loads(source.read_text())["task"]["tasks"]
+        sys.path.insert(0,str(RUNTIME/"core"))
+        try:
+            from integration import ns_fourier as ns, ns60, ns62
+            full=tasks[0]["problem"]
+            nu,_,w=ns.parse(full)
+            self.assertEqual(nu,1)
+            _,_,base=ns.parse(tasks[1])
+            S={key:v for key,v in base.items() if key[0][0]==0 and key[0][2]==0}
+            W=ns.combine((1,base),(-1,S))
+            V0=ns.combine((1,w),(-1,base))
+            self.assertTrue(S and W and V0)
+            self.assertFalse(ns.heat(S))
+            self.assertFalse(ns60.nonlinear(S,S))
+            self.assertFalse(ns60.nonlinear(W,W))
+            self.assertFalse(ns60.nonlinear(W,S))
+            self.assertFalse(ns60.nonlinear(V0,V0))
+            def B(a,b): return ns60.nonlinear(a,b)
+            def D(a): return ns60.direct_defect(a)
+            def mass(field,weighted):
+                env=ns60.envelope(field,weighted)
+                return sum((c*ns.moment(m,h) for (m,h),c in env.items()),Q(0))
+            def split(field):
+                return [{key:v for key,v in field.items() if bool(key[0][2])==s}
+                        for s in (False,True)]
+            # Compare full and exact planar-background derivatives at t=0.
+            # The perturbation relative to this independent background is not
+            # constrained to zero mean in z at later times.
+            def lift(u):
+                return {(p,ns.dot(p,p),0,phase):v for (p,phase),v in u.items()}
+            def heat(u):
+                return {key:tuple(-ns.dot(key[0],key[0])*a for a in v)
+                        for key,v in u.items()}
+            def jet(field,order):
+                seq=[ns.initial(field)]
+                for n in range(order):
+                    seq.append(ns.combine((1,heat(seq[n])),*[
+                        (comb(n,j),ns.initial(B(lift(seq[j]),lift(seq[n-j]))))
+                        for j in range(n+1)]))
+                return seq
+            def ip(a,b,weight=0):
+                return sum((ns.dot(k,k)**weight*ns.dot(v,b.get((k,p),ns.ZERO))
+                            for (k,p),v in a.items()),Q(0))
+            U=jet(base,3); F=jet(w,3)
+            V=[ns.combine((1,f),(-1,u)) for f,u in zip(F,U)]
+            # The skew terms cancel exactly, including all tested derivatives.
+            rel=[]
+            energy=[sum((Q(comb(n,j),2)*ip(V[j],V[n-j]) for j in range(n+1)),Q(0)) for n in range(4)]
+            enst=[sum((comb(n,j)*ip(V[j],V[n-j],1) for j in range(n+1)),Q(0)) for n in range(3)]
+            for n in range(3):
+                def triple(A,C):
+                    return sum((comb(n,j)*comb(n-j,k)*
+                        ip(V[j],ns.initial(B(lift(A[k]),lift(C[n-j-k]))))
+                        for j in range(n+1) for k in range(n-j+1)),Q(0))
+                adv=triple(U,V);self_term=triple(V,V);strain=triple(V,U)
+                self.assertEqual(adv,0)
+                self.assertEqual(self_term,0)
+                self.assertEqual(energy[n+1],strain-enst[n])
+                rel.append({"derivative_order":n,"relative_energy":str(energy[n]),
+                    "relative_enstrophy":str(enst[n]),"strain_term":str(strain),
+                    "next_energy_derivative":str(energy[n+1]),
+                    "base_advection_cancellation":str(adv),"self_advection_cancellation":str(self_term)})
+            self.assertEqual(energy[0],Q(1,4))
+            self.assertEqual(energy[1],Q(-1,2))
+            # Exact passive-scalar Duhamel reference U_j=S+sum_{i<=j} W_i.
+            # H W_{i+1}=B(S,W_i) and B(W_i,S)=B(W_i,W_l)=0.
+            # The planar PDE residual is precisely B(S,W_j), not a sum
+            # of uncontrolled quadratic self-interactions.
+            refs=[];scalar=W;last=W;P=S;planar=[]
+            for n in range(5):
+                if n:
+                    last=ns.duhamel(B(S,last))
+                    scalar=ns.combine((1,scalar),(1,last))
+                P=ns.combine((1,S),(1,scalar))
+                residual=B(S,last)
+                self.assertEqual(D(P),residual)
+                self.assertEqual(ns.initial(P),ns.initial(base))
+                self.assertTrue(all(key[0][2]==0 and v[0]==v[1]==0 for key,v in residual.items()))
+                planar.append({"order":n,"reference_terms":len(P),
+                    "residual_terms":len(residual),"scalar_l2_error_upper":str(mass(residual,False))})
+                refs.append(("planar_%d_plus_heat_v"%n,ns.combine((1,P),(1,V0))))
+                if n<=2:
+                    cross=ns.combine((1,B(P,V0)),(1,B(V0,P)))
+                    V1=ns.duhamel(cross)
+                    self.assertFalse(ns.initial(V1))
+                    self.assertTrue(all(key[0][2]!=0 for key in V1))
+                    refs.append(("planar_%d_plus_cross_v"%n,ns.combine((1,P),(1,V0),(1,V1))))
+            refs.insert(0,("generic_order_2",ns60.recipe(w,Q(1),Q(1),Q(0),"none")))
+            comparisons=[]
+            for name,ref in refs:
+                try:
+                    self.assertEqual(ns.initial(ref),ns.initial(w))
+                    self.assertTrue(all(ns.dot(k,v)==0 for (k,m,h,p),v in ref.items()))
+                    defect=D(ref)
+                    p,z=split(defect)
+                    B0,J=ns60.majorants(ref,defect)
+                    rows=ns62.rows(ref,defect,w,4)
+                    peak,trace=ns62.propagate(rows,Q(1,64))
+                    comparisons.append({"recipe":name,"reference_terms":len(ref),"defect_terms":len(defect),
+                       "B":str(B0),"J":str(J),"B_planar":str(mass(p,True)),
+                       "B_3d":str(mass(z,True)),"completed_intervals":len(trace),
+                       "total_intervals":len(rows),"first_failed_start":str(rows[len(trace)][0]) if len(trace)<len(rows) else None,
+                       "candidate_peak_ppm":peak,"status":"CANDIDATE_ONLY" if peak is not None else "NO_SUFFICIENT_BOUND"})
+                except ns.WorkLimit:
+                    comparisons.append({"recipe":name,"status":"WORK_LIMIT"})
+            print("DRNAS_IRS_06_REFERENCE "+json.dumps({"relative_energy_jets":rel,
+                   "planar_reference":planar,"comparisons":comparisons,
+                   "scope":"Exact initial jets and reference residual identities; scalar L2 error envelope and unregistered candidate full-flow bound search only. No general H1 or PDE certificate."}),flush=True)
+        finally:
+            sys.path.pop(0)
+        with TemporaryDirectory() as directory:
+            proc=subprocess.run([sys.executable,str(ROOT/"drnas.py"),"--file",str(source),
+                                 "--seconds","180","--out",directory],
+                                cwd=directory,capture_output=True,text=True,timeout=210)
+            self.assertEqual(proc.returncode,0,proc.stdout+proc.stderr)
+            result=json.loads(proc.stdout)
+            self.assertEqual(result["verdict"],"BATCH_RESULTS")
+            self.assertEqual(result["portfolio"]["pending"],[])
+            rows=[]
+            for item in sorted(result["portfolio"]["results"],key=lambda x:x["input_index"]):
+                i,r=item["input_index"],item["result"]
+                self.assertFalse(r["physical_validation"])
+                rows.append({"index":i,"verdict":r["verdict"],"reason":r.get("reason"),
+                             "elapsed_s":r.get("elapsed_s"),"claims":[c["claim"] for c in r["claims"]]})
+            print("DRNAS_IRS_06 "+json.dumps(rows,ensure_ascii=False),flush=True)
+            self.assertEqual(len(rows),4)
+            self.assertIn("NS_PLANAR_REDUCTION_VERIFIED",rows[1]["claims"])
+            for i in (0,2,3):
+                self.assertIn(rows[i]["verdict"],("UNKNOWN","VERIFIED_CLAIMS"))
+                self.assertTrue(all(c=="NS_PERIODIC_REGULARITY_CERTIFIED" for c in rows[i]["claims"]))
+
     def test_irs_04_observation_hierarchy(self):
         from fractions import Fraction as Q
         from math import comb
