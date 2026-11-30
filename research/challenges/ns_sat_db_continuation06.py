@@ -87,7 +87,10 @@ def main():
         rr=guarded_claim(out,"control_"+name,value,a.seconds)
         assert rr["verdict"]==expected
     chain=[];attempts=0;reason="STEP_BUDGET"
-    entry=methods[orders[0]].s.norms(b,D,True)<2
+    initial_gate=guarded_claim(out,"initial_strict_entry",2-methods[orders[0]].s.norms(b,D,True),a.seconds)
+    if initial_gate["verdict"]=="UNKNOWN":raise RuntimeError("initial native tail gate incomplete")
+    g.dump(out/"initial_gate.json",initial_gate)
+    entry=initial_gate["verdict"]=="ENTAILED_SCOPED"
     for step in range(a.maxsteps):
         if entry:reason="STRICT_ENTRY_RESEARCH";break
         accepted=False
