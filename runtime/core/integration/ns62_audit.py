@@ -312,3 +312,25 @@ def audit_energy_matrix(task,cert,triad=False):
         return True
     except (ValueError,TypeError,KeyError,ArithmeticError,IndexError,OverflowError):
         return False
+
+
+def audit_continuous(task,cert):
+    """Replay one all-time polynomial inequality, not a time schedule."""
+    try:
+        if set(cert)!={'method','task_sha256','degree','mode_limit','envelope','proof'}:return False
+        if task.get('method')!='continuous_bootstrap' or cert['method']!=ns62.CONTINUOUS_VERSION:return False
+        if cert['task_sha256']!=ns61.digest(task):return False
+        degree,limit=cert['degree'],cert['mode_limit']
+        if type(degree) is not int or type(limit) is not int or (degree,limit) not in ns62.CONTINUOUS_RECIPES:return False
+        _,order,w=ns.parse(task)
+        if order!=3:return False
+        ref,defect=ns62.compact_recipe(w,degree,limit)
+        if ns62.compact_at_one(ref)!=ns.initial(w):return False
+        g,f=ns62.compact_envelopes(ref,defect,cert['envelope'])
+        row=cert['proof']
+        if type(row) is not dict:return False
+        q=ns.rational(row['q'])
+        expected=ns62.compact_certificate_row(g,f,q,row['shape_a'],row['shape_r'],row['split'],row['elevation'])
+        return expected is not None and expected==row
+    except (ValueError,TypeError,KeyError,ArithmeticError,IndexError,OverflowError):
+        return False

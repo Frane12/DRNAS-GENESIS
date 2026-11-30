@@ -14,6 +14,7 @@ METHODS = {
     "matrix_bootstrap": ns62.MATRIX_VERSION,
     "energy_matrix_bootstrap": ns62.ENERGY_MATRIX_VERSION,
     "triad_bootstrap": ns62.TRIAD_VERSION,
+    "continuous_bootstrap": ns62.CONTINUOUS_VERSION,
     "shear_switch": "ns63-shear-switch-v1",
 }
 
@@ -68,6 +69,11 @@ def search(task, task_sha, field, check):
             report["attempts"] = attempts
             if attempts and attempts[-1].get("status") in ("DEADLINE","FOURIER_WORK_LIMIT"):
                 report["search_limited"] = attempts[-1]["status"]
+        elif method == "continuous_bootstrap":
+            proof, attempts = ns62.continuous_search(task, field, check)
+            report["attempts"] = attempts
+            if attempts and attempts[-1].get("status") in ("DEADLINE","FOURIER_WORK_LIMIT"):
+                report["search_limited"] = attempts[-1]["status"]
         else:
             proof, trace = ns63.search(task, field, check)
             report.update(trace)
@@ -114,4 +120,6 @@ def verify(task, certificate):
         return ns62_audit.audit_energy_matrix(task, proof)
     if certificate["method"] == "triad_bootstrap":
         return ns62_audit.audit_energy_matrix(task, proof, triad=True)
+    if certificate["method"] == "continuous_bootstrap":
+        return ns62_audit.audit_continuous(task, proof)
     return ns63_audit.verify(task, proof)

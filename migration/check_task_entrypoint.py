@@ -1791,5 +1791,73 @@ class TaskEntrypointTests(unittest.TestCase):
                 bad=deepcopy(c);bad["proof"]["schedule"][1]["initial_bound"]="1"
                 self.assertFalse(self.assess("navier_stokes",tasks[row["index"]],bad))
 
+    def test_irs_14_continuous_barrier(self):
+        from fractions import Fraction as Q
+        source=ROOT/"research/challenges/DRNAS_IRS_14_CONTINUOUS.json"
+        tasks=json.loads(source.read_text())["task"]["tasks"]
+        sys.path.insert(0,str(RUNTIME/"core"))
+        try:
+            from integration import ns62,ns_fourier as ns,ns60
+            # Exact coefficient conversion, positivity and endpoint checks.
+            self.assertEqual(ns62.bernstein_power(ns62.bernstein([Q(2),Q(-3),Q(4)],5)),
+                             [Q(2),Q(-3),Q(4),Q(0),Q(0),Q(0)])
+            self.assertTrue(all(c>=0 for c in ns62.bernstein([Q(1,4),Q(-1),Q(1)],32)) is False)
+            # z=1 is the exact initial state; z=0 is infinite time.
+            _,_,w=ns.parse(tasks[0])
+            refs=[]
+            for degree,limit in ((-1,24),(2,24)):
+                ref,defect=ns62.compact_recipe(w,degree,limit)
+                self.assertEqual(ns62.compact_at_one(ref),ns.initial(w))
+                self.assertTrue(all(h>=2 and ns.dot(k,v)==0 for (k,r,h,p),v in ref.items()))
+                expected=ns.combine((1,ns60.nonlinear(ref,ref)),(1,{
+                    key:tuple((Q(key[2],2)-ns.dot(key[0],key[0]))*x for x in v)
+                    for key,v in ref.items()}))
+                self.assertEqual(defect,expected)
+                g,f=ns62.compact_envelopes(ref,defect,"strain")
+                self.assertTrue(all(x>=0 for x in g+f))
+                refs.append({"degree":degree,"reference_terms":len(ref),"full_residual_terms":len(defect),
+                             "initial_G_upper":str(g[-1]),"initial_F_upper":str(f[-1]),
+                             "G_max_coefficient":str(max(g)),"F_max_coefficient":str(max(f))})
+            # A zero reference has a simple global barrier.
+            pos=ns62.compact_certificate_row([Q(0)],[Q(0)],Q(1,64),0,1,0,0)
+            self.assertIsNotNone(pos)
+            self.assertIsNone(ns62.compact_certificate_row([Q(100)],[Q(100)],Q(1,64),0,1,0,0))
+            print("DRNAS_IRS_14_LOCAL "+json.dumps({"refs":refs,"zero_control":pos,
+                "scope":"Exact polynomial checks; no interval stepping."}),flush=True)
+        finally:
+            sys.path.pop(0)
+        with TemporaryDirectory() as directory:
+            proc=subprocess.run([sys.executable,str(ROOT/"drnas.py"),"--file",str(source),
+                                  "--seconds","360","--out",directory],
+                                 cwd=directory,capture_output=True,text=True,timeout=390)
+            self.assertEqual(proc.returncode,0,proc.stdout+proc.stderr)
+            result=json.loads(proc.stdout)
+            self.assertEqual(result["verdict"],"BATCH_RESULTS")
+            self.assertEqual(result["portfolio"]["pending"],[])
+            work=Path(result["local_work_directory"]);rows=[]
+            for item in sorted(result["portfolio"]["results"],key=lambda x:x["input_index"]):
+                i,r=item["input_index"],item["result"]
+                self.assertFalse(r["physical_validation"])
+                receipt=json.loads((work/f"item_{i:03}"/"result.json").read_text())
+                report=receipt.get("navier_stokes",{})
+                rows.append({"index":i,"verdict":r["verdict"],"reason":r.get("reason"),
+                             "elapsed_s":r.get("elapsed_s"),"attempts":report.get("attempts",[]),
+                             "claims":r["claims"]})
+            print("DRNAS_IRS_14_CONTINUOUS "+json.dumps({"rows":rows,"irs13_best_reached":"165/4096",
+                "scope":"All-time Bernstein barrier or UNKNOWN; no finite prefix presented as proof."}),flush=True)
+            self.assertEqual(len(rows),3)
+            for row in rows:self.assertIn(row["verdict"],("UNKNOWN","VERIFIED_CLAIMS"))
+            self.assertEqual(rows[2]["verdict"],"VERIFIED_CLAIMS",rows[2])
+            for row in rows:
+                if row["verdict"]!="VERIFIED_CLAIMS":continue
+                c=next(c["certificate"] for c in row["claims"] if c["claim"]=="NS_PERIODIC_REGULARITY_CERTIFIED")
+                self.assertEqual(c["method"],"continuous_bootstrap")
+                self.assertNotIn("schedule",c["proof"])
+                self.assertTrue(self.assess("navier_stokes",tasks[row["index"]],c))
+                bad=deepcopy(c);bad["proof"]["proof"]["margin_lower"]="100"
+                self.assertFalse(self.assess("navier_stokes",tasks[row["index"]],bad))
+                bad=deepcopy(c);bad["proof"]["proof"]["reserve"]="0"
+                self.assertFalse(self.assess("navier_stokes",tasks[row["index"]],bad))
+
 if __name__ == "__main__":
     unittest.main()
