@@ -10,8 +10,11 @@ AX=(1,2,3)
 
 def dot(a,b): return float(np.sum((a.conj()*b).real))
 def cross(a,b): return np.cross(a,b,axisa=0,axisb=0,axisc=0)
-def save(p,x): p.write_text(json.dumps(x,indent=2,allow_nan=False))
-def emit(tag,x): print(tag+" "+json.dumps(x,allow_nan=False),flush=True)
+def json_scalar(x):
+    if isinstance(x,np.generic): return x.item()
+    raise TypeError("Unsupported JSON type: "+type(x).__name__)
+def save(p,x): p.write_text(json.dumps(x,indent=2,allow_nan=False,default=json_scalar))
+def emit(tag,x): print(tag+" "+json.dumps(x,allow_nan=False,default=json_scalar),flush=True)
 
 class NS:
     def __init__(self,N,nu):
@@ -123,7 +126,7 @@ def run(N,nu,family,phase_deg,scale,out,name):
            resolved_tail_1pct=bool(peaks["Z_tail_fraction"]<=.01),
            budget_pass=bool(max(ee,ze,me)<=1e-4))
     if status=="COMPLETE":
-        r["force_norm_pass"]=abs(budget[5]-2048)/2048<1e-6
+        r["force_norm_pass"]=bool(abs(budget[5]-2048)/2048<1e-6)
     else: r["force_norm_pass"]=False
     save(out/(name+".json"),r); emit("OSC09_ROW",r)
     return r
