@@ -61,8 +61,8 @@ def select(a):
     winner=robust[0];matrix=[];rankings={}
     for c in CASES:
         ranked=sorted(keys,key=lambda k:(by[c][k]["score"],k[0],k[1]))
-        alt=next(k for k in ranked if k!=winner)
         cmp_dir="z" if winner[1]!="z" else "diag"
+        alt=next(k for k in ranked if k not in (winner,(winner[0],cmp_dir)))
         for role,(amp,direction) in (("zero",(0.,"z")),("common",winner),("alternate",alt),("orientation",(winner[0],cmp_dir))):
             matrix.append(dict(id=c+"-"+role,case=c,role=role,amp=amp,direction=direction))
         rankings[c]=[dict(amp=k[0],direction=k[1],score=by[c][k]["score"],
