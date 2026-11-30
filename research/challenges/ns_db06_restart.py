@@ -18,9 +18,11 @@ def up(x):
     return F(-((-x.numerator*P)//x.denominator),P)
 
 def root_up(num,den):
-    assert num>=0 and den>0
+    assert type(num) is int and type(den) is int and num>=0 and den>0
     q=math.isqrt(num*P*P//den)
-    return q+(q*q*den<num*P*P)
+    q+=int(q*q*den<num*P*P)
+    assert q*q*den>=num*P*P and (q==0 or (q-1)*(q-1)*den<num*P*P)
+    return q
 
 class Bridge:
     def __init__(self,K):
@@ -31,6 +33,8 @@ class Bridge:
         self.q=np.indices((self.M,)*3,dtype=np.int64)-2*K
         self.q2=np.sum(self.q*self.q,axis=0)
         self.active=self.q2>0
+        self.coords=[tuple(map(int,v)) for v in self.q.reshape(3,-1).T]
+        self.full_k2=[int(v) for v in self.q2.ravel()]
         self.crop=(slice(K,3*K+1),)*3
         self.pad=((0,0),)+((K,K),)*3
         self.width=16;self.half=1<<127
@@ -86,12 +90,13 @@ class Bridge:
         assert 0<=shifted<1<<(self.width*8*self.M**3)
         raw=shifted.to_bytes(self.width*self.M**3,'little')
         words=np.frombuffer(raw,dtype='<u8').reshape(-1,2)
-        out=words[:,0].astype(object)+(words[:,1].astype(object)-(1<<63))*(1<<64)
+        # Force builtin arbitrary-precision integers BEFORE any arithmetic.
+        out=[int(lo)+((int(hi)-(1<<63))<<64) for lo,hi in words]
         assert max(map(abs,out),default=0)<=bound
-        return out.reshape((self.M,)*3)
+        return np.array(out,dtype=object).reshape((self.M,)*3)
     def control(self):
         # Exact signed convolution and pressure-projection smoke test.
-        b=self.initial(F(1,2),'cyclic')
+        b=self.initial(F(3),'cyclic')
         p,n=self.pack(b[0]);q,m=self.pack(b[1])
         x=self.unpack(p*q,n*m)
         expected=np.zeros((self.M,)*3,dtype=object)
@@ -103,15 +108,27 @@ class Bridge:
         _,_,R=self.residual(u,u,u,64)
         # Constant shear reference has residual A*u; nonlinearity vanishes.
         assert R==F(1,10)
+        # Nonzero projected cyclic nonlinearity: 6 unit modes and 12 sqrt(2) modes.
+        u=self.initial(F(1,2),'cyclic')
+        _,_,R=self.residual(u,u,u,64)
+        expected=F(3,2)+F(12*root_up(1,512),P)
+        assert R==expected, (R,expected)
+        # Nonconstant Bernstein reference: linear shear, known exact maximum residual.
+        u0=self.initial(F(1,10),'shear');um=self.initial(F(1,5),'shear');u1=self.initial(F(3,10),'shear')
+        V,X,R=self.residual(u0,um,u1,64)
+        assert (V,X,R)==(F(3,10),F(3,10),F(131,10)), (V,X,R)
+        assert root_up(2**200,1)==2**100*P
+        print('NS_DB06_CONTROL exact packed convolution, nonlinear cyclic, time-dependent shear, large square: PASS',flush=True)
     def norms(self,b,scale,weighted):
         # b is a small or full box, all entries exact integers.
         k2=self.a if b.shape[1]==self.n else self.q2
-        squares=np.sum(b.astype(object)**2,axis=0)
+        # No NumPy scalar products or squares in the verifier.
         total=0
-        for q,a in zip(squares.ravel(),k2.ravel()):
+        for vec,a in zip(zip(*(c.ravel() for c in b)),k2.ravel()):
+            q=sum(int(z)**2 for z in vec);a=int(a)
             if q:
                 assert a>0
-                total+=root_up(int(q),scale*scale*(int(a) if weighted else 1))
+                total+=root_up(q,scale*scale*(a if weighted else 1))
         return F(total,P)
     def residual(self,u,mid,end,H):
         # Quadratic Bernstein controls, all over S=2D.
@@ -128,11 +145,13 @@ class Bridge:
                 a,n=packed[p][i];c,m=packed[q][j]
                 products[key]=(a*c,n*m)
             return products[key]
-        full=[np.pad(c.astype(object),self.pad) for c in b]
-        a=self.q2.astype(object);k=self.q.astype(object)
+        # The certificate path is deliberately independent of NumPy object
+        # arithmetic: projection, derivative, products and squares below are
+        # performed solely with built-in Python arbitrary-precision integers.
+        full=[[[int(x) for x in c.ravel()] for c in np.pad(v,self.pad)] for v in b]
         residuals=[]
         for l in range(5):
-            n=np.zeros((3,self.M,self.M,self.M),dtype=object)
+            tensors={}
             for i in range(3):
                 for j in range(i,3):
                     conv=mpz(0);bound=0
@@ -141,25 +160,26 @@ class Bridge:
                         if not 0<=q<3:continue
                         c,m=product(p,i,q,j);w=C2[p]*C2[q]
                         conv+=w*c;bound+=w*m
-                    z=self.unpack(conv,bound)
-                    n[i]+=k[j]*z
-                    if i!=j:n[j]+=k[i]*z
-            bsum=np.zeros_like(full[0])
-            for p in range(3):
-                q=l-p
-                if 0<=q<3:bsum+=C2[p]*C2[q]*full[p]
-            deriv=2*H*S*C4[l]*((4-l)*(full[1]-full[0])+l*(full[2]-full[1]))
-            visc=4*S*a*bsum
-            proj=a*n-k*np.sum(k*n,axis=0)
-            numerator=a*(deriv+visc)-4*proj
-            # R_l numerator/(4*C4[l]*S^2*|k|^2); then weight by 1/|k|.
-            sq=np.sum(numerator**2,axis=0)
+                    tensors[i,j]=[int(x) for x in self.unpack(conv,bound).ravel()]
+            pairs=[(p,l-p,C2[p]*C2[l-p]) for p in range(3) if 0<=l-p<3]
             total=0
-            for q,ak in zip(sq.ravel(),self.q2.ravel()):
-                if q:
-                    assert ak>0
-                    den=4*C4[l]*S*S*int(ak)
-                    total+=root_up(int(q),den*den*int(ak))
+            for ix,(k,a) in enumerate(zip(self.coords,self.full_k2)):
+                if not a:
+                    assert all(full[p][i][ix]==0 for p in range(3) for i in range(3))
+                    continue
+                n=[sum(k[j]*tensors[min(i,j),max(i,j)][ix] for j in range(3)) for i in range(3)]
+                dp=sum(k[i]*n[i] for i in range(3))
+                sq=0
+                for i in range(3):
+                    deriv=2*H*S*C4[l]*((4-l)*(full[1][i][ix]-full[0][i][ix])+l*(full[2][i][ix]-full[1][i][ix]))
+                    visc=4*S*a*sum(w*full[p][i][ix] for p,q,w in pairs)
+                    proj=a*n[i]-k[i]*dp
+                    numerator=a*(deriv+visc)-4*proj
+                    assert type(numerator) is int
+                    sq+=numerator*numerator
+                if sq:
+                    den=4*C4[l]*S*S*a
+                    total+=root_up(sq,den*den*a)
             residuals.append(F(total,P))
         return V,self.norms(end,D,True),max(residuals)
 
