@@ -62,7 +62,7 @@ class Bridge:
     def quantize(self,b):
         b=(b-b[:,::-1,::-1,::-1])/2
         a=np.rint(D*b*self.inv)
-        if not np.isfinite(a).all() or np.max(abs(a))>=10**10:raise ArithmeticError('candidate out of range')
+        if not np.isfinite(a).all() or np.max(abs(a))>=10**12:raise ArithmeticError('candidate out of range')
         a=a.astype(np.int64)
         out=self.a*a-self.k*np.sum(self.k*a,axis=0)
         self.check(out);return out
