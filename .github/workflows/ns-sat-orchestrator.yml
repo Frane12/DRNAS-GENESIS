@@ -1,0 +1,68 @@
+name: NS-SAT research orchestrator
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/ns_sat_orchestrator.py'
+      - 'research/challenges/ns_sat_workers.json'
+      - '.github/workflows/ns-sat-orchestrator.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */6 * * *'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ns-sat-orchestrator-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  orchestrate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 210
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y libssl-dev libboost-dev
+      - run: bash runtime/core/build.sh
+      - name: Restore last scheduling ledger (not proof)
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p prior
+          ids=$(gh run list --workflow ns-sat-orchestrator.yml --branch main --status completed --limit 20 --json databaseId --jq '.[].databaseId')
+          for id in $ids; do
+            if gh run download "$id" --name ns-orchestrator-evidence --dir prior; then
+              if test -f prior/ledger.json; then break; fi
+            fi
+          done
+      - name: Native SAT selection and contradictory control
+        id: plan
+        run: |
+          set -euo pipefail
+          args=()
+          if test -f prior/ledger.json; then args+=(--prior prior/ledger.json); fi
+          if test "${{ github.event_name }}" = pull_request; then args+=(--only R3-COVER); fi
+          python research/challenges/ns_sat_orchestrator.py plan --out ns_orchestrator_results --github-output "$GITHUB_OUTPUT" "${args[@]}"
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.plan.outputs.ref }}
+          path: worker
+          persist-credentials: false
+      - name: Execute only the SAT-authorized pinned worker
+        run: python research/challenges/ns_sat_orchestrator.py execute --out ns_orchestrator_results --worker worker
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ns-orchestrator-evidence
+          path: ns_orchestrator_results/
+          if-no-files-found: warn
+          retention-days: 30
