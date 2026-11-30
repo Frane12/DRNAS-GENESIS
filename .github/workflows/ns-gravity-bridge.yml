@@ -41,6 +41,11 @@ jobs:
           done
           python research/ns_gravity/operator_model.py 9 TG .025 1 2
           python research/ns_gravity/audit_operator.py
+      - name: NS-GRAV-22 rotation identity numerical refinement
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: python research/ns_gravity/audit_rotation.py
   core:
     runs-on: ubuntu-latest
     timeout-minutes: 30
