@@ -11,12 +11,13 @@ E = 1.602176634e-19
 
 def simulate(voltage=150.0, separation=1e-6, width=2e-7, distance=1.0,
              n=5000, seed=20261130):
-    if not (1 <= voltage <= 1000 and 0 < width < separation and distance > 0
-            and 100 <= n <= 200000):
+    if not (np.isfinite([voltage, separation, width, distance]).all()
+            and 1 <= voltage <= 1000 and 0 < width < separation and distance > 0
+            and isinstance(n, int) and 100 <= n <= 200000):
         raise ValueError('Invalid geometry or nonrelativistic model parameters')
     wavelength = H / np.sqrt(2*M*E*voltage)
-    if distance < 20*(separation+width)**2/wavelength:
-        raise ValueError('Far-field approximation not sufficiently justified')
+    if distance < 20*(separation+width)**2/wavelength or 6*wavelength/separation > 0.05:
+        raise ValueError('Far-field/paraxial approximation not sufficiently justified')
     spacing = wavelength*distance/separation
     x = np.linspace(-6, 6, 6001)
     envelope = np.sinc(width/separation*x)
@@ -37,10 +38,12 @@ def simulate(voltage=150.0, separation=1e-6, width=2e-7, distance=1.0,
         'independent_cosine_identity': bool(np.max(abs(coherent-ref)) < 1e-12),
         'symmetric': bool(np.max(abs(probabilities-probabilities[:, ::-1])) < 1e-12),
         'destructive_interference': bool(coherent[half] < 1e-12*coherent[center]),
-        'which_path_fills_minimum': bool(tagged[half] > 0.9*tagged[center]),
+        'which_path_fills_minimum': bool(tagged[half] > 0 and
+                                        abs(tagged[half]-envelope[half]**2) < 1e-12),
         'single_hit_per_trial': bool(hits.shape == (3, n)),
         'phase_shift_swaps_fringe': bool(abs(a[center]-b[center])**2 < 1e-12
-                                         and abs(a[half]-b[half])**2 > 1),
+                                         and abs(abs(a[half]-b[half])**2-2*envelope[half]**2) < 1e-12
+                                         and abs(a[half]-b[half])**2 > 0),
     }
     result = {'module': 'QM01_DOUBLE_SLIT', 'verdict': 'RESEARCH_ONLY',
               'physical_validation': False, 'verified_claims': [],
