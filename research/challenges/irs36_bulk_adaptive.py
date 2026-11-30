@@ -17,6 +17,38 @@ import irs32_integral_certificate as prev
 import irs29_taylor_harmonic_bridge as local
 import irs37_adaptive_handoff as handoff
 from integration import ns60,ns61,ns_fourier as ns
+import ns_sat_relation_gate05 as logic
+
+def relation_gate(out,name,margin,strict=True):
+    # Typed local variable s represents a replay-derived rational slack.
+    b=logic.eq(s=1,constant=-margin);c=logic.row(strict,s=1)
+    a=logic.decide(out,name+'_premises',b,10)
+    if a['status']!='SAT':return dict(verdict='UNKNOWN',premises=a)
+    yes=logic.decide(out,name+'_claim',b+[c],10)
+    no=logic.decide(out,name+'_negation',b+[logic.negate(c)],10)
+    return dict(margin=str(margin),verdict={('SAT','UNSAT'):'ENTAILED_SCOPED',('UNSAT','SAT'):'REFUTED_SCOPED'}.get((yes['status'],no['status']),'UNKNOWN'),premises=a,claim=yes,negation=no)
+
+def authorize(out,cert,state,x,i,result,n,check):
+    # Reconstruct the rational certificate once more before publication.
+    assert base.replay(cert,state,x,i,check)==result
+    next_state,carried,end=result;ep=cert['endpoint']
+    assert cert['start']==i and Q(cert['incoming_H1'])==x
+    assert Q(cert['proof']['initial_H1_error_upper'])==x
+    assert end==i+len(cert['steps']) and end<=i+n
+    assert Q(ep['carried_H1_error_upper'])==carried
+    bound=Q(cert['proof']['endpoint_H1_error_upper']);jump=Q(ep['handoff_H1_jump_upper'])
+    assert bound>=0 and jump>=0
+    gdir=out/'native_gate';gdir.mkdir(exist_ok=True)
+    prefix='patch_%04d'%i
+    advancement=relation_gate(gdir,prefix+'_advance',Q(end-i))
+    handoff=relation_gate(gdir,prefix+'_handoff',carried-bound-jump,False)
+    tail=relation_gate(gdir,prefix+'_tail',Q(1,3)-min(Q(ep['critical_A_before_rounding_upper']),Q(ep['critical_A_after_rounding_upper'])))
+    assert tail['verdict'] in ('ENTAILED_SCOPED','REFUTED_SCOPED') and (tail['verdict']=='ENTAILED_SCOPED')==ep['tail_gate']
+    receipt=dict(start=i,end=end,incoming=str(x),endpoint_error=str(bound),rounding_jump=str(jump),carried=str(carried),advancement=advancement,handoff=handoff,tail=tail,scope='IRS37 replayed exact certificate; specified periodic datum only')
+    assert advancement['verdict']==handoff['verdict']=='ENTAILED_SCOPED'
+    logic.dump(gdir/(prefix+'.json'),receipt)
+    print('NS_ORCH06_IRS_GATE '+json.dumps(receipt),flush=True)
+    return receipt
 
 ROOT=prev.ROOT
 FINE=prev.FINE
@@ -113,6 +145,8 @@ def main():
     _,order,w=ns.parse(task);assert order==3
     state=ns.initial(w);x=Q(0);i=0
     a.out.mkdir(parents=True,exist_ok=True)
+    if a.resume or a.replay_only:
+        p.error('ORCH06 fresh gated runs only; legacy archive import is not implemented')
     summary=a.out/"summary.json"; digest=ns61.digest(task)
     names=ROUTES[a.route];patch_count=0;last=None
     report=dict(case=a.case,route=a.route,task_sha256=digest,goal=a.goal,
@@ -223,12 +257,13 @@ def main():
                 if not i<new_i<=i+n:raise ArithmeticError("nonadvancing candidate")
                 # IRS34/35 already reconstructed and replayed this exact
                 # witness. Persist it before modifying the in-memory state.
+                receipt=authorize(a.out,cert,state,x,i,result,n,check)
                 archive(a.out/f"patch-{i:04d}.json.gz",cert)
                 last=cert["endpoint"]
                 report["patches"].append(dict(start=i,end=new_i,model=name,
                     candidate=info.get("candidate",name),requested=n,carried_H1=str(new_x),
                     handoff_H1=last["handoff_H1_jump_upper"],tail_gate=last["tail_gate"],
-                    compared_models=len(round_rows),replayed=True,
+                    compared_models=len(round_rows),replayed=True,native_gate=receipt,
                     handoff_selection=info.get("handoff_selection")))
                 state,x,i=result;patch_count+=1;advanced=True
                 names=promote(names,name)
