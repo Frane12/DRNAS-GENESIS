@@ -11,6 +11,7 @@ on:
     paths:
       - 'runtime/**'
       - 'research/challenges/**'
+      - 'research/discovery_x4_x6/**'
       - 'migration/check_task_entrypoint.py'
       - 'drnas.py'
       - 'research/astro/**'
@@ -60,6 +61,45 @@ jobs:
           result = json.loads(subprocess.check_output([sys.executable,'runtime/core/integrated.py','--task',str(p),'--out',str(root/'runs'),'--seconds','60'],text=True))
           assert result['status']=='PASS' and any(c['claim']=='GLOBAL_ASYMPTOTIC' and c.get('certificate',{}).get('method')=='mixed_sos' for c in result['verified_claims']), result
           print('DISCOVERY-X1/X2/X3: integrated NHC claims verified')
+          PY
+      - name: Provjeri DISCOVERY-X4 do X6 kroz zajednicki kontroler
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, pathlib, subprocess, sys
+          root = pathlib.Path(os.environ['RUNNER_TEMP']) / 'discovery_replays'
+          root.mkdir(exist_ok=True)
+          expected = {
+              'DISCOVERY_X4_PDE': (1, 2),
+              'DISCOVERY_X4_NS3D': (1, 2),
+              'DISCOVERY_X5_NS3D': (1, 4),
+              'DISCOVERY_X6_NS3D': (2, 2),
+          }
+          for mod, (products, inputs) in expected.items():
+              task = root / 'task.json'
+              task.write_text(json.dumps({'kind':'research_replay','module':mod}))
+              r = json.loads(subprocess.check_output([sys.executable,'runtime/core/integrated.py','--task',str(task),'--out',str(root/'runs'),'--seconds','180'],text=True))
+              assert r['status']=='UNKNOWN' and r['research_state']=='COMPLETED', r
+              assert not r['verified_claims'] and not r['physical_validation'], r
+              assert r['memory']['write']=='NOT_STORED', r
+              meta = r['research_replay']
+              assert len(meta['products'])==products and len(meta['input_hashes'])==inputs, r
+              work = pathlib.Path(r['work'])
+              for product in meta['products']:
+                  path = work / product['path']
+                  assert hashlib.sha256(path.read_bytes()).hexdigest()==product['sha256']
+              data = json.loads((work/'source'/'results.json').read_text())
+              if mod=='DISCOVERY_X4_PDE':
+                  assert data['certificates']==20 and data['tampered_rejected']==62
+              elif mod=='DISCOVERY_X4_NS3D':
+                  assert data['variables']==14 and data['inviscid_kernel_dimension']==1 and data['tampered_rejected']==8
+              elif mod=='DISCOVERY_X5_NS3D':
+                  assert data['shape_tests']==501 and data['tampered_rejected']==7 and data['independent_field_match']
+                  assert len(data['viscosity_tests'])==3 and all(x['verified'] for x in data['viscosity_tests'])
+              else:
+                  fourier = json.loads((work/'source'/'fourier_results.json').read_text())
+                  assert len(data['scales'])==7 and len(fourier['rows'])==7
+                  assert fourier['rows'][-1]['cutoff']==512
+              print(mod, r['research_state'], 'research output, not NHC certificate', flush=True)
           PY
       - name: Provjeri zajednički ulaz
         run: python migration/check_task_entrypoint.py

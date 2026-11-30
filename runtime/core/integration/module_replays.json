@@ -43,5 +43,65 @@
     "file": "research/navier_stokes/ns20_ns25/ns25_dynamics.py",
     "sha256": "95966b1e8dc4b6dc5603610ab8f27e537cc7876584b88757a27281abfc790196",
     "scope": "Symbolic correction lower bound plus Cartesian quadrature controls for the stipulated profile."
+  },
+  "DISCOVERY_X4_PDE": {
+    "file": "research/discovery_x4_x6/x4_pde/x4.py",
+    "sha256": "db9e9f061917d7a4e07ea8b0ccc4b692e053330cef3ca4ab4a1c9cda9ee12987",
+    "scope": "Smooth periodic scalar 1D PDE identities; five fixed test equations; not global PDE regularity.",
+    "dependencies": {
+      "audit_x4.py": "9b859caf7aa803ca40a501bc3c2e36c506e038f0dfbaa2b328452219eac5b001"
+    },
+    "entrypoints": [
+      "x4.py"
+    ],
+    "products": [
+      "results.json"
+    ]
+  },
+  "DISCOVERY_X4_NS3D": {
+    "file": "research/discovery_x4_x6/x4_ns3d/run.py",
+    "sha256": "1ca2809be94fec12ff995a1002a8e2e6502c6fc4e75fe513f4d476e52800b930",
+    "scope": "Fixed 14-amplitude Galerkin system, energy identity and positive enstrophy derivative witness.",
+    "dependencies": {
+      "audit.py": "f6f206336b4f0aa1375be2a23d76dd4d303c1073fbdf0bdcde947cf928cd4717"
+    },
+    "entrypoints": [
+      "run.py"
+    ],
+    "products": [
+      "results.json"
+    ]
+  },
+  "DISCOVERY_X5_NS3D": {
+    "file": "research/discovery_x4_x6/x5_ns3d/run.py",
+    "sha256": "53cd300aff97825fe7fc51fa6c97b42616c013de8ab96dd7e26c07a800c7c1d0",
+    "scope": "Fixed finite Galerkin quartic/sextic functional synthesis, independent rational auditor and lower-bound witness.",
+    "dependencies": {
+      "verify_x5.py": "76da9a388250c9c6f7ba98d1f6e27d05e39468a6eebc5a75fe219952533a1c4f",
+      "fourier_audit.py": "f6f206336b4f0aa1375be2a23d76dd4d303c1073fbdf0bdcde947cf928cd4717",
+      "task.json": "c2f7270bae773f6391e2b97cab0b0c3c5d98647e1c74bb0d2fec7e7cf95b4dae"
+    },
+    "entrypoints": [
+      "run.py"
+    ],
+    "products": [
+      "results.json"
+    ]
+  },
+  "DISCOVERY_X6_NS3D": {
+    "file": "research/discovery_x4_x6/x6_ns3d/run.py",
+    "sha256": "9302265b84049447616db6065d1de77c97f1d7c94ff529332d10413ddb5fa01c",
+    "scope": "Compact-support scaling obstruction and finite numerical Fourier truncation checks; not a continuum regularity proof.",
+    "dependencies": {
+      "fourier_check.py": "7b1f431884430f100b3ba8be1813083f886ac468adf2bc68e191e9fc58995b73"
+    },
+    "entrypoints": [
+      "run.py",
+      "fourier_check.py"
+    ],
+    "products": [
+      "results.json",
+      "fourier_results.json"
+    ]
   }
 }
