@@ -5,6 +5,7 @@ matrix upper bounds are verified by exact integer PSD arithmetic.
 """
 import argparse,json,math
 from fractions import Fraction as F
+from itertools import product
 from pathlib import Path
 import numpy as np
 import ns_global_system_03 as base
