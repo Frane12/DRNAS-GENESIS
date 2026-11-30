@@ -42,7 +42,7 @@ def parse(task):
     order = task.get("max_order", 2)
     if task["kind"] != "navier_stokes" or type(order) is not int or order not in (0, 1, 2, 3):
         raise ValueError("Use navier_stokes with max_order 0, 1, 2 or 3.")
-    if "method" in task and (order != 3 or task["method"] not in ("vector_abel", "time_ordered", "local_bootstrap", "shear_switch", "signed_bootstrap", "strain_bootstrap", "adaptive_bootstrap", "renewal_bootstrap", "matrix_bootstrap")):
+    if "method" in task and (order != 3 or task["method"] not in ("vector_abel", "time_ordered", "local_bootstrap", "shear_switch", "signed_bootstrap", "strain_bootstrap", "adaptive_bootstrap", "renewal_bootstrap", "matrix_bootstrap", "energy_matrix_bootstrap")):
         raise ValueError("The selected reconstruction method requires max_order=3.")
     if type(task.get("memory_only", False)) is not bool:
         raise ValueError("memory_only must be a boolean.")

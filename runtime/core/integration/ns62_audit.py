@@ -260,3 +260,52 @@ def audit_matrix(task,cert):
         return True
     except (ValueError,TypeError,KeyError,ArithmeticError,IndexError,OverflowError):
         return False
+
+
+def audit_energy_matrix(task,cert):
+    """Independent schedule replay; reconstruct signed blocks and full residual."""
+    try:
+        if set(cert)!={'method','task_sha256','degree','mode_limit','max_step','matrix_split','intervals','schedule'}:
+            return False
+        if task.get('method')!='energy_matrix_bootstrap' or cert['method']!=ns62.ENERGY_MATRIX_VERSION:return False
+        if cert['task_sha256']!=ns61.digest(task):return False
+        degree,limit,M=cert['degree'],cert['mode_limit'],cert['matrix_split']
+        max_step=ns.rational(cert['max_step'])
+        if any(type(v) is not int for v in (degree,limit,M)) or (degree,limit,max_step,M) not in ns62.ENERGY_MATRIX_POLICIES:return False
+        trace=cert['schedule']
+        if type(trace) is not list or type(cert['intervals']) is not int:return False
+        if not 3<=len(trace)<=ns62.RENEWAL_MAX_STAGES+1 or len(trace)!=cert['intervals']:return False
+        _,order,w=ns.parse(task)
+        if order!=3:return False
+        state=ns.initial(w);t=F(0);x=F(0)
+        for i,record in enumerate(trace):
+            if type(record) is not dict or record.get('start')!=str(t) or record.get('initial_bound')!=str(x):return False
+            final=i==len(trace)-1
+            q=ns.rational(record['cap']);N=record['split']
+            if final:
+                if record.get('kind')!='heat_tail' or record.get('end')!='infinity' or N!=0:return False
+                m,g=ns62.renewal_tail(state)
+                expected=ns62.adaptive_step(x,t,None,m,g,q,0)
+                if expected is None:return False
+                expected.update(kind='heat_tail',initial_bound=str(x))
+            else:
+                if record.get('kind')!='energy_matrix_renewal':return False
+                end=F(record['end']);dt=end-t
+                if dt not in tuple(max_step/2**j for j in range(6)):return False
+                ref,defect=ns62.renewal_recipe(state,degree,limit)
+                if ns.initial(ref)!=state:return False
+                if any(k==ns.ZERO or ns.dot(k,v) or
+                       ref.get((tuple(-j for j in k),r,h,p))!=tuple((-1)**p*z for z in v)
+                       for (k,r,h,p),v in ref.items()):return False
+                interval=ns62.energy_matrix_interval(ns62.energy_matrix_coefficients(ref,defect,M),dt,M)
+                expected=ns62.energy_matrix_step(x,t,end,interval,q,M,N)
+                if expected is None:return False
+                nxt,jump=ns62.renewal_endpoint(ref,dt,limit)
+                carried=ns61.up(F(expected['endpoint'])+jump)
+                expected.update(jump=str(jump),next_bound=str(carried),reference_terms=len(ref),
+                                residual_terms=len(defect),next_modes=len(nxt))
+            if record!=expected:return False
+            if not final:state,t,x=nxt,end,carried
+        return True
+    except (ValueError,TypeError,KeyError,ArithmeticError,IndexError,OverflowError):
+        return False
