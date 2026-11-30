@@ -19,6 +19,91 @@ def rows(ref,defect,w,refine,check=lambda:None):
         jt.append(t61.tail(a2,t))
     ft.append((F(0),F(0))); jt.append((F(0),F(0)))
     return [(t,ts[i+1] if i+1<len(ts) else None,max(F(0),ft[i][1]-ft[i+1][0]),max(F(0),jt[i][1]-jt[i+1][0])) for i,t in enumerate(ts)]
+def time_derivative(field):
+    """Exact derivative of a finite exponential-polynomial Fourier field."""
+    out=ns.vector_map()
+    for (k,rate,h,p),v in field.items():
+        ns.accumulate(out,(k,rate,h,p),v,-rate)
+        if h:
+            ns.accumulate(out,(k,rate,h-1,p),v,h)
+    return ns.clean(out)
+
+
+def signed_interval_norm(field,a,b,weighted,check=lambda:None):
+    """Rigorous midpoint Taylor enclosure, preserving signed mode sums.
+
+    For each complex vector f_k on [a,b], use
+    ||f_k(t)|| <= ||f_k(c)|| + h||f'_k(c)|| + h²/2 sup||f''_k||.
+    The two point values use outward rational exponential enclosures.
+    The remainder is bounded componentwise without assuming cancellations.
+    No Fourier truncation. This is a research bound, not a new PDE certificate.
+    """
+    from collections import defaultdict
+    a,b=F(a),F(b)
+    if not 0<=a<=b:
+        raise ValueError("invalid signed interval")
+    c=(a+b)/2; h=(b-a)/2
+    d1=time_derivative(field);d2=time_derivative(d1)
+
+    def midpoint(src):
+        groups=defaultdict(lambda:[[F(0)]*6,[F(0)]*6])
+        for (k,r,power,phase),v in src.items():
+            check()
+            lo,hi=t61.expneg(r*c); factor=c**power
+            left,right=groups[k]
+            for i,x in enumerate(v):
+                z=x*factor; j=i+3*phase
+                left[j]+=z*(lo if z>=0 else hi)
+                right[j]+=z*(hi if z>=0 else lo)
+        return {k:ns60.sqrt_upper(sum(max(abs(x),abs(y))**2
+                                    for x,y in zip(lo,hi)))
+                for k,(lo,hi) in groups.items()}
+
+    def remainder(src):
+        groups=defaultdict(lambda:[F(0)]*6)
+        for (k,r,power,phase),v in src.items():
+            check()
+            f=b**power*t61.expneg(r*a)[1]
+            for i,x in enumerate(v):
+                groups[k][i+3*phase]+=abs(x)*f
+        return {k:ns60.sqrt_upper(sum(x*x for x in v)) for k,v in groups.items()}
+
+    f,g,j=midpoint(field),midpoint(d1),remainder(d2)
+    result=F(0)
+    for k in f.keys()|g.keys()|j.keys():
+        weight=ns.inverse_wave_bound(k) if weighted else F(1)
+        result+=weight*(f.get(k,0)+h*g.get(k,0)+h*h*j.get(k,0)/2)
+    return t61.up(result)
+
+
+def signed_rows(ref,defect,w,refine,check=lambda:None):
+    """Intersect the original integral majorants with local signed bounds.
+
+    On finite intervals mass <= dt*sup ||defect|| and
+    J <= dt*(sup ||reference||)^2. Both the old and new bounds are upper
+    bounds, so their minimum is safe. Keep the old infinite-tail enclosure.
+    Limit the more expensive signed calculation to t<=1/4.
+    """
+    old=rows(ref,defect,w,refine,check)
+    result=[]; comparisons=[]
+    for t,end,m,j in old:
+        check()
+        if end is not None and end<=F(1,4):
+            dt=end-t
+            residual=signed_interval_norm(defect,t,end,True,check)
+            amplitude=signed_interval_norm(ref,t,end,False,check)
+            sm=t61.up(dt*residual); sj=t61.up(dt*amplitude**2)
+            nm,nj=min(m,sm),min(j,sj)
+        else:
+            sm,sj=None,None;nm,nj=m,j
+        result.append((t,end,nm,nj))
+        comparisons.append({"t":str(t),"end":str(end) if end is not None else "infinity",
+                            "old_mass":str(m),"signed_mass":str(sm) if sm is not None else None,
+                            "old_J":str(j),"signed_J":str(sj) if sj is not None else None,
+                            "selected_mass":str(nm),"selected_J":str(nj)})
+    return result,comparisons
+
+
 def exp_upper(x):
     n=0
     while x>1:
