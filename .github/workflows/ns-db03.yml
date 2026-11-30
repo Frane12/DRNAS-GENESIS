@@ -1,0 +1,26 @@
+name: NS-DB03 adaptive Duhamel bridge
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/ns_db03_exact.py'
+      - 'research/challenges/DRNAS_NS_DB03.md'
+      - '.github/workflows/ns-db03.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python research/challenges/ns_db03_exact.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ns-db03-exact-arithmetic
+          path: ns_db03_exact.json
