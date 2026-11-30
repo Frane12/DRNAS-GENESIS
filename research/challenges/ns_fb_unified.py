@@ -52,7 +52,8 @@ class NS:
                 k=rng.integers(-3,4,3)
                 if not np.any(k):k[0]=1
                 a=rng.normal(size=3);a-=k*np.dot(k,a)/np.dot(k,k)
-                p=rng.uniform(0,2*np.pi) if case=="phase" else 0.
+                p=rng.uniform(0,2*np.pi)
+                if case!="phase":p=0.
                 u+=a[:,None,None,None]*np.sin(k[0]*x+k[1]*y+k[2]*z+p)
         h=self.proj(self.fft(u))
         # Phase and coherent ensembles have the same energy as TG.
