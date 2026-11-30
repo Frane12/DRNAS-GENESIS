@@ -1,0 +1,59 @@
+name: NS-DB08 signed Taylor harmonic residual
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/ns_db08_initial.py'
+      - 'research/challenges/ns_db08_taylor.py'
+      - 'research/challenges/DRNAS_NS_DB08.md'
+      - '.github/workflows/ns-db08.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  initial-exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python research/challenges/ns_db08_initial.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ns-db08-exact-initial
+          path: ns_db08_initial.json
+  bridge:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {id: control, case: shear, ratio: '1/10', K: 2, order: 3, H: 32}
+          - {id: r2, case: cyclic, ratio: '2', K: 4, order: 4, H: 64}
+          - {id: r225, case: cyclic, ratio: '9/4', K: 6, order: 4, H: 64}
+          - {id: r250-p3, case: cyclic, ratio: '5/2', K: 6, order: 3, H: 64}
+          - {id: r250-p5, case: cyclic, ratio: '5/2', K: 6, order: 5, H: 64}
+          - {id: r300-p4, case: cyclic, ratio: '3', K: 6, order: 4, H: 128}
+          - {id: r300-p5, case: cyclic, ratio: '3', K: 8, order: 5, H: 128}
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy scipy gmpy2
+      - run: python -m py_compile research/challenges/ns_db08_taylor.py
+      - run: python research/challenges/ns_db08_taylor.py --case ${{ matrix.case }} --ratio ${{ matrix.ratio }} --K ${{ matrix.K }} --order ${{ matrix.order }} --H ${{ matrix.H }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ns-db08-${{ matrix.id }}
+          path: ns_db08.json
