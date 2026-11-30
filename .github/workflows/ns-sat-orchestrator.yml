@@ -6,6 +6,7 @@ on:
       - 'research/challenges/ns_sat_workers.json'
       - 'research/challenges/ns_sat_cross_theory02.py'
       - 'research/challenges/ns_sat_realizability03.py'
+      - 'research/challenges/ns_sat_harmonic_feedback04.py'
       - '.github/workflows/ns-sat-orchestrator.yml'
   workflow_dispatch:
   schedule:
@@ -23,7 +24,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        worker: ${{ fromJSON(github.event_name == 'pull_request' && '["REALIZABILITY03","CROSS-THEORY","SAT-REAL05"]' || '["AUTO"]') }}
+        worker: ${{ fromJSON(github.event_name == 'pull_request' && '["HARM04-BASE","HARM04-TIME","HARM04-SPACE","HARM04-STRONG","HARM04-REVERSE","HARM04-WEAK","HARM04-SUBTHRESHOLD","HARM04-SHEAR"]' || '["AUTO"]') }}
     env:
       OMP_NUM_THREADS: '1'
       OPENBLAS_NUM_THREADS: '1'
@@ -69,7 +70,7 @@ jobs:
         if: always()
         run: |
           if test -f ns_orchestrator_results/worker.log; then
-            grep -E '^NS_(ORCH03|CROSS|05)_(SUMMARY|FIELD|WITNESS|CONDITIONAL)' ns_orchestrator_results/worker.log || true
+            grep -E '^NS_(ORCH03|ORCH04|CROSS|05)_(SUMMARY|FIELD|WITNESS|CONDITIONAL|SAMPLED)' ns_orchestrator_results/worker.log || true
           fi
       - uses: actions/upload-artifact@v4
         if: always()
