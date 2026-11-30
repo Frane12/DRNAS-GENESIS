@@ -128,3 +128,75 @@ def audit_adaptive(task,cert):
         return count==len(trace) and last is None
     except (ValueError,TypeError,KeyError,ArithmeticError,IndexError):
         return False
+
+
+def audit_renewal(task,cert):
+    """Reconstruct each local reference; replay the full, continuous error ledger."""
+    try:
+        if set(cert)!={'method','task_sha256','degree','mode_limit','max_step','intervals','schedule'}:
+            return False
+        if task.get('method')!='renewal_bootstrap' or cert['method']!=ns62.RENEWAL_VERSION:
+            return False
+        if cert['task_sha256']!=ns61.digest(task):return False
+        degree,limit=cert['degree'],cert['mode_limit']
+        max_step=ns.rational(cert['max_step'])
+        if type(degree) is not int or type(limit) is not int or (degree,limit,max_step) not in ns62.RENEWAL_POLICIES:
+            return False
+        trace=cert['schedule']
+        if type(trace) is not list or type(cert['intervals']) is not int:
+            return False
+        if not 3<=len(trace)<=ns62.RENEWAL_MAX_STAGES+1 or len(trace)!=cert['intervals']:
+            return False
+        _,order,w=ns.parse(task)
+        if order!=3:return False
+        state=ns.initial(w);t=F(0);x=F(0)
+        for i,record in enumerate(trace):
+            if type(record) is not dict or record.get('start')!=str(t) or record.get('initial_bound')!=str(x):
+                return False
+            final=i==len(trace)-1
+            if final:
+                if record.get('kind')!='heat_tail' or record.get('end')!='infinity':return False
+                end=None;m,g=ns62.renewal_tail(state)
+            else:
+                if record.get('kind')!='renewal':return False
+                end=F(record['end']);dt=end-t
+                if dt not in tuple(max_step/2**j for j in range(6)):return False
+                ref,defect=ns62.renewal_recipe(state,degree,limit)
+                if ns.initial(ref)!=state:return False
+                if any(k==ns.ZERO or ns.dot(k,v) or
+                       ref.get((tuple(-j for j in k),r,h,p))!=tuple((-1)**p*z for z in v)
+                       for (k,r,h,p),v in ref.items()):
+                    return False
+                m,g=ns62.renewal_integrals(ref,defect,dt)
+            q=ns.rational(record['cap']);M=record['split']
+            if q not in ns62.ADAPTIVE_CAPS or type(M) is not int or M not in ns62.ADAPTIVE_SPLITS:
+                return False
+            if final and M!=0:return False
+            A2,B=ns62.adaptive_constants(M)
+            slack=1-B*q
+            if slack<=0:return False
+            d=slack if M==0 else slack/2
+            extra=F(0) if M==0 else A2*q*q/(4*d)
+            growth=g if final else ns61.up(g+extra*dt)
+            e=ns62.exp_upper(growth)
+            if e is None:return False
+            peak=ns61.up((x+m)*e)
+            if not peak<q:return False
+            endpoint=peak if final else ns61.up((x*ns61.expneg(d*dt)[1]+m)*e)
+            expected={'start':str(t),'end':'infinity' if final else str(end),
+                      'mass':str(m),'growth':str(g),'cap':str(q),'split':M,
+                      'reserve':str(d),'extra_rate':str(extra),'peak':str(peak),
+                      'endpoint':str(endpoint),'initial_bound':str(x)}
+            if final:
+                expected['kind']='heat_tail'
+            else:
+                nxt,jump=ns62.renewal_endpoint(ref,dt,limit)
+                carried=ns61.up(endpoint+jump)
+                expected.update(kind='renewal',jump=str(jump),next_bound=str(carried),
+                                reference_terms=len(ref),residual_terms=len(defect),
+                                next_modes=len(nxt))
+            if record!=expected:return False
+            if not final:state,t,x=nxt,end,carried
+        return True
+    except (ValueError,TypeError,KeyError,ArithmeticError,IndexError,OverflowError):
+        return False

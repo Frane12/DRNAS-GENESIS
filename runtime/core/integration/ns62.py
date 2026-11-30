@@ -6,6 +6,7 @@ VERSION='ns62-local-bootstrap-v1'
 SIGNED_VERSION='ns62-signed-bootstrap-v1'
 STRAIN_VERSION='ns62-strain-h1-v1'
 ADAPTIVE_VERSION='ns62-adaptive-h1-v1'
+RENEWAL_VERSION='ns62-renewal-h1-v1'
 STRAIN_CAP=F(1,16)
 STRAIN_REFINEMENTS=(8,16,32,64)
 PPM=10**6
@@ -393,5 +394,192 @@ def adaptive_search(task,w,check):
         except ns.WorkLimit:
             attempts.append({'alpha':str(a),'beta':str(b),'refine':refine,
                              'completed_intervals':len(trace),'reached':trace[-1]['end'] if trace else '0',
+                             'status':'FOURIER_WORK_LIMIT'})
+    return None,attempts
+
+
+# IRS-10: piecewise polynomial reference renewal. Projection is allowed
+# ONLY in the reference generator; residuals and interface jumps are full.
+RENEWAL_POLICIES=((3,24,F(1,128)),(4,32,F(1,128)),(3,32,F(1,64)))
+RENEWAL_MAX_STAGES=64
+RENEWAL_GRID=10**12
+
+def renewal_round(state,limit,check=lambda:None):
+    """Select bounded reference support and rational solenoidal coefficients.
+
+    State keys are (wavevector, phase). Conjugate pairs are kept together.
+    Any difference from an incoming endpoint is charged as an H1 jump.
+    """
+    from math import floor
+    if type(limit) is not int or not 1<=limit<=32:
+        raise ValueError("renewal mode limit")
+    out={}
+    for p in (0,1):
+        keys=[k for k,ph in state if ph==p and k>ns.ZERO]
+        keys.sort(key=lambda k:(-ns.dot(k,k)*ns.dot(state[k,p],state[k,p]),k))
+        for k in keys[:limit]:
+            check()
+            a=state[k,p];pivot=max(range(3),key=lambda j:abs(k[j]))
+            v=[F(floor(x*RENEWAL_GRID+F(1,2)),RENEWAL_GRID) for x in a]
+            v[pivot]=-sum(k[j]*v[j] for j in range(3) if j!=pivot)/k[pivot]
+            if any(v):
+                out[k,p]=tuple(v)
+                out[tuple(-j for j in k),p]=tuple((-1)**p*x for x in v)
+    return out
+
+def renewal_lift(state):
+    return {(k,0,0,p):v for (k,p),v in state.items()}
+
+def renewal_h1(state):
+    return ns60.sqrt_upper(sum((ns.dot(k,k)*ns.dot(v,v)
+                                for (k,p),v in state.items()),F(0)))
+
+def renewal_recipe(state,degree,limit,check=lambda:None):
+    """Local polynomial in elapsed time s. Preserve the exact starting state."""
+    if degree not in (3,4):
+        raise ValueError("renewal degree")
+    if any(k==ns.ZERO or ns.dot(k,v) or
+           state.get((tuple(-j for j in k),p))!=tuple((-1)**p*x for x in v)
+           for (k,p),v in state.items()):
+        raise ValueError("invalid renewal state")
+    cs=[state];lifts=[renewal_lift(state)]
+    for n in range(degree):
+        check()
+        heat={key:tuple(-ns.dot(key[0],key[0])*x for x in v)
+              for key,v in cs[-1].items()}
+        nonlinear=ns.combine(*[(1,ns.initial(ns60.nonlinear(lifts[j],lifts[n-j],check)))
+                              for j in range(n+1)])
+        next_state=ns.combine((F(1,n+1),heat),(F(1,n+1),nonlinear))
+        cs.append(renewal_round(next_state,limit,check))
+        lifts.append(renewal_lift(cs[-1]))
+    ref={(k,0,h,p):v for h,c in enumerate(cs) for (k,p),v in c.items()}
+    if ns.initial(ref)!=state:
+        raise ArithmeticError("renewal initial mismatch")
+    # Includes every generated Fourier mode, even outside the retained support.
+    defect=ns60.direct_defect(ref,check)
+    return ref,defect
+
+def renewal_integrals(ref,defect,dt,check=lambda:None):
+    """Integrate a positive polynomial envelope on a finite local interval.
+
+    For each temporal power, use Parseval aggregation for grad R, then
+    triangle across powers. For G use the IRS-08 real-phase mode bound.
+    """
+    from collections import defaultdict
+    f2=defaultdict(F);g=defaultdict(F)
+    if dt<=0:raise ValueError("nonpositive renewal step")
+    for (k,r,h,p),v in defect.items():
+        check()
+        if r:raise ValueError("expected polynomial defect")
+        f2[h]+=ns.dot(k,k)*ns.dot(v,v)
+    for (k,r,h,p),v in ref.items():
+        check()
+        if r:raise ValueError("expected polynomial reference")
+        m=ns.dot(k,k)
+        g[h]+=(ns60.sqrt_upper(m)+m)*ns60.sqrt_upper(ns.dot(v,v))
+    mass=sum((ns60.sqrt_upper(v)*dt**(h+1)/(h+1) for h,v in f2.items()),F(0))
+    growth=sum((v*dt**(h+1)/(h+1) for h,v in g.items()),F(0))
+    return t61.up(mass),t61.up(growth)
+
+def renewal_endpoint(ref,dt,limit,check=lambda:None):
+    exact=ns.vector_map()
+    for (k,r,h,p),v in ref.items():
+        check()
+        if r:raise ValueError("expected polynomial endpoint")
+        ns.accumulate(exact,(k,p),v,dt**h)
+    exact=ns.clean(exact)
+    nxt=renewal_round(exact,limit,check)
+    jump=renewal_h1(ns.combine((1,exact),(-1,nxt)))
+    return nxt,jump
+
+def renewal_tail(state,check=lambda:None):
+    """Heat reference from the current endpoint, with its entire nonlinear defect."""
+    ref={(k,ns.dot(k,k),0,p):v for (k,p),v in state.items()}
+    defect=ns60.direct_defect(ref,check)
+    mass=F(0);growth=F(0)
+    # All rates are strictly positive. Termwise integrated triangle bounds.
+    for (k,r,h,p),v in defect.items():
+        check()
+        mass+=ns60.sqrt_upper(ns.dot(k,k)*ns.dot(v,v))*ns.moment(r,h)
+    for (k,r,h,p),v in ref.items():
+        check()
+        m=ns.dot(k,k)
+        growth+=(ns60.sqrt_upper(m)+m)*ns60.sqrt_upper(ns.dot(v,v))*ns.moment(r,h)
+    return t61.up(mass),t61.up(growth)
+
+def renewal_choose(x,t,end,m,g,check=lambda:None):
+    best=None;score=None
+    for q in ADAPTIVE_CAPS:
+        if q<=x+m:continue
+        for M in ((0,) if end is None else ADAPTIVE_SPLITS):
+            check()
+            row=adaptive_step(x,t,end,m,g,q,M)
+            if row is None:continue
+            s=(F(row['endpoint']),F(row['peak']),q,M)
+            if score is None or s<score:best,score=row,s
+    return best
+
+def renewal_search(task,w,check):
+    """Bounded stagewise continuation, carrying every certified interface error."""
+    attempts=[]
+    for degree,limit,max_step in RENEWAL_POLICIES:
+        trace=[];t=F(0);x=F(0);state=ns.initial(w);failure=None
+        try:
+            for stage in range(RENEWAL_MAX_STAGES+1):
+                check()
+                # At least two finite stages exercise the renewal interface.
+                # The H1 threshold here gates an optional search, not a proof.
+                if stage>=2 and renewal_h1(state)<4:
+                    m,g=renewal_tail(state,check)
+                    row=renewal_choose(x,t,None,m,g,check)
+                    if row is not None:
+                        row.update(kind='heat_tail',initial_bound=str(x))
+                        trace.append(row)
+                        attempts.append({'degree':degree,'mode_limit':limit,
+                                         'max_step':str(max_step),'completed_stages':stage,
+                                         'reached':'infinity','last_interval':row})
+                        return {'method':RENEWAL_VERSION,'task_sha256':t61.digest(task),
+                                'degree':degree,'mode_limit':limit,'max_step':str(max_step),
+                                'intervals':len(trace),'schedule':trace},attempts
+                if stage==RENEWAL_MAX_STAGES:
+                    failure={'reason':'STAGE_LIMIT','start':str(t)};break
+                ref,defect=renewal_recipe(state,degree,limit,check)
+                best=None
+                for j in range(6):
+                    dt=max_step/2**j;end=t+dt
+                    m,g=renewal_integrals(ref,defect,dt,check)
+                    row=renewal_choose(x,t,end,m,g,check)
+                    if row is None:continue
+                    nxt,jump=renewal_endpoint(ref,dt,limit,check)
+                    carried=t61.up(F(row['endpoint'])+jump)
+                    # Prevent interface losses from consuming the entire
+                    # admissible range of the next stage.
+                    if carried>=max(ADAPTIVE_CAPS):continue
+                    row.update(kind='renewal',initial_bound=str(x),jump=str(jump),
+                               next_bound=str(carried),reference_terms=len(ref),
+                               residual_terms=len(defect),next_modes=len(nxt))
+                    best=(row,nxt,carried,end)
+                    break
+                if best is None:
+                    failure={'reason':'NO_RENEWAL_STEP_CLOSED','start':str(t),
+                             'initial_bound':str(x),'mass_at_smallest_step':str(m),
+                             'growth_at_smallest_step':str(g)}
+                    break
+                row,state,x,t=best;trace.append(row)
+            attempts.append({'degree':degree,'mode_limit':limit,'max_step':str(max_step),
+                             'completed_stages':len(trace),'reached':str(t),
+                             'carried_bound':str(x),
+                             'total_interface_jumps':str(sum((F(r['jump']) for r in trace),F(0))),
+                             'last_interval':trace[-1] if trace else None,'failure':failure})
+        except TimeoutError:
+            attempts.append({'degree':degree,'mode_limit':limit,'max_step':str(max_step),
+                             'completed_stages':len(trace),'reached':str(t),
+                             'carried_bound':str(x),'last_interval':trace[-1] if trace else None,
+                             'status':'DEADLINE'})
+            break
+        except ns.WorkLimit:
+            attempts.append({'degree':degree,'mode_limit':limit,'max_step':str(max_step),
+                             'completed_stages':len(trace),'reached':str(t),
+                             'carried_bound':str(x),'last_interval':trace[-1] if trace else None,
                              'status':'FOURIER_WORK_LIMIT'})
     return None,attempts

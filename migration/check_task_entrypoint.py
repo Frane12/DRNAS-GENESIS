@@ -1475,5 +1475,69 @@ class TaskEntrypointTests(unittest.TestCase):
                 bad=deepcopy(c);bad["proof"]["schedule"][0]["split"]=17
                 self.assertFalse(self.assess("navier_stokes",tasks[row["index"]],bad))
 
+    def test_irs_10_renewal(self):
+        from fractions import Fraction as Q
+        source=ROOT/"research/challenges/DRNAS_IRS_10_RENEWAL.json"
+        tasks=json.loads(source.read_text())["task"]["tasks"]
+        sys.path.insert(0,str(RUNTIME/"core"))
+        try:
+            from integration import ns62,ns60,ns_fourier as ns
+            _,_,w=ns.parse(tasks[0]);state=ns.initial(w)
+            ref,defect=ns62.renewal_recipe(state,3,24)
+            self.assertEqual(ns.initial(ref),state)
+            self.assertEqual(ns60.direct_defect(ref),defect)
+            self.assertTrue(all(ns.dot(k,v)==0 for (k,r,h,p),v in ref.items()))
+            dt=Q(1,128)
+            nxt,jump=ns62.renewal_endpoint(ref,dt,24)
+            exact=ns.vector_map()
+            for (k,r,h,p),v in ref.items():
+                ns.accumulate(exact,(k,p),v,dt**h)
+            difference=ns.combine((1,ns.clean(exact)),(-1,nxt))
+            self.assertGreaterEqual(jump**2,sum(ns.dot(k,k)*ns.dot(v,v) for (k,p),v in difference.items()))
+            self.assertTrue(all(ns.dot(k,v)==0 for (k,p),v in nxt.items()))
+            m,g=ns62.renewal_integrals(ref,defect,dt)
+            self.assertGreater(m,0);self.assertGreater(g,0)
+            print("DRNAS_IRS_10_INTERFACE "+json.dumps({"reference_terms":len(ref),
+                "full_residual_terms":len(defect),"next_modes":len(nxt),
+                "dt":str(dt),"jump":str(jump),"mass":str(m),"growth":str(g),
+                "scope":"Exact residual and interface bound for the first candidate."}),flush=True)
+        finally:
+            sys.path.pop(0)
+        with TemporaryDirectory() as directory:
+            proc=subprocess.run([sys.executable,str(ROOT/"drnas.py"),"--file",str(source),
+                                  "--seconds","360","--out",directory],
+                                 cwd=directory,capture_output=True,text=True,timeout=390)
+            self.assertEqual(proc.returncode,0,proc.stdout+proc.stderr)
+            result=json.loads(proc.stdout)
+            self.assertEqual(result["verdict"],"BATCH_RESULTS")
+            self.assertEqual(result["portfolio"]["pending"],[])
+            work=Path(result["local_work_directory"]);rows=[]
+            for item in sorted(result["portfolio"]["results"],key=lambda x:x["input_index"]):
+                i,r=item["input_index"],item["result"]
+                self.assertFalse(r["physical_validation"])
+                receipt=json.loads((work/f"item_{i:03}"/"result.json").read_text())
+                report=receipt.get("navier_stokes",{})
+                rows.append({"index":i,"verdict":r["verdict"],"reason":r.get("reason"),
+                             "elapsed_s":r.get("elapsed_s"),"attempts":report.get("attempts",[]),
+                             "claims":r["claims"]})
+            print("DRNAS_IRS_10_RENEWAL "+json.dumps({"rows":rows,"irs09_best_reached":"23/1024",
+                 "scope":"Reference renewal with full residual and carried error; complete tail required."}),flush=True)
+            self.assertEqual(len(rows),3)
+            for row in rows:self.assertIn(row["verdict"],("UNKNOWN","VERIFIED_CLAIMS"))
+            self.assertEqual(rows[2]["verdict"],"VERIFIED_CLAIMS",rows[2])
+            for row in rows:
+                if row["verdict"]!="VERIFIED_CLAIMS":continue
+                c=next(c["certificate"] for c in row["claims"] if c["claim"]=="NS_PERIODIC_REGULARITY_CERTIFIED")
+                self.assertEqual(c["method"],"renewal_bootstrap")
+                self.assertGreaterEqual(len(c["proof"]["schedule"]),3)
+                self.assertEqual(c["proof"]["schedule"][-1]["kind"],"heat_tail")
+                self.assertTrue(self.assess("navier_stokes",tasks[row["index"]],c))
+                bad=deepcopy(c);bad["proof"]["schedule"][0]["next_bound"]="0"
+                if bad["proof"]["schedule"][0]["next_bound"]==c["proof"]["schedule"][0]["next_bound"]:
+                    bad["proof"]["schedule"][0]["next_bound"]="1"
+                self.assertFalse(self.assess("navier_stokes",tasks[row["index"]],bad))
+                bad=deepcopy(c);bad["proof"]["schedule"][1]["initial_bound"]="1"
+                self.assertFalse(self.assess("navier_stokes",tasks[row["index"]],bad))
+
 if __name__ == "__main__":
     unittest.main()
