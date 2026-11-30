@@ -10,6 +10,7 @@ RENEWAL_VERSION='ns62-renewal-h1-v1'
 MATRIX_VERSION='ns62-matrix-h1-v1'
 ENERGY_MATRIX_VERSION='ns62-signed-energy-matrix-v1'
 TRIAD_VERSION='ns62-vorticity-triad-v1'
+CONTINUOUS_VERSION='ns62-continuous-barrier-v1'
 STRAIN_CAP=F(1,16)
 STRAIN_REFINEMENTS=(8,16,32,64)
 PPM=10**6
@@ -1134,3 +1135,221 @@ def triad_choose(x,t,end,interval,M,check=lambda:None):
             s=(F(row['endpoint']),F(row['peak']))
             if score is None or s<=score:best,score=row,s
     return best
+
+
+# IRS-14: compactify the whole half-line with z=exp(-t/2).
+# No time partitions, time-step propagation, or restarted error bounds.
+CONTINUOUS_RECIPES=((-1,24),(1,24),(2,24),(3,24),(4,32))
+CONTINUOUS_SHAPES=((0,1),(1,1),(2,1),(4,1),(8,1),(2,2),(4,2),(8,2),(2,4),(4,4),(8,4),(2,8))
+CONTINUOUS_AMPS=tuple(map(F,('1/4096','1/1024','1/256','1/128','1/64','1/32','1/16','3/32','1/8','3/16','1/4','3/8','1/2','3/4','1')))
+CONTINUOUS_ELEVATIONS=(0,32,64,128)
+
+def poly_add(*parts):
+    out=[F(0)]*max(map(len,parts),default=1)
+    for p in parts:
+        for i,a in enumerate(p):out[i]+=a
+    while len(out)>1 and not out[-1]:out.pop()
+    return out
+
+def poly_scale(p,a):return [a*v for v in p]
+
+def poly_mul(a,b):
+    out=[F(0)]*(len(a)+len(b)-1)
+    for i,x in enumerate(a):
+        for j,y in enumerate(b):out[i+j]+=x*y
+    return out
+
+def poly_eval(p,z):
+    a=F(0)
+    for v in reversed(p):a=a*z+v
+    return a
+
+def bernstein(p,degree):
+    from math import comb
+    if degree<len(p)-1:raise ValueError("Bernstein degree")
+    return [sum((F(comb(j,h),comb(degree,h))*p[h]
+                 for h in range(min(j+1,len(p)))),F(0)) for j in range(degree+1)]
+
+def bernstein_power(b):
+    from math import comb
+    n=len(b)-1
+    out=[F(0)]*(n+1)
+    for j,c in enumerate(b):
+        for h in range(n-j+1):
+            out[j+h]+=c*comb(n,j)*comb(n-j,h)*(-1)**h
+    return out
+
+def compact_at_one(field):
+    out=ns.vector_map()
+    for (k,r,h,p),v in field.items():
+        if r:raise ValueError("expected compactified polynomial")
+        ns.accumulate(out,(k,p),v,F(1))
+    return ns.clean(out)
+
+def compact_recipe(w,degree,limit,check=lambda:None):
+    """U(z)=z² times a finite polynomial, exact initial value at z=1.
+
+    Heat is a control recipe. Other candidates match Taylor coefficients
+    at s=1-z=0 with bounded solenoidal reference support. Their full
+    residual is recomputed after rounding, projection and conversion.
+    """
+    from math import comb
+    if (degree,limit) not in CONTINUOUS_RECIPES:raise ValueError("compact recipe")
+    state=ns.initial(w)
+    if degree==-1:
+        if any(ns.dot(k,k)>12 for k,p in state):
+            raise ns.WorkLimit("compact heat degree limit")
+        ref={(k,0,2*ns.dot(k,k),p):v for (k,p),v in state.items()}
+    else:
+        cs=[state];lifts=[renewal_lift(state)];nonlinear=[]
+        for j in range(degree):
+            check()
+            nonlinear.append(ns.combine(*[(1,ns.initial(ns60.nonlinear(lifts[i],lifts[j-i],check)))
+                                           for i in range(j+1)]))
+            heat={key:tuple((1+F(j,2)-ns.dot(key[0],key[0]))*a for a in v)
+                  for key,v in cs[-1].items()}
+            rhs=ns.combine((1,heat),(1,nonlinear[j]),
+                           (-2,nonlinear[j-1] if j>=1 else {}),
+                           (1,nonlinear[j-2] if j>=2 else {}))
+            nxt=renewal_round(ns.combine((F(2,j+1),rhs)),limit,check)
+            cs.append(nxt);lifts.append(renewal_lift(nxt))
+        terms=ns.vector_map()
+        for j,c in enumerate(cs):
+            for (k,p),v in c.items():
+                for h in range(j+1):
+                    ns.accumulate(terms,(k,0,h+2,p),v,(-1)**h*comb(j,h))
+        ref=ns.clean(terms)
+    if compact_at_one(ref)!=state:raise ArithmeticError("initial mismatch")
+    if any(k==ns.ZERO or r or h<2 or ns.dot(k,v) or
+           ref.get((tuple(-i for i in k),r,h,p))!=tuple((-1)**p*x for x in v)
+           for (k,r,h,p),v in ref.items()):
+        raise ArithmeticError("invalid compact reference")
+    linear={key:tuple((F(key[2],2)-ns.dot(key[0],key[0]))*x for x in v)
+            for key,v in ref.items()}
+    # d/dt=-z/2 d/dz. Every convolution is retained.
+    defect=ns.combine((1,ns60.nonlinear(ref,ref,check)),(1,linear))
+    return ref,defect
+
+def compact_bern_fields(field,check=lambda:None):
+    """Exact Bernstein vector coefficients of field/z² on [0,1]."""
+    from math import comb
+    if any(r or h<2 for (k,r,h,p) in field):raise ValueError("missing z² factor")
+    d=max((h-2 for k,r,h,p in field),default=0)
+    if d>48:raise ns.WorkLimit("compact envelope degree limit")
+    out=[]
+    for j in range(d+1):
+        check()
+        row=ns.vector_map()
+        for (k,r,h,p),v in field.items():
+            if h-2<=j:
+                ns.accumulate(row,(k,p),v,F(comb(j,h-2),comb(d,h-2)))
+        out.append(ns.clean(row))
+    return out
+
+def compact_envelopes(ref,defect,mode,check=lambda:None):
+    """G(z)<=z² g(z) and F(z)<=z² f(z), nonnegative Bernstein envelopes.
+
+    Convexity of the norms makes the coefficient norm bounds valid at
+    every real z, including between all sample points.
+    """
+    if mode not in ("strain","signed"):raise ValueError("compact envelope mode")
+    g=[];f=[]
+    for state in compact_bern_fields(ref,check):
+        check()
+        a=sum(((ns60.sqrt_upper(ns.dot(k,k))+ns.dot(k,k))*ns60.sqrt_upper(ns.dot(v,v))
+               for (k,p),v in state.items()),F(0))
+        if mode=="signed":
+            interval=energy_matrix_interval(energy_matrix_coefficients(renewal_lift(state),{},1,check),F(1),1)
+            mu=energy_matrix_rate(interval,1,F(0))[3]
+            a=min(a,max(F(0),mu))
+        g.append(t61.up(a))
+    for state in compact_bern_fields(defect,check):
+        check();f.append(t61.up(renewal_h1(state)))
+    return g,f
+
+def compact_barrier(q,a,r):
+    """b(z)=z P(z), P=q*(1+a*(1-z))**r."""
+    if q not in CONTINUOUS_AMPS or type(a) is not int or type(r) is not int or (a,r) not in CONTINUOUS_SHAPES:
+        raise ValueError("compact barrier")
+    P=[q]
+    for i in range(r):P=poly_mul(P,[F(1+a),F(-a)])
+    return P
+
+def compact_certificate_row(g,f,q,a,r,N,elevate):
+    if type(N) is not int or N not in TRIAD_SPLITS:return None
+    if type(elevate) is not int or elevate not in CONTINUOUS_ELEVATIONS:return None
+    P=compact_barrier(q,a,r);b=[F(0)]+P
+    bmax=max(bernstein(b,32))
+    B,C=triad_constants(N)
+    if B*bmax>=1:return None
+    # b'(t)-[(G-1)b+(B+C)b²+F], divided by z.
+    # P is strictly positive on [0,1]; b(0 in physical time)=q.
+    margin=poly_add([F(1-i,2)*v for i,v in enumerate(P)],
+                   [F(0),F(0)]+poly_scale(poly_mul(bernstein_power(g),P),-1),
+                   [F(0)]+poly_scale(poly_mul(P,P),-(B+C)),
+                   [F(0)]+poly_scale(bernstein_power(f),-1))
+    degree=max(len(margin)-1,elevate)
+    lower=min(bernstein(margin,degree))
+    if lower<0:return None
+    return {'q':str(q),'shape_a':a,'shape_r':r,'split':N,'elevation':elevate,
+            'actual_degree':degree,'barrier_max_upper':str(bmax),
+            'reserve':str(1-B*bmax),'margin_lower':str(lower),
+            'B':str(B),'C':str(C),'G_coefficients':list(map(str,g)),
+            'F_coefficients':list(map(str,f))}
+
+def continuous_search(task,w,check):
+    attempts=[]
+    try:
+        for degree,limit in CONTINUOUS_RECIPES:
+            check()
+            try:ref,defect=compact_recipe(w,degree,limit,check)
+            except ns.WorkLimit:
+                attempts.append({'degree':degree,'mode_limit':limit,'status':'FOURIER_WORK_LIMIT'})
+                continue
+            for mode in ("strain","signed"):
+                check()
+                g,f=compact_envelopes(ref,defect,mode,check)
+                gp,fp=bernstein_power(g),bernstein_power(f)
+                # A sample may only REJECT a candidate. Acceptance requires
+                # nonnegative Bernstein coefficients over the entire interval.
+                zs=(F(0),F(1,4),F(1,2),F(3,4),F(1))
+                values=[(z,poly_eval(gp,z),poly_eval(fp,z)) for z in zs]
+                tested=0;sample_pass=0;best=None
+                for a,r in CONTINUOUS_SHAPES:
+                    check()
+                    for q in CONTINUOUS_AMPS:
+                        P=compact_barrier(q,a,r)
+                        bmax=max(bernstein([F(0)]+P,32))
+                        pd=[F(1-i,2)*v for i,v in enumerate(P)]
+                        base=[(poly_eval(pd,z)-z*z*G*poly_eval(P,z)-z*R,
+                               z*poly_eval(P,z)**2) for z,G,R in values]
+                        for N in TRIAD_SPLITS:
+                            check()
+                            B,C=triad_constants(N)
+                            if B*bmax>=1:continue
+                            tested+=1
+                            minimum=min(v-(B+C)*s for v,s in base)
+                            if best is None or minimum>best:best=minimum
+                            if minimum<0:continue
+                            sample_pass+=1
+                            for elevation in CONTINUOUS_ELEVATIONS:
+                                row=compact_certificate_row(g,f,q,a,r,N,elevation)
+                                if row is not None:
+                                    attempts.append({'degree':degree,'mode_limit':limit,'envelope':mode,
+                                        'tested':tested,'sample_pass':sample_pass,'status':'PASS',
+                                        'reference_terms':len(ref),'residual_terms':len(defect),
+                                        'margin_lower':row['margin_lower']})
+                                    return {'method':CONTINUOUS_VERSION,'task_sha256':t61.digest(task),
+                                            'degree':degree,'mode_limit':limit,'envelope':mode,
+                                            'proof':row},attempts
+                attempts.append({'degree':degree,'mode_limit':limit,'envelope':mode,'tested':tested,
+                                 'sample_pass':sample_pass,'best_sample_minimum':str(best) if best is not None else None,
+                                 'G_at_initial_upper':str(g[-1]),'F_at_initial_upper':str(f[-1]),
+                                 'G_max_coefficient':str(max(g)),'F_max_coefficient':str(max(f)),
+                                 'reference_terms':len(ref),'residual_terms':len(defect),
+                                 'status':'NO_CONTINUOUS_BARRIER'})
+    except TimeoutError:
+        attempts.append({'status':'DEADLINE'})
+    except ns.WorkLimit:
+        attempts.append({'status':'FOURIER_WORK_LIMIT'})
+    return None,attempts
