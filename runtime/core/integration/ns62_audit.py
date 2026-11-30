@@ -358,3 +358,25 @@ def audit_rational(task,cert):
         return expected is not None and expected==row
     except (ValueError,TypeError,KeyError,ArithmeticError,IndexError,OverflowError):
         return False
+
+
+def audit_optimized(task,cert):
+    """Replay the rational candidate and global inequality, not the optimizer."""
+    try:
+        if set(cert)!={'method','task_sha256','degree','mode_limit','denominator_scale','coefficients','envelope','proof'}:return False
+        if task.get('method')!='optimized_bootstrap' or cert['method']!=ns62.OPTIMIZED_VERSION:return False
+        if cert['task_sha256']!=ns61.digest(task):return False
+        _,order,w=ns.parse(task)
+        if order!=3:return False
+        P,D,R=ns62.optimized_recipe(w,cert['degree'],cert['mode_limit'],cert['denominator_scale'],cert['coefficients'])
+        if ns62.compact_at_one(P)!=ns.initial(w):return False
+        if ns62.poly_eval(D,F(1))!=1 or min(ns62.bernstein(D,len(D)-1))<=0:return False
+        g,f=ns62.compact_envelopes(P,R,cert['envelope'])
+        row=cert['proof']
+        if type(row) is not dict:return False
+        q=ns.rational(row['q'])
+        expected=ns62.rational_certificate_row(g,f,D,q,row['shape_a'],row['shape_c'],
+                                              row['shape_r'],row['split'],row['elevation'])
+        return expected is not None and expected==row
+    except (ValueError,TypeError,KeyError,ArithmeticError,IndexError,OverflowError):
+        return False
