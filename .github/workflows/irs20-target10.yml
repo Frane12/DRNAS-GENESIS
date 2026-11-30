@@ -1,0 +1,40 @@
+name: IRS-20 target below 10
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/irs20_target10.py'
+      - '.github/workflows/irs20-target10.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  target10:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {case: 0, policy: free}
+          - {case: 0, policy: jet}
+          - {case: 1, policy: jet}
+          - {case: 2, policy: jet}
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r runtime/requirements.txt
+      - name: Targeted exact residual and strict barrier
+        run: python research/challenges/irs20_target10.py --case ${{ matrix.case }} --policy ${{ matrix.policy }} --out runs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: irs20-${{ matrix.case }}-${{ matrix.policy }}
+          path: runs/
