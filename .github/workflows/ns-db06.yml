@@ -1,0 +1,44 @@
+name: NS-DB06 restarted Bernstein bridge
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/ns_db06_restart.py'
+      - 'research/challenges/DRNAS_NS_DB06.md'
+      - '.github/workflows/ns-db06.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {id: control, case: shear, ratio: '1/10', K: 2, H: 32}
+          - {id: reference, case: cyclic, ratio: '71/50', K: 4, H: 64}
+          - {id: r150, case: cyclic, ratio: '3/2', K: 4, H: 64}
+          - {id: r175, case: cyclic, ratio: '7/4', K: 4, H: 64}
+          - {id: r200, case: cyclic, ratio: '2', K: 4, H: 64}
+          - {id: r200fine, case: cyclic, ratio: '2', K: 6, H: 128}
+          - {id: r250, case: cyclic, ratio: '5/2', K: 6, H: 128}
+          - {id: r300, case: cyclic, ratio: '3', K: 6, H: 128}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy gmpy2
+      - run: python -m py_compile research/challenges/ns_db06_restart.py
+      - run: python research/challenges/ns_db06_restart.py --case ${{ matrix.case }} --ratio ${{ matrix.ratio }} --K ${{ matrix.K }} --H ${{ matrix.H }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ns-db06-${{ matrix.id }}
+          path: ns_db06.json
