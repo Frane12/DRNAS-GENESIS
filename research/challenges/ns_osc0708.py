@@ -17,8 +17,11 @@ AX=(1,2,3)
 
 def cross(a,b): return np.cross(a,b,axisa=0,axisb=0,axisc=0)
 def inner(a,b): return float(np.sum((a.conj()*b).real))
-def dump(path,obj): path.write_text(json.dumps(obj,indent=2,allow_nan=False))
-def emit(tag,obj): print(tag+" "+json.dumps(obj,allow_nan=False),flush=True)
+def json_scalar(obj):
+    if isinstance(obj, np.generic): return obj.item()
+    raise TypeError(f"Unsupported JSON type: {type(obj).__name__}")
+def dump(path,obj): path.write_text(json.dumps(obj,indent=2,allow_nan=False,default=json_scalar))
+def emit(tag,obj): print(tag+" "+json.dumps(obj,allow_nan=False,default=json_scalar),flush=True)
 
 class NS:
     def __init__(self,N,nu=1.):
@@ -159,7 +162,7 @@ def integrate(s,h,T,dtmax):
         signed_log_m=float(budget[6]),positive_log_m=float(budget[7]),BKM_sampled=bkm,
         max_sampled_signed_prefix_coefficient=prefix,
         balance=dict(E_relative=max_Eerr,Z_relative=max_Zerr,m_relative=max_merr,log_m=max_logerr),
-        numerical_budget_pass=max(max_Eerr,max_Zerr,max_merr,max_logerr)<1e-3)
+        numerical_budget_pass=bool(max(max_Eerr,max_Zerr,max_merr,max_logerr)<1e-3))
     return report,trace
 
 def control():
