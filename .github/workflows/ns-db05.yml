@@ -1,0 +1,44 @@
+name: NS-DB05 signed Fourier interval bridge
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/ns_db05_signed.py'
+      - 'research/challenges/DRNAS_NS_DB05.md'
+      - '.github/workflows/ns-db05.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {label: coarse, h: '1/500', steps: 1500}
+          - {label: fine, h: '1/1000', steps: 3000}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy
+      - run: python research/challenges/ns_db05_signed.py --h ${{ matrix.h }} --steps ${{ matrix.steps }} --ratios '7/5,141/100,71/50,143/100,3/2'
+      - run: |
+          python - <<'PY'
+          import json
+          from fractions import Fraction as F
+          x=json.load(open('ns_db05_signed.json'))
+          r=next(y for y in x['rows'] if y['ratio']=='71/50')
+          assert r['status']=='STRICT_ENTRY' and F(r['best']['Xminus_upper'])<2
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ns-db05-${{ matrix.label }}
+          path: ns_db05_signed.json
