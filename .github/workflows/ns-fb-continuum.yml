@@ -1,0 +1,63 @@
+name: NS-FB-C refined continuum maxima
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/ns_fb_continuum.py'
+      - '.github/workflows/ns-fb-continuum.yml'
+      - 'research/challenges/ns_fb_collect.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  refine:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {id: FB03-64, case: tg, nu: '0.0025', N: 64, T: 7, factor: 1}
+          - {id: FB03-96, case: tg, nu: '0.0025', N: 96, T: 7, factor: 1}
+          - {id: FB03-96-half, case: tg, nu: '0.0025', N: 96, T: 7, factor: '0.5'}
+          - {id: FB03-128, case: tg, nu: '0.0025', N: 128, T: 7, factor: 1}
+          - {id: FB04-48, case: cyclic, nu: '0.02', N: 48, T: 8, factor: 1}
+          - {id: FB04-64, case: cyclic, nu: '0.02', N: 64, T: 8, factor: 1}
+          - {id: FB04-64-half, case: cyclic, nu: '0.02', N: 64, T: 8, factor: '0.5'}
+          - {id: FB04-96, case: cyclic, nu: '0.02', N: 96, T: 8, factor: 1}
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - run: python -m py_compile research/challenges/ns_fb_continuum.py research/challenges/ns_fb_collect.py
+      - name: Extended evolution and refined maxima
+        run: python research/challenges/ns_fb_continuum.py --case ${{ matrix.case }} --nu ${{ matrix.nu }} --N ${{ matrix.N }} --T ${{ matrix.T }} --factor ${{ matrix.factor }} --out runs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.id }}
+          path: runs/
+  collect:
+    if: always()
+    needs: refine
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: FB*
+          path: results
+      - run: python research/challenges/ns_fb_collect.py results campaign_summary.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: NS-FB-C-summary
+          path: campaign_summary.json
