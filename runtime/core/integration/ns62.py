@@ -7,6 +7,7 @@ SIGNED_VERSION='ns62-signed-bootstrap-v1'
 STRAIN_VERSION='ns62-strain-h1-v1'
 ADAPTIVE_VERSION='ns62-adaptive-h1-v1'
 RENEWAL_VERSION='ns62-renewal-h1-v1'
+MATRIX_VERSION='ns62-matrix-h1-v1'
 STRAIN_CAP=F(1,16)
 STRAIN_REFINEMENTS=(8,16,32,64)
 PPM=10**6
@@ -582,4 +583,229 @@ def renewal_search(task,w,check):
                              'completed_stages':len(trace),'reached':str(t),
                              'carried_bound':str(x),'last_interval':trace[-1] if trace else None,
                              'status':'FOURIER_WORK_LIMIT'})
+    return None,attempts
+
+
+# IRS-11: a cooperative two-band H1 comparison, not a finite PDE truncation.
+MATRIX_POLICIES=((4,32,F(1,128),1),(4,32,F(1,128),2),(3,24,F(1,128),1))
+MATRIX_CAPS=tuple(map(F,('1/64','1/32','1/16','3/32','1/8','3/16','1/4','3/8','1/2','3/4','1','3/2','2','3','4')))
+
+def band(k,M):
+    return int(max(map(abs,k))>M)
+
+@lru_cache(None)
+def matrix_low_modes(M):
+    if type(M) is not int or M not in (1,2):
+        raise ValueError("matrix split")
+    return tuple((i,j,k) for i in range(-M,M+1)
+                 for j in range(-M,M+1) for k in range(-M,M+1) if i or j or k)
+
+@lru_cache(None)
+def matrix_constants(M):
+    from collections import Counter
+    low=matrix_low_modes(M);lam=(M+1)**2; N=8
+    counts=Counter(i*i+j*j+k*k for i in range(-N,N+1)
+                   for j in range(-N,N+1) for k in range(-N,N+1)
+                   if max(abs(i),abs(j),abs(k))>M)
+    tail=sum((F(ceil(F(n*10**8,s*s)),10**8) for s,n in counts.items()),F(0))
+    B=ns60.sqrt_upper(tail+F(24,N)+F(2,3*N**3))
+    A=ns60.sqrt_upper(adaptive_constants(M)[0])
+    C=ns60.sqrt_upper(sum(ns.dot(k,k)**2 for k in low))
+    D=ns60.sqrt_upper(2*len(low))*(1+F(2*M,M+1))
+    return B,C,4*M*A,D,lam
+
+@lru_cache(maxsize=8192)
+def matrix_shift(r,M):
+    """Operator upper bounds for one Fourier shift across the two bands.
+
+    For p -> k=p+r, the weighted H1 linearized block is bounded by
+    |U_r| min(2|k|²/|p|, |k|(1+|r|/|p|)).
+    One side is finite; enumerate every possible crossing. Leray projection
+    has norm <=1. The sum of shifts bounds the entire off-diagonal operator.
+    """
+    low=matrix_low_modes(M); r2=ns.dot(r,r); bounds=[F(0),F(0)]
+    for v in low:
+        for direction in (0,1):
+            if direction==0:
+                k=v;p=tuple(a-b for a,b in zip(k,r))
+                if not band(p,M):continue
+            else:
+                p=v;k=tuple(a+b for a,b in zip(p,r))
+                if not band(k,M):continue
+            p2=ns.dot(p,p);k2=ns.dot(k,k)
+            if not p2 or not k2:continue
+            c=min(2*k2*ns60.sqrt_upper(F(1,p2)),
+                  ns60.sqrt_upper(k2)*(1+ns60.sqrt_upper(F(r2,p2))))
+            bounds[direction]=max(bounds[direction],c)
+    return tuple(bounds)
+
+def matrix_coefficients(ref,defect,M,check=lambda:None):
+    """Power-by-power nonnegative coefficient bounds; no convolution cutoff."""
+    from collections import defaultdict
+    growth=defaultdict(lambda:[F(0)]*4)
+    force=defaultdict(lambda:[F(0)]*2)
+    for (r,rate,h,phase),a in ref.items():
+        check()
+        if rate!=0:raise ValueError("matrix requires local polynomial")
+        s=ns.dot(r,r);norm=ns60.sqrt_upper(ns.dot(a,a))
+        root=ns60.sqrt_upper(s);cross=matrix_shift(r,M)
+        row=growth[h]
+        row[0]+=(root+s)*norm
+        row[1]+=cross[0]*norm
+        row[2]+=cross[1]*norm
+        row[3]+=(root+F(s,M+1))*norm
+    for (k,rate,h,phase),a in defect.items():
+        check()
+        if rate!=0:raise ValueError("matrix requires local polynomial defect")
+        force[h][band(k,M)]+=ns.dot(k,k)*ns.dot(a,a)
+    return dict(growth),{h:[ns60.sqrt_upper(a) for a in v] for h,v in force.items()}
+
+def matrix_interval(coeff,dt):
+    if dt<=0:raise ValueError("nonpositive interval")
+    growth,force=coeff
+    rates=[t61.up(sum((row[i]*dt**h for h,row in growth.items()),F(0)))
+           for i in range(4)]
+    mass=[t61.up(sum((row[i]*dt**(h+1)/(h+1) for h,row in force.items()),F(0)))
+          for i in range(2)]
+    return rates,mass
+
+def matrix_mul(A,B):
+    return [[t61.up(sum((A[i][k]*B[k][j] for k in range(2)),F(0)))
+             for j in range(2)] for i in range(2)]
+
+def matrix_vec(A,v):
+    return [t61.up(sum((a*b for a,b in zip(row,v)),F(0))) for row in A]
+
+def matrix_exp_positive(A,dt):
+    """Entrywise rational upper enclosure of exp(dt A) for A >= 0."""
+    from math import factorial
+    if dt<=0 or any(a<0 for row in A for a in row):
+        raise ValueError("nonnegative matrix required")
+    Z=[[a*dt for a in row] for row in A]
+    L=max(map(sum,Z));n=0
+    while L>1:
+        L/=2;n+=1
+        if n>12:return None
+    Z=[[a/2**n for a in row] for row in Z]
+    term=[[F(1),F(0)],[F(0),F(1)]]
+    total=[row[:] for row in term]
+    for j in range(1,13):
+        term=[[t61.up(a/j) for a in row] for row in matrix_mul(term,Z)]
+        total=[[t61.up(total[i][k]+term[i][k]) for k in range(2)] for i in range(2)]
+    tail=t61.up(L**13/F(factorial(13))/(1-L/14))
+    total=[[t61.up(a+tail) for a in row] for row in total]
+    for _ in range(n):
+        total=matrix_mul(total,total)
+        if max(map(sum,total))>10**20:return None
+    return total
+
+def matrix_step(x,t,end,rates,mass,q,M):
+    """Componentwise peak and endpoint bound for the two-band system."""
+    if end<=t or len(q)!=2 or any(a not in MATRIX_CAPS for a in q):
+        return None
+    B,C,H,D,lam=matrix_constants(M)
+    if B*q[1]>=1 or any(x[i]+mass[i]>=q[i] for i in range(2)):
+        return None
+    G0,C01,C10,G1=rates
+    A=[[t61.up(G0-1+C*q[0]),t61.up(C01+C*q[1]/lam)],
+       [t61.up(C10+H*q[0]),t61.up(G1+D*q[0]-(1-B*q[1])*lam)]]
+    dt=end-t
+    pos=[[max(F(0),A[i][j]) for j in range(2)] for i in range(2)]
+    E=matrix_exp_positive(pos,dt)
+    if E is None:return None
+    peak=matrix_vec(E,[x[i]+mass[i] for i in range(2)])
+    if any(peak[i]>=q[i] for i in range(2)):return None
+    shift=max(F(0),-A[0][0],-A[1][1])
+    Eshift=matrix_exp_positive([[A[i][j]+(shift if i==j else 0) for j in range(2)]
+                                for i in range(2)],dt)
+    if Eshift is None:return None
+    homogeneous=matrix_vec(Eshift,x);driven=matrix_vec(E,mass)
+    decay=t61.expneg(shift*dt)[1]
+    endpoint=[min(peak[i],t61.up(decay*homogeneous[i]+driven[i])) for i in range(2)]
+    return {'kind':'matrix_renewal','start':str(t),'end':str(end),
+            'initial_bounds':list(map(str,x)),'caps':list(map(str,q)),
+            'rates':list(map(str,rates)),'mass':list(map(str,mass)),
+            'matrix':[[str(a) for a in row] for row in A],
+            'high_reserve':str(1-B*q[1]),'peak':list(map(str,peak)),
+            'endpoint':list(map(str,endpoint))}
+
+def matrix_choose(x,t,end,rates,mass,M,check=lambda:None):
+    B=matrix_constants(M)[0]
+    lo=[q for q in MATRIX_CAPS if q>x[0]+mass[0]]
+    hi=[q for q in MATRIX_CAPS if q>x[1]+mass[1] and B*q<1]
+    # First feasible rectangle is sufficient; finite search is heuristic only.
+    for q0 in lo:
+        for q1 in hi:
+            check()
+            row=matrix_step(x,t,end,rates,mass,(q0,q1),M)
+            if row is not None:return row
+    return None
+
+def matrix_interface(ref,dt,limit,M,check=lambda:None):
+    exact=ns.vector_map()
+    for (k,r,h,p),v in ref.items():
+        check()
+        if r:raise ValueError("expected polynomial")
+        ns.accumulate(exact,(k,p),v,dt**h)
+    exact=ns.clean(exact);nxt=renewal_round(exact,limit,check)
+    difference=ns.combine((1,exact),(-1,nxt))
+    squares=[F(0),F(0)]
+    for (k,p),v in difference.items():
+        squares[band(k,M)]+=ns.dot(k,k)*ns.dot(v,v)
+    return nxt,[ns60.sqrt_upper(a) for a in squares]
+
+def matrix_search(task,w,check):
+    attempts=[]
+    for degree,limit,max_step,M in MATRIX_POLICIES:
+        trace=[];t=F(0);x=[F(0),F(0)];state=ns.initial(w);failure=None
+        try:
+            for stage in range(RENEWAL_MAX_STAGES+1):
+                check()
+                if stage>=2 and renewal_h1(state)<4:
+                    m,g=renewal_tail(state,check)
+                    total=ns60.sqrt_upper(sum(a*a for a in x))
+                    row=renewal_choose(total,t,None,m,g,check)
+                    if row is not None:
+                        row.update(kind='heat_tail',initial_bounds=list(map(str,x)),initial_bound=str(total))
+                        trace.append(row)
+                        attempts.append({'degree':degree,'mode_limit':limit,'max_step':str(max_step),
+                            'split':M,'completed_stages':stage,'reached':'infinity','last_interval':row})
+                        return {'method':MATRIX_VERSION,'task_sha256':t61.digest(task),'degree':degree,
+                                'mode_limit':limit,'max_step':str(max_step),'split':M,
+                                'intervals':len(trace),'schedule':trace},attempts
+                if stage==RENEWAL_MAX_STAGES:
+                    failure={'reason':'STAGE_LIMIT','start':str(t)};break
+                ref,defect=renewal_recipe(state,degree,limit,check)
+                coeff=matrix_coefficients(ref,defect,M,check);best=None
+                for j in range(6):
+                    dt=max_step/2**j;end=t+dt
+                    rates,mass=matrix_interval(coeff,dt)
+                    row=matrix_choose(x,t,end,rates,mass,M,check)
+                    if row is None:continue
+                    nxt,jump=matrix_interface(ref,dt,limit,M,check)
+                    carried=[t61.up(F(row['endpoint'][i])+jump[i]) for i in range(2)]
+                    if carried[0]>=max(MATRIX_CAPS) or matrix_constants(M)[0]*carried[1]>=1:
+                        continue
+                    row.update(jumps=list(map(str,jump)),next_bounds=list(map(str,carried)),
+                               reference_terms=len(ref),residual_terms=len(defect),next_modes=len(nxt))
+                    best=(row,nxt,carried,end);break
+                if best is None:
+                    failure={'reason':'NO_MATRIX_RECTANGLE_CLOSED','start':str(t),
+                             'initial_bounds':list(map(str,x)),'rates_at_smallest_step':list(map(str,rates)),
+                             'mass_at_smallest_step':list(map(str,mass))}
+                    break
+                row,state,x,t=best;trace.append(row)
+            attempts.append({'degree':degree,'mode_limit':limit,'max_step':str(max_step),'split':M,
+                             'completed_stages':len(trace),'reached':str(t),
+                             'carried_bounds':list(map(str,x)),
+                             'last_interval':trace[-1] if trace else None,'failure':failure})
+        except TimeoutError:
+            attempts.append({'degree':degree,'mode_limit':limit,'max_step':str(max_step),'split':M,
+                             'completed_stages':len(trace),'reached':str(t),'carried_bounds':list(map(str,x)),
+                             'last_interval':trace[-1] if trace else None,'status':'DEADLINE'})
+            break
+        except ns.WorkLimit:
+            attempts.append({'degree':degree,'mode_limit':limit,'max_step':str(max_step),'split':M,
+                             'completed_stages':len(trace),'reached':str(t),'carried_bounds':list(map(str,x)),
+                             'last_interval':trace[-1] if trace else None,'status':'FOURIER_WORK_LIMIT'})
     return None,attempts
