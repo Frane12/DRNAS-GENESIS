@@ -1,0 +1,44 @@
+name: NS-DB01 dissipative Wiener barrier
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/ns_db01.py'
+      - 'research/challenges/DRNAS_NS_DB01.md'
+      - '.github/workflows/ns-db01.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  barrier:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {id: DB01-shear-control, case: shear, nu: '0.1', amp: '0.08', seed: 17, T: 2, grids: '12,16'}
+          - {id: DB02-small-cyclic, case: cyclic, nu: '0.1', amp: '0.02', seed: 17, T: 3, grids: '16,24'}
+          - {id: DB03-cyclic-entry, case: cyclic, nu: '0.2', amp: '0.15', seed: 17, T: 8, grids: '24,32'}
+          - {id: DB04-tg-entry, case: tg, nu: '0.2', amp: '0.4', seed: 17, T: 6, grids: '24,32'}
+          - {id: DB05-oscillator, case: osc04, nu: '1', amp: '0.25', seed: 17, T: 3, grids: '24,32'}
+          - {id: DB06-cyclic-stress, case: cyclic, nu: '0.005', amp: '1', seed: 17, T: 3, grids: '32,48'}
+          - {id: DB07-random-phase, case: phase, nu: '0.02', amp: '1', seed: 29, T: 4, grids: '32,48'}
+          - {id: DB08-coherent-stress, case: coherent, nu: '0.005', amp: '2', seed: 17, T: 3, grids: '32,48'}
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - run: python -m py_compile research/challenges/ns_db01.py
+      - run: python research/challenges/ns_db01.py --case ${{ matrix.case }} --nu ${{ matrix.nu }} --amp ${{ matrix.amp }} --seed ${{ matrix.seed }} --T ${{ matrix.T }} --grids ${{ matrix.grids }} --out runs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.id }}
+          path: runs/
