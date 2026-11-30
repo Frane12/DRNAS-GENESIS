@@ -1420,5 +1420,60 @@ class TaskEntrypointTests(unittest.TestCase):
                     bad["proof"]["schedule"][0]["peak"]="1"
                 self.assertFalse(self.assess("navier_stokes",tasks[row["index"]],bad))
 
+
+    def test_irs_09_adaptive_cap(self):
+        from fractions import Fraction as Q
+        source=ROOT/"research/challenges/DRNAS_IRS_09_ADAPTIVE.json"
+        tasks=json.loads(source.read_text())["task"]["tasks"]
+        sys.path.insert(0,str(RUNTIME/"core"))
+        try:
+            from integration import ns62
+            A2,B=ns62.adaptive_constants(0)
+            self.assertEqual(A2,0)
+            self.assertTrue(4<B<5)
+            self.assertIsNone(ns62.adaptive_parameters(Q(4),0))
+            # A cap beyond IRS-08 is permitted only with strict positive reserve.
+            self.assertIsNotNone(ns62.adaptive_step(Q(1,10),Q(0),Q(1,1024),Q(0),Q(0),Q(1,8),0))
+            self.assertIsNone(ns62.adaptive_step(Q(1,10),Q(0),Q(1,1024),Q(0),Q(0),Q(1,16),0))
+            self.assertIsNone(ns62.adaptive_step(Q(0),Q(0),None,Q(0),Q(0),Q(1,8),1))
+            print("DRNAS_IRS_09_CONSTANTS "+json.dumps({
+                "constants":[{"split":M,"low_A_squared":str(ns62.adaptive_constants(M)[0]),
+                               "high_B":str(ns62.adaptive_constants(M)[1])} for M in ns62.ADAPTIVE_SPLITS],
+                "scope":"Rational upper bounds for normalized Fourier Sobolev constants, with infinite tail."}),flush=True)
+        finally:
+            sys.path.pop(0)
+        with TemporaryDirectory() as directory:
+            proc=subprocess.run([sys.executable,str(ROOT/"drnas.py"),"--file",str(source),
+                                  "--seconds","360","--out",directory],
+                                 cwd=directory,capture_output=True,text=True,timeout=390)
+            self.assertEqual(proc.returncode,0,proc.stdout+proc.stderr)
+            result=json.loads(proc.stdout)
+            self.assertEqual(result["verdict"],"BATCH_RESULTS")
+            self.assertEqual(result["portfolio"]["pending"],[])
+            work=Path(result["local_work_directory"]);rows=[]
+            for item in sorted(result["portfolio"]["results"],key=lambda x:x["input_index"]):
+                i,r=item["input_index"],item["result"]
+                self.assertFalse(r["physical_validation"])
+                receipt=json.loads((work/f"item_{i:03}"/"result.json").read_text())
+                report=receipt.get("navier_stokes",{})
+                rows.append({"index":i,"verdict":r["verdict"],"reason":r.get("reason"),
+                             "elapsed_s":r.get("elapsed_s"),"attempts":report.get("attempts",[]),
+                             "claims":r["claims"]})
+            print("DRNAS_IRS_09_ADAPTIVE "+json.dumps({"rows":rows,"irs08_best_reached":"7/512",
+                 "scope":"Adaptive H1 sufficient continuation test with full tail required."}),
+                 flush=True)
+            self.assertEqual(len(rows),3)
+            for row in rows:self.assertIn(row["verdict"],("UNKNOWN","VERIFIED_CLAIMS"))
+            self.assertEqual(rows[2]["verdict"],"VERIFIED_CLAIMS",rows[2])
+            for row in rows:
+                if row["verdict"]!="VERIFIED_CLAIMS":continue
+                c=next(c["certificate"] for c in row["claims"] if c["claim"]=="NS_PERIODIC_REGULARITY_CERTIFIED")
+                self.assertEqual(c["method"],"adaptive_bootstrap")
+                self.assertTrue(self.assess("navier_stokes",tasks[row["index"]],c))
+                bad=deepcopy(c);bad["proof"]["schedule"][0]["reserve"]="0"
+                self.assertFalse(self.assess("navier_stokes",tasks[row["index"]],bad))
+                bad=deepcopy(c);bad["proof"]["schedule"][0]["split"]=17
+                self.assertFalse(self.assess("navier_stokes",tasks[row["index"]],bad))
+
 if __name__ == "__main__":
     unittest.main()

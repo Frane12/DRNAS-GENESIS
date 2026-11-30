@@ -77,3 +77,54 @@ def audit_strain(task,cert):
         return count==len(trace) and last is None
     except (ValueError,TypeError,KeyError,ArithmeticError,IndexError):
         return False
+
+
+def audit_adaptive(task,cert):
+    """Rebuild all interval bounds and independently replay the supplied choices."""
+    try:
+        if set(cert)!={'method','task_sha256','alpha','beta','refine','intervals','schedule'}:
+            return False
+        if cert['method']!=ns62.ADAPTIVE_VERSION or cert['task_sha256']!=ns61.digest(task):
+            return False
+        if task.get('method')!='adaptive_bootstrap':return False
+        if type(cert['intervals']) is not int or not 1<=cert['intervals']<=1024:return False
+        trace=cert['schedule']
+        if type(trace) is not list or len(trace)!=cert['intervals']:return False
+        _,order,w=ns.parse(task)
+        a,b=map(ns.rational,(cert['alpha'],cert['beta']))
+        if order!=3 or not ns60.valid_recipe(a,b,F(0),'none'):return False
+        ref=ns60.recipe(w,a,b,F(0),'none')
+        if ns.initial(ref)!=ns.initial(w) or any(ns.dot(k,v) for (k,_,_,_),v in ref.items()):return False
+        if any(ref.get((tuple(-i for i in k),r,h,p))!=tuple((-1)**p*i for i in v)
+               for (k,r,h,p),v in ref.items()):return False
+        defect=ns60.direct_defect(ref)
+        x=F(0);count=0;last=None
+        for t,end,m,g,old_m,old_g in ns62.strain_rows(ref,defect,w,cert['refine']):
+            if count>=len(trace):return False
+            record=trace[count]
+            if type(record) is not dict:return False
+            q=ns.rational(record['cap']);M=record['split']
+            if q not in ns62.ADAPTIVE_CAPS or type(M) is not int or M not in ns62.ADAPTIVE_SPLITS:
+                return False
+            A2,B=ns62.adaptive_constants(M)
+            slack=1-B*q
+            if slack<=0:return False
+            d=slack if M==0 else slack/2
+            extra=F(0) if M==0 else A2*q*q/(4*d)
+            if end is None and extra:return False
+            dt=end-t if end is not None else None
+            growth=g if dt is None else ns61.up(g+extra*dt)
+            e=ns62.exp_upper(growth)
+            if e is None:return False
+            peak=ns61.up((x+m)*e)
+            if not peak<q:return False
+            endpoint=peak if dt is None else ns61.up((x*ns61.expneg(d*dt)[1]+m)*e)
+            expected={'start':str(t),'end':str(end) if end is not None else 'infinity',
+                      'mass':str(m),'growth':str(g),'cap':str(q),'split':M,
+                      'reserve':str(d),'extra_rate':str(extra),'peak':str(peak),
+                      'endpoint':str(endpoint)}
+            if record!=expected:return False
+            x=endpoint;count+=1;last=end
+        return count==len(trace) and last is None
+    except (ValueError,TypeError,KeyError,ArithmeticError,IndexError):
+        return False

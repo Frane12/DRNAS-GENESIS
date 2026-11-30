@@ -9,6 +9,7 @@ METHODS = {
     "local_bootstrap": ns62.VERSION,
     "signed_bootstrap": ns62.SIGNED_VERSION,
     "strain_bootstrap": ns62.STRAIN_VERSION,
+    "adaptive_bootstrap": ns62.ADAPTIVE_VERSION,
     "shear_switch": "ns63-shear-switch-v1",
 }
 
@@ -35,6 +36,11 @@ def search(task, task_sha, field, check):
                 report["search_limited"] = attempts[-1]["status"]
         elif method == "strain_bootstrap":
             proof, attempts = ns62.strain_search(task, field, check)
+            report["attempts"] = attempts
+            if attempts and attempts[-1].get("status") in ("DEADLINE","FOURIER_WORK_LIMIT"):
+                report["search_limited"] = attempts[-1]["status"]
+        elif method == "adaptive_bootstrap":
+            proof, attempts = ns62.adaptive_search(task, field, check)
             report["attempts"] = attempts
             if attempts and attempts[-1].get("status") in ("DEADLINE","FOURIER_WORK_LIMIT"):
                 report["search_limited"] = attempts[-1]["status"]
@@ -74,4 +80,6 @@ def verify(task, certificate):
         return ns62_audit.audit(task, proof, proof.get("schedule"))
     if certificate["method"] == "strain_bootstrap":
         return ns62_audit.audit_strain(task, proof)
+    if certificate["method"] == "adaptive_bootstrap":
+        return ns62_audit.audit_adaptive(task, proof)
     return ns63_audit.verify(task, proof)
