@@ -1,6 +1,6 @@
 """NS61–63 search and verifier dispatch with task-bound proof recipes."""
 
-from . import ns61, ns62, ns62_audit, ns63, ns63_audit
+from . import ns61, ns62, ns62_audit, ns63, ns63_audit, ns64
 from . import ns_fourier as ns
 
 
@@ -17,6 +17,7 @@ METHODS = {
     "continuous_bootstrap": ns62.CONTINUOUS_VERSION,
     "rational_bootstrap": ns62.RATIONAL_VERSION,
     "optimized_bootstrap": ns62.OPTIMIZED_VERSION,
+    "minimax_bootstrap": ns64.VERSION,
     "shear_switch": "ns63-shear-switch-v1",
 }
 
@@ -86,6 +87,11 @@ def search(task, task_sha, field, check):
             report["attempts"] = attempts
             if attempts and attempts[-1].get("status") in ("DEADLINE","FOURIER_WORK_LIMIT"):
                 report["search_limited"] = attempts[-1]["status"]
+        elif method == "minimax_bootstrap":
+            proof, attempts = ns64.search(task, field, check)
+            report["attempts"] = attempts
+            if attempts and attempts[-1].get("status") in ("DEADLINE","FOURIER_WORK_LIMIT"):
+                report["search_limited"] = attempts[-1]["status"]
         else:
             proof, trace = ns63.search(task, field, check)
             report.update(trace)
@@ -138,4 +144,6 @@ def verify(task, certificate):
         return ns62_audit.audit_rational(task, proof)
     if certificate["method"] == "optimized_bootstrap":
         return ns62_audit.audit_optimized(task, proof)
+    if certificate["method"] == "minimax_bootstrap":
+        return ns64.verify(task, proof)
     return ns63_audit.verify(task, proof)

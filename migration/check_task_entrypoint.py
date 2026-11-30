@@ -2008,5 +2008,73 @@ class TaskEntrypointTests(unittest.TestCase):
                     bad["proof"]["coefficients"]=[{"k":[1,0,0],"values":[[1,0]]}]
                 self.assertFalse(self.assess("navier_stokes",tasks[row["index"]],bad))
 
+    def test_irs_17_bernstein_minimax(self):
+        from fractions import Fraction as Q
+        import numpy as np
+        source=ROOT/"research/challenges/DRNAS_IRS_17_MINIMAX.json"
+        tasks=json.loads(source.read_text())["task"]["tasks"]
+        sys.path.insert(0,str(RUNTIME/"core"))
+        try:
+            from integration import ns64,ns62,ns_fourier as ns
+            _,_,w=ns.parse(tasks[0])
+            support=ns62.optimized_support(w,12)
+            coeff=[{"k":list(k),"values":[[100000000*(i+1),-50000000*j] for j in range(4)]}
+                   for i,k in enumerate(support)]
+            P,D,R=ns64.recipe(w,4,12,8,coeff)
+            f=ns64.exact_residual_envelope(R)
+            exact,actual=ns64.residual_bounds(f,D)
+            evaluate,scale,metadata=ns64.model(w,4,support,8)
+            flat=np.asarray([row["values"] for row in coeff],dtype=float).transpose(1,0,2).ravel()/(scale*ns62.OPTIMIZED_GRID)
+            numerical=float(np.sqrt(np.max(evaluate(flat))))
+            self.assertAlmostEqual(numerical/float(exact),1,places=7)
+            val,grad=evaluate(flat,16,float(exact)**2)
+            direction=np.cos(np.arange(len(flat))+1.0);direction/=np.linalg.norm(direction)
+            eps=1e-6
+            fd=(evaluate(flat+eps*direction,16,float(exact)**2)[0]-evaluate(flat-eps*direction,16,float(exact)**2)[0])/(2*eps)
+            self.assertLess(abs(fd-float(grad@direction))/max(1,abs(fd)),1e-5)
+            # Exact check at independent rational points; not the proof.
+            for z in (Q(0),Q(1,9),Q(2,3),Q(63,64),Q(1)):
+                row=ns.vector_map()
+                for (k,r,j,p),v in R.items():ns.accumulate(row,(k,p),v,z**(j-2))
+                value=ns62.renewal_h1(ns.clean(row))/ns62.poly_eval(D,z)**2
+                self.assertLessEqual(value,exact+Q(1,10**10))
+            print("DRNAS_IRS_17_LOCAL "+json.dumps(dict(metadata,exact_bound=str(exact),actual_bound=str(actual),
+                numerical_bound=numerical,gradient_relative_error=abs(fd-float(grad@direction))/max(1,abs(fd)))),flush=True)
+        finally:
+            sys.path.pop(0)
+        with TemporaryDirectory() as directory:
+            proc=subprocess.run([sys.executable,str(ROOT/"drnas.py"),"--file",str(source),
+                                 "--seconds","360","--out",directory],
+                                cwd=directory,capture_output=True,text=True,timeout=390)
+            self.assertEqual(proc.returncode,0,proc.stdout+proc.stderr)
+            result=json.loads(proc.stdout)
+            self.assertEqual(result["verdict"],"BATCH_RESULTS")
+            self.assertEqual(result["portfolio"]["pending"],[])
+            work=Path(result["local_work_directory"]);rows=[]
+            for item in sorted(result["portfolio"]["results"],key=lambda x:x["input_index"]):
+                i,r=item["input_index"],item["result"]
+                self.assertFalse(r["physical_validation"])
+                receipt=json.loads((work/f"item_{i:03}"/"result.json").read_text())
+                report=receipt.get("navier_stokes",{})
+                rows.append({"index":i,"verdict":r["verdict"],"reason":r.get("reason"),
+                             "elapsed_s":r.get("elapsed_s"),"attempts":report.get("attempts",[]),
+                             "claims":r["claims"]})
+            print("DRNAS_IRS_17_MINIMAX "+json.dumps({"rows":rows,"irs16_F_over_z2_upper":89.1813266698293,
+                "scope":"Exact vector Bernstein bound and all-time barrier or UNKNOWN; no time schedule."}),flush=True)
+            self.assertEqual(len(rows),3)
+            self.assertTrue(any(a.get("generator")=="bernstein_softmax_minimax" for row in rows for a in row["attempts"]))
+            self.assertEqual(rows[2]["verdict"],"VERIFIED_CLAIMS",rows[2])
+            for row in rows:
+                self.assertIn(row["verdict"],("UNKNOWN","VERIFIED_CLAIMS"))
+                if row["verdict"]!="VERIFIED_CLAIMS":continue
+                c=next(c["certificate"] for c in row["claims"] if c["claim"]=="NS_PERIODIC_REGULARITY_CERTIFIED")
+                self.assertEqual(c["method"],"minimax_bootstrap")
+                self.assertNotIn("schedule",c["proof"])
+                self.assertTrue(self.assess("navier_stokes",tasks[row["index"]],c))
+                bad=deepcopy(c);bad["proof"]["proof"]["margin_lower"]="100"
+                self.assertFalse(self.assess("navier_stokes",tasks[row["index"]],bad))
+                bad=deepcopy(c);bad["proof"]["residual_degree"]=31
+                self.assertFalse(self.assess("navier_stokes",tasks[row["index"]],bad))
+
 if __name__ == "__main__":
     unittest.main()
