@@ -1539,5 +1539,87 @@ class TaskEntrypointTests(unittest.TestCase):
                 bad=deepcopy(c);bad["proof"]["schedule"][1]["initial_bound"]="1"
                 self.assertFalse(self.assess("navier_stokes",tasks[row["index"]],bad))
 
+    def test_irs_11_spectral_matrix(self):
+        from fractions import Fraction as Q
+        source=ROOT/"research/challenges/DRNAS_IRS_11_MATRIX.json"
+        tasks=json.loads(source.read_text())["task"]["tasks"]
+        sys.path.insert(0,str(RUNTIME/"core"))
+        try:
+            from integration import ns62,ns_fourier as ns,ns60
+            # Positive matrix exponential with exact nilpotent control.
+            E=ns62.matrix_exp_positive([[Q(0),Q(2)],[Q(0),Q(0)]],Q(1,8))
+            self.assertGreaterEqual(E[0][1],Q(1,4))
+            self.assertLess(E[0][1],Q(1,4)+Q(1,100000))
+            # A negative diagonal must produce a smaller endpoint than peak.
+            row=ns62.matrix_step([Q(1,128),Q(1,128)],Q(0),Q(1,8),
+                                  [Q(0)]*4,[Q(0)]*2,(Q(1,32),Q(1,32)),1)
+            self.assertIsNotNone(row)
+            self.assertTrue(all(Q(a)<=Q(b) for a,b in zip(row["endpoint"],row["peak"])))
+            self.assertIsNone(ns62.matrix_step([Q(0)]*2,Q(0),Q(1,8),[Q(0)]*4,
+                                              [Q(0)]*2,(Q(1,16),Q(4)),1))
+            # Verify the shift bounds cover exact off-diagonal linear operator
+            # applications to mixed-phase, divergence-free sample perturbations.
+            _,_,u=ns.parse(tasks[0])
+            _,_,v=ns.parse({"kind":"navier_stokes","viscosity":1,"modes":[
+                {"k":[1,1,0],"wave":"sin","amplitude":[1,-1,2]},
+                {"k":[0,1,1],"wave":"cos","amplitude":[2,1,-1]},
+                {"k":[3,1,0],"wave":"sin","amplitude":[1,-3,2]},
+                {"k":[0,2,3],"wave":"cos","amplitude":[1,3,-2]}]})
+            for M in (1,2):
+                ref=ns62.renewal_lift(ns.initial(u))
+                rates,_=ns62.matrix_interval(ns62.matrix_coefficients(ref,{},M),Q(1,64))
+                for j in (0,1):
+                    part={key:a for key,a in v.items() if ns62.band(key[0],M)==j}
+                    lin=ns.combine((1,ns60.nonlinear(u,part)),(1,ns60.nonlinear(part,u)))
+                    cross={key:a for key,a in ns.initial(lin).items() if ns62.band(key[0],M)!=j}
+                    lhs=ns62.renewal_h1(cross)
+                    rhs=rates[2 if j==0 else 1]*ns62.renewal_h1(ns.initial(part))
+                    self.assertLessEqual(lhs,rhs)
+            _,_,w=ns.parse(tasks[0])
+            ref,defect=ns62.renewal_recipe(ns.initial(w),3,24)
+            rates,mass=ns62.matrix_interval(ns62.matrix_coefficients(ref,defect,1),Q(1,128))
+            nxt,jumps=ns62.matrix_interface(ref,Q(1,128),24,1)
+            _,total_jump=ns62.renewal_endpoint(ref,Q(1,128),24)
+            self.assertGreaterEqual(sum(x*x for x in jumps)+Q(1,10**9),total_jump**2)
+            self.assertTrue(all(ns.dot(k,v)==0 for (k,p),v in nxt.items()))
+            print("DRNAS_IRS_11_MATRIX_LOCAL "+json.dumps({
+                "split":1,"rates":list(map(str,rates)),"mass":list(map(str,mass)),
+                "jumps":list(map(str,jumps)),"constants":list(map(str,ns62.matrix_constants(1))),
+                "scope":"Initial reference diagnostics and finite algebra controls, not a global claim."}),flush=True)
+        finally:
+            sys.path.pop(0)
+        with TemporaryDirectory() as directory:
+            proc=subprocess.run([sys.executable,str(ROOT/"drnas.py"),"--file",str(source),
+                                  "--seconds","360","--out",directory],
+                                 cwd=directory,capture_output=True,text=True,timeout=390)
+            self.assertEqual(proc.returncode,0,proc.stdout+proc.stderr)
+            result=json.loads(proc.stdout)
+            self.assertEqual(result["verdict"],"BATCH_RESULTS")
+            self.assertEqual(result["portfolio"]["pending"],[])
+            work=Path(result["local_work_directory"]);rows=[]
+            for item in sorted(result["portfolio"]["results"],key=lambda x:x["input_index"]):
+                i,r=item["input_index"],item["result"]
+                self.assertFalse(r["physical_validation"])
+                receipt=json.loads((work/f"item_{i:03}"/"result.json").read_text())
+                report=receipt.get("navier_stokes",{})
+                rows.append({"index":i,"verdict":r["verdict"],"reason":r.get("reason"),
+                             "elapsed_s":r.get("elapsed_s"),"attempts":report.get("attempts",[]),
+                             "claims":r["claims"]})
+            print("DRNAS_IRS_11_MATRIX "+json.dumps({"rows":rows,"irs10_best_reached":"17/512",
+                "scope":"Two-band sufficient comparison with carried error and infinite tail required."}),flush=True)
+            self.assertEqual(len(rows),3)
+            for row in rows:self.assertIn(row["verdict"],("UNKNOWN","VERIFIED_CLAIMS"))
+            self.assertEqual(rows[2]["verdict"],"VERIFIED_CLAIMS",rows[2])
+            for row in rows:
+                if row["verdict"]!="VERIFIED_CLAIMS":continue
+                c=next(c["certificate"] for c in row["claims"] if c["claim"]=="NS_PERIODIC_REGULARITY_CERTIFIED")
+                self.assertEqual(c["method"],"matrix_bootstrap")
+                self.assertEqual(c["proof"]["schedule"][-1]["kind"],"heat_tail")
+                self.assertTrue(self.assess("navier_stokes",tasks[row["index"]],c))
+                bad=deepcopy(c);bad["proof"]["schedule"][0]["matrix"][0][1]="-1"
+                self.assertFalse(self.assess("navier_stokes",tasks[row["index"]],bad))
+                bad=deepcopy(c);bad["proof"]["schedule"][1]["initial_bounds"]=["1","1"]
+                self.assertFalse(self.assess("navier_stokes",tasks[row["index"]],bad))
+
 if __name__ == "__main__":
     unittest.main()

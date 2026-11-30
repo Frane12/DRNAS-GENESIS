@@ -200,3 +200,63 @@ def audit_renewal(task,cert):
         return True
     except (ValueError,TypeError,KeyError,ArithmeticError,IndexError,OverflowError):
         return False
+
+
+def audit_matrix(task,cert):
+    """Replay the actual chosen matrix rectangles and every band interface."""
+    try:
+        if set(cert)!={'method','task_sha256','degree','mode_limit','max_step','split','intervals','schedule'}:
+            return False
+        if task.get('method')!='matrix_bootstrap' or cert['method']!=ns62.MATRIX_VERSION:
+            return False
+        if cert['task_sha256']!=ns61.digest(task):return False
+        degree,limit,M=cert['degree'],cert['mode_limit'],cert['split']
+        max_step=ns.rational(cert['max_step'])
+        if any(type(v) is not int for v in (degree,limit,M)) or (degree,limit,max_step,M) not in ns62.MATRIX_POLICIES:
+            return False
+        trace=cert['schedule']
+        if type(trace) is not list or type(cert['intervals']) is not int:
+            return False
+        if not 3<=len(trace)<=ns62.RENEWAL_MAX_STAGES+1 or len(trace)!=cert['intervals']:
+            return False
+        _,order,w=ns.parse(task)
+        if order!=3:return False
+        state=ns.initial(w);t=F(0);x=[F(0),F(0)]
+        for i,record in enumerate(trace):
+            if type(record) is not dict or record.get('start')!=str(t) or record.get('initial_bounds')!=list(map(str,x)):
+                return False
+            final=i==len(trace)-1
+            if final:
+                if record.get('kind')!='heat_tail' or record.get('end')!='infinity' or record.get('split')!=0:
+                    return False
+                total=ns60.sqrt_upper(sum(a*a for a in x))
+                m,g=ns62.renewal_tail(state)
+                q=ns.rational(record['cap'])
+                expected=ns62.adaptive_step(total,t,None,m,g,q,0)
+                if expected is None:return False
+                expected.update(kind='heat_tail',initial_bounds=list(map(str,x)),initial_bound=str(total))
+            else:
+                if record.get('kind')!='matrix_renewal':return False
+                end=F(record['end']);dt=end-t
+                if dt not in tuple(max_step/2**j for j in range(6)):return False
+                ref,defect=ns62.renewal_recipe(state,degree,limit)
+                if ns.initial(ref)!=state:return False
+                if any(k==ns.ZERO or ns.dot(k,v) or
+                       ref.get((tuple(-j for j in k),r,h,p))!=tuple((-1)**p*z for z in v)
+                       for (k,r,h,p),v in ref.items()):
+                    return False
+                rates,mass=ns62.matrix_interval(ns62.matrix_coefficients(ref,defect,M),dt)
+                caps=record['caps']
+                if type(caps) is not list or len(caps)!=2:return False
+                q=tuple(map(ns.rational,caps))
+                expected=ns62.matrix_step(x,t,end,rates,mass,q,M)
+                if expected is None:return False
+                nxt,jump=ns62.matrix_interface(ref,dt,limit,M)
+                carried=[ns61.up(F(expected['endpoint'][j])+jump[j]) for j in range(2)]
+                expected.update(jumps=list(map(str,jump)),next_bounds=list(map(str,carried)),
+                                reference_terms=len(ref),residual_terms=len(defect),next_modes=len(nxt))
+            if record!=expected:return False
+            if not final:state,t,x=nxt,end,carried
+        return True
+    except (ValueError,TypeError,KeyError,ArithmeticError,IndexError,OverflowError):
+        return False
