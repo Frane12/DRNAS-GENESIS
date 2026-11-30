@@ -284,6 +284,20 @@ def selftest():
     state={((1,0,0),1):(Q(0),Q(1),Q(0)),((-1,0,0),1):(Q(0),Q(-1),Q(0))}
     S,H,K=signed_matrix(state,1,lambda:None)
     assert any(S)
+    # Independent check against the original full convolution for real and
+    # imaginary error coefficients, including the transverse metric.
+    modes,basis,idx,_,_=geometry(1)
+    x=[Q((i*7)%11-5,13) for i in range(len(H))]
+    U=h.renewal_lift(state)
+    for phase in (0,1):
+        err={}
+        for k in modes:
+            j=idx[k];v,w=basis[k]
+            err[k,0,0,phase]=tuple(x[j]*v[l]+x[j+1]*w[l] for l in range(3))
+        linear=ns.combine((1,ns60.nonlinear(U,err)),(1,ns60.nonlinear(err,U)))
+        direct=sum(ns.dot(k,k)*ns.dot(v,linear.get(key,ns.ZERO)) for key,v in err.items() for k in (key[0],))
+        quadratic=sum(x[i]*v*x[j] for i,row in enumerate(S) for j,v in row.items())
+        assert direct==quadratic,"signed quadratic form disagrees with full convolution"
     cert=propose(S,H,K,Q(1),lambda:None)
     assert exact_psd(S,H,K,Q(1),cert)==cert["margin"]
     env={k:spectral.pair([Q(0)],[Q(1)]) for k in ("1","2","3","lh","hl","high","scalar","force","gram","l2gram","signed0","signed1")}
