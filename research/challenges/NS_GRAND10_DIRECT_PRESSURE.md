@@ -1,0 +1,13 @@
+# GRAND10 — direct whole-space Newton pressure pairing
+
+GRAND09 run 46716714896 research worker succeeded; all 112 pressure signs and all 44 growing-jet curvature signs remained UNKNOWN despite 22.47% mean width reduction. Instead of adding trial potentials, directly calculate the signed pressure contribution. Preserve the same six compact polynomial profiles and 112 initial jets, nu=1, and all prior physical balances.
+
+For div w=0 and compact sufficiently smooth w, G=div div(w tensor w)=tr((grad w)^2). For R=tr((grad u)^2)=-Delta p and the decaying whole-space pressure, twice integrating by parts gives
+ -int w.Hess(p).w = -int G p = -(1/(4 pi)) int int G(x) R(y)/|x-y| dx dy.
+No Hessian singular integral approximation is needed. R and G are supported on [-1,1]^3. Their correlation C(z)=int G(x) R(x-z) dx is supported on [-2,2]^3. Only the reflection-even average Csym contributes. For z=2t with nonnegative t, each separable polynomial term has a product of one-dimensional correlations c(t)=2 int_t^1 f(2v-1)g(2(v-t)-1) dv, exact rational polynomials. Same-parity pairs are symmetric on exchange; opposite parity terms vanish in the reflection average. Verify source double divergence, means, each correlation at 0,1/2,1, full tensor integral and midpoint.
+
+Split the positive unit cube into three sectors according to the largest coordinate. In each sector use (r,ra,rb), Jacobian r^2. The Newton singularity cancels to integrable weight r. In angular variables a,b in [0,1], set t=(1-a^2-b^2)/2, |t|<=1/2:
+ (1+a^2+b^2)^(-1/2) = 2^(-1/2) sum_{m>=0} binom(2m,m)/4^m t^m.
+Truncate at N=12,24,40, with tail <=2^-N in the sum because coefficients <=1. All radial and angular polynomial moments are exact. Let S_N=sum over three sectors int r Csym(r,ra,rb) H_N(a,b) dr da db (appropriate coordinate permutations). The pressure contraction is -8/(pi sqrt(2)) times the limiting S. Cauchy-Schwarz bounds |Csym|<=||G||_2||R||_2; thus |S-S_N|<= (3/2) M 2^-N with outward rational norm cap M. Machin alternating series gives pi enclosure; sqrt(2) bracket is squared and checked. Intersect all direct intervals with independent GRAND09 projection interval; inconsistent intervals fail closed.
+
+The signed pressure and curvature may become certified for finite initial jets, not the evolution. Exact native SAT/UNSAT queries and tamper controls retain UNKNOWN when intervals straddle zero. No periodic approximation, extra force, boundary condition on true pressure, theorem promotion, or main merge. A sign at t=0 is not a guarantee of later saturation. The continuum trajectory obligation remains open.
