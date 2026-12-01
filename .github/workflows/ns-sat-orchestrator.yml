@@ -42,7 +42,12 @@ on:
       - 'research/challenges/ns_sat_time_adaptive22.py'
       - 'research/challenges/NS_SAT_TIME_ADAPTIVE22.md'
       - 'research/challenges/ns_sat_autonomous23.py'
+      - 'research/challenges/ns_sat_autonomous24.py'
+      - 'research/challenges/test_ns_sat_autonomous24.py'
+      - 'research/challenges/NS_SAT_AUTONOMOUS24.md'
       - 'research/challenges/NS_SAT_AUTONOMOUS23.md'
+      - 'research/challenges/ns_sat_nonlinear_reference23.py'
+      - 'research/challenges/NS_SAT_NONLINEAR_REFERENCE23.md'
       - '.github/workflows/ns-sat-orchestrator.yml'
   workflow_dispatch:
   schedule:
@@ -86,7 +91,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        worker: ${{ fromJSON(github.event_name == 'pull_request' && '["R3-TIME22"]' || '["AUTO"]') }}
+        worker: ${{ fromJSON(github.event_name == 'pull_request' && '["R3-NONLINEAR23"]' || '["AUTO"]') }}
     env:
       OMP_NUM_THREADS: '1'
       OPENBLAS_NUM_THREADS: '1'
@@ -148,7 +153,7 @@ jobs:
         run: |
           if test -f ns_orchestrator_results/communication.json; then cat ns_orchestrator_results/communication.json; fi
           if test -f ns_orchestrator_results/worker.log; then
-            grep -E '^NS_(ORCH03|ORCH04|ORCH05|ORCH06|ORCH07|ORCH08|ORCH09|ORCH10|ORCH15|ORCH16|ORCH18|ORCH19|ORCH20|ORCH21|ORCH22|CROSS|05)_(SUMMARY|FIELD|WITNESS|CONDITIONAL|SAMPLED|RELATION|DB_STEP|DB_SUMMARY|IRS_GATE|R3)' ns_orchestrator_results/worker.log || true
+            grep -E '^NS_(ORCH03|ORCH04|ORCH05|ORCH06|ORCH07|ORCH08|ORCH09|ORCH10|ORCH15|ORCH16|ORCH18|ORCH19|ORCH20|ORCH21|ORCH22|ORCH23|CROSS|05)_(SUMMARY|FIELD|WITNESS|CONDITIONAL|SAMPLED|RELATION|DB_STEP|DB_SUMMARY|IRS_GATE|R3)' ns_orchestrator_results/worker.log || true
             grep -E '^IRS36_(SUMMARY|PATCH)' ns_orchestrator_results/worker.log || true
           fi
       - uses: actions/upload-artifact@v4
@@ -178,7 +183,7 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y libssl-dev libboost-dev
       - run: bash runtime/core/build.sh
       - name: Validate controller syntax
-        run: python -m py_compile research/challenges/ns_sat_autonomous23.py
+        run: python -m py_compile research/challenges/ns_sat_autonomous23.py research/challenges/ns_sat_autonomous24.py
       - name: Restore last successful autonomous scheduling memory
         if: github.event_name != 'pull_request'
         env:
@@ -186,7 +191,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p auto_prior
-          ids=$(gh run list --workflow ns-sat-orchestrator.yml --branch main --status success --limit 30 --json databaseId --jq '.[].databaseId')
+          ids=$(gh run list --workflow ns-sat-orchestrator.yml --branch main --status completed --limit 30 --json databaseId --jq '.[].databaseId')
           for id in $ids; do
             mkdir -p "auto_prior/$id"
             if gh run download "$id" --name ns-autonomous-research-memory --dir "auto_prior/$id"; then
@@ -198,36 +203,35 @@ jobs:
             fi
           done
           if ! test -f auto_prior/memory.json; then echo "No prior checkpoint; bootstrap explicitly"; fi
-      - name: Autonomous research and independent resume regression
+      - name: Check nonlinear handoff, checkpoint migration and utility boundaries
+        run: python research/challenges/test_ns_sat_autonomous24.py
+      - name: Paired fixed and adaptive search with equal budgets
         if: github.event_name == 'pull_request'
         run: |
-          set -euo pipefail
-          python research/challenges/ns_sat_autonomous23.py --out auto_phase1 --steps 9
-          python research/challenges/ns_sat_autonomous23.py --out auto_out --prior auto_phase1/memory.json --steps 9
+          python research/challenges/ns_sat_autonomous24.py --benchmark --out auto_benchmark --steps 48 --budget-seconds 180
+          python research/challenges/ns_sat_autonomous24.py --out auto_out --prior auto_benchmark/adaptive/memory.json --steps 6 --budget-seconds 90
           python - <<'PY'
           import json
           from pathlib import Path
-          p=json.loads(Path("auto_phase1/memory.json").read_text())
+          p=json.loads(Path("auto_benchmark/adaptive/memory.json").read_text())
           q=json.loads(Path("auto_out/memory.json").read_text())
-          s=json.loads(Path("auto_out/summary.json").read_text())
-          assert len(p["history"])==9 and len(q["history"])==18
-          assert q["history"][:9]==p["history"]
-          assert len({x["task_id"] for x in q["history"]})==18
-          assert s["resumed"] and s["history_before"]==9 and s["feedback_generated"]>0
+          assert q["history"][:len(p["history"])]==p["history"]
+          assert len(q["history"])>len(p["history"])
+          assert len({x["task_id"] for x in q["history"]})==len(q["history"])
           assert {x["native_admission"] for x in q["history"]}=={"SAT","UNSAT"}
-          assert any(x["parent"] is not None for x in q["history"][:9])
-          assert all(x["result"]["status"] in ("UNKNOWN_CATALOG","ADMITTED_CONDITIONAL") for x in q["history"])
-          print("NS_ORCH23_RESUME_VERIFIED",json.dumps({"initial":9,"resumed":9,"distinct":18,
-              "feedback_generated":sum(x["parent"] is not None for x in q["history"]),
-              "memory_is_not_theorem_evidence":True}))
+          print("NS_ORCH24_RESUME_VERIFIED",len(p["history"]),len(q["history"]))
           PY
       - name: Continue the autonomous research frontier
         if: github.event_name != 'pull_request'
         run: |
           set -euo pipefail
           args=()
-          if test -f auto_prior/memory.json; then args+=(--prior auto_prior/memory.json); fi
-          python research/challenges/ns_sat_autonomous23.py --out auto_out --steps 12 "${args[@]}"
+          if test -f auto_prior/memory.json; then
+            args+=(--prior auto_prior/memory.json)
+            schema=$(python -c 'import json; print(json.load(open("auto_prior/memory.json"))["schema"])')
+            if test "$schema" = DRNAS_NS_AUTONOMOUS_MEMORY23_V1; then args+=(--migrate-v23); fi
+          fi
+          python research/challenges/ns_sat_autonomous24.py --out auto_out --steps 48 --budget-seconds 180 "${args[@]}"
       - uses: actions/upload-artifact@v4
         if: success()
         with:
@@ -240,7 +244,7 @@ jobs:
         with:
           name: ns-autonomous-research-evidence
           path: |
-            auto_phase1/
+            auto_benchmark/
             auto_out/
           if-no-files-found: warn
           retention-days: 30
