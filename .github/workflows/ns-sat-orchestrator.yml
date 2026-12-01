@@ -29,6 +29,8 @@ on:
       - 'research/challenges/NS_SAT_R3_GEOMETRY15.md'
       - 'research/challenges/ns_sat_strain_tail16.py'
       - 'research/challenges/NS_SAT_STRAIN_TAIL16.md'
+      - 'research/challenges/ns_sat_dynamic_clock17.py'
+      - 'research/challenges/NS_SAT_DYNAMIC_CLOCK17.md'
       - '.github/workflows/ns-sat-orchestrator.yml'
   workflow_dispatch:
   schedule:
@@ -72,7 +74,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        worker: ${{ fromJSON(github.event_name == 'pull_request' && '["R3-STRAIN-TAIL16"]' || '["AUTO"]') }}
+        worker: ${{ fromJSON(github.event_name == 'pull_request' && '["R3-POLARIZED10-PAIR","R3-POLARIZED10-TRIPLE","R3-POLARIZED10-CONTROL"]' || '["AUTO"]') }}
     env:
       OMP_NUM_THREADS: '1'
       OPENBLAS_NUM_THREADS: '1'
@@ -117,6 +119,9 @@ jobs:
       - name: Replay actual R3 worker output into conditional proof graph
         if: ${{ success() && needs.proof_chain.result == 'success' && startsWith(steps.plan.outputs.id, 'R3-POLARIZED10-') }}
         run: python research/challenges/ns_sat_live_graph12.py --orchestrator-dir ns_orchestrator_results --worker worker --out ns_orchestrator_results/live-proof-graph
+      - name: Replay live R3 evidence into dynamic strain-clock graph
+        if: ${{ success() && needs.proof_chain.result == 'success' && startsWith(steps.plan.outputs.id, 'R3-POLARIZED10-') }}
+        run: python research/challenges/ns_sat_dynamic_clock17.py --orchestrator-dir ns_orchestrator_results --worker worker --live-graph ns_orchestrator_results/live-proof-graph --out ns_orchestrator_results/dynamic-clock-graph
       - name: Replay actual Taylor and IRS evidence into temporal proof graph
         if: ${{ success() && needs.proof_chain.result == 'success' && (startsWith(steps.plan.outputs.id, 'DB06-') || startsWith(steps.plan.outputs.id, 'IRS06-')) }}
         env:
