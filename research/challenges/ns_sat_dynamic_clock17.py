@@ -81,7 +81,7 @@ def derive(facts,row,hashes):
     k=ceil(3*clock)
     require(Q(2,3)*k>=2*clock and k>=0,"outward enstrophy exponent")
     return dict(scope=SCOPE,source=facts,source_live_receipt_hashes=hashes,
-        analytical_status="CONDITIONAL_ON_REVIEWED_ORCH07_10_PACKET_INEQUALITIES",
+        analytical_status="CONDITIONAL_ON_ORCH07_10_ANALYTIC_PREMISES_PENDING_REVIEW",
         amplitudes=list(map(str,m)),axes=axes,polarizations=row["polarizations"],
         nu="1",A=str(A),epsilon=str(eps),F=str(F),W=str(W),J=str(J),J_over_a=str(J/a),
         B=str(B),b=str(b),a=str(a),dissipation=str(c),Xstar=str(Xstar),
