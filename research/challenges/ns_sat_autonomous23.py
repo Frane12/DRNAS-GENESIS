@@ -32,7 +32,9 @@ def fingerprint(x):
 
 def operator_fingerprint():
     files=(Path(__file__),Path(time22.__file__),Path(old.__file__),
-           Path(time22.mixed.__file__),Path(time22.frontier.__file__))
+           Path(time22.mixed.__file__),Path(time22.frontier.__file__),
+           Path(time22.mixed.hel.__file__),Path(g.__file__),Path(lg.__file__),
+           Path(old.pc.__file__),Path(old.core.__file__))
     return fingerprint([lg.sha(p) for p in files])
 
 def rat(v):
@@ -277,6 +279,16 @@ class Engine:
                 delayed=(start+end)/2 if end is not None else start+(start-previous_start)/2
                 stages=copy.deepcopy(ss);stages[j-1]["end"]=str(delayed)
                 add("DELAY_REFERENCE_DROP",stages)
+        if row["reason"]=="HANDOFF_CAP" and j>0:
+            previous=ss[j-1]
+            if previous["method"]=="coarse":
+                stages=copy.deepcopy(ss);stages[j-1]["method"]="tight"
+                add("TIGHTEN_PREVIOUS_STAGE",stages)
+            bp,ap=Q(previous["b"]),Q(previous["a"])
+            if previous["mask"]:
+                stages=copy.deepcopy(ss)
+                stages[j-1]["a"]=str(ap+(1-bp/2-ap)/2)
+                add("REDUCE_CARRIED_GROWTH",stages)
         if m and len(ss)<MAX_STAGES:
             active=[atoms[i] for i in range(n) if (m>>i)&1]
             top=max(x["L"] for x in active)
@@ -295,7 +307,22 @@ class Engine:
                     dropped=copy.deepcopy(stages);dropped[j+1]["mask"]=nextmask
                     if nextmask==0:dropped[j+1]["a"]="0"
                     add("DAMP_AND_DROP_FAST_GROUP",dropped)
-        return list(proposals.values())
+        # Select the operator family by the mathematical failure, not by
+        # a blind parameter sweep. Admitted schedules optimize their clock.
+        permitted={
+            "ENTRY_CAP":{"INCREASE_BOOTSTRAP_CAP","KEEP_OMITTED_REFERENCE_ATOM"},
+            "HANDOFF_CAP":{"INCREASE_BOOTSTRAP_CAP","KEEP_OMITTED_REFERENCE_ATOM",
+                "DELAY_REFERENCE_DROP","TIGHTEN_PREVIOUS_STAGE","REDUCE_CARRIED_GROWTH"},
+            "NONLINEAR_DEFECT":{"TIGHTEN_HEAT_AND_GROWTH","INCREASE_BOOTSTRAP_CAP",
+                "SPLIT_FAILED_TIME_WINDOW","DAMP_AND_DROP_FAST_GROUP"},
+            "GROWTH_BUDGET":{"TIGHTEN_HEAT_AND_GROWTH","INCREASE_YOUNG_ALLOCATION",
+                "INCREASE_BOOTSTRAP_CAP","REDUCE_BOOTSTRAP_CAP","SPLIT_FAILED_TIME_WINDOW",
+                "DAMP_AND_DROP_FAST_GROUP"},
+            "COMPUTATION_BUDGET":{"TIGHTEN_HEAT_AND_GROWTH","INCREASE_YOUNG_ALLOCATION",
+                "SPLIT_FAILED_TIME_WINDOW","DAMP_AND_DROP_FAST_GROUP"},
+            "CERTIFIED_SCHEDULE":set(rule for rule,child in proposals.values()),
+        }[row["reason"]]
+        return [(rule,child) for rule,child in proposals.values() if rule in permitted]
 
     def restore(self,path):
         mem=lg.read(path)
@@ -356,7 +383,8 @@ class Engine:
         else:pool=list(feedback.values()) or seeds
         order={"TIGHTEN_HEAT_AND_GROWTH":0,"SPLIT_FAILED_TIME_WINDOW":1,
                "KEEP_OMITTED_REFERENCE_ATOM":2,"DAMP_AND_DROP_FAST_GROUP":3,
-               "DELAY_REFERENCE_DROP":4,"INCREASE_BOOTSTRAP_CAP":5,
+               "DELAY_REFERENCE_DROP":4,"TIGHTEN_PREVIOUS_STAGE":0,"REDUCE_CARRIED_GROWTH":1,
+               "INCREASE_BOOTSTRAP_CAP":5,
                "INCREASE_YOUNG_ALLOCATION":6,"INCREASE_DISSIPATION_RESERVE":7,
                "REFINE_CERTIFIED_CLOCK":8,"REDUCE_BOOTSTRAP_CAP":9,"SEED_ORCH22":0}
         ranked=sorted(pool,key=lambda z:(counts[z["task"]["case"]],z["task"]["case"] in solved,
@@ -374,8 +402,15 @@ class Engine:
             rows=[h["result"] for h in self.history if h["task"]["case"]==name]
             if any(r["status"]=="ADMITTED_CONDITIONAL" for r in rows):continue
             reasons=collections.Counter(r["reason"] for r in rows)
-            next_action=("CERTIFY_ACTUAL_REMAINDER_OR_ALTERNATE_REFERENCE" if name=="unresolved_remainder"
-                else "DERIVE_SHARPER_NONLINEAR_RESIDUAL_OR_NONLINEAR_REFERENCE")
+            dominant=reasons.most_common(1)[0][0] if reasons else "UNTESTED"
+            next_action={
+                "ENTRY_CAP":"CERTIFY_REMAINDER_OR_CONSTRUCT_BETTER_INITIAL_REFERENCE",
+                "HANDOFF_CAP":"CERTIFY_NONLINEAR_HANDOFF_OR_SMALLER_CARRIED_ERROR",
+                "NONLINEAR_DEFECT":"DERIVE_SHARPER_SIGNED_RESIDUAL_OR_NONLINEAR_REFERENCE",
+                "GROWTH_BUDGET":"DERIVE_SHARPER_TIME_INTEGRATED_PERTURBATION_BOUND",
+                "COMPUTATION_BUDGET":"IMPROVE_EXACT_ARITHMETIC_OR_REFORMULATE_ESTIMATE",
+                "UNTESTED":"EVALUATE_ORIGINAL_DESCRIPTOR",
+            }.get(dominant,"DERIVE_NEW_REVIEWED_OPERATOR")
             result.append(dict(case=name,reason_counts=dict(reasons),
                 state="ACTIVE_FRONTIER" if name in available else "LEMMA_REQUIRED",
                 next_mathematical_obligation=next_action))
