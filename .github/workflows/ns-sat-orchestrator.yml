@@ -5,6 +5,7 @@ on:
       - 'research/challenges/ns_sat_orchestrator.py'
       - 'research/challenges/ns_sat_workers.json'
       - 'research/challenges/ns_sat_cross_theory02.py'
+      - 'research/challenges/ns_sat_realizability03.py'
       - '.github/workflows/ns-sat-orchestrator.yml'
   workflow_dispatch:
   schedule:
@@ -22,7 +23,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        worker: ${{ fromJSON(github.event_name == 'pull_request' && '["R3-COVER","CROSS-THEORY","SAT-REAL05"]' || '["AUTO"]') }}
+        worker: ${{ fromJSON(github.event_name == 'pull_request' && '["REALIZABILITY03","CROSS-THEORY","SAT-REAL05"]' || '["AUTO"]') }}
     env:
       OMP_NUM_THREADS: '1'
       OPENBLAS_NUM_THREADS: '1'
@@ -64,6 +65,12 @@ jobs:
           persist-credentials: false
       - name: Execute only the SAT-authorized pinned worker
         run: python research/challenges/ns_sat_orchestrator.py execute --out ns_orchestrator_results --worker worker
+      - name: Report exact research verdicts
+        if: always()
+        run: |
+          if test -f ns_orchestrator_results/worker.log; then
+            grep -E '^NS_(ORCH03|CROSS|05)_(SUMMARY|FIELD|WITNESS|CONDITIONAL)' ns_orchestrator_results/worker.log || true
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
