@@ -43,6 +43,9 @@ on:
       - 'research/challenges/NS_SAT_TIME_ADAPTIVE22.md'
       - 'research/challenges/ns_sat_autonomous23.py'
       - 'research/challenges/ns_sat_autonomous24.py'
+      - 'research/challenges/ns_sat_autonomous25.py'
+      - 'research/challenges/test_ns_sat_autonomous25.py'
+      - 'research/challenges/NS_SAT_AUTONOMOUS25.md'
       - 'research/challenges/test_ns_sat_autonomous24.py'
       - 'research/challenges/NS_SAT_AUTONOMOUS24.md'
       - 'research/challenges/NS_SAT_AUTONOMOUS23.md'
@@ -183,7 +186,7 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y libssl-dev libboost-dev
       - run: bash runtime/core/build.sh
       - name: Validate controller syntax
-        run: python -m py_compile research/challenges/ns_sat_autonomous23.py research/challenges/ns_sat_autonomous24.py
+        run: python -m py_compile research/challenges/ns_sat_autonomous23.py research/challenges/ns_sat_autonomous24.py research/challenges/ns_sat_autonomous25.py
       - name: Restore last successful autonomous scheduling memory
         if: github.event_name != 'pull_request'
         env:
@@ -204,22 +207,24 @@ jobs:
           done
           if ! test -f auto_prior/memory.json; then echo "No prior checkpoint; bootstrap explicitly"; fi
       - name: Check nonlinear handoff, checkpoint migration and utility boundaries
-        run: python research/challenges/test_ns_sat_autonomous24.py
-      - name: Paired fixed and adaptive search with equal budgets
+        run: |
+          python research/challenges/test_ns_sat_autonomous24.py
+          python research/challenges/test_ns_sat_autonomous25.py
+      - name: Compare fixed, previous adaptive and balanced search with equal budgets
         if: github.event_name == 'pull_request'
         run: |
-          python research/challenges/ns_sat_autonomous24.py --benchmark --out auto_benchmark --steps 48 --budget-seconds 180
-          python research/challenges/ns_sat_autonomous24.py --out auto_out --prior auto_benchmark/adaptive/memory.json --steps 6 --budget-seconds 90
+          python research/challenges/ns_sat_autonomous25.py --benchmark --out auto_benchmark --steps 48 --budget-seconds 180
+          python research/challenges/ns_sat_autonomous25.py --out auto_out --prior auto_benchmark/balanced/memory.json --steps 6 --budget-seconds 90
           python - <<'PY'
           import json
           from pathlib import Path
-          p=json.loads(Path("auto_benchmark/adaptive/memory.json").read_text())
+          p=json.loads(Path("auto_benchmark/balanced/memory.json").read_text())
           q=json.loads(Path("auto_out/memory.json").read_text())
           assert q["history"][:len(p["history"])]==p["history"]
           assert len(q["history"])>len(p["history"])
           assert len({x["task_id"] for x in q["history"]})==len(q["history"])
           assert {x["native_admission"] for x in q["history"]}=={"SAT","UNSAT"}
-          print("NS_ORCH24_RESUME_VERIFIED",len(p["history"]),len(q["history"]))
+          print("NS_ORCH25_RESUME_VERIFIED",len(p["history"]),len(q["history"]))
           PY
       - name: Continue the autonomous research frontier
         if: github.event_name != 'pull_request'
@@ -229,9 +234,9 @@ jobs:
           if test -f auto_prior/memory.json; then
             args+=(--prior auto_prior/memory.json)
             schema=$(python -c 'import json; print(json.load(open("auto_prior/memory.json"))["schema"])')
-            if test "$schema" = DRNAS_NS_AUTONOMOUS_MEMORY23_V1; then args+=(--migrate-v23); fi
+            if [[ "$schema" = DRNAS_NS_AUTONOMOUS_MEMORY23_V1 || "$schema" = DRNAS_NS_AUTONOMOUS_MEMORY24_V1 ]]; then args+=(--migrate); fi
           fi
-          python research/challenges/ns_sat_autonomous24.py --out auto_out --steps 48 --budget-seconds 180 "${args[@]}"
+          python research/challenges/ns_sat_autonomous25.py --out auto_out --steps 48 --budget-seconds 180 "${args[@]}"
       - uses: actions/upload-artifact@v4
         if: success()
         with:
@@ -248,3 +253,4 @@ jobs:
             auto_out/
           if-no-files-found: warn
           retention-days: 30
+
