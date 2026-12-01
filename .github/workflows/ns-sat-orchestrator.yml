@@ -49,10 +49,11 @@ on:
       - 'research/challenges/test_ns_sat_autonomous24.py'
       - 'research/challenges/NS_SAT_AUTONOMOUS24.md'
       - 'research/challenges/NS_SAT_AUTONOMOUS23.md'
-      - 'research/challenges/ns_sat_nonlinear_reference23.py'
-      - 'research/challenges/NS_SAT_NONLINEAR_REFERENCE23.md'
+      - 'research/challenges/ns_sat_signed_prefix26.py'
       - 'research/challenges/ns_sat_resolvent26.py'
       - 'research/challenges/NS_SAT_RESOLVENT26.md'
+      - 'research/challenges/ns_sat_nonlinear_reference23.py'
+      - 'research/challenges/NS_SAT_NONLINEAR_REFERENCE23.md'
       - '.github/workflows/ns-sat-orchestrator.yml'
   workflow_dispatch:
   schedule:
@@ -96,7 +97,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        worker: ${{ fromJSON(github.event_name == 'pull_request' && '["R3-RESOLVENT26"]' || '["AUTO"]') }}
+        worker: ${{ fromJSON(github.event_name == 'pull_request' && '["T3-SIGNED-PREFIX26","R3-RESOLVENT26"]' || '["AUTO"]') }}
     env:
       OMP_NUM_THREADS: '1'
       OPENBLAS_NUM_THREADS: '1'
