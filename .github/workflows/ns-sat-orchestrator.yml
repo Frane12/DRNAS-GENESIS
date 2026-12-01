@@ -21,6 +21,8 @@ on:
       - 'research/challenges/NS_SAT_PROOF_CHAIN11.md'
       - 'research/challenges/ns_sat_live_graph12.py'
       - 'research/challenges/NS_SAT_LIVE_GRAPH12.md'
+      - 'research/challenges/ns_sat_temporal_graph13.py'
+      - 'research/challenges/NS_SAT_TEMPORAL_GRAPH13.md'
       - '.github/workflows/ns-sat-orchestrator.yml'
   workflow_dispatch:
   schedule:
@@ -64,7 +66,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        worker: ${{ fromJSON(github.event_name == 'pull_request' && '["R3-POLARIZED10-PAIR","R3-POLARIZED10-TRIPLE","R3-POLARIZED10-CONTROL"]' || '["AUTO"]') }}
+        worker: ${{ fromJSON(github.event_name == 'pull_request' && '["DB06-CONTROL","DB06-CYCLIC","DB06-REFINE","IRS06-CONTROL","IRS06-HARD"]' || '["AUTO"]') }}
     env:
       OMP_NUM_THREADS: '1'
       OPENBLAS_NUM_THREADS: '1'
@@ -109,6 +111,9 @@ jobs:
       - name: Replay actual R3 worker output into conditional proof graph
         if: ${{ success() && needs.proof_chain.result == 'success' && startsWith(steps.plan.outputs.id, 'R3-POLARIZED10-') }}
         run: python research/challenges/ns_sat_live_graph12.py --orchestrator-dir ns_orchestrator_results --worker worker --out ns_orchestrator_results/live-proof-graph
+      - name: Replay actual Taylor and IRS evidence into temporal proof graph
+        if: ${{ success() && needs.proof_chain.result == 'success' && (startsWith(steps.plan.outputs.id, 'DB06-') || startsWith(steps.plan.outputs.id, 'IRS06-')) }}
+        run: python research/challenges/ns_sat_temporal_graph13.py --orchestrator-dir ns_orchestrator_results --worker worker --out ns_orchestrator_results/temporal-proof-graph
       - name: Report exact research verdicts and research communication
         if: always()
         run: |
