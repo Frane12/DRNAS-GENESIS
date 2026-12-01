@@ -57,6 +57,12 @@ class Scheduling(unittest.TestCase):
         row['records'][stage]['stage']['H'] = old['H']
         changed = copy.deepcopy(task); changed['stages'][stage]['b'] = str(Q(changed['stages'][stage]['b'])+Q(1,100))
         self.assertEqual(m.qualified_gain(engine, changed, row, history)['reward'], '0')
+        # A smaller local F must not hide that this identical schedule had
+        # previously reached a later stage (isolated policy boundary fixture).
+        later = copy.deepcopy(original); later['failure_stage'] = stage+1
+        engine.rows['later-stage-fixture'] = later
+        advanced = history+[dict(task=task, task_id='later-stage-fixture', result=dict(engine.compact(original), completed_stages=stage+1))]
+        self.assertEqual(m.qualified_gain(engine, task, row, advanced)['reward'], '0')
 
     def test_every_legal_seed_picard_probe_precedes_learned_ranking(self):
         engine = self.engine

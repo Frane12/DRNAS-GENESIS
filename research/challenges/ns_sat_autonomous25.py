@@ -47,7 +47,11 @@ def qualified_gain(engine, task, row, history):
     values = []
     current = row['records'][stage]['stage']
     for old_task, old_row in candidates:
-        if signature(old_task) != signature(task) or old_row['failure_stage'] != stage:
+        if signature(old_task) != signature(task):
+            continue
+        if old_row['failure_stage'] is not None and old_row['failure_stage'] > stage:
+            return gain  # Do not reward a regression to an earlier failed stage.
+        if old_row['failure_stage'] != stage:
             continue
         old = old_row['records'][stage]['stage']
         # Do not reward a smaller residual purchased by worse carried error,
