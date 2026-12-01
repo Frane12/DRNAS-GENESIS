@@ -114,11 +114,22 @@ def run_case(out,nu,M,mode):
     valid={i+1 for i,r in enumerate(rows) if independently_recompute(r,nu,M,i,fixed)}
     if not valid:raise RuntimeError("no valid candidates")
     score=lambda v:(Q(rows[v-1]["epsilon"]),-rows[v-1]["gamma_power"])
-    best=max(score(i) for i in valid)
-    selected=native(out,"select",rows,{i for i in valid if score(i)==best},"SAT")
+    # CORE picks an admissible candidate. NEMESIS repeatedly requests a
+    # strictly better one; strict improvement implies termination on the finite
+    # catalog. Every change needs a fresh audited native SAT decision.
+    selected=native(out,"select",rows,valid,"SAT")
+    chain=[selected]
+    for step in range(len(rows)):
+        index=selected["selected"]
+        eligible={i for i in valid if score(i)>score(index)}
+        if not eligible:
+            better=native(out,"strictly_better",rows,eligible,"UNSAT")
+            break
+        selected=native(out,"improve_%02d"%step,rows,eligible,"SAT")
+        chain.append(selected)
+    else:
+        raise RuntimeError("finite search did not terminate")
     index=selected["selected"];winner=rows[index-1]
-    # NEMESIS: ask for a strictly better candidate. UNSAT is catalog-only.
-    better=native(out,"strictly_better",rows,{i for i in valid if score(i)>score(index)},"UNSAT")
     empty=native(out,"no_admissible_control",rows,set(),"UNSAT")
     # Refuse foreign scope, falsified margin and altered support metadata.
     for field,value in (("scope","T3"),("margin","999"),("delta_power",-1),("admissible",False)):
@@ -136,7 +147,7 @@ def run_case(out,nu,M,mode):
     result=dict(scope=SCOPE,nu=str(nu),M=str(M),mode=mode,old_gamma_power=oldj,
         gamma_power=winner["gamma_power"],old_epsilon=str(oldeps),epsilon=str(eps),
         radius_ratio=str(eps/oldeps),bootstrap_b=winner["b"],young_a=winner["a"],
-        catalog_size=len(rows),admissible=len(valid),select=selected,better=better,negative=empty,
+        catalog_size=len(rows),admissible=len(valid),select=selected,selection_chain=chain,better=better,negative=empty,
         arithmetic_replay=True,foreign_scope_and_tamper_controls=4,
         universal_regularity="UNKNOWN",registered_nhc_certificate=False)
     dump(out/"summary.json",result)
