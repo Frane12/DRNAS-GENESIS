@@ -19,7 +19,12 @@ class MHD:
         self.inv=np.divide(1.,self.a,out=np.zeros_like(self.a),where=self.a!=0)
         self.wt=np.ones(len(l));self.wt[1:]=2
         if n%2==0:self.wt[-1]=1
-        vec=np.array([0.,0.,1.]) if axis=='z' else np.ones(3)/math.sqrt(3)
+        if isinstance(axis,str):
+            vec=np.array([0.,0.,1.]) if axis=='z' else np.ones(3)/math.sqrt(3)
+        else:
+            vec=np.asarray(axis,dtype=float)
+            if vec.shape!=(3,) or not np.all(np.isfinite(vec)) or np.linalg.norm(vec)==0:raise ValueError('invalid guide direction')
+            vec=vec/np.linalg.norm(vec)
         self.guide=(guide*vec)[:,None,None,None]
     def fft(self,x):return rfftn(x,axes=AX,norm='forward',workers=1)
     def real(self,h):return irfftn(h,s=(self.n,)*3,axes=AX,norm='forward',workers=1)

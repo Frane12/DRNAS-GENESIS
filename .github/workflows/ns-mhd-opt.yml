@@ -1,0 +1,105 @@
+name: NS-MHD-OPT orientation and intensity
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/ns_mhd.py'
+      - 'research/challenges/ns_mhd_opt.py'
+      - '.github/workflows/ns-mhd-opt.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  OMP_NUM_THREADS: '1'
+  OPENBLAS_NUM_THREADS: '1'
+jobs:
+  screen:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [tg, cyclic]
+        amp: ['0.5', '1.0', '1.5', '2.0']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - run: python -m py_compile research/challenges/ns_mhd.py research/challenges/ns_mhd_opt.py
+      - name: Screen eight guide directions
+        run: python research/challenges/ns_mhd_opt.py screen --case ${{ matrix.case }} --amp ${{ matrix.amp }} --out runs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screen-${{ matrix.case }}-${{ matrix.amp }}
+          path: runs/
+  select:
+    needs: screen
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.rank.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: screen-*
+          path: results
+      - name: Rank across both flow families and choose confirmation matrix
+        id: rank
+        run: python research/challenges/ns_mhd_opt.py select --root results --out selection.json --github-output "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MHD-OPT-selection
+          path: selection.json
+  confirm:
+    needs: select
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.select.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Refine selected candidate and compare longer horizon
+        run: python research/challenges/ns_mhd_opt.py confirm --case ${{ matrix.case }} --role ${{ matrix.role }} --amp ${{ matrix.amp }} --direction ${{ matrix.direction }} --out runs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: confirm-${{ matrix.id }}
+          path: runs/
+  collect:
+    if: always()
+    needs: [select, confirm]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: confirm-*
+          path: results
+      - run: python research/challenges/ns_mhd_opt.py collect --root results --out campaign_summary.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MHD-OPT-summary
+          path: campaign_summary.json
