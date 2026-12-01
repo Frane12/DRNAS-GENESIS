@@ -57,6 +57,8 @@ on:
       - 'research/challenges/NS_SAT_NONLINEAR_REFERENCE23.md'
       - 'research/challenges/ns_sat_grand05.py'
       - 'research/challenges/NS_GRAND05_STATE_FEEDBACK.md'
+      - 'research/challenges/ns_sat_grand06.py'
+      - 'research/challenges/NS_GRAND06_RATIONAL_PRESSURE.md'
       - '.github/workflows/ns-sat-orchestrator.yml'
   workflow_dispatch:
   schedule:
@@ -100,7 +102,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        worker: ${{ fromJSON(github.event_name == 'pull_request' && '["R3-GRAND05"]' || '["AUTO"]') }}
+        worker: ${{ fromJSON(github.event_name == 'pull_request' && '["R3-GRAND06"]' || '["AUTO"]') }}
     env:
       OMP_NUM_THREADS: '1'
       OPENBLAS_NUM_THREADS: '1'
@@ -163,7 +165,7 @@ jobs:
           if test -f ns_orchestrator_results/communication.json; then cat ns_orchestrator_results/communication.json; fi
           if test -f ns_orchestrator_results/worker.log; then
             grep -E '^NS_(ORCH03|ORCH04|ORCH05|ORCH06|ORCH07|ORCH08|ORCH09|ORCH10|ORCH15|ORCH16|ORCH18|ORCH19|ORCH20|ORCH21|ORCH22|ORCH23|CROSS|05)_(SUMMARY|FIELD|WITNESS|CONDITIONAL|SAMPLED|RELATION|DB_STEP|DB_SUMMARY|IRS_GATE|R3)' ns_orchestrator_results/worker.log || true
-            grep -E '^NS_GRAND0[345]_SUMMARY' ns_orchestrator_results/worker.log || true
+            grep -E '^NS_GRAND0[3456]_SUMMARY' ns_orchestrator_results/worker.log || true
             grep -E '^IRS36_(SUMMARY|PATCH)' ns_orchestrator_results/worker.log || true
           fi
       - uses: actions/upload-artifact@v4
