@@ -6,7 +6,22 @@ from math import isqrt
 from pathlib import Path
 import ns_sat_time_adaptive22 as prev
 import ns_sat_adaptive_decomposition18 as old
-g,lg,require,R=prev.g,prev.lg,prev.require,prev.R
+g,lg,require=prev.g,prev.lg,prev.require
+
+def R(strict=False,**kw):
+    # The legacy affine builder silently drops unknown keyword names.
+    # Fail closed locally, without changing old certificates or the global IR.
+    unknown=set(kw)-set(g.NAMES)-{'constant'}
+    if unknown:raise ValueError('unknown affine symbols: '+','.join(sorted(unknown)))
+    return g.row(strict,**kw)
+
+def check_symbols():
+    require({'I','V','P','N','DH','s','e','h','z'}<=set(g.NAMES),'missing affine variables')
+    for key in ('C','d','unregistered_symbol'):
+        try:R(**{key:1})
+        except ValueError:pass
+        else:raise ValueError('unknown symbol accepted')
+    require(R(N=1)[0][g.NAMES.index('N')]==1 and R(e=1)[0][g.NAMES.index('e')]==1,'symbol mapping drift')
 SCOPE="R3_NONLINEAR_PICARD_REFERENCE_CONDITIONAL"
 SOURCE="7966ca8099be6c068ef66baefcf5799291519a98"
 PREC=24
@@ -141,16 +156,16 @@ def audit(atoms,tau,pairs,spec,level,r):
 
 def graph(out,t,r,source,seconds):
     out.mkdir();I=Q(r["curl_error_clock"]);L=Q(r["clock"]);V=L-I
-    base=[R(I=1),R(V=1),R(P=1),R(C=1),R(DH=1),R(I=-1,constant=I),R(V=-1,constant=V),
-          R(I=1,V=1,P=-1),R(I=1,C=-1),R(P=2,DH=-1)]
+    base=[R(I=1),R(V=1),R(P=1),R(N=1),R(DH=1),R(I=-1,constant=I),R(V=-1,constant=V),
+          R(I=1,V=1,P=-1),R(I=1,N=-1),R(P=2,DH=-1)]
     nodes=[("gradient_clock",base,R(P=-1,constant=L),"ENTAILED_SCOPED"),
-           ("curl_error_clock",base,R(C=-1,constant=I),"ENTAILED_SCOPED"),
+           ("curl_error_clock",base,R(N=-1,constant=I),"ENTAILED_SCOPED"),
            ("log_enstrophy_cap",base,R(DH=-1,constant=2*L),"ENTAILED_SCOPED"),
-           ("missing_error_clock",[x for i,x in enumerate(base) if i!=5],R(C=-1,constant=I),"UNKNOWN_NOT_ENTAILED")]
+           ("missing_error_clock",[x for i,x in enumerate(base) if i!=5],R(N=-1,constant=I),"UNKNOWN_NOT_ENTAILED")]
     if r["second"]:
         x=Q(r["first"]["Xstar"]);d=Q(r["dropped_cap"]);h=Q(r["removed_correction_cap"]);e=Q(r["carried_epsilon"])
-        b=[R(s=1),R(d=1),R(h=1),R(z=1),R(s=-1,constant=x),R(d=-1,constant=d),
-           R(h=-1,constant=h),R(s=1,d=1,h=1,z=-1)]
+        b=[R(s=1),R(e=1),R(h=1),R(z=1),R(s=-1,constant=x),R(e=-1,constant=d),
+           R(h=-1,constant=h),R(s=1,e=1,h=1,z=-1)]
         nodes.extend([("full_handoff",b,R(z=-1,constant=e),"ENTAILED_SCOPED"),
                       ("missing_correction_cap",[v for i,v in enumerate(b) if i!=6],
                        R(z=-1,constant=e),"UNKNOWN_NOT_ENTAILED")])
@@ -159,6 +174,7 @@ def graph(out,t,r,source,seconds):
         msg=dict(schema="DRNAS_NS_NONLINEAR_REFERENCE23_PROOF",scope=SCOPE,
             descriptor_scope=t["scope"],case=t["case"],source=source,node=name,
             analytic_premises="finite full-space Picard residual; heat comparison; all correction/error carried; continuation",
+            symbols={"I":"error X1 integral","V":"reference X1 integral","P":"full X1 integral","N":"curl error integral","DH":"log enstrophy growth","s":"outgoing error","e":"dropped heat","h":"removed correction","z":"incoming error"},
             rows=old.pc.canonical_rows(premises),claim=old.pc.canonical_rows([claim])[0])
         value=lg.emit(out,name,msg,premises,claim,want,seconds)
         require((value is not None)==(want=="ENTAILED_SCOPED"),"graph export")
@@ -239,6 +255,7 @@ def run_case(out,t,seconds):
 
 def main():
     if hasattr(sys,"set_int_max_str_digits"):sys.set_int_max_str_digits(100000)
+    check_symbols()
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("--out",type=Path,required=True)
     p.add_argument("--seconds",type=float,default=10);a=p.parse_args()
     out=a.out.resolve();out.mkdir(parents=True,exist_ok=False)
