@@ -12,6 +12,8 @@ on:
       - 'research/challenges/NS_SAT_R3_COVER07.md'
       - 'research/challenges/ns_sat_r3_multipacket08.py'
       - 'research/challenges/NS_SAT_R3_MULTIPACKET08.md'
+      - 'research/challenges/ns_sat_r3_dyadic09.py'
+      - 'research/challenges/NS_SAT_R3_DYADIC09.md'
       - '.github/workflows/ns-sat-orchestrator.yml'
   workflow_dispatch:
   schedule:
@@ -29,7 +31,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        worker: ${{ fromJSON(github.event_name == 'pull_request' && '["R3-MULTIPACKET08-PAIR","R3-MULTIPACKET08-TRIPLE","R3-MULTIPACKET08-CONTROL"]' || '["AUTO"]') }}
+        worker: ${{ fromJSON(github.event_name == 'pull_request' && '["R3-DYADIC09-PAIR","R3-DYADIC09-TRIPLE","R3-DYADIC09-CONTROL"]' || '["AUTO"]') }}
     env:
       OMP_NUM_THREADS: '1'
       OPENBLAS_NUM_THREADS: '1'
@@ -75,7 +77,7 @@ jobs:
         if: always()
         run: |
           if test -f ns_orchestrator_results/worker.log; then
-            grep -E '^NS_(ORCH03|ORCH04|ORCH05|ORCH06|ORCH07|ORCH08|CROSS|05)_(SUMMARY|FIELD|WITNESS|CONDITIONAL|SAMPLED|RELATION|DB_STEP|DB_SUMMARY|IRS_GATE|R3)' ns_orchestrator_results/worker.log || true
+            grep -E '^NS_(ORCH03|ORCH04|ORCH05|ORCH06|ORCH07|ORCH08|ORCH09|CROSS|05)_(SUMMARY|FIELD|WITNESS|CONDITIONAL|SAMPLED|RELATION|DB_STEP|DB_SUMMARY|IRS_GATE|R3)' ns_orchestrator_results/worker.log || true
             grep -E '^IRS36_(SUMMARY|PATCH)' ns_orchestrator_results/worker.log || true
           fi
       - uses: actions/upload-artifact@v4
