@@ -10,6 +10,7 @@ from fractions import Fraction as Q
 import ns_sat_relation_gate05 as g
 import ns_sat_proof_chain11 as pc
 import ns_sat_live_graph12 as lg
+import ns_sat_feedback_clock14 as feedback
 
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
@@ -196,6 +197,7 @@ def replay_irs(root,worker,data,reg,evidence,check):
     require(s["case"]==case and s["route"]==args["--route"] and s["goal"]==int(args["--goal"]) and
             s["task_sha256"]==irs.ns61.digest(task),"IRS task mismatch")
     state=irs.ns.initial(w);x=Q(0);i=0;last=None
+    initial_budget=feedback.initial_budget(state)
     patches=sorted(folder.glob("patch-*.json.gz"))
     require(len(patches)==len(s["patches"]),"IRS patch count mismatch")
     decisions=0;used=[];peak=Q(0)
@@ -244,7 +246,8 @@ def replay_irs(root,worker,data,reg,evidence,check):
         error_upper=str(x),reference_upper=str(ref),norm_upper=str(ref+x),
         tail_quantity=str(critical),threshold="1/3",tail_eligible=bool(last["tail_gate"]),
         accepted_intervals=len(patches),polynomials_replayed=0,peak_H1_error_upper=str(peak),
-        source_native_decisions_replayed=decisions,analytic_status="CONDITIONAL_ON_IRS_RENEWAL_ENCLOSURE")
+        source_native_decisions_replayed=decisions,analytic_status="CONDITIONAL_ON_IRS_RENEWAL_ENCLOSURE",
+        energy_feedback=feedback.endpoint_budget(initial_budget,state,x,ref+x))
 
 def graph(out,facts,seconds):
     """Use one identical, explicit endpoint scope across dependent nodes."""
@@ -307,6 +310,7 @@ def main():
     p.add_argument("--orchestrator-dir",type=Path,required=True)
     p.add_argument("--worker",type=Path,required=True);p.add_argument("--out",type=Path,required=True)
     p.add_argument("--replay-budget",type=int,default=2400);p.add_argument("--seconds",type=float,default=10)
+    p.add_argument("--feedback-out",type=Path)
     a=p.parse_args()
     root=a.orchestrator_dir.resolve();worker=a.worker.resolve();out=a.out.resolve()
     out.mkdir(parents=True,exist_ok=False)
@@ -327,4 +331,7 @@ def main():
     print("NS_ORCH13_SUMMARY",json.dumps(summary),flush=True)
     if result["failures"] or result["blocked"] or len(result["relations"])!=4 or result["foreign_messages_rejected"]!=3:
         raise RuntimeError("temporal proof graph incomplete; preserve independent research evidence")
+    if a.feedback_out is not None:
+        require(not isdb,"IRS H1 feedback adapter cannot consume DB Xminus")
+        feedback.run(a.feedback_out.resolve(),facts,out/"graph",a.seconds)
 if __name__=="__main__":main()
