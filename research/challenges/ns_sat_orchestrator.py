@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Native CORE gates every worker selection. Worker evidence never self-promotes."""
 import argparse, hashlib, itertools, json, os, pathlib, shutil, subprocess, sys
+import ns_sat_sequence11 as sequence11
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 REG = json.loads((HERE / "ns_sat_workers.json").read_text())
@@ -42,8 +43,13 @@ def plan(a):
     if status!="UNSAT": raise RuntimeError("negative control failed")
     eligible=[i for i,k in enumerate(IDS,1) if not a.only or k==a.only]
     if not eligible: raise ValueError("no eligible worker")
-    floor=min(counts[IDS[i-1]] for i in eligible)
-    tier=[i for i in eligible if counts[IDS[i-1]]==floor]
+    sequence11.manifest(REG)
+    phase=None
+    if a.sequence and not a.only:
+        phase,tier=sequence11.sequence_pool(REG,counts)
+    else:
+        floor=min(counts[IDS[i-1]] for i in eligible)
+        tier=[i for i in eligible if counts[IDS[i-1]]==floor]
     clauses=onehot()+[[-i] for i in range(1,len(REG)+1) if i not in tier]
     status,cert=solve(out,"selection",clauses)
     if status!="SAT": raise RuntimeError("no audited schedule; no fallback")
@@ -54,7 +60,7 @@ def plan(a):
     if len(chosen)!=1 or chosen[0] not in tier: raise RuntimeError("model violates policy")
     w=REG[chosen[0]-1]
     result={"schema":1,"worker":w,"attempts":counts,"eligible":[IDS[i-1] for i in tier],
-            "selection":"AUDITED_NATIVE_SAT","cnf_sha256":digest(out/"selection.cnf"),
+            "selection":"AUDITED_NATIVE_SAT","sequence_phase":phase,"cnf_sha256":digest(out/"selection.cnf"),
             "certificate_sha256":digest(cert),"scope":"scheduler only",
             "universal_regularity":"UNKNOWN"}
     dump(out/"plan.json",result)
@@ -70,6 +76,13 @@ def execute(a):
     if w is None or data["selection"]!="AUDITED_NATIVE_SAT": raise ValueError("invalid plan")
     if digest(out/"selection.cnf")!=data["cnf_sha256"] or digest(out/"selection.cert")!=data["certificate_sha256"]:
         raise ValueError("plan evidence changed")
+    sequence11.manifest(REG)
+    if data.get("sequence_phase") is not None:
+        phase,tier=sequence11.sequence_pool(REG,data["attempts"])
+        clauses=onehot()+[[-i] for i in range(1,len(REG)+1) if i not in tier]
+        expected="p cnf %d %d\n"%(len(REG),len(clauses))+"".join(" ".join(map(str,c))+" 0\n" for c in clauses)
+        if phase!=data["sequence_phase"] or data["eligible"]!=[IDS[i-1] for i in tier] or (out/"selection.cnf").read_text()!=expected:
+            raise ValueError("sequence decision does not match the reviewed policy")
     # Replay the native SAT proof through the independent verifier before executing.
     check=subprocess.run([sys.executable,str(ROOT/"runtime/core/verify.py"),str(out/"selection.cnf"),
                           str(out/"selection.cert"),"10","--seconds","15"],capture_output=True,text=True,timeout=25)
@@ -104,13 +117,14 @@ def execute(a):
             elif p.is_dir(): shutil.copytree(p,ev/p.name,dirs_exist_ok=True)
         for p in sorted(ev.rglob("*")):
             if p.is_file(): state["artifacts"].append({"path":str(p.relative_to(out)),"sha256":digest(p)})
+        dump(out/"communication.json",sequence11.research_message(REG,w,state))
         dump(out/"ledger.json",state)
         print("NS_ORCH_RESULT",json.dumps({k:v for k,v in state.items() if k!="artifacts"}),flush=True)
     return 0 if state["worker_status"]=="EXECUTED_RESEARCH" else 1
 def main():
     p=argparse.ArgumentParser(description=__doc__);sub=p.add_subparsers(dest="action",required=True)
     q=sub.add_parser("plan");q.add_argument("--out",type=pathlib.Path,required=True)
-    q.add_argument("--prior",type=pathlib.Path);q.add_argument("--only",choices=IDS)
+    q.add_argument("--prior",type=pathlib.Path);q.add_argument("--only",choices=IDS);q.add_argument("--sequence",action="store_true")
     q.add_argument("--github-output",type=pathlib.Path)
     q=sub.add_parser("execute");q.add_argument("--out",type=pathlib.Path,required=True);q.add_argument("--worker",type=pathlib.Path,required=True)
     a=p.parse_args()
