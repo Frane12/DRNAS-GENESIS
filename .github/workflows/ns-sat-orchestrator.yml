@@ -16,10 +16,13 @@ on:
       - 'research/challenges/NS_SAT_R3_DYADIC09.md'
       - 'research/challenges/ns_sat_r3_polarized10.py'
       - 'research/challenges/NS_SAT_R3_POLARIZED10.md'
+      - 'research/challenges/ns_sat_sequence11.py'
+      - 'research/challenges/ns_sat_proof_chain11.py'
+      - 'research/challenges/NS_SAT_PROOF_CHAIN11.md'
       - '.github/workflows/ns-sat-orchestrator.yml'
   workflow_dispatch:
   schedule:
-    - cron: '17 */6 * * *'
+    - cron: '17 * * * *'
 permissions:
   contents: read
   actions: read
@@ -27,7 +30,29 @@ concurrency:
   group: ns-sat-orchestrator-${{ github.ref }}
   cancel-in-progress: false
 jobs:
+  proof_chain:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y libssl-dev libboost-dev
+      - run: bash runtime/core/build.sh
+      - name: Replay scoped SAT proof messages in dependency order
+        run: python research/challenges/ns_sat_proof_chain11.py --out ns_proof_chain11_results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ns-proof-chain11-evidence
+          path: ns_proof_chain11_results/
+          if-no-files-found: warn
+          retention-days: 30
   orchestrate:
+    needs: proof_chain
     runs-on: ubuntu-24.04
     timeout-minutes: 210
     strategy:
@@ -64,7 +89,7 @@ jobs:
         id: plan
         run: |
           set -euo pipefail
-          args=()
+          args=(--sequence)
           if test -f prior/ledger.json; then args+=(--prior prior/ledger.json); fi
           if test "${{ github.event_name }}" = pull_request; then args+=(--only "${{ matrix.worker }}"); fi
           python research/challenges/ns_sat_orchestrator.py plan --out ns_orchestrator_results --github-output "$GITHUB_OUTPUT" "${args[@]}"
@@ -75,9 +100,10 @@ jobs:
           persist-credentials: false
       - name: Execute only the SAT-authorized pinned worker
         run: python research/challenges/ns_sat_orchestrator.py execute --out ns_orchestrator_results --worker worker
-      - name: Report exact research verdicts
+      - name: Report exact research verdicts and research communication
         if: always()
         run: |
+          if test -f ns_orchestrator_results/communication.json; then cat ns_orchestrator_results/communication.json; fi
           if test -f ns_orchestrator_results/worker.log; then
             grep -E '^NS_(ORCH03|ORCH04|ORCH05|ORCH06|ORCH07|ORCH08|ORCH09|ORCH10|CROSS|05)_(SUMMARY|FIELD|WITNESS|CONDITIONAL|SAMPLED|RELATION|DB_STEP|DB_SUMMARY|IRS_GATE|R3)' ns_orchestrator_results/worker.log || true
             grep -E '^IRS36_(SUMMARY|PATCH)' ns_orchestrator_results/worker.log || true
