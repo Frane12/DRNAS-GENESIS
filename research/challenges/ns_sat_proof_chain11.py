@@ -79,10 +79,13 @@ def replay_decision(folder,name,rows,receipt):
     g.separate_audit(rows,proof)
     if src.read_text()!=expected_cnf(rows,proof):
         raise ValueError("CNF does not encode these exact premises")
+    # CORE's independent verifier accepts DIMACS exit status 10 for models,
+    # 20 for UNSAT proofs. Never read an UNSAT certificate as a SAT model.
+    code={"SAT":"10","UNSAT":"20"}[status]
     p=subprocess.run([sys.executable,str(ROOT/"runtime/core/verify.py"),str(src),str(cert),
-                      "10","--seconds","15"],text=True,capture_output=True,timeout=25)
+                      code,"--seconds","15"],text=True,capture_output=True,timeout=25)
     if p.returncode or json.loads(p.stdout).get("status")!=status:
-        raise ValueError("native certificate replay failed")
+        raise ValueError("native "+status+" certificate replay failed: "+p.stdout[-500:])
     return status
 
 def verdict(base,yes,no):
@@ -108,9 +111,9 @@ def parent_rows(out,node,binding,stack=()):
 def inputs_for(out,node,binding,stack=()):
     return g.collect(node.scope,g.facts_for(node.scope))+list(node.conditions)+parent_rows(out,node,binding,stack)
 
-def replay_node(out,node,binding,stack=()):
+def replay_node(out,node,binding,stack=(),receipt=None):
     folder=out/node.id
-    rec=read_json(folder/"receipt.json")
+    rec=read_json(folder/"receipt.json") if receipt is None else receipt
     if rec["message"]!=metadata(node,binding):
         raise ValueError("message identity, scope, source or assumptions drift")
     rows=inputs_for(out,node,binding,stack)
@@ -137,13 +140,75 @@ def emit(out,node,binding,seconds):
     rec={"message":metadata(node,binding),"base":base,"claim_test":yes,"negation_test":no,
          "verdict":v,"export":v=="ENTAILED_SCOPED","registered_nhc_certificate":False,
          "universal_regularity":"UNKNOWN"}
+    # Stage producer output separately. The public receipt exists only after
+    # consumer replay (or as an explicitly blocked, non-exportable result).
+    g.dump(folder/"candidate.json",rec)
+    if v in ("ENTAILED_SCOPED","REFUTED_SCOPED","UNKNOWN_NOT_ENTAILED"):
+        replay_node(out,node,binding,receipt=rec)
+        rec["consumer_replayed"]=True
+    elif v=="BLOCKED_INCONSISTENT":
+        replay_decision(folder,"base",rows,base)
+        rec["consumer_replayed"]=True
+    else:
+        rec["consumer_replayed"]=False
+        rec["export"]=False
     g.dump(folder/"receipt.json",rec)
-    if v!=node.expected:
-        raise RuntimeError("unexpected proof decision: "+node.id+" "+v)
-    replay_node(out,node,binding)
     print("NS_ORCH11_RELATION",json.dumps({"id":node.id,"parents":node.parents,
-          "verdict":v,"consumer_replayed":True,"export":rec["export"],"scope":node.scope}),flush=True)
+          "verdict":v,"consumer_replayed":rec["consumer_replayed"],"export":rec["export"],"scope":node.scope}),flush=True)
     return rec
+
+def blocked_receipt(out,node,binding,verdict_name,reason):
+    folder=out/node.id
+    folder.mkdir(exist_ok=True)
+    rec={"message":metadata(node,binding),"verdict":verdict_name,"export":False,
+         "consumer_replayed":False,"reason":reason,
+         "registered_nhc_certificate":False,"universal_regularity":"UNKNOWN"}
+    g.dump(folder/"receipt.json",rec)
+    print("NS_ORCH11_BLOCKED",json.dumps({"id":node.id,"verdict":verdict_name,"reason":reason}),flush=True)
+    return rec
+
+def run_graph(out,nodes,binding,seconds,emitter=emit):
+    # A rejected/unresolved branch cannot authorize a descendant, but must
+    # not suppress independent branches. The known catalog's regression
+    # expectations are checked separately, after the complete traversal.
+    seen={}
+    for node in nodes:
+        if node.id in seen:
+            raise ValueError("duplicate node")
+        missing=[k for k in node.parents if not seen.get(k,{}).get("export",False)
+                 or not seen[k].get("consumer_replayed",False)
+                 or seen[k].get("verdict")!="ENTAILED_SCOPED"]
+        if missing:
+            rec=blocked_receipt(out,node,binding,"BLOCKED_DEPENDENCY",",".join(missing))
+        else:
+            try:
+                rec=emitter(out,node,binding,seconds)
+            except (ValueError, KeyError, TypeError, OSError, AssertionError, RuntimeError,
+                    subprocess.SubprocessError) as err:
+                rec=blocked_receipt(out,node,binding,"REPLAY_REJECTED",type(err).__name__+": "+str(err))
+        seen[node.id]=rec
+    return list(seen.values())
+
+def continuation_controls(out,binding):
+    # Test the graph policy only, with deliberately synthetic outcomes;
+    # these files are not proof messages and cannot be imported.
+    tested=0
+    for mode in ("REPLAY_REJECTED","REFUTED_SCOPED","UNKNOWN_NOT_ENTAILED"):
+        folder=out/("policy_"+mode)
+        folder.mkdir()
+        attempted=[]
+        def synthetic(root,node,source,seconds):
+            attempted.append(node.id)
+            if node.id=="z_positive" and mode=="REPLAY_REJECTED":
+                raise ValueError("injected certificate replay failure")
+            return {"verdict":mode if node.id=="z_positive" else "UNKNOWN_NOT_ENTAILED",
+                    "export":False,"consumer_replayed":False}
+        recs=run_graph(folder,[BY["z_positive"],BY["h_positive"],BY["absolute_flux"]],
+                       binding,0,emitter=synthetic)
+        if attempted!=["z_positive","absolute_flux"] or recs[1]["verdict"]!="BLOCKED_DEPENDENCY" or any(x["export"] for x in recs):
+            raise RuntimeError("independent continuation policy regression")
+        tested+=1
+    return tested
 
 def rejection(fn):
     try:
@@ -193,8 +258,11 @@ def main():
     if order!=sorted(order) or any(v!=1 for v in counts.values()):
         raise RuntimeError("sequence coverage control failed")
     binding=source_binding()
-    receipts=[emit(out,node,binding,a.seconds) for node in NODES]
-    rejected=controls(out,binding)
+    receipts=run_graph(out,NODES,binding,a.seconds)
+    mismatches=[{"id":node.id,"expected":node.expected,"actual":rec["verdict"]}
+                for node,rec in zip(NODES,receipts) if rec["verdict"]!=node.expected or not rec.get("consumer_replayed")]
+    continuation=continuation_controls(out,binding)
+    rejected=controls(out,binding) if not mismatches else None
     summary={"registered_routes":len(reg),"all_routes_transport_manifest":True,
              "phases":{phase:sum(v==phase for v in phases.values()) for phase,_ in seq.STAGES},
              "scoped_catalog_relations":len(receipts),
@@ -202,11 +270,16 @@ def main():
              "unknown":sum(x["verdict"]=="UNKNOWN_NOT_ENTAILED" for x in receipts),
              "refuted":sum(x["verdict"]=="REFUTED_SCOPED" for x in receipts),
              "negative_controls_rejected":rejected,
+             "continuation_policy_controls":continuation,
+             "regression_mismatches":mismatches,
+             "blocked":sum(x["verdict"].startswith("BLOCKED") or x["verdict"]=="REPLAY_REJECTED" for x in receipts),
              "open_obligations":list(seq.OPEN_OBLIGATIONS),
              "legacy_worker_theorem_import":"BLOCKED_PENDING_ADAPTER",
              "registered_nhc_certificate":False,"universal_regularity":"UNKNOWN"}
     g.dump(out/"summary.json",summary)
     print("NS_ORCH11_SUMMARY",json.dumps(summary),flush=True)
+    if mismatches or rejected!=6 or continuation!=3:
+        raise RuntimeError("proof regression failed; independent branches retained, integration blocked")
 
 if __name__=="__main__":
     main()
