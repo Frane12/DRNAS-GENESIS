@@ -49,8 +49,15 @@ on:
       - 'research/challenges/test_ns_sat_autonomous24.py'
       - 'research/challenges/NS_SAT_AUTONOMOUS24.md'
       - 'research/challenges/NS_SAT_AUTONOMOUS23.md'
+      - 'research/challenges/ns_sat_signed_prefix26.py'
+      - 'research/challenges/ns_sat_grand01.py'
+      - 'research/challenges/NS_GRAND01.md'
+      - 'research/challenges/ns_sat_grand02.py'
+      - 'research/challenges/NS_GRAND02.md'
       - 'research/challenges/ns_sat_grand03.py'
       - 'research/challenges/NS_GRAND03_DIRECTION.md'
+      - 'research/challenges/ns_sat_resolvent26.py'
+      - 'research/challenges/NS_SAT_RESOLVENT26.md'
       - 'research/challenges/ns_sat_nonlinear_reference23.py'
       - 'research/challenges/NS_SAT_NONLINEAR_REFERENCE23.md'
       - '.github/workflows/ns-sat-orchestrator.yml'
@@ -96,7 +103,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        worker: ${{ fromJSON(github.event_name == 'pull_request' && '["R3-GRAND03"]' || '["AUTO"]') }}
+        worker: ${{ fromJSON(github.event_name == 'pull_request' && '["T3-SIGNED-PREFIX26","R3-RESOLVENT26","R3-GRAND01","R3-GRAND02","R3-GRAND03"]' || '["AUTO"]') }}
     env:
       OMP_NUM_THREADS: '1'
       OPENBLAS_NUM_THREADS: '1'
@@ -158,8 +165,8 @@ jobs:
         run: |
           if test -f ns_orchestrator_results/communication.json; then cat ns_orchestrator_results/communication.json; fi
           if test -f ns_orchestrator_results/worker.log; then
-            grep -E '^NS_(ORCH03|ORCH04|ORCH05|ORCH06|ORCH07|ORCH08|ORCH09|ORCH10|ORCH15|ORCH16|ORCH18|ORCH19|ORCH20|ORCH21|ORCH22|ORCH23|CROSS|05)_(SUMMARY|FIELD|WITNESS|CONDITIONAL|SAMPLED|RELATION|DB_STEP|DB_SUMMARY|IRS_GATE|R3)' ns_orchestrator_results/worker.log || true
-            grep -E '^NS_GRAND03_SUMMARY' ns_orchestrator_results/worker.log || true
+            grep -E '^NS_(ORCH03|ORCH04|ORCH05|ORCH06|ORCH07|ORCH08|ORCH09|ORCH10|ORCH15|ORCH16|ORCH18|ORCH19|ORCH20|ORCH21|ORCH22|ORCH23|ORCH24|ORCH26|CROSS|05)_(SUMMARY|FIELD|WITNESS|CONDITIONAL|SAMPLED|RELATION|DB_STEP|DB_SUMMARY|IRS_GATE|R3)' ns_orchestrator_results/worker.log || true
+            grep -E '^NS_GRAND0[23]_SUMMARY' ns_orchestrator_results/worker.log || true
             grep -E '^IRS36_(SUMMARY|PATCH)' ns_orchestrator_results/worker.log || true
           fi
       - uses: actions/upload-artifact@v4
