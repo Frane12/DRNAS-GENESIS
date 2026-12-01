@@ -149,9 +149,9 @@ def replay_db(root,worker,data,reg,evidence,check):
             require(audit is not None,"Taylor full residual replay failed")
             for key,expected in (("endpoint",audit["E"]),("peaks",audit["peak"]),
                                  ("rates",audit["q"]),("forcing",audit["f"])):
-                require(list(map(Q,o[key]))==expected,"DB comparison field drift: "+key)
-            require([[Q(v) for v in r] for r in o["residual_shell_coeff"]]==audit["RR"] or
-                    [tuple(Q(v) for v in r) for r in o["residual_shell_coeff"]]==list(audit["RR"]),
+                require(list(map(Q,o[key]))==list(expected),"DB comparison field drift: "+key)
+            require([[Q(v) for v in r] for r in o["residual_shell_coeff"]]==
+                    [[Q(v) for v in r] for r in audit["RR"]],
                     "full residual shell coefficient drift")
             require((Q(o["total_error"]),Q(o["ref"]),Q(o["tail_cap"]),Q(o["residual_integral"]))==
                     (audit["err"],audit["ref"],audit["tail_cap"],audit["residual_integral"]),
