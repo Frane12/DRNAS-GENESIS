@@ -39,6 +39,8 @@ on:
       - 'research/challenges/NS_SAT_SIGNED_HELICAL20.md'
       - 'research/challenges/ns_sat_mixed_helicity21.py'
       - 'research/challenges/NS_SAT_MIXED_HELICITY21.md'
+      - 'research/challenges/ns_sat_time_adaptive22.py'
+      - 'research/challenges/NS_SAT_TIME_ADAPTIVE22.md'
       - '.github/workflows/ns-sat-orchestrator.yml'
   workflow_dispatch:
   schedule:
@@ -82,7 +84,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        worker: ${{ fromJSON(github.event_name == 'pull_request' && '["R3-MIXED21"]' || '["AUTO"]') }}
+        worker: ${{ fromJSON(github.event_name == 'pull_request' && '["R3-TIME22"]' || '["AUTO"]') }}
     env:
       OMP_NUM_THREADS: '1'
       OPENBLAS_NUM_THREADS: '1'
@@ -144,7 +146,7 @@ jobs:
         run: |
           if test -f ns_orchestrator_results/communication.json; then cat ns_orchestrator_results/communication.json; fi
           if test -f ns_orchestrator_results/worker.log; then
-            grep -E '^NS_(ORCH03|ORCH04|ORCH05|ORCH06|ORCH07|ORCH08|ORCH09|ORCH10|ORCH15|ORCH16|ORCH18|ORCH19|ORCH20|ORCH21|CROSS|05)_(SUMMARY|FIELD|WITNESS|CONDITIONAL|SAMPLED|RELATION|DB_STEP|DB_SUMMARY|IRS_GATE|R3)' ns_orchestrator_results/worker.log || true
+            grep -E '^NS_(ORCH03|ORCH04|ORCH05|ORCH06|ORCH07|ORCH08|ORCH09|ORCH10|ORCH15|ORCH16|ORCH18|ORCH19|ORCH20|ORCH21|ORCH22|CROSS|05)_(SUMMARY|FIELD|WITNESS|CONDITIONAL|SAMPLED|RELATION|DB_STEP|DB_SUMMARY|IRS_GATE|R3)' ns_orchestrator_results/worker.log || true
             grep -E '^IRS36_(SUMMARY|PATCH)' ns_orchestrator_results/worker.log || true
           fi
       - uses: actions/upload-artifact@v4
