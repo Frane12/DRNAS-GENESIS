@@ -8,7 +8,7 @@ import ns_sat_r3_cover07 as core
 import ns_sat_live_graph12 as lg
 
 ROOT=Path(__file__).resolve().parents[2]
-SCOPE="R3_SINGLE_PACKET_COMMON_HEAT_CLOCK_NU1"
+SCOPE="R3_SINGLE_PACKET_COMMON_HEAT_CLOCK_POSITIVE_VISCOSITY"
 CASES=((1,1),(1,4),(1,8),(1,16),(2,8))
 GROUPS=("BASE","CLOCK")
 def require(ok,msg):
@@ -98,7 +98,8 @@ def run_case(out,nu,M):
         # Recheck the whole preceding finite integer support grid.
         for prev in range(4,j):
             x=record(nu,M,i,prev,mode)
-            require(not x["old_admitted" if mode=="BASE" else "clock_admitted"],"nonminimal support")
+            old_ok,clock_ok=audit(x,nu,M,i,prev,mode)
+            require(not (old_ok if mode=="BASE" else clock_ok),"nonminimal support")
         require(a if mode=="BASE" else b,"selected support")
         if mode=="BASE" and a:valid0.add(n)
         if mode=="BASE" and b:valid1.add(n)
