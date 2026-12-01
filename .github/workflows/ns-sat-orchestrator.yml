@@ -53,6 +53,10 @@ jobs:
           retention-days: 30
   orchestrate:
     needs: proof_chain
+    # On a PR, independent worker regressions still run after a broken proof
+    # chain. No proof receipts are imported by these jobs; the PR stays red.
+    # Scheduled/main execution remains gated by successful proof regression.
+    if: ${{ !cancelled() && (needs.proof_chain.result == 'success' || (github.event_name == 'pull_request' && needs.proof_chain.result == 'failure')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 210
     strategy:
