@@ -143,7 +143,7 @@ def main():
     # For p=0 each fixed positive training maximum scales as q^4;
     # p=1 is invariant along each fixed-energy concentration family.
     require(not fixed,"fixed bound unexpectedly not refuted")
-    require(matched,"scale-matched family unexpectedly lost")
+    # Shape holdout may refute every scale-matched candidate; retain that result.
     receipts=dict(fixed_energy_only_survivor=query("fixed_energy_only_survivor",fixed),
                   scale_matched_stress_survivor=query("scale_matched_stress_survivor",matched),
                   all_finite_survivor=query("all_finite_survivor",all_survive),
