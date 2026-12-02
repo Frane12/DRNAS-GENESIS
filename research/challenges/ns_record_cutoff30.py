@@ -78,7 +78,7 @@ def main():
     a=argparse.ArgumentParser();a.add_argument("--out",type=Path,required=True);a.add_argument("--arithmetic-only",action="store_true");a=a.parse_args()
     a.out.mkdir(parents=True,exist_ok=False)
     rows=[generate(i,k,n) for i in range(len(PATHS)) for k in (1,2) for n in (Q(1),Q(1,4))]
-    path=a.out/"catalog.json";dump(path,rows);rows=json.loads(path.read_text())
+    path=a.out/"candidates.json";dump(path,rows);rows=json.loads(path.read_text())
     summaries=[audit(x) for x in rows]
     bads=[]
     for key,val in (("scope","PDE"),("nu","0")):
