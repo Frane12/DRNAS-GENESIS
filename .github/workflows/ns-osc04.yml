@@ -1,0 +1,40 @@
+name: NS-OSC-04 energy clock and refinement
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/ns_osc04.py'
+      - 'research/challenges/DRNAS_NS_OSC04.md'
+      - '.github/workflows/ns-osc04.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  energy-clock:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {scale: 1, n: 32, h: 512, label: original}
+          - {scale: 4, n: 48, h: 1024, label: strong-reference}
+          - {scale: 4, n: 48, h: 2048, label: strong-time}
+          - {scale: 4, n: 64, h: 2048, label: strong-space}
+          - {scale: 4, n: 72, h: 4096, label: strong-fine}
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - run: python research/challenges/ns_osc04.py --scale ${{ matrix.scale }} --N ${{ matrix.n }} --H ${{ matrix.h }} --T 3 --out runs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ns-osc04-${{ matrix.label }}
+          path: runs/
