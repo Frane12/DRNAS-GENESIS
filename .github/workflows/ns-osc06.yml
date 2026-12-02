@@ -1,0 +1,36 @@
+name: NS-OSC-06 forced phase feedback
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/ns_osc06.py'
+      - '.github/workflows/ns-osc06.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  forced-response:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        frequency: [0.5, 1, 2, 4]
+        amplitude: [16, 32]
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Adaptive phase and signed post-release budget
+        run: python research/challenges/ns_osc06.py --frequency ${{ matrix.frequency }} --amplitude ${{ matrix.amplitude }} --out runs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ns-osc06-f${{ matrix.frequency }}-a${{ matrix.amplitude }}
+          path: runs/
