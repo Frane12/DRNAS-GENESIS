@@ -1,0 +1,198 @@
+{
+  "schema_version": "1.0",
+  "action": "execute",
+  "user_message": "IRS-13: egzaktno izračunaj potpisane trijadne prijenose energije i vrtložnosti. Testiraj novu vorticity-triad ogradu nelinearnog rasta s punim beskonačnim komplementom, izvornim 3D ulazom i dvjema malim kontrolama.",
+  "summary": "Exact triad energy ledger; mixed vorticity-triad cubic bound and high-only dissipation absorption, with signed energy-matrix continuation.",
+  "assumptions": [
+    "Original unforced mean-zero periodic NS and viscosity unchanged.",
+    "Each active closed triad of a finite diagnostic state has exactly zero kinetic-energy exchange sum. This is not a closure assumption on the unknown solution.",
+    "For the true error, bound all mixed vorticity interactions by a cubic norm term and all-high interactions by a rigorously bounded dissipative term. The infinite complement is never discarded.",
+    "Retain IRS-12 per-interval alternative, continuous error ledger, and complete NHC replay including the infinite tail. Scaled controls are distinct inputs."
+  ],
+  "task": {
+    "kind": "portfolio",
+    "per_task_seconds": 120,
+    "tasks": [
+      {
+        "kind": "navier_stokes",
+        "viscosity": 1,
+        "modes": [
+          {
+            "k": [
+              0,
+              1,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              16,
+              0,
+              0
+            ]
+          },
+          {
+            "k": [
+              1,
+              0,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              0,
+              16
+            ]
+          },
+          {
+            "k": [
+              1,
+              1,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              0,
+              -16
+            ]
+          },
+          {
+            "k": [
+              0,
+              0,
+              1
+            ],
+            "wave": "sin",
+            "amplitude": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "max_order": 3,
+        "method": "triad_bootstrap"
+      },
+      {
+        "kind": "navier_stokes",
+        "viscosity": 1,
+        "modes": [
+          {
+            "k": [
+              0,
+              1,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              "16/256",
+              0,
+              0
+            ]
+          },
+          {
+            "k": [
+              1,
+              0,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              0,
+              "16/256"
+            ]
+          },
+          {
+            "k": [
+              1,
+              1,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              0,
+              "-16/256"
+            ]
+          },
+          {
+            "k": [
+              0,
+              0,
+              1
+            ],
+            "wave": "sin",
+            "amplitude": [
+              "1/256",
+              0,
+              0
+            ]
+          }
+        ],
+        "max_order": 3,
+        "method": "triad_bootstrap"
+      },
+      {
+        "kind": "navier_stokes",
+        "viscosity": 1,
+        "modes": [
+          {
+            "k": [
+              0,
+              1,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              "16/4096",
+              0,
+              0
+            ]
+          },
+          {
+            "k": [
+              1,
+              0,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              0,
+              "16/4096"
+            ]
+          },
+          {
+            "k": [
+              1,
+              1,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              0,
+              "-16/4096"
+            ]
+          },
+          {
+            "k": [
+              0,
+              0,
+              1
+            ],
+            "wave": "sin",
+            "amplitude": [
+              "1/4096",
+              0,
+              0
+            ]
+          }
+        ],
+        "max_order": 3,
+        "method": "triad_bootstrap"
+      }
+    ]
+  }
+}

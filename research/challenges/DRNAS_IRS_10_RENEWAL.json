@@ -1,0 +1,197 @@
+{
+  "schema_version": "1.0",
+  "action": "execute",
+  "user_message": "IRS-10: adaptivno obnavljaj lokalno Fourierovo referentno polje. Sačuvaj prethodnu H1 ogradu i dodaj sav skok pri projekciji/zaokruživanju. Usporedi dosegnuto vrijeme s IRS-09 na istom originalnom UNKNOWN ulazu.",
+  "summary": "Piecewise Fourier–Taylor reference renewal with full residual and exact rational interface error ledger.",
+  "assumptions": [
+    "Same unforced incompressible periodic NS at ν=1 and unchanged stress datum.",
+    "Candidate reference coefficients may be rounded and support-limited. The full polynomial residual is not truncated, and every reference reset is charged its H1 jump.",
+    "Each interval uses the verified IRS-09 sufficient bound. Infinite heat tail and full independent replay required for a global certificate. Separate scaled controls are not evidence for the original."
+  ],
+  "task": {
+    "kind": "portfolio",
+    "per_task_seconds": 120,
+    "tasks": [
+      {
+        "kind": "navier_stokes",
+        "viscosity": 1,
+        "modes": [
+          {
+            "k": [
+              0,
+              1,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              16,
+              0,
+              0
+            ]
+          },
+          {
+            "k": [
+              1,
+              0,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              0,
+              16
+            ]
+          },
+          {
+            "k": [
+              1,
+              1,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              0,
+              -16
+            ]
+          },
+          {
+            "k": [
+              0,
+              0,
+              1
+            ],
+            "wave": "sin",
+            "amplitude": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "max_order": 3,
+        "method": "renewal_bootstrap"
+      },
+      {
+        "kind": "navier_stokes",
+        "viscosity": 1,
+        "modes": [
+          {
+            "k": [
+              0,
+              1,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              "16/256",
+              0,
+              0
+            ]
+          },
+          {
+            "k": [
+              1,
+              0,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              0,
+              "16/256"
+            ]
+          },
+          {
+            "k": [
+              1,
+              1,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              0,
+              "-16/256"
+            ]
+          },
+          {
+            "k": [
+              0,
+              0,
+              1
+            ],
+            "wave": "sin",
+            "amplitude": [
+              "1/256",
+              0,
+              0
+            ]
+          }
+        ],
+        "max_order": 3,
+        "method": "renewal_bootstrap"
+      },
+      {
+        "kind": "navier_stokes",
+        "viscosity": 1,
+        "modes": [
+          {
+            "k": [
+              0,
+              1,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              "16/4096",
+              0,
+              0
+            ]
+          },
+          {
+            "k": [
+              1,
+              0,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              0,
+              "16/4096"
+            ]
+          },
+          {
+            "k": [
+              1,
+              1,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              0,
+              "-16/4096"
+            ]
+          },
+          {
+            "k": [
+              0,
+              0,
+              1
+            ],
+            "wave": "sin",
+            "amplitude": [
+              "1/4096",
+              0,
+              0
+            ]
+          }
+        ],
+        "max_order": 3,
+        "method": "renewal_bootstrap"
+      }
+    ]
+  }
+}
