@@ -1,0 +1,1240 @@
+[
+  {
+    "id": "R3-COVER",
+    "sha": "e3b13cf48e41eb8833d2609df57be28b69bec35f",
+    "scope": "whole-space sufficient inequalities; not coverage of all data",
+    "args": [
+      "research/challenges/ns_r3_controlled_cover.py",
+      "--out",
+      "runs"
+    ],
+    "seconds": 120,
+    "deps": "none",
+    "native": false,
+    "outputs": [
+      "runs"
+    ]
+  },
+  {
+    "id": "SAT-BRIDGE",
+    "sha": "9500792b0391e5f67dad67153a40d081472110e3",
+    "scope": "finite encoded physical relations",
+    "args": [
+      "research/challenges/ns_sat_bridge01.py",
+      "--out",
+      "ns_sat_results",
+      "--seconds",
+      "10"
+    ],
+    "seconds": 900,
+    "deps": "none",
+    "native": true,
+    "outputs": [
+      "ns_sat_results"
+    ]
+  },
+  {
+    "id": "SAT-DYNAMICS",
+    "sha": "9500792b0391e5f67dad67153a40d081472110e3",
+    "scope": "exact finite periodic trajectories and jets",
+    "args": [
+      "research/challenges/ns_sat_dynamics02.py",
+      "--out",
+      "ns_dynamics_results"
+    ],
+    "seconds": 1200,
+    "deps": "none",
+    "native": true,
+    "outputs": [
+      "ns_dynamics_results"
+    ]
+  },
+  {
+    "id": "SAT-DISCOVERY",
+    "sha": "9500792b0391e5f67dad67153a40d081472110e3",
+    "scope": "finite Taylor jets, training and holdout",
+    "args": [
+      "research/challenges/ns_sat_dynamics03.py",
+      "--out",
+      "ns03_results",
+      "--train",
+      "48",
+      "--holdout",
+      "24"
+    ],
+    "seconds": 2400,
+    "deps": "none",
+    "native": true,
+    "outputs": [
+      "ns03_results"
+    ]
+  },
+  {
+    "id": "IRS36",
+    "sha": "2f811b73d838de2134c71670ab306353c6624998",
+    "scope": "specified unforced periodic initial datum only",
+    "args": [
+      "research/challenges/irs36_bulk_adaptive.py",
+      "--case",
+      "0",
+      "--route",
+      "balanced",
+      "--matrix",
+      "2",
+      "--window",
+      "32",
+      "--goal",
+      "2048",
+      "--seconds",
+      "9600",
+      "--attempt-seconds",
+      "720",
+      "--out",
+      "runs"
+    ],
+    "seconds": 10000,
+    "deps": "runtime",
+    "native": false,
+    "outputs": [
+      "runs"
+    ]
+  },
+  {
+    "id": "IRS37",
+    "sha": "37679f982b7396b9413a1957f1617b2690137250",
+    "scope": "specified periodic datum, adaptive handoff",
+    "args": [
+      "research/challenges/irs36_bulk_adaptive.py",
+      "--case",
+      "0",
+      "--route",
+      "taylor",
+      "--matrix",
+      "2",
+      "--window",
+      "16",
+      "--handoff-policy",
+      "adaptive",
+      "--handoff-max",
+      "88",
+      "--goal",
+      "2048",
+      "--seconds",
+      "9600",
+      "--attempt-seconds",
+      "720",
+      "--out",
+      "runs"
+    ],
+    "seconds": 10000,
+    "deps": "runtime",
+    "native": false,
+    "outputs": [
+      "runs"
+    ]
+  },
+  {
+    "id": "DB10",
+    "sha": "1c04254a6fa5c4534ad44a350d13b74be4c2a5e1",
+    "scope": "periodic Taylor shells and infinite-tail bound for specified datum",
+    "args": [
+      "research/challenges/ns_db10_taylor_shells.py",
+      "--method",
+      "shell",
+      "--case",
+      "cyclic",
+      "--ratio",
+      "3",
+      "--K",
+      "6",
+      "--L",
+      "8",
+      "--orders",
+      "5",
+      "--H",
+      "128"
+    ],
+    "seconds": 5000,
+    "deps": "numeric-exact",
+    "native": false,
+    "outputs": [
+      "ns_db10.json"
+    ]
+  },
+  {
+    "id": "SELF-ATTENUATION",
+    "sha": "296a3f72674606956f58af8194101c0b483b1472",
+    "scope": "numerical signed feedback diagnostic, not proof",
+    "args": [
+      "research/challenges/ns_self_attenuation.py",
+      "--case",
+      "irs",
+      "--n",
+      "32",
+      "--dt",
+      "0.001",
+      "--out",
+      "runs"
+    ],
+    "seconds": 1500,
+    "deps": "numeric",
+    "native": false,
+    "outputs": [
+      "runs"
+    ]
+  },
+  {
+    "id": "MHD-HARM",
+    "sha": "d2f6a91ed915486053375c895c95d650e9fd29f0",
+    "scope": "MHD numerical analogy only, not unforced NS theorem",
+    "args": [
+      "research/challenges/ns_mhd_harmonic.py",
+      "--case",
+      "cyclic",
+      "--direction",
+      "axial",
+      "--out",
+      "runs"
+    ],
+    "seconds": 8500,
+    "deps": "numeric",
+    "native": false,
+    "outputs": [
+      "runs"
+    ]
+  },
+  {
+    "id": "CROSS-THEORY",
+    "sha": "5f13f354ffd9e3e0487ca2c2a604df1a6217a354",
+    "scope": "conditional exact real necessary conditions; no continuum existence",
+    "args": [
+      "research/challenges/ns_sat_cross_theory02.py",
+      "--out",
+      "ns_cross_results"
+    ],
+    "seconds": 600,
+    "deps": "none",
+    "native": true,
+    "outputs": [
+      "ns_cross_results"
+    ]
+  },
+  {
+    "id": "SAT-REAL05",
+    "sha": "f86afcecf8e78d2ca6a94a0c43c78d0ea67b6798",
+    "scope": "continuous linear pointwise theory; SAT relaxation is not PDE existence",
+    "args": [
+      "research/challenges/ns_sat_dynamics05.py",
+      "--out",
+      "ns05_results"
+    ],
+    "seconds": 600,
+    "deps": "none",
+    "native": true,
+    "outputs": [
+      "ns05_results"
+    ]
+  },
+  {
+    "id": "SAT-HOLDOUT04-0",
+    "sha": "4ae05914be878ba040524010727125cfcd98ac1e",
+    "scope": "one exact finite holdout shard; no aggregate or universal UNSAT",
+    "args": [
+      "research/challenges/ns_sat_dynamics04.py",
+      "--out",
+      "ns04_results",
+      "--shard",
+      "0"
+    ],
+    "seconds": 2400,
+    "deps": "none",
+    "native": true,
+    "outputs": [
+      "ns04_results"
+    ]
+  },
+  {
+    "id": "SAT-HOLDOUT04-1",
+    "sha": "4ae05914be878ba040524010727125cfcd98ac1e",
+    "scope": "one exact finite holdout shard; no aggregate or universal UNSAT",
+    "args": [
+      "research/challenges/ns_sat_dynamics04.py",
+      "--out",
+      "ns04_results",
+      "--shard",
+      "1"
+    ],
+    "seconds": 2400,
+    "deps": "none",
+    "native": true,
+    "outputs": [
+      "ns04_results"
+    ]
+  },
+  {
+    "id": "SAT-HOLDOUT04-2",
+    "sha": "4ae05914be878ba040524010727125cfcd98ac1e",
+    "scope": "one exact finite holdout shard; no aggregate or universal UNSAT",
+    "args": [
+      "research/challenges/ns_sat_dynamics04.py",
+      "--out",
+      "ns04_results",
+      "--shard",
+      "2"
+    ],
+    "seconds": 2400,
+    "deps": "none",
+    "native": true,
+    "outputs": [
+      "ns04_results"
+    ]
+  },
+  {
+    "id": "SAT-HOLDOUT04-3",
+    "sha": "4ae05914be878ba040524010727125cfcd98ac1e",
+    "scope": "one exact finite holdout shard; no aggregate or universal UNSAT",
+    "args": [
+      "research/challenges/ns_sat_dynamics04.py",
+      "--out",
+      "ns04_results",
+      "--shard",
+      "3"
+    ],
+    "seconds": 2400,
+    "deps": "none",
+    "native": true,
+    "outputs": [
+      "ns04_results"
+    ]
+  },
+  {
+    "id": "DB11",
+    "sha": "f3e9605fe3c89004d76251a8e5a8c1f02203b21e",
+    "scope": "specific cyclic periodic datum, Taylor degree 6, exact continuation",
+    "args": [
+      "research/challenges/ns_db10_taylor_shells.py",
+      "--method",
+      "scalar",
+      "--case",
+      "cyclic",
+      "--ratio",
+      "3",
+      "--K",
+      "8",
+      "--L",
+      "10",
+      "--orders",
+      "6",
+      "--H",
+      "128",
+      "--T",
+      "1",
+      "--maxsteps",
+      "768"
+    ],
+    "seconds": 10000,
+    "deps": "numeric-exact",
+    "native": false,
+    "outputs": [
+      "ns_db10.json"
+    ]
+  },
+  {
+    "id": "IRS35",
+    "sha": "ec6c720645759a7137e61b26fb2e1083391964cc",
+    "scope": "specific periodic datum; reference and viscosity-informed residual search; no automatic certificate promotion",
+    "args": [
+      "research/challenges/irs35_physics_reference.py",
+      "--case",
+      "0",
+      "--matrix",
+      "2",
+      "--window",
+      "4",
+      "--degree",
+      "4",
+      "--limit",
+      "24",
+      "--grid",
+      "24",
+      "--policy",
+      "numeric",
+      "--cut",
+      "9",
+      "--extra",
+      "4",
+      "--goal",
+      "336",
+      "--out",
+      "runs",
+      "--seconds",
+      "4500"
+    ],
+    "seconds": 4800,
+    "deps": "runtime",
+    "native": false,
+    "outputs": [
+      "runs"
+    ]
+  },
+  {
+    "id": "OSC04",
+    "sha": "38731eafd4e5d778f1d96f42811c7ea608a1b8f8",
+    "scope": "periodic numerical diagnostic and conditional energy-clock lemma",
+    "args": [
+      "research/challenges/ns_osc04.py",
+      "--scale",
+      "4",
+      "--N",
+      "48",
+      "--H",
+      "1024",
+      "--T",
+      "3",
+      "--out",
+      "runs"
+    ],
+    "seconds": 5000,
+    "deps": "numeric",
+    "native": false,
+    "outputs": [
+      "runs"
+    ]
+  },
+  {
+    "id": "OSC06",
+    "sha": "d30f0ed21869b041d61176dbca1fb79c44c16441",
+    "scope": "forced phase response numerical only; not unforced NS",
+    "args": [
+      "research/challenges/ns_osc06.py",
+      "--frequency",
+      "1",
+      "--amplitude",
+      "16",
+      "--out",
+      "runs"
+    ],
+    "seconds": 8000,
+    "deps": "numeric",
+    "native": false,
+    "outputs": [
+      "runs"
+    ]
+  },
+  {
+    "id": "REALIZABILITY03",
+    "sha": "ec8430903d8fb27047c692ca5d86f0b7516ba873",
+    "scope": "exact periodic initial jet witnesses, conditional two-shell exclusions; R3 torque construction pending review",
+    "args": [
+      "research/challenges/ns_sat_realizability03.py",
+      "--out",
+      "ns_realizability_results"
+    ],
+    "seconds": 900,
+    "deps": "none",
+    "native": true,
+    "outputs": [
+      "ns_realizability_results"
+    ]
+  },
+  {
+    "id": "HARM04-BASE",
+    "sha": "bd8e1bcc64a5197cbc2cc793a69bb3d6f5e8c677",
+    "scope": "exact initial jet and conditional energy budgets; finite dealiased numerical trajectory, sampled SAT events only",
+    "args": [
+      "research/challenges/ns_sat_harmonic_feedback04.py",
+      "--out",
+      "ns_harmonic_feedback_results",
+      "--scale",
+      "1",
+      "--N",
+      "24",
+      "--H",
+      "1000",
+      "--case",
+      "two_shell",
+      "--T",
+      "0.6"
+    ],
+    "seconds": 1800,
+    "deps": "numeric",
+    "native": true,
+    "outputs": [
+      "ns_harmonic_feedback_results"
+    ]
+  },
+  {
+    "id": "HARM04-TIME",
+    "sha": "bd8e1bcc64a5197cbc2cc793a69bb3d6f5e8c677",
+    "scope": "exact initial jet and conditional energy budgets; finite dealiased numerical trajectory, sampled SAT events only",
+    "args": [
+      "research/challenges/ns_sat_harmonic_feedback04.py",
+      "--out",
+      "ns_harmonic_feedback_results",
+      "--scale",
+      "1",
+      "--N",
+      "24",
+      "--H",
+      "2000",
+      "--case",
+      "two_shell",
+      "--T",
+      "0.6"
+    ],
+    "seconds": 1800,
+    "deps": "numeric",
+    "native": true,
+    "outputs": [
+      "ns_harmonic_feedback_results"
+    ]
+  },
+  {
+    "id": "HARM04-SPACE",
+    "sha": "bd8e1bcc64a5197cbc2cc793a69bb3d6f5e8c677",
+    "scope": "exact initial jet and conditional energy budgets; finite dealiased numerical trajectory, sampled SAT events only",
+    "args": [
+      "research/challenges/ns_sat_harmonic_feedback04.py",
+      "--out",
+      "ns_harmonic_feedback_results",
+      "--scale",
+      "1",
+      "--N",
+      "32",
+      "--H",
+      "2000",
+      "--case",
+      "two_shell",
+      "--T",
+      "0.6"
+    ],
+    "seconds": 1800,
+    "deps": "numeric",
+    "native": true,
+    "outputs": [
+      "ns_harmonic_feedback_results"
+    ]
+  },
+  {
+    "id": "HARM04-STRONG",
+    "sha": "bd8e1bcc64a5197cbc2cc793a69bb3d6f5e8c677",
+    "scope": "exact initial jet and conditional energy budgets; finite dealiased numerical trajectory, sampled SAT events only",
+    "args": [
+      "research/challenges/ns_sat_harmonic_feedback04.py",
+      "--out",
+      "ns_harmonic_feedback_results",
+      "--scale",
+      "2",
+      "--N",
+      "32",
+      "--H",
+      "2000",
+      "--case",
+      "two_shell",
+      "--T",
+      "0.6"
+    ],
+    "seconds": 1800,
+    "deps": "numeric",
+    "native": true,
+    "outputs": [
+      "ns_harmonic_feedback_results"
+    ]
+  },
+  {
+    "id": "HARM04-REVERSE",
+    "sha": "bd8e1bcc64a5197cbc2cc793a69bb3d6f5e8c677",
+    "scope": "exact initial jet and conditional energy budgets; finite dealiased numerical trajectory, sampled SAT events only",
+    "args": [
+      "research/challenges/ns_sat_harmonic_feedback04.py",
+      "--out",
+      "ns_harmonic_feedback_results",
+      "--scale",
+      "-1",
+      "--N",
+      "32",
+      "--H",
+      "2000",
+      "--case",
+      "two_shell",
+      "--T",
+      "0.6"
+    ],
+    "seconds": 1800,
+    "deps": "numeric",
+    "native": true,
+    "outputs": [
+      "ns_harmonic_feedback_results"
+    ]
+  },
+  {
+    "id": "HARM04-WEAK",
+    "sha": "bd8e1bcc64a5197cbc2cc793a69bb3d6f5e8c677",
+    "scope": "exact initial jet and conditional energy budgets; finite dealiased numerical trajectory, sampled SAT events only",
+    "args": [
+      "research/challenges/ns_sat_harmonic_feedback04.py",
+      "--out",
+      "ns_harmonic_feedback_results",
+      "--scale",
+      "1/4",
+      "--N",
+      "24",
+      "--H",
+      "1000",
+      "--case",
+      "two_shell",
+      "--T",
+      "0.6"
+    ],
+    "seconds": 1800,
+    "deps": "numeric",
+    "native": true,
+    "outputs": [
+      "ns_harmonic_feedback_results"
+    ]
+  },
+  {
+    "id": "HARM04-SUBTHRESHOLD",
+    "sha": "bd8e1bcc64a5197cbc2cc793a69bb3d6f5e8c677",
+    "scope": "exact initial jet and conditional energy budgets; finite dealiased numerical trajectory, sampled SAT events only",
+    "args": [
+      "research/challenges/ns_sat_harmonic_feedback04.py",
+      "--out",
+      "ns_harmonic_feedback_results",
+      "--scale",
+      "1/16",
+      "--N",
+      "24",
+      "--H",
+      "1000",
+      "--case",
+      "two_shell",
+      "--T",
+      "0.6"
+    ],
+    "seconds": 1800,
+    "deps": "numeric",
+    "native": true,
+    "outputs": [
+      "ns_harmonic_feedback_results"
+    ]
+  },
+  {
+    "id": "HARM04-SHEAR",
+    "sha": "bd8e1bcc64a5197cbc2cc793a69bb3d6f5e8c677",
+    "scope": "exact initial jet and conditional energy budgets; finite dealiased numerical trajectory, sampled SAT events only",
+    "args": [
+      "research/challenges/ns_sat_harmonic_feedback04.py",
+      "--out",
+      "ns_harmonic_feedback_results",
+      "--scale",
+      "1",
+      "--N",
+      "24",
+      "--H",
+      "1000",
+      "--case",
+      "shear",
+      "--T",
+      "0.6"
+    ],
+    "seconds": 1800,
+    "deps": "numeric",
+    "native": true,
+    "outputs": [
+      "ns_harmonic_feedback_results"
+    ]
+  },
+  {
+    "id": "RELATION-GATE05",
+    "sha": "4ff4f09ddd124c0ebef19a2dede46a7005501e4e",
+    "scope": "typed scoped real entailment; exact two-shell initial rates and fixed-cutoff smooth interval flux bounds",
+    "args": [
+      "research/challenges/ns_sat_relation_gate05.py",
+      "--out",
+      "ns_relation_gate_results"
+    ],
+    "seconds": 900,
+    "deps": "none",
+    "native": true,
+    "outputs": [
+      "ns_relation_gate_results"
+    ]
+  },
+  {
+    "id": "DB06-CONTROL",
+    "sha": "b4ffb208ed4d2bd139943a61b4973546bd8a57a6",
+    "scope": "DB11 full rational Taylor residual, shell caps and infinite Fourier tail; finite prefix for specified T3 data",
+    "args": [
+      "research/challenges/ns_sat_db_continuation06.py",
+      "--out",
+      "ns_db_gate_results",
+      "--case",
+      "cyclic",
+      "--ratio",
+      "1/2",
+      "--K",
+      "3",
+      "--L",
+      "4",
+      "--H",
+      "128",
+      "--orders",
+      "3,4",
+      "--maxsteps",
+      "8"
+    ],
+    "seconds": 3600,
+    "deps": "numeric-exact",
+    "native": true,
+    "outputs": [
+      "ns_db_gate_results"
+    ]
+  },
+  {
+    "id": "DB06-CYCLIC",
+    "sha": "b4ffb208ed4d2bd139943a61b4973546bd8a57a6",
+    "scope": "DB11 full rational Taylor residual, shell caps and infinite Fourier tail; finite prefix for specified T3 data",
+    "args": [
+      "research/challenges/ns_sat_db_continuation06.py",
+      "--out",
+      "ns_db_gate_results",
+      "--case",
+      "cyclic",
+      "--ratio",
+      "3",
+      "--K",
+      "3",
+      "--L",
+      "4",
+      "--H",
+      "128",
+      "--orders",
+      "3,4",
+      "--maxsteps",
+      "8"
+    ],
+    "seconds": 3600,
+    "deps": "numeric-exact",
+    "native": true,
+    "outputs": [
+      "ns_db_gate_results"
+    ]
+  },
+  {
+    "id": "DB06-REFINE",
+    "sha": "b4ffb208ed4d2bd139943a61b4973546bd8a57a6",
+    "scope": "DB11 full rational Taylor residual, shell caps and infinite Fourier tail; finite prefix for specified T3 data",
+    "args": [
+      "research/challenges/ns_sat_db_continuation06.py",
+      "--out",
+      "ns_db_gate_results",
+      "--case",
+      "cyclic",
+      "--ratio",
+      "3",
+      "--K",
+      "4",
+      "--L",
+      "5",
+      "--H",
+      "256",
+      "--orders",
+      "4,5",
+      "--maxsteps",
+      "8"
+    ],
+    "seconds": 3600,
+    "deps": "numeric-exact",
+    "native": true,
+    "outputs": [
+      "ns_db_gate_results"
+    ]
+  },
+  {
+    "id": "IRS06-CONTROL",
+    "sha": "6a0b3bf5422639b279e5f67f37cd5e36f57d4e2b",
+    "scope": "IRS37 exact replay and native-gated H1 handoff; specified periodic datum only",
+    "args": [
+      "research/challenges/irs36_bulk_adaptive.py",
+      "--case",
+      "1",
+      "--route",
+      "control",
+      "--matrix",
+      "2",
+      "--window",
+      "8",
+      "--goal",
+      "8",
+      "--seconds",
+      "900",
+      "--attempt-seconds",
+      "240",
+      "--handoff-policy",
+      "adaptive",
+      "--out",
+      "runs"
+    ],
+    "seconds": 1200,
+    "deps": "runtime",
+    "native": true,
+    "outputs": [
+      "runs"
+    ]
+  },
+  {
+    "id": "IRS06-HARD",
+    "sha": "6a0b3bf5422639b279e5f67f37cd5e36f57d4e2b",
+    "scope": "IRS37 exact replay and native-gated H1 handoff; specified periodic datum only",
+    "args": [
+      "research/challenges/irs36_bulk_adaptive.py",
+      "--case",
+      "0",
+      "--route",
+      "taylor",
+      "--matrix",
+      "2",
+      "--window",
+      "8",
+      "--goal",
+      "4",
+      "--seconds",
+      "1500",
+      "--attempt-seconds",
+      "240",
+      "--handoff-policy",
+      "adaptive",
+      "--out",
+      "runs"
+    ],
+    "seconds": 1800,
+    "deps": "runtime",
+    "native": true,
+    "outputs": [
+      "runs"
+    ]
+  },
+  {
+    "id": "R3-COVER07-FIXED",
+    "sha": "314e348e1ffc1bd714ee83e530e6f4cecb7d0d81",
+    "scope": "R3 unforced Schwartz solenoidal Fourier packet neighborhoods; rational sufficient bound and finite native candidate selection; not global coverage",
+    "args": [
+      "research/challenges/ns_sat_r3_cover07.py",
+      "--out",
+      "ns_r3_cover07_results",
+      "--mode",
+      "fixed"
+    ],
+    "seconds": 1200,
+    "deps": "none",
+    "native": true,
+    "outputs": [
+      "ns_r3_cover07_results"
+    ]
+  },
+  {
+    "id": "R3-COVER07-BROADEN",
+    "sha": "314e348e1ffc1bd714ee83e530e6f4cecb7d0d81",
+    "scope": "R3 unforced Schwartz solenoidal Fourier packet neighborhoods; rational sufficient bound and finite native candidate selection; not global coverage",
+    "args": [
+      "research/challenges/ns_sat_r3_cover07.py",
+      "--out",
+      "ns_r3_cover07_results",
+      "--mode",
+      "broaden"
+    ],
+    "seconds": 1200,
+    "deps": "none",
+    "native": true,
+    "outputs": [
+      "ns_r3_cover07_results"
+    ]
+  },
+  {
+    "id": "R3-MULTIPACKET08-PAIR",
+    "sha": "cf400eca2e5813d94d04a4fc8b733e1fd3859499",
+    "scope": "Whole-space R3 finite collection of anisotropic Fourier packets; all directed cross residual bounds and strict bootstrap; finite SAT catalog only",
+    "args": [
+      "research/challenges/ns_sat_r3_multipacket08.py",
+      "--out",
+      "ns_r3_multipacket08_results",
+      "--group",
+      "pair"
+    ],
+    "seconds": 1800,
+    "deps": "none",
+    "native": true,
+    "outputs": [
+      "ns_r3_multipacket08_results"
+    ]
+  },
+  {
+    "id": "R3-MULTIPACKET08-TRIPLE",
+    "sha": "cf400eca2e5813d94d04a4fc8b733e1fd3859499",
+    "scope": "Whole-space R3 finite collection of anisotropic Fourier packets; all directed cross residual bounds and strict bootstrap; finite SAT catalog only",
+    "args": [
+      "research/challenges/ns_sat_r3_multipacket08.py",
+      "--out",
+      "ns_r3_multipacket08_results",
+      "--group",
+      "triple"
+    ],
+    "seconds": 1800,
+    "deps": "none",
+    "native": true,
+    "outputs": [
+      "ns_r3_multipacket08_results"
+    ]
+  },
+  {
+    "id": "R3-MULTIPACKET08-CONTROL",
+    "sha": "cf400eca2e5813d94d04a4fc8b733e1fd3859499",
+    "scope": "Whole-space R3 finite collection of anisotropic Fourier packets; all directed cross residual bounds and strict bootstrap; finite SAT catalog only",
+    "args": [
+      "research/challenges/ns_sat_r3_multipacket08.py",
+      "--out",
+      "ns_r3_multipacket08_results",
+      "--group",
+      "control"
+    ],
+    "seconds": 1800,
+    "deps": "none",
+    "native": true,
+    "outputs": [
+      "ns_r3_multipacket08_results"
+    ]
+  },
+  {
+    "id": "R3-DYADIC09-PAIR",
+    "sha": "c55fa119100fdd53b0aeeb87dd6c5ebadeeea44a",
+    "scope": "R3 whole-space full ordered multipacket residual, dyadic near-zero analytic bound and exact finite parameter comparison only",
+    "args": [
+      "research/challenges/ns_sat_r3_dyadic09.py",
+      "--out",
+      "ns_r3_dyadic09_results",
+      "--group",
+      "pair"
+    ],
+    "seconds": 1800,
+    "deps": "none",
+    "native": true,
+    "outputs": [
+      "ns_r3_dyadic09_results"
+    ]
+  },
+  {
+    "id": "R3-DYADIC09-TRIPLE",
+    "sha": "c55fa119100fdd53b0aeeb87dd6c5ebadeeea44a",
+    "scope": "R3 whole-space full ordered multipacket residual, dyadic near-zero analytic bound and exact finite parameter comparison only",
+    "args": [
+      "research/challenges/ns_sat_r3_dyadic09.py",
+      "--out",
+      "ns_r3_dyadic09_results",
+      "--group",
+      "triple"
+    ],
+    "seconds": 1800,
+    "deps": "none",
+    "native": true,
+    "outputs": [
+      "ns_r3_dyadic09_results"
+    ]
+  },
+  {
+    "id": "R3-DYADIC09-CONTROL",
+    "sha": "c55fa119100fdd53b0aeeb87dd6c5ebadeeea44a",
+    "scope": "R3 whole-space full ordered multipacket residual, dyadic near-zero analytic bound and exact finite parameter comparison only",
+    "args": [
+      "research/challenges/ns_sat_r3_dyadic09.py",
+      "--out",
+      "ns_r3_dyadic09_results",
+      "--group",
+      "control"
+    ],
+    "seconds": 1800,
+    "deps": "none",
+    "native": true,
+    "outputs": [
+      "ns_r3_dyadic09_results"
+    ]
+  },
+  {
+    "id": "R3-POLARIZED10-PAIR",
+    "sha": "545435fb3a3666696c5d3c8cad332fadf919d118",
+    "scope": "R3 unforced Schwartz solenoidal coordinate-polarized packets, complete cross interaction and weighted Duhamel sufficient bound; finite catalog only",
+    "args": [
+      "research/challenges/ns_sat_r3_polarized10.py",
+      "--out",
+      "ns_r3_polarized10_results",
+      "--group",
+      "pair"
+    ],
+    "seconds": 1800,
+    "deps": "none",
+    "native": true,
+    "outputs": [
+      "ns_r3_polarized10_results"
+    ]
+  },
+  {
+    "id": "R3-POLARIZED10-TRIPLE",
+    "sha": "545435fb3a3666696c5d3c8cad332fadf919d118",
+    "scope": "R3 unforced Schwartz solenoidal coordinate-polarized packets, complete cross interaction and weighted Duhamel sufficient bound; finite catalog only",
+    "args": [
+      "research/challenges/ns_sat_r3_polarized10.py",
+      "--out",
+      "ns_r3_polarized10_results",
+      "--group",
+      "triple"
+    ],
+    "seconds": 1800,
+    "deps": "none",
+    "native": true,
+    "outputs": [
+      "ns_r3_polarized10_results"
+    ]
+  },
+  {
+    "id": "R3-POLARIZED10-CONTROL",
+    "sha": "545435fb3a3666696c5d3c8cad332fadf919d118",
+    "scope": "R3 unforced Schwartz solenoidal coordinate-polarized packets, complete cross interaction and weighted Duhamel sufficient bound; finite catalog only",
+    "args": [
+      "research/challenges/ns_sat_r3_polarized10.py",
+      "--out",
+      "ns_r3_polarized10_results",
+      "--group",
+      "control"
+    ],
+    "seconds": 1800,
+    "deps": "none",
+    "native": true,
+    "outputs": [
+      "ns_r3_polarized10_results"
+    ]
+  },
+  {
+    "id": "R3-GEOMETRY15",
+    "sha": "58484458d11019694b07baf02c4f83e09cea00fc",
+    "scope": "Whole-space exact compact C3 solenoidal fixed-energy initial witnesses and conditional strain-geometric feedback; smooth extension subject to analytic review",
+    "args": [
+      "research/challenges/ns_sat_r3_geometry15.py",
+      "--out",
+      "ns_r3_geometry15_results"
+    ],
+    "seconds": 900,
+    "deps": "none",
+    "native": true,
+    "outputs": [
+      "ns_r3_geometry15_results"
+    ]
+  },
+  {
+    "id": "R3-STRAIN-TAIL16",
+    "sha": "caf7cc66cadb8f38f200778c413c341d4a1d4da1",
+    "scope": "Whole-space exact compact C3 initial strain eigenvalue excess-tail enclosures; conditional energy-clock and enstrophy continuation only, time-uniform tail UNKNOWN",
+    "args": [
+      "research/challenges/ns_sat_strain_tail16.py",
+      "--out",
+      "ns_r3_strain_tail16_results"
+    ],
+    "seconds": 1200,
+    "deps": "none",
+    "native": true,
+    "outputs": [
+      "ns_r3_strain_tail16_results"
+    ]
+  },
+  {
+    "id": "R3-DECOMPOSITION18",
+    "sha": "30526c02f83bb3b21c6ded97b68874f8eff43285",
+    "scope": "Whole-space explicit Hermitian projected Fourier atom envelopes, adaptive reference subsets and complete residual budgets; conditional time-uniform estimates, general-data coverage UNKNOWN",
+    "args": [
+      "research/challenges/ns_sat_adaptive_decomposition18.py",
+      "--out",
+      "ns_r3_decomposition18_results"
+    ],
+    "seconds": 1800,
+    "deps": "none",
+    "native": true,
+    "outputs": [
+      "ns_r3_decomposition18_results"
+    ]
+  },
+  {
+    "id": "R3-UNKNOWN19",
+    "sha": "ef9b66d1a351cc5c8d33040e15d99bfd8d20293d",
+    "scope": "Whole-space exact replay of three ORCH18 UNKNOWN descriptors; fractional heat references, strict remainder thresholds, conditional dynamic clock and analytic limitations of current envelope",
+    "args": [
+      "research/challenges/ns_sat_unknown_frontier19.py",
+      "--out",
+      "ns_r3_unknown19_results"
+    ],
+    "seconds": 2400,
+    "deps": "none",
+    "native": true,
+    "outputs": [
+      "ns_r3_unknown19_results"
+    ]
+  },
+  {
+    "id": "R3-HELICAL20",
+    "sha": "67a0711c552cf5ad13b9a8956a914cc04483b276",
+    "scope": "Whole-space radial helical shells, exact signed symmetrized defect and conditional continuation comparison; original UNKNOWN descriptors preserved",
+    "args": [
+      "research/challenges/ns_sat_signed_helical20.py",
+      "--out",
+      "ns_r3_helical20_results"
+    ],
+    "seconds": 2400,
+    "deps": "none",
+    "native": true,
+    "outputs": [
+      "ns_r3_helical20_results"
+    ]
+  },
+  {
+    "id": "R3-MIXED21",
+    "sha": "cec8f8b6775143994adf1847311ab71194095fe2",
+    "scope": "Whole-space explicit mixed-helicity cone-shell data, universal symmetrized projection cap, signed angular/radial residual and unchanged original UNKNOWN controls; conditional only",
+    "args": [
+      "research/challenges/ns_sat_mixed_helicity21.py",
+      "--out",
+      "ns_r3_mixed21_results"
+    ],
+    "seconds": 2400,
+    "deps": "none",
+    "native": true,
+    "outputs": [
+      "ns_r3_mixed21_results"
+    ]
+  },
+  {
+    "id": "R3-TIME22",
+    "sha": "07faef772cb5b790d742473077465c99673a138d",
+    "scope": "R3 explicit unchanged Fourier descriptors; stronger symmetrized perturbation, time-local heat and full carried-error handoff; conditional gradient clock, not actual vortex rotation",
+    "args": [
+      "research/challenges/ns_sat_time_adaptive22.py",
+      "--out",
+      "ns_r3_time22_results"
+    ],
+    "seconds": 2400,
+    "deps": "none",
+    "native": true,
+    "outputs": [
+      "ns_r3_time22_results"
+    ]
+  },
+  {
+    "id": "R3-NONLINEAR23",
+    "sha": "4b26a7df2f581630bdf874856a8ba5ab219e7990",
+    "scope": "R3 unchanged Fourier descriptors; finite nonlinear Picard reference, full residual and no-reset correction handoffs; conditional curl error/gradient clocks, not observed orientation",
+    "args": [
+      "research/challenges/ns_sat_nonlinear_reference23.py",
+      "--out",
+      "ns_r3_nonlinear23_results"
+    ],
+    "seconds": 3600,
+    "deps": "none",
+    "native": true,
+    "outputs": [
+      "ns_r3_nonlinear23_results"
+    ]
+  },
+  {
+    "id": "T3-SIGNED-PREFIX26",
+    "sha": "a8522c3c57277014758c6b0e86df971d9054d010",
+    "scope": "Exact periodic initial-jet signed enstrophy prefix candidate selection and finite refined temporal diagnostics; no R3 or continuum proof",
+    "args": [
+      "research/challenges/ns_sat_signed_prefix26.py",
+      "--out",
+      "ns_signed_prefix26_results"
+    ],
+    "seconds": 1800,
+    "deps": "numeric",
+    "native": true,
+    "outputs": [
+      "ns_signed_prefix26_results"
+    ]
+  },
+  {
+    "id": "R3-COMMON-RATE27",
+    "sha": "f0310fe7ff121d599621d8c131b004c16aa4ecdd",
+    "scope": "R3 single heat packet full residual common-rate integrating factor; exact paired perturbation radius and support audit; conditional only",
+    "args": [
+      "research/challenges/ns_sat_r3_common_rate27.py",
+      "--out",
+      "ns_r3_common_rate27_results"
+    ],
+    "seconds": 1800,
+    "deps": "none",
+    "native": true,
+    "outputs": [
+      "ns_r3_common_rate27_results"
+    ]
+  },
+  {
+    "id": "R3-RESOLVENT26",
+    "sha": "6fc3bfbfc4a1602ee83d980647461cfe75bf2ef5",
+    "scope": "R3 unchanged Fourier descriptor envelopes, complete frequency-resolved Duhamel Picard residual and error handoff; conditional gradient clock",
+    "args": [
+      "research/challenges/ns_sat_resolvent26.py",
+      "--out",
+      "ns_r3_resolvent26_results"
+    ],
+    "seconds": 3600,
+    "deps": "none",
+    "native": true,
+    "outputs": [
+      "ns_r3_resolvent26_results"
+    ]
+  },
+  {
+    "id": "R3-GRAND01",
+    "sha": "6e2844e6dd03d1c77a1bd3b025bb60f43354e2ea",
+    "scope": "GRAND-01 R3 compact C3 initial fields, finite energy/enstrophy/helicity Lyapunov correction catalog; conditional scaling obstruction, no continuum theorem",
+    "args": [
+      "research/challenges/ns_sat_grand01.py",
+      "--out",
+      "ns_grand01_results"
+    ],
+    "seconds": 900,
+    "deps": "none",
+    "native": true,
+    "outputs": [
+      "ns_grand01_results"
+    ]
+  },
+  {
+    "id": "R3-GRAND02",
+    "sha": "d9f09411243553f1bffe16b8e464335b7c5e974d",
+    "scope": "GRAND-02 R3 exact compact C3 initial fields, same-energy multiscale vorticity derivative, finite Lyapunov correction catalog and conditional scaling obstruction; no continuum trajectory theorem",
+    "args": [
+      "research/challenges/ns_sat_grand02.py",
+      "--out",
+      "ns_grand02_results"
+    ],
+    "seconds": 900,
+    "deps": "none",
+    "native": true,
+    "outputs": [
+      "ns_grand02_results"
+    ]
+  },
+  {
+    "id": "R3-GRAND03",
+    "sha": "0fc94e1344a18b1d2e8bb1ec6b127727f6be0381",
+    "scope": "R3 exact compact C3 high-vorticity two-point direction coherence lower witnesses and fixed-energy concentration obstruction; conditional analytic route only",
+    "args": [
+      "research/challenges/ns_sat_grand03.py",
+      "--out",
+      "ns_grand03_results"
+    ],
+    "seconds": 1800,
+    "deps": "none",
+    "native": true,
+    "outputs": [
+      "ns_grand03_results"
+    ]
+  }
+]

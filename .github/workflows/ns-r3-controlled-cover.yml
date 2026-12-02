@@ -1,0 +1,28 @@
+name: NS-R3 controlled open neighborhoods
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/ns_r3_controlled_cover.py'
+      - 'research/challenges/NS_R3_CONTROLLED_COVER.md'
+      - '.github/workflows/ns-r3-controlled-cover.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  analytic-bounds:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Replay rational sufficient conditions and negative controls
+        run: python research/challenges/ns_r3_controlled_cover.py --out runs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ns-r3-controlled-cover
+          path: runs/

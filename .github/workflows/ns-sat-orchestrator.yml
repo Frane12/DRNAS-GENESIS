@@ -1,0 +1,268 @@
+name: NS-SAT research orchestrator
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/ns_sat_orchestrator.py'
+      - 'research/challenges/ns_sat_workers.json'
+      - 'research/challenges/ns_sat_cross_theory02.py'
+      - 'research/challenges/ns_sat_realizability03.py'
+      - 'research/challenges/ns_sat_harmonic_feedback04.py'
+      - 'research/challenges/ns_sat_relation_gate05.py'
+      - 'research/challenges/ns_sat_r3_cover07.py'
+      - 'research/challenges/NS_SAT_R3_COVER07.md'
+      - 'research/challenges/ns_sat_r3_multipacket08.py'
+      - 'research/challenges/NS_SAT_R3_MULTIPACKET08.md'
+      - 'research/challenges/ns_sat_r3_dyadic09.py'
+      - 'research/challenges/NS_SAT_R3_DYADIC09.md'
+      - 'research/challenges/ns_sat_r3_polarized10.py'
+      - 'research/challenges/NS_SAT_R3_POLARIZED10.md'
+      - 'research/challenges/ns_sat_sequence11.py'
+      - 'research/challenges/ns_sat_proof_chain11.py'
+      - 'research/challenges/NS_SAT_PROOF_CHAIN11.md'
+      - 'research/challenges/ns_sat_live_graph12.py'
+      - 'research/challenges/NS_SAT_LIVE_GRAPH12.md'
+      - 'research/challenges/ns_sat_temporal_graph13.py'
+      - 'research/challenges/NS_SAT_TEMPORAL_GRAPH13.md'
+      - 'research/challenges/ns_sat_feedback_clock14.py'
+      - 'research/challenges/NS_SAT_FEEDBACK_CLOCK14.md'
+      - 'research/challenges/ns_sat_r3_geometry15.py'
+      - 'research/challenges/NS_SAT_R3_GEOMETRY15.md'
+      - 'research/challenges/ns_sat_strain_tail16.py'
+      - 'research/challenges/NS_SAT_STRAIN_TAIL16.md'
+      - 'research/challenges/ns_sat_dynamic_clock17.py'
+      - 'research/challenges/NS_SAT_DYNAMIC_CLOCK17.md'
+      - 'research/challenges/ns_sat_adaptive_decomposition18.py'
+      - 'research/challenges/NS_SAT_ADAPTIVE_DECOMPOSITION18.md'
+      - 'research/challenges/ns_sat_unknown_frontier19.py'
+      - 'research/challenges/NS_SAT_UNKNOWN_FRONTIER19.md'
+      - 'research/challenges/ns_sat_signed_helical20.py'
+      - 'research/challenges/NS_SAT_SIGNED_HELICAL20.md'
+      - 'research/challenges/ns_sat_mixed_helicity21.py'
+      - 'research/challenges/NS_SAT_MIXED_HELICITY21.md'
+      - 'research/challenges/ns_sat_time_adaptive22.py'
+      - 'research/challenges/NS_SAT_TIME_ADAPTIVE22.md'
+      - 'research/challenges/ns_sat_autonomous23.py'
+      - 'research/challenges/ns_sat_autonomous24.py'
+      - 'research/challenges/ns_sat_autonomous25.py'
+      - 'research/challenges/test_ns_sat_autonomous25.py'
+      - 'research/challenges/NS_SAT_AUTONOMOUS25.md'
+      - 'research/challenges/test_ns_sat_autonomous24.py'
+      - 'research/challenges/NS_SAT_AUTONOMOUS24.md'
+      - 'research/challenges/NS_SAT_AUTONOMOUS23.md'
+      - 'research/challenges/ns_sat_signed_prefix26.py'
+      - 'research/challenges/ns_sat_nonlinear_reference23.py'
+      - 'research/challenges/NS_SAT_NONLINEAR_REFERENCE23.md'
+      - 'research/challenges/ns_sat_r3_common_rate27.py'
+      - 'research/challenges/NS_R3_COMMON_RATE27.md'
+      - 'research/challenges/ns_sat_grand01.py'
+      - 'research/challenges/NS_GRAND01.md'
+      - 'research/challenges/ns_sat_grand02.py'
+      - 'research/challenges/NS_GRAND02.md'
+      - 'research/challenges/ns_sat_grand03.py'
+      - 'research/challenges/NS_GRAND03_DIRECTION.md'
+      - 'research/challenges/ns_sat_resolvent26.py'
+      - 'research/challenges/NS_SAT_RESOLVENT26.md'
+      - '.github/workflows/ns-sat-orchestrator.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ns-sat-orchestrator-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  proof_chain:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y libssl-dev libboost-dev
+      - run: bash runtime/core/build.sh
+      - name: Replay scoped SAT proof messages in dependency order
+        run: python research/challenges/ns_sat_proof_chain11.py --out ns_proof_chain11_results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ns-proof-chain11-evidence
+          path: ns_proof_chain11_results/
+          if-no-files-found: warn
+          retention-days: 30
+  orchestrate:
+    needs: proof_chain
+    # On a PR, independent worker regressions still run after a broken proof
+    # chain. No proof receipts are imported by these jobs; the PR stays red.
+    # Scheduled/main execution remains gated by successful proof regression.
+    if: ${{ !cancelled() && (needs.proof_chain.result == 'success' || (github.event_name == 'pull_request' && needs.proof_chain.result == 'failure')) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 210
+    strategy:
+      fail-fast: false
+      matrix:
+        worker: ${{ fromJSON(github.event_name == 'pull_request' && '["T3-SIGNED-PREFIX26","R3-COMMON-RATE27","R3-RESOLVENT26","R3-GRAND01","R3-GRAND02","R3-GRAND03"]' || '["AUTO"]') }}
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y libssl-dev libboost-dev
+      - run: bash runtime/core/build.sh
+      - name: Restore last scheduling ledger (not proof)
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p prior
+          ids=$(gh run list --workflow ns-sat-orchestrator.yml --branch main --status completed --limit 20 --json databaseId --jq '.[].databaseId')
+          for id in $ids; do
+            if gh run download "$id" --name ns-orchestrator-evidence --dir prior; then
+              if test -f prior/ledger.json; then break; fi
+            fi
+          done
+      - name: Native SAT selection and contradictory control
+        id: plan
+        run: |
+          set -euo pipefail
+          args=(--sequence)
+          if test -f prior/ledger.json; then args+=(--prior prior/ledger.json); fi
+          if test "${{ github.event_name }}" = pull_request; then args+=(--only "${{ matrix.worker }}"); fi
+          python research/challenges/ns_sat_orchestrator.py plan --out ns_orchestrator_results --github-output "$GITHUB_OUTPUT" "${args[@]}"
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.plan.outputs.ref }}
+          path: worker
+          persist-credentials: false
+      - name: Execute only the SAT-authorized pinned worker
+        run: python research/challenges/ns_sat_orchestrator.py execute --out ns_orchestrator_results --worker worker
+      - name: Replay actual R3 worker output into conditional proof graph
+        if: ${{ success() && needs.proof_chain.result == 'success' && startsWith(steps.plan.outputs.id, 'R3-POLARIZED10-') }}
+        run: python research/challenges/ns_sat_live_graph12.py --orchestrator-dir ns_orchestrator_results --worker worker --out ns_orchestrator_results/live-proof-graph
+      - name: Replay live R3 evidence into dynamic strain-clock graph
+        if: ${{ success() && needs.proof_chain.result == 'success' && startsWith(steps.plan.outputs.id, 'R3-POLARIZED10-') }}
+        run: python research/challenges/ns_sat_dynamic_clock17.py --orchestrator-dir ns_orchestrator_results --worker worker --live-graph ns_orchestrator_results/live-proof-graph --out ns_orchestrator_results/dynamic-clock-graph
+      - name: Replay actual Taylor and IRS evidence into temporal proof graph
+        if: ${{ success() && needs.proof_chain.result == 'success' && (startsWith(steps.plan.outputs.id, 'DB06-') || startsWith(steps.plan.outputs.id, 'IRS06-')) }}
+        env:
+          SELECTED_ROUTE: ${{ steps.plan.outputs.id }}
+        run: |
+          set -euo pipefail
+          args=()
+          if [[ "$SELECTED_ROUTE" == IRS06-* ]]; then args+=(--feedback-out ns_orchestrator_results/feedback-proof-graph); fi
+          python research/challenges/ns_sat_temporal_graph13.py --orchestrator-dir ns_orchestrator_results --worker worker --out ns_orchestrator_results/temporal-proof-graph "${args[@]}"
+      - name: Report exact research verdicts and research communication
+        if: always()
+        run: |
+          if test -f ns_orchestrator_results/communication.json; then cat ns_orchestrator_results/communication.json; fi
+          if test -f ns_orchestrator_results/worker.log; then
+            grep -E '^NS_(ORCH03|ORCH04|ORCH05|ORCH06|ORCH07|ORCH08|ORCH09|ORCH10|ORCH15|ORCH16|ORCH18|ORCH19|ORCH20|ORCH21|ORCH22|ORCH23|ORCH24|ORCH26|CROSS|05)_(SUMMARY|FIELD|WITNESS|CONDITIONAL|SAMPLED|RELATION|DB_STEP|DB_SUMMARY|IRS_GATE|R3)' ns_orchestrator_results/worker.log || true
+            grep -E '^NS_R3_COMMON_RATE_(CASE|SUMMARY)' ns_orchestrator_results/worker.log || true
+            grep -E '^NS_GRAND0[123]_SUMMARY' ns_orchestrator_results/worker.log || true
+            grep -E '^IRS36_(SUMMARY|PATCH)' ns_orchestrator_results/worker.log || true
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.worker == 'AUTO' && 'ns-orchestrator-evidence' || format('ns-orchestrator-evidence-{0}', matrix.worker) }}
+          path: ns_orchestrator_results/
+          if-no-files-found: warn
+          retention-days: 30
+
+  autonomous_research:
+    needs: proof_chain
+    if: needs.proof_chain.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y libssl-dev libboost-dev
+      - run: bash runtime/core/build.sh
+      - name: Validate controller syntax
+        run: python -m py_compile research/challenges/ns_sat_autonomous23.py research/challenges/ns_sat_autonomous24.py research/challenges/ns_sat_autonomous25.py
+      - name: Restore last successful autonomous scheduling memory
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p auto_prior
+          ids=$(gh run list --workflow ns-sat-orchestrator.yml --branch main --status completed --limit 30 --json databaseId --jq '.[].databaseId')
+          for id in $ids; do
+            mkdir -p "auto_prior/$id"
+            if gh run download "$id" --name ns-autonomous-research-memory --dir "auto_prior/$id"; then
+              if test -f "auto_prior/$id/memory.json"; then
+                cp "auto_prior/$id/memory.json" auto_prior/memory.json
+                echo "Restoring autonomous scheduling checkpoint from $id"
+                break
+              fi
+            fi
+          done
+          if ! test -f auto_prior/memory.json; then echo "No prior checkpoint; bootstrap explicitly"; fi
+      - name: Check nonlinear handoff, checkpoint migration and utility boundaries
+        run: |
+          python research/challenges/test_ns_sat_autonomous24.py
+          python research/challenges/test_ns_sat_autonomous25.py
+      - name: Compare fixed, previous adaptive and balanced search with equal budgets
+        if: github.event_name == 'pull_request'
+        run: |
+          python research/challenges/ns_sat_autonomous25.py --benchmark --out auto_benchmark --steps 48 --budget-seconds 180
+          python research/challenges/ns_sat_autonomous25.py --out auto_out --prior auto_benchmark/balanced/memory.json --steps 6 --budget-seconds 90
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=json.loads(Path("auto_benchmark/balanced/memory.json").read_text())
+          q=json.loads(Path("auto_out/memory.json").read_text())
+          assert q["history"][:len(p["history"])]==p["history"]
+          assert len(q["history"])>len(p["history"])
+          assert len({x["task_id"] for x in q["history"]})==len(q["history"])
+          assert {x["native_admission"] for x in q["history"]}=={"SAT","UNSAT"}
+          print("NS_ORCH25_RESUME_VERIFIED",len(p["history"]),len(q["history"]))
+          PY
+      - name: Continue the autonomous research frontier
+        if: github.event_name != 'pull_request'
+        run: |
+          set -euo pipefail
+          args=()
+          if test -f auto_prior/memory.json; then
+            args+=(--prior auto_prior/memory.json)
+            schema=$(python -c 'import json; print(json.load(open("auto_prior/memory.json"))["schema"])')
+            if [[ "$schema" = DRNAS_NS_AUTONOMOUS_MEMORY23_V1 || "$schema" = DRNAS_NS_AUTONOMOUS_MEMORY24_V1 ]]; then args+=(--migrate); fi
+          fi
+          python research/challenges/ns_sat_autonomous25.py --out auto_out --steps 48 --budget-seconds 180 "${args[@]}"
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: ns-autonomous-research-memory
+          path: auto_out/memory.json
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ns-autonomous-research-evidence
+          path: |
+            auto_benchmark/
+            auto_out/
+          if-no-files-found: warn
+          retention-days: 30

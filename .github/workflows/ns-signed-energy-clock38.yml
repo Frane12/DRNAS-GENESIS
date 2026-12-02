@@ -1,0 +1,29 @@
+name: NS signed energy clock 38
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/ns_signed_energy_clock38.py'
+      - 'research/challenges/NS_SIGNED_ENERGY_CLOCK38.md'
+      - '.github/workflows/ns-signed-energy-clock38.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y libssl-dev libboost-dev
+      - run: bash runtime/core/build.sh
+      - run: python research/challenges/ns_signed_energy_clock38.py --out runs/clock38
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ns-clock38-exact
+          path: runs/clock38/
+          retention-days: 30
