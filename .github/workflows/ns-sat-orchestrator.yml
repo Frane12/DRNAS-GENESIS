@@ -53,6 +53,8 @@ on:
       - 'research/challenges/ns_sat_nonlinear_reference23.py'
       - 'research/challenges/NS_SAT_NONLINEAR_REFERENCE23.md'
       - 'research/challenges/ns_sat_r3_common_rate27.py'
+      - 'research/challenges/ns_sat_r3_taylor_clock35.py'
+      - 'research/challenges/NS_R3_TAYLOR_CLOCK35.md'
       - 'research/challenges/NS_R3_COMMON_RATE27.md'
       - 'research/challenges/ns_sat_grand01.py'
       - 'research/challenges/NS_GRAND01.md'
@@ -105,7 +107,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        worker: ${{ fromJSON(github.event_name == 'pull_request' && '["T3-SIGNED-PREFIX26","R3-COMMON-RATE27","R3-RESOLVENT26","R3-GRAND01","R3-GRAND02","R3-GRAND03"]' || '["AUTO"]') }}
+        worker: ${{ fromJSON(github.event_name == 'pull_request' && '["R3-TAYLOR-CLOCK35"]' || '["AUTO"]') }}
     env:
       OMP_NUM_THREADS: '1'
       OPENBLAS_NUM_THREADS: '1'
