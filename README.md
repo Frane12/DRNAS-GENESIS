@@ -6,6 +6,16 @@ Projekt Frane Drnas · DRNAS Scientific Library
 
 > Maksimalna sloboda istraživanja, maksimalna strogost prihvaćanja rezultata.
 
+## Tri temeljna stupa DRNAS-a
+
+> GENESIS neka istražuje što je moguće.
+>
+> NON-HALLUCINATION neka provjerava što je istinito.
+>
+> EVANGELIUM neka ograničava ono što može ugroziti čovjeka.
+
+EVANGELIUM je zaseban sigurnosni pilot. Znanstvena valjanost i sigurnosno dopuštenje nisu ista odluka. [Politika, testovi i granice zaštite](safety/README.md). Pilot još nije produkcijska granica svih izvršnih ulaza.
+
 ## Uvod
 
 Istraživačko pitanje postaje računalni zadatak tek kada su jasno određeni matematički objekt, domena, pretpostavke i kriterij provjere. DRNAS povezuje strukturne metode razvijene u SAT istraživanju s operatorskom matematikom, simboličkim izvodima i fizikalnim modelima. Sustav nastoji generirati kandidate, tražiti njihove slabe točke, provjeravati certifikate i sačuvati provjereno znanje za ponovnu uporabu.
