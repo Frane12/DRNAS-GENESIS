@@ -1,0 +1,25 @@
+name: NS-SAT DYNAMICS03 autonomous Taylor-jet discovery
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/ns_sat_dynamics03.py'
+      - '.github/workflows/ns-sat-dynamics03.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-discovery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update && sudo apt-get install -y libssl-dev libboost-dev
+      - run: bash runtime/core/build.sh
+      - run: python3 research/challenges/ns_sat_dynamics03.py --out ns03_results --train 48 --holdout 24
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ns03-discovery-evidence
+          path: ns03_results/
