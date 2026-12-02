@@ -107,7 +107,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        worker: ${{ fromJSON(github.event_name == 'pull_request' && '["R3-TAYLOR-CLOCK35"]' || '["AUTO"]') }}
+        worker: ${{ fromJSON(github.event_name == 'pull_request' && '["T3-SIGNED-PREFIX26","R3-COMMON-RATE27","R3-RESOLVENT26","R3-GRAND01","R3-GRAND02","R3-GRAND03","R3-TAYLOR-CLOCK35"]' || '["AUTO"]') }}
     env:
       OMP_NUM_THREADS: '1'
       OPENBLAS_NUM_THREADS: '1'
