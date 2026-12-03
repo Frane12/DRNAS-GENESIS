@@ -1,0 +1,73 @@
+name: NS SPATIAL48
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/ns_spatial48.py'
+      - 'research/challenges/NS_SPATIAL48.md'
+      - '.github/workflows/ns-spatial48.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  spatial:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - tag: r8-p4
+            artifact: h0001
+            mode: snapshot
+            r: 8
+            p: 4
+          - tag: r12-p4
+            artifact: h0001
+            mode: snapshot
+            r: 12
+            p: 4
+          - tag: r12-p6
+            artifact: h0001
+            mode: snapshot
+            r: 12
+            p: 6
+          - tag: r18-periodic
+            artifact: h0001
+            mode: snapshot
+            r: 18
+            p: 0
+          - tag: slab-h001
+            artifact: h001
+            mode: slab
+            r: 12
+            p: 4
+          - tag: slab-h01
+            artifact: h01
+            mode: slab
+            r: 12
+            p: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 gmpy2
+      - uses: actions/download-artifact@v4
+        with:
+          name: ns-nonlinear-taylor47-${{ matrix.artifact }}
+          run-id: 47082652712
+          github-token: ${{ github.token }}
+          path: taylor47-input
+      - run: |
+          set -euo pipefail
+          python research/challenges/ns_spatial48.py --mode ${{ matrix.mode }} --r ${{ matrix.r }} --p ${{ matrix.p }} --grid 32 --controls taylor47-input/potential_controls.npz --receipt taylor47-input/summary.json --out runs/spatial48
+        env:
+          OPENBLAS_NUM_THREADS: 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ns-spatial48-${{ matrix.tag }}
+          path: runs/spatial48/
+          retention-days: 30
