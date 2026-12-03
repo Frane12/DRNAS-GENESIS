@@ -77,7 +77,13 @@ def from_row(row):
           B0*eps+(B0-1)*fn/k,
           B1*eps+(B1-1)*fn/k1)
     need(type(row["j"]) is int and 4<=row["j"]<=2048 and m>0 and eps>0,"packet")
-    return bound(nu,b,a,eps,q,k,k1,fn,m*(1+F(1,2**(2*row["j"]))))
+    mass=m*(1+F(1,2**(2*row["j"])))
+    result=bound(nu,b,a,eps,q,k,k1,fn,mass)
+    # This additional arithmetic proposal does not change the pinned
+    # row, original radius, original native decision or ledger.
+    from ns_sat_r3_marginal_integral42 import occupation_refine
+    result["refined_occupation"]=occupation_refine(nu,b,a,eps,q,k,k1,fn,mass)
+    return result
 
 def replay(out, worker, case_index, ledger_sha):
     # Fail closed on shallow history, stale parent, or unreviewed integration.
