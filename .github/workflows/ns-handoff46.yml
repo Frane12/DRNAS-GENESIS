@@ -1,0 +1,59 @@
+name: NS HANDOFF46
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/ns_handoff46.py'
+      - 'research/challenges/NS_HANDOFF46.md'
+      - '.github/workflows/ns-handoff46.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  handoff:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - mode: forward
+            tag: early
+          - mode: backward
+            tag: late
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 gmpy2
+      - uses: actions/download-artifact@v4
+        with:
+          name: ns-cert43-trajectory-n64-L16
+          run-id: 47067801461
+          github-token: ${{ github.token }}
+          path: cert43-input
+      - uses: actions/download-artifact@v4
+        with:
+          name: ns-residual44-${{ matrix.tag }}
+          run-id: 47069420502
+          github-token: ${{ github.token }}
+          path: residual44-input
+      - uses: actions/download-artifact@v4
+        with:
+          name: ns-stability45-${{ matrix.tag }}
+          run-id: 47071326083
+          github-token: ${{ github.token }}
+          path: stability45-input
+      - run: |
+          set -euo pipefail
+          python research/challenges/ns_handoff46.py --mode ${{ matrix.mode }} --trajectory cert43-input --residual residual44-input/summary.json --stability stability45-input/summary.json --out runs/handoff46
+        env:
+          OPENBLAS_NUM_THREADS: 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ns-handoff46-${{ matrix.mode }}
+          path: runs/handoff46/
+          retention-days: 30
