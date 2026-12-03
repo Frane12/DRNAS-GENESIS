@@ -1,0 +1,30 @@
+name: NS record cutoff 30
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/ns_record_cutoff30.py'
+      - 'research/challenges/NS_RECORD_CUTOFF30.md'
+      - '.github/workflows/ns-record-cutoff30.yml'
+permissions:
+  contents: read
+jobs:
+  record-ledger:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y libssl-dev libboost-dev
+      - run: bash runtime/core/build.sh
+      - run: python research/challenges/ns_record_cutoff30.py --out runs/record30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ns-record30-evidence
+          path: runs/record30/
+          if-no-files-found: warn
+          retention-days: 30

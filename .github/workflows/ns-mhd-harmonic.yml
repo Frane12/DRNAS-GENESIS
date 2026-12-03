@@ -1,0 +1,73 @@
+name: NS-MHD-HARM harmonic phase and resonance tests
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/ns_mhd_harmonic.py'
+      - '.github/workflows/ns-mhd-harmonic.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  harmonic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [cyclic, asymmetric]
+        direction: [axial, diag, tilt, near]
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - run: python -m py_compile research/challenges/ns_mhd_harmonic.py
+      - name: Phase resonance partition and refined MHD evolution
+        run: python research/challenges/ns_mhd_harmonic.py --case ${{ matrix.case }} --direction ${{ matrix.direction }} --out runs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: HARM-${{ matrix.case }}-${{ matrix.direction }}
+          path: runs/
+  collect:
+    if: always()
+    needs: harmonic
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: HARM-*
+          path: results
+      - name: Collect and compare fixed amplitude cases
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          rows=[json.loads(p.read_text()) for p in sorted(Path('results').glob('*/summary.json'))]
+          comparisons=[]
+          for case in ('cyclic','asymmetric'):
+              ref=next((r for r in rows if r['case']==case and r['direction']=='axial'),None)
+              if not ref:continue
+              for r in rows:
+                  if r['case']!=case:continue
+                  x,y=r['fine'],ref['fine']
+                  comparisons.append(dict(case=case,direction=r['direction'],
+                    peak_ratio=x['peak_M']/y['peak_M'],integral_ratio=x['BKM_sampled']/y['BKM_sampled'],
+                    triad_norms=x['triad_integrals'],zero_energy=x['peak_zero_energy'],
+                    dephasing=x['fundamental_dephasing'],peak_current=x['peak_current'],
+                    paired_resolved=r['convergence_status']==ref['convergence_status']=='NUMERICALLY_RESOLVED_ON_TESTED_GRIDS'))
+          report=dict(expected=8,completed=len(rows),universal_regularity="UNKNOWN",comparisons=comparisons,rows=rows)
+          Path('campaign_summary.json').write_text(json.dumps(report,indent=2))
+          print(json.dumps(report,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: HARM-summary
+          path: campaign_summary.json

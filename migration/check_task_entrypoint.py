@@ -1421,6 +1421,766 @@ class TaskEntrypointTests(unittest.TestCase):
                 self.assertFalse(self.assess("navier_stokes",tasks[row["index"]],bad))
 
 
+    def test_irs_09_adaptive_cap(self):
+        from fractions import Fraction as Q
+        source=ROOT/"research/challenges/DRNAS_IRS_09_ADAPTIVE.json"
+        tasks=json.loads(source.read_text())["task"]["tasks"]
+        sys.path.insert(0,str(RUNTIME/"core"))
+        try:
+            from integration import ns62
+            A2,B=ns62.adaptive_constants(0)
+            self.assertEqual(A2,0)
+            self.assertTrue(4<B<5)
+            self.assertIsNone(ns62.adaptive_parameters(Q(4),0))
+            # A cap beyond IRS-08 is permitted only with strict positive reserve.
+            self.assertIsNotNone(ns62.adaptive_step(Q(1,10),Q(0),Q(1,1024),Q(0),Q(0),Q(1,8),0))
+            self.assertIsNone(ns62.adaptive_step(Q(1,10),Q(0),Q(1,1024),Q(0),Q(0),Q(1,16),0))
+            self.assertIsNone(ns62.adaptive_step(Q(0),Q(0),None,Q(0),Q(0),Q(1,8),1))
+            print("DRNAS_IRS_09_CONSTANTS "+json.dumps({
+                "constants":[{"split":M,"low_A_squared":str(ns62.adaptive_constants(M)[0]),
+                               "high_B":str(ns62.adaptive_constants(M)[1])} for M in ns62.ADAPTIVE_SPLITS],
+                "scope":"Rational upper bounds for normalized Fourier Sobolev constants, with infinite tail."}),flush=True)
+        finally:
+            sys.path.pop(0)
+        with TemporaryDirectory() as directory:
+            proc=subprocess.run([sys.executable,str(ROOT/"drnas.py"),"--file",str(source),
+                                  "--seconds","360","--out",directory],
+                                 cwd=directory,capture_output=True,text=True,timeout=390)
+            self.assertEqual(proc.returncode,0,proc.stdout+proc.stderr)
+            result=json.loads(proc.stdout)
+            self.assertEqual(result["verdict"],"BATCH_RESULTS")
+            self.assertEqual(result["portfolio"]["pending"],[])
+            work=Path(result["local_work_directory"]);rows=[]
+            for item in sorted(result["portfolio"]["results"],key=lambda x:x["input_index"]):
+                i,r=item["input_index"],item["result"]
+                self.assertFalse(r["physical_validation"])
+                receipt=json.loads((work/f"item_{i:03}"/"result.json").read_text())
+                report=receipt.get("navier_stokes",{})
+                rows.append({"index":i,"verdict":r["verdict"],"reason":r.get("reason"),
+                             "elapsed_s":r.get("elapsed_s"),"attempts":report.get("attempts",[]),
+                             "claims":r["claims"]})
+            print("DRNAS_IRS_09_ADAPTIVE "+json.dumps({"rows":rows,"irs08_best_reached":"7/512",
+                 "scope":"Adaptive H1 sufficient continuation test with full tail required."}),
+                 flush=True)
+            self.assertEqual(len(rows),3)
+            for row in rows:self.assertIn(row["verdict"],("UNKNOWN","VERIFIED_CLAIMS"))
+            self.assertEqual(rows[2]["verdict"],"VERIFIED_CLAIMS",rows[2])
+            for row in rows:
+                if row["verdict"]!="VERIFIED_CLAIMS":continue
+                c=next(c["certificate"] for c in row["claims"] if c["claim"]=="NS_PERIODIC_REGULARITY_CERTIFIED")
+                self.assertEqual(c["method"],"adaptive_bootstrap")
+                self.assertTrue(self.assess("navier_stokes",tasks[row["index"]],c))
+                bad=deepcopy(c);bad["proof"]["schedule"][0]["reserve"]="0"
+                self.assertFalse(self.assess("navier_stokes",tasks[row["index"]],bad))
+                bad=deepcopy(c);bad["proof"]["schedule"][0]["split"]=17
+                self.assertFalse(self.assess("navier_stokes",tasks[row["index"]],bad))
+
+    def test_irs_10_renewal(self):
+        from fractions import Fraction as Q
+        source=ROOT/"research/challenges/DRNAS_IRS_10_RENEWAL.json"
+        tasks=json.loads(source.read_text())["task"]["tasks"]
+        sys.path.insert(0,str(RUNTIME/"core"))
+        try:
+            from integration import ns62,ns60,ns_fourier as ns
+            _,_,w=ns.parse(tasks[0]);state=ns.initial(w)
+            ref,defect=ns62.renewal_recipe(state,3,24)
+            self.assertEqual(ns.initial(ref),state)
+            self.assertEqual(ns60.direct_defect(ref),defect)
+            self.assertTrue(all(ns.dot(k,v)==0 for (k,r,h,p),v in ref.items()))
+            dt=Q(1,128)
+            nxt,jump=ns62.renewal_endpoint(ref,dt,24)
+            exact=ns.vector_map()
+            for (k,r,h,p),v in ref.items():
+                ns.accumulate(exact,(k,p),v,dt**h)
+            difference=ns.combine((1,ns.clean(exact)),(-1,nxt))
+            self.assertGreaterEqual(jump**2,sum(ns.dot(k,k)*ns.dot(v,v) for (k,p),v in difference.items()))
+            self.assertTrue(all(ns.dot(k,v)==0 for (k,p),v in nxt.items()))
+            m,g=ns62.renewal_integrals(ref,defect,dt)
+            self.assertGreater(m,0);self.assertGreater(g,0)
+            print("DRNAS_IRS_10_INTERFACE "+json.dumps({"reference_terms":len(ref),
+                "full_residual_terms":len(defect),"next_modes":len(nxt),
+                "dt":str(dt),"jump":str(jump),"mass":str(m),"growth":str(g),
+                "scope":"Exact residual and interface bound for the first candidate."}),flush=True)
+        finally:
+            sys.path.pop(0)
+        with TemporaryDirectory() as directory:
+            proc=subprocess.run([sys.executable,str(ROOT/"drnas.py"),"--file",str(source),
+                                  "--seconds","360","--out",directory],
+                                 cwd=directory,capture_output=True,text=True,timeout=390)
+            self.assertEqual(proc.returncode,0,proc.stdout+proc.stderr)
+            result=json.loads(proc.stdout)
+            self.assertEqual(result["verdict"],"BATCH_RESULTS")
+            self.assertEqual(result["portfolio"]["pending"],[])
+            work=Path(result["local_work_directory"]);rows=[]
+            for item in sorted(result["portfolio"]["results"],key=lambda x:x["input_index"]):
+                i,r=item["input_index"],item["result"]
+                self.assertFalse(r["physical_validation"])
+                receipt=json.loads((work/f"item_{i:03}"/"result.json").read_text())
+                report=receipt.get("navier_stokes",{})
+                rows.append({"index":i,"verdict":r["verdict"],"reason":r.get("reason"),
+                             "elapsed_s":r.get("elapsed_s"),"attempts":report.get("attempts",[]),
+                             "claims":r["claims"]})
+            print("DRNAS_IRS_10_RENEWAL "+json.dumps({"rows":rows,"irs09_best_reached":"23/1024",
+                 "scope":"Reference renewal with full residual and carried error; complete tail required."}),flush=True)
+            self.assertEqual(len(rows),3)
+            for row in rows:self.assertIn(row["verdict"],("UNKNOWN","VERIFIED_CLAIMS"))
+            self.assertEqual(rows[2]["verdict"],"VERIFIED_CLAIMS",rows[2])
+            for row in rows:
+                if row["verdict"]!="VERIFIED_CLAIMS":continue
+                c=next(c["certificate"] for c in row["claims"] if c["claim"]=="NS_PERIODIC_REGULARITY_CERTIFIED")
+                self.assertEqual(c["method"],"renewal_bootstrap")
+                self.assertGreaterEqual(len(c["proof"]["schedule"]),3)
+                self.assertEqual(c["proof"]["schedule"][-1]["kind"],"heat_tail")
+                self.assertTrue(self.assess("navier_stokes",tasks[row["index"]],c))
+                bad=deepcopy(c);bad["proof"]["schedule"][0]["next_bound"]="0"
+                if bad["proof"]["schedule"][0]["next_bound"]==c["proof"]["schedule"][0]["next_bound"]:
+                    bad["proof"]["schedule"][0]["next_bound"]="1"
+                self.assertFalse(self.assess("navier_stokes",tasks[row["index"]],bad))
+                bad=deepcopy(c);bad["proof"]["schedule"][1]["initial_bound"]="1"
+                self.assertFalse(self.assess("navier_stokes",tasks[row["index"]],bad))
+
+    def test_irs_11_spectral_matrix(self):
+        from fractions import Fraction as Q
+        source=ROOT/"research/challenges/DRNAS_IRS_11_MATRIX.json"
+        tasks=json.loads(source.read_text())["task"]["tasks"]
+        sys.path.insert(0,str(RUNTIME/"core"))
+        try:
+            from integration import ns62,ns_fourier as ns,ns60
+            # Positive matrix exponential with exact nilpotent control.
+            E=ns62.matrix_exp_positive([[Q(0),Q(2)],[Q(0),Q(0)]],Q(1,8))
+            self.assertGreaterEqual(E[0][1],Q(1,4))
+            self.assertLess(E[0][1],Q(1,4)+Q(1,100000))
+            # A negative diagonal must produce a smaller endpoint than peak.
+            row=ns62.matrix_step([Q(1,128),Q(1,128)],Q(0),Q(1,8),
+                                  [Q(0)]*4,[Q(0)]*2,(Q(1,32),Q(1,32)),1)
+            self.assertIsNotNone(row)
+            self.assertTrue(all(Q(a)<=Q(b) for a,b in zip(row["endpoint"],row["peak"])))
+            self.assertIsNone(ns62.matrix_step([Q(0)]*2,Q(0),Q(1,8),[Q(0)]*4,
+                                              [Q(0)]*2,(Q(1,16),Q(4)),1))
+            # Verify the shift bounds cover exact off-diagonal linear operator
+            # applications to mixed-phase, divergence-free sample perturbations.
+            _,_,u=ns.parse(tasks[0])
+            _,_,v=ns.parse({"kind":"navier_stokes","viscosity":1,"modes":[
+                {"k":[1,1,0],"wave":"sin","amplitude":[1,-1,2]},
+                {"k":[0,1,1],"wave":"cos","amplitude":[2,1,-1]},
+                {"k":[3,1,0],"wave":"sin","amplitude":[1,-3,2]},
+                {"k":[0,2,3],"wave":"cos","amplitude":[1,3,-2]}]})
+            for M in (1,2):
+                ref=ns62.renewal_lift(ns.initial(u))
+                rates,_=ns62.matrix_interval(ns62.matrix_coefficients(ref,{},M),Q(1,64))
+                for j in (0,1):
+                    part={key:a for key,a in v.items() if ns62.band(key[0],M)==j}
+                    lin=ns.combine((1,ns60.nonlinear(u,part)),(1,ns60.nonlinear(part,u)))
+                    cross={key:a for key,a in ns.initial(lin).items() if ns62.band(key[0],M)!=j}
+                    lhs=ns62.renewal_h1(cross)
+                    rhs=rates[2 if j==0 else 1]*ns62.renewal_h1(ns.initial(part))
+                    self.assertLessEqual(lhs,rhs)
+            _,_,w=ns.parse(tasks[0])
+            ref,defect=ns62.renewal_recipe(ns.initial(w),3,24)
+            rates,mass=ns62.matrix_interval(ns62.matrix_coefficients(ref,defect,1),Q(1,128))
+            nxt,jumps=ns62.matrix_interface(ref,Q(1,128),24,1)
+            _,total_jump=ns62.renewal_endpoint(ref,Q(1,128),24)
+            self.assertGreaterEqual(sum(x*x for x in jumps)+Q(1,10**9),total_jump**2)
+            self.assertTrue(all(ns.dot(k,v)==0 for (k,p),v in nxt.items()))
+            print("DRNAS_IRS_11_MATRIX_LOCAL "+json.dumps({
+                "split":1,"rates":list(map(str,rates)),"mass":list(map(str,mass)),
+                "jumps":list(map(str,jumps)),"constants":list(map(str,ns62.matrix_constants(1))),
+                "scope":"Initial reference diagnostics and finite algebra controls, not a global claim."}),flush=True)
+        finally:
+            sys.path.pop(0)
+        with TemporaryDirectory() as directory:
+            proc=subprocess.run([sys.executable,str(ROOT/"drnas.py"),"--file",str(source),
+                                  "--seconds","360","--out",directory],
+                                 cwd=directory,capture_output=True,text=True,timeout=390)
+            self.assertEqual(proc.returncode,0,proc.stdout+proc.stderr)
+            result=json.loads(proc.stdout)
+            self.assertEqual(result["verdict"],"BATCH_RESULTS")
+            self.assertEqual(result["portfolio"]["pending"],[])
+            work=Path(result["local_work_directory"]);rows=[]
+            for item in sorted(result["portfolio"]["results"],key=lambda x:x["input_index"]):
+                i,r=item["input_index"],item["result"]
+                self.assertFalse(r["physical_validation"])
+                receipt=json.loads((work/f"item_{i:03}"/"result.json").read_text())
+                report=receipt.get("navier_stokes",{})
+                rows.append({"index":i,"verdict":r["verdict"],"reason":r.get("reason"),
+                             "elapsed_s":r.get("elapsed_s"),"attempts":report.get("attempts",[]),
+                             "claims":r["claims"]})
+            print("DRNAS_IRS_11_MATRIX "+json.dumps({"rows":rows,"irs10_best_reached":"17/512",
+                "scope":"Two-band sufficient comparison with carried error and infinite tail required."}),flush=True)
+            self.assertEqual(len(rows),3)
+            for row in rows:self.assertIn(row["verdict"],("UNKNOWN","VERIFIED_CLAIMS"))
+            self.assertEqual(rows[2]["verdict"],"VERIFIED_CLAIMS",rows[2])
+            for row in rows:
+                if row["verdict"]!="VERIFIED_CLAIMS":continue
+                c=next(c["certificate"] for c in row["claims"] if c["claim"]=="NS_PERIODIC_REGULARITY_CERTIFIED")
+                self.assertEqual(c["method"],"matrix_bootstrap")
+                self.assertEqual(c["proof"]["schedule"][-1]["kind"],"heat_tail")
+                self.assertTrue(self.assess("navier_stokes",tasks[row["index"]],c))
+                bad=deepcopy(c);bad["proof"]["schedule"][0]["matrix"][0][1]="-1"
+                self.assertFalse(self.assess("navier_stokes",tasks[row["index"]],bad))
+                bad=deepcopy(c);bad["proof"]["schedule"][1]["initial_bounds"]=["1","1"]
+                self.assertFalse(self.assess("navier_stokes",tasks[row["index"]],bad))
+
+    def test_irs_12_signed_energy_matrix(self):
+        from fractions import Fraction as Q
+        source=ROOT/"research/challenges/DRNAS_IRS_12_SIGNED_MATRIX.json"
+        tasks=json.loads(source.read_text())["task"]["tasks"]
+        sys.path.insert(0,str(RUNTIME/"core"))
+        try:
+            from integration import ns62,ns_fourier as ns,ns60
+            # Independent explicit multiplication of the signed numerator.
+            for p,k,a in [((1,1,0),(1,2,0),(2,0,-1)),((2,1,1),(1,0,1),(1,-1,2)),
+                          ((1,0,0),(0,1,0),(1,1,2)),((0,0,1),(1,1,1),(1,-1,2))]:
+                r=tuple(k[i]-p[i] for i in range(3))
+                k2,p2=ns.dot(k,k),ns.dot(p,p)
+                self.assertEqual(ns.dot(r,a),0)
+                P,Qp=ns62.energy_projection(k),ns62.energy_projection(p)
+                c=(k2-p2)*ns.dot(a,p)
+                N=[[c*(i==j)+k2*a[i]*r[j]+p2*r[i]*a[j] for j in range(3)] for i in range(3)]
+                exact=sum(sum(P[i][l]*N[l][m]*Qp[m][j] for l in range(3) for m in range(3))**2
+                          for i in range(3) for j in range(3))/Q(4*k2*p2)
+                self.assertEqual(ns62.energy_pair_squared(k,p,r,a),exact)
+            _,_,u=ns.parse(tasks[0])
+            _,_,v=ns.parse({"kind":"navier_stokes","viscosity":1,"modes":[
+                {"k":[1,1,0],"wave":"sin","amplitude":[1,-1,2]},
+                {"k":[0,1,1],"wave":"cos","amplitude":[2,1,-1]},
+                {"k":[3,1,0],"wave":"sin","amplitude":[1,-3,2]},
+                {"k":[0,2,3],"wave":"cos","amplitude":[1,3,-2]}]})
+            linear=ns.initial(ns.combine((1,ns60.nonlinear(u,v)),(1,ns60.nonlinear(v,u))))
+            V=ns.initial(v)
+            H1=sum(ns.dot(k,k)*ns.dot(a,a) for (k,p),a in V.items())
+            H2=sum(ns.dot(k,k)**2*ns.dot(a,a) for (k,p),a in V.items())
+            production=sum(ns.dot(k,k)*ns.dot(a,linear.get((k,p),ns.ZERO)) for (k,p),a in V.items())
+            out=[]
+            for M in (1,2):
+                ref=ns62.renewal_lift(ns.initial(u))
+                interval=ns62.energy_matrix_interval(ns62.energy_matrix_coefficients(ref,{},M),Q(1,128),M)
+                L,H,C,mu=ns62.energy_matrix_rate(interval,M,Q(1,2))
+                self.assertLessEqual(production-H2/2,mu*H1)
+                out.append({"split":M,"matrix":[[str(L),str(C)],[str(C),str(H)]],
+                            "mu":str(mu),"old_rate":str(interval[-2]*128)})
+            print("DRNAS_IRS_12_LOCAL "+json.dumps({"initial_operator":out,"sample_production":str(production),
+                "sample_h1_squared":str(H1),"scope":"Exact algebraic block check and finite energy sample."}),flush=True)
+        finally:
+            sys.path.pop(0)
+        with TemporaryDirectory() as directory:
+            proc=subprocess.run([sys.executable,str(ROOT/"drnas.py"),"--file",str(source),
+                                  "--seconds","300","--out",directory],
+                                 cwd=directory,capture_output=True,text=True,timeout=330)
+            self.assertEqual(proc.returncode,0,proc.stdout+proc.stderr)
+            result=json.loads(proc.stdout)
+            self.assertEqual(result["verdict"],"BATCH_RESULTS")
+            self.assertEqual(result["portfolio"]["pending"],[])
+            work=Path(result["local_work_directory"]);rows=[]
+            for item in sorted(result["portfolio"]["results"],key=lambda x:x["input_index"]):
+                i,r=item["input_index"],item["result"]
+                self.assertFalse(r["physical_validation"])
+                receipt=json.loads((work/f"item_{i:03}"/"result.json").read_text())
+                report=receipt.get("navier_stokes",{})
+                rows.append({"index":i,"verdict":r["verdict"],"reason":r.get("reason"),
+                             "elapsed_s":r.get("elapsed_s"),"attempts":report.get("attempts",[]),
+                             "claims":r["claims"]})
+            print("DRNAS_IRS_12_SIGNED_MATRIX "+json.dumps({"rows":rows,"irs10_best_reached":"17/512",
+                "irs11_best_reached":"21/1024","scope":"Signed quadratic form upper bound, full residual and tail required."}),flush=True)
+            self.assertEqual(len(rows),3)
+            for row in rows:self.assertIn(row["verdict"],("UNKNOWN","VERIFIED_CLAIMS"))
+            self.assertEqual(rows[2]["verdict"],"VERIFIED_CLAIMS",rows[2])
+            for row in rows:
+                if row["verdict"]!="VERIFIED_CLAIMS":continue
+                c=next(c["certificate"] for c in row["claims"] if c["claim"]=="NS_PERIODIC_REGULARITY_CERTIFIED")
+                self.assertEqual(c["method"],"energy_matrix_bootstrap")
+                self.assertTrue(self.assess("navier_stokes",tasks[row["index"]],c))
+                bad=deepcopy(c);bad["proof"]["schedule"][0]["mu_upper"]="-1000"
+                self.assertFalse(self.assess("navier_stokes",tasks[row["index"]],bad))
+                bad=deepcopy(c);bad["proof"]["schedule"][0]["next_bound"]="1"
+                self.assertFalse(self.assess("navier_stokes",tasks[row["index"]],bad))
+
+    def test_irs_13_nonlinear_triads(self):
+        from fractions import Fraction as Q
+        source=ROOT/"research/challenges/DRNAS_IRS_13_TRIADS.json"
+        tasks=json.loads(source.read_text())["task"]["tasks"]
+        sys.path.insert(0,str(RUNTIME/"core"))
+        try:
+            from integration import ns62,ns_fourier as ns,ns60
+            _,_,w=ns.parse(tasks[0]);initial=ns.initial(w)
+            ref,defect=ns62.renewal_recipe(initial,3,24)
+            next_state,jump=ns62.renewal_endpoint(ref,Q(1,128),24)
+            def prod(state):
+                w=ns62.renewal_lift(state)
+                b=ns.initial(ns60.nonlinear(w,w))
+                return sum(ns.dot(k,k)*ns.dot(v,b.get((k,p),ns.ZERO)) for (k,p),v in state.items())
+            rows=[]
+            for label,state in (("initial",initial),("reference_t_1_128",next_state)):
+                ledger=ns62.triad_ledger(state,1)
+                total=prod(state)
+                self.assertEqual(sum((Q(r["h1_production"]) for r in ledger),Q(0)),total)
+                self.assertTrue(all(r["energy_sum"]=="0" for r in ledger))
+                if label=="initial":
+                    self.assertEqual(total,1024)
+                    bymode={}
+                    for r in ledger:
+                        for v in r["transfers"]:
+                            k=tuple(v["k"]);bymode[k]=bymode.get(k,Q(0))+Q(v["energy_rate"])
+                    self.assertEqual(bymode[(1,0,0)],-1024)
+                    self.assertEqual(bymode[(1,1,0)],1024)
+                else:
+                    self.assertTrue(any(r["nonplanar"] for r in ledger))
+                X=ns62.renewal_h1(state)
+                bounds=[]
+                for M in (0,1,2,4,8,16):
+                    high={key:v for key,v in state.items() if ns62.band(key[0],M)}
+                    hh=prod(high)
+                    B,C=ns62.triad_constants(M)
+                    Y2=sum(ns.dot(k,k)**2*ns.dot(v,v) for (k,p),v in high.items())
+                    Xh=ns62.renewal_h1(high)
+                    self.assertLessEqual(abs(total-hh),C*X**3)
+                    self.assertLessEqual(abs(hh),B*Xh*Y2)
+                    bounds.append({"split":M,"high_production":str(hh),
+                                   "mixed_production":str(total-hh),"B":str(B),"C":str(C)})
+                strongest=sorted(ledger,key=lambda r:abs(Q(r["h1_production"])),reverse=True)
+                rows.append({"state":label,"active_triads":len(ledger),
+                             "nonplanar_triads":sum(r["nonplanar"] for r in ledger),
+                             "h1_production":str(total),"energy_sum":"0",
+                             "enstrophy_rate":str(2*total),"strongest":strongest[:8],
+                             "split_bounds":bounds})
+            constants=[]
+            q=Q(3,4)
+            for M in ns62.TRIAD_SPLITS:
+                B,C=ns62.triad_constants(M)
+                old=ns62.adaptive_parameters(q,M) if M in ns62.ADAPTIVE_SPLITS else None
+                new=ns62.triad_parameters(q,M)
+                constants.append({"split":M,"B":str(B),"C":str(C),
+                                  "q":str(q),"reserve":str(new[0]) if new else None,
+                                  "extra_rate":str(new[1]) if new else None,
+                                  "old_extra_rate":str(old[1]) if old else None})
+            self.assertTrue(any(r["extra_rate"] is not None and Q(r["extra_rate"])<Q(200)
+                                for r in constants))
+            print("DRNAS_IRS_13_TRIAD_LEDGER "+json.dumps({"states":rows,"constants":constants,
+                "scope":"Exact transfers for supplied finite states only; analytical bound covers infinite complement."}),flush=True)
+        finally:
+            sys.path.pop(0)
+        with TemporaryDirectory() as directory:
+            proc=subprocess.run([sys.executable,str(ROOT/"drnas.py"),"--file",str(source),
+                                  "--seconds","360","--out",directory],
+                                 cwd=directory,capture_output=True,text=True,timeout=390)
+            self.assertEqual(proc.returncode,0,proc.stdout+proc.stderr)
+            result=json.loads(proc.stdout)
+            self.assertEqual(result["verdict"],"BATCH_RESULTS")
+            self.assertEqual(result["portfolio"]["pending"],[])
+            work=Path(result["local_work_directory"]);rows=[]
+            for item in sorted(result["portfolio"]["results"],key=lambda x:x["input_index"]):
+                i,r=item["input_index"],item["result"]
+                self.assertFalse(r["physical_validation"])
+                receipt=json.loads((work/f"item_{i:03}"/"result.json").read_text())
+                report=receipt.get("navier_stokes",{})
+                rows.append({"index":i,"verdict":r["verdict"],"reason":r.get("reason"),
+                             "elapsed_s":r.get("elapsed_s"),"attempts":report.get("attempts",[]),
+                             "claims":r["claims"]})
+            print("DRNAS_IRS_13_TRIADS "+json.dumps({"rows":rows,"irs12_best_reached":"77/2048",
+                "scope":"Nonlinear triad sufficient bound; full residual, carried error and infinite tail required."}),flush=True)
+            self.assertEqual(len(rows),3)
+            for row in rows:self.assertIn(row["verdict"],("UNKNOWN","VERIFIED_CLAIMS"))
+            self.assertEqual(rows[2]["verdict"],"VERIFIED_CLAIMS",rows[2])
+            for row in rows:
+                if row["verdict"]!="VERIFIED_CLAIMS":continue
+                c=next(c["certificate"] for c in row["claims"] if c["claim"]=="NS_PERIODIC_REGULARITY_CERTIFIED")
+                self.assertEqual(c["method"],"triad_bootstrap")
+                self.assertTrue(self.assess("navier_stokes",tasks[row["index"]],c))
+                bad=deepcopy(c);bad["proof"]["schedule"][0]["extra_rate"]="-1"
+                self.assertFalse(self.assess("navier_stokes",tasks[row["index"]],bad))
+                bad=deepcopy(c);bad["proof"]["schedule"][1]["initial_bound"]="1"
+                self.assertFalse(self.assess("navier_stokes",tasks[row["index"]],bad))
+
+    def test_irs_14_continuous_barrier(self):
+        from fractions import Fraction as Q
+        source=ROOT/"research/challenges/DRNAS_IRS_14_CONTINUOUS.json"
+        tasks=json.loads(source.read_text())["task"]["tasks"]
+        sys.path.insert(0,str(RUNTIME/"core"))
+        try:
+            from integration import ns62,ns_fourier as ns,ns60
+            # Exact coefficient conversion, positivity and endpoint checks.
+            self.assertEqual(ns62.bernstein_power(ns62.bernstein([Q(2),Q(-3),Q(4)],5)),
+                             [Q(2),Q(-3),Q(4),Q(0),Q(0),Q(0)])
+            self.assertTrue(all(c>=0 for c in ns62.bernstein([Q(1,4),Q(-1),Q(1)],32)) is False)
+            # z=1 is the exact initial state; z=0 is infinite time.
+            _,_,w=ns.parse(tasks[0])
+            refs=[]
+            for degree,limit in ((-1,24),(2,24)):
+                ref,defect=ns62.compact_recipe(w,degree,limit)
+                self.assertEqual(ns62.compact_at_one(ref),ns.initial(w))
+                self.assertTrue(all(h>=2 and ns.dot(k,v)==0 for (k,r,h,p),v in ref.items()))
+                expected=ns.combine((1,ns60.nonlinear(ref,ref)),(1,{
+                    key:tuple((Q(key[2],2)-ns.dot(key[0],key[0]))*x for x in v)
+                    for key,v in ref.items()}))
+                self.assertEqual(defect,expected)
+                g,f=ns62.compact_envelopes(ref,defect,"strain")
+                self.assertTrue(all(x>=0 for x in g+f))
+                refs.append({"degree":degree,"reference_terms":len(ref),"full_residual_terms":len(defect),
+                             "initial_G_upper":str(g[-1]),"initial_F_upper":str(f[-1]),
+                             "G_max_coefficient":str(max(g)),"F_max_coefficient":str(max(f))})
+            # A zero reference has a simple global barrier.
+            pos=ns62.compact_certificate_row([Q(0)],[Q(0)],Q(1,64),0,1,0,0)
+            self.assertIsNotNone(pos)
+            self.assertIsNone(ns62.compact_certificate_row([Q(100)],[Q(100)],Q(1,64),0,1,0,0))
+            print("DRNAS_IRS_14_LOCAL "+json.dumps({"refs":refs,"zero_control":pos,
+                "scope":"Exact polynomial checks; no interval stepping."}),flush=True)
+        finally:
+            sys.path.pop(0)
+        with TemporaryDirectory() as directory:
+            proc=subprocess.run([sys.executable,str(ROOT/"drnas.py"),"--file",str(source),
+                                  "--seconds","360","--out",directory],
+                                 cwd=directory,capture_output=True,text=True,timeout=390)
+            self.assertEqual(proc.returncode,0,proc.stdout+proc.stderr)
+            result=json.loads(proc.stdout)
+            self.assertEqual(result["verdict"],"BATCH_RESULTS")
+            self.assertEqual(result["portfolio"]["pending"],[])
+            work=Path(result["local_work_directory"]);rows=[]
+            for item in sorted(result["portfolio"]["results"],key=lambda x:x["input_index"]):
+                i,r=item["input_index"],item["result"]
+                self.assertFalse(r["physical_validation"])
+                receipt=json.loads((work/f"item_{i:03}"/"result.json").read_text())
+                report=receipt.get("navier_stokes",{})
+                rows.append({"index":i,"verdict":r["verdict"],"reason":r.get("reason"),
+                             "elapsed_s":r.get("elapsed_s"),"attempts":report.get("attempts",[]),
+                             "claims":r["claims"]})
+            print("DRNAS_IRS_14_CONTINUOUS "+json.dumps({"rows":rows,"irs13_best_reached":"165/4096",
+                "scope":"All-time Bernstein barrier or UNKNOWN; no finite prefix presented as proof."}),flush=True)
+            self.assertEqual(len(rows),3)
+            for row in rows:self.assertIn(row["verdict"],("UNKNOWN","VERIFIED_CLAIMS"))
+            self.assertEqual(rows[2]["verdict"],"VERIFIED_CLAIMS",rows[2])
+            for row in rows:
+                if row["verdict"]!="VERIFIED_CLAIMS":continue
+                c=next(c["certificate"] for c in row["claims"] if c["claim"]=="NS_PERIODIC_REGULARITY_CERTIFIED")
+                self.assertEqual(c["method"],"continuous_bootstrap")
+                self.assertNotIn("schedule",c["proof"])
+                self.assertTrue(self.assess("navier_stokes",tasks[row["index"]],c))
+                bad=deepcopy(c);bad["proof"]["proof"]["margin_lower"]="100"
+                self.assertFalse(self.assess("navier_stokes",tasks[row["index"]],bad))
+                bad=deepcopy(c);bad["proof"]["proof"]["reserve"]="0"
+                self.assertFalse(self.assess("navier_stokes",tasks[row["index"]],bad))
+
+    def test_irs_15_rational_reference(self):
+        from fractions import Fraction as Q
+        source=ROOT/"research/challenges/DRNAS_IRS_15_RATIONAL.json"
+        tasks=json.loads(source.read_text())["task"]["tasks"]
+        sys.path.insert(0,str(RUNTIME/"core"))
+        try:
+            from integration import ns62,ns_fourier as ns,ns60
+            _,_,w=ns.parse(tasks[0])
+            refs=[]
+            for degree,limit,c in ((1,24,4),(2,24,16)):
+                P,D,R=ns62.rational_recipe(w,degree,limit,c)
+                self.assertEqual(ns62.compact_at_one(P),ns.initial(w))
+                self.assertEqual(ns62.poly_eval(D,Q(1)),1)
+                self.assertGreaterEqual(min(ns62.bernstein(D,len(D)-1)),1)
+                # Independent evaluation of D² R at rational z.
+                for z in (Q(1),Q(1,2),Q(1,8)):
+                    def at(field):
+                        out=ns.vector_map()
+                        for (k,r,h,p),v in field.items():
+                            ns.accumulate(out,(k,p),v,z**h)
+                        return ns.clean(out)
+                    den=ns62.poly_eval(D,z);dp=ns62.poly_eval(ns62.poly_derivative(D),z)
+                    p=at(P);pprime=at(ns62.field_z_derivative(P))
+                    lap={key:tuple(-ns.dot(key[0],key[0])*a for a in v) for key,v in p.items()}
+                    nl=ns.initial(ns60.nonlinear(ns62.renewal_lift(p),ns62.renewal_lift(p)))
+                    self.assertEqual(at(R),ns.combine((1,nl),(z*den/2,pprime),(-z*dp/2,p),(den,lap)))
+                g,f=ns62.compact_envelopes(P,R,"strain")
+                bound=ns62.positive_ratio_upper(ns62.bernstein_power(f),ns62.poly_mul(D,D),32)
+                refs.append({"degree":degree,"denominator_scale":c,"reference_terms":len(P),
+                    "full_residual_terms":len(R),"D_min":str(min(ns62.bernstein(D,len(D)-1))),
+                    "F_ratio_upper":str(bound),"initial_F_upper":str(f[-1])})
+            D=[Q(5),Q(-4)]
+            row=ns62.rational_certificate_row([Q(0)],[Q(0)],D,Q(1,64),0,0,1,0,0)
+            self.assertIsNotNone(row)
+            self.assertIsNone(ns62.rational_certificate_row([Q(100)],[Q(100)],D,Q(1,64),0,0,1,0,0))
+            # D=E=1 must give the same polynomial margin as IRS-14.
+            old=ns62.compact_certificate_row([Q(0)],[Q(0)],Q(1,64),1,1,0,0)
+            new=ns62.rational_certificate_row([Q(0)],[Q(0)],[Q(1)],Q(1,64),1,0,1,0,0)
+            self.assertIsNotNone(old);self.assertIsNotNone(new)
+            self.assertEqual(old["margin_lower"],new["margin_lower"])
+            print("DRNAS_IRS_15_LOCAL "+json.dumps({"refs":refs,"zero_control":row,
+                "scope":"Exact rational numerator identity and whole-domain denominator/margin controls."}),flush=True)
+        finally:
+            sys.path.pop(0)
+        with TemporaryDirectory() as directory:
+            proc=subprocess.run([sys.executable,str(ROOT/"drnas.py"),"--file",str(source),
+                                  "--seconds","270","--out",directory],
+                                 cwd=directory,capture_output=True,text=True,timeout=300)
+            self.assertEqual(proc.returncode,0,proc.stdout+proc.stderr)
+            result=json.loads(proc.stdout)
+            self.assertEqual(result["verdict"],"BATCH_RESULTS")
+            self.assertEqual(result["portfolio"]["pending"],[])
+            work=Path(result["local_work_directory"]);rows=[]
+            for item in sorted(result["portfolio"]["results"],key=lambda x:x["input_index"]):
+                i,r=item["input_index"],item["result"]
+                self.assertFalse(r["physical_validation"])
+                receipt=json.loads((work/f"item_{i:03}"/"result.json").read_text())
+                report=receipt.get("navier_stokes",{})
+                rows.append({"index":i,"verdict":r["verdict"],"reason":r.get("reason"),
+                             "elapsed_s":r.get("elapsed_s"),"attempts":report.get("attempts",[]),
+                             "claims":r["claims"]})
+            print("DRNAS_IRS_15_RATIONAL "+json.dumps({"rows":rows,
+                "scope":"All-time rational barrier or UNKNOWN; no temporal schedule."}),flush=True)
+            self.assertEqual(len(rows),3)
+            for row in rows:self.assertIn(row["verdict"],("UNKNOWN","VERIFIED_CLAIMS"))
+            self.assertEqual(rows[2]["verdict"],"VERIFIED_CLAIMS",rows[2])
+            for row in rows:
+                if row["verdict"]!="VERIFIED_CLAIMS":continue
+                c=next(c["certificate"] for c in row["claims"] if c["claim"]=="NS_PERIODIC_REGULARITY_CERTIFIED")
+                self.assertEqual(c["method"],"rational_bootstrap")
+                self.assertNotIn("schedule",c["proof"])
+                self.assertTrue(self.assess("navier_stokes",tasks[row["index"]],c))
+                bad=deepcopy(c);bad["proof"]["proof"]["D_lower"]="0"
+                self.assertFalse(self.assess("navier_stokes",tasks[row["index"]],bad))
+                bad=deepcopy(c);bad["proof"]["proof"]["margin_lower"]="100"
+                self.assertFalse(self.assess("navier_stokes",tasks[row["index"]],bad))
+
+    def test_irs_16_global_residual(self):
+        from fractions import Fraction as Q
+        source=ROOT/"research/challenges/DRNAS_IRS_16_OPTIMIZED.json"
+        tasks=json.loads(source.read_text())["task"]["tasks"]
+        sys.path.insert(0,str(RUNTIME/"core"))
+        try:
+            from integration import ns62,ns_fourier as ns,ns60
+            _,_,w=ns.parse(tasks[0])
+            # Nonzero independent transverse coefficient in a fixed policy.
+            coeff=[{"k":[0,1,0],"values":[[1000000000,0],[0,0],[0,0],[0,0]]}]
+            P,D,R=ns62.optimized_recipe(w,4,12,8,coeff)
+            self.assertEqual(ns62.compact_at_one(P),ns.initial(w))
+            self.assertTrue(all(ns.dot(k,v)==0 for (k,r,h,p),v in P.items()))
+            self.assertEqual(min(ns62.bernstein(D,len(D)-1)),1)
+            self.assertEqual(R,ns62.rational_reference_defect(P,D))
+            z=Q(2,3);den=ns62.poly_eval(D,z)
+            def at(field):
+                out=ns.vector_map()
+                for (k,r,h,p),v in field.items():ns.accumulate(out,(k,p),v,z**h)
+                return ns.clean(out)
+            pv=at(P);dv=at(ns62.field_z_derivative(P));dp=ns62.poly_eval(ns62.poly_derivative(D),z)
+            nl=ns.initial(ns60.nonlinear(ns62.renewal_lift(pv),ns62.renewal_lift(pv)))
+            lap={key:tuple(-ns.dot(key[0],key[0])*v for v in a) for key,a in pv.items()}
+            self.assertEqual(at(R),ns.combine((1,nl),(z*den/2,dv),(-z*dp/2,pv),(den,lap)))
+            with self.assertRaises(ValueError):
+                ns62.optimized_recipe(w,4,12,8,coeff+coeff)
+            H,D0,R0=ns62.optimized_recipe(w,1,0,0,[])
+            g0,f0=ns62.compact_envelopes(H,R0,"strain")
+            oldF=ns62.positive_ratio_upper([Q(0),Q(0)]+ns62.bernstein_power(f0),D0,64)
+            print("DRNAS_IRS_16_LOCAL "+json.dumps({"heat_certified_F_upper":str(oldF),
+                "reference_terms":len(P),"full_residual_terms":len(R),
+                "scope":"Independent quotient identity; exact verification is separate from optimization."}),flush=True)
+        finally:
+            sys.path.pop(0)
+        with TemporaryDirectory() as directory:
+            proc=subprocess.run([sys.executable,str(ROOT/"drnas.py"),"--file",str(source),
+                                 "--seconds","270","--out",directory],
+                                cwd=directory,capture_output=True,text=True,timeout=300)
+            self.assertEqual(proc.returncode,0,proc.stdout+proc.stderr)
+            result=json.loads(proc.stdout)
+            self.assertEqual(result["verdict"],"BATCH_RESULTS")
+            self.assertEqual(result["portfolio"]["pending"],[])
+            work=Path(result["local_work_directory"]);rows=[]
+            for item in sorted(result["portfolio"]["results"],key=lambda x:x["input_index"]):
+                i,r=item["input_index"],item["result"]
+                self.assertFalse(r["physical_validation"])
+                receipt=json.loads((work/f"item_{i:03}"/"result.json").read_text())
+                report=receipt.get("navier_stokes",{})
+                rows.append({"index":i,"verdict":r["verdict"],"reason":r.get("reason"),
+                             "elapsed_s":r.get("elapsed_s"),"attempts":report.get("attempts",[]),
+                             "claims":r["claims"]})
+            print("DRNAS_IRS_16_OPTIMIZED "+json.dumps({"rows":rows,
+                "scope":"Sampled optimization diagnostics, exact global envelope, and all-time certificate or UNKNOWN."}),flush=True)
+            self.assertEqual(len(rows),3)
+            for row in rows:self.assertIn(row["verdict"],("UNKNOWN","VERIFIED_CLAIMS"))
+            self.assertTrue(any(a.get("generator")=="global_collocation_lbfgsb" for row in rows for a in row["attempts"]))
+            self.assertEqual(rows[2]["verdict"],"VERIFIED_CLAIMS",rows[2])
+            for row in rows:
+                if row["verdict"]!="VERIFIED_CLAIMS":continue
+                c=next(c["certificate"] for c in row["claims"] if c["claim"]=="NS_PERIODIC_REGULARITY_CERTIFIED")
+                self.assertEqual(c["method"],"optimized_bootstrap")
+                self.assertNotIn("schedule",c["proof"])
+                self.assertTrue(self.assess("navier_stokes",tasks[row["index"]],c))
+                bad=deepcopy(c);bad["proof"]["proof"]["margin_lower"]="100"
+                self.assertFalse(self.assess("navier_stokes",tasks[row["index"]],bad))
+                bad=deepcopy(c)
+                if bad["proof"]["coefficients"]:
+                    bad["proof"]["coefficients"][0]["values"][0][0]+=1000000000
+                else:
+                    bad["proof"]["coefficients"]=[{"k":[1,0,0],"values":[[1,0]]}]
+                self.assertFalse(self.assess("navier_stokes",tasks[row["index"]],bad))
+
+    def test_irs_17_bernstein_minimax(self):
+        from fractions import Fraction as Q
+        import numpy as np
+        source=ROOT/"research/challenges/DRNAS_IRS_17_MINIMAX.json"
+        tasks=json.loads(source.read_text())["task"]["tasks"]
+        sys.path.insert(0,str(RUNTIME/"core"))
+        try:
+            from integration import ns64,ns62,ns_fourier as ns
+            _,_,w=ns.parse(tasks[0])
+            support=ns62.optimized_support(w,12)
+            coeff=[{"k":list(k),"values":[[100000000*(i+1),-50000000*j] for j in range(4)]}
+                   for i,k in enumerate(support)]
+            P,D,R=ns64.recipe(w,4,12,8,coeff)
+            f=ns64.exact_residual_envelope(R)
+            exact,actual=ns64.residual_bounds(f,D)
+            evaluate,scale,metadata=ns64.model(w,4,support,8)
+            flat=np.asarray([row["values"] for row in coeff],dtype=float).transpose(1,0,2).ravel()/(scale*ns62.OPTIMIZED_GRID)
+            numerical=float(np.sqrt(np.max(evaluate(flat))))
+            self.assertAlmostEqual(numerical/float(exact),1,places=7)
+            val,grad=evaluate(flat,16,float(exact)**2)
+            direction=np.cos(np.arange(len(flat))+1.0);direction/=np.linalg.norm(direction)
+            eps=1e-6
+            fd=(evaluate(flat+eps*direction,16,float(exact)**2)[0]-evaluate(flat-eps*direction,16,float(exact)**2)[0])/(2*eps)
+            self.assertLess(abs(fd-float(grad@direction))/max(1,abs(fd)),1e-5)
+            # Exact check at independent rational points; not the proof.
+            for z in (Q(0),Q(1,9),Q(2,3),Q(63,64),Q(1)):
+                row=ns.vector_map()
+                for (k,r,j,p),v in R.items():ns.accumulate(row,(k,p),v,z**(j-2))
+                value=ns62.renewal_h1(ns.clean(row))/ns62.poly_eval(D,z)**2
+                self.assertLessEqual(value,exact+Q(1,10**10))
+            print("DRNAS_IRS_17_LOCAL "+json.dumps(dict(metadata,exact_bound=str(exact),actual_bound=str(actual),
+                numerical_bound=numerical,gradient_relative_error=abs(fd-float(grad@direction))/max(1,abs(fd)))),flush=True)
+        finally:
+            sys.path.pop(0)
+        with TemporaryDirectory() as directory:
+            proc=subprocess.run([sys.executable,str(ROOT/"drnas.py"),"--file",str(source),
+                                 "--seconds","360","--out",directory],
+                                cwd=directory,capture_output=True,text=True,timeout=390)
+            self.assertEqual(proc.returncode,0,proc.stdout+proc.stderr)
+            result=json.loads(proc.stdout)
+            self.assertEqual(result["verdict"],"BATCH_RESULTS")
+            self.assertEqual(result["portfolio"]["pending"],[])
+            work=Path(result["local_work_directory"]);rows=[]
+            for item in sorted(result["portfolio"]["results"],key=lambda x:x["input_index"]):
+                i,r=item["input_index"],item["result"]
+                self.assertFalse(r["physical_validation"])
+                receipt=json.loads((work/f"item_{i:03}"/"result.json").read_text())
+                report=receipt.get("navier_stokes",{})
+                rows.append({"index":i,"verdict":r["verdict"],"reason":r.get("reason"),
+                             "elapsed_s":r.get("elapsed_s"),"attempts":report.get("attempts",[]),
+                             "claims":r["claims"]})
+            print("DRNAS_IRS_17_MINIMAX "+json.dumps({"rows":rows,"irs16_F_over_z2_upper":89.1813266698293,
+                "scope":"Exact vector Bernstein bound and all-time barrier or UNKNOWN; no time schedule."}),flush=True)
+            self.assertEqual(len(rows),3)
+            self.assertTrue(any(a.get("generator")=="bernstein_softmax_minimax" for row in rows for a in row["attempts"]))
+            self.assertEqual(rows[2]["verdict"],"VERIFIED_CLAIMS",rows[2])
+            for row in rows:
+                self.assertIn(row["verdict"],("UNKNOWN","VERIFIED_CLAIMS"))
+                if row["verdict"]!="VERIFIED_CLAIMS":continue
+                c=next(c["certificate"] for c in row["claims"] if c["claim"]=="NS_PERIODIC_REGULARITY_CERTIFIED")
+                self.assertEqual(c["method"],"minimax_bootstrap")
+                self.assertNotIn("schedule",c["proof"])
+                self.assertTrue(self.assess("navier_stokes",tasks[row["index"]],c))
+                bad=deepcopy(c);bad["proof"]["proof"]["margin_lower"]="100"
+                self.assertFalse(self.assess("navier_stokes",tasks[row["index"]],bad))
+                bad=deepcopy(c);bad["proof"]["residual_degree"]=31
+                self.assertFalse(self.assess("navier_stokes",tasks[row["index"]],bad))
+
+    def test_irs_18_adaptive_spectrum(self):
+        from fractions import Fraction as Q
+        source=ROOT/"research/challenges/DRNAS_IRS_18_ADAPTIVE_SPECTRUM.json"
+        tasks=json.loads(source.read_text())["task"]["tasks"]
+        sys.path.insert(0,str(RUNTIME/"core"))
+        try:
+            from integration import ns65,ns64,ns62,ns_fourier as ns
+            _,_,w=ns.parse(tasks[0])
+            support=ns62.optimized_support(w,18)
+            coeff=[{"k":list(k),"values":[[10000000*(i+1),-2000000*j] for j in range(6)]}
+                   for i,k in enumerate(support)]
+            P,D,R=ns65.recipe(w,6,18,8,coeff)
+            f=ns64.exact_residual_envelope(R);bound,_=ns64.residual_bounds(f,D)
+            ranked,report=ns65.rank_missing(R,D,coeff)
+            self.assertGreaterEqual(len(ranked),6)
+            self.assertTrue(set(ranked).isdisjoint(support))
+            scores=[Q(row["score_squared"]) for row in report["dominant_missing"]]
+            self.assertEqual(scores,sorted(scores,reverse=True))
+            states=ns64.vector_bernstein(R)
+            den=ns62.bernstein(ns62.poly_mul(D,D),len(states)-1)
+            k=ranked[0]
+            manual=max(sum((ns.dot(v,v)*ns.dot(wave,wave)/(b*b)
+                            for (wave,p),v in state.items()
+                            if wave in (k,tuple(-a for a in k))),Q(0))
+                       for b,state in zip(den,states))
+            self.assertEqual(manual,scores[0])
+            padded=ns65.pad(coeff,ranked[:6],6)
+            PP,DD,RR=ns65.recipe(w,6,24,8,padded)
+            self.assertEqual((PP,DD,RR),(P,D,R))
+            self.assertEqual(ns64.residual_bounds(ns64.exact_residual_envelope(RR),DD)[0],bound)
+            self.assertEqual(len(padded),24)
+            with self.assertRaises(ValueError):ns65.pad(coeff,[support[0]],6)
+            print("DRNAS_IRS_18_LOCAL "+json.dumps(dict(report,zero_extension_exact=True,
+                original_modes=len(coeff),extended_modes=len(padded),exact_bound=str(bound))),flush=True)
+        finally:
+            sys.path.pop(0)
+        with TemporaryDirectory() as directory:
+            proc=subprocess.run([sys.executable,str(ROOT/"drnas.py"),"--file",str(source),
+                                 "--seconds","360","--out",directory],cwd=directory,
+                                 capture_output=True,text=True,timeout=390)
+            self.assertEqual(proc.returncode,0,proc.stdout+proc.stderr)
+            result=json.loads(proc.stdout)
+            self.assertEqual(result["verdict"],"BATCH_RESULTS")
+            self.assertEqual(result["portfolio"]["pending"],[])
+            work=Path(result["local_work_directory"]);rows=[]
+            for item in sorted(result["portfolio"]["results"],key=lambda x:x["input_index"]):
+                i,r=item["input_index"],item["result"]
+                self.assertFalse(r["physical_validation"])
+                receipt=json.loads((work/f"item_{i:03}"/"result.json").read_text())
+                report=receipt.get("navier_stokes",{})
+                rows.append({"index":i,"verdict":r["verdict"],"reason":r.get("reason"),
+                             "elapsed_s":r.get("elapsed_s"),"attempts":report.get("attempts",[]),
+                             "claims":r["claims"]})
+            print("DRNAS_IRS_18_ADAPTIVE_SPECTRUM "+json.dumps({"rows":rows,
+                "irs17_F_over_z2_upper":27.911364844903915,
+                "scope":"Exact adaptive spectral residual bounds; full all-time certificate or UNKNOWN."}),flush=True)
+            self.assertEqual(len(rows),3)
+            self.assertTrue(any(a.get("event")=="enrichment_selection" for a in rows[0]["attempts"]) or
+                            rows[0]["verdict"]=="VERIFIED_CLAIMS")
+            self.assertEqual(rows[2]["verdict"],"VERIFIED_CLAIMS",rows[2])
+            for row in rows:
+                self.assertIn(row["verdict"],("UNKNOWN","VERIFIED_CLAIMS"))
+                for a in row["attempts"]:
+                    if a.get("event")=="enrichment_result" and a["accepted"]:
+                        self.assertLessEqual(Q(a["exact_F_over_z2_upper"]),Q(a["previous_bound"]))
+                        self.assertTrue(a["zero_extension_exact"])
+                if row["verdict"]!="VERIFIED_CLAIMS":continue
+                c=next(c["certificate"] for c in row["claims"] if c["claim"]=="NS_PERIODIC_REGULARITY_CERTIFIED")
+                self.assertEqual(c["method"],"adaptive_minimax_bootstrap")
+                self.assertNotIn("schedule",c["proof"])
+                self.assertTrue(self.assess("navier_stokes",tasks[row["index"]],c))
+                bad=deepcopy(c);bad["proof"]["proof"]["margin_lower"]="100"
+                self.assertFalse(self.assess("navier_stokes",tasks[row["index"]],bad))
+                bad=deepcopy(c);bad["proof"]["mode_limit"]=31
+                self.assertFalse(self.assess("navier_stokes",tasks[row["index"]],bad))
+
+
+    def test_irs_19_free_continuous_barrier(self):
+        script=ROOT/"research/challenges/irs19_continuous_free_barrier.py"
+        proc=subprocess.run([sys.executable,str(script)],cwd=ROOT,
+                            capture_output=True,text=True,timeout=300)
+        self.assertEqual(proc.returncode,0,proc.stdout+proc.stderr)
+        rows=[json.loads(line.split(" ",1)[1]) for line in proc.stdout.splitlines()
+              if line.startswith("DRNAS_IRS_19 ")]
+        self.assertEqual(len(rows),3)
+        self.assertEqual([r["index"] for r in rows],[0,1,2])
+        for row in rows:
+            self.assertIn(row["verdict"],("UNKNOWN","REPLAYED_SCOPED_CERTIFICATE"))
+            self.assertEqual(row["certificate"] is not None,row["verdict"]=="REPLAYED_SCOPED_CERTIFICATE")
+        print(proc.stdout,flush=True)
+
+    def test_irs_22_continuous_bridge(self):
+        script=ROOT/"research/challenges/irs22_continuous_bridge.py"
+        proc=subprocess.run([sys.executable,str(script)],cwd=ROOT,
+                            capture_output=True,text=True,timeout=2100)
+        self.assertEqual(proc.returncode,0,proc.stdout+proc.stderr)
+        rows=[json.loads(line.split(" ",1)[1]) for line in proc.stdout.splitlines()
+              if line.startswith("DRNAS_IRS_22 ")]
+        self.assertEqual([r["index"] for r in rows],[0,1,2])
+        for row in rows:
+            self.assertIn(row["verdict"],("UNKNOWN","REPLAYED_RESEARCH_BRIDGE"))
+            self.assertEqual(row["certificate"] is not None,row["verdict"]=="REPLAYED_RESEARCH_BRIDGE")
+        self.assertEqual(rows[2]["verdict"],"REPLAYED_RESEARCH_BRIDGE")
+        print(proc.stdout,flush=True)
+
     def test_ns_r3_01_localization(self):
         """Research-only R3 audit, separate from the periodic NHC certificates."""
         proc=subprocess.run([sys.executable,str(ROOT/"research/challenges/ns_r3_01.py")],

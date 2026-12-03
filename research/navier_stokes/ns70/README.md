@@ -1,0 +1,9 @@
+# NS70 exact initial-time research audit
+
+Source library (2026-11-29 21:56 UTC): ns70.py SHA-256 357ce154b76b9345d6bbf8017dc42a2991e5f49fa2fd3923e753d1cee67e4fc9; pressure_check.py SHA-256 81cf18918abc7f5f87a825097a676cf2945f1ceea269b31b9297b49ff82d6c65. The compact exact replay combines their symbolic checks and adds an exact rational witness for the sufficient initial maximum bound. Its locally executed SHA-256 is bf3458e308ed77f60c864fd2057181a31403653f5b9c1e3c0190bf711d0587b4.
+
+For the smooth, divergence-free, mean-zero, unforced periodic initial field on the 2pi torus, the rational witness (a,b,c,nu)=(1,4,1/4,1/20) has maximum initial vorticity 4. The lower right Dini derivative of its supremum norm is at least 19/5: the origin attains the initial maximum and the vorticity equation gives that positive derivative there. Initial vorticity gradient and direction-gradient damping vanish at that point; pressure satisfies the Poisson relation and the material derivative of the xx velocity gradient there equals -1/10. This refutes instantaneous universal cancellation of stretching by the direction-gradient term, not global regularity. The subsequent evolution may restore dissipation. No claim of a blow-up solution.
+
+Standalone replay passed on 2026-11-30; original numerical experiment was also rerun but its N=24 and N=32 sampled peak vorticities at t=1.5 were 10.28308 and 10.45899, respectively, with both energy series decreasing. The grid/time changes are coupled; no rigorous discretization error or continuum convergence demonstrated. Numerical experiment is not registered here.
+
+Use the existing source-pinned research_replay task with module NS70_EXACT; the controller must return UNKNOWN, no verified claims, physical_validation=false and NOT_STORED. The separate workflow verifies this boundary plus the fresh output. No NHC or NEMESIS certificate acceptance rules changed. Full integration CI is required before merge.

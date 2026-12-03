@@ -1,0 +1,56 @@
+name: NS global closure 29
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/ns_global_closure29.py'
+      - 'research/challenges/NS_GLOBAL_CLOSURE29.md'
+      - '.github/workflows/ns-global-closure29.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y libssl-dev libboost-dev
+      - run: bash runtime/core/build.sh
+      - run: python research/challenges/ns_global_closure29.py --mode exact --out runs/closure29
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ns-closure29-exact
+          path: runs/closure29/
+          if-no-files-found: warn
+          retention-days: 30
+  numeric:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [mix, concentrated]
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'numpy>=1.26,<3'
+      - run: python research/challenges/ns_global_closure29.py --mode numeric --profile ${{ matrix.profile }} --out runs/closure29
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ns-closure29-${{ matrix.profile }}
+          path: runs/closure29/
+          if-no-files-found: warn
+          retention-days: 30

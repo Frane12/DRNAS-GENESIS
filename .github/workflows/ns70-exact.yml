@@ -1,0 +1,49 @@
+name: NS70 exact research replay
+on:
+  pull_request:
+    paths:
+      - 'research/navier_stokes/ns70/**'
+      - 'runtime/core/integration/module_replays.json'
+      - 'runtime/core/integration/registered_replay.py'
+      - '.github/workflows/ns70-exact.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r runtime/requirements.txt
+      - run: python runtime/verify_installation.py
+      - name: Verify replay receipt, source and fresh output
+        run: |
+          python - <<'PY'
+          import hashlib, json, pathlib, subprocess, sys, tempfile
+          with tempfile.TemporaryDirectory() as tmp:
+              root = pathlib.Path(tmp)
+              task = root / 'task.json'
+              task.write_text(json.dumps({'kind':'research_replay','module':'NS70_EXACT'}))
+              r = json.loads(subprocess.check_output([sys.executable,'runtime/core/integrated.py','--task',str(task),'--out',str(root/'runs'),'--seconds','45'],text=True))
+              assert r['status']=='UNKNOWN' and r['research_state']=='COMPLETED', r
+              assert r['verified_claims']==[] and r['physical_validation'] is False, r
+              assert r['memory']['write']=='NOT_STORED', r
+              m = r['research_replay']
+              assert m['module']=='NS70_EXACT' and m['returncode']==0, r
+              assert m['source_sha256']=='bf3458e308ed77f60c864fd2057181a31403653f5b9c1e3c0190bf711d0587b4', r
+              p = pathlib.Path(r['work']) / m['output_file']
+              assert hashlib.sha256(p.read_bytes()).hexdigest()==m['output_sha256']
+              d = json.loads(p.read_text())
+              assert d['audit']=='PASS' and d['initial_max_vorticity']=='4'
+              assert d['initial_max_lower_right_growth']=='19/5' and d['maximum_bound_margin']=='67/8'
+              assert d['pressure_poisson_residual']=='0' and d['material_strain_rate']=='-1/10'
+              assert d['global_regularity']=='UNKNOWN' and d['nhc_receipt'] is False
+              print('NS70_EXACT', json.dumps(d,sort_keys=True))
+          PY

@@ -1,0 +1,63 @@
+name: NS-DSP natural strain damping and pressure feedback
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/ns_damping_pressure.py'
+      - '.github/workflows/ns-damping-pressure.yml'
+      - 'research/challenges/ns_dsp_collect.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  budget:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {id: DSP01-cyc48, case: cyclic, N: 48, nu: '0.02', T: 8, amp: 1, factor: 1}
+          - {id: DSP02-cyc64, case: cyclic, N: 64, nu: '0.02', T: 8, amp: 1, factor: 1}
+          - {id: DSP03-cyc64-half, case: cyclic, N: 64, nu: '0.02', T: 8, amp: 1, factor: '0.5'}
+          - {id: DSP04-tg48, case: tg, N: 48, nu: '0.02', T: 6, amp: 1, factor: 1}
+          - {id: DSP05-tg64, case: tg, N: 64, nu: '0.02', T: 6, amp: 1, factor: 1}
+          - {id: DSP06-tg-low, case: tg, N: 64, nu: '0.005', T: 6, amp: 1, factor: 1}
+          - {id: DSP07-phase, case: phase, N: 64, nu: '0.005', T: 4, amp: 1, factor: 1}
+          - {id: DSP08-coherent, case: coherent, N: 64, nu: '0.005', T: 3, amp: 2, factor: 1}
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - run: python -m py_compile research/challenges/ns_damping_pressure.py research/challenges/ns_dsp_collect.py
+      - name: Material alpha and full pressure budget
+        run: python research/challenges/ns_damping_pressure.py --case ${{ matrix.case }} --N ${{ matrix.N }} --nu ${{ matrix.nu }} --T ${{ matrix.T }} --amp ${{ matrix.amp }} --factor ${{ matrix.factor }} --out runs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.id }}
+          path: runs/
+  collect:
+    if: always()
+    needs: budget
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: DSP*
+          path: results
+      - run: python research/challenges/ns_dsp_collect.py results campaign_summary.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: NS-DSP-summary
+          path: campaign_summary.json

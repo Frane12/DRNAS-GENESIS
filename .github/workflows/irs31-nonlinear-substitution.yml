@@ -1,0 +1,30 @@
+name: IRS-31 nonlinear substitution discovery
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/irs31_nonlinear_substitution.py'
+      - '.github/workflows/irs31-nonlinear-substitution.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  substitution:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [0, 1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python research/challenges/irs31_nonlinear_substitution.py --case ${{ matrix.case }} --rounds 2 --seconds 450 --out runs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: irs31-case-${{ matrix.case }}
+          path: runs/
