@@ -66,6 +66,60 @@ def refine(K, K1, n=8):
     return K*c
 
 
+
+def occupation_refine(nu,b,a,eps,q,K,K1,fn,mass):
+    """Refine occupation only after original strict admission; no new SAT solve.
+
+    X <= q < b is already certified. Independently reapply Young with
+    a' > 0 and d'=nu-q-a' > 0, not the conservative nu-b-a.
+    J/a'=K*a/a', refined integrated coefficient K2*a/a'.
+    The complete residual Fn is retained. Optimize over a finite rational
+    catalog by arithmetic, not a native decision or global optimality.
+    """
+    require(all(isinstance(x,Q) for x in (nu,b,a,eps,q,K,K1,fn,mass)),
+            "rational occupation inputs")
+    d0=nu-b-a
+    require(nu>0 and b>0 and a>0 and d0>0 and 0<=eps<=q<b and
+            K>0 and fn>=0 and mass>0,"strict original premises")
+    K2=refine(K,K1)
+    c0=(eps+q*K1+fn)/d0
+    c2=(eps+q*K2+fn)/d0
+    def windows(d,t,c):
+        opts=[]
+        # Either global or localized envelope, without resetting the error.
+        for base,slope,label in (
+            (2*c,6*mass,"total"),
+            (2*q/d,6*mass+4*nu*(q*K*a/t+fn)/d,"local")):
+            if base<1:
+                h=(1-base)/(2*slope)
+                beta=base+slope*h
+                require(h>0 and beta<1,"strict window")
+                opts.append((h,beta,label,t))
+        return opts
+    original=windows(d0,a,c0)
+    options=windows(d0,a,c2)
+    choices=[]
+    for t in sorted({a}|{(nu-q)*Q(i,16) for i in range(1,16)}):
+        d=nu-q-t
+        require(d>0 and t>0,"positive revised reserve")
+        c=(eps+q*K2*a/t+fn)/d
+        choices.append((c,t))
+        options.extend(windows(d,t,c))
+    best_c,best_a=min(choices)
+    require(best_c<=c2<=c0,"monotone occupation cap")
+    old=max(original,default=None)
+    new=max(options,default=None)
+    require(old is None or (new is not None and new[0]>=old[0]),"lost window")
+    return dict(C_original=str(c0),C_integral=str(c2),C_refined=str(best_c),
+                young_for_C=str(best_a),old_h=str(old[0]) if old else None,
+                h=str(new[0]) if new else None,beta_upper=str(new[1]) if new else None,
+                window_method=new[2] if new else None,
+                young_for_h=str(new[3]) if new else None,
+                window_status="ARITHMETIC_WINDOW" if new else "UNKNOWN_EXPLICIT_WINDOW",
+                native_decision="NOT_RUN",analytic_review="PENDING",
+                registered_nhc_certificate=False,universal_regularity="UNKNOWN")
+
+
 class Controls(unittest.TestCase):
     def test_exact_replay(self):
         for n in SIZES:
@@ -94,6 +148,28 @@ class Controls(unittest.TestCase):
                 for fn in (Q(0),Q(1,10)):
                     d=Q(1,2)
                     self.assertLess((eps+q*K2+fn)/d,(eps+q*K1+fn)/d)
+
+
+    def test_revised_young_reserve(self):
+        K=Q(5); K1=K*old_left(8)
+        args=(Q(1),Q(1,4),Q(1,2),Q(1,100),Q(1,8),K,K1,Q(1,10),Q(1))
+        r=occupation_refine(*args)
+        self.assertLess(Q(r["C_refined"]),Q(r["C_integral"]))
+        self.assertLess(Q(r["C_integral"]),Q(r["C_original"]))
+        self.assertLess(Q(r["beta_upper"]),1)
+        self.assertGreater(Q(r["h"]),0)
+        self.assertEqual(r["native_decision"],"NOT_RUN")
+        for idx,v in ((4,Q(1,4)),(2,Q(3,4)),(6,K),(7,Q(-1)),(8,Q(0))):
+            bad=list(args);bad[idx]=v
+            with self.assertRaises(ValueError):
+                occupation_refine(*bad)
+    def test_revised_window_unknown(self):
+        K=Q(2); K1=K*old_left(8)
+        r=occupation_refine(Q(1),Q(3,4),Q(1,8),Q(1,2),Q(2,3),
+                            K,K1,Q(1),Q(1))
+        self.assertEqual(r["window_status"],"UNKNOWN_EXPLICIT_WINDOW")
+        self.assertIsNone(r["h"])
+        self.assertEqual(r["universal_regularity"],"UNKNOWN")
 
 
 if __name__ == "__main__":
