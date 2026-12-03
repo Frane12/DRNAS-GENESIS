@@ -194,6 +194,8 @@ def archive(args):
         v=dict(t=row["t1"],J=float(b["J"]),two_mu=float(2*b["mu"]),new={str(k):float(v) for k,v in live.items()},old={k:float(Q(v["y_after_reanchor"])) for k,v in row["chains"].items()})
         rows.append(v);print("NS_ADAPTIVE52_ARCHIVE_STEP",json.dumps(v),flush=True)
     t,final=replay(ledger,initial)
+    req(t==T and len(ledger)==len(src["ledger"]),"complete same-path archive")
+    req(4 in final and final[4]<Q(src["final_y"]["4"]),"strict same-time k=4 improvement")
     result=dict(scope="ADAPTIVE52_ARCHIVED_CONDITIONAL_COMPARISON",source_sha256=cert.sha(p/"summary.json"),spectral_certificate=spectral_certificate(),old_time=str(T),new_time=str(t),rows=rows,ledger=ledger,actual_R3_gate_entry="UNKNOWN",universal_regularity="UNKNOWN")
     args.out.mkdir(parents=True,exist_ok=False);old.dump(args.out/"summary.json",result)
     print("NS_ADAPTIVE52_ARCHIVE",json.dumps({k:v for k,v in result.items() if k!="ledger"}),flush=True)
