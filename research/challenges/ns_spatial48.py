@@ -41,7 +41,7 @@ def inner(a,b):
     ar,ai,d=a;br,bi,e=b
     r=min((ar.shape[-1]-1)//2,(br.shape[-1]-1)//2)
     ar,ai,br,bi=[centered(x,r) for x in (ar,ai,br,bi)]
-    return L**3*Q(int(np.sum(ar*br+ai*bi)),d*e)
+    return L**3*Q(sum(int(np.sum(ar[j]*br[j]+ai[j]*bi[j])) for j in range(3)),d*e)
 def gram_fit(raw,g,c):
     # Exact least-squares fit over span of two actual compact gradients.
     S=inner(raw,raw);a,b,z=inner(g,g),inner(g,c),inner(c,c)
@@ -98,11 +98,15 @@ def exact_periodic_projection(rr,ri,D,cut):
         if k:shell[i][k]=shell[i].get(k,0)+int(b)**2+int(c)**2
     ans=[]
     for i in range(2):
-        grad=sum((Q(v,k) for k,v in shell[i].items()),Q(0))
-        sol=Q(s[i])-grad;req(sol>=0 and grad>=0,"orthogonal projection")
-        f=L**3/D**2
-        ans.append(dict(raw_sq=str(f*s[i]),solenoidal_sq=str(f*sol),gradient_sq=str(f*grad),
-                        solenoidal_upper=float(cert.sqrt_up(f*sol)),gradient_upper=float(cert.sqrt_up(f*grad))))
+        # Outward rounding per shell prevents huge least-common denominators.
+        f=L**3/D**2;rawsq=f*s[i]
+        gl=sum((hand.floorq(f*Q(v,k)) for k,v in shell[i].items()),Q(0))
+        gh=min(rawsq,sum((hand.ceilq(f*Q(v,k)) for k,v in shell[i].items()),Q(0)))
+        req(0<=gl<=gh<=rawsq,"orthogonal projection")
+        sl,sh=rawsq-gh,rawsq-gl
+        ans.append(dict(raw_sq=str(rawsq),solenoidal_sq=str(sh),gradient_sq=str(gh),
+                        solenoidal_sq_lower=str(sl),gradient_sq_lower=str(gl),
+                        solenoidal_upper=float(cert.sqrt_up(sh)),gradient_upper=float(cert.sqrt_up(gh))))
     return ans
 def dual_lower(rr,ri,D,unc,pr=16,p=4):
     # A compact curl of a dyadic potential is a legitimate solenoidal
