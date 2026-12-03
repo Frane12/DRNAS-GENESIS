@@ -1,0 +1,44 @@
+name: NS-OSC-07 and 08 adversarial vortex tests
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/ns_osc0708.py'
+      - '.github/workflows/ns-osc0708.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  adversarial:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {campaign: '07', amp: 1, seed: 17, lam: 1}
+          - {campaign: '07', amp: 1, seed: 29, lam: 1}
+          - {campaign: '07', amp: 4, seed: 17, lam: 1}
+          - {campaign: '07', amp: 4, seed: 29, lam: 1}
+          - {campaign: '08', amp: 4, seed: 17, lam: 1}
+          - {campaign: '08', amp: 4, seed: 17, lam: 2}
+          - {campaign: '08', amp: 4, seed: 17, lam: 3}
+          - {campaign: '08', amp: 4, seed: 17, lam: 4}
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - run: python -m py_compile research/challenges/ns_osc0708.py
+      - name: Adversarial NS experiment
+        run: python research/challenges/ns_osc0708.py --campaign ${{ matrix.campaign }} --amp ${{ matrix.amp }} --seed ${{ matrix.seed }} --lambda ${{ matrix.lam }} --out runs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: osc${{ matrix.campaign }}-a${{ matrix.amp }}-s${{ matrix.seed }}-l${{ matrix.lam }}
+          path: runs/

@@ -1,0 +1,76 @@
+name: NS turnover 34 spectral variance and t8
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/ns_turnover34.py'
+      - 'research/challenges/NS_TURNOVER34.md'
+      - '.github/workflows/ns-turnover34.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y libssl-dev libboost-dev
+      - run: bash runtime/core/build.sh
+      - run: python research/challenges/ns_turnover34.py --mode exact --out runs/turnover34
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ns-turnover34-exact
+          path: runs/turnover34/
+          retention-days: 30
+  numeric:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [96,128]
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'numpy>=1.26,<3'
+      - run: python research/challenges/ns_turnover34.py --mode numeric --n ${{ matrix.n }} --out runs/turnover34
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ns-turnover34-${{ matrix.n }}
+          path: runs/turnover34/
+          retention-days: 30
+  compare:
+    needs: numeric
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ns-turnover34-*
+          path: runs/artifacts
+      - run: python research/challenges/ns_turnover34.py --mode collect --root runs/artifacts --out runs/compare34
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ns-turnover34-compare
+          path: runs/compare34/
+          retention-days: 30
