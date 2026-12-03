@@ -1,0 +1,51 @@
+name: NS NONLINEAR TAYLOR47
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/ns_nonlinear_taylor47.py'
+      - 'research/challenges/NS_NONLINEAR_TAYLOR47.md'
+      - '.github/workflows/ns-nonlinear-taylor47.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  nonlinear-taylor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - tag: h0001
+            h: "1/10000"
+          - tag: h001
+            h: "1/1000"
+          - tag: h01
+            h: "1/100"
+          - tag: h1
+            h: "1/10"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 gmpy2
+      - uses: actions/download-artifact@v4
+        with:
+          name: ns-handoff46-forward
+          run-id: 47075354575
+          github-token: ${{ github.token }}
+          path: handoff46-input
+      - run: |
+          set -euo pipefail
+          python research/challenges/ns_nonlinear_taylor47.py --h "${{ matrix.h }}" --grid 32 --initial handoff46-input/initial_gaussian.npz --receipt handoff46-input/summary.json --out runs/taylor47
+        env:
+          OPENBLAS_NUM_THREADS: 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ns-nonlinear-taylor47-${{ matrix.tag }}
+          path: runs/taylor47/
+          retention-days: 30
