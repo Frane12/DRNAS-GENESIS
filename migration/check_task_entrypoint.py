@@ -2181,5 +2181,21 @@ class TaskEntrypointTests(unittest.TestCase):
         self.assertEqual(rows[2]["verdict"],"REPLAYED_RESEARCH_BRIDGE")
         print(proc.stdout,flush=True)
 
+    def test_ns_r3_01_localization(self):
+        """Research-only R3 audit, separate from the periodic NHC certificates."""
+        proc=subprocess.run([sys.executable,str(ROOT/"research/challenges/ns_r3_01.py")],
+                            capture_output=True,text=True,timeout=30)
+        self.assertEqual(proc.returncode,0,proc.stdout+proc.stderr)
+        prefix="DRNAS_NS_R3_01 "
+        self.assertTrue(proc.stdout.startswith(prefix),proc.stdout)
+        result=json.loads(proc.stdout[len(prefix):])
+        self.assertEqual(result["domain"],"R^3")
+        self.assertEqual(result["periodic_control"]["core_full_enstrophy_rate"],"511")
+        self.assertEqual(result["rows"][0]["initial_enstrophy_rate_sign"],"POSITIVE")
+        self.assertEqual(result["global_regularity"],"UNKNOWN")
+        self.assertFalse(result["physical_validation"])
+        print(proc.stdout.strip(),flush=True)
+
+
 if __name__ == "__main__":
     unittest.main()
