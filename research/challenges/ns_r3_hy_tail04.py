@@ -55,7 +55,12 @@ def exact():
             candidates=[]
             for m in range(17):
                 k=base*2**m
-                h0,h1=tail(k/q**2)
+                r=k/q**2
+                h0,h1=tail(r)
+                # Independent full-space moment bound H/Z <= (Q/Z)/k^2.
+                # Gaussian radial moments: Q/Z=(2525/247) q^4.
+                h1=min(h1,F(2525,247)/r**2)
+                assert h0<=h1
                 kk,lo,hi=expanded_rate(1,e0,e0,z,z*h1,m)
                 assert kk==k
                 candidates.append((lo+hi,m,z*h1<=400*k,lo,hi))
