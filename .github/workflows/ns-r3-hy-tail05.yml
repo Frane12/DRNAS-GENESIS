@@ -1,0 +1,52 @@
+name: NS R3 HY-TAIL05
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/ns_r3_hy_tail05.py'
+      - 'research/challenges/NS_R3_HY_TAIL05.md'
+      - '.github/workflows/ns-r3-hy-tail05.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python research/challenges/ns_r3_hy_tail05.py --mode exact
+  lifecycle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: tg32, n: 32, L: 6.283185307179586, nu: 0.015, E: 31.006276680299816, T: 24, dt: 0.04, samples: 96, profile: taylor-green}
+          - {name: tg48, n: 48, L: 6.283185307179586, nu: 0.015, E: 31.006276680299816, T: 24, dt: 0.04, samples: 96, profile: taylor-green}
+          - {name: tg48-time, n: 48, L: 6.283185307179586, nu: 0.015, E: 31.006276680299816, T: 24, dt: 0.02, samples: 192, profile: taylor-green}
+          - {name: tg64, n: 64, L: 6.283185307179586, nu: 0.015, E: 31.006276680299816, T: 24, dt: 0.02, samples: 192, profile: taylor-green}
+          - {name: low-visc48, n: 48, L: 6.283185307179586, nu: 0.0075, E: 31.006276680299816, T: 24, dt: 0.02, samples: 192, profile: taylor-green}
+          - {name: gaussian-control, n: 48, L: 8, nu: 0.25, E: 16, T: 2, dt: 0.01, samples: 96, profile: gaussian}
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6
+      - run: python research/challenges/ns_r3_hy_tail05.py --mode numeric --n ${{ matrix.n }} --L ${{ matrix.L }} --nu ${{ matrix.nu }} --E0 ${{ matrix.E }} --T ${{ matrix.T }} --dt ${{ matrix.dt }} --samples ${{ matrix.samples }} --profile ${{ matrix.profile }} --out runs/hy-tail05/numeric.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hy-tail05-${{ matrix.name }}
+          path: runs/hy-tail05/numeric.json
