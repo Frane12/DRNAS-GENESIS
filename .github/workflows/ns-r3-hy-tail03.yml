@@ -1,0 +1,27 @@
+name: NS R3 HY-TAIL03
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/ns_r3_hy_tail03.py'
+      - 'research/challenges/NS_R3_HY_TAIL03.md'
+      - '.github/workflows/ns-r3-hy-tail03.yml'
+permissions:
+  contents: read
+jobs:
+  exact-tail:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python research/challenges/ns_osgood_spectral_tail02.py
+      - run: python research/challenges/ns_r3_hy_tail03.py | tee hy-tail03.log
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ns-r3-hy-tail03
+          path: hy-tail03.log
