@@ -4,7 +4,7 @@
 The floating simulation supplies candidates only. Dyadic potential coefficients
 define the reconstructed fields exactly; no FFT roundoff claim is required.
 """
-import argparse, hashlib, json, math
+import argparse, hashlib, json, math, operator
 from fractions import Fraction as Q
 from pathlib import Path
 import numpy as np
@@ -58,10 +58,13 @@ def window(p,q=3):
         req(sum(v*(-1)**abs(i)*i**j for i,v in c.items())==0,"boundary vanishing")
     return c,d
 def scale_exact(a,k):
-    # NumPy 2 can coerce a bare Python bigint through C long, even for
-    # an object array. Both operands must be explicit object arrays.
-    return np.multiply(np.asarray(a,dtype=object),
-                       np.array(int(k),dtype=object),dtype=object)
+    # np.pad(object_array) inserts np.int64 zeros on NumPy 2.3.5.
+    # Object ufunc multiplication still calls np.int64.__mul__, which
+    # converts large Python integers to C long. Normalize EACH operand
+    # using operator.index (rejects floats), then multiply Python ints.
+    k=operator.index(k)
+    return np.frompyfunc(lambda v: operator.index(v)*k,1,1)(
+        np.asarray(a,dtype=object))
 def conv_axis(a,c,axis):
     r=max(abs(i) for i in c);shape=list(a.shape);shape[axis]+=2*r
     out=np.zeros(shape,dtype=object)
@@ -275,13 +278,20 @@ def selftest():
     # candidate as evidence about the nonzero initial profile.
     for p in (2,4,6):
         _,den=window(p)
-        src=np.array([1,-3,0,2**62],dtype=object)
+        src=np.array([1,-3,0,2**62,np.int64(0),np.int64(-7)],dtype=object)
+        src=np.pad(src,(2,2))
         got=scale_exact(src,den**3)
-        req(list(got)==[int(v)*den**3 for v in src],"bigint window scaling")
+        req(list(got)==[operator.index(v)*den**3 for v in src],"padded bigint window scaling")
         req(all(type(v) is int for v in got),"bigint element type")
     huge=10**100+17
-    req(list(scale_exact(np.array([2,-7],dtype=object),huge))==
+    req(list(scale_exact(np.array([2,np.int64(-7)],dtype=object),huge))==
         [2*huge,-7*huge],"bigint rational slab scaling")
+    try:
+        scale_exact(np.array([.5],dtype=object),huge)
+    except TypeError:
+        pass
+    else:
+        raise ValueError("noninteger scaling accepted")
     ar=np.zeros((3,3,3,3),dtype=object);ai=ar.copy()
     ar[1,0,1,1]=ar[1,2,1,1]=1
     ur,ui=curl(ar,ai,1);a=norm_data(ur,ui,1,Q(12))
