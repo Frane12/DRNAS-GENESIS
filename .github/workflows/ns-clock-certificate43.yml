@@ -57,8 +57,31 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install numpy scipy
-      - run: python research/challenges/ns_clock_certificate43.py --trajectory --n 64 --L 16 --r 12 --p 4 --out runs/cert43
+      - run: pip install numpy
+      # The original failed run finished the periodic trajectory and
+      # uploaded all 30 checkpoints before the reconstruction crashed.
+      - uses: actions/download-artifact@v4
+        with:
+          name: ns-cert43-trajectory-n64-L16
+          run-id: 47062537714
+          github-token: ${{ github.token }}
+          path: trajectory-input
+      - run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+          import numpy as np
+          files=sorted(Path("trajectory-input/snapshots").glob("t*.npz"))
+          expected=["t%04d.npz"%(10*i) for i in range(1,31)]
+          assert [f.name for f in files]==expected, "missing or unexpected checkpoints"
+          for i,f in enumerate(files,1):
+              with np.load(f,allow_pickle=False) as z:
+                  assert int(z["n"])==64 and float(z["L"])==16 and int(z["r"])==12
+                  assert int(z["amplitude"])==8 and float(z["nu"])==.25
+                  assert abs(float(z["t"])-i/10)<1e-12
+          print("Validated 30 archived trajectory checkpoints from run 47062537714")
+          PY
+          python research/challenges/ns_clock_certificate43.py --snapshots trajectory-input/snapshots/t*.npz --r 12 --p 4 --out runs/cert43
         env:
           OPENBLAS_NUM_THREADS: 1
       - uses: actions/upload-artifact@v4
