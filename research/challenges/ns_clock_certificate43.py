@@ -57,12 +57,17 @@ def window(p,q=3):
     for j in range(2*q):
         req(sum(v*(-1)**abs(i)*i**j for i,v in c.items())==0,"boundary vanishing")
     return c,d
+def scale_exact(a,k):
+    # NumPy 2 can coerce a bare Python bigint through C long, even for
+    # an object array. Both operands must be explicit object arrays.
+    return np.multiply(np.asarray(a,dtype=object),
+                       np.array(int(k),dtype=object),dtype=object)
 def conv_axis(a,c,axis):
     r=max(abs(i) for i in c);shape=list(a.shape);shape[axis]+=2*r
     out=np.zeros(shape,dtype=object)
     for i,v in c.items():
         sl=[slice(None)]*a.ndim;sl[axis]=slice(i+r,i+r+a.shape[axis])
-        out[tuple(sl)]+=a*v
+        out[tuple(sl)]+=scale_exact(a,v)
     return out
 def mesh(r):
     m=np.arange(-r,r+1,dtype=object)
@@ -137,7 +142,8 @@ def reconstruct(path,r,p,save=None):
     # Exact window-induced change on the box relative to the retained
     # quantized periodic candidate, not an R3 solution error.
     pad=rr-r;z=((0,0),(pad,pad),(pad,pad),(pad,pad))
-    dr=ur-np.pad(ur0,z)*d**3;di=ui-np.pad(ui0,z)*d**3
+    dr=ur-scale_exact(np.pad(ur0,z),d**3)
+    di=ui-scale_exact(np.pad(ui0,z),d**3)
     diff=norm_data(dr,di,den,L)
     a.update(t=t,L=L,n=n,r=r,p=p,source_sha256=sha(path),margin=error_margin(a["u"],a["w"]),
              window_delta_H1=sqrt_up(L**3*(diff["s0"]+(2*PI_HI/L)**2*diff["s1"])),
@@ -184,7 +190,9 @@ def slab_bounds(a,b,h,coeff_a=None,coeff_b=None):
             D=math.lcm(c1.denominator,c2.denominator)
             v1=int(c1*D);v2=int(c2*D)
             for x,y in ((ar,ai),(br,bi)):
-                lr=v1*(br-ar)+v2*m2*x;li=v1*(bi-ai)+v2*m2*y
+                mscale=scale_exact(m2,v2)
+                lr=scale_exact(br-ar,v1)+mscale*x
+                li=scale_exact(bi-ai,v1)+mscale*y
                 s=Q(int(np.sum(lr*lr+li*li)),(d*D)**2)
                 lin=max(lin,sqrt_up(L**3*s))
     else:lin=dt+NU*max(a["lap"],b["lap"])
@@ -265,7 +273,15 @@ def selftest():
     verify_pi()
     # independent finite algebra and cutoff checks; avoid accepting a zero
     # candidate as evidence about the nonzero initial profile.
-    for p in (2,4,6):window(p)
+    for p in (2,4,6):
+        _,den=window(p)
+        src=np.array([1,-3,0,2**62],dtype=object)
+        got=scale_exact(src,den**3)
+        req(list(got)==[int(v)*den**3 for v in src],"bigint window scaling")
+        req(all(type(v) is int for v in got),"bigint element type")
+    huge=10**100+17
+    req(list(scale_exact(np.array([2,-7],dtype=object),huge))==
+        [2*huge,-7*huge],"bigint rational slab scaling")
     ar=np.zeros((3,3,3,3),dtype=object);ai=ar.copy()
     ar[1,0,1,1]=ar[1,2,1,1]=1
     ur,ui=curl(ar,ai,1);a=norm_data(ur,ui,1,Q(12))
@@ -273,6 +289,22 @@ def selftest():
     c,d=window(2);test=np.array([1,2,3],dtype=object)
     req(np.array_equal(conv_axis(test,c,0),np.convolve(test,[c.get(i,0) for i in range(-6,7)])),"independent convolution")
     req(stationary_prefix()["h_approx"]>0,"stationary test")
+    # Exercise the actual reconstruction and residual paths with synthetic
+    # nonzero real solenoidal modes and the same large window denominators.
+    from tempfile import TemporaryDirectory
+    with TemporaryDirectory() as tmp:
+        tmp=Path(tmp);v=np.zeros((3,3,3,3),complex)
+        v[1,0,1,1]=v[1,2,1,1]=.25
+        for i in (1,2):
+            np.savez(tmp/("%d.npz"%i),u=v/i,n=24,r=1,L=12,t=i/10,nu=.25,amplitude=8)
+        for p in (4,6):
+            aa,ca=reconstruct(tmp/"1.npz",1,p)
+            bb,cb=reconstruct(tmp/"2.npz",1,p)
+            M,R=slab_bounds(aa,bb,Q(1,10),ca,cb)
+            req(aa["s0"]>0 and bb["s0"]==aa["s0"]/4 and M>0 and R>0,
+                "bigint end-to-end reconstruction and residual regression")
+    print("NS_CERT43_BIGINT_SELFTEST",json.dumps(dict(status="PASS",cutoffs=[4,6],
+        max_window_scale_bits=109,synthetic_only=True)),flush=True)
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--out",type=Path,required=True)
