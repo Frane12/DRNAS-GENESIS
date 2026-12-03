@@ -1,0 +1,50 @@
+name: NS R3 HY-TAIL04
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/ns_r3_hy_tail04.py'
+      - 'research/challenges/NS_R3_HY_TAIL04.md'
+      - '.github/workflows/ns-r3-hy-tail04.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python research/challenges/ns_r3_hy_tail03.py
+      - run: python research/challenges/ns_r3_hy_tail04.py --mode exact
+  dynamic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: g16-base, n: 32, L: 8, nu: 1, E: 16, T: 0.4, dt: 0.01, profile: gaussian}
+          - {name: g16-time, n: 32, L: 8, nu: 1, E: 16, T: 0.4, dt: 0.005, profile: gaussian}
+          - {name: g16-space, n: 48, L: 8, nu: 1, E: 16, T: 0.4, dt: 0.005, profile: gaussian}
+          - {name: g16-domain, n: 48, L: 12, nu: 1, E: 16, T: 0.4, dt: 0.005, profile: gaussian}
+          - {name: stress-base, n: 32, L: 8, nu: 0.25, E: 16, T: 0.5, dt: 0.01, profile: gaussian}
+          - {name: stress-space-time, n: 48, L: 8, nu: 0.25, E: 16, T: 0.5, dt: 0.005, profile: gaussian}
+          - {name: tg-control, n: 32, L: 6.283185307179586, nu: 0.015, E: 31.006276680299816, T: 4, dt: 0.025, profile: taylor-green}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6
+      - run: python research/challenges/ns_r3_hy_tail04.py --mode numeric --n ${{ matrix.n }} --L ${{ matrix.L }} --nu ${{ matrix.nu }} --E0 ${{ matrix.E }} --T ${{ matrix.T }} --dt ${{ matrix.dt }} --profile ${{ matrix.profile }} --out runs/hy-tail04/numeric.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hy-tail04-${{ matrix.name }}
+          path: runs/hy-tail04/numeric.json
