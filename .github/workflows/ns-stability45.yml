@@ -1,0 +1,58 @@
+name: NS STABILITY45
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/ns_stability45.py'
+      - 'research/challenges/NS_STABILITY45.md'
+      - '.github/workflows/ns-stability45.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  signed-stability:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - tag: early
+            a: "000"
+            b: "001"
+          - tag: middle
+            a: "009"
+            b: "010"
+          - tag: late
+            a: "028"
+            b: "029"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 gmpy2
+      - uses: actions/download-artifact@v4
+        with:
+          name: ns-cert43-trajectory-n64-L16
+          run-id: 47067801461
+          github-token: ${{ github.token }}
+          path: cert43-input
+      - uses: actions/download-artifact@v4
+        with:
+          name: ns-residual44-${{ matrix.tag }}
+          run-id: 47069420502
+          github-token: ${{ github.token }}
+          path: residual44-input
+      - run: |
+          set -euo pipefail
+          python research/challenges/ns_stability45.py --grid 32 --pair cert43-input/potential_${{ matrix.a }}.npz cert43-input/potential_${{ matrix.b }}.npz --receipt residual44-input/summary.json --out runs/stability45
+        env:
+          OPENBLAS_NUM_THREADS: 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ns-stability45-${{ matrix.tag }}
+          path: runs/stability45/
+          retention-days: 30

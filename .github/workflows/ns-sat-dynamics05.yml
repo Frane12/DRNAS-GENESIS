@@ -1,0 +1,25 @@
+name: NS-SAT DYNAMICS05 continuous real theory
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/ns_sat_dynamics05.py'
+      - '.github/workflows/ns-sat-dynamics05.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-real-theory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update && sudo apt-get install -y libssl-dev libboost-dev
+      - run: bash runtime/core/build.sh
+      - run: python3 research/challenges/ns_sat_dynamics05.py --out ns05_results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ns05-real-theory-evidence
+          path: ns05_results/

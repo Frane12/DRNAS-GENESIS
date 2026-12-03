@@ -1,0 +1,65 @@
+name: NS signed energy clock 38
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/ns_signed_energy_clock38.py'
+      - 'research/challenges/NS_SIGNED_ENERGY_CLOCK38.md'
+      - 'research/challenges/ns_clock_exposure41.py'
+      - 'research/challenges/NS_CLOCK_EXPOSURE41.md'
+      - 'research/challenges/ns_clock_entry42.py'
+      - 'research/challenges/NS_CLOCK_ENTRY42.md'
+      - '.github/workflows/ns-signed-energy-clock38.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y libssl-dev libboost-dev
+      - run: bash runtime/core/build.sh
+      - run: python research/challenges/ns_signed_energy_clock38.py --out runs/clock38
+      - run: python research/challenges/ns_clock_exposure41.py --out runs/clock38/bridge41
+      - run: python research/challenges/ns_clock_entry42.py --exact --native --out runs/clock38/entry42
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ns-clock38-exact
+          path: runs/clock38/
+          retention-days: 30
+  entry42-numeric:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - n: 64
+            L: 12
+          - n: 80
+            L: 12
+          - n: 96
+            L: 16
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy
+      - run: python research/challenges/ns_clock_entry42.py --n ${{ matrix.n }} --L ${{ matrix.L }} --T 3.0 --out runs/entry42
+        env:
+          OPENBLAS_NUM_THREADS: 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ns-entry42-n${{ matrix.n }}-L${{ matrix.L }}
+          path: runs/entry42/
+          retention-days: 30

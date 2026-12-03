@@ -2153,6 +2153,51 @@ class TaskEntrypointTests(unittest.TestCase):
                 self.assertFalse(self.assess("navier_stokes",tasks[row["index"]],bad))
 
 
+    def test_irs_19_free_continuous_barrier(self):
+        script=ROOT/"research/challenges/irs19_continuous_free_barrier.py"
+        proc=subprocess.run([sys.executable,str(script)],cwd=ROOT,
+                            capture_output=True,text=True,timeout=300)
+        self.assertEqual(proc.returncode,0,proc.stdout+proc.stderr)
+        rows=[json.loads(line.split(" ",1)[1]) for line in proc.stdout.splitlines()
+              if line.startswith("DRNAS_IRS_19 ")]
+        self.assertEqual(len(rows),3)
+        self.assertEqual([r["index"] for r in rows],[0,1,2])
+        for row in rows:
+            self.assertIn(row["verdict"],("UNKNOWN","REPLAYED_SCOPED_CERTIFICATE"))
+            self.assertEqual(row["certificate"] is not None,row["verdict"]=="REPLAYED_SCOPED_CERTIFICATE")
+        print(proc.stdout,flush=True)
+
+    def test_irs_22_continuous_bridge(self):
+        script=ROOT/"research/challenges/irs22_continuous_bridge.py"
+        proc=subprocess.run([sys.executable,str(script)],cwd=ROOT,
+                            capture_output=True,text=True,timeout=2100)
+        self.assertEqual(proc.returncode,0,proc.stdout+proc.stderr)
+        rows=[json.loads(line.split(" ",1)[1]) for line in proc.stdout.splitlines()
+              if line.startswith("DRNAS_IRS_22 ")]
+        self.assertEqual([r["index"] for r in rows],[0,1,2])
+        for row in rows:
+            self.assertIn(row["verdict"],("UNKNOWN","REPLAYED_RESEARCH_BRIDGE"))
+            self.assertEqual(row["certificate"] is not None,row["verdict"]=="REPLAYED_RESEARCH_BRIDGE")
+        self.assertEqual(rows[2]["verdict"],"REPLAYED_RESEARCH_BRIDGE")
+        print(proc.stdout,flush=True)
+
+    def test_ns_r3_01_localization(self):
+        """Research-only R3 audit, separate from the periodic NHC certificates."""
+        proc=subprocess.run([sys.executable,str(ROOT/"research/challenges/ns_r3_01.py")],
+                            capture_output=True,text=True,timeout=30)
+        self.assertEqual(proc.returncode,0,proc.stdout+proc.stderr)
+        prefix="DRNAS_NS_R3_01 "
+        self.assertTrue(proc.stdout.startswith(prefix),proc.stdout)
+        result=json.loads(proc.stdout[len(prefix):])
+        self.assertEqual(result["domain"],"R^3")
+        self.assertEqual(result["periodic_control"]["core_full_enstrophy_rate"],"511")
+        self.assertEqual(result["rows"][0]["initial_enstrophy_rate_sign"],"POSITIVE")
+        self.assertEqual(result["global_regularity"],"UNKNOWN")
+        self.assertFalse(result["physical_validation"])
+        print(proc.stdout.strip(),flush=True)
+
+
+
     def test_irs_21_continuous_wiener_tail_gate(self):
         script=ROOT/"research/challenges/irs21_wiener_tail_gate.py"
         proc=subprocess.run([sys.executable,str(script),"--N","24","--T","5"],cwd=ROOT,

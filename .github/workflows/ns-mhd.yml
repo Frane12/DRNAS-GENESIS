@@ -1,0 +1,68 @@
+name: NS-MHD kinetic magnetic energy exchange
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/ns_mhd.py'
+      - '.github/workflows/ns-mhd.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exchange:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {id: MHD01-tg-zero, case: tg, guide: 0, axis: z, seed: 0}
+          - {id: MHD02-tg-one, case: tg, guide: 1, axis: z, seed: 0}
+          - {id: MHD03-tg-two, case: tg, guide: 2, axis: z, seed: 0}
+          - {id: MHD04-cyc-zero, case: cyclic, guide: 0, axis: z, seed: 0}
+          - {id: MHD05-cyc-one, case: cyclic, guide: 1, axis: z, seed: 0}
+          - {id: MHD06-cyc-two, case: cyclic, guide: 2, axis: z, seed: 0}
+          - {id: MHD07-cyc-diagonal, case: cyclic, guide: 1, axis: diag, seed: 0}
+          - {id: MHD08-cyc-seeded, case: cyclic, guide: 0, axis: z, seed: '0.1'}
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - run: python -m py_compile research/challenges/ns_mhd.py
+      - name: Paired spatial and temporal refinement
+        run: python research/challenges/ns_mhd.py --case ${{ matrix.case }} --guide ${{ matrix.guide }} --axis ${{ matrix.axis }} --seed ${{ matrix.seed }} --grids 48,64 --T 4 --out runs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.id }}
+          path: runs/
+  collect:
+    if: always()
+    needs: exchange
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: MHD*
+          path: results
+      - name: Collect scoped numerical summaries
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          rows=[dict(job=p.parent.name,**json.loads(p.read_text())) for p in sorted(Path('results').glob('*/summary.json'))]
+          report=dict(expected=8,completed=len(rows),universal_regularity="UNKNOWN",results=rows)
+          Path('campaign_summary.json').write_text(json.dumps(report,indent=2))
+          print(json.dumps(report,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: NS-MHD-summary
+          path: campaign_summary.json

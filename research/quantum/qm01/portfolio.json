@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "action": "execute",
+  "user_message": "Usporedi paintball i dvostruki prorez elektrona.",
+  "summary": "QM-01 numericka reprodukcija i egzaktna inercija dvije koherencijske matrice.",
+  "assumptions": [
+    "Ideal equal slits, paraxial far field, no physical validation.",
+    "Matrices describe ideal fully coherent and fully distinguishable paths, respectively."
+  ],
+  "task": {
+    "kind": "portfolio",
+    "per_task_seconds": 30,
+    "tasks": [
+      {
+        "kind": "research_replay",
+        "module": "QM01_DOUBLE_SLIT"
+      },
+      {
+        "kind": "math",
+        "task": {
+          "op": "inertia",
+          "matrix": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      },
+      {
+        "kind": "math",
+        "task": {
+          "op": "inertia",
+          "matrix": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        }
+      }
+    ]
+  }
+}

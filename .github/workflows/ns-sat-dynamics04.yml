@@ -1,0 +1,46 @@
+name: NS-SAT DYNAMICS04 frozen-rule holdout and fifth-order jets
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/ns_sat_dynamics04.py'
+      - 'research/challenges/ns_sat_dynamics04_collect.py'
+      - '.github/workflows/ns-sat-dynamics04.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  holdout:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update && sudo apt-get install -y libssl-dev libboost-dev
+      - run: bash runtime/core/build.sh
+      - run: python3 research/challenges/ns_sat_dynamics04.py --out ns04_results --shard ${{ matrix.shard }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ns04-shard-${{ matrix.shard }}
+          path: ns04_results/
+  collect:
+    needs: holdout
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ns04-shard-*
+          path: evidence
+      - run: python3 research/challenges/ns_sat_dynamics04_collect.py evidence ns04_campaign.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ns04-campaign-summary
+          path: ns04_campaign.json
