@@ -1,0 +1,49 @@
+name: NS R3 CLOSED-CYCLE01
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/ns_r3_closed_cycle01.py'
+      - 'research/challenges/NS_R3_CLOSED_CYCLE01.md'
+      - '.github/workflows/ns-r3-closed-cycle01.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python research/challenges/ns_r3_closed_cycle01.py --out runs/closed-cycle01/exact.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: closed-cycle01-exact
+          path: runs/closed-cycle01/exact.json
+  pinned-archive-replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify source run identity and success
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/${{ github.repository }}/actions/runs/47214001865 --jq '{head_sha,conclusion}' > source.json
+          python -c "import json; d=json.load(open('source.json')); assert d['head_sha']=='d38c7076acdb3ffbb5f0dcd47248cffc96ccda7c' and d['conclusion']=='success'"
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          run-id: 47214001865
+          pattern: hy-tail05-*
+          path: runs/hy-tail05-source
+      - run: python research/challenges/ns_r3_closed_cycle01.py --archives runs/hy-tail05-source --out runs/closed-cycle01/archive.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: closed-cycle01-archive-replay
+          path: runs/closed-cycle01/archive.json
