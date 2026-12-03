@@ -1,0 +1,39 @@
+name: NS SPATIAL53 BRIDGE01
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/ns_spatial53_bridge01.py'
+      - '.github/workflows/ns-spatial53-bridge01.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  same-slab:
+    strategy:
+      fail-fast: false
+      matrix:
+        slab: [h001, h01]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 gmpy2
+      - uses: actions/download-artifact@v4
+        with:
+          name: ns-spatial48-slab-${{ matrix.slab }}
+          run-id: 47178256354
+          github-token: ${{ github.token }}
+          path: spatial48
+      - run: python research/challenges/ns_spatial53_bridge01.py --receipt spatial48/summary.json --out runs/bridge01
+        env:
+          OPENBLAS_NUM_THREADS: 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ns-spatial53-bridge01-${{ matrix.slab }}
+          path: runs/bridge01/
