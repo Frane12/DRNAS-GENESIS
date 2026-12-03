@@ -91,6 +91,11 @@ def main():
             x=ex.row(i,j,k,l);ex.audit(x)
             w2,P,D,raw,dr,full=map(lambda k:Q(x[k]),('w2','P','D','Vraw','Vdir','Vfull'))
             C=local_check(w2,P,D,ex.NUS[l],raw,dr,full)
+            # Algebraic clock-drift replay (synthetic E=1, Z=w2/2; not PDE data).
+            if w2>0:
+                E=Q(1); Z=w2/2; nu=ex.NUS[l]
+                rho=E*D/(2*Z*Z)
+                req(rho+1-E*P/(2*nu*Z*Z)==1-E*C/(4*nu*Z*Z),'CLOCK38 drift identity')
             rows.append(dict(kind='finite_local',index=[i,j,k,l],w2=str(w2),C=str(C),weighted_upper=str(w2*full),zero_loss=w2==0 and D>0));local_count+=1
         req(local_count==400,'local catalog size')
     dump(a.out/'candidates.json',dict(scope=SCOPE,rows=rows))
