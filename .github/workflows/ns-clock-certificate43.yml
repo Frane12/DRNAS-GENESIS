@@ -1,0 +1,69 @@
+name: NS CLOCK CERTIFICATE43
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/ns_clock_certificate43.py'
+      - 'research/challenges/NS_CLOCK_CERTIFICATE43.md'
+      - '.github/workflows/ns-clock-certificate43.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  archived-endpoint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - n: 80
+            L: 12
+            p: 4
+          - n: 96
+            L: 16
+            p: 4
+          - n: 96
+            L: 16
+            p: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy
+      - uses: actions/download-artifact@v4
+        with:
+          name: ns-entry42-n${{ matrix.n }}-L${{ matrix.L }}
+          run-id: 47058569695
+          github-token: ${{ github.token }}
+          path: entry42-input
+      - run: |
+          python research/challenges/ns_clock_certificate43.py --r 12 --p ${{ matrix.p }} --snapshots entry42-input/first_sample_below_gate.npz entry42-input/final_periodic_modes.npz --out runs/cert43
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ns-cert43-archive-n${{ matrix.n }}-L${{ matrix.L }}-p${{ matrix.p }}
+          path: runs/cert43/
+          retention-days: 30
+  trajectory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy
+      - run: python research/challenges/ns_clock_certificate43.py --trajectory --n 64 --L 16 --r 12 --p 4 --out runs/cert43
+        env:
+          OPENBLAS_NUM_THREADS: 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ns-cert43-trajectory-n64-L16
+          path: runs/cert43/
+          retention-days: 30
