@@ -1,0 +1,23 @@
+name: NS R3 CYLINDER HANDOFF03 arithmetic
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/ns_r3_cylinder_handoff03.py'
+      - 'research/challenges/NS_R3_CYLINDER_HANDOFF03.md'
+      - '.github/workflows/ns-r3-cylinder-handoff03.yml'
+permissions:
+  contents: read
+jobs:
+  arithmetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python research/challenges/ns_r3_cylinder_handoff03.py --out cylinder_handoff03_results
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cylinder-handoff03-arithmetic
+          path: cylinder_handoff03_results/
