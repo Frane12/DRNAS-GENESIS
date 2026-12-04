@@ -79,3 +79,7 @@ review remain necessary. The previous SPATIAL48 p=4 interval to .01
 did not use this growth policy, so a shorter adaptive prefix is not
 a refutation of that result. Actual R3 global entry remains UNKNOWN;
 no parent edits, main merge, new schedule or NHC proof promotion.
+
+## Integration preflight (2026-12-04)
+
+SPATIAL48 is now integrated in main (`1e11c2eaa690ecf16973dd57615f842399969083`). This branch was synchronized without rewriting the original research head `6c7cebb2f3a9278c5b860d863c1fae5b9d89bb3e` or changing the pinned TAYLOR47/SPATIAL48 artifacts. The integration base `41e3c908d4a8e7214ace1845c8f13dc2b1ceb2e8` retains IRS-21 and YOYO01 as well. Only the ADAPTIVE49 research files and workflow are added. Fresh dedicated and shared CI must succeed on the integration head; the archived passes are evidence for the original head only. The result remains conditional on the independent analytic review; no general regularity certificate or NHC proof-memory entry.
