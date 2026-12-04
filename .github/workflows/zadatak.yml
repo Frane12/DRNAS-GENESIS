@@ -90,3 +90,32 @@ jobs:
           name: drnas-rezultat
           path: runs/
           if-no-files-found: ignore
+
+  ns_konstrukcija_01:
+    if: github.event_name == 'pull_request' && github.head_ref == 'research/ns-konstrukcija-01'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python runtime/verify_installation.py
+      - run: python -m pip install -r runtime/requirements.txt
+      - name: NS-KONSTRUKCIJA-01
+        run: |
+          mkdir -p runs/ns-konstrukcija-01
+          cat > runs/ns-konstrukcija-01/input.json <<'JSON'
+          {"schema_version":"1.0","action":"execute","user_message":"NS-KONSTRUKCIJA-01: konstruiraj 3D obitelj i pronadi certificirane perturbacije.","summary":"Adaptivna egzaktna konstrukcija i provjera perturbiranih NS57 polja.","assumptions":["Torus 2pi, bez sile, srednja vrijednost nula, nestišljivost, viskoznost 1."],"task":{"kind":"research_campaign","objective":"Konstruirati egzaktne 3D perturbacije NS57 dodavanjem poprecnog moda a*cos(y+z)e_x; pronaci najveci ispitani a s certifikatom regularnosti; bez pretpostavke monotonosti.","target_claim":"NS_PERIODIC_REGULARITY_CERTIFIED","per_trial_seconds":60,"seeds":[{"id":"NS57_j15_open","problem":{"kind":"navier_stokes","viscosity":1,"max_order":2,"modes":[{"k":[1,0,0],"wave":"sin","amplitude":[0,2,0]},{"k":[0,0,15],"wave":"sin","amplitude":[8,0,0]},{"k":[0,1,15],"wave":"sin","amplitude":[8,0,0]},{"k":[1,0,15],"wave":"sin","amplitude":[0,8,0]}]}}],"sweep":{"template":{"kind":"navier_stokes","viscosity":1,"max_order":2,"modes":[{"k":[1,0,0],"wave":"sin","amplitude":[0,2,0]},{"k":[0,0,16],"wave":"sin","amplitude":[8,0,0]},{"k":[0,1,16],"wave":"sin","amplitude":[8,0,0]},{"k":[1,0,16],"wave":"sin","amplitude":[0,8,0]},{"k":[0,1,1],"wave":"cos","amplitude":["$parameter",0,0]}]},"lower":"1/8","upper":"2","prefer":"higher","samples":5},"controls":[{"id":"NS57_j16_control","claim":"NS_PERIODIC_REGULARITY_CERTIFIED","problem":{"kind":"navier_stokes","viscosity":1,"max_order":2,"modes":[{"k":[1,0,0],"wave":"sin","amplitude":[0,2,0]},{"k":[0,0,16],"wave":"sin","amplitude":[8,0,0]},{"k":[0,1,16],"wave":"sin","amplitude":[8,0,0]},{"k":[1,0,16],"wave":"sin","amplitude":[0,8,0]}]}}]}}
+          JSON
+          set -o pipefail
+          python drnas.py --file runs/ns-konstrukcija-01/input.json --out runs/ns-konstrukcija-01 --seconds 360 | tee runs/ns-konstrukcija-01/odgovor.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ns-konstrukcija-01
+          path: runs/ns-konstrukcija-01/
+          if-no-files-found: warn
