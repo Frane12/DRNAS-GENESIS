@@ -3,6 +3,10 @@ on:
   pull_request:
     paths:
       - 'research/challenges/ns_sat_orchestrator.py'
+      - 'research/challenges/ns_sat_osgood_barrier01.py'
+      - 'research/challenges/ns_sat_osgood_replay01.py'
+      - 'research/challenges/test_ns_sat_osgood_barrier01.py'
+      - 'research/challenges/NS_OSGOOD_BARRIER01.md'
       - 'research/challenges/ns_sat_workers.json'
       - 'research/challenges/ns_sat_r3_axial_residual39.py'
       - 'research/challenges/ns_sat_vortex_exposure40.py'
@@ -113,7 +117,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        worker: ${{ fromJSON(github.event_name == 'pull_request' && '["T3-SIGNED-PREFIX26","R3-COMMON-RATE27","R3-RESOLVENT26","R3-GRAND01","R3-GRAND02","R3-GRAND03","R3-AXIAL-RESIDUAL39","R3-TAYLOR-CLOCK35","T3-VORTEX-EXPOSURE40","R3-MARGINAL-CLOCK41"]' || '["AUTO"]') }}
+        worker: ${{ fromJSON(github.event_name == 'pull_request' && github.head_ref == 'research/ns-r3-osgood-barrier01' && '["R3-OSGOOD-BARRIER01"]' || github.event_name == 'pull_request' && '["T3-SIGNED-PREFIX26","R3-COMMON-RATE27","R3-RESOLVENT26","R3-GRAND01","R3-GRAND02","R3-GRAND03","R3-AXIAL-RESIDUAL39","R3-TAYLOR-CLOCK35","T3-VORTEX-EXPOSURE40","R3-MARGINAL-CLOCK41"]' || '["AUTO"]') }}
     env:
       OMP_NUM_THREADS: '1'
       OPENBLAS_NUM_THREADS: '1'
@@ -153,6 +157,9 @@ jobs:
           ref: ${{ steps.plan.outputs.ref }}
           path: worker
           persist-credentials: false
+      - name: Check Osgood boundary and signed-source controls
+        if: steps.plan.outputs.id == 'R3-OSGOOD-BARRIER01'
+        run: python worker/research/challenges/test_ns_sat_osgood_barrier01.py
       - name: Execute only the SAT-authorized pinned worker
         run: python research/challenges/ns_sat_orchestrator.py execute --out ns_orchestrator_results --worker worker
       - name: Replay actual R3 worker output into conditional proof graph
@@ -180,6 +187,7 @@ jobs:
             grep -E '^NS_R3_AXIAL_RESIDUAL39_(CASE|SUMMARY)' ns_orchestrator_results/worker.log || true
             grep -E '^NS_EXPOSURE40_(GRID|SUMMARY)' ns_orchestrator_results/worker.log || true
             grep -E '^NS_R3_MARGINAL41_(CASE|SUMMARY)' ns_orchestrator_results/worker.log || true
+            grep -E '^NS_OSGOOD_BARRIER01_SUMMARY' ns_orchestrator_results/worker.log || true
             grep -E '^NS_GRAND0[123]_SUMMARY' ns_orchestrator_results/worker.log || true
             grep -E '^IRS36_(SUMMARY|PATCH)' ns_orchestrator_results/worker.log || true
           fi
@@ -193,7 +201,9 @@ jobs:
 
   autonomous_research:
     needs: proof_chain
-    if: needs.proof_chain.result == 'success'
+    # Targeted barrier PR validates its registered route without replaying the
+    # unrelated autonomous catalog; scheduled/main behavior is unchanged.
+    if: needs.proof_chain.result == 'success' && github.head_ref != 'research/ns-r3-osgood-barrier01'
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     env:

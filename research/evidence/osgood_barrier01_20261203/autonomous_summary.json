@@ -1,0 +1,248 @@
+{
+  "diagnostic_events": 2,
+  "distinct_tasks": 144,
+  "elapsed_seconds": 49.52099191699995,
+  "feedback_generated": 48,
+  "generated_frontier": 824,
+  "history_after": 144,
+  "history_before": 96,
+  "history_prefix_verified": true,
+  "improvements": [
+    {
+      "admission": "UNSAT",
+      "case": "mixed_cross_same_scale",
+      "gain": {
+        "clock_relative": "0",
+        "diagnostic_material": false,
+        "gap_relative": "0",
+        "material": true,
+        "new_case": false,
+        "residual_relative": "102527385872347589292905386969921887012205026825583868490896773322766747173034260367138082923741185/136703178447082150611225734268634720845848299183290312810049439047922262785524509167505476314726401",
+        "reward": "102527385872347589292905386969921887012205026825583868490896773322766747173034260367138082923741185/136703178447082150611225734268634720845848299183290312810049439047922262785524509167505476314726401",
+        "stages_gained": 0
+      },
+      "iteration": 98,
+      "rule": "RETURN_TO_COARSE"
+    },
+    {
+      "admission": "SAT",
+      "case": "moderate_mixed_cone",
+      "gain": {
+        "clock_relative": "6164452392254451/27708621005078125",
+        "diagnostic_material": true,
+        "gap_relative": "0",
+        "material": true,
+        "new_case": false,
+        "residual_relative": "0",
+        "reward": "6164452392254451/27708621005078125",
+        "stages_gained": 0
+      },
+      "iteration": 99,
+      "rule": "RETURN_TO_TIGHT"
+    },
+    {
+      "admission": "UNSAT",
+      "case": "large_uncertified_tail",
+      "gain": {
+        "clock_relative": "0",
+        "diagnostic_material": false,
+        "gap_relative": "0",
+        "material": true,
+        "new_case": false,
+        "residual_relative": "105312304222760657471279555355249927771335244458713566494421155841/210624595891317844169197583038920360090230339859262677748732133377",
+        "reward": "105312304222760657471279555355249927771335244458713566494421155841/210624595891317844169197583038920360090230339859262677748732133377",
+        "stages_gained": 0
+      },
+      "iteration": 113,
+      "rule": "PICARD_ORDER_1"
+    },
+    {
+      "admission": "SAT",
+      "case": "small_mixed_control",
+      "gain": {
+        "clock_relative": "234097148669389304964926552881416524600683/4129191894953801813009289872025951608837483",
+        "diagnostic_material": true,
+        "gap_relative": "0",
+        "material": true,
+        "new_case": false,
+        "residual_relative": "0",
+        "reward": "234097148669389304964926552881416524600683/4129191894953801813009289872025951608837483",
+        "stages_gained": 0
+      },
+      "iteration": 142,
+      "rule": "REDUCE_BOOTSTRAP_CAP"
+    }
+  ],
+  "iteration_budget": 48,
+  "iterations": 48,
+  "material_clock_cases": 3,
+  "material_events": 4,
+  "material_events_per_minute": 4.846429578839089,
+  "material_relative_threshold": "1/1000",
+  "material_residual_events": 2,
+  "material_unknown_progress_events": 2,
+  "memory_role": "SCHEDULING_ONLY",
+  "migration": null,
+  "native_admission_sat": 16,
+  "native_admission_unsat": 32,
+  "new_admitted_cases": 0,
+  "nonlinear_attempts": 15,
+  "obligations": [
+    {
+      "case": "mixed_cross_same_scale",
+      "next_mathematical_obligation": "CERTIFY_REMAINDER_OR_CONSTRUCT_BETTER_INITIAL_REFERENCE",
+      "reason_counts": {
+        "ENTRY_CAP": 8
+      },
+      "state": "ACTIVE_FRONTIER"
+    },
+    {
+      "case": "mixed_full_angular_narrow_shell",
+      "next_mathematical_obligation": "CERTIFY_REMAINDER_OR_CONSTRUCT_BETTER_INITIAL_REFERENCE",
+      "reason_counts": {
+        "ENTRY_CAP": 8
+      },
+      "state": "ACTIVE_FRONTIER"
+    },
+    {
+      "case": "large_uncertified_tail",
+      "next_mathematical_obligation": "DERIVE_SHARPER_TIME_INTEGRATED_PERTURBATION_BOUND",
+      "reason_counts": {
+        "ENTRY_CAP": 1,
+        "GROWTH_BUDGET": 15
+      },
+      "state": "ACTIVE_FRONTIER"
+    },
+    {
+      "case": "strong_broad_overlap",
+      "next_mathematical_obligation": "CERTIFY_REMAINDER_OR_CONSTRUCT_BETTER_INITIAL_REFERENCE",
+      "reason_counts": {
+        "ENTRY_CAP": 8
+      },
+      "state": "ACTIVE_FRONTIER"
+    },
+    {
+      "case": "unresolved_remainder",
+      "next_mathematical_obligation": "DERIVE_SHARPER_TIME_INTEGRATED_PERTURBATION_BOUND",
+      "reason_counts": {
+        "ENTRY_CAP": 1,
+        "GROWTH_BUDGET": 15
+      },
+      "state": "ACTIVE_FRONTIER"
+    }
+  ],
+  "operator_sha256": "0f68c21822efe1a78ded07e818195f3befa81875b83ce2879e7224f7149d88f4",
+  "policy": "balanced",
+  "registered_nhc_certificate": false,
+  "reward_comparability": "Use new_admitted_cases and exact best_by_case clocks across policies; diagnostic rewards differ by policy.",
+  "rule_yield": {
+    "DAMP_AND_DROP_FAST_GROUP": {
+      "attempts": 4,
+      "elapsed_seconds": 4.0422218,
+      "material_events": 0,
+      "reward": "0"
+    },
+    "DELAY_REFERENCE_DROP": {
+      "attempts": 1,
+      "elapsed_seconds": 0.460245616,
+      "material_events": 0,
+      "reward": "0"
+    },
+    "INCREASE_BOOTSTRAP_CAP": {
+      "attempts": 4,
+      "elapsed_seconds": 3.1928735390000003,
+      "material_events": 0,
+      "reward": "0"
+    },
+    "INCREASE_DISSIPATION_RESERVE": {
+      "attempts": 1,
+      "elapsed_seconds": 1.835471676,
+      "material_events": 0,
+      "reward": "0"
+    },
+    "INCREASE_YOUNG_ALLOCATION": {
+      "attempts": 4,
+      "elapsed_seconds": 5.954307025,
+      "material_events": 0,
+      "reward": "0"
+    },
+    "KEEP_OMITTED_REFERENCE_ATOM": {
+      "attempts": 3,
+      "elapsed_seconds": 2.753724337,
+      "material_events": 0,
+      "reward": "0"
+    },
+    "NONLINEAR_TO_HEAT_HANDOFF": {
+      "attempts": 4,
+      "elapsed_seconds": 4.108111791,
+      "material_events": 0,
+      "reward": "0"
+    },
+    "PICARD_ORDER_1": {
+      "attempts": 6,
+      "elapsed_seconds": 3.079958096,
+      "material_events": 1,
+      "reward": "105312304222760657471279555355249927771335244458713566494421155841/210624595891317844169197583038920360090230339859262677748732133377"
+    },
+    "PICARD_ORDER_2": {
+      "attempts": 4,
+      "elapsed_seconds": 3.391539271,
+      "material_events": 0,
+      "reward": "0"
+    },
+    "REDUCE_BOOTSTRAP_CAP": {
+      "attempts": 3,
+      "elapsed_seconds": 4.341960226,
+      "material_events": 1,
+      "reward": "234097148669389304964926552881416524600683/4129191894953801813009289872025951608837483"
+    },
+    "REDUCE_CARRIED_GROWTH": {
+      "attempts": 1,
+      "elapsed_seconds": 0.514020488,
+      "material_events": 0,
+      "reward": "0"
+    },
+    "REFINE_CERTIFIED_CLOCK": {
+      "attempts": 1,
+      "elapsed_seconds": 2.61871567,
+      "material_events": 0,
+      "reward": "0"
+    },
+    "RETURN_TO_COARSE": {
+      "attempts": 2,
+      "elapsed_seconds": 0.9384816380000001,
+      "material_events": 1,
+      "reward": "102527385872347589292905386969921887012205026825583868490896773322766747173034260367138082923741185/136703178447082150611225734268634720845848299183290312810049439047922262785524509167505476314726401"
+    },
+    "RETURN_TO_TIGHT": {
+      "attempts": 4,
+      "elapsed_seconds": 5.844461621,
+      "material_events": 1,
+      "reward": "6164452392254451/27708621005078125"
+    },
+    "SPLIT_FAILED_TIME_WINDOW": {
+      "attempts": 1,
+      "elapsed_seconds": 0.465662388,
+      "material_events": 0,
+      "reward": "0"
+    },
+    "TIGHTEN_HEAT_AND_GROWTH": {
+      "attempts": 3,
+      "elapsed_seconds": 4.065058416,
+      "material_events": 0,
+      "reward": "0"
+    },
+    "TIGHTEN_PREVIOUS_STAGE": {
+      "attempts": 2,
+      "elapsed_seconds": 0.976603909,
+      "material_events": 0,
+      "reward": "0"
+    }
+  },
+  "schema": "DRNAS_NS_AUTONOMY25_METRICS",
+  "stop_reason": "ITERATION_BUDGET",
+  "task_ids_unique": true,
+  "universal_regularity": "UNKNOWN",
+  "untested_seeds": 0,
+  "wall_budget_seconds": 180.0
+}
