@@ -55,12 +55,15 @@ class CriticalPointTests(unittest.TestCase):
         def case(a, b=1, nu=1):
             return gaussian_case({"nu":nu, "amplitude":a, "concentration":b})
         self.assertEqual(case("1/2")["estimate_scope"], "ALL_TIME_FOR_THIS_DATUM")
-        self.assertEqual(case(1)["prefix_end"], "4/121")
+        self.assertEqual(case(1)["method"], "ENERGY_ENSTROPHY_QUOTIENT")
+        self.assertEqual(case(1)["D_upper_per_unit_radius"], "4224/41")
+        self.assertIsNone(case(1)["prefix_end"])
+        self.assertEqual(case(2)["prefix_end"], str(F(144,176**2)))
         self.assertEqual(case(0)["D_upper_per_unit_radius"], "0")
-        self.assertEqual(case(-1)["small_data_gate_ratio_upper"], case(1)["small_data_gate_ratio_upper"])
+        self.assertEqual(case(-1)["initial_product_over_nu4_upper"], case(1)["initial_product_over_nu4_upper"])
         # NS similarity at lambda=4 corresponds to b=4 and a divided by 2.
-        self.assertEqual(case("1/2",4)["small_data_gate_ratio_upper"], case(1)["small_data_gate_ratio_upper"])
-        self.assertEqual(F(case("1/2",4)["prefix_end"]), F(case(1)["prefix_end"])/16)
+        self.assertEqual(case("1/2",4)["initial_product_over_nu4_upper"], case(1)["initial_product_over_nu4_upper"])
+        self.assertEqual(F(case(1,4)["prefix_end"]), F(case(2)["prefix_end"])/16)
         with self.assertRaises(ValueError):
             case(1,0)
         data = {"schema":"DRNAS_CRITICAL_POINT_CATALOG_V1","entries":[
@@ -68,6 +71,24 @@ class CriticalPointTests(unittest.TestCase):
         data["entries"] *= 2
         with self.assertRaises(ValueError):
             evaluate_catalog(json.dumps(data).encode())
+
+    def test_projected_constant_and_quotient(self):
+        # Angular average of |P(n)e_z|^2 equals (1/2) integral_(−1)^1 (1−z²) dz.
+        angular = 1 - F(1, 3)
+        c4 = angular**2 / 36   # conservative use of pi >= 3
+        k = 2*F(27,256)*c4
+        self.assertEqual(c4, F(1,81))
+        self.assertEqual(k, F(1,384))
+        for U, Y, nu in itertools.product((F(1,3),F(2),F(44)), (F(1,4),F(3),F(11)), (F(1,2),F(1),F(2))):
+            L = 1 - U*Y/(768*nu**4)
+            if L <= 0:
+                continue
+            Udot = -2*nu*Y
+            for Ydot in (0, -Y, k*Y**3/nu**3):
+                Ldot = -(Udot*Y + U*Ydot)/(768*nu**4)
+                self.assertGreaterEqual(Ldot, k*Y**2*L/nu**3)
+                self.assertLessEqual(Ydot*L-Y*Ldot, 0)
+        self.assertEqual(1-2*k*144, F(1,4))
 
     def test_blocks_and_hidden_tail(self):
         report = analyze(dict(benchmarks())["scalar_controls"])

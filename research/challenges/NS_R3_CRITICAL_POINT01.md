@@ -87,6 +87,42 @@ B0=44a² b² are rigorous rational enclosures. At ν=b=1, a=1/2 gives U0 B0=55/2
 Y<=11 and D<=11r for all times. At a=1 the same test instead gives
 T0=4/121 and D<=88r on that prefix. No approximation to a trajectory is used.
 
+## Refinement using incompressibility and the existing energy–enstrophy quotient
+
+For each unit vector e use solenoidality in the Fourier estimate above.
+Only P(ξ)e contributes to e·u, with P=I−ξ⊗ξ/|ξ|². The spherical mean of
+|Pe|²=1−(e·ξ/|ξ|)² is 2/3. With the same radial weight, the squared bound
+for |e·u| gains exactly 2/3, uniformly in e and x. Taking the supremum yields
+c=1/sqrt(3π). Thus c⁴<1/81, Y'<=k Y³/ν³ with k=1/384, and the interval
+through which Y<=2B0 increases to 144ν³/B0². The immediate enstrophy cap
+Y<=B0 for all time holds whenever U0 B0 < 81ν⁴.
+
+Apply the quotient method of [ENERGY-PRODUCT37](NS_ENERGY_PRODUCT37.md) with
+these normalization conventions and the new constant. Write P0=U0 B0,
+P(t)=U(t)Y(t), L=1−P/(768ν⁴). The energy equality U'=−2νY gives
+
+    P' <= −2νY² [1−P/(768ν⁴)] = −2νY² L,
+    L' >= k Y² L/ν³.
+
+For P0<768ν⁴, L starts strictly positive and stays positive on each existing
+smooth prefix by the integrating factor inequality. The quotient rule then
+gives (Y/L)'<=0. Since L<=1, Y(t)<=B0/(1−P0/(768ν⁴)) up to the maximal
+smooth time. This uniform bound gives strong continuation for the specified
+datum, including the range where Y can grow transiently. It also bounds
+D_z(r) at every center by this same cap times r/ν². The worker first tries
+the immediate enstrophy cap, then the quotient estimate, then the longer
+finite-prefix bound. No claim is made at the strict product threshold by
+the quotient argument. The constant 768 is sufficient and need not be sharp.
+
+For the full amplitude reference field at a=b=ν=1, P0=440 gives
+Y(t)<=44/(1−440/768)=4224/41 for every time. The earlier finite-prefix
+bound 88 remains tighter on its stated short interval. For the half amplitude
+the immediate cap 11 remains preferable. At a=2, b=ν=1 the improved
+test yields prefix T=144/176² and D_z(r)<=352r on contained cylinders.
+In the unchanged 36-row catalog 12 satisfy the immediate cap, 9 more
+satisfy the quotient criterion, and 15 receive a finite prefix. The
+first baseline replay is preserved separately for comparison.
+
 ## Reproduction and data handoff
 
 The registered plan and execution pin the worker source and the controller's

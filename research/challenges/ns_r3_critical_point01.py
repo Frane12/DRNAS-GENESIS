@@ -110,14 +110,22 @@ def gaussian_case(case):
         raise ValueError("positive viscosity and spatial concentration required")
     U = 10 * a**2
     Y = 44 * a**2 * b**2
-    gate = U * Y < 36 * nu**4
+    product = U*Y/nu**4
+    if product < 81:
+        mode, bound, end = "INITIAL_ENSTROPHY_CAP", Y, None
+    elif product < 768:
+        mode = "ENERGY_ENSTROPHY_QUOTIENT"
+        bound, end = Y / (1 - product/768), None
+    else:
+        mode, bound, end = "INITIAL_TIME_INTERVAL", 2*Y, 144*nu**3/Y**2
     return {"amplitude": str(a), "concentration": str(b), "nu": str(nu),
             "initial_velocity_norm_squared_upper": str(U),
             "initial_gradient_norm_squared_upper": str(Y),
-            "small_data_gate_ratio_upper": str(U*Y/(36*nu**4)),
-            "estimate_scope": "ALL_TIME_FOR_THIS_DATUM" if gate else "FINITE_PREFIX_FOR_THIS_DATUM",
-            "prefix_end": None if gate else str(64*nu**3/Y**2),
-            "D_upper_per_unit_radius": str((Y if gate else 2*Y)/nu**2),
+            "initial_product_over_nu4_upper": str(product),
+            "method": mode,
+            "estimate_scope": "ALL_TIME_FOR_THIS_DATUM" if end is None else "FINITE_PREFIX_FOR_THIS_DATUM",
+            "prefix_end": None if end is None else str(end),
+            "D_upper_per_unit_radius": str(bound/nu**2),
             "analytic_review": "PENDING", "universal_regularity": "UNKNOWN"}
 
 
