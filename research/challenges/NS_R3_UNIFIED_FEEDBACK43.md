@@ -1,0 +1,29 @@
+# NS R3 UNIFIED FEEDBACK43 — pressure/strain and dissipated-energy clock
+Research-only integration proposal stacked on CLOCK42 #228 exact head 98e2be1180e371b2d36259f00ceed7feac0c8ba5. Source references: YOYO-LOG02 #218 head 69797050e40c91f47995b5fe446d164a4c89026f; UNIFIED-GATE01 #220 head 71181ad329ebe5bce1cd60bba69486199f8bad08; PHASE-LOCK06 #226 head ddda4741d43aef1fdba0dcd4f6fb2c1b597312b6; CYLINDER-HANDOFF03 #227 head 0fce86bbbca17f2995ff7c38230f27b540042f36; GRAND issue #153. References do not imply acceptance of their analytic premises. No registry/schedule/main edits or independent theorem claim.
+
+## Exact whole-space ledger
+For smooth sufficiently decaying unforced incompressible R3 NS, nu>0, write A=grad u (A_ij=partial_j u_i), S=(A+A^T)/2, Omega=(A-A^T)/2, H=Hess p, omega=curl u. E=||u||2^2/2, Z=||omega||2^2/2, D=||grad omega||2^2, P=int omega^T S omega, F=P-nu D. E'=-2nu Z, Z'=F. Material derivative minus nu Laplacian: L omega=S omega, L S=-S^2-Omega^2-H, Omega omega=0. Pressure is not a free control: -Delta p=tr(A^2). Product rule and whole-space integration yield
+P' = int [ |S omega|^2 - omega^T H omega - 2nu sum_i (partial_i omega)^T S partial_i omega - 4nu sum_i (partial_i omega)^T (partial_i S) omega ] dx.
+D' = -2nu ||Delta omega||2^2 + 2 sum_i int partial_i omega dot partial_i(S omega) - 2 sum_i int partial_i omega dot ((partial_i u dot grad) omega).
+Hence F'=P'-nu D' retains all signed terms. Integration by parts needs sufficient Sobolev regularity and decay; no arbitrary sign of H or mixed terms is claimed. On nonzero omega, |grad omega|^2=|grad |omega||^2+|omega|^2|grad xi|^2, xi=omega/|omega|. YOYO supplies directional identities; PHASE-LOCK provides a separate local pressure-flux diagnostic, not a replacement for the Hessian term or an established upper bound. No forcing/gravity modifications.
+
+## A common dynamic clock
+For fixed Z_ref>0 and nontrivial smooth prefix with Z>0, set a(t)=E(0)-E(t), L=log(1+Z/Z_ref), h=F/[2nu Z(Z+Z_ref)]. Then dL=h da, 0<=a<=E(0), and
+h'=[F' - F^2(1/Z+1/(Z+Z_ref))]/[2nu Z(Z+Z_ref)].
+This reveals a negative quadratic feedback term, but the pressure/strain/residual part F' is not known to be dominated. No automatic sign follows. If Z reaches zero, finite energy implies u=0 then forward continuation is trivial; use the formula only before this event.
+Exact integration by parts gives L(t)-L(0)=h(0)a(t)+int_0^t [a(t)-a(s)]h'(s) ds.
+Sufficient uniform prefix bound: int_0^t E(s)[h'(s)]_+ ds<=C(T,u0,nu) for all t<T. Then L(t)<=L(0)+E(0)[h(0)]_++C; Z bounded and standard H1 continuation applies. A weaker sufficient bound uses the actual remaining energy loss a(t)-a(s) in the integral; signed cancellations may be exploited if the full integral is rigorously bounded above. These are conditional criteria, not established estimates. Under NS scaling E->lambda^-1 E, Z,Z_ref->lambda Z, F->lambda^3 F, h->lambda h, E h' dt invariant. For small Z one may instead use the ordinary log clock L'=F/(Z+Z_ref) with no division by Z. Switch only using independently valid bounds on the same prefix; do not zero unknown routes or reset accumulated budgets.
+
+## CLOCK42 negative control
+Use the parent scalar witness nu=1, s=1-t, Z=L0 s^-3/4, D=L0 s^-2, F=(3/4)L0 s^-7/4, E=2L0+8L0 s^1/4. It has finite dissipated energy and P/D->1 while Z diverges. For any positive Z_ref, h~(3/(8L0))s^-1/4 and h'~(3/(32L0))s^-5/4. The terminal remaining energy loss is 8L0 s^1/4, hence the weighted product behaves as (3/4)/s and diverges. Thus the new clock distinguishes the parent scalar witness only IF its weighted curvature budget can be derived independently from the PDE. This is not a realized fluid solution.
+
+## Unified plan within existing orchestrator
+1. GRAND: derive a state-dependent correction or bound on signed h' pressure/strain remainder, with fixed datum constants and explicit lower bound. Keep energy-only concentration counterexamples.
+2. YOYO: bound full infinite weighted angular shells and strain increments; do not assume alignment.
+3. PHASE-LOCK: derive compatible whole-space pressure Hessian and local flux budgets with nonlocal pressure, gauge, moving weights and tails. A local CKN criterion is a separate route; do not substitute it into h' without proof.
+4. UNIFIED-GATE: independently justified spectral upper bounds can constrain L' on the same trajectory, not automatically F'.
+5. CYLINDER/TAYLOR: outward-enclose full signed F,F' on common certified slabs including all residual/tail and initial errors; carry errors and clock integrals without reset; finite prefix is not global closure.
+6. CLOCK42/native CORE: only after a new rigorously derived necessary constraint exists, add it to the scalar relaxation, pin source and CNF, replay SAT/UNSAT plus adverse controls. SAT/UNSAT scope limited to encoding; UNKNOWN when any continuum obligation missing. Do not equate exact arithmetic with analytic proof.
+
+## Executed evidence and status
+Executed exact BigInt JavaScript selftest: {"reaction":256,"diffusion":256,"clock":256,"ledger":256,"negative":1,"scope":"exact integer algebra only","native_CORE":"NOT_RUN","universal_regularity":"UNKNOWN"}. Reproduce with node research/challenges/ns_r3_unified_feedback43.js. Algebra controls only; they do not audit integration by parts or the PDE estimate, and no new native decision or trajectory was computed. Source committed on stacked branch; CI and independent analytic review pending. No new standalone workflow, registry activation, changes to main, scheduler, prior certificates or proof memory. Universal regularity UNKNOWN. Existing reviewed CORE route required before activation.
