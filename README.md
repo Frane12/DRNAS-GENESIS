@@ -21,6 +21,9 @@ flowchart TD
     R --> G[GENESIS]
     R --> Y[YM moduli]
     R --> N[NEMESIS]
+    C --> D[MATHPHY DISCOVERY 01–04]
+    D --> Q[Istraživački kandidati i lokalna egzaktna provjera]
+    Q --> R
     C --> H[NHC provjera]
     G --> H
     Y --> H
@@ -35,6 +38,7 @@ flowchart TD
 | Komponenta | Uloga |
 |---|---|
 | CORE | Strukturno zaključivanje i formalne metode |
+| MATHPHY DISCOVERY | Temeljna istraživačka sposobnost CORE-a: rekonstrukcija invarijanti, adaptivna relacijska memorija, konstrukcija operatora i Liejevih algebri; bez CDCL fallbacka |
 | GENESIS | Generiranje kandidata, simbolički izvodi i certifikati |
 | YM | Istraživanje operatora, baždarnih polja, spektara i drugih fizikalnih modela |
 | NEMESIS | Aktivno traženje protuprimjera |
@@ -51,7 +55,7 @@ flowchart TD
 
 ## Pokretanje integriranog CORE-a
 
-Izdanje 0.41.3 prima formalizirane zadatke iz SAT-a, matematike i fizike kroz `drnas.py`. Autonomni način odabire podržane strategije unutar zajedničkog roka. Istraživačka kampanja generira pokuse, predlaže idući zadatak i ponovno provjerava odabrani rezultat. NHC provjerava certifikate nad izvornim ulazom.
+Izdanje 0.41.4 prima formalizirane zadatke iz SAT-a, matematike i fizike kroz `drnas.py`. Autonomni način odabire podržane strategije unutar zajedničkog roka. Istraživačka kampanja generira pokuse, predlaže idući zadatak i ponovno provjerava odabrani rezultat. NHC provjerava certifikate nad izvornim ulazom.
 
 ```sh
 git lfs pull
@@ -66,6 +70,18 @@ python3 drnas.py --file runtime/developer_kit/examples/autonomous_portfolio.json
 [Istraživačka kampanja i povezivanje asistenta](research/ISTRAZIVACKA_KAMPANJA.md).
 
 Povezani projekti: [DRNAS-SAT](https://github.com/Frane12/DRNAS-SAT) · [AndroidGameTest](https://github.com/Frane12/AndroidGameTest).
+
+## CORE MATHPHY DISCOVERY 01–04
+
+Discovery je zajednička istraživačka ruta u autonomnom CORE-u, ne poseban solver ili zamjena za NHC. Formalni ulaz je `kind: autonomous`, s problemom `kind: symbolic_research`. Podržava egzaktne racionalne polinomske ODE-ove, ograničene baze invarijanti i diferencijalnih operatora, te provjeru zatvorenosti i Jacobijeva identiteta. Podrijetlo metodologije: DRNAS-SAT UNIFIED3 i ATLAS24.
+
+```sh
+python3 drnas.py --file runtime/developer_kit/examples/mathphy_discovery01.json --seconds 60
+python3 drnas.py --file runtime/developer_kit/examples/mathphy_discovery03.json --seconds 60
+python3 drnas.py --file runtime/developer_kit/examples/mathphy_discovery04.json --seconds 60
+```
+
+Lokalna egzaktna provjera ne zamjenjuje neovisnu NHC certifikaciju: rezultati ostaju `RESEARCH_ONLY`, bez trajnog upisa dokaznog znanja ili tvrdnji o empirijskoj fizici. Neuspjeh pretrage je `UNKNOWN` unutar zadanih granica. Trenutna implementacija je Python/SymPy.
 
 ## English summary
 

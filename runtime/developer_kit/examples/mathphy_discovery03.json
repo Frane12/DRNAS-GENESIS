@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "action": "execute",
+  "user_message": "Konstruiraj diferencijalne operatore koji komutiraju s rotacijskom dinamikom.",
+  "summary": "CORE MATHPHY Discovery 03: konstrukcija operatora iz izvornog polja.",
+  "assumptions": [
+    "Koordinate su bezdimenzijske, w je konstantan parametar frekvencije."
+  ],
+  "task": {
+    "kind": "autonomous",
+    "problem": {
+      "kind": "symbolic_research",
+      "task": {
+        "discovery_operators": true,
+        "operator_degree": 1,
+        "variables": {
+          "x": [
+            0,
+            0,
+            0
+          ],
+          "y": [
+            0,
+            0,
+            0
+          ],
+          "w": [
+            0,
+            0,
+            -1
+          ]
+        },
+        "coordinates": [
+          "x",
+          "y"
+        ],
+        "field": [
+          [
+            "mul",
+            [
+              "const",
+              -1
+            ],
+            [
+              "mul",
+              [
+                "var",
+                "w"
+              ],
+              [
+                "var",
+                "y"
+              ]
+            ]
+          ],
+          [
+            "mul",
+            [
+              "var",
+              "w"
+            ],
+            [
+              "var",
+              "x"
+            ]
+          ]
+        ]
+      }
+    }
+  }
+}
