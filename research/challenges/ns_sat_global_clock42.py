@@ -24,7 +24,8 @@ CLOCKS = {
     "log_enstrophy_defect": (-1, 1, 1),
     "enstrophy_squared": (2, 0, 0),
     "enstrophy_three_halves": (Q(3, 2), 0, 0),
-    "energy_weighted_spectral_rate": (0, 1, 0),
+    "spectral_rate": (-1, 1, 0),
+    "spectral_rate_squared": (-2, 2, 0),
     "geometric_proxy_sqrt_DZ": (Q(1, 2), Q(1, 2), 0),
 }
 # These are source-bound research dependencies, not automatically trusted premises.
@@ -61,7 +62,7 @@ def make_row(p, q, K, L):
     # s=1-t, Z=L*s^-p, D=L*s^-q,
     # E=2L+2L/(1-p)*s^(1-p), P=D+Z'.
     # E'=-2Z, Z'=P-D, D'=N-2W, H'= -2J (H=J=0).
-    # W=D^2/(2Z), N=D'+2W: no closure bound for N assumed.
+    # W=D^2/Z, N=D'+2W: no closure bound for N assumed.
     # P^4 <= K Z^3 D^3 on 0<s<=1 follows from the
     # exponent inequalities and (1+p)^4 <= K L^2.
     checks = {
@@ -170,6 +171,57 @@ def run_panel(out, n, K):
     print("NS_GLOBAL_CLOCK42_PANEL",json.dumps(summary),flush=True)
     return summary
 
+def continuous_power_family():
+    # Closed polygon; p=1 is excluded from actual profiles.
+    # Each inequality is a*p+b*q<=c. Near-one adds p+1<=q;
+    # strictness is restored by convex combination with (3/4,2).
+    inequalities=[(-1,0,Q(-1,2)),(1,0,1),(2,-1,0),
+                  (-3,1,0),(1,-3,-4)]
+    def vertices(halfspaces):
+        found=set()
+        for (a,b,c),(d,e,f) in itertools.combinations(halfspaces,2):
+            det=a*e-b*d
+            if det==0: continue
+            p,q=Q(c*e-b*f,det),Q(a*f-c*d,det)
+            if all(g*p+h*q<=k for g,h,k in halfspaces):
+                found.add((p,q))
+        return sorted(found)
+    def table(near):
+        hs=inequalities+([(1,-1,-1)] if near else [])
+        vs=vertices(hs)
+        expected=({(Q(1,2),Q(3,2)),(Q(1),Q(2)),(Q(1),Q(3))}
+            if near else {(Q(1,2),Q(3,2)),(Q(4,5),Q(8,5)),
+                          (Q(1),Q(2)),(Q(1),Q(3))})
+        require(set(vs)==expected,"continuous polygon vertex replay")
+        center=(Q(3,4),Q(2))
+        require(all(a*center[0]+b*center[1]<c for a,b,c in hs),
+                "strict interpolation fixture")
+        result={}
+        for name,(a,b,c) in CLOCKS.items():
+            exponent=lambda p,q:a*p+b*q+c*(p+1-q)
+            m=min(exponent(*v) for v in vs)
+            v=next(v for v in vs if exponent(*v)==m)
+            witness=None
+            if m<1:
+                w=Q(1,2)
+                while True:
+                    p=(1-w)*v[0]+w*center[0]
+                    q=(1-w)*v[1]+w*center[1]
+                    if exponent(p,q)<1:
+                        require(0<p<1 and all(g*p+h*q<k for g,h,k in hs),
+                                "interior witness")
+                        witness=[str(p),str(q)]
+                        break
+                    w/=2
+            result[name]=dict(infimum=str(m),finite_possible=m<1,
+                minimizer=list(map(str,v)),strict_rational_witness=witness)
+        return dict(vertices=[list(map(str,v)) for v in vs],clocks=result)
+    result=dict(all_profiles=table(False),ratio_tends_one=table(True),
+                scope="all real exponents in this scalar power-law family only")
+    require(not result["all_profiles"]["clocks"]["log_enstrophy_defect"]["finite_possible"],
+            "continuous log defect check")
+    return result
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out",type=Path,required=True)
@@ -196,6 +248,7 @@ def main():
     summary=dict(scope=SCOPE,kind="RESEARCH_ONLY",source_revision=head,
         worker_sha256=sha(Path(__file__)),sources=sources,
         panels=results,analytic_scalar_witness=witness,
+        continuous_power_family=continuous_power_family(),
         proof_target="Uniform integral of (P-nu*D)_+/(Z+Z_ref) on every finite smooth prefix, or stronger independent coercive bound.",
         open_obligations=["Actual R3 realizability of scalar budgets is not established.",
           "Derive dynamical strain/pressure Hessian or directional coherence constraint to exclude the relaxed paths.",
