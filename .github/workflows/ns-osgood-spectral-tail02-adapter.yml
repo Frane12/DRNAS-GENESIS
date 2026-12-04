@@ -1,0 +1,21 @@
+name: NS OSGOOD spectral-tail adapter arithmetic
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/ns_osgood_spectral_tail02.py'
+      - 'research/challenges/NS_OSGOOD_SPECTRAL_TAIL02.md'
+      - '.github/workflows/ns-osgood-spectral-tail02-adapter.yml'
+permissions:
+  contents: read
+jobs:
+  arithmetic-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python research/challenges/ns_osgood_spectral_tail02.py
