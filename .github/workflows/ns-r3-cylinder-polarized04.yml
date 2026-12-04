@@ -1,0 +1,22 @@
+name: NS R3 CYLINDER POLARIZED04 arithmetic
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/ns_r3_cylinder_polarized04.py'
+      - 'research/challenges/NS_R3_CYLINDER_POLARIZED04.md'
+      - '.github/workflows/ns-r3-cylinder-polarized04.yml'
+permissions:
+  contents: read
+jobs:
+  arithmetic:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python research/challenges/ns_r3_cylinder_polarized04.py --out cylinder_polarized04_results
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r3-cylinder-polarized04-arithmetic
+          path: cylinder_polarized04_results/
