@@ -1,0 +1,228 @@
+{
+  "protocol": "drnas-research-1.0",
+  "brief": "Istraži periodičke 3D Navier–Stokes konstrukcije i usporedi dokazne strategije.",
+  "context": {
+    "model": {
+      "equations": [
+        "∂t u + (u·∇)u = −∇p + νΔu",
+        "∇·u=0"
+      ],
+      "domain": "2π-periodički trotorus",
+      "forcing": "zero",
+      "boundary_conditions": "periodic"
+    },
+    "hypotheses": [
+      "Promjena dokazne reference može zatvoriti ogradu."
+    ],
+    "observables": [
+      "rezidual",
+      "enstrofija",
+      "certifikat"
+    ]
+  },
+  "assumptions": [
+    "Pozitivna viskoznost, bez sile, srednja vrijednost nula."
+  ],
+  "budget": {
+    "seconds": 600,
+    "per_trial_seconds": 45
+  },
+  "phases": [
+    {
+      "id": "control",
+      "task": {
+        "kind": "navier_stokes",
+        "viscosity": 1,
+        "modes": [
+          {
+            "k": [
+              1,
+              0,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              1,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "method_grid",
+      "depends_on": [
+        "control"
+      ],
+      "when": "if_verified",
+      "claim": "NS_PLANAR_REDUCTION_VERIFIED",
+      "axes": {
+        "amplitude": {
+          "start": "1/8",
+          "stop": "1/4",
+          "step": "1/8",
+          "type": "rational"
+        },
+        "method": [
+          "vector_abel",
+          "local_bootstrap"
+        ]
+      },
+      "task": {
+        "kind": "navier_stokes",
+        "viscosity": 1,
+        "max_order": 3,
+        "method": "$param:method",
+        "modes": [
+          {
+            "k": [
+              1,
+              0,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              2,
+              0
+            ]
+          },
+          {
+            "k": [
+              0,
+              0,
+              16
+            ],
+            "wave": "sin",
+            "amplitude": [
+              8,
+              0,
+              0
+            ]
+          },
+          {
+            "k": [
+              0,
+              1,
+              16
+            ],
+            "wave": "sin",
+            "amplitude": [
+              8,
+              0,
+              0
+            ]
+          },
+          {
+            "k": [
+              1,
+              0,
+              16
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              8,
+              0
+            ]
+          },
+          {
+            "k": [
+              0,
+              1,
+              1
+            ],
+            "wave": "cos",
+            "amplitude": [
+              "$param:amplitude",
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "followup",
+      "depends_on": [
+        "method_grid"
+      ],
+      "when": "if_open",
+      "claim": "NS_PERIODIC_REGULARITY_CERTIFIED",
+      "task": {
+        "kind": "navier_stokes",
+        "viscosity": 1,
+        "max_order": 3,
+        "method": "time_ordered",
+        "modes": [
+          {
+            "k": [
+              1,
+              0,
+              0
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              2,
+              0
+            ]
+          },
+          {
+            "k": [
+              0,
+              0,
+              16
+            ],
+            "wave": "sin",
+            "amplitude": [
+              8,
+              0,
+              0
+            ]
+          },
+          {
+            "k": [
+              0,
+              1,
+              16
+            ],
+            "wave": "sin",
+            "amplitude": [
+              8,
+              0,
+              0
+            ]
+          },
+          {
+            "k": [
+              1,
+              0,
+              16
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              8,
+              0
+            ]
+          },
+          {
+            "k": [
+              0,
+              1,
+              1
+            ],
+            "wave": "cos",
+            "amplitude": [
+              "1/16",
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

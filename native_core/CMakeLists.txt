@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.16)
+project(drnas_native LANGUAGES CXX)
+find_package(Boost REQUIRED)
+add_executable(drnas_fourier fourier.cpp)
+target_compile_features(drnas_fourier PRIVATE cxx_std_17)
+target_include_directories(drnas_fourier PRIVATE ${Boost_INCLUDE_DIRS})
