@@ -1,0 +1,53 @@
+name: NS ADAPTIVE49
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/ns_adaptive49.py'
+      - 'research/challenges/NS_ADAPTIVE49.md'
+      - '.github/workflows/ns-adaptive49.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  adaptive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - p: 4
+            budget: 4
+          - p: 6
+            budget: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 gmpy2
+      - uses: actions/download-artifact@v4
+        with:
+          name: ns-nonlinear-taylor47-h0001
+          run-id: 47082652712
+          github-token: ${{ github.token }}
+          path: taylor47-input
+      - uses: actions/download-artifact@v4
+        with:
+          name: ns-spatial48-r12-p${{ matrix.p }}
+          run-id: 47084657007
+          github-token: ${{ github.token }}
+          path: spatial48-input
+      - run: |
+          set -euo pipefail
+          python research/challenges/ns_adaptive49.py --p ${{ matrix.p }} --budget ${{ matrix.budget }} --max-h 1/100 --target 1/10 --halvings 7 --grid 32 --controls taylor47-input/potential_controls.npz --receipt taylor47-input/summary.json --spatial-receipt spatial48-input/summary.json --out runs/adaptive49
+        env:
+          OPENBLAS_NUM_THREADS: 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ns-adaptive49-p${{ matrix.p }}
+          path: runs/adaptive49/
+          retention-days: 30

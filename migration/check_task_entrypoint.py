@@ -2197,5 +2197,19 @@ class TaskEntrypointTests(unittest.TestCase):
         print(proc.stdout.strip(),flush=True)
 
 
+
+    def test_irs_21_continuous_wiener_tail_gate(self):
+        script=ROOT/"research/challenges/irs21_wiener_tail_gate.py"
+        proc=subprocess.run([sys.executable,str(script),"--N","24","--T","5"],cwd=ROOT,
+                            capture_output=True,text=True,timeout=240)
+        self.assertEqual(proc.returncode,0,proc.stdout+proc.stderr)
+        row=json.loads(proc.stdout)
+        self.assertEqual(row["full_PDE_verdict"],"UNKNOWN")
+        self.assertEqual(row["endpoint_gate"]["status"],"CONDITIONAL_ONLY")
+        self.assertTrue(row["endpoint_gate"]["regularity_tail_if_error_proved"])
+        self.assertTrue(row["endpoint_gate"]["enstrophy_decay_tail_if_error_proved"])
+        self.assertLess(row["samples"][-1]["A"],0.14)
+        print("DRNAS_IRS_21 "+json.dumps({k:v for k,v in row.items() if k!="coefficients"}),flush=True)
+
 if __name__ == "__main__":
     unittest.main()
