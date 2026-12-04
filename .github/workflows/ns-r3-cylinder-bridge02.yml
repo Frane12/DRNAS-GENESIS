@@ -1,0 +1,23 @@
+name: NS R3 CYLINDER BRIDGE02 arithmetic
+on:
+  pull_request:
+    paths:
+      - research/challenges/ns_r3_cylinder_bridge02.py
+      - research/challenges/NS_R3_CYLINDER_BRIDGE02.md
+      - .github/workflows/ns-r3-cylinder-bridge02.yml
+permissions:
+  contents: read
+jobs:
+  arithmetic:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python research/challenges/ns_r3_cylinder_bridge02.py --out cylinder_bridge02_results
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r3-cylinder-bridge02-arithmetic-only
+          path: cylinder_bridge02_results/
+          if-no-files-found: error
