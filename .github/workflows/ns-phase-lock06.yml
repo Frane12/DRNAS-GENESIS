@@ -1,0 +1,76 @@
+name: NS PHASE LOCK06 — dynamic pressure velocity correlation
+on:
+  pull_request:
+    paths:
+      - research/challenges/ns_phase_lock06_dynamic.py
+      - research/challenges/NS_PHASE_LOCK06.md
+      - .github/workflows/ns-phase-lock06.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 scipy==1.15.3 sympy==1.13.3
+      - run: python research/challenges/ns_phase_lock06_dynamic.py --audit --out audit_results
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phase-lock06-exact-audit
+          path: audit_results/
+          if-no-files-found: error
+  stress:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        case: [strong, nested, compressed, reverse]
+        grid: [base, space, box, time]
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 scipy==1.15.3 sympy==1.13.3
+      - run: python research/challenges/ns_phase_lock06_dynamic.py --case ${{ matrix.case }} --grid ${{ matrix.grid }} --out stress_results
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phase-lock06-t3-${{ matrix.case }}-${{ matrix.grid }}
+          path: stress_results/
+          if-no-files-found: error
+  report:
+    needs: [audit, stress]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: phase-lock06-t3-*
+          path: input
+      - run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          rows=[json.loads(p.read_text()) for p in Path("input").rglob("result.json")]
+          assert len(rows)==16 and len({(r["case"],r["grid"]) for r in rows})==16
+          assert all(r["scope"]=="T3_DYNAMIC_CORRELATION_EMPIRICAL_ONLY" and not r["certificate"] and r["universal_regularity"]=="UNKNOWN" for r in rows)
+          report={"scope":"FINITE_T3_DYNAMIC_DIAGNOSTICS_ONLY","universal_regularity":"UNKNOWN","results":[{k:r[k] for k in ("case","grid","dx","full","coarse","late")} for r in rows]}
+          Path("report.json").write_text(json.dumps(report,indent=2,allow_nan=False))
+          print("NS_PHASE_LOCK06_REPORT",json.dumps({"cases":len(rows),"scope":report["scope"],"universal_regularity":"UNKNOWN"}))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phase-lock06-paired-report
+          path: report.json
+          if-no-files-found: error
