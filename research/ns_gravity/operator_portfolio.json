@@ -1,0 +1,328 @@
+{
+  "schema_version": "1.0",
+  "action": "execute",
+  "user_message": "NS-GRAV-20: operator prijenosa visokih modova i egzaktna prepreka uniformnom trenutačnom prigušenju; provjeri inerciju dviju reduciranih kvadratnih formi.",
+  "summary": "Existing CORE symbolic algebra, two rational symmetric matrix inertia tasks and scoped Fourier NS cases.",
+  "assumptions": [
+    "Unforced incompressible periodic NS, nu=1/100, K=1, low field sigma*sin(y)e_x with sigma=+1 or -1. High test field h=(-b*cos(2x+y+z), a*cos(2x+z)+2b*cos(2x+y+z),0). The quadratic form is the instantaneous homogeneous energy rate for this restricted high subspace; no nonlinear stability or full PDE claim.",
+    "The Fourier/Galerkin propagators use coefficient trajectories fixed from the corresponding nonlinear run. They are not the nonlinear tangent map. Numerical and analytical reference results are not NHC receipts.",
+    "The matrix inertia and NS certificates, if returned, are scoped only to the submitted inputs."
+  ],
+  "task": {
+    "kind": "portfolio",
+    "per_task_seconds": 35,
+    "tasks": [
+      {
+        "kind": "symbolic_research",
+        "task": {
+          "variables": {
+            "a": [
+              0,
+              0,
+              0
+            ],
+            "b": [
+              0,
+              0,
+              0
+            ],
+            "sig": [
+              0,
+              0,
+              0
+            ]
+          },
+          "expressions": [
+            [
+              "mul",
+              [
+                "const",
+                "1/4"
+              ],
+              [
+                "mul",
+                [
+                  "var",
+                  "sig"
+                ],
+                [
+                  "mul",
+                  [
+                    "var",
+                    "a"
+                  ],
+                  [
+                    "var",
+                    "b"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "add",
+              [
+                "mul",
+                [
+                  "const",
+                  "1/40"
+                ],
+                [
+                  "pow",
+                  [
+                    "var",
+                    "a"
+                  ],
+                  2
+                ]
+              ],
+              [
+                "mul",
+                [
+                  "const",
+                  "3/20"
+                ],
+                [
+                  "pow",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  2
+                ]
+              ]
+            ],
+            [
+              "sub",
+              [
+                "mul",
+                [
+                  "const",
+                  "1/4"
+                ],
+                [
+                  "mul",
+                  [
+                    "var",
+                    "sig"
+                  ],
+                  [
+                    "mul",
+                    [
+                      "var",
+                      "a"
+                    ],
+                    [
+                      "var",
+                      "b"
+                    ]
+                  ]
+                ]
+              ],
+              [
+                "add",
+                [
+                  "mul",
+                  [
+                    "const",
+                    "1/40"
+                  ],
+                  [
+                    "pow",
+                    [
+                      "var",
+                      "a"
+                    ],
+                    2
+                  ]
+                ],
+                [
+                  "mul",
+                  [
+                    "const",
+                    "3/20"
+                  ],
+                  [
+                    "pow",
+                    [
+                      "var",
+                      "b"
+                    ],
+                    2
+                  ]
+                ]
+              ]
+            ],
+            [
+              "det",
+              [
+                "matrix",
+                [
+                  [
+                    [
+                      "const",
+                      "-1/40"
+                    ],
+                    [
+                      "mul",
+                      [
+                        "const",
+                        "1/8"
+                      ],
+                      [
+                        "var",
+                        "sig"
+                      ]
+                    ]
+                  ],
+                  [
+                    [
+                      "mul",
+                      [
+                        "const",
+                        "1/8"
+                      ],
+                      [
+                        "var",
+                        "sig"
+                      ]
+                    ],
+                    [
+                      "const",
+                      "-3/20"
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "budget": 20,
+          "rounds": 1
+        }
+      },
+      {
+        "kind": "math",
+        "task": {
+          "op": "inertia",
+          "matrix": [
+            [
+              "-1/40",
+              "1/8"
+            ],
+            [
+              "1/8",
+              "-3/20"
+            ]
+          ]
+        }
+      },
+      {
+        "kind": "math",
+        "task": {
+          "op": "inertia",
+          "matrix": [
+            [
+              "-1/40",
+              "-1/8"
+            ],
+            [
+              "-1/8",
+              "-3/20"
+            ]
+          ]
+        }
+      },
+      {
+        "kind": "navier_stokes",
+        "viscosity": "1/100",
+        "modes": [
+          {
+            "k": [
+              0,
+              1,
+              0
+            ],
+            "amplitude": [
+              1,
+              0,
+              0
+            ],
+            "wave": "sin"
+          },
+          {
+            "k": [
+              2,
+              0,
+              1
+            ],
+            "amplitude": [
+              0,
+              1,
+              0
+            ],
+            "wave": "cos"
+          },
+          {
+            "k": [
+              2,
+              1,
+              1
+            ],
+            "amplitude": [
+              -1,
+              2,
+              0
+            ],
+            "wave": "cos"
+          }
+        ],
+        "max_order": 3
+      },
+      {
+        "kind": "navier_stokes",
+        "viscosity": "1/100",
+        "modes": [
+          {
+            "k": [
+              0,
+              1,
+              0
+            ],
+            "amplitude": [
+              -1,
+              0,
+              0
+            ],
+            "wave": "sin"
+          },
+          {
+            "k": [
+              2,
+              0,
+              1
+            ],
+            "amplitude": [
+              0,
+              -1,
+              0
+            ],
+            "wave": "cos"
+          },
+          {
+            "k": [
+              2,
+              1,
+              1
+            ],
+            "amplitude": [
+              1,
+              -2,
+              0
+            ],
+            "wave": "cos"
+          }
+        ],
+        "max_order": 3
+      }
+    ]
+  }
+}

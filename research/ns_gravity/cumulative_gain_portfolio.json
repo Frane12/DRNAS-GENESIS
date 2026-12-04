@@ -1,0 +1,202 @@
+{
+  "schema_version": "1.0",
+  "action": "execute",
+  "user_message": "NS-GRAV-19: provjeri stabilni linearni sustav s prolaznim rastom i dva Fourierova polja s različitim predznakom doprinosa tlaka promjeni pojačanja.",
+  "summary": "Postojeći CORE: stabilnost kontrolne ODE, kvadratna kontrola i dva scoped Fourierova ulaza.",
+  "assumptions": [
+    "Linearni kontrolni model nije fluid. Dokaz za njega ne prenosi se na NS.",
+    "Polinomski certifikati ne potvrđuju opću PDE relaciju. Točne vrijednosti tlaka provjerava odvojeni audit pressure_gain.py. UNKNOWN prihvatljiv."
+  ],
+  "task": {
+    "kind": "portfolio",
+    "per_task_seconds": 40,
+    "tasks": [
+      {
+        "kind": "autonomous",
+        "problem": {
+          "kind": "math",
+          "task": {
+            "op": "ode_stability",
+            "n": 2,
+            "field": [
+              [
+                [
+                  "-1",
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                [
+                  "4",
+                  [
+                    0,
+                    1
+                  ]
+                ]
+              ],
+              [
+                [
+                  "-1",
+                  [
+                    0,
+                    1
+                  ]
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "kind": "genesis",
+        "engine": "reasoning",
+        "task": {
+          "kind": "nonnegative",
+          "n": 1,
+          "polynomial": [
+            [
+              "29/135",
+              [
+                2
+              ]
+            ]
+          ],
+          "box": [
+            [
+              "-2",
+              "2"
+            ]
+          ]
+        }
+      },
+      {
+        "kind": "genesis",
+        "engine": "reasoning",
+        "task": {
+          "kind": "nonnegative",
+          "n": 1,
+          "polynomial": [
+            [
+              "-4/39",
+              [
+                2
+              ]
+            ]
+          ],
+          "box": [
+            [
+              "1",
+              "2"
+            ]
+          ]
+        }
+      },
+      {
+        "kind": "navier_stokes",
+        "viscosity": "1/100",
+        "modes": [
+          {
+            "k": [
+              0,
+              1,
+              0
+            ],
+            "amplitude": [
+              1,
+              0,
+              0
+            ],
+            "wave": "sin"
+          },
+          {
+            "k": [
+              2,
+              0,
+              1
+            ],
+            "amplitude": [
+              0,
+              1,
+              0
+            ],
+            "wave": "cos"
+          },
+          {
+            "k": [
+              2,
+              1,
+              1
+            ],
+            "amplitude": [
+              -1,
+              2,
+              0
+            ],
+            "wave": "cos"
+          }
+        ],
+        "max_order": 3
+      },
+      {
+        "kind": "navier_stokes",
+        "viscosity": "1/100",
+        "modes": [
+          {
+            "k": [
+              0,
+              1,
+              1
+            ],
+            "amplitude": [
+              -1,
+              -2,
+              2
+            ],
+            "wave": "cos"
+          },
+          {
+            "k": [
+              1,
+              0,
+              0
+            ],
+            "amplitude": [
+              0,
+              0,
+              2
+            ],
+            "wave": "sin"
+          },
+          {
+            "k": [
+              1,
+              1,
+              0
+            ],
+            "amplitude": [
+              -2,
+              2,
+              -1
+            ],
+            "wave": "sin"
+          },
+          {
+            "k": [
+              1,
+              1,
+              1
+            ],
+            "amplitude": [
+              2,
+              -2,
+              0
+            ],
+            "wave": "cos"
+          }
+        ],
+        "max_order": 3
+      }
+    ]
+  }
+}

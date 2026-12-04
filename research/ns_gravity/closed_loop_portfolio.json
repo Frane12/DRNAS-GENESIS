@@ -1,0 +1,369 @@
+{
+  "schema_version": "1.0",
+  "action": "execute",
+  "user_message": "NS-GRAV-16: zatvorena petlja, energetska bilanca, potpisani prijenos među skalama i protuprimjer ograde samo iz energije.",
+  "summary": "Postojeći CORE: simbolički račun portova energije, egzaktan racionalni protuprimjer i tri helične Fourierove kontrole.",
+  "assumptions": [
+    "Neforsirani periodički nestlačivi 3D Navier–Stokes; sve veličine u simboličkom zadatku su bezdimenzijske. Bilanca je identitet, ne dokaz uniformne regularnosti.",
+    "Polinomski protuprimjer je ograda Z<=E u bezdimenzijskoj heličkoj obitelji s jediničnom amplitudom. NS certifikati odnose se samo na pojedinačna dostavljena polja."
+  ],
+  "task": {
+    "kind": "portfolio",
+    "per_task_seconds": 30,
+    "tasks": [
+      {
+        "kind": "symbolic_research",
+        "task": {
+          "variables": {
+            "nu": [
+              0,
+              0,
+              0
+            ],
+            "zL": [
+              0,
+              0,
+              0
+            ],
+            "zH": [
+              0,
+              0,
+              0
+            ],
+            "pi": [
+              0,
+              0,
+              0
+            ]
+          },
+          "expressions": [
+            [
+              "sub",
+              [
+                "mul",
+                [
+                  "const",
+                  -1
+                ],
+                [
+                  "var",
+                  "pi"
+                ]
+              ],
+              [
+                "mul",
+                [
+                  "const",
+                  2
+                ],
+                [
+                  "mul",
+                  [
+                    "var",
+                    "nu"
+                  ],
+                  [
+                    "var",
+                    "zL"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "sub",
+              [
+                "var",
+                "pi"
+              ],
+              [
+                "mul",
+                [
+                  "const",
+                  2
+                ],
+                [
+                  "mul",
+                  [
+                    "var",
+                    "nu"
+                  ],
+                  [
+                    "var",
+                    "zH"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "add",
+              [
+                "mul",
+                [
+                  "const",
+                  2
+                ],
+                [
+                  "mul",
+                  [
+                    "var",
+                    "nu"
+                  ],
+                  [
+                    "var",
+                    "zL"
+                  ]
+                ]
+              ],
+              [
+                "mul",
+                [
+                  "const",
+                  2
+                ],
+                [
+                  "mul",
+                  [
+                    "var",
+                    "nu"
+                  ],
+                  [
+                    "var",
+                    "zH"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "add",
+              [
+                "add",
+                [
+                  "sub",
+                  [
+                    "mul",
+                    [
+                      "const",
+                      -1
+                    ],
+                    [
+                      "var",
+                      "pi"
+                    ]
+                  ],
+                  [
+                    "mul",
+                    [
+                      "const",
+                      2
+                    ],
+                    [
+                      "mul",
+                      [
+                        "var",
+                        "nu"
+                      ],
+                      [
+                        "var",
+                        "zL"
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "sub",
+                  [
+                    "var",
+                    "pi"
+                  ],
+                  [
+                    "mul",
+                    [
+                      "const",
+                      2
+                    ],
+                    [
+                      "mul",
+                      [
+                        "var",
+                        "nu"
+                      ],
+                      [
+                        "var",
+                        "zH"
+                      ]
+                    ]
+                  ]
+                ]
+              ],
+              [
+                "add",
+                [
+                  "mul",
+                  [
+                    "const",
+                    2
+                  ],
+                  [
+                    "mul",
+                    [
+                      "var",
+                      "nu"
+                    ],
+                    [
+                      "var",
+                      "zL"
+                    ]
+                  ]
+                ],
+                [
+                  "mul",
+                  [
+                    "const",
+                    2
+                  ],
+                  [
+                    "mul",
+                    [
+                      "var",
+                      "nu"
+                    ],
+                    [
+                      "var",
+                      "zH"
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "budget": 20,
+          "rounds": 1
+        }
+      },
+      {
+        "kind": "genesis",
+        "engine": "reasoning",
+        "task": {
+          "kind": "nonnegative",
+          "n": 1,
+          "polynomial": [
+            [
+              "1/2",
+              [
+                0
+              ]
+            ],
+            [
+              "-1/2",
+              [
+                2
+              ]
+            ]
+          ],
+          "box": [
+            [
+              "2",
+              "4"
+            ]
+          ]
+        }
+      },
+      {
+        "kind": "navier_stokes",
+        "viscosity": "1/100",
+        "modes": [
+          {
+            "k": [
+              0,
+              0,
+              1
+            ],
+            "wave": "cos",
+            "amplitude": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "k": [
+              0,
+              0,
+              1
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              1,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "navier_stokes",
+        "viscosity": "1/100",
+        "modes": [
+          {
+            "k": [
+              0,
+              0,
+              4
+            ],
+            "wave": "cos",
+            "amplitude": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "k": [
+              0,
+              0,
+              4
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              1,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "navier_stokes",
+        "viscosity": "1/100",
+        "modes": [
+          {
+            "k": [
+              0,
+              0,
+              16
+            ],
+            "wave": "cos",
+            "amplitude": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "k": [
+              0,
+              0,
+              16
+            ],
+            "wave": "sin",
+            "amplitude": [
+              0,
+              1,
+              0
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

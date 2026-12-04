@@ -1,0 +1,269 @@
+{
+  "schema_version": "1.0",
+  "action": "execute",
+  "user_message": "NS-GRAV-03: autonoman pronalazak zajedničkog Lyapunovljevog funkcionala za longitudinalni i dva poprečna moda lineariziranog viskoznog samogravitirajućeg fluida.",
+  "summary": "GENESIS discovery i postojeći NHC, bez unaprijed zadanog kandidata; stabilan, kritičan i nestabilan mod.",
+  "assumptions": [
+    "Linearizirani barotropni Newtonov Navier–Stokes–Poisson oko mirne homogene pozitivne gustoće, periodička domena, potencijal nulte sredine i nenulti Fourierov mod.",
+    "Bezdimenzijsko vrijeme normalizirano longitudinalnim viskoznim prigušenjem, v=delta', omega1 i omega2 su normalizirane poprečne vrtložnosti.",
+    "q je bezdimenzijski Jeansov parametar; beta=1/2 je omjer poprečnog i longitudinalnog viskoznog prigušenja. Certifikat je isključivo za zadanu četverodimenzijsku linearnu EDO."
+  ],
+  "task": {
+    "kind": "portfolio",
+    "per_task_seconds": 45,
+    "tasks": [
+      {
+        "kind": "genesis",
+        "engine": "discovery",
+        "task": {
+          "n": 4,
+          "degree": 2,
+          "field": [
+            [
+              [
+                "1",
+                [
+                  0,
+                  1,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              [
+                "-1",
+                [
+                  1,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "-1",
+                [
+                  0,
+                  1,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              [
+                "-1/2",
+                [
+                  0,
+                  0,
+                  1,
+                  0
+                ]
+              ]
+            ],
+            [
+              [
+                "-1/2",
+                [
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "kind": "genesis",
+        "engine": "discovery",
+        "task": {
+          "n": 4,
+          "degree": 2,
+          "field": [
+            [
+              [
+                "1",
+                [
+                  0,
+                  1,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              [
+                "-1/32",
+                [
+                  1,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "-1",
+                [
+                  0,
+                  1,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              [
+                "-1/2",
+                [
+                  0,
+                  0,
+                  1,
+                  0
+                ]
+              ]
+            ],
+            [
+              [
+                "-1/2",
+                [
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "kind": "genesis",
+        "engine": "discovery",
+        "task": {
+          "n": 4,
+          "degree": 2,
+          "field": [
+            [
+              [
+                "1",
+                [
+                  0,
+                  1,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              [
+                "0",
+                [
+                  1,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "-1",
+                [
+                  0,
+                  1,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              [
+                "-1/2",
+                [
+                  0,
+                  0,
+                  1,
+                  0
+                ]
+              ]
+            ],
+            [
+              [
+                "-1/2",
+                [
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "kind": "genesis",
+        "engine": "discovery",
+        "task": {
+          "n": 4,
+          "degree": 2,
+          "field": [
+            [
+              [
+                "1",
+                [
+                  0,
+                  1,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              [
+                "2",
+                [
+                  1,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "-1",
+                [
+                  0,
+                  1,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              [
+                "-1/2",
+                [
+                  0,
+                  0,
+                  1,
+                  0
+                ]
+              ]
+            ],
+            [
+              [
+                "-1/2",
+                [
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              ]
+            ]
+          ]
+        }
+      }
+    ]
+  }
+}

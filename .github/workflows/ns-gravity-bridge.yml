@@ -1,0 +1,115 @@
+name: NS-GRAV kinetic bridge and geometry checks
+on:
+  pull_request:
+    paths:
+      - 'research/ns_gravity/**'
+      - '.github/workflows/ns-gravity-bridge.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0 sympy==1.14.0
+      - run: python research/ns_gravity/audit_bridge.py
+      - run: python research/ns_gravity/audit_geometry_feedback.py
+      - run: python research/ns_gravity/audit_pressure_feedback.py
+      - run: python research/ns_gravity/audit_oscillator.py
+      - run: python research/ns_gravity/closed_loop.py 32 TG .04 2
+      - run: python research/ns_gravity/audit_closed_loop.py research/ns_gravity/TG_32.json
+      - run: python research/ns_gravity/audit_cascade.py
+      - run: python research/ns_gravity/filtered_loop.py 32 TG .04 2
+      - run: python research/ns_gravity/gain_model.py 24 witness .025 1
+      - run: python research/ns_gravity/audit_gain.py research/ns_gravity/witness_24.json
+      - run: python research/ns_gravity/pressure_gain.py
+      - run: python research/ns_gravity/cumulative_gain.py research/ns_gravity/witness_24.json
+      - name: NS-GRAV-20 operator controls
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: |
+          for case in witness minuswitness; do
+            python research/ns_gravity/operator_model.py 6 "$case" .025 1
+            python research/ns_gravity/operator_model.py 9 "$case" .025 1
+            python research/ns_gravity/operator_model.py 9 "$case" .0125 1
+          done
+          python research/ns_gravity/operator_model.py 9 TG .025 1 2
+          python research/ns_gravity/audit_operator.py
+  core:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r runtime/requirements.txt
+      - run: python runtime/verify_installation.py
+      - run: |
+          set -o pipefail
+          mkdir -p runs/bridge
+          python drnas.py --file research/ns_gravity/bridge_portfolio.json --seconds 300 --out runs/bridge | tee runs/bridge_output.json
+      - run: |
+          set -o pipefail
+          mkdir -p runs/geometry
+          python drnas.py --file research/ns_gravity/geometry_feedback_portfolio.json --seconds 180 --out runs/geometry | tee runs/geometry_output.json
+      - run: |
+          set -o pipefail
+          mkdir -p runs/pressure
+          python drnas.py --file research/ns_gravity/pressure_feedback_portfolio.json --seconds 220 --out runs/pressure | tee runs/pressure_output.json
+      - run: |
+          set -o pipefail
+          mkdir -p runs/oscillator
+          python drnas.py --file research/ns_gravity/oscillator_portfolio.json --seconds 180 --out runs/oscillator | tee runs/oscillator_output.json
+      - run: |
+          set -o pipefail
+          mkdir -p runs/closed_loop
+          python drnas.py --file research/ns_gravity/closed_loop_portfolio.json --seconds 180 --out runs/closed_loop | tee runs/closed_loop_output.json
+      - run: |
+          set -o pipefail
+          mkdir -p runs/filtered
+          python drnas.py --file research/ns_gravity/filtered_portfolio.json --seconds 210 --out runs/filtered | tee runs/filtered_output.json
+      - run: |
+          set -o pipefail
+          mkdir -p runs/gain
+          python drnas.py --file research/ns_gravity/gain_portfolio.json --seconds 180 --out runs/gain | tee runs/gain_output.json
+      - run: |
+          set -o pipefail
+          mkdir -p runs/cumulative_gain
+          python drnas.py --file research/ns_gravity/cumulative_gain_portfolio.json --seconds 180 --out runs/cumulative_gain | tee runs/cumulative_gain_output.json
+      - run: |
+          set -o pipefail
+          mkdir -p runs/operator
+          python drnas.py --file research/ns_gravity/operator_portfolio.json --seconds 180 --out runs/operator | tee runs/operator_output.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ns-grav-06-core
+          path: |
+            runs/bridge
+            runs/bridge_output.json
+            runs/geometry
+            runs/geometry_output.json
+            runs/pressure
+            runs/pressure_output.json
+            runs/oscillator
+            runs/oscillator_output.json
+            runs/closed_loop
+            runs/closed_loop_output.json
+            runs/filtered
+            runs/filtered_output.json
+            runs/gain
+            runs/gain_output.json
+            runs/cumulative_gain
+            runs/cumulative_gain_output.json
+            runs/operator
+            runs/operator_output.json
+          if-no-files-found: ignore
