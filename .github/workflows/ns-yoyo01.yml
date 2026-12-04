@@ -1,0 +1,26 @@
+name: NS YOYO01
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/ns_yoyo01.py'
+      - '.github/workflows/ns-yoyo01.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  vortex-turnover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5
+      - run: |
+          set -o pipefail
+          OPENBLAS_NUM_THREADS=1 python research/challenges/ns_yoyo01.py | tee yoyo01.jsonl
+      - uses: actions/upload-artifact@v4
+        with:
+          name: yoyo01-numerical-pilot
+          path: yoyo01.jsonl
