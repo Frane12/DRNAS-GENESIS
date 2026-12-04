@@ -4,6 +4,9 @@ on:
     paths:
       - 'research/challenges/ns_sat_orchestrator.py'
       - 'research/challenges/ns_sat_workers.json'
+      - 'research/inputs/ns_r3_critical_point01.json'
+      - 'research/challenges/ns_r3_critical_point01.py'
+      - 'research/challenges/test_ns_r3_critical_point01.py'
       - 'research/challenges/ns_sat_r3_axial_residual39.py'
       - 'research/challenges/ns_sat_vortex_exposure40.py'
       - 'research/challenges/NS_VORTEX_EXPOSURE40.md'
@@ -113,7 +116,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        worker: ${{ fromJSON(github.event_name == 'pull_request' && '["T3-SIGNED-PREFIX26","R3-COMMON-RATE27","R3-RESOLVENT26","R3-GRAND01","R3-GRAND02","R3-GRAND03","R3-AXIAL-RESIDUAL39","R3-TAYLOR-CLOCK35","T3-VORTEX-EXPOSURE40","R3-MARGINAL-CLOCK41"]' || '["AUTO"]') }}
+        worker: ${{ fromJSON(github.event_name == 'pull_request' && '["T3-SIGNED-PREFIX26","R3-COMMON-RATE27","R3-RESOLVENT26","R3-GRAND01","R3-GRAND02","R3-GRAND03","R3-AXIAL-RESIDUAL39","R3-TAYLOR-CLOCK35","T3-VORTEX-EXPOSURE40","R3-MARGINAL-CLOCK41","R3-CRITICAL-POINT01"]' || '["AUTO"]') }}
     env:
       OMP_NUM_THREADS: '1'
       OPENBLAS_NUM_THREADS: '1'
@@ -155,6 +158,11 @@ jobs:
           persist-credentials: false
       - name: Execute only the SAT-authorized pinned worker
         run: python research/challenges/ns_sat_orchestrator.py execute --out ns_orchestrator_results --worker worker
+      - name: Verify the critical-point catalog and finite-scale results
+        if: steps.plan.outputs.id == 'R3-CRITICAL-POINT01'
+        run: |
+          cmp ns_orchestrator_results/controller-input.json ns_orchestrator_results/worker-evidence/ns_critical_point01_results/catalog_input.json
+          python worker/research/challenges/test_ns_r3_critical_point01.py --replay ns_orchestrator_results/worker-evidence/ns_critical_point01_results
       - name: Replay actual R3 worker output into conditional proof graph
         if: ${{ success() && needs.proof_chain.result == 'success' && startsWith(steps.plan.outputs.id, 'R3-POLARIZED10-') }}
         run: python research/challenges/ns_sat_live_graph12.py --orchestrator-dir ns_orchestrator_results --worker worker --out ns_orchestrator_results/live-proof-graph

@@ -13,6 +13,13 @@ def digest(p):
     with p.open("rb") as f:
         for chunk in iter(lambda: f.read(1024*1024), b""): h.update(chunk)
     return h.hexdigest()
+def committed_catalog(entry):
+    """Load the catalog named by the registered route from the controller commit."""
+    revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    path = entry["controller_catalog"]
+    content = subprocess.check_output(["git", "show", f"{revision}:{path}"], cwd=ROOT)
+    return content, {"commit": revision, "path": path, "sha256": hashlib.sha256(content).hexdigest()}
+
 def solve(out, label, clauses):
     src, cert = out/(label+".cnf"), out/(label+".cert")
     src.write_text("p cnf %d %d\n" % (len(REG), len(clauses)) +
@@ -63,6 +70,8 @@ def plan(a):
             "selection":"AUDITED_NATIVE_SAT","sequence_phase":phase,"cnf_sha256":digest(out/"selection.cnf"),
             "certificate_sha256":digest(cert),"scope":"scheduler only",
             "universal_regularity":"UNKNOWN"}
+    if "controller_catalog" in w:
+        _, result["catalog"] = committed_catalog(w)
     dump(out/"plan.json",result)
     if a.github_output:
         with a.github_output.open("a") as f:
@@ -92,10 +101,20 @@ def execute(a):
         raise ValueError("worker does not match model")
     head=subprocess.check_output(["git","rev-parse","HEAD"],cwd=worker,text=True).strip()
     if head!=w["sha"]: raise ValueError("worker source mismatch")
+    args = list(w["args"])
+    if "controller_catalog" in w:
+        content, provenance = committed_catalog(w)
+        if data.get("catalog") != provenance:
+            raise ValueError("controller catalog differs from the planned commit or digest")
+        catalog_path = out / "controller-input.json"
+        catalog_path.write_bytes(content)
+        args.extend(["--catalog", str(catalog_path)])
     counts=data["attempts"];counts[w["id"]]+=1
     state={"attempts":counts,"worker":w["id"],"worker_sha":head,"scope":w["scope"],
            "worker_status":"NOT_RUN","universal_regularity":"UNKNOWN",
            "registered_nhc_certificate":False,"artifacts":[]}
+    if "controller_catalog" in w:
+        state["catalog"] = provenance
     def call(args,timeout,log):
         with (out/log).open("w") as f:
             return subprocess.run(args,cwd=worker,stdout=f,stderr=subprocess.STDOUT,timeout=timeout,check=True)
@@ -105,7 +124,7 @@ def execute(a):
             call([sys.executable,"-m","pip","install","numpy==2.3.5","scipy==1.17.0"]+
                  (["gmpy2"] if w["deps"]=="numeric-exact" else []),600,"deps.log")
         if w["native"]: call(["bash","runtime/core/build.sh"],600,"build.log")
-        call([sys.executable,*w["args"]],w["seconds"],"worker.log")
+        call([sys.executable,*args],w["seconds"],"worker.log")
         state["worker_status"]="EXECUTED_RESEARCH"
     except subprocess.TimeoutExpired: state["worker_status"]="TIMEOUT"
     except subprocess.CalledProcessError as e: state.update(worker_status="ERROR",returncode=e.returncode)
