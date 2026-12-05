@@ -1,0 +1,39 @@
+name: NS-OSC-09 low viscosity release
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/ns_osc09.py'
+      - '.github/workflows/ns-osc09.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  low-viscosity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    strategy:
+      fail-fast: false
+      matrix:
+        nu: [1, 0.1, 0.01, 0.001]
+        family: [rest, seeded]
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - run: python -m py_compile research/challenges/ns_osc09.py
+      - name: Low viscosity post-release and cutoff audit
+        run: |
+          mkdir -p runs
+          timeout 17m python -u research/challenges/ns_osc09.py --nu ${{ matrix.nu }} --family ${{ matrix.family }} --out runs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: osc09-nu${{ matrix.nu }}-${{ matrix.family }}
+          path: runs/
