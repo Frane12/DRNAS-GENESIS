@@ -1,0 +1,20 @@
+name: NS R3 NEMESIS PRESSURE-TAIL01 arithmetic audit
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/NS_R3_NEMESIS_PRESSURE_TAIL01.md'
+      - 'research/challenges/ns_r3_nemesis_pressure_tail01.py'
+      - '.github/workflows/ns-r3-nemesis-pressure-tail01.yml'
+permissions:
+  contents: read
+jobs:
+  exact_checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install sympy==1.14.0
+      - run: python research/challenges/ns_r3_nemesis_pressure_tail01.py
