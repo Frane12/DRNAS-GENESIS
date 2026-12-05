@@ -1,0 +1,26 @@
+name: NS R3 Z-COLLAPSE06 weak-critical restart arithmetic
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/NS_R3_Z_COLLAPSE06.md'
+      - 'research/challenges/ns_r3_z_collapse06.js'
+      - '.github/workflows/ns-r3-z-collapse06.yml'
+permissions:
+  contents: read
+jobs:
+  exact-replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          mkdir -p runs/z-collapse06
+          sha256sum research/challenges/NS_R3_Z_COLLAPSE06.md research/challenges/ns_r3_z_collapse06.js | tee runs/z-collapse06/sha256.txt
+          node research/challenges/ns_r3_z_collapse06.js | tee runs/z-collapse06/summary.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: z-collapse06-exact
+          path: runs/z-collapse06/
