@@ -1,0 +1,27 @@
+name: NS R3 PRESSURE-BAND-DIVCURL03 arithmetic pre-admission audit
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/NS_R3_PRESSURE_BAND_DIVCURL03.md'
+      - 'research/challenges/ns_r3_pressure_band_divcurl03_replay.py'
+      - '.github/workflows/ns-r3-pressure-band-divcurl03.yml'
+permissions:
+  contents: read
+jobs:
+  exact_checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Replay arithmetic only
+        run: |
+          mkdir -p pre_admission
+          python3 research/challenges/ns_r3_pressure_band_divcurl03_replay.py | tee pre_admission/summary.json
+          sha256sum research/challenges/ns_r3_pressure_band_divcurl03_replay.py research/challenges/NS_R3_PRESSURE_BAND_DIVCURL03.md > pre_admission/source.sha256
+          git rev-parse HEAD > pre_admission/checkout_sha.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pressure-band-divcurl03-arithmetic
+          path: pre_admission/
