@@ -53,6 +53,11 @@ def replay(d):
     assert q == F(3,50000) and test_lower(q,F(33,4))
     assert 2*F(int(d['rows'][-1]['fixed_upper']),2**28) < eps
     assert F(8,3)-eps > 2
+    c = F(1,3)
+    assert q * exp_interval(c-q+F(33,4))[1] < F(321,1000) < c
+    b, visc = 2*c, 1-c
+    int_y = (2/visc)*(eps+F(1,50000)+b*33/(2*visc))
+    assert int_y == F(1237509,25000) and int_y+9 < 59
     assert test_lower(F(1,10),1) and test_upper(F(3,10),1)
     assert test_lower(F(999,1000),0) and test_upper(F(1),0)
     print(json.dumps({'scope':'independent rational replay only','rows':7,'packet':'PASS','boundary_controls':'PASS','native_CORE':'NOT_RUN','universal_regularity':'UNKNOWN'}))
