@@ -1,0 +1,37 @@
+{
+  "schema": "DRNAS_PROPOSED_ROUTE_V1",
+  "status": "BLOCKED_PENDING_INTEGRATION_AND_ANALYTIC_REVIEW",
+  "issue": 153,
+  "domain": "R3",
+  "parent": {
+    "pr": 209,
+    "head": "49c67c495ef5513c99ea5b531d91a2d2319574fb"
+  },
+  "worker": {
+    "id": "R3-FEEDING-OBSTRUCTION02",
+    "sha": "2447317137787ef1ae1175e3fd2e537a8f77ec94",
+    "scope": "Whole-space Schwartz initial-field obstruction to energy-only instantaneous inward-flux/enstrophy caps; no time evolution or global theorem",
+    "args": [
+      "research/challenges/ns_r3_feeding_obstruction02.py",
+      "--out",
+      "ns_feeding_obstruction02_results"
+    ],
+    "seconds": 120,
+    "deps": "none",
+    "native": true,
+    "outputs": [
+      "ns_feeding_obstruction02_results"
+    ]
+  },
+  "required": [
+    "review and integrate relevant source",
+    "independent mathematical review of Newton pressure and flux asymptotics",
+    "register in existing worker catalog and sequential manifest",
+    "existing CORE plan/execute gate with independent selection audit and SHA256 evidence",
+    "typed proof consumer must not infer a dynamical obstruction from an initial-field obstruction"
+  ],
+  "source_sha256": "0de05480e1fbd77c466880f84aa0a77ee8b457aac6932dcb6a7ec1af147a1837",
+  "native_new_decision": "NOT_RUN",
+  "registered_nhc_certificate": false,
+  "universal_regularity": "UNKNOWN"
+}
