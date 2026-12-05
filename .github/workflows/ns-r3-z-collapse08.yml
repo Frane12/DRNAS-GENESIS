@@ -1,0 +1,26 @@
+name: NS R3 Z-COLLAPSE08 critical logarithmic arithmetic
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/NS_R3_Z_COLLAPSE08.md'
+      - 'research/challenges/ns_r3_z_collapse08.js'
+      - '.github/workflows/ns-r3-z-collapse08.yml'
+permissions:
+  contents: read
+jobs:
+  exact-replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          mkdir -p runs/z-collapse08
+          sha256sum research/challenges/NS_R3_Z_COLLAPSE08.md research/challenges/ns_r3_z_collapse08.js | tee runs/z-collapse08/sha256.txt
+          node research/challenges/ns_r3_z_collapse08.js | tee runs/z-collapse08/summary.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: z-collapse08-exact
+          path: runs/z-collapse08/
