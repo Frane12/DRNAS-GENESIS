@@ -20,8 +20,9 @@ function audit(){
   for(let p=3n;p<=180n;p++){
     let z=2n**(p-3n);
     ck(p**3n*z**4n<=6n**(3n*p),"low endpoint raised power");
-    ck((6n*p-6n)+(-2n*p+6n)*3n===12n,"low dimensional exponent");
-    ck((6n*p-6n)+3n*(-2n*p+6n)===12n,"log exponent numerator");
+    const aNum=6n*p-6n, bNum=-2n*p+6n; // exponents with denominator 3p
+    ck(p-aNum-bNum===-3n*p && 3n*(aNum+bNum)===12n*p,"low dimensional exponent");
+    ck(aNum+3n*bNum===12n,"log exponent numerator");
     count.low_endpoint++;
   }
   for(let e=-7;e<=7;e++)for(let n=-4;n<=4;n++)for(let k=0;k<=12;k++){
