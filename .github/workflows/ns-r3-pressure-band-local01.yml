@@ -1,0 +1,22 @@
+name: NS R3 PRESSURE-BAND-LOCAL01 arithmetic pre-admission audit
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/NS_R3_PRESSURE_BAND_LOCAL01.md'
+      - 'research/challenges/ns_r3_pressure_band_local01.js'
+      - 'research/challenges/ns_r3_pressure_band_local01_replay.py'
+      - '.github/workflows/ns-r3-pressure-band-local01.yml'
+permissions:
+  contents: read
+jobs:
+  exact_checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          sha256sum research/challenges/NS_R3_PRESSURE_BAND_LOCAL01.md research/challenges/ns_r3_pressure_band_local01.js research/challenges/ns_r3_pressure_band_local01_replay.py
+          node research/challenges/ns_r3_pressure_band_local01.js
+          python3 research/challenges/ns_r3_pressure_band_local01_replay.py
