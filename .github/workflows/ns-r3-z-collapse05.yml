@@ -1,0 +1,30 @@
+name: NS R3 Z-COLLAPSE05 critical halo audit
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/NS_R3_Z_COLLAPSE05.md'
+      - 'research/challenges/ns_r3_z_collapse05.py'
+      - '.github/workflows/ns-r3-z-collapse05.yml'
+permissions:
+  contents: read
+jobs:
+  exact-replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install sympy==1.14.0
+      - run: |
+          set -euo pipefail
+          mkdir -p runs/z-collapse05
+          sha256sum research/challenges/NS_R3_Z_COLLAPSE05.md research/challenges/ns_r3_z_collapse05.py | tee runs/z-collapse05/sha256.txt
+          python research/challenges/ns_r3_z_collapse05.py | tee runs/z-collapse05/summary.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: z-collapse05-symbolic
+          path: runs/z-collapse05/
