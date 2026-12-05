@@ -1,0 +1,31 @@
+name: NS R3 PRESSURE-BAND-ENDPOINT02 arithmetic pre-admission audit
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/NS_R3_PRESSURE_BAND_ENDPOINT02.md'
+      - 'research/challenges/ns_r3_pressure_band_endpoint02*'
+      - '.github/workflows/ns-r3-pressure-band-endpoint02.yml'
+permissions:
+  contents: read
+jobs:
+  exact_checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - name: Confirm exact parent and replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          git merge-base --is-ancestor d73c21e5f7c1df75dfb12468230dd03fa0643d21 HEAD
+          mkdir -p pressure-band-endpoint02-evidence
+          git rev-parse HEAD > pressure-band-endpoint02-evidence/head.txt
+          sha256sum research/challenges/NS_R3_PRESSURE_BAND_ENDPOINT02.md research/challenges/ns_r3_pressure_band_endpoint02.js research/challenges/ns_r3_pressure_band_endpoint02_replay.py | tee pressure-band-endpoint02-evidence/sources.sha256
+          node research/challenges/ns_r3_pressure_band_endpoint02.js | tee pressure-band-endpoint02-evidence/js.json
+          python3 research/challenges/ns_r3_pressure_band_endpoint02_replay.py | tee pressure-band-endpoint02-evidence/fraction.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pressure-band-endpoint02-arithmetic
+          path: pressure-band-endpoint02-evidence
