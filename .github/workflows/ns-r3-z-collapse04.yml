@@ -1,0 +1,26 @@
+name: NS R3 Z-COLLAPSE04 escape-window arithmetic audit
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/NS_R3_Z_COLLAPSE04.md'
+      - 'research/challenges/ns_r3_z_collapse04.js'
+      - '.github/workflows/ns-r3-z-collapse04.yml'
+permissions:
+  contents: read
+jobs:
+  exact-replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          mkdir -p runs/z-collapse04
+          sha256sum research/challenges/NS_R3_Z_COLLAPSE04.md research/challenges/ns_r3_z_collapse04.js | tee runs/z-collapse04/sha256.txt
+          node research/challenges/ns_r3_z_collapse04.js | tee runs/z-collapse04/summary.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: z-collapse04-exact
+          path: runs/z-collapse04/
