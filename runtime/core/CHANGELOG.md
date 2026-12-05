@@ -1,3 +1,7 @@
+## 0.41.18.1 — Periodic finite-time strain estimate
+
+The signed Navier–Stokes route now replays a finite-time weighted Sobolev error bound after its global search is inconclusive. The report includes the physical time reached and an upper bound on near-field stretching plus viscosity at vorticity maxima.
+
 ## 0.41.1+ns.1 — Navier–Stokes reconstruction
 
 - Added the integrated periodic Navier–Stokes route, NHC proof verification and checked proof-memory replay.

@@ -43,6 +43,11 @@ def search(task, task_sha, field, check):
             report["attempts"] = attempts
             if attempts and attempts[-1].get("status") in ("DEADLINE","FOURIER_WORK_LIMIT"):
                 report["search_limited"] = attempts[-1]["status"]
+            if proof is None and "search_limited" not in report:
+                from . import ns_signed_prefix
+                prefix = ns_signed_prefix.search(task, check)
+                if prefix["schedule"]:
+                    report["finite_prefix"] = prefix
         elif method == "strain_bootstrap":
             proof, attempts = ns62.strain_search(task, field, check)
             report["attempts"] = attempts

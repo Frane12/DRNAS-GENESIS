@@ -33,6 +33,16 @@ def run(task, seconds, memory=None):
 
     search_budget = Budget(budget.left() * 0.65)
     certificate, report = search(claim_task, digest(claim_task), search_budget.left)
+    prefix = report.get("finite_prefix")
+    if prefix is not None:
+        from . import ns_signed_prefix
+        try:
+            verified = ns_signed_prefix.replay(claim_task, prefix, budget.child(budget.left() * 0.8).left)
+            report["finite_prefix_replay"] = "VERIFIED" if verified else "REJECTED"
+        except TimeoutError:
+            report["finite_prefix_replay"] = "DEADLINE"
+        if report["finite_prefix_replay"] != "VERIFIED":
+            del report["finite_prefix"]
     seconds_left = budget.left()
     if certificate is None:
         receipt = unknown(ENGINE, claim_task, "SEARCH_BUDGET_EXHAUSTED" if "search_limited" in report else "NO_SUFFICIENT_BOUND")
