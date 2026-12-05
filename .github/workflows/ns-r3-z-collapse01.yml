@@ -1,0 +1,70 @@
+name: NS R3 Z-COLLAPSE01 orchestrated falsification
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/NS_R3_Z_COLLAPSE01.md'
+      - 'research/challenges/ns_r3_z_collapse01.py'
+      - '.github/workflows/ns-r3-z-collapse01.yml'
+permissions:
+  contents: read
+jobs:
+  genesis-nemesis-exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install sympy==1.14.0
+      - run: |
+          set -euo pipefail
+          python research/challenges/ns_r3_z_collapse01.py runs/z-collapse01
+          sha256sum research/challenges/ns_r3_z_collapse01.py research/challenges/NS_R3_Z_COLLAPSE01.md runs/z-collapse01/* | tee runs/z-collapse01.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: z-collapse01-exact
+          path: |
+            runs/z-collapse01/
+            runs/z-collapse01.sha256
+  core-nhc-finite:
+    needs: genesis-nemesis-exact
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r runtime/requirements.txt
+      - run: |
+          set -euo pipefail
+          python runtime/verify_installation.py
+          python drnas.py --capabilities
+          python research/challenges/ns_r3_z_collapse01.py runs/z-collapse01
+          for tag in growth capped; do
+            python drnas.py --file runs/z-collapse01/$tag.json --seconds 120 --out runs/native-$tag > runs/z-collapse01/$tag-result.json
+          done
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          for tag, expected in [('growth','SAT'),('capped','UNSAT')]:
+              data=json.loads(Path('runs/z-collapse01/'+tag+'-result.json').read_text())
+              matching=[c for c in data.get('claims',[]) if c.get('claim')==expected and c.get('certificate')]
+              if data.get('verdict') not in ('VERIFIED_CLAIMS','VERIFIED_COUNTEREXAMPLE') or not matching:
+                  raise SystemExit('Native gate not verified: '+tag+' '+str(data.get('verdict')))
+              print(tag,expected,'NHC accepted claim; finite grid only')
+          print('universal_regularity=UNKNOWN')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: z-collapse01-native
+          path: |
+            runs/z-collapse01/
+            runs/native-*/
