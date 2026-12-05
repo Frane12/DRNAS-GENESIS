@@ -1,0 +1,25 @@
+name: DRNAS CRYPTO01 — mathematical lab
+on:
+  push:
+    branches:
+      - research/drnas-crypto01
+    paths:
+      - 'research/crypto/**'
+      - '.github/workflows/drnas-crypto01.yml'
+  pull_request:
+    paths:
+      - 'research/crypto/**'
+      - '.github/workflows/drnas-crypto01.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bounded integer and fixed-domain checks
+        run: python3 research/crypto/drnas_crypto01.py
+      - name: Exhaustive small finite-field geometry
+        run: python3 research/crypto/drnas_ecc02.py
