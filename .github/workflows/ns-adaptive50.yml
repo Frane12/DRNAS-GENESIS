@@ -1,0 +1,71 @@
+name: NS ADAPTIVE50
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/ns_adaptive50.py'
+      - '.github/workflows/ns-adaptive50.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  archived-comparison:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        p: [4, 6]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 gmpy2
+      - uses: actions/download-artifact@v4
+        with:
+          name: ns-adaptive49-p${{ matrix.p }}
+          run-id: 47086790399
+          github-token: ${{ github.token }}
+          path: archived
+      - run: python research/challenges/ns_adaptive50.py archive --archive archived --out runs/adaptive50-archive
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ns-adaptive50-archive-p${{ matrix.p }}
+          path: runs/adaptive50-archive/
+  fresh-prefix:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 gmpy2
+      - uses: actions/download-artifact@v4
+        with:
+          name: ns-nonlinear-taylor47-h0001
+          run-id: 47082652712
+          github-token: ${{ github.token }}
+          path: taylor47-input
+      - uses: actions/download-artifact@v4
+        with:
+          name: ns-spatial48-r12-p6
+          run-id: 47084657007
+          github-token: ${{ github.token }}
+          path: spatial48-input
+      - run: |
+          set -euo pipefail
+          python research/challenges/ns_adaptive50.py --p 6 --budget 10 --max-h 1/100 --target 1/10 --halvings 9 --grid 40 --controls taylor47-input/potential_controls.npz --receipt taylor47-input/summary.json --spatial-receipt spatial48-input/summary.json --out runs/adaptive50
+        env:
+          OPENBLAS_NUM_THREADS: 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ns-adaptive50-fresh-p6-grid40
+          path: runs/adaptive50/
+          retention-days: 30

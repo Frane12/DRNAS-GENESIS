@@ -1,0 +1,70 @@
+name: NS ADAPTIVE51
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/ns_adaptive51.py'
+      - '.github/workflows/ns-adaptive51.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  archived-geometry:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 gmpy2
+      - uses: actions/download-artifact@v4
+        with:
+          name: ns-adaptive50-fresh-p6-grid40
+          run-id: 47100481570
+          github-token: ${{ github.token }}
+          path: archived
+      - run: python research/challenges/ns_adaptive51.py archive --archive archived --out runs/adaptive51-archive
+        env:
+          OPENBLAS_NUM_THREADS: 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ns-adaptive51-archive
+          path: runs/adaptive51-archive/
+  fresh-prefix:
+    needs: archived-geometry
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 gmpy2
+      - uses: actions/download-artifact@v4
+        with:
+          name: ns-nonlinear-taylor47-h0001
+          run-id: 47082652712
+          github-token: ${{ github.token }}
+          path: taylor47-input
+      - uses: actions/download-artifact@v4
+        with:
+          name: ns-spatial48-r12-p6
+          run-id: 47084657007
+          github-token: ${{ github.token }}
+          path: spatial48-input
+      - run: |
+          set -euo pipefail
+          python research/challenges/ns_adaptive51.py --p 6 --budget 12 --max-h 1/100 --target 1/10 --halvings 10 --grid 40 --controls taylor47-input/potential_controls.npz --receipt taylor47-input/summary.json --spatial-receipt spatial48-input/summary.json --out runs/adaptive51
+        env:
+          OPENBLAS_NUM_THREADS: 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ns-adaptive51-fresh-p6-grid40
+          path: runs/adaptive51/
+          retention-days: 30

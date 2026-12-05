@@ -4,6 +4,10 @@ on:
     paths:
       - 'research/challenges/ns_sat_orchestrator.py'
       - 'research/challenges/ns_sat_workers.json'
+      - 'research/challenges/ns_sat_sequence11.py'
+      - 'research/challenges/ns_sat_global_clock42.py'
+      - 'research/challenges/ns_sat_global_clock42_audit.py'
+      - 'research/challenges/NS_GLOBAL_CLOCK42.md'
       - 'research/challenges/ns_sat_r3_axial_residual39.py'
       - 'research/challenges/ns_sat_vortex_exposure40.py'
       - 'research/challenges/NS_VORTEX_EXPOSURE40.md'
@@ -72,6 +76,14 @@ on:
       - 'research/challenges/NS_SAT_RESOLVENT26.md'
       - '.github/workflows/ns-sat-orchestrator.yml'
   workflow_dispatch:
+    inputs:
+      campaign:
+        description: 'Existing autonomous queue or complete CLOCK42 barrier sweep'
+        type: choice
+        options:
+          - auto
+          - global-clock42
+        default: auto
   schedule:
     - cron: '17 * * * *'
 permissions:
@@ -113,7 +125,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        worker: ${{ fromJSON(github.event_name == 'pull_request' && '["T3-SIGNED-PREFIX26","R3-COMMON-RATE27","R3-RESOLVENT26","R3-GRAND01","R3-GRAND02","R3-GRAND03","R3-AXIAL-RESIDUAL39","R3-TAYLOR-CLOCK35","T3-VORTEX-EXPOSURE40","R3-MARGINAL-CLOCK41"]' || '["AUTO"]') }}
+        worker: ${{ fromJSON(github.event_name == 'pull_request' && '["T3-SIGNED-PREFIX26","R3-COMMON-RATE27","R3-RESOLVENT26","R3-GRAND01","R3-GRAND02","R3-GRAND03","R3-AXIAL-RESIDUAL39","R3-TAYLOR-CLOCK35","T3-VORTEX-EXPOSURE40","R3-MARGINAL-CLOCK41","R3-GLOBAL-CLOCK42-4","R3-GLOBAL-CLOCK42-8","R3-GLOBAL-CLOCK42-16"]' || (github.event_name == 'workflow_dispatch' && inputs.campaign == 'global-clock42' && '["R3-GLOBAL-CLOCK42-4","R3-GLOBAL-CLOCK42-8","R3-GLOBAL-CLOCK42-16"]' || '["AUTO"]')) }}
     env:
       OMP_NUM_THREADS: '1'
       OPENBLAS_NUM_THREADS: '1'
@@ -128,7 +140,7 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y libssl-dev libboost-dev
       - run: bash runtime/core/build.sh
       - name: Restore last scheduling ledger (not proof)
-        if: github.event_name != 'pull_request'
+        if: matrix.worker == 'AUTO'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -146,7 +158,7 @@ jobs:
           set -euo pipefail
           args=(--sequence)
           if test -f prior/ledger.json; then args+=(--prior prior/ledger.json); fi
-          if test "${{ github.event_name }}" = pull_request; then args+=(--only "${{ matrix.worker }}"); fi
+          if test "${{ matrix.worker }}" != AUTO; then args+=(--only "${{ matrix.worker }}"); fi
           python research/challenges/ns_sat_orchestrator.py plan --out ns_orchestrator_results --github-output "$GITHUB_OUTPUT" "${args[@]}"
       - uses: actions/checkout@v4
         with:
@@ -181,6 +193,7 @@ jobs:
             grep -E '^NS_EXPOSURE40_(GRID|SUMMARY)' ns_orchestrator_results/worker.log || true
             grep -E '^NS_R3_MARGINAL41_(CASE|SUMMARY)' ns_orchestrator_results/worker.log || true
             grep -E '^NS_GRAND0[123]_SUMMARY' ns_orchestrator_results/worker.log || true
+            grep -E '^NS_GLOBAL_CLOCK42_(PANEL|SUMMARY)' ns_orchestrator_results/worker.log || true
             grep -E '^IRS36_(SUMMARY|PATCH)' ns_orchestrator_results/worker.log || true
           fi
       - uses: actions/upload-artifact@v4
@@ -275,5 +288,33 @@ jobs:
           path: |
             auto_benchmark/
             auto_out/
+          if-no-files-found: warn
+          retention-days: 30
+
+  global_clock42_audit:
+    needs: [proof_chain, orchestrate]
+    if: ${{ !cancelled() && needs.proof_chain.result == 'success' && (github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.campaign == 'global-clock42')) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y libssl-dev libboost-dev
+      - run: bash runtime/core/build.sh
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ns-orchestrator-evidence-R3-GLOBAL-CLOCK42-*
+          path: clock42_artifacts
+      - name: Replay every scoped SAT/UNSAT decision and all exponent panels
+        run: python research/challenges/ns_sat_global_clock42_audit.py --artifacts clock42_artifacts --out clock42_audit
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ns-global-clock42-audit
+          path: clock42_audit/
           if-no-files-found: warn
           retention-days: 30
