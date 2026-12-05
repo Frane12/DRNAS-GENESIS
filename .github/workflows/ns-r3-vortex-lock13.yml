@@ -1,0 +1,23 @@
+name: NS R3 VORTEX-LOCK13 critical pressure phase audit
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/ns_r3_vortex_lock13.js'
+      - 'research/challenges/NS_R3_VORTEX_LOCK13.md'
+      - '.github/workflows/ns-r3-vortex-lock13.yml'
+permissions:
+  contents: read
+jobs:
+  exact_checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          sha256sum research/challenges/ns_r3_vortex_lock13.js
+          node research/challenges/ns_r3_vortex_lock13.js
