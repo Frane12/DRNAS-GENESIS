@@ -1,0 +1,28 @@
+name: NS R3 PRESSURE-BAND-PARITY05 arithmetic pre-admission audit
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/NS_R3_PRESSURE_BAND_PARITY05.md'
+      - 'research/challenges/ns_r3_pressure_band_parity05.js'
+      - '.github/workflows/ns-r3-pressure-band-parity05.yml'
+permissions:
+  contents: read
+jobs:
+  exact_checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Exact arithmetic replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p pre_admission
+          node research/challenges/ns_r3_pressure_band_parity05.js | tee pre_admission/summary.json
+          sha256sum research/challenges/ns_r3_pressure_band_parity05.js research/challenges/NS_R3_PRESSURE_BAND_PARITY05.md > pre_admission/source.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ns-r3-pressure-band-parity05
+          path: pre_admission/
