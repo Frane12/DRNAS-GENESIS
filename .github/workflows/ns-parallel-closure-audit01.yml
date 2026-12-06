@@ -1,0 +1,98 @@
+name: NS PARALLEL CLOSURE AUDIT01
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/ns-parallel-closure-audit01.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  independent-budget:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        tag: [early, middle, late]
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ns-stability45-${{ matrix.tag }}
+          run-id: 47071326083
+          github-token: ${{ github.token }}
+          path: input
+      - run: |
+          python3 - <<'PY'
+          import json
+          from fractions import Fraction as Q
+          from pathlib import Path
+          p=list(Path('input').rglob('summary.json'))
+          assert len(p)==1
+          old=json.loads(p[0].read_text())
+          assert old['scope']=='SIGNED_WEIGHTED_H1_CONDITIONAL_STABILITY_ONLY'
+          assert old['actual_start_error']=='UNKNOWN'
+          h=Q(old['t1'])-Q(old['t0'])
+          assert h==Q(1,10)
+          scale=2**80
+          def enclose(A,B,C,lo,hi,n):
+              assert A>=0 and B>0 and C>=0 and 0<=lo<hi
+              dx=(hi-lo)/n
+              def inv(x): return dx*scale/(A*x+B+C*x**3)
+              lower=upper=0
+              for i in range(n):
+                  a=inv(lo+i*dx)
+                  b=inv(lo+(i+1)*dx)
+                  lower+=b.numerator//b.denominator
+                  upper+=-(-a.numerator//a.denominator)
+              return Q(lower,scale),Q(upper,scale)
+          # Independent constant-rate fixture, exact first crossing.
+          l,u=enclose(Q(0),Q(2),Q(0),Q(1,4),Q(3,4),32)
+          assert l<=Q(1,4)<=u
+          # Never reset the accumulated error or assume it equals a budget.
+          # If weight k changes, y_new <= max(1,k_new^2/k_old^2)*y_old.
+          for k in (1,2,4,8,16):
+              for j in (1,2,4,8,16):
+                  for x,z in [(Q(1,8),Q(1,3)),(Q(0),Q(2)),(Q(3),Q(0))]:
+                      assert j*j*x+z<=max(Q(1),Q(j*j,k*k))*(k*k*x+z)
+          rows=[]
+          for tag,b in old['best'].items():
+              A,B,C,Y=map(Q,(b['A'],b['B'],b['C'],b['y_cap']))
+              assert C==Q(27,625)/Q(1,4)**3
+              l,u=enclose(A,B,C,Q(0),Y,256)
+              assert l==Q(b['time_lower']), 'archived lower bound mismatch'
+              L,U=enclose(A,B,C,Q(0),Y,2048)
+              assert L>=l and U<=u
+              # Search strict positive starting-error budget on a fixed lattice.
+              lo,hi=0,4096
+              if L>h:
+                  while hi-lo>1:
+                      m=(lo+hi)//2
+                      a,_=enclose(A,B,C,Y*m/4096,Y,512)
+                      if a>h: lo=m
+                      else: hi=m
+              y0=Y*lo/4096
+              if lo:
+                  tlo,thi=enclose(A,B,C,y0,Y,2048)
+                  assert tlo>h
+              else:
+                  tlo,thi=L,U
+              rows.append(dict(route=tag,k=b['k'],cap=str(Y),
+                  zero_lower=float(L),zero_upper=float(U),
+                  positive_start_budget=str(y0),
+                  budget_lower_time=float(tlo),
+                  scalar_zero_start=('SUFFICIENT' if L>h else
+                    'COMPARISON_TOO_WEAK' if U<=h else 'UNKNOWN'),
+                  actual_start_error='UNKNOWN',
+                  actual_R3_entry='UNKNOWN',universal_regularity='UNKNOWN'))
+          result=dict(scope='INDEPENDENT_CONDITIONAL_SCALAR_AUDIT_ONLY',
+              slab=[old['t0'],old['t1']],source_hashes=old['source_hashes'],
+              source_run=47071326083,rows=rows,
+              contiguous_chain=False,proof_promotion=False)
+          print(json.dumps(result,indent=2))
+          Path('audit.json').write_text(json.dumps(result,indent=2)+'\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ns-parallel-closure-audit01-${{ matrix.tag }}
+          path: audit.json
