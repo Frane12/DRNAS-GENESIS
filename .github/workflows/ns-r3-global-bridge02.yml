@@ -1,0 +1,28 @@
+name: NS R3 GLOBAL BRIDGE02 — vorticity localization audit
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/NS_R3_GLOBAL_BRIDGE02.md'
+      - 'research/challenges/ns_r3_global_bridge02_audit.py'
+      - '.github/workflows/ns-r3-global-bridge02.yml'
+permissions:
+  contents: read
+jobs:
+  exact-arithmetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          set -o pipefail
+          mkdir -p bridge02-results
+          python3 research/challenges/ns_r3_global_bridge02_audit.py | tee bridge02-results/summary.json
+          sha256sum research/challenges/NS_R3_GLOBAL_BRIDGE02.md research/challenges/ns_r3_global_bridge02_audit.py > bridge02-results/source.sha256
+          git rev-parse HEAD > bridge02-results/checkout_sha.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: global-bridge02-exact-arithmetic-only
+          path: bridge02-results/
+          if-no-files-found: error
