@@ -1,0 +1,30 @@
+name: NS R3 Z-COLLAPSE09 signed strain bridge audit
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/NS_R3_Z_COLLAPSE09.md'
+      - 'research/challenges/ns_r3_z_collapse09.py'
+      - '.github/workflows/ns-r3-z-collapse09.yml'
+permissions:
+  contents: read
+jobs:
+  exact-replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install sympy==1.14.0
+      - run: |
+          set -euo pipefail
+          mkdir -p runs/z-collapse09
+          sha256sum research/challenges/NS_R3_Z_COLLAPSE09.md research/challenges/ns_r3_z_collapse09.py | tee runs/z-collapse09/sha256.txt
+          python research/challenges/ns_r3_z_collapse09.py | tee runs/z-collapse09/summary.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: z-collapse09-exact
+          path: runs/z-collapse09/
