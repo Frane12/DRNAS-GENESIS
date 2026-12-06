@@ -1,0 +1,28 @@
+name: NS R3 PRESSURE-BAND-DOUBLING08 arithmetic pre-admission audit
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/NS_R3_PRESSURE_BAND_DOUBLING08.md'
+      - 'research/challenges/ns_r3_pressure_band_doubling08_replay.py'
+      - '.github/workflows/ns-r3-pressure-band-doubling08.yml'
+permissions:
+  contents: read
+jobs:
+  exact_checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Replay exact arithmetic only
+        run: |
+          set -o pipefail
+          mkdir -p pre_admission
+          python3 research/challenges/ns_r3_pressure_band_doubling08_replay.py | tee pre_admission/summary.json
+          sha256sum research/challenges/ns_r3_pressure_band_doubling08_replay.py research/challenges/NS_R3_PRESSURE_BAND_DOUBLING08.md > pre_admission/source.sha256
+          git rev-parse HEAD > pre_admission/checkout_sha.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pressure-band-doubling08-arithmetic
+          path: pre_admission/
