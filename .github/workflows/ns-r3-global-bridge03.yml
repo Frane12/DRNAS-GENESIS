@@ -1,0 +1,31 @@
+name: NS R3 GLOBAL BRIDGE03 — concentration budget audit
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/NS_R3_GLOBAL_BRIDGE03.md'
+      - 'research/challenges/ns_r3_global_bridge03_audit.py'
+      - '.github/workflows/ns-r3-global-bridge03.yml'
+permissions:
+  contents: read
+jobs:
+  exact-arithmetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install sympy==1.13.3
+      - run: |
+          set -o pipefail
+          mkdir -p bridge03-results
+          python3 research/challenges/ns_r3_global_bridge03_audit.py | tee bridge03-results/summary.json
+          sha256sum research/challenges/NS_R3_GLOBAL_BRIDGE03.md research/challenges/ns_r3_global_bridge03_audit.py > bridge03-results/source.sha256
+          git rev-parse HEAD > bridge03-results/checkout_sha.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: global-bridge03-exact-algebra-only
+          path: bridge03-results/
