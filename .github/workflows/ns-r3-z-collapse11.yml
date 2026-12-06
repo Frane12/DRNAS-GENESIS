@@ -1,0 +1,30 @@
+name: NS R3 Z-COLLAPSE11 pressure quadrupole symbolic
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/NS_R3_Z_COLLAPSE11.md'
+      - 'research/challenges/ns_r3_z_collapse11.py'
+      - '.github/workflows/ns-r3-z-collapse11.yml'
+permissions:
+  contents: read
+jobs:
+  exact-replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install sympy==1.14.0
+      - run: |
+          set -euo pipefail
+          mkdir -p runs/z-collapse11
+          sha256sum research/challenges/NS_R3_Z_COLLAPSE11.md research/challenges/ns_r3_z_collapse11.py | tee runs/z-collapse11/sha256.txt
+          python research/challenges/ns_r3_z_collapse11.py | tee runs/z-collapse11/summary.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: z-collapse11-exact
+          path: runs/z-collapse11/
