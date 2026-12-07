@@ -1,0 +1,190 @@
+name: CORE energy gate 06 nonlocal twins
+on:
+  push:
+    branches:
+      - research/core-energy-gate06-nonlocal-twins-20261207
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify native solver and checker
+        run: |
+          echo '416a9cb3cd88e0933e2f228649d5283ed8b0cf12ad59992253d50d61c38577a2  runtime/core/bin/drnas-core' | sha256sum -c
+          echo '39e837152a8a1b7232f254ed61aff98035211eae4c3d675c7fc0f2959f96dd96  runtime/core/bin/check-rup' | sha256sum -c
+          chmod +x runtime/core/bin/drnas-core runtime/core/bin/check-rup
+      - name: Exact rational verification and CNF generation
+        run: |
+          mkdir -p evidence
+          python3 - <<'PY'
+          from fractions import Fraction as F
+          from itertools import combinations, product
+          from hashlib import sha256
+          from pathlib import Path
+          import json
+          # Actual smooth compact solenoidal pressure controls, not finite-time singular trajectories.
+          # Ring v=(-y,x,0)*b(rho^2,z), support 1<rho<2, |z|<1/8.
+          # Translate the identical ring by 3 e_z. Supports disjoint from core B(0,1/4).
+          # 4pi Hess(p)zz(0) = int |v|^2 K dy, K=3(rho^2-4z^2)/(rho^2+z^2)^(7/2).
+          # Kernel bounds use r^7< (upper bound for r^2)^4 because r>1.
+          loeq=3*(1-4*F(1,8)**2)/5**4
+          loax=3*(4*F(23,8)**2-4)/14**4
+          assert 4+F(1,8)**2<5 and 4+F(25,8)**2<14
+          assert loeq>F(1,1000) and loax>F(1,1000)
+          # |K|<=12 for r>=1. Translation preserves all global E,Z,Q,P.
+          for rho in [F(1)+F(i,32) for i in range(1,32)]:
+              for z in [F(j,128) for j in range(-15,16)]:
+                  assert rho*rho-4*z*z>0
+                  assert rho*rho-4*(z+3)**2<0
+          # B = 4pi*(sigma^2+H_core_zz), normalized by a positive scale L.
+          # W = ring energy / L. p_eq in [W/1000,12W], p_ax in [-12W,-W/1000].
+          # G=4pi*D_t sigma/L=-B-p; binary growth is G>0.
+          bs=[-8,-4,0,4,8]; ws=[0,1000,10000]
+          ids={b:i+1 for i,b in enumerate(bs)}
+          wi={w:i+1+len(bs) for i,w in enumerate(ws)}
+          eq=9; ax=10
+          base=[]
+          for group in [list(ids.values()),list(wi.values())]:
+              base.append(group);base.extend([-a,-b] for a,b in combinations(group,2))
+          for b,w in product(bs,ws):
+              for var,lo,hi in [(eq,F(w,1000),12*w),(ax,-12*w,-F(w,1000))]:
+                  gl=-b-hi;gh=-b-lo
+                  if gl>0:base.append([-ids[b],-wi[w],var])
+                  if gh<=0:base.append([-ids[b],-wi[w],-var])
+          high=[[wi[10000]]];zero=[[wi[0]]]
+          queries={
+              'opposite_growth_twins':(base+high+[[-eq],[ax]],'SAT'),
+              'same_growth_twins':(base+high+[[-eq,ax],[eq,-ax]],'UNSAT'),
+              'equatorial_growth_high':(base+high+[[eq]],'UNSAT'),
+              'axial_no_growth_high':(base+high+[[-ax]],'UNSAT'),
+              'zero_ring_same_growth':(base+zero+[[-eq,ax],[eq,-ax]],'SAT'),
+              'zero_ring_opposite_growth':(base+zero+[[eq,ax],[-eq,-ax]],'UNSAT')
+          }
+          report={}
+          for name,(clauses,expected) in queries.items():
+              s=f'p cnf 10 {len(clauses)}\n'+''.join(' '.join(map(str,c))+' 0\n' for c in clauses)
+              Path('evidence',name+'.cnf').write_text(s)
+              witnesses=[]
+              for b,w,g,h in product(bs,ws,[False,True],[False,True]):
+                  true={ids[b],wi[w]}|({eq} if g else set())|({ax} if h else set())
+                  if all(any((v in true) if v>0 else (-v not in true) for v in c) for c in clauses):
+                      witnesses.append([b,w,g,h])
+              assert bool(witnesses)==(expected=='SAT')
+              report[name]={'variables':10,'clauses':len(clauses),'sha256':sha256(s.encode()).hexdigest(),'expected':expected,'witnesses':witnesses}
+              print('FINITE_GATE',name,len(clauses),expected,len(witnesses))
+          # Correct normalization: E=||u||2^2, Z=||omega||2^2, Q=||grad omega||2^2,
+          # E'=-2nu Z, Z'=2P-2nu Q. P=int omega^T S omega. Prior scalar gate used half rate.
+          # Optimize 2 eta Z^(3/4) Q^(3/4)-2nu Q: maximum 27/128 eta^4 Z^3 / nu^3.
+          assert 2*(F(3,4)**3-F(3,4)**4)==F(27,128)
+          a=F(1,256); checks=[]
+          for k in range(129):
+              Z=F(16*2**k); E=F(64)+F(32,2**k)
+              Q=3*a*Z**3; P=F(7,2)*a*Z**3; rate=a*Z**3
+              assert 2*(P-Q)==rate and E*Q>=Z**2
+              eta4=P**4/(Z**3*Q**3)
+              assert eta4==F(2401,432)*a
+              assert rate<=F(27,128)*eta4*Z**3
+              cost=F(16,2**k)
+              assert cost>=F(128,27)/(Z*eta4)
+              Eneg=1+F(4,2**k);Zneg=F(2**k)
+              assert Eneg>0 and Zneg>0
+              if k<9:checks.append({'k':k,'E':str(E),'Z':str(Z),'eta4':str(eta4),'energy_cost':str(cost),'weighted_gate_lower':str(F(128,27)/(Z*eta4))})
+          summary={'scope':'rigorous smooth compact spatial controls at a single instant; CNF verifies finite interval consequences; no sustained PDE growth or singularity established','kernel_lower_equator':str(loeq),'kernel_lower_axis':str(loax),'kernel_sign_samples':31*31*2,'scalar_dyadic_checks':129,'queries':report,'corrected_scalar_control':checks}
+          Path('evidence/summary.json').write_text(json.dumps(summary,indent=2))
+          print('EXACT_CHECKS',31*31*2,129,loeq,loax)
+          PY
+      - name: Record mathematical construction and open bridge
+        run: |
+          cat > evidence/PROOF.md <<'EOF'
+          # GATE06 — nonlocal pressure twins (R3)
+          Let A=grad u, S=sym A. For fixed sigma>0 and M>0, take the trace-free linear core
+          U=(-sigma*x/2-M*y/2, M*x/2-sigma*y/2, sigma*z).
+          Put u_c=curl(chi*(U cross x)/3), with smooth radial chi equal to 1 near 0 and supported in B(0,1/4). Curl(U cross x)=3U. Thus u_c=U near 0, div u_c=0, omega(0)=M e_z, S(0)e_z=sigma e_z, Delta S(0)=Delta omega(0)=0.
+          Pick nonzero smooth b(rho^2,z) compactly supported in 1<rho<2, |z|<1/8.
+          The field v=(-y,x,0)b(rho^2,z) is divergence-free. Define v_a(x)=v(x-3e_z).
+          Both rings have disjoint support from u_c. Choose the SAME real amplitude c for
+          u_eq=u_c+c*v and u_ax=u_c+c*v_a.
+          E=integral |u|^2, Z=integral |omega|^2, Q=integral |grad omega|^2, P=integral omega^T S omega
+          are identical for the two fields by disjoint supports and translation invariance.
+          All their local spatial derivatives at 0 are identical.
+          The unique decaying pressure p=N*partial_i partial_j(u_i u_j) with N=1/(4pi|x|)
+          is additive because the products have no mixed core-ring terms.
+          At 0, the ring contribution to 4pi p_zz is the integral of |v|^2 times
+          K=3(rho^2-4z^2)/(rho^2+z^2)^(7/2), obtained by four derivatives of |x|^-1
+          contracted with e_z,e_z and the azimuthal velocity direction.
+          K>=1/1000 on equatorial support and K<=-1/1000 on translated support;
+          |K|<=12 on both. These follow from the rational interval bounds in the code.
+          The exact initial material derivative of sigma=xi^T S xi, xi=omega/|omega|,
+          is -sigma^2-p_zz at 0, since alignment and the two local Laplacians vanish.
+          Normalize by any L>0 with |4pi(sigma^2+p_c,zz)|<=8L, and choose c so c^2||v||2^2=10000L.
+          Then D_t sigma(0)<0 for u_eq and D_t sigma(0)>0 for u_ax.
+          Each datum is a real compact smooth field with its own local NS solution; this is only an initial-time comparison.
+          Identical E,Z,Q,P and all local derivatives cannot determine the sign of strain amplification.
+          Both E' and Z' are identical at t=0 under the consistent normalization below.
+          Shrinking both fields by u_r(x)=r*u(x/r) preserves the local linear gradient and the pressure Hessian,
+          scales E by r^5, Z by r^3, P by r^3, Q by r, and keeps Delta S(0)=Delta omega(0)=0.
+          Thus the sign ambiguity persists with arbitrarily small E,Z and at the same positive viscosity;
+          this is not NS solution scaling and does not demonstrate long-time amplification.
+          For a fixed exterior cutoff |y-x|>=R, |e^T H_far e|<=204 E/(4pi R^5):
+          the fourth derivative of 1/|y-x| has coefficients 105, six terms of 15, and three terms of 3,
+          each bounded in contraction with unit directions by its coefficient times R^-5.
+          Thus fixed positive R gives vanishing time integral on terminal intervals; shrinking R requires a new bound.
+          No general sign restriction for near pressure, and no global regularity result.
+
+          # Exact dyadic energy cost with consistent normalization
+          E=||u||2^2, Z=||omega||2^2, Q=||grad omega||2^2, P=int omega^T S omega.
+          E'=-2nu Z and Z'=2P-2nu Q. A convention with Z'=P-nu Q requires half norms
+          or appropriately doubled P,Q; cannot combine it unchanged with these definitions.
+          Let eta=P_+/(Z^(3/4)Q^(3/4)) where denominators positive, zero otherwise.
+          Optimize over Q>=0: Z'<=K eta^4 Z^3/nu^3, K=27/128.
+          On successive first-hit intervals I_k=[t_k,t_{k+1}], Z(t_k)=Z_k, Z(t_{k+1})=2Z_k,
+          integrate Z'/Z^2 to obtain 1/(2Z_k)<=K/nu^3 * integral_I eta^4 Z dt.
+          Define H_k=(integral_I eta^4 Z dt)/(integral_I Z dt), the Z-weighted mean.
+          Then E(t_k)-E(t_{k+1})>=nu^4/(K Z_k H_k).
+          No monotonicity needed, provided Z>0. If H_k=0, a doubling is impossible.
+          A finite-time infinite doubling chain requires sum_k 1/(Z_k H_k)<infinity.
+          Any proof of Z_k H_k<=C(k+1) on every sufficiently late window is sufficient for contradiction.
+          It also suffices on a subsequence with divergent harmonic sum. This is a sufficient criterion, not a proved NS estimate.
+          The mean is weighted by Z, not automatically interchangeable with ordinary time mean.
+          Negative scalar control with nu=1, a=1/256:
+          Z=16/sqrt(1-2t), E=64+32sqrt(1-2t), Q=3a Z^3, P=(7/2)a Z^3.
+          It satisfies both scalar balances, E Q>=Z^2 and eta^4=(2401/432)a, with Z diverging at 1/2.
+          The scalar control is not a PDE solution; energy costs form a summable geometric series.
+          Original requested negative control E=1+4sqrt(1-t), Z=(1-t)^(-1/2) has E'=-2Z and integrable Z.
+          Actual NS solution scaling u_lambda=lambda*u(lambda*x,lambda^2*t) gives E_lambda=E/lambda, Z_lambda=lambda Z,
+          hence the critical product EZ is invariant and energy alone cannot establish scale-invariant regularity.
+          D=EZ/nu^4 obeys integral D dt=(E(0)^2-E(t)^2)/(4nu^5).
+          # Links
+          GATE03 run 47864125026; GATE04 run 47864766755; GATE05 run 47865322706.
+          PR294 concentration and signed switching; PR295 annulus/height; PR296 moving-core turnover.
+          M01/M02/M03: matched local viscosity and geometry, opposite full pressure-driven strain rate.
+          M04/M05/M06: missing time-integrated signed joint pressure, diffusion, direction and energy coupling.
+          M07: analytic continuum initial-data construction; rational CNF interval abstraction is not a continuum certificate.
+          No registry or main updates. Global regularity UNKNOWN.
+          EOF
+      - name: Native CORE and independent certificate audit
+        run: |
+          set -euo pipefail
+          for name in opposite_growth_twins same_growth_twins equatorial_growth_high axial_no_growth_high zero_ring_same_growth zero_ring_opposite_growth; do
+            python3 runtime/core/run.py "evidence/$name.cnf" "evidence/$name.cert" --seconds 20 --audit-seconds 20 --mode default | tee "evidence/$name.json"
+          done
+          python3 - <<'PY'
+          from pathlib import Path
+          import json
+          s=json.loads(Path('evidence/summary.json').read_text())
+          for name,t in s['queries'].items():
+              r=json.loads(Path('evidence',name+'.json').read_text())
+              e=t['expected']; assert r.get('status')==e and r.get('returncode')==(10 if e=='SAT' else 20)
+              assert Path('evidence',name+'.cert').stat().st_size>0
+              print('NATIVE_RESULT',name,e,r['telemetry']['method'],r['certificate'],r['solve_s'],r['audit_s'])
+          print('PASS: native finite interval consequences; analytic initial data only; global NS UNKNOWN')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: core-energy-gate06-nonlocal-twins
+          path: evidence/
+          if-no-files-found: warn
