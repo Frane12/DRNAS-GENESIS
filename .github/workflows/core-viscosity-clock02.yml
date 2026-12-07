@@ -1,0 +1,63 @@
+name: CORE viscosity clock 02 — frozen prediction checks
+on:
+  push:
+    branches:
+      - research/core-viscosity-clock02-20261207
+    paths:
+      - '.github/workflows/core-viscosity-clock02.yml'
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: chmod +x runtime/core/bin/drnas-core runtime/core/bin/check-rup
+      - name: Native finite audit of frozen sampled observations
+        run: |
+          python - <<'PY'
+          from fractions import Fraction as Q
+          from pathlib import Path
+          import hashlib, json, itertools, subprocess, sys
+          # These are finite rounded reference observations, NOT rigorous PDE enclosures.
+          # The frozen model is T=A-B*cuberoot(nu), tested by rational cubing.
+          A=Q('1.56215862'); B=Q('1.8716702')
+          rows=[('N24_nu32',Q(1,32),Q('1.0198554128315647')),
+                ('N48_nu32',Q(1,32),Q('0.9589041175812478'))]
+          def within(v,t,eps):
+              # |prediction-t| <= eps*t. Since cubing is monotone, no floating point needed.
+              lo=(A-(1+eps)*t)/B
+              hi=(A-(1-eps)*t)/B
+              return lo**3 <= v <= hi**3
+          cases=[]
+          for name,v,t in rows:
+              for eps in [Q(1,100),Q(2,100),Q(5,100)]:
+                  cases.append((name+'_tol'+str(int(eps*100)),[within(v,t,eps)]))
+          # Amplitude scaling u_a(t)=a u_{nu/a}(at):
+          # P_a=a^3 P_1; D_a=a^2 D_1; initial threshold scales with amplitude.
+          P=Q(16); D=Q(1218,25)
+          amps=[Q(1,2),Q(1),Q(2)]
+          cases += [('growth_at_nu_quarter_some_amplitude',[a**3*P-Q(1,4)*a*a*D>0 for a in amps]),
+                    ('non_growth_at_nu_quarter_some_amplitude',[a**3*P-Q(1,4)*a*a*D<=0 for a in amps]),
+                    ('same_initial_threshold_all_nonunit_amplitudes',[a*P/D==P/D for a in [Q(1,2),Q(2)]])]
+          out=Path('/tmp/viscosity-clock02');out.mkdir()
+          results=[]
+          for name,vals in cases:
+              ids=list(range(1,len(vals)+1))
+              clauses=[ids]+[[-a,-b] for a,b in itertools.combinations(ids,2)]+[[-i] for i,v in zip(ids,vals) if not v]
+              cnf=out/(name+'.cnf'); cert=out/(name+'.cert')
+              cnf.write_text(f'p cnf {len(ids)} {len(clauses)}\n'+'\n'.join(' '.join(map(str,c))+' 0' for c in clauses)+'\n')
+              raw=subprocess.check_output([sys.executable,'runtime/core/run.py',str(cnf),str(cert),'--seconds','20','--audit-seconds','20'],text=True)
+              (out/(name+'.json')).write_text(raw)
+              r=json.loads(raw);expected='SAT' if any(vals) else 'UNSAT'
+              assert r['status']==expected and r['returncode']==(10 if expected=='SAT' else 20) and cert.is_file(),r
+              results.append(dict(case=name,status=expected,certificate=r.get('certificate'),certificate_sha256=hashlib.sha256(cert.read_bytes()).hexdigest()))
+              print(json.dumps(results[-1]),flush=True)
+          (out/'summary.json').write_text(json.dumps(dict(scope='finite rational arithmetic checks on rounded reference observations; no continuum/time enclosure',global_regularity='UNKNOWN',turnover_law='UNKNOWN',censored_observations=['nu=1/64 N48 no crossing through 1.5','nu=1/128 N24 no crossing through 1.5'],cases=results),indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: core-viscosity-clock02
+          path: /tmp/viscosity-clock02
