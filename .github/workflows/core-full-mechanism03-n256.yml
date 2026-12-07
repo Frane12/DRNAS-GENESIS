@@ -1,0 +1,58 @@
+name: CORE FULL-MECHANISM03 — 256 cubed
+on:
+  push:
+    branches:
+      - research/core-full-mechanism03-n256-20261207
+    paths:
+      - '.github/workflows/core-full-mechanism03-n256.yml'
+      - 'research/evidence/core_full_mechanism03_manual/run256.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mechanism256:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy scipy
+      - run: |
+          chmod +x runtime/core/bin/drnas-core runtime/core/bin/check-rup
+          git rev-parse HEAD
+          sha256sum runtime/core/bin/drnas-core runtime/core/bin/check-rup
+          free -h
+          df -h .
+      - name: Smoke test memory-bounded solver at 32 cubed
+        run: |
+          python -m py_compile research/evidence/core_full_mechanism03_manual/run256.py
+          python research/evidence/core_full_mechanism03_manual/run256.py 32 0.005
+          python - <<'PY'
+          import json, math
+          s=json.load(open('mechanism256-output/summary.json'))
+          assert s['first_peak'] is not None and abs(s['first_peak']-.758845842)<.01, s
+          assert s['diagnostics_status']=='completed' and s['diagnostics']['directional_relative_error']<.001, s
+          PY
+          mv mechanism256-output mechanism32-smoke
+      - name: 256 cubed reference trajectory and padded diagnostics
+        run: python research/evidence/core_full_mechanism03_manual/run256.py 256 0.001
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reference-256-fields-traces-and-audits
+          path: |
+            mechanism256-output/
+            mechanism32-smoke/summary.json
+            mechanism32-smoke/trace.csv
+            mechanism32-smoke/native-audit.json
+          retention-days: 90
+          compression-level: 1
+          if-no-files-found: warn
