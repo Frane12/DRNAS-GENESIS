@@ -1,0 +1,157 @@
+name: CORE energy gate 05 pressure strain
+on:
+  push:
+    branches:
+      - research/core-energy-gate05-pressure-strain-20261207
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check published solver and verifier
+        run: |
+          echo '416a9cb3cd88e0933e2f228649d5283ed8b0cf12ad59992253d50d61c38577a2  runtime/core/bin/drnas-core' | sha256sum -c
+          echo '39e837152a8a1b7232f254ed61aff98035211eae4c3d675c7fc0f2959f96dd96  runtime/core/bin/check-rup' | sha256sum -c
+          chmod +x runtime/core/bin/drnas-core runtime/core/bin/check-rup
+      - name: Construct exact scalar and local tensor gates
+        run: |
+          mkdir -p evidence
+          python3 - <<'PY'
+          from fractions import Fraction as F
+          from itertools import combinations, product
+          from hashlib import sha256
+          from pathlib import Path
+          import json
+          # Scalar control from gate04, dimensionless nu=1.
+          # Z'=a Z^3, P=4a Z^3, Q=3a Z^3. E'=-2Z.
+          # Separate, local axis-aligned jet: M=Z^2, sigma=4a Z^2.
+          # This link is an ansatz, not a general NS identity or a spatial norm realization.
+          # A=grad u, L=Delta A, H=Hess p; A'=-A^2-H+L.
+          # sigma'=8a^2 Z^4; choose Lzz=m*(sigma'+sigma^2).
+          # Then Hzz=(m-1)*(sigma'+sigma^2), and Lap omega_z=-2a Z^4.
+          # Local cubic velocity corrections:
+          # b*(-y*(x*x+y*y),x*(x*x+y*y),0), b=-a Z^4/8
+          # c*(-3*x*z*z/2,-3*y*z*z/2,z^3), c=Lzz/6.
+          # Both divergence-free; their Laplacian gradients give L below.
+          N=6
+          opts=[sorted({1,k+1,2**k}) for k in range(N)]
+          modes=[F(0),F(1,2),F(1),F(2)]
+          keys=[('q',k,q) for k,row in enumerate(opts) for q in row]+[('m',k,m) for k in range(N) for m in modes]
+          ids={key:i for i,key in enumerate(keys,1)}
+          base=[]
+          def one(vs):
+              base.append(vs)
+              base.extend([-a,-b] for a,b in combinations(vs,2))
+          for k,row in enumerate(opts):
+              one([ids['q',k,q] for q in row])
+              one([ids['m',k,m] for m in modes])
+          eligible=[]
+          for qs in product(*opts):
+              cost=sum((F(16,q) for q in qs),F(0))
+              time=sum((F(3,8*q*2**k) for k,q in enumerate(qs)),F(0))
+              if cost>32 or time>1:
+                  base.append([-ids['q',k,q] for k,q in enumerate(qs)])
+                  continue
+              E=F(96)
+              for k,q in enumerate(qs):
+                  Z=F(16*2**k); a=F(q,256*2**k); E-=F(16,q)
+                  assert E>=64 and 3*a*E*Z>=2 and 256*a/27<=F(1,27)
+              eligible.append(qs)
+          def A(s,M):
+              return [[-s/2,-M/2,F(0)],[M/2,-s/2,F(0)],[F(0),F(0),s]]
+          def matmul(a,b):
+              return [[sum(a[i][l]*b[l][j] for l in range(3)) for j in range(3)] for i in range(3)]
+          def trace(a):
+              return sum(a[i][i] for i in range(3))
+          def jet(Z,a,m):
+              M=Z**2; s=4*a*Z**2
+              Mp=2*a*Z**4; sp=8*a*a*Z**4
+              need=sp+s*s; Lzz=m*need
+              # Viscous contribution to omega_z, not to sigma.
+              diff=-2*a*Z**4
+              G=A(s,M); Gp=A(sp,Mp); L=A(Lzz,diff); G2=matmul(G,G)
+              hzz=Lzz-need
+              hrr=sp/2-s*s/4+M*M/4-Lzz/2
+              H=[[hrr,F(0),F(0)],[F(0),hrr,F(0)],[F(0),F(0),hzz]]
+              assert trace(G)==trace(Gp)==trace(L)==0
+              assert trace(H)==-trace(G2)
+              assert all(Gp[i][j]==-G2[i][j]-H[i][j]+L[i][j] for i in range(3) for j in range(3))
+              assert Mp==s*M+diff and sp==-s*s-hzz+Lzz and need>0
+              assert hzz>=0 if m>=1 else hzz<0
+              assert Lzz>=0 and (Lzz==0)==(m==0)
+              return hzz,Lzz,need
+          checked=0; samples=[]
+          for k,row in enumerate(opts):
+              for q in row:
+                  a=F(q,256*2**k)
+                  for m in modes:
+                      for frac in [F(1),F(5,4),F(3,2),F(7,4),F(2)]:
+                          Z=16*2**k*frac
+                          h,l,need=jet(Z,a,m); checked+=1
+                          if q==2**k and frac==1 and k in [0,5]:
+                              samples.append({'k':k,'m':str(m),'Hzz':str(h),'DeltaSzz':str(l),'required':str(need)})
+          # Remote pressure kernel for azimuthal velocity: 4pi times Hzz
+          # kernel = 3*(rho^2-4*z^2)/(rho^2+z^2)^(7/2).
+          # Check signs on rational sample points of two strictly separated ring regions.
+          remote=0
+          for i,j in product(range(1,17),repeat=2):
+              rho=F(3)+F(i,16); z=F(j,64)
+              assert rho*rho-4*z*z>0
+              rho=F(1,2)+F(i,32); z=F(3)+F(j,16)
+              assert rho*rho-4*z*z<0
+              remote+=2
+          no_p=[[-ids['m',k,m]] for k in range(N) for m in modes if m<1]
+          no_d=[[-ids['m',k,m]] for k in range(N) for m in modes if m>0]
+          cap=[[-ids['q',k,q]] for k,row in enumerate(opts) for q in row if q>k+1]
+          queries={
+              'local_full':(base,'SAT'),
+              'no_pressure_assist':(base+no_p,'SAT'),
+              'no_strain_diffusion_assist':(base+no_d,'SAT'),
+              'neither_assists':(base+no_p+no_d,'UNSAT'),
+              'local_linear_cap':(base+cap,'UNSAT')
+          }
+          report={}
+          for name,(clauses,expected) in queries.items():
+              s=f'p cnf {len(ids)} {len(clauses)}\n'+''.join(' '.join(map(str,c))+' 0\n' for c in clauses)
+              Path('evidence',name+'.cnf').write_text(s)
+              count=0; first=None
+              for qs in eligible:
+                  for ms in product(modes,repeat=N):
+                      true={ids['q',k,q] for k,q in enumerate(qs)}|{ids['m',k,m] for k,m in enumerate(ms)}
+                      if all(any((v in true) if v>0 else (-v not in true) for v in c) for c in clauses):
+                          count+=1
+                          if first is None: first={'q':qs,'m':list(map(str,ms))}
+              assert bool(count)==(expected=='SAT')
+              report[name]={'variables':len(ids),'clauses':len(clauses),'sha256':sha256(s.encode()).hexdigest(),'expected':expected,'witnesses':count,'first':first}
+              print('FINITE_GATE',name,len(ids),len(clauses),expected,count)
+          summary={'scope':'scalar balances plus pointwise tensor and pressure-trace identities; NOT full PDE, NOT a global pressure closure or joint realization of spatial norms','eligible_schedules':eligible,'tensor_jet_checks':checked,'remote_kernel_sign_samples':remote,'queries':report,'samples':samples,'variables':{str(i):[a,k,str(v)] for (a,k,v),i in ids.items()}}
+          Path('evidence/summary.json').write_text(json.dumps(summary,indent=2))
+          print('EXACT_CHECKS',checked,remote,'eligible',len(eligible))
+          PY
+      - name: Execute original CORE and audit models and DRUP proofs
+        run: |
+          set -euo pipefail
+          for name in local_full no_pressure_assist no_strain_diffusion_assist neither_assists local_linear_cap; do
+            python3 runtime/core/run.py "evidence/$name.cnf" "evidence/$name.cert" --seconds 20 --audit-seconds 20 --mode default | tee "evidence/$name.json"
+          done
+          python3 - <<'PY'
+          from pathlib import Path
+          import json
+          s=json.loads(Path('evidence/summary.json').read_text())
+          for name,test in s['queries'].items():
+              r=json.loads(Path('evidence',name+'.json').read_text())
+              expected=test['expected']
+              assert r.get('status')==expected and r.get('returncode')==(10 if expected=='SAT' else 20)
+              assert Path('evidence',name+'.cert').stat().st_size>0
+              print('NATIVE_RESULT',name,expected,r['telemetry']['method'],r['certificate'],r['solve_s'],r['audit_s'])
+          print('PASS: finite local compatibility only; global NS UNKNOWN')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: core-energy-gate05-pressure-strain-evidence
+          path: evidence/
+          if-no-files-found: warn
