@@ -55,7 +55,10 @@ class Controller:
                 receipt=work/'critical_bound.json'
                 stage=execute(['@python','-m','integration.critical_bound',str((work/'request.json').resolve())],CORE,budget,work/'critical_bound_stderr.log',stdout=receipt)
                 if stage['returncode'] or receipt.stat().st_size>8_000_000:raise ValueError('critical-bound worker failed')
-                r={'status':'UNKNOWN','reason':'CONDITIONAL_INTERVALS_NOT_CERTIFIED','research_state':'COMPLETED','verified_claims':[],'physical_validation':False,'memory':{'write':'NOT_STORED'},'critical_bound':strict_json(receipt.read_bytes())}
+                data=strict_json(receipt.read_bytes())
+                if type(data) is not dict or data.get('status')!='UNKNOWN':raise ValueError('invalid critical-bound receipt')
+                reason='SAMPLED_DATA_ONLY' if data.get('interval_source')=='NONE_SAMPLES_ONLY' else 'CONDITIONAL_INTERVALS_NOT_CERTIFIED'
+                r={'status':'UNKNOWN','reason':reason,'research_state':'COMPLETED','verified_claims':[],'physical_validation':False,'memory':{'write':'NOT_STORED'},'critical_bound':data}
             elif k=='genesis_research':r=self.genesis_research(task,work,budget)
             elif k=='ym':r=research.run(task['module'],work/'research',budget)
             elif k=='ym130_bridge':r=self.bridge(task,work,budget)

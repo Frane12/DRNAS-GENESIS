@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0",
+  "action": "execute",
+  "user_message": "Provjeri uvoz NS bilanci i ponovni rast.",
+  "summary": "Sintetička provjera aritmetike i razdvajanja skupova.",
+  "assumptions": [
+    "Sintetički uzorci služe provjeri programskog puta; nisu NS putanja niti ograde kontinuuma."
+  ],
+  "task": {
+    "kind": "critical_bound",
+    "task": {
+      "sampled_traces": {
+        "domain": "PERIODIC_2PI",
+        "normalization": "VOLUME_MEAN",
+        "cases": [
+          {
+            "id": "train",
+            "split": "train",
+            "family_id": "field_a",
+            "initial_condition_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "source_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "viscosity": 1,
+            "samples": [
+              {
+                "t": 0,
+                "Z": 1,
+                "P": 1,
+                "D": 2,
+                "features": {
+                  "Gamma": 1
+                }
+              },
+              {
+                "t": 1,
+                "Z": 1,
+                "P": 3,
+                "D": 2,
+                "features": {
+                  "Gamma": 3
+                }
+              },
+              {
+                "t": 2,
+                "Z": 1,
+                "P": 1,
+                "D": 2,
+                "features": {
+                  "Gamma": 1
+                }
+              },
+              {
+                "t": 3,
+                "Z": 1,
+                "P": 3,
+                "D": 2,
+                "features": {
+                  "Gamma": 3
+                }
+              }
+            ]
+          },
+          {
+            "id": "holdout",
+            "split": "holdout",
+            "family_id": "field_b",
+            "initial_condition_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+            "source_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+            "viscosity": 1,
+            "samples": [
+              {
+                "t": 0,
+                "Z": 2,
+                "P": 1,
+                "D": 2,
+                "features": {
+                  "Gamma": "1.5"
+                }
+              },
+              {
+                "t": 1,
+                "Z": 2,
+                "P": 3,
+                "D": 2,
+                "features": {
+                  "Gamma": "2.5"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

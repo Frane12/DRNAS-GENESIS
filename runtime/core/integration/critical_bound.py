@@ -98,8 +98,18 @@ def classify(value,threshold,direction):
         return "DECAY" if direction=="INCREASING" else "GROWTH"
     return "UNRESOLVED"
 
+def discovery_diagnostics(rows):
+    counts={s:{l:sum(r['split']==s and r['label']==l for r in rows)
+               for l in ('GROWTH','DECAY','UNRESOLVED')} for s in ('train','holdout')}
+    missing=[label for label in ('GROWTH','DECAY') if not counts['train'][label]]
+    return {'label_counts':counts,'missing_training_regimes':missing,
+            'candidate_vocabulary':'TRAIN_ONLY','holdout_used_for_fitting':False,
+            'next_training_requirement':('NEW_INDEPENDENT_INITIAL_CONDITION_WITH_'+missing[0]) if missing else None}
+
 def discover(rows):
-    names=[k for k in NAMES if all(k in r["values"] for r in rows)]
+    # Even the candidate vocabulary is fitted on training data only. Missing
+    # holdout features must not silently remove a trained hypothesis.
+    names=[k for k in NAMES if all(k in r["values"] for r in rows if r["split"]=="train")]
     found=[]
     # Fit only the train cases. Holdout never changes the threshold.
     for e in candidates(names):
@@ -119,6 +129,9 @@ def discover(rows):
                 if r["split"]!="holdout":
                     continue
                 actual=r["label"]
+                if not set(e)<=r["values"].keys():
+                    counts["UNRESOLVED"]+=1
+                    continue
                 predicted=classify(feature(r["values"],e),th,direction)
                 if actual=="UNRESOLVED" or predicted=="UNRESOLVED":
                     counts["UNRESOLVED"]+=1
@@ -221,6 +234,10 @@ def log_time_average(task):
             "memory":{"write":"NOT_STORED"},"cases":results}
 
 def run(task):
+    if type(task) is dict and 'sampled_traces' in task:
+        need(set(task)=={'sampled_traces'},'invalid sampled trace task')
+        from .ns_trace import analyze
+        return analyze(task['sampled_traces'])
     if type(task) is dict and 'log_time_cases' in task:
         return log_time_average(task)
     if type(task) is dict and 'clock_threshold' in task:
@@ -228,16 +245,31 @@ def run(task):
     rows=parse(task)
     bycase={}
     for r in rows:
-        rec=bycase.setdefault(r["case"],{"split":r["split"],"time":[r["t"][0],r["t"][1]],"A_upper":Q(0),"windows":[]})
+        rec=bycase.setdefault(r["case"],{"split":r["split"],"time":[r["t"][0],r["t"][1]],"A_upper":Q(0),
+            "signed_log_ratio":[Q(0),Q(0)],"prefix_log_upper_max":Q(0),"windows":[]})
         rec["time"][1]=r["t"][1]
         rec["A_upper"]+=r["upper"]
+        # Division by a positive interval is sign-sensitive. In particular a
+        # negative numerator uses Z_hi for its upper bound, not Z_lo.
+        quotients=[n/z for n in r['rate'] for z in r['Z']]
+        dt=r['t'][1]-r['t'][0]
+        signed=[dt*min(quotients),dt*max(quotients)]
+        rec['signed_log_ratio']=[a+b for a,b in zip(rec['signed_log_ratio'],signed)]
+        rec['prefix_log_upper_max']=max(rec['prefix_log_upper_max'],rec['signed_log_ratio'][1])
         rec["windows"].append({"t":r["t"],"P_minus_D":r["rate"],"chi":r["chi"],
-                               "label":r["label"],"A_upper_increment":r["upper"]})
+                               "label":r["label"],"A_upper_increment":r["upper"],
+                               "signed_log_increment":signed,
+                               "signed_log_prefix":list(rec['signed_log_ratio'])})
+    from .enstrophy_audit import audit
+    ledger_audit=audit(task,bycase)
+    need(ledger_audit['accepted'],'independent enstrophy ledger audit failed')
     return {"status":"UNKNOWN","scope":"conditional global enstrophy balance on supplied windows",
             "interval_source":"USER_SUPPLIED_NOT_CERTIFIED","physical_validation":False,
             "global_regularity":"OPEN","memory":{"write":"NOT_STORED"},
             "conditional_formula":"Z(t_end) <= Z(t_start) exp(A_upper); assumes valid continuum enclosures and Z'=P-D",
-            "cases":bycase,"candidates":discover(rows)}
+            "signed_formula":"log(Z(t)/Z(t_start)) <= prefix_log_upper_max at every covered time; conditional on whole-window enclosures",
+            "arithmetic_audit":ledger_audit,"cases":bycase,"candidates":discover(rows),
+            "discovery_diagnostics":discovery_diagnostics(rows)}
 
 def encode(value):
     if isinstance(value,Q):

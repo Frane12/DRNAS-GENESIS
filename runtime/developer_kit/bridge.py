@@ -27,7 +27,8 @@ def capabilities():
  'navier_stokes':{'version':NS_VERSION,'kind':'navier_stokes','max_modes':MAX_MODES,'max_wave_component':MAX_WAVE,'max_order':3,'methods':NS_METHODS},
  'math':{'operations':list(MATH_ENGINES)},
  'symbolic_research':{'kind':'symbolic_research','scope':'typed scalar/vector/matrix research; no certified claims'},
- 'critical_bound':{'kind':'critical_bound','scope':'conditional rational interval time bounds and finite threshold discovery'},
+ 'critical_bound':{'kind':'critical_bound','scope':'signed conditional time bounds, finite threshold discovery and sampled NS trace analysis',
+                   'sampled_trace_domain':'PERIODIC_2PI','sampled_traces_are_enclosures':False},
  'ar_dynamics':{'kind':'genesis','engine':'ar_dynamics','goals':['lyapunov','invariants','reduction']},
  'research_replay':sorted(replay_modules()),
  'autonomous':{'kind':'autonomous','core_modes':CORE_MODES,'single_shared_deadline':True,'stops_at_checked_claim':True,'target_claim_optional':True},
@@ -112,7 +113,7 @@ def present(r):
   reply='Istraživačko izvođenje je završilo; rezultat nema dokazni status.' if verdict=='RESEARCH_ONLY' else 'Zadatak nije dao potvrđenu tvrdnju. To ne znači da je tvrdnja netočna.'
   claims=[]
  work=Path(r['work']);evidence=[]
- for name in ('request.json','result.json','proof.json','campaign.json'):
+ for name in ('request.json','result.json','proof.json','campaign.json','critical_bound.json','polynomial_audit.json'):
   f=work/name
   if f.is_file():evidence.append({'name':name,'sha256':sha(f),'bytes':f.stat().st_size})
  result={'verdict':verdict,'raw_status':status,'claims':claims,'reply_hr':reply,'physical_validation':False,

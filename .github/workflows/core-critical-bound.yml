@@ -4,7 +4,15 @@ on:
     paths:
       - 'runtime/core/integration/critical_bound.py'
       - 'runtime/core/integration/test_critical_bound.py'
+      - 'runtime/core/integration/enstrophy_audit.py'
+      - 'runtime/core/integration/ns_trace.py'
+      - 'runtime/core/integration/ns_observables.py'
+      - 'runtime/core/integration/test_ns_trace.py'
       - 'runtime/core/integration/controller.py'
+      - 'runtime/developer_kit/bridge.py'
+      - 'runtime/developer_kit/examples/critical_*.json'
+      - 'runtime/INTEGRATION_MANIFEST.json'
+      - 'runtime/INTEGRATION_VERSION'
       - '.github/workflows/core-critical-bound.yml'
   workflow_dispatch:
 permissions:
@@ -20,8 +28,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: PYTHONPATH=runtime/core python -m unittest integration.test_critical_bound -v
+      - run: pip install numpy==2.3.5 sympy==1.14.0
+      - run: PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=runtime/core python -m unittest integration.test_critical_bound integration.test_polynomial_audit integration.test_ns_trace -v
       - run: python -m py_compile runtime/core/integration/controller.py runtime/developer_kit/bridge.py
       - run: PYTHONPATH=runtime/core python -m integration.critical_bound runtime/developer_kit/examples/critical_bound.json
       - run: PYTHONPATH=runtime/core python -m integration.critical_bound runtime/developer_kit/examples/critical_clock07.json
       - run: PYTHONPATH=runtime/core python -m integration.critical_bound runtime/developer_kit/examples/critical_log_time.json
+      - run: python drnas.py --file runtime/developer_kit/examples/critical_sampled_trace.json --out /tmp/critical-trace-runs --seconds 20

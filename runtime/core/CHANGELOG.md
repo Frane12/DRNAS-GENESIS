@@ -1,3 +1,19 @@
+## Integration 0.41.22 — signed NS budgets and sampled data bridge
+
+- CRITICAL-BOUND retains negative log-growth contributions and the maximum
+  prefix bound. A separate exact arithmetic auditor replays the original windows,
+  including sign-dependent division and serialized/tampered receipts.
+- Added global periodic snapshot diagnostics E, Z, P and D, a bounded CSV importer,
+  sampled balance residuals, turnover/refeeding brackets and training-only next
+  experiment diagnostics through the existing Controller/bridge route.
+- Reject train/holdout family, initial-condition, source and normalized-measurement
+  overlap. Fit the candidate vocabulary on training data only; missing holdout
+  features now produce unresolved evaluations rather than erase hypotheses.
+- Samples retain UNKNOWN/research-only status. Conditional interval arithmetic is
+  distinct from measured samples, continuum enclosures and global regularity.
+- Frozen #296 solver smoke panel and reproduction instructions:
+  `research/CORE_NS_TRACE02.md` in the repository root.
+
 ## 0.41.1+ns.1 — Navier–Stokes reconstruction
 
 - Added the integrated periodic Navier–Stokes route, NHC proof verification and checked proof-memory replay.
