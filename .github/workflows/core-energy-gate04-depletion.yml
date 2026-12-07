@@ -1,0 +1,113 @@
+name: CORE energy gate 04 depletion
+on:
+  push:
+    branches:
+      - research/core-energy-gate04-depletion-20261207
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify native solver and checker
+        run: |
+          echo '416a9cb3cd88e0933e2f228649d5283ed8b0cf12ad59992253d50d61c38577a2  runtime/core/bin/drnas-core' | sha256sum -c
+          echo '39e837152a8a1b7232f254ed61aff98035211eae4c3d675c7fc0f2959f96dd96  runtime/core/bin/check-rup' | sha256sum -c
+          chmod +x runtime/core/bin/drnas-core runtime/core/bin/check-rup
+      - name: Build exact rational scalar control and CNF queries
+        run: |
+          mkdir -p evidence
+          python3 - <<'PY'
+          from fractions import Fraction as F
+          from itertools import combinations, product
+          from pathlib import Path
+          from hashlib import sha256
+          import json
+          # nu=1, initial E=96, Z0=16. E>=64, total budget 32.
+          # On window k, Z'=a Z^3, Q=3a Z^3, P=4a Z^3.
+          # E'=-2Z, eta^4=P^4/(Z^3 Q^3)=256a/27.
+          # q=a*256*2^k, Zk=16*2^k, DeltaE=16/q,
+          # DeltaT=3/(8*q*2^k). E Q>=2 Z^2 everywhere.
+          # Linear cap is Zk eta^4 <= (16/27)(k+1), i.e. q<=k+1.
+          N=6
+          opts=[sorted({1,k+1,2**k}) for k in range(N)]
+          ids={(k,q):i for i,(k,q) in enumerate(((k,q) for k,row in enumerate(opts) for q in row),1)}
+          base=[]
+          for k,row in enumerate(opts):
+              vs=[ids[k,q] for q in row]
+              base.append(vs)
+              base.extend([-a,-b] for a,b in combinations(vs,2))
+          eligible=[]
+          checked=0
+          for qs in product(*opts):
+              cost=sum((F(16,q) for q in qs),F(0))
+              time=sum((F(3,8*q*2**k) for k,q in enumerate(qs)),F(0))
+              if cost>32 or time>1:
+                  base.append([-ids[k,q] for k,q in enumerate(qs)])
+                  continue
+              eligible.append(qs)
+              E=F(96)
+              for k,q in enumerate(qs):
+                  Z=F(16*2**k); a=F(q,256*2**k)
+                  end=E-F(16,q)
+                  assert end>=64 and 3*a*end*Z>=2
+                  assert (4*a)**4/(3*a)**3==256*a/27<=F(1,27)
+                  assert F(1,2)/a*(1/Z**2-1/(2*Z)**2)==F(3,8*q*2**k)
+                  assert 2/a*(1/Z-1/(2*Z))==F(16,q)
+                  E=end; checked+=1
+          bad=[ids[k,q] for k,row in enumerate(opts) for q in row if q>k+1]
+          expected={'balances_only':'SAT','linear_cap':'UNSAT','violate_cap':'SAT'}
+          domains={'balances_only':base,'linear_cap':base+[[-v] for v in bad],'violate_cap':base+[bad]}
+          audit={}
+          for name,clauses in domains.items():
+              s=f'p cnf {len(ids)} {len(clauses)}\n'+''.join(' '.join(map(str,c))+' 0\n' for c in clauses)
+              Path('evidence',name+'.cnf').write_text(s)
+              witnesses=[]
+              for qs in product(*opts):
+                  true={ids[k,q] for k,q in enumerate(qs)}
+                  if all(any((v in true) if v>0 else (-v not in true) for v in c) for c in clauses):
+                      witnesses.append(qs)
+              assert bool(witnesses)==(expected[name]=='SAT')
+              audit[name]={'variables':len(ids),'clauses':len(clauses),'sha256':sha256(s.encode()).hexdigest(),'expected':expected[name],'witnesses':witnesses}
+          # Smooth infinite scalar countercontrol uses a=1/256 on all windows.
+          # Z=16/sqrt(1-2t), E=64+32*sqrt(1-2t), T=1/2.
+          # E'=-2Z and Z'=Z^3/256, Q=3Z^3/256, P=Z^3/64.
+          # eta^4=1/27 and Zk eta^4/(k+1) grows without bound.
+          rows=[]
+          for k in range(129):
+              Z=F(16*2**k); E=F(64)+F(32,2**k); a=F(1,256)
+              Q=3*a*Z**3; P=4*a*Z**3; rate=P-Q
+              assert E*Q>=2*Z**2 and rate==a*Z**3
+              assert P**4/(Z**3*Q**3)==F(1,27)
+              t=F(1,2)*(1-F(1,4**k))
+              if k<9: rows.append({'k':k,'t':str(t),'E':str(E),'Z':str(Z),'eta4':str(F(1,27)),'Z_eta4_over_kplus1':str(Z/F(27*(k+1)))})
+          summary={'scope':'scalar relaxation only; not a PDE trajectory','finite_schedules':162,'eligible_schedules':len(eligible),'window_checks':checked,'scalar_dyadic_checks':129,'queries':audit,'countercontrol':rows,'variables':{str(i):[k,q] for (k,q),i in ids.items()}}
+          assert len(list(product(*opts)))==162
+          Path('evidence/summary.json').write_text(json.dumps(summary,indent=2))
+          print(json.dumps({k:v for k,v in summary.items() if k not in ('queries','variables','countercontrol')}))
+          for name,r in audit.items(): print(name,r['variables'],r['clauses'],r['expected'],'witnesses',len(r['witnesses']))
+          PY
+      - name: Run original CORE and verify certificates
+        run: |
+          set -euo pipefail
+          for name in balances_only linear_cap violate_cap; do
+            python3 runtime/core/run.py "evidence/$name.cnf" "evidence/$name.cert" --seconds 20 --audit-seconds 20 --mode default | tee "evidence/$name.json"
+          done
+          python3 - <<'PY'
+          from pathlib import Path
+          import json
+          for name,status,code in [('balances_only','SAT',10),('linear_cap','UNSAT',20),('violate_cap','SAT',10)]:
+              r=json.loads(Path('evidence',name+'.json').read_text())
+              assert r.get('status')==status and r.get('returncode')==code
+              assert Path('evidence',name+'.cert').stat().st_size>0
+              print('NATIVE_RESULT',name,status,r['telemetry']['method'],r['certificate'],r['solve_s'],r['audit_s'])
+          print('PASS: finite scalar controls only; full NS implication UNKNOWN.')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: core-energy-gate04-depletion-evidence
+          path: evidence/
+          if-no-files-found: warn
