@@ -1,0 +1,24 @@
+name: CORE polynomial audit
+on:
+  pull_request:
+    paths:
+      - 'runtime/core/integration/polynomial_audit.py'
+      - 'runtime/core/integration/test_polynomial_audit.py'
+      - 'runtime/core/integration/controller.py'
+      - '.github/workflows/core-polynomial-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: PYTHONPATH=runtime/core python -m unittest integration.test_polynomial_audit -v
+      - run: python -m py_compile runtime/core/integration/controller.py runtime/core/integration/polynomial_audit.py

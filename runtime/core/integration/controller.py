@@ -83,13 +83,28 @@ class Controller:
         from .structural_discovery import normalize
         translation=normalize(require_task)
         # Reserve time for the registered exact structural route when applicable.
-        grammar_budget=budget.child(budget.left()*.45) if translation is not None else budget
+        grammar_budget=budget.child(budget.left()*(.45 if translation is not None else .75))
         receipt=work/'symbolic_receipt.json'
         stage=execute(['@python','-m','integration.symbolic_research',str((work/'request.json').resolve()),str(work),str(min(600,grammar_budget.left()*.85))],CORE,grammar_budget,work/'symbolic_stderr.log',stdout=receipt)
         if stage['returncode'] or receipt.stat().st_size>8_000_000:
             return {'status':'UNKNOWN','reason':'RESEARCH_OUTPUT_NOT_CERTIFIED','research_state':'STAGE_FAILED','verified_claims':[],'physical_validation':False,'memory':{'write':'NOT_STORED'}}
         data=strict_json(receipt.read_bytes())
         nhc_state='NO_INDEPENDENT_CERTIFICATE'
+        # Separate exact audit of original producer candidates, never a parent PASS.
+        audit_receipt=work/'polynomial_audit.json'
+        data['independent_polynomial_audit']={'status':'UNKNOWN','reason':'NOT_RUN'}
+        if data.get('invariant_candidates'):
+            try:
+                audit_budget=budget.child(budget.left()*(.30 if translation is not None else .90))
+                audited=execute(['@python','-m','integration.polynomial_audit',str((work/'request.json').resolve()),str(receipt.resolve())],CORE,audit_budget,work/'polynomial_audit_stderr.log',stdout=audit_receipt)
+                if audited['returncode']==0 and audit_receipt.stat().st_size<=2_000_000:
+                    independent=strict_json(audit_receipt.read_bytes())
+                    if independent.get('request_sha256')==sha(work/'request.json') and independent.get('producer_receipt_sha256')==sha(receipt):
+                        data['independent_polynomial_audit']={'status':'COMPLETED',**independent}
+                else:
+                    data['independent_polynomial_audit']['reason']='WORKER_LIMIT_OR_FAILURE'
+            except (TimeoutError,ValueError,OSError):
+                data['independent_polynomial_audit']['reason']='AUDIT_UNAVAILABLE'
         if translation is not None:
             structural=dict(translation, status='UNKNOWN', verified_child_claims=[])
             try:
