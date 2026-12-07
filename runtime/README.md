@@ -1,3 +1,14 @@
+# DRNAS INTEGRATED 0.41.22 — razvojna NS integracija
+
+Nova ruta kroz postojeći `critical_bound` prima uzorkovane globalne NS bilance,
+provjerava razdvajanje početnih uvjeta za učenje i provjeru te prikazuje vremenske
+proračune i nedostajuće podatke. Intervalni način sada zadržava i negativne doprinose
+rastu, uz zasebnu aritmetičku provjeru. Numerički uzorci ostaju istraživački rezultat.
+Detalji, opseg i ponavljanje: [CORE_NS_TRACE02](../research/CORE_NS_TRACE02.md).
+
+Slijedi povijesna dokumentacija ranijih izdanja. Aktualnu verziju određuje
+`INTEGRATION_VERSION`, a sadržaj provjerava `verify_installation.py`.
+
 # DRNAS INTEGRATED 0.41.1 — STRUCTURE
 
 Nadogradnja dodaje registrirani GENESIS engine `structure` (PCMAX-inspired affine structure). Detalji u `core/physics/genesis_bundle/DRNAS_GENESIS_0_13/README_0_41_1_STRUCTURE.md`. Prethodne upute 0.41.0 slijede kao povijesni zapis; za 0.41.1 koristite aktualni update paket.

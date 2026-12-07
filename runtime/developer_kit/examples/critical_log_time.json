@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "action": "execute",
+  "user_message": "Logarithmic time average synthetic controls",
+  "summary": "Conditional continuation gate with pulsed upper envelope",
+  "assumptions": [
+    "Synthetic log-time profiles, no NS trajectory; repeated envelope is an explicit unverified premise."
+  ],
+  "task": {
+    "kind": "critical_bound",
+    "task": {
+      "log_time_cases": [
+        {
+          "id": "pulsed_conditional",
+          "z0_upper": 1,
+          "beta": "9/10",
+          "tail_assumption": "REPEATING_UPPER_ENVELOPE",
+          "windows": [
+            {
+              "s": [
+                0,
+                1
+              ],
+              "c": [
+                "49/16",
+                "49/16"
+              ]
+            },
+            {
+              "s": [
+                1,
+                3
+              ],
+              "c": [
+                "9/16",
+                "9/16"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "finite_only",
+          "z0_upper": 1,
+          "beta": "9/10",
+          "tail_assumption": "NONE",
+          "windows": [
+            {
+              "s": [
+                0,
+                1
+              ],
+              "c": [
+                "49/16",
+                "49/16"
+              ]
+            },
+            {
+              "s": [
+                1,
+                3
+              ],
+              "c": [
+                "9/16",
+                "9/16"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "critical_equality",
+          "z0_upper": 1,
+          "beta": "9/10",
+          "tail_assumption": "REPEATING_UPPER_ENVELOPE",
+          "windows": [
+            {
+              "s": [
+                0,
+                3
+              ],
+              "c": [
+                2,
+                2
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

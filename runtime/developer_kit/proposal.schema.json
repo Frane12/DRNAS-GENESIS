@@ -296,6 +296,22 @@
               "type": "object"
             }
           }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "task"
+          ],
+          "properties": {
+            "kind": {
+              "const": "critical_bound"
+            },
+            "task": {
+              "type": "object"
+            }
+          }
         }
       ]
     },
