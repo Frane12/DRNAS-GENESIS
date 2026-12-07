@@ -1,0 +1,66 @@
+name: CORE SIX-VORTEX01 — moving regional dynamics
+on:
+  push:
+    branches: [research/six-vortex01-20261207]
+    paths: ['.github/workflows/core-six-vortex01.yml','research/evidence/six_vortex01/run.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  six-vortex:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy scipy
+      - name: Smoke gate
+        run: |
+          python -m py_compile research/evidence/six_vortex01/run.py
+          python research/evidence/six_vortex01/run.py --n 24 --T .04 --out six-smoke
+          python - <<'PY'
+          import json,math
+          s=json.load(open('six-smoke/summary.json'))
+          assert s['Efinal']<s['E0'] and s['max_cfl']<=.551 and abs(s['E0']-12.36)<1e-8,s
+          assert all(math.isfinite(s[k]) for k in ('max_energy_defect','max_enstrophy_defect')),s
+          PY
+      - name: Retrieve completed 256 reference
+        uses: actions/download-artifact@v4
+        with:
+          name: reference-256-fields-traces-and-audits
+          run-id: 47890474837
+          github-token: ${{ github.token }}
+          path: reference256
+      - name: Verify reference metadata
+        run: |
+          mkdir -p reference-check
+          python - <<'PY'
+          import pathlib,json,shutil
+          p=pathlib.Path('reference256/mechanism256-output')
+          s=json.loads((p/'summary.json').read_text())
+          assert s['N']==256 and abs(s['first_peak']-.7587901628291465)<1e-9,s
+          assert all((p/f'state_{j:04d}.npy').is_file() for j in (758,759,760))
+          for name in ('summary.json','trace.csv'):
+              shutil.copy(p/name,'reference-check/'+name)
+          print('REFERENCE_256_VERIFIED',s['first_peak'],s['diagnostics']['Fdot_galerkin'])
+          PY
+      - name: Six interacting swirl seeds on 96 cubed
+        run: python research/evidence/six_vortex01/run.py --n 96 --dt .001 --T 2 --out six-output
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: six-vortex01-regional-traces
+          path: |
+            six-output/
+            six-smoke/
+            reference-check/
+          compression-level: 1
+          retention-days: 90
