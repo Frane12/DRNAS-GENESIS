@@ -1,0 +1,116 @@
+name: CORE viscosity clock far pressure 01
+on:
+  push:
+    branches:
+      - research/core-viscosity-clock-far-pressure01-20261207
+    paths:
+      - .github/workflows/core-viscosity-clock-far-pressure01.yml
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify native solver and verifier
+        run: |
+          echo '416a9cb3cd88e0933e2f228649d5283ed8b0cf12ad59992253d50d61c38577a2  runtime/core/bin/drnas-core' | sha256sum -c
+          echo '39e837152a8a1b7232f254ed61aff98035211eae4c3d675c7fc0f2959f96dd96  runtime/core/bin/check-rup' | sha256sum -c
+          chmod +x runtime/core/bin/drnas-core runtime/core/bin/check-rup
+      - name: Construct exact rational controls, not a PDE encoding
+        run: |
+          mkdir -p evidence
+          python3 - <<'PY'
+          from fractions import Fraction as F
+          from itertools import product,combinations
+          from pathlib import Path
+          from hashlib import sha256
+          import json
+          # With E=||u||_2^2/2, far pressure Hessian contraction is bounded by
+          # (102/pi)*E/R^5 via 4 derivatives of 1/(4*pi*r).
+          # R=R0 exp(-alpha*s)(1+s)^b, tau=tau0 exp(-s).
+          # Scaled majorant proportional to exp((5*alpha-2)*s)*(1+s)^(-5*b).
+          # Its integrability: alpha<2/5, or alpha==2/5 and b>1/5.
+          alphas=[F(0),F(1,4),F(1,3),F(2,5),F(9,20),F(1,2)]
+          bs=[F(-1),F(0),F(1,5),F(1,4),F(1,2)]
+          aa=[F(0),F(1,2),F(1),F(3,2),F(2)]
+          far=list(product(alphas,bs)); ids={p:i+1 for i,p in enumerate(far)}
+          aid={a:len(far)+i+1 for i,a in enumerate(aa)}
+          n=len(ids)+len(aid)
+          def exactly(vs): return [vs]+[[-a,-b] for a,b in combinations(vs,2)]
+          base=exactly(list(ids.values()))+exactly(list(aid.values()))
+          def pickf(pred):return [ids[p] for p in far if pred(*p)]
+          def picka(pred):return [aid[a] for a in aa if pred(a)]
+          def good(alpha,b):return 5*alpha<2 or (5*alpha==2 and 5*b>1)
+          fg=pickf(good); fb=pickf(lambda a,b:not good(a,b))
+          ag=picka(lambda a:a>1); ab=picka(lambda a:a<=1)
+          # LOG-DEFICIT equality control: z=1-a/(2+s), d=0,
+          # c=z'+z*z+z. H=3a log((2+s)/2)+z(0)-z(s).
+          # exp(-(H+z)/3)=constant*(2+s)^(-a).
+          checks=0
+          for a,s in product(aa,[F(k,8) for k in range(129)]):
+              z=1-a/(2+s); zp=a/(2+s)**2; c=zp+z*z+z
+              Hp=2-c+(z-1)**2
+              assert z>=0 and c>=0 and Hp==3*a/(2+s)-zp
+              assert -z*z-z+c==zp
+              checks+=1
+          # Mandatory scalar negative control and normalization:
+          # E=1+4*sqrt(1-t), Z=(1-t)^(-1/2), nu=1, E'=-2Z.
+          for k in range(129):
+              tau=F(1,4**k); rt=F(1,2**k); E=1+4*rt; Z=1/rt
+              assert rt*rt==tau and E>=1 and E*E-1>=0
+              assert -2/rt==-2*Z
+              # D=EZ, integral from 0 to 1 = E(0)^2/4-E(1)^2/4 = 6.
+          tests={
+              'far_subcritical_failure':([pickf(lambda a,b:a<F(2,5)),fb],'UNSAT'),
+              'far_critical_log_success':([pickf(lambda a,b:a==F(2,5) and b>F(1,5)),fg],'SAT'),
+              'far_critical_log_failure':([pickf(lambda a,b:a==F(2,5) and b>F(1,5)),fb],'UNSAT'),
+              'far_border_divergent_majorant':([pickf(lambda a,b:a==F(2,5) and b==F(1,5)),fb],'SAT'),
+              'far_parabolic_divergent_majorant':([pickf(lambda a,b:a==F(1,2)),fb],'SAT'),
+              'log_le_one_integrable':([picka(lambda a:a<=1),ag],'UNSAT'),
+              'log_gt_one_nonintegrable':([picka(lambda a:a>1),ab],'UNSAT'),
+              'log_border_nonintegrable':([picka(lambda a:a==1),ab],'SAT'),
+              'far_finite_log_fails':([fg,ab],'SAT'),
+              'far_finite_log_succeeds':([fg,ag],'SAT'),
+          }
+          report={}
+          for name,(extra,status) in tests.items():
+              clauses=base+extra
+              witnesses=[]
+              for p,a in product(far,aa):
+                  tr={ids[p],aid[a]}
+                  if all(any((v in tr) if v>0 else (-v not in tr) for v in c) for c in clauses):
+                      witnesses.append([str(p[0]),str(p[1]),str(a)])
+              assert bool(witnesses)==(status=='SAT')
+              dimacs=f'p cnf {n} {len(clauses)}\n'+''.join(' '.join(map(str,c))+' 0\n' for c in clauses)
+              Path('evidence',name+'.cnf').write_text(dimacs)
+              report[name]={'expected':status,'variables':n,'clauses':len(clauses),'sha256':sha256(dimacs.encode()).hexdigest(),'witness_count':len(witnesses),'witnesses':witnesses}
+          Path('evidence/summary.json').write_text(json.dumps({'scope':'finite classification of analytic majorants and scalar controls, not a Navier-Stokes trajectory','log_identity_checks':checks,'energy_control_checks':129,'queries':report,'far_variables':{str(i):[str(p[0]),str(p[1])] for p,i in ids.items()},'log_variables':{str(i):str(a) for a,i in aid.items()}},indent=2))
+          print('EXACT_CONTROLS',checks,129,len(far)*len(aa))
+          PY
+      - name: Execute original CORE and independently verify each certificate
+        run: |
+          set -euo pipefail
+          for cnf in evidence/*.cnf; do
+            name="${cnf%.cnf}"
+            python3 runtime/core/run.py "$cnf" "$name.cert" --seconds 20 --audit-seconds 20 --mode default | tee "$name.json"
+          done
+          python3 - <<'PY'
+          from pathlib import Path
+          import json
+          summary=json.loads(Path('evidence/summary.json').read_text())
+          for name,test in summary['queries'].items():
+              r=json.loads(Path('evidence',name+'.json').read_text())
+              expected=test['expected']
+              assert r.get('status')==expected and r.get('returncode')==(10 if expected=='SAT' else 20)
+              assert Path('evidence',name+'.cert').stat().st_size>0
+              print('NATIVE_RESULT',name,expected,r['telemetry']['method'],r['certificate'],r['solve_s'],r['audit_s'])
+          print('PASS: exact finite controls only; global NS remains UNKNOWN.')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: core-viscosity-clock-far-pressure01
+          path: evidence/
+          if-no-files-found: warn
