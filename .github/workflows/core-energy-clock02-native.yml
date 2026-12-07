@@ -1,0 +1,28 @@
+name: CORE ENERGY-CLOCK02 native
+on:
+  pull_request:
+    paths:
+      - 'research/evidence/core_energy_clock02_native/**'
+      - '.github/workflows/core-energy-clock02-native.yml'
+  push:
+    branches:
+      - 'research/core-energy-clock02-native-20261207'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: chmod +x runtime/core/bin/drnas-core runtime/core/bin/check-rup
+      - run: python research/evidence/core_energy_clock02_native/audit.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: core-energy-clock02-native
+          path: energy-clock-native-output/
