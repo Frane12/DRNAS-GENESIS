@@ -1,0 +1,68 @@
+name: CORE energy gate 03 native replay
+on:
+  push:
+    branches:
+      - research/core-energy-gate03-native-20261207
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify published binaries
+        shell: bash
+        run: |
+          echo '416a9cb3cd88e0933e2f228649d5283ed8b0cf12ad59992253d50d61c38577a2  runtime/core/bin/drnas-core' | sha256sum -c
+          echo '39e837152a8a1b7232f254ed61aff98035211eae4c3d675c7fc0f2959f96dd96  runtime/core/bin/check-rup' | sha256sum -c
+          chmod +x runtime/core/bin/drnas-core runtime/core/bin/check-rup
+      - name: Rebuild exact CNFs and verify input hashes
+        shell: bash
+        run: |
+          mkdir -p evidence
+          python3 - <<'PY'
+          from fractions import Fraction as F
+          from itertools import product, combinations
+          from pathlib import Path
+          from hashlib import sha256
+          opts=[range(1,2**k+1) for k in range(4)]
+          ids={pair:i for i,pair in enumerate(((k,q) for k,row in enumerate(opts) for q in row),1)}
+          for cap,name,expected in [(False,'constant_efficiency','070ace6762770dccdebc6dc19871b0bbf0b98ff52da1ad29fc44d5f3ab24c4a0'),(True,'linear_cap','fa352876f43375ab012ec1fd88cc85053df577d5bb51d295eb1b5f0444d1cd39')]:
+              clauses=[]
+              for k,row in enumerate(opts):
+                  vs=[ids[k,q] for q in row]
+                  clauses.append(vs)
+                  clauses.extend([[-a,-b] for a,b in combinations(vs,2)])
+                  if cap: clauses.extend([[-ids[k,q]] for q in row if q>k+1])
+              for qs in product(*opts):
+                  if sum((F(1,q) for q in qs),F(0))>2:
+                      clauses.append([-ids[k,q] for k,q in enumerate(qs)])
+              dimacs=f'p cnf {len(ids)} {len(clauses)}\n'+''.join(' '.join(map(str,c))+' 0\n' for c in clauses)
+              assert sha256(dimacs.encode()).hexdigest()==expected
+              Path('evidence',name+'.cnf').write_text(dimacs)
+              print(name, len(ids),len(clauses),expected)
+          PY
+      - name: Run native CORE and its independent certificate checker
+        shell: bash
+        run: |
+          set -euo pipefail
+          for name in constant_efficiency linear_cap; do
+            python3 runtime/core/run.py "evidence/$name.cnf" "evidence/$name.cert" --seconds 20 --audit-seconds 20 --mode default | tee "evidence/$name.json"
+          done
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          for name,status,code in [('constant_efficiency','SAT',10),('linear_cap','UNSAT',20)]:
+              r=json.loads(Path('evidence',name+'.json').read_text())
+              print(name,r)
+              assert r.get('status')==status and r.get('returncode')==code
+              assert Path('evidence',name+'.cert').stat().st_size>0
+          print('PASS: native finite CNF gates; no continuum regularity claim.')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: core-energy-gate03-native-evidence
+          path: evidence/
+          if-no-files-found: warn
