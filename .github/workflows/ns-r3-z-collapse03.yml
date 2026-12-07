@@ -1,0 +1,30 @@
+name: NS R3 Z-COLLAPSE03 alignment audit
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/NS_R3_Z_COLLAPSE03.md'
+      - 'research/challenges/ns_r3_z_collapse03.py'
+      - '.github/workflows/ns-r3-z-collapse03.yml'
+permissions:
+  contents: read
+jobs:
+  exact-alignment:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install sympy==1.14.0
+      - run: |
+          set -euo pipefail
+          mkdir -p runs/z-collapse03
+          sha256sum research/challenges/NS_R3_Z_COLLAPSE03.md research/challenges/ns_r3_z_collapse03.py | tee runs/z-collapse03/sha256.txt
+          python research/challenges/ns_r3_z_collapse03.py | tee runs/z-collapse03/summary.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: z-collapse03-symbolic
+          path: runs/z-collapse03/
