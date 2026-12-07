@@ -1,0 +1,24 @@
+name: CORE FIXED-ENERGY-COMPRESSION01 native
+on:
+  push:
+    branches:
+      - research/core-fixed-energy-compression01-20261207
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install sympy==1.13.3
+      - run: chmod +x runtime/core/bin/drnas-core runtime/core/bin/check-rup
+      - run: python research/evidence/core_fixed_energy_compression01/audit.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: core-fixed-energy-compression01
+          path: fixed-energy-compression-output/
