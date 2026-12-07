@@ -1,0 +1,119 @@
+name: NS R3 GLOBAL BRIDGE03 — concentration budget audit
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/NS_R3_GLOBAL_BRIDGE03.md'
+      - 'research/challenges/ns_r3_global_bridge03_audit.py'
+      - '.github/workflows/ns-r3-global-bridge03.yml'
+permissions:
+  contents: read
+jobs:
+  exact-arithmetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install sympy==1.13.3
+      - run: |
+          set -o pipefail
+          mkdir -p bridge03-results
+          python3 research/challenges/ns_r3_global_bridge03_audit.py | tee bridge03-results/summary.json
+          sha256sum research/challenges/NS_R3_GLOBAL_BRIDGE03.md research/challenges/ns_r3_global_bridge03_audit.py > bridge03-results/source.sha256
+          git rev-parse HEAD > bridge03-results/checkout_sha.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: global-bridge03-exact-algebra-only
+          path: bridge03-results/
+  native-core-finite:
+    needs: exact-arithmetic
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y libssl-dev libboost-dev
+      - run: bash runtime/core/build.sh
+      - name: Native CORE finite concentration counterexample search and independent replay
+        run: |
+          set -euo pipefail
+          mkdir -p bridge03-native
+          python - <<'PY'
+          # All values are doubled after the two-cell transport to keep integers.
+          # Finite discretization of the BRIDGE03 Duhamel inequality, NOT a PDE proof.
+          from itertools import product, combinations
+          from pathlib import Path
+          import json, subprocess, sys, hashlib
+          out=Path('bridge03-native')
+          fvals=list(product(range(3),repeat=2))
+          gvals=list(product(range(-1,2),repeat=2))
+          good=[((2,0),(0,2)),((0,2),(2,0)),((1,1),(1,1))]
+          bad=((2,0),(2,0))
+          def apply(m,x):
+              return tuple(sum(a*b for a,b in zip(row,x)) for row in m)
+          def top(x,k):
+              return sum(sorted(x,reverse=True)[:k])
+          def violation(f,g,a,b,k):
+              af,bg=apply(a,f),apply(b,g)
+              v=tuple(max(0,x+y) for x,y in zip(af,bg))
+              return top(v,k)>2*(top(f,k)+top(tuple(max(0,x) for x in g),k))
+          results={}
+          for tag,amats,expected in [('conservative',good,'UNSAT'),('nonconservative', [bad],'SAT')]:
+              domains=[fvals,gvals,amats,good,[1,2]]
+              groups=[]; n=0
+              for d in domains:
+                  groups.append(list(range(n+1,n+1+len(d))))
+                  n+=len(d)
+              clauses=[]
+              for group in groups:
+                  clauses.append(group)
+                  clauses.extend([-i,-j] for i,j in combinations(group,2))
+              cases=witnesses=0
+              for indices in product(*(range(len(d)) for d in domains)):
+                  args=[d[i] for d,i in zip(domains,indices)]
+                  cases+=1
+                  if violation(*args): witnesses+=1
+                  else: clauses.append([-group[i] for group,i in zip(groups,indices)])
+              src,cert=out/(tag+'.cnf'),out/(tag+'.cert')
+              src.write_text(f'p cnf {n} {len(clauses)}\n'+''.join(' '.join(map(str,c))+' 0\n' for c in clauses))
+              (out/(tag+'-domain.json')).write_text(json.dumps({'domains':domains,'groups':groups,'cases':cases,'reference_witnesses':witnesses}))
+              p=subprocess.run([sys.executable,'runtime/core/run.py',str(src),str(cert),'--seconds','60','--audit-seconds','60'],capture_output=True,text=True,timeout=130)
+              (out/(tag+'-native.json')).write_text(p.stdout)
+              (out/(tag+'-stderr.txt')).write_text(p.stderr)
+              result=json.loads(p.stdout)
+              print(tag,result,flush=True)
+              if p.returncode or result.get('status')!=expected or not cert.is_file():
+                  raise SystemExit('Native decision missing or unexpected; no fallback')
+              code='10' if expected=='SAT' else '20'
+              audit=subprocess.run([sys.executable,'runtime/core/verify.py',str(src),str(cert),code,'--seconds','60'],capture_output=True,text=True,timeout=70)
+              (out/(tag+'-replay.json')).write_text(audit.stdout)
+              if audit.returncode or json.loads(audit.stdout).get('status')!=expected:
+                  raise SystemExit('Independent certificate replay failed')
+              if expected=='SAT':
+                  model={int(t) for t in cert.read_text().split() if t not in ('v','0') and int(t)>0}
+                  idx=[[i for i,var in enumerate(group) if var in model] for group in groups]
+                  assert all(len(i)==1 for i in idx)
+                  witness=[d[i[0]] for d,i in zip(domains,idx)]
+                  assert violation(*witness)
+                  (out/(tag+'-witness.json')).write_text(json.dumps(witness))
+              assert (witnesses>0)==(expected=='SAT')
+              results[tag]={'status':expected,'cases':cases,'reference_witnesses':witnesses,'variables':n,'clauses':len(clauses),'cnf_sha256':hashlib.sha256(src.read_bytes()).hexdigest(),'certificate_sha256':hashlib.sha256(cert.read_bytes()).hexdigest()}
+          summary={'results':results,'scope':'finite two-cell signed transport only','continuum_audit':'PENDING','universal_regularity':'UNKNOWN','runner':'direct native CORE and independent verify.py; no external solver invoked'}
+          (out/'summary.json').write_text(json.dumps(summary,indent=2))
+          print(json.dumps(summary),flush=True)
+          PY
+          git rev-parse HEAD > bridge03-native/checkout_sha.txt
+          sha256sum .github/workflows/ns-r3-global-bridge03.yml research/challenges/NS_R3_GLOBAL_BRIDGE03.md research/challenges/ns_r3_global_bridge03_audit.py > bridge03-native/source.sha256
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: global-bridge03-native-finite
+          path: bridge03-native/
