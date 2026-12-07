@@ -1,0 +1,25 @@
+name: CORE growth clock 10 finite audit
+on:
+  push:
+    branches:
+      - research/core-growth-clock10-20261207
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          chmod +x runtime/core/bin/drnas-core runtime/core/bin/check-rup
+          sha256sum runtime/core/bin/drnas-core runtime/core/bin/check-rup
+          python research/evidence/core_growth_clock10/audit.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: growth-clock10
+          path: growth-clock-output/
