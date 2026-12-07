@@ -1,0 +1,157 @@
+name: CORE turnover log ratio 09
+on:
+  push:
+    branches:
+      - research/core-turnover-log-ratio09-20261207
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pin native solver and verifier
+        run: |
+          echo '416a9cb3cd88e0933e2f228649d5283ed8b0cf12ad59992253d50d61c38577a2  runtime/core/bin/drnas-core' | sha256sum -c
+          echo '39e837152a8a1b7232f254ed61aff98035211eae4c3d675c7fc0f2959f96dd96  runtime/core/bin/check-rup' | sha256sum -c
+          chmod +x runtime/core/bin/drnas-core runtime/core/bin/check-rup
+      - name: Recompute exact Fourier and scalar cases
+        run: |
+          mkdir -p evidence
+          cat > evidence/exact.py <<'PY'
+          from fractions import Fraction as F
+          from itertools import product,combinations
+          from pathlib import Path
+          import json
+          # Exact Fourier arithmetic over Q(i), normalized periodic volume.
+          z=(F(0),F(0)); zv=(z,)*3
+          def add(a,b): return (a[0]+b[0],a[1]+b[1])
+          def neg(a): return (-a[0],-a[1])
+          def mul(a,b): return (a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0])
+          def sc(a,b): return (a[0]*b,a[1]*b)
+          def conj(a): return (a[0],-a[1])
+          def va(a,b): return tuple(add(x,y) for x,y in zip(a,b))
+          def vs(a,c): return tuple(sc(x,c) for x in a)
+          def cross(a,b): return tuple(add(mul(a[(i+1)%3],b[(i+2)%3]),neg(mul(a[(i+2)%3],b[(i+1)%3]))) for i in range(3))
+          def k2(k): return sum(x*x for x in k)
+          def curl(u): return {k:cross(tuple((F(0),F(j)) for j in k),a) for k,a in u.items()}
+          def conv(a,b):
+              out={}
+              for k,v in a.items():
+                  for l,w in b.items():
+                      m=tuple(x+y for x,y in zip(k,l));out[m]=va(out.get(m,zv),cross(v,w))
+              return {k:v for k,v in out.items() if v!=zv}
+          def dadd(a,b): return {k:v for k in a.keys()|b.keys() if (v:=va(a.get(k,zv),b.get(k,zv)))!=zv}
+          def project(a):
+              out={}
+              for k,v in a.items():
+                  if not k2(k): out[k]=v;continue
+                  d=z
+                  for x,y in zip(k,v): d=add(d,sc(y,F(x,k2(k))))
+                  out[k]=tuple(add(y,sc(d,-x)) for x,y in zip(k,v))
+              return {k:v for k,v in out.items() if v!=zv}
+          def diff(a,nu): return {k:vs(v,-nu*k2(k)) for k,v in a.items()}
+          def ip(a,b,n): return sum(k2(k)**n*sum(mul(conj(x),y)[0] for x,y in zip(v,b.get(k,zv))) for k,v in a.items())
+          def field(name):
+              u={}
+              def mode(k,j,c):
+                  a=list(u.get(k,zv));a[j]=add(a[j],c);u[k]=tuple(a)
+              def sin(k,j,c):
+                  for s in [-1,1]: mode(tuple(s*x for x in k),j,(F(0),-s*F(c)/2))
+              def cos(k,j,c):
+                  for s in [-1,1]: mode(tuple(s*x for x in k),j,(F(c)/2,F(0)))
+              if name=='ref300':
+                  sin((0,0,1),0,F(-6,5));sin((1,0,0),1,-4);sin((0,1,0),2,-4);sin((1,1,0),2,-4)
+              else:
+                  sin((0,1,0),0,4);cos((0,0,1),0,F(1,2));sin((0,0,1),1,F(1,2));cos((1,0,0),2,4)
+                  for s,t in product([-1,1],repeat=2):mode((s,t,0),2,(F(-s*t),F(0)))
+              assert project(u)==u
+              return u
+          def stats(name,nu):
+              u=field(name); w=curl(u); n=project(conv(u,w));v=dadd(n,diff(u,nu))
+              vv=dadd(project(dadd(conv(v,w),conv(u,curl(v)))),diff(v,nu))
+              Z=ip(u,u,1)/2;Q=ip(u,u,2);P=ip(u,n,1);Fd=ip(u,v,1);Fdd=ip(v,v,1)+ip(u,vv,1)
+              Qp=2*ip(u,v,2);Pp=Fdd+nu*Qp
+              assert Fd==P-nu*Q and P>0
+              return dict(name=name,nu=nu,Z=Z,Q=Q,P=P,F=Fd,Fdot=Fdd,Qdot=Qp,Pdot=Pp,RZ=P/(nu*Q),logdot=Pp/P-Qp/Q)
+          rows=[]
+          for name in ['ref300','refeed']:
+              u=field(name);P=ip(u,project(conv(u,curl(u))),1);Q=ip(u,u,2);crit=P/Q
+              for nu in [crit-F(1,1000),crit,crit+F(1,1000),F(1,2)]: rows.append(stats(name,nu))
+          assert rows[1]['Fdot']==F(1021279792,9272025)
+          assert rows[5]['Fdot']==F(455507,16641)
+          for r in rows: print('FOURIER',json.dumps({k:str(v) for k,v in r.items()}))
+          # Scalar controls, not PDE trajectories. tau=x^4, x decreases to 0.
+          # Z=C/x^3, E=1+8C*x, RZ=1+x^2, nu=1, Q=Z'/(RZ-1), P=RZ*Q.
+          C=F(16); controls=[]
+          for k in range(65):
+              x=F(1,2**k);Z=C/x**3;E=1+8*C*x;r=1+x*x;zd=3*C/(4*x**7);Q=zd/(r-1);P=r*Q;eta=P**4/(Z**3*Q**3);g=(r-1)/r**4
+              assert P-Q==zd and E*Q>=2*Z**2 and eta<=F(12,C*C) and eta*g==zd/Z**3
+              assert 27*r**4-256*r+256==(3*r-4)**2*(3*r*r+8*r+16)
+              controls.append({'k':k,'x':str(x),'Z':str(Z),'E':str(E),'RZ':str(r),'eta4':str(eta),'logdot':str(-1/(2*x*x*r))})
+              if k: assert F(controls[k-1]['RZ'])>r and F(controls[k-1]['E'])>E and Z==8*F(controls[k-1]['Z'])
+          # Obligatory independent scalar negative control: E=1+4sqrt(tau), Z=tau^-1/2.
+          for k in range(65):
+              x=F(1,2**k); E=1+4*x; Z=1/x
+              assert (E*E-1)/4==2*x+4*x*x
+              assert Z>0 and E>0
+          # A finite rational grid verifies sharp factorization, not universal continuum by SAT.
+          grid=[F(i,24) for i in range(25,145)]
+          for r in grid: assert 27*r**4-256*r+256==(3*r-4)**2*(3*r*r+8*r+16)>=0
+          # One-hot lookup CNFs over separately evaluated exact rows.
+          out=Path('evidence');out.mkdir(exist_ok=True)
+          report={}
+          def encode(name,items,pred):
+              n=len(items);allowed=[i+1 for i,r in enumerate(items) if pred(r)]
+              cnf=[list(range(1,n+1))]+[[-i,-j] for i,j in combinations(range(1,n+1),2)]+[[-i] for i in range(1,n+1) if i not in allowed]
+              s=f'p cnf {n} {len(cnf)}\n'+''.join(' '.join(map(str,c))+' 0\n' for c in cnf)
+              (out/(name+'.cnf')).write_text(s)
+              report[name]={'expected':'SAT' if allowed else 'UNSAT','witness_indices':allowed,'clauses':len(cnf)}
+              print('QUERY',name,report[name]['expected'],len(allowed),len(cnf))
+          for name,pred in {
+           'initial_down_cross':lambda r:r['F']==0 and r['Fdot']<0,
+           'initial_up_cross':lambda r:r['F']==0 and r['Fdot']>0,
+           'zero_F_log_sign_mismatch':lambda r:r['F']==0 and r['logdot']!=r['Fdot']/(r['nu']*r['Q']),
+           'growth_negative_logdot':lambda r:r['F']>0 and r['logdot']<0,
+           'decay_positive_logdot':lambda r:r['F']<0 and r['logdot']>0,
+           'zero_F_positive_logdot':lambda r:r['F']==0 and r['logdot']>0,
+          }.items(): encode(name,rows,pred)
+          encode('scalar_decreasing_ratio_above_one',controls,lambda r:F(r['RZ'])>1 and F(r['logdot'])<0)
+          encode('scalar_ratio_at_or_below_one',controls,lambda r:F(r['RZ'])<=1)
+          encode('rational_g_exceeds_sharp_max',grid,lambda r:(r-1)/r**4>F(27,256))
+          encode('rational_g_attains_sharp_max',grid,lambda r:(r-1)/r**4==F(27,256))
+          (out/'summary.json').write_text(json.dumps({'scope':'finite Fourier initial-state predicates; scalar controls not NS trajectories','rows':[{k:str(v) for k,v in r.items()} for r in rows],'scalar_controls':controls,'queries':report},indent=2))
+          print('EXACT_CONTROLS',len(rows),len(controls),len(grid))
+          PY
+          python3 evidence/exact.py
+      - name: Run original CORE and independently verify each proof or model
+        run: |
+          set -euo pipefail
+          for cnf in evidence/*.cnf; do
+            prefix="${cnf%.cnf}"
+            python3 runtime/core/run.py "$cnf" "$prefix.cert" --seconds 20 --audit-seconds 20 --mode default | tee "$prefix.json"
+          done
+          python3 - <<'PY'
+          from pathlib import Path
+          import json,subprocess,sys
+          p=Path('evidence')
+          s=json.loads((p/'summary.json').read_text())
+          for name,test in s['queries'].items():
+              r=json.loads((p/(name+'.json')).read_text())
+              expected=test['expected'];code=10 if expected=='SAT' else 20
+              assert r.get('status')==expected and r.get('returncode')==code
+              assert (p/(name+'.cert')).stat().st_size>0
+              verify=subprocess.run([sys.executable,'runtime/core/verify.py',str(p/(name+'.cnf')),str(p/(name+'.cert')),str(code),'--seconds','20'],capture_output=True,text=True,check=True)
+              check=json.loads(verify.stdout)
+              assert check.get('status')==expected
+              (p/(name+'.audit.json')).write_text(json.dumps(check))
+              print('NATIVE_RESULT',name,expected,r['telemetry']['method'],r['certificate'],r['solve_s'],r['audit_s'])
+          print('PASS: finite lookup CNFs only; continuum UNKNOWN')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: core-turnover-log-ratio09
+          path: evidence/
+          if-no-files-found: warn
