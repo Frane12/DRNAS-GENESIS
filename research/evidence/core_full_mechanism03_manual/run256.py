@@ -66,6 +66,11 @@ with (out/"trace.csv").open("w",buffering=1) as f:
         if cross is None:
             prev=U.copy()
         elif j==cross+1: states.append((j,save_state(j,U)));prev=None
+        if j%100==0 or j==steps:
+            checkpoint=out/"latest.tmp.npy"
+            np.save(checkpoint,U)
+            checkpoint.replace(out/"latest.npy")
+            (out/"latest.json").write_text(json.dumps(dict(N=N,dt=dt,nu=nu,t=j*dt,step=j,normalization="numpy/scipy unnormalized rFFT; T3 2pi; float64/complex128",initial_family="reference-300")))
         if j%50==0:
             print("step",j,m,"peak_RSS_KiB",resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,flush=True)
         if not np.isfinite(F) or m["cfl"]>0.8: raise RuntimeError("nonfinite or excessive CFL")
