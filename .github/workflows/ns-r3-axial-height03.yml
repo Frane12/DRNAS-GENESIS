@@ -1,0 +1,20 @@
+name: NS R3 AXIAL-HEIGHT03 swirl work audit
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/NS_R3_AXIAL_HEIGHT03.md'
+      - 'research/challenges/ns_r3_axial_height03.js'
+      - '.github/workflows/ns-r3-axial-height03.yml'
+permissions:
+  contents: read
+jobs:
+  exact_checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          sha256sum research/challenges/ns_r3_axial_height03.js
+          node research/challenges/ns_r3_axial_height03.js
