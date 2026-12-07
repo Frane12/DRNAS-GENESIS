@@ -1,0 +1,40 @@
+name: CORE PRESSURE-PONDER06 native
+on:
+  pull_request:
+    paths:
+      - 'research/evidence/core_pressure_ponder06_native/**'
+      - '.github/workflows/core-pressure-ponder06-native.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: chmod +x runtime/core/bin/drnas-core runtime/core/bin/check-rup
+      - run: python research/evidence/core_pressure_ponder06_native/audit.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pressure-ponder06-native
+          path: pressure-ponder-output/
+  pde:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy
+      - run: python research/evidence/core_pressure_ponder06_native/diagnostics.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pressure-ponder06-pde
+          path: pressure-ponder-output/
