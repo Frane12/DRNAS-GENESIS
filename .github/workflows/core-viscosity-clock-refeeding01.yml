@@ -1,0 +1,47 @@
+name: CORE viscosity clock refeeding 01
+on:
+  push:
+    branches:
+      - research/core-viscosity-clock-far-pressure01-20261207
+    paths:
+      - .github/workflows/core-viscosity-clock-refeeding01.yml
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify published binaries
+        run: |
+          echo '416a9cb3cd88e0933e2f228649d5283ed8b0cf12ad59992253d50d61c38577a2  runtime/core/bin/drnas-core' | sha256sum -c
+          echo '39e837152a8a1b7232f254ed61aff98035211eae4c3d675c7fc0f2959f96dd96  runtime/core/bin/check-rup' | sha256sum -c
+          chmod +x runtime/core/bin/drnas-core runtime/core/bin/check-rup
+      - name: Exact rational periodic Fourier derivatives
+        run: python3 research/evidence/core_viscosity_clock01/exact_triad.py evidence
+      - name: Native CORE and independent certificate audit
+        run: |
+          set -euo pipefail
+          for cnf in evidence/*.cnf; do
+            name="${cnf%.cnf}"
+            python3 runtime/core/run.py "$cnf" "$name.cert" --seconds 20 --audit-seconds 20 --mode default | tee "$name.json"
+          done
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          s=json.loads(Path('evidence/exact_triad.json').read_text())
+          for name,test in s['queries'].items():
+              r=json.loads(Path('evidence',name+'.json').read_text())
+              expected=test['expected']
+              assert r['status']==expected and r['returncode']==(10 if expected=='SAT' else 20)
+              assert Path('evidence',name+'.cert').stat().st_size>0
+              print('NATIVE_RESULT',name,expected,r['telemetry']['method'],r['certificate'],r['solve_s'],r['audit_s'])
+          print('PASS: finite derivative classifications; no global NS claim')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: core-viscosity-clock-refeeding01
+          path: evidence/
+          if-no-files-found: warn
