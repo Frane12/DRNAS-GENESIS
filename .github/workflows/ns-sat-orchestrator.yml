@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'research/challenges/ns_sat_orchestrator.py'
+      - 'research/challenges/ns_r3_axial_annulus.py'
+      - 'research/challenges/NS_R3_AXIAL_ANNULUS.md'
       - 'research/challenges/ns_sat_workers.json'
       - 'research/challenges/ns_sat_sequence11.py'
       - 'research/challenges/ns_sat_global_clock42.py'
@@ -78,11 +80,12 @@ on:
   workflow_dispatch:
     inputs:
       campaign:
-        description: 'Existing autonomous queue or complete CLOCK42 barrier sweep'
+        description: 'Autonomous queue, CLOCK42 sweep or joint axial checks'
         type: choice
         options:
           - auto
           - global-clock42
+          - axial-height
         default: auto
   schedule:
     - cron: '17 * * * *'
@@ -125,7 +128,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        worker: ${{ fromJSON(github.event_name == 'pull_request' && '["T3-SIGNED-PREFIX26","R3-COMMON-RATE27","R3-RESOLVENT26","R3-GRAND01","R3-GRAND02","R3-GRAND03","R3-AXIAL-RESIDUAL39","R3-TAYLOR-CLOCK35","T3-VORTEX-EXPOSURE40","R3-MARGINAL-CLOCK41","R3-GLOBAL-CLOCK42-4","R3-GLOBAL-CLOCK42-8","R3-GLOBAL-CLOCK42-16"]' || (github.event_name == 'workflow_dispatch' && inputs.campaign == 'global-clock42' && '["R3-GLOBAL-CLOCK42-4","R3-GLOBAL-CLOCK42-8","R3-GLOBAL-CLOCK42-16"]' || '["AUTO"]')) }}
+        worker: ${{ fromJSON(github.event_name == 'pull_request' && '["T3-SIGNED-PREFIX26","R3-COMMON-RATE27","R3-RESOLVENT26","R3-GRAND01","R3-GRAND02","R3-GRAND03","R3-AXIAL-RESIDUAL39","R3-TAYLOR-CLOCK35","T3-VORTEX-EXPOSURE40","R3-MARGINAL-CLOCK41","R3-GLOBAL-CLOCK42-4","R3-GLOBAL-CLOCK42-8","R3-GLOBAL-CLOCK42-16","R3-AXIAL-ANNULUS","R3-AXIAL-HEIGHT04","R3-Z-COLLAPSE02"]' || (github.event_name == 'workflow_dispatch' && inputs.campaign == 'global-clock42' && '["R3-GLOBAL-CLOCK42-4","R3-GLOBAL-CLOCK42-8","R3-GLOBAL-CLOCK42-16"]' || (github.event_name == 'workflow_dispatch' && inputs.campaign == 'axial-height' && '["R3-AXIAL-HEIGHT01","R3-AXIAL-HEIGHT02","R3-AXIAL-HEIGHT03","R3-AXIAL-HEIGHT04","R3-AXIAL-HEIGHT05","R3-AXIAL-HEIGHT06","R3-AXIAL-HEIGHT07","R3-Z-COLLAPSE01","R3-Z-COLLAPSE02","R3-Z-COLLAPSE03","R3-AXIAL-ANNULUS"]' || '["AUTO"]'))) }}
     env:
       OMP_NUM_THREADS: '1'
       OPENBLAS_NUM_THREADS: '1'
@@ -318,3 +321,35 @@ jobs:
           path: clock42_audit/
           if-no-files-found: warn
           retention-days: 30
+
+  axial_handoff:
+    needs: orchestrate
+    if: ${{ !cancelled() && (github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.campaign == 'axial-height')) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ns-orchestrator-evidence-R3-AXIAL-*
+          path: inputs
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ns-orchestrator-evidence-R3-Z-COLLAPSE*
+          path: inputs
+      - name: Replay original certificates and combine axial results
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          args=()
+          if [[ "$EVENT" == pull_request ]]; then args+=(--pr-controls); fi
+          python research/challenges/ns_sat_orchestrator.py collect --inputs inputs --out axial-handoff.json "${args[@]}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ns-axial-joint-handoff
+          path: axial-handoff.json
