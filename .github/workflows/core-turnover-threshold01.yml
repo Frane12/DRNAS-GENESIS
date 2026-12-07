@@ -1,0 +1,28 @@
+name: CORE turnover threshold 01
+on:
+  push:
+    branches: ['research/core-turnover-threshold01-20261207']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          chmod +x runtime/core/bin/drnas-core runtime/core/bin/check-rup
+          sha256sum runtime/core/bin/drnas-core runtime/core/bin/check-rup
+      - run: python research/evidence/core_turnover_threshold01/native_gate.py /tmp/core-turnover-threshold01
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: core-turnover-threshold01
+          path: /tmp/core-turnover-threshold01
