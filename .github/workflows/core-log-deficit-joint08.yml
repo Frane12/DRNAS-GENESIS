@@ -1,0 +1,28 @@
+name: CORE LOG-DEFICIT-JOINT08 native
+on:
+  push:
+    branches: ['research/core-log-deficit-joint08-20261207']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          chmod +x runtime/core/bin/drnas-core runtime/core/bin/check-rup
+          sha256sum runtime/core/bin/drnas-core runtime/core/bin/check-rup
+      - run: python research/evidence/core_log_deficit_joint08/native_audit.py /tmp/core-log-deficit-joint08
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: core-log-deficit-joint08
+          path: /tmp/core-log-deficit-joint08
