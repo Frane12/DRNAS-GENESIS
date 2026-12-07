@@ -1,0 +1,22 @@
+name: NS R3 CONTINUOUS BRIDGE01 arithmetic
+on:
+  pull_request:
+    paths:
+      - research/challenges/ns_r3_continuous_bridge01.py
+      - research/challenges/NS_R3_CONTINUOUS_BRIDGE01.md
+      - .github/workflows/ns-r3-continuous-bridge01.yml
+permissions:
+  contents: read
+jobs:
+  exact-arithmetic:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python research/challenges/ns_r3_continuous_bridge01.py --out runs/continuous-bridge01/summary.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r3-continuous-bridge01-arithmetic
+          path: runs/continuous-bridge01/summary.json
