@@ -89,4 +89,106 @@ summary=dict(N=N,dt=dt,nu=nu,first_peak=peak,energy_residual=energy_res,
     checkpoints=states,scope="periodic reference calculation; R3 UNKNOWN",diagnostics_status="pending",
     not_run=["moving core geometry and flux","local and far pressure split","family and viscosity sweep","independent native certificates"])
 (out/"summary.json").write_text(json.dumps(summary,indent=2));print(json.dumps(summary),flush=True)
-del U,R if False else U
+del U,R
+prev=None
+gc.collect()
+# Stream padded diagnostics at the closest sampled crossing, in float64.
+# 3/2 padding is sufficient for these spatial integrals with strict 2/3 cut.
+M=3*N//2
+L=ks(M)
+qL=sum(k*k for k in L)
+def pad(a):
+    p=(M-N)//2
+    b=np.zeros((M,M,M//2+1),dtype=np.complex128)
+    b[p:p+N,p:p+N,:N//2+1]=np.fft.fftshift(a,axes=(0,1))
+    b=np.fft.ifftshift(b,axes=(0,1));b*=(M/N)**3
+    return b
+def phys(a): return ir(pad(a),M)
+def avg(a): return float(np.mean(a,dtype=np.float64))
+def deriv(a,j): return phys(1j*K[j]*a)
+j,p=min(states,key=lambda pair:abs(rows[pair[0]]["F"]))
+U=np.load(p)
+R,_=rhs(U)
+h=1e-5
+def rate(V):
+    Rv,_=rhs(V)
+    return inner(V,Rv,q)
+directional=(rate(U+h*R)-rate(U-h*R))/(2*h)
+W=curl(U); wd=curl(R)
+w=[phys(a) for a in W]
+# Contract the symmetric strain directly, without storing nine padded components.
+Sw=[np.zeros_like(w[0]) for _ in range(3)]
+Pdot_g=0.; trace=np.zeros_like(w[0]); diffS=0.
+for a in range(3):
+    for b in range(a,3):
+        A=deriv(U[a],b)
+        B=A if a==b else deriv(U[b],a)
+        if a==b: trace+=A*A
+        else: trace+=2*A*B
+        S=(A+B)*.5
+        Sw[a]+=S*w[b]
+        if a!=b: Sw[b]+=S*w[a]
+        del A,B,S
+        DS=(deriv(R[a],b)+deriv(R[b],a))*.5
+        Pdot_g+=(1 if a==b else 2)*avg(w[a]*DS*w[b]);del DS
+        LS=(deriv(-q*U[a],b)+deriv(-q*U[b],a))*.5
+        diffS+=(1 if a==b else 2)*avg(w[a]*LS*w[b]);del LS
+stretch=sum(avg(v*v) for v in Sw)
+lap_dot=0.;lap_sq=0.
+for a in range(3):
+    Pdot_g+=2*avg(phys(wd[a])*Sw[a])
+    lap=phys(-q*W[a]);lap_dot+=avg(lap*Sw[a]);lap_sq+=avg(lap*lap);del lap
+del Sw,wd
+Qdot_g=2*inner(U,R,q*q)
+# Solve pressure Poisson equation on padded mesh; full Hessian contraction.
+ph=ft(trace);del trace
+qL[0,0,0]=1;ph/=qL;ph[0,0,0]=0;del qL
+pressure=0.
+for a in range(3):
+    for b in range(a,3):
+        H=ir(-L[a]*L[b]*ph,M)
+        pressure-=(1 if a==b else 2)*avg(w[a]*H*w[b]);del H
+del ph,w
+# Gradient transport, with all cross terms. Symmetry permits paired contraction.
+adv=0.
+for a in range(3):
+    dw=[deriv(W[a],b) for b in range(3)]
+    for b in range(3):
+        for c in range(b,3):
+            S=(deriv(U[b],c)+deriv(U[c],b))*.5
+            adv-=2*(1 if b==c else 2)*avg(dw[b]*S*dw[c]);del S
+    del dw
+parts=dict(stretch=stretch,pressure=pressure,diffS=nu*diffS,diffW=2*nu*lap_dot,
+           minus_nu_Qstretch=2*nu*lap_dot,minus_nu_Qadv=-nu*adv,minus_nu_Qdiff=2*nu*nu*lap_sq)
+g=Pdot_g-nu*Qdot_g
+diag=dict(t=rows[j]["t"],F=rows[j]["F"],terms=parts,Fdot_continuum_at_sample=sum(parts.values()),
+          Fdot_galerkin=g,Fdot_directional=directional,
+          directional_relative_error=abs(directional-g)/max(1,abs(g)),
+          continuum_relative_defect=abs(sum(parts.values())-g)/max(1,abs(g)))
+summary["diagnostics_status"]="completed"
+summary["diagnostics"]=diag
+(out/"summary.json").write_text(json.dumps(summary,indent=2));print(json.dumps(diag,indent=2),flush=True)
+# Native finite check only if the independent diagnostics meet the declared tolerances.
+# No PDE claim; do not mark a skipped audit as passed.
+import itertools, subprocess, hashlib
+from fractions import Fraction
+if peak is not None and diag["directional_relative_error"]<=.001 and diag["continuum_relative_defect"]<=.02:
+    vals=[Fraction(str(round(v,8))) for v in parts.values()]
+    n=len(vals);cases=[]
+    for max_count in range(1,n+1):
+        clauses=[];expected=False
+        for bits in itertools.product((0,1),repeat=n):
+            ok=0<sum(bits)<=max_count and sum(v*b for v,b in zip(vals,bits))<0
+            expected=expected or ok
+            if not ok: clauses.append([-(i+1) if b else i+1 for i,b in enumerate(bits)])
+        name=f"negative_subset_at_most_{max_count}"
+        cnf=out/(name+".cnf");cert=out/(name+".cert")
+        cnf.write_text(f"p cnf {n} {len(clauses)}\n"+"\n".join(" ".join(map(str,c))+" 0" for c in clauses)+"\n")
+        raw=subprocess.check_output([sys.executable,"runtime/core/run.py",str(cnf),str(cert),"--seconds","20","--audit-seconds","20"],text=True)
+        result=json.loads(raw);(out/(name+".json")).write_text(raw)
+        assert result["status"]==("SAT" if expected else "UNSAT") and cert.is_file(),result
+        cases.append(dict(name=name,status=result["status"],sha256=hashlib.sha256(cert.read_bytes()).hexdigest()))
+    (out/"native-audit.json").write_text(json.dumps(dict(scope="finite rounded subset sign only",cases=cases),indent=2))
+else:
+    (out/"native-audit.json").write_text(json.dumps(dict(status="NOT_RUN",reason="no resolved crossing or diagnostic tolerances not met")))
+
