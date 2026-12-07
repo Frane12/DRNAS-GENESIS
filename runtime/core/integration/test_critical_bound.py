@@ -51,3 +51,20 @@ class CriticalTest(unittest.TestCase):
         before=run(f)["candidates"][0]["test_threshold"]
         f["cases"][1]["windows"][1]["features"]["Gamma"]=[10,20]
         self.assertEqual(run(f)["candidates"][0]["test_threshold"],before)
+
+class ClockBudgetTest(unittest.TestCase):
+    def test_screenshot(self):
+        f={"clock_threshold":"4/3","clock_cases":[
+            {"id":"three","partial":["775/2000","777/2000"],"extra":["1/3","1/3"]},
+            {"id":"two","partial":["2001/2000","2003/2000"],"extra":["1/3","1/3"]}]}
+        r=run(f)
+        self.assertEqual(r["cases"]["three"]["verdict"],"BELOW")
+        self.assertEqual(r["cases"]["two"]["verdict"],"AT_OR_ABOVE")
+        self.assertEqual(r["cases"]["two"]["reserve"],[Q(1991,6000),Q(1997,6000)])
+        self.assertEqual(r["status"],"UNKNOWN")
+    def test_strict_boundary(self):
+        r=run({"clock_threshold":"4/3","clock_cases":[{"id":"eq","partial":[1,1],"extra":["1/3","1/3"]}]})
+        self.assertEqual(r["cases"]["eq"]["verdict"],"AT_OR_ABOVE")
+    def test_uncertain(self):
+        r=run({"clock_threshold":"4/3","clock_cases":[{"id":"uncertain","partial":[1,1],"extra":["1/4","1/2"]}]})
+        self.assertEqual(r["cases"]["uncertain"]["verdict"],"UNRESOLVED")

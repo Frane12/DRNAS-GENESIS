@@ -135,7 +135,35 @@ def discover(rows):
     # Deterministic output, no holdout tuning or winner selection.
     return found
 
+def clock_budget(task):
+    """Separate additive CLOCK threshold arithmetic, not enstrophy A."""
+    need(set(task)=={"clock_threshold","clock_cases"},"invalid CLOCK task")
+    threshold=q(task["clock_threshold"])
+    need(threshold>0,"positive threshold")
+    cases=task["clock_cases"]
+    need(type(cases) is list and 1<=len(cases)<=32,"CLOCK cases")
+    results={}
+    for c in cases:
+        need(type(c) is dict and set(c)=={"id","partial","extra"},"CLOCK case fields")
+        name=c["id"]
+        need(type(name) is str and 0<len(name)<=80 and name not in results,"unique ID")
+        a,b=interval(c["partial"])
+        need(a>=0,"nonnegative partial budget")
+        x,y=interval(c["extra"])
+        need(x>=0,"nonnegative extra budget")
+        lower,upper=a+x,b+y
+        verdict=("BELOW" if upper<threshold else
+                 "AT_OR_ABOVE" if lower>=threshold else "UNRESOLVED")
+        results[name]={"partial":[a,b],"extra":[x,y],"total":[lower,upper],
+                       "reserve":[threshold-b,threshold-a],"verdict":verdict}
+    return {"status":"UNKNOWN","scope":"conditional additive CLOCK arithmetic only",
+            "global_regularity":"OPEN","physical_validation":False,
+            "threshold":threshold,"cases":results,
+            "memory":{"write":"NOT_STORED"}}
+
 def run(task):
+    if type(task) is dict and 'clock_threshold' in task:
+        return clock_budget(task)
     rows=parse(task)
     bycase={}
     for r in rows:
@@ -157,4 +185,7 @@ def encode(value):
 
 if __name__=="__main__":
     req=json.loads(Path(sys.argv[1]).read_text())
+    if req.get("action")=="execute":
+        req=req["task"]
+    need(req.get("kind")=="critical_bound","invalid task kind")
     print(json.dumps(run(req["task"]),default=encode,allow_nan=False))

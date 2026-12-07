@@ -23,3 +23,4 @@ jobs:
       - run: PYTHONPATH=runtime/core python -m unittest integration.test_critical_bound -v
       - run: python -m py_compile runtime/core/integration/controller.py runtime/developer_kit/bridge.py
       - run: PYTHONPATH=runtime/core python -m integration.critical_bound runtime/developer_kit/examples/critical_bound.json
+      - run: PYTHONPATH=runtime/core python -m integration.critical_bound runtime/developer_kit/examples/critical_clock07.json
