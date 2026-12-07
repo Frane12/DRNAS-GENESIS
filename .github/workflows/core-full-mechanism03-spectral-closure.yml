@@ -1,0 +1,99 @@
+name: CORE full mechanism 03 spectral closure
+on:
+  push:
+    branches:
+      - research/core-full-mechanism03-spectral-closure-20261207
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify published binaries
+        run: |
+          echo '416a9cb3cd88e0933e2f228649d5283ed8b0cf12ad59992253d50d61c38577a2  runtime/core/bin/drnas-core' | sha256sum -c
+          echo '39e837152a8a1b7232f254ed61aff98035211eae4c3d675c7fc0f2959f96dd96  runtime/core/bin/check-rup' | sha256sum -c
+          chmod +x runtime/core/bin/drnas-core runtime/core/bin/check-rup
+          git rev-parse HEAD
+      - name: Exact rational moment and scalar controls
+        run: |
+          mkdir -p evidence
+          python3 - <<'PY'
+          from fractions import Fraction as F
+          from math import prod
+          from itertools import product,combinations
+          from pathlib import Path
+          import json,hashlib
+          # Actual periodic shear solutions u=(sum 2 sqrt(w_j) cos(j y) exp(-nu*j^2*t),0,0).
+          # With mean normalization, E=sum w, Z=sum j^2 w, Q=2 sum j^4 w, J=2 sum j^6 w, B=2 sum j^8 w.
+          # Moment vectors use positive vs negative Lagrange weights plus a common positive background.
+          nodes=[j*j for j in range(1,6)]
+          a=[1/prod(F(x-y) for y in nodes if y!=x) for x in nodes]
+          assert [sum(w*x**p for x,w in zip(nodes,a)) for p in range(5)]==[0,0,0,0,1]
+          spectra=[tuple(1+max(sign*w,F(0)) for w in a) for sign in [1,-1]]
+          moment=lambda s:tuple(sum(w*x**p for w,x in zip(s,nodes)) for p in range(5))
+          moments=list(map(moment,spectra));assert moments[0][:4]==moments[1][:4]
+          assert moments[0][4]-moments[1][4]==1
+          # P=A=0, K=R=0, chi same, psi distinct, and J'=-2 nu B.
+          # Exact binary selectors choose one of the two spectra independently in each slot.
+          # Add one blocking clause per pair that fails the explicitly defined predicate.
+          states=[(i,j) for i,j in product(range(2),repeat=2)]
+          queries={
+            'same_lower_different_B':lambda i,j:moments[i][:4]==moments[j][:4] and moments[i][4]!=moments[j][4],
+            'same_lower_different_J':lambda i,j:moments[i][:3]==moments[j][:3] and moments[i][3]!=moments[j][3],
+            'same_lower_opposite_Jprime':lambda i,j:moments[i][:4]==moments[j][:4] and (-4*moments[i][4])*(-4*moments[j][4])<0,
+            'same_lower_different_Jprime':lambda i,j:moments[i][:4]==moments[j][:4] and moments[i][4]!=moments[j][4],
+            'same_spectrum_different_B':lambda i,j:i==j and moments[i][4]!=moments[j][4],
+            'same_spectrum_same_B':lambda i,j:i==j and moments[i][4]==moments[j][4]}
+          out={}
+          for name,test in queries.items():
+              clauses=[[1,2],[-1,-2],[3,4],[-3,-4]]+[[-(i+1),-(j+3)] for i,j in states if not test(i,j)]
+              witnesses=[(i,j) for i,j in states if test(i,j)]
+              s='p cnf 4 '+str(len(clauses))+'\n'+''.join(' '.join(map(str,c))+' 0\n' for c in clauses)
+              Path('evidence',name+'.cnf').write_text(s)
+              out[name]={'expected':'SAT' if witnesses else 'UNSAT','witnesses':witnesses,'sha256':hashlib.sha256(s.encode()).hexdigest()}
+          # Scalar spectral budget with blow-up, NOT a velocity field. tau=1-t, nu=1.
+          # Z=tau^-1/2, Q=2 tau^-3/2, J=3 tau^-5/2, B=6 tau^-7/2.
+          # E=1+4 sqrt(tau), P=5/2 tau^-3/2, K=5/4, ell^2=tau,
+          # chi=3/2, psi=4/3, Q'=3 tau^-5/2, R=3/2.
+          # ell^2'=2(K-1)-2 chi (R-1)=-1.
+          # E Q >= 2 Z^2 (necessary Cauchy with E=||u||^2; E'=-2Z).
+          # Correct E' convention here E=||u||^2/2? E'= -2Z for half energy, hence E Q >= 2 Z^2 indeed.
+          for k in range(65):
+              tau=F(1,4**k); root=F(1,2**k)
+              E=1+4*root; Z=1/root;Q=2/root**3;J=3/root**5;B=6/root**7
+              P=F(5,2)/root**3; K=P/Q;chi=2*Z*J/Q**2;psi=Q*B/J**2
+              Qt=3/root**5;R=1+Qt/(2*J)
+              assert E*Q>=2*Z**2 and chi>=1 and psi>=1
+              assert 2*Z/Q==tau and 2*(K-1)-2*chi*(R-1)==-1
+          print('EXACT_MOMENTS',[[str(x) for x in m] for m in moments])
+          print('SCALAR_CONTROL', '65 rational samples; not PDE')
+          Path('evidence/summary.json').write_text(json.dumps({'spectra':[[str(x) for x in s] for s in spectra],'moments':[[str(x) for x in m] for m in moments],'queries':out,'scope':'finite two-spectrum selector; exact periodic shear, not R3; scalar blowup only relaxation'},indent=2))
+          PY
+      - name: Native CORE and independent certificate audit
+        run: |
+          set -euo pipefail
+          for cnf in evidence/*.cnf; do
+            name="${cnf%.cnf}"
+            python3 runtime/core/run.py "$cnf" "$name.cert" --seconds 20 --audit-seconds 20 --mode default | tee "$name.json"
+          done
+          python3 - <<'PY'
+          from pathlib import Path
+          import json
+          s=json.loads(Path('evidence/summary.json').read_text())
+          for name,test in s['queries'].items():
+              r=json.loads(Path('evidence',name+'.json').read_text())
+              expected=test['expected']
+              assert r.get('status')==expected and r.get('returncode')==(10 if expected=='SAT' else 20)
+              assert Path('evidence',name+'.cert').stat().st_size>0
+              print('NATIVE_RESULT',name,expected,r['telemetry']['method'],r['certificate'],r['solve_s'],r['audit_s'])
+          print('PASS: exact finite selector controls only; full NS UNKNOWN')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: core-full-mechanism03-spectral-closure
+          path: evidence/
+          if-no-files-found: warn
