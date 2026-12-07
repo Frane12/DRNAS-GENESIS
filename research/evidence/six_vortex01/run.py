@@ -71,13 +71,18 @@ def diagnostics(U,C,t):
     for i in range(7):
         b=weights[i]
         # pair flux j->i, including pressure, viscosity and moving partition
-        te=sum(avg((weights[j]*grad[i]-b*grad[j])*Je) + avg((weights[j]*mdot[i]-b*mdot[j])*e) for j in range(7) if i!=j)
+        te=sum(avg(np.sum((weights[j]*grad[i]-b*grad[j])*Je,axis=0)) + avg((weights[j]*mdot[i]-b*mdot[j])*e) for j in range(7) if i!=j)
         tz=avg(np.sum(grad[i]*Jz,axis=0)+mdot[i]*z)
         loc=dict(t=t,region=i+1,E=avg(b*e),Z=avg(b*z),P=avg(b*prod),D=avg(b*d),nuQ=avg(b*diss),E_dot=avg(b*et+mdot[i]*e),Z_dot=avg(b*zt+mdot[i]*z),energy_transfer=te,enstrophy_transfer=tz)
+        loc['pressure_transfer']=avg(np.sum(grad[i]*pressure*u,axis=0))
+        loc['pressure_rms']=np.sqrt(avg(b*pressure**2)/max(avg(b),1e-30))
+        loc['omega_rms']=np.sqrt(2*loc['Z']/max(avg(b),1e-30))
+        loc['radius_rms']=np.sqrt(avg(b*z*sum(np.arctan2(np.sin(X[j]-C[i,j]),np.cos(X[j]-C[i,j]))**2 for j in range(3)))/max(loc['Z'],1e-30)) if i<6 else 0.
         loc['E_defect']=loc['E_dot']+loc['D']-te
         loc['Z_defect']=loc['Z_dot']-loc['P']+loc['nuQ']-tz
         m.append(loc)
     g=dict(t=t,region=0,E=avg(e),Z=avg(z),P=avg(prod),D=avg(d),nuQ=avg(diss),E_dot=avg(et),Z_dot=avg(zt),energy_transfer=0.,enstrophy_transfer=0.)
+    g['pressure_transfer']=0.;g['pressure_rms']=np.sqrt(avg(pressure**2));g['omega_rms']=np.sqrt(2*g['Z']);g['radius_rms']=0.
     g['E_defect']=g['E_dot']+g['D'];g['Z_defect']=g['Z_dot']-g['P']+g['nuQ']
     m.insert(0,g)
     pairs=[]
