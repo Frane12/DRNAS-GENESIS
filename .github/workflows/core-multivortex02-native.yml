@@ -3,6 +3,11 @@ on:
   push:
     branches:
       - research/core-multivortex02-native-20261207
+  pull_request:
+    branches: [main]
+    paths:
+      - 'research/evidence/core_multivortex02_native/**'
+      - '.github/workflows/core-multivortex02-native.yml'
   workflow_dispatch:
 permissions:
   contents: read
