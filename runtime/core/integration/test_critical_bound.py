@@ -68,3 +68,39 @@ class ClockBudgetTest(unittest.TestCase):
     def test_uncertain(self):
         r=run({"clock_threshold":"4/3","clock_cases":[{"id":"uncertain","partial":[1,1],"extra":["1/4","1/2"]}]})
         self.assertEqual(r["cases"]["uncertain"]["verdict"],"UNRESOLVED")
+
+class LogTimeAverageTest(unittest.TestCase):
+    def make(self, tail="REPEATING_UPPER_ENVELOPE", high="49/16", low="9/16", beta="9/10"):
+        return {"log_time_cases":[{"id":"pulse","z0_upper":1,"beta":beta,
+            "tail_assumption":tail,"windows":[{"s":[0,1],"c":[high,high]},
+                                              {"s":[1,3],"c":[low,low]}]}]}
+    def test_pulse(self):
+        r=run(self.make())
+        c=r["cases"]["pulse"]
+        self.assertEqual(c["c_average"],[Q(67,48),Q(67,48)])
+        self.assertEqual(c["c_max_upper"],Q(49,16))
+        self.assertEqual(c["certain_above_2_fraction"],Q(1,3))
+        self.assertEqual(c["verdict"],"CONDITIONAL_CONTINUATION")
+        self.assertFalse(c["tail_envelope_verified"])
+        self.assertEqual(r["status"],"UNKNOWN")
+    def test_finite_trace(self):
+        self.assertEqual(run(self.make("NONE"))["cases"]["pulse"]["verdict"],"FINITE_TRACE_ONLY")
+    def test_equality(self):
+        self.assertEqual(run(self.make(high=2,low=2))["cases"]["pulse"]["verdict"],"NOT_ESTABLISHED")
+    def test_beta_not_sufficient(self):
+        self.assertEqual(run(self.make(beta="1/2"))["cases"]["pulse"]["verdict"],"NOT_ESTABLISHED")
+    def test_gap(self):
+        r=self.make()
+        r["log_time_cases"][0]["windows"][1]["s"]=[2,3]
+        with self.assertRaises(ValueError):
+            run(r)
+    def test_negative(self):
+        with self.assertRaises(ValueError):
+            run(self.make(low=-1))
+    def test_exact_grid(self):
+        # 101*101 exact controls of the quadratic Jensen implication.
+        for i in range(101):
+            for j in range(101):
+                z=Q(i,100)
+                b=Q(j+1,102)
+                self.assertEqual(z*z+z < b*b+b,z<b)

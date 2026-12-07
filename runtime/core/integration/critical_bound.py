@@ -161,7 +161,68 @@ def clock_budget(task):
             "threshold":threshold,"cases":results,
             "memory":{"write":"NOT_STORED"}}
 
+def log_time_average(task):
+    """Exact arithmetic for a conditional Riccati/log-clock continuation gate.
+
+    z >= 0, z' <= -z*z-z+c(s), c >= 0. The finite prefix estimate uses
+    Jensen. A repeating upper envelope is an additional caller assumption
+    on the infinite tail, NOT inferred from a finite trace.
+    """
+    need(set(task)=={"log_time_cases"},"invalid log-clock task")
+    cases=task["log_time_cases"]
+    need(type(cases) is list and 1<=len(cases)<=32,"1..32 cases")
+    results={}
+    for c in cases:
+        need(type(c) is dict and set(c)=={"id","z0_upper","windows","tail_assumption","beta"},"log-clock case fields")
+        name=c["id"]
+        need(type(name) is str and 0<len(name)<=80 and name not in results,"unique ID")
+        z0=q(c["z0_upper"])
+        beta=q(c["beta"])
+        need(z0>=0 and 0<beta<1,"nonnegative z0 and 0<beta<1")
+        tail=c["tail_assumption"]
+        need(tail in ("NONE","REPEATING_UPPER_ENVELOPE"),"invalid tail assumption")
+        windows=c["windows"]
+        need(type(windows) is list and 1<=len(windows)<=128,"1..128 windows")
+        end=Q(0)
+        lower=upper=Q(0)
+        max_upper=Q(0)
+        above_time=Q(0)
+        prefixes=[]
+        gate=beta*beta+beta
+        for win in windows:
+            need(type(win) is dict and set(win)=={"s","c"},"window fields")
+            a,b=interval(win["s"])
+            lo,hi=interval(win["c"])
+            need(a==end and b>a and lo>=0,"contiguous log-clock windows and c>=0")
+            dt=b-a
+            lower+=dt*lo
+            upper+=dt*hi
+            end=b
+            max_upper=max(max_upper,hi)
+            if lo>2:
+                above_time+=dt
+            # Jensen: mean(z)^2+mean(z) <= mean(c)+z0/end.
+            rhs=(upper+z0)/end
+            prefixes.append({"s_end":end,"c_average":[lower/end,upper/end],
+                             "jensen_rhs_upper":rhs,
+                             "mean_z_lt_beta":rhs<gate})
+        mean_lo,mean_hi=lower/end,upper/end
+        conditional=(tail=="REPEATING_UPPER_ENVELOPE" and mean_hi<gate)
+        results[name]={"duration":end,"c_average":[mean_lo,mean_hi],
+                       "c_max_upper":max_upper,"certain_above_2_fraction":above_time/end,
+                       "beta":beta,"beta_gate":gate,"margin_to_2":2-mean_hi,
+                       "prefixes":prefixes,"tail_assumption":tail,
+                       "verdict":("CONDITIONAL_CONTINUATION" if conditional else
+                                  "FINITE_TRACE_ONLY" if tail=="NONE" else "NOT_ESTABLISHED"),
+                       "tail_envelope_verified":False}
+    return {"status":"UNKNOWN","scope":"conditional Riccati logarithmic-time average gate",
+            "global_regularity":"OPEN","physical_validation":False,
+            "threshold":Q(2),"interval_source":"USER_SUPPLIED_NOT_CERTIFIED",
+            "memory":{"write":"NOT_STORED"},"cases":results}
+
 def run(task):
+    if type(task) is dict and 'log_time_cases' in task:
+        return log_time_average(task)
     if type(task) is dict and 'clock_threshold' in task:
         return clock_budget(task)
     rows=parse(task)
