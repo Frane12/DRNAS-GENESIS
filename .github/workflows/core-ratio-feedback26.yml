@@ -1,0 +1,27 @@
+name: CORE RATIO-FEEDBACK26 native
+on:
+  push:
+    branches:
+      - research/core-ratio-feedback26-20261208
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy==2.2.6
+      - run: chmod +x runtime/core/bin/drnas-core runtime/core/bin/check-rup
+      - run: python research/evidence/core_ratio_feedback26/audit.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: core-ratio-feedback26
+          path: ratio-feedback26-output/
