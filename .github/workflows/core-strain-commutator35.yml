@@ -1,0 +1,31 @@
+name: CORE STRAIN-COMMUTATOR35 two-scale obstruction
+on:
+  push:
+    branches:
+      - research/core-strain-commutator35-20261208
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Fetch pinned feedback34 evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl --fail --location --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/16150515838/zip" -o feedback34.zip
+      - run: chmod +x runtime/core/bin/drnas-core runtime/core/bin/check-rup
+      - run: python research/evidence/core_strain_commutator35/audit.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: core-strain-commutator35
+          path: strain-commutator-output/
