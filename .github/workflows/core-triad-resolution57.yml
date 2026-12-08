@@ -1,0 +1,35 @@
+name: CORE TRIAD-RESOLUTION57 low-viscosity replay
+on:
+  push:
+    branches:
+      - research/core-triad-resolution57-20261208
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  trajectory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        n: [64, 96]
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy scipy
+      - run: python -m py_compile research/evidence/core_triad_cycle56/run.py
+      - run: python research/evidence/core_triad_cycle56/run.py --n ${{ matrix.n }} --nu 0.04 --dt 0.001 --T 1.5
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: triad-resolution57-n${{ matrix.n }}-nu0.04-dt0.001
+          path: result/
