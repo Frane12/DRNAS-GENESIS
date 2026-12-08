@@ -1,0 +1,38 @@
+name: CORE INTERBAND-BALANCE70 actual signed feeding
+on:
+  push:
+    branches:
+      - research/core-interband-balance70-20261208
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy scipy
+      - name: Smoke controls for actual cross-band feeding
+        run: |
+          python -m py_compile research/evidence/core_interband_balance70/audit.py
+          python -c "from research.evidence.core_interband_balance70.audit import smoke; smoke()"
+      - name: Fetch pinned reference checkpoint archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl --fail --location --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/16103629912/zip -o reference.zip
+      - run: python -m research.evidence.core_interband_balance70.audit
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: core-interband-balance70
+          path: interband70-output/
