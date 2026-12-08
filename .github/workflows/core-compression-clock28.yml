@@ -18,7 +18,8 @@ jobs:
       - name: Fetch exact archived LOSS27 artifact
         env:
           GH_TOKEN: ${{ github.token }}
-        run: curl --fail --silent --show-error --location -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16147582305/zip" -o loss27.zip
+        run: |
+          curl --fail --silent --show-error --location -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16147582305/zip" -o loss27.zip
       - run: chmod +x runtime/core/bin/drnas-core runtime/core/bin/check-rup
       - run: python research/evidence/core_compression_clock28/audit.py
       - uses: actions/upload-artifact@v4
