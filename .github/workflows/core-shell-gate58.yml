@@ -1,0 +1,36 @@
+name: CORE SHELL-GATE58 signed scale ledger
+on:
+  push:
+    branches:
+      - research/core-shell-gate58-20261208
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  trajectory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        n: [48, 64]
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy scipy
+      - run: python -m py_compile research/evidence/core_shell_gate58/run.py
+      - run: python research/evidence/core_shell_gate58/run.py --n 24 --nu 0.04 --dt 0.001 --T 0.02
+      - run: python research/evidence/core_shell_gate58/run.py --n ${{ matrix.n }} --nu 0.04 --dt 0.001 --T 1.5
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: shell-gate58-n${{ matrix.n }}
+          path: result/
