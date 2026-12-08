@@ -86,7 +86,8 @@ class Loss(Geometry):
   derr=abs(sum(Dd.values())-nu*Qd)/max(1.,sum(abs(x) for x in Dd.values()),abs(nu*Qd))
   assert max(err,derr)<1e-9
   # Differentiate global dissipation tensor in fixed Cartesian directions.
-  T=nu*np.einsum("...ki,...kj->ij",A,A)/(M**3)
+  flat=A.reshape(-1,3,3)
+  T=nu*np.einsum("nki,nkj->ij",flat,flat)/(M**3)
   eig=np.linalg.eigvalsh(T);assert eig[0]>=-1e-8
   # Independently calculate exact time derivative of production on the retained field.
   Sw=np.zeros_like(w)
