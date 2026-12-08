@@ -1,0 +1,38 @@
+name: CORE HELICAL-RECORD69 archived joint geometry
+on:
+  push:
+    branches:
+      - research/core-helical-record69-20261208
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy scipy numba
+      - name: Known signed 3-4-5 triad smoke gate
+        run: |
+          python -m py_compile research/evidence/core_helical_record69/audit.py
+          python -c "from research.evidence.core_helical_record69.audit import control; control()"
+      - name: Fetch pinned reference checkpoint archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl --fail --location --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/16103629912/zip -o reference.zip
+      - run: python -m research.evidence.core_helical_record69.audit
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: core-helical-record69
+          path: helical-record69-output/
