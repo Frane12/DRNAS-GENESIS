@@ -105,7 +105,7 @@ with zipfile.ZipFile("reference.zip") as a:
         U=np.array(U0[:,ids,:,:][:,:,ids,:][:,:,:,:n//2+1],copy=True)*(n/256)**3
         K,X,ft,project,rhs,measure=setup(n,.08)
         U=project(U);r=measure(U,step*.001,"reference256_truncated128")
-        ref=next(x for x in old if x["N"]==128 and abs(x["t"]-step*.001)<1e-10)
+        ref=next(x for x in old if x["N"]==256 and abs(x["t"]-step*.001)<1e-10)
         assert abs(r["J"]-ref["J"])/max(1,abs(ref["J"]))<1e-8
         assert abs(r["Z"]-ref["Z"])/max(1,abs(ref["Z"]))<1e-8
         results.append(r);print("TRANSFER_ELLIPSE",json.dumps(r),flush=True)
