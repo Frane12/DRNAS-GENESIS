@@ -1,0 +1,64 @@
+name: CYCLE71 repeat on 128 cubed
+on:
+  push:
+    branches:
+      - research/cycle71-n128-nu002-repeat
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  repeat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy scipy
+      - name: Repeat CYCLE71 with the reference time step
+        run: python -u research/evidence/core_interband_cycle71/run.py --n 128 --nu 0.02 --dt 0.0005 --T 2
+      - name: Summarize sampled turning points and the renewal balance
+        run: |
+          python - <<'PY'
+          import csv
+          import json
+          from pathlib import Path
+          import numpy as np
+          path = Path("result")
+          with (path / "trace.csv").open() as source:
+              rows = list(csv.DictReader(source))
+          def values(key):
+              return np.array([float(row[key]) for row in rows])
+          t, k = values("t"), values("K")
+          assert len(rows) == 201 and t[0] == 0 and t[-1] == 2
+          maximum = np.where((k[1:-1] > k[:-2]) & (k[1:-1] > k[2:]))[0] + 1
+          minimum = np.where((k[1:-1] < k[:-2]) & (k[1:-1] < k[2:]))[0] + 1
+          result = {"peaks": [[t[i], k[i]] for i in maximum],
+                    "troughs": [[t[i], k[i]] for i in minimum], "renewals": []}
+          for left, right in zip(maximum, maximum[1:]):
+              low = left + np.argmin(k[left:right+1])
+              select = slice(low, right+1)
+              def area(key):
+                  v = values(key)[select]
+                  return float(np.sum((v[:-1] + v[1:]) * 0.5 * np.diff(t[select])))
+              band = values("q8_KH")
+              result["renewals"].append({
+                  "peak_ratio": k[right]/k[left], "from_time": t[low], "to_time": t[right],
+                  "self": area("q8_Fself"), "cross": area("q8_Fcross"),
+                  "loss": area("q8_lossK"), "delta_KH": band[right] - band[low]})
+          data = json.dumps(result, indent=2)
+          print(data)
+          (path / "turning_points.json").write_text(data)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cycle71-n128-nu0.02-dt0.0005
+          path: result/
+          if-no-files-found: warn
