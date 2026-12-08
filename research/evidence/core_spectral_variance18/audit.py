@@ -40,4 +40,4 @@ om=curl(u);j=curl(om); N=u.cross(om)
 assert s.simplify(j-u)==s.zeros(3,1)
 assert s.simplify(j.dot(N))==0
 assert curl(N).subs({x:0,y:0,z:0})==s.ones(3,1)
-print('actual periodic same-radius mixed-helicity field: P=0 pointwise, curl nonlinear at origin=',curl(N).subs({x:0,y:0,z:0}))
+print('actual periodic same-radius mixed-helicity field: Lamb work J dot N=0 pointwise (integrated P=0), curl nonlinear at origin=',curl(N).subs({x:0,y:0,z:0}))
