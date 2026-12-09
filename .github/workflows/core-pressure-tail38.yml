@@ -1,0 +1,41 @@
+name: CORE PRESSURE-TAIL38
+on:
+  push:
+    branches:
+      - research/core-pressure-tail38-20261209
+    paths:
+      - '.github/workflows/core-pressure-tail38.yml'
+      - 'research/evidence/core_pressure_tail38/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - {n: 48, seeds: 6, nu: 0.04, dt: 0.001, T: 0.8}
+          - {n: 64, seeds: 6, nu: 0.04, dt: 0.001, T: 0.8}
+          - {n: 64, seeds: 6, nu: 0.02, dt: 0.001, T: 1.2}
+          - {n: 96, seeds: 6, nu: 0.02, dt: 0.001, T: 1.2}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy
+      - name: Smoke gate
+        run: python research/evidence/core_pressure_tail38/run.py --n 24 --seeds 6 --nu .04 --dt .002 --T .04 --sample .02 --out smoke
+      - name: Pressure-source tail audit
+        run: python research/evidence/core_pressure_tail38/run.py --n ${{ matrix.n }} --seeds ${{ matrix.seeds }} --nu ${{ matrix.nu }} --dt ${{ matrix.dt }} --T ${{ matrix.T }} --sample .05 --out result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pressure-tail-${{ matrix.n }}-nu-${{ matrix.nu }}
+          path: |
+            smoke/
+            result/
