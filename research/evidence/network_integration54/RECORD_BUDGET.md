@@ -1,0 +1,15 @@
+# NETWORK-INTEGRATION54 — record budget follow-up
+
+Research-only. Same smooth, sufficiently decaying, unforced, incompressible R³ NS trajectory; ν>0. Suppose T is a first finite H¹ breakdown. E,Z,Q,P,Λ,N,J_k,Q_l,M_h as in README.md; C=2C1C6 from TAIL53. No production changes or new DNS.
+
+Let A(t)=∫_t^T Z, A0=A(0)>0. Then A'=-Z and A→0. For κ>0,p>1 use the instantaneous cutoff k=κν/[A(1+log(A0/A))^p]. It tends to infinity (eventually increasing; no monotonicity needed in this proof). Exact substitution yields ∫_s^T kZ dt=κν(1+log(A0/A(s)))^(1-p)/(p-1). This terminal integral tends to zero as s→T. No derivative of the moving projection is taken.
+
+Split P=P_l+P_h by Fourier pairing of Λ²u and actual N. P_h is the high part of total production, not the self-interaction P(h). Low cost |P_l|²/(QZ)≤C² k Z(Q_l/Q)≤C² kZ. Hence low cost has a finite integral and its terminal tail vanishes; no extra Q_l/Q hypothesis is required with this cutoff.
+
+For disjoint completed record-doubling intervals I_n=[a_n,b_n], Z(b_n)=2Z(a_n), a_n→T, define L_n=∫_I P_l²/(QZ), H_n=∫_I P_h²/(QZ). The exact doubling identity gives ||P/√(QZ)||_{L²(I)}≥√(4ν ln2). Minkowski gives H_n≥[√(4ν ln2)−√L_n]_+². In particular liminf H_n≥4ν ln2. Pointwise H integrand ≤(M_h/(QZ))J_k². Thus any hypothetical first finite H¹ breakdown requires ∫_s^T (M_h/(QZ))J_k² dt=∞ for every s<T. Equivalently, proving finiteness of that single weighted high-frequency cost rules out breakdown. This does not prove finiteness or replace the independent unweighted TAIL53 criterion.
+
+NEMESIS: choose nonzero real solenoidal Schwartz v with Fourier support in 1<|ξ|<2, E(v)=1 and Z(v)=z0>0. Let wλ=λ^(3/2)v(λx), λ≥4, pλ=1/(λ²−1), uλ=√(1−pλ)v+√pλ wλ. Disjoint supports imply E(uλ)=1, Z(uλ)=2z0 and Q(uλ)=(λ²+2)Q(v). At any fixed cut 2<k<λ, M_h=pλ λ⁵ ||Λ^(5/2)v||². Consequently M_h/(QZ) grows proportionally to λ even with fixed E,Z,ν. In particular no instantaneous bound on this coefficient using only E,Z,ν exists. Each uλ is an admissible initial field, not a single blowup trajectory; this does not refute time-integrated control or constants depending on full initial data.
+
+Actual local Python replay: copied audit.py from exact head 5544e4db1f9668bf70d311963f3939c1211374c0; SHA256 74df6bb9b6e523f4aaacc6f3cc668ad1035daea1dbb5684542bf94c867598a14, 2700 cut and 8100 identity checks PASS. New record_budget_audit.py SHA256 0e3f655755d4eccd27817eeb83e49e9742796a5a644960f7eb10dc49afd6afc3: 1000 exact Minkowski controls, 400 exact rational budget telescoping checks, 8 exact disjoint-support moment scaling controls PASS. These are reference algebra, not actual NS evolution, not independent continuum certification. Exact-head PR workflow query for prior head returned no runs; CI not established. No new native CORE run. Independent continuum review pending, global R³ UNKNOWN.
+
+Next: investigate actual correlation between M_h/(QZ) and J_k² along the SAME PDE trajectory; their product, not separate instantaneous upper bounds. Retain TAIL53 as alternate path. No merge or proof-memory admission until registered verification.
