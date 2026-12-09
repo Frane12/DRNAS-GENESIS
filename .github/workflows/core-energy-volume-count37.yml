@@ -1,0 +1,44 @@
+name: CORE ENERGY-VOLUME-COUNT37
+on:
+  push:
+    branches:
+      - research/core-energy-volume-count37-20261209
+    paths:
+      - '.github/workflows/core-energy-volume-count37.yml'
+      - 'research/evidence/core_energy_volume_count37/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - {n: 48, seeds: 6, nu: 0.04, dt: 0.001}
+          - {n: 64, seeds: 6, nu: 0.04, dt: 0.001}
+          - {n: 48, seeds: 6, nu: 0.04, dt: 0.0005}
+          - {n: 48, seeds: 10, nu: 0.04, dt: 0.001}
+          - {n: 64, seeds: 10, nu: 0.04, dt: 0.001}
+          - {n: 48, seeds: 6, nu: 0.02, dt: 0.001}
+          - {n: 64, seeds: 6, nu: 0.02, dt: 0.001}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy
+      - name: Smoke gate
+        run: python research/evidence/core_energy_volume_count37/run.py --n 24 --seeds 6 --nu .04 --dt .002 --T .04 --sample .02 --out smoke
+      - name: Paired packet count audit
+        run: python research/evidence/core_energy_volume_count37/run.py --n ${{ matrix.n }} --seeds ${{ matrix.seeds }} --nu ${{ matrix.nu }} --dt ${{ matrix.dt }} --T .8 --sample .05 --out result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: packets-${{ matrix.n }}-seeds-${{ matrix.seeds }}-nu-${{ matrix.nu }}-dt-${{ matrix.dt }}
+          path: |
+            smoke/
+            result/
