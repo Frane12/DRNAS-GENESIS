@@ -1,0 +1,51 @@
+name: CORE EXTREME-DISSIPATION36
+on:
+  push:
+    branches: [research/core-extreme-dissipation36-20261209]
+    paths: ['.github/workflows/core-extreme-dissipation36.yml', 'research/evidence/core_extreme_dissipation36/run.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {n: 48, nu: '0.04', T: '0.8', dt: '0.002'}
+          - {n: 64, nu: '0.04', T: '0.8', dt: '0.001'}
+          - {n: 96, nu: '0.01', T: '1.5', dt: '0.001'}
+          - {n: 128, nu: '0.01', T: '1.5', dt: '0.001'}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy scipy
+      - name: Smoke gate
+        run: |
+          python -m py_compile research/evidence/core_extreme_dissipation36/run.py
+          python research/evidence/core_extreme_dissipation36/run.py --n 24 --nu .04 --T .04 --sample .02 --out smoke
+          python - <<'PY'
+          import json
+          s=json.load(open('smoke/summary.json'))
+          assert s['rows']==9 and s['max_cfl']<=.551 and s['max_corrected_defect']<1e-7,s
+          PY
+      - name: Measure extreme vorticity and localized viscous loss
+        run: python research/evidence/core_extreme_dissipation36/run.py --n ${{ matrix.n }} --nu ${{ matrix.nu }} --T ${{ matrix.T }} --dt ${{ matrix.dt }} --sample .05 --out result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: extreme-dissipation36-n${{ matrix.n }}-nu${{ matrix.nu }}
+          path: |
+            smoke/
+            result/
+          compression-level: 1
+          retention-days: 90
