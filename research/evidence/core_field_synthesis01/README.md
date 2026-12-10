@@ -88,6 +88,37 @@ Na intervalu [0,30] zabilježeni su dodatni lokalni maksimumi q_g pri ν=0,02 i 
 
 **Nastavak:** iz arhiviranih punih 3D putanja izračunati E,Z,Q,P,V_g i potpisanu rezervu P−P_krit,g u istoj normalizaciji, usporediti oba preokreta i svaku obnovu, provjeriti energetski i enstrofijski rezidual, rep spektra te prostorno i vremensko profinjenje. U lokalnim regijama zadržati granične tokove i ne pretpostaviti V_g≥0 bez zasebnog dokaza. Cilj je apriorna kontrola ukupne kontrakcije i kritične koncentracije na istoj proizvoljnoj putanji; globalna regularnost ostaje otvorena.
 
+## Lokalno-globalni most geometrijske evolucije (FIELD-LOCAL02)
+
+Za stacionarnu glatku nenegativnu prostornu particiju jedinice Σφ_i=1, e=|u|²/2, z=|ω|²/2, E_i=∫φ_i e, Z_i=∫φ_i z, q_i=Z_i/E_i (E_i>0), glatki neforsirani nestlačivi NS tok daje
+
+$E_i'=\int(e+p)u\cdot\nabla\phi_i+\nu\int e\Delta\phi_i-\nu\int\phi_i|\nabla u|^2,$
+$Z_i'=\int zu\cdot\nabla\phi_i+\nu\int z\Delta\phi_i+\int\phi_i\omega\cdot S\omega-\nu\int\phi_i|\nabla\omega|^2.$
+
+Odatle q_i'=(Z_i'−q_i E_i')/E_i. Lokalni doprinos tlaka je −q_i∫pu·∇φ_i/E_i, iako se radovi tlaka poništavaju u ukupnoj energetskoj bilanci. Lokalna viskozna razlika ne mora naslijediti globalnu nenegativnost spektralne varijance. Za Galerkinov račun dodaju se izravno izračunati reziduali jednadžbe brzine i vrtložnosti.
+
+Uz a_i=E_i/E, egzaktni most glasi
+
+$q_g=\sum_i a_i q_i,\qquad q_g'=\sum_i a_i q_i'+\sum_i a_i'(q_i-q_g).$
+
+Drugi član mjeri promjenu energetske težine regija, ne samostalni izvor energije; jednakost je neovisna o izboru particije, pojedinačni doprinosi nisu. Globalni oporavak ne povlači lokalni oporavak svih regija. Za svako glatko rješenje također vrijedi
+
+$\sum_i a_i(q_i')_+ = q_g' - \sum_i a_i'(q_i-q_g)+\sum_i a_i(q_i')_-.$
+
+Dakle potpisana globalna stopa ne daje apriornu ogradu ukupnih pozitivnih lokalnih stopa bez dodatne kontrole negativnih stopa i preraspodjele.
+
+**Numerički pilot:** stvarno izvedene tri pune periodičke 3D dealiased Fourier-Galerkin RK4 putanje N=24,32,48, ν=0,02, Δt=0,02, T=8, isti ulaz kao FIELD-NS3D01. Osam preklopljenih težina φ_s=∏_{d=1}^3(1+0,8 s_d cos x_d)/2, s_d=±1; uzorkovanje Δt_sample=0,1. Zbog simetrije ulaza postoje dvije skupine od po četiri regije, ne osam nezavisnih vrtloga. Vremena prvih maksimuma q_i iz linearne interpolacije q_i':
+
+| N | Rana skupina | Globalni vrh q_g | Kasna skupina |
+|---:|---:|---:|---:|
+| 24 | 6,207596 | 6,434458 | 6,649994 |
+| 32 | 6,209819 | 6,438206 | 6,653725 |
+| 48 | 6,210883 | 6,438955 | 6,654286 |
+
+Pri N=48 i t=6,5: q_g'=-0,00873767, lokalni q_i' od −0,03901415 do +0,02387583. Doprinos unutar regija −0,00850154; preraspodjela −0,00023613. U sva tri pokusa 328 od 648 parova regija/vrijeme imaju E_i'<0, Z_i'<0 i q_i'>0; dva uzorkovana vremena imaju q_g'<0 i barem jedan q_i'>0. Na 48³ najveći trenutni rezidual rekonstruirane bilance E_i 6,7e−17, Z_i 4,0e−16, q_i 4,2e−14 (uz projekcijske reziduale); maksimalni projekcijski doprinos q_i' 3,60e−5; najveći rep Q za |k|≥N/4 je 0,8573% (32³: 7,8978%). Suma tlačnih dotoka po particiji ≤9,5e−20. Ovo su diskretne provjere jedne putanje i jedne particije, ne neovisna provjera Poissonove jednadžbe, vremensko profinjenje ili dokaz globalne regularnosti.
+
+Sljedeći korak: razbiti preostale simetrije neovisnim početnim poljima, provjeriti istu dijagnostiku s prepolovljenim vremenskim korakom i finijom mrežom; usporediti različite prostorne particije i materijalne težine. Razviti apriornu kontrolu ukupnog pozitivnog lokalnog rasta i njegovu vezu s kritičnom koncentracijom; ne poistovjećivati q_i s lokalnom zakrivljenošću maksimuma. Native Core nije izvršen.
+
 Za materijalni volumen Vᵢ, srednju brzinu cᵢ, unutarnju kinetičku energiju eᵢ = ½∫Vᵢ|u−cᵢ|² i naprezanje σ = −pI + 2νS vrijedi
 
 $$e_i'=\int_{\partial V_i}(u-c_i)\cdot\sigma n\,dA-2\nu\int_{V_i}|S|^2\,dx$$
