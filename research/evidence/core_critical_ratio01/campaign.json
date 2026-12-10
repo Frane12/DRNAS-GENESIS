@@ -1,0 +1,185 @@
+{
+  "schema_version": "1.0",
+  "action": "execute",
+  "user_message": "Provjeri zbroj kritičnog prijenosa uz dopuštena pojačanja, s negativnom kontrolom brisanja njihovog troška.",
+  "summary": "Exact finite recurrence with q=3/4, telescoping boundary and negative control.",
+  "assumptions": [
+    "p_j and d_j are nonnegative integrated activities and defect budgets in a homogeneous rational abstraction. 4 p_(j+1)<=3 p_j+4 d_j. In the PDE, p_j=I_j and d_j can be an upper bound on the integral of [P_(j+1)-3P_j/4]_+. This is a sufficient recurrence, not a proved time-integrable defect budget."
+  ],
+  "task": {
+    "kind": "research_campaign",
+    "objective": "Derive the finite sum bound with terminal correction and refute discarding the defects.",
+    "premises": [
+      {
+        "a": {
+          "p0": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "p1": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "p2": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "p3": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "p4": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "p5": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "d0": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "p1": 4,
+          "p0": -3,
+          "d0": -4
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "d1": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "p2": 4,
+          "p1": -3,
+          "d1": -4
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "d2": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "p3": 4,
+          "p2": -3,
+          "d2": -4
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "d3": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "p4": 4,
+          "p3": -3,
+          "d3": -4
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "d4": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "p5": 4,
+          "p4": -3,
+          "d4": -4
+        },
+        "sense": "<=",
+        "b": 0
+      }
+    ],
+    "per_trial_seconds": 90,
+    "obligations": [
+      {
+        "id": "teleskopska_ograda",
+        "after": {},
+        "conclusion": {
+          "a": {
+            "p0": -3,
+            "p5": 4,
+            "p1": 1,
+            "p2": 1,
+            "p3": 1,
+            "p4": 1,
+            "d0": -4,
+            "d1": -4,
+            "d2": -4,
+            "d3": -4,
+            "d4": -4
+          },
+          "sense": "<=",
+          "b": 0
+        }
+      },
+      {
+        "id": "bez_troska",
+        "after": {},
+        "conclusion": {
+          "a": {
+            "p0": -3,
+            "p1": 1,
+            "p2": 1,
+            "p3": 1,
+            "p4": 1,
+            "p5": 4
+          },
+          "sense": "<=",
+          "b": 0
+        }
+      },
+      {
+        "id": "stvarna_obnova_R3",
+        "after": {
+          "teleskopska_ograda": "IMPLICATION_PROVED",
+          "bez_troska": "IMPLICATION_REFUTED"
+        },
+        "question": "Prove a summable time-integrated ratio defect for the same arbitrary smooth R3 NS solution or establish a distinct sufficient critical tail bound. A fixed per-cut ratio uniform over all data fails even for smooth spectral-gap triads; distinguish eventual cutoff depending on the full datum/trajectory. No continuum proof from this finite graph."
+      }
+    ]
+  }
+}
