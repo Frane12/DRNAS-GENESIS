@@ -1,0 +1,138 @@
+name: CORE PRESSURE-ROTATION-MAX01 — multiscale feedback
+on:
+  push:
+    branches:
+      - research/core-pressure-rotation-max01-20261210
+    paths:
+      - '.github/workflows/core-pressure-rotation-max01.yml'
+      - 'research/evidence/core_pressure_rotation_max01/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  feedback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - n: 48
+            dt: '.0025'
+            nu: '.08'
+            family: reference
+            sample: '.01'
+          - n: 64
+            dt: '.0025'
+            nu: '.08'
+            family: reference
+            sample: '.01'
+          - n: 48
+            dt: '.0025'
+            nu: '.04'
+            family: reference
+            sample: '.01'
+          - n: 64
+            dt: '.0025'
+            nu: '.04'
+            family: reference
+            sample: '.01'
+          - n: 96
+            dt: '.0015'
+            nu: '.04'
+            family: reference
+            sample: '.015'
+          - n: 128
+            dt: '.001'
+            nu: '.04'
+            family: reference
+            sample: '.025'
+          - n: 48
+            dt: '.002'
+            nu: '.02'
+            family: reference
+            sample: '.01'
+          - n: 64
+            dt: '.002'
+            nu: '.02'
+            family: reference
+            sample: '.01'
+          - n: 96
+            dt: '.0015'
+            nu: '.02'
+            family: reference
+            sample: '.015'
+          - n: 64
+            dt: '.002'
+            nu: '.04'
+            family: perturbed
+            sample: '.01'
+          - n: 64
+            dt: '.002'
+            nu: '.04'
+            family: multiscale
+            sample: '.01'
+          - n: 48
+            dt: '.002'
+            nu: '.04'
+            family: reversed
+            sample: '.01'
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy scipy
+      - name: Smoke gate (source, spectral pressure and budget closure)
+        run: |
+          python -m py_compile research/evidence/core_pressure_rotation_max01/run.py
+          python research/evidence/core_pressure_rotation_max01/run.py --n 16 --dt .002 --nu .08 --T .02 --sample .01 --out smoke
+      - name: Multiscale pressure-rotation feedback and temporal renewal
+        run: |
+          python research/evidence/core_pressure_rotation_max01/run.py --n ${{ matrix.n }} --dt ${{ matrix.dt }} --nu ${{ matrix.nu }} --family ${{ matrix.family }} --T 1.5 --sample ${{ matrix.sample }} --out feedback-output
+      - name: Native DRNAS finite counterexample and sign audit
+        run: |
+          chmod +x runtime/core/bin/drnas-core runtime/core/bin/check-rup
+          sha256sum runtime/core/bin/drnas-core runtime/core/bin/check-rup
+          python - <<'PY'
+          import csv,json,subprocess,sys,hashlib
+          from pathlib import Path
+          o=Path('feedback-output')
+          rows=list(csv.DictReader((o/'renewal.csv').open()))
+          summary=json.loads((o/'summary.json').read_text());peak=summary['peak']
+          results=[]
+          for alpha in ('0.01','0.025','0.05','0.1'):
+              post=[peak is not None and float(r['t'])>=peak and float(r['F'])<0 and float(r['direct_'+alpha])>1e-9 for r in rows]
+              def v(r,k):return float(r[k+'_'+alpha])
+              for name,pred in [
+                  ('renewal_pressure_nonpositive',[flag and v(r,'pressure')<=0 for flag,r in zip(post,rows)]),
+                  ('renewal_viscosity_positive',[flag and v(r,'viscosity')>1e-9 for flag,r in zip(post,rows)]),
+                  ('pressure_opposes_rotation',[v(r,'pressure')<-1e-9 and v(r,'rotation')>1e-9 for r in rows]),
+                  ('renewal_tidal_nonpositive',[flag and v(r,'pressure_tidal')<=0 for flag,r in zip(post,rows)]),
+                  ('renewal_rotation_source_pressure_nonpositive',[flag and v(r,'pressure_rotation')<=0 for flag,r in zip(post,rows)])]:
+                  clauses=[f'{i+1 if flag else -(i+1)} 0' for i,flag in enumerate(pred)]
+                  clauses.append(' '.join(str(i+1) for i in range(len(pred)))+' 0')
+                  cnf=o/f'audit-{alpha}-{name}.cnf';cert=o/f'audit-{alpha}-{name}.cert'
+                  cnf.write_text(f'p cnf {len(pred)} {len(clauses)}\n'+'\n'.join(clauses)+'\n')
+                  raw=subprocess.check_output([sys.executable,'runtime/core/run.py',str(cnf),str(cert),'--seconds','20','--audit-seconds','20'],text=True)
+                  r=json.loads(raw)
+                  assert r['status']==('SAT' if any(pred) else 'UNSAT') and cert.is_file(),r
+                  results.append(dict(alpha=alpha,predicate=name,status=r['status'],count=sum(pred),sha256=hashlib.sha256(cert.read_bytes()).hexdigest()))
+          (o/'native-audit.json').write_text(json.dumps(dict(scope='finite sampled predicates, not a PDE certificate',cases=results),indent=2))
+          print(results)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: feedback-${{ matrix.family }}-n${{ matrix.n }}-nu${{ matrix.nu }}
+          path: |
+            feedback-output/
+            smoke/summary.json
+          retention-days: 90
+          if-no-files-found: warn
