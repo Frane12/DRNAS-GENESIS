@@ -1,0 +1,143 @@
+name: CORE RENEWAL-BOUND08 — compatible projected nonlinear work
+on:
+  push:
+    branches: [research/core-renewal-bound08-20261210]
+    paths: ['.github/workflows/core-renewal-bound08.yml']
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r runtime/requirements.txt
+      - name: Check compatible projection, square reserve, and scoped implications
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          git rev-parse HEAD > evidence/head.txt
+          git merge-base --is-ancestor 970fcfa9d2b061a193db64054059d201edc08a12 HEAD
+          printf '%s\n' 970fcfa9d2b061a193db64054059d201edc08a12 > evidence/base.txt
+          python - <<'PY'
+          import json, subprocess
+          from fractions import Fraction as Q
+          from itertools import product
+          from pathlib import Path
+          def dot(x,y): return sum(a*b for a,b in zip(x,y))
+          def proj(k,v):
+              n=dot(k,k)
+              return tuple(Q(v[i])-Q(dot(k,v)*k[i],n) for i in range(3))
+          def norm2(v): return dot(v,v)
+          projections=0
+          matrices=[(a,b,c,d,e,f) for a,b,c,d,e,f in product(range(-1,2),repeat=6)]
+          for k in product(range(-2,3),repeat=3):
+              n=norm2(k)
+              if not n: continue
+              for a,b,c,d,e,f in matrices:
+                  C=((a,d,e),(d,b,f),(e,f,c))
+                  g=proj(k,tuple(dot(r,k) for r in C))
+                  S=[[Q(k[i]*g[j]+g[i]*k[j],n) for j in range(3)] for i in range(3)]
+                  S2=sum(x*x for r in S for x in r)
+                  C2=sum(x*x for r in C for x in r)
+                  assert 2*norm2(g)==n*S2
+                  assert S2<=C2
+                  assert sum(S[i][j]*(Q(C[i][j])-S[i][j]) for i in range(3) for j in range(3))==0
+                  projections+=1
+          squares=0
+          for g,F in product(list(product(range(-1,2),repeat=3)),repeat=2):
+              for nu in [Q(1,7),Q(1),Q(3,2)]:
+                  e=nu*norm2(g)
+                  p=norm2(F)/nu
+                  L=2*dot(g,F)
+                  j=nu*sum((Q(x)-Q(y)/nu)**2 for x,y in zip(g,F))
+                  assert L-e==p-j
+                  assert j>=0
+                  if norm2(g) and norm2(F):
+                      gain=Q(max(0,dot(g,F))**2,norm2(g))/nu
+                      assert L<=e+gain and gain<=p
+                  squares+=1
+          # Actual real periodic solenoidal initial fields h=(sin y,sin(mx),0).
+          # G=(h.grad)h has four modes; below we store their imaginary coefficients.
+          # The joint half-wave translation leaves G invariant, flips off-diagonal C,
+          # and the in-plane diagonal entries of C coincide. Hence signed pairing is zero.
+          controls=[]
+          for m in range(2,257):
+              measured=Q(0)
+              for sx,sy in product((-1,1),repeat=2):
+                  k=(sx*m,sy,0)
+                  coeff=(-Q(sx,4),-Q(m*sy,4),Q(0))
+                  G=proj(k,coeff)
+                  assert dot(k,G)==0
+                  measured+=norm2(G)
+              expected=Q((m*m-1)**2,4*(m*m+1))
+              assert measured==expected and measured>0
+              controls.append({"m":m,"mean_projected_force_squared":str(measured),"signed_work_zero_by_translation":True})
+          Path("evidence/exact.json").write_text(json.dumps({"projection_cases":projections,"square_cases":squares,"periodic_controls":controls},indent=2))
+          print("Exact cases",projections,squares,len(controls),flush=True)
+          # Rational bookkeeping only; independently derived PDE premises.
+          # s=Y', d=viscous reserve, e=nu||g||^2/N <= d/2,
+          # p=||F||^2/(nu N), L=signed pairing, j=completed square, m=mu Y.
+          def row(a,sense="<=",b=0):
+              return {"a":a,"sense":sense,"b":b}
+          rows=[row({"s":2,"d":3,"z":-2,"l":-2}),
+                row({"j":1,"e":-1,"p":-1,"l":1},"="),
+                row({"e":2,"d":-1}),row({"m":1,"d":-1})]
+          rows += [row({v:-1}) for v in "depjmz"]
+          cases=[
+            ("full_square_reserve",row({"s":2,"d":3,"e":-2,"j":2,"z":-2,"p":-2}),"IMPLICATION_PROVED"),
+            ("retained_damping",row({"s":1,"m":1,"j":1,"z":-1,"p":-1}),"IMPLICATION_PROVED"),
+            ("drop_force_control",row({"s":1,"m":1,"z":-1}),"IMPLICATION_REFUTED")]
+          def lhs(r,pt):
+              return sum(Q(a)*Q(pt[k]) for k,a in r["a"].items())
+          def holds(r,pt):
+              l=lhs(r,pt); rr=Q(r["b"])
+              return l==rr if r["sense"]=="=" else l<=rr
+          witness=dict(s=1,d=2,e=1,p=4,l=4,j=1,m=2,z=0)
+          assert all(holds(r,witness) for r in rows) and lhs(cases[-1][1],witness)>0
+          Path("evidence/scalar_negative_control.json").write_text(json.dumps(witness,indent=2))
+          for name,conclusion,expected in cases:
+              proposal={"schema_version":"1.0","action":"execute",
+                "user_message":"Provjeri kompatibilni potpisani rad i rezervu RENEWAL-BOUND08.",
+                "summary":"Homogene racionalne bilance; ne kontinuumski dokaz.",
+                "assumptions":["PDE premises derived separately. Rational relaxation, not an NS trajectory."],
+                "task":{"kind":"research_campaign","objective":name,"premises":rows,
+                   "obligations":[{"id":"compatible_gate","after":{},"conclusion":conclusion}]}}
+              path=Path("evidence")/(name+".json")
+              path.write_text(json.dumps(proposal,indent=2))
+              with (Path("evidence")/(name+".result.json")).open("w") as out:
+                  subprocess.run(["python","drnas.py","--file",str(path),"--out","evidence/state/"+name,"--seconds","120"],stdout=out,check=True)
+              result=json.loads((Path("evidence")/(name+".result.json")).read_text())
+              node=result["campaign"]["obligations"][0]
+              print(name,node["outcome"],"iterations",node.get("iterations"),flush=True)
+              assert node["outcome"]==expected,node
+              cert=node["checked_claim"]["certificate"]
+              full=rows+[row({k:str(-Q(v)) for k,v in conclusion["a"].items()},b=-1)]
+              if cert["status"]=="AFFINE_INCONSISTENT":
+                  weights=list(map(Q,cert["weights"]))
+                  assert len(weights)==len(full)
+                  assert all(w>=0 for r,w in zip(full,weights) if r["sense"]=="<=")
+                  names=set().union(*(set(r["a"]) for r in full))
+                  assert all(sum(w*Q(r["a"].get(k,0)) for w,r in zip(weights,full))==0 for k in names)
+                  assert sum(w*Q(r["b"]) for w,r in zip(weights,full))<0
+              elif cert["status"]=="AFFINE_FEASIBLE_MODEL":
+                  assert all(holds(r,cert["point"]) for r in full)
+                  assert all(holds(r,witness) for r in rows) and lhs(conclusion,witness)>0
+              else:
+                  raise AssertionError(cert)
+              print(name,"independent Fraction certificate audit PASS",flush=True)
+          print("R3 continuum UNKNOWN; signed high-frequency work remains open.",flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: renewal-bound08-exact
+          path: evidence/
+          if-no-files-found: warn
+          retention-days: 30
