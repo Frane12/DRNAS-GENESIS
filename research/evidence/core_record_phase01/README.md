@@ -30,7 +30,7 @@ Prvo polje je konstanta puta rotor potencijala $A(5x)\prod_{j=1}^3[(1+\cos x_j)/
 - Na mreži $128^3$ izvorno polje dostiže najveći uzorkovani $G=2{,}2790$ pri $t=0{,}006$. U tom trenutku 0,0254 % palinstrofije nalazi se u dijagnostičkom repu $|k|\ge N/4$. Na $96^3$ dobiva se 2,2790 na istoj vremenskoj točki.
 - U polju s promijenjenim fazama $G=1{,}0984$ već pri $t=0{,}001$ na $96^3$. Najveći uzorkovani omjer 1,6023 postiže pri $t=0{,}009$. Različita početna koncentracija stoga mijenja i vrijeme pojave brzog rasta.
 - Na $96^3$ i $128^3$ izvorno polje vraća se ispod praga između uzoraka 0,020 i 0,021. Na finijoj mreži tada se u repu nalazi između 32,47 % i 35,86 % palinstrofije. Taj je interval procjena diskretizacije. Početne stroge nejednakosti vrijede za sama glatka početna polja, a kontinuitet jamči da traju i na nekom kratkom vremenskom intervalu.
-- Za rad tri radijalno visoka faktora na koncentriranom polju $96^3$, pri $t=0{,}006$, izmjereno je $W_{hhh}/(\nu Q)=15{,}535$. U dijelu visokofrekvencijskog polja s pozitivnim doprinosom determinante predznaku rada nalazi se 82,92 % ukupne kvadratne norme deformacije. Efektivni volumen tog dijela zauzima 2,125 % domene. Radijalni rez određuje ukupna veličina $|k|$. U egzaktnoj faznoj usporedbi rez određuje samo $|k_x|$.
+- Za rad tri radijalno visoka faktora na koncentriranom polju $96^3$, pri $t=0{,}006$, izmjereno je $W_{hhh}/(\nu Q)=15{,}535$. U dijelu domene u kojem je $-\det S_h>0$ nalazi se 82,92 % ukupne kvadratne norme deformacije. Efektivni volumen tog dijela zauzima 2,125 % domene. Radijalni rez određuje ukupna veličina $|k|$. U egzaktnoj faznoj usporedbi rez određuje samo $|k_x|$.
 
 ## Veza s pokusom osi i viskoznosti
 

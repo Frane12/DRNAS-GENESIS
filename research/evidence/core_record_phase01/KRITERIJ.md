@@ -66,3 +66,13 @@ Z'\le b Z+[T_b-D_- -bZ_- -\nu Q]_+ .
 $$
 
 Ovdje $bZ_-$ mjeri dio dopuštenog rada u područjima koja nemaju pozitivan doprinos rastezanju po determinantnom identitetu. Može se iskoristiti jednom. Referentni pokus uzima $a=1/(2\sqrt{V Z_0})$. Egzaktan fazni par iz [rezultata](README.md) pokazuje da ostatak može biti strogo pozitivan i za glatke podatke. Stoga je za dokaz presudan preostali kumulativni rad na rekordima ili nezavisna ograda koja ga pokriva.
+
+## Granica procjene koja koristi samo početnu energiju
+
+Na $\mathbb R^3$ ne postoji konačan koeficijent $a(E_0,\nu)$ za koji bi $Z'(0)\le a(E_0,\nu)Z_0^2$ vrijedilo za sve glatke podatke zadane pozitivne energije. Uzmimo glatko bezdivergentno kompaktno poduprto polje $w$ s pozitivnim radom $W(w)$. Za konstrukciju krenemo od ovog periodičnog primjera pozitivnog rada i njegova glatkog periodičnog vektorskog potencijala $A$. Biramo glatku nenegativnu kompaktnu odreznu funkciju $\chi$ pozitivnu na nekoj kugli. Polje $\operatorname{curl}(\chi(x/R)A(x))$ daje takav $w$ za dovoljno velik $R$. Nakon dijeljenja s $R^3$ glavni član njegova kubnog rada teži periodičnom prosjeku $W$ po jedinici volumena pomnoženom s $\int\chi^3$, dok svi članovi s derivacijom odrezne funkcije teže nuli.
+
+Stavimo $u_\lambda(x)=\lambda^{3/2}w(\lambda x)$. Kinetička energija ostaje ista, a $Z_0$, $Q_0$ i $W_0$ množe se redom s $\lambda^2$, $\lambda^4$ i $\lambda^{9/2}$. Zato
+$$
+\frac{Z'(0)}{Z_0^2}=\sqrt\lambda\,\frac{W(w)}{Z(w)^2}-\nu\,\frac{Q(w)}{Z(w)^2}\longrightarrow+\infty .
+$$
+Ovo je prepreka uniformnoj trenutnoj procjeni te vrste. Energetska bilanca i dalje može ograničiti trajanje takvih događaja. Upravo trajanje ulazi u prethodni integral po rekordima.

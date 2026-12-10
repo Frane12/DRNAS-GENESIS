@@ -16,6 +16,8 @@ def twins():
     w_work=[0]*len(tests)
     by_count=[0]*4
     marked=[abs(k[0])>=5 for k in modes]
+    assert max(abs(k[0]) for k in modes) == 7
+    assert all(dot(k, u) == 0 for k,u in U.items())
     for (x,y,z),om in omega.items():
         i=index[x,y,z]
         for j,k in enumerate(modes):
@@ -40,7 +42,11 @@ def twins():
         growth_positive=W>0 and W**2>nu**2*Q**2/amp2
         x2=Z**3/4;y2=nu**2*Q**2/amp2
         margin=W**2-x2-y2
-        exceeds=W>0 and margin>0 and margin**2>4*x2*y2
+        discriminant = margin**2 - 4*x2*y2
+        exceeds = W>0 and margin>0 and discriminant>0
+        below = W<=0 or margin<=0 or discriminant<0
+        if rule == 'abs_x_ge_5':
+            assert growth_positive and below
         ratio=2*(float(W)-float(nu*Q)/sqrt(float(amp2)))/float(Z)**1.5
         results[rule]={"W_raw":str(W),"positive":growth_positive,"G_over_1":exceeds,"G":ratio}
     split=[F(x,den**3) for x in by_count]
