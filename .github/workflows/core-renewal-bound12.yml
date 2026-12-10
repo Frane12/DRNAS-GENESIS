@@ -1,0 +1,93 @@
+name: CORE RENEWAL-BOUND12 — energy-helicity orthogonality and signed reserve
+on:
+  push:
+    branches: [research/core-renewal-bound12-20261210]
+    paths: ['.github/workflows/core-renewal-bound12.yml']
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r runtime/requirements.txt
+      - name: Native ns_lemma and independent rational certificates
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          git rev-parse HEAD > evidence/head.txt
+          git merge-base --is-ancestor 970fcfa9d2b061a193db64054059d201edc08a12 HEAD
+          printf '%s\n' 970fcfa9d2b061a193db64054059d201edc08a12 > evidence/base.txt
+          python - <<'PY'
+          import json,subprocess
+          from pathlib import Path
+          from fractions import Fraction as Q
+          def row(a,sense="<=",b=0):
+              return {"a":a,"sense":sense,"b":b}
+          rows=[row({"s":1,"d":2,"z":-1,"lm":-1,"lx":-1}),
+                row({"e":1,"e0":-1,"ep":-1},"="),
+                row({"d":1,"e":-2,"b":-1},"="),
+                row({"lm":1,"e0":-1,"pm":-1,"jm":1},"="),
+                row({"lx":1,"e0":-1,"px":-1,"jx":1},"="),
+                row({"old":1,"lx":-1,"e":1},"="),
+                row({"new":1,"old":-1,"b":1,"ep":1,"jm":1},"=")]
+          rows.extend(row({v:-1}) for v in ("d","e","e0","ep","b","z","pm","px","jm","jx"))
+          cases=[
+             ("signed_balance",row({"s":1,"d":1,"z":-1,"pm":-1,"new":-1}),"IMPLICATION_PROVED"),
+             ("monotone_remainder",row({"new":1,"old":-1}),"IMPLICATION_PROVED"),
+             ("two_squares",row({"new":1,"jx":1,"jm":1,"ep":2,"b":1,"px":-1}),"IMPLICATION_PROVED"),
+             ("drop_extreme",row({"s":1,"d":1,"z":-1,"pm":-1}),"IMPLICATION_REFUTED")]
+          witness=dict(s=-2,d=5,z=0,lm=0,lx=8,e=2,e0=1,ep=1,b=1,pm=0,jm=1,px=16,jx=9,old=6,new=3)
+          def lhs(r,pt):
+              return sum(Q(a)*Q(pt[k]) for k,a in r["a"].items())
+          def holds(r,pt):
+              l=lhs(r,pt); rr=Q(r["b"])
+              return l==rr if r["sense"]=="=" else l<=rr
+          assert all(holds(r,witness) for r in rows) and lhs(cases[-1][1],witness)>0
+          Path("evidence/negative_control.json").write_text(json.dumps(witness,indent=2))
+          for name,conclusion,expected in cases:
+              proposal={"schema_version":"1.0","action":"execute",
+                "user_message":"Provjeri pomocnu formalnu obvezu RENEWAL-BOUND12.",
+                "summary":"Homogene racionalne bilance: projekcija energije i helicnosti, dvije kvadratne rezerve; ne kontinuumski dokaz.",
+                "assumptions":["Separate analytic derivation of PDE premises. All variables have units Y/time. Scalar negative control is not an NS trajectory."],
+                "task":{"kind":"ns_lemma","premises":rows,"conclusion":conclusion}}
+              path=Path("evidence")/(name+".json")
+              path.write_text(json.dumps(proposal,indent=2))
+              with (Path("evidence")/(name+".result.json")).open("w") as out:
+                  subprocess.run(["python","drnas.py","--file",str(path),"--out","evidence/state/"+name,"--seconds","110"],stdout=out,check=True)
+              r=json.loads((Path("evidence")/(name+".result.json")).read_text())
+              node=r.get("ns_lemma")
+              assert node is not None, list(r)
+              print(name,node["outcome"],"iterations",node.get("iterations"),flush=True)
+              assert node["outcome"]==expected,node
+              cert=node["checked_claim"]["certificate"]
+              full=rows+[row({k:str(-Q(v)) for k,v in conclusion["a"].items()},b=-1)]
+              if cert["status"]=="AFFINE_INCONSISTENT":
+                  weights=list(map(Q,cert["weights"]))
+                  assert len(weights)==len(full)
+                  assert all(w>=0 for r,w in zip(full,weights) if r["sense"]=="<=")
+                  names=set().union(*(set(r["a"]) for r in full))
+                  assert all(sum(w*Q(r["a"].get(k,0)) for w,r in zip(weights,full))==0 for k in names)
+                  assert sum(w*Q(r["b"]) for w,r in zip(weights,full))<0
+              elif cert["status"]=="AFFINE_FEASIBLE_MODEL":
+                  assert all(holds(r,cert["point"]) for r in full)
+                  assert all(holds(r,witness) for r in rows) and lhs(conclusion,witness)>0
+              else:
+                  raise AssertionError(cert)
+              print(name,"independent Fraction certificate audit PASS",flush=True)
+          print("Continuum R3 UNKNOWN; actual extreme residual remains open.",flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: renewal-bound12-exact
+          path: evidence/
+          if-no-files-found: warn
+          retention-days: 30
