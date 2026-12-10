@@ -1,0 +1,514 @@
+{
+  "summary": {
+    "core": {
+      "both_record_upper": {
+        "outcome": "IMPLICATION_PROVED",
+        "iterations": 2
+      },
+      "only_actual_record": {
+        "outcome": "IMPLICATION_PROVED",
+        "iterations": 4
+      },
+      "only_high_record": {
+        "outcome": "IMPLICATION_PROVED",
+        "iterations": 5
+      },
+      "reuse_the_previous_gap": {
+        "outcome": "IMPLICATION_REFUTED",
+        "iterations": 4
+      },
+      "drop_low_work": {
+        "outcome": "IMPLICATION_REFUTED",
+        "iterations": 3
+      },
+      "summed_renewals": {
+        "outcome": "IMPLICATION_PROVED",
+        "iterations": 3
+      }
+    },
+    "rational_square_cases": 1377
+  },
+  "certificates": {
+    "summed_renewals": {
+      "input.json": {
+        "schema_version": "1.0",
+        "action": "execute",
+        "summary": "summed_renewals",
+        "user_message": "Provjeri to\u010dnost bilance ponovnog ru\u0161enja rekorda.",
+        "assumptions": [
+          "Integrali iste putanje i Fourierove procjene izvode se zasebno."
+        ],
+        "task": {
+          "kind": "ns_lemma",
+          "premises": [
+            {
+              "a": {
+                "rise": 1,
+                "unpaid": -1,
+                "cost": -1
+              },
+              "sense": "<=",
+              "b": 0
+            },
+            {
+              "a": {
+                "cost": 1,
+                "kinetic": -1,
+                "forcing": -1
+              },
+              "sense": "<=",
+              "b": 0
+            }
+          ],
+          "conclusion": {
+            "a": {
+              "rise": 1,
+              "unpaid": -1,
+              "kinetic": -1,
+              "forcing": -1
+            },
+            "sense": "<=",
+            "b": 0
+          }
+        }
+      },
+      "certificate.json": {
+        "task_sha256": "61a05131774743b3d02957e68841fcab46dbc04671af65aefc6e09a41eb4859c",
+        "status": "AFFINE_INCONSISTENT",
+        "source_sha256": "dabc02ca0a66010a4e0d21525c456f73823551da810a84c0a3f8028c88955c78",
+        "weights": [
+          "1/3",
+          "1/3",
+          "1/3"
+        ]
+      }
+    },
+    "drop_low_work": {
+      "input.json": {
+        "schema_version": "1.0",
+        "action": "execute",
+        "summary": "drop_low_work",
+        "user_message": "Provjeri to\u010dnost bilance ponovnog ru\u0161enja rekorda.",
+        "assumptions": [
+          "Integrali iste putanje i Fourierove procjene izvode se zasebno."
+        ],
+        "task": {
+          "kind": "ns_lemma",
+          "premises": [
+            {
+              "a": {
+                "a": 1,
+                "h": -1,
+                "c": -1
+              },
+              "sense": "<=",
+              "b": 0
+            },
+            {
+              "a": {
+                "h": 1,
+                "a": -1,
+                "c": -1
+              },
+              "sense": "<=",
+              "b": 0
+            },
+            {
+              "a": {
+                "d": -1
+              },
+              "sense": "<=",
+              "b": 0
+            },
+            {
+              "a": {
+                "c": -1
+              },
+              "sense": "<=",
+              "b": 0
+            },
+            {
+              "a": {
+                "d": 1,
+                "a": -1
+              },
+              "sense": "<=",
+              "b": 0
+            },
+            {
+              "a": {
+                "h": 1,
+                "d": -1
+              },
+              "sense": "<=",
+              "b": 0
+            }
+          ],
+          "conclusion": {
+            "a": {
+              "a": 1,
+              "d": -1
+            },
+            "sense": "<=",
+            "b": 0
+          }
+        }
+      },
+      "certificate.json": {
+        "task_sha256": "97417a8adc58e649191e78716d612d54fe60bb95d90c30d9f42fbbbf01db64ad",
+        "status": "AFFINE_FEASIBLE_MODEL",
+        "point": {
+          "a": "1",
+          "c": "1",
+          "d": "0",
+          "h": "0"
+        }
+      }
+    },
+    "reuse_the_previous_gap": {
+      "input.json": {
+        "schema_version": "1.0",
+        "action": "execute",
+        "summary": "reuse_the_previous_gap",
+        "user_message": "Provjeri to\u010dnost bilance ponovnog ru\u0161enja rekorda.",
+        "assumptions": [
+          "Integrali iste putanje i Fourierove procjene izvode se zasebno."
+        ],
+        "task": {
+          "kind": "ns_lemma",
+          "premises": [
+            {
+              "a": {
+                "a": 1,
+                "h": -1,
+                "c": -1
+              },
+              "sense": "<=",
+              "b": 0
+            },
+            {
+              "a": {
+                "h": 1,
+                "a": -1,
+                "c": -1
+              },
+              "sense": "<=",
+              "b": 0
+            },
+            {
+              "a": {
+                "d": -1
+              },
+              "sense": "<=",
+              "b": 0
+            },
+            {
+              "a": {
+                "c": -1
+              },
+              "sense": "<=",
+              "b": 0
+            },
+            {
+              "a": {
+                "d": 1,
+                "a": -1
+              },
+              "sense": "<=",
+              "b": 0
+            },
+            {
+              "a": {
+                "d": 1,
+                "h": -1
+              },
+              "sense": "<=",
+              "b": 0
+            }
+          ],
+          "conclusion": {
+            "a": {
+              "a": 1,
+              "h": -1,
+              "d": 1,
+              "c": -1
+            },
+            "sense": "<=",
+            "b": 0
+          }
+        }
+      },
+      "certificate.json": {
+        "task_sha256": "9238256bbb53d6c75a709a7772793ae383903b1cdfe587a51b98b72611efb704",
+        "status": "AFFINE_FEASIBLE_MODEL",
+        "point": {
+          "a": "1",
+          "c": "0",
+          "d": "1",
+          "h": "1"
+        }
+      }
+    },
+    "only_high_record": {
+      "input.json": {
+        "schema_version": "1.0",
+        "action": "execute",
+        "summary": "only_high_record",
+        "user_message": "Provjeri to\u010dnost bilance ponovnog ru\u0161enja rekorda.",
+        "assumptions": [
+          "Integrali iste putanje i Fourierove procjene izvode se zasebno."
+        ],
+        "task": {
+          "kind": "ns_lemma",
+          "premises": [
+            {
+              "a": {
+                "a": 1,
+                "h": -1,
+                "c": -1
+              },
+              "sense": "<=",
+              "b": 0
+            },
+            {
+              "a": {
+                "h": 1,
+                "a": -1,
+                "c": -1
+              },
+              "sense": "<=",
+              "b": 0
+            },
+            {
+              "a": {
+                "d": -1
+              },
+              "sense": "<=",
+              "b": 0
+            },
+            {
+              "a": {
+                "c": -1
+              },
+              "sense": "<=",
+              "b": 0
+            },
+            {
+              "a": {
+                "a": 1,
+                "d": -1
+              },
+              "sense": "<=",
+              "b": 0
+            },
+            {
+              "a": {
+                "d": 1,
+                "h": -1
+              },
+              "sense": "<=",
+              "b": 0
+            }
+          ],
+          "conclusion": {
+            "a": {
+              "h": 1,
+              "d": -1,
+              "c": -1
+            },
+            "sense": "<=",
+            "b": 0
+          }
+        }
+      },
+      "certificate.json": {
+        "task_sha256": "234db14d7fcf4684d3ac6aad48fbac4e45d227bd66f7990758823e682c8182a9",
+        "status": "AFFINE_INCONSISTENT",
+        "source_sha256": "7a90d9f9bde5075e10b73d225b91ed3c9b93206346d2e39044508dd9319ee368",
+        "weights": [
+          "0",
+          "1/3",
+          "0",
+          "0",
+          "1/3",
+          "0",
+          "1/3"
+        ]
+      }
+    },
+    "only_actual_record": {
+      "input.json": {
+        "schema_version": "1.0",
+        "action": "execute",
+        "summary": "only_actual_record",
+        "user_message": "Provjeri to\u010dnost bilance ponovnog ru\u0161enja rekorda.",
+        "assumptions": [
+          "Integrali iste putanje i Fourierove procjene izvode se zasebno."
+        ],
+        "task": {
+          "kind": "ns_lemma",
+          "premises": [
+            {
+              "a": {
+                "a": 1,
+                "h": -1,
+                "c": -1
+              },
+              "sense": "<=",
+              "b": 0
+            },
+            {
+              "a": {
+                "h": 1,
+                "a": -1,
+                "c": -1
+              },
+              "sense": "<=",
+              "b": 0
+            },
+            {
+              "a": {
+                "d": -1
+              },
+              "sense": "<=",
+              "b": 0
+            },
+            {
+              "a": {
+                "c": -1
+              },
+              "sense": "<=",
+              "b": 0
+            },
+            {
+              "a": {
+                "d": 1,
+                "a": -1
+              },
+              "sense": "<=",
+              "b": 0
+            },
+            {
+              "a": {
+                "h": 1,
+                "d": -1
+              },
+              "sense": "<=",
+              "b": 0
+            }
+          ],
+          "conclusion": {
+            "a": {
+              "a": 1,
+              "d": -1,
+              "c": -1
+            },
+            "sense": "<=",
+            "b": 0
+          }
+        }
+      },
+      "certificate.json": {
+        "task_sha256": "d383ef49ed0ac94b80d6327188c8b263983a1f0cff1cd4f90a58dacc3e6c795f",
+        "status": "AFFINE_INCONSISTENT",
+        "source_sha256": "49b726c939f892291117f44ae222a8f726312bc6e05b3b040a06a08941d088d3",
+        "weights": [
+          "1/3",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1/3",
+          "1/3"
+        ]
+      }
+    },
+    "both_record_upper": {
+      "input.json": {
+        "schema_version": "1.0",
+        "action": "execute",
+        "summary": "both_record_upper",
+        "user_message": "Provjeri to\u010dnost bilance ponovnog ru\u0161enja rekorda.",
+        "assumptions": [
+          "Integrali iste putanje i Fourierove procjene izvode se zasebno."
+        ],
+        "task": {
+          "kind": "ns_lemma",
+          "premises": [
+            {
+              "a": {
+                "a": 1,
+                "h": -1,
+                "c": -1
+              },
+              "sense": "<=",
+              "b": 0
+            },
+            {
+              "a": {
+                "h": 1,
+                "a": -1,
+                "c": -1
+              },
+              "sense": "<=",
+              "b": 0
+            },
+            {
+              "a": {
+                "d": -1
+              },
+              "sense": "<=",
+              "b": 0
+            },
+            {
+              "a": {
+                "c": -1
+              },
+              "sense": "<=",
+              "b": 0
+            },
+            {
+              "a": {
+                "d": 1,
+                "a": -1
+              },
+              "sense": "<=",
+              "b": 0
+            },
+            {
+              "a": {
+                "d": 1,
+                "h": -1
+              },
+              "sense": "<=",
+              "b": 0
+            }
+          ],
+          "conclusion": {
+            "a": {
+              "a": 1,
+              "h": -1,
+              "c": -1
+            },
+            "sense": "<=",
+            "b": 0
+          }
+        }
+      },
+      "certificate.json": {
+        "task_sha256": "ee0febb4d985bce74260fe6f4ef95a7c4269e2fd84afe7fc3f81af05f793addd",
+        "status": "AFFINE_INCONSISTENT",
+        "source_sha256": "b883d8a614003f68bd9af5dfdb05c106deac5fd2f914748f9381982385dafb0a",
+        "weights": [
+          "1/2",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1/2"
+        ]
+      }
+    }
+  }
+}
