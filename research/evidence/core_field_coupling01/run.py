@@ -149,6 +149,12 @@ def diagnostics(a,b,t,pos,F):
                    pressure_bound=float(np.sqrt(pb2)),viscous_bound=float(np.sqrt(vb2)))
     else:
         geo.update(V=None,G=None,VG=None,Gmax=None,pressure_bound=None,viscous_bound=None)
+    # Signed pressure alignment and separate geometric factor.
+    den=np.sqrt(geo["p2"]*geo["div2"])
+    geo["pressure_alignment"]=float(pc/den) if den>1e-30 else None
+    geo["pressure_geometry"]=float(np.sqrt(geo["div2"]/geo["VG"])) if geo["positive"] and geo["VG"]>1e-30 else None
+    geo["pressure_fraction"]=float(pc/geo["pressure_bound"]) if geo["positive"] and geo["pressure_bound"]>1e-30 else None
+    if den>1e-30: assert abs(geo["pressure_alignment"])<=1+1e-10
     print("geometric budget",t,json.dumps(geo),flush=True)
     # Initially positive smooth partition, transport residual and extrema explicitly kept.
     omega=np.stack([A[1,2]-A[2,1],A[2,0]-A[0,2],A[0,1]-A[1,0]])
@@ -200,17 +206,28 @@ a=proj(ft(u)); del u
 # Distinct positive non-complementary first two labels, third closes partition.
 w1=1/3+.06*np.sin(x)[:,None,None]+.04*np.cos(x)[None,:,None]+np.zeros((n,n,n))
 w2=1/3+.05*np.sin(x)[None,:,None]+.03*np.cos(x)[None,None,:]+np.zeros((n,n,n))
+if family in ("align_plus","align_minus"):
+    sign=1 if family=="align_plus" else -1
+    w1=.5+.1*np.sin(x)[None,None,:]+sign*.1*np.sin(x[:,None]+x[None,:])[:,:,None]*np.cos(x)[None,None,:]
+    w2=(1-w1)/2
 w=np.stack([w1,w2])
 b=ft(w)*mask
 rng=np.random.default_rng(20261210); pos=rng.uniform(0,2*np.pi,(64,3)); F=np.tile(np.eye(3),(64,1,1))
 rw=np.ones(n//2+1);rw[1:-1]=2
-T=.1 if family=="shear" else 1.5;steps=round(T/dt);stride=max(1,round(.05/dt));rows=[]
+T=.1 if family=="shear" else 1.5;steps=round(T/dt);stride=max(1,round(.025/dt));rows=[]
 for j in range(steps+1):
     if j%stride==0 or j==steps:
         rows.append(diagnostics(a,b,j*dt,pos,F))
         if j==0:
             assert rows[0]["wmin"]>0 and rows[0]["wmax"]<1
             assert len(rows[0]["regions"])==3
+            if family in ("align_plus","align_minus"):
+                sign=1 if family=="align_plus" else -1
+                gg=rows[0]["geometry_budget"]
+                assert abs(gg["pc"]+sign*.0192)<1e-10
+                assert abs(gg["pressure_alignment"]+sign)<1e-10
+                assert abs(gg["pressure_geometry"]-1/np.sqrt(5))<1e-10
+                print("exact initial pressure alignment control PASS",family,flush=True)
         (out/"trace.json").write_text(json.dumps(rows))
     if j==steps:break
     a1,b1=dyn(a,b); p1,f1=sample(a,b,pos,F)
@@ -221,4 +238,28 @@ for j in range(steps+1):
     pos=(pos+dt*(p1+2*p2+2*p3+p4)/6)%(2*np.pi); F+=dt*(f1+2*f2+2*f3+f4)/6
     assert np.isfinite(a).all() and np.isfinite(F).all()
 (out/"trace.json").write_text(json.dumps(rows))
+# Time integrals on valid adjacent samples only; no interpolation across invalid samples.
+intervals=[]
+for left,right in zip(rows,rows[1:]):
+    g,h=left["geometry_budget"],right["geometry_budget"]
+    width=right["t"]-left["t"]
+    if g["positive"] and h["positive"] and g["pressure_alignment"] is not None and h["pressure_alignment"] is not None:
+        intervals.append((width,g,h))
+def trap(key, transform=lambda v:v):
+    return sum(width*(transform(g[key])+transform(h[key]))/2 for width,g,h in intervals)
+# Duration estimated by linear interpolation of signed alignment, not an exact time bound.
+def high_duration(threshold):
+    total=0.
+    for width,g,h in intervals:
+        lo,hi=sorted([g["pressure_alignment"],h["pressure_alignment"]])
+        if hi==lo: frac=float(abs(lo)>=threshold)
+        else: frac=(max(0.,min(hi,-threshold)-lo)+max(0.,hi-max(lo,threshold)))/(hi-lo)
+        total+=width*frac
+    return total
+summary=dict(family=family,valid_time=sum(v[0] for v in intervals),
+    signed_work=trap("pc"),absolute_work=trap("pc",abs),bound_integral=trap("pressure_bound"),
+    high_alignment_time_90=high_duration(.9),high_alignment_time_75=high_duration(.75),
+    geometric_cost_integral=trap("VG"),invalid_samples=sum(not r["geometry_budget"]["positive"] for r in rows))
+(out/"alignment_summary.json").write_text(json.dumps(summary,indent=2))
+print("alignment summary",json.dumps(summary),flush=True)
 print(json.dumps(dict(n=n,nu=nu,dt=dt,family=family,samples=len(rows),maxQtail=max(r["Qtail"] for r in rows),maxdet=max(r["det_error"] for r in rows),min_weight=min(r["wmin"] for r in rows),max_weight=max(r["wmax"] for r in rows),max_filtered_defect=max(abs(p["filtered_closure"]) for r in rows for p in r["regions"]),scope="periodic pilot; filtered closure defect explicitly measured; R3 UNKNOWN")),flush=True)
