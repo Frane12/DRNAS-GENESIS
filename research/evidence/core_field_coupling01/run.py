@@ -12,7 +12,7 @@ q=(K*K).sum(0); safe=np.where(q>0,q,1); mask=np.all(abs(K)<n/3,axis=0)
 def ft(x):return fft.rfftn(x,axes=(-3,-2,-1),workers=2)
 def ir(x):return fft.irfftn(x,s=(n,n,n),axes=(-3,-2,-1),workers=2)
 def proj(x):return (x-K*(K*x).sum(0)/safe)*mask
-def grad(x):return np.stack([ir(1j*K[j]*x) for j in range(3)],axis=-4)
+def grad(x):return np.stack([ir(1j*K[j]*x) for j in range(3)],axis=0)
 def dot(a,b):return (a*b).sum(0)
 def avg(x):return float(np.mean(x))
 def sym(A):return (A+A.swapaxes(0,1))/2
@@ -63,7 +63,7 @@ def diagnostics(a,b,t,pos,F):
         fpi=avg(wi*Pi); floss=avg(wi*db); fres=avg(wi*dot(vb,Rb))
         fclosure=fd-(fboundary+fmaterial-fpi-floss+fres)
         regions.append(dict(mass=mass,c=c.tolist(),internal=ei,center=.5*mass*float(c@c),pressure=pressure,viscous_boundary=visc,dis=loss,material_correction=material,projection=residual,edot=edirect,closure=closure,filtered_energy=avg(wi*eb),filtered_dot=fd,filtered_boundary=fboundary,filtered_material=fmaterial,flux=fpi,filtered_dis=floss,filtered_projection=fres,filtered_closure=fclosure))
-    # Fixed positive smooth partition, transport residual explicitly kept.
+    # Initially positive smooth partition, transport residual and extrema explicitly kept.
     omega=np.stack([A[1,2]-A[2,1],A[2,0]-A[0,2],A[0,1]-A[1,0]])
     Z=.5*avg(dot(omega,omega))
     csum=sum(r["internal"]+r["center"] for r in regions)
