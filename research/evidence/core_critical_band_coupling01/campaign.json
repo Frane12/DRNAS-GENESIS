@@ -1,0 +1,387 @@
+{
+  "schema_version": "1.0",
+  "action": "execute",
+  "user_message": "Ogradi kritični višak prijenosa međudjelovanjem enstrofije susjednih prostornih pojaseva, provjeri pad dalekih interakcija.",
+  "summary": "Exact six-shell rational coupling; near/far split of a positive convolution envelope.",
+  "assumptions": [
+    "z_p=||grad u_p||_2^2 >=0 on dyadic shells; w_pq abstracts z_p z_q and obeys 2w_pq<=w_pp+w_qq. This affine relaxation does not assume actual product equality. Kernel a_d=(3/4)^d dominates 2^(-d/2); b_d=(1/4)^d. c_d=sum_(l=0)^d a_l b_(d-l)=(3^(d+1)-1)/(2*4^d). Check only finite homogeneous implications. Independent PDE proof required."
+  ],
+  "task": {
+    "kind": "research_campaign",
+    "objective": "Bound the weighted low/high enstrophy coupling and its distant-shell tail; reject removal of off-diagonal coupling.",
+    "premises": [
+      {
+        "a": {
+          "w00": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "w01": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "w01": 2,
+          "w00": -1,
+          "w11": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "w02": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "w02": 2,
+          "w00": -1,
+          "w22": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "w03": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "w03": 2,
+          "w00": -1,
+          "w33": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "w04": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "w04": 2,
+          "w00": -1,
+          "w44": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "w05": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "w05": 2,
+          "w00": -1,
+          "w55": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "w11": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "w12": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "w12": 2,
+          "w11": -1,
+          "w22": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "w13": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "w13": 2,
+          "w11": -1,
+          "w33": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "w14": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "w14": 2,
+          "w11": -1,
+          "w44": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "w15": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "w15": 2,
+          "w11": -1,
+          "w55": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "w22": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "w23": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "w23": 2,
+          "w22": -1,
+          "w33": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "w24": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "w24": 2,
+          "w22": -1,
+          "w44": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "w25": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "w25": 2,
+          "w22": -1,
+          "w55": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "w33": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "w34": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "w34": 2,
+          "w33": -1,
+          "w44": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "w35": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "w35": 2,
+          "w33": -1,
+          "w55": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "w44": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "w45": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "w45": 2,
+          "w44": -1,
+          "w55": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "w55": -1
+        },
+        "sense": "<=",
+        "b": 0
+      }
+    ],
+    "per_trial_seconds": 90,
+    "obligations": [
+      {
+        "id": "ukupno_sprezanje",
+        "after": {},
+        "conclusion": {
+          "a": {
+            "w00": -13312,
+            "w01": 3072,
+            "w02": 2496,
+            "w03": 1920,
+            "w04": 1452,
+            "w05": 1092,
+            "w11": -13312,
+            "w12": 3072,
+            "w13": 2496,
+            "w14": 1920,
+            "w15": 1452,
+            "w22": -13312,
+            "w23": 3072,
+            "w24": 2496,
+            "w25": 1920,
+            "w33": -13312,
+            "w34": 3072,
+            "w35": 2496,
+            "w44": -13312,
+            "w45": 3072,
+            "w55": -13312
+          },
+          "sense": "<=",
+          "b": 0
+        }
+      },
+      {
+        "id": "daleki_pojasevi",
+        "after": {},
+        "conclusion": {
+          "a": {
+            "w03": 1920,
+            "w04": 1452,
+            "w05": 1092,
+            "w14": 1920,
+            "w15": 1452,
+            "w25": 1920,
+            "w00": -7776,
+            "w11": -7776,
+            "w22": -7776,
+            "w33": -7776,
+            "w44": -7776,
+            "w55": -7776
+          },
+          "sense": "<=",
+          "b": 0
+        }
+      },
+      {
+        "id": "samo_isti_pojas",
+        "after": {},
+        "conclusion": {
+          "a": {
+            "w01": 3072,
+            "w02": 2496,
+            "w03": 1920,
+            "w04": 1452,
+            "w05": 1092,
+            "w12": 3072,
+            "w13": 2496,
+            "w14": 1920,
+            "w15": 1452,
+            "w23": 3072,
+            "w24": 2496,
+            "w25": 1920,
+            "w34": 3072,
+            "w35": 2496,
+            "w45": 3072
+          },
+          "sense": "<=",
+          "b": 0
+        }
+      },
+      {
+        "id": "vremenska_ograda_R3",
+        "after": {
+          "ukupno_sprezanje": "IMPLICATION_PROVED",
+          "daleki_pojasevi": "IMPLICATION_PROVED",
+          "samo_isti_pojas": "IMPLICATION_REFUTED"
+        },
+        "question": "Prove on the same smooth unforced R3 trajectory that the time integral of sum_p z_p(t)^2 or the actual low/high positive excess coupling is finite near every possible first singular time. Use signed shell dynamics, dissipation and pressure/rotation where relevant; finite affine algebra and periodic DNS are not continuum certificates."
+      }
+    ]
+  }
+}
