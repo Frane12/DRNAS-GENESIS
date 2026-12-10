@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "action": "execute",
+  "user_message": "Konačna provjera lokalne ograde kumulativnog rasta vrtložnosti.",
+  "summary": "Uvjetna algebra iz zakrivljenosti i negativnog dijela rezerve Θ.",
+  "assumptions": [
+    "g=Γ(1-q)≥0 na istoj glatkoj grani maksimuma uz K>0, Γ>0, 0<q≤1.",
+    "d=2κg i κ≥1/3 daju 2g−3d≤0. h=(log q)′=Θ+d.",
+    "m≥max(−Θ,0). Premise su konačne algebraičke obveze. Njihova apriorna PDE kontrola je otvorena."
+  ],
+  "task": {
+    "kind": "research_campaign",
+    "objective": "Provjeriti točkastu nejednakost i zadržati otvorenu cijenu svih epizoda.",
+    "premises": [
+      {
+        "a": {
+          "g": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "g": 2,
+          "d": -3
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "theta": 1,
+          "d": 1,
+          "h": -1
+        },
+        "sense": "=",
+        "b": 0
+      },
+      {
+        "a": {
+          "m": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "m": -1,
+          "theta": -1
+        },
+        "sense": "<=",
+        "b": 0
+      }
+    ],
+    "obligations": [
+      {
+        "id": "local_growth_budget",
+        "after": {},
+        "conclusion": {
+          "a": {
+            "g": 2,
+            "h": -3,
+            "m": -3
+          },
+          "sense": "<=",
+          "b": 0
+        }
+      },
+      {
+        "id": "omit_negative_reserve",
+        "after": {},
+        "conclusion": {
+          "a": {
+            "g": 2,
+            "h": -3
+          },
+          "sense": "<=",
+          "b": 0
+        }
+      },
+      {
+        "id": "all_episode_costs",
+        "after": {
+          "local_growth_budget": "IMPLICATION_PROVED"
+        },
+        "question": "Na istoj proizvoljnoj neforsiranoj NS putanji u R3 ogradi zbroj [log(1/q(a))+integral Θ_minus]/(2κ0) svih epizoda, uz promjene dominantne grane i degenerirane vrhove. Pozitivni znaci na uzorcima nisu dokaz postojanosti."
+      }
+    ]
+  }
+}
