@@ -1,0 +1,60 @@
+name: FIELD-PACKET-CORE01 native Core
+on:
+  push:
+    branches: [research/core-field-packet-turnover-20261210]
+    paths: ['research/navier_stokes/field_packet_core01.py', '.github/workflows/ns-field-packet-core01.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [margin, pair, counter]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          lfs: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r runtime/requirements.txt
+      - name: Native Core formal research
+        env:
+          CASE: ${{ matrix.case }}
+        run: |
+          set -euo pipefail
+          python research/navier_stokes/field_packet_core01.py "$CASE" > proposal.json
+          set +e
+          python drnas.py --file proposal.json --out state --seconds 240 > result.json
+          rc=$?
+          set -e
+          cat result.json
+          if [ "$rc" -ne 0 ]; then exit "$rc"; fi
+          python - <<'PY'
+          import json,os
+          g=json.load(open('result.json'))['campaign']
+          actual={x['id']:x['outcome'] for x in g['obligations']}
+          p='IMPLICATION_PROVED'; r='IMPLICATION_REFUTED'; o='OPEN_ANALYTIC'
+          expected={
+            'margin':{'signed_margin':p,'global_turnover':p,'double_margin_unjustified':r,'local_must_decay':r,'pressure_must_brake':r,'pde_margin':o},
+            'pair':{'ordered_transfer':p,'ordered_dissipation':p,'combined_redistribution':p,'redistribution_alone_regularizes':r,'pde_pair_order':o},
+            'counter':{'global_nonpositive':p,'all_packets_decay':r,'local_sum_nonpositive':r,'share_term_nonpositive':r,'pde_local_geometry':o}
+          }[os.environ['CASE']]
+          print(actual)
+          assert actual==expected,actual
+          assert g['continuum_R3']=='UNKNOWN'
+          assert all('checked_claim' in x for x in g['obligations'] if x['outcome'] in (p,r))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: packet-core-${{ matrix.case }}
+          path: |
+            proposal.json
+            result.json
+            state/
