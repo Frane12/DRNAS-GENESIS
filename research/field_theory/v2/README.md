@@ -15,3 +15,13 @@ formula_ledger.json je početna inventura matematičkih blokova i izraza. Razdij
 
 ## Prvi prioriteti
 Audit FULL-FEEDBACK06 i DIRECT-GRADIENT04, stvarni arhivi COUPLING-REFINE01 (96³) i TENSOR-NETWORK01 (128³). Razdvajanje izotropnog i devijatorskog Hessiana u P_W, viskoznosti i Galerkinova ostatka; puna akceleracijska bilanca, vremenski preokreti i obnova; povezanost geometrije s istezanjem vrtložnosti i lokalnim potpisanim višeskalnim tokovima. Neovisna PDE veza s kritičnom prostorno-vremenskom ogradom ostaje otvorena. Globalna regularnost R³ UNKNOWN do potpunog neovisno provjerenog dokaza. Sve starije autorizacije, benchmark i integracijske obveze, jedan satni raspored i zaštite ostaju na snazi.
+
+## Dopuna 2.1 — energetski sat i fizičko gašenje (10.12.2026.)
+Radna revizija prema Frani: razlikovati nestajanje raspoložive kinetičke energije, aktivne deformacije i trajnu materijalnu memoriju. Novi odjeljak u TeX izvoru uvodi chi=1-E/E0 i chi'=2nu Z/E0, preostali disipativni proračun te prostorno-vremensku ogradu aktivnosti iznad fiksnog apsolutnog praga. Za neforsirani tok egzaktno; ne tvrditi da E nestaje do hipotetskog singularnog vremena ili da je točkasta koncentracija omeđena. TAIL03: fiksni L0, zamrznuti trenutni L i pokretni L moraju biti tri odvojene dijagnostike; član pomičnog praga nije fizička disipacija. Na 96³ tijekom obnove 9/11 stopa bez pomaka praga pozitivno. Egzaktna shear kontrola s numeričkom kvadraturom pokazuje E→0 uz W→2/(9nu²)>0: materijalna memorija nije aktivna energija.
+Privremeni dopunski registar (stabilni ID, ne zamjena postojeće inventure):
+- EN-CLOCK-01: energetski sat i njegov zakon — IZVEDENO, periodička shear kvadratura PROŠLA, puni 3D audit OTVOREN.
+- EN-BUDGET-02: 2nu integral Z <= E(s), trenutni volumen brzine iznad a i integral volumena vrtložnosti iznad lambda — IZVEDENO, shear kontrola PROŠLA za enstrofiju i vrtložnost; brzinski volumen zasebno auditirati na punom polju.
+- EN-TAIL-03: fizikalna bilanca i pomični prag — IZVEDENO, TAIL03 arhivski audit, fiksni L0 i potpuna prostorna konvergencija NEPOTPUNO.
+- EN-MEMORY-04: E→0 ne jamči W→0 — egzaktna periodička negativna kontrola, numerička evaluacija PROŠLA.
+- EN-ACTIVE-05: univerzalna ograda aktivne kritične koncentracije i relacija prema W, tlaku i viskoznosti — OTVORENO, NOT_RUN kao univerzalna tvrdnja.
+Prioritet: iz postojećih punih polja ponovno izračunati tri repa i energetsku vremensku os, odvojiti aktivnu deformaciju od memorije te povezati s punim tlačnim Hessianom, njegovim izotropnim/devijatorskim dijelom i Wdot/Wddot. Ne duplicirati postojeći DNS. Svaki novi rezultat prolazi neovisni NHC audit i postojeće integracijske zaštite. PDF referenca 2.0 ostaje povijesna; nova kompilacija i potpuna inventura nisu izvršene.
