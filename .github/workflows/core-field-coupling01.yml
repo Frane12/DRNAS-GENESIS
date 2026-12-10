@@ -1,0 +1,106 @@
+name: CORE FIELD-COUPLING01
+on:
+  push:
+    branches: [research/core-field-coupling01-20261210]
+    paths: ['.github/workflows/core-field-coupling01.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r runtime/requirements.txt
+      - name: Native internal and center energy bookkeeping
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          git rev-parse HEAD > evidence/head.txt
+          python - <<'PY'
+          import json,subprocess
+          from pathlib import Path
+          from fractions import Fraction as Q
+          def row(a,sense="<=",b=0): return dict(a=a,sense=sense,b=b)
+          # Pair: signed internal rates x,y, antisymmetric work J,
+          # shared conversion C, losses d,e, center energy rate z.
+          rows=[row(dict(x=1,J=-1,C=-1,d=1),"="),row(dict(y=1,J=1,C=-1,e=1),"="),row(dict(z=1,C=2),"="),row(dict(d=-1)),row(dict(e=-1))]
+          cases=[("total_energy",row(dict(x=1,y=1,z=1)),"IMPLICATION_PROVED"),
+                 ("internal_only",row(dict(x=1,y=1)),"IMPLICATION_REFUTED"),
+                 ("individual_decay",row(dict(x=1)),"IMPLICATION_REFUTED")]
+          for name,c,expected in cases:
+              proposal=dict(schema_version="1.0",action="execute",user_message="Provjeri bilancu unutarnje energije i gibanja sredista.",summary="Finite homogeneous balance, not continuum proof.",assumptions=["Signed pair work and conversion are in energy-rate units; nonnegative viscous losses."],task=dict(kind="ns_lemma",premises=rows,conclusion=c))
+              p=Path("evidence")/(name+".json");p.write_text(json.dumps(proposal))
+              with (Path("evidence")/(name+".result.json")).open("w") as out:
+                  subprocess.run(["python","drnas.py","--file",str(p),"--out","evidence/state/"+name,"--seconds","110"],stdout=out,check=True)
+              node=json.loads((Path("evidence")/(name+".result.json")).read_text())["ns_lemma"]
+              print(name,node["outcome"],flush=True);assert node["outcome"]==expected
+              cert=node["checked_claim"]["certificate"];full=rows+[row({k:str(-Q(v)) for k,v in c["a"].items()},b=-1)]
+              if cert["status"]=="AFFINE_INCONSISTENT":
+                  w=list(map(Q,cert["weights"]));assert len(w)==len(full)
+                  assert all(v>=0 for r,v in zip(full,w) if r["sense"]=="<=")
+                  assert all(sum(v*Q(r["a"].get(k,0)) for r,v in zip(full,w))==0 for k in set().union(*(r["a"] for r in full)))
+                  assert sum(v*Q(r["b"]) for r,v in zip(full,w))<0
+              elif cert["status"]=="AFFINE_FEASIBLE_MODEL":
+                  for r in full:
+                      lhs=sum(Q(v)*Q(cert["point"][k]) for k,v in r["a"].items())
+                      assert (lhs==Q(r["b"]) if r["sense"]=="=" else lhs<=Q(r["b"]))
+              else: raise AssertionError(cert)
+              print("Independent certificate audit PASS")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: field-native
+          path: evidence/
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy scipy
+      - run: python research/evidence/core_field_coupling01/run.py
+        env: {N: '16', NU: '0.04', DT: '0.005', FAMILY: shear}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: field-smoke
+          path: evidence/
+  pilot:
+    needs: smoke
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - {n: 32, nu: '0.04', dt: '0.002'}
+          - {n: 48, nu: '0.04', dt: '0.002'}
+          - {n: 32, nu: '0.04', dt: '0.001'}
+          - {n: 48, nu: '0.02', dt: '0.002'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy scipy
+      - run: python research/evidence/core_field_coupling01/run.py
+        env:
+          N: ${{ matrix.n }}
+          NU: ${{ matrix.nu }}
+          DT: ${{ matrix.dt }}
+          FAMILY: reference
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: field-${{ matrix.n }}-${{ matrix.nu }}-${{ matrix.dt }}
+          path: evidence/
