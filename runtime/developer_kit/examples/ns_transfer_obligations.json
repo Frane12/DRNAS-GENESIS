@@ -1,41 +1,375 @@
 {
   "schema_version": "1.0",
   "action": "execute",
-  "user_message": "Nastavi istraživati što ograničava ponovno hranjenje paketa.",
-  "summary": "Satni nastavak ograda prijenosa kroz tri vremenska bloka.",
+  "user_message": "Ogradi apsolutni ponovni prijenos između prostornih skala pomoću viskozne disipacije i provjeri nedostatak nekritične težine.",
+  "summary": "Istraživački pokus: pet dijadskih spektralnih presjeka, točne racionalne implikacije i negativna kontrola.",
   "assumptions": [
-    "Prostorno-vremenska particija uključuje pozadinu. q je cjeloviti potpisani prijenos s članom promjene particije. d i h su integrali nenegativne disipacije. Sve varijable imaju jedinicu energije."
+    "Samo konačni homogeni racionalni model. Za glatku nestlačivu neforsiranu NS putanju na R3 definiraj K_j=2^j K_0, x_j=K_j^2||P_{>K_j}u||_2^2, y_j=K_j^2||P_{(K_j/2,K_j]}u||_2^2, d_j=||grad P_{(K_j/2,K_j]}u||_2^2, tail=||grad P_{>K_4}u||_2^2, D=sum d_j+tail. f_j=K_j^(-1/2)|Pi_j|/sqrt(E0), E0=||u0||_2^2. Fourier split yields f_j<=2x_j+y_j; analytical proof separately reviewed. No PDE validation from affine certificates."
   ],
   "task": {
     "kind": "research_campaign",
-    "objective": "Odrediti što bilance ograničavaju kroz tri bloka i izdvojiti dodatnu analitičku obvezu za proizvoljno mnogo ciklusa na istoj NS putanji.",
+    "objective": "Ogradi ponderiranu ukupnu obnovu na pet skala i provjeri je li neponderirana ograda posljedica istih premisa.",
     "premises": [
-      {"a": {"b1": 1, "b0": -1, "q1": 1, "d1": 1}, "sense": "=", "b": 0},
-      {"a": {"d1": -1}, "sense": "<=", "b": 0},
-      {"a": {"b1": -1}, "sense": "<=", "b": 0},
-      {"a": {"a1": 1, "a0": -1, "q1": -1, "h1": 1}, "sense": "=", "b": 0},
-      {"a": {"h1": -1}, "sense": "<=", "b": 0},
-      {"a": {"a1": -1}, "sense": "<=", "b": 0},
-      {"a": {"b2": 1, "b1": -1, "q2": 1, "d2": 1}, "sense": "=", "b": 0},
-      {"a": {"d2": -1}, "sense": "<=", "b": 0},
-      {"a": {"b2": -1}, "sense": "<=", "b": 0},
-      {"a": {"a2": 1, "a1": -1, "q2": -1, "h2": 1}, "sense": "=", "b": 0},
-      {"a": {"h2": -1}, "sense": "<=", "b": 0},
-      {"a": {"a2": -1}, "sense": "<=", "b": 0},
-      {"a": {"b3": 1, "b2": -1, "q3": 1, "d3": 1}, "sense": "=", "b": 0},
-      {"a": {"d3": -1}, "sense": "<=", "b": 0},
-      {"a": {"b3": -1}, "sense": "<=", "b": 0},
-      {"a": {"a3": 1, "a2": -1, "q3": -1, "h3": 1}, "sense": "=", "b": 0},
-      {"a": {"h3": -1}, "sense": "<=", "b": 0},
-      {"a": {"a3": -1}, "sense": "<=", "b": 0},
-      {"a": {"a0": -1}, "sense": "<=", "b": 0},
-      {"a": {"b0": -1}, "sense": "<=", "b": 0}
+      {
+        "a": {
+          "x0": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "y0": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "d0": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "f0": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "y0": 1,
+          "d0": -4
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "f0": 1,
+          "x0": -2,
+          "y0": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "x0": 4,
+          "x1": -1,
+          "y1": -1
+        },
+        "sense": "=",
+        "b": 0
+      },
+      {
+        "a": {
+          "x1": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "y1": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "d1": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "f1": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "y1": 1,
+          "d1": -4
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "f1": 1,
+          "x1": -2,
+          "y1": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "x1": 4,
+          "x2": -1,
+          "y2": -1
+        },
+        "sense": "=",
+        "b": 0
+      },
+      {
+        "a": {
+          "x2": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "y2": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "d2": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "f2": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "y2": 1,
+          "d2": -4
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "f2": 1,
+          "x2": -2,
+          "y2": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "x2": 4,
+          "x3": -1,
+          "y3": -1
+        },
+        "sense": "=",
+        "b": 0
+      },
+      {
+        "a": {
+          "x3": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "y3": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "d3": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "f3": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "y3": 1,
+          "d3": -4
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "f3": 1,
+          "x3": -2,
+          "y3": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "x3": 4,
+          "x4": -1,
+          "y4": -1
+        },
+        "sense": "=",
+        "b": 0
+      },
+      {
+        "a": {
+          "x4": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "y4": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "d4": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "f4": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "y4": 1,
+          "d4": -4
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "f4": 1,
+          "x4": -2,
+          "y4": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "tail": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "x4": 1,
+          "tail": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "D": 1,
+          "d0": -1,
+          "d1": -1,
+          "d2": -1,
+          "d3": -1,
+          "d4": -1,
+          "tail": -1
+        },
+        "sense": "=",
+        "b": 0
+      }
     ],
+    "per_trial_seconds": 60,
     "obligations": [
-      {"id": "neto_dotok", "after": {}, "conclusion": {"a": {"q1": 1, "q2": 1, "q3": 1, "b0": -1}, "sense": "<=", "b": 0}},
-      {"id": "ponovni_dotok", "after": {}, "conclusion": {"a": {"q1": 1, "q3": 1, "a0": -1, "b0": -1}, "sense": "<=", "b": 0}},
-      {"id": "povrat_iz_drugog_bloka", "after": {"ponovni_dotok": "IMPLICATION_REFUTED"}, "conclusion": {"a": {"q1": 1, "q3": 1, "b0": -1, "a1": -1}, "sense": "<=", "b": 0}},
-      {"id": "ukupna_obnova_R3", "after": {"neto_dotok": "IMPLICATION_PROVED", "ponovni_dotok": "IMPLICATION_REFUTED", "povrat_iz_drugog_bloka": "IMPLICATION_PROVED"}, "question": "Iz jednadžbe gibanja na istoj glatkoj R³ putanji izvedi ogradu kumulativnog povratnog prijenosa kroz sve cikluse, neovisnu o broju ciklusa. Svaka dodatna fizička pretpostavka zahtijeva zaseban dokaz."}
+      {
+        "id": "rep_disipacija",
+        "after": {},
+        "conclusion": {
+          "a": {
+            "x0": 3,
+            "x1": 3,
+            "x2": 3,
+            "x3": 3,
+            "x4": 3,
+            "D": -4
+          },
+          "sense": "<=",
+          "b": 0
+        }
+      },
+      {
+        "id": "pojas_disipacija",
+        "after": {},
+        "conclusion": {
+          "a": {
+            "y0": 1,
+            "y1": 1,
+            "y2": 1,
+            "y3": 1,
+            "y4": 1,
+            "D": -4
+          },
+          "sense": "<=",
+          "b": 0
+        }
+      },
+      {
+        "id": "ponderirani_prijenos",
+        "after": {},
+        "conclusion": {
+          "a": {
+            "f0": 3,
+            "f1": 3,
+            "f2": 3,
+            "f3": 3,
+            "f4": 3,
+            "D": -20
+          },
+          "sense": "<=",
+          "b": 0
+        }
+      },
+      {
+        "id": "neponderirani_prijenos",
+        "after": {},
+        "conclusion": {
+          "a": {
+            "f4": 12,
+            "D": -20
+          },
+          "sense": "<=",
+          "b": 0
+        }
+      },
+      {
+        "id": "kriticna_obnova_R3",
+        "after": {
+          "ponderirani_prijenos": "IMPLICATION_PROVED",
+          "neponderirani_prijenos": "IMPLICATION_REFUTED"
+        },
+        "question": "Na istoj glatkoj R3 putanji iz pune NS dinamike (posebno trajanje obnove, potpisani pritisak i rotacija) pokušaj ukloniti gubitak sqrt(K) ili izvedi jaču kritičnu sumabilnu ogradu dostatnu za nastavak. Ponderirana energijska razmjena sama ne dokazuje regularnost; skalarni protuprimjer nije NS singularnost."
+      }
     ]
   }
 }
