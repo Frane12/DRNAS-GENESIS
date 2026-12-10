@@ -1,0 +1,43 @@
+name: CORE CRITICAL-BAND-COUPLING01
+on:
+  push:
+    branches: ['research/ns-critical-band-coupling01']
+    paths:
+      - '.github/workflows/core-critical-band-coupling01.yml'
+      - 'research/evidence/core_critical_band_coupling01/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r runtime/requirements.txt
+      - name: Native Core coupling and distant-shell control
+        run: |
+          set -euo pipefail
+          python drnas.py --file research/evidence/core_critical_band_coupling01/campaign.json --out exact-state --seconds 300 > exact-result.json
+          python - <<'PY'
+          import json
+          r=json.load(open('exact-result.json'))
+          nodes={n['id']:n['outcome'] for n in r['campaign']['obligations']}
+          print(nodes,flush=True)
+          assert nodes['ukupno_sprezanje']=='IMPLICATION_PROVED'
+          assert nodes['daleki_pojasevi']=='IMPLICATION_PROVED'
+          assert nodes['samo_isti_pojas']=='IMPLICATION_REFUTED'
+          assert nodes['vremenska_ograda_R3']=='OPEN_ANALYTIC'
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: critical-band-coupling-exact
+          path: |
+            exact-result.json
+            exact-state/
