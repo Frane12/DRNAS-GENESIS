@@ -32,7 +32,7 @@ jobs:
       - name: Exact shear smoke gate
         run: |
           python -m py_compile research/evidence/core_field_tail03/run.py
-          python research/evidence/core_field_tail03/run.py --n 16 --nu .04 --dt .002 --T .04 --sample .01 --family shear --out smoke
+          python research/evidence/core_field_tail03/run.py --n 32 --nu .04 --dt .002 --T .04 --sample .01 --family shear --out smoke
       - name: Full sampled growth and renewal budget
         run: |
           python research/evidence/core_field_tail03/run.py --n ${{ matrix.n }} --nu ${{ matrix.nu }} --dt ${{ matrix.dt }} --family ${{ matrix.family }} --T 2.2 --sample .05 --out result
