@@ -1,0 +1,51 @@
+name: CORE AXIS-DEFICIT01
+on:
+  push:
+    branches: [research/core-axis-deficit01]
+    paths:
+      - 'research/evidence/core_axis_deficit01/**'
+      - '.github/workflows/core-axis-deficit01.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 2ac13e7cf8f7245db5d61a085c19ae18f0e845e0
+          path: experiment
+          sparse-checkout: research/evidence/core_vortex_axis01
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r runtime/requirements.txt
+      - name: Native obligations, exact moments and original paired trajectories
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          s=research/evidence/core_axis_deficit01
+          python "$s/exact_modes.py"
+          python "$s/native.py" . evidence/native
+          python "$s/occupation.py" "$s/data" evidence/numerics.json
+      - name: High-frequency control on two paired grids and horizons
+        run: |
+          set -euo pipefail
+          s=research/evidence/core_axis_deficit01
+          src=experiment/research/evidence/core_vortex_axis01/run.py
+          python "$s/modal_replay.py" "$src" evidence/short
+          python "$s/modal_replay.py" "$src" evidence/extended --extended
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: core-axis-deficit01
+          path: evidence/
+          if-no-files-found: error
