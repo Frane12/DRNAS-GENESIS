@@ -1,0 +1,39 @@
+name: CORE SPATIAL-ENERGY01
+on:
+  push:
+    branches: ['research/core-spatial-energy01']
+permissions:
+  contents: read
+jobs:
+  numerical:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {n: 64, nu: 0.02, family: perturbed}
+          - {n: 96, nu: 0.02, family: reference}
+          - {n: 96, nu: 0.04, family: reference}
+          - {n: 128, nu: 0.02, family: reference}
+          - {n: 128, nu: 0.04, family: reference}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy scipy
+      - name: Smoke and shear control
+        run: |
+          python research/evidence/core_spatial_energy01/run.py --n 16 --dt .002 --nu .02 --T .02 --sample .01 --out smoke
+          python research/evidence/core_spatial_energy01/run.py --n 16 --dt .002 --nu .02 --T .02 --sample .01 --family shear --out shear
+      - name: Measure full packet transfer and deformation matrices
+        run: python research/evidence/core_spatial_energy01/run.py --n ${{ matrix.n }} --nu ${{ matrix.nu }} --family ${{ matrix.family }} --dt .001 --sample .05 --T 1.5 --out result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: spatial-n${{ matrix.n }}-nu${{ matrix.nu }}-${{ matrix.family }}
+          path: |
+            result/
+            smoke/
+            shear/
