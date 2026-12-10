@@ -1,0 +1,313 @@
+{
+  "schema": "drnas-field-formula-review/1",
+  "reference_commit": "c0bb67bafe9037df071107e42b66cb2c81922b2d",
+  "source_inventory": "fdcd92b69b718f93ad651dfe71fd737c0b45aaf6",
+  "previous_review": "64deb5b06a93695ba1ce38a142a8aba77afc2d3e",
+  "scope": "Follow-up, not replacement of formula inventory. Finite formal checks and archived material-sample diagnostics.",
+  "entries": [
+    {
+      "id": "FT2-086b",
+      "parent": "FT2-086",
+      "classification": "identity",
+      "claim": "D_t^2 W = 2 sum_k |D_t G_k|² + 2 sum_k G_k:D_t²G_k",
+      "analytic": "IZVEDENO",
+      "simulation": "NEKONVERGIRANO",
+      "domain": "smooth material history on regular prefix; W=sum |G_k|²",
+      "units": "L^-2 T^-2",
+      "derivation": "Differentiate squared Frobenius norm twice on same material path.",
+      "evidence": "FULL-FEEDBACK06 replay; temporal quadrature per cohort differs from actual Wdot changes; see below"
+    },
+    {
+      "id": "FT2-094a",
+      "parent": "FT2-094",
+      "classification": "definition and signed contribution",
+      "claim": "P_W=A(-H) is pressure contribution to second material derivative of W; not energy work",
+      "analytic": "IZVEDENO",
+      "simulation": "NEKONVERGIRANO",
+      "domain": "smooth incompressible flow with B=FF^T/tr(FF^T), G=grad B; Galerkin residual retained separately",
+      "units": "L^-2 T^-2",
+      "evidence": "two actual paired-resolution archives; signed contribution concentrated in high-W sample subset; positive and negative P_W coexist; no causality"
+    },
+    {
+      "id": "FT2-119b",
+      "parent": "FT2-119",
+      "classification": "identity",
+      "claim": "D_t²W=P_W+V_W+N_W+K_W+R_W on Galerkin trajectory",
+      "analytic": "IZVEDENO",
+      "simulation": "NEKONVERGIRANO",
+      "units": "L^-2 T^-2",
+      "evidence": "previous independent full NPZ sum audit plus new cohort temporal audit; sampling and spatial errors not removed"
+    },
+    {
+      "id": "FT2-116c",
+      "parent": "FT2-116",
+      "classification": "conditional affine sign consequence",
+      "analytic": "UVJETNO",
+      "simulation": "NOT_RUN",
+      "formal": "Native C++ bounded integer grid audited independently, see run below. Neither single pressure component suffices in scalar relaxation. Not proof of NS-realizable counterexamples."
+    }
+  ],
+  "native_cpp": {
+    "run": 48657561947,
+    "head": "797f381302737811e28d56a15471c3d8c7dd811d",
+    "artifact": 16462131730,
+    "sha256": "e1c34dcda67d4a7b09fd2cb39b1d9b545cebd8fa528206dd94288b91223ab5bd",
+    "audit": "Archive SHA and CRC verified; each CNF and certificate SHA matches JSON; independent local bitmask RUP checker verified every addition and empty clause, and direct clause evaluation verified all three complete SAT assignments; no deletion lines. Grid [-3,3] only.",
+    "outcomes": [
+      [
+        "local_growth_grid",
+        "UNSAT",
+        7616,
+        0.405563607
+      ],
+      [
+        "omit_reserve_positive_growth_grid",
+        "SAT",
+        null,
+        0.403953337
+      ],
+      [
+        "pressure_joint_grid",
+        "UNSAT",
+        122,
+        0.010332493
+      ],
+      [
+        "pressure_iso_only_grid",
+        "SAT",
+        null,
+        0.017986061
+      ],
+      [
+        "pressure_dev_only_grid",
+        "SAT",
+        null,
+        0.017829678
+      ]
+    ]
+  },
+  "packet_campaign": {
+    "run": 48663504671,
+    "head": "3dd2858a96b627e5f7fd695e5e3d9b38f1ccbbe5",
+    "artifacts": [
+      [
+        16464637952,
+        "fed7ceb1785364136bfcd6c64d7a3ba9d964c3d5d4b8acc4be18bf2efd8f37d1"
+      ],
+      [
+        16464483257,
+        "cadc415291cc66975b192144fa03ecbb24cd88c68071976d9c188504b0f371cc"
+      ],
+      [
+        16463083071,
+        "5ee8a3b2d2bb0525c56dbf8bdf5c11412665c467d8dc227dd252e216c898e9de"
+      ]
+    ],
+    "engine": "structure, not C++",
+    "audit": "all three ZIP SHA/CRC PASS; independent Fraction evaluation of final certificate against full node request premises plus normalized negated homogeneous conclusion (>=1) for 13 obligations: Farkas weighted sum cancels every coefficient, RHS strictly negative, inequality weights nonnegative; models satisfy all rows. Equality weights unrestricted.",
+    "proved": [
+      "ordered_transfer",
+      "ordered_dissipation",
+      "combined_redistribution",
+      "signed_margin",
+      "global_turnover",
+      "global_nonpositive"
+    ],
+    "refuted": [
+      "redistribution_alone_regularizes",
+      "double_margin_unjustified",
+      "local_must_decay",
+      "pressure_must_brake",
+      "all_packets_decay",
+      "local_sum_nonpositive",
+      "share_term_nonpositive"
+    ],
+    "open": [
+      "pde_pair_order",
+      "pde_margin",
+      "pde_local_geometry"
+    ]
+  },
+  "numeric": {
+    "run": 48636166769,
+    "head": "d0a0232d57aad7406f4c670164c3e236f12ca665",
+    "archives": [
+      [
+        48,
+        16451711705,
+        "fda7d59f729faa7808e4aca889c1e8ad53c30403fb83e1d3bf1d25de7430a09d"
+      ],
+      [
+        64,
+        16452387591,
+        "b5717337651f4aaa9bbeaa18a0a7fdd493dfaf17796bc1b77f3d7c87d86712a0"
+      ]
+    ],
+    "nu": 0.04,
+    "dt": 0.002,
+    "sample_dt": 0.05,
+    "particles": 512,
+    "snapshots_per_grid": 22,
+    "cohort": 52,
+    "normalization": "sample fractions and means over 512 material paths, not continuum volume integrals; instantaneous top 52 of W and fixed top 52 selected at t=.8; deterministic stable rank",
+    "columns": [
+      "N",
+      "t",
+      "top_W_share",
+      "top_negative_P_share",
+      "top_positive_P_share",
+      "top_D_share",
+      "positive_P_fraction",
+      "positive_rate_fraction",
+      "negative_P_given_positive_rate",
+      "fixed_cohort_negative_P_share",
+      "Qtail",
+      "Grel"
+    ],
+    "rows": [
+      [
+        48,
+        0.6,
+        0.5553627071,
+        0.7049197227,
+        0.2111962997,
+        0.1809852738,
+        0.435546875,
+        0.8046875,
+        0.53640776699,
+        0.5726676341,
+        0.0789340452,
+        0.0055797956
+      ],
+      [
+        64,
+        0.6,
+        0.5580983774,
+        0.7052271026,
+        0.1807090901,
+        0.1806924399,
+        0.423828125,
+        0.794921875,
+        0.5257985258,
+        0.5724724176,
+        0.0287369745,
+        0.0018540408
+      ],
+      [
+        48,
+        0.8,
+        0.6999995453,
+        0.7798678754,
+        0.8235363755,
+        0.2158645211,
+        0.458984375,
+        0.830078125,
+        0.5247058824,
+        0.7798678754,
+        0.1529912982,
+        0.0128383154
+      ],
+      [
+        64,
+        0.8,
+        0.7048520195,
+        0.7803754814,
+        0.8507222191,
+        0.2224988768,
+        0.443359375,
+        0.8359375,
+        0.5257009346,
+        0.7803754814,
+        0.0512635841,
+        0.0030608701
+      ],
+      [
+        48,
+        0.95,
+        0.8250469819,
+        0.9385005432,
+        0.604877375,
+        0.1779379038,
+        0.400390625,
+        0.79296875,
+        0.5886699507,
+        0.9485885379,
+        0.2524059707,
+        0.0243972072
+      ],
+      [
+        64,
+        0.95,
+        0.8300543384,
+        0.938236184,
+        0.6235378797,
+        0.1846450209,
+        0.353515625,
+        0.765625,
+        0.6071428571,
+        0.9408581383,
+        0.0866984163,
+        0.0084357941
+      ],
+      [
+        48,
+        1.05,
+        0.8061878055,
+        0.9083217748,
+        0,
+        0.1742537709,
+        0.359375,
+        0.76171875,
+        0.641025641,
+        0.85828946,
+        0.2345358404,
+        0.1866469571
+      ],
+      [
+        64,
+        1.05,
+        0.8270567468,
+        0.9027135137,
+        0.2234063912,
+        0.1877567117,
+        0.3515625,
+        0.75,
+        0.6197916667,
+        0.8429510623,
+        0.1099141206,
+        0.0513361241
+      ]
+    ],
+    "fixed_cohort_time_integral": {
+      "window": [
+        0.8,
+        1.05
+      ],
+      "columns": [
+        "N",
+        "mean_integrated_P",
+        "mean_integrated_acc_total",
+        "mean_actual_delta_Wdot",
+        "RMS_temporal_mismatch"
+      ],
+      "rows": [
+        [
+          48,
+          -5305.4065933,
+          664.1783907,
+          590.1215885,
+          633.8805819
+        ],
+        [
+          64,
+          -4949.5882599,
+          645.8938566,
+          817.448883,
+          560.8023954
+        ]
+      ]
+    },
+    "limits": "Same initial family, not independent samples. Late Qtail and sample density inadequate. Positive/negative contributions are not causal. Pressure H and A not stored in these NPZs, so this audit does not split isotropic/deviatoric terms on N64 or measure vorticity alignment; do not mark FT2-116a/b as spatially converged. No new DNS."
+  },
+  "continuum_R3": "UNKNOWN"
+}
