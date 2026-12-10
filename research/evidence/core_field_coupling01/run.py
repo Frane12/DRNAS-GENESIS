@@ -33,20 +33,43 @@ def sample(a,b,pos,F):
     G=np.stack([interp(x) for x in A.reshape(9,n,n,n)],axis=1).reshape(-1,3,3).transpose(0,2,1)
     return U,G@F
 def diagnostics(a,b,t,pos,F):
+    # Keep the original Galerkin evolution and its time derivatives unchanged.
+    ar,br=dyn(a,b)
+    n0=a.shape[-2]
+    qtail=np.sum(np.abs(a)**2*q*q*(q>=(n0/4)**2)*rw)/max(np.sum(np.abs(a)**2*q*q*rw),1e-30)
+    # Weighted local energy balances contain quartic products. The original
+    # 2/3 cutoff only de-aliases quadratic evolution, not their zero mode.
+    # Evaluate ALL diagnostic products on a 2N grid, with exact spectral
+    # interpolation of the original fields and their original derivatives.
+    n=2*n0
+    k=fft.fftfreq(n,1/n)
+    Kd=np.array(np.meshgrid(k,k,fft.rfftfreq(n,1/n),indexing="ij"))
+    qd=(Kd*Kd).sum(0); sd=np.where(qd>0,qd,1)
+    idx=np.rint(fft.fftfreq(n0,1/n0)).astype(int)%n
+    iz=np.arange(n0//2+1)
+    def pad(x):
+        y=np.zeros(x.shape[:-3]+(n,n,n//2+1),dtype=x.dtype)
+        y[...,idx[:,None,None],idx[None,:,None],iz[None,None,:]]=x*(n/n0)**3
+        return y
+    def ft(x):return fft.rfftn(x,axes=(-3,-2,-1),workers=2)
+    def ir(x):return fft.irfftn(x,s=(n,n,n),axes=(-3,-2,-1),workers=2)
+    def grad(x):return np.stack([ir(1j*Kd[j]*x) for j in range(3)],axis=0)
+    a,b,ar,br=map(pad,(a,b,ar,br))
     u=ir(a); A=grad(a); S=sym(A); w=ir(b); gw=grad(b)
-    ar,br=dyn(a,b); ud=ir(ar); wd=ir(br)
-    av=adv(u,A); ph=1j*np.sum(K*ft(av)*mask,axis=0)/safe; ph[0,0,0]=0
-    p=ir(ph); gp=grad(ph); lap=ir(-q*a); R=ud+av+gp-nu*lap
+    ud=ir(ar); wd=ir(br)
+    # Full pressure of the finite field; exact original Galerkin residual R.
+    av=adv(u,A); ph=1j*np.sum(Kd*ft(av),axis=0)/sd; ph[0,0,0]=0
+    p=ir(ph); gp=grad(ph); lap=ir(-qd*a); R=ud+av+gp-nu*lap
     sig=stress(A,p); diss=2*nu*np.sum(S*S,axis=(0,1))
     w2=dot(u,u); E=avg(w2)/2
-    ell=.25; G=np.exp(-ell*ell*q/2); vb=ir(a*G); Ab=grad(a*G); Sb=sym(Ab)
+    ell=.25; G=np.exp(-ell*ell*qd/2); vb=ir(a*G); Ab=grad(a*G); Sb=sym(Ab)
     pb=ir(ph*G); sigb=stress(Ab,pb)
-    tau=np.array([[ir(ft(u[i]*u[j])*G*mask)-vb[i]*vb[j] for j in range(3)] for i in range(3)])
+    tau=np.array([[ir(ft(u[i]*u[j])*G)-vb[i]*vb[j] for j in range(3)] for i in range(3)])
     Pi=-np.sum(Sb*tau,axis=(0,1)); db=2*nu*np.sum(Sb*Sb,axis=(0,1))
     # Divergence of resolved subgrid stress, with actual discrete derivatives.
-    divtau=np.stack([sum(ir(1j*K[j]*ft(tau[i,j])) for j in range(3)) for i in range(3)])
+    divtau=np.stack([sum(ir(1j*Kd[j]*ft(tau[i,j])) for j in range(3)) for i in range(3)])
     vbd=ir(ar*G)
-    Rb=vbd+adv(vb,Ab)+grad(ph*G)-nu*ir(-q*a*G)+divtau
+    Rb=vbd+adv(vb,Ab)+grad(ph*G)-nu*ir(-qd*a*G)+divtau
     regions=[]
     for wi,gi,wdi in [(w,gw,wd),(1-w,-gw,-wd)]:
         mass=avg(wi); assert mass>0
@@ -70,9 +93,11 @@ def diagnostics(a,b,t,pos,F):
     scale=max(1.,max(abs(r["edot"])+abs(r["filtered_dot"]) for r in regions))
     # Quadrature/product aliasing is measurable; fail rather than discard.
     assert abs(csum-E)<1e-10*max(1.,E)
-    assert max(abs(r["closure"]) for r in regions)<1e-7*scale
-    # filtered products include a discrete product-rule defect; record separately.
-    qtail=np.sum(np.abs(a)**2*q*q*(q>=(n/4)**2)*rw)/max(np.sum(np.abs(a)**2*q*q*rw),1e-30)
+    ec=max(abs(r["closure"]) for r in regions)
+    fc=max(abs(r["filtered_closure"]) for r in regions)
+    print("padded quadrature",n,"t",t,"internal",ec,"filtered",fc,"scale",scale,flush=True)
+    assert max(ec,fc)<1e-7*scale,(t,ec,fc,scale)
+    # Qtail is computed on the original evolution grid, never the padded grid.
     coords=(pos%(2*np.pi)).T*n/(2*np.pi)
     def ip(x):return map_coordinates(x,coords,order=3,mode="grid-wrap")
     ss=np.stack([ip(x) for x in S.reshape(9,n,n,n)],1).reshape(-1,3,3)
@@ -112,7 +137,9 @@ rng=np.random.default_rng(20261210); pos=rng.uniform(0,2*np.pi,(64,3)); F=np.til
 rw=np.ones(n//2+1);rw[1:-1]=2
 T=.1 if family=="shear" else 1.5;steps=round(T/dt);stride=max(1,round(.05/dt));rows=[]
 for j in range(steps+1):
-    if j%stride==0 or j==steps:rows.append(diagnostics(a,b,j*dt,pos,F))
+    if j%stride==0 or j==steps:
+        rows.append(diagnostics(a,b,j*dt,pos,F))
+        (out/"trace.json").write_text(json.dumps(rows))
     if j==steps:break
     a1,b1=dyn(a,b); p1,f1=sample(a,b,pos,F)
     a2,b2=dyn(a+dt*a1/2,b+dt*b1/2);p2,f2=sample(a+dt*a1/2,b+dt*b1/2,pos+dt*p1/2,F+dt*f1/2)
