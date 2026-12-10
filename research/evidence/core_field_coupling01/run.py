@@ -79,13 +79,19 @@ def diagnostics(a,b,t,pos,F):
         loss=avg(wi*diss); material=.5*avg(dot(v,v)*Dt); residual=avg(wi*dot(v,R))
         edirect=avg(wi*dot(v,ud))+.5*avg(wdi*dot(v,v))
         closure=edirect-(pressure+visc-loss+material+residual)
+        # Separate center-of-mass motion from internal kinetic energy.
+        cc=c[:,None,None,None]; cu=dot(cc,u); c2=float(c@c)
+        cdirect=avg(wi*dot(cc,ud))+avg(wdi*(cu-.5*c2))
+        cp=avg(p*dot(cc,gi)); cv=-2*nu*avg(contraction(cc,S,gi))
+        cm=avg((cu-.5*c2)*Dt); cr=avg(wi*dot(cc,R))
+        cclosure=cdirect-(cp+cv+cm+cr)
         eb=.5*dot(vb,vb)
         fd=avg(wi*dot(vb,vbd))+avg(wdi*eb)
         fboundary=-avg(contraction(vb,sigb-tau,gi))
         fmaterial=avg(eb*(wdi+dot(vb,gi)))
         fpi=avg(wi*Pi); floss=avg(wi*db); fres=avg(wi*dot(vb,Rb))
         fclosure=fd-(fboundary+fmaterial-fpi-floss+fres)
-        regions.append(dict(mass=mass,c=c.tolist(),internal=ei,center=.5*mass*float(c@c),pressure=pressure,viscous_boundary=visc,dis=loss,material_correction=material,projection=residual,edot=edirect,closure=closure,filtered_energy=avg(wi*eb),filtered_dot=fd,filtered_boundary=fboundary,filtered_material=fmaterial,flux=fpi,filtered_dis=floss,filtered_projection=fres,filtered_closure=fclosure))
+        regions.append(dict(center_dot=cdirect,center_pressure=cp,center_viscous_boundary=cv,center_material=cm,center_projection=cr,center_closure=cclosure,mass=mass,c=c.tolist(),internal=ei,center=.5*mass*float(c@c),pressure=pressure,viscous_boundary=visc,dis=loss,material_correction=material,projection=residual,edot=edirect,closure=closure,filtered_energy=avg(wi*eb),filtered_dot=fd,filtered_boundary=fboundary,filtered_material=fmaterial,flux=fpi,filtered_dis=floss,filtered_projection=fres,filtered_closure=fclosure))
     # Initially positive smooth partition, transport residual and extrema explicitly kept.
     omega=np.stack([A[1,2]-A[2,1],A[2,0]-A[0,2],A[0,1]-A[1,0]])
     Z=.5*avg(dot(omega,omega))
@@ -96,7 +102,9 @@ def diagnostics(a,b,t,pos,F):
     ec=max(abs(r["closure"]) for r in regions)
     fc=max(abs(r["filtered_closure"]) for r in regions)
     print("padded quadrature",n,"t",t,"internal",ec,"filtered",fc,"scale",scale,flush=True)
-    assert max(ec,fc)<1e-7*scale,(t,ec,fc,scale)
+    ccerr=max(abs(r["center_closure"]) for r in regions)
+    assert max(ec,fc,ccerr)<1e-7*scale,(t,ec,fc,ccerr,scale)
+    assert abs(sum(r["edot"]+r["center_dot"] for r in regions)-avg(dot(u,ud)))<1e-7*scale
     # Qtail is computed on the original evolution grid, never the padded grid.
     coords=(pos%(2*np.pi)).T*n/(2*np.pi)
     def ip(x):return map_coordinates(x,coords,order=3,mode="grid-wrap")
@@ -131,7 +139,11 @@ if family=="shear":
 else:
     u[0]=-1.2*np.sin(x)[None,None,:];u[1]=-4*np.sin(x)[:,None,None];u[2]=-4*np.sin(x)[None,:,None]-4*np.sin(x[:,None]+x[None,:])[:,:,None]
 a=proj(ft(u)); del u
-w=.5+.15*np.cos(x)[:,None,None]+.1*np.cos(x)[None,:,None]+np.zeros((n,n,n))
+if family=="shear":
+    w=.5+.15*np.cos(x)[:,None,None]+.1*np.cos(x)[None,:,None]+np.zeros((n,n,n))
+else:
+    # Non-even positive partition: break parity without changing the flow.
+    w=.5+.12*np.sin(x)[:,None,None]+.07*np.sin(x)[None,:,None]+.06*np.sin(x)[None,None,:]+np.zeros((n,n,n))
 b=ft(w)*mask
 rng=np.random.default_rng(20261210); pos=rng.uniform(0,2*np.pi,(64,3)); F=np.tile(np.eye(3),(64,1,1))
 rw=np.ones(n//2+1);rw[1:-1]=2
@@ -139,6 +151,8 @@ T=.1 if family=="shear" else 1.5;steps=round(T/dt);stride=max(1,round(.05/dt));r
 for j in range(steps+1):
     if j%stride==0 or j==steps:
         rows.append(diagnostics(a,b,j*dt,pos,F))
+        if j==0 and family!="shear":
+            assert np.linalg.norm(np.array(rows[0]["regions"][0]["c"])-np.array([-.072,-.48,-.28]))<1e-10
         (out/"trace.json").write_text(json.dumps(rows))
     if j==steps:break
     a1,b1=dyn(a,b); p1,f1=sample(a,b,pos,F)
