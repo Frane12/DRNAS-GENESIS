@@ -82,3 +82,25 @@ ponovno izvodi zadani graf. Ishod i otvoreno pitanje prikazani su u sažetku pos
 
 Kad običnom autonomnom zadatku zadaš `target_claim`, pomoćne certifikate možeš
 naći u `autonomy.auxiliary_results`. Traženi cilj ostaje otvoren do vlastite potvrde.
+
+
+## Teorija polja fluida — mreža energetskih paketa (eksperimentalno)
+
+`python drnas.py --field-network --field-blocks 2 --out state --seconds 240`
+generira formalnu kampanju za dvije regije i njihovu pozadinu. Dopuštena su dva
+ili tri vremenska bloka. Nastavak s istim izlaznim direktorijem ponovno
+provjerava sačuvane certifikate. Postojeći satni workflow nastavlja dvoblokovni
+model uz staru kampanju. Ne mijenja se registrirani NHC auditor.
+
+Model razlikuje energiju regije, nenegativni vanjski dotok, nenegativnu
+disipaciju i antisimetrični, potpisani prijenos. Egzaktne kontrole obuhvaćaju
+ukupnu bilancu u oba smjera, regionalnu energiju, neto prijenos preko reza,
+te dva namjerna kandidata za opovrgavanje: ogradu pojedinačnog toka i tvrdnju
+da lokalna energija ne raste bez vlastitog vanjskog izvora. Ciklička razmjena
+može narušiti prvu tvrdnju, a dotok iz susjedne regije drugu.
+
+`python migration/check_field_network.py -v` neovisno provjerava linearne
+kombinacije bilanci i eksplicitne cjelobrojne protuprimjere. Oni su
+protuprimjeri modela bilance, ne fizičke NS putanje. Otvorene analitičke
+obveze su zatvaranje tokova iz PDE-a, geometrijski uvjet pobude i uniformna
+ograda pri profinjenju. Analogije s drugim teorijama nisu premise.
