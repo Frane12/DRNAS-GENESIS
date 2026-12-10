@@ -132,7 +132,8 @@ for j in range(steps+1):
         assert abs(f.sum())<=1e-9*max(1.,np.sum(abs(f)))
         rr=diagnostics(e,f,j*dt,U);rows.extend(rr)
         if a.family=='shear':
-            assert max(abs(v) for row in packet_trace[-1]['T'] for v in row)<1e-9*V
+            assert abs(packet_trace[-1]['alpha'])<1e-9 and abs(packet_trace[-1]['hot_alpha'])<1e-9
+            assert packet_trace[-1]['pressure_range']<1e-9
         if j%(10*stride)==0 or j==steps:
             print('sample',N,nu,a.family,j*dt,'Z',Z,'Pmax',max(x['P'] for x in rr),flush=True)
     del e,f
