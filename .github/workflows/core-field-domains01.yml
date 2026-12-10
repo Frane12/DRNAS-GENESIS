@@ -25,24 +25,35 @@ jobs:
           from pathlib import Path
           from fractions import Fraction as Q
           def row(a,sense="<=",b=0): return dict(a=a,sense=sense,b=b)
-          # x=||nn^T-mm^T||_F^2; y=(n dot m)^2; unit directions.
-          rows=[row(dict(x=1,y=2),"=",2),row(dict(y=-1)),row(dict(y=1),b=1)]
+          # Homogeneous cone: h >= 0; physical normalization h=1.
+          rows=[row(dict(x=1,y=2,h=-2),"="),row(dict(y=-1)),row(dict(y=1,h=-1)),row(dict(h=-1))]
           cases=[("distance_nonnegative",row(dict(x=-1)),"IMPLICATION_PROVED"),
-                 ("distance_at_most_two",row(dict(x=1),b=2),"IMPLICATION_PROVED"),
+                 ("distance_at_most_two",row(dict(x=1,h=-2)),"IMPLICATION_PROVED"),
                  ("forced_alignment",row(dict(x=1)),"IMPLICATION_REFUTED")]
           for name,c,expected in cases:
-              # Homogeneous core format: introduce unit coordinate h fixed at 1.
-              def hom(r):
-                  a=r["a"].copy()
-                  if r["b"]: a["h"]=-r["b"]
-                  return row(a,r["sense"])
-              # Direct affine premises retained; exact negative control in numerical script.
               p=Path("evidence")/(name+".json")
-              p.write_text(json.dumps(dict(schema_version="1.0",action="execute",user_message="Provjeri granice udaljenosti projektora materijalnih osi.",summary="Affine finite projector identity implications, not continuum proof.",assumptions=["Unit axes; squared overlap in [0,1]."],task=dict(kind="ns_lemma",premises=rows,conclusion=c))))
-              with (Path("evidence")/(name+".result.json")).open("w") as out:
-                  subprocess.run(["python","drnas.py","--file",str(p),"--out","evidence/state/"+name,"--seconds","110"],stdout=out,check=True)
-              node=json.loads((Path("evidence")/(name+".result.json")).read_text())["ns_lemma"]
+              p.write_text(json.dumps(dict(schema_version="1.0",action="execute",user_message="Provjeri granice udaljenosti projektora materijalnih osi.",summary="Homogeneous finite projector implications, not continuum proof.",assumptions=["Scaled squared overlap; physical case h=1."],task=dict(kind="ns_lemma",premises=rows,conclusion=c))))
+              dest=Path("evidence")/(name+".result.json")
+              with dest.open("w") as out:
+                  proc=subprocess.run(["python","drnas.py","--file",str(p),"--out","evidence/state/"+name,"--seconds","110"],stdout=out)
+              if proc.returncode:
+                  print(dest.read_text(),flush=True)
+                  proc.check_returncode()
+              node=json.loads(dest.read_text())["ns_lemma"]
               print(name,node["outcome"],flush=True);assert node["outcome"]==expected
+              cert=node["checked_claim"]["certificate"];full=rows+[row({k:str(-Q(v)) for k,v in c["a"].items()},b=-1)]
+              if cert["status"]=="AFFINE_INCONSISTENT":
+                  w=list(map(Q,cert["weights"]));assert len(w)==len(full)
+                  assert all(v>=0 for r,v in zip(full,w) if r["sense"]=="<=")
+                  assert all(sum(v*Q(r["a"].get(k,0)) for r,v in zip(full,w))==0 for k in set().union(*(r["a"] for r in full)))
+                  assert sum(v*Q(r["b"]) for r,v in zip(full,w))<0
+              elif cert["status"]=="AFFINE_FEASIBLE_MODEL":
+                  for r in full:
+                      lhs=sum(Q(v)*Q(cert["point"][k]) for k,v in r["a"].items())
+                      assert (lhs==Q(r["b"]) if r["sense"]=="=" else lhs<=Q(r["b"]))
+                  assert Q(cert["point"]["h"])>0
+              else: raise AssertionError(cert)
+              print("Independent certificate audit PASS")
           PY
       - uses: actions/upload-artifact@v4
         if: always()
