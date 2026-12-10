@@ -1,0 +1,22 @@
+name: CORE AXIS-DEFICIT-EXTENDED01
+on:
+  push:
+    branches: ['research/core-axis-deficit-extended01']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy
+      - run: python research/evidence/core_axis_deficit01/modal_extended.py research/evidence/core_axis_deficit01/pinned_axis.py result --extended --fine --horizon 3
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: extended-deficit
+          path: result/
