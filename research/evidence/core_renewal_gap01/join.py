@@ -58,7 +58,8 @@ def joined(root,panel):
     ts=np.unique(np.r_[a,t[m:]])
     high=np.interp(ts,coarse,2*means[2:].sum(axis=0))-np.interp(ts,t,nu*fine['Q']/z)
     high_prefix=np.r_[0,np.cumsum(.5*(high[1:]+high[:-1])*np.diff(ts))]
-    obs=dict(peak_time=t[h],low_time=a,crossing_grid=tc,first_peak=H,low_Z=z[m],final_Z=z[-1],
+    obs=dict(initial_energy=float(fine['E'][0]),final_energy=float(fine['E'][-1]),final_time=float(b),
+             peak_time=t[h],low_time=a,crossing_grid=tc,first_peak=H,low_Z=z[m],final_Z=z[-1],
              final_over_record=z[-1]/H,refilled_drop=(z[-1]-z[m])/(H-z[m]),
              deficit_log=debt,observed_log_gain=gain,observed_log_record_gain=max(0.,gain-debt),
              fine_tail_at_cross=None if tc is None else float(fine['Qtail'][m+crosses[0]]),

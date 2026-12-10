@@ -60,6 +60,27 @@ Ovo daje i izravno mjerljiv prag. Ako je $M_h=D_h\sqrt{Q_h/2}>0$, definiramo $c_
 
 Jednostavna univerzalna pretpostavka $W_h\le\nu Q$ ima eksplicitan protuprimjer. Za $v=(-1{,}2\sin z,-4\sin x,-4\sin y-4\sin(x+y))$ na jediničnoj periodičnoj skali vrijede $Z/V=409/25$, $Q/V=1218/25$, $W/V=16$ po izravnoj trigonometrijskoj integraciji. Za $u_0(x)=v(3x)$, $K_0=2$ i $\nu=0{,}02$, sav početni rad dolazi iznad reza, $W_h/V=432>\nu Q/V=78{,}9264$. Ovdje je $V=(2\pi)^3$. Kontinuirano rješenje zadržava strogu nejednakost neki početni vremenski interval. Dodatnu provjeru mnogo koncentriranijeg polja daje programski test.
 
+Na $\mathbb R^3$ ta se prepreka može zadržati čak i pri **fiksnoj početnoj energiji**. Uzmimo glatko, kompaktno poduprto bezdivergentno $w$ s $W(w)>0$, primjerice [lokalizacijom eksplicitnog periodičnog polja](../core_record_phase01/KRITERIJ.md). Skaliranje $u_\lambda(x)=\lambda^{3/2}w(\lambda x)$ čuva energiju, a $Z,Q,W$ množi redom s $\lambda^2,\lambda^4,\lambda^{9/2}$. U početnom trenutku $K\le K_0$ pa Bernsteinova procjena daje $|W_\ell|\le C K_0^{3/2}Z^{3/2}=O(\lambda^3)$. Zato
+
+$$
+\frac{W_h(0)-\nu Q(0)}{Z(0)}
+=\lambda^{5/2}\frac{W(w)}{Z(w)}
+-\nu\lambda^2\frac{Q(w)}{Z(w)}+O(\lambda)
+\longrightarrow +\infty.
+$$
+
+Fiksirani su $E(0)$, $\nu$ i $K_0$, dok su početna polja različita. Ovo isključuje uniformnu trenutnu ogradu tog neto rada samo iz navedenih triju brojeva. Razvoj jednoga početnog polja i zbroj kroz cijelo njegovo vrijeme ostaju druga tvrdnja.
+
+Ista prepreka ima vremensku verziju na $\mathbb R^3$. Pomnožimo navedeno polje $w$ dovoljno velikom konstantom $A$ da vrijedi $A^3 W(w)>\nu A^2 Q(w)$. Lokalno glatko rješenje tada neko vrijeme povećava $Z$. Možemo izabrati $b>0$ i $r=Z(b)/Z(0)>1$ na tom prvom rastu. Točna simetrija jednadžbe $u_\lambda(x,t)=\lambda u(\lambda x,\lambda^2t)$ čuva viskoznost i daje
+
+$$
+\frac{Z_\lambda(b/\lambda^2)}{Z_\lambda(0)}=r,\qquad
+E_\lambda(0)-E_\lambda(b/\lambda^2)=
+\frac{E(0)-E(b)}{\lambda}.
+$$
+
+Dakle za taj fiksni relativni porast $r$ ne postoji strogo pozitivna apsolutna cijena u disipiranoj kinetičkoj energiji koja bi vrijedila neovisno o početnom polju i skali. Ova obitelj ima i različite početne energije. Dokaz za jedan zadani početni tok morao bi povezati uzastopne poraste kroz njegovu vlastitu dinamiku.
+
 ## Ako postoji vanjska pobuda
 
 Za dovoljno glatku vanjsku silu $f$ pišemo $J_f=\langle\omega,\nabla\times f\rangle$. U svim logaritmima zamijenimo $Z$ sa $Z+\zeta$ i $H$ sa $H+\zeta$, za fiksno $\zeta>0$. U integrandima nazivnik postaje $Z+\zeta$. Tada $|J_f|/(Z+\zeta)\le\|\nabla\times f\|_2/\sqrt{2\zeta}$, a $|W_\ell|/(Z+\zeta)\le C_*Z$. Za $Z=0$ nulti rad definiramo izravno. Konačan pozitivni rad sile daje

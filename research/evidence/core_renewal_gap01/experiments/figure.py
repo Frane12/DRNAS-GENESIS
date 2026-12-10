@@ -18,8 +18,12 @@ def plot(root):
     for i,nu in enumerate(('02','04')):
         a,b=axes[i]
         cycle=read(root/f'cycle128-{nu}.csv')
-        H=max(r['max_Z_before_first_peak'] for r in cycle)
+        growth=np.asarray([r['W']-float('.'+nu)*r['Q'] for r in cycle])
+        turns=np.flatnonzero((growth[:-1]>0)!=(growth[1:]>0))
+        extrema=[max(cycle[j:j+2],key=lambda row:row['Z']) for j in (turns[0],turns[-1])]
+        H=extrema[0]['Z']
         a.plot([r['t'] for r in cycle],[r['Z']/H for r in cycle],lw=2.3,color='#086b77')
+        a.scatter([r['t'] for r in extrema],[r['Z']/H for r in extrema],s=24,color='#086b77',zorder=3)
         a.set_ylabel(f'ν = 0,{nu}\nZ / prvi vrh')
         r=read(root/f'intervention96-{nu}.csv')
         for case,c,label in [('unchanged','#086b77','Izvorna putanja'),('flip_2_to_4','#bb4d28','Obrat faze, 2 < |k| ≤ 4'),('flip_4_to_8','#70568e','Obrat faze, 4 < |k| ≤ 8')]:
