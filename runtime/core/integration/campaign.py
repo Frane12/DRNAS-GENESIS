@@ -47,6 +47,10 @@ def problem(task, validator):
 def validate(task, validator=None):
     if type(task.get("objective")) is not str or not 0 < len(task["objective"].strip()) <= 1000:
         raise ValueError("A concise research objective is required")
+    if "obligations" in task or "premises" in task:
+        from .ns_obligations import validate_graph
+        validate_graph(task)
+        return
     if not valid_claim(task.get("target_claim")):
         raise ValueError("A certificate claim ID is required")
     seeds, controls = task.get("seeds", []), task.get("controls", [])
@@ -110,10 +114,13 @@ def trial(controller, task, claim, name, work, budget, share, cap):
         return {"status": "PENDING", "input_sha256": digest(task)}
     matching = [item for item in receipt.get("verified_claims", [])
                 if receipt["status"] == "PASS" and item["claim"] == claim]
+    observed = [item["claim"] for item in receipt.get("verified_claims", [])]
+    for attempt in receipt.get("autonomy", {}).get("auxiliary_results", []):
+        observed.extend(item["claim"] for item in attempt["claims"])
     return {
         "status": "TARGET_VERIFIED" if matching else "OPEN",
         "input_sha256": digest(task),
-        "observed_claims": [item["claim"] for item in receipt.get("verified_claims", [])],
+        "observed_claims": list(dict.fromkeys(observed)),
         "matches": [{key: item[key] for key in ("claim", "scope", "verifier", "certificate_sha256")} for item in matching],
         "reason": receipt.get("reason"),
         "result": str(Path(name) / "result.json"),
@@ -123,6 +130,9 @@ def trial(controller, task, claim, name, work, budget, share, cap):
 
 def run(controller, task, work, budget):
     validate(task)
+    if "obligations" in task:
+        from .ns_obligations import run_graph
+        return run_graph(controller, task, work, budget)
     target = task["target_claim"]
     seeds, controls, sweep = task.get("seeds", []), task.get("controls", []), task.get("sweep")
     cap = task.get("per_trial_seconds", 30)

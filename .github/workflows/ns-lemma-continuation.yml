@@ -1,0 +1,96 @@
+name: NS lemma continuation
+on:
+  workflow_run:
+    workflows: ['NS-SAT research orchestrator']
+    types: [completed]
+    branches: [main]
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/ns-lemma-continuation.yml'
+      - 'runtime/developer_kit/examples/ns_transfer_obligations.json'
+      - 'runtime/core/integration/ns_obligations.py'
+  pull_request:
+    paths:
+      - '.github/workflows/ns-lemma-continuation.yml'
+      - 'runtime/developer_kit/examples/ns_transfer_obligations.json'
+      - 'runtime/core/integration/ns_obligations.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ns-lemma-continuation-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  continue:
+    if: >-
+      (github.event_name == 'pull_request' ||
+       (github.ref == 'refs/heads/main' &&
+        (github.event_name != 'workflow_run' ||
+         (github.event.workflow_run.event == 'schedule' &&
+          github.event.workflow_run.conclusion == 'success' &&
+          github.event.workflow_run.head_repository.full_name == github.repository))))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r runtime/requirements.txt
+      - name: Restore checkpoints from the latest eligible main run
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          ids=$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/artifacts" \
+            -f name=ns-lemma-main-checkpoints -F per_page=100 \
+            --jq '.artifacts[] | select(.expired == false and .workflow_run.head_branch == "main") | .workflow_run.id')
+          for id in $ids; do
+            eligible=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id" \
+              --jq '.path == ".github/workflows/ns-lemma-continuation.yml" and .head_repository.full_name == .repository.full_name and (.event == "workflow_run" or .event == "push" or .event == "workflow_dispatch")')
+            if [[ "$eligible" == "true" ]]; then
+              gh run download "$id" --name ns-lemma-main-checkpoints --dir state
+              test -d state/ns_lemmas
+              echo "Restored checkpoints from run $id" >> "$GITHUB_STEP_SUMMARY"
+              break
+            fi
+          done
+      - name: Resume the current graph through the public Core entry point
+        run: |
+          set -euo pipefail
+          python drnas.py --file runtime/developer_kit/examples/ns_transfer_obligations.json \
+            --out state --seconds 240 > result.json
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          result = json.loads(Path("result.json").read_text())
+          graph = result["campaign"]
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+              print(graph["objective"], graph["status"], sep="\n\n", file=summary)
+              for node in graph["obligations"]:
+                  print("-", node["id"], node["outcome"], node.get("question", ""), file=summary)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: success() && github.event_name != 'pull_request'
+        with:
+          name: ns-lemma-main-checkpoints
+          overwrite: true
+          path: |
+            state/ns_lemmas/
+            state/ns_obligations/
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ns-lemma-result
+          overwrite: true
+          path: result.json
+          if-no-files-found: warn

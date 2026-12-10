@@ -61,3 +61,24 @@ Core započinje s negacijom cilja. Homogenost omogućuje da strogo kršenje norm
 Za egzaktno zadano periodičko polje koristi `kind: autonomous`, u `problem` stavi postojeći `navier_stokes` ulaz i dodaj `continue_search: true`. `target_claim` može imenovati traženu potvrdu. Tražilica uvažava izričito ograničenje metode i reda. Bez tog ograničenja isprobava osnovnu rutu i svih 16 registriranih metoda višeg reda. Dovršene neuspješne postupke preskače pri nastavku, a nedovršene raspoređuje nakon manje isprobanih. Ako iscrpi sve podržane metode, slučaj ostaje otvoren za novu metodu.
 
 Oba načina nastavljaju isti formalni zadatak s istim izlaznim direktorijem. Jedan radnik obrađuje zadatak, a stanje se atomski sprema nakon svakog koraka. Poslije prekida ponavlja se samo nedovršena provjera. Za prijenos potrage na drugi stroj prenesi odgovarajući poddirektorij iz `ns_lemmas/` ili `ns_periodic_search/` pod novi izlazni korijen. Certifikat se ponovno provjerava prije objave ishoda. Za širu NS lemu istraživački ciklus mora sačuvati cilj, fizičke pretpostavke i otvorenu analitičku obvezu i kad je pojedinačna pomoćna implikacija riješena ili opovrgnuta.
+
+## Satni nastavak iste dokazne obveze (0.41.20)
+
+`research_campaign` može primiti zajedničke homogene `premises` i uređeni popis
+`obligations`. Svaki čvor ima jedinstveni `id`, mapu `after` s očekivanim
+ishodima prethodnih formalnih čvorova i jedno od polja `conclusion` ili
+`question`. Zaključak pokreće provjeru `ns_lemma`. Pitanje ostaje otvorena
+analitička obveza. Sve formalne provjere koriste izvorne zajedničke premise.
+Ishod roditelja određuje sljedeću granu. Provjereni svjedok ostaje u dosjeu.
+
+Primjer prolazi kroz redovni ulaz:
+`python drnas.py --file runtime/developer_kit/examples/ns_transfer_obligations.json --out state --seconds 240`.
+Pri ponovnom pozivu s istim izlaznim direktorijem Core ponovno provjeri spremljene
+certifikate i nastavlja nedovršene izračune. Svaki uspješan zakazani ciklus
+postojećeg NS-SAT orkestratora na mainu pokreće ovaj nastavak. Prvo pokretanje
+nakon integracije i ručni poziv na mainu koriste isti postupak. Potvrde stanja
+čuvaju se u Actions artefaktu 30 dana. Ako više nema sačuvanog artefakta, Core
+ponovno izvodi zadani graf. Ishod i otvoreno pitanje prikazani su u sažetku posla.
+
+Kad običnom autonomnom zadatku zadaš `target_claim`, pomoćne certifikate možeš
+naći u `autonomy.auxiliary_results`. Traženi cilj ostaje otvoren do vlastite potvrde.
