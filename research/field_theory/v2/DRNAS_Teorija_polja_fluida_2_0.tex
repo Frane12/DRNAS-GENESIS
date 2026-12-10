@@ -374,4 +374,36 @@ P_W,V_W&tlak i viskoznost u $W''$&N_W,K_W,R_W&nelinearnost, kinematika, rezidual
 \end{tabularx}
 \normalsize
 \vfill\note{\textbf{Zaključak.} Teorija 2.0 uspostavlja dosljedan jezik za kolektivnu dinamiku i precizne testove povratne sprege. Neovisna kritična PDE ograda i dokaz globalne regularnosti na $\R^3$ ostaju otvoreni.}
+
+\clearpage
+\section{Dopuna 2.1: energetski sat, gašenje pobude i memorija}
+Za neforsirani glatki nestlačivi tok na $\mathbb R^3$ s konačnom energijom i $\nu>0$, $E_0>0$, definiramo energetski sat
+\[
+ \chi=1-E/E_0,\qquad \chi'=2\nu Z/E_0,\qquad 0\leq\chi\leq1.
+\]
+Na svakom glatkom prefiksu $[s,b]$ vrijedi egzaktno
+\[
+ 2\nu\int_s^b Z(t)\,dt=E(s)-E(b)\leq E(s).
+\]
+Za fiksne apsolutne pragove brzine $a>0$ i vrtložnosti $\lambda>0$, Chebyshevljeva nejednakost daje
+\[
+ |\{|u(s)|>a\}|\leq 2E(s)/a^2,\qquad
+ \int_s^b|\{|\omega(t)|>\lambda\}|\,dt\leq E(s)/(\nu\lambda^2).
+\]
+Ograde vrijede i na torusu uz dosljednu volumsku normalizaciju. Ako $E(s)\to0$, nestaje budući proračun prostorno-vremenske aktivnosti iznad svakog fiksnog praga; to nije točkasta ograda vrtložnosti, niti jamstvo nestanka energije prije mogućeg singularnog vremena. Uz vanjsko napajanje treba vratiti rad sile u bilancu; $\chi$ tada nije nužno monoton.
+
+\subsection{Razdvajanje fizikalnog repa i promjene praga}
+Neka $w=|\omega|$, $L>0$, $v=w/L$, $z=(v-1)_+$, $Y_L=\int z^3$. Za $L(t)=L_0\exp(c E_0\chi/(2\nu))$, $c\geq0$, vrijedi $L'/L=cZ$, $L_0\leq L\leq L_0\exp(cE_0/(2\nu))$. Uz $\Gamma=\xi^TS\xi-\nu|\nabla\xi|^2$ na $w>0$,
+\[
+ Y_L'=3\int z^2v\Gamma-6\nu\int z|\nabla v|^2
+       -3cZ\int z^2v .
+\]
+Prva dva člana čine fizikalnu stopu pri zamrznutom trenutnom pragu, a treći je isključivo promjena normalizacije. Stoga za fiksni $L_0$ treba posebno računati $Y_{L_0}$ na istim poljima, ne poistovjećivati ga sa zamrznutim trenutnim $L$. U diskretnoj Galerkinovoj bilanci dodati projekcijski ostatak. U TAIL03 na $96^3$, $\nu=.04$, od $t=1.30$ do $1.80$ enstrofija raste $46.5060\to51.6661$, dok $Y_L$ pada $.145808\to.0740094$. U 9 od 11 uzoraka fizička stopa pri zamrznutom trenutnom pragu pozitivna je. Ponderirani pozitivni moment iz TAIL01/03 iznosi $.464636574$ i $.464895618$ na $64^3/96^3$ (razlika $.05575\%$), a na $64^3$ s prepolovljenim korakom $.464636590$. To je ohrabrujuća uparena provjera jedne veličine, ne dokaz prostornog limita, globalne ograde ili fizikalnog gašenja. Izvor: \logref{7600200654}{audit TAIL03 i FULL-FEEDBACK07}.
+
+\subsection{Geometrijska memorija nije kinetička energija}
+Za egzaktni periodički shear $u=(e^{-\nu t}\sin y,0,0)$ s volumnim prosjekom vrijedi $E=Z=e^{-2\nu t}/4$. Ako $h=(1-e^{-\nu t})/\nu$, na $y=\pi/2$ prethodno izvedena mjera neusklađenosti je $W=2h^2/9$. Dakle $E\to0$, ali $W\to2/(9\nu^2)$, a ne nuli. Nova računska kontrola ($\nu=.08$, 2048 prostornih uzoraka, trapezni vremenski korak $.005$ do $t=100$) daje $E(100)=2.81338\,10^{-8}$, $\chi(100)=.9999998875$, $W(100)=34.69893$, $\int_0^{100}Z=1.5624999075$ prema egzaktnom $1.5624998242$; maksimalni prostorni defekt enstrofije $3.33\,10^{-16}$. Za $\lambda=.25$ integral aktivnog volumskog udjela iz točnog shear profila numerički je $10.66080$, ispod ograde $50$. Periodička kontrola, ne novi 3D DNS ni univerzalni dokaz. Materijalna memorija može ostati i bez aktivne pobude. Trenutna stopa deformacije i njezina akumulirana geometrija moraju biti odvojene varijable.
+
+\subsection{Prioritet daljnjeg ispitivanja}
+Na istim punim poljima pratiti $E,\chi,Z$, fiksne apsolutne pragove, pomični prag i njegov zaseban član, $W,D_tW,D_t^2W$ te izotropni/devijatorski tlak. U FULL-FEEDBACK07 pri $t=.95$ na $64^3$ tlak daje $-3008.095$, ukupno ubrzanje $-2470.282$, ali $D_tW=+291.602$. Pri $t=1.05$ ukupno ubrzanje opet je pozitivno. Zato se faza kočenja definira znakom ubrzanja, a faza stvarnog smanjenja znakom prve derivacije. Uzorci $.05$ i projekcijska osjetljivost ne dopuštaju zaključak o univerzalnosti. Najprije ponovna analiza dostupnih polja, potom gušći vremenski uzorci i uparena mreža, s unaprijed zadanim pragovima i negativnim kontrolama. Energetski sat i proračunske ograde su izvedeni; nova fizikalna hipoteza o univerzalnom gašenju aktivne koncentracije ostaje otvorena. Globalna regularnost $\mathbb R^3$ ostaje otvorena.
+
 \end{document}
