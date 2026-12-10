@@ -1,0 +1,125 @@
+import os,json
+from pathlib import Path
+import numpy as np
+from scipy import fft
+from scipy.ndimage import map_coordinates
+from scipy.integrate import quad
+# Periodic pilot. Volume averages; not a continuum R3 proof.
+n=int(os.environ["N"]); nu=float(os.environ["NU"]); dt=float(os.environ["DT"]); family=os.environ["FAMILY"]
+out=Path("evidence");out.mkdir(exist_ok=True)
+k=fft.fftfreq(n,1/n); K=np.array(np.meshgrid(k,k,fft.rfftfreq(n,1/n),indexing="ij"))
+q=(K*K).sum(0); safe=np.where(q>0,q,1); mask=np.all(abs(K)<n/3,axis=0)
+def ft(x):return fft.rfftn(x,axes=(-3,-2,-1),workers=2)
+def ir(x):return fft.irfftn(x,s=(n,n,n),axes=(-3,-2,-1),workers=2)
+def proj(x):return (x-K*(K*x).sum(0)/safe)*mask
+def grad(x):return np.stack([ir(1j*K[j]*x) for j in range(3)],axis=-4)
+def dot(a,b):return (a*b).sum(0)
+def avg(x):return float(np.mean(x))
+def sym(A):return (A+A.swapaxes(0,1))/2
+def stress(A,p):
+    return 2*nu*sym(A)-np.eye(3)[:,:,None,None,None]*p
+def contraction(v,A,g):return np.einsum("i...,ij...,j...->...",v,A,g)
+def adv(u,A):return np.einsum("j...,ji...->i...",u,A)
+# grad vector uses A[j,i]=partial_j u_i.
+def dyn(a,b):
+    u=ir(a); A=grad(a); v=adv(u,A); g=grad(b)
+    ah=ft(v)*mask
+    return -proj(ah)-nu*q*a,-ft(dot(u,g))*mask
+def sample(a,b,pos,F):
+    u=ir(a); A=grad(a)
+    coords=(pos%(2*np.pi)).T*n/(2*np.pi)
+    def interp(x):return map_coordinates(x,coords,order=3,mode="grid-wrap",prefilter=True)
+    U=np.stack([interp(x) for x in u],axis=1)
+    G=np.stack([interp(x) for x in A.reshape(9,n,n,n)],axis=1).reshape(-1,3,3).transpose(0,2,1)
+    return U,G@F
+def diagnostics(a,b,t,pos,F):
+    u=ir(a); A=grad(a); S=sym(A); w=ir(b); gw=grad(b)
+    ar,br=dyn(a,b); ud=ir(ar); wd=ir(br)
+    av=adv(u,A); ph=1j*np.sum(K*ft(av)*mask,axis=0)/safe; ph[0,0,0]=0
+    p=ir(ph); gp=grad(ph); lap=ir(-q*a); R=ud+av+gp-nu*lap
+    sig=stress(A,p); diss=2*nu*np.sum(S*S,axis=(0,1))
+    w2=dot(u,u); E=avg(w2)/2
+    ell=.25; G=np.exp(-ell*ell*q/2); vb=ir(a*G); Ab=grad(a*G); Sb=sym(Ab)
+    pb=ir(ph*G); sigb=stress(Ab,pb)
+    tau=np.array([[ir(ft(u[i]*u[j])*G*mask)-vb[i]*vb[j] for j in range(3)] for i in range(3)])
+    Pi=-np.sum(Sb*tau,axis=(0,1)); db=2*nu*np.sum(Sb*Sb,axis=(0,1))
+    # Divergence of resolved subgrid stress, with actual discrete derivatives.
+    divtau=np.stack([sum(ir(1j*K[j]*ft(tau[i,j])) for j in range(3)) for i in range(3)])
+    vbd=ir(ar*G)
+    Rb=vbd+adv(vb,Ab)+grad(ph*G)-nu*ir(-q*a*G)+divtau
+    regions=[]
+    for wi,gi,wdi in [(w,gw,wd),(1-w,-gw,-wd)]:
+        mass=avg(wi); assert mass>0
+        c=np.array([avg(wi*v)/mass for v in u]); v=u-c[:,None,None,None]
+        ei=.5*avg(wi*dot(v,v)); Dt=wdi+dot(u,gi)
+        pressure=avg(p*dot(v,gi)); visc=-2*nu*avg(contraction(v,S,gi))
+        loss=avg(wi*diss); material=.5*avg(dot(v,v)*Dt); residual=avg(wi*dot(v,R))
+        edirect=avg(wi*dot(v,ud))+.5*avg(wdi*dot(v,v))
+        closure=edirect-(pressure+visc-loss+material+residual)
+        eb=.5*dot(vb,vb)
+        fd=avg(wi*dot(vb,vbd))+avg(wdi*eb)
+        fboundary=-avg(contraction(vb,sigb-tau,gi))
+        fmaterial=avg(eb*(wdi+dot(vb,gi)))
+        fpi=avg(wi*Pi); floss=avg(wi*db); fres=avg(wi*dot(vb,Rb))
+        fclosure=fd-(fboundary+fmaterial-fpi-floss+fres)
+        regions.append(dict(mass=mass,c=c.tolist(),internal=ei,center=.5*mass*float(c@c),pressure=pressure,viscous_boundary=visc,dis=loss,material_correction=material,projection=residual,edot=edirect,closure=closure,filtered_energy=avg(wi*eb),filtered_dot=fd,filtered_boundary=fboundary,filtered_material=fmaterial,flux=fpi,filtered_dis=floss,filtered_projection=fres,filtered_closure=fclosure))
+    # Fixed positive smooth partition, transport residual explicitly kept.
+    omega=np.stack([A[1,2]-A[2,1],A[2,0]-A[0,2],A[0,1]-A[1,0]])
+    Z=.5*avg(dot(omega,omega))
+    csum=sum(r["internal"]+r["center"] for r in regions)
+    scale=max(1.,max(abs(r["edot"])+abs(r["filtered_dot"]) for r in regions))
+    # Quadrature/product aliasing is measurable; fail rather than discard.
+    assert abs(csum-E)<1e-10*max(1.,E)
+    assert max(abs(r["closure"]) for r in regions)<1e-7*scale
+    # filtered products include a discrete product-rule defect; record separately.
+    qtail=np.sum(np.abs(a)**2*q*q*(q>=(n/4)**2)*rw)/max(np.sum(np.abs(a)**2*q*q*rw),1e-30)
+    coords=(pos%(2*np.pi)).T*n/(2*np.pi)
+    def ip(x):return map_coordinates(x,coords,order=3,mode="grid-wrap")
+    ss=np.stack([ip(x) for x in S.reshape(9,n,n,n)],1).reshape(-1,3,3)
+    hh=grad(ft(gp)); hp=np.stack([ip(x) for x in hh.reshape(9,n,n,n)],1).reshape(-1,3,3)
+    ww=np.stack([ip(x) for x in omega],1); xi=ww/np.maximum(np.linalg.norm(ww,axis=1,keepdims=True),1e-30)
+    d=F[:,:,0]; d=d/np.linalg.norm(d,axis=1,keepdims=True)
+    row=dict(t=t,E=E,Z=Z,Qtail=float(qtail),wmin=float(w.min()),wmax=float(w.max()),decomp_error=csum-E,transport_residual=float(np.sqrt(avg((wd+dot(u,gw))**2))),det_error=float(np.max(abs(np.linalg.det(F)-1))),regions=regions,
+        particles=dict(position=pos.tolist(),F=F.tolist(),strain=ss.tolist(),pressure_hessian=hp.tolist(),omega=ww.tolist(),line_axis=d.tolist(),vortex_axis=xi.tolist()))
+    print("sample",t,"E",E,"Z",Z,"Qtail",qtail,"deterr",row["det_error"],"wminmax",row["wmin"],row["wmax"],"closure",max(abs(r["closure"]) for r in regions),flush=True)
+    return row
+# Exact shear test from the PDF, per transverse area, in viscous time.
+def shear_check():
+    a=.5
+    def v(y,t):return np.exp(-t)*np.sin(y)-np.exp(-9*t)*np.sin(3*y)/3
+    def vy(y,t):return np.exp(-t)*np.cos(y)-np.exp(-9*t)*np.cos(3*y)
+    def vt(y,t):return -np.exp(-t)*np.sin(y)+3*np.exp(-9*t)*np.sin(3*y)
+    rows=[]
+    for t in (0.,.1,.24868,.5):
+        e=quad(lambda y:v(y,t)**2/2,-a,a)[0]; rate=quad(lambda y:v(y,t)*vt(y,t),-a,a)[0]
+        work=v(a,t)*vy(a,t)-v(-a,t)*vy(-a,t); loss=quad(lambda y:vy(y,t)**2,-a,a)[0]
+        assert abs(rate-work+loss)<1e-11
+        rows.append(dict(t=t,energy=e,rate=rate,work=work,loss=loss))
+    assert rows[0]["rate"]>0
+    (out/"exact_shear.json").write_text(json.dumps(rows,indent=2))
+    print("PDF exact shear control PASS",rows[0],flush=True)
+shear_check()
+x=2*np.pi*np.arange(n)/n
+u=np.zeros((3,n,n,n))
+if family=="shear":
+    u[0]=(np.sin(x)-np.sin(3*x)/3)[None,:,None]
+else:
+    u[0]=-1.2*np.sin(x)[None,None,:];u[1]=-4*np.sin(x)[:,None,None];u[2]=-4*np.sin(x)[None,:,None]-4*np.sin(x[:,None]+x[None,:])[:,:,None]
+a=proj(ft(u)); del u
+w=.5+.15*np.cos(x)[:,None,None]+.1*np.cos(x)[None,:,None]+np.zeros((n,n,n))
+b=ft(w)*mask
+rng=np.random.default_rng(20261210); pos=rng.uniform(0,2*np.pi,(64,3)); F=np.tile(np.eye(3),(64,1,1))
+rw=np.ones(n//2+1);rw[1:-1]=2
+T=.1 if family=="shear" else 1.5;steps=round(T/dt);stride=max(1,round(.05/dt));rows=[]
+for j in range(steps+1):
+    if j%stride==0 or j==steps:rows.append(diagnostics(a,b,j*dt,pos,F))
+    if j==steps:break
+    a1,b1=dyn(a,b); p1,f1=sample(a,b,pos,F)
+    a2,b2=dyn(a+dt*a1/2,b+dt*b1/2);p2,f2=sample(a+dt*a1/2,b+dt*b1/2,pos+dt*p1/2,F+dt*f1/2)
+    a3,b3=dyn(a+dt*a2/2,b+dt*b2/2);p3,f3=sample(a+dt*a2/2,b+dt*b2/2,pos+dt*p2/2,F+dt*f2/2)
+    a4,b4=dyn(a+dt*a3,b+dt*b3);p4,f4=sample(a+dt*a3,b+dt*b3,pos+dt*p3,F+dt*f3)
+    a=proj(a+dt*(a1+2*a2+2*a3+a4)/6);b=(b+dt*(b1+2*b2+2*b3+b4)/6)*mask
+    pos=(pos+dt*(p1+2*p2+2*p3+p4)/6)%(2*np.pi); F+=dt*(f1+2*f2+2*f3+f4)/6
+    assert np.isfinite(a).all() and np.isfinite(F).all()
+(out/"trace.json").write_text(json.dumps(rows))
+print(json.dumps(dict(n=n,nu=nu,dt=dt,family=family,samples=len(rows),maxQtail=max(r["Qtail"] for r in rows),maxdet=max(r["det_error"] for r in rows),min_weight=min(r["wmin"] for r in rows),max_weight=max(r["wmax"] for r in rows),max_filtered_defect=max(abs(p["filtered_closure"]) for r in rows for p in r["regions"]),scope="periodic pilot; filtered closure defect explicitly measured; R3 UNKNOWN")),flush=True)
