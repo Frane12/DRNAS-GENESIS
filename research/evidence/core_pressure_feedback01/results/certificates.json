@@ -1,0 +1,246 @@
+{
+  "pressure_sign_only": {
+    "input.json": {
+      "schema_version": "1.0",
+      "action": "execute",
+      "summary": "pressure_sign_only",
+      "user_message": "Provjeri bilancu proizvodnje enstrofije.",
+      "assumptions": [
+        "Fizikalni \u010dlanovi i funkcionalne ocjene izvedeni su odvojeno."
+      ],
+      "task": {
+        "kind": "ns_lemma",
+        "premises": [
+          {
+            "a": {
+              "net": 1,
+              "zw": -1,
+              "geom": -1,
+              "pressure": 1,
+              "visc": -1
+            },
+            "sense": "=",
+            "b": 0
+          },
+          {
+            "a": {
+              "pressure": -1
+            },
+            "sense": "<=",
+            "b": 0
+          },
+          {
+            "a": {
+              "visc": 1
+            },
+            "sense": "<=",
+            "b": 0
+          },
+          {
+            "a": {
+              "zw": 1,
+              "allow": -1
+            },
+            "sense": "<=",
+            "b": 0
+          }
+        ],
+        "conclusion": {
+          "a": {
+            "net": 1,
+            "allow": -1
+          },
+          "sense": "<=",
+          "b": 0
+        }
+      }
+    },
+    "certificate.json": {
+      "task_sha256": "78bd29f2d9a182c4d1064379e297fe2f7c1838d1ea1024447eac717acb2ff69e",
+      "status": "AFFINE_FEASIBLE_MODEL",
+      "point": {
+        "allow": "0",
+        "geom": "1",
+        "net": "1",
+        "pressure": "0",
+        "visc": "0",
+        "zw": "0"
+      }
+    }
+  },
+  "coupled_budget": {
+    "input.json": {
+      "schema_version": "1.0",
+      "action": "execute",
+      "summary": "coupled_budget",
+      "user_message": "Provjeri bilancu proizvodnje enstrofije.",
+      "assumptions": [
+        "Fizikalni \u010dlanovi i funkcionalne ocjene izvedeni su odvojeno."
+      ],
+      "task": {
+        "kind": "ns_lemma",
+        "premises": [
+          {
+            "a": {
+              "net": 1,
+              "zw": -1,
+              "geom": -1,
+              "pressure": 1,
+              "visc": -1
+            },
+            "sense": "=",
+            "b": 0
+          },
+          {
+            "a": {
+              "zw": 1,
+              "geom": 1,
+              "pressure": -1,
+              "visc": 1,
+              "allow": -1
+            },
+            "sense": "<=",
+            "b": 0
+          }
+        ],
+        "conclusion": {
+          "a": {
+            "net": 1,
+            "allow": -1
+          },
+          "sense": "<=",
+          "b": 0
+        }
+      }
+    },
+    "certificate.json": {
+      "task_sha256": "155db45025002aaa7e1e3d62a1fdd02c5d4efef20b0fa995766a43993b3f746c",
+      "status": "AFFINE_INCONSISTENT",
+      "source_sha256": "f59b2f12c34ae9be12597bbd26581d5d5ba6a7fe1cf7c8d359c5722bfe255197",
+      "weights": [
+        "1/3",
+        "1/3",
+        "1/3"
+      ]
+    }
+  },
+  "missing_geometry": {
+    "input.json": {
+      "schema_version": "1.0",
+      "action": "execute",
+      "summary": "missing_geometry",
+      "user_message": "Provjeri bilancu proizvodnje enstrofije.",
+      "assumptions": [
+        "Fizikalni \u010dlanovi i funkcionalne ocjene izvedeni su odvojeno."
+      ],
+      "task": {
+        "kind": "ns_lemma",
+        "premises": [
+          {
+            "a": {
+              "Z": 1,
+              "Z0": -1,
+              "diss": 1,
+              "work": -1
+            },
+            "sense": "=",
+            "b": 0
+          },
+          {
+            "a": {
+              "allowed": 1,
+              "budget": -1
+            },
+            "sense": "<=",
+            "b": 0
+          }
+        ],
+        "conclusion": {
+          "a": {
+            "Z": 1,
+            "diss": 1,
+            "Z0": -1,
+            "budget": -1
+          },
+          "sense": "<=",
+          "b": 0
+        }
+      }
+    },
+    "certificate.json": {
+      "task_sha256": "f07279a7ec6d127b3a18397bb78c928e3a657b1c8fa422ec38d60b1696eb3baf",
+      "status": "AFFINE_FEASIBLE_MODEL",
+      "point": {
+        "Z": "0",
+        "Z0": "0",
+        "allowed": "-1",
+        "budget": "-1",
+        "diss": "0",
+        "work": "0"
+      }
+    }
+  },
+  "control_uniform": {
+    "input.json": {
+      "schema_version": "1.0",
+      "action": "execute",
+      "summary": "control_uniform",
+      "user_message": "Provjeri bilancu proizvodnje enstrofije.",
+      "assumptions": [
+        "Fizikalni \u010dlanovi i funkcionalne ocjene izvedeni su odvojeno."
+      ],
+      "task": {
+        "kind": "ns_lemma",
+        "premises": [
+          {
+            "a": {
+              "Z": 1,
+              "Z0": -1,
+              "diss": 1,
+              "work": -1
+            },
+            "sense": "=",
+            "b": 0
+          },
+          {
+            "a": {
+              "work": 1,
+              "allowed": -1
+            },
+            "sense": "<=",
+            "b": 0
+          },
+          {
+            "a": {
+              "allowed": 1,
+              "budget": -1
+            },
+            "sense": "<=",
+            "b": 0
+          }
+        ],
+        "conclusion": {
+          "a": {
+            "Z": 1,
+            "diss": 1,
+            "Z0": -1,
+            "budget": -1
+          },
+          "sense": "<=",
+          "b": 0
+        }
+      }
+    },
+    "certificate.json": {
+      "task_sha256": "b375cd24c2cf3f0a4ae8fb9a8e3a3b620be3f2906fef7e8306448b21450bbbb4",
+      "status": "AFFINE_INCONSISTENT",
+      "source_sha256": "af74338c8fcaa3129c578973658f0539d64078fef09b807cca4df5c1f14c499c",
+      "weights": [
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4"
+      ]
+    }
+  }
+}
