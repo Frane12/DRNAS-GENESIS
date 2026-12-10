@@ -1,0 +1,84 @@
+name: CORE FIELD-DOMAINS01
+on:
+  push:
+    branches: [research/core-field-domains01-20261210]
+    paths: ['.github/workflows/core-field-domains01.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r runtime/requirements.txt
+      - name: Native projector distance implications
+        run: |
+          mkdir -p evidence
+          python - <<'PY'
+          import json,subprocess
+          from pathlib import Path
+          from fractions import Fraction as Q
+          def row(a,sense="<=",b=0): return dict(a=a,sense=sense,b=b)
+          # x=||nn^T-mm^T||_F^2; y=(n dot m)^2; unit directions.
+          rows=[row(dict(x=1,y=2),"=",2),row(dict(y=-1)),row(dict(y=1),b=1)]
+          cases=[("distance_nonnegative",row(dict(x=-1)),"IMPLICATION_PROVED"),
+                 ("distance_at_most_two",row(dict(x=1),b=2),"IMPLICATION_PROVED"),
+                 ("forced_alignment",row(dict(x=1)),"IMPLICATION_REFUTED")]
+          for name,c,expected in cases:
+              # Homogeneous core format: introduce unit coordinate h fixed at 1.
+              def hom(r):
+                  a=r["a"].copy()
+                  if r["b"]: a["h"]=-r["b"]
+                  return row(a,r["sense"])
+              # Direct affine premises retained; exact negative control in numerical script.
+              p=Path("evidence")/(name+".json")
+              p.write_text(json.dumps(dict(schema_version="1.0",action="execute",user_message="Provjeri granice udaljenosti projektora materijalnih osi.",summary="Affine finite projector identity implications, not continuum proof.",assumptions=["Unit axes; squared overlap in [0,1]."],task=dict(kind="ns_lemma",premises=rows,conclusion=c))))
+              with (Path("evidence")/(name+".result.json")).open("w") as out:
+                  subprocess.run(["python","drnas.py","--file",str(p),"--out","evidence/state/"+name,"--seconds","110"],stdout=out,check=True)
+              node=json.loads((Path("evidence")/(name+".result.json")).read_text())["ns_lemma"]
+              print(name,node["outcome"],flush=True);assert node["outcome"]==expected
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: domains-native
+          path: evidence/
+  numerical:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - {n: 24, m: 12, nu: '0.04', dt: '0.002', family: shear}
+          - {n: 32, m: 12, nu: '0.04', dt: '0.002', family: reference}
+          - {n: 32, m: 24, nu: '0.04', dt: '0.002', family: reference}
+          - {n: 48, m: 24, nu: '0.04', dt: '0.001', family: reference}
+          - {n: 48, m: 24, nu: '0.02', dt: '0.001', family: perturbed}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy scipy
+      - run: python research/evidence/core_field_domains01/run.py
+        env:
+          N: ${{ matrix.n }}
+          M: ${{ matrix.m }}
+          NU: ${{ matrix.nu }}
+          DT: ${{ matrix.dt }}
+          FAMILY: ${{ matrix.family }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: domains-${{ matrix.n }}-${{ matrix.m }}-${{ matrix.nu }}-${{ matrix.family }}
+          path: evidence/
