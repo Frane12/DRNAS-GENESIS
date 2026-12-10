@@ -1,7 +1,7 @@
-name: CORE FIELD-ASYMMETRY02 — center and internal energy
+name: CORE FIELD-NETWORK03 — three-region pair stress exchange
 on:
   push:
-    branches: [research/core-field-asymmetry02-20261210]
+    branches: [research/core-field-network03-20261210]
     paths: ['.github/workflows/core-field-coupling01.yml', 'research/evidence/core_field_coupling01/run.py']
 permissions:
   contents: read
@@ -50,5 +50,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: asymmetry-${{ matrix.n }}-${{ matrix.nu }}-${{ matrix.dt }}
+          name: network-${{ matrix.n }}-${{ matrix.nu }}-${{ matrix.dt }}
           path: evidence/
