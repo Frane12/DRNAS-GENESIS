@@ -1,0 +1,79 @@
+name: FIELD NATIVE01 — document 349 and FT2-116
+on:
+  push:
+    branches: [research/core-field-native01-20261210]
+    paths: ['.github/workflows/field-native01.yml']
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          lfs: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r runtime/requirements.txt
+      - name: Native Core and independent rational audit
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          git rev-parse HEAD > evidence/head.txt
+          sha256sum runtime/core/bin/drnas-core > evidence/native.sha256
+          python - <<'PY'
+          import json, subprocess
+          from fractions import Fraction as Q
+          from pathlib import Path
+          out=Path("evidence");out.mkdir(exist_ok=True)
+          original="{\"schema_version\":\"1.0\",\"action\":\"execute\",\"user_message\":\"Konačna provjera lokalne ograde kumulativnog rasta vrtložnosti.\",\"summary\":\"Uvjetna algebra iz zakrivljenosti i negativnog dijela rezerve Θ.\",\"assumptions\":[\"g=Γ(1-q)≥0 na istoj glatkoj grani maksimuma uz K>0, Γ>0, 0<q≤1.\",\"d=2κg i κ≥1/3 daju 2g−3d≤0. h=(log q)′=Θ+d.\",\"m≥max(−Θ,0). Premise su konačne algebraičke obveze. Njihova apriorna PDE kontrola je otvorena.\"],\"task\":{\"kind\":\"research_campaign\",\"objective\":\"Provjeriti točkastu nejednakost i zadržati otvorenu cijenu svih epizoda.\",\"premises\":[{\"a\":{\"g\":-1},\"sense\":\"<=\",\"b\":0},{\"a\":{\"g\":2,\"d\":-3},\"sense\":\"<=\",\"b\":0},{\"a\":{\"theta\":1,\"d\":1,\"h\":-1},\"sense\":\"=\",\"b\":0},{\"a\":{\"m\":-1},\"sense\":\"<=\",\"b\":0},{\"a\":{\"m\":-1,\"theta\":-1},\"sense\":\"<=\",\"b\":0}],\"obligations\":[{\"id\":\"local_growth_budget\",\"after\":{},\"conclusion\":{\"a\":{\"g\":2,\"h\":-3,\"m\":-3},\"sense\":\"<=\",\"b\":0}},{\"id\":\"omit_negative_reserve\",\"after\":{},\"conclusion\":{\"a\":{\"g\":2,\"h\":-3},\"sense\":\"<=\",\"b\":0}},{\"id\":\"all_episode_costs\",\"after\":{\"local_growth_budget\":\"IMPLICATION_PROVED\"},\"question\":\"Na istoj proizvoljnoj neforsiranoj NS putanji u R3 ogradi zbroj [log(1/q(a))+integral Θ_minus]/(2κ0) svih epizoda, uz promjene dominantne grane i degenerirane vrhove. Pozitivni znaci na uzorcima nisu dokaz postojanosti.\"}]}}"
+          proposal=json.loads(original)
+          def row(a,sense="<=",b=0): return dict(a=a,sense=sense,b=b)
+          def lhs(r,pt): return sum(Q(a)*Q(pt[k]) for k,a in r["a"].items())
+          def holds(r,pt): return lhs(r,pt)==Q(r["b"]) if r["sense"]=="=" else lhs(r,pt)<=Q(r["b"])
+          # Homogeneous abstractions: iso=2hW; dev and full pressure acceleration.
+          # FT2-116: if iso<=0 and dev<=0, full<=0. Neither sign alone suffices.
+          prs=[row({"p":1,"d":-1,"i":-1},"=")]
+          cases=[("document349",proposal,{"local_growth_budget":"IMPLICATION_PROVED","omit_negative_reserve":"IMPLICATION_REFUTED","all_episode_costs":"OPEN_ANALYTIC"})]
+          for name,rows,conclusion,expected in [
+          ("FT2_116_joint",prs+[row({"i":1}),row({"d":1})],row({"p":1}),"IMPLICATION_PROVED"),
+          ("FT2_116_iso_only",prs+[row({"i":1})],row({"p":1}),"IMPLICATION_REFUTED"),
+          ("FT2_116_dev_only",prs+[row({"d":1})],row({"p":1}),"IMPLICATION_REFUTED")]:
+           cases.append((name,{"schema_version":"1.0","action":"execute","user_message":"Provjeri konačnu predznačnu implikaciju FT2-116","summary":"Afina apstrakcija, ne NS dokaz","assumptions":["p=d+i, i=2hW; ne tvrdi se realizabilnost svakog afinog modela kao NS putanje"],"task":{"kind":"research_campaign","objective":name,"premises":rows,"obligations":[{"id":"gate","after":{},"conclusion":conclusion}]}},{"gate":expected}))
+          for name,req,expected in cases:
+           path=out/(name+".json");path.write_text(json.dumps(req,ensure_ascii=False,indent=2))
+           with (out/(name+".result.json")).open("w") as stream:
+            subprocess.run(["python","drnas.py","--file",str(path),"--out",str(out/"state"/name),"--seconds","180"],stdout=stream,check=True)
+           result=json.loads((out/(name+".result.json")).read_text())["campaign"]
+           assert result["continuum_R3"]=="UNKNOWN"
+           actual={o["id"]:o["outcome"] for o in result["obligations"]}
+           print(name,actual,flush=True)
+           assert actual==expected
+           rows=req["task"]["premises"]
+           for node in result["obligations"]:
+            if node["outcome"]=="OPEN_ANALYTIC":continue
+            conclusion=next(o["conclusion"] for o in req["task"]["obligations"] if o["id"]==node["id"])
+            cert=node["checked_claim"]["certificate"]
+            full=rows+[row({k:str(-Q(v)) for k,v in conclusion["a"].items()},b=-1)]
+            if cert["status"]=="AFFINE_INCONSISTENT":
+             weights=list(map(Q,cert["weights"]))
+             assert len(weights)==len(full)
+             assert all(w>=0 for r,w in zip(full,weights) if r["sense"]=="<=")
+             names=set().union(*(set(r["a"]) for r in full))
+             assert all(sum(w*Q(r["a"].get(k,0)) for w,r in zip(weights,full))==0 for k in names)
+             assert sum(w*Q(r["b"]) for w,r in zip(weights,full))<0
+            elif cert["status"]=="AFFINE_FEASIBLE_MODEL":
+             assert all(holds(r,cert["point"]) for r in full)
+            else:raise AssertionError(cert)
+            print(name,node["id"],"independent Fraction audit PASS",flush=True)
+          
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: field-native01-audit
+          path: evidence/
+          retention-days: 30
