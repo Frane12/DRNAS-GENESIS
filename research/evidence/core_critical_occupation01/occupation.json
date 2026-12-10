@@ -1,0 +1,261 @@
+{
+  "schema_version": "1.0",
+  "action": "execute",
+  "user_message": "Provjeri ogradu dijadske opasne okupacije i negativnu parabolicku kontrolu.",
+  "summary": "Konačna točna apstrakcija vremena provedenog iznad praga.",
+  "assumptions": [
+    "For K_i=2^i in normalized units, partition time by highest active cut j. t_j is duration, z_j integral of normalized enstrophy D=64 C^2 Z/nu^2 on that partition. K_j t_j<=z_j; a_i is total active duration at cut i, a_i<=sum_{j>=i}t_j. Nonnegative. No PDE proof from finite certificate."
+  ],
+  "task": {
+    "kind": "research_campaign",
+    "objective": "Derive summed occupation from a scale threshold; test missing parabolic power.",
+    "premises": [
+      {
+        "a": {
+          "a0": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "t0": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "z0": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "t0": 1,
+          "z0": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "a0": 1,
+          "t0": -1,
+          "t1": -1,
+          "t2": -1,
+          "t3": -1,
+          "t4": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "a1": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "t1": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "z1": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "t1": 2,
+          "z1": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "a1": 1,
+          "t1": -1,
+          "t2": -1,
+          "t3": -1,
+          "t4": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "a2": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "t2": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "z2": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "t2": 4,
+          "z2": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "a2": 1,
+          "t2": -1,
+          "t3": -1,
+          "t4": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "a3": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "t3": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "z3": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "t3": 8,
+          "z3": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "a3": 1,
+          "t3": -1,
+          "t4": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "a4": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "t4": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "z4": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "t4": 16,
+          "z4": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "a4": 1,
+          "t4": -1
+        },
+        "sense": "<=",
+        "b": 0
+      }
+    ],
+    "per_trial_seconds": 90,
+    "obligations": [
+      {
+        "id": "weighted_time",
+        "after": {},
+        "conclusion": {
+          "a": {
+            "a0": 1,
+            "a1": 2,
+            "a2": 4,
+            "a3": 8,
+            "a4": 16,
+            "z0": -2,
+            "z1": -2,
+            "z2": -2,
+            "z3": -2,
+            "z4": -2
+          },
+          "sense": "<=",
+          "b": 0
+        }
+      },
+      {
+        "id": "parabolic_control",
+        "after": {},
+        "conclusion": {
+          "a": {
+            "a0": 1,
+            "a1": 4,
+            "a2": 16,
+            "a3": 64,
+            "a4": 256,
+            "z0": -2,
+            "z1": -2,
+            "z2": -2,
+            "z3": -2,
+            "z4": -2
+          },
+          "sense": "<=",
+          "b": 0
+        }
+      },
+      {
+        "id": "dynamic_gap_R3",
+        "after": {
+          "weighted_time": "IMPLICATION_PROVED",
+          "parabolic_control": "IMPLICATION_REFUTED"
+        },
+        "question": "Prove an improved parabolic occupation or a sufficient weighted actual signed transfer excess bound from the same R3 trajectory, not arbitrary scalar time bins. Numerical occupation is not continuum proof."
+      }
+    ]
+  }
+}
