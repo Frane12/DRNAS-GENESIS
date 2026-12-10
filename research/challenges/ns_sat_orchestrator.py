@@ -13,10 +13,13 @@ def digest(p):
     with p.open("rb") as f:
         for chunk in iter(lambda: f.read(1024*1024), b""): h.update(chunk)
     return h.hexdigest()
+def dimacs(clauses):
+    rows = (" ".join(map(str, row)) + " 0\n" for row in clauses)
+    return f"p cnf {len(REG)} {len(clauses)}\n" + "".join(rows)
+
 def solve(out, label, clauses):
     src, cert = out/(label+".cnf"), out/(label+".cert")
-    src.write_text("p cnf %d %d\n" % (len(REG), len(clauses)) +
-                   "".join(" ".join(map(str,c))+" 0\n" for c in clauses))
+    src.write_text(dimacs(clauses))
     p = subprocess.run([sys.executable, str(ROOT/"runtime/core/run.py"),str(src),str(cert),
                         "--seconds","10","--audit-seconds","15"],
                        capture_output=True,text=True,timeout=40)
@@ -29,15 +32,21 @@ def solve(out, label, clauses):
 def onehot():
     return [list(range(1,len(REG)+1))]+[[-i,-j] for i,j in itertools.combinations(range(1,len(REG)+1),2)]
 def load_state(prior):
-    if not prior: return {k:0 for k in IDS}
-    data=json.loads(prior.read_text())
+    data = json.loads(prior.read_text()) if prior else {"attempts": {}}
     counts=data["attempts"]
     if not isinstance(counts,dict) or any(type(v) is not int or v<0 for v in counts.values()):
         raise ValueError("invalid scheduling ledger")
-    return {k:counts.get(k,0) for k in IDS}
+    receipts = data.get("research_receipts", {})
+    if not isinstance(receipts, dict):
+        raise ValueError("invalid research receipt index")
+    # Old ledgers lack receipts. Only carry observations for the same source.
+    receipts = {w["id"]: receipts[w["id"]] for w in REG
+                if isinstance(receipts.get(w["id"]), dict)
+                and receipts[w["id"]].get("source_revision") == w["sha"]}
+    return {k:counts.get(k,0) for k in IDS}, receipts
 def plan(a):
     out=a.out.resolve();out.mkdir(parents=True,exist_ok=False)
-    counts=load_state(a.prior)
+    counts,receipts=load_state(a.prior)
     # A contradictory control must be independently rejected by native CORE.
     status,_=solve(out,"negative_control",onehot()+[[1],[-1]])
     if status!="UNSAT": raise RuntimeError("negative control failed")
@@ -60,7 +69,7 @@ def plan(a):
     if len(chosen)!=1 or chosen[0] not in tier: raise RuntimeError("model violates policy")
     w=REG[chosen[0]-1]
     result={"schema":1,"worker":w,"attempts":counts,"eligible":[IDS[i-1] for i in tier],
-            "selection":"AUDITED_NATIVE_SAT","sequence_phase":phase,"cnf_sha256":digest(out/"selection.cnf"),
+            "research_receipts":receipts,"selection":"AUDITED_NATIVE_SAT","sequence_phase":phase,"cnf_sha256":digest(out/"selection.cnf"),
             "certificate_sha256":digest(cert),"scope":"scheduler only",
             "universal_regularity":"UNKNOWN"}
     dump(out/"plan.json",result)
@@ -80,7 +89,7 @@ def execute(a):
     if data.get("sequence_phase") is not None:
         phase,tier=sequence11.sequence_pool(REG,data["attempts"])
         clauses=onehot()+[[-i] for i in range(1,len(REG)+1) if i not in tier]
-        expected="p cnf %d %d\n"%(len(REG),len(clauses))+"".join(" ".join(map(str,c))+" 0\n" for c in clauses)
+        expected=dimacs(clauses)
         if phase!=data["sequence_phase"] or data["eligible"]!=[IDS[i-1] for i in tier] or (out/"selection.cnf").read_text()!=expected:
             raise ValueError("sequence decision does not match the reviewed policy")
     # Replay the native SAT proof through the independent verifier before executing.
@@ -104,8 +113,11 @@ def execute(a):
         elif w["deps"] in ("numeric","numeric-exact"):
             call([sys.executable,"-m","pip","install","numpy==2.3.5","scipy==1.17.0"]+
                  (["gmpy2"] if w["deps"]=="numeric-exact" else []),600,"deps.log")
+        elif w["deps"] == "sympy":
+            call([sys.executable, "-m", "pip", "install", "sympy==1.14.0"], 600, "deps.log")
         if w["native"]: call(["bash","runtime/core/build.sh"],600,"build.log")
-        call([sys.executable,*w["args"]],w["seconds"],"worker.log")
+        interpreter = "node" if w["args"][0].endswith(".js") else sys.executable
+        call([interpreter,*w["args"]],w["seconds"],"worker.log")
         state["worker_status"]="EXECUTED_RESEARCH"
     except subprocess.TimeoutExpired: state["worker_status"]="TIMEOUT"
     except subprocess.CalledProcessError as e: state.update(worker_status="ERROR",returncode=e.returncode)
@@ -117,16 +129,95 @@ def execute(a):
             elif p.is_dir(): shutil.copytree(p,ev/p.name,dirs_exist_ok=True)
         for p in sorted(ev.rglob("*")):
             if p.is_file(): state["artifacts"].append({"path":str(p.relative_to(out)),"sha256":digest(p)})
-        dump(out/"communication.json",sequence11.research_message(REG,w,state))
+        message = sequence11.research_message(REG, w, state)
+        dump(out/"communication.json", message)
+        receipts = data.get("research_receipts", {}).copy()
+        log = out / "worker.log"
+        receipts[w["id"]] = {
+            "source_revision": head, "execution_status": state["worker_status"],
+            "communication_sha256": digest(out/"communication.json"),
+            "log_sha256": digest(log) if log.is_file() else None,
+            "actions_run": os.environ.get("GITHUB_RUN_ID"),
+            "actions_attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
+        }
+        state["research_receipts"] = receipts
+        phases = sequence11.manifest(REG)
+        entrypoints = {entry["args"][0] for entry in REG}
+        tracked = subprocess.check_output(
+            ["git", "ls-files", "--", "research/challenges/ns*.py",
+             "research/challenges/ns*.js", "research/challenges/irs*.py",
+             "research/challenges/irs*.js", "research/navier_stokes/*.py",
+             "research/navier_stokes/*.js"], cwd=ROOT, text=True).splitlines()
+        dump(out/"joint-research.json", {
+            "coordination_issue": "https://github.com/Frane12/DRNAS-GENESIS/issues/291",
+            "obligation": "Bound critical feeding for all potential terminal centres on one unforced R3 trajectory",
+            "routes": [{"id": route["id"], "scope": route["scope"],
+                        "phase": phases[route["id"]], "source_revision": route["sha"],
+                        "last_observation": receipts.get(route["id"])} for route in REG],
+            "other_tracked_sources_to_review": sorted(set(tracked) - entrypoints),
+            "theorem_import": "BLOCKED_PENDING_TYPED_REPLAY", "universal_regularity": "UNKNOWN",
+        })
         dump(out/"ledger.json",state)
-        print("NS_ORCH_RESULT",json.dumps({k:v for k,v in state.items() if k!="artifacts"}),flush=True)
+        print("NS_ORCH_RESULT",json.dumps({k:v for k,v in state.items() if k not in ("artifacts","research_receipts")}),flush=True)
     return 0 if state["worker_status"]=="EXECUTED_RESEARCH" else 1
+def collect(a):
+    """Verify pinned receipts and the two original scheduling decisions per worker."""
+    expected = {w["id"]: w for w in REG if w.get("campaign") == "axial-height"}
+    if a.pr_controls:
+        expected = {i: expected[i] for i in ("R3-AXIAL-ANNULUS", "R3-AXIAL-HEIGHT04", "R3-Z-COLLAPSE02")}
+    observed = {}
+    for path in sorted(a.inputs.glob("*/communication.json")):
+        folder = path.parent
+        message = json.loads(path.read_text())
+        name = message["producer"]
+        if name not in expected:
+            continue
+        w = expected[name]
+        ledger = json.loads((folder/"ledger.json").read_text())
+        receipt = ledger["research_receipts"][name]
+        if (name in observed or message != sequence11.research_message(REG, w, ledger)
+                or message["execution_status"] != "EXECUTED_RESEARCH"
+                or receipt["source_revision"] != w["sha"]
+                or digest(path) != receipt["communication_sha256"]
+                or digest(folder/"worker.log") != receipt["log_sha256"]):
+            raise ValueError("inconsistent or duplicate research receipt: " + name)
+        for artifact in message["evidence"]:
+            evidence = (folder / artifact["path"]).resolve()
+            if not evidence.is_relative_to((folder/"worker-evidence").resolve()) or digest(evidence) != artifact["sha256"]:
+                raise ValueError("worker evidence mismatch: " + name)
+        selection = IDS.index(name) + 1
+        for label, code, clauses in (
+                ("selection", 10, onehot()+[[-i] for i in range(1,len(REG)+1) if i != selection]),
+                ("negative_control", 20, onehot()+[[1],[-1]])):
+            cnf = folder/(label+".cnf")
+            cert = folder/(label+".cert")
+            if cnf.read_text() != dimacs(clauses):
+                raise ValueError("wrong scheduler CNF: " + name)
+            status = subprocess.check_output(
+                [sys.executable, str(ROOT/"runtime/core/verify.py"), str(cnf), str(cert),
+                 str(code), "--seconds", "15"], text=True, timeout=25)
+            if json.loads(status)["status"] != {10:"SAT", 20:"UNSAT"}[code]:
+                raise ValueError("scheduler certificate mismatch: " + name)
+        observed[name] = {**receipt, "scope": w["scope"], "evidence": message["evidence"]}
+    if observed.keys() != expected.keys():
+        raise ValueError("missing campaign receipts: " + str(sorted(expected.keys()-observed.keys())))
+    dump(a.out, {"routes": observed, "verified_scheduling_decisions": 2*len(observed),
+                 "coordination_issue": "https://github.com/Frane12/DRNAS-GENESIS/issues/291",
+                 "open_obligation": "Prove a trajectory-wide upper bound on critical feeding, including cancellation, shrinking height and moving cores",
+                 "scope":"finite research only", "universal_regularity":"UNKNOWN"})
+    print("Verified joint research receipts:", len(observed))
+
 def main():
     p=argparse.ArgumentParser(description=__doc__);sub=p.add_subparsers(dest="action",required=True)
     q=sub.add_parser("plan");q.add_argument("--out",type=pathlib.Path,required=True)
     q.add_argument("--prior",type=pathlib.Path);q.add_argument("--only",choices=IDS);q.add_argument("--sequence",action="store_true")
     q.add_argument("--github-output",type=pathlib.Path)
     q=sub.add_parser("execute");q.add_argument("--out",type=pathlib.Path,required=True);q.add_argument("--worker",type=pathlib.Path,required=True)
+    q=sub.add_parser("collect", help="replay the axial campaign receipts")
+    q.add_argument("--inputs", type=pathlib.Path, required=True)
+    q.add_argument("--out", type=pathlib.Path, required=True)
+    q.add_argument("--pr-controls", action="store_true")
     a=p.parse_args()
+    if a.action == "collect": return collect(a)
     return plan(a) if a.action=="plan" else execute(a)
 if __name__=="__main__": sys.exit(main())
