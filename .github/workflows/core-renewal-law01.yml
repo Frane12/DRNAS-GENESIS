@@ -1,0 +1,96 @@
+name: CORE RENEWAL-LAW01 — signed concentration recovery
+on:
+  push:
+    branches:
+      - research/core-renewal-law01-20261210
+    paths:
+      - '.github/workflows/core-renewal-law01.yml'
+      - 'research/evidence/core_renewal_law01/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  renewal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - n: 48
+            dt: '0.0025'
+            nu: '0.08'
+            family: reference
+          - n: 64
+            dt: '0.0025'
+            nu: '0.08'
+            family: reference
+          - n: 48
+            dt: '0.0025'
+            nu: '0.04'
+            family: reference
+          - n: 64
+            dt: '0.0025'
+            nu: '0.04'
+            family: reference
+          - n: 48
+            dt: '0.0025'
+            nu: '0.08'
+            family: perturbed
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy scipy
+      - name: Smoke gate
+        run: |
+          python -m py_compile research/evidence/core_renewal_law01/run.py
+          python research/evidence/core_renewal_law01/run.py --n 16 --dt .0025 --nu .08 --T .02 --sample .01 --out smoke
+      - name: Full strain renewal budget and time quadrature
+        run: |
+          python research/evidence/core_renewal_law01/run.py --n ${{ matrix.n }} --dt ${{ matrix.dt }} --nu ${{ matrix.nu }} --family ${{ matrix.family }} --T 1.5 --sample .01 --out renewal-output
+      - name: Native DRNAS finite witness audit
+        run: |
+          chmod +x runtime/core/bin/drnas-core runtime/core/bin/check-rup
+          sha256sum runtime/core/bin/drnas-core runtime/core/bin/check-rup
+          python - <<'PY'
+          import csv,json,subprocess,sys,hashlib
+          from pathlib import Path
+          o=Path('renewal-output')
+          rows=list(csv.DictReader((o/'renewal.csv').open()))
+          summary=json.loads((o/'summary.json').read_text());peak=summary['peak']
+          results=[]
+          for alpha in ('0.01','0.025','0.05','0.1'):
+              post=[peak is not None and float(r['t'])>=peak and float(r['F'])<0 and float(r['direct_'+alpha])>1e-9 for r in rows]
+              for name,pred in [
+                  ('renewal',post),
+                  ('renewal_pressure_positive',[flag and float(r['pressure_'+alpha])>1e-9 for flag,r in zip(post,rows)]),
+                  ('renewal_viscosity_positive',[flag and float(r['viscosity_'+alpha])>1e-9 for flag,r in zip(post,rows)]),
+                  ('renewal_pressure_nonpositive',[flag and float(r['pressure_'+alpha])<=0 for flag,r in zip(post,rows)])]:
+                  clauses=[f'{i+1 if flag else -(i+1)} 0' for i,flag in enumerate(pred)]
+                  clauses.append(' '.join(str(i+1) for i in range(len(pred)))+' 0')
+                  cnf=o/f'audit-{alpha}-{name}.cnf';cert=o/f'audit-{alpha}-{name}.cert'
+                  cnf.write_text(f'p cnf {len(pred)} {len(clauses)}\n'+'\n'.join(clauses)+'\n')
+                  raw=subprocess.check_output([sys.executable,'runtime/core/run.py',str(cnf),str(cert),'--seconds','20','--audit-seconds','20'],text=True)
+                  r=json.loads(raw)
+                  assert r['status']==('SAT' if any(pred) else 'UNSAT') and cert.is_file(),r
+                  results.append(dict(alpha=alpha,predicate=name,status=r['status'],count=sum(pred),sha256=hashlib.sha256(cert.read_bytes()).hexdigest()))
+          (o/'native-audit.json').write_text(json.dumps(dict(scope='finite sampled predicates, not a PDE certificate',cases=results),indent=2))
+          print(results)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: renewal-${{ matrix.family }}-n${{ matrix.n }}-nu${{ matrix.nu }}
+          path: |
+            renewal-output/
+            smoke/summary.json
+          retention-days: 90
+          if-no-files-found: warn
