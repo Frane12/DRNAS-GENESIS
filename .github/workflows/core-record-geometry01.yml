@@ -1,0 +1,61 @@
+name: CORE RECORD-GEOMETRY01
+on:
+  push:
+    branches: [research/core-record-geometry01]
+    paths:
+      - 'research/evidence/core_record_geometry01/**'
+      - '.github/workflows/core-record-geometry01.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r runtime/requirements.txt
+      - name: Native obligations and exact continuum initial moments
+        run: |
+          set -euo pipefail
+          p=research/evidence/core_record_geometry01
+          python "$p/native_geometry.py" . research/evidence/core_return_end01/proof.py evidence/native
+          python "$p/localized.py" --out evidence/localized.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: record-geometry-exact
+          path: evidence/
+  refine:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 2ac13e7cf8f7245db5d61a085c19ae18f0e845e0
+          path: experiment
+          sparse-checkout: research/evidence/core_vortex_axis01
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Refine concentrated packet until after the first crossings
+        run: |
+          set -euo pipefail
+          p=research/evidence/core_record_geometry01
+          src=experiment/research/evidence/core_vortex_axis01/run.py
+          python "$p/strain_tail.py" research/evidence/core_return_end01/evolve.py "$src" evidence/packet128 --grid 128 --step-factor 1 --nu .02 --end .026 --localized
+      - uses: actions/upload-artifact@v4
+        with:
+          name: record-geometry-packet128
+          path: evidence/
