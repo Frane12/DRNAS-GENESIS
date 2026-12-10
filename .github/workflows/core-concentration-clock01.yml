@@ -1,0 +1,78 @@
+name: CORE CONCENTRATION-CLOCK01 — dangerous strain lifetime
+on:
+  push:
+    branches:
+      - research/core-concentration-clock01-20261210
+    paths:
+      - '.github/workflows/core-concentration-clock01.yml'
+      - 'research/evidence/core_concentration_clock01/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  clock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - n: 32
+            dt: '0.005'
+            nu: '0.08'
+          - n: 48
+            dt: '0.0025'
+            nu: '0.08'
+          - n: 64
+            dt: '0.0025'
+            nu: '0.08'
+          - n: 48
+            dt: '0.0025'
+            nu: '0.04'
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy scipy
+      - name: Reference Galerkin evolution and concentration clocks
+        run: |
+          python -m py_compile research/evidence/core_concentration_clock01/run.py
+          python research/evidence/core_concentration_clock01/run.py --n ${{ matrix.n }} --dt ${{ matrix.dt }} --nu ${{ matrix.nu }} --T 1.2 --sample .01 --out clock-output
+      - name: Native DRNAS finite classification audit
+        run: |
+          chmod +x runtime/core/bin/drnas-core runtime/core/bin/check-rup
+          sha256sum runtime/core/bin/drnas-core runtime/core/bin/check-rup
+          python - <<'PY'
+          import csv,json,subprocess,sys,hashlib
+          from pathlib import Path
+          o=Path('clock-output')
+          rows=list(csv.DictReader((o/'clock.csv').open()))
+          results=[]
+          for alpha in ('0.01','0.025','0.05','0.1'):
+              eligible=[float(x['F'])<0 and float(y['F'])<0 and float(y['M_'+alpha])>float(x['M_'+alpha])+1e-10 for x,y in zip(rows,rows[1:])]
+              # Unit clauses fix each finite measured predicate; the final clause asks for any witness.
+              clauses=[f'{i+1 if flag else -(i+1)} 0' for i,flag in enumerate(eligible)]
+              clauses.append(' '.join(str(i+1) for i in range(len(eligible)))+' 0')
+              cnf=o/f'audit-{alpha}.cnf';cert=o/f'audit-{alpha}.cert'
+              cnf.write_text(f'p cnf {len(eligible)} {len(clauses)}\n'+'\n'.join(clauses)+'\n')
+              raw=subprocess.check_output([sys.executable,'runtime/core/run.py',str(cnf),str(cert),'--seconds','20','--audit-seconds','20'],text=True)
+              r=json.loads(raw)
+              assert r['status']==('SAT' if any(eligible) else 'UNSAT') and cert.is_file(),r
+              results.append(dict(alpha=alpha,status=r['status'],count=sum(eligible),sha256=hashlib.sha256(cert.read_bytes()).hexdigest()))
+          (o/'native-audit.json').write_text(json.dumps(dict(scope='finite sampled predicates only; not a PDE certificate',cases=results),indent=2))
+          print(results)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: clock-n${{ matrix.n }}-nu${{ matrix.nu }}
+          path: clock-output/
+          retention-days: 90
+          if-no-files-found: warn
