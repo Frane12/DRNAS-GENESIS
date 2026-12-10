@@ -61,6 +61,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--file", type=Path, help="Putanja do JSON zadatka")
     parser.add_argument("--capabilities", action="store_true")
+    parser.add_argument("--field-network", action="store_true", help="Exact fluid field-network research campaign")
+    parser.add_argument("--field-blocks", type=int, choices=(2, 3), default=None)
     parser.add_argument("--freedom", action="store_true", help="Typed symbolic research through central controller")
     parser.add_argument("--discover", action="store_true", help="ASTRO-12 typed symbolic discovery")
     parser.add_argument("--eih", action="store_true", help="ASTRO-11.2 operator composition")
@@ -80,8 +82,10 @@ def main():
     parser.add_argument("--seconds", type=float, default=60)
     parser.add_argument("zadatak", nargs="?")
     args = parser.parse_args()
-    if sum((args.file is not None, args.capabilities, args.zadatak is not None, args.lyap is not None, args.math is not None, args.astro, args.solar, args.keyhole, args.atlas, args.defense, args.chaos, args.tide, args.yarkovsky, args.relativity, args.eih, args.discover, args.freedom)) != 1:
+    if sum((args.file is not None, args.capabilities, args.zadatak is not None, args.lyap is not None, args.math is not None, args.astro, args.solar, args.keyhole, args.atlas, args.defense, args.chaos, args.tide, args.yarkovsky, args.relativity, args.eih, args.discover, args.freedom, args.field_network)) != 1:
         parser.error("Zadaj jedan tekstualni zadatak, --file, --math, --lyap ili --capabilities.")
+    if args.field_blocks is not None and not args.field_network:
+        parser.error("--field-blocks requires --field-network.")
     if args.discover or (args.zadatak is not None and args.zadatak.strip().lower() in {"astro-12","discover"}):
         return astro_entry({}, args.out, args.seconds, discover=True)
     if args.eih or (args.zadatak is not None and args.zadatak.strip().lower() in {"astro-11.2","eih"}):
@@ -124,6 +128,7 @@ def main():
     try:
         if args.capabilities:
             result = bridge.capabilities()
+            result["fluid_field_network"] = {"command":"--field-network", "blocks":[2,3], "scope":"conditional integrated-energy balances; continuum regularity unknown"}
             result["lyap_research_replay"] = {"command":"--lyap","modules":["LYAP01","LYAP02","LYAP03","LYAP04","LYAP05","LYAP06"],"verdict":"RESEARCH_ONLY"}
             result["discovery"] = {"command":"--discover","kind":"discover","module":"ASTRO-12","verdict":"RESEARCH_ONLY"}
             result["eih"] = {"command":"--eih","kind":"eih","module":"ASTRO-11.2","verdict":"RESEARCH_ONLY"}
@@ -137,6 +142,9 @@ def main():
             result["solar"] = {"command":"--solar","kind":"solar","module":"ASTRO-02","verdict":"RESEARCH_ONLY"}
             result["astro"] = {"command":"--astro","kind":"astro","module":"ASTRO-01","verdict":"RESEARCH_ONLY"}
             result["drnas_math"] = {"version":"0.7","command":"--math","routes":["invariant","matrix_psd","matrix_pd",*bridge.MATH_ENGINES]}
+        elif args.field_network:
+            from research.navier_stokes.field_network import proposal
+            result = bridge.handle(proposal(args.field_blocks or 2), args.out, args.memory, args.seconds)
         elif args.freedom or (args.zadatak is not None and args.zadatak.strip().lower() in {"freedom","mathphy-freedom","astro-12.1"}):
             result = bridge.handle(proposal_for({"kind":"symbolic_research","task":{}}),args.out,args.memory,args.seconds)
         elif args.math is not None:
