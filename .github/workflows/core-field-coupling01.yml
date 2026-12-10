@@ -1,7 +1,7 @@
-name: CORE FIELD-GEOMETRIC04 — geometry cost and pressure work
+name: CORE FIELD-ALIGNMENT05 — persistence of perfect pressure alignment
 on:
   push:
-    branches: [research/core-field-geometric04-20261210]
+    branches: [research/core-field-alignment05-20261210]
     paths: ['.github/workflows/core-field-coupling01.yml', 'research/evidence/core_field_coupling01/run.py']
 permissions:
   contents: read
@@ -31,10 +31,12 @@ jobs:
       max-parallel: 2
       matrix:
         include:
-          - {n: 48, nu: '0.04', dt: '0.002'}
-          - {n: 64, nu: '0.04', dt: '0.002'}
-          - {n: 48, nu: '0.04', dt: '0.001'}
-          - {n: 64, nu: '0.02', dt: '0.002'}
+          - {n: 48, nu: '0.04', dt: '0.002', family: align_plus}
+          - {n: 48, nu: '0.04', dt: '0.002', family: align_minus}
+          - {n: 64, nu: '0.04', dt: '0.002', family: align_plus}
+          - {n: 64, nu: '0.04', dt: '0.002', family: align_minus}
+          - {n: 48, nu: '0.04', dt: '0.001', family: align_plus}
+          - {n: 64, nu: '0.02', dt: '0.002', family: align_plus}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -46,9 +48,9 @@ jobs:
           N: ${{ matrix.n }}
           NU: ${{ matrix.nu }}
           DT: ${{ matrix.dt }}
-          FAMILY: reference
+          FAMILY: ${{ matrix.family }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: geometric-${{ matrix.n }}-${{ matrix.nu }}-${{ matrix.dt }}
+          name: alignment-${{ matrix.family }}-${{ matrix.n }}-${{ matrix.nu }}-${{ matrix.dt }}
           path: evidence/
