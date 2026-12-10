@@ -113,5 +113,112 @@ class NavierStokesTests(unittest.TestCase):
         self.assertEqual((output["job_state"], output["verdict"], output["claims"]), ("TIMED_OUT", "UNKNOWN", []))
 
 
+class ContinuationTests(unittest.TestCase):
+    def setUp(self):
+        sandbox = TemporaryDirectory()
+        self.addCleanup(sandbox.cleanup)
+        self.root = Path(sandbox.name)
+        self.proposal = json.loads(EXAMPLE.with_name("ns_lemma_transfer.json").read_text())
+
+    def execute(self, seconds=90):
+        proc = subprocess.run([sys.executable, str(ROOT / "drnas.py"), "--out", str(self.root),
+                               "--seconds", str(seconds), "--", json.dumps(self.proposal)],
+                              capture_output=True, text=True, timeout=seconds + 10)
+        return json.loads(proc.stdout)
+
+    def test_refine_resume_and_reaudit(self):
+        import fcntl
+        first = self.execute(seconds=.001)
+        self.assertIn(first["job_state"], {"TIMED_OUT", "PENDING"})
+        checkpoint = Path(first["ns_lemma"]["checkpoint"])
+        with checkpoint.with_name("lock").open("a") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            self.assertEqual(self.execute()["ns_lemma"]["outcome"], "IN_PROGRESS")
+        result = self.execute()
+        self.assertEqual(result["verdict"], "IMPLICATION_PROVED")
+        state = json.loads(checkpoint.read_text())
+        self.assertTrue(any("added_premise" in step for step in state["steps"]))
+        self.assertEqual(result["ns_lemma"]["continuum_R3"], "UNKNOWN")
+        self.assertEqual(self.execute()["ns_lemma"]["iterations"], len(state["steps"]))
+        state["candidate"]["weights"] = ["0"] * len(state["candidate"]["weights"])
+        checkpoint.write_text(json.dumps(state))
+        rebuilt = self.execute()
+        self.assertEqual(rebuilt["verdict"], "IMPLICATION_PROVED")
+        self.assertGreater(rebuilt["ns_lemma"]["iterations"], len(state["steps"]))
+
+    def test_refinement_continues_from_intermediate_witness(self):
+        import time
+        proc = subprocess.Popen([sys.executable, str(ROOT / "drnas.py"), "--out", str(self.root),
+                                 "--seconds", "90", "--", json.dumps(self.proposal)],
+                                stdout=subprocess.DEVNULL, start_new_session=True)
+        try:
+            deadline = time.monotonic() + 30
+            while time.monotonic() < deadline and proc.poll() is None:
+                files = list(self.root.glob("ns_lemmas/*/checkpoint.json"))
+                if files:
+                    state = json.loads(files[0].read_text())
+                    if state["steps"] and not state["candidate"]:
+                        break
+                time.sleep(.025)
+            else:
+                self.fail("No intermediate checkpoint")
+        finally:
+            proc.terminate()
+            proc.wait(timeout=5)
+        resumed = self.execute()
+        self.assertEqual(resumed["verdict"], "IMPLICATION_PROVED")
+        finished = json.loads(files[0].read_text())
+        self.assertEqual(finished["steps"][:len(state["steps"])], state["steps"])
+        self.assertEqual(len(finished["active"]), len(set(finished["active"])))
+
+    def test_refeeding_model_satisfies_every_original_row(self):
+        from fractions import Fraction
+        task = self.proposal["task"]
+        task["conclusion"]["a"] = {"q1": 1, "q3": 1, "a0": -1, "b0": -1}
+        result = self.execute()
+        self.assertEqual(result["verdict"], "IMPLICATION_REFUTED")
+        point = result["ns_lemma"]["checked_claim"]["certificate"]["point"]
+        def value(row):
+            return sum(Fraction(c) * Fraction(point[k]) for k, c in row["a"].items())
+        for row in task["premises"]:
+            if row["sense"] == "=":
+                self.assertEqual(value(row), 0)
+            else:
+                self.assertLessEqual(value(row), 0)
+        self.assertGreater(value(task["conclusion"]), 0)
+        self.assertEqual(result["claims"], [])
+
+    def test_reject_nonhomogeneous_or_undefined_ratio(self):
+        self.proposal["task"]["premises"][0]["b"] = 1
+        self.assertEqual(self.execute()["job_state"], "REJECTED")
+        self.proposal["task"]["premises"][0]["b"] = "0/0"
+        self.assertEqual(self.execute()["job_state"], "REJECTED")
+
+    def test_periodic_target_exhaustion_and_retry(self):
+        problem = json.loads(EXAMPLE.read_text())["task"]
+        problem.update(modes=[mode([1, 0, 0], [0, 1, 0])], max_order=0)
+        task = {"kind": "autonomous", "continue_search": True, "problem": problem,
+                "target_claim": "NS_PERIODIC_REGULARITY_CERTIFIED"}
+        self.proposal["task"] = task
+        unresolved = self.execute()
+        self.assertEqual(unresolved["verdict"], "UNKNOWN")
+        self.assertEqual(unresolved["autonomy"]["continuation"], "REGISTERED_METHODS_EXHAUSTED")
+        self.assertEqual(self.execute()["autonomy"]["attempts"], [])
+        task["target_claim"] = "NS_PLANAR_REDUCTION_VERIFIED"
+        result = self.execute()
+        self.assertEqual(result["autonomy"]["continuation"], "TARGET_VERIFIED")
+        self.assertEqual(result["claims"][0]["claim"], task["target_claim"])
+
+    def test_periodic_registered_methods_survive_deadline(self):
+        self.proposal["task"] = {"kind": "autonomous", "continue_search": True, "problem": {
+            "kind": "navier_stokes", "viscosity": 1, "modes": [mode([1, 0, 0], [0, 1, 0])]}}
+        partial = self.execute(seconds=.001)
+        pending = partial["autonomy"]["remaining_methods"]
+        self.assertEqual(len(pending), 17)
+        self.assertIn("adaptive_minimax_bootstrap", pending)
+        complete = self.execute()
+        self.assertEqual(complete["autonomy"]["continuation"], "TARGET_VERIFIED")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -53,6 +53,9 @@ def strategies(problem):
 
 
 def run(controller, task, work, budget):
+    if task.get("continue_search"):
+        from .ns_continuation import run as continue_ns
+        return continue_ns(controller, task, work, budget)
     problem = task["problem"]
     plan = strategies(problem)
     limit = task.get("per_attempt_seconds", 600)

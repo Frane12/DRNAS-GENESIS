@@ -55,6 +55,9 @@ class Controller:
             elif k=='ym':r=research.run(task['module'],work/'research',budget)
             elif k=='ym130_bridge':r=self.bridge(task,work,budget)
             elif k=='portfolio':r=self.portfolio(task,work,budget)
+            elif k=='ns_lemma':
+                from .ns_lemma import run as run_lemma
+                r=run_lemma(Controller(self.out),task,work,budget)
             elif k=='navier_stokes':r=self.navier_stokes(task,work,budget)
             elif k=='math':
                 engine,inner=math_request(task['task'])
@@ -62,6 +65,8 @@ class Controller:
             elif k=='research_replay':r=registered_replay.run(task['module'],work,budget)
             elif k=='autonomous':
                 kind=check_fields(task['problem'])
+                if 'continue_search' in task and (type(task['continue_search']) is not bool or kind!='navier_stokes' or task['problem'].get('memory_only')):
+                    raise ValueError('continue_search requires an executable periodic NS task')
                 cap=task.get('per_attempt_seconds',600)
                 if kind in ('portfolio','autonomous','research_campaign') or type(cap) not in (int,float) or not 0<cap<=600:
                     raise ValueError('Invalid autonomous problem or attempt limit')

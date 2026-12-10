@@ -24,12 +24,13 @@ def capabilities():
  'nhc_engines':sorted(SUPPORTED),'research_engines':sorted(ENGINES),'ym_modules':[{'id':m['id'],'ym_number':m['ym_number'],'runnable':bool(m['plan'])} for m in modules()],
  'examples':sorted(p.name for folder in ('examples','developer_kit/examples') for p in (ROOT/folder).glob('*.json')),
  'input':'proposal.schema.json','limits':{'input_bytes':MAX_INPUT_BYTES,'seconds_max':600,'max_portfolio_tasks':300},
+ 'ns_lemma':{'kind':'ns_lemma','domain':'homogeneous rational balance implications','resume':'same input and output root'},
  'navier_stokes':{'version':NS_VERSION,'kind':'navier_stokes','max_modes':MAX_MODES,'max_wave_component':MAX_WAVE,'max_order':3,'methods':NS_METHODS},
  'math':{'operations':list(MATH_ENGINES)},
  'symbolic_research':{'kind':'symbolic_research','scope':'typed scalar/vector/matrix research; no certified claims'},
  'ar_dynamics':{'kind':'genesis','engine':'ar_dynamics','goals':['lyapunov','invariants','reduction']},
  'research_replay':sorted(replay_modules()),
- 'autonomous':{'kind':'autonomous','core_modes':CORE_MODES,'single_shared_deadline':True,'stops_at_checked_claim':True,'target_claim_optional':True},
+ 'autonomous':{'kind':'autonomous','core_modes':CORE_MODES,'single_shared_deadline':True,'stops_at_checked_claim':True,'target_claim_optional':True,'continue_search':'periodic NS with persistent strategy selection'},
  'research_campaign':{'kind':'research_campaign','max_seeds':campaign.MAX_SEEDS,
  'max_sweep_samples':campaign.MAX_SAMPLES,'max_controls':campaign.MAX_CONTROLS,
  'assistant':'developer_kit/assistant.py','dossier':'campaign.json'},
@@ -77,6 +78,9 @@ def validate_task(t):
   if k=='genesis':require(t['engine'] in SUPPORTED,'No registered NHC verifier: use explicit research mode')
  if k=='ym':require(t.get('module') in {m['id'] for m in modules() if m['plan']},'Exact runnable YM id required')
  if k=='ym130_bridge':require(type(t.get('max_shapes',2)) is int and 1<=t.get('max_shapes',2)<=16,'max_shapes must be 1..16')
+ if k=='ns_lemma':
+  from integration.ns_lemma import problem
+  problem(t)
  if k=='navier_stokes':parse_navier_stokes(t)
  if k=='math':math_request(t.get('task'))
  if k=='symbolic_research':require(type(t.get('task')) is dict,'Symbolic task object required')
@@ -87,6 +91,8 @@ def validate_task(t):
   require(check_fields(problem) not in ('autonomous','portfolio','research_campaign'),'Nested research controller is unavailable')
   require(valid_cap(t.get('per_attempt_seconds',600)),'Invalid attempt limit')
   if 'target_claim' in t:require(campaign.valid_claim(t['target_claim']),'Invalid target claim')
+  if 'continue_search' in t:
+   require(type(t['continue_search']) is bool and problem['kind']=='navier_stokes' and not problem.get('memory_only'),'continue_search requires an executable periodic NS task')
   validate_task(problem)
  if k=='research_campaign':campaign.validate(t,validate_task)
  if k=='portfolio':
@@ -120,6 +126,11 @@ def present(r):
  'elapsed_s':r.get('elapsed_s'),'integration_version':r.get('integration_version'),
  'limitations':['Dokaz vrijedi samo za scope i pretpostavke pojedine tvrdnje.','Nije potvrđena empirijska valjanost fizikalnog modela.']}
  if 'symbolic_research' in r:result['symbolic_research']=r['symbolic_research']
+ if 'ns_lemma' in r:
+  data=r['ns_lemma']
+  messages={'IMPLICATION_PROVED':'Iz zadanih bilanci slijedi zadana nejednakost.',
+            'IMPLICATION_REFUTED':'Egzaktan skalarni primjer zadovoljava sve zadane bilance i krši zaključak.'}
+  result.update(ns_lemma=data,verdict=data['outcome'],reply_hr=messages.get(data['outcome'],'Pretraga ostaje otvorena.'))
  if 'navier_stokes' in r:result['navier_stokes']=r['navier_stokes']
  if 'research_replay' in r:result['research_replay']=r['research_replay']
  if 'autonomy' in r:result['autonomy']=r['autonomy']
@@ -139,6 +150,9 @@ def handle(proposal,out,memory=None,seconds=60):
  if proposal['action']=='clarify':return dict(base,job_state='AWAITING_INPUT',questions=proposal['questions'],verdict='NOT_RUN',claims=[])
  receipt=Controller(out,memory).run(proposal['task'],Budget(seconds))
  state='FAILED' if receipt.get('reason')=='ERROR' or receipt.get('research_state') in ('ERROR','STAGE_FAILED','MISSING_PRODUCT') else 'TIMED_OUT' if receipt.get('reason')=='GLOBAL_TIMEOUT' or receipt.get('research_state')=='TIMEOUT' else 'COMPLETED'
+ outcome=receipt.get('ns_lemma',{}).get('outcome')
+ if outcome in ('PENDING','IN_PROGRESS') and state=='COMPLETED':state=outcome
+ if receipt.get('autonomy',{}).get('continuation') in ('ANOTHER_WORKER','RETRY_PENDING'):state='PENDING'
  result=dict(base,job_state=state,summary=proposal['summary'],assumptions=proposal['assumptions'],**present(receipt))
  work=Path(receipt['work']);(work/'conversation_request.json').write_text(json.dumps(proposal,ensure_ascii=False,indent=2,allow_nan=False)+'\n');(work/'conversation_result.json').write_text(json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False)+'\n')
  # Local CLI evidence locator only. A web server must replace it with an authorized job id.
