@@ -1,0 +1,128 @@
+name: CORE RENEWAL-BOUND06 — mixed-scale pressure absorption
+on:
+  push:
+    branches: [research/core-renewal-bound06-20261210]
+    paths: ['.github/workflows/core-renewal-bound06.yml']
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r runtime/requirements.txt
+      - name: Check mixed-source Fourier identity and retained dissipation
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          git rev-parse HEAD > evidence/head.txt
+          git merge-base --is-ancestor 970fcfa9d2b061a193db64054059d201edc08a12 HEAD
+          printf '%s\n' 970fcfa9d2b061a193db64054059d201edc08a12 > evidence/base.txt
+          python - <<'PY'
+          import json, subprocess
+          from fractions import Fraction as Q
+          from itertools import product
+          from pathlib import Path
+          def dot(x,y): return sum(a*b for a,b in zip(x,y))
+          def cross(a,b): return (a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0])
+          modes=[x for x in product(range(-2,3),repeat=3) if any(x)]
+          count=0
+          zero=0
+          for q,r in product(modes,repeat=2):
+              a=cross(q,(1,2,3))
+              b=cross(r,(2,-1,1))
+              assert dot(q,a)==dot(r,b)==0
+              k=tuple(x+y for x,y in zip(q,r))
+              # Fourier gradient uses the convention (grad v)_ij = d_j v_i.
+              A=[[a[i]*q[j] for j in range(3)] for i in range(3)]
+              B=[[b[i]*r[j] for j in range(3)] for i in range(3)]
+              delta=-2*sum(A[i][j]*B[j][i] for i in range(3) for j in range(3))
+              vector=tuple(dot(b,q)*x for x in a)
+              assert delta==-2*dot(k,vector)
+              if dot(k,k):
+                  assert Q(delta*delta,dot(k,k))<=4*dot(vector,vector)
+                  count+=1
+              else:
+                  assert delta==0
+                  zero+=1
+          # Actual real solenoidal T^3 initial controls: v=A sin(y)e1,
+          # h=B sin(mx)e2. Self sources vanish, mixed source survives high output.
+          # Volume averages, A=B=1; ||Lambda^-1 delta_mix||^2 = m^2/(m^2+1).
+          shear=[]
+          for m in range(8,513):
+              ratio=Q(m*m,m*m+1)
+              assert ratio<1 and ratio>Q(63,64)
+              shear.append({"m":m,"squared_ratio_to_sharp_bound":str(ratio)})
+          assert Q(512**2,512**2+1)>Q(99999,100000)
+          # k = k0*(W/W0)^(1/6)*(1+q)^(1/6), kp=kp0*(W/W0)^(3/10)*(1+q)^(1/10).
+          assert 3*Q(1,6)==Q(1,2)
+          assert Q(3,10)-Q(1,6)==Q(2,15)
+          assert Q(1,10)-Q(1,6)==-Q(1,15)
+          Path("evidence/fourier.json").write_text(json.dumps({"nonzero_output":count,"zero_output":zero,"periodic_shear_controls":shear},indent=2))
+          print("Fourier exact identities",count,"zero outputs",zero,"periodic controls",len(shear),flush=True)
+          # Homogeneous inequality abstraction of independently derived PDE premises.
+          # s=Y', d=nu*||grad C||^2/N, g=mu Y, l=low source, m=mixed source,
+          # h=self-high source, j=local signed term, z,e=integrable credits, p=high-high norm cost.
+          def row(a,sense="<=",b=0):
+              return {"a":a,"sense":sense,"b":b}
+          rows=[row({"s":1,"d":2,"l":-1,"m":-1,"h":-1,"j":-1}),
+                row({"l":1,"z":-1}),row({"m":2,"d":-1,"e":-2}),
+                row({"h":2,"d":-1,"p":-2}),row({"g":1,"d":-1})]
+          rows += [row({v:-1}) for v in "dgezp"]
+          cases=[
+             ("signed_self_high",row({"s":2,"d":3,"z":-2,"e":-2,"h":-2,"j":-2}),"IMPLICATION_PROVED"),
+             ("retained_damping",row({"s":1,"g":1,"z":-1,"e":-1,"p":-1,"j":-1}),"IMPLICATION_PROVED"),
+             ("drop_self_high_control",row({"s":1,"g":1,"z":-1,"e":-1,"j":-1}),"IMPLICATION_REFUTED")]
+          def lhs(r,pt): return sum(Q(a)*Q(pt[k]) for k,a in r["a"].items())
+          def holds(r,pt):
+              l=lhs(r,pt); rr=Q(r["b"])
+              return l==rr if r["sense"]=="=" else l<=rr
+          witness=dict(s=1,d=1,g=1,l=0,m=Q(1,2),h=Q(5,2),j=0,z=0,e=0,p=2)
+          assert all(holds(r,witness) for r in rows) and lhs(cases[-1][1],witness)>0
+          Path("evidence/scalar_negative_control.json").write_text(json.dumps({k:str(v) for k,v in witness.items()},indent=2))
+          for name,conclusion,expected in cases:
+              proposal={"schema_version":"1.0","action":"execute",
+                "user_message":"Provjeri zadržani viskozni kredit RENEWAL-BOUND06.",
+                "summary":"Homogene bilance; ne kontinuumski dokaz.",
+                "assumptions":["PDE premises derived separately. Scalar rational relaxation, not an NS trajectory."],
+                "task":{"kind":"research_campaign","objective":name,"premises":rows,
+                   "obligations":[{"id":"mixed_gate","after":{},"conclusion":conclusion}]}}
+              path=Path("evidence")/(name+".json")
+              path.write_text(json.dumps(proposal,indent=2))
+              with (Path("evidence")/(name+".result.json")).open("w") as out:
+                  subprocess.run(["python","drnas.py","--file",str(path),"--out","evidence/state/"+name,"--seconds","120"],stdout=out,check=True)
+              result=json.loads((Path("evidence")/(name+".result.json")).read_text())
+              node=result["campaign"]["obligations"][0]
+              print(name,node["outcome"],"iterations",node.get("iterations"),flush=True)
+              assert node["outcome"]==expected,node
+              cert=node["checked_claim"]["certificate"]
+              full=rows+[row({k:str(-Q(v)) for k,v in conclusion["a"].items()},b=-1)]
+              if cert["status"]=="AFFINE_INCONSISTENT":
+                  weights=list(map(Q,cert["weights"]))
+                  assert len(weights)==len(full)
+                  assert all(w>=0 for r,w in zip(full,weights) if r["sense"]=="<=")
+                  names=set().union(*(set(r["a"]) for r in full))
+                  assert all(sum(w*Q(r["a"].get(k,0)) for w,r in zip(weights,full))==0 for k in names)
+                  assert sum(w*Q(r["b"]) for w,r in zip(weights,full))<0
+              elif cert["status"]=="AFFINE_FEASIBLE_MODEL":
+                  assert all(holds(r,cert["point"]) for r in full)
+                  assert all(holds(r,witness) for r in rows) and lhs(conclusion,witness)>0
+              else:
+                  raise AssertionError(cert)
+              print(name,"independent Fraction certificate audit PASS",flush=True)
+          print("R3 continuum UNKNOWN; high-high time bound remains open.",flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: renewal-bound06-exact
+          path: evidence/
+          if-no-files-found: warn
+          retention-days: 30
