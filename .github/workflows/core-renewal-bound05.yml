@@ -1,0 +1,140 @@
+name: CORE RENEWAL-BOUND05 — joint rotation and pressure-source cancellation
+on:
+  push:
+    branches: [research/core-renewal-bound05-20261210]
+    paths: ['.github/workflows/core-renewal-bound05.yml']
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r runtime/requirements.txt
+      - name: Execute scoped spectral and pressure-source checks
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          git rev-parse HEAD > evidence/head.txt
+          git merge-base --is-ancestor 970fcfa9d2b061a193db64054059d201edc08a12 HEAD
+          printf '%s\n' 970fcfa9d2b061a193db64054059d201edc08a12 > evidence/base.txt
+          python - <<'PY'
+          import json, subprocess
+          from fractions import Fraction as Q
+          from itertools import product
+          from pathlib import Path
+          # Algebra only: S=diag(-b-c,c,b), b>=0, -b/2<=c<=b.
+          # C_a=(S-aI)_+, a>0, h_b=(b-a)_+, h_c=(c-a)_+.
+          # J=C_a:(|S|^2 I/2-S^2)=(b+c)(c*h_b+b*h_c).
+          # For c>=0, x=bc*h_b, y=c^2*h_b, z=b^2*h_c, w=bc*h_c.
+          # J=x+y+z+w, 0<=z<=x, 0<=w<=y<=x.
+          def row(a,sense="<=",b=0):
+              return {"a":a,"sense":sense,"b":b}
+          rows=[row({"j":1,"x":-1,"y":-1,"z":-1,"w":-1},"=")]
+          rows += [row({v:-1}) for v in "xyzw"]
+          rows += [row({"z":1,"x":-1}),row({"w":1,"y":-1}),row({"y":1,"x":-1})]
+          cases=[
+            ("signed_joint",row({"j":1,"x":-2,"y":-2}),"IMPLICATION_PROVED"),
+            ("uniform_factor_four",row({"j":1,"x":-4}),"IMPLICATION_PROVED"),
+            ("factor_three_control",row({"j":1,"x":-3}),"IMPLICATION_REFUTED")
+          ]
+          def pos(x): return max(Q(0),x)
+          def lhs(r,pt):
+              return sum(Q(a)*Q(pt[k]) for k,a in r["a"].items())
+          def holds(r,pt):
+              l=lhs(r,pt); rr=Q(r["b"])
+              return l==rr if r["sense"]=="=" else l<=rr
+          def cubic(b,c,a):
+              hb,hc=pos(b-a),pos(c-a)
+              x,y,z,w=b*c*hb,c*c*hb,b*b*hc,b*c*hc
+              return dict(x=x,y=y,z=z,w=w,j=x+y+z+w)
+          witness=cubic(Q(1),Q(1),Q(1,10))
+          assert all(holds(r,witness) for r in rows) and lhs(cases[-1][1],witness)>0
+          Path("evidence/matrix_control.json").write_text(json.dumps({k:str(v) for k,v in witness.items()},indent=2))
+          counts={"spectral":0,"pressure_symbol":0,"joint_source":0}
+          # Exact diagonal tests extend to all symmetric S by orthogonal invariance.
+          for b0 in range(1,13):
+              b=Q(b0,3)
+              for c0 in range(-b0,2*b0+1):
+                  c=Q(c0,6)
+                  for a0 in range(1,2*b0+4):
+                      a=Q(a0,7)
+                      eig=(-b-c,c,b)
+                      h=[pos(v-a) for v in eig]
+                      s2=sum(v*v for v in eig)
+                      j=sum(hh*(s2/2-v*v) for hh,v in zip(h,eig))
+                      assert j==(b+c)*(c*h[2]+b*h[1])
+                      assert j<=2*(b+c)*pos(c)*h[2]
+                      assert j<=4*b*pos(c)*h[2]
+                      assert all(4*a*hh<=v*v for hh,v in zip(h,eig))
+                      counts["spectral"]+=1
+          # T(k)=k k^T/|k|^2-I/2: its Frobenius norm squared is 3/4.
+          for k in product(range(-4,5),repeat=3):
+              s=sum(x*x for x in k)
+              if not s: continue
+              t=[[Q(k[i]*k[j],s)-Q(int(i==j),2) for j in range(3)] for i in range(3)]
+              assert sum(x*x for r in t for x in r)==Q(3,4)
+              counts["pressure_symbol"]+=1
+          # Independent trace-consistent local matrix identity; not a PDE trajectory.
+          for b,c in [(Q(1),Q(-1,2)),(Q(1),Q(0)),(Q(3),Q(1)),(Q(1),Q(1))]:
+              eig=(-b-c,c,b); s2=sum(v*v for v in eig)
+              for a in [Q(1,20),Q(1,2),Q(2)]:
+                  h=[pos(v-a) for v in eig]
+                  J=sum(hh*(s2/2-v*v) for hh,v in zip(h,eig))
+                  for omega in product(range(-2,3),repeat=3):
+                      o2=sum(v*v for v in omega)
+                      delta=s2-Q(o2,2)
+                      for p0,p1 in [(Q(0),Q(0)),(Q(1,3),Q(-2,3))]:
+                          p=(p0,p1,-delta-p0-p1)
+                          raw=sum(hh*(-v*v+Q(o2-ww*ww,4)-pp) for hh,v,ww,pp in zip(h,eig,omega,p))
+                          signed=J-sum(hh*ww*ww for hh,ww in zip(h,omega))/4-sum(hh*pp for hh,pp in zip(h,p))-delta*sum(h)/2
+                          assert raw==signed
+                          counts["joint_source"]+=1
+          Path("evidence/exact_counts.json").write_text(json.dumps(counts,indent=2))
+          print("Exact rational identity checks",counts,flush=True)
+          for name,conclusion,expected in cases:
+              proposal={"schema_version":"1.0","action":"execute",
+               "user_message":"Provjeri potpisanu spektralnu pomoćnu nejednakost RENEWAL-BOUND05.",
+               "summary":"Homogeni kubni spektralni račun; nije kontinuumski dokaz.",
+               "assumptions":["Točkasta simetrična trace-free matrica, pozitivan prag, c>=0; racionalno opuštanje monomnih ograničenja."],
+               "task":{"kind":"research_campaign","objective":name,"premises":rows,
+                 "obligations":[{"id":"joint_gate","after":{},"conclusion":conclusion}]}}
+              path=Path("evidence")/(name+".json")
+              path.write_text(json.dumps(proposal,indent=2))
+              with (Path("evidence")/(name+".result.json")).open("w") as out:
+                  subprocess.run(["python","drnas.py","--file",str(path),"--out","evidence/state/"+name,"--seconds","120"],stdout=out,check=True)
+              result=json.loads((Path("evidence")/(name+".result.json")).read_text())
+              node=result["campaign"]["obligations"][0]
+              print(name,node["outcome"],"iterations",node.get("iterations"),flush=True)
+              assert node["outcome"]==expected,node
+              cert=node["checked_claim"]["certificate"]
+              full=rows+[row({k:str(-Q(v)) for k,v in conclusion["a"].items()},b=-1)]
+              if cert["status"]=="AFFINE_INCONSISTENT":
+                  weights=list(map(Q,cert["weights"]))
+                  assert len(weights)==len(full)
+                  assert all(w>=0 for r,w in zip(full,weights) if r["sense"]=="<=")
+                  names=set().union(*(set(r["a"]) for r in full))
+                  assert all(sum(w*Q(r["a"].get(k,0)) for w,r in zip(weights,full))==0 for k in names)
+                  assert sum(w*Q(r["b"]) for w,r in zip(weights,full))<0
+              elif cert["status"]=="AFFINE_FEASIBLE_MODEL":
+                  assert all(holds(r,cert["point"]) for r in full)
+                  assert all(holds(r,witness) for r in rows) and lhs(conclusion,witness)>0
+              else:
+                  raise AssertionError(cert)
+              print(name,"independent Fraction certificate audit PASS",flush=True)
+          print("R3 continuum UNKNOWN; PDE time integral not certified.",flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: renewal-bound05-exact
+          path: evidence/
+          if-no-files-found: warn
+          retention-days: 30
