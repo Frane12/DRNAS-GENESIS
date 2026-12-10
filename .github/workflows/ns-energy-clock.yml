@@ -1,0 +1,75 @@
+name: NS energy clock native Core
+on:
+  push:
+    branches:
+      - research/core-field-energy-clock-20261210
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          lfs: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r runtime/requirements.txt
+      - name: Native Core campaign
+        run: |
+          set -euo pipefail
+          python research/navier_stokes/energy_clock.py > proposal.json
+          python drnas.py --file proposal.json --out state --seconds 240 > result.json
+          python - <<'PY'
+          import json,os
+          g=json.load(open("result.json"))["campaign"]
+          actual={x["id"]:x["outcome"] for x in g["obligations"]}
+          print(actual)
+          expected={"good_clock":"IMPLICATION_PROVED","conditional_total":"IMPLICATION_PROVED","energy_only_total":"IMPLICATION_REFUTED","bad_clock_control":"IMPLICATION_REFUTED","pde_low_ratio":"OPEN_ANALYTIC"}
+          assert actual==expected,actual
+          assert g["continuum_R3"]=="UNKNOWN"
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-energy-clock
+          path: |
+            proposal.json
+            result.json
+            state/ns_lemmas/
+  dns:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {label: n32, args: '--n 32 --nu .04 --dt .005'}
+          - {label: n48, args: '--n 48 --nu .04 --dt .005'}
+          - {label: n48-fine-dt, args: '--n 48 --nu .04 --dt .0025'}
+          - {label: n48-low-nu, args: '--n 48 --nu .02 --dt .005'}
+          - {label: n48-pert, args: '--n 48 --nu .04 --dt .005 --pert'}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy scipy
+      - name: Measure energy clock and low ratio episodes
+        run: |
+          set -euo pipefail
+          python research/navier_stokes/energy_clock.py --dns ${{ matrix.args }} | tee summary.json
+          cat summary.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: energy-clock-${{ matrix.label }}
+          path: |
+            summary.json
+            trace.csv
