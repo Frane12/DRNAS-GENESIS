@@ -1,0 +1,167 @@
+name: CORE RENEWAL-BOUND09 — residual energy and angular occupation
+on:
+  push:
+    branches: [research/core-renewal-bound09-20261210]
+    paths: ['.github/workflows/core-renewal-bound09.yml']
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r runtime/requirements.txt
+      - name: Audit angular mask, energy blocks, and homogeneous reserve
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          git rev-parse HEAD > evidence/head.txt
+          git merge-base --is-ancestor 970fcfa9d2b061a193db64054059d201edc08a12 HEAD
+          printf '%s\n' 970fcfa9d2b061a193db64054059d201edc08a12 > evidence/base.txt
+          python - <<'PY'
+          import json, subprocess
+          from fractions import Fraction as Q
+          from itertools import product
+          from pathlib import Path
+          def dot(x,y): return sum(a*b for a,b in zip(x,y))
+          def cross(a,b): return (a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0])
+          vec=list(product(range(-1,2),repeat=3))
+          masks=0
+          for h,w in product(vec,repeat=2):
+              h2,w2,c2=dot(h,h),dot(w,w),dot(cross(h,w),cross(h,w))
+              assert c2==h2*w2-dot(h,w)**2
+              for U2,k2 in product([Q(1,4),Q(1),Q(4)],repeat=2):
+                  extreme=c2>U2*w2 and c2>k2*U2*h2
+                  if h2*w2:
+                      sigma2=Q(c2,h2*w2)
+                      assert extreme==(h2*sigma2>U2 and w2*sigma2>k2*U2)
+                  if not extreme:
+                      if c2<=U2*w2:
+                          assert c2<=U2*w2+k2*U2*h2
+                      else:
+                          assert c2<=k2*U2*h2
+                  masks+=1
+          # Large but nearly parallel vectors need not belong to the extreme mask.
+          # Orthogonal large vectors do. These are pointwise vector controls only.
+          for m in range(2,65):
+              h=(m,0,0)
+              w=(m,1,0)
+              c2=dot(cross(h,w),cross(h,w))
+              assert c2<=dot(w,w)
+              w=(0,m,0)
+              c2=dot(cross(h,w),cross(h,w))
+              assert c2>dot(h,h) and c2>dot(w,w)
+          energy=0
+          for j in range(64):
+              rho=Q(1,4**j)
+              mass=Q(3,4)*rho
+              Ufactor2=Q(8**j,j+1)
+              cost=mass*Ufactor2
+              assert cost==Q(3*2**j,4*(j+1))
+              assert rho*cost**2==Q(9,16*(j+1)**2)
+              energy+=1
+          hardy=0
+          for seq in product(range(3),repeat=6):
+              prev=Q(0); ss=Q(0); bb=Q(0)
+              for b in seq:
+                  b=Q(b); c=b+prev/2
+                  assert 2*b*b+prev*prev/2-c*c==(b-prev/2)**2
+                  ss+=c*c; bb+=b*b; prev=c
+              assert ss+prev*prev<=4*bb
+              hardy+=1
+          # Negative controls for an insufficient squared Hardy constant and
+          # dropping the logarithmic correction in the moderate-source envelope.
+          n=16
+          unit_input=[Q(2)-Q(1,2**j) for j in range(n)]
+          assert sum(x*x for x in unit_input)>3*n
+          for j in range(16):
+              # Without 1/(j+1), the upper bound is at the nonsummable endpoint.
+              assert Q(1,4**j)*(Q(3,4)*Q(1,4**j)*8**j)**2==Q(9,16)
+          stats={"angular_mask_cases":masks,"energy_block_identities":energy,
+                 "hardy_sequences":hardy,"pointwise_control_pairs":63,
+                 "endpoint_control_blocks":16,"hardy_factor3_refuted_on_16_blocks":True}
+          Path("evidence/exact.json").write_text(json.dumps(stats,indent=2))
+          print("Exact controls",json.dumps(stats,sort_keys=True),flush=True)
+          def row(a,sense="<=",b=0):
+              return {"a":a,"sense":sense,"b":b}
+          # PDE premises must be independently derived: s=Y', d=viscous cost,
+          # m=mu Y, e=projected cost, z=integrable low source, p=moderate-force
+          # square cost, l=lo+hi, r=hi-e (signed extreme residual).
+          rows=[row({"s":2,"d":3,"z":-2,"l":-2}),
+                row({"l":1,"lo":-1,"hi":-1},"="),
+                row({"lo":1,"e":-1,"p":-1}),
+                row({"r":1,"hi":-1,"e":1},"="),
+                row({"e":2,"d":-1}),row({"m":1,"d":-1})]
+          rows += [row({v:-1}) for v in ("d","e","m","z","p")]
+          witness=dict(s=1,d=2,e=1,m=2,z=0,p=0,l=4,lo=0,hi=4,r=3)
+          def lhs(r,pt):
+              return sum(Q(a)*Q(pt[k]) for k,a in r["a"].items())
+          def holds(r,pt):
+              l=lhs(r,pt); rr=Q(r["b"])
+              return l==rr if r["sense"]=="=" else l<=rr
+          assert all(holds(r,witness) for r in rows)
+          omitted=row({"s":2,"m":1,"z":-2,"p":-2})
+          assert lhs(omitted,witness)>0
+          Path("evidence/scalar_negative_control.json").write_text(json.dumps(witness,indent=2))
+          # Finite discrete Hardy sum, including the last-state reserve.
+          nr=6
+          hr=[row({"a0":1,"b0":-1},"=")]
+          for i in range(1,nr):
+              hr.append(row({"a"+str(i):2,"a"+str(i-1):-1,"b"+str(i):-4}))
+          for i in range(nr):
+              hr.extend([row({"a"+str(i):-1}),row({"b"+str(i):-1})])
+          hc={"a"+str(i):1 for i in range(nr)}
+          hc["a"+str(nr-1)]=2
+          hc.update({"b"+str(i):-4 for i in range(nr)})
+          cases=[
+            ("full_reserve",rows,row({"s":2,"d":3,"e":-4,"z":-2,"p":-2,"r":-2}),"IMPLICATION_PROVED",None),
+            ("retained_damping",rows,row({"s":2,"m":1,"z":-2,"p":-2,"r":-2}),"IMPLICATION_PROVED",None),
+            ("drop_extreme_control",rows,omitted,"IMPLICATION_REFUTED",witness),
+            ("hardy_sum_with_endpoint",hr,row(hc),"IMPLICATION_PROVED",None)]
+          for name,premises,conclusion,expected,negative in cases:
+              proposal={"schema_version":"1.0","action":"execute",
+                "user_message":"Provjeri pomocnu formalnu obvezu RENEWAL-BOUND09.",
+                "summary":"Homogene racionalne bilance i konacna tezinska suma; ne kontinuumski dokaz.",
+                "assumptions":["PDE premises derived separately. Rational relaxation, not an NS trajectory."],
+                "task":{"kind":"research_campaign","objective":name,"premises":premises,
+                   "obligations":[{"id":"energy_gate","after":{},"conclusion":conclusion}]}}
+              path=Path("evidence")/(name+".json")
+              path.write_text(json.dumps(proposal,indent=2))
+              with (Path("evidence")/(name+".result.json")).open("w") as out:
+                  subprocess.run(["python","drnas.py","--file",str(path),"--out","evidence/state/"+name,"--seconds","120"],stdout=out,check=True)
+              result=json.loads((Path("evidence")/(name+".result.json")).read_text())
+              node=result["campaign"]["obligations"][0]
+              print(name,node["outcome"],"iterations",node.get("iterations"),flush=True)
+              assert node["outcome"]==expected,node
+              cert=node["checked_claim"]["certificate"]
+              full=premises+[row({k:str(-Q(v)) for k,v in conclusion["a"].items()},b=-1)]
+              if cert["status"]=="AFFINE_INCONSISTENT":
+                  weights=list(map(Q,cert["weights"]))
+                  assert len(weights)==len(full)
+                  assert all(w>=0 for r,w in zip(full,weights) if r["sense"]=="<=")
+                  names=set().union(*(set(r["a"]) for r in full))
+                  assert all(sum(w*Q(r["a"].get(k,0)) for w,r in zip(weights,full))==0 for k in names)
+                  assert sum(w*Q(r["b"]) for w,r in zip(weights,full))<0
+              elif cert["status"]=="AFFINE_FEASIBLE_MODEL":
+                  assert all(holds(r,cert["point"]) for r in full)
+                  assert negative is not None and all(holds(r,negative) for r in premises)
+                  assert lhs(conclusion,negative)>0
+              else:
+                  raise AssertionError(cert)
+              print(name,"independent Fraction certificate audit PASS",flush=True)
+          print("R3 continuum UNKNOWN; extreme signed energy-block criterion is open.",flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: renewal-bound09-exact
+          path: evidence/
+          if-no-files-found: warn
+          retention-days: 30
