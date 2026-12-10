@@ -4,7 +4,8 @@
   "user_message": "Može li sinkronizirani dotok na više zasebnih skala srušiti energetsku ogradu?",
   "summary": "Procjena cjelovitog miješanog rada i prvog prijelaza kritičnog praga u visokim frekvencijama.",
   "assumptions": [
-    "Fiksni L>0 na istoj glatkoj neforsiranoj NS putanji na R³. v=P_{≤L}u, w=P_{>L}u. Y=||Λ^(1/2)w||₂²/2, D=||Λ^(3/2)w||₂². M=sup(||v||∞+||∇v||∞/L) na promatranom intervalu. dv=M∫||∇v||₂², dw=M∫||∇w||₂². p=∫|<Λw,v·∇v>|, q=∫(|<Λw,v·∇w>|+|<Λw,w·∇v>|). Cauchy i ortogonalnost daju 2p≤dv+dw, q≤dw. mix je njihov potpisani negativni zbroj kroz vrijeme. self je potpisani integral −<Λw,w·∇w>, loss=ν∫D. y0 i y1 označuju početni i završni Y bez pretpostavke malosti. Zasebna bilanca z0,z1,sub,heat vrijedi za interval ograničen prvim dosezanjem praga Y*=ν²/(8Cs²), tako da 2sub≤heat po Soboljevu |T_ww|≤Cs sqrt(2Y)D. Dvije kopije dijele ogradu miješanog rada. Konačni formalni model ne presuđuje dinamiku proizvoljnih NS rješenja."
+    "Fiksni L>0 na istoj glatkoj neforsiranoj NS putanji na R³. v=P_{≤L}u, w=P_{>L}u. Y=||Λ^(1/2)w||₂²/2, D=||Λ^(3/2)w||₂². M=sup(||v||∞+||∇v||∞/L) na promatranom intervalu. dv=M∫||∇v||₂², dw=M∫||∇w||₂². p=∫|<Λw,v·∇v>|, q=∫(|<Λw,v·∇w>|+|<Λw,w·∇v>|). Cauchy i ortogonalnost daju 2p≤dv+dw, q≤dw. mix je njihov potpisani negativni zbroj kroz vrijeme. self je potpisani integral −<Λw,w·∇w>, loss=ν∫D. y0 i y1 označuju početni i završni Y bez pretpostavke malosti. Zasebna bilanca z0,z1,sub,heat vrijedi za interval ograničen prvim dosezanjem praga Y*=ν²/(8Cs²), tako da 2sub≤heat po Soboljevu |T_ww|≤Cs sqrt(2Y)D. Dvije kopije dijele ogradu miješanog rada. Konačni formalni model ne presuđuje dinamiku proizvoljnih NS rješenja.",
+    "Tri neovisna periodička moda na torusu 2π s volumnim prosjekom. u=(0,cos(3x),10cos(y)+sin(3x+y)), ν=1/50, L=1/2. Svi modovi su iznad L na početku. Izravno Fourierovo sparivanje daje početni T_ww−νD=[240sqrt(10)−377]/100. U homogeniziranoj provjeri h je jedinična skala, r=sqrt(10)h i net=h(T_ww−νD); dovoljno je 3h≤r≤4h. Izvod nije premisa za sve rješenja, daje zasebnu kontrolu predznaka."
   ],
   "task": {
     "kind": "research_campaign",
@@ -144,6 +145,38 @@
         },
         "sense": "<=",
         "b": 0
+      },
+      {
+        "a": {
+          "h": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "h": 3,
+          "r": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "r": 1,
+          "h": -4
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "net": 100,
+          "r": -240,
+          "h": 377
+        },
+        "sense": "=",
+        "b": 0
       }
     ],
     "per_trial_seconds": 60,
@@ -208,13 +241,26 @@
         }
       },
       {
+        "id": "pozitivan_unutarnji_rad",
+        "after": {},
+        "conclusion": {
+          "a": {
+            "h": 343,
+            "net": -100
+          },
+          "sense": "<=",
+          "b": 0
+        }
+      },
+      {
         "id": "samohranjenje_na_svim_rezovima_R3",
         "after": {
           "apsolutni_vanjski_rad": "IMPLICATION_PROVED",
           "cijena_prvog_prijelaza": "IMPLICATION_PROVED",
-          "bez_obracuna_unutarnjeg_rada": "IMPLICATION_REFUTED"
+          "bez_obracuna_unutarnjeg_rada": "IMPLICATION_REFUTED",
+          "pozitivan_unutarnji_rad": "IMPLICATION_PROVED"
         },
-        "question": "Na istoj putanji traži neovisnu kontinuumsku ogradu za sup_{s<t<T}∫_s^t[T_ww−νD] pri barem jednom fiksnom L, ili dokaži postojanje s,L takvih da Y_L(s)+(3/2)M_L(E(s)−E(T−))/ν<Y*. Ne zamijeni neto rad sa zbrojem pozitivnih članova, niti pretpostavi buduće norme ili odsutnost sinkronog rasta. Ispitaj pada li energija dovoljno sporo/brzo prema frekvenciji potrebnoj za mali početni rep. Kritična ograda za proizvoljne podatke ostaje otvorena."
+        "question": "Na istoj putanji traži neovisnu kontinuumsku ogradu za sup_{s<t<T}∫_s^t[T_ww−νD] pri barem jednom fiksnom L, ili dokaži postojanje s,L takvih da Y_L(s)+(3/2)M_L(E(s)−E(T−))/ν<Y*. Ne zamijeni neto rad sa zbrojem pozitivnih članova, niti pretpostavi buduće norme ili odsutnost sinkronog rasta. Ispitaj pada li energija dovoljno sporo/brzo prema frekvenciji potrebnoj za mali početni rep. Kritična ograda za proizvoljne podatke ostaje otvorena. Promjena predznaka u točnom kontrolnom primjeru isključuje dokaz univerzalnim trenutačnim predznakom. Prouči trajanje i kasniju kompenzaciju."
       }
     ]
   }
