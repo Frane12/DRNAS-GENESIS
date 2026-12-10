@@ -1,0 +1,102 @@
+name: CORE RENEWAL-BOUND04 — signed spectral cancellation
+on:
+  push:
+    branches: [research/core-renewal-bound04-20261210]
+    paths: ['.github/workflows/core-renewal-bound04.yml']
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r runtime/requirements.txt
+      - name: Execute only the new homogeneous NS sublemmas
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          git rev-parse HEAD > evidence/head.txt
+          git rev-parse HEAD^ > evidence/base.txt
+          python - <<'PY'
+          import json, subprocess
+          from fractions import Fraction as Q
+          from pathlib import Path
+          # S trace-free, eigenvalues (-b-c,c,b), b>=c>=0.
+          # h_b=(b-a)_+, h_c=(c-a)_+, a>0, 0<=b*h_c<=c*h_b.
+          # B=b^2*h_b, C=b*c*h_b, D=c^2*h_b,
+          # E=b^2*h_c, F=b*c*h_c, G=c^2*h_c.
+          # i=3*C_a:(|S|^2 I/3-S^2) = -B+2C+2D+2E+2F-G.
+          # Lowercase names in the solver stand for these homogeneous cubic terms.
+          def row(a,sense="<=",b=0):
+              return {"a":a,"sense":sense,"b":b}
+          base=[row({"i":1,"b":1,"c":-2,"d":-2,"e":-2,"f":-2,"g":1},"=")]
+          base += [row({v:-1}) for v in "bcdefg"]
+          base += [row({"c":1,"b":-1}),row({"d":1,"c":-1}),
+                   row({"e":1,"c":-1}),row({"f":1,"d":-1})]
+          cases=[
+            ("universal",base,row({"i":1,"b":1,"c":-8}),"IMPLICATION_PROVED"),
+            ("depletion_fifth",base+[row({"c":5,"b":-1}),row({"d":5,"c":-1})],
+             row({"i":25,"b":1}),"IMPLICATION_PROVED"),
+            ("quarter_control",base+[row({"c":4,"b":-1}),row({"d":4,"c":-1})],
+             row({"i":1}),"IMPLICATION_REFUTED")
+          ]
+          # Independent exact check of the negative control on a true matrix, NOT an NS trajectory.
+          b,c,a=Q(1),Q(1,4),Q(1,100)
+          hb,hc=b-a,c-a
+          v=dict(b=b*b*hb,c=b*c*hb,d=c*c*hb,e=b*b*hc,f=b*c*hc,g=c*c*hc)
+          v["i"]=-v["b"]+2*v["c"]+2*v["d"]+2*v["e"]+2*v["f"]-v["g"]
+          assert v["i"]>0
+          direct=3*(hb*(((-b-c)**2+c*c+b*b)/3-b*b)+hc*(((-b-c)**2+c*c+b*b)/3-c*c))
+          assert direct==v["i"]
+          Path("evidence/matrix_control.json").write_text(json.dumps({k:str(x) for k,x in v.items()},indent=2))
+          def lhs(r,pt):
+              return sum(Q(a)*Q(pt[k]) for k,a in r["a"].items())
+          def holds(r,pt):
+              l=lhs(r,pt); rr=Q(r["b"])
+              return l==rr if r["sense"]=="=" else l<=rr
+          for name,rows,conclusion,expected in cases:
+              proposal={"schema_version":"1.0","action":"execute",
+               "user_message":"Provjeri pomoćnu spektralnu nejednakost RENEWAL-BOUND04.",
+               "summary":"Homogeni kubni spektralni račun; nije kontinuumski dokaz.",
+               "assumptions":["Točkasta simetrična trace-free matrica; pozitivni spektralni prag; racionalno opuštanje monomnih ograničenja."],
+               "task":{"kind":"research_campaign","objective":name,"premises":rows,
+                 "obligations":[{"id":"spectral_gate","after":{},"conclusion":conclusion}]}}
+              path=Path("evidence")/(name+".json")
+              path.write_text(json.dumps(proposal,indent=2))
+              with (Path("evidence")/(name+".result.json")).open("w") as out:
+                  subprocess.run(["python","drnas.py","--file",str(path),"--out","evidence/state/"+name,"--seconds","120"],stdout=out,check=True)
+              result=json.loads((Path("evidence")/(name+".result.json")).read_text())
+              node=result["campaign"]["obligations"][0]
+              print(name, node["outcome"], "iterations",node.get("iterations"),flush=True)
+              assert node["outcome"]==expected, node
+              cert=node["checked_claim"]["certificate"]
+              denial=row({k:str(-Q(v)) for k,v in conclusion["a"].items()},b=-1)
+              full=rows+[denial]
+              if cert["status"]=="AFFINE_INCONSISTENT":
+                  weights=list(map(Q,cert["weights"]))
+                  assert len(weights)==len(full)
+                  assert all(w>=0 for r,w in zip(full,weights) if r["sense"]=="<=")
+                  names=set().union(*(set(r["a"]) for r in full))
+                  assert all(sum(w*Q(r["a"].get(k,0)) for w,r in zip(weights,full))==0 for k in names)
+                  assert sum(w*Q(r["b"]) for w,r in zip(weights,full))<0
+              elif cert["status"]=="AFFINE_FEASIBLE_MODEL":
+                  assert all(holds(r,cert["point"]) for r in full)
+                  assert all(holds(r,v) for r in rows) and lhs(conclusion,v)>0
+              else:
+                  raise AssertionError(cert)
+              print(name,"independent Fraction certificate audit PASS",flush=True)
+          print("R3 continuum UNKNOWN; no proof admission.",flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: renewal-bound04-exact
+          path: evidence/
+          if-no-files-found: warn
+          retention-days: 30
