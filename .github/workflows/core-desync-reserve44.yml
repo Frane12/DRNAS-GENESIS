@@ -1,0 +1,35 @@
+name: CORE DESYNC-RESERVE44 temporal overlap and recharge
+on:
+  push:
+    branches:
+      - research/core-desync-reserve44-20261208
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Fetch six pinned trajectory archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for pair in "16159585044 fine96.zip" "16156229427 a48.zip" "16156597929 b48.zip" "16156612885 a02.zip" "16156632861 b02.zip" "16156708039 early.zip"; do
+            read -r artifact output <<< "$pair"
+            curl --fail --location --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/$artifact/zip" -o "$output"
+          done
+      - run: chmod +x runtime/core/bin/drnas-core runtime/core/bin/check-rup
+      - run: python -m py_compile research/evidence/core_desync_reserve44/audit.py
+      - run: python research/evidence/core_desync_reserve44/audit.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: core-desync-reserve44
+          path: desync-reserve-output/
