@@ -32,6 +32,7 @@ def capabilities():
  'research_replay':sorted(replay_modules()),
  'autonomous':{'kind':'autonomous','core_modes':CORE_MODES,'single_shared_deadline':True,'stops_at_checked_claim':True,'target_claim_optional':True,'continue_search':'periodic NS with persistent strategy selection'},
  'research_campaign':{'kind':'research_campaign','max_seeds':campaign.MAX_SEEDS,
+ 'ns_obligations':'shared homogeneous balances, checked outcomes and open analytical obligations',
  'max_sweep_samples':campaign.MAX_SAMPLES,'max_controls':campaign.MAX_CONTROLS,
  'assistant':'developer_kit/assistant.py','dossier':'campaign.json'},
  'natural_language_planner':'NOT_INCLUDED','http_server':'NOT_INCLUDED','sandbox':'NOT_INCLUDED'}
@@ -153,6 +154,9 @@ def handle(proposal,out,memory=None,seconds=60):
  outcome=receipt.get('ns_lemma',{}).get('outcome')
  if outcome in ('PENDING','IN_PROGRESS') and state=='COMPLETED':state=outcome
  if receipt.get('autonomy',{}).get('continuation') in ('ANOTHER_WORKER','RETRY_PENDING'):state='PENDING'
+ graph=receipt.get('campaign',{})
+ if graph.get('status') in ('PENDING','ANOTHER_WORKER'):state='PENDING'
+ if graph.get('status')=='AWAITING_ANALYTIC_INPUT':state='AWAITING_INPUT'
  result=dict(base,job_state=state,summary=proposal['summary'],assumptions=proposal['assumptions'],**present(receipt))
  work=Path(receipt['work']);(work/'conversation_request.json').write_text(json.dumps(proposal,ensure_ascii=False,indent=2,allow_nan=False)+'\n');(work/'conversation_result.json').write_text(json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False)+'\n')
  # Local CLI evidence locator only. A web server must replace it with an authorized job id.

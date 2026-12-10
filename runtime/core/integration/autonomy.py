@@ -63,6 +63,7 @@ def run(controller, task, work, budget):
     receipt = None
     proof_index = None
     best_receipt = None
+    auxiliary = []
     target = task.get("target_claim")
     for index, (strategy, candidate, weight) in enumerate(plan):
         try:
@@ -81,25 +82,28 @@ def run(controller, task, work, budget):
         })
         if receipt["status"] == "PASS" and receipt.get("verified_claims"):
             matched = target is None or any(claim["claim"] == target for claim in receipt["verified_claims"])
-            if best_receipt is None or matched:
-                proof_index, best_receipt = index, receipt
             if matched:
+                proof_index, best_receipt = index, receipt
                 break
+            auxiliary.append({"attempt": index, "claims": receipt["verified_claims"]})
 
-    if len(plan) == 1 and receipt is not None:
+    if len(plan) == 1 and receipt is not None and target is None:
         result = dict(receipt)
     elif best_receipt is not None:
         result = dict(best_receipt)
     else:
         result = {"status": "UNKNOWN", "verified_claims": [],
                   "reason": "GLOBAL_TIMEOUT" if len(attempts) < len(plan) else "NO_SCOPED_PROOF"}
+    if target is not None and best_receipt is None and len(attempts) == len(plan):
+        result["reason"] = "TARGET_NOT_VERIFIED" if auxiliary or receipt["status"] != "UNKNOWN" else receipt.get("reason", "NO_SCOPED_PROOF")
     result["autonomy"] = {
+        "auxiliary_results": auxiliary,
         "attempts": attempts,
         "selected_attempt": proof_index,
         "unrun_strategies": [item[0] for item in plan[len(attempts):]],
     }
     dimensions = cnf_size(problem)
-    if dimensions and proof_index is None and not problem.get("memory_only"):
+    if dimensions and proof_index is None and not auxiliary and not problem.get("memory_only"):
         variables, clauses = dimensions
         result["autonomy"]["open_structural_case"] = {
             "source_sha256": hashlib.sha256(problem["source_text"].encode()).hexdigest(),

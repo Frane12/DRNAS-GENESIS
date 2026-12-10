@@ -220,5 +220,64 @@ class ContinuationTests(unittest.TestCase):
         self.assertEqual(complete["autonomy"]["continuation"], "TARGET_VERIFIED")
 
 
+    def test_scoped_target_requires_a_match_in_both_autonomous_modes(self):
+        problem = json.loads(EXAMPLE.read_text())["task"]
+        problem.update(modes=[mode([1, 0, 0], [0, 1, 0])], max_order=0)
+        self.proposal["task"] = {"kind": "autonomous", "problem": problem,
+                                 "target_claim": "NS_PERIODIC_REGULARITY_CERTIFIED"}
+        ordinary = self.execute()
+        self.assertEqual((ordinary["verdict"], ordinary["claims"]), ("UNKNOWN", []))
+        auxiliary = ordinary["autonomy"]["auxiliary_results"]
+        self.assertEqual(auxiliary[0]["claims"][0]["claim"], "NS_PLANAR_REDUCTION_VERIFIED")
+        self.assertIsNone(ordinary["autonomy"]["selected_attempt"])
+        self.proposal["task"]["continue_search"] = True
+        self.assertEqual(self.execute()["verdict"], "UNKNOWN")
+        self.proposal["task"].update(continue_search=False, target_claim="NS_PLANAR_REDUCTION_VERIFIED")
+        self.assertEqual(self.execute()["verdict"], "VERIFIED_CLAIMS")
+
+    def test_campaign_resumes_on_new_runner_and_checks_restored_evidence(self):
+        import shutil
+        self.proposal = json.loads(EXAMPLE.with_name("ns_transfer_obligations.json").read_text())
+        nodes = self.proposal["task"]["obligations"]
+        nodes.append({"id": "unused", "after": {"ponovni_dotok": "IMPLICATION_PROVED"},
+                      "question": "This alternative must remain inactive."})
+        partial = self.execute(seconds=.01)
+        self.assertEqual(partial["job_state"], "PENDING")
+        first = self.execute()
+        rows = first["campaign"]["obligations"]
+        self.assertEqual([x["outcome"] for x in rows], [
+            "IMPLICATION_PROVED", "IMPLICATION_REFUTED", "IMPLICATION_PROVED",
+            "OPEN_ANALYTIC", "INAPPLICABLE"])
+        self.assertEqual((first["job_state"], first["campaign"]["continuum_R3"], first["claims"]),
+                         ("AWAITING_INPUT", "UNKNOWN", []))
+        old = self.root
+        self.root = old / "fresh"
+        for family in ("ns_lemmas", "ns_obligations"):
+            shutil.copytree(old / family, self.root / family)
+        # Work directories and SQLite history are absent on the new machine.
+        self.assertEqual(self.execute()["campaign"], first["campaign"])
+        witness = self.root / "ns_lemmas" / rows[1]["task_sha256"] / "checkpoint.json"
+        state = json.loads(witness.read_text())
+        state["candidate"]["point"] = {name: "0" for name in state["candidate"]["point"]}
+        witness.write_text(json.dumps(state))
+        graph = next(self.root.glob("ns_obligations/*/checkpoint.json"))
+        graph.write_text('{"status":"PROVED","continuum_R3":"PROVED"}')
+        replay = self.execute()
+        renewed = replay["campaign"]["obligations"]
+        self.assertEqual(renewed[1]["outcome"], "IMPLICATION_REFUTED")
+        self.assertGreater(renewed[1]["iterations"], rows[1]["iterations"])
+        self.assertEqual(renewed[0], rows[0])
+        self.assertEqual(replay["campaign"]["continuum_R3"], "UNKNOWN")
+
+    def test_campaign_rejects_cycles_and_extra_premises(self):
+        self.proposal = json.loads(EXAMPLE.with_name("ns_transfer_obligations.json").read_text())
+        nodes = self.proposal["task"]["obligations"]
+        nodes[0]["after"] = {nodes[0]["id"]: "IMPLICATION_PROVED"}
+        self.assertEqual(self.execute()["job_state"], "REJECTED")
+        nodes[0]["after"] = {}
+        nodes[1]["premises"] = []
+        self.assertEqual(self.execute()["job_state"], "REJECTED")
+
+
 if __name__ == "__main__":
     unittest.main()

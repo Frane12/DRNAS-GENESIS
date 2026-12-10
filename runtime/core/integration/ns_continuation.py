@@ -3,7 +3,7 @@
 from .autonomy import strategies
 from .ns_checkpoint import save, worker
 from .ns_fourier import parse
-from .runtime import INTEGRATION_VERSION, digest
+from .runtime import digest
 from .tasks import NS_METHODS
 from nhc import strict_json
 
@@ -19,7 +19,8 @@ def run(controller, task, work, budget):
     if problem.get("memory_only"):
         raise ValueError("Persistent search requires an executable periodic NS task.")
     target = task.get("target_claim")
-    identity = {"version": INTEGRATION_VERSION, "problem": problem, "target": target}
+    # Keep compatible periodic checkpoints created by the original 0.41.19 search.
+    identity = {"version": "0.41.19", "problem": problem, "target": target}
     attempts = []
 
     def result(reason, pending, receipt=None):

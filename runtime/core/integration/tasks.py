@@ -13,7 +13,7 @@ FIELDS = {
     "math": {"kind", "task", "memory_only"},
     "research_replay": {"kind", "module"},
     "autonomous": {"kind", "problem", "per_attempt_seconds", "target_claim", "continue_search"},
-    "research_campaign": {"kind", "objective", "target_claim", "seeds", "sweep", "controls", "per_trial_seconds"},
+    "research_campaign": {"kind", "objective", "target_claim", "seeds", "sweep", "controls", "per_trial_seconds", "premises", "obligations"},
 }
 
 CORE_MODES = ("default", "memory", "no-share", "freedom", "regional", "regional2", "regional3", "regional4", "regional5", "rup-hall")

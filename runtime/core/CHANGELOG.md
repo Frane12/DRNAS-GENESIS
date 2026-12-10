@@ -1,3 +1,8 @@
+## 0.41.20 — satni nastavak dokaznih obveza
+
+- Istraživačka kampanja nastavlja graf NS lema na zajedničkim premisama, čuva provjerene skalarne svjedoke i izdvaja otvorenu analitičku obvezu.
+- Satni NS-SAT ciklus povezan je s nastavkom izvornih kontrolnih točaka. Obični autonomni zadatak zasebno evidentira certifikate pomoćnih tvrdnji.
+
 ## 0.41.19 — nastavak istraživanja NS lema
 
 - Novi zadatak `ns_lemma` samostalno pojačava skup premisa nakon provjerenog svjedoka i nastavlja iz spremljenog stanja. Završna provjera obuhvaća izvorne homogene bilance i zadani zaključak.

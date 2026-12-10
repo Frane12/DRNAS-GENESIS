@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "action": "execute",
+  "user_message": "Nastavi istraživati što ograničava ponovno hranjenje paketa.",
+  "summary": "Satni nastavak ograda prijenosa kroz tri vremenska bloka.",
+  "assumptions": [
+    "Prostorno-vremenska particija uključuje pozadinu. q je cjeloviti potpisani prijenos s članom promjene particije. d i h su integrali nenegativne disipacije. Sve varijable imaju jedinicu energije."
+  ],
+  "task": {
+    "kind": "research_campaign",
+    "objective": "Odrediti što bilance ograničavaju kroz tri bloka i izdvojiti dodatnu analitičku obvezu za proizvoljno mnogo ciklusa na istoj NS putanji.",
+    "premises": [
+      {"a": {"b1": 1, "b0": -1, "q1": 1, "d1": 1}, "sense": "=", "b": 0},
+      {"a": {"d1": -1}, "sense": "<=", "b": 0},
+      {"a": {"b1": -1}, "sense": "<=", "b": 0},
+      {"a": {"a1": 1, "a0": -1, "q1": -1, "h1": 1}, "sense": "=", "b": 0},
+      {"a": {"h1": -1}, "sense": "<=", "b": 0},
+      {"a": {"a1": -1}, "sense": "<=", "b": 0},
+      {"a": {"b2": 1, "b1": -1, "q2": 1, "d2": 1}, "sense": "=", "b": 0},
+      {"a": {"d2": -1}, "sense": "<=", "b": 0},
+      {"a": {"b2": -1}, "sense": "<=", "b": 0},
+      {"a": {"a2": 1, "a1": -1, "q2": -1, "h2": 1}, "sense": "=", "b": 0},
+      {"a": {"h2": -1}, "sense": "<=", "b": 0},
+      {"a": {"a2": -1}, "sense": "<=", "b": 0},
+      {"a": {"b3": 1, "b2": -1, "q3": 1, "d3": 1}, "sense": "=", "b": 0},
+      {"a": {"d3": -1}, "sense": "<=", "b": 0},
+      {"a": {"b3": -1}, "sense": "<=", "b": 0},
+      {"a": {"a3": 1, "a2": -1, "q3": -1, "h3": 1}, "sense": "=", "b": 0},
+      {"a": {"h3": -1}, "sense": "<=", "b": 0},
+      {"a": {"a3": -1}, "sense": "<=", "b": 0},
+      {"a": {"a0": -1}, "sense": "<=", "b": 0},
+      {"a": {"b0": -1}, "sense": "<=", "b": 0}
+    ],
+    "obligations": [
+      {"id": "neto_dotok", "after": {}, "conclusion": {"a": {"q1": 1, "q2": 1, "q3": 1, "b0": -1}, "sense": "<=", "b": 0}},
+      {"id": "ponovni_dotok", "after": {}, "conclusion": {"a": {"q1": 1, "q3": 1, "a0": -1, "b0": -1}, "sense": "<=", "b": 0}},
+      {"id": "povrat_iz_drugog_bloka", "after": {"ponovni_dotok": "IMPLICATION_REFUTED"}, "conclusion": {"a": {"q1": 1, "q3": 1, "b0": -1, "a1": -1}, "sense": "<=", "b": 0}},
+      {"id": "ukupna_obnova_R3", "after": {"neto_dotok": "IMPLICATION_PROVED", "ponovni_dotok": "IMPLICATION_REFUTED", "povrat_iz_drugog_bloka": "IMPLICATION_PROVED"}, "question": "Iz jednadžbe gibanja na istoj glatkoj R³ putanji izvedi ogradu kumulativnog povratnog prijenosa kroz sve cikluse, neovisnu o broju ciklusa. Svaka dodatna fizička pretpostavka zahtijeva zaseban dokaz."}
+    ]
+  }
+}
