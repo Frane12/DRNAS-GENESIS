@@ -1,0 +1,59 @@
+name: CORE FIELD-FULL-FEEDBACK06
+on:
+  push:
+    branches: [research/core-field-domain-bridge02-20261210]
+    paths: ['.github/workflows/core-field-full-feedback06.yml']
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy scipy
+      - run: python research/evidence/core_field_domain_bridge02/full_feedback.py
+        env: {N: '24', M: '8', NU: '0.04', DT: '0.002', FAMILY: shear, TEND: '0.1'}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: feedback-smoke
+          path: evidence/
+  pilot:
+    needs: smoke
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - {n: 48, nu: '0.04', dt: '0.002', eps: '0.001'}
+          - {n: 64, nu: '0.04', dt: '0.002', eps: '0.001'}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy scipy
+      - run: python research/evidence/core_field_domain_bridge02/full_feedback.py
+        env:
+          N: ${{ matrix.n }}
+          M: '8'
+          NU: ${{ matrix.nu }}
+          DT: ${{ matrix.dt }}
+          EPS: ${{ matrix.eps }}
+          FAMILY: reference
+          TEND: '1.05'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: full-feedback-${{ matrix.n }}-${{ matrix.nu }}-${{ matrix.dt }}
+          path: evidence/
