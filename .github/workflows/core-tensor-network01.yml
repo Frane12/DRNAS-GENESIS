@@ -1,0 +1,177 @@
+name: CORE TENSOR-NETWORK01
+on:
+  push:
+    branches: [research/core-tensor-network01-20261210]
+    paths: ['.github/workflows/core-tensor-network01.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r runtime/requirements.txt
+      - name: Native directional transfer implications
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          git rev-parse HEAD > evidence/head.txt
+          python - <<'PY'
+          import json,subprocess
+          from pathlib import Path
+          from fractions import Fraction as Q
+          def row(a,sense="<=",b=0): return dict(a=a,sense=sense,b=b)
+          # Fixed test direction, two disjoint bands. x,y are signed changes;
+          # t is signed advective transfer, h,g signed pressure work, d,e losses.
+          rows=[row(dict(x=1,t=-1,h=-1,d=1),"="),
+                row(dict(y=1,t=1,g=-1,e=1),"="),
+                row(dict(d=-1,m=1)),row(dict(e=-1,n=1)),
+                row(dict(m=-1)),row(dict(n=-1))]
+          cases=[
+            ("directional_balance",row(dict(x=1,y=1,h=-1,g=-1,m=1,n=1)),"IMPLICATION_PROVED"),
+            ("ignore_pressure",row(dict(x=1,y=1,m=1,n=1)),"IMPLICATION_REFUTED"),
+            ("ignore_exchange",row(dict(x=1,h=-1,m=1)),"IMPLICATION_REFUTED")]
+          def holds(r,p):
+              v=sum(Q(c)*Q(p[k]) for k,c in r["a"].items())
+              return v==Q(r["b"]) if r["sense"]=="=" else v<=Q(r["b"])
+          for name,c,expected in cases:
+              proposal=dict(schema_version="1.0",action="execute",user_message="Provjeri usmjerenu tenzorsku bilancu.",summary="Finite homogeneous directional projection; not PDE proof.",assumptions=["Fixed spatial spectral bands and test direction; all variables have the same units; m,n lower bounds for directional viscous losses."],task=dict(kind="ns_lemma",premises=rows,conclusion=c))
+              p=Path("evidence")/(name+".json");p.write_text(json.dumps(proposal,indent=2))
+              with (Path("evidence")/(name+".result.json")).open("w") as out:
+                  subprocess.run(["python","drnas.py","--file",str(p),"--out","evidence/state/"+name,"--seconds","110"],stdout=out,check=True)
+              node=json.loads((Path("evidence")/(name+".result.json")).read_text())["ns_lemma"]
+              print(name,node["outcome"],flush=True);assert node["outcome"]==expected
+              cert=node["checked_claim"]["certificate"]
+              full=rows+[row({k:str(-Q(v)) for k,v in c["a"].items()},b=-1)]
+              if cert["status"]=="AFFINE_INCONSISTENT":
+                  w=list(map(Q,cert["weights"])); assert len(w)==len(full)
+                  assert all(v>=0 for r,v in zip(full,w) if r["sense"]=="<=")
+                  assert all(sum(v*Q(r["a"].get(k,0)) for r,v in zip(full,w))==0 for k in set().union(*(r["a"] for r in full)))
+                  assert sum(v*Q(r["b"]) for r,v in zip(full,w))<0
+              elif cert["status"]=="AFFINE_FEASIBLE_MODEL":
+                  assert all(holds(r,cert["point"]) for r in full)
+              else: raise AssertionError(cert)
+              print("Independent certificate audit PASS",flush=True)
+          print("Continuum R3 UNKNOWN")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tensor-native
+          path: evidence/
+  numerical:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - {n: 96, nu: '0.04', dt: '0.001', family: reference}
+          - {n: 128, nu: '0.04', dt: '0.001', family: reference}
+          - {n: 96, nu: '0.02', dt: '0.001', family: reference}
+          - {n: 128, nu: '0.02', dt: '0.001', family: reference}
+          - {n: 96, nu: '0.04', dt: '0.0005', family: reference}
+          - {n: 24, nu: '0.04', dt: '0.002', family: shear}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy scipy
+      - name: Full signed tensor budget on periodic Galerkin fields
+        env:
+          N: ${{ matrix.n }}
+          NU: ${{ matrix.nu }}
+          DT: ${{ matrix.dt }}
+          FAMILY: ${{ matrix.family }}
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          git rev-parse HEAD > evidence/head.txt
+          python - <<'PY'
+          import numpy as np, os, json
+          from scipy import fft
+          from pathlib import Path
+          n=int(os.environ["N"]); nu=float(os.environ["NU"]); dt=float(os.environ["DT"]); family=os.environ["FAMILY"]
+          k=fft.fftfreq(n,1/n); K=np.array(np.meshgrid(k,k,fft.rfftfreq(n,1/n),indexing="ij"))
+          q=np.sum(K*K,axis=0); safe=np.where(q>0,q,1)
+          mask=np.all(abs(K)<n/3,axis=0)
+          def ft(a): return fft.rfftn(a,axes=(-3,-2,-1),workers=2)
+          def ir(a): return fft.irfftn(a,s=(n,n,n),axes=(-3,-2,-1),workers=2)
+          def proj(a):
+              return (a-K*np.sum(K*a,axis=0)/safe)*mask
+          def curl(a):
+              return 1j*np.cross(K,a,axisa=0,axisb=0,axisc=0)
+          def rhs(a):
+              u=ir(a); w=ir(curl(a)); return proj(ft(np.cross(u,w,axisa=0,axisb=0,axisc=0)))-nu*q*a
+          def mat(a,b):
+              a=a.reshape(3,-1); b=b.reshape(3,-1); return a@b.T/a.shape[1]
+          def sym(a): return a+a.T
+          x=2*np.pi*np.arange(n)/n; u=np.zeros((3,n,n,n))
+          if family=="shear":
+              u[0]=np.sin(x)[None,None,:];u[1]=np.sin(2*x)[None,None,:]
+          else:
+              u[0]=-1.2*np.sin(x)[None,None,:];u[1]=-4*np.sin(x)[:,None,None];u[2]=-4*np.sin(x)[None,:,None]-4*np.sin(x[:,None]+x[None,:])[:,:,None]
+          a=proj(ft(u)); del u
+          edges=[0,2,4,8,16,32]
+          bands=[(q>lo*lo)&(q<=hi*hi) for lo,hi in zip(edges,edges[1:])]+[q>edges[-1]**2]
+          bands[0]|=q==0
+          lows=edges
+          def diag(a,t):
+              u=ir(a); adot=rhs(a); E=np.trace(mat(u,u))/2
+              A=[a*b for b in bands]; U=[ir(b) for b in A]
+              M=np.array([mat(v,v) for v in U])
+              D=np.zeros_like(M); H=np.zeros_like(M); T=np.zeros((len(A),len(A),3,3)); raw=[]
+              for j,b in enumerate(A):
+                  adv=np.zeros_like(u)
+                  for ell in range(3):
+                      g=ir(1j*K[ell]*b)
+                      adv+=u[ell]*g
+                      D[j]+=2*nu*mat(g,g)
+                  raw.append(ft(adv)*mask)
+                  for i,v in enumerate(U): T[i,j]=-sym(mat(v,adv))
+              advh=sum(raw); ph=1j*np.sum(K*advh,axis=0)/safe
+              for i,b in enumerate(bands):
+                  gradp=ir(1j*K*ph*b)
+                  H[i]=-sym(mat(U[i],gradp))
+              mdot=np.array([sym(mat(v,ir(adot*b))) for v,b in zip(U,bands)])
+              # Full component closure, not just trace.
+              closure=np.max(abs(mdot-T.sum(axis=1)-H+D))
+              antisym=np.max(abs(T+T.swapaxes(0,1))); ptr=np.max(abs(np.trace(H,axis1=1,axis2=2)))
+              psd=min(np.linalg.eigvalsh(d-2*nu*k0*k0*m).min() for d,m,k0 in zip(D,M,lows))
+              scale=max(1.,np.max(abs(mdot)),np.max(abs(T)),np.max(abs(H)),np.max(abs(D)))
+              assert max(closure,antisym,ptr)<1e-8*scale and psd>=-1e-8*scale,(closure,antisym,ptr,psd)
+              if family=="shear": assert np.max(abs(T))+np.max(abs(H))<1e-8*scale
+              B=M-np.trace(M,axis1=1,axis2=2)[:,None,None]*np.eye(3)/3
+              w=ir(curl(a)); Q=sum(np.mean(ir(1j*K[j]*curl(a))**2)*3 for j in range(3))
+              qweight=np.sum(abs(a)**2,axis=0)*q*q
+              rw=np.ones(n//2+1);rw[1:-1]=2
+              tail=float(np.sum(qweight*rw*(q>=(n/4)**2))/max(np.sum(qweight*rw),1e-30))
+              out=dict(t=t,E=E,Z=float(np.mean(np.sum(w*w,axis=0))/2),Q=float(Q),Qtail=tail,M=M.tolist(),B=B.tolist(),D=D.tolist(),H=H.tolist(),T=T.tolist(),Mdot=mdot.tolist(),closure=float(closure),antisym=float(antisym),pressure_trace=float(ptr),min_viscous_eig=float(psd))
+              print("sample",t,"E",E,"Z",out["Z"],"Qtail",tail,"closure",closure,flush=True)
+              return out
+          end=.1 if family=="shear" else 1.5
+          stride=round(.05/dt); steps=round(end/dt); rows=[]
+          for j in range(steps+1):
+              if j%stride==0 or j==steps: rows.append(diag(a,j*dt))
+              if j==steps: break
+              r1=rhs(a);r2=rhs(a+dt*r1/2);r3=rhs(a+dt*r2/2);r4=rhs(a+dt*r3)
+              a=proj(a+dt*(r1+2*r2+2*r3+r4)/6)
+              assert np.isfinite(a).all()
+          Path("evidence/tensor_trace.json").write_text(json.dumps(rows))
+          print(json.dumps(dict(n=n,nu=nu,dt=dt,family=family,samples=len(rows),E0=rows[0]["E"],Eend=rows[-1]["E"],maxQtail=max(r["Qtail"] for r in rows),maxclosure=max(r["closure"] for r in rows),scope="periodic finite Galerkin; global R3 UNKNOWN")),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tensor-${{ matrix.n }}-${{ matrix.nu }}-${{ matrix.dt }}-${{ matrix.family }}
+          path: evidence/
