@@ -1,0 +1,45 @@
+name: CORE RENEWAL-CREST01
+on:
+  push:
+    branches: [research/core-renewal-gap01]
+    paths:
+      - 'research/evidence/core_renewal_gap01/experiments/complete_cycle.py'
+      - '.github/workflows/core-renewal-crest01.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  crest:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix:
+        nu: ['0.02', '0.04']
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 2ac13e7cf8f7245db5d61a085c19ae18f0e845e0
+          path: experiment
+          sparse-checkout: research/evidence/core_vortex_axis01
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Follow the same field until the renewed growth ends
+        env:
+          PHYSICAL_NU: ${{ matrix.nu }}
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          python research/evidence/core_renewal_gap01/experiments/complete_cycle.py research/evidence/core_return_end01/evolve.py experiment/research/evidence/core_vortex_axis01/run.py evidence/cycle.csv --n 128 --nu "$PHYSICAL_NU" --dt .001
+      - uses: actions/upload-artifact@v4
+        with:
+          name: renewal-crest-128-${{ matrix.nu }}
+          path: evidence/
