@@ -1,0 +1,2 @@
+# Reusable field archive
+Full complex128 Fourier velocity snapshots at sample times, with metadata. Reconstruct velocity, curl, strain, pressure and dissipation offline. Sampled fields do not reproduce intermediate RK stages or exact material trajectories. Existing coarse archives cannot be upgraded to full fields. Future runs should adopt this writer after smoke validation. GitHub artifacts expire; durable external storage or release assets require a separate retention decision. Do not rerun existing trajectories solely for archive testing.
