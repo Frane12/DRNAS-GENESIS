@@ -1,0 +1,22 @@
+name: NS R3 GLOBAL BRIDGE04 direct concentration and switching
+on:
+  pull_request:
+    paths:
+      - 'research/challenges/NS_R3_GLOBAL_BRIDGE04.md'
+      - 'research/challenges/ns_r3_global_bridge04_audit.py'
+      - '.github/workflows/ns-r3-global-bridge04.yml'
+permissions:
+  contents: read
+jobs:
+  exact-arithmetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install sympy==1.14.0
+      - run: python research/challenges/ns_r3_global_bridge04_audit.py
