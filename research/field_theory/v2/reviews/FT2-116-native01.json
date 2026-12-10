@@ -1,0 +1,177 @@
+{
+  "schema": "drnas-field-formula-review/1",
+  "reference_commit": "c0bb67bafe9037df071107e42b66cb2c81922b2d",
+  "source_inventory": "fdcd92b69b718f93ad651dfe71fd737c0b45aaf6",
+  "review_scope": "partial; no replacement of initial inventory",
+  "domain": "smooth incompressible NS, B normalized material tensor, trace G_k=0, W=sum Frobenius norms squared; numerical T3 only",
+  "units": "B dimensionless, G L^-1, W L^-2, H T^-2, dH L^-1 T^-2, P_W L^-2 T^-2",
+  "entries": [
+    {
+      "id": "FT2-111",
+      "classification": "definition",
+      "analytic": "IZVEDENO",
+      "simulation": "NEPOTPUNO",
+      "claim": "h=tr(H)/3, H0=H-hI"
+    },
+    {
+      "id": "FT2-105",
+      "classification": "identity",
+      "analytic": "IZVEDENO",
+      "simulation": "NEPOTPUNO",
+      "claim": "L_B(cI)=0 when tr B=1",
+      "derivation": "2cB-2c tr(B)B=0"
+    },
+    {
+      "id": "FT2-107",
+      "classification": "identity",
+      "analytic": "IZVEDENO",
+      "simulation": "NOT_RUN",
+      "claim": "P_B=L_B(-H) depends on deviatoric Hessian only",
+      "derivation": "linearity and FT2-105; not a claim about W"
+    },
+    {
+      "id": "FT2-114",
+      "classification": "identity",
+      "analytic": "IZVEDENO",
+      "simulation": "NEPOTPUNO",
+      "claim": "K_{-hI,B}(G)=0 when tr G=0 and tr B=1",
+      "derivation": "-2hG+2h tr(G)B+2h tr(B)G=0"
+    },
+    {
+      "id": "FT2-115",
+      "classification": "duplicate special case",
+      "maps_to": "FT2-105",
+      "analytic": "IZVEDENO",
+      "simulation": "NEPOTPUNO",
+      "claim": "L_B(-partial_k h I)=0"
+    },
+    {
+      "id": "FT2-116a",
+      "parent": "FT2-116",
+      "classification": "identity",
+      "analytic": "IZVEDENO",
+      "simulation": "NEKONVERGIRANO",
+      "claim": "P_W=A(-H0)+2hW",
+      "derivation": "only remaining isotropic operator term is -sum_l Y_lk G_l=+hG_k",
+      "evidence": "six reproduced N48 snapshots, all 512 saved material paths; exact pressure and D arrays matched source; split defect <=8.74e-11 absolute; no independent temporal/spatial convergence yet"
+    },
+    {
+      "id": "FT2-116b",
+      "parent": "FT2-116",
+      "classification": "identity",
+      "analytic": "IZVEDENO",
+      "simulation": "NEKONVERGIRANO",
+      "claim": "2hW=-(2/3)tr(A^2)W by pressure Poisson",
+      "evidence": "padded cubic interpolation Poisson RMS recorded, product interpolation noncommutation; cannot label as independent continuum error"
+    },
+    {
+      "id": "FT2-116c",
+      "parent": "FT2-116",
+      "classification": "conditional affine sign consequence",
+      "analytic": "UVJETNO",
+      "simulation": "NOT_RUN",
+      "claim": "if deviatoric and isotropic pressure contributions are nonpositive then full P_W nonpositive; either alone insufficient in affine relaxation",
+      "evidence": "native integrated structure campaign run 48656840689, 5 finite obligations audited, C++ separate run 48657561947 pending at submission; affine models do not establish NS realizability"
+    }
+  ],
+  "native_integrated": {
+    "run": 48656840689,
+    "head": "0c64c2840d4f5cf82e5415ee2b3672868271d378",
+    "artifact": 16461825476,
+    "sha256": "1c85f8725bd6141c1ca3a3fc24ea274b9597f9e473ed946b52ff296fc0376ad5",
+    "audit": "local CRC SHA256 and Fraction PASS; engine structure, not C++ binary",
+    "outcomes": {
+      "local_growth_budget": "IMPLICATION_PROVED",
+      "omit_negative_reserve": "IMPLICATION_REFUTED",
+      "all_episode_costs": "OPEN_ANALYTIC",
+      "joint": "IMPLICATION_PROVED",
+      "iso_only": "IMPLICATION_REFUTED",
+      "dev_only": "IMPLICATION_REFUTED"
+    }
+  },
+  "numeric": {
+    "source_run": 48636166769,
+    "source_head": "d0a0232d57aad7406f4c670164c3e236f12ca665",
+    "artifact": 16451711705,
+    "sha256": "fda7d59f729faa7808e4aca889c1e8ad53c30403fb83e1d3bf1d25de7430a09d",
+    "N": 48,
+    "nu": 0.04,
+    "dt": 0.002,
+    "particles": 512,
+    "normalization": "sample mean, periodic cube 2pi, full pressure reconstructed on 2N grid, cubic interpolation; saved G,F,pos reused; velocity-only replay of identical RK4 Galerkin method",
+    "columns": [
+      "t",
+      "P_W",
+      "P_dev",
+      "P_iso",
+      "sign_disagreement_iso_vs_full",
+      "max_split_defect",
+      "padded_interpolated_Poisson_rms",
+      "Qtail"
+    ],
+    "rows": [
+      [
+        0.6,
+        -114.42562319290636,
+        -90.22766220210787,
+        -24.197960990798496,
+        0.228515625,
+        9.094947017729282e-13,
+        0.002281374764318127,
+        0.07893404515979921
+      ],
+      [
+        0.8,
+        -224.69553702289005,
+        -77.58662104093068,
+        -147.1089159819594,
+        0.248046875,
+        3.637978807091713e-12,
+        0.01033450649905585,
+        0.15299129822547744
+      ],
+      [
+        0.85,
+        -523.4679326263699,
+        -294.93933615199785,
+        -228.5285964743722,
+        0.283203125,
+        2.000888343900442e-11,
+        0.01536075782956477,
+        0.17644781415833852
+      ],
+      [
+        0.9,
+        -1393.4601209539187,
+        -1136.8236327255563,
+        -256.6364882283623,
+        0.2578125,
+        1.2732925824820995e-11,
+        0.014341148382426578,
+        0.20661394685030945
+      ],
+      [
+        0.95,
+        -3080.6881125142927,
+        -2979.872129180144,
+        -100.81598333414843,
+        0.228515625,
+        4.729372449219227e-11,
+        0.023901184129790514,
+        0.25240597068559806
+      ],
+      [
+        1,
+        -3964.8919602013507,
+        -3188.1497397272105,
+        -776.7422204741408,
+        0.21875,
+        8.731149137020111e-11,
+        0.029663671287798593,
+        0.2546961252774949
+      ]
+    ],
+    "limits": "Timeout before 1.05; N64 archive downloaded but no new pressure split; no independent convergence or full renewal; native grid Qtail high. Existing source D, pressure matched exactly on six snapshots. This is diagnostic split, not causal inference."
+  },
+  "continuum_R3": "UNKNOWN"
+}
