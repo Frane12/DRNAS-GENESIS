@@ -116,6 +116,40 @@ def diagnostics(a,b,t,pos,F):
                 np.max(abs(Ip.sum(1)-[r["pressure"] for r in regions])),
                 np.max(abs(Iv.sum(1)-[r["viscous_boundary"] for r in regions])))
     assert pairdef<1e-10*max(1.,np.max(abs(Wp)),np.max(abs(Wv)))
+    # Partition-geometry bound, in the same volume-average normalization.
+    # The bound is valid for strictly positive weights only. Do not clip.
+    Cbar=np.einsum("ic,i...->c...",C,w)
+    Ac=np.einsum("ic,ji...->cj...",C,gw)
+    divc=sum(Ac[k,k] for k in range(3))
+    pc=avg(p*divc); vc=-2*nu*avg(np.sum(S*Ac,axis=(0,1)))
+    assert abs(pc-Cp.sum())<1e-10*max(1.,abs(pc))
+    assert abs(vc-Cv.sum())<1e-10*max(1.,abs(vc))
+    dr=Wp.sum(axis=1)
+    Wcut=(dr[:,None]-dr[None,:])/len(dr)
+    Wcycle=Wp-Wcut
+    assert np.max(abs(Wcycle.sum(axis=1)))<1e-10*max(1.,np.max(abs(Wp)))
+    geo=dict(positive=bool(w.min()>0),pc=pc,vc=vc,p2=avg(p*p),diss=avg(diss),
+             div2=avg(divc*divc),A2=avg(np.sum(Ac*Ac,axis=(0,1))),
+             pressure_cut_norm=float(np.linalg.norm(Wcut)),pressure_cycle_norm=float(np.linalg.norm(Wcycle)))
+    if geo["positive"]:
+        var=np.zeros_like(p); fisher=np.zeros_like(p)
+        for i in range(len(C)):
+            dc=C[i,:,None,None,None]-Cbar
+            var+=w[i]*dot(dc,dc)
+            fisher+=dot(gw[:,i],gw[:,i])/w[i]
+        vg=var*fisher
+        bound=avg(vg)
+        tol=1e-10*max(1.,bound,np.max(vg))
+        assert np.max(np.sum(Ac*Ac,axis=(0,1))-vg)<tol
+        assert np.max(divc*divc-vg)<tol
+        pb2=geo["p2"]*bound; vb2=geo["diss"]*2*nu*bound
+        assert pc*pc<=pb2+1e-10*max(1.,pb2)
+        assert vc*vc<=vb2+1e-10*max(1.,vb2)
+        geo.update(V=avg(var),G=avg(fisher),VG=bound,Gmax=float(fisher.max()),
+                   pressure_bound=float(np.sqrt(pb2)),viscous_bound=float(np.sqrt(vb2)))
+    else:
+        geo.update(V=None,G=None,VG=None,Gmax=None,pressure_bound=None,viscous_bound=None)
+    print("geometric budget",t,json.dumps(geo),flush=True)
     # Initially positive smooth partition, transport residual and extrema explicitly kept.
     omega=np.stack([A[1,2]-A[2,1],A[2,0]-A[0,2],A[0,1]-A[1,0]])
     Z=.5*avg(dot(omega,omega))
@@ -136,7 +170,7 @@ def diagnostics(a,b,t,pos,F):
     hh=grad(ft(gp)); hp=np.stack([ip(x) for x in hh.reshape(9,n,n,n)],1).reshape(-1,3,3)
     ww=np.stack([ip(x) for x in omega],1); xi=ww/np.maximum(np.linalg.norm(ww,axis=1,keepdims=True),1e-30)
     d=F[:,:,0]; d=d/np.linalg.norm(d,axis=1,keepdims=True)
-    row=dict(t=t,E=E,Z=Z,Qtail=float(qtail),wmin=float(w.min()),wmax=float(w.max()),decomp_error=csum-E,transport_residual=float(np.sqrt(avg((wd+np.einsum('j...,ji...->i...',u,gw))**2))),det_error=float(np.max(abs(np.linalg.det(F)-1))),regions=regions,pair_defect=float(pairdef),pair_force_pressure=P.tolist(),pair_force_viscous=V.tolist(),pair_total_pressure=Wp.tolist(),pair_total_viscous=Wv.tolist(),pair_center_pressure=Cp.tolist(),pair_center_viscous=Cv.tolist(),pair_internal_pressure=Ip.tolist(),pair_internal_viscous=Iv.tolist(),
+    row=dict(t=t,E=E,Z=Z,Qtail=float(qtail),wmin=float(w.min()),wmax=float(w.max()),decomp_error=csum-E,transport_residual=float(np.sqrt(avg((wd+np.einsum('j...,ji...->i...',u,gw))**2))),det_error=float(np.max(abs(np.linalg.det(F)-1))),regions=regions,geometry_budget=geo,pair_defect=float(pairdef),pair_force_pressure=P.tolist(),pair_force_viscous=V.tolist(),pair_total_pressure=Wp.tolist(),pair_total_viscous=Wv.tolist(),pair_center_pressure=Cp.tolist(),pair_center_viscous=Cv.tolist(),pair_internal_pressure=Ip.tolist(),pair_internal_viscous=Iv.tolist(),
         particles=dict(position=pos.tolist(),F=F.tolist(),strain=ss.tolist(),pressure_hessian=hp.tolist(),omega=ww.tolist(),line_axis=d.tolist(),vortex_axis=xi.tolist()))
     print("sample",t,"E",E,"Z",Z,"Qtail",qtail,"deterr",row["det_error"],"wminmax",row["wmin"],row["wmax"],"closure",max(abs(r["closure"]) for r in regions),flush=True)
     return row
