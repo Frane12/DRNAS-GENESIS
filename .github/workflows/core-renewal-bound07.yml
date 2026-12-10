@@ -1,0 +1,124 @@
+name: CORE RENEWAL-BOUND07 — compatible-strain pressure reserve
+on:
+  push:
+    branches: [research/core-renewal-bound07-20261210]
+    paths: ['.github/workflows/core-renewal-bound07.yml']
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r runtime/requirements.txt
+      - name: Execute new pressure projection and retained reserve checks
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          git rev-parse HEAD > evidence/head.txt
+          git merge-base --is-ancestor 970fcfa9d2b061a193db64054059d201edc08a12 HEAD
+          printf '%s\n' 970fcfa9d2b061a193db64054059d201edc08a12 > evidence/base.txt
+          python - <<'PY'
+          import json, subprocess
+          from fractions import Fraction as Q
+          from itertools import product
+          from pathlib import Path
+          def dot(x,y): return sum(a*b for a,b in zip(x,y))
+          def inn(A,B): return sum(A[i][j]*B[i][j] for i in range(3) for j in range(3))
+          def add(A,B): return [[A[i][j]+B[i][j] for j in range(3)] for i in range(3)]
+          def mul(A,c): return [[c*x for x in r] for r in A]
+          def outer(a,b): return [[a[i]*b[j] for j in range(3)] for i in range(3)]
+          I=[[Q(int(i==j)) for j in range(3)] for i in range(3)]
+          basis=[]
+          for i in range(3):
+              for j in range(i,3):
+                  basis.append([[Q(int((p,q)==(i,j) or (p,q)==(j,i))) for q in range(3)] for p in range(3)])
+          mats=basis+[add(A,mul(B,2)) for A in basis for B in basis]
+          count=0
+          for n in product(range(-2,3),repeat=3):
+              k=dot(n,n)
+              if not k: continue
+              T=add(mul(outer(n,n),Q(1,k)),mul(I,Q(-1,2)))
+              assert inn(T,T)==Q(3,4)
+              for A in mats:
+                  v=[dot(r,n) for r in A]
+                  v=[v[i]-Q(dot(n,v),k)*n[i] for i in range(3)]
+                  S=mul(add(outer(n,v),outer(v,n)),Q(1,k))
+                  P=mul(T,Q(4,3)*inn(T,A))
+                  R=add(A,mul(add(S,P),-1))
+                  assert inn(S,P)==inn(R,S)==inn(R,P)==0
+                  assert inn(A,A)==inn(S,S)+inn(P,P)+inn(R,R)
+                  assert inn(T,A)==inn(T,P)
+                  assert inn(S,S)==inn(A,S)
+                  count+=1
+          print("Exact Fourier orthogonal projection checks",count,flush=True)
+          Path("evidence/projection_count.json").write_text(json.dumps({"count":count}))
+          # Homogeneous abstraction of independently derived continuum premises.
+          # d=gradient cost, c=compatible share, t=pressure share, v=full convex
+          # diffusion pairing, p=high-high source cost, m=mixed work, h=high-high
+          # signed work, z=integrable mixed and low credits, j=signed local work.
+          def row(a,sense="<=",b=0):
+              return {"a":a,"sense":sense,"b":b}
+          rows=[row({x:-1}) for x in "dctvpz"]
+          rows += [row({"c":1,"t":1,"d":-1}),row({"d":1,"v":-1}),
+                   row({"m":2,"d":-1,"z":-2}),
+                   row({"h":2,"t":-1,"p":-4}),
+                   row({"s":1,"v":2,"m":-1,"h":-1,"j":-1})]
+          cases=[
+             ("reserve",row({"s":2,"d":2,"c":1,"z":-2,"j":-2,"p":-4}),"IMPLICATION_PROVED"),
+             ("full_defect",row({"s":2,"v":4,"d":-1,"t":-1,"z":-2,"j":-2,"p":-4}),"IMPLICATION_PROVED"),
+             ("double_reserve_control",row({"s":1,"d":1,"c":1,"z":-1,"j":-1,"p":-2}),"IMPLICATION_REFUTED")]
+          def lhs(r,pt):
+              return sum(Q(a)*Q(pt[k]) for k,a in r["a"].items())
+          def holds(r,pt):
+              l=lhs(r,pt); rr=Q(r["b"])
+              return l==rr if r["sense"]=="=" else l<=rr
+          witness=dict(s=Q(-3,2),d=1,c=1,t=0,v=1,m=Q(1,2),h=0,z=0,j=0,p=0)
+          assert all(holds(r,witness) for r in rows) and lhs(cases[-1][1],witness)>0
+          Path("evidence/scalar_control.json").write_text(json.dumps({k:str(v) for k,v in witness.items()}))
+          for name,conclusion,expected in cases:
+              proposal={"schema_version":"1.0","action":"execute",
+                "user_message":"Provjeri zadržanu rezervu kompatibilne deformacije BOUND07.",
+                "summary":"Homogene racionalne bilance; ne kontinuumski dokaz.",
+                "assumptions":["Independent PDE derivation required. Scalar relaxation, not an NS trajectory."],
+                "task":{"kind":"research_campaign","objective":name,"premises":rows,
+                   "obligations":[{"id":"projection_gate","after":{},"conclusion":conclusion}]}}
+              path=Path("evidence")/(name+".json")
+              path.write_text(json.dumps(proposal,indent=2))
+              with (Path("evidence")/(name+".result.json")).open("w") as out:
+                  subprocess.run(["python","drnas.py","--file",str(path),"--out","evidence/state/"+name,"--seconds","90"],stdout=out,check=True)
+              result=json.loads((Path("evidence")/(name+".result.json")).read_text())
+              node=result["campaign"]["obligations"][0]
+              print(name,node["outcome"],"iterations",node.get("iterations"),flush=True)
+              assert node["outcome"]==expected,node
+              cert=node["checked_claim"]["certificate"]
+              full=rows+[row({k:str(-Q(v)) for k,v in conclusion["a"].items()},b=-1)]
+              if cert["status"]=="AFFINE_INCONSISTENT":
+                  weights=list(map(Q,cert["weights"]))
+                  assert len(weights)==len(full)
+                  assert all(w>=0 for r,w in zip(full,weights) if r["sense"]=="<=")
+                  names=set().union(*(set(r["a"]) for r in full))
+                  assert all(sum(w*Q(r["a"].get(k,0)) for w,r in zip(weights,full))==0 for k in names)
+                  assert sum(w*Q(r["b"]) for w,r in zip(weights,full))<0
+              elif cert["status"]=="AFFINE_FEASIBLE_MODEL":
+                  assert all(holds(r,cert["point"]) for r in full)
+                  assert all(holds(r,witness) for r in rows) and lhs(conclusion,witness)>0
+              else:
+                  raise AssertionError(cert)
+              print(name,"independent Fraction certificate audit PASS",flush=True)
+          print("R3 continuum UNKNOWN; temporal pressure and local production still open.",flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: renewal-bound07-exact
+          path: evidence/
+          if-no-files-found: warn
+          retention-days: 30
