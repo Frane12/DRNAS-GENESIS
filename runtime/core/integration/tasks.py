@@ -1,6 +1,7 @@
 """The shared task contract for CORE and the conversation bridge."""
 
 FIELDS = {
+    "ns_lemma": {"kind", "premises", "conclusion"},
     "symbolic_research": {"kind", "task"},
     "core": {"kind", "source_text", "mode", "memory_only"},
     "genesis": {"kind", "engine", "task", "memory_only", "adaptive"},
@@ -11,7 +12,7 @@ FIELDS = {
     "navier_stokes": {"kind", "viscosity", "modes", "max_order", "method", "memory_only"},
     "math": {"kind", "task", "memory_only"},
     "research_replay": {"kind", "module"},
-    "autonomous": {"kind", "problem", "per_attempt_seconds", "target_claim"},
+    "autonomous": {"kind", "problem", "per_attempt_seconds", "target_claim", "continue_search"},
     "research_campaign": {"kind", "objective", "target_claim", "seeds", "sweep", "controls", "per_trial_seconds"},
 }
 

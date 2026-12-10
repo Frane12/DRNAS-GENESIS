@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "action": "execute",
+  "user_message": "Ograniči ukupni potpisani dotok u paket kroz tri uzastopna bloka.",
+  "summary": "Provjera implikacije iz bilanci paketa i energije izvan paketa.",
+  "assumptions": [
+    "Prostorno-vremenska particija uključuje pozadinu. q je cjeloviti potpisani prijenos s članom promjene particije. d i h su integrali nenegativne disipacije. Sve varijable imaju jedinicu energije."
+  ],
+  "task": {
+    "kind": "ns_lemma",
+    "premises": [
+      {"a": {"b1": 1, "b0": -1, "q1": 1, "d1": 1}, "sense": "=", "b": 0},
+      {"a": {"d1": -1}, "sense": "<=", "b": 0},
+      {"a": {"b1": -1}, "sense": "<=", "b": 0},
+      {"a": {"a1": 1, "a0": -1, "q1": -1, "h1": 1}, "sense": "=", "b": 0},
+      {"a": {"h1": -1}, "sense": "<=", "b": 0},
+      {"a": {"a1": -1}, "sense": "<=", "b": 0},
+      {"a": {"b2": 1, "b1": -1, "q2": 1, "d2": 1}, "sense": "=", "b": 0},
+      {"a": {"d2": -1}, "sense": "<=", "b": 0},
+      {"a": {"b2": -1}, "sense": "<=", "b": 0},
+      {"a": {"a2": 1, "a1": -1, "q2": -1, "h2": 1}, "sense": "=", "b": 0},
+      {"a": {"h2": -1}, "sense": "<=", "b": 0},
+      {"a": {"a2": -1}, "sense": "<=", "b": 0},
+      {"a": {"b3": 1, "b2": -1, "q3": 1, "d3": 1}, "sense": "=", "b": 0},
+      {"a": {"d3": -1}, "sense": "<=", "b": 0},
+      {"a": {"b3": -1}, "sense": "<=", "b": 0},
+      {"a": {"a3": 1, "a2": -1, "q3": -1, "h3": 1}, "sense": "=", "b": 0},
+      {"a": {"h3": -1}, "sense": "<=", "b": 0},
+      {"a": {"a3": -1}, "sense": "<=", "b": 0},
+      {"a": {"a0": -1}, "sense": "<=", "b": 0},
+      {"a": {"b0": -1}, "sense": "<=", "b": 0}
+    ],
+    "conclusion": {
+      "a": {
+        "q1": 1,
+        "q2": 1,
+        "q3": 1,
+        "b0": -1
+      },
+      "sense": "<=",
+      "b": 0
+    }
+  }
+}

@@ -45,3 +45,19 @@ SAT pokušaj bez certificiranog modela ili dokaza ostavlja otvoren zapis sa SHA-
 Izvorne komponente SAT jezgre preuzete su iz revizije `9bed67436e462e66e4fbade406ba1376186c2655` u DRNAS-SAT-u. U zasebnom popisu sačuvani su SHA-256 uvezenih datoteka i arhiva te Git revizije novih adaptacija. [Izvori modula](autonomous_sources.json).
 
 Nadogradnja ima vlastiti manifest promijenjenih datoteka iznad arhivskog manifesta 0.41.1. Instalacijska provjera obuhvaća oba manifesta. GitHubova provjera koristi hidratizirani LFS sadržaj. Testovi protokola i tamper kontrole prolaze kroz isti ulaz koji prima stvarni zadatak.
+
+## Nastavak NS zadatka (0.41.19)
+
+Za egzaktan račun s bilancama koristi `kind: ns_lemma`. Ulaz ima niz `premises` i jednu `conclusion`. Svaki red ima racionalne koeficijente `a`, desnu stranu `b=0` i znak `=` ili `<=`. Zaključak mora imati znak `<=`. Jedinice i izvod premisa iz PDE-a provjeravaju se zasebno. Primjer se pokreće kroz redovni ulaz.
+
+```sh
+python3 drnas.py --file runtime/developer_kit/examples/ns_lemma_transfer.json --out runs --seconds 60
+```
+
+U primjeru su a i b energije u paketu i njegovu komplementu na četiri uzastopna ruba triju vremenskih blokova. q je cjeloviti potpisani dotok u paket, uključujući članove gibanja particije, a h i d su disipacije. Zbrajanjem bilanci komplementa dobiva se q₁+q₂+q₃ = b₀−b₃−d₁−d₂−d₃ ≤ b₀. Zaključak se odnosi na neto dotok. Za kontrolu postavi drugi zaključak q₁+q₃ ≤ a₀+b₀ i zadrži iste premise. Provjerivač može vratiti egzaktan skalarni svjedok koji krši taj zaključak.
+
+Core započinje s negacijom cilja. Homogenost omogućuje da strogo kršenje normira na barem jedan. Svaki provjereni svjedok ispituje na izvornim premisama, dodaje narušenu premisu i odmah ponavlja pokušaj. Ako je svjedok dopušten svim premisama ili ako dobije dokaz kontradikcije, NHC provjerava završni certifikat na cijelom izvornom sustavu. Ishodi su `IMPLICATION_PROVED`, `IMPLICATION_REFUTED` ili otvorena potraga. Ni jedan ishod sam po sebi ne utvrđuje regularnost na R³.
+
+Za egzaktno zadano periodičko polje koristi `kind: autonomous`, u `problem` stavi postojeći `navier_stokes` ulaz i dodaj `continue_search: true`. `target_claim` može imenovati traženu potvrdu. Tražilica uvažava izričito ograničenje metode i reda. Bez tog ograničenja isprobava osnovnu rutu i svih 16 registriranih metoda višeg reda. Dovršene neuspješne postupke preskače pri nastavku, a nedovršene raspoređuje nakon manje isprobanih. Ako iscrpi sve podržane metode, slučaj ostaje otvoren za novu metodu.
+
+Oba načina nastavljaju isti formalni zadatak s istim izlaznim direktorijem. Jedan radnik obrađuje zadatak, a stanje se atomski sprema nakon svakog koraka. Poslije prekida ponavlja se samo nedovršena provjera. Za prijenos potrage na drugi stroj prenesi odgovarajući poddirektorij iz `ns_lemmas/` ili `ns_periodic_search/` pod novi izlazni korijen. Certifikat se ponovno provjerava prije objave ishoda. Za širu NS lemu istraživački ciklus mora sačuvati cilj, fizičke pretpostavke i otvorenu analitičku obvezu i kad je pojedinačna pomoćna implikacija riješena ili opovrgnuta.

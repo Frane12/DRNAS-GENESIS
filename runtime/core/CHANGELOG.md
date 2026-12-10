@@ -1,3 +1,9 @@
+## 0.41.19 — nastavak istraživanja NS lema
+
+- Novi zadatak `ns_lemma` samostalno pojačava skup premisa nakon provjerenog svjedoka i nastavlja iz spremljenog stanja. Završna provjera obuhvaća izvorne homogene bilance i zadani zaključak.
+
+- Opcija `continue_search` na autonomnom periodičkom NS zadatku nastavlja kroz registrirane metode i poštuje zadani cilj.
+
 ## 0.41.1+ns.1 — Navier–Stokes reconstruction
 
 - Added the integrated periodic Navier–Stokes route, NHC proof verification and checked proof-memory replay.
