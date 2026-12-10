@@ -1,0 +1,66 @@
+name: FIELD NATIVE01 — actual C++ finite controls
+on:
+  push:
+    branches: [research/core-field-native01-20261210]
+    paths: ['.github/workflows/field-native01-cpp.yml']
+permissions:
+  contents: read
+jobs:
+  native-cpp:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          lfs: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Native binary and independently checked CNF evidence
+        run: |
+          set -euo pipefail
+          chmod +x runtime/core/bin/drnas-core runtime/core/bin/check-rup
+          sha256sum runtime/core/bin/drnas-core runtime/core/bin/check-rup
+          python - <<'PY'
+          import itertools,json,subprocess,hashlib
+          from pathlib import Path
+          out=Path("native-grid");out.mkdir()
+          grid=range(-3,4)
+          def run(name,variables,conditions,violation,expected):
+              ids={(v,x):i+1 for i,(v,x) in enumerate(itertools.product(variables,grid))}
+              clauses=[]
+              for v in variables:
+                  clauses.append([ids[v,x] for x in grid])
+                  for x,y in itertools.combinations(grid,2):clauses.append([-ids[v,x],-ids[v,y]])
+              for keys,test in conditions+[(variables,violation)]:
+                  for values in itertools.product(grid,repeat=len(keys)):
+                      if not test(dict(zip(keys,values))):
+                          clauses.append([-ids[v,x] for v,x in zip(keys,values)])
+              source=out/(name+".cnf");cert=out/(name+".cert")
+              source.write_text(f"p cnf {len(ids)} {len(clauses)}\n"+"\n".join(" ".join(map(str,c))+" 0" for c in clauses)+"\n")
+              witnesses=[]
+              for values in itertools.product(grid,repeat=len(variables)):
+                  pt=dict(zip(variables,values))
+                  if all(test(pt) for _,test in conditions) and violation(pt):
+                      witnesses.append(pt)
+              raw=subprocess.check_output(["python","runtime/core/run.py",str(source),str(cert),"--seconds","30","--audit-seconds","30"],text=True)
+              obj=json.loads(raw);assert obj["status"]==expected,obj
+              assert bool(witnesses)==(expected=="SAT") and cert.is_file()
+              info=dict(result=obj,grid=list(grid),variable_count=len(ids),clause_count=len(clauses),witness_count=len(witnesses),first_witness=witnesses[0] if witnesses else None,source_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),certificate_sha256=hashlib.sha256(cert.read_bytes()).hexdigest())
+              (out/(name+".json")).write_text(json.dumps(info,indent=2))
+              print(name,obj["status"],"independent finite enumeration PASS",len(witnesses),info["first_witness"],flush=True)
+          base=[(("g",),lambda p:p["g"]>=0),(("g","d"),lambda p:2*p["g"]<=3*p["d"]),(("theta","d","h"),lambda p:p["theta"]+p["d"]==p["h"]),(("m",),lambda p:p["m"]>=0),(("m","theta"),lambda p:p["m"]+p["theta"]>=0)]
+          run("local_growth_grid",("g","d","theta","h","m"),base,lambda p:2*p["g"]>3*(p["h"]+p["m"]),"UNSAT")
+          run("omit_reserve_positive_growth_grid",("g","d","theta","h","m"),base+[(("g",),lambda p:p["g"]>0)],lambda p:2*p["g"]>3*p["h"],"SAT")
+          pbase=[(("p","d","i"),lambda p:p["p"]==p["d"]+p["i"])]
+          run("pressure_joint_grid",("p","d","i"),pbase+[(("d",),lambda p:p["d"]<=0),(("i",),lambda p:p["i"]<=0)],lambda p:p["p"]>0,"UNSAT")
+          run("pressure_iso_only_grid",("p","d","i"),pbase+[(("i",),lambda p:p["i"]<=0)],lambda p:p["p"]>0,"SAT")
+          run("pressure_dev_only_grid",("p","d","i"),pbase+[(("d",),lambda p:p["d"]<=0)],lambda p:p["p"]>0,"SAT")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: field-native01-cpp-evidence
+          path: native-grid/
+          retention-days: 30
