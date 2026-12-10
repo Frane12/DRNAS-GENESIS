@@ -46,7 +46,7 @@ def metrics(a,pos,F,t):
     tail=float(np.sum(abs(a)**2*q*q*(q>=(n/4)**2)*rw)/max(np.sum(abs(a)**2*q*q*rw),1e-30))
     # Nearest material-neighbor projector mismatch, not a physical Eulerian domain boundary.
     PP=P.reshape(m,m,m,3,3)
-    mismatch=np.stack([np.sum((PP-np.roll(PP,-1,j,axis=j))**2,axis=(3,4)) for j in range(3)])
+    mismatch=np.stack([np.sum((PP-np.roll(PP,-1,axis=j))**2,axis=(3,4)) for j in range(3)])
     row=dict(t=t,meanD=float(D.mean()),meanW=float(W.mean()),corr=corr(W,D),top10_share=float(D[top].sum()/max(D.sum(),1e-30)),top10_fraction=float(top.mean()),valid_fraction=float(valid.mean()),director_corr=corr(Wp[valid],D[valid]),maxdet=float(np.max(abs(np.linalg.det(F)-1))),Qtail=tail,mean_material_mismatch=float(mismatch.mean()),maxR=float(np.max((s[:,0]/s[:,-1])**2)))
     assert np.isfinite(W).all() and np.isfinite(D).all()
     np.savez_compressed(out/("snapshot_%04d.npz"%round(t*100)),D=D,W=W,Wp=Wp,gap=gap,valid=valid,pos=pos,F=F,S=S)
