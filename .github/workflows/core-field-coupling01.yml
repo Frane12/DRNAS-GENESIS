@@ -1,4 +1,4 @@
-name: CORE FIELD-COUPLING01 — padded balance retry
+name: CORE FIELD-COUPLING01 — fine-grid convergence
 on:
   push:
     branches: [research/core-field-coupling01-20261210]
@@ -25,16 +25,17 @@ jobs:
   pilot:
     needs: smoke
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: 150
     strategy:
       fail-fast: false
       max-parallel: 2
       matrix:
         include:
-          - {n: 32, nu: '0.04', dt: '0.002'}
-          - {n: 48, nu: '0.04', dt: '0.002'}
-          - {n: 32, nu: '0.04', dt: '0.001'}
-          - {n: 48, nu: '0.02', dt: '0.002'}
+          - {n: 64, nu: '0.04', dt: '0.002'}
+          - {n: 96, nu: '0.04', dt: '0.002'}
+          - {n: 64, nu: '0.04', dt: '0.001'}
+          - {n: 64, nu: '0.02', dt: '0.002'}
+          - {n: 96, nu: '0.02', dt: '0.002'}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
