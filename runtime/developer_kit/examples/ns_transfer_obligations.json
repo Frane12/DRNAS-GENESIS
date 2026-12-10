@@ -1,41 +1,221 @@
 {
   "schema_version": "1.0",
   "action": "execute",
-  "user_message": "Nastavi istraživati što ograničava ponovno hranjenje paketa.",
-  "summary": "Satni nastavak ograda prijenosa kroz tri vremenska bloka.",
+  "user_message": "Može li sinkronizirani dotok na više zasebnih skala srušiti energetsku ogradu?",
+  "summary": "Procjena cjelovitog miješanog rada i prvog prijelaza kritičnog praga u visokim frekvencijama.",
   "assumptions": [
-    "Prostorno-vremenska particija uključuje pozadinu. q je cjeloviti potpisani prijenos s članom promjene particije. d i h su integrali nenegativne disipacije. Sve varijable imaju jedinicu energije."
+    "Fiksni L>0 na istoj glatkoj neforsiranoj NS putanji na R³. v=P_{≤L}u, w=P_{>L}u. Y=||Λ^(1/2)w||₂²/2, D=||Λ^(3/2)w||₂². M=sup(||v||∞+||∇v||∞/L) na promatranom intervalu. dv=M∫||∇v||₂², dw=M∫||∇w||₂². p=∫|<Λw,v·∇v>|, q=∫(|<Λw,v·∇w>|+|<Λw,w·∇v>|). Cauchy i ortogonalnost daju 2p≤dv+dw, q≤dw. mix je njihov potpisani negativni zbroj kroz vrijeme. self je potpisani integral −<Λw,w·∇w>, loss=ν∫D. y0 i y1 označuju početni i završni Y bez pretpostavke malosti. Zasebna bilanca z0,z1,sub,heat vrijedi za interval ograničen prvim dosezanjem praga Y*=ν²/(8Cs²), tako da 2sub≤heat po Soboljevu |T_ww|≤Cs sqrt(2Y)D. Dvije kopije dijele ogradu miješanog rada. Konačni formalni model ne presuđuje dinamiku proizvoljnih NS rješenja."
   ],
   "task": {
     "kind": "research_campaign",
-    "objective": "Odrediti što bilance ograničavaju kroz tri bloka i izdvojiti dodatnu analitičku obvezu za proizvoljno mnogo ciklusa na istoj NS putanji.",
+    "objective": "Potvrdi integriranu cijenu sinkronizacije za hranjenje ispod fiksnog reza te potrebni trošak izlaska iz potkritičnog režima. Zadrži punu samointerakciju iznad reza u velikom režimu.",
     "premises": [
-      {"a": {"b1": 1, "b0": -1, "q1": 1, "d1": 1}, "sense": "=", "b": 0},
-      {"a": {"d1": -1}, "sense": "<=", "b": 0},
-      {"a": {"b1": -1}, "sense": "<=", "b": 0},
-      {"a": {"a1": 1, "a0": -1, "q1": -1, "h1": 1}, "sense": "=", "b": 0},
-      {"a": {"h1": -1}, "sense": "<=", "b": 0},
-      {"a": {"a1": -1}, "sense": "<=", "b": 0},
-      {"a": {"b2": 1, "b1": -1, "q2": 1, "d2": 1}, "sense": "=", "b": 0},
-      {"a": {"d2": -1}, "sense": "<=", "b": 0},
-      {"a": {"b2": -1}, "sense": "<=", "b": 0},
-      {"a": {"a2": 1, "a1": -1, "q2": -1, "h2": 1}, "sense": "=", "b": 0},
-      {"a": {"h2": -1}, "sense": "<=", "b": 0},
-      {"a": {"a2": -1}, "sense": "<=", "b": 0},
-      {"a": {"b3": 1, "b2": -1, "q3": 1, "d3": 1}, "sense": "=", "b": 0},
-      {"a": {"d3": -1}, "sense": "<=", "b": 0},
-      {"a": {"b3": -1}, "sense": "<=", "b": 0},
-      {"a": {"a3": 1, "a2": -1, "q3": -1, "h3": 1}, "sense": "=", "b": 0},
-      {"a": {"h3": -1}, "sense": "<=", "b": 0},
-      {"a": {"a3": -1}, "sense": "<=", "b": 0},
-      {"a": {"a0": -1}, "sense": "<=", "b": 0},
-      {"a": {"b0": -1}, "sense": "<=", "b": 0}
+      {
+        "a": {
+          "dv": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "dw": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "p": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "q": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "p": 2,
+          "dv": -1,
+          "dw": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "q": 1,
+          "dw": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "mix": 1,
+          "p": -1,
+          "q": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "mix": -1,
+          "p": -1,
+          "q": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "y0": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "y1": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "loss": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "y1": 1,
+          "y0": -1,
+          "loss": 1,
+          "self": -1,
+          "mix": -1
+        },
+        "sense": "=",
+        "b": 0
+      },
+      {
+        "a": {
+          "z0": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "z1": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "heat": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "z1": 1,
+          "z0": -1,
+          "heat": 1,
+          "sub": -1,
+          "mix": -1
+        },
+        "sense": "=",
+        "b": 0
+      },
+      {
+        "a": {
+          "sub": 2,
+          "heat": -1
+        },
+        "sense": "<=",
+        "b": 0
+      }
     ],
+    "per_trial_seconds": 60,
     "obligations": [
-      {"id": "neto_dotok", "after": {}, "conclusion": {"a": {"q1": 1, "q2": 1, "q3": 1, "b0": -1}, "sense": "<=", "b": 0}},
-      {"id": "ponovni_dotok", "after": {}, "conclusion": {"a": {"q1": 1, "q3": 1, "a0": -1, "b0": -1}, "sense": "<=", "b": 0}},
-      {"id": "povrat_iz_drugog_bloka", "after": {"ponovni_dotok": "IMPLICATION_REFUTED"}, "conclusion": {"a": {"q1": 1, "q3": 1, "b0": -1, "a1": -1}, "sense": "<=", "b": 0}},
-      {"id": "ukupna_obnova_R3", "after": {"neto_dotok": "IMPLICATION_PROVED", "ponovni_dotok": "IMPLICATION_REFUTED", "povrat_iz_drugog_bloka": "IMPLICATION_PROVED"}, "question": "Iz jednadžbe gibanja na istoj glatkoj R³ putanji izvedi ogradu kumulativnog povratnog prijenosa kroz sve cikluse, neovisnu o broju ciklusa. Svaka dodatna fizička pretpostavka zahtijeva zaseban dokaz."}
+      {
+        "id": "apsolutni_vanjski_rad",
+        "after": {},
+        "conclusion": {
+          "a": {
+            "p": 2,
+            "q": 2,
+            "dv": -3,
+            "dw": -3
+          },
+          "sense": "<=",
+          "b": 0
+        }
+      },
+      {
+        "id": "preostali_unutarnji_rad",
+        "after": {},
+        "conclusion": {
+          "a": {
+            "y1": 2,
+            "y0": -2,
+            "loss": 2,
+            "self": -2,
+            "dv": -3,
+            "dw": -3
+          },
+          "sense": "<=",
+          "b": 0
+        }
+      },
+      {
+        "id": "cijena_prvog_prijelaza",
+        "after": {},
+        "conclusion": {
+          "a": {
+            "z1": 2,
+            "z0": -2,
+            "heat": 1,
+            "dv": -3,
+            "dw": -3
+          },
+          "sense": "<=",
+          "b": 0
+        }
+      },
+      {
+        "id": "bez_obracuna_unutarnjeg_rada",
+        "after": {},
+        "conclusion": {
+          "a": {
+            "y1": 2,
+            "y0": -2,
+            "dv": -3,
+            "dw": -3
+          },
+          "sense": "<=",
+          "b": 0
+        }
+      },
+      {
+        "id": "samohranjenje_na_svim_rezovima_R3",
+        "after": {
+          "apsolutni_vanjski_rad": "IMPLICATION_PROVED",
+          "cijena_prvog_prijelaza": "IMPLICATION_PROVED",
+          "bez_obracuna_unutarnjeg_rada": "IMPLICATION_REFUTED"
+        },
+        "question": "Na istoj putanji traži neovisnu kontinuumsku ogradu za sup_{s<t<T}∫_s^t[T_ww−νD] pri barem jednom fiksnom L, ili dokaži postojanje s,L takvih da Y_L(s)+(3/2)M_L(E(s)−E(T−))/ν<Y*. Ne zamijeni neto rad sa zbrojem pozitivnih članova, niti pretpostavi buduće norme ili odsutnost sinkronog rasta. Ispitaj pada li energija dovoljno sporo/brzo prema frekvenciji potrebnoj za mali početni rep. Kritična ograda za proizvoljne podatke ostaje otvorena."
+      }
     ]
   }
 }
