@@ -50,6 +50,44 @@ $$E'=-2\nu Z,\qquad Z'=P-\nu Q$$
 
 Odatle slijedi ∫₀ᵀ Z dt ≤ E(0)/(2ν). Rast sve viših i kraćih vrhova ostaje spojiv s tom integralnom ogradom. Za dokaz nastavka potrebno je povezati energetsku ogradu s kritičnom koncentracijom ili s jačom vremenskom kontrolom. [7]
 
+## Temeljna jednadžba geometrijske evolucije polja (FIELD-GEOMETRIC-TURNOVER01)
+
+Za glatki neforsirani nestlačivi tok na ℝ³ ili periodičnoj domeni, s pozitivnima E i Z, definiramo efektivnu spektralnu duljinu ℓ_g = √(E/Z) i q_g = Z/E = ℓ_g⁻². Oznaka q_g razlikuje se od lokalnog omjera q = νK/Γ na grani maksimuma. ℓ_g nije izravno izmjeren radijus pojedinog vrtloga.
+
+Iz E′ = −2νZ i Z′ = P−νQ slijedi egzaktno
+
+$q_g'=\frac{P}{E}-2\nu\left(\frac{Q}{2E}-q_g^2\right),\qquad \frac{\ell_g'}{\ell_g}=-\nu q_g-\frac{Z'}{2Z}.$
+
+Uz energetsku spektralnu vjerojatnosnu mjeru dμ = |û|² dξ/(2E) (ili odgovarajući diskretni zbroj na torusu), q_g je sredina |ξ|², a
+
+$V_g=\frac{Q}{2E}-q_g^2=\operatorname{Var}_{\mu}(|\xi|^2)\geq0.$
+
+Stoga je egzaktni trenutni prag
+
+$P_{\mathrm{krit},g}=2\nu E V_g=\nu(Q-2Z^2/E).$
+
+P > P_krit,g znači kontrakciju efektivne skale; jednakost znači stacionarnost, a P < P_krit,g znači širenje efektivne skale. Stacionarnost sama ne jamči promjenu predznaka. Na stacionarnoj enstrofiji Z′=0 dobivamo q_g′=2νq_g²>0; na stacionarnoj geometrijskoj skali q_g′=0 dobivamo Z′=−2νZ²/E<0. Preokreti se zato ne smiju poistovjetiti.
+
+Energetski sat χ=1−E(t)/E(0) zadovoljava χ′=2νZ/E(0). Na svakom intervalu pozitivne energije vrijedi
+
+$2\nu\int_s^t q_g(\tau)\,d\tau=\log\frac{E(s)}{E(t)}.$
+
+Pad E sam ne jamči rast ℓ_g: kontrola s jednim Fourierovim valnim brojem ima opadajuću E i konstantnu q_g. Navedena integralna jednakost ne daje uniformnu točkastu ogradu q_g niti dokaz globalne regularnosti.
+
+### Numerički pilot i ponovna pobuda
+
+Prema zabilježenom pilotu FIELD-GEOMETRIC-TURNOVER01 [17], na posebnoj egzaktnoj invarijantnoj periodičkoj obitelji iz #346, uparene Fourierove truncacije |n|≤12 i |n|≤24 s vremenskim profinjenjem dale su:
+
+| ν | Prvi vrh Z | Prvi minimum ℓ_g | Kašnjenje | Minimum ℓ_g |
+|---|---:|---:|---:|---:|
+| 0,04 | 1,555762 | 3,433363 | 1,877601 | 0,389394 |
+| 0,02 | 2,138204 | 3,752826 | 1,614623 | 0,259610 |
+| 0,01 | 2,653056 | 3,808308 | 1,155251 | 0,203460 |
+
+Na intervalu [0,30] zabilježeni su dodatni lokalni maksimumi q_g pri ν=0,02 i ν=0,01. To je dokaz mogućnosti ponovljene geometrijske pobude u kontrolnoj obitelji, a ne univerzalan zakon kašnjenja. Brojke su preuzete iz istraživačkog dnevnika; ovom izmjenom nisu ponovno izvršene. Native Core i puna nesimetrična 3D validacija ostaju otvoreni.
+
+**Nastavak:** iz arhiviranih punih 3D putanja izračunati E,Z,Q,P,V_g i potpisanu rezervu P−P_krit,g u istoj normalizaciji, usporediti oba preokreta i svaku obnovu, provjeriti energetski i enstrofijski rezidual, rep spektra te prostorno i vremensko profinjenje. U lokalnim regijama zadržati granične tokove i ne pretpostaviti V_g≥0 bez zasebnog dokaza. Cilj je apriorna kontrola ukupne kontrakcije i kritične koncentracije na istoj proizvoljnoj putanji; globalna regularnost ostaje otvorena.
+
 Za materijalni volumen Vᵢ, srednju brzinu cᵢ, unutarnju kinetičku energiju eᵢ = ½∫Vᵢ|u−cᵢ|² i naprezanje σ = −pI + 2νS vrijedi
 
 $$e_i'=\int_{\partial V_i}(u-c_i)\cdot\sigma n\,dA-2\nu\int_{V_i}|S|^2\,dx$$
@@ -253,5 +291,7 @@ Formalni Core treba dobiti konačne algebraičke obveze iz izvedene nejednakosti
 [15] FIELD-CURVATURE04, puni materijalni derivat Γ i migracija maksimuma. https://github.com/Frane12/DRNAS-GENESIS/issues/291#issuecomment-7598234396
 
 [16] CORE FIELD-STRAIN-GEOMETRY, konačne ograde i kontrole predznaka. https://github.com/Frane12/DRNAS-GENESIS/actions/runs/48630816258
+
+[17] FIELD-GEOMETRIC-TURNOVER01, jednadžba i numerički pilot. https://github.com/Frane12/DRNAS-GENESIS/issues/291#issuecomment-7600982120
 
 Program audit.py provjerava SHA-256 i CRC četiri arhiva, svih 52 snimke polja disipacije i geometrijskog gradijenta, sažetke, Riccatijevu bilancu iz CSV-a, 180 racionalnih slučajeva i egzaktni Gaussov izraz. Program track_maximum.py radi izravnu Fourierovu evaluaciju i prati jednu granu kroz susjedne snimke 256³. CSV-ovi i izvorne identifikacije priloženi su uz istraživačku reviziju.
