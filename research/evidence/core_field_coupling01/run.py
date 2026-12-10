@@ -24,7 +24,7 @@ def adv(u,A):return np.einsum("j...,ji...->i...",u,A)
 def dyn(a,b):
     u=ir(a); A=grad(a); v=adv(u,A); g=grad(b)
     ah=ft(v)*mask
-    return -proj(ah)-nu*q*a,-ft(dot(u,g))*mask
+    return -proj(ah)-nu*q*a,-ft(np.einsum('j...,ji...->i...',u,g))*mask
 def sample(a,b,pos,F):
     u=ir(a); A=grad(a)
     coords=(pos%(2*np.pi)).T*n/(2*np.pi)
@@ -70,8 +70,12 @@ def diagnostics(a,b,t,pos,F):
     divtau=np.stack([sum(ir(1j*Kd[j]*ft(tau[i,j])) for j in range(3)) for i in range(3)])
     vbd=ir(ar*G)
     Rb=vbd+adv(vb,Ab)+grad(ph*G)-nu*ir(-qd*a*G)+divtau
+    # Three independently labelled regions; third is exact complement.
+    w=np.concatenate([w,(1-w.sum(axis=0))[None]],axis=0)
+    gw=np.concatenate([gw,-gw.sum(axis=1,keepdims=True)],axis=1)
+    wd=np.concatenate([wd,-wd.sum(axis=0,keepdims=True)],axis=0)
     regions=[]
-    for wi,gi,wdi in [(w,gw,wd),(1-w,-gw,-wd)]:
+    for wi,gi,wdi in zip(w,np.moveaxis(gw,1,0),wd):
         mass=avg(wi); assert mass>0
         c=np.array([avg(wi*v)/mass for v in u]); v=u-c[:,None,None,None]
         ei=.5*avg(wi*dot(v,v)); Dt=wdi+dot(u,gi)
@@ -92,6 +96,26 @@ def diagnostics(a,b,t,pos,F):
         fpi=avg(wi*Pi); floss=avg(wi*db); fres=avg(wi*dot(vb,Rb))
         fclosure=fd-(fboundary+fmaterial-fpi-floss+fres)
         regions.append(dict(center_dot=cdirect,center_pressure=cp,center_viscous_boundary=cv,center_material=cm,center_projection=cr,center_closure=cclosure,mass=mass,c=c.tolist(),internal=ei,center=.5*mass*float(c@c),pressure=pressure,viscous_boundary=visc,dis=loss,material_correction=material,projection=residual,edot=edirect,closure=closure,filtered_energy=avg(wi*eb),filtered_dot=fd,filtered_boundary=fboundary,filtered_material=fmaterial,flux=fpi,filtered_dis=floss,filtered_projection=fres,filtered_closure=fclosure))
+    # Antisymmetric pair decomposition of boundary stress work, p has zero mean.
+    P=np.zeros((3,3,3)); V=P.copy(); Wp=np.zeros((3,3)); Wv=Wp.copy()
+    for i in range(3):
+        for j in range(i+1,3):
+            J=w[j]*gw[:,i]-w[i]*gw[:,j]
+            forcep=np.array([avg(p*x) for x in J])
+            forcev=-2*nu*np.array([avg(x) for x in np.einsum("ij...,j...->i...",S,J)])
+            wp=avg(p*dot(u,J)); wv=-2*nu*avg(contraction(u,S,J))
+            P[i,j]=forcep; P[j,i]=-forcep
+            V[i,j]=forcev; V[j,i]=-forcev
+            Wp[i,j]=wp; Wp[j,i]=-wp
+            Wv[i,j]=wv; Wv[j,i]=-wv
+    C=np.array([r["c"] for r in regions])
+    Cp=np.einsum("ik,ijk->ij",C,P); Cv=np.einsum("ik,ijk->ij",C,V)
+    Ip=Wp-Cp; Iv=Wv-Cv
+    pairdef=max(np.max(abs(Cp.sum(1)-[r["center_pressure"] for r in regions])),
+                np.max(abs(Cv.sum(1)-[r["center_viscous_boundary"] for r in regions])),
+                np.max(abs(Ip.sum(1)-[r["pressure"] for r in regions])),
+                np.max(abs(Iv.sum(1)-[r["viscous_boundary"] for r in regions])))
+    assert pairdef<1e-10*max(1.,np.max(abs(Wp)),np.max(abs(Wv)))
     # Initially positive smooth partition, transport residual and extrema explicitly kept.
     omega=np.stack([A[1,2]-A[2,1],A[2,0]-A[0,2],A[0,1]-A[1,0]])
     Z=.5*avg(dot(omega,omega))
@@ -112,7 +136,7 @@ def diagnostics(a,b,t,pos,F):
     hh=grad(ft(gp)); hp=np.stack([ip(x) for x in hh.reshape(9,n,n,n)],1).reshape(-1,3,3)
     ww=np.stack([ip(x) for x in omega],1); xi=ww/np.maximum(np.linalg.norm(ww,axis=1,keepdims=True),1e-30)
     d=F[:,:,0]; d=d/np.linalg.norm(d,axis=1,keepdims=True)
-    row=dict(t=t,E=E,Z=Z,Qtail=float(qtail),wmin=float(w.min()),wmax=float(w.max()),decomp_error=csum-E,transport_residual=float(np.sqrt(avg((wd+dot(u,gw))**2))),det_error=float(np.max(abs(np.linalg.det(F)-1))),regions=regions,
+    row=dict(t=t,E=E,Z=Z,Qtail=float(qtail),wmin=float(w.min()),wmax=float(w.max()),decomp_error=csum-E,transport_residual=float(np.sqrt(avg((wd+np.einsum('j...,ji...->i...',u,gw))**2))),det_error=float(np.max(abs(np.linalg.det(F)-1))),regions=regions,pair_defect=float(pairdef),pair_force_pressure=P.tolist(),pair_force_viscous=V.tolist(),pair_total_pressure=Wp.tolist(),pair_total_viscous=Wv.tolist(),pair_center_pressure=Cp.tolist(),pair_center_viscous=Cv.tolist(),pair_internal_pressure=Ip.tolist(),pair_internal_viscous=Iv.tolist(),
         particles=dict(position=pos.tolist(),F=F.tolist(),strain=ss.tolist(),pressure_hessian=hp.tolist(),omega=ww.tolist(),line_axis=d.tolist(),vortex_axis=xi.tolist()))
     print("sample",t,"E",E,"Z",Z,"Qtail",qtail,"deterr",row["det_error"],"wminmax",row["wmin"],row["wmax"],"closure",max(abs(r["closure"]) for r in regions),flush=True)
     return row
@@ -139,11 +163,10 @@ if family=="shear":
 else:
     u[0]=-1.2*np.sin(x)[None,None,:];u[1]=-4*np.sin(x)[:,None,None];u[2]=-4*np.sin(x)[None,:,None]-4*np.sin(x[:,None]+x[None,:])[:,:,None]
 a=proj(ft(u)); del u
-if family=="shear":
-    w=.5+.15*np.cos(x)[:,None,None]+.1*np.cos(x)[None,:,None]+np.zeros((n,n,n))
-else:
-    # Non-even positive partition: break parity without changing the flow.
-    w=.5+.12*np.sin(x)[:,None,None]+.07*np.sin(x)[None,:,None]+.06*np.sin(x)[None,None,:]+np.zeros((n,n,n))
+# Distinct positive non-complementary first two labels, third closes partition.
+w1=1/3+.06*np.sin(x)[:,None,None]+.04*np.cos(x)[None,:,None]+np.zeros((n,n,n))
+w2=1/3+.05*np.sin(x)[None,:,None]+.03*np.cos(x)[None,None,:]+np.zeros((n,n,n))
+w=np.stack([w1,w2])
 b=ft(w)*mask
 rng=np.random.default_rng(20261210); pos=rng.uniform(0,2*np.pi,(64,3)); F=np.tile(np.eye(3),(64,1,1))
 rw=np.ones(n//2+1);rw[1:-1]=2
@@ -151,8 +174,9 @@ T=.1 if family=="shear" else 1.5;steps=round(T/dt);stride=max(1,round(.05/dt));r
 for j in range(steps+1):
     if j%stride==0 or j==steps:
         rows.append(diagnostics(a,b,j*dt,pos,F))
-        if j==0 and family!="shear":
-            assert np.linalg.norm(np.array(rows[0]["regions"][0]["c"])-np.array([-.072,-.48,-.28]))<1e-10
+        if j==0:
+            assert rows[0]["wmin"]>0 and rows[0]["wmax"]<1
+            assert len(rows[0]["regions"])==3
         (out/"trace.json").write_text(json.dumps(rows))
     if j==steps:break
     a1,b1=dyn(a,b); p1,f1=sample(a,b,pos,F)
