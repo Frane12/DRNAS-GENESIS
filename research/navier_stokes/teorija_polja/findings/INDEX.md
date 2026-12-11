@@ -68,3 +68,8 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - [GND21 — drugi Picardov član i filtrirana pogreška](FT30-GND21-second-picard-filtered-error.md) — puni neperiodički Duhamelov identitet i racionalna ograda filtrirane pogreške drugog iterata; 12 evaluacija, četiri arhivske i dvije nove periodičke kontrole. Nije novi certifikat odziva na R³.
 
 - [GND22 — kontrolirani drugi Picardov centar](FT30-GND22-R3-second-reference.md) — racionalna solenoidalna aproksimacija unutarnjeg Leraya, pooštreni puni rezidual i dva obostrana R³ certifikata za A=.5; najbolji (.0145,.0205). Četiri evaluacije, 246 segmenata, jedna nova i šest arhivskih DNS kontrola. A=1 gornji kraj ostaje otvoren.
+
+
+## FT31-B–G — ponderirani kritični budžet i višestruka obnova (11.12.2026.)
+- [FT31-B–F registar](FT31-B-F-RENEWAL-LEDGER.md) — ponderirani Ψ/Φ kriteriji, dinamička negativna kontrola s fiksnom energijom, spektralna varijanca, helicitet i dva egzaktno ograđena porasta u posebnoj T³ klasi. Svi pripadni lokalni auditi ponovno PASS, bez novih DNS.
+- [FT31-G](FT31-G-MULTISCALE-RENEWAL.md) — konačan budžet obnova fiksne relativne veličine u egzaktnoj posmičnoj klasi, tri porasta u kontinuiranom T³ rješenju (7/7 strogih racionalnih usporedbi; identičan ponovni izračun), četiri DNS traga/698 uzoraka, treća faza perturbiranog toka nedovršena. N64 visokofrekvencijski rep G .31722; prostorna konvergencija NIJE uspostavljena. R³ UNKNOWN.
