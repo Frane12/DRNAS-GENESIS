@@ -119,6 +119,21 @@ jobs:
                   print("-",row,file=f)
           PY
           cat r3-picard-result.json
+      - name: Discover and audit finite energy renewal lemmas
+        run: |
+          set -euo pipefail
+          python research/navier_stokes/teorija_polja/evidence/CORE-FLUID01/lemma_search.py --out state --seconds 120 > autolemma-result.json
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          data=json.loads(Path("autolemma-result.json").read_text())
+          assert data["continuum_R3"]=="UNKNOWN" and not data["proof_memory_admission"]
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f:
+              print("\\nFinite renewal lemma search:",data["status"],file=f)
+              for row in data["families"]:
+                  print("-",row,file=f)
+          PY
+          cat autolemma-result.json
       - uses: actions/upload-artifact@v4
         if: success() && github.event_name != 'pull_request'
         with:
@@ -132,6 +147,7 @@ jobs:
             state/fluid_references/
             state/fluid_summary.json
             state/r3_picard_summary.json
+            state/autolemma_summary.json
           if-no-files-found: error
           retention-days: 30
       - uses: actions/upload-artifact@v4
@@ -143,4 +159,5 @@ jobs:
             result.json
             fluid-result.json
             r3-picard-result.json
+            autolemma-result.json
           if-no-files-found: warn
