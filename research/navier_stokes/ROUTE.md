@@ -1,5 +1,9 @@
 # Navier–Stokes u integriranom CORE-u
 
+**Početak svakog istraživačkog ciklusa:** [središte teorije polja](teorija_polja/README.md) → [aktualna kontrolna točka](teorija_polja/STATUS.md) → [kronologija nalaza](teorija_polja/findings/INDEX.md).
+
+Aktualni znanstveni prioritet je [teorija polja fluida 2.8](teorija_polja/DRNAS_Sinteza_2_8_predikcije_3DNS.pdf). Nove predikcije o trajanju i obnovi vrtložnosti uspoređuju se s punim 3D NS putanjama. [Podaci i skripte za ponavljanje](teorija_polja/DRNAS_3DNS_pokusi_i_podaci.zip).
+
 ```bash
 python3 drnas.py --file runtime/developer_kit/examples/navier_stokes.json --seconds 45
 python3 migration/check_navier_stokes.py -v

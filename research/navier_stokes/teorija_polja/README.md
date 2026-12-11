@@ -1,6 +1,6 @@
 # DRNAS — središte teorije polja fluida
 
-Odluka Frane, 11.12.2026.: ovo je trajna navigacijska i istraživačka mapa za sve cikluse teorije. Prvo čitaj [STATUS.md](STATUS.md), zatim [kronologiju](findings/INDEX.md), [izvorni protokol](v2/README.md) i [registar formula](v2/formula_ledger.json). Izvor 2.0 i prethodne revizije se ne brišu. Verzija sinteze 2.7 je noviji objedinjeni radni dokument, ne novi dokaz ni zamjena validacijskog protokola.
+Odluka Frane, 11.12.2026.: postojeća mapa research/navier_stokes/teorija_polja je jedino trajno navigacijsko i istraživačko središte za sve cikluse teorije. Prvo čitaj [STATUS.md](STATUS.md), zatim [kronologiju](findings/INDEX.md), [izvorni protokol](v2/README.md) i [registar formula](v2/formula_ledger.json). Izvor 2.0 i prethodne revizije se ne brišu. Aktualna sinteza na mainu: [2.8 — predikcije i 3DNS](DRNAS_Sinteza_2_8_predikcije_3DNS.pdf). Sinteza 2.7 je prethodni objedinjeni radni dokument; nijedna verzija nije dokaz ni zamjena validacijskog protokola.
 
 - [Dokumenti i arhivi](DOCUMENTS.md): točne reference, verzije i dostupnost.
 - [STATUS.md](STATUS.md): točno mjesto nastavka, ulazi, nedostajuće provjere, kriterij opovrgavanja.
