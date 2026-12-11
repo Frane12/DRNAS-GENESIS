@@ -9,6 +9,7 @@ import sys
 from tempfile import TemporaryDirectory
 import unittest
 import importlib.util
+import hashlib
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'runtime/core'))
@@ -116,6 +117,15 @@ class ResidualTests(unittest.TestCase):
         with self.assertRaises(ValueError):module.checked_task(baseline,0,digest)
         cycles=[{'result':{'time_covered':x}} for x in ['1/20','1001/20000','1002/20000']]
         self.assertTrue(module.stalled(cycles));self.assertFalse(module.stalled(cycles[:2]))
+
+    def test_invalid_reference_fails_automation(self):
+        source=ROOT/'research/navier_stokes/teorija_polja/evidence/CORE-FLUID01'
+        sha=hashlib.sha256(b''.join((source/n).read_bytes() for n in ['build_cases.py','gnd11_reference.py'])).hexdigest()
+        fake=task();folder=self.out/'fluid_references';folder.mkdir()
+        (folder/'level_1.json').write_text(json.dumps({'generator_sha256':sha,'task_sha256':digest(fake),'task':fake}))
+        run=subprocess.run([sys.executable,str(source/'continue.py'),'--out',str(self.out),'--seconds','20'],capture_output=True,text=True,timeout=25)
+        self.assertEqual(run.returncode,1,run.stderr+run.stdout)
+        self.assertEqual(json.loads(run.stdout)['status'],'INVALID_REFERENCE')
 
     def test_public_bridge(self):
         p={'schema_version':'1.0','action':'execute','user_message':'Residual control','summary':'Conditional scalar bound','assumptions':['Full norm enclosures supplied; no PDE admission.'],'task':task()}

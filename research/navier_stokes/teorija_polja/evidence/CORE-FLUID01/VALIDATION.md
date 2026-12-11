@@ -2,7 +2,7 @@
 
 Lokalno 11.12.2026.:
 
-- 12/12 novih testova: egzaktna nula, nastavak bez resetiranja, skok reference, neuspješan prefiks, izmijenjeni checkpoint, nezavisni audit, nejednoličan integral, neispravni ulazi, rok, zaključavanje, identitet reference/zastoj i javni ulaz.
+- 13/13 novih testova: egzaktna nula, nastavak bez resetiranja, skok reference, neuspješan prefiks, izmijenjeni checkpoint, nezavisni audit, nejednoličan integral, neispravni ulazi, rok, zaključavanje, identitet reference/zastoj, odbijanje nevaljanog automatiziranog ciklusa i javni ulaz.
 - 17/17 postojećih Navier–Stokes testova.
 - 53/53 provjere javnog bridgea i stvarnih engine poziva.
 - Pet originalnih referenci ponovno generirano identično kroz JSON; šest skalarnih lanaca ponovno provjereno; tri nove pune periodičke DNS i 12 krajnjih opažanja segmenata unutar ograda. Točne brojke u `validation/summary.json`.

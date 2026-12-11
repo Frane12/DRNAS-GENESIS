@@ -97,4 +97,5 @@ def main():
         summary['status']='PENDING';summary['reason']='GLOBAL_TIMEOUT'
     write(out/'fluid_summary.json',summary)
     print(json.dumps(summary,indent=2))
-if __name__=='__main__':main()
+    return 1 if summary['status']=='INVALID_REFERENCE' else 0
+if __name__=='__main__':raise SystemExit(main())
