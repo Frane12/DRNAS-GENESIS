@@ -26,3 +26,5 @@ Finalna 2.8-A2 dopuna nakon CI 6/6: PDF SHA256 82bd8fdcc81276fd205ad21276d753383
 
 ### Dopuna 2.8-A3 — 11.12.2026.
 [FT29-A01](findings/FT29-A01.md): lokalni PDF `DRNAS_Sinteza_2_8_A3_materijalni_obrat.pdf` (3 str., render pregledan), SHA256 `0111214772fdc60e0a7cafecd5e12e3846298e3094008914a6f87c8fd929695b`; reprodukcijski ZIP `DRNAS_FT29_A01_reprodukcija.zip` (13 stavki, CRC PASS) SHA256 `cb3bb9a88c5042e0ad7869dc71b8a573fdcc3847e1ce31d6ae9ead80ca294b9f`. Lokalna isporuka, ne tvrdi se binarni upis u GitHub. Puni PDF 2.8 i izvorni 2.6 ostaju očuvani; A3 je zasebna dopuna.
+
+- **2.8-GND09 (11.12.2026.)**: [znanstveni izvor](findings/FT30-GND09-full-residual-response.md), [racionalni checker](evidence/FT30-GND09/point.py). PDF dopuna DRNAS_Sinteza_2_8_GND09_puni_rezidual.pdf, 3 str., SHA256 978776b0a0cb100302f5ed8a4f64180dcad45f2835eae67a615a127f9b659a74; ZIP DRNAS_FT30_GND09_full_residual.zip, SHA256 b4accfef491807271cbed34dab89d42fc95215207fa8121dc7cd6df9207d46bf, CRC PASS. Lokalna isporuka, binarni GitHub prijenos nije izvršen. Središnji puni PDF ostaje 2.8, sačuvana 2.6. Nova CI provjera zasebno.
