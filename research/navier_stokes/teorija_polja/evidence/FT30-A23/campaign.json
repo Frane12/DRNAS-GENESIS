@@ -1,0 +1,97 @@
+{
+  "schema_version": "1.0",
+  "action": "execute",
+  "user_message": "Provjeri homogenu racionalnu rezervu kapaciteta A23",
+  "summary": "Homogena relaksacija racionalnih premisa iz Fraction checkera, skala 10^-6; ne verificira kontinuum.",
+  "assumptions": [
+    "h≥0, fizička primjena h=1. c je donja ograda kapaciteta, b proračun, x gornja dopuštena početna perturbacija. U modelu c≥1049834 h, 0≤b≤1041667 h, 0≤x≤1000 h; sva tri su konzervativno zaokružena."
+  ],
+  "task": {
+    "kind": "research_campaign",
+    "objective": "Potvrditi zadržanu rezervu 2167 h i opovrgnuti preoštru rezervu 3000 h u relaksaciji.",
+    "premises": [
+      {
+        "a": {
+          "h": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "c": -1,
+          "h": 1049834
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "b": 1,
+          "h": -1041667
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "b": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "x": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "x": 1,
+          "h": -1000
+        },
+        "sense": "<=",
+        "b": 0
+      }
+    ],
+    "obligations": [
+      {
+        "id": "positive_margin",
+        "after": {},
+        "conclusion": {
+          "a": {
+            "c": -1,
+            "b": 1,
+            "x": 6,
+            "h": 2167
+          },
+          "sense": "<=",
+          "b": 0
+        }
+      },
+      {
+        "id": "too_large_margin",
+        "after": {},
+        "conclusion": {
+          "a": {
+            "c": -1,
+            "b": 1,
+            "x": 6,
+            "h": 3000
+          },
+          "sense": "<=",
+          "b": 0
+        }
+      },
+      {
+        "id": "general_geometry",
+        "after": {
+          "positive_margin": "IMPLICATION_PROVED"
+        },
+        "question": "Proširiti punu rezidualnu ogradu na proizvoljne geometrije; Core linearni model nije kontinuumski dokaz."
+      }
+    ]
+  }
+}

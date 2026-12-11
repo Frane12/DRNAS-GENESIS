@@ -1,0 +1,72 @@
+name: DRNAS FT30 A23 Gaussian capacity
+on:
+  pull_request:
+    paths:
+      - 'research/navier_stokes/teorija_polja/evidence/FT30-A23/**'
+      - '.github/workflows/ns-ft30-a23-gauss.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Replay capacity and strict margins
+        run: |
+          set -euo pipefail
+          python research/navier_stokes/teorija_polja/evidence/FT30-A23/check.py > cert.json
+          python - <<'PY'
+          import json
+          from fractions import Fraction as Q
+          d=json.load(open("cert.json"))
+          assert Q(d["rows"][0]["capacity_lower"])==Q(104983466704041,10**14)
+          assert Q(d["perturbations"][0]["margin"])==Q(650400112123,300000000000000)
+          assert Q(d["rows"][0]["capacity_lower"]) >= Q(1049834,10**6)
+          assert Q(d["rows"][0]["budget"]) <= Q(1041667,10**6)
+          assert Q(d["capacity_upper_no_reserve"]) < Q(d["negative_budget"])
+          print("A23 exact capacity and homogeneous premises PASS")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: a23-exact
+          path: cert.json
+  core:
+    runs-on: ubuntu-24.04
+    needs: exact
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          lfs: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r runtime/requirements.txt
+      - name: Native Core homogeneous margin checks
+        run: |
+          set -euo pipefail
+          python drnas.py --file research/navier_stokes/teorija_polja/evidence/FT30-A23/campaign.json --out state --seconds 240 > core.json
+          python - <<'PY'
+          import json
+          graph=json.load(open("core.json"))["campaign"]
+          actual={x["id"]:x["outcome"] for x in graph["obligations"]}
+          assert actual=={"positive_margin":"IMPLICATION_PROVED","too_large_margin":"IMPLICATION_REFUTED","general_geometry":"OPEN_ANALYTIC"},actual
+          assert graph["continuum_R3"]=="UNKNOWN"
+          print(actual)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a23-core
+          path: |
+            core.json
+            state/ns_lemmas/
+          if-no-files-found: warn

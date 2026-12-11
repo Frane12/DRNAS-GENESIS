@@ -57,3 +57,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - [GND18 — pooštreni Gaussovi rezidual](FT30-GND18-sharp-gaussian-residual.md) — racionalni Gaussovi integrali, oštrija stopa deformacije i neperiodički L² komparator; 8 racionalnih evaluacija, 4 periodička DNS pokretanja s novom L² dijagnostikom. Novi certifikat vremena odziva R³ nije zatvoren.
 
 - [GND19 — gradijentno poništavanje i Gaussovi momenti](FT30-GND19-pressure-cancellation.md) — racionalni potencijal za Lerayevu ogradu, egzaktni B2–B4, osam evaluacija, četiri arhivske dijagnostike; nema dominantnog destruktivnog poništavanja triju članova u ispitanoj obitelji.
+
+- [A23-GAUSS — promjenjiva viskozna rezerva](FT30-A23-GAUSS-capacity.md): racionalni kapacitet punog R³ reziduala za posebnu Gaussovu obitelj, dovoljan argument globalne glatkoće za a/ν≤2.5 uz χ^-1 perturbaciju≤.001ν; 2.6 ne prolazi isti kriterij, šest periodičkih DNS kontrola. Lokalni analitički pregled, neovisna PDE recenzija PENDING, opći R³ UNKNOWN.

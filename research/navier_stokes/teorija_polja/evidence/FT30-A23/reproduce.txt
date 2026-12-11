@@ -1,0 +1,8 @@
+python check.py > cert.json
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python dns.py 32 .02 2.5 1 1 12 dns32.json
+python dns.py 32 .01 2.5 1 1 12 dns32fine.json
+python dns.py 48 .01 2.5 1 1 12 dns48.json
+python dns.py 32 .02 2.6 1 1 12 dnsneg.json
+python dns.py 32 .02 1.25 .5 2 12 dnsvhalf.json
+python dns.py 32 .02 1.92 .8 1.2 12 dnspert.json .008
