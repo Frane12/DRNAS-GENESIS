@@ -1,0 +1,59 @@
+name: DRNAS FT28 defect certificate
+on:
+  pull_request:
+    paths:
+      - 'research/navier_stokes/teorija_polja/evidence/FT28-A02/**'
+      - '.github/workflows/ns-ft28-defect-certificate.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {n: 24, h: '29/200', sign: negative, id: n24left}
+          - {n: 24, h: '31/200', sign: positive, id: n24right}
+          - {n: 32, h: '29/200', sign: negative, id: n32left}
+          - {n: 32, h: '31/200', sign: positive, id: n32right}
+          - {n: 48, h: '29/200', sign: negative, id: n48left}
+          - {n: 48, h: '31/200', sign: positive, id: n48right}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exact rational convolution, outward rounding and sign audit
+        env:
+          N: ${{ matrix.n }}
+          H: ${{ matrix.h }}
+          SIGN: ${{ matrix.sign }}
+        run: |
+          set -euo pipefail
+          python research/navier_stokes/teorija_polja/evidence/FT28-A02/exact_tg.py "$N" "$H" > exact.json
+          python - <<'PY'
+          import json, os
+          from fractions import Fraction
+          d=json.load(open("exact.json"))
+          assert d["exact_derivative_controls"]==2
+          assert Fraction(d["F0"])==-Fraction(9,50)
+          lo,hi=Fraction(d["lower_rational"]),Fraction(d["upper_rational"])
+          assert lo<=hi
+          if os.environ["SIGN"]=="negative":
+              assert hi<0 and d["exact_negative"]
+          else:
+              assert lo>0 and d["exact_positive"]
+          print("Exact rational endpoint bounds:",lo,hi)
+          PY
+          cat exact.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ft28-a2-${{ matrix.id }}
+          path: exact.json
+          if-no-files-found: warn
