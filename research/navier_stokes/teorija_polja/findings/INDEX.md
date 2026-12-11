@@ -32,3 +32,5 @@ Izvorni zapisi #291, kopirani bez mijenjanja njihova sadržaja; ne predstavljaju
 Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju ponavljanja i preklapanje, ne predstavljaju neovisne eksperimente. DNS i plivajuće kontrole nisu egzaktni certifikati. Globalna regularnost R³ UNKNOWN.
 
 - [GND09-R](FT30-GND09-full-residual-response.md) — zasebna racionalna dopuna paralelnog GND09; puni neodrezani T³ rezidual, filtrirani odziv amplitude 1% Taylor–Green u (.075,.085). Bez ponovljene DNS. R³ UNKNOWN.
+
+- [GND10 — segmentirani puni rezidual](FT30-GND10-full-adaptive-response.md) — novi nesimetrični seed, puni i Q rezidual, osam završenih pokusa i jedan neuspjeli adaptivni N16; 22/23 kandidata na N32, plivajuće ograde, ne egzaktni certifikati.
