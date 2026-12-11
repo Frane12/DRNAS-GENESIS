@@ -1,0 +1,8 @@
+python check.py > cert.json
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python dns.py 32 .01 1.4 1 .1 28 d32.json 10 0
+python dns.py 32 .005 1.4 1 .1 28 d32fine.json 10 0
+python dns.py 48 .005 1.4 1 .1 28 d48.json 10 0
+python dns.py 64 .005 1.4 1 .1 28 d64.json 10 0
+python dns.py 40 .01 .7125 .5 .1 28 dalt.json 12 1
+python dns.py 64 .01 .7125 .5 .1 28 dalt64.json 12 1
