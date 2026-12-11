@@ -1,0 +1,19 @@
+# FIELD — kapacitet i održivost napajanja sitnih skala (11.12.2026.)
+
+Nastavak FIELD-SCALE-FEEDING-RATES.md. Stvarno ponovno analizirana 24 spremljena periodička FT31-H polja, ν=.003, L=2π, t=8.8–9.5, 104 para polje/prag. Prostorni prosjeci, bez R³ certifikata. Izvorna polja iz DRNAS_obrat_dinamika_pilot.zip. Novi lokalni reprodukcijski arhiv DRNAS_kapacitet_napajanja.zip SHA256 0aa95f94640cf5d65e9e21220daca5bc8372b2e7bb7e16725ac51a22e501906b, sadrži capacity.py, dynamic.py i stvarne JSON rezultate; arhiv nije binarno prenesen u repo.
+
+## Izvod iz pune NS bilance
+
+Za l=P_<K u, h=P_≥K u, f=−P_≥K Leray(l·∇l), J=<h,f>, H=−<h,(h·∇)l>, G_h=||∇h||², D=ν G_h: E_h'=J+H−D. Cauchy daje J ≤ ||(−Δ)^(-1/2)f||₂ sqrt(G_h), oštro za f nenula kad se samo G_h i l drže fiksnim (h proporcionalan (−Δ)^(-1)f); također J≤||h||₂||f||₂. To su kapaciteti IZRAVNOG izvora, ne maksimum ukupnog J+H. U stvarnom polju f i h zajedno evoluiraju. Usporedba s D−H pri izmjerenom H nije univerzalni kriterij jer se H mijenja s h. Sve 104 provjere daju da kapacitet s fiksnim G_h premašuje izmjereni D−H. N48 omjeri integrala kapaciteta/D za K4,8,12,16,20: 4.56765,3.41533,3.46771,3.89402,4.18686; iskorištenje J/kapacitet .08206,.11508,.17088,.21266,.22645. Dakle kapacitet nije zatvoren dokaz nužnog gašenja.
+
+## Kontrole uz očuvane modalne energije
+
+Zadržati l i svaku modalnu normu h, mijenjati samo fazu h_k množenjem s phase=(conj(h_k)·f_k)/|conj(h_k)·f_k| (preskočiti zanemarivo male vrijednosti). Očuvani polarizacija, realnost, solenoidalnost, E, G_h i D; izravni J raste po konstrukciji, H se neovisno ponovno računa. Druga kontrola poravnava i polarizaciju s f uz iste modalne amplitude (preskače zanemarivo male f). Numeričke provjere realnosti, modalnih amplituda, divergencije i pune bilance. U 104 para prirodni J+H>D u 28, nakon fazne izmjene u 79, nakon izmjene faze i polarizacije u 94. Umjetno rekonstruirana stanja, ne putanje ili neovisni uzorci. Za N48 i K4,8,12,16,20 omjeri integrala (J+H)/D prirodno .91986,.93216,.98678,.99324,.98453, fazna kontrola 1.03150,.96415,1.41073,1.96311,2.30755. To su vremenski ponderirani omjeri preko rekonstruiranih stanja, ne jedna nova putanja. Najveći K blizu spektralnog reza.
+
+## Stvarno dovršene kratke evolucije
+
+Četiri uparene konfiguracije (osam putanja, uključujući ponovljene kontrole) bez sile, od spremljenog t8.8, trajanje .4, strogi 2/3 rez, integrirajući faktor RK4. Peta konfiguracija N48,dt=.005,K16 nije dovršena u izvršnom roku; bez rezultata. N48 K16 dt=.01: omjer dotoka/disipacije prirodni .997388 na početku i .979111 na kraju; fazno pojačan 2.016644→.897675. E_h fazno/prirodno maksimum 1.109235 (t=.1), završetak .999256. N48 K12 dt=.01/.005: početni omjer fazno 1.446672, završni .854962/.854960, završni E_h omjer .95409839/.95409888; N32 K12 dt=.01 završni E_h omjer 1.092669, dakle razlika predznaka u prostoru. Ukupni integrirani D za N48 K16 prirodni .04430180, fazni .04402477, pa prolazno pojačanje NIJE povećalo ukupnu disipaciju kroz cijeli interval. Najveći apsolutni ostatak vremenski integrirane ukupne bilance 6.66e−7, repne 4.55e−6 (trapez uzoraka .02). Ne tvrditi univerzalno iscrpljenje sposobnosti reorganizacije. Native Core nije pokrenut za ovaj nalaz.
+
+## Sljedeća dokazna obveza
+
+Evolucijska ograda održavanja fazne korelacije, ne samo trenutačni kapacitet. Za a_k=|u_hat(k)|, n_k=u_hat(k)/a_k (a_k>0), iz u_hat'=N_hat−ν|k|²u_hat slijedi n_k'=(N_hat−n_k Re(n_k*·N_hat))/a_k. Izravna toplinska disipacija mijenja amplitudu ali ne normaliziranu modalnu orijentaciju; nelinearnost mijenja oboje. Potrebna kontrola brzine reorganizacije kroz sve skale, nije izvedena. Razlikovati ovo od faze samo jedne komponente, i Galilejeva pomaka. Nema općeg dokaza na R³, izmjene runtimea, rasporeda ili dokazne memorije.
