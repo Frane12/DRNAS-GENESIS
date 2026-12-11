@@ -1,0 +1,130 @@
+{
+  "schema_version": "1.0",
+  "action": "execute",
+  "user_message": "Neovisna formalna provjera konzervativnih racionalnih pragova GND09-R",
+  "summary": "Homogena relaksacija afinih GND09-R racionalnih pragova u jedinicama 10^-6. h>=0 je homogenizacijska varijabla; fizikalna primjena h=1 i stroga rezerva. Puni PDE izvod nije Core obveza.",
+  "assumptions": [
+    "Iz postojećih egzaktnih premisa prema van: q0 u [3494863,3494864], |d|<=29992, qlate u [3459323,3459779] pri h=1 (skala 10^-6). U homogenoj relaksaciji h>=0, svi krajevi množe se s h. Strogi zaključak koristi h=1, ne degenerirani h=0."
+  ],
+  "task": {
+    "kind": "research_campaign",
+    "objective": "Potvrditi strogo isključenje 1% praga ranije, strogi pad kasnije i refutirati tvrdnju da kasniji pad nije 1%.",
+    "premises": [
+      {
+        "a": {
+          "h": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "q0": -1,
+          "h": 3494863
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "q0": 1,
+          "h": -3494864
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "d": 1,
+          "h": -29992
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "d": -1,
+          "h": -29992
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "qlate": 1,
+          "h": -3459779
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "qlate": -1,
+          "h": 3459323
+        },
+        "sense": "<=",
+        "b": 0
+      }
+    ],
+    "obligations": [
+      {
+        "id": "early_upper",
+        "after": {},
+        "conclusion": {
+          "a": {
+            "d": 100,
+            "q0": -1,
+            "h": 1
+          },
+          "sense": "<=",
+          "b": 0
+        }
+      },
+      {
+        "id": "early_lower",
+        "after": {},
+        "conclusion": {
+          "a": {
+            "d": -100,
+            "q0": -1,
+            "h": 1
+          },
+          "sense": "<=",
+          "b": 0
+        }
+      },
+      {
+        "id": "late_drop",
+        "after": {},
+        "conclusion": {
+          "a": {
+            "qlate": 100,
+            "q0": -99,
+            "h": 1
+          },
+          "sense": "<=",
+          "b": 0
+        }
+      },
+      {
+        "id": "late_no_drop",
+        "after": {},
+        "conclusion": {
+          "a": {
+            "qlate": -100,
+            "q0": 99
+          },
+          "sense": "<=",
+          "b": 0
+        }
+      },
+      {
+        "id": "scale_uniform",
+        "after": {
+          "late_drop": "IMPLICATION_PROVED"
+        },
+        "question": "Proširiti fiksno filtrirani certifikat na uniformnu kritičnu ogradu kada l teži nuli; ova afina implikacija nije PDE dokaz."
+      }
+    ]
+  }
+}
