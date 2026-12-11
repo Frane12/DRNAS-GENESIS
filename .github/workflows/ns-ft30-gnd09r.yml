@@ -1,0 +1,81 @@
+name: DRNAS FT30 GND09-R full residual
+on:
+  pull_request:
+    paths:
+      - 'research/navier_stokes/teorija_polja/evidence/FT30-GND09/**'
+      - '.github/workflows/ns-ft30-gnd09r.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Full Fourier residual and outward rational thresholds
+        run: |
+          set -euo pipefail
+          python research/navier_stokes/teorija_polja/evidence/FT30-GND09/point.py 3/40 > early.json
+          python research/navier_stokes/teorija_polja/evidence/FT30-GND09/point.py 17/200 > late.json
+          python - <<'PY'
+          import json
+          from fractions import Fraction as Q
+          a=json.load(open("early.json")); b=json.load(open("late.json"))
+          assert a["exact_convolution_controls"]==b["exact_convolution_controls"]==2
+          assert a["exclude1"] and Q(a["exclude_margin_rational"])>0
+          assert b["drop1"] and Q(b["drop_margin_rational"])>0
+          for d in (a,b):
+              lo,hi=map(Q,d["q0_rational"])
+              assert Q(3494863646,10**9)<=lo<=hi<=Q(3494863647,10**9)
+          assert Q(a["whole_abs_rational"])<=Q(29991225,10**9)
+          lo,hi=map(Q,b["outward"])
+          assert Q(3459323245,10**9)<=lo<=hi<=Q(3459778913,10**9)
+          print("Exact rational premises PASS; no cutoff; fixed ell only.")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gnd09r-full-residual
+          path: |
+            early.json
+            late.json
+  core:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    needs: exact
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          lfs: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r runtime/requirements.txt
+      - name: Native Core threshold implications
+        run: |
+          set -euo pipefail
+          python drnas.py --file research/navier_stokes/teorija_polja/evidence/FT30-GND09/campaign.json --out state --seconds 240 > core.json
+          python - <<'PY'
+          import json
+          graph=json.load(open("core.json"))["campaign"]
+          actual={x["id"]:x["outcome"] for x in graph["obligations"]}
+          expected={"early_upper":"IMPLICATION_PROVED","early_lower":"IMPLICATION_PROVED","late_drop":"IMPLICATION_PROVED","late_no_drop":"IMPLICATION_REFUTED","scale_uniform":"OPEN_ANALYTIC"}
+          assert actual==expected,actual
+          assert graph["continuum_R3"]=="UNKNOWN"
+          print(actual)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gnd09r-core
+          path: |
+            core.json
+            state/ns_lemmas/
+          if-no-files-found: warn
