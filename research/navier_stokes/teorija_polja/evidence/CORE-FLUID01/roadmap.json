@@ -48,6 +48,51 @@
       "id": "ARBITRARY-R3",
       "status": "OPEN_ANALYTIC",
       "next": "Uniform continuation for arbitrary smooth finite-energy data; no current certificate"
+    },
+    {
+      "id": "LYAPUNOV-CHI1-BUDGET",
+      "status": "IMPLEMENTED_CONDITIONAL",
+      "route": "runtime/core/integration/ns_residual_audit.py",
+      "next": "Review exact-head CI and independently audit supplied full-norm PDE panel premises; K=1/2 remains separate"
+    },
+    {
+      "id": "MATERIAL-FILTERED-ENERGY",
+      "status": "OPEN_IMPLEMENTATION_AND_ANALYSIS",
+      "source": "../../findings/FIELD-MATERIAL-ENERGY-LAW.md",
+      "next": "Define a separate advected-label and filtered-packet contract with physical stress flux, signed backflow accounting, residual and quadrature/convergence enclosures"
+    },
+    {
+      "id": "PRESSURE-CURVATURE-PACKET",
+      "status": "OPEN_ANALYSIS_AND_IMPLEMENTATION",
+      "source": "../../findings/FIELD-PRESSURE-CURVATURE-PATH.md",
+      "next": "Integrate line-segment Hessian pressure work with full remainder and independent particle/domain/quadrature enclosures; empirical quadrature is not a PDE bound"
+    },
+    {
+      "id": "PAIR-GEOMETRIC-RENEWAL",
+      "status": "OPEN_ANALYSIS_AND_IMPLEMENTATION",
+      "sources": [
+        "../../findings/FIELD-PAIR-DEFORMATION.md",
+        "../../findings/FIELD-PAIR-RENEWAL.md"
+      ],
+      "next": "Keep exact pair endpoint identity separate from finite sampled paths; add certified positive-compression panels C+ and never treat finite samples as an upper bound for ||grad u|| infinity"
+    },
+    {
+      "id": "VORTICITY-PRESSURE-STRETCH",
+      "status": "OPEN_ANALYSIS_AND_IMPLEMENTATION",
+      "source": "../../findings/FIELD-PRESSURE-STRETCH-EVOLUTION.md",
+      "next": "Track signed As, Bp and nu V on full panels and derive an a priori bound for integral positive part of b=(I-nu P)/(2Z); pressure sign is indefinite"
+    },
+    {
+      "id": "SCALE-FEEDING-PHASE-EVOLUTION",
+      "status": "OPEN_ANALYSIS_AND_IMPLEMENTATION",
+      "source": "../../findings/FIELD-SCALE-FEEDING-CAPACITY.md",
+      "next": "Keep direct-source capacity distinct from total transfer J+H; add signed full-panel J,H,D plus modal orientation n_k and an interval enclosure for phase-correlation persistence across scales; fixed-snapshot rewrites are not trajectories"
+    },
+    {
+      "id": "NORMALIZED-ENSTROPHY-TURN",
+      "status": "OPEN_ANALYSIS_AND_IMPLEMENTATION",
+      "source": "../../findings/FIELD-NORMALIZED-RATE-TURN.md",
+      "next": "Keep qZ=I/G distinct from pair q=e/ell^2; certify signed panels As,Bp,nu V,R,Q and derive an a priori bound for integral positive excess of chi_turn=qZ/(nu kappa)-1 in viscous time d tau=nu kappa dt; interpolated periodic turns are not interval roots"
     }
   ]
 }

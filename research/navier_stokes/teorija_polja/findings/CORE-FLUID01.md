@@ -78,3 +78,22 @@ Dodatni parametarski slučaj iste obitelji: geometrija 2, ν=.03, a=.08, h=.025,
 3. Kod zastoja pooštriti prostorni rezidual / višerednu referencu, pa novi nepodešeni panel s neovisnim N, dt i domenom.
 4. Zasebno ograničiti FT31 kritični budžet loših vremena; konačna energija daje ∫G, ne potrebni ∫G² na lošim vremenima.
 5. Uniformna neperiodička kontrola do proizvoljnog vremena i općih podataka ostaje otvorena. Nijedan od navedenih kratkih izračuna nije njezina zamjena.
+
+
+## 0.41.24-candidate — uvjetni Lyapunovov budžet i novi otvoreni kanali
+
+Ova dopuna je pripremljena na aktualnom mainu `e339c798f222d767b45ac518b64a9aa9566eb865`. U `runtime/core/integration/ns_residual_audit.py` dodat je izlaz `lyapunov_energy_budget` iz istih, već prihvaćenih punih normativnih panela. Za postojeću premisu
+`X′+(ν−X)D ≤ 2M√(XD)+F`, uz panelne ograde `X≤Uᵢ<ν`, postavlja se `H(X)=−log(1−X/ν)`. Integriranjem `H′=1/(ν−X)` i Cauchy–Schwarz dobiva se
+`J=∫D ≤ ((√B+√(B+4A))/2)²`,
+gdje su `A=H(X₀)+Σ fᵢ/(ν−Uᵢ)` i `B=4ΣmᵢUᵢ/(ν−Uᵢ)²`; ukupna ograda za `χ¹` dodaje panelni `Σgᵢ`. Početna pogreška, skokovi reference i rezidualni izvor akumuliraju se bez resetiranja; racionalni korijeni zaokružuju se prema gore.
+
+Ovo je dodatni izlaz neovisnog auditora, ne promjena prvog-dodirnog ugovora, prijelaza stanja, prihvatnih uvjeta ili dokazne memorije. Auditor ne potvrđuje PDE provenijenciju panelnih majoranti. Jači GAP-DISCOVERY rezultat s koeficijentom `K=1/2` nije preuzet: Coreova premisa zadržava samointerakcijski koeficijent 1 i miješani koeficijent 2.
+
+Novi glavni nalazi nameću dvije dodatne obveze, bez predznakovnih prečaca: (i) parni identiteti traže zaseban dijagnostički/intervalni ugovor; konačan parni uzorak daje samo donju dijagnostičku procjenu, ne gornju ogradu `||∇u||∞`; (ii) tlakni Hessianov član `Bₚ` ima oba egzaktna predznaka, pa Core ne smije pretpostaviti da je tlak uvijek povoljan. Tlačno-vrtložni proračun `Aₛ,Bₚ,νV` i ograda `∫[b]₊dt` ostaju izvan trenutnog skalarnog auditora; vidi [plan](../evidence/CORE-FLUID01/roadmap.json).
+
+Globalna regularnost proizvoljnih glatkih podataka na R³ ostaje **UNKNOWN**. Ova kandidatna promjena čeka CI na točnom PR headu; nijedan novi DNS/Core pokus nije izvršen u ovom integracijskom ciklusu.
+
+Spektralni nalaz [FIELD-SCALE-FEEDING-CAPACITY](FIELD-SCALE-FEEDING-CAPACITY.md) dodatno pokazuje da trenutačni kapacitet izravnog izvora nije kriterij trajnog napajanja: nelinearni prijenos H ovisi o istom h, a fazne rekonstrukcije nisu putanje. Core ne izračunava J,H,D ni modalni smjer nₖ; nova zasebna obveza u roadmapu traži potpisanu spektralnu bilancu i vremensku ogradu reorganizacije, ne eksperimentalnu faznu korist kao dokazni faktor.
+
+[FIELD-NORMALIZED-RATE-TURN](FIELD-NORMALIZED-RATE-TURN.md) daje točan sustav za G, I, P, q_Z=I/G, κ=P/G i b=q_Z−νκ te skalno nepromjenjiv kriterij kroz χ_turn=q_Z/(νκ), dτ=νκdt. Auditor ne izračunava te količine, ne provjerava interpolirane obrte i ne certificira integral ∫[χ_turn−1]₊dτ. Core roadmap zato vodi ovaj kanal odvojeno od parnog q=e/ℓ²; njihove dimenzije i značenja nisu ista.
+Notacijska odluka: u Coreovim daljnjim specifikacijama koristimo `χ_turn` za ovaj bezdimenzijski omjer, jer `χˢ` već označava kritične funkcijske norme.

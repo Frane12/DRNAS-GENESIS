@@ -1,3 +1,10 @@
+## 0.41.24-candidate — Lyapunovov budžet i istraživačke granice
+
+- Auditor dodaje racionalni `lyapunov_energy_budget` iz već prihvaćenih punih scalarnih panela; prvi-dodirni ugovor i postojeće izlazne ograde ostaju nepromijenjeni.
+- PDE provenijencija panela ostaje nepotvrđena, a jača GAP nejednakost s koeficijentom K=1/2 nije preuzeta.
+- Novi parni, tlačno-vrtložni i spektralno-fazni i normalizirano-enstrofijski nalazi označeni su kao zasebni Core ugovori; ne pretpostavljaju predznak tlaka/viskoznosti i ne dopuštaju globalni dokaz.
+- Nije pokrenut lokalni test ni novi DNS u ovom ciklusu; točan PR CI čeka.
+
 ## 0.41.23 — adaptivna kritična rezidualna ograda
 
 - Novi zajednički zadatak `ns_residual`: racionalni puni normativni profili, promjenjiva viskozna rezerva, adaptivno dijeljenje vremena, akumulirana pogreška i skok reference.

@@ -73,3 +73,14 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 ## FT31-B–G — ponderirani kritični budžet i višestruka obnova (11.12.2026.)
 - [FT31-B–F registar](FT31-B-F-RENEWAL-LEDGER.md) — ponderirani Ψ/Φ kriteriji, dinamička negativna kontrola s fiksnom energijom, spektralna varijanca, helicitet i dva egzaktno ograđena porasta u posebnoj T³ klasi. Svi pripadni lokalni auditi ponovno PASS, bez novih DNS.
 - [FT31-G](FT31-G-MULTISCALE-RENEWAL.md) — konačan budžet obnova fiksne relativne veličine u egzaktnoj posmičnoj klasi, tri porasta u kontinuiranom T³ rješenju (7/7 strogih racionalnih usporedbi; identičan ponovni izračun), četiri DNS traga/698 uzoraka, treća faza perturbiranog toka nedovršena. N64 visokofrekvencijski rep G .31722; prostorna konvergencija NIJE uspostavljena. R³ UNKNOWN.
+
+
+## Integrirani nalazi — 11.12.2026.
+
+- [FT31-N — integracija energetskog potencijala i dinamike](FT31-N-ENERGY-POTENTIAL-AND-DYNAMICS.md) — objedinjena sinteza EXIT04: racionalni Cauchy–Lyapunov budžet, FT31-N/O, materijalna energija, tlačna zakrivljenost, parna deformacija, kumulativna kompresija i spektralno napajanje. R³ UNKNOWN.
+- [FIELD-PAIR-DEFORMATION](FIELD-PAIR-DEFORMATION.md) — egzaktne kinematičke relacije za relativnu energiju i usmjereni diferencijski gradijent; ispravak: `2q−2σ²` može biti negativan, periodički pilot uz ograničenja.
+- [FIELD-PAIR-RENEWAL](FIELD-PAIR-RENEWAL.md) — egzaktni logaritamski budžet ponovnih kompresija, pet periodičkih 3D proračuna; konačni uzorci ne daju ogradu supremuma.
+- [FIELD-PRESSURE-STRETCH-EVOLUTION](FIELD-PRESSURE-STRETCH-EVOLUTION.md) — evolucija napajanja vrtložnosti, oba egzaktna predznaka tlačnog člana, lokalizacija predznaka na glatke konačnoenergijske podatke na R³; nema R³ DNS-a ni apriorne ograde rasta.
+- [CORE-FLUID01](CORE-FLUID01.md) — 0.41.24-candidate dodaje uvjetni racionalni budžet integrirane χ¹ pogreške; novi materijalni, parni, tlačno-vrtložni i spektralno-enstrofijski kanali ostaju zasebne razvojne obveze.
+- [FIELD-SCALE-FEEDING-CAPACITY](FIELD-SCALE-FEEDING-CAPACITY.md) — kapacitet izravnog napajanja visokih frekvencija, modalne fazne/polarizacijske kontrole i kratke periodičke evolucije. Kapacitet nije zatvoreno gašenje; održavanje modalne korelacije ostaje otvoreno.
+- [FIELD-NORMALIZED-RATE-TURN](FIELD-NORMALIZED-RATE-TURN.md) — točne evolucije G, I, P, normaliziranog istezanja qZ, spektralne frekvencije κ i relativne stope b; skalno nepromjenjivi kriterij traži apriornu ogradu viška χ_turn, a prikazani obrati su periodički/interpolirani.

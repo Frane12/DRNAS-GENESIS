@@ -1,6 +1,6 @@
 # Dokumenti i arhivi
 
-- **Aktualni dokument na mainu:** [DRNAS sinteza 2.8 — predikcije 3DNS](DRNAS_Sinteza_2_8_predikcije_3DNS.pdf), Git blob e68f1c2dadea37d0b63f65a6d8e8c34344e12c90; [podaci i skripte](DRNAS_3DNS_pokusi_i_podaci.zip), blob 655b96950ddb0dd6096d07fd7b3fb37a2d3ac394. Commit b680d9b0aa988ef5861c87daf86393d698e6354e. Sadržaj nije neovisno ponovno auditiran ovim dokumentacijskim PR-om.
+- **Aktualna sinteza nakon integracijskog PR-a:** [DRNAS sinteza 2.9 — EXIT04](DRNAS_Sinteza_2_9_EXIT04.pdf), 102 stranice: 15 stranica nove dopune i cijeli referentni tekst 2.8 od 87 stranica. SHA-256: a1d86a30bd5ebf6dce6a57222ec42e81e9b251b17cf7b8b36ce6bcb5993ed792; dopuna zadržava R³ UNKNOWN.
 - [Sinteza 2.6 u mainu](DRNAS_Objedinjena_sinteza_teorije_fluida_2_6.pdf), blob 9170680d8f360f8bf564c264f14c1c2c22b584d2.
 
 - Prethodna objedinjena sinteza 2.7, 77 str.: Library /DRNAS – teorija polja fluida/DRNAS_Objedinjena_sinteza_teorije_fluida_2_7.pdf; Library file_id file_00000000ca2881f4a5689c1532c4b18b. SHA256 lokalne datoteke: 0f040f028354790ac86b6dc0d59817463d11ca1ce482d566b1353d0cd13657d4. PDF nije binarno kopiran u GitHub ovim PR-om; referenca nije javni link za preuzimanje.
@@ -83,3 +83,13 @@ Svi ZIP-ovi ponovno provjereni CRC PASS, lokalni audit programi izlaz 0. Broj st
 |DRNAS_FT31F_helicitet_dvije_obnove.zip|1366059|12|a186158f04c317d3b1ac89eef935fd4b217a3dfec0adae300898c7ed5d6995d1|
 |DRNAS_FT31G_tri_obnove.zip|532275|16|8e5ecd9672bbfb0b89115e9a0b75e44961c6b1dce7ddb621e8357b8c85f4321d|
 [Registar B–F](findings/FT31-B-F-RENEWAL-LEDGER.md), [FT31-G](findings/FT31-G-MULTISCALE-RENEWAL.md), [racionalni checker](evidence/FT31G/certify.py), [DNS](evidence/FT31G/dns.py), [audit](evidence/FT31G/audit.py), [ulaz](evidence/FT31G/candidate.json). G cert.json ponovno izračunat bajt-za-bajt identično, SHA256 946cfafa135dc007e65cc7a400d8d10cac9b8746957199322e117c30f2c317ad. Originalni ZIP-ovi i sirovi tragovi ostaju lokalno isporučeni u razgovoru; nisu binarno preneseni u repo. Glavni PDF 2.8 nije mijenjan. R³ UNKNOWN.
+
+
+## Sinteza 2.9 i integrirana evidencija — 11.12.2026.
+
+- [DRNAS_Sinteza_2_9_EXIT04.pdf](DRNAS_Sinteza_2_9_EXIT04.pdf): dopunski izvještaj s Coreovim uvjetnim Lyapunovovim budžetom, FT31-N/O, materijalnom bilancom i tlakom, geometrijom parova te evolucijom istezanja vrtložnosti. Iza dopune slijedi neizmijenjeni cijeli PDF 2.8.
+- [FT31-N integracijski dosje](evidence/FT31N/README.md), [izvorni bundle](evidence/FT31N/FT31N_source_bundle.zip), [manifest](evidence/FT31N/manifest.json) i [tlačno-geometrijski paket](evidence/FT31N/DRNAS_tlak_geometrija.zip).
+- [FIELD-PAIR-DEFORMATION](findings/FIELD-PAIR-DEFORMATION.md), [FIELD-PAIR-RENEWAL](findings/FIELD-PAIR-RENEWAL.md), [FIELD-PRESSURE-STRETCH-EVOLUTION](findings/FIELD-PRESSURE-STRETCH-EVOLUTION.md) i [FIELD-SCALE-FEEDING-CAPACITY](findings/FIELD-SCALE-FEEDING-CAPACITY.md) te [FIELD-NORMALIZED-RATE-TURN](findings/FIELD-NORMALIZED-RATE-TURN.md) nalaze se u istraživačkom nizu maina. Njihovi veliki sirovi NPZ/ZIP arhivi ostaju odvojeni od repozitorija; SHA-256 i dostupnost navedeni su u nalazima/evidenciji.
+- Nije pokrenut novi 3DNS ni native Core posao u ovom integracijskom ciklusu. Coreov novi scalarni izlaz uvjetan je na već prihvaćene pune normativne panele; PDE provenijencija i opća regularnost nisu verificirane.
+- Izvorni arhiv spektralnog kapaciteta `DRNAS_kapacitet_napajanja.zip` nije uključen u repo; SHA-256 `0aa95f94640cf5d65e9e21220daca5bc8372b2e7bb7e16725ac51a22e501906b`. Main sadrži nalaz; izvorni ZIP ostaje razgovorni/lokalni dokazni ulaz.
+- Reprodukcijski arhiv normaliziranog obrata `DRNAS_FIELD_RATE_TURN_2026-12-11.zip` nije uključen u repo; SHA-256 `e717e0c55ba6029879e358006250e977d753990864dfd2f786494dc38626e363`. U mainu je nalaz; izvorni ZIP ostaje razgovorni/lokalni dokazni ulaz.

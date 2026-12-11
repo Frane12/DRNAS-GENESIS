@@ -12,3 +12,8 @@ Lokalno 11.12.2026.:
 - Široki `migration/check_task_entrypoint.py` i GitHub CI imaju vlastite izlaze; ovaj zapis ih ne proglašava uspješnima prije dovršetka.
 
 Ovo je razvojna validacija, ne slijepi panel, usporedba brzine, intervalna validacija DNS ili neovisna PDE recenzija. Potvrde `CONDITIONAL_ENVELOPE` ne ulaze automatski u dokaznu memoriju.
+
+
+## Kandidat 0.41.24
+
+Dodani Lyapunovov izlaz nije uključen u ranije brojeve lokalne provjere iznad. U ovom integracijskom ciklusu nisu pokrenuti lokalni testovi ni puni Core proračun. Točan PR CI mora potvrditi kompatibilnost koda i dokumentacije; ni prolaz CI-ja ne potvrđuje PDE provenijenciju ni globalnu regularnost.
