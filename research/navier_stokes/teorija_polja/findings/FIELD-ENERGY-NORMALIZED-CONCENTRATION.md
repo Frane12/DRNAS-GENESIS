@@ -1,0 +1,16 @@
+# FIELD — energy-normalized concentration and pressure feedback
+
+11.12.2026. Reanalysis of 24 archived fields from DRNAS_obrat_dinamika_pilot.zip, prior pressure tangent results from DRNAS_pressure_feedback.zip and three archived trajectories DRNAS_prirodni_relej.zip. No new DNS or native Core. Periodic L=2pi, nu=.003, volume-averaged energies, practically zero mean velocity. All fields padded to 2N for physical quadrature, not new DNS resolution.
+
+## Exact system identity
+E=mean(|u|²)/2, G=mean(|curl u|²), P=mean(|Delta u|²), I=mean(omega dot S omega). For smooth unforced periodic or suitably decaying R3 flow E'=-nu G, G'=2(I-nu P). For E>0 define q=G/(2E), energy-weighted mean |k|², variance V=P/(2E)-q²>=0. Then q'=I/E-2nu V and -E'/E=2nu q. Nonlinearity increases or decreases relative concentration depending on I; viscosity directly decreases q unless all occupied energy modes have identical |k|². Neither identity bounds q a priori. Total pressure work is zero; pressure influences I through its Hessian, and local redistribution. Do not equate spatial top-vorticity regions with Fourier bands or material packets.
+
+## Actual reanalysis
+8 snapshots each for N32 dt=.0125/.025, N48 dt=.025, t8.8..9.5. N48 E falls 11.27827%, G falls 3.73040%, q rises 8.50735% and sqrt(q) rises 4.16686%. Arithmetic mean I/E=29.24590746, -2nu V=-25.90997688, q'=3.33593059. N32 fine E falls 8.97877%, G falls 2.46744%, q rises 7.15363%; mean terms 13.26142909,-11.07314808,2.18828101. N32 dt=.025 similar. Trend shared; magnitude not converged. Mean pressure damping ratio -P_pressure/mean(|S omega|²) is .07444263 at N48, .03718642 at N32 fine; pressure term imported from prior audit, not independently recomputed here. Full instantaneous I' on all archived fields remains positive, projection artifact not resolved.
+
+Instantaneous spatial top 10% by |omega|², selected separately per snapshot (Eulerian, not same material particles), mean shares of E,G,physical strain dissipation D=2nu|S|²: N48 9.35497%,34.05457%,13.33802%; N32 fine 9.32279%,30.81639%,11.69743%. This shows distinct spatial distributions; not a bound on local maximum. Max absolute global dissipation identity defect 2.78e-17.
+
+## Longer spectral budget t9.2..14
+N48 fine dt=.0125, E0=.6375128393, E1=.2673706024, 58.06036% decline, G declines 62.53602%, q 28.66369527→25.60479779 (−10.6717%). N32 dt=.025 instead q 22.56077067→23.36463135 (rise); spatial convergence not closed. N48 energy loss in [0,8),[8,12),[12,16),[16,infty): 57.47747%,57.89630%,64.62045%,68.79211%. Integrated D=.08973786,.07529659,.10171493,.10338803; these are actual dissipated energies, not stock declines. Time-averaged energy shares 86.73498%,6.42194%,4.31087%,2.53221%; dissipation shares 24.24447%,20.34288%,27.48032%,27.93234%. Global dissipated .3701374180 versus E decline .3701422369; relative trapezoid residual 1.3019e-5. N48 dt=.025 close; high shell near cutoff, no domain convergence. Not a universal scaling law.
+
+Next target: independently resolve finer N96/128 fields and track energy-normalized concentration q and pressure feedback, signed flux and physically defined spatial regions together. Need PDE bound on time integrated concentration/growth, not only energy decay. R3 UNKNOWN. No runtime, schedule or proof memory changes.
