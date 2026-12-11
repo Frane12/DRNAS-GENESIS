@@ -48,7 +48,13 @@ def audit(n,nu,case):
     def rate(b,c):return (dot(b,b)+dot(o,c))/q-2*(dot(o,b)/q)**2
     raw=rate(b0,c0); corrected=rate(b,c); direct=rate(bd,cd)
     scale=max(1.,float(np.max(abs(direct[good])))); err=float(np.max(abs(corrected[good]-direct[good])))
+    norm=lambda a: np.sqrt(dot(a,a))
+    bound=norm(corr)/np.sqrt(q)+(2*norm(b0)*norm(g)+dot(g,g))/q
+    excess=float(np.max((abs(corrected-raw)-bound)[good]))
+    beta_excess=float(np.max((abs(dot(o,b)/q-dot(o,b0)/q)-norm(g)/np.sqrt(q))[good]))
+    assert excess<=1e-10*scale and beta_excess<=1e-10*scale
     result=dict(n=n,nu=nu,case=case,count=int(good.sum()),raw_defect=float(np.max(abs(raw[good]-direct[good]))),corrected_defect=err,relative=err/scale,force_max=float(np.max(abs(inv(fh)))),b_defect=float(np.max(abs(b-bd))),c_defect=float(np.max(abs(c-cd))),pressure_max=float(np.max(abs(dot(o,mv(HP,o))[good]/q[good]))))
+    result.update(bound_max=float(np.max(bound[good])),bound_excess=excess,beta_bound_excess=beta_excess)
     assert good.any() and result['relative']<2e-10 and result['b_defect']<1e-8 and result['c_defect']<1e-7
     if case=='abc':assert result['pressure_max']>.1 and result['force_max']<1e-12
     if case=='random':assert result['raw_defect']>.1
