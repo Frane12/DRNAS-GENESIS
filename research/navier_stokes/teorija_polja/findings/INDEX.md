@@ -55,3 +55,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - [GND17 — prvi Duhamelov član](FT30-GND17-first-picard-residual.md) — puni R³ rezidual O(A³t), uvjetna ograda brzine O(A³t²), tri arhivske periodičke kontrole i jedna nova DNS; nema novog egzaktnog R³ certifikata odziva.
 
 - [GND18 — pooštreni Gaussovi rezidual](FT30-GND18-sharp-gaussian-residual.md) — racionalni Gaussovi integrali, oštrija stopa deformacije i neperiodički L² komparator; 8 racionalnih evaluacija, 4 periodička DNS pokretanja s novom L² dijagnostikom. Novi certifikat vremena odziva R³ nije zatvoren.
+
+- [GND19 — gradijentno poništavanje i Gaussovi momenti](FT30-GND19-pressure-cancellation.md) — racionalni potencijal za Lerayevu ogradu, egzaktni B2–B4, osam evaluacija, četiri arhivske dijagnostike; nema dominantnog destruktivnog poništavanja triju članova u ispitanoj obitelji.
