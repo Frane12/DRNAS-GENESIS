@@ -6,6 +6,12 @@ Projekt Frane Drnas · DRNAS Scientific Library
 
 > Maksimalna sloboda istraživanja, maksimalna strogost prihvaćanja rezultata.
 
+## Prioritet istraživanja fluida
+
+DRNAS istražuje kako deformacija, tlak i viskoznost određuju rast vrtložnosti i razmjenu energije između materijalnih područja. Svaku novu predikciju uspoređujemo s vremenskom evolucijom pune nelinearne 3D Navier–Stokesove jednadžbe na unaprijed određenim početnim poljima. Bilježimo i promašaje, horizont prognoze te osjetljivost na mrežu, vremenski korak i domenu.
+
+[Objedinjena sinteza teorije fluida 2.6](research/navier_stokes/teorija_polja/DRNAS_Objedinjena_sinteza_teorije_fluida_2_6.pdf)
+
 ## Uvod
 
 Istraživačko pitanje postaje računalni zadatak tek kada su jasno određeni matematički objekt, domena, pretpostavke i kriterij provjere. DRNAS povezuje strukturne metode razvijene u SAT istraživanju s operatorskom matematikom, simboličkim izvodima i fizikalnim modelima. Sustav nastoji generirati kandidate, tražiti njihove slabe točke, provjeravati certifikate i sačuvati provjereno znanje za ponovnu uporabu.
