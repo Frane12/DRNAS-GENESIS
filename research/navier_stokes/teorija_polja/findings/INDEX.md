@@ -13,3 +13,5 @@ Izvorni zapisi #291, kopirani bez mijenjanja njihova sadržaja; ne predstavljaju
 - [FIELD-BOUNDARY23](FIELD-BOUNDARY23.md) — [izvor #291](https://github.com/Frane12/DRNAS-GENESIS/issues/291#issuecomment-7613047563)
 - [FIELD-INTERFACE24](FIELD-INTERFACE24.md) — [izvor #291](https://github.com/Frane12/DRNAS-GENESIS/issues/291#issuecomment-7613120470)
 - [FT28-AUDIT01 / FT28-A01](FT28-AUDIT01.md) — 6 arhivskih DNS tragova, 4 egzaktna Core certifikata, otvorena PDE ograda i negativni rezultat konačnomrežne procjene; 11.12.2026.
+
+- [FT28-A02](FT28-A02.md) — egzaktna konačnomrežna ograda iz reziduala; N24 obrat u (.145,.155), N32 obrat u (0,.2), arhivska usporedba i negativna kontrola; 11.12.2026.
