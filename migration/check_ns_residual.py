@@ -127,6 +127,44 @@ class ResidualTests(unittest.TestCase):
         self.assertEqual(run.returncode,1,run.stderr+run.stdout)
         self.assertEqual(json.loads(run.stdout)['status'],'INVALID_REFERENCE')
 
+    def test_spatial_fallback_and_provenance(self):
+        from integration.runtime import execute
+        source=ROOT/'research/navier_stokes/teorija_polja/evidence/CORE-FLUID01'
+        sys.path.insert(0,str(source))
+        try:
+            import spatial
+            spec=importlib.util.spec_from_file_location('fluid_spatial_continuation',source/'continue.py')
+            module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+            checkpoint=self.out/'spatial-checkpoint.json'
+            summary={'cycles':[{'result':{'time_covered':'1161/20480'}}]}
+            module.try_spatial(self.out,checkpoint,summary,Controller(self.out),Budget(210),execute,digest)
+            self.assertEqual(len(summary['cycles']),2,summary)
+            row=summary['cycles'][-1]
+            self.assertEqual(row['cutoff'],3)
+            self.assertIn(row['result']['outcome'],('CONDITIONAL_ENVELOPE','BOUND_INSUFFICIENT','STEP_LIMIT'))
+            self.assertEqual(row['result']['source_domain'],'T3')
+            self.assertEqual(row['result']['continuum_R3'],'UNKNOWN')
+            evidence=json.loads((self.out/'fluid_references/spatial_3.json').read_text())
+            self.assertEqual(digest(evidence['task']),row['task_sha256'])
+            ref=evidence['reference']
+            self.assertTrue(any(max(map(abs,map(int,k.split(','))))==3
+                                for seg in ref['reference'] for a in seg for k in a))
+            ref['reference'][0][0]={}
+            with self.assertRaises(ValueError):
+                spatial.verify_reference(ref,3,4)
+            self.assertEqual(module.spatial_cursor(checkpoint),3)
+            module.write(checkpoint,summary)
+            self.assertEqual(module.spatial_cursor(checkpoint),summary['spatial_cursor'])
+            module.write(checkpoint,{'spatial_cursor':99})
+            self.assertEqual(module.spatial_cursor(checkpoint),3)
+            print('SPATIAL_TRIAL',json.dumps({'status':summary['status'],
+                  'time_covered':row['result']['time_covered'],
+                  'outcome':row['result']['outcome'],
+                  'baseline':'1161/20480',
+                  'error_upper':row['result']['error_upper']}),flush=True)
+        finally:
+            sys.path.remove(str(source))
+
     def test_public_bridge(self):
         p={'schema_version':'1.0','action':'execute','user_message':'Residual control','summary':'Conditional scalar bound','assumptions':['Full norm enclosures supplied; no PDE admission.'],'task':task()}
         r=subprocess.run([sys.executable,str(ROOT/'drnas.py'),'--out',str(self.out),'--seconds','20','--',json.dumps(p)],capture_output=True,text=True,timeout=25)

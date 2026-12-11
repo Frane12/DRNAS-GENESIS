@@ -8,6 +8,7 @@ No automatic theorem admission, no schedule, no arbitrary command execution.
 import argparse,hashlib,json,os,sys
 from fractions import Fraction as Q
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[4]
@@ -34,6 +35,71 @@ def stalled(cycles):
 def write(path,value):
     path.parent.mkdir(parents=True,exist_ok=True)
     temp=path.with_suffix('.tmp');temp.write_text(json.dumps(value,indent=2,allow_nan=False)+'\n');os.replace(temp,path)
+
+
+# A persisted cursor controls research scheduling only, not a mathematical premise.
+# Every reported bound is recomputed/replayed from the same original data.
+SPATIAL_LEVELS = (3, 4, 5)
+
+
+def spatial_cursor(checkpoint):
+    if not checkpoint.exists() or checkpoint.stat().st_size>4_000_000:
+        return 3
+    try:
+        value=json.loads(checkpoint.read_text()).get('spatial_cursor',3)
+        return value if type(value) is int and value in (*SPATIAL_LEVELS,6) else 3
+    except (ValueError,TypeError,AttributeError):
+        return 3
+
+
+def try_spatial(out, checkpoint, summary, controller, budget, execute, digest):
+    level=spatial_cursor(checkpoint)
+    summary['spatial_cursor']=level
+    if level==6:
+        summary.update(status='SPATIAL_FAMILY_EXHAUSTED',
+                       next_action='DEVELOP_HIGHER_ORDER_OR_NONPERIODIC_ENVELOPE')
+        return
+    available=budget.left()
+    if available<=40:
+        summary.update(status='NEXT_SPATIAL_PENDING',next_level=level)
+        return
+    allocation=min(150,available-35)
+    with TemporaryDirectory(prefix='spatial-',dir=out) as folder:
+        fresh=Path(folder)/'reference.json'
+        try:
+            execution=execute([sys.executable,str(HERE/'spatial.py'),str(level),str(fresh)],
+                              ROOT,budget.child(allocation),out/f'spatial_{level}.log')
+        except TimeoutError:
+            summary.update(status='SPATIAL_GENERATOR_TIMEOUT',next_level=level,
+                           reason='Bounded spatial trial exceeded its allocated time.')
+            if allocation>=90:
+                summary['spatial_cursor']=level+1
+                summary['next_level']=level+1
+            return
+        if execution['returncode']!=0 or not fresh.exists():
+            raise ValueError('Spatial generator or full-residual verification failed')
+        candidate=json.loads(fresh.read_text())
+        task=candidate['task']
+        # A fresh subprocess checked exact initial data, all mode coefficients,
+        # continuity and complete residual; a saved reference is evidence only.
+        write(out/'fluid_references'/f'spatial_{level}.json',candidate)
+    receipt=controller.run(task,budget.child(min(30,budget.left())))
+    result=receipt.get('ns_residual',{})
+    outcome=result.get('outcome')
+    summary['cycles'].append({'level':level,'method':'SPATIAL_FULL_RESIDUAL',
+        'cutoff':candidate['cutoff'],'h':task['segments'][0]['duration'],
+        'task_sha256':digest(task),'result':result,'work':receipt['work']})
+    if outcome=='CONDITIONAL_ENVELOPE':
+        summary.update(status='CONDITIONAL_TARGET_REACHED',spatial_cursor=level)
+    elif outcome in ('BOUND_INSUFFICIENT','STEP_LIMIT'):
+        baseline=max(Q(c['result']['time_covered']) for c in summary['cycles'][:-1])
+        current=Q(result['time_covered'])
+        summary.update(status='NEXT_SPATIAL_PENDING' if level<5 else 'SPATIAL_FAMILY_EXHAUSTED',
+                       spatial_cursor=level+1,next_level=level+1,
+                       spatial_gain=str(current-baseline),
+                       next_action='NEXT_SPATIAL_REFERENCE' if level<5 else 'DEVELOP_HIGHER_ORDER_OR_NONPERIODIC_ENVELOPE')
+    else:
+        summary.update(status='SPATIAL_REPLAY_PENDING',next_level=level)
 
 
 def main():
@@ -87,9 +153,14 @@ def main():
                 if stalled(summary['cycles']):
                     summary.update(status='METHOD_STAGNATION',
                         next_action='SHARPEN_SPATIAL_RESIDUAL_OR_IMPLEMENT_VALIDATED_R3_REFERENCE',
-                        reason='Two successive refinements improve covered time by at most 1 percent.');break
+                        reason='Two successive refinements improve covered time by at most 1 percent.')
+                    # Switch reference families, not just another time halving.
+                    try_spatial(out,checkpoint,summary,controller,budget,execute,digest)
+                    break
             else:
                 summary['status']='METHOD_FAMILY_EXHAUSTED'
+                # Exhausting the original levels also triggers spatial search.
+                try_spatial(out,checkpoint,summary,controller,budget,execute,digest)
             write(checkpoint,summary)
     except ValueError as exc:
         summary['status']='INVALID_REFERENCE';summary['reason']=str(exc)
