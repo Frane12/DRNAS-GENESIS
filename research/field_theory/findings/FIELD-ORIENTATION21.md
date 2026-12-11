@@ -1,0 +1,7 @@
+# FIELD-ORIENTATION21
+
+Izvor: https://github.com/Frane12/DRNAS-GENESIS/issues/291#issuecomment-7612824637
+Datum: 2026-12-11T07:02:11Z
+
+### FIELD-ORIENTATION21 — a i W imaju različitu dinamiku; tlak i os vrtložnosti
+Stvarna ponovna analiza dva N96 FINE17 checkpointa t=1.10/1.20, nu=.04, oznake 160/416 (simetrijski povezane, ne LIFECYCLE19 skup). D_t xi=(I-xi xi^T)(Sxi+nu Delta omega/|omega|+curl r/|omega|), |omega|>0. Q=xi xi^T-I/3, P=S-(3/2)alpha Q, P'=S'-(3/2)(alpha'Q+alpha Q'), alpha'=xi^T S' xi+2xi'^T Sxi. P uključuje miješane komponente. Diferencirana puna bilanca a'=6alpha xi^T Mxi+4P:M. Na oznaci 160 t=1.10/1.20: Wdot=-13.0725/+16.6535, a'=-.033568865/-.088904660, a''=+.986952259/-2.032425874; tlak doprinosi (4P:M)' +.233848209/-1.070144296, ali ukupnom a'' +2.701829768/+1.092720533. |xi'|=.860490891/2.204493389, izravni tlačni član xi'=0. Relativni defekt pune a'' bilance <9e-13, svih rastavljenih stopa <4.3e-12; centralna razlika arhivskog a' odstupa 2.38%/1.12%. Egzaktni smični kontrolni tok (xi'=0, paralelni član=0) maksimalni apsolutni defekt centrirane razlike 2.20e-9 pri h=1e-4. Kvadratura pad128/144, ne nova DNS mreža. Nema uzročne intervencije, kasne prostorne konvergencije ni neovisnog audita, native Core NOT_RUN, R³ UNKNOWN. Lokalni ZIP s ulazima i kodom DRNAS_FIELD_ORIENTATION21.zip SHA256 2daabbde8dc763f7bf7cc54bc11f17336cc44fb707f1fa8b978b964d62a65102 (nije uploadan na GitHub). Sljedeće: testirati zajedničku bilancu a,W i lokalne energije kroz više nezavisnih putanja. Main i raspored nedirnuti.

@@ -1,0 +1,7 @@
+# FIELD-FINE15
+
+Izvor: https://github.com/Frane12/DRNAS-GENESIS/issues/291#issuecomment-7612234158
+Datum: 2026-12-11T06:31:51Z
+
+### FIELD-FINE15 — stvarna uparena evolucija N64/96/128 (FR14 follow-up)
+Lokalno izvršen puni Fourier-Galerkin NS RK4, nu=.04, T³; isti N64 checkpoint t=.90 (SHA256 20b5c1ab9f539bb0b1dee84851b648033586f25bef69dc6c728560ddeccd35d2) zero-padded, 64 zajedničke arhivske materijalne oznake, istodobni RK4 za x,B,G. Na t=.905, Rrot/Nrot L2 31.3104%, .2393%, .1251% za N64/96/128; puni rotacijski član N96→128 rel L2 .00250821, dt=.005→.0025 na N96 .000157376; sam ostatak relativno nekonvergiran. Robusni flipovi (oba iznosa >.001 RMS, eksploratorno) 14/64 na N64, 0/64 na N96/128. Dodatni stvarni nastavak N96/128 do .925, dt=.005: puni rotacijski član rel L2 .00744235, W .000141638; N128 W +14.0266%, E −1.11177%, R/N .45155%; 0 kršenja FR14-03. Nije puni ciklus, B/G inicijalno približno upareni s arhivskim spektrom, N128 nije evoluiran od t=0. Vremenska konvergencija do .925, gustoća uzorka, puni simetrični/tlačni audit otvoreni. Native Core NOT_RUN, R³ UNKNOWN, main i raspored nedirnuti. Reproducibilni lokalni ZIP DRNAS_FIELD_FINE15.zip SHA256 5fb35d0b82c7a8d830e1ceb7bf888527a5c7a79974393650d13c80390ffacb87 (dostupan u razgovoru; nije uploadan na GitHub). Sljedeće: isti restart i upareni dt na finim mrežama kroz preokret i obnovu, uz punu bilancu i kontrolu ostatka.

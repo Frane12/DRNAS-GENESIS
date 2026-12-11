@@ -1,0 +1,7 @@
+# FIELD-FINE16
+
+Izvor: https://github.com/Frane12/DRNAS-GENESIS/issues/291#issuecomment-7612392874
+Datum: 2026-12-11T06:40:00Z
+
+### FIELD-FINE16 — preokret Z i nastavak materijalne geometrije
+Stvarni lokalni upareni Fourier-Galerkin NS restart FINE15, ν=.04, T³, 64 materijalne oznake. N96 dt=.005 t=.9–1.055 (timeout), N128 dt=.005 t=.9–.945 (timeout), N96 dt=.0025 t=.9–.93 dovršeno. Zdot +→− u [.905,.910] na obje mreže, s pola dt [.9075,.910]. Na zajedničkom intervalu .9–.945 rel L2 vremenskih serija W=1.04827e-4, Wdot=1.26953e-3, Zdot=3.37743e-6; pola dt W=8.94782e-7 do .93. N128 do .945 W +27.6664%, E −1.9994%, Z −.37648%; integrali Js=.466832, Jo=−1.095623, Jc=7.855537, stvarni ΔW=7.223106, trapezni defekt .003640. N96 do 1.055 W +173.614%, E −6.77659%, Z −4.94193%; kasni interval bez fine uparene provjere. N96 dt=.01 neuspješan: umjetni rast repa, gubitak pozitivnosti B i rast E unatoč malom trenutnom energetskom defektu; zadržan negativni nalaz. Nema punog W preokreta/obnove ni punog tlačno-projekcijskog audita, nema neovisne recenzije ili native Core. Početna geometrija naslijeđena, uzorci 64, nisu volumni prosjek. R³ UNKNOWN. Kod SHA256 c74c65613b97d0ea483be912365e070ae38c63282f1d0ef00bfb70585856a712; lokalni reproducibilni ZIP DRNAS_FIELD_FINE16.zip SHA256 84f912c805e9194e66d84c2b2f0b5d270e0f13096a5a5d272bac6e21f20cdb0b, nije uploadan na GitHub. Sljedeće: čuvani nastavak s CFL/energetskim i SPD kontrolama, uparena fina dijagnostika do stvarnog W maksimuma. Main i raspored nedirnuti.
