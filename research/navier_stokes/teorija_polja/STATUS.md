@@ -18,3 +18,6 @@ Na istom neforsiranom periodičkom NS restartu t=1.20, nu=.04, N96, dvije susjed
 - Uparene simulacije T³ nisu dokaz na R³. Neovisni audit, kumulativni globalni kriterij i potpuna klasifikacija formula ostaju otvoreni.
 
 **Status:** prethodni zapisi imaju pojedinačne statuse; novi test deformiranih ploha NOT_RUN u ovom dokumentacijskom ciklusu. Native Core nije pokrenut ovim PR-om; main solver i dokazna memorija nisu mijenjani. Globalna regularnost UNKNOWN.
+
+## Nastavak FT28 — 11.12.2026., audit
+[FT28-AUDIT01](findings/FT28-AUDIT01.md): #353 run 48737829275, 6/6 SUCCESS, ZIP-ovi/aritmetika ponovno provjereni. #352 prvi run 48737511682 odbijen, ispravljen head 42ca802b06f79d5bf982ecf1fec49172613157ac, run 48741209432 SUCCESS, 2 uvjetne implikacije, 2 relaksirana racionalna protuprimjera, 1 otvorena PDE obveza; neovisni Fraction audit PASS. Ne duplicirati završene pokuse. Sljedeće: oštrija intervalna ograda ostatka iz početnog stanja, potom materijalni obrat uz zasebne potpisane izvore i postojeće arhive. FT28-A01 gruba konačnomrežna ograda daje 0/936 certifikata. R³ UNKNOWN. Ovaj dodatak nije potpuna zamjena PDF-a 2.8 niti admission.
