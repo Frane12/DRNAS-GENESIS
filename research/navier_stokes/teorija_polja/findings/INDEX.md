@@ -17,3 +17,16 @@ Izvorni zapisi #291, kopirani bez mijenjanja njihova sadržaja; ne predstavljaju
 - [FT28-A02](FT28-A02.md) — egzaktna konačnomrežna ograda iz reziduala; N24 obrat u (.145,.155), N32 obrat u (0,.2), arhivska usporedba i negativna kontrola; 11.12.2026.
 
 - [FT29-A01 / 2.8-A3](FT29-A01.md) — materijalni obrat, 7/7 CI arhiva, 7000 rekonstruiranih predikcija, oštra egzaktna projekcijska korekcija, 4 lokalne kontrole, negativan rezultat prostorne konvergencije; 11.12.2026.
+
+
+## FT30 — geometrija, naprezanje i vremenski odziv (11.12.2026.)
+- [GND01](FT30-GEOMETRY-NETWORK-DYNAMICS01.md) — egzaktna ograda orijentacije i prijenosa, 4056 cijelobrojnih kontrola; #347/#348/#357, razdvojeni opsezi.
+- [GND02](FT30-GND02-alignment-dynamics-pilot.md) — dinamika usklađenosti; tri kratka periodička DNS pilota; nema univerzalnog okidača obrata.
+- [GND03](FT30-GND03-alignment-split.md) — rotacija i promjena oblika naprezanja; egzaktna oštra ograda; 9984 cijelobrojne kontrole, šest pokretanja.
+- [GND04](FT30-GND04-stress-budget.md) — pet članova stresne bilance i projekcijska korekcija; četiri pokusa, prostor još nije konvergirao.
+- [GND05](FT30-GND05-pressure-deformation-lag.md) — arhivski audit; nema stabilnog univerzalnog vremenskog pomaka tlaka.
+- [GND06](FT30-GND06-dynamic-response-time.md) — odziv amplitude, uvjetna ograda vremena, protuprimjer točkastom modelu, 7126 preklapajućih prozora.
+- [GND07](FT30-GND07-response-bound.md) — donja granica odziva na fiksnoj skali R³, konačnomrežna ograda M; sedam kratkih pokusa, pregruba za prognozu.
+- [GND08](FT30-GND08-local-response-envelope.md) — lokalna rezidualna ograda i kontinuirani segmentni interval, 13 pokretanja; plivajući kandidati za certifikate.
+- [GND09](FT30-GND09-adaptive-response.md) — jednostrana deformacija, segmentirani i adaptivni rezidual; osam pokretanja, 8112 uzoraka, 19/23 odziva na obje mreže s kandidatom gornje granice.
+Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju ponavljanja i preklapanje, ne predstavljaju neovisne eksperimente. DNS i plivajuće kontrole nisu egzaktni certifikati. Globalna regularnost R³ UNKNOWN.
