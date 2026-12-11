@@ -1,0 +1,59 @@
+name: FIELD-PACKET-MEMORY05 native Core
+on:
+  push:
+    branches: [research/core-packet-memory05-20261211]
+    paths: ['research/navier_stokes/field_packet_memory05.py', '.github/workflows/ns-field-packet-memory05.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [kernel, budget]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          lfs: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r runtime/requirements.txt
+      - name: Native Core formal research
+        env:
+          CASE: ${{ matrix.case }}
+        run: |
+          set -euo pipefail
+          python research/navier_stokes/field_packet_memory05.py "$CASE" > proposal.json
+          set +e
+          python drnas.py --file proposal.json --out state --seconds 240 > result.json
+          rc=$?
+          set -e
+          cat result.json
+          if [ "$rc" -ne 0 ]; then exit "$rc"; fi
+          python - <<'PY'
+          import json,os
+          g=json.load(open('result.json'))['campaign']
+          actual={x['id']:x['outcome'] for x in g['obligations']}
+          p='IMPLICATION_PROVED'; r='IMPLICATION_REFUTED'; o='OPEN_ANALYTIC'
+          expected={
+            'kernel':{'upper_sym':p,'lower_skew':p,'universal_brake':r,'universal_amplification':r,'half_sym_unjustified':r,'pde_memory':o},
+            'budget':{'return_budget':p,'return_upper':p,'total_energy_upper':p,'adv_return_always_brakes':r,'all_mixed_cancel':r,'pde_signed_work':o}
+          }[os.environ['CASE']]
+          print(actual)
+          assert actual==expected,actual
+          assert g['continuum_R3']=='UNKNOWN'
+          assert all('checked_claim' in x for x in g['obligations'] if x['outcome'] in (p,r))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: packet-memory05-core-${{ matrix.case }}
+          path: |
+            proposal.json
+            result.json
+            state/
