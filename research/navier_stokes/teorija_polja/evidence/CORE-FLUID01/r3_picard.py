@@ -11,7 +11,6 @@ from fractions import Fraction as Q
 from math import comb,isqrt
 import hashlib,json,sys
 from pathlib import Path
-from tempfile import TemporaryDirectory
 
 ROOT=Path(__file__).resolve().parents[5]
 sys.path.insert(0,str(ROOT/'runtime/core'))
@@ -96,7 +95,12 @@ def task_for(amp,order):
     if amp not in AMPLITUDES or order not in (0,1,2):raise ValueError('Unregistered trial')
     p,f=families(amp)[order]
     # t=T theta; convert every polynomial coefficient, never sampled norms.
-    def local(p):return [str(x*T**i) for i,x in enumerate(p)]
+    def local(p):
+        # Bound each coefficient upward on a fixed grid: bounded input strings,
+        # exact nonnegative polynomial domination on theta in [0,1].
+        grid=10**30
+        def up(x):return Q(-(-x.numerator*grid//x.denominator),grid)
+        return [str(up(x*T**i)) for i,x in enumerate(p)]
     identity=dict(family='R3-GAUSS-PICARD-03',amp=str(amp),order=order,
                   nu=str(NU),T=str(T),geometry=str(GEOMETRY),
                   generator=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
