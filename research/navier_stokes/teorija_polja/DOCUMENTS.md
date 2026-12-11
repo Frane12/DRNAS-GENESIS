@@ -43,3 +43,5 @@ Središnji puni PDF 2.8 i izvorni 2.6 nisu mijenjani. FT29-A01 CI SUCCESS i norm
 - [GND12](findings/FT30-GND12-cubic-path.md): lokalni DRNAS_FT30_GND12_cubic_path.zip, 107454 bytes, CRC PASS, SHA256 372e3e266eafe756609ce5be048b3eab3abdc7a75b0a0f15b86f61f362cccc27; četiri JSON/NPZ para, kod, audit, logovi; koristi GND10 ZIP. Binarni GitHub prijenos nije izvršen.
 
 - [GND13](findings/FT30-GND13-rational-moving-response.md): lokalni DRNAS_FT30_GND13_rational_moving_response.zip, 13792 bytes, CRC PASS, SHA256 d836f98d2fce55a058d05b2b03080e49ab126ad24dfe4734c53b73f8b86c88f0; racionalni checker, dva certifikata, DNS kod i tragovi, audit i logovi. Nije binarno prenesen u repo. Ispravljen prepis SHA256 GND12 ZIP-a prema stvarnim lokalnim bajtovima.
+
+- [GND14](findings/FT30-GND14-amplitude-viscosity.md): lokalni DRNAS_FT30_GND14_amplitude_viscosity.zip, 63711 bytes, CRC PASS, SHA256 c739098b1454ef53ba6a82f049bff630b98649e87c408a0969a641aa4d3fd246; racionalni provjerivač, 11 certifikata, DNS kod i tri DNS JSON-a, audit i logovi. Binarni GitHub prijenos nije izvršen.
