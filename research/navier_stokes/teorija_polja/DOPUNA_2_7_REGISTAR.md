@@ -69,3 +69,32 @@ N64→80 razlika A oko .058% z i .094% x; nije stroga ograda. B kasnije nije jed
 COUPLING11 abfe38a2fb85aa27604606996d80752481da798ddeb094cb744cf073c73ad83c; OVERLAP12 32e1be844f152089a1e6472d4a68f899c44a03f2e760f501e2245dda53da2b3d; CYCLE13 42cc7d416386a4786dd39c0169be2bcfbb8d0a0d6056a267f2649eca45ab9070; CYCLE14 db6c03600e286ba41b97e6ce379be4b6fa76580fbdb5adafa2550dd3cafb6c62; ORIENTATION15 c8378a6abaaa1cb7888cf5134da05733f8fb37553619c49bca15587ae500d553; ANGLE16 740eb55afcd22592f2f49ae8e458b8cd610b94074337c6c00a1f64bb3ce94f48; ACTIVE17 gore. Povijesne brojke A potječu iz navedenih zapisa, nisu svi pojedinačno revidirani u ovom koraku. Neovisna vanjska recenzija i potvrda originalnosti ostaju otvorene.
 
 ACTIVE18 lokalni reprodukcijski arhiv: DRNAS_R3_ACTIVE18.zip, 20 stavki, ZIP CRC PASS, SHA256 74833e3a25bff89b9f7d344abf219ea15776236c96c18b82101b17a6da1ab1e8. Isporučen u razgovoru; ZIP nije učitan na GitHub. Sadrži izvorni active.py, potpune i djelomične JSON tragove, logove i dva izvorna kalibracijska traga ACTIVE17.
+
+
+## E. ACTIVE19 — FT27-06: kubni koeficijent iz početnog stanja, bez fita (11.12.2026.)
+
+Nastavak ACTIVE18, uz istu geometriju i materijalne oznake. Neka f=log C_AB−log C_B, m=3/2, Ω(t)=ω(X(t),t). Pretpostavke: glatki lokalni NS prefiksi, disjunktne početne potpore, q=|Ω₀|>0 na prijamniku, ista početna oznaka. δ označava razliku AB−B. f(0)=f'(0)=0. Označimo U=u(0), h=δu_t(0)=−∇p_A, k=δu_tt(0), sve prostorne derivacije na početku. Zajednički Ω₁=ω_t+U·∇ω. Egzaktno:
+- δX''=h, δX'''=k+2(U·∇)h+(h·∇)U.
+- δΩ₂=δω_tt+h·∇ω=(ω·∇)h=−H_A ω.
+- δΩ₃=δω_ttt+3(U·∇)δω_tt+3(h·∇)ω_t+3 Σ_ij h_i U_j ∂ijω+δX'''·∇ω.
+- Eulerovi početni jetovi: u_t=P(u×ω)+νΔu; u_tt=P(u_t×ω+u×ω_t)+νΔu_t; ω_tt=curl(u_t×ω+u×ω_t)+νΔω_t; ω_ttt=curl(u_tt×ω+2u_t×ω_t+u×ω_tt)+νΔω_tt. U kontinuumu se mogu računati i Biot–Savartom.
+- Uz μ=q^m dx/C₀, β=Ω₀·Ω₁/q², A₀=f''(0)=m⟨Ω₀·δΩ₂/q²⟩_μ, slijedi
+  f'''(0)=m⟨[Ω₀·δΩ₃+3Ω₁·δΩ₂+3(m−2)β Ω₀·δΩ₂]/q²⟩_μ−3m⟨β⟩_μ A₀.
+  A₁=f'''(0)/3, f=A₀t²/2+A₁t³/2+O(t⁴) uz dovoljnu glatkoću. Nema univerzalnog predznaka ili vremenskog horizonta.
+- Za ACTIVE17/18 osi x/z i refleksiju y→−y, početna brzina se mijenja u svoju negativnu pri vektorskoj refleksiji, prijamni volumen je invarijantan. Eulerova vremenska reverzija zato daje parni C(t), nulti kubni član pri ν=0. Lokalna disjunktnost daje da je kubni koeficijent najviše afini u ν (čisti ν²/ν³ lokalni članovi se ponište u razlici), pa je u ovoj simetričnoj konfiguraciji proporcionalan ν. Nije opći zakon za proizvoljne geometrije.
+
+Stvarno izveden početni račun: direktno diferenciran semidiskretni RHS iz active.py, u=u₀+BS(ω−ω₀), šesti red prostornog stencila, derivacije istog polinoma materijalne interpolacije stupnja 5. Bez vremenskog fita, bez korištenja budućih uzoraka pri izračunu A₁. Za N≥64 lokalni početni jetovi do prvog reda identični točno u diskretnoj aritmetici. N48 ima malo curenje stencila i pojednostavljeni izvod tamo je eksploratoran; ne koristiti kao egzaktnu diskretnu derivaciju. L=6, ν=.04, ista 216 Gaussova materijalna uzorka.
+
+| N | A₁ os z | A₁ os x |
+|---|---:|---:|
+| 64 | −6.524905441622112e−5 | 8.73682724966317e−5 |
+| 80 | −6.606165325459175e−5 | 8.834274646043548e−5 |
+| 96 | −6.633481220811776e−5 | 8.862802210445399e−5 |
+
+N80→96 promjena A₁ oko .412%/.322%; početni diskretni A₀ na N96 9.154524947945156e−5 i −1.2188581617746284e−4 prema neovisnoj kvadraturi 9.152956071890726e−5 i −1.2184944531632314e−4. N64 ν=.08 A₁ −.00013050132235335805 i +.00017473654499350908; ν=0 +1.0761e−18 i −4.7797e−19. To je inicijalna kontrola, ne vremenska Eulerova simulacija.
+
+Ponovna obrada arhiva ACTIVE18: A(t)=2δlog C/t², svi postoci ovdje prema izmjerenom A(t) (raniji zapis 4.4008% koristi drugi nazivnik). N80 z do .065, A=8.750153086619688e−5: početna kvadratura A₀ odstupa 4.60338%, A₀ iz kvadrature + A₁ iz početnog N80 RHS odstupa .30397%, isti diskretni A₀+A₁t .26895%; stari fit .27561%. N80 x pri .04: redom 2.80972%, .17182%, .10797%, stari fit .44321%. Nije uniformno poboljšanje u odnosu na empirijski fit; nova predikcija nije fitana.
+
+Novi test nakon izračuna koeficijenta, ν=.06, N64 L6, dt=.005 T=.02, z, dvije pune nelinearne putanje. A₁=−9.78745858497982e−5, izmjeren A(.02)=8.968213535749534e−5, kvadratna predikcija odstupa 2.05997%, kvadratura A₀ + A₁t .122729%, isti diskretni A₀+A₁t .050569%. Krajnji curl mismatch 1.8392%; nova viskoznost, ali ista geometrija, nema zasebnog dt/L testa. Konačna aproksimacija slobodnog prostora, ne stroga kontinuumska certifikacija. Ukupno 12 početnih jet konfiguracija (uključujući N48 eksploratorne i ν=0), dvije nove vremenske putanje. N96 samo početni jetovi. Native Core NOT_RUN; globalna regularnost UNKNOWN.
+
+Reprodukcijski arhiv DRNAS_R3_ACTIVE19.zip: 25 stavki, CRC PASS, SHA256 cb99fb23aeb9b169cd496f7adeb1297b3294698f923ea91312f8f96e1ece6c1b. Sadrži jet.py, active.py, sirove početne koeficijente, nove putanje, arhivske tragove i comparison.json. Isporučen u razgovoru; ZIP nije učitan na GitHub. Sljedeće redom: neovisna nesimetrična geometrija bez refleksijske simetrije (ne pretpostavljati nulti inviscidni član), izvesti i testirati preostali član višeg reda, zatim predikcija obrata i obnova uz kontrolu svih numeričkih defekata. Ne mijenjati glavni PDF 2.8 ni dokaznu memoriju bez zasebne integracijske provjere.
