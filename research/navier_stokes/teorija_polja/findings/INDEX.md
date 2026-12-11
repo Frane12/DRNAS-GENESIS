@@ -15,3 +15,5 @@ Izvorni zapisi #291, kopirani bez mijenjanja njihova sadržaja; ne predstavljaju
 - [FT28-AUDIT01 / FT28-A01](FT28-AUDIT01.md) — 6 arhivskih DNS tragova, 4 egzaktna Core certifikata, otvorena PDE ograda i negativni rezultat konačnomrežne procjene; 11.12.2026.
 
 - [FT28-A02](FT28-A02.md) — egzaktna konačnomrežna ograda iz reziduala; N24 obrat u (.145,.155), N32 obrat u (0,.2), arhivska usporedba i negativna kontrola; 11.12.2026.
+
+- [FT29-A01 / 2.8-A3](FT29-A01.md) — materijalni obrat, 7/7 CI arhiva, 7000 rekonstruiranih predikcija, oštra egzaktna projekcijska korekcija, 4 lokalne kontrole, negativan rezultat prostorne konvergencije; 11.12.2026.

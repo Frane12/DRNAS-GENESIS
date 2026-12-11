@@ -1,0 +1,130 @@
+{
+  "schema_version": "1.0",
+  "action": "execute",
+  "user_message": "Provjeri zadržavanje oba rezidualna člana u oštroj materijalnoj ogradi FT29-A01.",
+  "summary": "Relaksirani racionalni model refleksijske i vektorske komponente projekcijskog ostatka. Ne tvrdi realizabilnost proizvoljnog skalarnog modela u NS.",
+  "assumptions": [
+    "q>0 u fizičkoj primjeni; X=(2|b0||g|+|g|²)/q², Y=|C|/q, X,Y≥0. a=(2b0ᵀHg+gᵀHg)/q², b=omega·C/q², |a|≤X, |b|≤Y, z=a+b.",
+    "Premise su homogene linearne, a analitička refleksijska ograda zasebno je izvedena. Oznaka Y nije fizikalna sila, nego derivirani defekt odbačenih modova."
+  ],
+  "task": {
+    "kind": "research_campaign",
+    "objective": "Potvrditi oba smjera ograde i tražiti protuprimjere odbacivanju jedne komponente u relaksaciji.",
+    "premises": [
+      {
+        "a": {
+          "x": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "y": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "a": 1,
+          "x": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "a": -1,
+          "x": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "b": 1,
+          "y": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "b": -1,
+          "y": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "z": 1,
+          "a": -1,
+          "b": -1
+        },
+        "sense": "=",
+        "b": 0
+      }
+    ],
+    "obligations": [
+      {
+        "id": "upper",
+        "after": {},
+        "conclusion": {
+          "a": {
+            "z": 1,
+            "x": -1,
+            "y": -1
+          },
+          "sense": "<=",
+          "b": 0
+        }
+      },
+      {
+        "id": "lower",
+        "after": {},
+        "conclusion": {
+          "a": {
+            "z": -1,
+            "x": -1,
+            "y": -1
+          },
+          "sense": "<=",
+          "b": 0
+        }
+      },
+      {
+        "id": "omit_y",
+        "after": {},
+        "conclusion": {
+          "a": {
+            "z": 1,
+            "x": -1
+          },
+          "sense": "<=",
+          "b": 0
+        }
+      },
+      {
+        "id": "omit_x",
+        "after": {},
+        "conclusion": {
+          "a": {
+            "z": 1,
+            "y": -1
+          },
+          "sense": "<=",
+          "b": 0
+        }
+      },
+      {
+        "id": "uniform_remainder",
+        "after": {
+          "upper": "IMPLICATION_PROVED"
+        },
+        "question": "Iz pune dinamike ograditi g i C uz q>0 uniformno po rezoluciji i zatim kontrolirati stvarnu putanju i vremenski horizont. Algebra i numerička zatvorenost projekcije nisu dokaz kontinuumske regularnosti."
+      }
+    ]
+  }
+}
