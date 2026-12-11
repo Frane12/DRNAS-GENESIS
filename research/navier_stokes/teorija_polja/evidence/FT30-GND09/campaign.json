@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.0",
+  "action": "execute",
+  "user_message": "Neovisna formalna provjera konzervativnih racionalnih pragova GND09-R",
+  "summary": "Afina implikacija iz već izvedenih premisa punog reziduala; q0 i qlate skalirani s 10^9, d je promjena q na ranom intervalu. Premise zaokružene prema van. Ne verificira PDE izvod.",
+  "assumptions": [
+    "q0 u [3494863646,3494863647], |d|<=29991225 za cijeli rani interval, qlate u [3459323245,3459778913]; jedinice 10^-9. Sve premise iz lokalnog Fraction checkera, zasebno provjerene CI Python poslom."
+  ],
+  "task": {
+    "kind": "research_campaign",
+    "objective": "Potvrditi strogo isključenje 1% praga ranije, strogi pad kasnije i refutirati tvrdnju da kasniji pad nije 1%.",
+    "premises": [
+      {
+        "a": {
+          "q0": -1
+        },
+        "sense": "<=",
+        "b": -3494863646
+      },
+      {
+        "a": {
+          "q0": 1
+        },
+        "sense": "<=",
+        "b": 3494863647
+      },
+      {
+        "a": {
+          "d": 1
+        },
+        "sense": "<=",
+        "b": 29991225
+      },
+      {
+        "a": {
+          "d": -1
+        },
+        "sense": "<=",
+        "b": 29991225
+      },
+      {
+        "a": {
+          "qlate": 1
+        },
+        "sense": "<=",
+        "b": 3459778913
+      },
+      {
+        "a": {
+          "qlate": -1
+        },
+        "sense": "<=",
+        "b": -3459323245
+      }
+    ],
+    "obligations": [
+      {
+        "id": "early_upper",
+        "after": {},
+        "conclusion": {
+          "a": {
+            "d": 100,
+            "q0": -1
+          },
+          "sense": "<=",
+          "b": -1
+        }
+      },
+      {
+        "id": "early_lower",
+        "after": {},
+        "conclusion": {
+          "a": {
+            "d": -100,
+            "q0": -1
+          },
+          "sense": "<=",
+          "b": -1
+        }
+      },
+      {
+        "id": "late_drop",
+        "after": {},
+        "conclusion": {
+          "a": {
+            "qlate": 100,
+            "q0": -99
+          },
+          "sense": "<=",
+          "b": -1
+        }
+      },
+      {
+        "id": "late_no_drop",
+        "after": {},
+        "conclusion": {
+          "a": {
+            "qlate": -100,
+            "q0": 99
+          },
+          "sense": "<=",
+          "b": 0
+        }
+      },
+      {
+        "id": "scale_uniform",
+        "after": {
+          "late_drop": "IMPLICATION_PROVED"
+        },
+        "question": "Proširiti fiksno filtrirani certifikat na uniformnu kritičnu ogradu kada l teži nuli; ova afina implikacija nije PDE dokaz."
+      }
+    ]
+  }
+}
