@@ -68,3 +68,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - [GND21 — drugi Picardov član i filtrirana pogreška](FT30-GND21-second-picard-filtered-error.md) — puni neperiodički Duhamelov identitet i racionalna ograda filtrirane pogreške drugog iterata; 12 evaluacija, četiri arhivske i dvije nove periodičke kontrole. Nije novi certifikat odziva na R³.
 
 - [GND22 — kontrolirani drugi Picardov centar](FT30-GND22-R3-second-reference.md) — racionalna solenoidalna aproksimacija unutarnjeg Leraya, pooštreni puni rezidual i dva obostrana R³ certifikata za A=.5; najbolji (.0145,.0205). Četiri evaluacije, 246 segmenata, jedna nova i šest arhivskih DNS kontrola. A=1 gornji kraj ostaje otvoren.
+
+- [A24-PAIR — geometrijski razmak i kritični kapacitet](FT30-A24-PAIR-capacity.md): puni R³ Gaussov mješoviti rezidual, ukupna ograda d^-6, dvije pozitivne racionalne usporedbe i tri nedostatne; posebna obitelj A/ν≤2.85 pri jednakim amplitudama i d≥12σ, χ^-1 perturbacija≤.001ν. Šest periodičkih kontrola, neovisna PDE recenzija PENDING, opći R³ UNKNOWN.
