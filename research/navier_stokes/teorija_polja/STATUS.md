@@ -49,3 +49,6 @@ GND09-R kontrolna točka: [PR #359](https://github.com/Frane12/DRNAS-GENESIS/pul
 
 ## FT30-GND12 — 11.12.2026.
 [Kubična putanja](findings/FT30-GND12-cubic-path.md): četiri evaluacije istog GND10 polja, 2496 uzoraka, 0 opaženih povreda, r i arhivski q identični prethodnima. N16/24/32 broj kandidata 8/21/23 od 23; N32 pri δ=.005 medijalna putanjska ograda z smanjena 70.55x, ograda q 20.09x. Pri δ=.0025 N32 23/23, medijalna širina intervala .0025; 24. čestica bez odziva prema plivajućoj ogradi. Sljedeće intervalno certificirati puni rezidual i Hermiteovu putanju za nesimetričan primjer, potom nezavisni početni uvjeti, ν i l. Nema nove DNS ni Core provjere. R³ UNKNOWN.
+
+## FT30-GND13 — 11.12.2026.
+[Racionalni odziv pokretne čestice](findings/FT30-GND13-rational-moving-response.md): novo trodimenzionalno polje u0=(sin(y)/10+sin(2z)/30,sin(z)/15,sin(x)/20), ν=.5, ℓ=.3, X0=(π/2,0,0). Puni neodrezani rezidual i racionalne ograde putanje, q i kontinuiranog praga daju 1/80<T_1%<13/1000; 2 lokalne egzaktne evaluacije i tri odvojene DNS kontrole, 39/39 krajnjih usporedbi bez povrede. Mali amplitudni i viskozniji podatak nije GND10 slučajni primjer; nema nove zasebne CI/native Core provjere. Sljedeće egzaktna kubična putanja i jača nelinearnost, različite ν i ℓ te lokalizirani puni R³ rezidual. R³ UNKNOWN.
