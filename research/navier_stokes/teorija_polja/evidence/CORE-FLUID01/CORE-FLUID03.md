@@ -1,0 +1,19 @@
+# CORE-FLUID03 — neperiodičke majorante i autonomno generiranje lema
+
+## R³ normni adapter (nova, ograničena obitelj)
+
+Uzimamo u0 = A sum_i curl(a_i exp(-|x-c_i|²/(2 sigma_i²))) s tri osi, širinama 1,1,3/2 i zadanim centrima. Normalizacija Fourierove transformacije: (2π)^(-3) u unaprijed transformaciji, tako da je konvolucija produkta bez dodatnog faktora. χ^j(v)=∫ |k|^j |vhat(k)| dk, euklidska vektorska norma. Toplinska polja imaju uniformnu ogradu H_j = A sum_i |a_i| sigma_i^(-j-1) E|Z|^(j+1), Z standardni 3D Gauss. Parni momenti 3·5···(2m+1); neparni gornje omeđeni Cauchy–Schwarzom susjednih parnih momenata. Racionalno zaokruživanje prema gore. Ne koristimo periodičke kopije.
+
+Za B(v,w)=P div(v⊗w), kontrakcija punog Lerayevog projektora i |k+l|≤|k|+|l| daju za j≥-1
+χ^j(B(v,w)) ≤ sum_{i=0}^{j+1} binom(j+1,i) χ^i(v) χ^{j+1-i}(w).
+Za j=-1 to je χ^0(v)χ^0(w); singularnost multiplikatora u k=0 je uklonjena derivacijom. Toplinski propagator kontrahira sve ove norme.
+
+p0=heat(u0), p1=p0−Duhamel B(p0,p0), p2=p0−Duhamel B(p1,p1). Razlike d1=p1−p0, d2=p2−p1. Puni normni polinomi d1 nastaju integriranjem B(p0,p0); d2 integriranjem B(p0,d1)+B(d1,p0)+B(d1,d1). Iz identiteta reziduala R0=B(p0,p0), R1=B(p1,p1)−B(p0,p0), R2=B(p2,p2)−B(p1,p1), računamo pozitivne polinomne majorante. M²=(χ0(p))², F=χ^-1(R), G=χ1(p), sve u smislu gornjih ograda. Ugovor ns_residual dobiva racionalne polinome u θ=t/T i X0=0. Razlike i M² ne preskaču nijedan mod; nema DNS premisa. Formula za d1,d2 ima dodatnu egzaktno-racionalnu kontrolu koeficijenata neovisnu o petlji binomnog produkta.
+
+Ispituju se A=1/100,1/20,1/5, ν=2/25,T=1/10 i redovi 0,1,2. Core bira najveći provjereni vremenski prefiks, pa najmanju ogradu pogreške pri istom prefiksu. NHC/skalarni audit mora proći za svaku objavljenu ogradu. Puni PDE prijenos i normalizacije zahtijevaju zasebnu analitičku reviziju. Ovo je novi normni adapter za specifičnu obitelj, a NE nedostajući GND21 intervalni centar p2/Y, nije neperiodički DNS, nije proizvoljan početni oblik niti globalni dokaz. Novi neovisni 3DNS za ovu obitelj nije izveden; potrebno je razdvojiti periodizacijsku i diskretizacijsku pogrešku prije numeričke usporedbe. GND21 centar, oštriji multiplikatori i opći R³ ostaju otvoreni.
+
+## Generiranje lema
+
+Za 3 i 5 blokova izvorne nenegativne energije/disipacije a,b,d,h i potpisani q slijede egzaktni linearni zadaci za C u sum_{i u odabiru} q_i ≤ C(a0+b0). Odabir svih ili neparnih blokova. Binarna pretraga C, dokaz gornjeg i racionalni kontramodel neposredno manjeg cijelog C, koriste postojeći ns_lemma/NHC. Ako budžet ili audit ne uspije, status PENDING. Kontramodeli bilance nisu kontramodeli PDE, a konačna obitelj nije dokaz univerzalnog kritičnog budžeta. Ovo je automatsko generiranje i provjera strogo ograničene klase lema, ne autonomno dokazivanje svih analitičkih tvrdnji.
+
+Oba adaptera uključena su u postojeći NS lemma continuation, bez novog rasporeda. Odvojene provjere, checkpointi i rezultati; globalna regularnost UNKNOWN, bez automatskog prijema teorema u dokaznu memoriju. Pri objavi koda CI i stvarni rezultati još moraju biti potvrđeni.
