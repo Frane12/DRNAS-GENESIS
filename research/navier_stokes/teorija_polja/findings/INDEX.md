@@ -57,3 +57,7 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - [GND18 — pooštreni Gaussovi rezidual](FT30-GND18-sharp-gaussian-residual.md) — racionalni Gaussovi integrali, oštrija stopa deformacije i neperiodički L² komparator; 8 racionalnih evaluacija, 4 periodička DNS pokretanja s novom L² dijagnostikom. Novi certifikat vremena odziva R³ nije zatvoren.
 
 - [GND19 — gradijentno poništavanje i Gaussovi momenti](FT30-GND19-pressure-cancellation.md) — racionalni potencijal za Lerayevu ogradu, egzaktni B2–B4, osam evaluacija, četiri arhivske dijagnostike; nema dominantnog destruktivnog poništavanja triju članova u ispitanoj obitelji.
+
+
+## FT31 — kritični budžet koncentracije (11.12.2026.)
+- [FT31-CRITICAL-RENEWAL-BUDGET](FT31-CRITICAL-RENEWAL-BUDGET.md) — uvjetne skalno kritične ograde udvostručenja, L²_t L³_x kriterij, razdvojeni izvor Θ_K, negativna kontrola trenutne univerzalne logaritamske ograde pri fiksnim E/G, kritični rep i dovoljan kriterij loših vremena. Arhiv 9/9 pokretanja, 45 uzoraka, reproducibilan audit PASS, prostorna konvergencija NIJE zatvorena. Native Core NOT_RUN, R³ UNKNOWN.
