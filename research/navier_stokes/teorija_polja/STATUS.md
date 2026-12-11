@@ -46,3 +46,6 @@ GND09-R kontrolna točka: [PR #359](https://github.com/Frane12/DRNAS-GENESIS/pul
 
 ## FT30-GND11 — 11.12.2026.
 [Viscozna kontrola](findings/FT30-GND11-viscous-residual.md): egzaktni komparator r<=exp(St)[sqrt(r0²+J)+A], J=integral ||R_H||_{dot H^-1}²/nu, A=integral ||R_L||₂. Šest novih evaluacija, 3024 krajnja uzorka; tri postojeća GND10 DNS traga ponovno korištena, bez nove DNS. Čista H^-1 apsorpcija daje šire r (3.424/2.650/1.872 puta za N16/24/32); minimum vraća L² rezultat 6/20/22 od 23 opažena odziva. Negativan nalaz ne generalizirati na sve tokove. Sljedeće pooštriti višerednu putanjsku ogradu i intervalno evaluirati puni rezidual, tek onda nova polja i skale. R³ UNKNOWN.
+
+## FT30-GND12 — 11.12.2026.
+[Kubična putanja](findings/FT30-GND12-cubic-path.md): četiri evaluacije istog GND10 polja, 2496 uzoraka, 0 opaženih povreda, r i arhivski q identični prethodnima. N16/24/32 broj kandidata 8/21/23 od 23; N32 pri δ=.005 medijalna putanjska ograda z smanjena 70.55x, ograda q 20.09x. Pri δ=.0025 N32 23/23, medijalna širina intervala .0025; 24. čestica bez odziva prema plivajućoj ogradi. Sljedeće intervalno certificirati puni rezidual i Hermiteovu putanju za nesimetričan primjer, potom nezavisni početni uvjeti, ν i l. Nema nove DNS ni Core provjere. R³ UNKNOWN.
