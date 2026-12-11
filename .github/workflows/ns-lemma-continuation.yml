@@ -110,7 +110,14 @@ jobs:
           data=json.loads(Path("r3-picard-result.json").read_text())
           assert data["status"]=="PORTFOLIO_EVALUATED",data
           assert data["continuum_R3"]=="UNKNOWN" and not data["proof_memory_admission"]
-          assert len(data["trials"])==9
+          assert 9<=len(data["trials"])<=15
+          for amp in ("1/100","1/20","1/5"):
+              rows=[r for r in data["trials"] if r["amp"]==amp]
+              assert {0,1,2}<={r["order"] for r in rows}
+              if not any(r["outcome"]=="CONDITIONAL_ENVELOPE" for r in rows if r["order"]<=2):
+                  assert any(r["order"]==3 for r in rows)
+              if not any(r["outcome"]=="CONDITIONAL_ENVELOPE" for r in rows):
+                  assert any(r["order"]==4 for r in rows)
           for row in data["trials"]:
               assert row["audit"]=="EXACT_SCALAR_COMPARISON"
           with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f:
