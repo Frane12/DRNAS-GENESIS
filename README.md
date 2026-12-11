@@ -14,6 +14,8 @@ DRNAS istražuje kako deformacija, tlak i viskoznost određuju rast vrtložnosti
 
 [Sinteza 2.8 (PDF)](research/navier_stokes/teorija_polja/DRNAS_Sinteza_2_8_predikcije_3DNS.pdf) · [Pokusi, kôd i sirovi podaci](research/navier_stokes/teorija_polja/DRNAS_3DNS_pokusi_i_podaci.zip) · [Polazna sinteza 2.6](research/navier_stokes/teorija_polja/DRNAS_Objedinjena_sinteza_teorije_fluida_2_6.pdf)
 
+[Prateći registar dopune 2.7 — provjerene relacije, ACTIVE17/18 i ograničenja](research/navier_stokes/teorija_polja/DOPUNA_2_7_REGISTAR.md)
+
 ## Uvod
 
 Istraživačko pitanje postaje računalni zadatak tek kada su jasno određeni matematički objekt, domena, pretpostavke i kriterij provjere. DRNAS povezuje strukturne metode razvijene u SAT istraživanju s operatorskom matematikom, simboličkim izvodima i fizikalnim modelima. Sustav nastoji generirati kandidate, tražiti njihove slabe točke, provjeravati certifikate i sačuvati provjereno znanje za ponovnu uporabu.
