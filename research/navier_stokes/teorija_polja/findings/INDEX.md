@@ -42,3 +42,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - [GND13 — racionalni odziv pokretne čestice](FT30-GND13-rational-moving-response.md) — puni neodrezani T³ rezidual, novi trodimenzionalni podatak s nenultom nelinearnošću; dvije egzaktne racionalne ograde, uži interval prvog 1% odziva (.0125,.013); tri DNS kontrole. Nije certifikat slučajnog GND10 polja ni R³.
 
 - [GND14 — amplitudno-viskozni pregled](FT30-GND14-amplitude-viscosity.md) — 11 racionalnih provjera punog periodičkog reziduala na istoj obitelji polja; 10 obostranih intervala, jedan isključen odziv do .1; devet DNS pokretanja, 495 usporedbi bez povrede. Nije R³ niti proizvoljna geometrija.
+
+- [GND15 — geometrija, viskoznost i skala](FT30-GND15-mixed-geometry-scale.md) — 17 racionalnih provjera, 15 obostranih intervala i 2 bez odziva do .1; 15 DNS kontrola (1140 krajnjih usporedbi bez povrede), 5 lokaliziranih periodičkih pokusa i analitički most na R³. Puni R³ certifikat otvoren.
