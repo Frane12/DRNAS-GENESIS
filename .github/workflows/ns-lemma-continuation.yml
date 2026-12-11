@@ -100,6 +100,25 @@ jobs:
                   print("- level", row["level"], row["result"].get("outcome"), "T =", row["result"].get("time_covered"), file=f)
               print("Conditional norm envelopes only; general R3 remains UNKNOWN.", file=f)
           PYCODE
+      - name: Evaluate full-space Gaussian Picard reference portfolio through Core
+        run: |
+          set -euo pipefail
+          python research/navier_stokes/teorija_polja/evidence/CORE-FLUID01/r3_picard.py --out state --seconds 120 > r3-picard-result.json
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          data=json.loads(Path("r3-picard-result.json").read_text())
+          assert data["status"]=="PORTFOLIO_EVALUATED",data
+          assert data["continuum_R3"]=="UNKNOWN" and not data["proof_memory_admission"]
+          assert len(data["trials"])==9
+          for row in data["trials"]:
+              assert row["audit"]=="EXACT_SCALAR_COMPARISON"
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f:
+              print("\\nR3 Gaussian Picard portfolio (conditional):",file=f)
+              for row in data["trials"]:
+                  print("-",row,file=f)
+          PY
+          cat r3-picard-result.json
       - uses: actions/upload-artifact@v4
         if: success() && github.event_name != 'pull_request'
         with:
@@ -112,6 +131,7 @@ jobs:
             state/fluid_frontier/
             state/fluid_references/
             state/fluid_summary.json
+            state/r3_picard_summary.json
           if-no-files-found: error
           retention-days: 30
       - uses: actions/upload-artifact@v4
@@ -122,4 +142,5 @@ jobs:
           path: |
             result.json
             fluid-result.json
+            r3-picard-result.json
           if-no-files-found: warn
