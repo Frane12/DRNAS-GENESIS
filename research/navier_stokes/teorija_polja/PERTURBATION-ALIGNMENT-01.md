@@ -25,3 +25,11 @@ Osam pokusa nove dijagnostike: 16³ TG ν=.04,.01 i ABC ν=.01; 24³ TG ν=.04,.
  
 ## Sljedeća uska obveza
 Ne poistovjetiti rast perturbacije s koncentracijom osnovnog toka. U C_adv i B postoji zajednička transportna struktura: razložiti B na advekciju i rotaciju, izvesti kombinirani član s C_adv (uključiti Leray i komutatore, ne odbaciti ih). Zasebno kontrolirati Hessian tlaka, viskoznost i fiksne fizičke ljuske. Prvo konvergencija N, Δt kroz obrat; potom usporedba na odvojenim geometrijama. U skladu s planom dovršetka, ne proglašavati globalni kriterij bez apriornog kritičnog budžeta za osnovni tok. EXIT01 Fourierove ograde nisu automatski L² ograde.
+
+## Analitičko spajanje transporta (nastavak, bez nove numeričke provjere)
+Označimo P=Leray, Q=I-P, J_adv=-P(v·∇), B_adv=2<(H-g)n,J_adv n>. Na kontinuumu za glatka polja i bez rubnih doprinosa:
+ 
+B_adv+C_adv = 2ν Σ_ij ∫ (∂i n · ∂j n) ∂i v_j dx
+ - 2<Q(Sn),Q((v·∇)n)> - <n,((w·∇)S)n>.
+ 
+Dokaz: <n,J_adv n>=0; integracija po dijelovima daje 2<S n,(v·∇)n>=-<n,((v·∇)S)n>. U produktu dviju projekcija pojavljuje se korekcija -2<Q(Sn),Q((v·∇)n)>. Viskozni dio dobiva se integracijom po dijelovima i div v=0. C_adv koristi u, pa v-u=w ostavlja posljednji član. U periodičkom Galerkinu dodatno pratiti učinak spektralnog rezanja; ne koristiti kontinuumski identitet kao diskretni certifikat bez korekcije. U lineariziranom režimu w→0 uz kontrolirane gradijente nestaje posljednji član, ali ne nužno projekcijska korekcija ili deformacija gradijenta perturbacije. Ovo je egzaktno pregrupiranje, ne zatvoren zakon predvidljivosti. Sljedeća dijagnostika: kvantificirati korekciju P i gradijentni viskozni član na prostorno konvergiranim poljima.
