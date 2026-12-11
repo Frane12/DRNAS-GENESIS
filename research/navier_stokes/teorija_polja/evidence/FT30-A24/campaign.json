@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0",
+  "action": "execute",
+  "user_message": "Provjeri homogenu racionalnu rezervu A24 dvaju Gaussovih paketa",
+  "summary": "Homogena relaksacija Fraction premisa, skala 10^-6, nije kontinuumski dokaz.",
+  "assumptions": [
+    "h≥0; pri h=1 c je donji kapacitet, b gornji proračun. Za r=1.425, d=12: c≥1371711 h, 0≤b≤1364457 h."
+  ],
+  "task": {
+    "kind": "research_campaign",
+    "objective": "Potvrditi rezervu 7254 h i opovrgnuti zahtjev 8000 h u relaksaciji",
+    "premises": [
+      {
+        "a": {
+          "h": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "c": -1,
+          "h": 1371711
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "b": 1,
+          "h": -1364457
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "b": -1
+        },
+        "sense": "<=",
+        "b": 0
+      }
+    ],
+    "obligations": [
+      {
+        "id": "positive_margin",
+        "after": {},
+        "conclusion": {
+          "a": {
+            "c": -1,
+            "b": 1,
+            "h": 7254
+          },
+          "sense": "<=",
+          "b": 0
+        }
+      },
+      {
+        "id": "too_large_margin",
+        "after": {},
+        "conclusion": {
+          "a": {
+            "c": -1,
+            "b": 1,
+            "h": 8000
+          },
+          "sense": "<=",
+          "b": 0
+        }
+      },
+      {
+        "id": "general_geometry",
+        "after": {
+          "positive_margin": "IMPLICATION_PROVED"
+        },
+        "question": "Proširiti punu rezidualnu ogradu na različite širine i proizvoljne početne podatke; nije dokaz PDE."
+      }
+    ]
+  }
+}
