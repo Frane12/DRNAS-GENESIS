@@ -49,3 +49,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 ## Paralelni slijed A3–A22 (11.12.2026.)
 - [A3–A22: objedinjeni paketno-kontrakcijski registar](A3-A22-R3-CONTRACTION-LEDGER.md) — sačuvani numerički izvještaji, hashovi i uvjetni izvodi, bez admissiona.
 - [A22: uniformna trenutna gradijentna ograda](A22-R3-UNIFORM-GRADIENT.md) — uvjetna r⁴ lokalizacija na R³, Gaussov primjer, četiri periodička 3D pokusa. Globalni R³ UNKNOWN.
+
+- [GND16 — neperiodički Gaussov odziv na R³](FT30-GND16-R3-heat-reference.md) — puni neperiodički rezidual toplinske reference, racionalne ograde za A=10^-6 i 10^-5, dva negativna slučaja oštrine, tri periodičke DNS kontrole (96 usporedbi). Nije globalna regularnost.
