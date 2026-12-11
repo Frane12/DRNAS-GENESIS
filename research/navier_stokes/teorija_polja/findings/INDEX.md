@@ -51,3 +51,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - [A22: uniformna trenutna gradijentna ograda](A22-R3-UNIFORM-GRADIENT.md) — uvjetna r⁴ lokalizacija na R³, Gaussov primjer, četiri periodička 3D pokusa. Globalni R³ UNKNOWN.
 
 - [GND16 — neperiodički Gaussov odziv na R³](FT30-GND16-R3-heat-reference.md) — puni neperiodički rezidual toplinske reference, racionalne ograde za A=10^-6 i 10^-5, dva negativna slučaja oštrine, tri periodičke DNS kontrole (96 usporedbi). Nije globalna regularnost.
+
+- [GND17 — prvi Duhamelov član](FT30-GND17-first-picard-residual.md) — puni R³ rezidual O(A³t), uvjetna ograda brzine O(A³t²), tri arhivske periodičke kontrole i jedna nova DNS; nema novog egzaktnog R³ certifikata odziva.
