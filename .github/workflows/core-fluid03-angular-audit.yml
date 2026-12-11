@@ -1,0 +1,44 @@
+name: CORE FLUID03 angular and renewal audit
+on:
+  pull_request:
+    paths:
+      - 'research/navier_stokes/teorija_polja/evidence/CORE-FLUID03-AUDIT/**'
+      - '.github/workflows/core-fluid03-angular-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Replay rational majorants and sharp finite balance
+        run: |
+          cd research/navier_stokes/teorija_polja/evidence/CORE-FLUID03-AUDIT
+          python audit.py
+          python - <<'PY'
+          import json
+          from fractions import Fraction as Q
+          d=json.load(open("results.json"))
+          assert d["finite"]["masks_and_initial_states"]==608
+          assert d["finite"]["dynamic_transitions"]==250272
+          assert len(d["cases"])==29
+          def case(mode,order,target,h):
+              return next(r for r in d["cases"] if r["angular"]==mode and r["order"]==order and Q(r["target"])==target and Q(r["h"])==h)
+          assert Q(case(False,4,Q(1,5),Q(1,500))["covered"])==Q(16,125)
+          assert Q(case("exact",4,Q(1,5),Q(1,500))["covered"])==Q(23,125)
+          assert Q(case("exact",4,Q(1,5),Q(1,1000))["covered"])==Q(37,200)
+          assert case("exact",4,Q(3,20),Q(1,500))["passed"]
+          assert not case("exact",4,Q(1,5),Q(1,1000))["passed"]
+          print("PASS: rational audit only, general R3 remains UNKNOWN")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: core-fluid03-angular-rational-audit
+          path: research/navier_stokes/teorija_polja/evidence/CORE-FLUID03-AUDIT/results.json
