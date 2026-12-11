@@ -67,3 +67,5 @@ N64→80 razlika A oko .058% z i .094% x; nije stroga ograda. B kasnije nije jed
 
 ### Audit arhivskih izvora (lokalna provjera ZIP CRC i SHA256, ne ponovno izvršavanje svakog pokusa)
 COUPLING11 abfe38a2fb85aa27604606996d80752481da798ddeb094cb744cf073c73ad83c; OVERLAP12 32e1be844f152089a1e6472d4a68f899c44a03f2e760f501e2245dda53da2b3d; CYCLE13 42cc7d416386a4786dd39c0169be2bcfbb8d0a0d6056a267f2649eca45ab9070; CYCLE14 db6c03600e286ba41b97e6ce379be4b6fa76580fbdb5adafa2550dd3cafb6c62; ORIENTATION15 c8378a6abaaa1cb7888cf5134da05733f8fb37553619c49bca15587ae500d553; ANGLE16 740eb55afcd22592f2f49ae8e458b8cd610b94074337c6c00a1f64bb3ce94f48; ACTIVE17 gore. Povijesne brojke A potječu iz navedenih zapisa, nisu svi pojedinačno revidirani u ovom koraku. Neovisna vanjska recenzija i potvrda originalnosti ostaju otvorene.
+
+ACTIVE18 lokalni reprodukcijski arhiv: DRNAS_R3_ACTIVE18.zip, 20 stavki, ZIP CRC PASS, SHA256 74833e3a25bff89b9f7d344abf219ea15776236c96c18b82101b17a6da1ab1e8. Isporučen u razgovoru; ZIP nije učitan na GitHub. Sadrži izvorni active.py, potpune i djelomične JSON tragove, logove i dva izvorna kalibracijska traga ACTIVE17.
