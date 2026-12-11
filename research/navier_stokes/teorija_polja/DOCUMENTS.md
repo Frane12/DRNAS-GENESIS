@@ -55,3 +55,5 @@ Središnji puni PDF 2.8 i izvorni 2.6 nisu mijenjani. FT29-A01 CI SUCCESS i norm
 - [GND16](findings/FT30-GND16-R3-heat-reference.md): lokalni DRNAS_FT30_GND16_R3_heat_reference.zip, 117798 bytes, CRC PASS, SHA256 6efa9dd3cf28f9d5716efcdb7427da736edf482b172db60a8a1501186be8d63f; racionalni checker, četiri rezultata, tri periodička DNS traga, audit i kod. Binarni GitHub prijenos nije izvršen.
 
 - [GND17](findings/FT30-GND17-first-picard-residual.md): lokalni DRNAS_FT30_GND17_picard.zip, 11858 bytes, CRC PASS, SHA256 217d390857457df3f924b47dfd3ca302b49909b7f5c3fbbfce05a6976cfc9fda; kod, četiri rezultata i tri izvorna arhivska DNS traga. Binarni GitHub prijenos nije izvršen.
+
+- [GND18](findings/FT30-GND18-sharp-gaussian-residual.md): lokalni DRNAS_FT30_GND18_sharp_gaussian_residual.zip, 17834 bytes, 14 stavki, CRC PASS, SHA256 dbafa4f60588a2323c968d3c35f7689bdd587d5491c3a012cc149b119698c3d6. Racionalni checker i 8 evaluacija, 4 DNS traga, audit i kod. Binarni GitHub prijenos nije izvršen.
