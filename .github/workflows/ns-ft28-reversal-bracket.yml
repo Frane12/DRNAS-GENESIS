@@ -1,0 +1,53 @@
+name: CORE FT28 reversal bracket
+on:
+  pull_request:
+    paths:
+      - 'research/evidence/core_ft28_reversal_bracket01/**'
+      - '.github/workflows/ns-ft28-reversal-bracket.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  core:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          lfs: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r runtime/requirements.txt
+      - name: Execute Core and verify obligation outcomes
+        run: |
+          set -euo pipefail
+          python drnas.py --file research/evidence/core_ft28_reversal_bracket01/campaign.json --out state --seconds 240 > reversal-result.json
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          graph = json.loads(Path("reversal-result.json").read_text())["campaign"]
+          actual = {x["id"]: x["outcome"] for x in graph["obligations"]}
+          expected = {
+              "positive_start": "IMPLICATION_PROVED",
+              "negative_end": "IMPLICATION_PROVED",
+              "linear_root_nonpositive": "IMPLICATION_REFUTED",
+              "linear_root_nonnegative": "IMPLICATION_REFUTED",
+              "continuum_remainder": "OPEN_ANALYTIC"
+          }
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
+              for k,v in actual.items():
+                  print(f"- {k}: {v}", file=out)
+          assert actual == expected, actual
+          assert graph["continuum_R3"] == "UNKNOWN"
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ft28-reversal-bracket-result
+          path: |
+            reversal-result.json
+            research/evidence/core_ft28_reversal_bracket01/campaign.json
+            state/ns_lemmas/
+          if-no-files-found: warn
