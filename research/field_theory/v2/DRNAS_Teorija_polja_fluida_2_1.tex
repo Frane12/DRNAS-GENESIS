@@ -1,0 +1,379 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm,top=23mm,bottom=22mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[croatian]{babel}
+\usepackage{lmodern,amsmath,amssymb,mathtools,bm,booktabs,tabularx,array,xcolor,fancyhdr,titlesec,hyperref,enumitem,pgfplots,microtype}
+\pgfplotsset{compat=1.18}
+\definecolor{navy}{HTML}{183449}\definecolor{teal}{HTML}{087F82}\definecolor{graytext}{HTML}{52636F}\definecolor{pale}{HTML}{EDF5F5}\definecolor{orange}{HTML}{B66A26}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={DRNAS — Teorija dinamičkog geometrijsko-energetskog polja fluida 2.1},pdfauthor={DRNAS — Frane Drnas, istraživački nacrt}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\sffamily\small\color{navy}DRNAS / NAVIER--STOKES}\fancyhead[R]{\sffamily\small\color{graytext}ISTRAŽIVAČKI NACRT 2.1}\fancyfoot[L]{\sffamily\footnotesize\color{graytext}11. prosinca 2026. \enspace | \enspace Globalna regularnost: otvorena}\fancyfoot[R]{\sffamily\small\thepage}\renewcommand{\headrulewidth}{0.4pt}\setlength{\headheight}{15pt}
+\titleformat{\section}{\Large\sffamily\bfseries\color{navy}}{\thesection.}{0.65em}{}\titleformat{\subsection}{\large\sffamily\bfseries\color{teal}}{\thesubsection}{0.55em}{}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\setlist{nosep,leftmargin=1.5em}\renewcommand{\arraystretch}{1.2}\setcounter{tocdepth}{1}
+\newcommand{\Dt}{D_t}\newcommand{\R}{\mathbb R}\newcommand{\T}{\mathbb T}\newcommand{\tr}{\operatorname{tr}}\newcommand{\sym}{\operatorname{sym}}\newcommand{\norm}[1]{\left\lVert #1\right\rVert}\newcommand{\ip}[2]{\left\langle #1,#2\right\rangle}\newcommand{\evidence}[1]{\par\small\textcolor{graytext}{\textsf{Izvor / doseg:} #1}\par\normalsize}
+\newcommand{\note}[1]{\par\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\small #1}}\par}
+\newcommand{\run}[2]{\href{https://github.com/Frane12/DRNAS-GENESIS/actions/runs/#1}{#2}}
+\newcommand{\logref}[2]{\href{https://github.com/Frane12/DRNAS-GENESIS/issues/291\#issuecomment-#1}{#2}}
+\begin{document}
+\thispagestyle{empty}
+{\sffamily\color{teal}\bfseries DRNAS \enspace / \enspace ISTRAŽIVAČKI PROGRAM}\par\vspace{13mm}
+{\sffamily\bfseries\color{navy}\fontsize{29}{34}\selectfont Teorija dinamičkog\\geometrijsko-energetskog\\polja fluida\par}
+\vspace{3mm}{\sffamily\Large\color{teal}Verzija 2.1}\par\vspace{5mm}
+{\large Materijalna memorija, tenzorska razmjena energije, kolektivno poravnanje i nelokalna povratna sprega}\par\vspace{8mm}
+{\sffamily\color{graytext}Frane Drnas / DRNAS istraživački okvir\\11. prosinca 2026.}\par\vspace{8mm}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm, every node/.style={font=\sffamily\small,align=center}]
+\tikzset{b/.style={draw=teal,rounded corners=3pt,fill=pale,minimum width=3.6cm,minimum height=0.85cm},a/.style={->,thick,draw=navy}}
+\node[b] (u) at (0,0) {Brzina i tlak\\$u,p$};
+\node[b] (f) at (5.3,0) {Materijalna memorija\\$F,\,g,\,B$};
+\node[b] (w) at (5.3,-1.7) {Geometrijske zone\\$G,\,W$};
+\node[b] (e) at (0,-1.7) {Energetska mreža\\$e_i,\,M_i,\,\Pi_\ell$};
+\draw[a] (u)--(f);\draw[a] (f)--(w);\draw[a] (u)--(e);\draw[a,<->] (e)--(w);
+\node[font=\sffamily\footnotesize,text=graytext] at (2.65,-2.45) {Jedna NS putanja, više egzaktnih opisa i dijagnostika.};
+\end{tikzpicture}
+\end{center}
+\vspace{5mm}
+\note{\textbf{Središnja radna teza.} Koncentracija je proces cijelog polja: lokalno istezanje, prostorna organizacija, prijenos energije i nelokalna reakcija evoluiraju zajedno. Njihovo vremensko međudjelovanje može stvarati epizode jačanja, kočenja i obnove. Cilj je iz egzaktnih bilanci izvesti neovisnu kritičnu ogradu, a ne pretpostaviti da je svaka povratna sprega stabilizirajuća.}
+\vfill
+{\small \textbf{Status dokumenta:} prošireni istraživački nacrt, ne dokaz milenijskog problema niti tvrdnja o novom fizikalnom zakonu. Izvorna verzija od sedam stranica ostaje neizmijenjena. Rezultati su razdvojeni na egzaktne identitete, numeričke nalaze i otvorene hipoteze.}
+\newpage
+\section*{Sažetak i plan čitanja}
+Verzija 2.0 zadržava tri izvorna opisa: materijalnu geometriju, prostorni rad između paketa i prijenos po skalama. Dodaje četvrti: \textbf{prostorno-vremensku evoluciju organizacije materijalnog polja}. Uvode se normalizirani tenzor $B$, njegov gradijent $G$ i mjera neusklađenosti $W$, zatim puna bilanca ubrzanja $D_t^2 W$. Time se može zasebno ispitati uloga tlaka, viskoznosti, nelinearnosti, kinematike i numeričke projekcije.
+
+Najnoviji pokusi pružaju nekoliko važnih tragova: u istoj referentnoj obitelji nedijagonalni geometrijski udio disipacije ostaje oko 68\% od mreže $32^3$ do $96^3$; u fazi razvijene deformacije najneusklađeniji materijalni uzorci nose više od svog proporcionalnog udjela disipacije; tlačni i viskozni doprinos ubrzanju $W$ zajedno postaju negativni u blizini jednog preokreta. Nijedan od tih nalaza nije univerzalna nejednakost. Čak i pri negativnom ubrzanju $W$ njegov prirast može biti pozitivan.
+
+\textbf{Dopuna 2.1.} Dodani su smjerni materijalni sat, stvarni gradijenti vrtložnosti u materijalnoj metrici, pokretna granica paketa, razdvajanje tlačne sprege i energetskog toka, tangentni odziv, kolektivna margina i kritična bilanca. Očuvana je prethodna osnova i izvorni dokument 2.0.\par
+\tableofcontents
+\vspace{3mm}
+\note{\textbf{Kako čitati status:} EGZAKTNO = izvod iz jednadžbi uz navedene pretpostavke; NUMERIČKI = rezultat diskretne simulacije ili arhivskog ponovnog računa; KANDIDAT = opovrgljiva radna hipoteza; OTVORENO = ne postoji ovdje dokazana dovoljna ograda za proizvoljne početne podatke.}
+\newpage
+\section{Temelj: jedno polje, više opisa}
+\subsection{Navier--Stokes i konvencije}
+Promatramo gladak, nestlačiv, neforsiran Newtonov fluid gustoće normirane na 1, uz konstantnu viskoznost $\nu>0$. Na $\R^3$ pretpostavljamo potrebnu integrabilnost i opadanje za parcijalnu integraciju; periodičke kontrole izvodimo na $\T^3$. Definiramo $A_{ij}=\partial_j u_i$, $S=(A+A^T)/2$, $\Omega=(A-A^T)/2$, $\omega=\nabla\times u$, $H=\nabla^2p$ i $D_t=\partial_t+u\cdot\nabla$.
+\begin{align}
+D_tu&=-\nabla p+\nu\Delta u, &\nabla\cdot u&=0,\\
+-\Delta p&=\tr(A^2), &D_t A&=-A^2-H+\nu\Delta A,\\
+D_t S&=-S^2-\Omega^2-H+\nu\Delta S, &D_t\omega&=S\omega+\nu\Delta\omega.
+\end{align}
+Tlak je određen cijelim poljem preko Poissonove jednadžbe. Izotropni trag i anizotropni dio Hessiana ne treba poistovjećivati. Tlak može preraspodijeliti kinetičku energiju i promijeniti deformaciju, ali ne stvara ukupnu energiju neforsiranog nestlačivog fluida.
+\subsection{Globalna energetska knjigovodstva}
+\begin{align}
+E&=\tfrac12\norm{u}_2^2, &Z&=\tfrac12\norm{\omega}_2^2,\\
+Q&=\norm{\nabla\omega}_2^2, &P&=\int \omega\cdot S\omega\,dx,\\
+E'&=-2\nu Z=-2\nu\int |S|^2\,dx, &Z'&=P-\nu Q.
+\end{align}
+Oznaka $Q$ ostaje rezervirana za palinstrofiju, kao u izvornoj verziji. U numeričkim tablicama periodičke simulacije koriste prostorne sredine (integrali podijeljeni volumenom). U analitičkoj ogradi na $\R^3$ koristimo nenormirane integrale. Isti se izbor mora primijeniti na sve članove jedne bilance.
+\subsection{Što je proširenje, a što nije}
+Nova polja su izvedene veličine poznate brzine i toka čestica. Ona ne dodaju magnetsku silu, elastičnu energiju ili novu konstitutivnu jednadžbu naprezanja. Analogije s feromagnetikom i relativnošću služe izboru geometrijskog opisa; njihova fizikalna svojstva ne prenose se automatski u običan fluid.
+\newpage
+\section{Materijalna memorija i geometrijski trošak}
+Neka $X(t,a)$ označava putanju s početnom oznakom $a$, $F=\partial_a X$ i $F(0,a)=I$. Iz glatkoće slijedi
+\begin{align}
+\dot X&=u(X,t), &\dot F&=AF, &\det F&=1,\\
+\ddot F&=(-H+\nu\nabla\Delta u)F, &g&=F^TF, &\dot g&=2F^TSF.
+\end{align}
+Tenzor $g$ mjeri promjenu duljina u početnim materijalnim koordinatama. Lijevi Cauchy--Greenov tenzor $C=FF^T$ opisuje deformaciju u trenutačnim prostornim koordinatama. Za smjer materijalne crte $n=Fd_0/|Fd_0|$ i smjer vrtložnosti $\xi=\omega/|\omega|$ vrijedi, gdje su definirani,
+\begin{align}
+D_t n&=(I-nn^T)An,\\
+D_t\xi&=(I-\xi\xi^T)\left(S\xi+\nu\Delta\omega/|\omega|\right),\\
+D_t |\omega|&=(\xi^TS\xi)|\omega|+\nu\xi\cdot\Delta\omega.
+\end{align}
+Dakle materijalna crta, glavna os materijalne metrike i os vrtložnosti nisu ista veličina.
+\subsection{Egzaktna dekompozicija disipacije}
+Iz $\dot g=2F^TSF$ slijedi $g^{-1}\dot g=2F^{-1}SF$, pa cikličnost traga daje
+\begin{equation}
+2\nu |S|^2=\frac{\nu}{2}\tr[(g^{-1}\dot g)^2].
+\end{equation}
+Neka je $F=U\,\mathrm{diag}(\sigma_i)V^T$ singularna dekompozicija, $\lambda_i=\sigma_i^2$ i $J=V^T\dot V$. Za jednostavne svojstvene vrijednosti, $V^T\dot gV=\dot\Lambda+[J,\Lambda]$. Dobivamo
+\begin{equation}\boxed{2\nu |S|^2=2\nu\sum_i(\partial_t\log\sigma_i)^2+
+\nu\sum_{i<j}\frac{(\lambda_i-\lambda_j)^2}{\lambda_i\lambda_j}J_{ij}^2.}\end{equation}
+Ekvivalentno, s $\widetilde S=U^TSU$, dva člana su $2\nu\sum_i\widetilde S_{ii}^2$ i $4\nu\sum_{i<j}\widetilde S_{ij}^2$. Drugi mjeri nedijagonalnu deformaciju u glavnim osima, ne disipaciju krute rotacije. Kod degeneriranog spektra razdvajanje po pojedinim osima nije jednoznačno; koristi se invarijantni blok ili se ti uzorci izdvoje.
+\note{Faktor $r+r^{-1}-2$, $r=\lambda_i/\lambda_j$, raste s ekstremnom anizotropijom, ali $J_{ij}$ može istodobno padati. Zato sama anizotropija nije donja ograda nedijagonalnog troška.}
+\newpage
+\section{Kolektivna organizacija i prostorna neusklađenost}
+\subsection{Normalizirani tenzor polja}
+Definiramo Eulerovo polje $B(X(t,a),t)=C(t,a)/\tr C(t,a)$, $C=FF^T$. Neka $\mathcal O=B-I/3$ označava odstupanje od izotropije, a $G_k=\partial_k B$, $W=\sum_k|G_k|^2$. Vrijedi $B\succ0$, $\tr B=1$, $|B|_F\le1$, $\tr G_k=0$. $B$ je bezdimenzionalan, $G$ ima jedinicu $L^{-1}$, a $W$ jedinicu $L^{-2}$.
+\begin{equation}\boxed{D_tB=AB+BA^T-2(S:B)B.}\end{equation}
+Izvod: $D_t C=AC+CA^T$, $D_t\tr C=2S:C$; primjena pravila za kvocijent daje jednadžbu. Polje $B$ je povijesna dijagnostika: ovisi o odabranom početnom trenutku i početnom $F$. Ne tvrdi se da fluid ima neovisnu konstitutivnu memoriju.
+\subsection{Domene, orijentacija i granice}
+Za glavnu lijevu singularnu os $n_1$ može se koristiti projektor $\mathcal P=n_1\otimes n_1$, bez neodređenosti predznaka $n_1\leftrightarrow-n_1$. Za dvije jedinične osi $n,m$ vrijedi
+\begin{equation}
+|nn^T-mm^T|^2=2[1-(n\cdot m)^2]\in[0,2].
+\end{equation}
+Ta udaljenost ne uvodi silu. Lokalna domena u ovoj teoriji označava operacionalno područje s malim promjenama $B$ ili $\mathcal P$; definicija mora navesti skalu i prag. $|\nabla\mathcal P|$ je smislen tek uz dostatan spektralni razmak; $W$ ostaje definiran i u izotropnom stanju. Mjeri i promjene intenziteta anizotropije, ne samo orijentacije.
+\begin{center}
+\begin{tikzpicture}[x=.68cm,y=.68cm]
+\fill[orange!12,rounded corners=3pt] (4.4,-.4) rectangle (7.2,3.8);
+\foreach \i in {0,...,11}{\foreach \j in {0,...,3}{\pgfmathsetmacro{\ang}{\i<4?12:(\i<8?15+17*(\i-4)+8*\j:105)}\begin{scope}[shift={(\i,\j)},rotate=\ang]\draw[teal,thick] (0,0) ellipse (.42 and .13);\draw[teal] (-.34,0)--(.34,0);\end{scope}}}
+\node[font=\small\sffamily] at (1.7,-.9){Usklađeno područje};\node[font=\small\sffamily,text=orange] at (5.8,-.9){Prijelazna zona};\node[font=\small\sffamily] at (9.5,-.9){Usklađeno područje};
+\end{tikzpicture}
+\end{center}
+\evidence{Shematska analogija, ne rekonstruirana snimka DNS-a. Za mjerenje domena treba provjeriti povezanost, vremensko trajanje, gustoću materijalnih uzoraka i osjetljivost na prag.}
+\newpage
+\section{Egzaktna evolucija gradijenta i ubrzanja}
+\subsection{Prva derivacija: izvor, reorganizacija, kompresija}
+Uvedimo linearni operator po $Y$ i operator po promjeni $X$ tenzora $B$:
+\begin{align}
+\mathcal L_B(Y)&=YB+BY^T-2(\sym Y:B)B,\\
+\mathcal K_{A,B}(X)&=AX+XA^T-2(S:X)B-2(S:B)X.
+\end{align}
+Iz $D_t\partial_k B=\partial_kD_tB-\sum_l A_{lk}\partial_l B$ i pravila za derivaciju slijedi
+\begin{equation}\boxed{D_tG_k=\mathcal L_B(\partial_k A)+\mathcal K_{A,B}(G_k)-\sum_l A_{lk}G_l.}\end{equation}
+Označimo desnu stranu s $L_k$. Tada
+\begin{align}
+D_tW&=2\sum_k G_k:L_k=J_s+J_o+J_c,\\
+J_s&=2\sum_kG_k:\mathcal L_B(\partial_k A),\\
+J_o&=2\sum_kG_k:\mathcal K_{A,B}(G_k),\\
+J_c&=-2\sum_{k,l}A_{lk}(G_k:G_l).
+\end{align}
+$J_s$ mjeri stvaranje ili uklanjanje gradijenata promjenama $A$, $J_o$ lokalnu reorganizaciju, a $J_c$ advektivno rastezanje odnosno kompresiju postojećih gradijenata. Nijedan nema unaprijed zadan predznak. Budući da je matrica $(G_k:G_l)$ simetrična, antisimetrični dio $A$ ne doprinosi izravno $J_c$.
+\subsection{Druga derivacija: potpuna povratna sprega}
+Neka $\mathcal F(B,A,D,G)$ označava desnu stranu jednadžbe za $G$, pri čemu je $D_k=\partial_k A$. Neka $C_A=D_t A$ i $C_{D,k}=\partial_k C_A-\sum_l A_{lk}D_l$. Lančano pravilo daje
+\begin{align}
+D_tL &= \mathcal F_B[D_t B]+\mathcal F_A[C_A]+\mathcal F_D[C_D]+\mathcal F_G[L],\\
+D_t^2W&=2|L|^2+2G:D_tL.
+\end{align}
+Indeksi na $\mathcal F$ označavaju derivacije operatora po argumentima, a kontrakcija $G:D_tL$ zbraja sve indekse. Ovo je precizna definicija svih članova bez empirijskog prilagođavanja koeficijenata.
+\newpage
+\section{Tlak, viskoznost, nelinearnost i ostatak}
+Za bilo koje matrično polje $Y$ definiramo doprinos ubrzanju preko linearne ovisnosti $\mathcal F$ o $A,D$:
+\begin{equation}
+\mathcal A(Y)=2\sum_k G_k:\left[\mathcal L_B(\partial_kY)+\mathcal K_{Y,B}(G_k)-\sum_lY_{lk}G_l\right].
+\end{equation}
+Tada u kontinuumu imamo
+\begin{equation}\boxed{D_t^2W=P_W+V_W+N_W+K_W,}\end{equation}
+\begin{align}
+P_W&=\mathcal A(-H), &V_W&=\mathcal A(\nu\Delta A), &N_W&=\mathcal A(-A^2),\\
+K_W&=2|L|^2+2G:\left(\mathcal F_B[\mathcal L_B(A)]
++\mathcal F_D[C_{\rm comm}]+\mathcal F_G[L]\right),\\
+(C_{\rm comm})_k&=-\sum_l A_{lk}\partial_lA.
+\end{align}
+Ovo je jedno dosljedno rastavljanje. $K_W$ obuhvaća promjene samog tenzora, gradijenta i komutator. $V_W$ nije nužno negativan: $W$ nije viskozna energija fluida. $P_W$ nije rad tlaka na kinetičkoj energiji. Negativan $P_W$ znači negativan aditivni doprinos drugoj materijalnoj derivaciji $W$, ne nužno pad $W$, $Z$ ili $E$.
+\subsection{Dodatna egzaktna veza: anizotropni tlak}
+Za izotropni $Y=cI$ vrijedi $\mathcal L_B(cI)=0$. Stoga tlačni dio druge derivacije $B$,
+\begin{equation}
+P_B=\mathcal L_B(-H)=-HB-BH+2(H:B)B,
+\end{equation}
+ovisi samo o devijatorskom dijelu Hessiana $H-\tfrac13(\tr H)I$. Međutim, u $P_W$ ostaje i doprinos tlačne promjene gradijenta brzine kompresiji postojećeg $G$. Izotropni dio se ondje ne smije automatski odbaciti. Točnije, pišemo $H=H^\circ+hI$, $h=\Delta p/3$. Budući da je $\tr G_k=0$, vrijedi $\mathcal K_{-hI,B}(G_k)=0$ i $\mathcal L_B(-\partial_k h\,I)=0$. Preostaje kompresijski član, pa egzaktno
+\begin{equation}
+P_W=\mathcal A(-H^\circ)+2hW=\mathcal A(-H^\circ)-\tfrac23\tr(A^2)W.
+\end{equation}
+Predznak zadnjeg člana ovisi o lokalnoj ravnoteži deformacije i rotacije. Ovo je novi, neposredno provjerljiv matematički cilj, a ne numerički potvrđena univerzalna kočnica.
+\subsection{Diskretna implementacija}
+Za Galerkinovo polje definiramo stvarni rezidual $r=D_tu+\nabla p-\nu\Delta u$. Tada $D_t A=-A^2-H+\nu\Delta A+\nabla r$ i
+\begin{equation}
+R_W=\mathcal A(\nabla r),\qquad D_t^2W=P_W+V_W+N_W+K_W+R_W.
+\end{equation}
+U izvedbi treba razlikovati trunciranje, interpolaciju i integraciju u vremenu. Algebraičko zatvaranje identiteta ne garantira da diskretno polje ili njegov gradijent dobro aproksimiraju kontinuum.
+\newpage
+\section{Prostorna energetska mreža paketa}
+Za materijalni volumen $V_i(t)$ mase $m_i=|V_i|$ definiramo $c_i=m_i^{-1}\int_{V_i}u$,
+\begin{equation}
+e_i=\tfrac12\int_{V_i}|u-c_i|^2,\qquad E_i^{c}=\tfrac12m_i|c_i|^2,\qquad \sigma=-pI+2\nu S.
+\end{equation}
+Ukupna energija područja je $e_i+E_i^c$. Reynoldsov teorem i $\int_{V_i}(u-c_i)=0$ daju
+\begin{align}
+e_i'&=\int_{\partial V_i}(u-c_i)\cdot\sigma n_i-2\nu\int_{V_i}|S|^2,\\
+(E_i^c)'&=c_i\cdot\int_{\partial V_i}\sigma n_i.
+\end{align}
+Za zajedničku plohu $\Gamma_{ij}$ neka $T_{ij}=\int_{\Gamma_{ij}}\sigma n_i$ i $c_{ij}=(c_i+c_j)/2$. Potpisani rad $J_{ij}=\int_{\Gamma_{ij}}(u-c_{ij})\cdot\sigma n_i$ je antisimetričan. Unutarnji rubni rad je
+\begin{equation}
+P_{i\leftarrow j}=J_{ij}+\tfrac12(c_j-c_i)\cdot T_{ij}.
+\end{equation}
+Zajednički član pretvorbe ostaje istog predznaka i u suprotnom smjeru; zbroj s energijama središta vraća ukupnu bilancu. Pojedini rad na otvorenoj plohi zahtijeva dosljednu referencu tlaka; na zatvorenoj plohi konstantan pomak tlaka nema ukupnog učinka.
+\subsection{Glatke, pomične particije}
+Za $w_i\ge0$, $\sum_iw_i=1$, $m_i=\int w_i>0$ i $c_i=\int w_i u/m_i$, vrijedi
+\begin{align}
+e_i'&=-\int (u-c_i)\cdot\sigma\nabla w_i-2\nu\int w_i|S|^2\\
+&\quad+\tfrac12\int|u-c_i|^2 D_t w_i,\notag\\
+(E_i^c)'&=-\int c_i\cdot\sigma\nabla w_i+\int(c_i\cdot u-\tfrac12|c_i|^2)D_t w_i.
+\end{align}
+To dopušta rekonfiguraciju i razmjenu članstva, ali samo uz zadržavanje korekcije $D_t w_i$. Za regionalnu enstrofiju $z=|\omega|^2/2$, $Z_i=\int w_i z$ vrijedi
+\begin{equation}
+Z_i'=\int w_i\omega\cdot S\omega-\nu\int w_i|\nabla\omega|^2-\nu\int \nabla w_i\cdot\nabla z+\int zD_t w_i.
+\end{equation}
+Broj paketa nije fizička konstanta. Particija se mora testirati na refiniranje, cijepanje i spajanje; globalna energija ne nameće pojedinačno opadanje svakog paketa.
+\newpage
+\section{Tenzorska i višeskalna energetska mreža}
+Za ortogonalne, fiksne Fourierove pojaseve $u=\sum_i u_i$ definiramo $M_i=\int u_i\otimes u_i$. Neka je $\mathcal S(X)=X+X^T$ (bez faktora $1/2$). Tada
+\begin{align}
+T_{ij}&=-\int\mathcal S\big(u_i\otimes (u\cdot\nabla)u_j\big),\\
+H_i&=-\int\mathcal S(u_i\otimes\nabla p_i)=2\int p_i S_i,\\
+D_i&=2\nu\sum_k\int\partial_k u_i\otimes\partial_k u_i,\\
+\boxed{M_i'=\sum_j T_{ij}+H_i-D_i.}
+\end{align}
+Ovdje $p_i$ označava projekciju tlaka u isti pojas, $S_i=\sym\nabla u_i$. Parcijalna integracija daje $T_{ij}=-T_{ji}$; $\tr H_i=0$. Za donju frekvenciju pojasa $k_i$ vrijedi $D_i\succeq 2\nu k_i^2M_i$. Komponenta energije u fiksnom smjeru $v$ je $v^TM_iv/2$, a ukupna energija pojasa $\tr M_i/2$. Fiksne prostorne osi nisu glavne materijalne osi.
+\subsection{Lokalni tok između skala}
+Za glatki filtar duljine $\ell$ označimo $\bar u_\ell$, $\tau_\ell=\overline{u\otimes u}_\ell-\bar u_\ell\otimes\bar u_\ell$, $\bar S_\ell=\sym\nabla\bar u_\ell$ i $\Pi_\ell=-\bar S_\ell:\tau_\ell$. Filtrirana bilanca glasi
+\begin{align}
+\partial_t \bar e+\nabla\cdot\left[(\bar e+\bar p)\bar u+\tau_\ell\bar u-2\nu\bar S_\ell\bar u\right]
+=-\Pi_\ell-2\nu|\bar S_\ell|^2,\quad \bar e=|\bar u|^2/2.
+\end{align}
+Pozitivan $\Pi_\ell$ označava lokalni neto prijenos prema sitnijim skalama u toj filtriranoj bilanci; negativan povratni prijenos. U pomičnoj regiji zadržavamo prostorni tok i derivaciju težine. Tenzorska i regionalna bilanca opisuju istu brzinu, ali pojasevi nisu materijalne regije.
+\note{Tlak ima nulti trag ukupne tenzorske bilance, no može jako preraspodijeliti energiju po komponentama. U kontinuitetu nema načela da energija mora putovati isključivo prema sitnijim skalama u svim smjerovima i u svim trenucima.}
+\newpage
+\section{Numerički nalazi: geometrija i konvergencija}
+\subsection{Ponovna obrada arhiva materijalnog polja}
+Za šest arhiva FIELD-COUPLING/REFINE ponovno je izračunata SVD dekompozicija spremljenog $F$ i $U^TSU$ na 64 praćene čestice. Vremenski integral koristi trapezno pravilo od $t=0{,}05$ do $1{,}5$ (izostavljen $F=I$). Integrira se zbroj troškova, a ne prosjek omjera. Svi ZIP-ovi prošli su CRC provjeru i SHA256 usporedbu s GitHub metapodacima.
+\begin{center}\small
+\begin{tabular}{rrrrrr}\toprule
+Mreža&$\nu$&$Z(1{,}5)$&max Q-rep&Nedijag. udio&Udio $D$ u $\mathcal G$\\\midrule
+$32^3$&0,04&49,43428&60,282\%&68,005\%&1,717\%\\
+$48^3$&0,04&48,87222&33,039\%&68,374\%&1,654\%\\
+$64^3$&0,04&48,83750&15,327\%&68,155\%&1,608\%\\
+$96^3$&0,04&48,83634&2,001\%&68,130\%&1,569\%\\
+$48^3$&0,02&91,25456&59,942\%&69,595\%&1,704\%\\
+$64^3$&0,02&89,49460&42,984\%&70,038\%&1,149\%\\\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}
+\begin{tikzpicture}\begin{axis}[width=.94\linewidth,height=5.1cm,xlabel={Prostorna mreža $N^3$},ylabel={Udio (\%)},xtick={32,48,64,96},ymin=0,ymax=80,grid=major,grid style={gray!15},legend style={at={(.5,1.02)},anchor=south,legend columns=2,font=\footnotesize},tick label style={font=\small}]
+\addplot[teal,thick,mark=*] coordinates{(32,68.004835)(48,68.374015)(64,68.155038)(96,68.129704)};\addlegendentry{Nedijagonalni udio}
+\addplot[orange,thick,mark=square*] coordinates{(32,60.282029)(48,33.039080)(64,15.326741)(96,2.000665)};\addlegendentry{Maksimalni Q-rep}
+\end{axis}\end{tikzpicture}
+\end{center}
+\subsection{Prostorna potpora povoljnog poravnanja}
+U tablici $\mathcal G=\{(\sigma_1/\sigma_3)^2\ge16,\ f_{\rm off}\le0{,}1\}$ je eksploratorna maska; $f_{\rm off}$ je trenutni nedijagonalni udio. U novom $96^3$ arhivu najviše 4 od 64 čestice istodobno zadovoljavaju masku; najviše jedna ostaje u njoj tijekom šest uzastopnih uzoraka ($0{,}25$ vremenskih jedinica). To nije precizna mjera kontinuiranog volumena. Ista početna obitelj i isti uzorci ne predstavljaju neovisne eksperimente.
+\evidence{\run{48615017946}{COUPLING01}, \run{48617612042}{REFINE01}; novi arhiv 16449161565 (SHA256 0411f224\ldots0e43da). Q-rep se računa za $|k|\ge N/4$, dakle fizički se prag mijenja s mrežom.}
+\newpage
+\section{Numerički nalazi: domene, mreža i obnova}
+\subsection{Prostorna neusklađenost i disipacija}
+U FIELD-DOMAINS01 korišteno je $24^3=13\,824$ materijalnih uzoraka. Korelacija $W$ i $D=2\nu|S|^2$ prelazi iz negativnog u pozitivan predznak pri razvijanju deformacije. Na $48^3$, $\nu=0{,}04$, u trenutku 0,6 najneusklađeniji decil nosi 28,07\% uzorkovane disipacije; perturbirani slučaj s $\nu=0{,}02$ daje 29,12\%. To je statistička povezanost, ne dokaz da neusklađenost uzrokuje disipaciju. Pri velikom rastezanju stara prostorna diferencijacija na materijalnoj mreži gubi pouzdanost.
+\subsection{Pretvorba između srednjeg i unutarnjeg gibanja}
+U ASYMMETRY02 promijenjena je particija istog polja brzine, ne sama brzinska obitelj. Na $48^3$, pri $\nu=0{,}02$, zbroj središnjih energija raste u osam uzorkovanih trenutaka od $0{,}80$ do $1{,}15$, dok ukupna energija opada. Na primjer, pri $t=0{,}90$ tlačni doprinos središnjem gibanju iznosi $+0{,}020336$, a viskozni rubni rad $-0{,}010403$. Neto prirast središnje energije je približno $+0{,}009933$. Pri $\nu=0{,}04$ nema takvog pozitivnog uzorka. Ovaj rezultat ponovno je pročitan iz dva spremljena traga; ne implicira univerzalnu dinamiku svih particija.
+\subsection{Tenzorska preraspodjela i obnova}
+U TENSOR-NETWORK01 ($128^3$) globalna energija pada, ali X komponenta raste s 0,36 na 3,4832 pri $\nu=0{,}04$. Integrirani rad tlaka po komponentama iznosi $(4{,}2563,-0{,}0487,-4{,}2076)$; zbroj je nula do zaokruživanja. Tenzorska bilanca nije tek skalarna bilanca u tri odvojene osi.
+\begin{center}\small
+\begin{tabular}{lrr}\toprule
+Veličina ($128^3$)&$\nu=0{,}04$&$\nu=0{,}02$\\\midrule
+Prvi uzorkovani lokalni vrh $Z$&54,7414&80,5736\\
+Vrijeme vrha&0,90&1,10\\
+Sljedeći minimum $Z$&46,5060&79,9759\\
+Vrijeme minimuma&1,30&1,25\\
+$Z(1{,}5)$&48,8363&89,3745\\
+Rast od minimuma&5,01\%&11,75\%\\
+Maksimalni Q-rep&0,209\%&7,041\%\\\bottomrule
+\end{tabular}
+\end{center}
+Čak tijekom pada $Z$ u oba pokusa integrirani tok kroz rez $k=8$ ostaje pozitivan. Na rezu $k=2$ integrirani X tok može biti negativan dok Y i Z tokovi ostaju pozitivni. Time je nužno zadržati mogućnost obnove i povratnog prijenosa. Pojedinačni preokret nije dovoljan kriterij nastavka.
+\evidence{\run{48626599261}{DOMAINS01}; \run{48612274935}{TENSOR-NETWORK01}, \logref{7597803412}{arhivski zapis}. ASYMMETRY02: ponovno pročitani ZIP-ovi 16438498099 i 16440545142. Ostali brojevi iz izvršnih zapisa i ranije dokumentiranih arhivskih proračuna. Tenzorski i materijalni pokusi na različitim mrežama nisu identična diskretna putanja.}
+\newpage
+\section{Numerički nalazi: puna povratna sprega}
+FIELD-FULL-FEEDBACK06 izračunava pet članova ubrzanja na 512 središnjih materijalnih putanja. Izravno transportira $G$ i uspoređuje ga sa šest satelitskih putanja oko svake čestice. Oba pilota i smična kontrola završili su uspješno. Sljedeća tablica daje uzorkovane sredine iz izvršnih zapisa pri $t=0{,}95$, $\nu=0{,}04$.
+\begin{center}\small
+\begin{tabular}{lrr}\toprule
+Doprinos $D_t^2W$&$48^3$&$64^3$\\\midrule
+$P_W$ (tlak)&$-3080{,}688$&$-3008{,}095$\\
+$V_W$ (viskoznost)&$-601{,}324$&$-386{,}179$\\
+$N_W$ (nelinearnost)&$-21{,}312$&$-294{,}019$\\
+$K_W$ (kinematika)&$1648{,}394$&$1372{,}221$\\
+$R_W$ (projekcijski ostatak)&$-309{,}419$&$-154{,}210$\\\midrule
+Ukupno&$-2364{,}348$&$-2470{,}282$\\
+$\langle D_t W\rangle$&318,421&291,602\\
+Rel. odstupanje satelita $G$&2,440\%&0,844\%\\
+Q-rep u trenutku&25,241\%&8,670\%\\\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}
+\begin{tikzpicture}\begin{axis}[ybar,bar width=10pt,width=.96\linewidth,height=5.8cm,symbolic x coords={Tlak,Visk.,Nelin.,Kinem.,Ostatak},xtick=data,grid=major,grid style={gray!15},legend style={at={(.5,1.02)},anchor=south,legend columns=2,font=\footnotesize},ylabel={Doprinos ubrzanju},scaled y ticks=false,tick label style={font=\small}]
+\addplot[fill=navy!75,draw=none] coordinates{(Tlak,-3080.688)(Visk.,-601.324)(Nelin.,-21.312)(Kinem.,1648.394)(Ostatak,-309.419)};\addlegendentry{$48^3$}
+\addplot[fill=teal!85,draw=none] coordinates{(Tlak,-3008.095)(Visk.,-386.179)(Nelin.,-294.019)(Kinem.,1372.221)(Ostatak,-154.210)};\addlegendentry{$64^3$}
+\end{axis}\end{tikzpicture}
+\end{center}
+Negativno ubrzanje pojavljuje se u obje rezolucije dok je sam prirast $W$ još pozitivan. U $t=1{,}05$ ukupno ubrzanje opet postaje pozitivno (4565,99 i 4860,50). Dakle kočenje je epizodično, a ne dokaz trajnog smirivanja. Projekcijski ostatak, viskoznost i nelinearnost još se osjetno razlikuju po mrežama. Algebraička kontrola lančanog pravila na $64^3$ pri $0{,}95$ iznosi $2{,}73\cdot10^{-16}$; neovisna prostorna konvergencija je zasebna obveza.
+\evidence{\run{48636166769}{FULL-FEEDBACK06}, jobovi 149473309515 i 149473309667; izvršni zapisi, ne potpuna neovisna NPZ revizija.}
+\newpage
+\section{Kontrole, protuprimjeri i numeričke granice}
+\subsection{Zašto nijedan pojedinačni mehanizam nije dovoljan}
+\textbf{Lokalni rast bez vanjske sile.} Izvorni kontrolni tok $u=(v,0,0)$, $v=e^{-\tau}\sin y-\frac13 e^{-9\tau}\sin3y$, $\tau=\nu t$, ima početni rast unutarnje energije sloja $|y|\le0{,}5$ unatoč globalnom padu. Rubni rad premašuje lokalnu disipaciju. To je egzaktan periodički primjer, ne singularnost.
+
+\textbf{Neusklađenost bez lokalne disipacije.} Za $u=(e^{-\nu t}\sin y,0,0)$ tlak je konstantan. $F=I+h(t)\cos y\,e_x\otimes e_y$, $h=(1-e^{-\nu t})/\nu$. U $y=\pi/2$ imamo $S=0$, ali $\partial_y B=-\frac h3(e_x\otimes e_y+e_y\otimes e_x)$ i $W=2h^2/9>0$ za $t>0$. Nema univerzalne pozitivne točkaste ograde $D\ge cW$ s $c>0$.
+
+\textbf{Poravnanje unatoč snažnoj deformaciji.} Periodički Taylor--Greenov tok
+\[u=a(t)(\sin x\cos y,-\cos x\sin y,0),\qquad a=A_0e^{-2\nu t},\]
+ima nepomičnu česticu u ishodištu. Ondje je $A=\mathrm{diag}(a,-a,0)$ i $F=\mathrm{diag}(e^I,e^{-I},1)$, $I=\int_0^t a$. Nedijagonalni trošak je nula, iako omjer ekstremnih svojstvenih vrijednosti $g$ iznosi $e^{4I}$ (za $A_0\ge0$). Ovaj primjer ruši univerzalno prisilno narušavanje poravnanja svake čestice, ne globalnu regularnost.
+\subsection{Što se dogodilo s prvom metodom mjerenja?}
+GRADIENT-BUDGET03 rekonstruirao je Eulerov gradijent preko konačne razlike na početnoj materijalnoj mreži i $F^{-1}$. Na $64^3$ relativni diskretni defekt pravila umnoška porastao je s 7,09\% pri $0{,}15$ na 71,28\% pri $0{,}60$ i 282,06\% pri $0{,}90$. Zato kasne vrijednosti $W$ i predznaci tlačnog ubrzanja iz te metode nisu pouzdani.
+
+DIRECT-GRADIENT04 izravno integrira jednadžbu za $G$. Smična egzaktna kontrola daje najveću pogrešku oko $2{,}01\cdot10^{-16}$. Na $64^3$ satelitsko odstupanje pri 0,95 iznosi 0,844\%, ali raste u kasnijim fazama. Pri manjoj viskoznosti $0{,}02$ već pri 0,95 odstupanje na $48^3$ iznosi 14,36\%, a Q-rep 45,67\%. Ne koristiti kasne podatke kao potvrdu singularnosti ili regularnosti.
+\evidence{\run{48631740723}{GRADIENT-BUDGET03}, \run{48632555882}{DIRECT-GRADIENT04}; \logref{7598407132}{dokumentirana sanacija metode}.}
+\newpage
+\section{Matematički most prema globalnoj ogradi}
+\subsection{Egzaktna ograda volumena ekstremne deformacije}
+Na glatkoj putanji s $F(0)=I$ uvedimo $r(a,t)=(\sigma_{\max}/\sigma_{\min})^2$. Gotovo svugdje $|\partial_t\log r|\le2\sqrt2|S|$, jer razlika dviju normalnih stopa istezanja ne prelazi $\sqrt2|S|$. Stoga Cauchy--Schwarz daje
+\begin{equation}
+\frac{\nu}{4T}\left(\log\sup_{0\le t\le T}r(a,t)\right)^2\le\int_0^T2\nu|S(X(t,a),t)|^2dt.
+\end{equation}
+Očuvanje volumena i globalna energetska jednakost daju za $r_*>1$:
+\begin{equation}\boxed{\left|\{a:\sup_{0\le t\le T}r(a,t)\ge r_*\}\right|\le\frac{4T(E(0)-E(T))}{\nu(\log r_*)^2}.}\end{equation}
+Ovo vrijedi i za savršeno poravnatu granu. Ograda kontrolira mjeru skupa, ali dopušta da ekstremi rastu na sve manjoj potpori; nije uniformna točkasta kontrola.
+\subsection{Dodatna a priori procjena gradijenta organizacije}
+Budući da $|B|\le1$, iz definicije slijedi $|\mathcal L_B(Y)|\le4|Y|$, $|\mathcal K_{A,B}(X)|\le6|A||X|$. Komutatorski član ograničen je s $|A||G|$. Zato uz $G(0)=0$ vrijedi gotovo svugdje
+\begin{align}
+D_t|G|&\le4|\nabla A|+7|A||G|,\\
+|G(X(t,a),t)|&\le4\int_0^t|\nabla A(X(s,a),s)|\exp\left(7\int_s^t|A(X(\tau,a),\tau)|d\tau\right)ds.
+\end{align}
+To je egzaktna, ali uvjetna procjena: zahtijeva kontrolu gradijenata brzine koje globalna energija sama ne pruža. Korisna je kao negativna provjera kružnog dokazivanja i kao početna točka za finije potpisane procjene.
+\subsection{Skaliranje i bezdimenzionalni opis}
+Pod NS skaliranjem $u_\lambda(x,t)=\lambda u(\lambda x,\lambda^2t)$ vrijedi $E_\lambda=\lambda^{-1}E$, $Z_\lambda=\lambda Z$. Za odgovarajuće skalirane putanje $B_\lambda=B(\lambda x,\lambda^2t)$, $W_\lambda=\lambda^2W$. Stoga $\ell^2 W$ uz $\ell\mapsto\ell/\lambda$ jest bezdimenzionalna dijagnostika. Prostorna mjera sama nije kritična ograda; $L^3$ brzine i homogena $H^{1/2}$ norma jesu kritične veličine. Pri pokretnoj skali $D_t(\ell^2W)=2\ell(D_t\ell)W+\ell^2D_tW$.
+\newpage
+\section{Kriterij nastavka i istraživačka hipoteza}
+Za $Z>0$ definiramo $a=\int |\omega|^2(\xi^TS\xi)/(2Z)$. Tada
+\begin{align}
+\frac{d}{dt}\log Z&=2a-\nu Q/Z,\\
+Q&=\int |\nabla|\omega||^2+\int|\omega|^2|\nabla\xi|^2.
+\end{align}
+Drugi izraz vrijedi izvan nultog skupa vrtložnosti uz odgovarajuće proširenje. Vrtložna geometrija $\xi$ nije isto što i $B$; njihovu povezanost treba dokazati, a ne pretpostaviti.
+\note{\textbf{Otvorena dokazna obveza.} Na proizvoljnoj dopuštenoj glatkoj putanji do hipotetskog prvog konačnog singularnog vremena $T_*$ dokazati neovisnu a priori ogradu
+\[\int_0^{T_*}(2a-\nu Q/Z)_+\,dt<\infty.\]
+To bi ograničilo $Z$ integriranjem logaritamske bilance, te uz standardnu teoriju jakih rješenja omogućilo nastavak. Ograda ne smije unaprijed ovisiti o regularnosti na $T_*$. Alternativno je dopušten dokaz drugog standardnog kriterija nastavka, primjerice uniformna kritična kontrola.}
+\subsection{Kako testirati povratnu spregu bez kružnog argumenta}
+Na intervalima gdje je $w(t)=\langle W\rangle>0$, koristimo relativnu stopu $b=w'/w$ i egzaktni identitet $b'=w''/w-b^2$. Ako su $\langle P_W\rangle$ i $\langle V_W\rangle$ negativni, mogu usporiti tu relativnu stopu; treba zadržati sve ostale članove i potporu koncentracije. Omjer $-P_W/(w''-P_W)$ ima smisla kao dijagnostika samo pri pozitivnom nazivniku i uz jasno navedenu prostornu sredinu. Ne predstavlja neovisnu fizikalnu konstantu.
+
+\textbf{Kandidat 2.0:} trajna kritična koncentracija zahtijeva održavanje neto pozitivne proizvodnje vrtložnosti kroz uzastopne skale i epizode, uz geometrijski i energetski usklađenu opskrbu. Provjeriti može li kumulativna povratna sprega ograničiti taj višak ili postoji konfiguracija koja ga održava unatoč kočenju pojedinih geometrijskih veličina.
+
+Test mora preživjeti savršeno poravnatu granu, prostorno sužavanje, izostanak jednostavne korelacije, obnovu iz sitnih skala, promjenu viskoznosti i neovisne početne podatke. Dopušteno je opovrgnuti kandidata. Konačna energija i $\int Z\,dt<\infty$ sami dopuštaju sve kraće i više vrhove. Ne pretvarati ih u dokaz regularnosti.
+\input{field_theory_v21_supplement.tex}
+\newpage
+\section{Plan provedbe kroz DRNAS Core}
+\begin{tabularx}{\linewidth}{>{\bfseries\sffamily}p{.25\linewidth}X}\toprule
+Korak & Izvediva obveza i kriterij uspjeha\\\midrule
+1. Audit & Preuzeti pune FULL-FEEDBACK06 NPZ arhive. Ponoviti zbroj pet članova, usporediti vremenske razlike $w$, RMS, lokalne znakove i repove; ne koristiti algebraički defekt kao prostornu grešku.\\
+2. Tlak & Razdvojiti izotropni i devijatorski Hessian u $P_W$; izmjeriti $\partial H$ i kompresijski dio, usporediti s $-S:H$ i $\xi^TS\xi$ na istim putanjama.\\
+3. Viskoznost & Ispitati puni $V_W$ (može mijenjati predznak) i istodobnu stvarnu disipaciju. Smanjivati $\nu$ tek uz dovoljno finu mrežu.\\
+4. Geometrija & Upariti neovisne provjere $G$: izravna ODE, manje početne pomake, adaptivno ponovno uzorkovanje s ispravnim prijenosom materijalne povijesti. Pratiti uvjetovanost $F$ i interpolacijsku pogrešku.\\
+5. Skale i domene & Koristiti više fiksnih $\ell$, zajedničke vremenske prozore, uparene maske, $\ell^2 W$, kritičnu lokalnu koncentraciju i provjeru osjetljivosti praga. Ne miješati regije i pojaseve.\\
+6. NEMESIS & Smični, poravnati, nesimetrični višeskalni ulazi, obnova i fiksnoenergetsko skaliranje. Pokušati opovrgnuti svaku univerzalnu tvrdnju prije dokazivanja.\\
+7. Dokazni most & Tražiti uniformnu vremensku ogradu pozitivnog viška proizvodnje $Z$ ili drugi kritični kriterij. Ako je procjena kružna, označiti točan nedostajući PDE član.\\\bottomrule
+\end{tabularx}
+\subsection{Reproducibilni protokol}
+Na istim putanjama i vremenima spremati $u,A,S,\Omega,\omega,H,\nabla H,F,B,G,\nabla A,\Delta A,\nabla\Delta A$, projekcijske reziduale, energije paketa i filtrirane tokove. Spremati ulaz, normalizaciju, SHA, parametre, sirove nizove, prostornu/vremensku grešku, negativne ishode i domenu. Za arhivske analize ne ponavljati DNS ako potrebna polja već postoje. U formalnom Coreu konačna afina implikacija nije kontinuumski dokaz. GENESIS razvija, NEMESIS opovrgava, neovisna provjera provjerava uvjete i certifikate.
+
+\textbf{Prioritet 2.1:} pokretna materijalna bilanca s punim gradijentom vrtložnosti i metrikom, potom kauzalni odziv na uparene perturbacije te tek zatim neovisna kritična ograda. Ovaj nacrt sam po sebi ne mijenja izvršni Core ni raspored automatike.
+\newpage
+\section{Izvori, sljedivost i oznake}
+\subsection{Izvori i razine provjere}
+\begin{tabularx}{\linewidth}{p{.29\linewidth}X}\toprule
+Izvor & Sadržaj\\\midrule
+DRNAS v1, 10.12.2026. & \textit{Teorija polja fluida: Materijalna deformacija, prijenos energije i obnova vrtložnosti}, 7 str. Izvorni materijal korisnika, ponovno pročitan; osnova odjeljaka 1, 2, 6, 7 i 11.\\
+\run{48615017946}{FIELD-COUPLING01} / \run{48617612042}{REFINE01} & Materijalne bilance i SVD: ponovno lokalno obrađeni ZIP-ovi 16437497620, 16437452392, 16441910060, 16449161565, 16445261427, 16438757510.\\
+\run{48617712971}{ASYMMETRY02} & Pretvorba energije središta i unutarnje energije promjenom particije; neovisna brzinska obitelj nije testirana u tom pokusu.\\
+\run{48612274935}{TENSOR-NETWORK01} & Tenzorske bilance $96^3/128^3$, formalne provjere i spektralni prijenos; \logref{7597803412}{zapis audita}.\\
+\run{48626599261}{DOMAINS01} / \run{48628758037}{BRIDGE02} & Kolektivna organizacija i istodobna lokalna dijagnostika. Izvršni zapisi, uz ograničenja rastegnutih stencila.\\
+\run{48631740723}{GRADIENT-BUDGET03} / \run{48632555882}{DIRECT-GRADIENT04} & Negativni nalaz diskretne derivacije, izravni transport $G$, satelitska kontrola.\\
+\run{48636166769}{FULL-FEEDBACK06} & Puna bilanca ubrzanja na dvije mreže; \logref{7598911749}{specifikacija}. Završni izvršni zapisi, puna prostorna revizija otvorena.\\\bottomrule
+\end{tabularx}
+\subsection{Matematička literatura navedena u izvornom nacrtu}
+Kar i SenGupta, \textit{The Raychaudhuri equations: a brief review}; Galanti, Gibbon i Heritage, radovi o dinamici osi vrtložnosti i Hessianu tlaka; Eyink i Aluie, \textit{Localness of energy cascade in hydrodynamic turbulence}; Escauriaza, Seregin i Šverák, \textit{$L_{3,\infty}$-solutions of Navier--Stokes equations and backward uniqueness}; Fefferman, \textit{Existence and Smoothness of the Navier--Stokes Equation}. Navedeno kao bibliografski okvir iz v1, ne tvrdnja da su novi identiteti literaturno originalni. Potrebna je zasebna provjera prethodnih radova.
+\subsection{Najvažnije oznake}
+\small
+\begin{tabularx}{\linewidth}{>{$}l<{$}X>{$}l<{$}X}\toprule
+u,p&brzina, tlak&F,g,C&deformacija, metrike\\
+A,S,\Omega&gradijent, deformacija, rotacija&B,G,W&organizacija, gradijent, neusklađenost\\
+E,Z,Q&energija, enstrofija, palinstrofija&H& Hessian tlaka\\
+e_i,E_i^c&unutarnja i središnja energija&\Pi_\ell&filtrirani prijenos\\
+P_W,V_W&tlak i viskoznost u $W''$&N_W,K_W,R_W&nelinearnost, kinematika, rezidual\\\bottomrule
+\end{tabularx}
+\normalsize
+\vfill\note{\textbf{Zaključak.} Teorija 2.1 proširuje dosljedan jezik za kolektivnu dinamiku i precizne testove povratne sprege. Neovisna kritična PDE ograda i dokaz globalne regularnosti na $\R^3$ ostaju otvoreni.}
+\end{document}
