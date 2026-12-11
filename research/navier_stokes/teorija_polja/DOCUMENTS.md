@@ -70,3 +70,16 @@ Središnji puni PDF 2.8 i izvorni 2.6 nisu mijenjani. FT29-A01 CI SUCCESS i norm
 - [GND21](findings/FT30-GND21-second-picard-filtered-error.md): lokalni DRNAS_FT30_GND21_second_picard.zip, 32791 bytes, 23 stavke, CRC PASS, SHA256 a416784d8039eaa5e6edeb85e6bd43590d0f5f2099368e6f2b66bd2daf4680f0; racionalne ograde, četiri arhivske i dvije nove DNS kontrole, kod i audit. Binarni GitHub prijenos nije izvršen.
 
 - [GND22](findings/FT30-GND22-R3-second-reference.md): lokalni DRNAS_FT30_GND22_R3_second_reference.zip, 161368 bytes, CRC PASS, SHA256 221920fa06928cb165919a1f47bcc3abe014325ff4405e9dfc004fb1e12a726b; racionalni H i norme, egzaktna konvolucijska reprezentacija, 4 certifikacijska izlaza, 6 arhivskih i 1 novi DNS trag, kod i audit. Binarni GitHub prijenos nije izvršen.
+
+
+## FT31-B–G — lokalne reprodukcijske arhive i izvorni kod (11.12.2026.)
+Svi ZIP-ovi ponovno provjereni CRC PASS, lokalni audit programi izlaz 0. Broj stavki i SHA256:
+|arhiv|bytes|stavke|SHA256|
+|---|---:|---:|---|
+|DRNAS_FT31B_ponderirani_budzet.zip|20887|5|d41872abec6a782f01955e12e9a2d53a57d520fbe2d9d6375dcfa91b179cb659|
+|DRNAS_FT31C_potpisani_budzet.zip|45321|7|282f0351cade33fe33e59a0324d5fb73071a72238d66d2aba606bb6f47f906a9|
+|DRNAS_FT31D_fiksna_energija.zip|22102|7|f4e9020b43820fbb2e8dcb493ea6576e11a3a05e8ec0ad54fb2bd3d108ba36cc|
+|DRNAS_FT31E_obnova_spektralni_budzet.zip|159767|5|1003d271bae999ff9545dc08f9e61d44e0e8130a2cb7ac4da8421faf4a2d02a5|
+|DRNAS_FT31F_helicitet_dvije_obnove.zip|1366059|12|a186158f04c317d3b1ac89eef935fd4b217a3dfec0adae300898c7ed5d6995d1|
+|DRNAS_FT31G_tri_obnove.zip|532275|16|8e5ecd9672bbfb0b89115e9a0b75e44961c6b1dce7ddb621e8357b8c85f4321d|
+[Registar B–F](findings/FT31-B-F-RENEWAL-LEDGER.md), [FT31-G](findings/FT31-G-MULTISCALE-RENEWAL.md), [racionalni checker](evidence/FT31G/certify.py), [DNS](evidence/FT31G/dns.py), [audit](evidence/FT31G/audit.py), [ulaz](evidence/FT31G/candidate.json). G cert.json ponovno izračunat bajt-za-bajt identično, SHA256 946cfafa135dc007e65cc7a400d8d10cac9b8746957199322e117c30f2c317ad. Originalni ZIP-ovi i sirovi tragovi ostaju lokalno isporučeni u razgovoru; nisu binarno preneseni u repo. Glavni PDF 2.8 nije mijenjan. R³ UNKNOWN.
