@@ -126,6 +126,30 @@ jobs:
                   print("-",row,file=f)
           PY
           cat r3-picard-result.json
+      - name: Extend audited R3 horizon without changing initial data
+        run: |
+          set -euo pipefail
+          python research/navier_stokes/teorija_polja/evidence/CORE-FLUID01/r3_horizon.py --out state --seconds 120 > r3-horizon-result.json
+          python - <<'PY'
+          import json, os
+          from fractions import Fraction as Q
+          from pathlib import Path
+          data=json.loads(Path("r3-horizon-result.json").read_text())
+          assert data["continuum_R3"]=="UNKNOWN" and not data["proof_memory_admission"]
+          assert data["status"] in ("PENDING","METHOD_FRONTIER_LOCATED","BOUNDED_HORIZON_CAP_REACHED"),data
+          baseline=data["trials"][0]
+          assert baseline["outcome"]=="CONDITIONAL_ENVELOPE" and Q(baseline["time_covered"])==Q(1,10)
+          assert any(Q(r["target"])>Q(1,10) for r in data["trials"])
+          for row in data["trials"]:
+              if "time_covered" in row:
+                  assert row["audit"]=="EXACT_SCALAR_COMPARISON"
+                  assert Q(row["time_covered"])<=Q(row["target"])
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f:
+              print("\\nAdaptive R3 horizon:",data["status"],file=f)
+              print("Best complete:",data["best_full_target"],file=f)
+              print("Best checked prefix:",data["best_audited_prefix"],file=f)
+          PY
+          cat r3-horizon-result.json
       - name: Discover and audit finite energy renewal lemmas
         run: |
           set -euo pipefail
@@ -154,6 +178,7 @@ jobs:
             state/fluid_references/
             state/fluid_summary.json
             state/r3_picard_summary.json
+            state/r3_horizon_summary.json
             state/autolemma_summary.json
           if-no-files-found: error
           retention-days: 30
@@ -166,5 +191,6 @@ jobs:
             result.json
             fluid-result.json
             r3-picard-result.json
+            r3-horizon-result.json
             autolemma-result.json
           if-no-files-found: warn
