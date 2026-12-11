@@ -33,3 +33,20 @@ B_adv+C_adv = 2ν Σ_ij ∫ (∂i n · ∂j n) ∂i v_j dx
  - 2<Q(Sn),Q((v·∇)n)> - <n,((w·∇)S)n>.
  
 Dokaz: <n,J_adv n>=0; integracija po dijelovima daje 2<S n,(v·∇)n>=-<n,((v·∇)S)n>. U produktu dviju projekcija pojavljuje se korekcija -2<Q(Sn),Q((v·∇)n)>. Viskozni dio dobiva se integracijom po dijelovima i div v=0. C_adv koristi u, pa v-u=w ostavlja posljednji član. U periodičkom Galerkinu dodatno pratiti učinak spektralnog rezanja; ne koristiti kontinuumski identitet kao diskretni certifikat bez korekcije. U lineariziranom režimu w→0 uz kontrolirane gradijente nestaje posljednji član, ali ne nužno projekcijska korekcija ili deformacija gradijenta perturbacije. Ovo je egzaktno pregrupiranje, ne zatvoren zakon predvidljivosti. Sljedeća dijagnostika: kvantificirati korekciju P i gradijentni viskozni član na prostorno konvergiranim poljima.
+
+## LERAY-02 — razlika tlaka i protuprimjer potpisu (11.12.2026)
+Za div u=div w=0 vrijedi div((u·∇)w)=div((w·∇)u)=Σij ∂i u_j ∂j w_i. Stoga Q((u·∇)w)=Q((w·∇)u) za Q=I-P, uz odgovarajuće rubne uvjete. ∇(p_v-p_u)=-2Q((u·∇)w)-Q((w·∇)w).
+Za n=w/||w||₂, normalizirani tlak π=(p_v-p_u)/||w||₂; ukupna projekcijska korekcija u A+B u odnosu na neprojicirane H,J iznosi -2<Q(Sn),Q((v·∇)n+(n·∇)u)>=2<Q(Sn),∇π>. U Galerkinu uključiti i odbačene solenoidalne modove.
+ 
+PROTU PRIMJER univerzalnom predznaku: na [0,2π]^3 s prostornim prosjekom u=(0,sin x,0), n=√(2/5)(1,-2,0)sin(2x+y), w=εn. Oba su solenoidalna, ||n||₂=1, (w·∇)n=0. Za ne-normalizirani n, Sn=c cos x sin(2x+y), c=(-1,1/2,0), (u·∇)n=d sin x cos(2x+y), d=(1,-2,0). Modovi q+=(3,1,0), q-=(1,1,0); inner product Q(Sn),Q(adv) = [(q+·c)(q+·d)/|q+|²-(q-·c)(q-·d)/|q-|²]/8=-1/16. Normalizacijom -1/40. Zato -2<Q(Sn),Q(adv)>=+1/20. Točno za glatki periodički početni podatak; ne tvrditi protuprimjer globalnoj regularnosti niti R³ konačnoenergetskom slučaju.
+ 
+NUMERIČKI PILOT: prethodni TG/ABC generator, RK4, T=2, uzorci 0,.5,1,1.5,2. Sedam pokusa: TG ν=.04 N=16,24,32 dt=.025 i N=24 dt=.0125; TG ν=.01 N=24,32 dt=.025; ABC ν=.01 N=24 dt=.025. Na dvostrukoj mreži rekonstruirani puni kvadratni produkti bez aliasinga. Razdvojeni puni Q, odbačeni P, filtriranje C_adv i povratni w·∇S. Maks. apsolutni defekt spojenog transportnog identiteta 1.46e-16; A+B projekcijski identitet 3.33e-16.
+ 
+| N | ν | B_adv+C_adv | visk-grad | Q korekcija | odbačeni P | C_adv rezanje | feedback |
+|---|---|---|---|---|---|---|---|
+|24|.04|-.47527033|-.14865092|-.30401726|.01178333|-.03438242|-3.0604e-6|
+|32|.04|-.50160715|-.18384974|-.31299754|.00240540|-.00716197|-3.2997e-6|
+|24|.01|-.82607351|-.05815563|-.82840277|.46689356|-.40638357|-2.5097e-5|
+|32|.01|-1.09720465|-.11549079|-1.06384819|.22692162|-.14475201|-3.5276e-5|
+ 
+Zaključak: Q korekcija negativna u ovim pilotima, ali nema univerzalnog negativnog predznaka. Prostorna konvergencija nije dovoljna (TG ν=.01 posebno); diskretni defekt nije dokaz kontinuumske točnosti. Vremensko polovljenje N=24 ν=.04 mijenja ukupni spojeni član za 2.51e-8 pri t=2. Sirovi podaci lokalno, nisu učitani ovim commitom. Sljedeća uska meta: geometrijski kut gradijentnih polja Q(Sn) i Q((v·∇)n), uvjet predznaka kroz obnovu i odnos s pozitivnim A, bez pretpostavke univerzalnog prigušenja. Opći kritični budžet osnovnog toka ostaje otvoren.
