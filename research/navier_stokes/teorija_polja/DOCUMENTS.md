@@ -17,3 +17,5 @@ Svaka buduća verzija dobiva vlastiti manifest, SHA256, izvor, datum i zaseban s
 
 ## Provjera arhiva 15–24
 Na 11.12.2026. lokalne datoteke FINE15–INTERFACE24 (deset ZIP-ova) ponovno su hashirane. SHA256 svih deset odgovaraju izvornim #291 zapisima. To potvrđuje identitet arhiva u ovom razgovoru, ne numeričku ispravnost svih sadržaja. ZIP-ovi i sinteza 2.7 nisu preneseni u GitHub ovom integracijom; za ponovnu analizu treba dohvatiti njihove stvarne bajtove iz razgovora ili Library ako su ondje pohranjeni.
+
+- **2.8-A1, FT28-AUDIT01 (11.12.2026.)**: [znanstveni izvor i audit](findings/FT28-AUDIT01.md). Lokalno izrađen PDF DRNAS_Sinteza_2_8_A1_FT28_obrat_2026-12-11.pdf, 3 str., SHA256 32bb7bda18a6e93a8c1f1073652b370248c60e65bb24111315217ecada37e449. Reprodukcijski ZIP SHA256 912d4d5471ebece44d24ef1bd587fedc45bdbd33743353cdbd89a39119a29d33. Dostupni kao datoteke u razgovoru; prvi Library upload odbijen, binarni GitHub prijenos nije izvršen. Središnji puni PDF ostaje 2.8. Izvorni CI artefakti i SHA u zapisu.
