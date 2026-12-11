@@ -45,3 +45,7 @@ Središnji puni PDF 2.8 i izvorni 2.6 nisu mijenjani. FT29-A01 CI SUCCESS i norm
 - [GND13](findings/FT30-GND13-rational-moving-response.md): lokalni DRNAS_FT30_GND13_rational_moving_response.zip, 13792 bytes, CRC PASS, SHA256 d836f98d2fce55a058d05b2b03080e49ab126ad24dfe4734c53b73f8b86c88f0; racionalni checker, dva certifikata, DNS kod i tragovi, audit i logovi. Nije binarno prenesen u repo. Ispravljen prepis SHA256 GND12 ZIP-a prema stvarnim lokalnim bajtovima.
 
 - [GND14](findings/FT30-GND14-amplitude-viscosity.md): lokalni DRNAS_FT30_GND14_amplitude_viscosity.zip, 63711 bytes, CRC PASS, SHA256 c739098b1454ef53ba6a82f049bff630b98649e87c408a0969a641aa4d3fd246; racionalni provjerivač, 11 certifikata, DNS kod i tri DNS JSON-a, audit i logovi. Binarni GitHub prijenos nije izvršen.
+
+
+## Paralelna paketna kampanja A3–A22 (11.12.2026.)
+[Objedinjeni registar](findings/A3-A22-R3-CONTRACTION-LEDGER.md), [A22](findings/A22-R3-UNIFORM-GRADIENT.md). Lokalni ZIP DRNAS_A3_A22_reprodukcija.zip, 478502 bytes, 88 stavki, CRC PASS, SHA256 fb40b2bc922a41580fa103fe97a19aa18889c2149c362eaa866406147efc5e1e. Isporučen u razgovoru, ne binarno prenesen u GitHub. Priloženi PDF DRNAS_Sinteza_R3_amplitudni_prag.pdf SHA256 140639ec029e7917c36f1277ae027b5e9bb06574dde172870802fa538d1f8a22 i DRNAS_Sinteza_2_8_GND11_CRITICAL(1).pdf SHA256 39c9c29466ab86ce06006a6d9f96eb0504112cafa38b552c87d19a7c0383afd2, dostupni u razgovoru, nisu ovim zapisom uploadani. GND11-CRITICAL #360 zaseban otvoren PR pri očitanju. Glavni puni PDF 2.8 ostaje netaknut.
