@@ -37,3 +37,5 @@ U ovom ciklusu ponovno su izračunati SHA256 i CRC svih sedam ranijih lokalnih F
 Središnji puni PDF 2.8 i izvorni 2.6 nisu mijenjani. FT29-A01 CI SUCCESS i normalan merge #357 potvrđeni naknadno.
 
 - [GND10](findings/FT30-GND10-full-adaptive-response.md): lokalni DRNAS_FT30_GND10_full_adaptive.zip, 192009 bytes, 27 stavki, CRC PASS, SHA256 2040389048c2799e77d6f9cef3e744ad28a0bb7298d2835a4a53dcfdab164bd1. Osam JSON/NPZ parova, kod, audit i logovi; binarni prijenos u GitHub nije izvršen. Puni PDF 2.8 očuvan.
+
+- [GND11](findings/FT30-GND11-viscous-residual.md): lokalni DRNAS_FT30_GND11_viscous_residual.zip, 135582 bytes, CRC PASS, SHA256 9a7ca28677f734985c7ef3b671455c733088942966d4db4f1a943066018c498f; kod i šest JSON/NPZ parova, koristi izvorne GND10 NPZ. Binarni GitHub prijenos nije izvršen.
