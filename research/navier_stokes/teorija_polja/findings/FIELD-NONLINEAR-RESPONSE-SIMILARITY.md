@@ -1,0 +1,13 @@
+# FIELD — vrijeme nelinearnog odziva nakon lokalizirane pobude (11.12.2026.)
+
+Šest novih lokalnih periodičkih 3D Fourier-Galerkin RK4 proračuna, strogi 2/3 rez, L=12, R=1.5, početno mirovanje, f=A g(x/R), usmjerena glatka kompaktna radijalna bump sila. Sila aktivna cijeli konačni promatrani interval T=1.2 ili .6; razlikuje se od prethodne pobude trajanja .2. Jedinična gustoća, nenulti srednji impuls zadržan. Rad pobude konačan, ne jednak među slučajevima.
+
+Linearni Stokesov odziv v(t)=∫_0^t exp(ν(t-s)Δ)P f ds, d=||u-v||₂/||v||₂. Prvi uzorkovani prelazak d=.05, ne intervalni certifikat: N32, A2, ν=.08, dt=.01 (.57,.58); dt=.02 (.56,.58); N48 dt=.02 (.56,.58). N32 A8 ν=.08 dt=.01 (.27,.28); A2 ν=.16 dt=.02 (.62,.64); A8 ν=.16 dt=.01 (.28,.29). Za d=.10 redom N32 fine (.84,.85), A8 ν=.08 (.39,.40), A2 ν=.16 (.98,1.00), A8 ν=.16 (.42,.43).
+
+Egzaktna redukcija: x=R ξ, u=√(AR) U, t=√(R/A) θ, Pi=AR³/ν². Bezdimenzionalna viskoznost Pi^(-1/2). Za fiksnu geometriju, početno mirovanje, odgovarajući vremenski profil sile i relativni prag η, t_η=√(R/A) Φ_η(Pi,geometrija,profil). Φ nije određena dimenzijskom analizom. Egzaktna NS sličnost pri fiksnoj prostornoj domeni u_s(x,t)=s u(x,st), p_s=s² p(x,st), ν_s=sν, f_s(x,t)=s² f(x,st). Za s=2 i N32, svih 61 usklađenih vremenskih uzoraka d, NL/force, visc/force, lokalnih d te E, work, loss i energija ljuski podijeljenih s 4 podudaraju se bit-po-bit. Ovo je kontrola skaliranja istog diskretnog sustava, ne neovisna potvrda nepoznatog univerzalnog zakona.
+
+Iz Taylorova razvoja, a=P f, u−v=−t³ P(a·∇a)/3+O(t⁴), d=t²||P(a·∇a)||₂/(3||a||₂)+O(t³). Predikcija vremena za .05: N32 A2 .51722943, A8 .25861472, N48 A2 .50770117; bez certificiranog ostatka. Na N48 osnovnoj konfiguraciji prvi lokalni d=.05 u prostornim ljuskama 0–1.5,1.5–2.25,2.25–3,3–3.75,3.75–4.5,4.5–5.25,≥5.25: (.58,.60),(.48,.50),(.56,.58),(.64,.66),(.74,.76),(.80,.82),(.88,.90). Minimalne periodičke udaljenosti, ne materijalni paketi, nije brzina propagacije. Neposredno oko izvora nije monotono. Mali nazivnici daleko od izvora mogu pojačati relativni signal.
+
+Najveći globalni bilančni defekt normiran konačnim radom sile <4.3e−9. Prostorna kontrola samo osnovni N32/48; bez domenske konvergencije, native Corea ili R³ certifikata. Sljedeće fiksni konačni impuls, isti predani rad pri promjeni trajanja i geometrije; pratiti apsolutni energetski prag i nelinearno odstupanje odvojeno. Privatni dokumenti nisu preneseni.
+
+Lokalni reprodukcijski ZIP DRNAS_vrijeme_odziva.zip SHA256 816b2c3e0dab6dcd9d028e731deb493fa9324f57a6e3e9567da6d6bc531351de, CRC PASS, response.py, README.md, šest JSON tragova. ZIP nije binarno prenesen u repozitorij. Nema izmjene runtimea, rasporeda ili dokazne memorije. Opći R³ UNKNOWN.
