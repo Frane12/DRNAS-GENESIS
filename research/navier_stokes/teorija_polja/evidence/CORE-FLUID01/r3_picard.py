@@ -28,6 +28,7 @@ GEOMETRY=(((0,0,0),(1,0,0),Q(1)),
           ((1,0,0),(0,1,0),Q(1)),
           ((0,1,1),(0,0,1),Q(3,2)))
 GRID=10**12
+MAX_ORDER=4
 
 def ceil_sqrt(x):
     v=x*GRID**2
@@ -62,10 +63,10 @@ def moment_upper(power):
     if power%2==0:return moment_even(power)
     return ceil_sqrt(moment_even(power-1)*moment_even(power+1))
 
-def heat_bounds(amp):
+def heat_bounds(amp,count=MAX_ORDER+2):
     # |k x a| <= |k| |a|, heat multiplier <=1, triangle over centers.
     return [[sum((amp*ceil_sqrt(Q(sum(x*x for x in axis)))*moment_upper(j+1)/sigma**(j+1)
-                  for _,axis,sigma in GEOMETRY),Q(0))] for j in range(4)]
+                  for _,axis,sigma in GEOMETRY),Q(0))] for j in range(count)]
 
 def conv_norm(a,b,j):
     # chi^j of P div(a tensor b) <= sum binomial*(chi^i a)*(chi^(j+1-i) b)
@@ -73,7 +74,7 @@ def conv_norm(a,b,j):
     return add(*(scale(mul(a[i],b[j+1-i]),Q(comb(j+1,i))) for i in range(j+2)))
 
 def families(amp):
-    p0=heat_bounds(amp)
+    p0=heat_bounds(amp,4)
     d1=[integ(conv_norm(p0,p0,j)) for j in range(3)]
     p1=[add(p0[j],d1[j]) for j in range(3)]
     d2=[integ(add(conv_norm(p0,d1,j),conv_norm(d1,p0,j),conv_norm(d1,d1,j))) for j in range(2)]
@@ -91,17 +92,59 @@ def families(amp):
     assert f2==add(scale(mul(p1[0],d2[0]),Q(2)),mul(d2[0],d2[0]))
     return [(p0,f0),(p1,f1),(p2,f2)]
 
+def higher_family(amp,order):
+    """Positive full-space majorant recursion; never replace the actual PDE.
+    
+    d_n=p_n-p_(n-1); d_(n+1) is the heat integral of
+    B(p_(n-1),d_n)+B(d_n,p_(n-1))+B(d_n,d_n).
+    Each new order consumes one available derivative.
+    """
+    if not 1<=order<=MAX_ORDER:raise ValueError('Unsupported Picard order')
+    previous=heat_bounds(amp,order+2)
+    difference=[integ(conv_norm(previous,previous,j)) for j in range(order+1)]
+    current=[add(previous[j],difference[j]) for j in range(order+1)]
+    for n in range(1,order):
+        next_difference=[integ(add(conv_norm(previous,difference,j),
+                         conv_norm(difference,previous,j),
+                         conv_norm(difference,difference,j)))
+                         for j in range(order+1-n)]
+        # Each successive difference vanishes to one higher time order.
+        if any(any(poly[:n+1]) for poly in next_difference):
+            raise ValueError('Incorrect Picard time order')
+        previous,current,difference=current,[add(current[j],next_difference[j])
+                                  for j in range(len(next_difference))],next_difference
+    f=add(conv_norm(previous,difference,-1),conv_norm(difference,previous,-1),
+          conv_norm(difference,difference,-1))
+    # Separate direct scalar product check for the critical residual.
+    if f!=add(scale(mul(previous[0],difference[0]),Q(2)),mul(difference[0],difference[0])):
+        raise ValueError('Critical residual polynomial mismatch')
+    if any(f[:order]):raise ValueError('Residual has wrong time order')
+    return current,f
+
+def fold_local(p,h,max_degree=8):
+    # For 0<=theta<=1 and i>8, theta**i <= theta**8.
+    # Preserve the first eight coefficients and add ALL high terms to degree 8.
+    # No Fourier or residual truncation: this is an upward polynomial envelope.
+    values=[x*h**i for i,x in enumerate(p)]
+    if len(values)>max_degree+1:
+        values=values[:max_degree]+[sum(values[max_degree:],Q(0))]
+    if any(v<0 for v in values):raise ValueError('Nonpositive majorant')
+    grid=10**30
+    return [str(Q(-(-x.numerator*grid//x.denominator),grid)) for x in values]
+
 def task_for(amp,order):
-    if amp not in AMPLITUDES or order not in (0,1,2):raise ValueError('Unregistered trial')
-    p,f=families(amp)[order]
+    if amp not in AMPLITUDES or type(order) is not int or not 0<=order<=MAX_ORDER:raise ValueError('Unregistered trial')
+    if order<=2:
+        p,f=families(amp)[order]
+        if order:
+            generic,other=higher_family(amp,order)
+            if p[:2]!=generic[:2] or f!=other:
+                raise ValueError('Recursive majorant disagrees with original formulas')
+    else:
+        p,f=higher_family(amp,order)
     # t=T theta; convert every polynomial coefficient, never sampled norms.
-    def local(p):
-        # Bound each coefficient upward on a fixed grid: bounded input strings,
-        # exact nonnegative polynomial domination on theta in [0,1].
-        grid=10**30
-        def up(x):return Q(-(-x.numerator*grid//x.denominator),grid)
-        return [str(up(x*T**i)) for i,x in enumerate(p)]
-    identity=dict(family='R3-GAUSS-PICARD-03',amp=str(amp),order=order,
+    def local(p):return fold_local(p,T)
+    identity=dict(family='R3-GAUSS-PICARD-04',amp=str(amp),order=order,
                   nu=str(NU),T=str(T),geometry=str(GEOMETRY),
                   generator=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
     task=dict(kind='ns_residual',viscosity=str(NU),initial_error='0',
@@ -114,7 +157,7 @@ def task_for(amp,order):
 
 def run(out,seconds):
     budget=Budget(seconds);controller=Controller(out)
-    family={'id':'R3-GAUSS-PICARD-03','generator':hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
+    family={'id':'R3-GAUSS-PICARD-04','generator':hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
     summary=dict(family=family,continuum_R3='UNKNOWN',proof_memory_admission=False,
                  scope='Full-space analytic majorants for three fixed Gaussian families; scalar implication conditional on PDE/norm premises.',
                  trials=[],status='PENDING')
@@ -122,7 +165,11 @@ def run(out,seconds):
         if checkpoint is None:
             summary['status']='ANOTHER_WORKER';return summary
         for amp in AMPLITUDES:
-            for order in (0,1,2):
+            for order in range(MAX_ORDER+1):
+                # Preserve the original panel; escalate only if it cannot close T.
+                if order>2 and any(row['amp']==str(amp) and row['outcome']=='CONDITIONAL_ENVELOPE'
+                                   for row in summary['trials']):
+                    break
                 try:
                     task=task_for(amp,order)
                     receipt=controller.run(task,budget.child(min(15,budget.left())))
@@ -141,16 +188,26 @@ def run(out,seconds):
                                                   task_sha256=digest(task),audit=checked['audit']))
                 except TimeoutError:
                     break
-            else:
-                continue
-            break
+            # Stop the outer loop only when the shared budget is exhausted.
+            try:budget.left()
+            except TimeoutError:break
         summary['selection']=[]
         for amp in AMPLITUDES:
             rows=[r for r in summary['trials'] if r['amp']==str(amp) and 'time_covered' in r]
             if rows:
                 best=max(rows,key=lambda r:(Q(r['time_covered']),-Q(r['error_upper']),-r['order']))
                 summary['selection'].append(best)
-        summary['status']='PORTFOLIO_EVALUATED' if len(summary['trials'])==9 and all('time_covered' in r for r in summary['trials']) else 'PENDING'
+        complete=True
+        for amp in AMPLITUDES:
+            rows=[r for r in summary['trials'] if r['amp']==str(amp)]
+            if not all('time_covered' in r for r in rows) or not {0,1,2}<={r['order'] for r in rows}:
+                complete=False
+            elif not any(r['outcome']=='CONDITIONAL_ENVELOPE' for r in rows) and max(r['order'] for r in rows)<MAX_ORDER:
+                complete=False
+        summary['status']='PORTFOLIO_EVALUATED' if complete else 'PENDING'
+        summary['next_action']='EXTEND_HORIZON_WITH_SAME_INITIAL_DATA' if complete and all(
+            r['outcome']=='CONDITIONAL_ENVELOPE' for r in summary['selection']) else 'SHARPEN_MAJORANT_OR_RESUME'
+        summary['max_order']=MAX_ORDER
         save(checkpoint,summary)
     return summary
 
