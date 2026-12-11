@@ -30,3 +30,5 @@ Izvorni zapisi #291, kopirani bez mijenjanja njihova sadržaja; ne predstavljaju
 - [GND08](FT30-GND08-local-response-envelope.md) — lokalna rezidualna ograda i kontinuirani segmentni interval, 13 pokretanja; plivajući kandidati za certifikate.
 - [GND09](FT30-GND09-adaptive-response.md) — jednostrana deformacija, segmentirani i adaptivni rezidual; osam pokretanja, 8112 uzoraka, 19/23 odziva na obje mreže s kandidatom gornje granice.
 Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju ponavljanja i preklapanje, ne predstavljaju neovisne eksperimente. DNS i plivajuće kontrole nisu egzaktni certifikati. Globalna regularnost R³ UNKNOWN.
+
+- [GND09-R](FT30-GND09-full-residual-response.md) — zasebna racionalna dopuna paralelnog GND09; puni neodrezani T³ rezidual, filtrirani odziv amplitude 1% Taylor–Green u (.075,.085). Bez ponovljene DNS. R³ UNKNOWN.
