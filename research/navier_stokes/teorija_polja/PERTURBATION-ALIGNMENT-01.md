@@ -50,3 +50,18 @@ NUMERIČKI PILOT: prethodni TG/ABC generator, RK4, T=2, uzorci 0,.5,1,1.5,2. Sed
 |32|.01|-1.09720465|-.11549079|-1.06384819|.22692162|-.14475201|-3.5276e-5|
  
 Zaključak: Q korekcija negativna u ovim pilotima, ali nema univerzalnog negativnog predznaka. Prostorna konvergencija nije dovoljna (TG ν=.01 posebno); diskretni defekt nije dokaz kontinuumske točnosti. Vremensko polovljenje N=24 ν=.04 mijenja ukupni spojeni član za 2.51e-8 pri t=2. Sirovi podaci lokalno, nisu učitani ovim commitom. Sljedeća uska meta: geometrijski kut gradijentnih polja Q(Sn) i Q((v·∇)n), uvjet predznaka kroz obnovu i odnos s pozitivnim A, bez pretpostavke univerzalnog prigušenja. Opći kritični budžet osnovnog toka ostaje otvoren.
+
+## LERAY-03 — egzaktna kvadratna ograda projekcijske korekcije
+11.12.2026. | EGZAKTNI IDENTITET uz glatkoću; NUMERIČKI PILOT.
+X=Q(Sn), Y=Q(Ωn), Z=Q((w·∇)n). Iz LERAY-02 slijedi Q((v·∇)n)=X+Y+Z. Normalizirani gradijent razlike tlaka je -2(X+Y)-Z. Ukupna projekcijska korekcija u A+B (ne cjelokupni učinak tlaka) iznosi Pi_p=-2<X,2X+2Y+Z>=||Y+Z/2||²-||2X+Y+Z/2||². Posljedično Pi_p≤||Y+Z/2||²; u tangentnom režimu Z=0, Pi_p≤||Q(Ωn)||²≤||ω||∞²/4 za ||n||₂=1. Zadnja ograda koristi ||Ω||op=|ω|/2, nije apriorna kontrola osnovnog toka. Za sam transport Pi_adv=0.5||Y+Z||²-2||X+(Y+Z)/2||². Predznak oba člana ovisi o geometriji; prethodni egzaktni protuprimjer ostaje važeći. Nema općeg negativnog predznaka.
+ 
+Reprodukcija: isti TG/ABC generator i solver kao LERAY-02, dvostruka mreža za pun Q, RK4 T=2. Šest dovršenih pokusa. Pri t=2:
+| N | ν | geometrija | dt | pozitivni kvadrat | negativni kvadrat | Pi_p | g' |
+|---|---|---|---|---|---|---|---|
+|24|.04|TG|.025|.32395727|.93199745|-.60804018|-.19009170|
+|32|.04|TG|.025|.32921857|.95521972|-.62600115|-.19421599|
+|24|.01|TG|.025|1.21480047|2.87163371|-1.65683324|.14400851|
+|32|.01|TG|.025|1.36604092|3.49377737|-2.12773645|.13590783|
+|24|.01|ABC|.025|.08408500|.27274226|-.18865726|.05638933|
+|24|.04|TG|.0125|.32395725|.93199742|-.60804017|-.19009167|
+30 vremenskih uzoraka: maksimalni L² defekt Q identiteta 8.92e-16, apsolutni defekt obje kvadratne bilance 2.22e-16. Sve uzorkovane Pi_p negativne; nije univerzalni zaključak. U TG ν=.01 Pi_p negativna i g'>0, dakle samo ovaj član nije dovoljan za obrat. Prostorna razlika Pi_p N24→32 pri t=2 (nazivnik N32) 2.87% za ν=.04 i 22.13% za ν=.01, ne prolazi prag 2%. Polovljenje dt za N24 ν=.04: apsolutna razlika Pi_p 1.03e-8 pri t=2. N40 nije dovršen u ovom izvršenju. Kôd i sirovi podaci lokalno, nisu učitani ovim commitom. Sljedeća meta: usporediti pozitivni kvadrat s preostalim članovima g', posebno A, uz prostornu konvergenciju kroz obnovu. Ne širiti na nove prediktore prije toga. Nije dokaz R³ regularnosti.
