@@ -1,0 +1,159 @@
+{
+  "schema_version": "1.0",
+  "action": "execute",
+  "user_message": "Provjeri uvjetni certifikat vremenskog obrata stope globalne enstrofije uz kontrolu Taylorova ostatka.",
+  "summary": "Egzaktne racionalne implikacije za predznak na krajevima intervala; kontinuirani NS ostatak ostaje otvoren.",
+  "assumptions": [
+    "F=Z', na glatkom intervalu [t0,t0+h]. m≥1 je normalizirana stroga margina; svaka pozitivna margina može se skalirati.",
+    "p=F(t0)+h F'(t0), r=F(t0+h)-p, e≥|r|; ako |F''|≤M na cijelom intervalu, e=M h²/2 je dopušten.",
+    "F0≥m, p≤−e−m. Za zasebno vrijeme linearnog korijena Froot=rroot, |rroot|≤eroot; ta relaksirana algebra ne zahtijeva realizaciju u NS."
+  ],
+  "task": {
+    "kind": "research_campaign",
+    "objective": "Potvrditi strogu promjenu predznaka i falsificirati tvrdnju da linearni korijen bez ograde određuje znak stvarne stope.",
+    "premises": [
+      {
+        "a": {
+          "m": -1
+        },
+        "sense": "<=",
+        "b": -1
+      },
+      {
+        "a": {
+          "f0": -1,
+          "m": 1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "e": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "p": 1,
+          "e": 1,
+          "m": 1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "r": 1,
+          "e": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "r": -1,
+          "e": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "f1": 1,
+          "p": -1,
+          "r": -1
+        },
+        "sense": "=",
+        "b": 0
+      },
+      {
+        "a": {
+          "eroot": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "rroot": 1,
+          "eroot": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "rroot": -1,
+          "eroot": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "froot": 1,
+          "rroot": -1
+        },
+        "sense": "=",
+        "b": 0
+      }
+    ],
+    "obligations": [
+      {
+        "id": "positive_start",
+        "after": {},
+        "conclusion": {
+          "a": {
+            "f0": -1,
+            "m": 1
+          },
+          "sense": "<=",
+          "b": 0
+        }
+      },
+      {
+        "id": "negative_end",
+        "after": {},
+        "conclusion": {
+          "a": {
+            "f1": 1,
+            "m": 1
+          },
+          "sense": "<=",
+          "b": 0
+        }
+      },
+      {
+        "id": "linear_root_nonpositive",
+        "after": {},
+        "conclusion": {
+          "a": {
+            "froot": 1
+          },
+          "sense": "<=",
+          "b": 0
+        }
+      },
+      {
+        "id": "linear_root_nonnegative",
+        "after": {},
+        "conclusion": {
+          "a": {
+            "froot": -1
+          },
+          "sense": "<=",
+          "b": 0
+        }
+      },
+      {
+        "id": "continuum_remainder",
+        "after": {
+          "negative_end": "IMPLICATION_PROVED"
+        },
+        "question": "Iz pune NS evolucije, ne iz budućih uzoraka, izvesti nezavisnu lokalnu ogradu sup|F''| i certificirati interval obrata. Kontinuitet jamči barem jedan korijen pri strogom različitom predznaku; jedinstvenost zahtijeva dodatnu monotonost. R3 i lokalni materijalni obrat ostaju otvoreni."
+      }
+    ]
+  }
+}
