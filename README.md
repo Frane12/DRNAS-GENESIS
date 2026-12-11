@@ -10,7 +10,10 @@ Projekt Frane Drnas · DRNAS Scientific Library
 
 DRNAS istražuje kako deformacija, tlak i viskoznost određuju rast vrtložnosti i razmjenu energije između materijalnih područja. Svaku novu predikciju uspoređujemo s vremenskom evolucijom pune nelinearne 3D Navier–Stokesove jednadžbe na unaprijed određenim početnim poljima. Bilježimo i promašaje, horizont prognoze te osjetljivost na mrežu, vremenski korak i domenu.
 
-**Glavni radni dokument je objedinjena sinteza 2.8.** Obuhvaća predikcije na novim 3D putanjama, pokretne materijalne volumene i provjeru aproksimacije slobodnog prostora. Sljedeći prioritet je iz jednadžbe predvidjeti trajanje promjene stope vrtložnosti kroz obrat i obnovu, uz zasebno praćenje tlaka, istezanja i viskoznosti.
+**Glavni radni dokument je objedinjena sinteza 2.8.**
+
+[Trajno središte teorije: nalaz, status i nastavak](research/navier_stokes/teorija_polja/README.md) · [Kontrolna točka](research/navier_stokes/teorija_polja/STATUS.md)
+ Obuhvaća predikcije na novim 3D putanjama, pokretne materijalne volumene i provjeru aproksimacije slobodnog prostora. Sljedeći prioritet je iz jednadžbe predvidjeti trajanje promjene stope vrtložnosti kroz obrat i obnovu, uz zasebno praćenje tlaka, istezanja i viskoznosti.
 
 [Sinteza 2.8 (PDF)](research/navier_stokes/teorija_polja/DRNAS_Sinteza_2_8_predikcije_3DNS.pdf) · [Pokusi, kôd i sirovi podaci](research/navier_stokes/teorija_polja/DRNAS_3DNS_pokusi_i_podaci.zip) · [Polazna sinteza 2.6](research/navier_stokes/teorija_polja/DRNAS_Objedinjena_sinteza_teorije_fluida_2_6.pdf)
 

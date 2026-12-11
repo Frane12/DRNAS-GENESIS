@@ -1,0 +1,73 @@
+{
+  "reference": "2.0",
+  "source_commit": "c0bb67bafe9037df071107e42b66cb2c81922b2d",
+  "inventory_blob": "e9956e429ea46406301d2e5e05b1867e69126447",
+  "scope": "Supplement, no admission or overwrite",
+  "entries": [
+    {
+      "id": "FT2-117",
+      "classification": "definition of PDE residual",
+      "analytic": "definition",
+      "simulation": "not applicable as a definition; FR14-01 tests its curl in a Galerkin field"
+    },
+    {
+      "id": "FT2-118",
+      "classification": "differentiated identity",
+      "analytic": "derived by commutator of D_t with gradient",
+      "simulation": "NEPOTPUNO",
+      "evidence": "FR14-02 skew part only"
+    },
+    {
+      "id": "FT2-119a",
+      "parent": "FT2-119",
+      "classification": "definition of residual acceleration",
+      "analytic": "derived from FT2-092",
+      "simulation": "NEPOTPUNO",
+      "evidence": "FR14-02/03 skew only"
+    },
+    {
+      "id": "FT2-119b",
+      "parent": "FT2-119",
+      "classification": "full acceleration identity",
+      "analytic": "derived on smooth prefix",
+      "simulation": "NEPOTPUNO",
+      "evidence": "prior JOINT12 and ROTATION13; FR14-02 only skew"
+    },
+    {
+      "id": "FR14-01",
+      "parents": [
+        "FT2-117",
+        "FT2-118"
+      ],
+      "classification": "Galerkin curl residual identity",
+      "analytic": "IZVEDENO",
+      "simulation": "NEPOTPUNO",
+      "evidence": "rotation14.json, direct spectral balance, exact controls"
+    },
+    {
+      "id": "FR14-02",
+      "parents": [
+        "FT2-092",
+        "FT2-094",
+        "FT2-119a"
+      ],
+      "classification": "skew contraction balance",
+      "analytic": "IZVEDENO",
+      "simulation": "NEPOTPUNO",
+      "evidence": "rotation14.json and samples_*.npz; independent FFT and matrix reconstruction"
+    },
+    {
+      "id": "FR14-03",
+      "parents": [
+        "FR14-02",
+        "FR13-03"
+      ],
+      "classification": "pointwise bound",
+      "analytic": "IZVEDENO",
+      "simulation": "NEPOTPUNO",
+      "evidence": "zero excess, samples_*.npz; no DNS convergence"
+    }
+  ],
+  "native_core": "NOT_RUN",
+  "continuum_R3": "UNKNOWN"
+}

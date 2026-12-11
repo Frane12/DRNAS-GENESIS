@@ -1,0 +1,7 @@
+# FIELD-FINE17
+
+Izvor: https://github.com/Frane12/DRNAS-GENESIS/issues/291#issuecomment-7612502986
+Datum: 2026-12-11T06:45:11Z
+
+### FIELD-FINE17 — faktorizacija B i lokalna obnova
+Stvarni nastavak FINE16 iz N96 t=1.0, ν=.04, 64 iste oznake. Integrirajući faktor RK4; H'=AH, B=HHᵀ/tr(HHᵀ), egzaktno ekvivalentno jednadžbi B. Izravno B na dt=.01 gubi SPD pri 1.12 (−5.98e−9); faktor na istom polju +1.063e−7. dt=.02 faktor nestabilan (Q rep .99654), negativna kontrola sačuvana. N96 dt=.01 do 1.12 i dt=.005 do 1.065, relativni L2 W 1.357e−5. Upareni restart oba iz N96 t=1.1: N96 dt=.01 do 1.23 i N128 dt=.005 do 1.12 (timeout). Na 1.12 W rel razlika 8.55e−5, Wdot .001585 (miješana promjena mreže/dt). N96 t=1–1.23: W +396.81%, E −9.809%, Z −12.168%; integrali Js 3.2791, Jo 10.2419, Jc 178.2715, ΔW 191.6725, trapezni defekt .11995. Prosječni W još raste. 14 raw +→−, 11 raw −→+, 3 puna slijeda; jedan na numeričkom šumu (~1e−27), isključen. Oznake 160 i 416 gotovo identične (ne nezavisne), maksimum [1.09,1.10], minimum [1.19,1.20], W 30.1174→26.1528→27.7023. Kasno samo N96. Nema punog tlačno-projekcijskog audita, nezavisnog audita, native Core niti globalnog dokaza; R³ UNKNOWN. Reproducibilni lokalni ZIP DRNAS_FIELD_FINE17.zip SHA256 671f727b1dd6e7df5fb3c1f8bd15b07bab8f5614b27662bfff531a2fda7edc31 (u razgovoru, nije uploadan na GitHub). Sljedeće: upariti kasnu lokalnu obnovu na finijoj mreži i odvojiti konvergenciju dt, zatim potpisani tlačno-viskozni audit tih oznaka. Main i raspored nedirnuti.
