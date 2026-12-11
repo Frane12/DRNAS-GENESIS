@@ -4,7 +4,7 @@
   "user_message": "Provjeri uvjetni certifikat vremenskog obrata stope globalne enstrofije uz kontrolu Taylorova ostatka.",
   "summary": "Egzaktne racionalne implikacije za predznak na krajevima intervala; kontinuirani NS ostatak ostaje otvoren.",
   "assumptions": [
-    "F=Z', na glatkom intervalu [t0,t0+h]. m≥1 je normalizirana stroga margina; svaka pozitivna margina može se skalirati.",
+    "F=Z', na glatkom intervalu [t0,t0+h]. m≥0 u homogenom racionalnom modelu; stroga fizička primjena zahtijeva zasebno m>0. Degenerirani m=0 ne certificira promjenu predznaka.",
     "p=F(t0)+h F'(t0), r=F(t0+h)-p, e≥|r|; ako |F''|≤M na cijelom intervalu, e=M h²/2 je dopušten.",
     "F0≥m, p≤−e−m. Za zasebno vrijeme linearnog korijena Froot=rroot, |rroot|≤eroot; ta relaksirana algebra ne zahtijeva realizaciju u NS."
   ],
@@ -17,7 +17,7 @@
           "m": -1
         },
         "sense": "<=",
-        "b": -1
+        "b": 0
       },
       {
         "a": {
@@ -152,7 +152,7 @@
         "after": {
           "negative_end": "IMPLICATION_PROVED"
         },
-        "question": "Iz pune NS evolucije, ne iz budućih uzoraka, izvesti nezavisnu lokalnu ogradu sup|F''| i certificirati interval obrata. Kontinuitet jamči barem jedan korijen pri strogom različitom predznaku; jedinstvenost zahtijeva dodatnu monotonost. R3 i lokalni materijalni obrat ostaju otvoreni."
+        "question": "Iz pune NS evolucije, ne iz budućih uzoraka, izvesti nezavisnu lokalnu ogradu sup|F''| i certificirati interval obrata uz m>0. Kontinuitet jamči barem jedan korijen pri strogom različitom predznaku; jedinstvenost zahtijeva dodatnu monotonost. R3 i lokalni materijalni obrat ostaju otvoreni."
       }
     ]
   }
