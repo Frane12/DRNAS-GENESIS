@@ -1,0 +1,100 @@
+name: CORE EXIT01 paired radial capacity
+on:
+  pull_request:
+    paths:
+      - 'research/navier_stokes/teorija_polja/evidence/CORE-EXIT01/**'
+      - '.github/workflows/core-exit01.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python research/navier_stokes/teorija_polja/evidence/CORE-EXIT01/exit_audit.py --regen
+      - uses: actions/upload-artifact@v4
+        with:
+          name: core-exit01-exact
+          path: |
+            research/navier_stokes/teorija_polja/evidence/CORE-EXIT01/exit_results.json
+            research/navier_stokes/teorija_polja/evidence/CORE-EXIT01/native_task.json
+  core:
+    runs-on: ubuntu-24.04
+    needs: exact
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r runtime/requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: core-exit01-exact
+          path: evidence
+      - name: Native Core paired self / mixed comparison and independent replay
+        env:
+          PYTHONPATH: runtime/core
+        run: |
+          python - <<'PY'
+          from integration.controller import Controller
+          from integration.runtime import Budget
+          from integration.ns_residual_audit import audit
+          from fractions import Fraction as Q
+          from pathlib import Path
+          import json
+          task=json.loads(Path("evidence/native_task.json").read_text())
+          receipt=Controller(Path("state")).run(task,Budget(180))
+          result=receipt["ns_residual"]
+          cert=json.loads((Path(receipt["work"])/"residual_certificate.json").read_text())
+          checked=audit(task,cert,Budget(120))
+          for k in ("time_covered","error_upper","integrated_gradient_upper"):
+              assert checked[k]==result[k]
+          assert not receipt.get("verified_claims") and checked["continuum_R3"]=="UNKNOWN"
+          summary={"native_outcome":result["outcome"],"time_covered":checked["time_covered"],"original_error_upper":str(Q(200,77)*Q(checked["error_upper"])),"original_integrated_gradient_upper":str(Q(200,77)*Q(checked["integrated_gradient_upper"])),"continuum_R3":"UNKNOWN"}
+          Path("core_result.json").write_text(json.dumps(summary,indent=2))
+          print(summary)
+          assert Q(checked["time_covered"])==Q(2,5)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: core-exit01-native
+          path: |
+            core_result.json
+            state/
+          if-no-files-found: warn
+  pdf:
+    runs-on: ubuntu-24.04
+    needs: exact
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install reportlab pypdf pymupdf
+      - uses: actions/download-artifact@v4
+        with:
+          name: core-exit01-exact
+          path: evidence
+      - name: Append verified research to preserved 2.8 PDF
+        run: |
+          root=research/navier_stokes/teorija_polja
+          test "$(git hash-object "$root/DRNAS_Sinteza_2_8_predikcije_3DNS.pdf")" = e68f1c2dadea37d0b63f65a6d8e8c34344e12c90
+          python "$root/evidence/CORE-EXIT01/build_successor.py" --results evidence/exit_results.json --base "$root/DRNAS_Sinteza_2_8_predikcije_3DNS.pdf" --output pdf
+      - uses: actions/upload-artifact@v4
+        with:
+          name: drnas-2-8-exit01-pdf
+          path: pdf/

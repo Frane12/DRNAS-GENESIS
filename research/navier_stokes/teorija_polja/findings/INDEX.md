@@ -73,3 +73,8 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 ## FT31-B–G — ponderirani kritični budžet i višestruka obnova (11.12.2026.)
 - [FT31-B–F registar](FT31-B-F-RENEWAL-LEDGER.md) — ponderirani Ψ/Φ kriteriji, dinamička negativna kontrola s fiksnom energijom, spektralna varijanca, helicitet i dva egzaktno ograđena porasta u posebnoj T³ klasi. Svi pripadni lokalni auditi ponovno PASS, bez novih DNS.
 - [FT31-G](FT31-G-MULTISCALE-RENEWAL.md) — konačan budžet obnova fiksne relativne veličine u egzaktnoj posmičnoj klasi, tri porasta u kontinuiranom T³ rješenju (7/7 strogih racionalnih usporedbi; identičan ponovni izračun), četiri DNS traga/698 uzoraka, treća faza perturbiranog toka nedovršena. N64 visokofrekvencijski rep G .31722; prostorna konvergencija NIJE uspostavljena. R³ UNKNOWN.
+
+## CORE-FLUID03, CORE-FLUID06 i CORE-EXIT01 — 11.12.2026.
+- [CORE-FLUID03 audit](CORE-FLUID03-ANGULAR-RENEWAL-AUDIT.md) — oštra konačna lema za obnovu, kutno-radijalna majoranta; PR #368 spojen, exact CI 48793970797 SUCCESS.
+- [CORE-FLUID06](CORE-FLUID06-HEAT-SYMMETRIC.md) — toplinski faktor i simetrizacija; PR #370 spojen, exact i native CI 48796488354 SUCCESS; stvarni native T=.4, X≤.04997755178277019. Lokalni racionalni prefiks .4865, bez općeg R³ dokaza.
+- [CORE-EXIT01](CORE-EXIT01-PAIRED-RADIAL.md) — odvajanje kvadratne i miješane konstante, radijalna egzaktna ograda za posebnu globalnu klasu; 17.600 ćelija, 1.946 ponovnih racionalnih provjera segmenata, 19.44% manja ograda na istom prefiksu. Nova CI provjera i kumulativni PDF odvojeni; R³ UNKNOWN za proizvoljne podatke.
