@@ -21,7 +21,7 @@ def run(n,dt,nu,case,end,out):
     def hess(u): return -u[:,None,None]*K[None,:,None]*K[None,None,:]
     def rhs(u): return proj(ft(cross(inv(u),inv(curl(u)))))-nu*k2*u
     def tangent(u,v):
-        return proj(ft(cross(inv(v),inv(curl(u)))+cross(inv(u),inv(curl(v))))-nu*k2*v
+        return proj(ft(cross(inv(v),inv(curl(u)))+cross(inv(u),inv(curl(v)))))-nu*k2*v
     x,y,z=np.meshgrid(*(np.arange(n)*2*np.pi/n,)*3,indexing="ij")
     if case=="tg":
         U=proj(ft(np.array([np.sin(x)*np.cos(y)*np.cos(z),-np.cos(x)*np.sin(y)*np.cos(z),np.zeros_like(x)])))
