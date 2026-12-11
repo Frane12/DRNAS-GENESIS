@@ -66,3 +66,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 
 - [CORE-FLUID01](CORE-FLUID01.md) — Core 0.41.23: izvršivi kritični rezidual, provjera checkpointa, nastavak i zastoj, 5 reproduciranih referenci i 3 nove DNS kontrole; uvjetni skalarni zaključci, R³ UNKNOWN.
 - [GND21 — drugi Picardov član i filtrirana pogreška](FT30-GND21-second-picard-filtered-error.md) — puni neperiodički Duhamelov identitet i racionalna ograda filtrirane pogreške drugog iterata; 12 evaluacija, četiri arhivske i dvije nove periodičke kontrole. Nije novi certifikat odziva na R³.
+
+- [GND22 — kontrolirani drugi Picardov centar](FT30-GND22-R3-second-reference.md) — racionalna solenoidalna aproksimacija unutarnjeg Leraya, pooštreni puni rezidual i dva obostrana R³ certifikata za A=.5; najbolji (.0145,.0205). Četiri evaluacije, 246 segmenata, jedna nova i šest arhivskih DNS kontrola. A=1 gornji kraj ostaje otvoren.
