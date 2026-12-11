@@ -1,0 +1,28 @@
+# FT30-GND10 — segmentirani puni rezidual na nesimetričnom polju
+11.12.2026. | nastavak FT30-GND09 i zasebnog GND09-R. Analitički identitet + plivajuće evaluacije ograde prema punom periodičkom PDE-u; nisu egzaktni intervalni certifikati. R³ UNKNOWN.
+
+## 1. Analitika
+P je puni Lerayev projektor, Q ortogonalni simetrični Fourierov rez koji komutira s P, Δ. Referenca p je solenoidalni polinom u prostoru Q, po segmentima kontinuiran u vremenu. Puni rezidual R=p_t-P(p×curl p)-νΔp, R_Q=p_t-QP(p×curl p)-νΔp, R_perp=-(I-Q)P(p×curl p). Egzaktno ||R||₂²=||R_Q||₂²+||R_perp||₂²; isto vrijedi za svaki vremenski polinomni koeficijent R_k. Za glatko rješenje punog neforsiranog NS na T³ relativna energijska bilanca iz GND09-R vrijedi bez cutoffa. Za Leray–Hopfovo rješenje uz glatki test p vrijedi odgovarajuća nejednakost. Uz S≥max(0,sup λmax(-sym∇p)), na segmentu duljine h:
+r_next = exp(S h)[r_old+Σ sqrt(||(R_Q)_k||₂²+||(R_perp)_k||₂²) h^(k+1)/(k+1)].
+Uz početnu ogradu ||u-p||₂ i kontinuitet p na spojevima, vrijedi induktivno bez resetiranja pogreške. Ako referenca skače, mora se dodati norma skoka. Puni rezidual ima jedinicu ubrzanja; r je brzina pri normaliziranoj L² normi na T³. Za Gaussov filtar ℓ=.3 koristimo sve-modne gornje konstante C0=14.361 i C1=58.628 iz GND09-R. Putanja z i kontinuirana ograda q preuzete iz GND08/GND09. Ne zamjenjivati C_j konačnom sumom Q kada se kontrolira puni PDE. Analitička metoda uvjetuje valjanu gornju evaluaciju svih normi i početne pogreške. FFT, eksponencijali, normalizacija početnog polja, svojstvene vrijednosti i ostali računi ovdje nisu intervalno zaokruženi; stoga ne tvrdi se da su dobiveni brojevi egzaktni certifikati. Nije dokaz glatkoće ni uniformnosti u ℓ→0.
+
+## 2. Stvarni pokusi
+Novi seed 20261214, početni modovi |k_i|≤2, solenoidalna projekcija, normalizirani ||u0||₂=1. Periodički nelinearni Fourier-Galerkin RK4, strogi 2/3 rez. Prognoza iz početnog stanja, polinom reda4, maksimalni segment .025, jednostrana ograda deformacije GND09. Puni kvadratni produkt na 2N paddingu (frekvencije produkta <2N/3<N), puni P; zasebna usporedba zadržanog produkta s Galerkin konvolucijom prolazi toleranciju 1e-10 puta max(1,norma produkta) za svaki koeficijent i segment. Referentni segment nastavlja iz vlastitog kraja; budući RK4 služi isključivo evaluaciji. 24 čestice seed42 prate filtriranu brzinu, q0≥.2, ℓ=.3, ν=.08, H=.1. Logaritamski prag η=.01 (nije isti kao GND09 η=.1 niti GND09-R točan relativni prag 1%). Izlaz .005, RK4 .0025; vremenska kontrola .0025/.00125. Nema novog neovisnog viskoznog ili skalnog sweepa. Adaptivni budžet novog doprinosa r je 1e-4; nije ukupni budžet pogreške.
+
+| N | način | dt izlaza | r(H) | medijan eps(H) | gornji kraj/opaženi |
+|---:|---|---:|---:|---:|---:|
+|16|samo Q, fiksno|.005|5.36609e-7|.0132561|21/23|
+|16|puni, fiksno|.005|.00557683|.527482|6/23|
+|24|samo Q, fiksno|.005|9.10061e-7|.0128631|22/23|
+|24|puni, fiksno|.005|.000344131|.0419647|20/23|
+|24|puni, adaptivno|.005|.000324868|.0399986|20/23|
+|32|puni, fiksno|.005|8.14177e-6|.0132143|22/23|
+|32|puni, adaptivno|.005|8.14177e-6|.0132143|22/23|
+|32|puni, adaptivno|.0025|8.14177e-6|.00622498|22/23|
+
+Osam završena pokusa, 4512 krajnjih uzoraka uključujući ponavljanja (3504 s punim rezidualom), 0 povreda plivajućih intervala uz toleranciju 1e-10. Svaki opaženi prvi uzorkovani odziv s kandidatom gornjeg kraja leži u numeričkom intervalu; to nije dokaz prvog događaja pravog PDE rješenja. N24 adaptivni segmenti .025,.025,.025,.01,.015; N32 četiri .025. N16 adaptivni postupak zaustavljen jer minimalni korak nije prošao budžet; fiksna kontrola izvršena bez zahtjeva budžeta. Ovo je eksplicitan neuspjeh adaptivnosti na gruboj mreži. Odbačeni modovi povećavaju r na N16 više od 10^4 puta. N32 adaptivni/fiksni rezultati identični, ne dva nezavisna eksperimenta. Prostorna usporedba N24/N32 na zajedničkim uzorcima: max razlika q_RK4 .000271497, MAE 8.70163e-6; vremenska N32 max 6.13025e-11, MAE 5.95888e-12; max razlika q_ref 6.76481e-12. Medijan završne ograde q pri prepolovljenom koraku smanjen ~2.12 puta, r nepromijenjen, pa je ograda putanje važna. Opaženi odzivi nisu nezavisni; svi na istom novom početnom polju. Puna prostorna konvergencija i egzaktno računsko certificiranje nisu zatvoreni.
+
+## 3. Paralelni rad i reprodukcija
+Pregledani main STATUS i zadnji PR-ovi. GND09-R #359 run 48770752797 završio: exact SUCCESS, core FAILURE (Core naredba završila kodom 1 prije provjere očekivanih ishoda; razlog nije utvrđen iz loga). Ne tvrdi se da je cijeli CI prošao. Ne ponavljati egzaktni posao bez potrebe, pregledati njegov core.json (artifact 16516557365) prije korekcije. #358 je zaseban ACTIVE20. Ovaj nalaz ne mijenja njihove grane, runtime, dokazni ledger, glavni PDF ili raspored. Nije pokrenut zaseban native Core za GND10.
+Lokalni paket DRNAS_FT30_GND10_full_adaptive.zip, 192009 bytes, 27 stavki, CRC PASS, SHA256 2040389048c2799e77d6f9cef3e744ad28a0bb7298d2835a4a53dcfdab164bd1. full_adaptive.py, osam JSON/NPZ parova, audit.json i logovi uključujući neuspjeli adaptivni N16. Reproducirati OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python full_adaptive.py 32 .08 random .3 .1 4 .025 --sharp --adaptive --full; GND_DT=.0025 za vremensku kontrolu; bez --adaptive za fiksnu i bez --full za Q kontrolu, N=16/24/32. Binarni ZIP lokalno isporučen, nije prenesen u GitHub.
+Sljedeće: intervalno/racionalno verificirati nesimetrični primjer s punim rezidualom, pooštriti putanju višerednim segmentom i iskoristiti viskoznost za težinsku kontrolu odbačenih modova (H^-1 rezidual), potom nove neovisne seedove, ν i ℓ. R³ UNKNOWN.
