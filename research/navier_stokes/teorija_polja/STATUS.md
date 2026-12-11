@@ -24,3 +24,5 @@ Na istom neforsiranom periodičkom NS restartu t=1.20, nu=.04, N96, dvije susjed
 
 ## Nastavak FT28-A02 — 11.12.2026.
 [FT28-A02](findings/FT28-A02.md) daje lokalnu rezidualnu ogradu ||u-p||₂ i kubnu ogradu pogreške F, ne ovisnu o budućim snimkama. Lokalno 4 racionalna računa: N24 strogo F(.145)<0 i F(.155)>0, N24/N32 F(.2)>0. Arhivske vrijednosti #353 ponovno provjerene bez nove DNS. N32 uski interval lokalno nedovršen, N48 NOT_RUN; CI predviđen za oba kraja na 24/32/48. Slučajno polje h=.1/.2 daje pregrubu plivajuću ogradu; sljedeće adaptivni restart i materijalni beta iz postojećih arhiva, zatim puni kontinuumski rezidual. Ne duplicirati #352/#353. Native novi NOT_RUN, R³ UNKNOWN.
+
+CI dopuna FT28-A02: [48750949957](https://github.com/Frane12/DRNAS-GENESIS/actions/runs/48750949957) 6/6 SUCCESS, logovi svih šest poslova pročitani, egzaktno oba kraja na 24³/32³/48³; svaka ima barem jedan obrat u (.145,.155). Prethodni lokalni statusi iznad ostaju povijesni. Sljedeće adaptivni restart iz arhivskih checkpointa, materijalna stopa beta i puni kontinuumski rezidual. R³ UNKNOWN.
