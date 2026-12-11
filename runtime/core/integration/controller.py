@@ -55,6 +55,9 @@ class Controller:
             elif k=='ym':r=research.run(task['module'],work/'research',budget)
             elif k=='ym130_bridge':r=self.bridge(task,work,budget)
             elif k=='portfolio':r=self.portfolio(task,work,budget)
+            elif k=='ns_residual':
+                from .ns_residual import run as run_residual
+                r=run_residual(Controller(self.out),task,work,budget)
             elif k=='ns_lemma':
                 from .ns_lemma import run as run_lemma
                 r=run_lemma(Controller(self.out),task,work,budget)

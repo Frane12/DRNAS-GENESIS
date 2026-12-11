@@ -299,6 +299,9 @@
         },
         {
           "$ref": "#/$defs/nsLemma"
+        },
+        {
+          "$ref": "#/$defs/nsResidual"
         }
       ]
     },
@@ -731,6 +734,169 @@
           "type": "number",
           "exclusiveMinimum": 0,
           "maximum": 600
+        }
+      }
+    },
+    "nsResidual": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "viscosity",
+        "initial_error",
+        "segments",
+        "source",
+        "max_halvings"
+      ],
+      "properties": {
+        "kind": {
+          "const": "ns_residual"
+        },
+        "viscosity": {
+          "oneOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string",
+              "pattern": "^[+-]?[0-9]{1,80}(/[1-9][0-9]{0,79})?$"
+            }
+          ]
+        },
+        "initial_error": {
+          "oneOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string",
+              "pattern": "^[+-]?[0-9]{1,80}(/[1-9][0-9]{0,79})?$"
+            }
+          ]
+        },
+        "max_halvings": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 12
+        },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "sha256",
+            "domain",
+            "norms"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "domain": {
+              "enum": [
+                "R3",
+                "T3",
+                "SCALAR_CONTROL"
+              ]
+            },
+            "norms": {
+              "const": "full_chi_euclidean"
+            }
+          }
+        },
+        "segments": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 128,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "duration",
+              "m2",
+              "f",
+              "g1",
+              "jump"
+            ],
+            "properties": {
+              "duration": {
+                "oneOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^[+-]?[0-9]{1,80}(/[1-9][0-9]{0,79})?$"
+                  }
+                ]
+              },
+              "jump": {
+                "oneOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^[+-]?[0-9]{1,80}(/[1-9][0-9]{0,79})?$"
+                  }
+                ]
+              },
+              "m2": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 9,
+                "items": {
+                  "oneOf": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^[+-]?[0-9]{1,80}(/[1-9][0-9]{0,79})?$"
+                    }
+                  ]
+                }
+              },
+              "f": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 9,
+                "items": {
+                  "oneOf": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^[+-]?[0-9]{1,80}(/[1-9][0-9]{0,79})?$"
+                    }
+                  ]
+                }
+              },
+              "g1": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 9,
+                "items": {
+                  "oneOf": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^[+-]?[0-9]{1,80}(/[1-9][0-9]{0,79})?$"
+                    }
+                  ]
+                }
+              }
+            }
+          }
         }
       }
     }

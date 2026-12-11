@@ -10,11 +10,17 @@ on:
       - '.github/workflows/ns-lemma-continuation.yml'
       - 'runtime/developer_kit/examples/ns_transfer_obligations.json'
       - 'runtime/core/integration/ns_obligations.py'
+      - 'runtime/core/integration/ns_residual*.py'
+      - 'runtime/developer_kit/examples/ns_fluid_frontier.json'
+      - 'research/navier_stokes/teorija_polja/evidence/CORE-FLUID01/**'
   pull_request:
     paths:
       - '.github/workflows/ns-lemma-continuation.yml'
       - 'runtime/developer_kit/examples/ns_transfer_obligations.json'
       - 'runtime/core/integration/ns_obligations.py'
+      - 'runtime/core/integration/ns_residual*.py'
+      - 'runtime/developer_kit/examples/ns_fluid_frontier.json'
+      - 'research/navier_stokes/teorija_polja/evidence/CORE-FLUID01/**'
   workflow_dispatch:
 
 permissions:
@@ -77,6 +83,23 @@ jobs:
               for node in graph["obligations"]:
                   print("-", node["id"], node["outcome"], node.get("question", ""), file=summary)
           PY
+      - name: Validate critical residual propagation
+        run: python migration/check_ns_residual.py -v
+      - name: Rebuild reference evidence and replay scalar certificates
+        run: python research/navier_stokes/teorija_polja/evidence/CORE-FLUID01/verify_evidence.py --rebuild
+      - name: Continue the fluid residual frontier through Core
+        run: |
+          python research/navier_stokes/teorija_polja/evidence/CORE-FLUID01/continue.py --out state --seconds 240 > fluid-result.json
+          python - <<'PYCODE'
+          import json, os
+          from pathlib import Path
+          data=json.loads(Path("fluid-result.json").read_text())
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+              print("\nFluid residual frontier:", data["status"], file=f)
+              for row in data["cycles"]:
+                  print("- level", row["level"], row["result"].get("outcome"), "T =", row["result"].get("time_covered"), file=f)
+              print("Conditional norm envelopes only; general R3 remains UNKNOWN.", file=f)
+          PYCODE
       - uses: actions/upload-artifact@v4
         if: success() && github.event_name != 'pull_request'
         with:
@@ -85,6 +108,10 @@ jobs:
           path: |
             state/ns_lemmas/
             state/ns_obligations/
+            state/ns_residual/
+            state/fluid_frontier/
+            state/fluid_references/
+            state/fluid_summary.json
           if-no-files-found: error
           retention-days: 30
       - uses: actions/upload-artifact@v4
@@ -92,5 +119,7 @@ jobs:
         with:
           name: ns-lemma-result
           overwrite: true
-          path: result.json
+          path: |
+            result.json
+            fluid-result.json
           if-no-files-found: warn

@@ -24,6 +24,7 @@ def capabilities():
  'nhc_engines':sorted(SUPPORTED),'research_engines':sorted(ENGINES),'ym_modules':[{'id':m['id'],'ym_number':m['ym_number'],'runnable':bool(m['plan'])} for m in modules()],
  'examples':sorted(p.name for folder in ('examples','developer_kit/examples') for p in (ROOT/folder).glob('*.json')),
  'input':'proposal.schema.json','limits':{'input_bytes':MAX_INPUT_BYTES,'seconds_max':600,'max_portfolio_tasks':300},
+ 'ns_residual':{'kind':'ns_residual','scope':'conditional full critical norm envelopes','adaptive_time_steps':True,'resume':'same input and output root','PDE_premises':'separate audit required'},
  'ns_lemma':{'kind':'ns_lemma','domain':'homogeneous rational balance implications','resume':'same input and output root'},
  'navier_stokes':{'version':NS_VERSION,'kind':'navier_stokes','max_modes':MAX_MODES,'max_wave_component':MAX_WAVE,'max_order':3,'methods':NS_METHODS},
  'math':{'operations':list(MATH_ENGINES)},
@@ -79,6 +80,9 @@ def validate_task(t):
   if k=='genesis':require(t['engine'] in SUPPORTED,'No registered NHC verifier: use explicit research mode')
  if k=='ym':require(t.get('module') in {m['id'] for m in modules() if m['plan']},'Exact runnable YM id required')
  if k=='ym130_bridge':require(type(t.get('max_shapes',2)) is int and 1<=t.get('max_shapes',2)<=16,'max_shapes must be 1..16')
+ if k=='ns_residual':
+  from integration.ns_residual_contract import validate as validate_residual
+  validate_residual(t)
  if k=='ns_lemma':
   from integration.ns_lemma import problem
   problem(t)
@@ -118,7 +122,7 @@ def present(r):
   reply='Istraživačko izvođenje je završilo; rezultat nema dokazni status.' if verdict=='RESEARCH_ONLY' else 'Zadatak nije dao potvrđenu tvrdnju. To ne znači da je tvrdnja netočna.'
   claims=[]
  work=Path(r['work']);evidence=[]
- for name in ('request.json','result.json','proof.json','campaign.json'):
+ for name in ('request.json','result.json','proof.json','campaign.json','residual_certificate.json','residual_audit.json'):
   f=work/name
   if f.is_file():evidence.append({'name':name,'sha256':sha(f),'bytes':f.stat().st_size})
  result={'verdict':verdict,'raw_status':status,'claims':claims,'reply_hr':reply,'physical_validation':False,
@@ -127,6 +131,13 @@ def present(r):
  'elapsed_s':r.get('elapsed_s'),'integration_version':r.get('integration_version'),
  'limitations':['Dokaz vrijedi samo za scope i pretpostavke pojedine tvrdnje.','Nije potvrđena empirijska valjanost fizikalnog modela.']}
  if 'symbolic_research' in r:result['symbolic_research']=r['symbolic_research']
+ if 'ns_residual' in r:
+  data=r['ns_residual']
+  messages={'CONDITIONAL_ENVELOPE':'Kritična ograda provjerena je uvjetno na zadane pune norme; PDE pretpostavke i opća regularnost ostaju zasebne obveze.',
+            'BOUND_INSUFFICIENT':'Ograda ne pokriva traženo vrijeme. Sačuvan je provjereni prefiks; to nije dokaz singularnosti.',
+            'IN_PROGRESS':'Drugi radnik već obrađuje isti rezidualni zadatak.',
+            'PENDING':'Rezidualni lanac nije dovršen; spremljeno stanje provjerit će se pri nastavku.'}
+  result.update(ns_residual=data,verdict=data['outcome'],reply_hr=messages.get(data['outcome'],'Postignuta je granica pretrage rezidualnog lanca; opća regularnost ostaje otvorena.'))
  if 'ns_lemma' in r:
   data=r['ns_lemma']
   messages={'IMPLICATION_PROVED':'Iz zadanih bilanci slijedi zadana nejednakost.',
@@ -151,6 +162,8 @@ def handle(proposal,out,memory=None,seconds=60):
  if proposal['action']=='clarify':return dict(base,job_state='AWAITING_INPUT',questions=proposal['questions'],verdict='NOT_RUN',claims=[])
  receipt=Controller(out,memory).run(proposal['task'],Budget(seconds))
  state='FAILED' if receipt.get('reason')=='ERROR' or receipt.get('research_state') in ('ERROR','STAGE_FAILED','MISSING_PRODUCT') else 'TIMED_OUT' if receipt.get('reason')=='GLOBAL_TIMEOUT' or receipt.get('research_state')=='TIMEOUT' else 'COMPLETED'
+ residual=receipt.get('ns_residual',{}).get('outcome')
+ if residual in ('PENDING','IN_PROGRESS'):state='PENDING' if state=='COMPLETED' else state
  outcome=receipt.get('ns_lemma',{}).get('outcome')
  if outcome in ('PENDING','IN_PROGRESS') and state=='COMPLETED':state=outcome
  if receipt.get('autonomy',{}).get('continuation') in ('ANOTHER_WORKER','RETRY_PENDING'):state='PENDING'
