@@ -1,0 +1,198 @@
+{
+  "version": "2.1 draft",
+  "date": "2026-12-11",
+  "base": "c0bb67bafe9037df071107e42b66cb2c81922b2d",
+  "status": "Research supplement; not merged; continuum_R3 UNKNOWN",
+  "notes": "Group IDs, not number of individual formulas. Existing 2.0 register unchanged. Algebraic identities and numerical scope distinguished. Numerical evidence below comes from logged experiments, except ORIENTATION19 and MATERIAL-CONTROL19 executed for this revision. Native Core not run for this revision.",
+  "entries": [
+    {
+      "id": "FT21-01",
+      "topic": "F, det F, B evolution",
+      "status": "EXACT; tested on material trajectories",
+      "evidence": "CLOCKS18",
+      "sources": [
+        "https://github.com/Frane12/DRNAS-GENESIS/issues/291#issuecomment-7605764993"
+      ]
+    },
+    {
+      "id": "FT21-02",
+      "topic": "strain clock and directional diffusion clock",
+      "status": "EXACT definition; passive affine interpretation only",
+      "evidence": "REACTION17/CLOCKS18",
+      "sources": [
+        "https://github.com/Frane12/DRNAS-GENESIS/issues/291#issuecomment-7605458064",
+        "https://github.com/Frane12/DRNAS-GENESIS/issues/291#issuecomment-7605764993"
+      ]
+    },
+    {
+      "id": "FT21-03",
+      "topic": "integrated metric tensor, directional max and trace lower bound",
+      "status": "EXACT algebraic; tensor maximum not yet measured",
+      "evidence": "CLOCKS18 isotropic and instantaneous-max measurements",
+      "sources": [
+        "https://github.com/Frane12/DRNAS-GENESIS/issues/291#issuecomment-7605764993"
+      ]
+    },
+    {
+      "id": "FT21-04",
+      "topic": "material gradient decomposition; differential evolution",
+      "status": "EXACT chain rule; orientation tested, differential time budget OPEN",
+      "evidence": "ORIENTATION19",
+      "sources": []
+    },
+    {
+      "id": "FT21-05",
+      "topic": "material volume energy/enstrophy boundary balances",
+      "status": "EXACT; special exact shear tested; full nonsymmetric 3D OPEN",
+      "evidence": "MATERIAL-CONTROL19",
+      "sources": [
+        "https://github.com/Frane12/DRNAS-GENESIS/issues/291#issuecomment-7605764993"
+      ]
+    },
+    {
+      "id": "FT21-06",
+      "topic": "Piola pullback diffusion",
+      "status": "EXACT; scalar control on non-affine shear; full vector 3D OPEN",
+      "evidence": "MATERIAL-CONTROL19",
+      "sources": []
+    },
+    {
+      "id": "FT21-07",
+      "topic": "pressure source coupling versus antisymmetric energy flux",
+      "status": "EXACT; counterexample to coupling antisymmetry",
+      "evidence": "STRESS-TRANSFER01",
+      "sources": [
+        "https://github.com/Frane12/DRNAS-GENESIS/issues/291#issuecomment-7604798107"
+      ]
+    },
+    {
+      "id": "FT21-08",
+      "topic": "tangent NS response",
+      "status": "EXACT linearization; finite-amplitude scope",
+      "evidence": "RESPONSE05",
+      "sources": [
+        "https://github.com/Frane12/DRNAS-GENESIS/issues/291#issuecomment-7605624805"
+      ]
+    },
+    {
+      "id": "FT21-09",
+      "topic": "response Gram tensor and PSD",
+      "status": "EXACT for fixed tangent solutions, numerical holdout limited",
+      "evidence": "RESPONSE05",
+      "sources": [
+        "https://github.com/Frane12/DRNAS-GENESIS/issues/291#issuecomment-7605624805"
+      ]
+    },
+    {
+      "id": "FT21-10",
+      "topic": "collective local and energy share rate",
+      "status": "EXACT; partition dependence measured",
+      "evidence": "TURNOVER06/REFINEMENT09",
+      "sources": [
+        "https://github.com/Frane12/DRNAS-GENESIS/issues/291#issuecomment-7602384565",
+        "https://github.com/Frane12/DRNAS-GENESIS/issues/291#issuecomment-7604571479"
+      ]
+    },
+    {
+      "id": "FT21-11",
+      "topic": "dissipation/pressure covariance",
+      "status": "EXACT; sign not universal",
+      "evidence": "PRESSURE11",
+      "sources": [
+        "https://github.com/Frane12/DRNAS-GENESIS/issues/291#issuecomment-7604571479"
+      ]
+    },
+    {
+      "id": "FT21-12",
+      "topic": "total viscous share contribution and shear counterexample",
+      "status": "EXACT; numerically tested, universal sign REFUTED",
+      "evidence": "RAYLEIGH13",
+      "sources": [
+        "https://github.com/Frane12/DRNAS-GENESIS/issues/291#issuecomment-7604789424"
+      ]
+    },
+    {
+      "id": "FT21-13",
+      "topic": "Rayleigh variance decomposition",
+      "status": "EXACT; partition invariant sum",
+      "evidence": "RAYLEIGH13",
+      "sources": [
+        "https://github.com/Frane12/DRNAS-GENESIS/issues/291#issuecomment-7604789424"
+      ]
+    },
+    {
+      "id": "FT21-14",
+      "topic": "perpendicular/parallel nonlinear budget and alignment",
+      "status": "EXACT; no independent predictor",
+      "evidence": "NONLINEAR14",
+      "sources": [
+        "https://github.com/Frane12/DRNAS-GENESIS/issues/291#issuecomment-7604930578"
+      ]
+    },
+    {
+      "id": "FT21-15",
+      "topic": "margin and physical pressure derivative",
+      "status": "EXACT; attribution convention specified; independent time bound OPEN",
+      "evidence": "ALIGNMENT15",
+      "sources": [
+        "https://github.com/Frane12/DRNAS-GENESIS/issues/291#issuecomment-7605210471"
+      ]
+    },
+    {
+      "id": "FT21-16",
+      "topic": "critical vorticity moment; stagnation counterexample",
+      "status": "EXACT under stated smoothness/integrability; global bound OPEN",
+      "evidence": "REFINEMENT07/CRITICAL08",
+      "sources": [
+        "https://github.com/Frane12/DRNAS-GENESIS/issues/291#issuecomment-7602422277",
+        "https://github.com/Frane12/DRNAS-GENESIS/issues/291#issuecomment-7602616263"
+      ]
+    }
+  ],
+  "new_evidence": {
+    "orientation19": {
+      "configs": 3,
+      "samples_per_config": 5,
+      "markers": 512,
+      "dt": 0.02,
+      "duration": 0.4,
+      "anchor_N48": {
+        "short_direction_fraction": 0.6470503589252257,
+        "mean_geometric_fraction": 0.4884973420105043,
+        "isotropic_relative_L1": 0.18326624018497076,
+        "satellite_relative_L1_r025": 0.004377562777500778,
+        "satellite_relative_L1_r05": 0.011242026161702088,
+        "tail": 0.015458386320626802
+      },
+      "anchor_N32": {
+        "short_direction_fraction": 0.6417611636714646,
+        "tail": 0.1356214192396917
+      },
+      "seed521_N32": {
+        "short_direction_fraction": 0.4692876680763686,
+        "mean_geometric_fraction": 0.4835382294818761,
+        "isotropic_relative_L1": 0.14654526729368877,
+        "tail": 4.5925147481927725e-7
+      },
+      "max_metric_defect": 2.5579538487363607e-13,
+      "limitations": "Short paired same-anchor replay, cubic interpolation; point samples not volume quadrature; no new dt refinement; geometry and production fractions have different weights."
+    },
+    "material_control19": {
+      "times": [
+        0,
+        0.2,
+        0.6,
+        1.2
+      ],
+      "max_energy_enstrophy_budget_defect": 1.6653345369377348e-15,
+      "max_time_difference_defect": 1.181205133704566e-11,
+      "piola_scalar_fd_errors_t12": [
+        0.000014879230960773704,
+        0.0000037198127212922927,
+        9.299532021112e-7
+      ],
+      "scope": "Exact shear with moving box; scalar test of Piola on non-affine map, not arbitrary 3D material volume."
+    }
+  },
+  "next_priority": "Validate full material boundary balances and gradient evolution on paired 3D trajectories, then causally test perturbation response, then attempt uniform critical bound."
+}
