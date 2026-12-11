@@ -38,3 +38,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - [GND11 — viskozna kontrola reziduala](FT30-GND11-viscous-residual.md) — egzaktna hibridna ograda, šest ponovnih evaluacija na arhivskim DNS tragovima; H^-1 slabiji na kratkim segmentima, minimum ne donosi bitno poboljšanje.
 
 - [GND12 — kubična putanja](FT30-GND12-cubic-path.md) — Hermiteov defekt i kontinuirani prag, četiri evaluacije iz arhivskih DNS; N32 23/23 kandidata, 20.09x manja medijalna ograda, bez egzaktne intervalne aritmetike.
+
+- [GND13 — racionalni odziv pokretne čestice](FT30-GND13-rational-moving-response.md) — puni neodrezani T³ rezidual, novi trodimenzionalni podatak s nenultom nelinearnošću; dvije egzaktne racionalne ograde, uži interval prvog 1% odziva (.0125,.013); tri DNS kontrole. Nije certifikat slučajnog GND10 polja ni R³.
