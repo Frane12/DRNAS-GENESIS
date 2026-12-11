@@ -1,10 +1,14 @@
 # DRNAS — središte teorije polja fluida
 
-Odluka Frane, 11.12.2026.: postojeća mapa research/navier_stokes/teorija_polja je jedino trajno navigacijsko i istraživačko središte za sve cikluse teorije. Prvo čitaj [STATUS.md](STATUS.md), zatim [kronologiju](findings/INDEX.md), [izvorni protokol](v2/README.md) i [registar formula](v2/formula_ledger.json). Izvor 2.0 i prethodne revizije se ne brišu. Aktualna sinteza na mainu: [2.8 — predikcije i 3DNS](DRNAS_Sinteza_2_8_predikcije_3DNS.pdf). Sinteza 2.7 je prethodni objedinjeni radni dokument; nijedna verzija nije dokaz ni zamjena validacijskog protokola.
+Odluka Frane, 11.12.2026.: postojeća mapa research/navier_stokes/teorija_polja je jedino trajno navigacijsko i istraživačko središte za sve cikluse teorije. Prvo čitaj [STATUS.md](STATUS.md), zatim [kronologiju](findings/INDEX.md), [izvorni protokol](v2/README.md) i [registar formula](v2/formula_ledger.json). Izvor 2.0 i prethodne revizije se ne brišu. Aktualna puna sinteza nakon integracijskog PR-a: [2.9 — EXIT04](DRNAS_Sinteza_2_9_EXIT04.pdf), s cjelovitom sintezom 2.8 sačuvanom iza nove dopune. 2.8 ostaje prethodni referentni dokument; nijedna verzija nije dokaz ni zamjena validacijskog protokola.
 
 - [Dokumenti i arhivi](DOCUMENTS.md): točne reference, verzije i dostupnost.
 - [STATUS.md](STATUS.md): točno mjesto nastavka, ulazi, nedostajuće provjere, kriterij opovrgavanja.
-- [findings/](findings/INDEX.md): sačuvani zapisi #291, uključujući negativne kontrole. Numerički rezultati nisu automatski prihvaćeni.
+- [FT31-N integrirani nalaz](findings/FT31-N-ENERGY-POTENTIAL-AND-DYNAMICS.md): povezuje skalarni Core budžet, materijalnu energiju, tlak i parnu geometriju.
+- [FIELD-PAIR-DEFORMATION](findings/FIELD-PAIR-DEFORMATION.md), [FIELD-PAIR-RENEWAL](findings/FIELD-PAIR-RENEWAL.md) i [FIELD-PRESSURE-STRETCH-EVOLUTION](findings/FIELD-PRESSURE-STRETCH-EVOLUTION.md): glavni parni/istezni identiteti, rezultati i otvorene ograde.
+- [FIELD-SCALE-FEEDING-CAPACITY](findings/FIELD-SCALE-FEEDING-CAPACITY.md): kapacitet izravnog spektralnog izvora, fazne kontrole i otvorena dinamika modalnih smjerova.
+- [FIELD-NORMALIZED-RATE-TURN](findings/FIELD-NORMALIZED-RATE-TURN.md): skalno nepromjenjiv kriterij enstrofijskog obrata i njegova periodička provjera.
+- [findings/](findings/INDEX.md): sačuvani zapisi #291 i integrirani nalazi za materijalnu energiju, tlak, istezanje i obnovu parova. Numerički rezultati nisu automatski prihvaćeni.
 - [v2/](v2/README.md): povijesni LaTeX 2.0, izvorna inventura 333 blokova/izraza, sačuvani auditi 10–14. Inventura nije 333 potvrđene formule.
 - [PROTOCOL.md](PROTOCOL.md): pravilo zapisivanja i integracije.
 
@@ -14,5 +18,5 @@ Dokazni ledger [#153](https://github.com/Frane12/DRNAS-GENESIS/issues/153), istr
 
 [Prateći registar dopune 2.7](DOPUNA_2_7_REGISTAR.md) čuva FT27, ACTIVE17/18 i njihove granice. Zasebna kronologija FIELD-10–24 čuva materijalnu geometriju i rubnu energiju. ID-ovi nisu međusobno zamjenjivi. Oba slijeda ostaju u ovoj mapi i moraju se razmotriti prije odabira sljedeće obveze.
 
-## Nastavak kroz Core 0.41.23
-[CORE-FLUID01](findings/CORE-FLUID01.md) povezuje GND11/A23 kritični rezidual s izvršivim nastavkom i zasebnim auditom. Najnoviji GND20/FT31 te otvorene R³ obveze u [planu](evidence/CORE-FLUID01/roadmap.json).
+## Nastavak kroz Core 0.41.24-candidate
+[CORE-FLUID01](findings/CORE-FLUID01.md) povezuje GND11/A23 kritični rezidual s izvršivim nastavkom i zasebnim auditom. Lyapunovov budžet iz prihvaćenih panela, parna geometrija, tlačno istezanje i otvorene R³ obveze u [planu](evidence/CORE-FLUID01/roadmap.json).

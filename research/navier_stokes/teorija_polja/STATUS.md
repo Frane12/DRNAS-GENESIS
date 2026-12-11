@@ -1,5 +1,19 @@
 # Kontrolna točka — 11.12.2026.
 
+## Aktualni presjek i redoslijed nastavka
+
+Polazište ove dopune bio je main SHA `e339c798f222d767b45ac518b64a9aa9566eb865`, s nalazima [parne deformacije](findings/FIELD-PAIR-DEFORMATION.md), [parnih obnova](findings/FIELD-PAIR-RENEWAL.md), [tlačnog istezanja](findings/FIELD-PRESSURE-STRETCH-EVOLUTION.md), [spektralnog napajanja](findings/FIELD-SCALE-FEEDING-CAPACITY.md) i [normaliziranog obrata](findings/FIELD-NORMALIZED-RATE-TURN.md). Aktualni main dodatno uključuje [prostorni doseg tlaka](findings/FIELD-PRESSURE-RADIUS.md), [kvadrupolnu koherenciju bliskog tlaka](findings/FIELD-PRESSURE-COHERENCE.md) i [promjenjivi odziv signala i prijamnika](findings/FIELD-SIGNAL-CAPTURE.md), uz otvorene prostorne i domenske provjere. [Integrirana sinteza 2.9](DRNAS_Sinteza_2_9_EXIT04.pdf) povezuje ranije nalaze s FT31-N/O, materijalnim tlakom i uvjetnim Lyapunovovim izlazom Corea; cjelovita sinteza 2.8 ostaje sačuvana iza dopune.
+
+**Core 0.41.24-candidate:** neovisni racionalni auditor dobiva dodatni `lyapunov_energy_budget` iz već prihvaćenih punih panela. Osnovni prvi-dodirni kriterij i izlaz ostaju isti; auditor ne provjerava PDE provenijenciju panela, ne pokreće DNS i ne prihvaća teorem. Tlačno-vrtložni, parni i modalno-fazni kanali nisu u skalarnoj funkciji i uneseni su kao zasebne otvorene stavke u `roadmap.json`.
+
+**Potvrđeno matematički važno:** tlakni član `B_p = -∫ ω·(Hess p)ω dx` može imati oba predznaka. Lokalizacija daje glatke, konačnoenergijske početne primjere na R³; to isključuje unaprijed pretpostavljen povoljan tlakni predznak, ali nije R³ simulacija ni dokaz regularnosti. Za parove vrijedi egzaktni log-identitet i budžet `C₊`, no konačan uzorak parova nije gornja ograda za `||∇u||∞`.
+
+**Sljedeći prioriteti:** (1) neovisno recenzirati R³ lokalizaciju predznaka i PDE premise; (2) izvesti intervalno certificirani potpisani proračun `Aₛ, Bₚ, νV` i apriorno omeđiti `∫[b]₊dt`; (3) tražiti uniformnu ogradu `C₊`, ne izvoditi je iz globalne L² bilance; (4) zadržati materijalnu plohu i tlačnu linijsku kvadraturu u odvojenom ugovoru; (5) za spektralni rep omeđiti promjenu modalnih smjerova i fazne korelacije kroz vrijeme; (6) omeđiti pozitivan višak χ u viskoznom vremenu τ i jasno odvojiti q_Z=I/G od parnog q=e/ℓ². Globalna regularnost proizvoljnih glatkih podataka na R³ ostaje **UNKNOWN**. Najnoviji spektralni audit pokazuje da kapacitet trenutačnog izravnog izvora nije zatvoreno gašenje, a fazno rekonstruirana polja nisu putanje; CI-kontrolirane evolucije i uniformna ograda modalne reorganizacije i apriorni budžet ∫[χ_turn−1]₊dτ ostaju sljedeći most.
+
+Raniji PR-ovi #372–374 su odvojeni; njihovi raniji zeleni workflowi ne zamjenjuju CI ovog točnog integracijskog heada.
+
+## Arhivirani checkpointi i povijesni operativni zapisi
+
 **Posljednji dokumentirani slijed ove kampanje:** FIELD-INTERFACE24 ([izvor](https://github.com/Frane12/DRNAS-GENESIS/issues/291#issuecomment-7613120470)). Prije izvršenja provjeri novije zapise #291, #153, aktivne PR-ove, stvarne head SHA i CI; ovo nije pretpostavka da nema novijeg rada.
 
 Main je u međuvremenu dobio sintezu 2.8 i pokusni ZIP u commitu b680d9b0aa988ef5861c87daf86393d698e6354e. Prije izbora novog pokusa obvezno pregledati njihove nalaze, novije #291 zapise i aktivne grane. Sljedeća obveza ispod je otvorena u slijedu INTERFACE24, ne tvrdnja da ima prednost nad novijom evidencijom.

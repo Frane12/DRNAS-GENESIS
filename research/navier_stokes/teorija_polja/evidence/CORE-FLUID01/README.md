@@ -1,5 +1,12 @@
 # CORE-FLUID01 reprodukcija
 
+## 0.41.24-candidate
+
+Dodat je neobvezni izlaz `lyapunov_energy_budget` iz već prihvaćenih punih scalarnih panela. On ne mijenja prvi-dodirni kriterij i ne provjerava PDE provenijenciju. Core također ne audita parnu kompresiju, materijalni tlačni rad ni tlačno-vrtložni, modalno-fazni ili normalizirani enstrofijski proračun; predznak tlaka ili lokalne viskozne pretvorbe ne pretpostavlja se.
+
+[Plan otvorenih obveza](roadmap.json). CI na točnom PR headu treba potvrditi kompatibilnost; u ovom integracijskom ciklusu nisu pokrenuti novi Core testovi, scalarni audit ili DNS.
+
+
 [Nalaz, formule, statusi i granice](../../findings/CORE-FLUID01.md).
 
 Iz korijena repozitorija:
