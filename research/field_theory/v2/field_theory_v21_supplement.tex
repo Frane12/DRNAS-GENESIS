@@ -1,0 +1,101 @@
+\newpage
+\section{Dopuna 2.1: materijalni paket kao dio dinamičkog polja}
+\label{sec:field21}
+Ova dopuna čuva osnovu 2.0. Novu građu razdvaja na egzaktne identitete (E), numerički ispitane dijagnostike (N), uvjetne kriterije (U) i otvorene hipoteze (O). Za sve izvodimo glatki neforsirani nestlačivi NS, konstantnu $\nu>0$, periodičke ili dovoljno opadajuće podatke. Dodatna sila zahtijeva zasebne članove. Niti jedan zaključak nije dokaz globalne regularnosti.
+\subsection{Materijalne osi, metrika i dva sata [FT21-01--03]}
+Neka je $X(a,t)$ tok, $F=\nabla_a X$, $g=F^TF$, $C=FF^T$, $B=C/\tr C$, te $K_g=g^{-1}=F^{-1}F^{-T}$. Ne miješati $K_g$ s omjerima kovarijance, niti palinstrofiju s izvornom oznakom $Q$. Vrijedi
+\begin{align}
+\dot X&=u(X,t), &\dot F&=AF, &\det F&=1,\\
+D_tB&=AB+BA^T-2\tr(SB)B,&
+D_t B|_{B=I/3}&=2S/3 .
+\end{align}
+Početna deformacija pri istom $u_0$ ne ovisi izravno o $\nu$. Materijalni kovektor $k=F^{-T}k_0$ zadovoljava $\dot k=-A^Tk$, $(|k|^2)'=-2k^TSk$. Definiramo
+\begin{align}
+\Theta_S&=\int_0^t\|S(X,s)\|_F\,ds,\qquad
+\Theta_\nu(k_0)=\nu\int_0^t |F^{-T}k_0|^2\,ds,\\
+\mathsf T_\nu&=\nu\int_0^t K_g\,ds,\quad
+\Theta_\nu(k_0)=k_0^T\mathsf T_\nu k_0,\qquad
+\frac{\tr\mathsf T_\nu}{3\ell_0^2}\geq\frac{\nu t}{\ell_0^2}.
+\end{align}
+Posljednje slijedi iz pozitivnosti $K_g$, $\det K_g=1$ i AM--GM. $\mathsf T_\nu$ ima dimenziju duljine na kvadrat; $k_0$ ima dimenziju inverzne duljine. Najveći akumulirani smjer je $\lambda_{\max}(\mathsf T_\nu)/\ell_0^2$, ne integral najveće trenutne svojstvene vrijednosti (potonji je gornja ograda). Faktor $\exp(-\Theta_\nu)$ točan je za pasivni ravni val u prostorno afinom toku, a nije opći zakon prigušenja NS vrtložnosti.
+\evidence{\logref{7605458064}{REACTION17} i \logref{7605764993}{CLOCKS18}: 11 i 7 kratkih 3D konfiguracija. Za $\nu=.02,.04,.08$ vremena gubitka 10\% energije .6221,.3256,.1669; vrijeme deformacije .2156,.2205,.2300. Na $48^3$, $\nu=.02$, izotropni sat 1.09679 puta fiksni, integral najjačeg smjera 1.63867 puta fiksni. Korelacija sata i potpisanog viskoznog slabljenja samo .4185 na sidru, .0968 na neovisnom polju. Nema univerzalnog kolapsa.}
+\subsection{Stvarni gradijenti i smjerno djelovanje [FT21-04]}
+Za $\widetilde\omega(a,t)=\omega(X(a,t),t)$ definiramo $D=\nabla_a\widetilde\omega=(\nabla_x\omega)F$. Egzaktno, lančanim pravilom,
+\begin{equation}
+|\nabla_x\omega|_F^2=\tr(DK_gD^T)
+=\sum_{\alpha=1}^3\sigma_\alpha^{-2}|Dv_\alpha|^2 ,
+\end{equation}
+gdje su $\sigma_\alpha$ singularne vrijednosti $F$, a $v_\alpha$ desni singularni vektori. Udio pojedinog smjera je $\sigma_\alpha^{-2}|Dv_\alpha|^2/|\nabla_x\omega|^2$, kada nazivnik nije nula. Ne zamijeniti $D$ fiksnim početnim gradijentom: i on evoluira. Izotropni model $\tr(K_g)|D|^2/3$ samo je aproksimacija, ne točna lokalna disipacija. Analogni identitet vrijedi komponentno za $u$ ili drugi glatki skalar/vektor; fizička disipacija kinetičke energije koristi $2\nu|S|^2$, a ne $|\nabla\omega|^2$.
+\evidence{ORIENTATION19, nova 3D provjera u ovoj dopuni: zajedničko sidro na $32^3/48^3$, neovisni seed521 na $32^3$, $\Delta t=.02$, prozor .4, 512 oznaka i 6 satelita na dva radijusa .025/.05. Na $48^3$ pri kraju sidra najkraća os nosi 64.705\% uzorkovanog zbroja kvadrata gradijenata naspram 48.850\% srednjeg čistog geometrijskog udjela (različito ponderirane dijagnostike). Izotropna aproksimacija ima relativni L1 defekt 18.33\%; neovisna centralna materijalna razlika .4378\% za r=.025. Na seed521 smjerni udio 46.93\% naspram 48.35\% geometrijskog, L1 14.65\%. Maksimalni algebarski defekt smjernog identiteta reda $10^{-13}$. Interpolacija, konačni sateliti, spektralni repovi i nedostatak punog vremenskog finiranja ograničavaju zaključke.}
+\subsection{Materijalni volumen: unutarnji gubitak i rubna razmjena [FT21-05--06]}
+Neka $\mathcal V(t)=X(\mathcal V_0,t)$, $e=|u|^2/2$, $z=|\omega|^2/2$, $E_{\mathcal V}=\int_\mathcal V e$, $Z_{\mathcal V}=\int_\mathcal V z$. Reynoldsov transportni teorem i NS daju
+\begin{align}
+E'_{\mathcal V}&=-\int_{\partial\mathcal V}(pu-2\nu S u)\cdot n\,dA
+                 -2\nu\int_\mathcal V |S|^2\,dx,\\
+Z'_{\mathcal V}&=\int_\mathcal V\omega^TS\omega\,dx
+ +\nu\int_{\partial\mathcal V}\nabla z\cdot n\,dA
+ -\nu\int_\mathcal V|\nabla\omega|^2\,dx .
+\end{align}
+Advekcija je već sadržana u gibanju granice. Za materijalne težine $w_i$ s $D_tw_i=0$, integriranje po dijelovima zamjenjuje rubne članove gradijentima težina. Fiksne prostorne težine imaju dodatni advektivni tok. Za $\det F=1$, Piolina transformacija daje komponentno
+\[
+(\Delta_x\omega)\circ X=\nabla_a\cdot(K_g\nabla_a\widetilde\omega).
+\]
+Zato smjer, prostorna promjena metrike i prostorna promjena vrtložnosti zajedno određuju stvarni viskozni odziv. Geometrijski sat sam ne sadrži rubno napajanje. Lokalni $\nu\,\omega\cdot\Delta\omega$ može biti pozitivan iako je globalna viskozna disipacija negativna. Dokaz nije novi elastični konstitutivni zakon; Newtonov fluid nema neovisnu elastičnu energiju samo zbog odabira materijalnih koordinata.
+\evidence{Egzaktni identiteti iz NS, divergensnog i transportnog teorema; postojeće fiksne particije i uzorkovana materijalna difuzija \logref{7604571479}{REFINEMENT09--11}, \logref{7605764993}{CLOCKS18}. Puna neovisna numerička provjera pokretnih površinskih integrala i Pioline divergencije u neafinoj 3D putanji ostaje obveza; ne označavati je završenom.}
+\subsection{Okolno polje, tlak i vremenski odziv [FT21-07--09]}
+Za $s=\tr(A^2)$, glatku particiju $\sum_i w_i=1$ i periodički tlak srednje vrijednosti nula definiramo $p_i=(-\Delta)^{-1}(w_i s-\langle w_i s\rangle)$. Razlikujemo
+\[
+ C_{ji}=-\int w_j\omega^T(\nabla^2p_i)\omega,\qquad
+ J^p_{ji}=\int p u\cdot(w_i\nabla w_j-w_j\nabla w_i).
+\]
+$C_{ji}$ je atribucija promjeni proizvodnje istezanja, nije tok energije i nije općenito antisimetrična. $J^p_{ji}=-J^p_{ij}$ je jedan od mogućih parovnih rastava tlačnog energetskog toka; ovisi o okviru, težinama i odabranoj referenci tlaka. Za materijalne regije treba upotrijebiti njihove stvarne granice. Tlak u nestlačivom NS dobiva se eliptički iz trenutnog cijelog polja; ne identificirati korelacijski pomak s konačnom brzinom zvuka.
+Za kauzalni odziv na malu solenoidalnu perturbaciju $v_0$ vrijedi tangentni NS:
+\[
+\partial_t v+u\cdot\nabla v+v\cdot\nabla u=-\nabla\pi+\nu\Delta v,\quad \nabla\cdot v=0 .
+\]
+Za tri ili više početnih smjerova $v_i$ matrica lokalnog odziva $\mathsf M_{ij}(t)=\int w\,v_i\cdot v_j$ je PSD i $\frac12 a^T\mathsf M a$ je egzaktna energija linearne kombinacije tangentnih polja za zadanu nenegativnu težinu. Nije zatvorena jednadžba za nelinearni paket. Odziv na konačnu perturbaciju provjeravati uparenim plus/minus putanjama i granicom male amplitude. Bilježiti udaljenost, smjer, početnu amplitudu, vrijeme prvog mjerljivog odziva i prag detekcije. Bez univerzalnog kašnjenja ili propagacijske brzine.
+\evidence{\logref{7604798107}{STRESS-TRANSFER01}: egzaktan protuprimjer antisimetriji $C$, oba predznaka u 3D; \logref{7605624805}{RESPONSE05}: $64^3$, dvije izostavljene orijentacije, tangentna relativna pogreška .000325\%/.000343\% za mali izabrani poremećaj, dijagonalni model 2.389\%/1.612\%. Neovisna generalizacija i vremenska konvergencija ostaju otvorene.}
+\subsection{Kolektivna koncentracija, kovarijance i protuprimjeri [FT21-10--12]}
+U ovom odjeljku $M=\frac12\int|\nabla\omega|^2$, $P=\int\omega^TS\omega$, $q=Z/E$, $V=M/E-q^2$. Koristimo $a_i=E_i/E$, $q_i=Z_i/E_i$, $E_i>0$ i potpunu particiju. Egzaktno
+\begin{align}
+ q'&=\sum_i a_i q_i'+\sum_i(q_i-q)E_i'/E,\\
+ C_D&=-\operatorname{Cov}_a(q_i,d_i),\quad
+ d_i=\frac{2\nu\int w_i |S|^2}{E_i},\\
+ h_i&=\frac{\int w_i\Delta p}{E_i},\quad
+ \ell_i=\frac{\int e\,\Delta w_i}{E_i},\\
+ C_D&=-2\nu\operatorname{Var}_a(q_i)+2\nu\operatorname{Cov}_a(q_i,h_i),\\
+ C_\nu&=-2\nu\operatorname{Var}_a(q_i)+\nu\operatorname{Cov}_a(q_i,h_i+\ell_i).
+\end{align}
+Koristimo $\ell_i$ ovdje samo kao oznaku rubne korekcije dimenzije inverzne duljine na kvadrat, ne radijus. $C_\nu$ je cijeli viskozni dio promjene energetskih udjela, uključujući tok, ne cijeli $q'$. Ni $C_D$ ni $C_\nu$ nemaju univerzalni negativni predznak. Za egzaktni smični tok $u=(e^{-\nu t}\sin y-\frac12 e^{-9\nu t}\sin 3y,0,0)$ i $w_\pm=(1\pm\cos2y)/2$, u $t=0$ dobivamo $C_\nu=512\nu/225>0$ dok $q'=-512\nu/25<0$. Veličine udjela ovise o particiji; ne proglašavati ih neovisnim fizikalnim konstantama.
+\evidence{\logref{7602384565}{TURNOVER06}, \logref{7604571479}{REFINEMENT09--11}, \logref{7604789424}{RAYLEIGH13}: 1650 promatranih kombinacija s $C_\nu<0$ ne opovrgava egzaktni smični protuprimjer. Za 64 paketa nakon jednog preokreta 36/64 lokalnih stopa pozitivno.}
+\subsection{Invarijantna viskozna bilanca i nelinearno poravnanje [FT21-13--15]}
+Postavimo $L=-\Delta u$, $R=L-qu$, $N=u\times\omega$. Uz globalne integrale i $E>0$,
+\begin{align}
+ V&=\frac{\|R\|_2^2}{2E},\qquad q'=P/E-2\nu V,\qquad P=\langle R,N\rangle,\\
+ s_i&=\frac{\int w_i u\cdot L}{2E_i},\qquad
+ v_i=\frac{\int w_i|L|^2}{2E_i}-s_i^2\geq0,\\
+ V&=\sum_i a_i v_i+\operatorname{Var}_a(s_i).
+\end{align}
+Ova ukupna viskozna mjera je neovisna o particiji. Dijelimo $R$ točkasto na $R_\parallel$ prema $u$ (nula gdje $u=0$) i $R_\perp$. Uz $V_{\parallel,\perp}=\|R_{\parallel,\perp}\|^2/(2E)$ i $b=\|N\|^2/(2E)$:
+\[
+q'=\frac{b}{2\nu}-2\nu\left[
+V_\parallel+\frac{\|R_\perp-N/(2\nu)\|^2}{2E}\right].
+\]
+Za $V_\perp b>0$ stvarno poravnanje $\chi=\langle R_\perp,N\rangle/(2E\sqrt{V_\perp b})$ prelazi prag $\nu V/\sqrt{V_\perp b}$ upravo kada $q'$ mijenja znak (ako prijelaz postoji). Ovaj prag je identitet, ne neovisna prognoza. Marginu $m=\nu\|R\|^2-P$ pratimo kroz vrijeme:
+\[
+q'=-m/E,\qquad m'_{\rm tlak}=\int\omega^T(\nabla^2p)\omega.
+\]
+Tlačni član pripada derivaciji $P$ u izrazu istezanja, ne zasebnoj nesolenoidalnoj varijaciji rotacijskog izraza. U potpunoj bilanci oba izraza daju isti rezultat. Integrirati advektivni, tlačni i viskozni doprinos kroz vrijeme, uz diskretni rezidual. Dokazati neovisnu ogradu prije nego se znak $m$ izmjeri iz iste buduće putanje.
+\evidence{\logref{7604930578}{NONLINEAR14}, \logref{7605210471}{ALIGNMENT15}. Cauchy ograde nisu prepoznale 9 opaženih negativnih $q'$. Na jednom preokretu proizvodnja je slabila brže od kočnice. Coreovi afini certifikati su uvjetni, ne PDE dokaz.}
+\subsection{Kritična veličina i granica lokalizacije [FT21-16]}
+$J_{\rm loc}=\sum_i Z_i^2/E_i$ raste pri ugniježđenom usitnjavanju particije, ali može divergirati i kod glatkog smičnog toka u blizini stagnacije; nije Galilejevski invarijantna dijagnostika. Za globalnu analizu zadržati poznatu kritičnu veličinu $\mathcal B=\int|\omega|^{3/2}$. Gdje $w=|\omega|>0$, $\xi=\omega/w$, $\alpha=\xi^TS\xi$, vrijedi uz regularizaciju nula i potrebnu integrabilnost
+\[
+\mathcal B'=\tfrac32\int w^{3/2}\alpha-
+\tfrac{3\nu}{2}\int w^{3/2}|\nabla\xi|^2-
+\tfrac{4\nu}{3}\int|\nabla w^{3/4}|^2 .
+\]
+Uniformna kontrola $\mathcal B$ na $\R^3$ daje kontrolu $\|u\|_3$ putem Biot--Savarta/HLS i poznatog rubnog kriterija nastavka, pod uobičajenim pretpostavkama. Sama konačna energija i $q'$ u nekoliko epizoda to ne dokazuju.
+\evidence{\logref{7602422277}{REFINEMENT07}, \logref{7602616263}{CRITICAL08}: egzaktna smična kontrola i numerička bilanca; pri manjoj viskoznosti opažena ponovna pobuda kritične veličine.}
+\subsection{Protokol sljedećih koraka: fizika u vremenu}
+Prvi prioritet je puna bilanca pokretnih paketa: spremiti $X,F,D,\nabla_a K_g,u,A,\omega,\nabla\omega,\Delta\omega,H,\nabla H,B,G,W$ i površinske tokove. Izmjeriti geometrijsko sužavanje, stvarnu orijentaciju gradijenta, unutarnju disipaciju, dotok izvana i reakciju na kontroliranu perturbaciju, na istim oznakama. Upariti dvije duljine i više viskoznosti, dvije neovisne početne obitelji, finije prostorne i vremenske mreže. Zasebno fiksni laboratorijski okvir, materijalne regije i spektralne skale. Prije prognoze zamrznuti model, odvojiti kalibraciju i neovisne putanje, ne zaključivati uzročnost iz korelacije. Testirati i ponovnu pobudu.
+GENESIS izvodi, NEMESIS traži protuprimjere (glatki smični, poravnati, višeskalni, suprotni predznaci i stagnacija), NHC provjerava identitete i numeričke zapise, Core formalizira uvjetne implikacije. Sve nove relacije moraju dobiti ID, izvod, dimenziju, pretpostavke, stvarnu evidenciju i granicu konvergencije prije statusa numeričke potvrde. Za globalni dokaz preostaje uniformna kritična ograda; $R^3$ ostaje otvoren.
