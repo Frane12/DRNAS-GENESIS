@@ -34,3 +34,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - [GND09-R](FT30-GND09-full-residual-response.md) — zasebna racionalna dopuna paralelnog GND09; puni neodrezani T³ rezidual, filtrirani odziv amplitude 1% Taylor–Green u (.075,.085). Bez ponovljene DNS. R³ UNKNOWN.
 
 - [GND10 — segmentirani puni rezidual](FT30-GND10-full-adaptive-response.md) — novi nesimetrični seed, puni i Q rezidual, osam završenih pokusa i jedan neuspjeli adaptivni N16; 22/23 kandidata na N32, plivajuće ograde, ne egzaktni certifikati.
+
+- [GND11 — viskozna kontrola reziduala](FT30-GND11-viscous-residual.md) — egzaktna hibridna ograda, šest ponovnih evaluacija na arhivskim DNS tragovima; H^-1 slabiji na kratkim segmentima, minimum ne donosi bitno poboljšanje.
