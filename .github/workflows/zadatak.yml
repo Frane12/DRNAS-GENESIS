@@ -12,6 +12,7 @@ on:
       - 'runtime/**'
       - 'research/challenges/**'
       - 'migration/check_task_entrypoint.py'
+      - 'migration/check_ns_residual.py'
       - 'drnas.py'
       - 'research/astro/**'
       - 'research/navier_stokes/lyap_suite/**'
@@ -63,6 +64,8 @@ jobs:
           PY
       - name: Provjeri zajednički ulaz
         run: python migration/check_task_entrypoint.py
+      - name: Provjeri kritične rezidualne ograde
+        run: python migration/check_ns_residual.py -v
       - name: Provjeri Navier–Stokes rutu
         run: python migration/check_navier_stokes.py
       - name: Provjeri LYAP i DRNAS-MATH

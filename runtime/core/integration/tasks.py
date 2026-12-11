@@ -1,6 +1,7 @@
 """The shared task contract for CORE and the conversation bridge."""
 
 FIELDS = {
+    "ns_residual": {"kind", "viscosity", "initial_error", "segments", "source", "max_halvings"},
     "ns_lemma": {"kind", "premises", "conclusion"},
     "symbolic_research": {"kind", "task"},
     "core": {"kind", "source_text", "mode", "memory_only"},

@@ -1,0 +1,47 @@
+{
+  "version": "CORE-FLUID01",
+  "continuum_R3": "UNKNOWN",
+  "proof_admission": false,
+  "items": [
+    {
+      "id": "CRITICAL-RESIDUAL",
+      "status": "IMPLEMENTED_CONDITIONAL",
+      "route": "ns_residual",
+      "next": "Independently audit PDE premises and source norm enclosures"
+    },
+    {
+      "id": "GND11-REFINEMENT",
+      "status": "IMPLEMENTED_METHOD_STAGNATION",
+      "route": "continue.py",
+      "next": "Sharper spatial residual or higher-order reference; no repeated temporal refinement"
+    },
+    {
+      "id": "GND20-R3-ADAPTER",
+      "status": "OPEN_IMPLEMENTATION",
+      "source": "../../findings/FT30-GND20-R3-nonlinear-interval.md",
+      "next": "Preserve integer interval arithmetic, inherited premises, filter scale and full nonperiodic norms"
+    },
+    {
+      "id": "A23-GENERAL-PROFILE",
+      "status": "OPEN_ANALYTIC",
+      "source": "https://github.com/Frane12/DRNAS-GENESIS/pull/362",
+      "next": "Multiple nonperiodic components, nonproportional M2/F, full chi1 control"
+    },
+    {
+      "id": "FT31-BAD-TIMES",
+      "status": "OPEN_ANALYTIC",
+      "source": "../../findings/FT31-CRITICAL-RENEWAL-BUDGET.md",
+      "next": "A priori bad-time critical budget, correct T3 Sobolev constant before numerical comparison"
+    },
+    {
+      "id": "PRESSURE-LOCAL",
+      "status": "OPEN_ANALYTIC",
+      "next": "Signed local pressure work and separation-uniform control; empirical norm factors excluded"
+    },
+    {
+      "id": "ARBITRARY-R3",
+      "status": "OPEN_ANALYTIC",
+      "next": "Uniform continuation for arbitrary smooth finite-energy data; no current certificate"
+    }
+  ]
+}

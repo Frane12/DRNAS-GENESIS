@@ -63,3 +63,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 
 ## FT31 — kritični budžet koncentracije (11.12.2026.)
 - [FT31-CRITICAL-RENEWAL-BUDGET](FT31-CRITICAL-RENEWAL-BUDGET.md) — uvjetne skalno kritične ograde udvostručenja, L²_t L³_x kriterij, razdvojeni izvor Θ_K, negativna kontrola trenutne univerzalne logaritamske ograde pri fiksnim E/G, kritični rep i dovoljan kriterij loših vremena. Arhiv 9/9 pokretanja, 45 uzoraka, reproducibilan audit PASS, prostorna konvergencija NIJE zatvorena. Native Core NOT_RUN, R³ UNKNOWN.
+
+- [CORE-FLUID01](CORE-FLUID01.md) — Core 0.41.23: izvršivi kritični rezidual, provjera checkpointa, nastavak i zastoj, 5 reproduciranih referenci i 3 nove DNS kontrole; uvjetni skalarni zaključci, R³ UNKNOWN.

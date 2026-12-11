@@ -82,3 +82,7 @@ ponovno izvodi zadani graf. Ishod i otvoreno pitanje prikazani su u sažetku pos
 
 Kad običnom autonomnom zadatku zadaš `target_claim`, pomoćne certifikate možeš
 naći u `autonomy.auxiliary_results`. Traženi cilj ostaje otvoren do vlastite potvrde.
+
+## Kritični rezidual fluida (0.41.23)
+
+`kind: ns_residual` propagira točne racionalne skalarne ograde i integral pogreške kroz vrijeme. Zasebni auditor ponovno provjerava lanac i checkpoint; ishod je uvjetan na pune zadane norme, bez automatskog dokaznog admissiona. [Ugovor, noviji izvori, rezultati i otvorene obveze](navier_stokes/teorija_polja/findings/CORE-FLUID01.md). Postojeći workflow sada nastavlja tešku GND11 referencu iz istog početnog podatka, s ograničenim budžetom i detekcijom zastoja. Ne izmišlja nedostajuće analitičke premise.

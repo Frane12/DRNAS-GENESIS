@@ -1,3 +1,9 @@
+## 0.41.23 — adaptivna kritična rezidualna ograda
+
+- Novi zajednički zadatak `ns_residual`: racionalni puni normativni profili, promjenjiva viskozna rezerva, adaptivno dijeljenje vremena, akumulirana pogreška i skok reference.
+- Odvojeni provjerivač ponovno provjerava svaki spremljeni segment; nepotpuna ograda nikad ne znači singularnost. Dokazna memorija i opća R³ tvrdnja ostaju odvojene.
+- Postojeći nastavak NS lema dobiva izvršive rezidualne slučajeve i registar aktualnih analitičkih obveza.
+
 ## 0.41.20 — satni nastavak dokaznih obveza
 
 - Istraživačka kampanja nastavlja graf NS lema na zajedničkim premisama, čuva provjerene skalarne svjedoke i izdvaja otvorenu analitičku obvezu.

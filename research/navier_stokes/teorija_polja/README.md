@@ -13,3 +13,6 @@ Dokazni ledger [#153](https://github.com/Frane12/DRNAS-GENESIS/issues/153), istr
 ## Paralelni nalazi, ista teorija
 
 [Prateći registar dopune 2.7](DOPUNA_2_7_REGISTAR.md) čuva FT27, ACTIVE17/18 i njihove granice. Zasebna kronologija FIELD-10–24 čuva materijalnu geometriju i rubnu energiju. ID-ovi nisu međusobno zamjenjivi. Oba slijeda ostaju u ovoj mapi i moraju se razmotriti prije odabira sljedeće obveze.
+
+## Nastavak kroz Core 0.41.23
+[CORE-FLUID01](findings/CORE-FLUID01.md) povezuje GND11/A23 kritični rezidual s izvršivim nastavkom i zasebnim auditom. Najnoviji GND20/FT31 te otvorene R³ obveze u [planu](evidence/CORE-FLUID01/roadmap.json).

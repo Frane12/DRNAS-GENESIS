@@ -64,3 +64,6 @@ Središnji puni PDF 2.8 i izvorni 2.6 nisu mijenjani. FT29-A01 CI SUCCESS i norm
 
 
 - [FT31](findings/FT31-CRITICAL-RENEWAL-BUDGET.md): dopuna uz 2.8, glavni PDF nije mijenjan. Izvorni DRNAS_FT31_kriticni_rep_pilot.zip (6746 bytes, 5 stavki, CRC PASS, SHA256 7b211746ac1bddc672e34e8dd560ef1d11381698ae9964d22b40f88b2bddaf80) pohranjen u [reverzibilnom Base64 obliku](evidence/FT31/DRNAS_FT31_kriticni_rep_pilot.zip.b64), Git blob c90d4385be1c4216251bff055aad2bed1b4e40bc potvrđen identičan lokalnom kodiranju. [audit.py](evidence/FT31/audit.py) Git blob 21aa7f40e7ceae91358af68a7efbac993790b21d, izvršen lokalno PASS. Iz mape evidence/FT31: python audit.py provjerava dekodirani arhiv, hash i spremljene rezultate; base64 -d DRNAS_FT31_kriticni_rep_pilot.zip.b64 > DRNAS_FT31_kriticni_rep_pilot.zip vraća izvorne bajtove. Nije zaseban binarni ZIP/PDF upload. 9 pokretanja/45 uzoraka; novi DNS NOT_RUN, R³ UNKNOWN.
+
+## CORE-FLUID01 — Core 0.41.23
+[Nalaz](findings/CORE-FLUID01.md), [kod i reprodukcija](evidence/CORE-FLUID01/README.md), [preostale obveze](evidence/CORE-FLUID01/roadmap.json). Tekstualna razvojna dopuna sintezi 2.8, ne novi globalni dokaz.
