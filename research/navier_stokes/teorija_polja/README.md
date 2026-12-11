@@ -9,3 +9,7 @@ Odluka Frane, 11.12.2026.: postojeća mapa research/navier_stokes/teorija_polja 
 - [PROTOCOL.md](PROTOCOL.md): pravilo zapisivanja i integracije.
 
 Dokazni ledger [#153](https://github.com/Frane12/DRNAS-GENESIS/issues/153), istraživački dnevnik [#291](https://github.com/Frane12/DRNAS-GENESIS/issues/291), sinteza [#349](https://github.com/Frane12/DRNAS-GENESIS/pull/349). Globalni R³ UNKNOWN. Nema automatskog admissiona, izmjena solverskog koda ili zaobilaženja integracijskog protokola.
+
+## Paralelni nalazi, ista teorija
+
+[Prateći registar dopune 2.7](DOPUNA_2_7_REGISTAR.md) čuva FT27, ACTIVE17/18 i njihove granice. Zasebna kronologija FIELD-10–24 čuva materijalnu geometriju i rubnu energiju. ID-ovi nisu međusobno zamjenjivi. Oba slijeda ostaju u ovoj mapi i moraju se razmotriti prije odabira sljedeće obveze.

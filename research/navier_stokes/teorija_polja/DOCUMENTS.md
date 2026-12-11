@@ -12,3 +12,8 @@
 - Lokalni ZIP-ovi FINE15–INTERFACE24 i njihove hash vrijednosti navedeni su u [zapisima](findings/INDEX.md). Nisu uploadani na GitHub; dostupnost kroz razgovor/Library treba provjeriti prije reprodukcije. Ne tretirati ime ili hash kao dokaz posjedovanja bajtova.
 
 Svaka buduća verzija dobiva vlastiti manifest, SHA256, izvor, datum i zaseban status stvarne dostupnosti. Stare verzije ostaju.
+
+- [Prateći registar dopune 2.7](DOPUNA_2_7_REGISTAR.md), sačuvan u aktualnoj mapi; zasebni FT27 i ACTIVE nalazi.
+
+## Provjera arhiva 15–24
+Na 11.12.2026. lokalne datoteke FINE15–INTERFACE24 (deset ZIP-ova) ponovno su hashirane. SHA256 svih deset odgovaraju izvornim #291 zapisima. To potvrđuje identitet arhiva u ovom razgovoru, ne numeričku ispravnost svih sadržaja. ZIP-ovi i sinteza 2.7 nisu preneseni u GitHub ovom integracijom; za ponovnu analizu treba dohvatiti njihove stvarne bajtove iz razgovora ili Library ako su ondje pohranjeni.
