@@ -44,3 +44,8 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - [GND14 — amplitudno-viskozni pregled](FT30-GND14-amplitude-viscosity.md) — 11 racionalnih provjera punog periodičkog reziduala na istoj obitelji polja; 10 obostranih intervala, jedan isključen odziv do .1; devet DNS pokretanja, 495 usporedbi bez povrede. Nije R³ niti proizvoljna geometrija.
 
 - [GND15 — geometrija, viskoznost i skala](FT30-GND15-mixed-geometry-scale.md) — 17 racionalnih provjera, 15 obostranih intervala i 2 bez odziva do .1; 15 DNS kontrola (1140 krajnjih usporedbi bez povrede), 5 lokaliziranih periodičkih pokusa i analitički most na R³. Puni R³ certifikat otvoren.
+
+
+## Paralelni slijed A3–A22 (11.12.2026.)
+- [A3–A22: objedinjeni paketno-kontrakcijski registar](A3-A22-R3-CONTRACTION-LEDGER.md) — sačuvani numerički izvještaji, hashovi i uvjetni izvodi, bez admissiona.
+- [A22: uniformna trenutna gradijentna ograda](A22-R3-UNIFORM-GRADIENT.md) — uvjetna r⁴ lokalizacija na R³, Gaussov primjer, četiri periodička 3D pokusa. Globalni R³ UNKNOWN.
