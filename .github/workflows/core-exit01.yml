@@ -73,3 +73,28 @@ jobs:
             core_result.json
             state/
           if-no-files-found: warn
+  pdf:
+    runs-on: ubuntu-24.04
+    needs: exact
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install reportlab pypdf pymupdf
+      - uses: actions/download-artifact@v4
+        with:
+          name: core-exit01-exact
+          path: evidence
+      - name: Append verified research to preserved 2.8 PDF
+        run: |
+          root=research/navier_stokes/teorija_polja
+          test "$(git hash-object "$root/DRNAS_Sinteza_2_8_predikcije_3DNS.pdf")" = e68f1c2dadea37d0b63f65a6d8e8c34344e12c90
+          python "$root/evidence/CORE-EXIT01/build_successor.py" --results evidence/exit_results.json --base "$root/DRNAS_Sinteza_2_8_predikcije_3DNS.pdf" --output pdf
+      - uses: actions/upload-artifact@v4
+        with:
+          name: drnas-2-8-exit01-pdf
+          path: pdf/
