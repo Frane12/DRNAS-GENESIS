@@ -10,11 +10,17 @@ on:
       - '.github/workflows/ns-lemma-continuation.yml'
       - 'runtime/developer_kit/examples/ns_transfer_obligations.json'
       - 'runtime/core/integration/ns_obligations.py'
+      - 'research/navier_stokes/field_network.py'
+      - 'migration/check_field_network.py'
+      - 'drnas.py'
   pull_request:
     paths:
       - '.github/workflows/ns-lemma-continuation.yml'
       - 'runtime/developer_kit/examples/ns_transfer_obligations.json'
       - 'runtime/core/integration/ns_obligations.py'
+      - 'research/navier_stokes/field_network.py'
+      - 'migration/check_field_network.py'
+      - 'drnas.py'
   workflow_dispatch:
 
 permissions:
@@ -34,7 +40,7 @@ jobs:
           github.event.workflow_run.conclusion == 'success' &&
           github.event.workflow_run.head_repository.full_name == github.repository))))
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
@@ -77,6 +83,32 @@ jobs:
               for node in graph["obligations"]:
                   print("-", node["id"], node["outcome"], node.get("question", ""), file=summary)
           PY
+      - name: Check field-network algebra and continue the new campaign
+        run: |
+          set -euo pipefail
+          python migration/check_field_network.py -v
+          python drnas.py --field-network --out state --seconds 240 > field-network-result.json
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          result = json.loads(Path("field-network-result.json").read_text())
+          graph = result["campaign"]
+          assert graph["continuum_R3"] == "UNKNOWN"
+          expected = {
+              "energy_balance_upper": "IMPLICATION_PROVED",
+              "energy_balance_lower": "IMPLICATION_PROVED",
+              "regional_energy": "IMPLICATION_PROVED",
+              "net_cut_transfer": "IMPLICATION_PROVED",
+              "edge_transfer_cap": "IMPLICATION_REFUTED",
+              "local_excitation_cap": "IMPLICATION_REFUTED",
+          }
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+              print(graph["objective"], graph["status"], sep="\n\n", file=summary)
+              for node in graph["obligations"]:
+                  print("-", node["id"], node["outcome"], node.get("question", ""), file=summary)
+                  if node["id"] in expected and node["outcome"] in ("IMPLICATION_PROVED", "IMPLICATION_REFUTED"):
+                      assert node["outcome"] == expected[node["id"]], node
+          PY
       - uses: actions/upload-artifact@v4
         if: success() && github.event_name != 'pull_request'
         with:
@@ -92,5 +124,7 @@ jobs:
         with:
           name: ns-lemma-result
           overwrite: true
-          path: result.json
+          path: |
+            result.json
+            field-network-result.json
           if-no-files-found: warn
