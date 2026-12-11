@@ -35,3 +35,5 @@ U ovom ciklusu ponovno su izračunati SHA256 i CRC svih sedam ranijih lokalnih F
 - [GND09 — adaptivni Galerkin](findings/FT30-GND09-adaptive-response.md): DRNAS_FT30_GND09_adaptive_response.zip, 322816 bytes, 27 stavki, CRC PASS, SHA256 567caf99b0f177e620902e60675689c9921a65b6fa4c5429dad3047845e4ab57; dva Python programa, osam parova JSON/NPZ i audit. Lokalna isporuka, ne binarni GitHub upis.
 - Paralelni [GND09 — puni rezidual](findings/FT30-GND09-full-residual-response.md) ostaje zaseban nalaz i manifest iznad; nije isto što i adaptivni Galerkin. Njegov egzaktni racionalni rezultat nije ponovno izvršen u ovom ciklusu.
 Središnji puni PDF 2.8 i izvorni 2.6 nisu mijenjani. FT29-A01 CI SUCCESS i normalan merge #357 potvrđeni naknadno.
+
+- [GND10](findings/FT30-GND10-full-adaptive-response.md): lokalni DRNAS_FT30_GND10_full_adaptive.zip, 192009 bytes, 27 stavki, CRC PASS, SHA256 2040389048c2799e77d6f9cef3e744ad28a0bb7298d2835a4a53dcfdab164bd1. Osam JSON/NPZ parova, kod, audit i logovi; binarni prijenos u GitHub nije izvršen. Puni PDF 2.8 očuvan.
