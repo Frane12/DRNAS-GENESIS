@@ -12,6 +12,7 @@
 | A23-GAUSS | #362, `d7ac2ba2dcb1c9d1ce5a1c511c1703289a39afaf`, otvoren pri pregledu | Promjenjiva viskozna rezerva; poseban Gaussov dovoljan uvjet ostaje uvjetan i odvojen od općih podataka |
 | GND15–19 | Zapisi u mainu; GND19 ZIP pregledan | Projektor i točne poništavajuće komponente dopušteni; empirijsko smanjenje norme 22–23% ne smije postati dokazna konstanta |
 | GND20 | Main nalaz o nelinearnoj neperiodičkoj filtriranoj putanji; izvorni ZIP ovdje nije ponovno izvršen | Prioritet za sljedeći zasebni adapter intervala; naslijeđene premise i fiksni filtar moraju ostati vidljivi |
+| GND21 | Noviji main zapis pročitan pri usklađivanju s `c11f452`; izvorni ZIP ovdje nije ponovno izvršen | Drugi Picardov član ima oštriju filtriranu ogradu; još nedostaje intervalni neperiodički centar p2/Y, pa periodički centar nije dopušten |
 | FT31 | Main nalaz, izvorni pilot i audit | Negativna kontrola univerzalne trenutne ograde mora ostati; pratiti kritični rep i loša vremena, ne proglasiti energiju dovoljnim dokazom |
 | ENERGY_CLOCK08 | ZIP i puni rezultati pregledani | Visok spektralni rep odbacuje unos u dokazni kanal; promjene N i dt razdvojiti |
 | Kolektivni tlak / ACTIVE20 | Lokalni paket kolektivnog tlaka i #358/kanonski zapisi | Potpisani tlak i granica lokalno/udaljeno; pozitivan razmak potreban za udaljenu ogradu, lokalni dio otvoren; slobodnoprostorna dijagnostika periodičkog polja nije R³ simulacija |
@@ -73,7 +74,7 @@ Dodatni parametarski slučaj iste obitelji: geometrija 2, ν=.03, a=.08, h=.025,
 ## Preostale obveze
 
 1. Neovisno pregledati PDE premise i normalizacije prije bilo kakve trajne dokazne tvrdnje.
-2. Implementirati provjerljiv prijenos GND20 intervalnih Gaussovih podataka i neproporcionalnih M²/F profila na isti ugovor; ne ponovno pokretati već završene DNS bez nove dijagnostike.
+2. Implementirati provjerljiv prijenos GND20 intervalnih Gaussovih podataka i GND21 neperiodičkog centra p2/Y i neproporcionalnih M²/F profila na isti ugovor; ne ponovno pokretati već završene DNS bez nove dijagnostike.
 3. Kod zastoja pooštriti prostorni rezidual / višerednu referencu, pa novi nepodešeni panel s neovisnim N, dt i domenom.
 4. Zasebno ograničiti FT31 kritični budžet loših vremena; konačna energija daje ∫G, ne potrebni ∫G² na lošim vremenima.
 5. Uniformna neperiodička kontrola do proizvoljnog vremena i općih podataka ostaje otvorena. Nijedan od navedenih kratkih izračuna nije njezina zamjena.

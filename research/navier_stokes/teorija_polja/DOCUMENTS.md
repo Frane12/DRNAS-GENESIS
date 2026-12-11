@@ -67,3 +67,4 @@ Središnji puni PDF 2.8 i izvorni 2.6 nisu mijenjani. FT29-A01 CI SUCCESS i norm
 
 ## CORE-FLUID01 — Core 0.41.23
 [Nalaz](findings/CORE-FLUID01.md), [kod i reprodukcija](evidence/CORE-FLUID01/README.md), [preostale obveze](evidence/CORE-FLUID01/roadmap.json). Tekstualna razvojna dopuna sintezi 2.8, ne novi globalni dokaz.
+- [GND21](findings/FT30-GND21-second-picard-filtered-error.md): lokalni DRNAS_FT30_GND21_second_picard.zip, 32791 bytes, 23 stavke, CRC PASS, SHA256 a416784d8039eaa5e6edeb85e6bd43590d0f5f2099368e6f2b66bd2daf4680f0; racionalne ograde, četiri arhivske i dvije nove DNS kontrole, kod i audit. Binarni GitHub prijenos nije izvršen.
