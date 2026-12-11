@@ -1,0 +1,73 @@
+name: DRNAS FT30 A24 pair capacity
+on:
+  pull_request:
+    paths:
+      - 'research/navier_stokes/teorija_polja/evidence/FT30-A24/**'
+      - '.github/workflows/ns-ft30-a24-pair.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Replay rational geometric capacity and all five cases
+        run: |
+          set -euo pipefail
+          python research/navier_stokes/teorija_polja/evidence/FT30-A24/check.py > cert.json
+          python - <<'PY'
+          import json
+          from fractions import Fraction as Q
+          d=json.load(open("cert.json"))
+          assert [a["passed"] for a in d]==[True,True,False,False,False]
+          assert all(Q(a["capacity"])==Q(1371711130265093,10**15) for a in d)
+          assert Q(d[1]["cost"])==Q(75449,55296)
+          assert Q(d[1]["margin"])==Q(195868485907511,27000000000000000)
+          assert Q(d[1]["capacity"])>=Q(1371711,10**6)
+          assert Q(d[1]["cost"])<=Q(1364457,10**6)
+          print("A24 rational premises PASS; no continuum proof")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: a24-exact
+          path: cert.json
+  core:
+    runs-on: ubuntu-24.04
+    needs: exact
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          lfs: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r runtime/requirements.txt
+      - name: Native Core homogeneous margin implications
+        run: |
+          set -euo pipefail
+          python drnas.py --file research/navier_stokes/teorija_polja/evidence/FT30-A24/campaign.json --out state --seconds 240 > core.json
+          python - <<'PY'
+          import json
+          graph=json.load(open("core.json"))["campaign"]
+          actual={x["id"]:x["outcome"] for x in graph["obligations"]}
+          assert actual=={"positive_margin":"IMPLICATION_PROVED","too_large_margin":"IMPLICATION_REFUTED","general_geometry":"OPEN_ANALYTIC"},actual
+          assert graph["continuum_R3"]=="UNKNOWN"
+          print(actual)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a24-core
+          path: |
+            core.json
+            state/ns_lemmas/
+          if-no-files-found: warn
