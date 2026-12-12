@@ -1,0 +1,56 @@
+name: FT31-H — fine multiscale renewal
+on:
+  pull_request:
+    paths:
+      - 'research/navier_stokes/teorija_polja/evidence/FT31H/**'
+      - '.github/workflows/ns-ft31h-fine-renewal.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fine:
+    name: N${{ matrix.n }} dt=${{ matrix.dt }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - n: 96
+            dt: '0.00625'
+            id: n96fine
+          - n: 128
+            dt: '0.0125'
+            id: n128
+          - n: 128
+            dt: '0.00625'
+            id: n128fine
+    env:
+      OMP_NUM_THREADS: '3'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy
+      - name: Smoke gate
+        working-directory: research/navier_stokes/teorija_polja/evidence/FT31H
+        run: |
+          python dns_h.py /tmp/smoke.jsonl 32,.0125,.1,.01
+          python -c "import json; r=json.loads(open('/tmp/smoke.jsonl').read()); assert len(r['rows'])==2 and all(x['Gdot']<=x['Gdot_bound']+1e-9 for x in r['rows'])"
+      - name: Full nonlinear 3D fine run
+        working-directory: research/navier_stokes/teorija_polja/evidence/FT31H
+        run: |
+          mkdir -p results
+          set -o pipefail
+          python dns_h.py results/${{ matrix.id }}.jsonl ${{ matrix.n }},${{ matrix.dt }},12,.01 | tee results/${{ matrix.id }}.log
+          python audit_h.py results/${{ matrix.id }}.jsonl | tee results/${{ matrix.id }}.audit.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: FT31H-${{ matrix.id }}
+          path: research/navier_stokes/teorija_polja/evidence/FT31H/results/
+          if-no-files-found: warn
+          retention-days: 30
