@@ -20,3 +20,7 @@ Dokazni ledger [#153](https://github.com/Frane12/DRNAS-GENESIS/issues/153), istr
 
 ## Nastavak kroz Core 0.41.24-candidate
 [CORE-FLUID01](findings/CORE-FLUID01.md) povezuje GND11/A23 kritični rezidual s izvršivim nastavkom i zasebnim auditom. Lyapunovov budžet iz prihvaćenih panela, parna geometrija, tlačno istezanje i otvorene R³ obveze u [planu](evidence/CORE-FLUID01/roadmap.json).
+
+
+## PACKET-MIN11–13 — dopuna 12.12.2026.
+[Integrirani audit spektralnog napajanja, viskozne memorije i nelinearnog obrata](findings/PACKET-MIN11-13-INTEGRATED-AUDIT.md): egzaktni identiteti, uvjetni nastavak, 23 periodičke simulacije u tri kampanje i negativne kontrole. Nije nova PDF verzija niti dokaz regularnosti.

@@ -93,3 +93,7 @@ Svi ZIP-ovi ponovno provjereni CRC PASS, lokalni audit programi izlaz 0. Broj st
 - Nije pokrenut novi 3DNS ni native Core posao u ovom integracijskom ciklusu. Coreov novi scalarni izlaz uvjetan je na već prihvaćene pune normativne panele; PDE provenijencija i opća regularnost nisu verificirane.
 - Izvorni arhiv spektralnog kapaciteta `DRNAS_kapacitet_napajanja.zip` nije uključen u repo; SHA-256 `0aa95f94640cf5d65e9e21220daca5bc8372b2e7bb7e16725ac51a22e501906b`. Main sadrži nalaz; izvorni ZIP ostaje razgovorni/lokalni dokazni ulaz.
 - Reprodukcijski arhiv normaliziranog obrata `DRNAS_FIELD_RATE_TURN_2026-12-11.zip` nije uključen u repo; SHA-256 `e717e0c55ba6029879e358006250e977d753990864dfd2f786494dc38626e363`. U mainu je nalaz; izvorni ZIP ostaje razgovorni/lokalni dokazni ulaz.
+
+
+## Tekstualna dopuna PACKET-MIN11–13 — 12.12.2026.
+[Integrirani audit](findings/PACKET-MIN11-13-INTEGRATED-AUDIT.md) i [manifest CI artefakata](evidence/PACKET-MIN11-13/audit.json): exact-head izvori i GitHub digest metadata, ZIP bajtovi nisu preuzeti ni lokalno verificirani. Ova dopuna nije novi PDF; referentni 2.9 EXIT04 ostaje neizmijenjen i njegova postojeća hash vrijednost ostaje važeća.
