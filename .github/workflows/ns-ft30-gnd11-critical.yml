@@ -1,0 +1,22 @@
+name: DRNAS FT30 GND11 critical full residual
+on:
+  pull_request:
+    paths:
+      - 'research/navier_stokes/teorija_polja/evidence/FT30-GND11/**'
+      - '.github/workflows/ns-ft30-gnd11-critical.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Replay all five exact cases and negative control
+        run: python research/navier_stokes/teorija_polja/evidence/FT30-GND11/verify.py
