@@ -138,3 +138,6 @@ GND09-R kontrolna točka: [PR #359](https://github.com/Frane12/DRNAS-GENESIS/pul
 
 ## 12.12.2026. — FIELD-COHERENCE03
 [Lokalni tlačni mehanizam](findings/FIELD-COHERENCE03.md): egzaktni Dσ, lokalni rezidual i 8 periodičkih evaluacija; u jakom TG top 1% negativni tlačni član na svim uzorcima, globalno oba predznaka. Testirati adversarijalna polja i punu rezidualnu ogradu, ne generalizirati na R³. Native NOT_RUN.
+
+## 12.12.2026. — FIELD-COHERENCE04
+[Poissonov audit](findings/FIELD-COHERENCE04.md): egzaktni Pξ=f/3−ξᵀH0ξ i slobodnoprostorna near/far ograda, 20/20 slučajnih početnih stanja pozitivni tlak negdje u top1%, 0/20 na uzorkovanom maksimumu. N24/32 vremenska kontrola uz 2N dijagnostiku; prostorna konvergencija i puna neto stopa otvorene. R³ UNKNOWN.

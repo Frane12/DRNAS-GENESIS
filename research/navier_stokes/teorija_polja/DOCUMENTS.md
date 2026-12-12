@@ -95,3 +95,5 @@ Svi ZIP-ovi ponovno provjereni CRC PASS, lokalni audit programi izlaz 0. Broj st
 - Reprodukcijski arhiv normaliziranog obrata `DRNAS_FIELD_RATE_TURN_2026-12-11.zip` nije uključen u repo; SHA-256 `e717e0c55ba6029879e358006250e977d753990864dfd2f786494dc38626e363`. U mainu je nalaz; izvorni ZIP ostaje razgovorni/lokalni dokazni ulaz.
 
 - Tekstualna dopuna 2.9 [FIELD-COHERENCE03](findings/FIELD-COHERENCE03.md): lokalna tlačna dinamika i pilot, kod/JSON s hashovima. EXIT04 PDF nepromijenjen.
+
+- Tekstualna dopuna 2.9 [FIELD-COHERENCE04](findings/FIELD-COHERENCE04.md): Poissonov izvor, nelokalna ograda i 29 evaluacija; lokalni audit.py/results.json s hashovima, PDF EXIT04 očuvan.
