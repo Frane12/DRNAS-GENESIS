@@ -1,0 +1,15 @@
+# FIELD-COHERENCE03 — lokalni tlačni obrat istezanja (12.12.2026.)
+
+Nastavak #384 i ranijeg FIELD-PRESSURE-STRETCH-EVOLUTION, bez pretpostavke mergea. Analitički egzaktno na glatkim neforsiranim NS prefiksima gdje A=|ω|>0; ν>0. B=∇u, S=sym B, ξ=ω/A, σ=ξᵀSξ, Π=Id−ξξᵀ. Iz D B=−B²−Hess p+νΔB, Dξ=ΠBξ+νΠΔω/A i Bξ=Sξ, Bᵀξ=Sξ slijedi
+Dσ=|ΠSξ|²−σ²−ξᵀHess(p)ξ+ν[ξᵀΔBξ+2(Sξ)·ΠΔω/A].
+Ovo je također lokalna normalizacija ranijeg J=A²σ identiteta. Svaki član ima jedinicu T^-2. Za m=σ−νq, Dm=Dσ−νDq (q dinamika #384). Negativni −σ² nije univerzalna stabilnost, tlak nema zadan predznak; ne tvrdi se da σ prelazi iz pozitivnog u negativni u svakoj putanji.
+
+## Izvršeni pilot
+8 lokalnih periodičkih Fourier-Galerkin RK4 pokretanja/evaluacija, L=2π, ν=.02, 2/3 cut, modificirani TG amp8 iz #384, N24 dt=.003 T=0,.015,.03,.06; N32 dt=.003 T=.03,.06 i dt=.0015 T=.03; Beltrami N24 dt=.003 T=.03. T=0 je početna dijagnostika, ne evolucija; ponovljeni prefiksi nisu neovisne putanje. Tlak iz divergence advective forme na baznoj mreži (nemaskirani tlak; aliasing caveat); rezidual u punoj lokalnoj bilanci izravno zadržan, ne rigorozno omeđen. Mrežni maksimum nije nužno stvarni maksimum, nije materijalna putanja.
+
+N32 fine t=.03: sigma=-1.2410640097872467, q=.04706324244991198, Dσ komponente rotacija +3.9127709075594024, kvadrat -1.5402398763891993, tlak -43.39676369185208, viskoznost +.16832213959217246, rezidual +.000007868038910576553, ukupno -40.8559026530508. Amax=19.82061127561695. Eulerian derivative central FD defect abs 1.7987658893e-5 vs 7.1950641995e-5 coarse dt (FD h=dt/10). Closure 7.1e-15, aritmetički identitet, ne PDE certifikat. N24 t=.03 Dσ=-40.85572225412876; t=.06 N24 Amax=18.7176838315 vs N32 18.7586078612, sigma=-2.09676044 vs -2.19022955, različite mrežne lokacije. Početno Amax=20.25438224; sigma približno nula, ne prethodno pozitivna. Beltrami sigma=Dσ=0, q=1; viskozna amplituda opada.
+
+U jakom polju 7 evaluacija, najviših 1% A: 0 pozitivnih tlačnih članova u 4×139 N24 i 3×328 N32 uzoraka (preklopljeni prefiksi). N32 fine .03 top328 interval [-44.00369638,-23.09640597], globalni udio pozitivnih .73904418945. N32 .06 top328 interval [-36.61606466,-20.94637102], globalni udio pozitivnih .70748901367. Beltrami tlak nula. Nije reprezentativna statistika niti dokaz univerzalnosti. Raniji egzaktni primjeri oba predznaka integriranog tlačnog člana na R³ ostaju relevantni.
+
+## Reprodukcija i nastavak
+test.py SHA256 33e291b75f0b679960646b0a4104fa59e30158ef1c835dbe7c899d94cdc2e2e7; results.json SHA256 b51ba3ed90e4bcfbc0c5492b63f4ac952dd1efea703ae67935ae667a3ecaeae9; lokalni razgovorni artefakti, ne binarni GitHub prijenos. Native Core NOT_RUN, neovisna recenzija pending, R³ UNKNOWN. Sljedeće testirati optimizirana početna polja #379 i neovisne geometrije; mjeriti tlačni predznak na zajedničkim fizičkim skalama i svim aktivnim visokovrtložnim regijama, s dealiased Hessianom, punim rezidualom, kontrolom smjera i intervalnom supremum ogradom. Cilj je integrabilnost pozitivnog dijela neto stope na maksimumima, ne pretpostaviti negativni tlak. PDF EXIT04 očuvan; bez runtime, schedule ili proof-memory promjena.

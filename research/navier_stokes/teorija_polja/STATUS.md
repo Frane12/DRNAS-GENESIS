@@ -135,3 +135,12 @@ GND09-R kontrolna točka: [PR #359](https://github.com/Frane12/DRNAS-GENESIS/pul
 
 ## FIELD-PRESSURE-BALANCE-ETA — dinamika ravnoteže deformacije i rotacije (11.12.2026.)
 [Egzaktne relacije i osam novih proračuna](findings/FIELD-PRESSURE-BALANCE-ETA.md). η=g/h, h=|∇u|², J=g²/h, D_t J=νΔJ+2ηR_g−η²R_h−2νh|∇η|². Apriorno ∫∫J≤E0/ν, podkritična ograda, ne kontrolira sup g/H. Egzaktni planarno-periodički NS primjer pokazuje D_tη≠0 na η=0. Osam periodičkih DNS T=.5, N24/32/48, dt=.025 i random N32 .0125; ν=.03 i dodatni seed721 ν=.015. N48 ponderirani omjer J/h random .192523→.231431, TG .360580→.304459; završni h-ponderirani defekt η' .00608%/.09511%. U oba završna stanja negativni difuzijski član J, pozitivni gradijentni izvor, neto viskoznost negativna; nema univerzalnog znaka ostalih članova. Near-away ~51–52% na oba polja. Lokalni ZIP s kodom i osam JSON, SHA256 u nalazu. Dalje: kritična kontrola koncentracije h i g na malim skalama, dulji interval, odvojena ν/seed kontrola, bez kružne pretpostavke. Native Core/runtime netaknut. R³ UNKNOWN.
+
+## 12.12.2026. — FIELD-COHERENCE03
+[Lokalni tlačni mehanizam](findings/FIELD-COHERENCE03.md): egzaktni Dσ, lokalni rezidual i 8 periodičkih evaluacija; u jakom TG top 1% negativni tlačni član na svim uzorcima, globalno oba predznaka. Testirati adversarijalna polja i punu rezidualnu ogradu, ne generalizirati na R³. Native NOT_RUN.
+
+## 12.12.2026. — FIELD-COHERENCE04
+[Poissonov audit](findings/FIELD-COHERENCE04.md): egzaktni Pξ=f/3−ξᵀH0ξ i slobodnoprostorna near/far ograda, 20/20 slučajnih početnih stanja pozitivni tlak negdje u top1%, 0/20 na uzorkovanom maksimumu. N24/32 vremenska kontrola uz 2N dijagnostiku; prostorna konvergencija i puna neto stopa otvorene. R³ UNKNOWN.
+
+## 12.12.2026. — FIELD-COHERENCE05
+[Exact negative control](findings/FIELD-COHERENCE05.md): Pξ=4/5>0 at true periodic initial maximum, initial log amplitude rate positive at ν=.02. Stop using universally negative pressure sign; target cumulative net maximum growth including curvature and migration. R³ transfer not established, native NOT_RUN.

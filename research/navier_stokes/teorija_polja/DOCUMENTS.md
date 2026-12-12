@@ -93,3 +93,9 @@ Svi ZIP-ovi ponovno provjereni CRC PASS, lokalni audit programi izlaz 0. Broj st
 - Nije pokrenut novi 3DNS ni native Core posao u ovom integracijskom ciklusu. Coreov novi scalarni izlaz uvjetan je na već prihvaćene pune normativne panele; PDE provenijencija i opća regularnost nisu verificirane.
 - Izvorni arhiv spektralnog kapaciteta `DRNAS_kapacitet_napajanja.zip` nije uključen u repo; SHA-256 `0aa95f94640cf5d65e9e21220daca5bc8372b2e7bb7e16725ac51a22e501906b`. Main sadrži nalaz; izvorni ZIP ostaje razgovorni/lokalni dokazni ulaz.
 - Reprodukcijski arhiv normaliziranog obrata `DRNAS_FIELD_RATE_TURN_2026-12-11.zip` nije uključen u repo; SHA-256 `e717e0c55ba6029879e358006250e977d753990864dfd2f786494dc38626e363`. U mainu je nalaz; izvorni ZIP ostaje razgovorni/lokalni dokazni ulaz.
+
+- Tekstualna dopuna 2.9 [FIELD-COHERENCE03](findings/FIELD-COHERENCE03.md): lokalna tlačna dinamika i pilot, kod/JSON s hashovima. EXIT04 PDF nepromijenjen.
+
+- Tekstualna dopuna 2.9 [FIELD-COHERENCE04](findings/FIELD-COHERENCE04.md): Poissonov izvor, nelokalna ograda i 29 evaluacija; lokalni audit.py/results.json s hashovima, PDF EXIT04 očuvan.
+
+- Tekstualna dopuna 2.9 [FIELD-COHERENCE05](findings/FIELD-COHERENCE05.md): egzaktni T³ protuprimjer i kratki numerički audit; kod i JSON lokalni s hashovima. EXIT04 nepromijenjen.
