@@ -1,0 +1,51 @@
+name: NS field strain geometry
+on:
+  pull_request:
+    paths:
+      - 'research/navier_stokes/field_geometry.py'
+      - '.github/workflows/ns-field-geometry.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  geometry:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          lfs: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python research/navier_stokes/field_geometry.py --self-test
+      - run: python -m pip install -r runtime/requirements.txt
+      - name: Run exact Core implications
+        run: |
+          set -euo pipefail
+          python research/navier_stokes/field_geometry.py > proposal.json
+          python drnas.py --file proposal.json --out state --seconds 240 > geometry-result.json
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          graph = json.loads(Path("geometry-result.json").read_text())["campaign"]
+          actual = {x["id"]: x["outcome"] for x in graph["obligations"]}
+          expected = {"strain_upper":"IMPLICATION_PROVED", "strain_lower":"IMPLICATION_PROVED",
+                      "always_forward":"IMPLICATION_REFUTED", "always_backward":"IMPLICATION_REFUTED",
+                      "time_space_gate":"OPEN_ANALYTIC", "alignment_dynamics":"OPEN_ANALYTIC"}
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
+              for k,v in actual.items():
+                  print(f"- {k}: {v}", file=out)
+          assert actual == expected, actual
+          assert graph["continuum_R3"] == "UNKNOWN"
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ns-field-geometry-result
+          path: |
+            proposal.json
+            geometry-result.json
+            state/ns_lemmas/
+          if-no-files-found: warn
