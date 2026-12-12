@@ -84,3 +84,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - [CORE-FLUID01](CORE-FLUID01.md) — 0.41.24-candidate dodaje uvjetni racionalni budžet integrirane χ¹ pogreške; novi materijalni, parni, tlačno-vrtložni i spektralno-enstrofijski kanali ostaju zasebne razvojne obveze.
 - [FIELD-SCALE-FEEDING-CAPACITY](FIELD-SCALE-FEEDING-CAPACITY.md) — kapacitet izravnog napajanja visokih frekvencija, modalne fazne/polarizacijske kontrole i kratke periodičke evolucije. Kapacitet nije zatvoreno gašenje; održavanje modalne korelacije ostaje otvoreno.
 - [FIELD-NORMALIZED-RATE-TURN](FIELD-NORMALIZED-RATE-TURN.md) — točne evolucije G, I, P, normaliziranog istezanja qZ, spektralne frekvencije κ i relativne stope b; skalno nepromjenjivi kriterij traži apriornu ogradu viška χ_turn, a prikazani obrati su periodički/interpolirani.
+
+- [FIELD-COHERENCE02](FIELD-COHERENCE02.md) (12.12.2026.): egzaktna dinamika smjera i q, sedam periodičkih pilota, negativno istezanje i geometrijski gubitak odvojeni; R³ UNKNOWN.
