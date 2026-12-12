@@ -1,41 +1,156 @@
 {
   "schema_version": "1.0",
   "action": "execute",
-  "user_message": "Nastavi istraživati što ograničava ponovno hranjenje paketa.",
-  "summary": "Satni nastavak ograda prijenosa kroz tri vremenska bloka.",
+  "user_message": "Ogradi potpisani kumulativni rad unutarnjih interakcija sitnih skala na svim vremenskim podintervalima prije prvog mogućeg sloma.",
+  "summary": "Ispitaj vremensku veličinu dobitka na najpovoljnijem podintervalu, kraj hranjenja u kontrolnoj putanji i ovisnost o početnom profilu.",
   "assumptions": [
-    "Prostorno-vremenska particija uključuje pozadinu. q je cjeloviti potpisani prijenos s članom promjene particije. d i h su integrali nenegativne disipacije. Sve varijable imaju jedinicu energije."
+    "v=P_{≤L}u, w=P_{>L}u, Y=||Λ^(1/2)w||₂²/2, R=−<Λw,(w·∇)w>−ν||Λ^(3/2)w||₂². Na bilo kojem vremenskom intervalu [s,t], work=∫R i mix je potpisani miješani rad. Y(t)−Y(s)=work+mix, |mix|≤cost po PACKET-SYNC-BUDGET02. Egzaktne racionalne implikacije ispituju ovu bilancu. Kontrola smicanja koristi r=Y′, f=|V|∑ b_n², omega=ν∑ b_n², loss=νD za u=(0,e^(−9νt)cos(3x),Re[e^(iy)∑(-i)^n b_n e^(3inx)]). Nakon 3|V|≤2ν, 3f≤2omega, loss≥omega/2, te r≤3f/4−loss."
   ],
   "task": {
     "kind": "research_campaign",
-    "objective": "Odrediti što bilance ograničavaju kroz tri bloka i izdvojiti dodatnu analitičku obvezu za proizvoljno mnogo ciklusa na istoj NS putanji.",
+    "objective": "Potvrdi univerzalnu bilancu svih podintervala i gašenje povratnog hranjenja u kontrolnoj obitelji. Ispitaj može li se odbaciti krajnji kritični vrh.",
     "premises": [
-      {"a": {"b1": 1, "b0": -1, "q1": 1, "d1": 1}, "sense": "=", "b": 0},
-      {"a": {"d1": -1}, "sense": "<=", "b": 0},
-      {"a": {"b1": -1}, "sense": "<=", "b": 0},
-      {"a": {"a1": 1, "a0": -1, "q1": -1, "h1": 1}, "sense": "=", "b": 0},
-      {"a": {"h1": -1}, "sense": "<=", "b": 0},
-      {"a": {"a1": -1}, "sense": "<=", "b": 0},
-      {"a": {"b2": 1, "b1": -1, "q2": 1, "d2": 1}, "sense": "=", "b": 0},
-      {"a": {"d2": -1}, "sense": "<=", "b": 0},
-      {"a": {"b2": -1}, "sense": "<=", "b": 0},
-      {"a": {"a2": 1, "a1": -1, "q2": -1, "h2": 1}, "sense": "=", "b": 0},
-      {"a": {"h2": -1}, "sense": "<=", "b": 0},
-      {"a": {"a2": -1}, "sense": "<=", "b": 0},
-      {"a": {"b3": 1, "b2": -1, "q3": 1, "d3": 1}, "sense": "=", "b": 0},
-      {"a": {"d3": -1}, "sense": "<=", "b": 0},
-      {"a": {"b3": -1}, "sense": "<=", "b": 0},
-      {"a": {"a3": 1, "a2": -1, "q3": -1, "h3": 1}, "sense": "=", "b": 0},
-      {"a": {"h3": -1}, "sense": "<=", "b": 0},
-      {"a": {"a3": -1}, "sense": "<=", "b": 0},
-      {"a": {"a0": -1}, "sense": "<=", "b": 0},
-      {"a": {"b0": -1}, "sense": "<=", "b": 0}
+      {
+        "a": {
+          "y0": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "y1": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "cost": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "mix": 1,
+          "cost": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "mix": -1,
+          "cost": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "work": 1,
+          "mix": 1,
+          "y0": 1,
+          "y1": -1
+        },
+        "sense": "=",
+        "b": 0
+      },
+      {
+        "a": {
+          "omega": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "r": 4,
+          "f": -3,
+          "loss": 4
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "f": 3,
+          "omega": -2
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "omega": 1,
+          "loss": -2
+        },
+        "sense": "<=",
+        "b": 0
+      }
     ],
+    "per_trial_seconds": 60,
     "obligations": [
-      {"id": "neto_dotok", "after": {}, "conclusion": {"a": {"q1": 1, "q2": 1, "q3": 1, "b0": -1}, "sense": "<=", "b": 0}},
-      {"id": "ponovni_dotok", "after": {}, "conclusion": {"a": {"q1": 1, "q3": 1, "a0": -1, "b0": -1}, "sense": "<=", "b": 0}},
-      {"id": "povrat_iz_drugog_bloka", "after": {"ponovni_dotok": "IMPLICATION_REFUTED"}, "conclusion": {"a": {"q1": 1, "q3": 1, "b0": -1, "a1": -1}, "sense": "<=", "b": 0}},
-      {"id": "ukupna_obnova_R3", "after": {"neto_dotok": "IMPLICATION_PROVED", "ponovni_dotok": "IMPLICATION_REFUTED", "povrat_iz_drugog_bloka": "IMPLICATION_PROVED"}, "question": "Iz jednadžbe gibanja na istoj glatkoj R³ putanji izvedi ogradu kumulativnog povratnog prijenosa kroz sve cikluse, neovisnu o broju ciklusa. Svaka dodatna fizička pretpostavka zahtijeva zaseban dokaz."}
+      {
+        "id": "svaki_podinterval",
+        "after": {},
+        "conclusion": {
+          "a": {
+            "work": 1,
+            "y0": 1,
+            "y1": -1,
+            "cost": -1
+          },
+          "sense": "<=",
+          "b": 0
+        }
+      },
+      {
+        "id": "obratna_ograda",
+        "after": {},
+        "conclusion": {
+          "a": {
+            "y1": 1,
+            "y0": -1,
+            "work": -1,
+            "cost": -1
+          },
+          "sense": "<=",
+          "b": 0
+        }
+      },
+      {
+        "id": "gasenje_smicajnog_izvora",
+        "after": {},
+        "conclusion": {
+          "a": {
+            "r": 1
+          },
+          "sense": "<=",
+          "b": 0
+        }
+      },
+      {
+        "id": "bez_kontrole_vrha",
+        "after": {},
+        "conclusion": {
+          "a": {
+            "work": 1,
+            "cost": -1
+          },
+          "sense": "<=",
+          "b": 0
+        }
+      },
+      {
+        "id": "vrh_na_jednoj_R3_putanji",
+        "after": {
+          "svaki_podinterval": "IMPLICATION_PROVED",
+          "bez_kontrole_vrha": "IMPLICATION_REFUTED"
+        },
+        "question": "Na jednoj proizvoljnoj neforsiranoj R³ putanji ograniči G_L(t)=sup_{0≤s≤t}∫_s^t R_L, za barem jedan fiksni L i sve t prije T, konstantom koja smije ovisiti o početnom profilu u0, ν, L, T. Već vrijedi ∫[G_L−B_L]_+²≤E0(E0−E(T−))/(2ν). Iz ove L² kontrole nemoj pretpostaviti vremenski supremum. Iskoristi stvarni vremenski profil ili geometrijsku strukturu u0; univerzalna ograda samo iz ukupne E0,ν,L,T ne prolazi za sve glatke prefikse zbog amplitude, lokalne Eulerove granice i skaliranja. Glatka kontrola sa stvarnim pozitivnim trijadnim radom pokazuje vraćanje, ali nije dokaz za opći 3D tok."
+      }
     ]
   }
 }
