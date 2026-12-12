@@ -84,3 +84,7 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - [CORE-FLUID01](CORE-FLUID01.md) — 0.41.24-candidate dodaje uvjetni racionalni budžet integrirane χ¹ pogreške; novi materijalni, parni, tlačno-vrtložni i spektralno-enstrofijski kanali ostaju zasebne razvojne obveze.
 - [FIELD-SCALE-FEEDING-CAPACITY](FIELD-SCALE-FEEDING-CAPACITY.md) — kapacitet izravnog napajanja visokih frekvencija, modalne fazne/polarizacijske kontrole i kratke periodičke evolucije. Kapacitet nije zatvoreno gašenje; održavanje modalne korelacije ostaje otvoreno.
 - [FIELD-NORMALIZED-RATE-TURN](FIELD-NORMALIZED-RATE-TURN.md) — točne evolucije G, I, P, normaliziranog istezanja qZ, spektralne frekvencije κ i relativne stope b; skalno nepromjenjivi kriterij traži apriornu ogradu viška χ_turn, a prikazani obrati su periodički/interpolirani.
+
+
+## 12.12.2026. — PACKET-MIN11–13
+- [Integrirani audit](PACKET-MIN11-13-INTEGRATED-AUDIT.md) — egzaktna faktorizacija i energetska bilanca, uvjetni kritični memorijski kriterij, šest članova derivacije R, 23 periodička DNS u tri kampanje, 13/7 prijelaza (silazni/uzlazni), negativne kontrole i MIN14 plan. R³ UNKNOWN.
