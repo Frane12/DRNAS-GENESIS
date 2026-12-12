@@ -1,0 +1,44 @@
+name: CORE COLLECTIVE-EZ55 signed geometry budget
+on:
+  push:
+    branches:
+      - research/core-collective-ez55-20261209
+permissions:
+  contents: read
+jobs:
+  ledger:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - {n: 32, nu: 0.08, dt: 0.002, case: reference}
+          - {n: 48, nu: 0.08, dt: 0.002, case: reference}
+          - {n: 48, nu: 0.08, dt: 0.001, case: reference}
+          - {n: 64, nu: 0.04, dt: 0.001, case: reference}
+          - {n: 64, nu: 0.04, dt: 0.001, case: perturbed}
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy scipy
+      - name: Negative control and smoke
+        run: |
+          python research/evidence/core_collective_ez55/run.py --n 16 --nu 0.08 --dt 0.002 --T 0.02 --case shear
+          python research/evidence/core_collective_ez55/run.py --n 24 --nu 0.08 --dt 0.002 --T 0.02
+          rm -rf result
+      - name: Production trajectory
+        run: python research/evidence/core_collective_ez55/run.py --n ${{ matrix.n }} --nu ${{ matrix.nu }} --dt ${{ matrix.dt }} --case ${{ matrix.case }} --T 2
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ez55-n${{ matrix.n }}-nu${{ matrix.nu }}-dt${{ matrix.dt }}-${{ matrix.case }}
+          path: result/
