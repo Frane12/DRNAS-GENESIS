@@ -1,0 +1,26 @@
+# EXIT13-CELLS — lokalni projektor i blokovska konvolucija (12.12.2026.)
+
+Dokumentacijski zapis na izričitu uputu vlasnika. Zasebna istraživačka grana 2.8 EXIT05–13, ne zamjena integrirane sinteze 2.9 EXIT04. Baza pri otvaranju grane: 4a223fdf45a7b657b92429840fdc251cf97e2623. Paralelni PR-ovi #378–386 nisu mijenjani. Status: analitičke parcijalne ograde uz uvjete; lokalni numerički pilot; puni R³ izlaz UNKNOWN. Bez admissiona u dokazni ledger.
+
+## Ulaz i izvod
+Neforsirani nestlačivi 3D NS na R³, trogaussovski početni podatak A=1/5, ν=2/25, T=62/25, σ=(1,1,3/2), centri (0,0,0),(1,0,0),(0,1,1), osi e1,e2,e3; Fourierova konvencija s faktorom (2π)^(-3) u transformaciji i bez dodatnog faktora u konvoluciji. Norme χ^s=∫ |k|^s |û(k)| dk. B je simetrični projektirani bilinearni stres. Nelinearni član je B(u,u); s d=p2-p1 vrijedi B(p2,p2)-B(p1,p1)=B(d,2p1+d). To čuva predznake i faze. Nema pretpostavke pozitivnosti toka.
+
+Za ćeliju izvan ishodišta, a=min |k|²>0, b=max |k|²>a, R_m(x)=T_m((a+b−2x)/(b−a))/T_m((a+b)/(b−a)). R_m(0)=1, pa je Q_(m−1)(x)=(1−R_m(x))/x polinom. Na [a,b] vrijedi |R_m|≤1/T_m((a+b)/(b−a)). P_m(k)=Id−kk^T Q(|k|²), ||P_m−P||op=|R_m|; svojstvene vrijednosti 1,1,R_m daju kontrakciju. [a]=[b]=L^-2, [Q]=L², P_m bezdimenzijski. P_m nije egzaktna solenoidalna projekcija. Zasebno omeđiti malu središnju kocku, ne dijeliti nulom.
+
+Za komadno polinomske f_C,g_D integral konvolucije pri fiksnom k ide preko C ∩ (k−D), pravokutnog preklopa. Stupnjevi po koordinati d_f,d_g daju egzaktni Gauss–Legendre red n≥ceil((d_f+d_g+1)/2) u točnoj aritmetici. Za jednake ćelije širine h, izlaze k=(i+j+1)h i lokalne čvorove z i 1−z, može se grupirati parove linearnom (ne cikličkom) diskretnom konvolucijom. Kod različitih veličina i izlaza izvan mreže treba dodatno cijepanje. FFT u double precision nije intervalni certifikat.
+
+## Parcijalna kontrola pogreške (izvještaj EXIT13)
+d1=P q1; q1 rekonstruiran stupnjem 7, h=1/16, središnja kocka δ=1/64, pogreška projektora ε=10^-8. Uz egzaktne/matematičke kvadraturne čvorove i prethodne majorante: ||p1−p1*||χ^0≤1.212438e−7. Toplinski faktor daje ||d2−d2*||χ^0≤sqrt(t/ν) sup_(s≤t)(M1(s)e+e²/2), gdje e omeđuje pogrešku p1, M1 njegovu χ^0 normu. Izvod koristi ||B(f,g)||χ^-1≤||f||χ^0||g||χ^0/2 i r exp(−ντr²)≤1/(2sqrt(ντ)). B(h,h) ostaje egzaktan u d2*. Parcijalni dodaci prema lokalnom racionalnom računu: ∫M²≤1.799296e−5, ∫F≤1.284930e−5, Y≤7.918069e−6. Ovo su dodaci pogreške ulazne rekonstrukcije, NE ukupne vrijednosti funkcionala; konvolucija i toplinski integral d2* još nisu certificirani. Nodalno zaokruživanje nije obuhvaćeno. Ne zbrajati preklapajuće adaptere dvaput.
+
+## Dokazi, numerika i provenance
+Izvorni EXIT13 izvještaj prijavljuje 280 racionalnih kontrola, šest lokalnih integrala (tri para ćelija na t=1.24,2.48); GL20–22 vs GL+2: aps. razlika do 6.205e−24; prema punom projektoru GL16 rel. do 1.140e−8. Blokovski pilot 8+8 ćelija na t=2.48, GL21: 64 para, 27 izlaza, maksimalna aps. razlika 6.240e−23, relativna 6.502e−15 prema izravnom zbroju. Mali pilot, bez pune prostorne konvergencije i bez intervalnog FFT-a. Nema novog DNS/native Core u EXIT13. Ovaj dokumentacijski ciklus ponovno provjerio CRC i 19/19 unutarnjih hashova manifesta, identitet roditeljskog PDF/ZIP i arhivskog izlaznog PDF-a; numerički pokusi nisu ponovno izvršeni. Prethodni izvještaj o 21/21 odnosi se na roditeljski EXIT12 manifest.
+
+Izvor: DRNAS_CORE_EXIT13_CELLS_reprodukcija.zip, SHA256 f49f56a53ad6f536329c839259578d66c0edc441e54e829760d42396cd7a542e. U arhivu exit13_work/FINDING_EXIT13_CELLS.md, SHA256 021c430090305f209b6fb602de1a1bdba1205a2c7be08da30433e6095f3ae500; CONTROL_POINT_EXIT13_CELLS.json. Arhivski PDF DRNAS_Sinteza_2_8_EXIT13_CELLS.pdf SHA256 77d09a445f221c2468ed917a019d44f64e7a198083ab1f74ee025db61df54de1 (135 stranica prema manifestu); samostalno dostavljena istoimena datoteka ima različit SHA256 d1fc45e3479fab6eacf7fa6f1e9dd566fab552cf6ace112518e092c10a069f5b. Ne tretirati ih kao identične. Binarni PDF i ZIP nisu preneseni ovom granom. Izvornik 2.6 i integrirana 2.9 ostaju netaknuti.
+
+Reprodukcija iz ZIP-a (iz korijena raspakiranog arhiva): python exit13_work/projected_cell_audit.py; OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python exit13_work/cell_convolution_pilot.py; analogno block_convolution_pilot.py. Ovisnosti i prethodni zapisi u priloženim arhivima.
+
+## Fizikalno značenje i granice
+Interakcije Fourierovih modova p i q mogu doprinijeti k=p+q. Neto energijski rad na modu je realni dio skalarnog produkta njegova kompleksnog konjugata s nelinearnim članom; pojedinačni doprinosi mogu se poništiti. Nelinearnost preraspodjeljuje ukupnu energiju, viskoznost je rasipa. Fourierova ćelija nije materijalni paket; ova konstrukcija ne dokazuje konačnu brzinu prostornog prijenosa, minimalnu veličinu vrtloga, univerzalno gašenje ili globalnu regularnost. Visoki modovi mogu proizvoditi i niske.
+
+## Sljedeća obveza EXIT14
+Certificirati zaokruživanje svih čvorova, linearni blokovski algoritam na cijelom spektru (nejednake ćelije, puni repovi), toplinski integral d2* i adaptivnu vanjsku integraciju, zatim EXIT05 tri stroge premise i zasebno jači teorem K=77/200. Osnovni prag 2ν=0.16 i jači 16/77 ostaju razdvojeni. Puni izlaz za A=.2 nije dokazan.
