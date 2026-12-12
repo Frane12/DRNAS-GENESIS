@@ -39,9 +39,15 @@ def run(k,nu):
  assert (E,G,P,I,Ip,Pp)==(Q(5,8)+Q(1,4*k**4),Q(3,2)+Q(1,2*k*k),Q(5,2),Q(1,4),Q(5,16)-nu+Q(1,4*k*k),Q(3,2)-6*nu-nu*k*k)
  b=(I-nu*P)/G**2;c=E*b/nu;A=E**2*(Ip-nu*Pp)/(nu**2*G**3)
  assert c>0
+ # For the fixed nu=1/100 and k>=3, exact bounds follow from the
+ # closed formulas: E>=5/8, G<=14/9, Ip-nu*Pp>=nu² k².
+ if nu==Q(1,100) and k>=3:
+  lower=Q(5,8)**2/Q(14,9)**3
+  assert A>=lower*k*k
+  assert c<=Q(25,4)
  return dict(k=k,**{name:str(val) for name,val in dict(E=E,G=G,P=P,I=I,Iprime=Ip,Pprime=Pp,b=b,c=c,A=A,cdot=A-4*c*c).items()},A_float=float(A),c_float=float(c))
 if __name__=="__main__":
  p=argparse.ArgumentParser();p.add_argument("--out",type=Path,required=True);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
- rows=[run(k,Q(1,100)) for k in (3,6,12,24,48,96,192,384,768,1536)]
+ rows=[run(k,Q(1,100)) for k in (3,6,12,24,48,96,192,384,768,1536,3072)]
  (a.out/"exact.json").write_text(json.dumps(rows,indent=2));print(json.dumps(rows),flush=True)
- assert rows[-1]["A_float"]>1000*rows[0]["A_float"]
+ assert Q(rows[-1]["A"])>1000*Q(rows[0]["A"])
