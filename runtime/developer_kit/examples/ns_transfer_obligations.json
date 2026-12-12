@@ -1,41 +1,358 @@
 {
   "schema_version": "1.0",
   "action": "execute",
-  "user_message": "Nastavi istraživati što ograničava ponovno hranjenje paketa.",
-  "summary": "Satni nastavak ograda prijenosa kroz tri vremenska bloka.",
+  "user_message": "Nađi ogradu za neto prirast sitnijeg energetskog paketa koristeći izmjereni pad na susjednim skalama.",
+  "summary": "Dvije susjedne oštre Fourierove granice. Odvoji zajamčeno viskozno prigušenje od vremenski lokaliziranog nelinearnog obnavljanja.",
   "assumptions": [
-    "Prostorno-vremenska particija uključuje pozadinu. q je cjeloviti potpisani prijenos s članom promjene particije. d i h su integrali nenegativne disipacije. Sve varijable imaju jedinicu energije."
+    "Neforsirani nestlačivi 3D NS, ista glatka R³ putanja na [0,T), početni podaci glatki i konačne energije, ν>0. H_K=||P_{>K}u||²/2, A_K=K H_K, X_K=A_{2K}−A_K/2. Na skali K, h i s su kvadrati L² normi na >2K i (K,2K]. dh i ds su kvadrati normi gradijenata na istim skupovima podijeljeni s 4K². Fourierov nosač daje dh>=h, ds<=s. x=4X_K/K=3h−s, v=3dh−ds. U vremenu τ=8νK²t vrijedi slope=dx/dτ=flux−v, gdje je flux=(2Π_{2K}−Π_K/2)/(2νK²). Π je potpisani nelinearni dotok. A0..A3 su četiri istodobna proizvoljna dijadska ponderirana repa. b_j su nenegativni gornji rubovi pozitivne razlike na spoju, a ne unaprijed dokazana ograda za NS.",
+    "Dodatna četverorezna provjera uz K0=1 po izboru jedinice. mass_j su Fourierove L² mase u (2K_j,4K_j], osim zadnje koja uključuje sve >2K_last. z_j=K_j X_j⁺. Budući da X_j=(K_j/4)(3h_j−s_j), vrijedi 4z_j ≤ 3K_j²∑_{i≥j}mass_i. diss=||∇u||₂² ≥ ∑_i 4K_i² mass_i. Kontinuumska konstanta 1/4 slijedi iz ∑_{2K_j<|ξ|}K_j²≤|ξ|²/3. Integriraj uz globalnu energetsku jednakost na svakom glatkom vremenskom intervalu."
   ],
   "task": {
     "kind": "research_campaign",
-    "objective": "Odrediti što bilance ograničavaju kroz tri bloka i izdvojiti dodatnu analitičku obvezu za proizvoljno mnogo ciklusa na istoj NS putanji.",
+    "objective": "Potvrdi viskoznu nejednakost za razliku dvaju prirasta energije, prigušenje i konačni zbroj s obnovom. Ispitaj može li se odbaciti nelinearni izvor ili obnova. Zatim traži neovisnu kontinuumsku procjenu iz PDE.",
     "premises": [
-      {"a": {"b1": 1, "b0": -1, "q1": 1, "d1": 1}, "sense": "=", "b": 0},
-      {"a": {"d1": -1}, "sense": "<=", "b": 0},
-      {"a": {"b1": -1}, "sense": "<=", "b": 0},
-      {"a": {"a1": 1, "a0": -1, "q1": -1, "h1": 1}, "sense": "=", "b": 0},
-      {"a": {"h1": -1}, "sense": "<=", "b": 0},
-      {"a": {"a1": -1}, "sense": "<=", "b": 0},
-      {"a": {"b2": 1, "b1": -1, "q2": 1, "d2": 1}, "sense": "=", "b": 0},
-      {"a": {"d2": -1}, "sense": "<=", "b": 0},
-      {"a": {"b2": -1}, "sense": "<=", "b": 0},
-      {"a": {"a2": 1, "a1": -1, "q2": -1, "h2": 1}, "sense": "=", "b": 0},
-      {"a": {"h2": -1}, "sense": "<=", "b": 0},
-      {"a": {"a2": -1}, "sense": "<=", "b": 0},
-      {"a": {"b3": 1, "b2": -1, "q3": 1, "d3": 1}, "sense": "=", "b": 0},
-      {"a": {"d3": -1}, "sense": "<=", "b": 0},
-      {"a": {"b3": -1}, "sense": "<=", "b": 0},
-      {"a": {"a3": 1, "a2": -1, "q3": -1, "h3": 1}, "sense": "=", "b": 0},
-      {"a": {"h3": -1}, "sense": "<=", "b": 0},
-      {"a": {"a3": -1}, "sense": "<=", "b": 0},
-      {"a": {"a0": -1}, "sense": "<=", "b": 0},
-      {"a": {"b0": -1}, "sense": "<=", "b": 0}
+      {
+        "a": {
+          "h": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "s": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "ds": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "h": 1,
+          "dh": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "ds": 1,
+          "s": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "x": 1,
+          "h": -3,
+          "s": 1
+        },
+        "sense": "=",
+        "b": 0
+      },
+      {
+        "a": {
+          "v": 1,
+          "dh": -3,
+          "ds": 1
+        },
+        "sense": "=",
+        "b": 0
+      },
+      {
+        "a": {
+          "slope": 1,
+          "v": 1,
+          "flux": -1
+        },
+        "sense": "=",
+        "b": 0
+      },
+      {
+        "a": {
+          "A0": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "A1": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "A2": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "A3": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "b0": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "A1": 2,
+          "A0": -1,
+          "b0": -2
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "b1": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "A2": 2,
+          "A1": -1,
+          "b1": -2
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "b2": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "A3": 2,
+          "A2": -1,
+          "b2": -2
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "mass0": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "z0": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "z0": 4,
+          "mass0": -3,
+          "mass1": -3,
+          "mass2": -3,
+          "mass3": -3
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "mass1": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "z1": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "z1": 4,
+          "mass1": -12,
+          "mass2": -12,
+          "mass3": -12
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "mass2": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "z2": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "z2": 4,
+          "mass2": -48,
+          "mass3": -48
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "mass3": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "z3": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "z3": 4,
+          "mass3": -192
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "diss": -1,
+          "mass0": 4,
+          "mass1": 16,
+          "mass2": 64,
+          "mass3": 256
+        },
+        "sense": "<=",
+        "b": 0
+      }
     ],
+    "per_trial_seconds": 60,
     "obligations": [
-      {"id": "neto_dotok", "after": {}, "conclusion": {"a": {"q1": 1, "q2": 1, "q3": 1, "b0": -1}, "sense": "<=", "b": 0}},
-      {"id": "ponovni_dotok", "after": {}, "conclusion": {"a": {"q1": 1, "q3": 1, "a0": -1, "b0": -1}, "sense": "<=", "b": 0}},
-      {"id": "povrat_iz_drugog_bloka", "after": {"ponovni_dotok": "IMPLICATION_REFUTED"}, "conclusion": {"a": {"q1": 1, "q3": 1, "b0": -1, "a1": -1}, "sense": "<=", "b": 0}},
-      {"id": "ukupna_obnova_R3", "after": {"neto_dotok": "IMPLICATION_PROVED", "ponovni_dotok": "IMPLICATION_REFUTED", "povrat_iz_drugog_bloka": "IMPLICATION_PROVED"}, "question": "Iz jednadžbe gibanja na istoj glatkoj R³ putanji izvedi ogradu kumulativnog povratnog prijenosa kroz sve cikluse, neovisnu o broju ciklusa. Svaka dodatna fizička pretpostavka zahtijeva zaseban dokaz."}
+      {
+        "id": "viskozna_razlika",
+        "after": {},
+        "conclusion": {
+          "a": {
+            "x": 1,
+            "v": -1
+          },
+          "sense": "<=",
+          "b": 0
+        }
+      },
+      {
+        "id": "prigusenje_viska",
+        "after": {},
+        "conclusion": {
+          "a": {
+            "slope": 1,
+            "x": 1,
+            "flux": -1
+          },
+          "sense": "<=",
+          "b": 0
+        }
+      },
+      {
+        "id": "energija_cetiri_reza",
+        "after": {},
+        "conclusion": {
+          "a": {
+            "A1": 1,
+            "A2": 1,
+            "A3": 1,
+            "A0": -1,
+            "b0": -2,
+            "b1": -2,
+            "b2": -2
+          },
+          "sense": "<=",
+          "b": 0
+        }
+      },
+      {
+        "id": "kontrakcija_bez_izvora",
+        "after": {},
+        "conclusion": {
+          "a": {
+            "slope": 1,
+            "x": 1
+          },
+          "sense": "<=",
+          "b": 0
+        }
+      },
+      {
+        "id": "izostavljanje_obnove",
+        "after": {},
+        "conclusion": {
+          "a": {
+            "A1": 1,
+            "A2": 1,
+            "A3": 1,
+            "A0": -1
+          },
+          "sense": "<=",
+          "b": 0
+        }
+      },
+      {
+        "id": "trosak_trajanja",
+        "after": {},
+        "conclusion": {
+          "a": {
+            "z0": 4,
+            "z1": 4,
+            "z2": 4,
+            "z3": 4,
+            "diss": -1
+          },
+          "sense": "<=",
+          "b": 0
+        }
+      },
+      {
+        "id": "izvor_na_aktivnim_skalama_R3",
+        "after": {
+          "prigusenje_viska": "IMPLICATION_PROVED",
+          "energija_cetiri_reza": "IMPLICATION_PROVED",
+          "kontrakcija_bez_izvora": "IMPLICATION_REFUTED",
+          "izostavljanje_obnove": "IMPLICATION_REFUTED",
+          "trosak_trajanja": "IMPLICATION_PROVED"
+        },
+        "question": "Iz pune trijadne advekcije na istoj proizvoljnoj R³ putanji procijeni kumulativni neto rad samo za X_K>0. F_K=K(2Π_{2K}−Π_K/2), λ_K=8νK², C_K=νK(2D_{2K}−D_K/2)−λ_K X_K≥0. D_K=||∇P_{>K}u||². Iz X′+λX=F−C, d(X_+)/dt+λX_+=1_{X>0}(F−C) a.e. Cilj je supremum u zajedničkom t<T i konačnom J zbroja prigušenih integrala kroz aktivna vremena, omeđen C(u0,ν,T) bez ovisnosti o budućoj regularnosti. Zadrži predznak u (F−C) gdje god je moguće. Uključi početni rep, ponovno hranjenje i sve presjeke. Provjeri opstrukciju skaliranja za granicu samo iz E0. Fiksni konačni skup skala i mjereni prag 1/2 nisu kontinuumska procjena. Izdvoji točno otvoreni član u slučaju bez dokaza. Iskoristi novu bezuvjetnu procjenu ∫Σ K_j X_j⁺ dt ≤ (E(s)−E(t))/(4ν) i provjeri može li dinamika spriječiti arbitrarnu vremensku koncentraciju; nemoj zamijeniti L¹ u vremenu supremumom."
+      }
     ]
   }
 }
