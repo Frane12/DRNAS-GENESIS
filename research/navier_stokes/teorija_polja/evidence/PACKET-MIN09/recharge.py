@@ -159,7 +159,7 @@ def run(a):
    assert abs(j[idx,2])<1e-9 and abs(nu*drop[idx,2]-nu*(.5-expected))<2e-7
   rows.append(row)
   if a.kind=='tail' and t==0:
-   k=a.freq;nu=a.nu
+   k=a.freq
    expected=dict(E=.625+.25/k**4,G=1.5+.5/k**2,P=2.5,I=.25,I_dot_full=5/16-nu+1/(4*k*k),P_dot_full=1.5-6*nu-nu*k*k)
    for key,val in expected.items():assert abs(row[key]-val)<2e-8*max(1,abs(val)),(key,row[key],val)
    assert abs(row['I_dot_pressure'])<1e-8
