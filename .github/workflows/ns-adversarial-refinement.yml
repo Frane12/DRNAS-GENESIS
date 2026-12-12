@@ -1,0 +1,59 @@
+name: NS adversarial refinement - 192 256 384 and local energy
+on:
+  pull_request:
+    paths:
+      - 'research/navier_stokes/teorija_polja/evidence/ADVERSARIAL-REFINEMENT/**'
+      - '.github/workflows/ns-adversarial-refinement.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Reference RHS, RK4 and alias-free residual audit
+        run: OPENBLAS_NUM_THREADS=1 python research/navier_stokes/teorija_polja/evidence/ADVERSARIAL-REFINEMENT/refine.py --selftest
+  refine:
+    needs: audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {n: 192, precision: f64, cfl: '0.25', T: '0.12', tag: 192-double}
+          - {n: 192, precision: f64, cfl: '0.125', T: '0.12', tag: 192-double-fine}
+          - {n: 256, precision: f64, cfl: '0.25', T: '0.12', tag: 256-double}
+          - {n: 256, precision: f32, cfl: '0.25', T: '0.12', tag: 256-single}
+          - {n: 384, precision: f32, cfl: '0.25', T: '0.12', tag: 384-single}
+          - {n: 256, precision: f64, cfl: '0.125', T: '0.20', tag: 256-double-fine-extended}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Runner resources
+        run: free -h && nproc && df -h .
+      - name: Refined full nonlinear evolution with checkpoints
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '2'
+        run: python -u research/navier_stokes/teorija_polja/evidence/ADVERSARIAL-REFINEMENT/refine.py --out evidence --n ${{ matrix.n }} --precision ${{ matrix.precision }} --cfl ${{ matrix.cfl }} --T ${{ matrix.T }} --nu 0.0005 --minutes 300 --workers 2
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: adversarial-refinement-${{ matrix.tag }}
+          path: evidence/
+          if-no-files-found: warn
+          compression-level: 0
