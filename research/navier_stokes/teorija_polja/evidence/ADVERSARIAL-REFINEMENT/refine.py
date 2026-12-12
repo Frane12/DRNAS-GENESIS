@@ -89,37 +89,187 @@ def validate():
  full=ref.tangent(old,got,.0005)['nonlinear_residual_relative'];lower=g.residual(got)['residual_fraction_lower_estimate'];assert 0<lower<=full+2e-12,(lower,full)
  print('SELFTEST',json.dumps(dict(rhs_relative=err,step_relative=e,residual_lower=lower,residual_full=full)),flush=True)
 
+
+def balance(rows, nu):
+    """Report both quadratures of E'=-nu G on the actual, possibly uneven mesh."""
+    t, E, G, dG = np.array([[x[k] for k in ("t", "E", "G", "Gdot")] for x in rows]).T
+    h = np.diff(t)
+    if np.any(h <= 0):
+        raise ValueError("non-increasing trace")
+    trap = np.trapezoid(G, t)
+    # Integrate the cubic interpolant matching G and its RHS derivative at both ends.
+    hermite = trap - np.dot(h*h, np.diff(dG)) / 12
+    return dict(energy_balance_relative=abs(E[-1]-E[0]+nu*trap)/E[0],
+                energy_balance_hermite_relative=abs(E[-1]-E[0]+nu*hermite)/E[0])
+
+
+def fingerprint(a):
+    return hashlib.sha256(np.ascontiguousarray(a).view(np.uint8)).hexdigest()
+
+
+def read_state(folder, g, nu, cfl, target, initial_sha):
+    """Accept the original matched pair, or the trace embedded in a new checkpoint."""
+    with np.load(folder / "checkpoint.npz", allow_pickle=False) as f:
+        r = (json.loads(str(f["trace"])) if "trace" in f.files
+             else json.loads((folder / "trace.json").read_text()))
+        t = float(f["t"])
+        if int(f["n"]) != g.n or float(f["nu"]) != nu or r["t"] != t:
+            raise ValueError("checkpoint and trace disagree on grid, viscosity or time")
+        v = f["v"]
+    config = dict(n=g.n, nu=nu, cfl=cfl, initial_sha256=initial_sha,
+                  precision="f64" if g.real == np.float64 else "f32")
+    for key, expected in config.items():
+        if r[key] != expected:
+            raise ValueError(f"restart mismatch: {key}")
+    if not (0 <= t < target - 1e-12) or r["steps"] < 0:
+        raise ValueError("target must follow checkpoint")
+    if v.shape != (3, *g.k2.shape) or v.dtype != g.comp or not np.isfinite(v).all():
+        raise ValueError("invalid checkpoint shape, dtype or values")
+    if "field_sha256" in r and fingerprint(v) != r["field_sha256"]:
+        raise ValueError("field checksum mismatch")
+    rows = r["rows"]
+    if rows[0]["t"] != 0 or rows[-1]["t"] != t or any(x["t"] > t for x in r["audits"]):
+        raise ValueError("invalid checkpoint history")
+    balance(rows, nu)
+    if np.any(v[:, ~g.mask]):
+        raise ValueError("field outside Galerkin mask")
+    tol = 1e-11 if g.real == np.float64 else 2e-5
+    power = g.amp(v)
+    E, G = g.sum(power)/2, g.sum(power*g.k2)
+    if not np.allclose([E,G], [rows[-1]["E"], rows[-1]["G"]], rtol=tol, atol=0):
+        raise ValueError("checkpoint and last diagnostics disagree")
+    return v, r
+
+
+def run(a):
+    start = time.monotonic()
+    if a.resume and a.out.resolve() == a.resume.resolve():
+        raise ValueError("keep the source checkpoint in a separate directory")
+    if a.n < 24 or a.n % 2 or not all(np.isfinite(x) and x > 0 for x in
+                                      (a.nu, a.T, a.cfl, a.minutes)):
+        raise ValueError("need even n >= 24 and finite positive run parameters")
+    source = ref.Grid(24)
+    initial = a.resume / "initial.npz" if a.resume else a.initial
+    if initial:
+        with np.load(initial, allow_pickle=False) as f:
+            base = f["v"]
+    else:
+        opts = [ref.optimize(source,i,144,.0005,35) for i in range(4)]
+        base, info = max(opts, key=lambda x:x[1]["optimized"])
+        print("OPTIMIZATION", info, flush=True)
+    sha = fingerprint(base)
+    g = Grid(a.n, a.precision, a.workers)
+    if a.resume:
+        v, r = read_state(a.resume, g, a.nu, a.cfl, a.T, sha)
+        t, j = r["t"], r["steps"]
+        r.setdefault("restarts", []).append(dict(t=t, steps=j, elapsed=r["elapsed"],
+                                                 previous_target=r["T"], status=r["status"]))
+        print("RESUME", json.dumps(r["restarts"][-1]), flush=True)
+        for key in ("field_sha256", "energy_balance_relative", "energy_balance_hermite_relative"):
+            r.pop(key, None)
+    else:
+        v = g.pad(base, source)
+        t, j = 0., 0
+        r = dict(n=a.n, precision=a.precision, cfl=a.cfl, nu=a.nu, initial_sha256=sha,
+                 rows=[], audits=[], elapsed=0., peak_rss_kib=0)
+    a.out.mkdir(parents=True, exist_ok=True)
+    np.savez(a.out / "initial.npz", v=base, n=source.n)
+    rows, audits = r["rows"], r["audits"]
+    previous, old_peak = r["elapsed"], r["peak_rss_kib"]
+    hmin, hmax = (r["hmin"],r["hmax"]) if j else (float("inf"),0.)
+    r.update(T=a.T, status="RUNNING")
+    # Replay the original increments, including their floating-point rounding.
+    next_sample = .01
+    while next_sample <= t + 1e-12:
+        next_sample += .01
+
+    def save(checkpoint=False):
+        r.update(t=t, steps=j, hmin=hmin if j else None, hmax=hmax if j else None,
+                 elapsed=previous+time.monotonic()-start,
+                 peak_rss_kib=max(old_peak,resource.getrusage(resource.RUSAGE_SELF).ru_maxrss))
+        r.pop("field_sha256", None)
+        if checkpoint:
+            r["field_sha256"] = fingerprint(v)
+            tmp = a.out / "checkpoint.tmp"
+            with tmp.open("wb") as stream:
+                np.savez(stream, v=v, n=a.n, t=t, nu=a.nu, trace=json.dumps(r,allow_nan=False))
+            tmp.replace(a.out / "checkpoint.npz")
+        tmp = a.out / "trace.tmp"
+        tmp.write_text(json.dumps(r,indent=2,allow_nan=False))
+        tmp.replace(a.out / "trace.json")
+
+    def record():
+        row = g.diag(v,t,a.nu)
+        rows.append(row)
+        print(json.dumps(row),flush=True)
+
+    def audit():
+        if not any(abs(x["t"]-t) < 1e-12 for x in audits):
+            z = dict(t=t, **g.residual(v))
+            audits.append(z)
+            print("RESIDUAL",json.dumps(z),flush=True)
+
+    if not a.resume:
+        record()
+    save(checkpoint=True)
+    if a.resume and t > 0:
+        audit()
+    while t < a.T-1e-12:
+        if time.monotonic()-start > a.minutes*60:
+            r["status"] = "PARTIAL_TIME_BUDGET"
+            break
+        A,m = g.rhs(v,a.nu,True)
+        h = min(.0025*(a.cfl/.25), a.T-t, next_sample-t,
+                a.cfl*(2*np.pi/a.n)/max(m["speed_max"],1e-15),
+                .3*(a.cfl/.25)/max(a.nu*g.diffmax,1e-15))
+        if h < 1e-10:
+            raise RuntimeError("step too small, no continuum inference")
+        v = step(g,v,a.nu,h,A)
+        del A
+        t += h
+        j += 1
+        hmin, hmax = min(hmin,h), max(hmax,h)
+        if not np.isfinite(v).all():
+            raise RuntimeError("nonfinite numerical field")
+        if t >= next_sample-1e-12 or t >= a.T-1e-12:
+            record()
+            next_sample += .01
+            save(checkpoint=bool(a.resume) or round(t*100)%2 == 0 or t >= a.T-1e-12)
+            if a.resume or any(abs(t-q)<1e-10 for q in [.06,.10,.12,a.T]):
+                audit()
+    if r["status"] == "RUNNING":
+        r["status"] = "COMPLETED"
+    if abs(rows[-1]["t"]-t)>1e-12:
+        record()
+    r.update(balance(rows,a.nu))
+    save(checkpoint=True)
+    print("SUMMARY",json.dumps({k:v for k,v in r.items() if k!="rows"}),flush=True)
+    return r
+
+
 def main():
- p=argparse.ArgumentParser();p.add_argument('--out',type=Path);p.add_argument('--n',type=int,default=32);p.add_argument('--precision',choices=['f32','f64'],default='f64');p.add_argument('--cfl',type=float,default=.25);p.add_argument('--T',type=float,default=.12);p.add_argument('--nu',type=float,default=.0005);p.add_argument('--minutes',type=float,default=300);p.add_argument('--workers',type=int,default=2);p.add_argument('--selftest',action='store_true');p.add_argument('--initial',type=Path);a=p.parse_args()
- if a.selftest:validate();return
- a.out.mkdir(parents=True,exist_ok=True);start=time.monotonic();s=ref.Grid(24)
- if a.initial:base=np.load(a.initial)['v']
- else:
-  opts=[ref.optimize(s,i,144,.0005,35) for i in range(4)];base,info=max(opts,key=lambda x:x[1]['optimized']);print('OPTIMIZATION',info,flush=True)
- np.savez(a.out/'initial.npz',v=base,n=s.n);g=Grid(a.n,a.precision,a.workers);v=g.pad(base,s);rows=[];audits=[];t=0.;j=0;next_sample=.01;hmin=1.;hmax=0.;status='RUNNING';r=dict(n=a.n,precision=a.precision,cfl=a.cfl,nu=a.nu,T=a.T,initial_sha256=hashlib.sha256(np.ascontiguousarray(base).tobytes()).hexdigest(),rows=rows,audits=audits)
- def save():
-  r.update(t=t,steps=j,status=status,hmin=hmin if j else None,hmax=hmax if j else None,elapsed=time.monotonic()-start,peak_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
-  tmp=a.out/'trace.tmp';tmp.write_text(json.dumps(r,indent=2));tmp.replace(a.out/'trace.json')
- def checkpoint():
-  tmp=a.out/'checkpoint.tmp'
-  with tmp.open('wb') as f:np.savez(f,v=v,n=a.n,t=t,nu=a.nu)
-  tmp.replace(a.out/'checkpoint.npz')
- def record():
-  row=g.diag(v,t,a.nu);rows.append(row);save();print(json.dumps(row),flush=True)
- record();checkpoint()
- while t<a.T-1e-12:
-  if time.monotonic()-start>a.minutes*60:status='PARTIAL_TIME_BUDGET';break
-  A,m=g.rhs(v,a.nu,True);h=min(.0025*(a.cfl/.25),a.T-t,next_sample-t,a.cfl*(2*np.pi/a.n)/max(m['speed_max'],1e-15),.3*(a.cfl/.25)/max(a.nu*g.diffmax,1e-15))
-  if h<1e-10:raise RuntimeError('step too small, no continuum inference')
-  v=step(g,v,a.nu,h,A);del A;t+=h;j+=1;hmin=min(hmin,h);hmax=max(hmax,h)
-  if not np.isfinite(v).all():raise RuntimeError('nonfinite numerical field')
-  if t>=next_sample-1e-12 or t>=a.T-1e-12:
-   record();next_sample+=.01
-   if round(t*100)%2==0 or t>=a.T-1e-12:checkpoint()
-   if any(abs(t-q)<1e-10 for q in [.06,.10,.12,a.T]):
-    z=dict(t=t,**g.residual(v));audits.append(z);save();print('RESIDUAL',json.dumps(z),flush=True)
- if status=='RUNNING':status='COMPLETED'
- if abs(rows[-1]['t']-t)>1e-12:record()
- checkpoint();ts=np.array([x['t'] for x in rows]);D=np.array([a.nu*x['G'] for x in rows]);r['energy_balance_relative']=abs(rows[-1]['E']-rows[0]['E']+np.trapezoid(D,ts))/rows[0]['E'];save();print('SUMMARY',json.dumps({k:v for k,v in r.items() if k!='rows'}),flush=True)
- if status!='COMPLETED':raise SystemExit(2)
-if __name__=='__main__':main()
+    p = argparse.ArgumentParser()
+    p.add_argument("--out",type=Path)
+    p.add_argument("--n",type=int,default=32)
+    p.add_argument("--precision",choices=["f32","f64"],default="f64")
+    p.add_argument("--cfl",type=float,default=.25)
+    p.add_argument("--T",type=float,default=.12)
+    p.add_argument("--nu",type=float,default=.0005)
+    p.add_argument("--minutes",type=float,default=300)
+    p.add_argument("--workers",type=int,default=2)
+    p.add_argument("--selftest",action="store_true")
+    group = p.add_mutually_exclusive_group()
+    group.add_argument("--initial",type=Path)
+    group.add_argument("--resume",type=Path,help="Directory with checkpoint, trace and initial data")
+    a = p.parse_args()
+    if a.selftest:
+        validate()
+        return
+    if not a.out:
+        p.error("--out is required")
+    if run(a)["status"] != "COMPLETED":
+        raise SystemExit(2)
+
+
+if __name__ == "__main__":
+    main()
