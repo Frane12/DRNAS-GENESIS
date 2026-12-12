@@ -1,0 +1,21 @@
+# FIELD-ENERGY-CAPACITY01 — kritični lokalni energetski kapacitet (12.12.2026.)
+
+Dopuna sintezi 2.9 EXIT04; polazište main 4a223fdf45a7b657b92429840fdc251cf97e2623. Analitički: egzaktna bilanca za glatke neforsirane nestlačive NS na R³, ν>0, tlak po jedinici gustoće, puni prostorni integrali. Numerički: kratki periodički pilot, ne kontinuumska potvrda. Native Core NOT_RUN, neovisna PDE recenzija pending, R³ UNKNOWN.
+
+## 1. Definicija i bilanca
+e=|u|²/2, F=(e+p)u−ν∇e, ∂t e+div F=−ν|∇u|². Za C¹ a(t), r(t)>0, B=B_r(a), E_r=∫_B e, K_r=E_r/(ν²r). Jedinice E_r=L⁵/T², ν²r=L⁵/T², K_r bezdimenzionalan. Pri u_λ(x,t)=λu(λx,λ²t), r_λ=r/λ, a_λ=a/λ na pripadnom vremenu E_r se množi s λ⁻¹, K_r ostaje isti. Fiksiran referentni sustav; K_r nije Galilejevski invarijantan. Kugla nije materijalni volumen.
+
+Reynoldsov transport daje E'_r=J_r−D_r, D_r=ν∫_B|∇u|², J_r=∫_∂B [e(a'+r'n)−F]·n dS. Neto J_r ima oba predznaka; tlak je redistribucija, ne dodatni globalni sink. J_r ne ovisi o p→p+c(t) zbog div u=0. Egzaktno K'_r=(J_r−D_r)/(ν²r)−K_r r'/r. Za r'<0 i E_r>0: K'_r<0 ako i samo ako D_r−J_r>E_r|r'|/r.
+
+Definiraj geometrijsku stopu γ=−r'/r, neto stopu pražnjenja δ=(D_r−J_r)/E_r. Tada log(K_r(t)/K_r(0))=∫(γ−δ)dt. Ako se r→0 i ∫(δ−γ)dt→+∞, K_r→0 duž te obitelji kugli. Ovaj uvjet nije dokazan za sve skale, središta ili podatke. Sama kontrola jednog K_r ne implicira regularnost; potreban zaseban rigorozan lokalni kriterij s potrebnim prostorno-vremenskim/tlačnim ogradama.
+
+## 2. Negativna skalna kontrola i fizikalna obveza
+Za glatko kompaktno solenoidalno v, u_r(x)=ν/r v((x-a)/r), energija E_r~ν²r, ||curl u_r||∞~ν/r², disipacijska snaga ~ν³/r (uz netrivijalni v). Ovo je obitelj prostornih profila, NE NS putanja. Pokazuje da E konačno, čak E_r→0, ne povlači K_r→0. Ako hipotetska kritična skala r~sqrt(ν(T−t)), disipacija ~ (T−t)^(-1/2) integrabilna je u vremenu, pa sama ukupna energetska bilanca ne isključuje takvu koncentraciju. Nema tvrdnje postojanja singularnosti. Cilj je ograda stvarnog lokalnog neto dotoka, kontrakcije i disipacije iz pune dinamike, ne pretpostavka da se energija ne može vratiti.
+
+## 3. Glatka lokalizacija za DNS
+φ=ψ((x−a)/r), ψ(y)=(1−|y|²)_+^6 (C⁵), E_φ=∫φe, J_φ=∫(F·∇φ+e∂tφ), D_φ=ν∫φ|∇u|². Ista egzaktna bilanca K_φ=E_φ/(ν²r). Za Galerkinovu putanju s rezidualom R=∂tu+(u·∇)u+∇p−νΔu dodaj ∫φ u·R u brojnik; bazna FFT procjena reziduala ne obuhvaća sve odbačene/aliasirane modove, nije rigorozna ograda. φ lokalizacija nije identična oštroj kugli.
+
+Stvarno izveden lokalni puni nelinearni periodički RK4 pilot na L=2π, ν=.02, strogi 2/3 cut, modificirani TG sa solenoidalnim harmonijskim komponentama, a(t)=(2.5,2.1,3)+t(.2,−.1,.15), r=1.4−.35t. U t=.02 uspoređena desna strana bilance i centralna razlika s korakom dt. Rezultati: N32 dt=.002 K=340.2887718645463, J=−.09168721443574666, D=.013983681217866337, Kdot=−104.14656782587302, FD=−104.14767605647057, rel. defekt 1.06410669e−5; N32 dt=.001 Kdot=−104.14656782587221, FD=−104.14769849299432, rel. 1.08564991e−5; N48 dt=.002 K=340.288703131803, J=−.09168770712722404, D=.013983679275735253, Kdot=−104.14746583723418, FD=−104.1474303766563, rel. 3.40484308e−7. Vremensko prepolovljavanje ne poboljšava ukupni defekt na N32, prostorna kvadratura vjerojatno dominira. N48 u ovom uzorku ima neto pražnjenje brže od kontrakcije. Nema univerzalnog zaključka, nema intervalne ni R³ konvergencije. Početni pokušaj koda ispravljen zbog neusklađenih oblika polja prije uspješnih pokretanja. Lokalni pilot je zaseban od PR #379, čiji veliki poslovi su još bili aktivni.
+
+## 4. Sljedeće
+Na stvarnim checkpointima #379 mjeriti K_φ, J_φ, D_φ, γ i δ na zajedničkim fizičkim skalama i središtima, uz rezidual, vremensku i prostornu kontrolu; odvojiti zadane kontrolne kugle od stvarnih trajektorija/kontrakcija jezgri (promjenjiv odabir maksimuma zahtijeva poseban tretman). Uključiti pozitivne i negativne tokove, Galilejev pomak, p+c(t), r'=0, rastući kapacitet kao negativnu kontrolu. Ne zaključivati iz energetskog pada ili samo jednog radijusa. Neovisna PDE recenzija, eksplicitna veza s kriterijem regularnosti i neovisna numerička konvergencija ostaju otvorene. Bez solver/runtime/schedule/proof-memory promjena; PDF 2.9 zasad neizmijenjen.
