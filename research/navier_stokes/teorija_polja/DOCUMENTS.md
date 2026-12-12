@@ -97,3 +97,5 @@ Svi ZIP-ovi ponovno provjereni CRC PASS, lokalni audit programi izlaz 0. Broj st
 - Tekstualna dopuna 2.9 [FIELD-COHERENCE03](findings/FIELD-COHERENCE03.md): lokalna tlačna dinamika i pilot, kod/JSON s hashovima. EXIT04 PDF nepromijenjen.
 
 - Tekstualna dopuna 2.9 [FIELD-COHERENCE04](findings/FIELD-COHERENCE04.md): Poissonov izvor, nelokalna ograda i 29 evaluacija; lokalni audit.py/results.json s hashovima, PDF EXIT04 očuvan.
+
+- Tekstualna dopuna 2.9 [FIELD-COHERENCE05](findings/FIELD-COHERENCE05.md): egzaktni T³ protuprimjer i kratki numerički audit; kod i JSON lokalni s hashovima. EXIT04 nepromijenjen.

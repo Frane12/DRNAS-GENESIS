@@ -88,3 +88,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - [FIELD-COHERENCE03](FIELD-COHERENCE03.md) (12.12.2026.): lokalni normalizirani tlačni obrat, 8 evaluacija uključujući početno stanje; negativni tlak u top 1% jedne konfiguracije; R³ UNKNOWN.
 
 - [FIELD-COHERENCE04](FIELD-COHERENCE04.md): izotropni/nelokalni tlak, R³ kernel bound, 29 periodičkih evaluacija i negativna kontrola univerzalnog top1% prigušenja; R³ UNKNOWN.
+
+- [FIELD-COHERENCE05](FIELD-COHERENCE05.md): exact positive pressure at genuine periodic global vorticity maximum; nine short DNS evaluations; universal sign hypothesis refuted on T³.

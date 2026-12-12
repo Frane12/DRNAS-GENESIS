@@ -141,3 +141,6 @@ GND09-R kontrolna točka: [PR #359](https://github.com/Frane12/DRNAS-GENESIS/pul
 
 ## 12.12.2026. — FIELD-COHERENCE04
 [Poissonov audit](findings/FIELD-COHERENCE04.md): egzaktni Pξ=f/3−ξᵀH0ξ i slobodnoprostorna near/far ograda, 20/20 slučajnih početnih stanja pozitivni tlak negdje u top1%, 0/20 na uzorkovanom maksimumu. N24/32 vremenska kontrola uz 2N dijagnostiku; prostorna konvergencija i puna neto stopa otvorene. R³ UNKNOWN.
+
+## 12.12.2026. — FIELD-COHERENCE05
+[Exact negative control](findings/FIELD-COHERENCE05.md): Pξ=4/5>0 at true periodic initial maximum, initial log amplitude rate positive at ν=.02. Stop using universally negative pressure sign; target cumulative net maximum growth including curvature and migration. R³ transfer not established, native NOT_RUN.
