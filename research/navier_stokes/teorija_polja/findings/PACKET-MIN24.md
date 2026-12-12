@@ -1,0 +1,9 @@
+# PACKET-MIN24 — tail feeding and strain comparison
+
+For smooth unforced divergence-free Navier–Stokes on R3 (decaying) or a torus, let h=P_{|k|>=K}u, l=u-h, with orthogonal Fourier projections commuting with derivatives and Leray projection. The same algebra holds for consistent orthogonal Galerkin truncation. Let r=||h||_2, E_h=r²/2. Then
+E_h' = -<h,(l dot grad)l> -<h,(h dot grad)l> - nu||grad h||².
+The full advecting velocity u is solenoidal, so <h,(u dot grad)h>=0. Pressure has zero work. Define f=||P_tail P_Leray[(l dot grad)l]||_2, s=ess sup_x ||sym grad l||_op. Then
+E_h' <= r f + (s-nu K²)r².
+Where r>0, r' <= f+(s-nu K²)r. At zero use the norm comparison via epsilon regularization or upper right derivative for smooth solutions. Hence for a(t)=s(t)-nu K², r(t)<=exp(integral a) r(t0)+ integral exp(integral_s^t a) f(s) ds. If s<=nu K²-delta, f<=F, delta>0 on an interval, then r(t)<= exp(-delta(t-t0))r(t0)+(F/delta)(1-exp(-delta(t-t0))). Pointwise no growth if r>0 and f< (nu K²-s)r. In the exact sharp-cutoff continuum, low-low forcing has support |k|<2K. No proof that the coefficients satisfy a uniform favorable condition, no universal sign or singularity exclusion. This is a tail energy balance, not a local vortex identity; tail sets overlap, do not sum their costs as independent.
+
+Numerical diagnostics use the physical-grid Frobenius maximum of symmetric strain, a bound for the discrete quadrature (not certified continuous spatial supremum); independently compare projected split against nonlinear RHS. Track both signed feed channels, normalized alignment, actual net growth, crossing brackets, dissipation and conditional comparison with endpoint maxima for coefficients. The latter are sampled diagnostics, not interval-certified or blind predictions. Heat, random, distinct seed, optimized stress, matched smaller timestep/CFL, N96. No native Core run; no main merge. R3 general regularity UNKNOWN.
