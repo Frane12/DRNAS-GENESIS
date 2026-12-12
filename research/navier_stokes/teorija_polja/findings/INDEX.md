@@ -88,3 +88,7 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 
 ## 12.12.2026. — PACKET-MIN11–13
 - [Integrirani audit](PACKET-MIN11-13-INTEGRATED-AUDIT.md) — egzaktna faktorizacija i energetska bilanca, uvjetni kritični memorijski kriterij, šest članova derivacije R, 23 periodička DNS u tri kampanje, 13/7 prijelaza (silazni/uzlazni), negativne kontrole i MIN14 plan. R³ UNKNOWN.
+
+## 12.12.2026. — Teorija polja fluida 3.0
+
+[FIELD-3-0](FIELD-3-0.md) povezuje analitički primjer obnove na torusu, kratkotrajni rad po skalama, bilancu odrezanih modova i 43 konfiguracije periodičke simulacije. Uključuje provjeru predznaka prema finijoj mreži i ograničenja nalaza MIN i CLOSURE. [Glavni PDF](../DRNAS_Teorija_polja_fluida_3_0.pdf) · [Manifest](../evidence/FIELD-3-0/manifest.json). Opća regularnost ostaje otvorena.

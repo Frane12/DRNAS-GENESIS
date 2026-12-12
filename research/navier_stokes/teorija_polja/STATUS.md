@@ -1,6 +1,22 @@
-# Kontrolna točka — 11.12.2026.
+# Kontrolna točka — 12.12.2026.
 
-## Aktualni presjek i redoslijed nastavka
+## Teorija polja fluida 3.0
+
+[Glavni dokument](DRNAS_Teorija_polja_fluida_3_0.pdf) · [Nalaz FIELD-3-0](findings/FIELD-3-0.md) · [Manifest](evidence/FIELD-3-0/manifest.json)
+
+Za navedeni početni uvjet na torusu izvod daje jednu promjenu predznaka neto snage pojasa na intervalu od 0 do 0,002. Numerička nultočka oko 0,00099998 leži u izvedenom rasponu. Isti početni modalni iznosi s promijenjenom fazom daju suprotan početni predznak. Izvod čeka stručnu provjeru.
+
+Na 43 konfiguracije provjereni su pojedini dijelovi modela. Usporedba pet završnih polja daje relativno odstupanje do 1,64 × 10⁻¹⁵. U zasebnim dnevnicima za 256³ i 384³ veličina Q raste za 64,62 %. Procjene osjetljive na visoke frekvencije traže finiju mrežu. CLOSURE22 također pokazuje promjene predznaka na pojedinačnim putanjama pri promjeni mreže.
+
+**Daljnji rad**
+
+1. Za iste čestice odvojiti učinak spektralnog reza od interpolacije i ponoviti usporedbu uz manji vremenski korak.
+2. Za opći podatak dokazati ili opovrgnuti pretpostavku o kratkotrajnom radu na svim dovoljno finim skalama sa str. 7. Kontrola konačnog broja pojasa nije dovoljna.
+3. Za trogaussovski podatak na ℝ³ izračunati intervalne ograde sa str. 15–16 i provjeriti sve premise prije odluke o nastavku.
+
+Status opće regularnosti ostaje **OPEN**, za ℝ³ **UNKNOWN**. U ovoj dopuni izvorni Core ima status **NOT_RUN**. Dokazna memorija ostaje neizmijenjena.
+
+## Prethodni presjek i redoslijed nastavka od 11.12.2026.
 
 Polazište ove dopune bio je main SHA `e339c798f222d767b45ac518b64a9aa9566eb865`, s nalazima [parne deformacije](findings/FIELD-PAIR-DEFORMATION.md), [parnih obnova](findings/FIELD-PAIR-RENEWAL.md), [tlačnog istezanja](findings/FIELD-PRESSURE-STRETCH-EVOLUTION.md), [spektralnog napajanja](findings/FIELD-SCALE-FEEDING-CAPACITY.md) i [normaliziranog obrata](findings/FIELD-NORMALIZED-RATE-TURN.md). Aktualni main dodatno uključuje [prostorni doseg tlaka](findings/FIELD-PRESSURE-RADIUS.md), [kvadrupolnu koherenciju bliskog tlaka](findings/FIELD-PRESSURE-COHERENCE.md) i [promjenjivi odziv signala i prijamnika](findings/FIELD-SIGNAL-CAPTURE.md), uz otvorene prostorne i domenske provjere. [Integrirana sinteza 2.9](DRNAS_Sinteza_2_9_EXIT04.pdf) povezuje ranije nalaze s FT31-N/O, materijalnim tlakom i uvjetnim Lyapunovovim izlazom Corea; cjelovita sinteza 2.8 ostaje sačuvana iza dopune.
 

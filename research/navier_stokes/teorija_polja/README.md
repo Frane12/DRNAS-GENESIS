@@ -1,7 +1,12 @@
 # DRNAS — središte teorije polja fluida
 
-Odluka Frane, 11.12.2026.: postojeća mapa research/navier_stokes/teorija_polja je jedino trajno navigacijsko i istraživačko središte za sve cikluse teorije. Prvo čitaj [STATUS.md](STATUS.md), zatim [kronologiju](findings/INDEX.md), [izvorni protokol](v2/README.md) i [registar formula](v2/formula_ledger.json). Izvor 2.0 i prethodne revizije se ne brišu. Aktualna puna sinteza nakon integracijskog PR-a: [2.9 — EXIT04](DRNAS_Sinteza_2_9_EXIT04.pdf), s cjelovitom sintezom 2.8 sačuvanom iza nove dopune. 2.8 ostaje prethodni referentni dokument; nijedna verzija nije dokaz ni zamjena validacijskog protokola.
+Odluka Frane, 11.12.2026.: postojeća mapa research/navier_stokes/teorija_polja je jedino trajno navigacijsko i istraživačko središte za sve cikluse teorije. Prvo čitaj [STATUS.md](STATUS.md), zatim [kronologiju](findings/INDEX.md), [izvorni protokol](v2/README.md) i [registar formula](v2/formula_ledger.json). Izvor 2.0 i prethodne revizije se ne brišu.
 
+**[Teorija polja fluida 3.0 — glavni dokument (PDF, 120 stranica)](DRNAS_Teorija_polja_fluida_3_0.pdf)**
+
+Prvih 18 stranica povezuje obnovu energije po frekvencijskim pojasima, lokalnu bilancu i geometriju vrtložnosti s provjerama na sirovim poljima. Slijede sve 102 stranice [izdanja 2.9](DRNAS_Sinteza_2_9_EXIT04.pdf), uključujući 2.8. Izvodi i brojčani rezultati imaju zasebne oznake valjanosti. Pitanje opće regularnosti ostaje otvoreno.
+
+- [Nalaz FIELD-3-0](findings/FIELD-3-0.md) i [provjerni podaci](evidence/FIELD-3-0/manifest.json) za javno izdanje od 12.12.2026.
 - [Dokumenti i arhivi](DOCUMENTS.md): točne reference, verzije i dostupnost.
 - [STATUS.md](STATUS.md): točno mjesto nastavka, ulazi, nedostajuće provjere, kriterij opovrgavanja.
 - [FT31-N integrirani nalaz](findings/FT31-N-ENERGY-POTENTIAL-AND-DYNAMICS.md): povezuje skalarni Core budžet, materijalnu energiju, tlak i parnu geometriju.
