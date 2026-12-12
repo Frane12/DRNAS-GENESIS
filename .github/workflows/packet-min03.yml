@@ -1,0 +1,63 @@
+name: PACKET-MIN03 - material geometry and native Core
+on:
+  pull_request:
+    paths:
+      - 'research/navier_stokes/teorija_polja/evidence/PACKET-MIN03/**'
+      - '.github/workflows/packet-min03.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r runtime/requirements.txt
+      - env:
+          PYTHONPATH: runtime/core
+        run: python research/navier_stokes/teorija_polja/evidence/PACKET-MIN03/core.py --out evidence/core
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: packet-min03-native
+          path: evidence/core/
+  material:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {n: 32, m: 32, nu: '0.0005', kind: random, seed: 173, boost: '0', dt: '0.004', tag: r32}
+          - {n: 48, m: 32, nu: '0.0005', kind: random, seed: 173, boost: '0', dt: '0.004', tag: r48}
+          - {n: 48, m: 48, nu: '0.0005', kind: random, seed: 173, boost: '0', dt: '0.004', tag: particle-fine}
+          - {n: 48, m: 32, nu: '0.0005', kind: random, seed: 173, boost: '0', dt: '0.002', tag: time-fine}
+          - {n: 64, m: 32, nu: '0.0005', kind: random, seed: 173, boost: '0', dt: '0.004', tag: r64}
+          - {n: 48, m: 32, nu: '0.0005', kind: random, seed: 173, boost: '1', dt: '0.004', tag: boost}
+          - {n: 48, m: 32, nu: '0.01', kind: random, seed: 173, boost: '0', dt: '0.004', tag: viscous}
+          - {n: 48, m: 32, nu: '0.0005', kind: random, seed: 917, boost: '0', dt: '0.004', tag: holdout}
+          - {n: 48, m: 32, nu: '0.0005', kind: tg, seed: 173, boost: '0', dt: '0.004', tag: tg}
+          - {n: 32, m: 32, nu: '0.01', kind: shear, seed: 173, boost: '1', dt: '0.004', tag: shear-exact}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: python -u research/navier_stokes/teorija_polja/evidence/PACKET-MIN03/material.py --n ${{ matrix.n }} --particles ${{ matrix.m }} --nu ${{ matrix.nu }} --kind ${{ matrix.kind }} --seed ${{ matrix.seed }} --boost ${{ matrix.boost }} --dt ${{ matrix.dt }} --out evidence/material
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: packet-min03-${{ matrix.tag }}
+          path: evidence/material/
