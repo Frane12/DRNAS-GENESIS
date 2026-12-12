@@ -1,6 +1,7 @@
 # Dokumenti i arhivi
 
-- **Aktualna sinteza nakon integracijskog PR-a:** [DRNAS sinteza 2.9 — EXIT04](DRNAS_Sinteza_2_9_EXIT04.pdf), 102 stranice: 15 stranica nove dopune i cijeli referentni tekst 2.8 od 87 stranica. SHA-256: a1d86a30bd5ebf6dce6a57222ec42e81e9b251b17cf7b8b36ce6bcb5993ed792; dopuna zadržava R³ UNKNOWN.
+- **[Teorija polja fluida 3.0](DRNAS_Teorija_polja_fluida_3_0.pdf)** je glavno javno izdanje od 12.12.2026. Ima 120 stranica. Prvih 18 donosi nove izvode i numeričke provjere, a stranice 19–120 sadrže izdanje 2.9. [Nalazi](findings/FIELD-3-0.md) i [manifest](evidence/FIELD-3-0/manifest.json) navode izvore, provjere i otvorene tvrdnje. SHA-256 `453d16958bd21bcb5a561d598d3acd528accf1f6ede0fe65727d6cf27d503f78`. Ova dopuna ne uključuje sirova polja.
+- **Prethodno izdanje** · [DRNAS sinteza 2.9 — EXIT04](DRNAS_Sinteza_2_9_EXIT04.pdf), 102 stranice: 15 stranica nove dopune i cijeli referentni tekst 2.8 od 87 stranica. SHA-256: a1d86a30bd5ebf6dce6a57222ec42e81e9b251b17cf7b8b36ce6bcb5993ed792; dopuna zadržava R³ UNKNOWN.
 - [Sinteza 2.6 u mainu](DRNAS_Objedinjena_sinteza_teorije_fluida_2_6.pdf), blob 9170680d8f360f8bf564c264f14c1c2c22b584d2.
 
 - Prethodna objedinjena sinteza 2.7, 77 str.: Library /DRNAS – teorija polja fluida/DRNAS_Objedinjena_sinteza_teorije_fluida_2_7.pdf; Library file_id file_00000000ca2881f4a5689c1532c4b18b. SHA256 lokalne datoteke: 0f040f028354790ac86b6dc0d59817463d11ca1ce482d566b1353d0cd13657d4. PDF nije binarno kopiran u GitHub ovim PR-om; referenca nije javni link za preuzimanje.

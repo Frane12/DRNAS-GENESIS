@@ -10,12 +10,13 @@ Projekt Frane Drnas · DRNAS Scientific Library
 
 DRNAS istražuje kako deformacija, tlak i viskoznost određuju rast vrtložnosti i razmjenu energije između materijalnih područja. Svaku novu predikciju uspoređujemo s vremenskom evolucijom pune nelinearne 3D Navier–Stokesove jednadžbe na unaprijed određenim početnim poljima. Bilježimo i promašaje, horizont prognoze te osjetljivost na mrežu, vremenski korak i domenu.
 
-**Glavni radni dokument je objedinjena sinteza 2.8.**
+**[Teorija polja fluida 3.0 — glavni dokument (PDF, 120 stranica)](research/navier_stokes/teorija_polja/DRNAS_Teorija_polja_fluida_3_0.pdf)**
 
-[Trajno središte teorije: nalaz, status i nastavak](research/navier_stokes/teorija_polja/README.md) · [Kontrolna točka](research/navier_stokes/teorija_polja/STATUS.md)
- Obuhvaća predikcije na novim 3D putanjama, pokretne materijalne volumene i provjeru aproksimacije slobodnog prostora. Sljedeći prioritet je iz jednadžbe predvidjeti trajanje promjene stope vrtložnosti kroz obrat i obnovu, uz zasebno praćenje tlaka, istezanja i viskoznosti.
+Za jedan glatki periodički početni uvjet izvodimo kada se rast energije u pojasu frekvencija mora vratiti. U 43 numeričke konfiguracije ispitujemo prijenos energije, utjecaj mreže i pouzdanost kratkoročnih prognoza. Opća globalna regularnost ostaje otvorena.
 
-[Sinteza 2.8 (PDF)](research/navier_stokes/teorija_polja/DRNAS_Sinteza_2_8_predikcije_3DNS.pdf) · [Pokusi, kôd i sirovi podaci](research/navier_stokes/teorija_polja/DRNAS_3DNS_pokusi_i_podaci.zip) · [Polazna sinteza 2.6](research/navier_stokes/teorija_polja/DRNAS_Objedinjena_sinteza_teorije_fluida_2_6.pdf)
+[Središte teorije](research/navier_stokes/teorija_polja/README.md) · [Nalazi i ograničenja 3.0](research/navier_stokes/teorija_polja/findings/FIELD-3-0.md) · [Kontrolna točka](research/navier_stokes/teorija_polja/STATUS.md)
+
+[Sinteza 2.9 (PDF)](research/navier_stokes/teorija_polja/DRNAS_Sinteza_2_9_EXIT04.pdf) · [Sinteza 2.8 (PDF)](research/navier_stokes/teorija_polja/DRNAS_Sinteza_2_8_predikcije_3DNS.pdf) · [Raniji pokusi, kôd i sirovi podaci uz 2.8](research/navier_stokes/teorija_polja/DRNAS_3DNS_pokusi_i_podaci.zip) · [Polazna sinteza 2.6](research/navier_stokes/teorija_polja/DRNAS_Objedinjena_sinteza_teorije_fluida_2_6.pdf)
 
 [Prateći registar dopune 2.7 — provjerene relacije, ACTIVE17/18 i ograničenja](research/navier_stokes/teorija_polja/DOPUNA_2_7_REGISTAR.md)
 
