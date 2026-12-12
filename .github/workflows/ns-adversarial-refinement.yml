@@ -1,0 +1,170 @@
+name: NS adversarial refinement - 192 256 384 and local energy
+on:
+  pull_request:
+    paths:
+      - 'research/navier_stokes/teorija_polja/evidence/ADVERSARIAL-REFINEMENT/**'
+      - '.github/workflows/ns-adversarial-refinement.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  CODE_DIR: research/navier_stokes/teorija_polja/evidence/ADVERSARIAL-REFINEMENT
+jobs:
+  audit:
+    outputs:
+      # Only the original same-repository PR has this verified partial trajectory.
+      recovery: ${{ github.event.pull_request.number == 379 && github.event.pull_request.head.repo.full_name == github.repository && 'yes' || 'no' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Reference RHS, RK4 and alias-free residual audit
+        run: OPENBLAS_NUM_THREADS=1 python research/navier_stokes/teorija_polja/evidence/ADVERSARIAL-REFINEMENT/refine.py --selftest
+      - name: Test restart, common modes, quadrature and padded residual
+        run: OPENBLAS_NUM_THREADS=1 python "$CODE_DIR/test_refine.py" -v
+  refine:
+    needs: audit
+    if: needs.audit.outputs.recovery == 'no'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {n: 192, precision: f64, cfl: '0.25', T: '0.12', tag: 192-double}
+          - {n: 192, precision: f64, cfl: '0.125', T: '0.12', tag: 192-double-fine}
+          - {n: 256, precision: f64, cfl: '0.25', T: '0.12', tag: 256-double}
+          - {n: 256, precision: f32, cfl: '0.25', T: '0.12', tag: 256-single}
+          - {n: 384, precision: f32, cfl: '0.25', T: '0.12', tag: 384-single}
+          - {n: 256, precision: f64, cfl: '0.125', T: '0.12', tag: 256-double-fine-prefix}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Runner resources
+        run: free -h && nproc && df -h .
+      - name: Refined full nonlinear evolution with checkpoints
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '2'
+        run: python -u research/navier_stokes/teorija_polja/evidence/ADVERSARIAL-REFINEMENT/refine.py --out evidence --n ${{ matrix.n }} --precision ${{ matrix.precision }} --cfl ${{ matrix.cfl }} --T ${{ matrix.T }} --nu 0.0005 --minutes 330 --workers 2
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: adversarial-refinement-${{ matrix.tag }}
+          path: evidence/
+          if-no-files-found: error
+          compression-level: 0
+
+  extend:
+    needs: [audit, refine]
+    if: >-
+      ${{ !cancelled() && needs.audit.result == 'success' &&
+          (needs.refine.result == 'success' || needs.audit.outputs.recovery == 'yes') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Verify and extract prefix from run 48947488805
+        if: needs.audit.outputs.recovery == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16616916162/zip" > prefix.zip
+          echo 'cfac5578754baa1f01799294f9fc3263f65b04b3221b79b88c9a6690c48fa9b6  prefix.zip' | sha256sum --check
+          unzip -q prefix.zip checkpoint.npz initial.npz trace.json -d prefix
+      - uses: actions/download-artifact@v4
+        if: needs.audit.outputs.recovery == 'no'
+        with:
+          name: adversarial-refinement-256-double-fine-prefix
+          path: prefix
+      - name: Continue the original 256 cubed f64 RK4 trajectory to 0.20
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '2'
+        run: |
+          python -u "$CODE_DIR/refine.py" --resume prefix --out evidence \
+            --n 256 --precision f64 --cfl 0.125 --T 0.20 --nu 0.0005 --minutes 330 --workers 2
+      - name: Check omitted nonlinearity of the final field on a padded grid
+        run: python -u "$CODE_DIR/snapshot.py" evidence/checkpoint.npz | tee evidence/projection.jsonl
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: adversarial-refinement-256-double-fine-extended
+          path: evidence/
+          if-no-files-found: error
+          compression-level: 0
+
+
+  compare:
+    needs: [audit, refine]
+    if: >-
+      ${{ !cancelled() && needs.audit.result == 'success' &&
+          (needs.refine.result == 'success' || needs.audit.outputs.recovery == 'yes') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Verify and extract 256-single from run 48947488805
+        if: needs.audit.outputs.recovery == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16608080453/zip" > 256-single.zip
+          echo 'a29c0221a3d158539ca4e740e29289798a803fa9c5816996c6c40c1221544cf0  256-single.zip' | sha256sum --check
+          unzip -q 256-single.zip checkpoint.npz initial.npz trace.json -d 256-single
+      - uses: actions/download-artifact@v4
+        if: needs.audit.outputs.recovery == 'no'
+        with:
+          name: adversarial-refinement-256-single
+          path: 256-single
+      - name: Verify and extract 384-single from run 48947488805
+        if: needs.audit.outputs.recovery == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16615281969/zip" > 384-single.zip
+          echo '20ed0002c5c33a2c616ace3d9cd67aaa90b10c23f9963aeed01d4e280134a111  384-single.zip' | sha256sum --check
+          unzip -q 384-single.zip checkpoint.npz initial.npz trace.json -d 384-single
+      - uses: actions/download-artifact@v4
+        if: needs.audit.outputs.recovery == 'no'
+        with:
+          name: adversarial-refinement-384-single
+          path: 384-single
+      - name: Compare both f32 vector fields on identical wavenumbers at 0.12
+        run: python "$CODE_DIR/compare_fields.py" 256-single 384-single | tee common-modes.json
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        with:
+          name: adversarial-common-modes-256-384
+          path: common-modes.json
+          if-no-files-found: error
