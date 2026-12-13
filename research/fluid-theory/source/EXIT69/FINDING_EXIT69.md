@@ -1,0 +1,8 @@
+# EXIT69 — a posteriori heat-defect bridge (analytic, conditional)
+Same EXIT68 reference. Let L=∂t−νΔ, H exact heat flow, a reconstructed p1, b reconstructed d2, e=p1−a, z=d2−b. Define r1=La−Q(H,H), r2=Lb−Q(a,a)+Q(H,H). Then Le=−r1 and Lz=2Q(a,e)+Q(e,e)−r2. Piecewise affine continuous time reconstructions have weak time derivatives with no jump delta. Fourier tent reconstructions are admissible if the indicated weighted norms are finite.
+Heat contraction gives E(t)=χ0(e(0))+∫₀ᵗχ0(r1) as an upper bound for χ0(e(t)).
+For τ>0, sup_r r exp(−ντr²)=1/√(2 exp(1) ντ). The symmetric projected stress symbol bound |Qhat(v,w)|≤r/2 (|vhat|*|what|) gives
+χ0(z(t)) ≤ χ0(z(0))+∫₀ᵗχ0(r2(s))ds + ∫₀ᵗ [χ0(a(s)) E(s)+E(s)²/2]/√(2 exp(1) ν(t−s)) ds.
+Endpoint χ^-1(z(T)) ≤ χ^-1(z(0))+∫χ^-1(r2)+∫[χ0(a)E+E²/2]. Likewise χ^-1(e(T)) ≤ χ^-1(e(0))+∫χ^-1(r1).
+This bypasses derivative norms of e, not the need to enclose r1,r2 and initial reconstruction errors. The singular time kernel is integrable; for panel [l,h]≤t its integral is 2(√(t−l)−√(t−h)). Use outward rational square roots and panel upper bounds.
+At ν=.08,T=2.4, total kernel integral √(2T/(exp(1)ν)) < 4.71 (using exp(1)>65/24). With M=0.44 as a hypothetical certified uniform reconstruction mass and E=.001, propagated second error alone can exceed .002; thus this coarse bridge does NOT close EXIT68 target e2=.0001. Correlated signed defects or much smaller E are required. Example conditional sufficient budgets: M≤.44, E≤.00002, initial plus integrated r2 χ0≤.00005 yield z≤.000091449. These are targets, not measured defects. No new DNS or validated quadrature executed. No general regularity claim. Preserve EXIT68 reconstruction results and audit actual initial errors before using these targets.
