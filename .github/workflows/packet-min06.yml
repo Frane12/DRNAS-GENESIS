@@ -1,0 +1,62 @@
+name: PACKET-MIN06 - stretching renewal and ratio turn
+on:
+  pull_request:
+    paths:
+      - 'research/navier_stokes/teorija_polja/evidence/PACKET-MIN06/**'
+      - '.github/workflows/packet-min06.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r runtime/requirements.txt
+      - env:
+          PYTHONPATH: runtime/core
+        run: python research/navier_stokes/teorija_polja/evidence/PACKET-MIN06/core.py --out evidence/core
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: packet-min06-native
+          path: evidence/core/
+  renewal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {n: 32, nu: '0.01', kind: shear, seed: 173, dt: '0.004', T: '0.2', tag: exact-shear}
+          - {n: 48, nu: '0.0005', kind: random, seed: 173, dt: '0.0025', T: '0.3', tag: random48}
+          - {n: 64, nu: '0.0005', kind: random, seed: 173, dt: '0.0025', T: '0.3', tag: random64}
+          - {n: 48, nu: '0.0005', kind: random, seed: 173, dt: '0.00125', T: '0.3', tag: random-time}
+          - {n: 48, nu: '0.01', kind: random, seed: 173, dt: '0.0025', T: '0.5', tag: viscosity}
+          - {n: 48, nu: '0.0005', kind: random, seed: 917, dt: '0.0025', T: '0.3', tag: holdout}
+          - {n: 48, nu: '0.0005', kind: tg, seed: 173, dt: '0.0025', T: '0.3', tag: tg}
+          - {n: 64, nu: '0.0005', kind: optimized, seed: 173, dt: '0.00125', T: '0.1', tag: stress64}
+          - {n: 96, nu: '0.0005', kind: optimized, seed: 173, dt: '0.00125', T: '0.1', tag: stress96}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '2'
+        run: python -u research/navier_stokes/teorija_polja/evidence/PACKET-MIN06/renewal.py --n ${{ matrix.n }} --nu ${{ matrix.nu }} --kind ${{ matrix.kind }} --seed ${{ matrix.seed }} --dt ${{ matrix.dt }} --T ${{ matrix.T }} --out evidence/renewal
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: packet-min06-${{ matrix.tag }}
+          path: evidence/renewal/
