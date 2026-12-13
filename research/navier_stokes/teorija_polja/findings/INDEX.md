@@ -222,3 +222,9 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 13.12.2026. · [RAW-PROJECTED42 — solenoidalni Schurov operator](RAW-PROJECTED42.md) — egzaktna kompresija na solenoidalni prostor, zajednički Cauchy po retku, 8713956 maskiranih parova i neodrezani rep; konstanta prijenosa L² pogreške 94.3372352822 → 53.146482133261. [Kod](../evidence/RAW-PROJECTED42/check.py) i [rezultati](../evidence/RAW-PROJECTED42/result.json). Bez novog vremenskog certifikata; R³ OPEN.
 
 - 13.12.2026. · [BRIDGE-FEEDBACK-COMPOSITION01 — donorska bilanca i kritični integral](BRIDGE-FEEDBACK-COMPOSITION01.md) — egzaktna kompozicija FEEDBACK41/BRIDGE04 preko svih K, racionalna raspodjela crossing disipacije, uvjetni kritični kriterij i audit 5 stvarnih CI sažetaka. Prostorna konvergencija visokih derivacija i R³ OPEN.
+
+- 13.12.2026. · [RAW-GEOMETRY-QUANTILE-COMPOSITION01](RAW-GEOMETRY-QUANTILE-COMPOSITION01.md) — Geometrijska kompresija i endogeni kvantil; egzaktni uvjetni ledger; numerički dio bez neovisno provjerljivog izvornog zapisa, ne koristiti kao dokaz.
+
+- 13.12.2026. · [RAW-LEAK-CLOCK-COMPOSITION01](RAW-LEAK-CLOCK-COMPOSITION01.md) — Relativni energetski sat, normalizirani donorski kernel; raniji numerički dio nije ponovno auditiran.
+
+- 13.12.2026. · [RAW-LEAK-CLOCK-SWEEP02](RAW-LEAK-CLOCK-SWEEP02.md) — Osam spremljenih punih periodičkih putanja, audit izvornog lokalnog JSON-a, odvojene prostorne/vremenske kontrole, preokret pri ν=.02 i negativna kontrola pri ν=.001. [Reprodukcija](../evidence/RAW-LEAK-CLOCK-SWEEP02/check.py). R³ OPEN.
