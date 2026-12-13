@@ -1,5 +1,17 @@
 # Dokumenti i arhivi
 
+## FIELD-TRANSFER01 · Istraživački dodaci od 13.12.2026.
+
+[Objedinjeni nalaz](findings/FIELD-TRANSFER01.md) · [Programi](transfer/README.md) · [SHA-256, veličine i Git objekti](evidence/FIELD-TRANSFER01/manifest.json). U arhivima su izvorni tekstovi, kôd i rezultati. Glavni PDF 3.0 ostaje sačuvan.
+
+| Pokus | Rad | Reprodukcija |
+|---|---|---|
+| Faza i prijenos energije | [PDF, 10 str.](evidence/FIELD-TRANSFER01/DRNAS_Faza_i_prijenos_energije.pdf) | [ZIP](evidence/FIELD-TRANSFER01/DRNAS_Faza_kod_i_podaci.zip) |
+| Gustoća prijenosa | [PDF, 3 str.](evidence/FIELD-TRANSFER01/DRNAS_Gustoca_prijenosa.pdf) | [ZIP](evidence/FIELD-TRANSFER01/DRNAS_Gustoca_provjera.zip) |
+| Obrat neto snage | [PDF, 7 str.](evidence/FIELD-TRANSFER01/DRNAS_Obrat_neto_snage.pdf) | [ZIP](evidence/FIELD-TRANSFER01/DRNAS_Obrat_provjera.zip) |
+| Faza i simetrija | [PDF, 4 str.](evidence/FIELD-TRANSFER01/DRNAS_Faza_i_simetrija.pdf) | [ZIP](evidence/FIELD-TRANSFER01/DRNAS_Faza_i_simetrija_provjera.zip) |
+| Smjer smicanja | [PDF, 4 str.](evidence/FIELD-TRANSFER01/DRNAS_Smjer_smicanja.pdf) | [ZIP](evidence/FIELD-TRANSFER01/DRNAS_Smjer_smicanja_provjera.zip) |
+
 - **[Teorija polja fluida 3.0](DRNAS_Teorija_polja_fluida_3_0.pdf)** je glavno javno izdanje od 12.12.2026. Ima 120 stranica. Prvih 18 donosi nove izvode i numeričke provjere, a stranice 19–120 sadrže izdanje 2.9. [Nalazi](findings/FIELD-3-0.md) i [manifest](evidence/FIELD-3-0/manifest.json) navode izvore, provjere i otvorene tvrdnje. SHA-256 `453d16958bd21bcb5a561d598d3acd528accf1f6ede0fe65727d6cf27d503f78`. Ova dopuna ne uključuje sirova polja.
 - **Prethodno izdanje** · [DRNAS sinteza 2.9 — EXIT04](DRNAS_Sinteza_2_9_EXIT04.pdf), 102 stranice: 15 stranica nove dopune i cijeli referentni tekst 2.8 od 87 stranica. SHA-256: a1d86a30bd5ebf6dce6a57222ec42e81e9b251b17cf7b8b36ce6bcb5993ed792; dopuna zadržava R³ UNKNOWN.
 - [Sinteza 2.6 u mainu](DRNAS_Objedinjena_sinteza_teorije_fluida_2_6.pdf), blob 9170680d8f360f8bf564c264f14c1c2c22b584d2.

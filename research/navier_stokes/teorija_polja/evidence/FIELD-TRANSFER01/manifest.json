@@ -1,0 +1,121 @@
+{
+  "id": "FIELD-TRANSFER01",
+  "date": "2026-12-13",
+  "baseline_main": "fb48c9a69f0f666d563861979280ae11514bffbf",
+  "scope": "Unforced, incompressible, periodic 3D NSE. Sharp energy cutoff except phase. All times dimensionless.",
+  "verdict": "RESEARCH_ONLY",
+  "proof_memory_promotion": false,
+  "native_core": "NOT_RUN",
+  "nhc": "NOT_RUN",
+  "regularity_R3": "UNKNOWN",
+  "public_reference": {
+    "file": "DRNAS_Teorija_polja_fluida_3_0.pdf",
+    "pages": 120,
+    "bytes": 2936350,
+    "sha256": "453d16958bd21bcb5a561d598d3acd528accf1f6ede0fe65727d6cf27d503f78",
+    "git_blob": "912cb5f9ecb5e0face15050e553f2b2f52be0f04",
+    "modified": false
+  },
+  "modules": {
+    "phase": {
+      "pdf": {
+        "file": "DRNAS_Faza_i_prijenos_energije.pdf",
+        "bytes": 157723,
+        "sha256": "121ab360b3b6eb2f34bb2fe36853d59b708c197d4d7951d558579f5452519f6c",
+        "git_blob": "4f607617f29fc6b57a495893c6fa72f2895f4ddf",
+        "pages": 10
+      },
+      "archive": {
+        "file": "DRNAS_Faza_kod_i_podaci.zip",
+        "bytes": 6348979,
+        "sha256": "689de32e9398d9e46eaf7dc2a78581ad1ae42f68ea620b2ccd1eb1dff5cd979c",
+        "git_blob": "fb78d4fc48a5d08bd3b94209cfadf3722c961551",
+        "members": 37,
+        "uncompressed_bytes": 15531154
+      },
+      "entrypoint": "verify.py",
+      "scope": "Integral rada na postupnom filtru. P5 koristi pet kalibracija po pozadini.",
+      "limits": "338/344 predznaka, 277/277 nakon empirijskog praga, 67 suzdržanih."
+    },
+    "density": {
+      "pdf": {
+        "file": "DRNAS_Gustoca_prijenosa.pdf",
+        "bytes": 68620,
+        "sha256": "4b85532eb520d5f640690cc369a2ec36cf9a23606b0b0f074d927ccd805a4aeb",
+        "git_blob": "c9a4e1dbb528d0428180b8cc98cd565e36fa5934",
+        "pages": 3
+      },
+      "archive": {
+        "file": "DRNAS_Gustoca_provjera.zip",
+        "bytes": 97273,
+        "sha256": "adb2a3c504d9d9f7677b947c7282ebfb24dc9b6f6fa727982523fc483801eb6c",
+        "git_blob": "897ba2bba7b0087fb83e91dc8d050dfb23c6c513",
+        "members": 27,
+        "uncompressed_bytes": 372618
+      },
+      "entrypoint": "check.py",
+      "scope": "Oštri rez i trenutni tok Pi4 na zadanoj obitelji.",
+      "limits": "96/96 na pravilnim fazama. Kod nula petog reda 19/24."
+    },
+    "turn": {
+      "pdf": {
+        "file": "DRNAS_Obrat_neto_snage.pdf",
+        "bytes": 126442,
+        "sha256": "fd8746c20bfd6bc8ab75729a1cead2cbc24eada240449d02708a3d35dfaa4eef",
+        "git_blob": "bb15ee73eb6e87bb7c2aea05d7ab57279d040459",
+        "pages": 7
+      },
+      "archive": {
+        "file": "DRNAS_Obrat_provjera.zip",
+        "bytes": 2079400,
+        "sha256": "0b23746c389305d11c27a787287f9b8ba858c24f1982c5eaf924a4b940a4fcad",
+        "git_blob": "fa07ca2a8d8a93b55868499359e0a78ca38c9bef",
+        "members": 27,
+        "uncompressed_bytes": 4957762
+      },
+      "entrypoint": "verify.py",
+      "scope": "Lokalne ograde za jedan torus i usporedba na 48 drugih polja.",
+      "limits": "H4 i H4-H8 imaju odvojene minimume. Prognoza događaja 91+5 na dva reza."
+    },
+    "symmetry": {
+      "pdf": {
+        "file": "DRNAS_Faza_i_simetrija.pdf",
+        "bytes": 121121,
+        "sha256": "08acbfc8cad35c0b76e6d72ff45da9ba52a2c22fc889355587502bbc57cdcede",
+        "git_blob": "9a469a529d7052d263371327639e4411e8f0cd86",
+        "pages": 4
+      },
+      "archive": {
+        "file": "DRNAS_Faza_i_simetrija_provjera.zip",
+        "bytes": 1279538,
+        "sha256": "a93ed0e4f60f2f8ee125043ea63d200c32bc0e03082f6fd83cb937a6c0db9ec9",
+        "git_blob": "974eb37b48f07474c92cf526705dbcbfd38c08ec",
+        "members": 21,
+        "uncompressed_bytes": 2901572
+      },
+      "entrypoint": "verify.py",
+      "scope": "Dvije faze i izvod o nedostatnosti konačnog broja početnih derivacija H4.",
+      "limits": "T5 u jednom slučaju griješi u predznaku. Interpolacija po C8 traži dvije referentne putanje."
+    },
+    "shear": {
+      "pdf": {
+        "file": "DRNAS_Smjer_smicanja.pdf",
+        "bytes": 94220,
+        "sha256": "fa0d2c245fdf731e3ed2210d7bdad000b9ee3e1927d78bae6bb7e4d7855e77e4",
+        "git_blob": "ef9c130dbcb73c63ce52b1679a9e52808cfa2e6a",
+        "pages": 4
+      },
+      "archive": {
+        "file": "DRNAS_Smjer_smicanja_provjera.zip",
+        "bytes": 3662737,
+        "sha256": "4757cfd8650f3d0392fe732ceebad2114e662990bb23dc68d0b6c95ed1d288e5",
+        "git_blob": "0659413742e9757c33ef7675bd33de47b5535008",
+        "members": 33,
+        "uncompressed_bytes": 8564772
+      },
+      "entrypoint": "check.py",
+      "scope": "Moment gradijenata M i odziv po amplitudi epsilon za n=1,3.",
+      "limits": "82 integracije s ponavljanjima. Uz nulu red 4 pogađa 4/8, red 6 naknadno 4/4 i zatim 4/4."
+    }
+  }
+}

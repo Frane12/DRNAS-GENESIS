@@ -75,13 +75,24 @@ def main():
     parser.add_argument("--astro", action="store_true", help="ASTRO-01 bounded orbital resonance research")
     parser.add_argument("--math", type=Path, help="DRNAS-MATH JSON task")
     parser.add_argument("--lyap", choices=["all","LYAP01","LYAP02","LYAP03","LYAP04","LYAP05","LYAP06"], help="Research-only LYAP regression replay")
+    parser.add_argument("--fluid-transfer", metavar="STUDY",
+                        help="Provjera prijenosa energije (all, phase, density, turn, symmetry, shear)")
+    parser.add_argument("--fluid-forecast", type=Path,
+                        help="JSON prognoza gustoće ili smicanja za zadane obitelji")
     parser.add_argument("--out", type=Path, default=Path("runs"))
     parser.add_argument("--memory", type=Path)
     parser.add_argument("--seconds", type=float, default=60)
     parser.add_argument("zadatak", nargs="?")
     args = parser.parse_args()
-    if sum((args.file is not None, args.capabilities, args.zadatak is not None, args.lyap is not None, args.math is not None, args.astro, args.solar, args.keyhole, args.atlas, args.defense, args.chaos, args.tide, args.yarkovsky, args.relativity, args.eih, args.discover, args.freedom)) != 1:
-        parser.error("Zadaj jedan tekstualni zadatak, --file, --math, --lyap ili --capabilities.")
+    if sum((args.file is not None, args.fluid_transfer is not None, args.fluid_forecast is not None, args.capabilities, args.zadatak is not None, args.lyap is not None, args.math is not None, args.astro, args.solar, args.keyhole, args.atlas, args.defense, args.chaos, args.tide, args.yarkovsky, args.relativity, args.eih, args.discover, args.freedom)) != 1:
+        parser.error("Zadaj jedan tekstualni zadatak, --file, --math, --lyap, --fluid-transfer, --fluid-forecast ili --capabilities.")
+    if args.fluid_transfer is not None or args.fluid_forecast is not None:
+        if args.memory is not None:
+            parser.error("Istraživački pokusi prijenosa ne koriste dokaznu memoriju.")
+        from research.navier_stokes.teorija_polja.transfer import runner as transfer
+        result = transfer.run(args.fluid_transfer, args.fluid_forecast, args.out, args.seconds)
+        print(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False))
+        return int(result["job_state"] != "COMPLETED")
     if args.discover or (args.zadatak is not None and args.zadatak.strip().lower() in {"astro-12","discover"}):
         return astro_entry({}, args.out, args.seconds, discover=True)
     if args.eih or (args.zadatak is not None and args.zadatak.strip().lower() in {"astro-11.2","eih"}):
@@ -124,6 +135,9 @@ def main():
     try:
         if args.capabilities:
             result = bridge.capabilities()
+            if (RUNTIME.parent / "research/navier_stokes/teorija_polja/transfer/runner.py").is_file():
+                from research.navier_stokes.teorija_polja.transfer import runner as transfer
+                result["fluid_transfer"] = transfer.CAPABILITY
             result["lyap_research_replay"] = {"command":"--lyap","modules":["LYAP01","LYAP02","LYAP03","LYAP04","LYAP05","LYAP06"],"verdict":"RESEARCH_ONLY"}
             result["discovery"] = {"command":"--discover","kind":"discover","module":"ASTRO-12","verdict":"RESEARCH_ONLY"}
             result["eih"] = {"command":"--eih","kind":"eih","module":"ASTRO-11.2","verdict":"RESEARCH_ONLY"}
