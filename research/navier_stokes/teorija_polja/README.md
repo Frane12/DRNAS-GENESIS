@@ -61,3 +61,6 @@ Dokazni ledger [#153](https://github.com/Frane12/DRNAS-GENESIS/issues/153), istr
 
 ## COMPOSITE43 — objedinjeni kriterij nastavka (13.12.2026.)
 [CORE-COMPOSITE43](findings/CORE-COMPOSITE43.md) povezuje dinamičku teoriju i paralelne spektralne leme. Nova apsolutna i relativna dovoljna kontrola istog potpisanog impulsa, bez dijeljenja malim rezervoarom u apsolutnoj verziji. Sedam lokalnih referentnih integracija, ne native CORE; univerzalna premisa nije dokazana. R³ OPEN.
+
+## COMPOSITE44 — vremenska koherencija i viskozna rezerva
+[CORE-COMPOSITE44](findings/CORE-COMPOSITE44.md) daje egzaktno prozorsko dovršenje kvadrata, zonu pozitivne obnove i kontrolu produkta vremenske koherencije, donorske disipacije i kritične L³ norme. Replay 9964 kandidatska prozora, bez nove DNS ili native CORE provjere. R³ OPEN.
