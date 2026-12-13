@@ -1,0 +1,54 @@
+name: CORE-MINIMAL07 long signed memory
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/core-minimal07.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+jobs:
+  dns:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {n: 48, seed: -8125, nu: 0.002, dt: 0.005, T: 4.0, tag: reverse48}
+          - {n: 48, seed: -8125, nu: 0.002, dt: 0.0025, T: 4.0, tag: reverse48fine}
+          - {n: 48, seed: 8125, nu: 0.002, dt: 0.005, T: 4.0, tag: forward48}
+          - {n: 32, seed: -8125, nu: 0.002, dt: 0.005, T: 7.0, tag: reverse32long}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5
+      - name: Smoke test
+        run: python research/challenges/core_minimal06_memory.py --n 16 --seed 8124 --nu 0.05 --dt 0.005 --T 0.01 --out smoke
+      - name: Long periodic Galerkin evolution and memory replay
+        run: python research/challenges/core_minimal06_memory.py --n ${{ matrix.n }} --seed ${{ matrix.seed }} --nu ${{ matrix.nu }} --dt ${{ matrix.dt }} --T ${{ matrix.T }} --out evidence
+      - name: Check window coverage and report scope
+        run: |
+          python - <<'PY'
+          import json
+          s=json.load(open("evidence/summary.json"))
+          print("SAMPLED PERIODIC GALERKIN ONLY; no continuum certificate")
+          for c in s["cuts"]:
+              m=c["memory"]
+              print("K",c["K"],"tau",m["tau"],"full windows",m["near_full_viscous_windows"],"J",m["signed_source_window_max"],"Zmax",m["observed_max_Z"],"replay",m["max_Z_replay_defect"])
+          assert any(c["memory"]["near_full_viscous_windows"]>0 for c in s["cuts"])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: minimal07-${{ matrix.tag }}
+          path: |
+            smoke/
+            evidence/
