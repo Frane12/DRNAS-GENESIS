@@ -1,0 +1,133 @@
+{
+  "schema_version": "1.0",
+  "action": "execute",
+  "user_message": "P0 MINIMAL06: signed spectral-gap memory",
+  "summary": "Exact affine recurrence audit with rational decay 1/2, not a PDE certificate.",
+  "assumptions": [
+    "z_j=(1/2)z_(j-1)+f_j and f_j<=J, J>=0, z0>=0. One-step f_j is signed weighted source impulse. Rational decay is a test fixture, not an asserted NS coefficient."
+  ],
+  "task": {
+    "kind": "research_campaign",
+    "objective": "Verify accumulation of signed memory impulses and reject treating repeated impulses as a one-time budget.",
+    "premises": [
+      {
+        "a": {
+          "z1": 2,
+          "z0": -1,
+          "f1": -2
+        },
+        "sense": "=",
+        "b": 0
+      },
+      {
+        "a": {
+          "f1": 1,
+          "J": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "z2": 2,
+          "z1": -1,
+          "f2": -2
+        },
+        "sense": "=",
+        "b": 0
+      },
+      {
+        "a": {
+          "f2": 1,
+          "J": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "z3": 2,
+          "z2": -1,
+          "f3": -2
+        },
+        "sense": "=",
+        "b": 0
+      },
+      {
+        "a": {
+          "f3": 1,
+          "J": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "z4": 2,
+          "z3": -1,
+          "f4": -2
+        },
+        "sense": "=",
+        "b": 0
+      },
+      {
+        "a": {
+          "f4": 1,
+          "J": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "J": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "z0": -1
+        },
+        "sense": "<=",
+        "b": 0
+      }
+    ],
+    "obligations": [
+      {
+        "id": "geometric_accumulation",
+        "after": {},
+        "conclusion": {
+          "a": {
+            "z4": 16,
+            "z0": -1,
+            "J": -30
+          },
+          "sense": "<=",
+          "b": 0
+        }
+      },
+      {
+        "id": "one_impulse_budget_invalid",
+        "after": {},
+        "conclusion": {
+          "a": {
+            "z4": 16,
+            "z0": -1,
+            "J": -16
+          },
+          "sense": "<=",
+          "b": 0
+        }
+      },
+      {
+        "id": "uniform_signed_source_R3",
+        "after": {
+          "geometric_accumulation": "IMPLICATION_PROVED",
+          "one_impulse_budget_invalid": "IMPLICATION_REFUTED"
+        },
+        "question": "Prove an a priori bound of signed exponentially weighted HHH source windows S=P_HHH-nu(Q_H-2K² Z_H) directly from full R3 NSE, including high-mode self-interactions. The affine fixture does not establish this bound."
+      }
+    ]
+  }
+}
