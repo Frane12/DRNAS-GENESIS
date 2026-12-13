@@ -210,3 +210,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 13.12.2026. · [RAW-RESTART37 — kontinuirani racionalni restart i modalna rezerva](RAW-RESTART37.md) — 50 prihvaćenih prozora na četiri konkretne T³ putanje, puni neodrezani PDE rezidual i prijenos H¹/L² pogreške; T=.009,.015,.020,.028; frozen replay byte-identičan. [Reprodukcijski kod](../evidence/RAW-RESTART37/check.py). Puni viskozni prozor i R³ OPEN.
 
 - 13.12.2026. · [RAW-RESTART38 — Schurov zbroj po retku i gradijentna propagacija](RAW-RESTART38.md) — 71/75 kontinuiranih racionalnih prozora na četiri T³ putanje, neodrezani operator, egzaktni rep rešetkaste embedding konstante, zamrznuti replay byte-identičan. T=.0115,.022,.030,.044. [Kod](../evidence/RAW-RESTART38/extend.py). Puni viskozni prozor i R³ OPEN.
+
+- 13.12.2026. · [RAW-SOLENOIDAL39 — egzaktna solenoidalna embedding ograda](RAW-SOLENOIDAL39.md) — Fourierova projekcija i kubna simetrija daju faktor 2/3 u kvadratu konstante; racionalno M≤3.362636573309, H¹ prag .00475817105. Tri kandidata za replay, bez novog PDE certifikata. R³ OPEN.
