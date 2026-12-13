@@ -1,0 +1,15 @@
+# MINIMAL06 — absolute interscale enstrophy-renewal budget
+13.12.2026. Analytic extension of MINIMAL02–06. R3 OPEN. This is a fixed spectral-cut result, not a local vortex packet or global regularity theorem.
+
+Let u be a smooth unforced solenoidal NS solution on R3, E=||u||_2^2/2, Z=||curl u||_2^2/2, Q=||grad curl u||_2^2. Fix K>0, v=P_{|xi|<K}u, w=u-v. Write Z_H=||curl w||_2^2/2, Z_L=Z-Z_H, P_HHH=int curl(w) dot S_w curl(w), P_mixed=P-P_HHH. Define N_L=< -Delta v, -(u dot grad)u > (Leray projection drops against the solenoidal test field). Exact equations: Z_L'=N_L-nu Q_L, Z_H'=P_HHH-nu Q_H+J_H, J_H=P_mixed-N_L.
+
+MINIMAL02 mixed estimate |P_mixed|<=6 M(t) Z, with M(t)=K^(5/2)sqrt(2E(t))/(pi sqrt(10)), obtained by using instantaneous energy instead of E0. For the low contribution, Holder and Sobolev give |N_L|<=||Delta v||_3 ||u||_6 ||grad u||_2. With unitary Fourier transform, Cauchy-Schwarz on the ball gives ||Delta v||_infty <= K^(7/2)||u||_2/(pi sqrt(14)); Parseval gives ||Delta v||_2 <= K^2||u||_2. Interpolation yields ||Delta v||_3 <= (pi sqrt(14))^(-1/3) K^(5/2)||u||_2. Take C_S to be any valid vector Sobolev constant for ||u||_6<=C_S||grad u||_2. Then
+|J_H| <= A K^(5/2) sqrt(2E) Z,
+A=6/(pi sqrt(10))+2 C_S/(pi sqrt(14))^(1/3).
+Since E'=-2nu Z, for every smooth interval [a,b],
+int_a^b |J_H| <= sqrt(2) A K^(5/2)/(3nu) [E(a)^(3/2)-E(b)^(3/2)].
+In particular the positive and negative parts of net cross-band enstrophy forcing have finite total budgets on smooth prefixes at fixed K. This is an upper bound on the absolute value of the *net* cross-band source, not on all individual triad fluxes, and it is not uniform as K grows. The statement does not require the global existence it seeks to study.
+
+For mu=2nu K^2 and S_K=P_HHH-nu(Q_H-2K^2 Z_H), exact high-band equation Z_H'+mu Z_H=S_K+J_H. Duhamel and the L1 renewal bound give Z_H(t)<=Z_H(0)e^(-mu t)+B_renewal+int_0^t e^(-mu(t-s)) S_K(s) ds. If W_K(T) is the positive supremum of the latter signed convolution over all continuous windows of length <=1/mu, the geometric partition gives sup Z_H <= Z_H(0)+B_renewal+W_K/(1-e^-1). Add Z_L<=K^2E0. The remaining obligation is an a priori W_K bound for one fixed K, or equivalently the earlier signed internal prefix bound. The renewal estimate does not establish it. Neither the finite energy nor this estimate alone bounds the high-high-high mechanism.
+
+First MINIMAL06 A32 run 49148377248, job 151189291509, nu=.05 T=.8: zero sampled signed source-window maxima at K=2,4,6,8; K=8 sampled net high enstrophy prefix .4053158805 while sampled internal HHH prefix and positive internal HHH budget are both zero. Sampled source-convolution replay Z errors .00070917 or less; 36,106,130 near-full viscous windows for K=4,6,8, respectively. Periodic Galerkin data only; the new analytic renewal bound was not separately measured by this job. Verify with raw trace J_H=N-P3 and cumulative trapezoidal |J_H|, paired energy depletion, projection and quadrature audit. No interval certification or R3 extrapolation. Do not equate signed-source-window zero with all net high-band growth zero.
