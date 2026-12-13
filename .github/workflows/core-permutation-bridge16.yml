@@ -1,0 +1,87 @@
+name: CORE PERMUTATION BRIDGE16
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/core-permutation-bridge16.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: [0,1,2,3,4,5,6,7]
+    env:
+      SHARD: ${{ matrix.shard }}
+      OPENBLAS_NUM_THREADS: 1
+      OMP_NUM_THREADS: 1
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy
+      - name: Exact permutation and full operator audit
+        run: |
+          python - <<'PY' > result.json
+          import os, random, itertools as it, math, json, numpy as np
+          shard=int(os.environ['SHARD']); rng=random.Random(416160+shard)
+          def dot(x,y): return sum(a*b for a,b in zip(x,y))
+          def cross(x,y): return (x[1]*y[2]-x[2]*y[1],x[2]*y[0]-x[0]*y[2],x[0]*y[1]-x[1]*y[0])
+          def vec(): return tuple(rng.randint(-9,9) for _ in range(3))
+          p3=list(it.permutations(range(3)))
+          for _ in range(20000):
+              a,b=vec(),vec(); k=[a,b,tuple(-x-y for x,y in zip(a,b))]
+              v=[cross(x,vec()) for x in k]; w=[dot(x,x)**(shard%4) for x in k]
+              def T(i,j,l): return dot(k[j],v[i])*dot(v[j],v[l])
+              assert all(T(i,j,l)==-T(i,l,j) for i,j,l in p3)
+              assert 2*sum(w[l]*T(i,j,l) for i,j,l in p3)==sum((w[l]-w[j])*T(i,j,l) for i,j,l in p3)
+          # Arbitrary nonsymmetric multilinear test tensors as sums of separable products.
+          counts={}
+          for n in (3,4,5,6):
+              perms=list(it.permutations(range(n))); signs=list(it.product((-1,1),repeat=n))
+              for _ in range(500):
+                  mats=[[[rng.randint(-5,5) for j in range(n)] for i in range(n)] for r in range(2)]
+                  def f(x): return sum(math.prod(dot(row,x) for row in m) for m in mats)
+                  lhs=sum(sum(math.prod(m[i][j] for i,j in enumerate(p)) for m in mats) for p in perms)
+                  rhs=sum(math.prod(s)*f(s) for s in signs)
+                  assert lhs*2**n==rhs
+              counts[n]=500
+          # Actual unmasked NS tangents on periodic trigonometric polynomials.
+          n=24; rr=np.random.default_rng(416160+shard); k=np.fft.fftfreq(n,1/n)
+          K=np.array(np.meshgrid(k,k,k,indexing='ij')); q=np.sum(K*K,axis=0); safe=np.where(q==0,1,q)
+          axes=(-3,-2,-1)
+          def ft(x):return np.fft.fftn(x,axes=axes)
+          def re(x):return np.fft.ifftn(x,axes=axes).real
+          def proj(f):return f-K*np.sum(K*f,axis=0)/safe
+          def grad(f):return np.stack([re(1j*K[j]*f) for j in range(3)],axis=1)
+          def ip(a,b):return np.mean(np.sum(re(a)*re(b),axis=0))
+          def B(a,b):return -proj(ft(np.einsum('j...,ij...->i...',re(a),grad(b))))
+          def tr(a):return np.einsum('ii...->...',a)
+          def mm(a,b):return np.einsum('ij...,jk...->ik...',a,b)
+          errs=[]; negatives=0
+          for i in range(32):
+              f=proj(ft(rr.normal(size=(3,n,n,n))))*(np.max(abs(K),axis=0)<=3)*np.exp(-q/(3+i))
+              f[:,0,0,0]=0; f/=np.sqrt(ip(f,f)/2)
+              A=grad(f); S=(A+A.swapaxes(0,1))/2; O=(A-A.swapaxes(0,1))/2; S2=mm(S,S)
+              w=np.stack([A[2,1]-A[1,2],A[0,2]-A[2,0],A[1,0]-A[0,1]])
+              ww=np.einsum('i...,j...->ij...',w,w)
+              H=re(-K[:,None]*K[None,:]*ft(tr(mm(A,A)))/safe)
+              P=np.mean(tr(mm(S,ww))); J=np.mean(tr(mm(S2,ww))-tr(mm(H,ww)))
+              negatives+=int(J<0)
+              J2=4*np.mean(tr(mm(S2,S2))+tr(mm(S2,mm(O,O)))+tr(mm(S2,H)))
+              R=B(f,f)
+              JW=ip(q*R,R)+ip(q*f,B(R,f)+B(f,R))
+              e=max(abs(P+4/3*np.mean(tr(mm(S2,S)))),abs(J-J2),abs(J-JW),abs(ip(q*f,R)-P),abs(ip(f,R)))
+              errs.append(float(e))
+          assert max(errs)<1e-8
+          print(json.dumps(dict(shard=shard,exact_triads=20000,exact_polarizations=counts,full_NS_tangents=32,max_error=max(errs),negative_J=negatives,scope='periodic initial polynomial tangents; no continuum certificate'),indent=2))
+          PY
+          cat result.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: permutation16-${{ matrix.shard }}
+          path: result.json
