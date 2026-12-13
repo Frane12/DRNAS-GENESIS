@@ -257,3 +257,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 13.12.2026. · [RAW-TRIAD-ABSORPTION09 — neponderirana trijadna apsorpcija](RAW-TRIAD-ABSORPTION09.md) — uparivanje transporta prije normi, ograda preostalog rada preko √H B_H,z, uvjetna apsorpcija svih trijada izvan niskog kvantilnog bloka i izolirani P_low; 72 početne Fourierove provjere. R³ OPEN.
 
 - 13.12.2026. · [BRIDGE-TRIAD-TIME09 — vremenska memorija potpisanih trijada](BRIDGE-TRIAD-TIME09.md) — egzaktni kubni tangent, viskozno prigušenje s kvartičnim izvorom, 7 novih periodičkih integracija (12³–24³), 63 vremenska uzorka, 189 skalnih dijagnostika, neovisna FFT kontrola; 32³ pokušaji nedovršeni, R³ OPEN.
+
+- 13.12.2026. · [BRIDGE-TRIAD-DYNAMICS09 — vremenska dinamika potpisanih trijada](BRIDGE-TRIAD-DYNAMICS09.md) — egzaktni pojedinačni viskozni sat, 7 novih periodičkih 3D integracija, 184 cut-time dijagnostike i 28 završnih provjera izvora/prigušenja; 32³ prolazi uzorkovani repni prag, k2 obnova raste. Lokalni reprodukcijski paket s punim završnim poljima. R³ OPEN.
