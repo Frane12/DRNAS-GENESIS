@@ -1,0 +1,87 @@
+name: CORE-MINIMAL parallel P0
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'research/challenges/core_minimal_parallel*'
+      - '.github/workflows/core-minimal-parallel.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+jobs:
+  signed-clock-native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r runtime/requirements.txt
+      - run: sudo apt-get update && sudo apt-get install -y libssl-dev libboost-dev
+      - run: bash runtime/core/build.sh
+      - run: |
+          mkdir -p runs/clock
+          set -o pipefail
+          python drnas.py --file research/challenges/core_minimal_parallel_clock.json --out runs/clock --seconds 240 | tee runs/clock/response.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: minimal-signed-clock
+          path: runs/clock/
+  gamma-native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y libssl-dev libboost-dev
+      - run: python -m pip install -r runtime/requirements.txt
+      - run: bash runtime/core/build.sh
+      - name: Replay native moving threshold implications
+        env:
+          PYTHONPATH: runtime/core
+        run: python research/navier_stokes/teorija_polja/evidence/CORE-GAMMA-TURN21/audit.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: minimal-gamma-native
+          path: |
+            gamma21_state/
+            gamma21_native.json
+  dns-holdout:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {n: 32, seed: 8121, nu: 0.01, dt: 0.005, T: 0.2, tag: A}
+          - {n: 32, seed: 8121, nu: 0.01, dt: 0.0025, T: 0.2, tag: A-fine}
+          - {n: 32, seed: 8122, nu: 0.002, dt: 0.0025, T: 0.2, tag: B}
+          - {n: 48, seed: 8123, nu: 0.005, dt: 0.0025, T: 0.2, tag: C}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5
+      - run: python research/challenges/core_minimal_parallel_dns.py --n ${{ matrix.n }} --seed ${{ matrix.seed }} --nu ${{ matrix.nu }} --dt ${{ matrix.dt }} --T ${{ matrix.T }} --out evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: minimal-dns-${{ matrix.tag }}
+          path: evidence/
