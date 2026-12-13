@@ -1,0 +1,45 @@
+name: CORE-MINIMAL05 final geometry audit P0
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'research/challenges/core_minimal05_closure.py'
+      - '.github/workflows/core-minimal05.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+jobs:
+  padded-dns:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {n: 32, seed: 8124, nu: 0.01, dt: 0.005, T: 0.1, tag: A32}
+          - {n: 48, seed: 8124, nu: 0.01, dt: 0.005, T: 0.1, tag: A48}
+          - {n: 48, seed: 8124, nu: 0.01, dt: 0.0025, T: 0.1, tag: A48fine}
+          - {n: 32, seed: -8124, nu: 0.01, dt: 0.005, T: 0.1, tag: reverse}
+          - {n: 48, seed: 8125, nu: 0.002, dt: 0.0025, T: 0.1, tag: low-nu}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5
+      - name: Padded quadrature smoke test
+        run: python research/challenges/core_minimal05_closure.py --n 16 --seed 8124 --nu 0.01 --dt 0.005 --T 0.005 --out smoke
+      - name: Full periodic Galerkin evolution with dealiased cubic derivative audit
+        run: python research/challenges/core_minimal05_closure.py --n ${{ matrix.n }} --seed ${{ matrix.seed }} --nu ${{ matrix.nu }} --dt ${{ matrix.dt }} --T ${{ matrix.T }} --out evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: minimal05-${{ matrix.tag }}
+          path: |
+            smoke/
+            evidence/
