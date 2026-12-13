@@ -204,3 +204,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 13.12.2026. · [CORE-MEMORY-CLOCK04](CORE-MEMORY-CLOCK04.md) — projicirana korelacija mješovitih interakcija, ljuskaste Cauchy ograde i stvarna spektralna disipacija; R³ OPEN.
 
 - 13.12.2026. · [CORE-MEMORY-CLOCK05](CORE-MEMORY-CLOCK05.md) — sinteza modalne korelacije, predznačene vremenske memorije, punog viskoznog ostatka i energetskog sata; R³ OPEN.
+
+- 13.12.2026. · [RAW-RESTART37 — kontinuirani racionalni restart i modalna rezerva](RAW-RESTART37.md) — 50 prihvaćenih prozora na četiri konkretne T³ putanje, puni neodrezani PDE rezidual i prijenos H¹/L² pogreške; T=.009,.015,.020,.028; frozen replay byte-identičan. [Reprodukcijski kod](../evidence/RAW-RESTART37/check.py). Puni viskozni prozor i R³ OPEN.
