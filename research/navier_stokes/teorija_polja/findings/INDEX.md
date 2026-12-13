@@ -116,3 +116,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 13.12.2026. · [GAMMA-PROP25](CORE-GAMMA-PROP25.md) — 20 racionalno certificiranih koraka bez resetiranja pogreške, 19 cijelih prozora pada q nakon obrata u 124-modnom modelu; puni neodrezani periodički početni q″ ima suprotan predznak. [Kod](../evidence/CORE-GAMMA-PROP25/prop25.py), [puni jet](../evidence/CORE-GAMMA-PROP25/full_jets25.py). Lokalni kumulativni PDF 430 str.; R³ OPEN.
 
 - 13.12.2026. · [GAMMA-SUPPORT26](CORE-GAMMA-SUPPORT26.md) — egzaktna dovoljna granica spektralnog reza za početne kvadratne vremenske derivacije, šest racionalnih evaluacija, dinamička bilanca novonastalih modova; [kod](../evidence/CORE-GAMMA-SUPPORT26/support26.py). R³ OPEN.
+
+- 13.12.2026. · [CORE-DYNAMIC-NEAR21–29](CORE-DYNAMIC-NEAR21-29.md) — dyadički budžet, potpisani prijenos, nepovratni trošak, vrijeme obnove, donorski lanac, negativna kontrola η i nova egzaktna evolucija γ. NEAR29: četiri 3D integracije, 104 snimke, usklađenost .9926 na T=.2. R³ OPEN.
