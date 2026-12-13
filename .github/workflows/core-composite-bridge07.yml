@@ -1,0 +1,114 @@
+name: CORE-COMPOSITE-BRIDGE07 endogenous spectral clock
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/core-composite-bridge07.yml'
+permissions:
+  contents: read
+jobs:
+  dns:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {n: 48, lam: 1, nu: 0.001, sign: 1, steps: 48, profile: smooth, tau: 0.18}
+          - {n: 64, lam: 1, nu: 0.001, sign: 1, steps: 96, profile: smooth, tau: 0.18}
+          - {n: 96, lam: 2, nu: 0.001, sign: 1, steps: 48, profile: smooth, tau: 0.18}
+          - {n: 128, lam: 2, nu: 0.001, sign: 1, steps: 96, profile: smooth, tau: 0.18}
+          - {n: 128, lam: 4, nu: 0.001, sign: 1, steps: 48, profile: smooth, tau: 0.18}
+          - {n: 192, lam: 4, nu: 0.001, sign: 1, steps: 48, profile: smooth, tau: 0.18}
+          - {n: 96, lam: 2, nu: 0.001, sign: -1, steps: 48, profile: smooth, tau: 0.18}
+          - {n: 96, lam: 2, nu: 0.02, sign: 1, steps: 48, profile: smooth, tau: 0.18}
+          - {n: 128, lam: 2, nu: 0.001, sign: 1, steps: 128, profile: smooth, tau: 1.0}
+    env:
+      OMP_NUM_THREADS: 1
+      OPENBLAS_NUM_THREADS: 1
+      N: ${{ matrix.n }}
+      LAM: ${{ matrix.lam }}
+      NU: ${{ matrix.nu }}
+      SIGN: ${{ matrix.sign }}
+      STEPS: ${{ matrix.steps }}
+      PROFILE: ${{ matrix.profile }}
+      TAU: ${{ matrix.tau }}
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy
+      - name: Full periodic Fourier-Galerkin pilot
+        run: |
+          mkdir -p evidence
+          python - <<'PY'
+          import numpy as np, os, json
+          from scipy.fft import rfftn, irfftn, fftfreq, rfftfreq
+          n,lam,steps=[int(os.environ[k]) for k in ('N','LAM','STEPS')]
+          nu=float(os.environ['NU']); sign=int(os.environ['SIGN']); profile=os.environ['PROFILE']; target=float(os.environ['TAU']); h=target/steps
+          axes=(-3,-2,-1)
+          def fft(u): return rfftn(u,axes=axes,norm='forward',workers=1)
+          def ifft(u): return irfftn(u,s=(n,n,n),axes=axes,norm='forward',workers=1)
+          k=np.array(np.broadcast_arrays(fftfreq(n,1/n)[:,None,None],fftfreq(n,1/n)[None,:,None],rfftfreq(n,1/n)[None,None,:]))
+          r2=np.sum(k*k,axis=0); r=np.sqrt(r2); safe=np.where(r2>0,r2,1.)
+          mask=np.all(3*np.abs(k)<n,axis=0)
+          wt=np.ones(n//2+1); wt[1:-1]=2
+          def proj(u): return (u-k*np.sum(k*u,axis=0)/safe)*mask
+          def cross(a,b): return np.stack((a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]))
+          def inner(a,b,w=1): return float(np.sum(np.real(np.conj(a)*b)*w*wt))
+          x=lam*(np.arange(n)*2*np.pi/n-np.pi)
+          X,Y,Z=np.broadcast_arrays(x[:,None,None],x[None,:,None],x[None,None,:])
+          q=(X*X+Y*Y+Z*Z)/(2.9**2)
+          g=np.exp(-1/np.maximum(1-q,1e-12))* (q<1)
+          pot=np.stack((g*(Y+0.4*X*Z),g*(Z+0.6*X*Y),g*(X+0.3*Y*Z+0.2*X*X)))
+          u=proj(1j*cross(k,fft(pot))); del pot,X,Y,Z,g,q
+          if profile=='smooth': u*=np.exp(-r2/(4*lam)**2)
+          norm0=np.sqrt(0.5*inner(u,u)); u*=sign/norm0
+          def nonlinear(a):
+              return proj(fft(cross(ifft(a),ifft(1j*cross(k,a)))))
+          def rhs(a): return nonlinear(a)-nu*r2*a
+          def clock(a):
+              E=.5*inner(a,a); A=.5*inner(a,a,r)
+              return A**2.5/E**2
+          def clock_rhs(a):
+              inv=1/clock(a)
+              return rhs(a)*inv, inv
+          def metrics(a,t,tau):
+              nl=nonlinear(a)
+              E=.5*inner(a,a); A=.5*inner(a,a,r); Z=.5*inner(a,a,r2); B=.5*inner(a,a,r2*r)
+              P=inner(a,nl,r); G=(P-149*nu*B/84)/(Z*A)
+              D=19*nu/84*(B/A-Z/E)
+              tail=.5*inner(a,a,r2*r*(np.max(np.abs(k),axis=0)>=n/4))/B
+              ke=A/E; m2=Z/(E*ke**2); m3=B/(E*ke**3)
+              eps=nu/np.sqrt(A); om=clock(a); chi=P/(Z*np.sqrt(B))
+              fM=chi*m2*np.sqrt(m3)-eps*(2*m3-19*m2/84)
+              fE=-2*eps*m2
+              fk=chi*m2*np.sqrt(m3)-2*eps*(m3-m2)
+              variance_margin=m3-m2*m2
+              assert variance_margin>=-1e-10 and m2>=1-1e-10
+              assert abs(fM-(G*Z-D)/om)<1e-9*max(1,abs(fM))
+              assert abs(fE+2*nu*Z/(E*om))<1e-9*max(1,abs(fE))
+              assert abs(fk-((P-2*nu*B)/A+2*nu*Z/E)/om)<1e-9*max(1,abs(fk))
+              return dict(t=t,tau=tau,omega=om,k_eff=ke,m2=m2,m3=m3,epsilon=eps,chi=chi,fM=fM,fE=fE,fk=fk,variance_margin=variance_margin,E=E,A=A,Z=Z,B=B,P=P,Gamma=G,D=D,source=G*Z-D,tail_B=tail,energy_nl_defect=inner(a,nl),critical_defect=inner(a,nl-nu*r2*a,r)-P+2*nu*B)
+          t=0.; rows=[metrics(u,t,0.)]
+          for j in range(steps):
+              a,ta=clock_rhs(u); b,tb=clock_rhs(u+h*a/2); c,tc=clock_rhs(u+h*b/2); d,td=clock_rhs(u+h*c)
+              u=proj(u+h*(a+2*b+2*c+d)/6); t+=h*(ta+2*tb+2*tc+td)/6
+              del a,b,c,d
+              rows.append(metrics(u,t,(j+1)*h))
+          assert np.all(np.isfinite([[v for v in row.values()] for row in rows]))
+          E0,A0=rows[0]['E'],rows[0]['A']; ts=np.array([v['tau'] for v in rows]); times=np.array([v['t'] for v in rows])
+          def integral(key): return float(np.trapezoid([v[key] for v in rows],x=ts))
+          for row in rows:
+              row['M']=float(np.log(row['A']/A0)-19/168*np.log(row['E']/E0))
+          final=rows[-1]
+          summary=dict(scope='periodic normalized-average Galerkin; endogenous clock sampled only; R3 OPEN',n=n,lam=lam,nu=nu,sign=sign,steps=steps,tau=target,t_final=t,t_scaled=t*lam**2.5,initial_omega=rows[0]['omega'],final_omega=final['omega'],initial_A=A0,final_A=final['A'],final_E=final['E'],max_M=max(v['M'] for v in rows),final_M=final['M'],max_Gamma=max(v['Gamma'] for v in rows),min_D=min(v['D'] for v in rows),max_tail_B=max(v['tail_B'] for v in rows),tail_screen_pass=bool(max(v['tail_B'] for v in rows)<0.001),max_chi=max(v['chi'] for v in rows),min_chi=min(v['chi'] for v in rows),max_m2=max(v['m2'] for v in rows),max_m3=max(v['m3'] for v in rows),min_variance_margin=min(v['variance_margin'] for v in rows),integral_fM=integral('fM'),memory_clock_defect=abs(final['M']-integral('fM')),energy_clock_defect=abs(np.log(final['E']/E0)-integral('fE')),scale_clock_defect=abs(np.log(final['k_eff']/rows[0]['k_eff'])-integral('fk')),physical_memory_defect=abs(final['M']-float(np.trapezoid([v['source'] for v in rows],x=times))),min_physical_dt=float(np.min(np.diff(times))),max_physical_dt=float(np.max(np.diff(times))))
+          print(json.dumps(summary,indent=2,allow_nan=False))
+          with open('evidence/summary.json','w') as f: json.dump(summary,f,indent=2,allow_nan=False)
+          with open('evidence/rows.json','w') as f: json.dump(rows,f,indent=2,allow_nan=False)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bridge07-n${{ matrix.n }}-l${{ matrix.lam }}-nu${{ matrix.nu }}-s${{ matrix.sign }}-steps${{ matrix.steps }}-tau${{ matrix.tau }}
+          path: evidence/
