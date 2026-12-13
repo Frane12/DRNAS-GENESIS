@@ -158,3 +158,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 13.12.2026. · [CORE-COMPOSITE45](CORE-COMPOSITE45.md) — apsorpcija visokih modova kroz potpisani viskozni kredit bez prethodne točkaste pozitivnosti SCHUR operatora; sedam kratkih lokalnih 3D putanja i 441 kandidatski prozor, bez punog viskoznog prozora. R³ OPEN.
 
 - 13.12.2026. · [CORE-COMPOSITE36](CORE-COMPOSITE36.md) — dva razmaknuta Gaussova vrtloga oko okomitih osi, egzaktni križni Gaussovi momenti, puni dualni rezidual i SIGNED30 ulaz; 22 konfiguracije, 1143 racionalna prozora, 7 netrivijalnih ulaza i 2 početna prolaza. Zaseban analitički most prema COMPOSITE44/TAIL30 na certificiranom prefiksu. [Kod](../evidence/CORE-COMPOSITE36/composite36.py). Opći R³ OPEN.
+
+- 13.12.2026. · [CORE-COMPOSITE46](CORE-COMPOSITE46.md) — modalno težinska deformacijska ograda, analitička pozitivna kontrola visokog bloka, sedam novih lokalnih 3D integracija i 768 kandidatskih prozora. R³ OPEN.
