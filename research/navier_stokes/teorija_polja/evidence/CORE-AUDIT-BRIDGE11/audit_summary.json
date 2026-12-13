@@ -1,0 +1,436 @@
+{
+  "checked_at_utc": "2026-12-13T21:23:16Z",
+  "checked_at_zagreb": "2026-12-13T22:23:16+01:00",
+  "runs": [
+    {
+      "id": 49163148495,
+      "name": "CORE-COMPOSITE-BRIDGE07 endogenous spectral clock",
+      "status": "completed",
+      "conclusion": "success",
+      "head": "fefde9009cb0470cee0ea56e7564e653aa250cfa",
+      "path": ".github/workflows/core-composite-bridge07.yml",
+      "created": "2026-12-13T21:00:10Z",
+      "updated": "2026-12-13T21:05:40Z",
+      "url": "https://github.com/Frane12/DRNAS-GENESIS/actions/runs/49163148495",
+      "jobs_success": 9,
+      "jobs_running": 0
+    },
+    {
+      "id": 49163093221,
+      "name": "CORE-LOCAL-DONOR01 signed renewal and RAW reserve refinement",
+      "status": "completed",
+      "conclusion": "success",
+      "head": "3731f9cb498152de8f1939c85f421317f2f20a58",
+      "path": ".github/workflows/core-local-donor01.yml",
+      "created": "2026-12-13T20:59:40Z",
+      "updated": "2026-12-13T21:12:28Z",
+      "url": "https://github.com/Frane12/DRNAS-GENESIS/actions/runs/49163093221",
+      "jobs_success": 6,
+      "jobs_running": 0
+    },
+    {
+      "id": 49164207968,
+      "name": "CORE-LOCAL-DONOR02 critical-window high-resolution donor audit",
+      "status": "in_progress",
+      "conclusion": null,
+      "head": "b22b4d3fb3a7eccb676cb4fff77c2c34f851eb71",
+      "path": ".github/workflows/core-local-donor02.yml",
+      "created": "2026-12-13T21:09:45Z",
+      "updated": "2026-12-13T21:09:48Z",
+      "url": "https://github.com/Frane12/DRNAS-GENESIS/actions/runs/49164207968",
+      "jobs_success": 2,
+      "jobs_running": 4
+    },
+    {
+      "id": 49165229304,
+      "name": "CORE-UNIFIED01 same-trajectory donor, quantile and signed absorption",
+      "status": "completed",
+      "conclusion": "success",
+      "head": "f497d53f1cfc2d3a0b051a40e57570b049316b5c",
+      "path": ".github/workflows/core-unified01.yml",
+      "created": "2026-12-13T21:19:06Z",
+      "updated": "2026-12-13T21:19:32Z",
+      "url": "https://github.com/Frane12/DRNAS-GENESIS/actions/runs/49165229304",
+      "jobs_success": 9,
+      "jobs_running": 0
+    }
+  ],
+  "BRIDGE07": {
+    "tail_pass": "9/9",
+    "short_positive_M_range": [
+      0.0040037850901495494,
+      0.004280027085542597
+    ],
+    "long_job": 151236523471,
+    "long_tau": 1,
+    "long_M": 0.044190058094004794,
+    "long_tail_B": 5.921804919604986e-06,
+    "long_M_ratio_to_same_N_lambda_tau018": 11.03707044684414,
+    "long_refinement_warning": "different tau horizons and dtau; growth comparison is diagnostic, long case lacks independent refinement",
+    "spatial_pair": {
+      "coarse_job": 151236523119,
+      "fine_job": 151236523670,
+      "type": "space only, same48 tau steps",
+      "relative_percent_denominator": "abs(fine)",
+      "metrics": {
+        "final_M": {
+          "coarse": 0.0040735075167054905,
+          "fine": 0.004073496666273635,
+          "absolute_difference": 1.0850431855953524e-08,
+          "relative_percent": 0.00026636653334687304
+        },
+        "final_A": {
+          "coarse": 7.254402717433582,
+          "fine": 7.254405328581145,
+          "absolute_difference": 2.61114756305858e-06,
+          "relative_percent": 3.599395739263555e-05
+        },
+        "final_E": {
+          "coarse": 0.999851567047984,
+          "fine": 0.9998515671947767,
+          "absolute_difference": 1.467928001375185e-10,
+          "relative_percent": 1.4681459223929228e-08
+        },
+        "t_final": {
+          "coarse": 0.0012767252082872811,
+          "fine": 0.0012767240386440664,
+          "absolute_difference": 1.1696432147476066e-09,
+          "relative_percent": 9.161284501150428e-05
+        }
+      }
+    },
+    "mixed_pairs": [
+      {
+        "coarse_job": 151236523374,
+        "fine_job": 151236523586,
+        "type": "space and time change together",
+        "relative_percent_denominator": "abs(fine)",
+        "metrics": {
+          "final_M": {
+            "coarse": 0.004280027085542597,
+            "fine": 0.004280023445752781,
+            "absolute_difference": 3.6397898158999076e-09,
+            "relative_percent": 8.504135227370775e-05
+          }
+        }
+      },
+      {
+        "coarse_job": 151236523398,
+        "fine_job": 151236523445,
+        "type": "space and time change together",
+        "relative_percent_denominator": "abs(fine)",
+        "metrics": {
+          "final_M": {
+            "coarse": 0.004003786614755875,
+            "fine": 0.0040037850901495494,
+            "absolute_difference": 1.5246063257354225e-09,
+            "relative_percent": 3.8079124913232426e-05
+          }
+        }
+      }
+    ]
+  },
+  "DONOR01": {
+    "tail_pass": "0/6",
+    "time_pair": {
+      "coarse_job": 151236358250,
+      "fine_job": 151236358181,
+      "type": "time only, N64",
+      "relative_percent_denominator": "abs(fine)",
+      "metrics": {
+        "final_M": {
+          "coarse": 0.23544467914980727,
+          "fine": 0.22902752322324477,
+          "absolute_difference": 0.006417155926562501,
+          "relative_percent": 2.801914737691755
+        },
+        "max_M": {
+          "coarse": 0.7610070649682814,
+          "fine": 0.7614113221174523,
+          "absolute_difference": 0.0004042571491709168,
+          "relative_percent": 0.05309313605249459
+        },
+        "memory_replay_error": {
+          "coarse": 0.005147148235680285,
+          "fine": 0.00510161065327756,
+          "absolute_difference": 4.553758240272501e-05,
+          "relative_percent": 0.8926118729477939
+        }
+      },
+      "K6": {
+        "max_P": {
+          "coarse": 0.2514908973411576,
+          "fine": 0.268985285192327,
+          "relative_percent": 6.503845680131075
+        },
+        "positive_work": {
+          "coarse": 0.002469816292456177,
+          "fine": 0.0026798357392222756,
+          "relative_percent": 7.837026862961722
+        },
+        "signed_work": {
+          "coarse": -0.39826081959063236,
+          "fine": -0.39763459438120746,
+          "relative_percent": 0.15748760753561286
+        }
+      }
+    },
+    "space_pairs": [
+      {
+        "coarse_job": 151236358250,
+        "fine_job": 151236357947,
+        "type": "space only, same dt .00125",
+        "relative_percent_denominator": "abs(fine)",
+        "metrics": {
+          "final_M": {
+            "coarse": 0.23544467914980727,
+            "fine": -0.18575329353631267,
+            "absolute_difference": 0.4211979726861199,
+            "relative_percent": 226.7512810499807
+          },
+          "max_M": {
+            "coarse": 0.7610070649682814,
+            "fine": 1.0514070566019849,
+            "absolute_difference": 0.29039999163370345,
+            "relative_percent": 27.62012959778296
+          }
+        }
+      },
+      {
+        "coarse_job": 151236357947,
+        "fine_job": 151236358307,
+        "type": "space only, same dt .00125",
+        "relative_percent_denominator": "abs(fine)",
+        "metrics": {
+          "final_M": {
+            "coarse": -0.18575329353631267,
+            "fine": -0.9232110965546017,
+            "absolute_difference": 0.737457803018289,
+            "relative_percent": 79.87965111884607
+          },
+          "max_M": {
+            "coarse": 1.0514070566019849,
+            "fine": 1.1853257401194133,
+            "absolute_difference": 0.13391868351742842,
+            "relative_percent": 11.298049049701481
+          }
+        }
+      }
+    ]
+  },
+  "DONOR02": {
+    "status": "still 2/6 complete; 128fine,192+,192-,256 in_progress; no waiting",
+    "tail_pass_completed": "0/2",
+    "space_pair": {
+      "coarse_job": 151239850448,
+      "fine_job": 151239850311,
+      "type": "space only, same dt .000625",
+      "relative_percent_denominator": "abs(fine)",
+      "metrics": {
+        "final_M": {
+          "coarse": 1.019062820402461,
+          "fine": 1.1647370812635867,
+          "absolute_difference": 0.14567426086112567,
+          "relative_percent": 12.507051007862499
+        },
+        "max_M": {
+          "coarse": 1.019062820402461,
+          "fine": 1.1647370812635867,
+          "absolute_difference": 0.14567426086112567,
+          "relative_percent": 12.507051007862499
+        },
+        "memory_replay_error": {
+          "coarse": 0.00011577745813196039,
+          "fine": 0.0009319500264608482,
+          "absolute_difference": 0.0008161725683288878,
+          "relative_percent": 87.57685982674049
+        }
+      }
+    },
+    "early_K4_at_t_0_005": {
+      "n96_P": 0.11111923942358079,
+      "n128_P": 0.11074857690201817,
+      "n96_tailQ": 0.03965332010963153,
+      "n128_tailQ": 0.00933351257219331
+    },
+    "late_K6_at_t_0_05": {
+      "n96_P": 0.7604315050450567,
+      "n128_P": -0.02049119466173499
+    },
+    "latest_status_check_utc": "2026-12-13T21:26:02Z",
+    "latest_status_check_zagreb": "2026-12-13T22:26:02+01:00"
+  },
+  "UNIFIED01": {
+    "status": "all9 jobs success; smoke+8DNS",
+    "reverse_time_pair": {
+      "coarse_job": 151243219099,
+      "fine_job": 151243218998,
+      "type": "time only, N64",
+      "relative_percent_denominator": "abs(fine)",
+      "metrics": {
+        "Efinal": {
+          "coarse": 0.9841557935078238,
+          "fine": 0.9841557934607834,
+          "absolute_difference": 4.704037159797281e-11,
+          "relative_percent": 4.779768803936556e-09
+        },
+        "Cfinal": {
+          "coarse": 4.2022986561432205,
+          "fine": 4.202298658500695,
+          "absolute_difference": 2.3574742158416484e-09,
+          "relative_percent": 5.609963516212227e-08
+        },
+        "max_Q": {
+          "coarse": 2417.647834865811,
+          "fine": 2417.6479017672627,
+          "absolute_difference": 6.69014516461175e-05,
+          "relative_percent": 2.767212363604046e-06
+        }
+      }
+    },
+    "reverse_space_pairs": [
+      {
+        "coarse_job": 151243219036,
+        "fine_job": 151243219099,
+        "type": "space only, same dt .0025",
+        "relative_percent_denominator": "abs(fine)",
+        "metrics": {
+          "Efinal": {
+            "coarse": 0.9841627677028543,
+            "fine": 0.9841557935078238,
+            "absolute_difference": 6.974195030484687e-06,
+            "relative_percent": 0.0007086474597305963
+          },
+          "Cfinal": {
+            "coarse": 4.201225719050655,
+            "fine": 4.2022986561432205,
+            "absolute_difference": 0.001072937092565951,
+            "relative_percent": 0.025532147530672403
+          },
+          "max_Q": {
+            "coarse": 2329.2178353803256,
+            "fine": 2417.647834865811,
+            "absolute_difference": 88.4299994854855,
+            "relative_percent": 3.6576873691115437
+          }
+        }
+      },
+      {
+        "coarse_job": 151243219099,
+        "fine_job": 151243219028,
+        "type": "space only, same dt .0025",
+        "relative_percent_denominator": "abs(fine)",
+        "metrics": {
+          "Efinal": {
+            "coarse": 0.9841557935078238,
+            "fine": 0.9841551543371214,
+            "absolute_difference": 6.391707023656323e-07,
+            "relative_percent": 6.49461316692637e-05
+          },
+          "Cfinal": {
+            "coarse": 4.2022986561432205,
+            "fine": 4.202386140907366,
+            "absolute_difference": 8.748476414588424e-05,
+            "relative_percent": 0.002081787851294284
+          },
+          "max_Q": {
+            "coarse": 2417.647834865811,
+            "fine": 2440.9173143150256,
+            "absolute_difference": 23.269479449214487,
+            "relative_percent": 0.9533087955396149
+          }
+        }
+      }
+    ],
+    "shear_space_pair": {
+      "coarse_job": 151243219059,
+      "fine_job": 151243219105,
+      "type": "space only, same dt .001,nu .016",
+      "relative_percent_denominator": "abs(fine)",
+      "metrics": {
+        "Efinal": {
+          "coarse": 25.157362644757153,
+          "fine": 25.157362669885725,
+          "absolute_difference": 2.5128571223831386e-08,
+          "relative_percent": 9.988555459317362e-08
+        },
+        "Cfinal": {
+          "coarse": 188.5035419324785,
+          "fine": 188.5035316437685,
+          "absolute_difference": 1.0288710001304935e-05,
+          "relative_percent": 5.45809933192573e-06
+        },
+        "max_Q": {
+          "coarse": 182267.57333333322,
+          "fine": 182267.57333333333,
+          "absolute_difference": 1.1641532182693481e-10,
+          "relative_percent": 6.387056111952122e-14
+        }
+      }
+    },
+    "reverse_tail_pass": "0/4 including time-refined N64",
+    "shear_tail_pass": "3/3",
+    "holdout_tail_pass": false,
+    "negative_reserve": {
+      "job": 151243219061,
+      "trace": "audit_runs/trace_151243219061/trace.json",
+      "t": 0,
+      "K": 2,
+      "J": 13.75,
+      "d": 2.7209765625,
+      "D": -11.0290234375,
+      "negative_samples": 7,
+      "total_samples": 13,
+      "interpretation": "finite polynomial initial state; not a late underresolved trajectory effect"
+    },
+    "roundoff_misclassification": {
+      "jobs": [
+        151243219061,
+        151243219105
+      ],
+      "traces": [
+        "audit_runs/trace_151243219061/trace.json",
+        "audit_runs/trace_151243219105/trace.json"
+      ],
+      "t": 0,
+      "K": 6,
+      "raw_negative_count": 1,
+      "D": -7.537929937e-17,
+      "interpretation": "roundoff-size, retain raw value but do not classify as robust sign violation"
+    },
+    "projected": {
+      "jobs": [
+        151243219059,
+        151243219105
+      ],
+      "sample_pass": "1/13 for each",
+      "theta0": 0.7915306223409518,
+      "interpretation": "sufficient frozen-base perturbation bound fails; not proof actual projected operator loses PSD",
+      "theta_upper_at_t_0_005": 5.952229259444852,
+      "theta_upper_at_t_0_06": 60.56614871244417
+    },
+    "hstar_warning": "hstar=.25 initial C is diagnostic, not analytical viscosity-small threshold"
+  },
+  "required_interpretation_fixes": [
+    "RAW nonnegativity is not universal",
+    "tiny negative sign count needs three-way tolerance classification",
+    "CI success differs from tail_screen and continuum certification",
+    "M near .004 applies short horizon only",
+    "positive donor budget follows algebraic identity and still needs integral control",
+    "mixed N+time refinement cannot isolate either error"
+  ],
+  "new_docs_after_run_audit": [
+    {
+      "sha": "b2caa4ecf30012020b4d95903cff67f47e0efbff",
+      "path": "research/navier_stokes/teorija_polja/findings/RAW-GEOMETRY-QUANTILE-COMPOSITION01.md",
+      "numerics_status": "explicitly withdrawn as evidence by child commit04f4449 because no independently verifiable execution record in available conversation"
+    },
+    {
+      "sha": "04f44498854e9f18104b54ea4255629753e500c3",
+      "path": "research/navier_stokes/teorija_polja/findings/RAW-LEAK-CLOCK-COMPOSITION01.md",
+      "changes": "exact dynamic energy leakage clock and normalized fixed-cut donor; four claimed fresh local periodic pilot cases; no CI workflow, raw trajectories, source runner or machine-readable outputs included in this commit",
+      "audit_status": "documentation read; recorded local numbers not independently reproduced or verified against raw outputs; do not merge them into verified GitHub job metrics",
+      "numeric_claim_of_interest": "low-viscosity Q(T)/Q(0)=1.008375714044 and1.010236673654 while E decreases; consistent with absence of energy-only concentration bound"
+    }
+  ]
+}

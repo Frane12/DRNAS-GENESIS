@@ -8,7 +8,7 @@ For the unitary Fourier convention, ||v||∞≤K^(3/2)√E/(√3 π) by Cauchy�
 Hölder (3,3,3) and homogeneous H^(1/2)→L³ embeddings give |P_w|≤C_H√A_h B, C_H=2√2 C_s³ with C_s large enough for scalar/vector/tensor versions. This constant is independent of K, ν and u. Therefore if C_H√A_h≤dν, A'+aνB≤2K^(3/2)√E Z/(√3 π).
 For any measurable finite cutoff K(t) satisfying that tail criterion almost everywhere:
 A(t)+aν∫₀ᵗ B ds≤A0+1/(√3 πν)∫₀ᵗ K(s)^(3/2)√E(s)(−E'(s))ds.
-For a fixed K, RHS=A0+2K^(3/2)/(3√3 πν)[E0^(3/2)−E(t)^(3/2)]. No time horizon in this bound. This is conditional; finite total E does not control the cutoff weighted energy integral. For an adaptive cutoff, one may take the first dyadic K with A_h≤(dν/C_H)^2, which exists on each smooth state. A finite integral through a finite T implies uniform A and integrable B and hence standard strong continuation (e.g. H^(3/2) dissipation gives L²_t H^(3/2), interpolate with L∞_t H^(1/2) for Serrin L^4_t L^6_x). No unconditional closure.
+For a fixed K, RHS=A0+2K^(3/2)/(3√3 πν)[E0^(3/2)−E(t)^(3/2)]. No time horizon in this bound. This is conditional; finite total E does not control the cutoff weighted energy integral. For an adaptive cutoff, fix any reference wavenumber K_ref>0 and take the first K_j=K_ref 2^j, j=0,1,2,..., with A_h≤(dν/C_H)^2; this minimum exists on each smooth state because the high tail tends to zero as j→∞. Specifying the lower end of the dyadic grid avoids an undefined 'first' scale when the full A is already small. A finite integral through a finite T implies uniform A and integrable B and hence standard strong continuation (e.g. H^(3/2) dissipation gives L²_t H^(3/2), interpolate with L∞_t H^(1/2) for Serrin L^4_t L^6_x). No unconditional closure.
 
 ## 2. Exact signed pair geometry for low advection
 Let Λ=(-Δ)^(1/2), c>0 its standard singular integral normalization, δu=u(x)−u(y), r=x−y. A=c/4∫∫ |δu|² |r|^(−4) dxdy. Define the probability measure dμ_u=|δu|²|r|^(−4)dxdy / ∫∫|δu|²|r|^(−4)dxdy (A>0). For divergence-free v, integration by parts in x,y in the Gagliardo form gives
@@ -27,3 +27,7 @@ On the endogenous clock Ω=A^(5/2)/E², τ'=Ω, low geometric contribution g_K/�
 
 ## 4. Research target and limitations
 The central missing assertion can be expressed as an upper bound on the weighted cutoff energy expenditure ∫ K^(3/2)√E(−dE) or on the signed geometric-memory integral with tail reserve. At a hypothetical finite singular time T, any fixed cutoff must violate the small-tail condition arbitrarily close to T; otherwise the estimate gives continuation from a late smooth time. This is a necessary signature, not impossibility of singularity. For periodic average norms the R³ integral constants and kernel must be replaced with corresponding lattice/periodized versions; do not claim a numerical verification here. Existing BRIDGE07 simulation continues independently.
+
+
+Audit clarification, 13.12.2026.: the dyadic convention above was made explicit in CORE-AUDIT-BRIDGE11. The estimates and constants are unchanged.
+

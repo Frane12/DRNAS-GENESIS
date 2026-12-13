@@ -1,0 +1,360 @@
+{
+  "schema_version": 2,
+  "scope": "Postprocessing of archived samples only; no new DNS executed",
+  "reserve_sign_policy": {
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "tolerance": "atol+rtol*max(abs(J),abs(d))",
+    "note": "Sign inside tolerance is unresolved. This reporting tolerance is not a rigorous error bound; raw values and integrals are retained."
+  },
+  "source_files": {
+    "original": {
+      "path": "/workspace/scratch/17a87f1814c4/repo_stage/research/navier_stokes/teorija_polja/evidence/CORE-AUDIT-BRIDGE11/unified_original.py",
+      "sha256": "f5b7f1c7c42f36691b01ccc749687d9e891ee6a840917034cab28548c4e797d7"
+    },
+    "corrected": {
+      "path": "/workspace/scratch/17a87f1814c4/repo_stage/research/navier_stokes/teorija_polja/evidence/CORE-UNIFIED01/unified.py",
+      "sha256": "ecced6679913d6ed5496946386bdfcf4208ac95a2f1c3fef99dee9f5a883516a"
+    },
+    "audit": {
+      "path": "/workspace/scratch/17a87f1814c4/repo_stage/research/navier_stokes/teorija_polja/evidence/CORE-AUDIT-BRIDGE11/audit_sign_counts.py",
+      "sha256": "e90570416f08899f856ebb34476828da4b4da745816c95375beab36038119527"
+    }
+  },
+  "ast_checks": {
+    "all_original_functions_unchanged": {
+      "fft": true,
+      "phys": true,
+      "cross": true,
+      "curl": true,
+      "proj": true,
+      "inner": true,
+      "nl": true,
+      "tangent": true,
+      "rhs": true,
+      "strain": true,
+      "mul": true,
+      "dotphys": true,
+      "check": true,
+      "quantile": true,
+      "diag": true
+    },
+    "integration_loop_unchanged": true,
+    "whole_module_unchanged_except_declared_reporting_edits": true
+  },
+  "py_compile_pass": true,
+  "cases": [
+    {
+      "trace_path": "/workspace/scratch/17a87f1814c4/repo_stage/research/navier_stokes/teorija_polja/evidence/CORE-AUDIT-BRIDGE11/traces/151243219061/trace.json",
+      "summary_path": "/workspace/scratch/17a87f1814c4/repo_stage/research/navier_stokes/teorija_polja/evidence/CORE-AUDIT-BRIDGE11/traces/151243219061/summary.json",
+      "input_sha256": {
+        "trace": "e832e8e680baf3dbd0fd1b1429d0b3edd9cffad83bf45f82b54bf5e87d17d277",
+        "summary": "de2b5b9ba39df6ea80c8967eb0653c38223da30c32dc16f3e508f342f1edcbb9"
+      },
+      "n": 64,
+      "nu": 0.001,
+      "case": "shear",
+      "archived_summary_reproduced_exactly": true,
+      "all_non_sign_summary_metrics_unchanged": true,
+      "input_files_unchanged": true,
+      "cuts": [
+        {
+          "K": 2.0,
+          "samples": 13,
+          "raw_negative_reserve_samples": 7,
+          "positive_reserve_samples": 6,
+          "near_zero_reserve_samples": 0,
+          "max_reserve_sign_tolerance": 1.3760000000000006e-09,
+          "negative_reserve_samples": 7,
+          "removed_raw_negative_samples": 0,
+          "t0_D": -11.029023437500005,
+          "t0_tolerance": 1.3760000000000006e-09,
+          "t0_sign_counts": {
+            "negative_reserve_samples": 1,
+            "raw_negative_reserve_samples": 1,
+            "positive_reserve_samples": 0,
+            "near_zero_reserve_samples": 0,
+            "max_reserve_sign_tolerance": 1.3760000000000006e-09
+          },
+          "min_D_unchanged": -11.029023437500005,
+          "signed_work_unchanged": 0.01517631294683934,
+          "positive_work_unchanged": 0.16666375213862877,
+          "max_defects_unchanged": {
+            "raw_defect": 1.4210854715202004e-14,
+            "donor_defect": 3.552713678800501e-15,
+            "feedback_defect": 1.2562395568238571e-11,
+            "tensor_defect": 8.881784197001252e-15
+          }
+        },
+        {
+          "K": 4.0,
+          "samples": 13,
+          "raw_negative_reserve_samples": 0,
+          "positive_reserve_samples": 13,
+          "near_zero_reserve_samples": 0,
+          "max_reserve_sign_tolerance": 1.7182187500000006e-10,
+          "negative_reserve_samples": 0,
+          "removed_raw_negative_samples": 0,
+          "t0_D": 1.7082187500000101,
+          "t0_tolerance": 1.7182187500000006e-10,
+          "t0_sign_counts": {
+            "negative_reserve_samples": 0,
+            "raw_negative_reserve_samples": 0,
+            "positive_reserve_samples": 1,
+            "near_zero_reserve_samples": 0,
+            "max_reserve_sign_tolerance": 1.7182187500000006e-10
+          },
+          "min_D_unchanged": 1.7082187500000101,
+          "signed_work_unchanged": -0.1107182960103256,
+          "positive_work_unchanged": 0.0,
+          "max_defects_unchanged": {
+            "raw_defect": 2.6645352591003757e-14,
+            "donor_defect": 2.213507155346406e-15,
+            "feedback_defect": 1.2714274078007293e-11,
+            "tensor_defect": 9.547918011776346e-15
+          }
+        },
+        {
+          "K": 6.0,
+          "samples": 13,
+          "raw_negative_reserve_samples": 1,
+          "positive_reserve_samples": 12,
+          "near_zero_reserve_samples": 1,
+          "max_reserve_sign_tolerance": 1.1087965394004074e-12,
+          "negative_reserve_samples": 0,
+          "removed_raw_negative_samples": 1,
+          "t0_D": -7.537929937472036e-17,
+          "t0_tolerance": 1.0000000000000075e-12,
+          "t0_sign_counts": {
+            "negative_reserve_samples": 0,
+            "raw_negative_reserve_samples": 1,
+            "positive_reserve_samples": 0,
+            "near_zero_reserve_samples": 1,
+            "max_reserve_sign_tolerance": 1.0000000000000075e-12
+          },
+          "min_D_unchanged": -7.537929937472036e-17,
+          "signed_work_unchanged": -3.298830882401183e-05,
+          "positive_work_unchanged": 1.884482484368009e-19,
+          "max_defects_unchanged": {
+            "raw_defect": 3.552713678800501e-15,
+            "donor_defect": 9.328820234474813e-15,
+            "feedback_defect": 8.559038894295767e-14,
+            "tensor_defect": 2.555898201417328e-15
+          }
+        },
+        {
+          "K": 8.0,
+          "samples": 13,
+          "raw_negative_reserve_samples": 0,
+          "positive_reserve_samples": 12,
+          "near_zero_reserve_samples": 1,
+          "max_reserve_sign_tolerance": 1.0737293503663872e-12,
+          "negative_reserve_samples": 0,
+          "removed_raw_negative_samples": 0,
+          "t0_D": 3.1864978536966693e-16,
+          "t0_tolerance": 1.0000000000000319e-12,
+          "t0_sign_counts": {
+            "negative_reserve_samples": 0,
+            "raw_negative_reserve_samples": 0,
+            "positive_reserve_samples": 0,
+            "near_zero_reserve_samples": 1,
+            "max_reserve_sign_tolerance": 1.0000000000000319e-12
+          },
+          "min_D_unchanged": 3.1864978536966693e-16,
+          "signed_work_unchanged": -1.4811691440060719e-05,
+          "positive_work_unchanged": 0.0,
+          "max_defects_unchanged": {
+            "raw_defect": 2.733924198139448e-15,
+            "donor_defect": 8.854217539511363e-15,
+            "feedback_defect": 7.967178355964238e-14,
+            "tensor_defect": 2.0994490868009308e-15
+          }
+        },
+        {
+          "K": 12.0,
+          "samples": 13,
+          "raw_negative_reserve_samples": 0,
+          "positive_reserve_samples": 12,
+          "near_zero_reserve_samples": 1,
+          "max_reserve_sign_tolerance": 1.0005003808346457e-12,
+          "negative_reserve_samples": 0,
+          "removed_raw_negative_samples": 0,
+          "t0_D": 1.4865341600513855e-29,
+          "t0_tolerance": 1e-12,
+          "t0_sign_counts": {
+            "negative_reserve_samples": 0,
+            "raw_negative_reserve_samples": 0,
+            "positive_reserve_samples": 0,
+            "near_zero_reserve_samples": 1,
+            "max_reserve_sign_tolerance": 1e-12
+          },
+          "min_D_unchanged": 1.4865341600513855e-29,
+          "signed_work_unchanged": -6.134457561002963e-08,
+          "positive_work_unchanged": 0.0,
+          "max_defects_unchanged": {
+            "raw_defect": 1.942890293094024e-16,
+            "donor_defect": 0.0,
+            "feedback_defect": 2.7755575615628914e-17,
+            "tensor_defect": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "trace_path": "/workspace/scratch/17a87f1814c4/repo_stage/research/navier_stokes/teorija_polja/evidence/CORE-AUDIT-BRIDGE11/traces/151243219105/trace.json",
+      "summary_path": "/workspace/scratch/17a87f1814c4/repo_stage/research/navier_stokes/teorija_polja/evidence/CORE-AUDIT-BRIDGE11/traces/151243219105/summary.json",
+      "input_sha256": {
+        "trace": "197fd3d44064b94cfdd10d7c76f0b6042d530e0a12a79982044354181b2069d5",
+        "summary": "3e658ca070c4d60875f6e1e2f275292779781d96066a6c3ff0fe6609cb688f2b"
+      },
+      "n": 64,
+      "nu": 0.016,
+      "case": "shear",
+      "archived_summary_reproduced_exactly": true,
+      "all_non_sign_summary_metrics_unchanged": true,
+      "input_files_unchanged": true,
+      "cuts": [
+        {
+          "K": 2.0,
+          "samples": 13,
+          "raw_negative_reserve_samples": 0,
+          "positive_reserve_samples": 13,
+          "near_zero_reserve_samples": 0,
+          "max_reserve_sign_tolerance": 4.354562500000001e-09,
+          "negative_reserve_samples": 0,
+          "removed_raw_negative_samples": 0,
+          "t0_D": 29.785625000000003,
+          "t0_tolerance": 4.354562500000001e-09,
+          "t0_sign_counts": {
+            "negative_reserve_samples": 0,
+            "raw_negative_reserve_samples": 0,
+            "positive_reserve_samples": 1,
+            "near_zero_reserve_samples": 0,
+            "max_reserve_sign_tolerance": 4.354562500000001e-09
+          },
+          "min_D_unchanged": 29.785625000000003,
+          "signed_work_unchanged": -2.274340047903717,
+          "positive_work_unchanged": 0.0,
+          "max_defects_unchanged": {
+            "raw_defect": 1.4210854715202004e-14,
+            "donor_defect": 3.552713678800501e-15,
+            "feedback_defect": 1.7394086171407253e-11,
+            "tensor_defect": 7.105427357601002e-15
+          }
+        },
+        {
+          "K": 4.0,
+          "samples": 13,
+          "raw_negative_reserve_samples": 0,
+          "positive_reserve_samples": 13,
+          "near_zero_reserve_samples": 0,
+          "max_reserve_sign_tolerance": 2.734150000000001e-09,
+          "negative_reserve_samples": 0,
+          "removed_raw_negative_samples": 0,
+          "t0_D": 27.33150000000002,
+          "t0_tolerance": 2.734150000000001e-09,
+          "t0_sign_counts": {
+            "negative_reserve_samples": 0,
+            "raw_negative_reserve_samples": 0,
+            "positive_reserve_samples": 1,
+            "near_zero_reserve_samples": 0,
+            "max_reserve_sign_tolerance": 2.734150000000001e-09
+          },
+          "min_D_unchanged": 24.350346884257096,
+          "signed_work_unchanged": -1.5380978046058038,
+          "positive_work_unchanged": 0.0,
+          "max_defects_unchanged": {
+            "raw_defect": 2.842170943040401e-14,
+            "donor_defect": 2.4584559357782626e-15,
+            "feedback_defect": 1.3215206706718163e-11,
+            "tensor_defect": 1.0658141036401503e-14
+          }
+        },
+        {
+          "K": 6.0,
+          "samples": 13,
+          "raw_negative_reserve_samples": 1,
+          "positive_reserve_samples": 12,
+          "near_zero_reserve_samples": 1,
+          "max_reserve_sign_tolerance": 2.2872999999774906e-12,
+          "negative_reserve_samples": 0,
+          "removed_raw_negative_samples": 1,
+          "t0_D": -7.537929937422933e-17,
+          "t0_tolerance": 1.0000000000000075e-12,
+          "t0_sign_counts": {
+            "negative_reserve_samples": 0,
+            "raw_negative_reserve_samples": 1,
+            "positive_reserve_samples": 0,
+            "near_zero_reserve_samples": 1,
+            "max_reserve_sign_tolerance": 1.0000000000000075e-12
+          },
+          "min_D_unchanged": -7.537929937422933e-17,
+          "signed_work_unchanged": -0.00028675481720009244,
+          "positive_work_unchanged": 1.8844824843557333e-19,
+          "max_defects_unchanged": {
+            "raw_defect": 4.718447854656915e-15,
+            "donor_defect": 1.6621957716483893e-14,
+            "feedback_defect": 7.521153838618844e-14,
+            "tensor_defect": 2.0430705738316846e-15
+          }
+        },
+        {
+          "K": 8.0,
+          "samples": 13,
+          "raw_negative_reserve_samples": 0,
+          "positive_reserve_samples": 12,
+          "near_zero_reserve_samples": 1,
+          "max_reserve_sign_tolerance": 1.871533798108398e-12,
+          "negative_reserve_samples": 0,
+          "removed_raw_negative_samples": 0,
+          "t0_D": 3.1864978537008487e-16,
+          "t0_tolerance": 1.0000000000000319e-12,
+          "t0_sign_counts": {
+            "negative_reserve_samples": 0,
+            "raw_negative_reserve_samples": 0,
+            "positive_reserve_samples": 0,
+            "near_zero_reserve_samples": 1,
+            "max_reserve_sign_tolerance": 1.0000000000000319e-12
+          },
+          "min_D_unchanged": 3.1864978537008487e-16,
+          "signed_work_unchanged": -0.0001889686868904715,
+          "positive_work_unchanged": 0.0,
+          "max_defects_unchanged": {
+            "raw_defect": 2.220446049250313e-15,
+            "donor_defect": 1.2057745383125909e-14,
+            "feedback_defect": 6.771125981867155e-14,
+            "tensor_defect": 2.168404344971009e-15
+          }
+        },
+        {
+          "K": 12.0,
+          "samples": 13,
+          "raw_negative_reserve_samples": 0,
+          "positive_reserve_samples": 12,
+          "near_zero_reserve_samples": 1,
+          "max_reserve_sign_tolerance": 1.0045152811076364e-12,
+          "negative_reserve_samples": 0,
+          "removed_raw_negative_samples": 0,
+          "t0_D": 2.3784546560822168e-28,
+          "t0_tolerance": 1e-12,
+          "t0_sign_counts": {
+            "negative_reserve_samples": 0,
+            "raw_negative_reserve_samples": 0,
+            "positive_reserve_samples": 0,
+            "near_zero_reserve_samples": 1,
+            "max_reserve_sign_tolerance": 1e-12
+          },
+          "min_D_unchanged": 2.3784546560822168e-28,
+          "signed_work_unchanged": -6.090661349356195e-07,
+          "positive_work_unchanged": 0.0,
+          "max_defects_unchanged": {
+            "raw_defect": 5.551115123125783e-16,
+            "donor_defect": 0.0,
+            "feedback_defect": 2.7755575615628914e-17,
+            "tensor_defect": 0.0
+          }
+        }
+      ]
+    }
+  ]
+}

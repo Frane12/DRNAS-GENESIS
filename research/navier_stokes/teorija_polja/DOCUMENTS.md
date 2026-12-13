@@ -114,3 +114,13 @@ Svi ZIP-ovi ponovno provjereni CRC PASS, lokalni audit programi izlaz 0. Broj st
 ## 13.12.2026. · CORE-RENEWAL-4-8-16
 
 [Ponovno napajanje repa na skalama 4, 8 i 16](findings/CORE-RENEWAL-4-8-16.md) dopunjuje izdanje 3.0. [Arhiva s kodom i certifikatima](evidence/CORE-RENEWAL-4-8-16/DRNAS_CORE_ponovno_napajanje.zip) · [Tablica](evidence/CORE-RENEWAL-4-8-16/result.csv) · [podaci i provjera](evidence/CORE-RENEWAL-4-8-16/manifest.json). Glavni PDF ostaje neizmijenjen.
+
+
+## 13.12.2026. · CORE-AUDIT-BRIDGE11 — zasebna ciljana PDF dopuna
+
+[DRNAS_AUDIT_BRIDGE11_2026-12-13.pdf](https://chatgpt.com/library?file_id=libfile_fde3_f-640b2275383c8191bb92376d2d9829d7_cc6747a844848191a337e062a64f81c5&account_id=personal) — šest stranica, presjek kampanja 22:23 Europe/Zagreb; sign-count ispravak, rezultati BRIDGE07/LOCAL-DONOR/UNIFIED i provjereni analitički zaključci. [Znanstveni zapis](findings/CORE-AUDIT-BRIDGE11.md) i [manifest izvora](evidence/CORE-AUDIT-BRIDGE11/manifest.json).
+
+Lokalni izvor PDF-a: 68119 bajtova, SHA256 078bc8e2e5f1bd57eb861be880618cd99a44ade6aeb2e36c2306f7753ee4cd57. Binarni PDF nije prenesen u GitHub. Priloženi RAW_DYNAMIC36 (453 stranice) ostaje povijesna verzija završena na DYNAMIC36; detaljno su u ovom auditu pregledane završne četiri stranice, ne sve povijesne tvrdnje. Ova dopuna ne produžuje četiri posebna certifikata i nije potpuna zamjena velikog PDF-a.
+
+
+Konačna spremljena PDF reprezentacija: 93090 bajtova, SHA256 686e166f439b240573b28185237b80da13d2cff6ce2c3bfd613bc4ef96b8ba12; svih šest tekstova i rasteriziranih stranica identično lokalnom izvoru. Binarna razlika je u PDF reprezentaciji, ne u sadržaju stranica.

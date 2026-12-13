@@ -24,3 +24,20 @@ For p=1 the analogous bound is C_Q^(3/2) log(E(t0)/E(t)), which need not be fini
 
 ## Scaling obstruction to energy-only renewal accounting
 Under exact NS scaling u_λ=λu(λx,λ²t), E scales λ^−1, A invariant, Z scales λ, B scales λ². With fixed h, H_λ(λK)=H(K), hence K_λ=λK and L_λ=L. The signed quantile flux and viscous terms scale λ². The weighted cost ∫K^(3/2)√E(−dE) is invariant, while ordinary energy expenditure scales λ^−1. A hypothetical sequence of scale-doubled episodes with geometric energy expenditures can have finite ordinary cost and infinite critical weighted cost; this is a scaling/accounting obstruction, not a constructed NS solution. A universal lower energy cost per scale doubling cannot be inferred from scaling and E identity. Need actual signed flux/geometric control or a proof that such episodes cannot concatenate. No double-counting of viscous terms, no additional simulations launched.
+
+
+## Exit into the small-critical regime — audit 13.12.2026.
+
+The K-coordinate is used only while A>h. It is not differentiated at A=h, where K tends to zero. The same Holder (3,3,3) estimate, now with the full u as advector, gives |P|≤C_H sqrt(A) B, and therefore A'≤−(2ν−C_H sqrt(A))B.
+
+Choose 0<h<(2ν/C_H)^2 and set α=2ν−C_H sqrt(h)>0. If A(t*)≤h at a smooth time t*, a first-exit/continuity argument shows that A≤h is forward invariant. Consequently, on every subsequent smooth prefix,
+A(t)+α ∫_{t*}^t B(s)ds≤A(t*).
+
+For completeness, the continuation step does not require the critical endpoint theorem. Sobolev and Fourier Cauchy–Schwarz give ||u||_6^4≤4 C_S(1)^4 Z²≤4 C_S(1)^4 A B. Hence
+∫_{t*}^t ||u(s)||_6^4 ds≤4 C_S(1)^4 (sup A) ∫B ds≤4 C_S(1)^4 A(t*)²/α.
+This is the Serrin L^4_t L^6_x continuation regime, since 2/4+3/6=1, and excludes a later finite maximal strong-solution endpoint after such entry. The zero solution is handled separately.
+
+Both h prescriptions in BRIDGE09 and BRIDGE10 satisfy the required strict smallness inequality. Thus the solution either stays in A>h, where the signed quantile analysis remains necessary, or enters a forward-invariant small-critical regime. No claim is made that arbitrary initial data must reach this regime before a hypothetical singular time. This is the standard small-data absorption argument, not a proof of global regularity for arbitrary initial data.
+
+Reference for the classical regularity framework: J. Serrin, On the interior regularity of weak solutions of the Navier–Stokes equations, Arch. Rational Mech. Anal. 9 (1962), 187–195, https://doi.org/10.1007/BF00253344. Numerical periodic-average diagnostics require corresponding periodic constants; UNIFIED01 hstar=C(0)/4 is a diagnostic quantile and does not verify this smallness premise.
+

@@ -28,3 +28,13 @@ Signed integrals: smooth 64 λ1 ∫ΓZ=.004082595092, ∫D=.000008832134; 128 λ
 
 ## Interpretacija i sljedeći korak
 Γ grows with concentration; max M nearly unchanged for this smooth family on short matched nonlinear-time intervals. This is compatible with dimensional scaling: on R³ fixed-energy uλ=λ^(3/2)u(λx), A~λ, Z~λ², B~λ³, Pcrit~λ^(7/2); ΓZ nonlinear part scales λ^(5/2), while interval scales λ^(-5/2). Thus bounded observed M over these windows is not evidence for uniform long-time closure or a viscosity-dominated mechanism. D scales λ² for the scaled initial data, and relative integrated D can decrease. Periodic fixed mean energy does not constitute a full-space certificate. Next: finish λ4 refinement, test same physical time and multiple turnover windows with adaptive tail audits, independent initial profiles and larger domains; avoid any claim of universal regularity. No changes to prior findings or PDF.
+
+
+## Završni audit 12/12 — 13.12.2026.
+
+Prethodni odjeljci ostaju povijesni presjek 11/12. Run je dovršen: 12/12 poslova računalno uspješno i 12/12 prošlo empirijski tail screen. Nedostajući smooth 192³, λ=4, ν=.001, sign=+1, 48 koraka, dt=.00002604166666666667 sada je pročitan iz izvornog job loga https://github.com/Frane12/DRNAS-GENESIS/actions/runs/49162247067/job/151233618107.
+
+max Γ=.06834247037312312, final/max M=.003966441425481909, max tailB=2.191804404088828e−8, memory replay error=1.7027282925644038e−9. A0=7.225035933528627, Afinal=7.253631309868718; ∫ΓZ=.003970545557157573 i ∫D=.000004105834403957753. Prostorna razlika max M128/192 uz jednak broj koraka iznosi 5.922656974e−9 (oko .00014932% prema finijem rezultatu). Izvorni summary spremljen u evidence/CORE-AUDIT-BRIDGE11/concentration_completion.json.
+
+Novi BRIDGE07 pri λ2, N128 i duljem endogenom τ=1 daje M=.044190058094004794, prema .0040037850901495494 za τ=.18. Stoga kratki rezultati nisu plafon memorije. U duljem testu nema zasebnog para profinjenja; razlikovati opaženi rast od rigorozne pogreške. [Aktualni audit](CORE-AUDIT-BRIDGE11.md) zadržava sve negativne kontrole i domenska ograničenja.
+

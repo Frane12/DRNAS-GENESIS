@@ -21,7 +21,11 @@ Last step maximizes x(rho−x) and x³(rho−x) separately; no assumption on can
 ## Optional advector split retaining small high-tail coefficient
 v=P_{r≤K}u, z=u−v. A_z≤2h by w≥1/2 for r>K. Hölder (3,3,3) gives |P_H,z|≤C_H sqrt(A_z) sqrt(B B_H), with C_H=2sqrt(2) C_S(1/2)^3. Let b=B_H, use B=b+K²h and sqrt(b(b+K²h))≤b+K²h/2. If C_H sqrt(2h)≤ν/2, then |P_H,z|≤ν b/2+ν K²h/4. The low advector contribution obeys
 |P_H,v|≤2||v||∞ sqrt(Z Z_H)≤2 K^(3/2) sqrt(EZ) h^(1/4) b^(1/4)/(sqrt(3)π),
-Z_H=∫r w dα, Z_H²≤h b, and ||ΛWu||₂²≤2Z_H. Thus the low contribution is sublinear in b. These inequalities imply a second explicit sufficient absorption condition: if D_low=2K^(3/2)sqrt(EZ)h^(1/4)/(sqrt(3)π), then P_H−2νb≤D_low b^(1/4)−(3ν/2)b+νK²h/4. This upper bound is negative whenever b≥K²h and b^(3/4)≥D_low/ν (strict when inequalities strict). Choose h≤ν²/(8C_H²), additionally respecting BRIDGE09 tail threshold if needed. No proof that these conditions hold all along all solutions. The high-tail split is distinct from BRIDGE08's full-critical-work split; do not sum their viscous reserves.
+Z_H=∫r w dα, Z_H²≤h b, and ||ΛWu||₂²≤2Z_H. Thus the low contribution is sublinear in b. These inequalities imply a second explicit sufficient absorption condition: if D_low=2K^(3/2)sqrt(EZ)h^(1/4)/(sqrt(3)π), then P_H−2νb≤D_low b^(1/4)−(3ν/2)b+νK²h/4. Whenever b≥K²h and b^(3/4)≥D_low/ν, the same upper bound is at most νb−3νb/2+νb/4=−νb/4<0. Here b>0 because H=h>0. Thus the decrease is strict even when either sufficient input inequality is an equality. Choose h≤ν²/(8C_H²), additionally respecting BRIDGE09 tail threshold if needed. No proof that these conditions hold all along all solutions. The high-tail split is distinct from BRIDGE08's full-critical-work split; do not sum their viscous reserves.
 
 ## Exact remaining target
 The signed integral of (P_H−2νB_H)/L−2νZ/E must be bounded above along arbitrary prefixes. The new barrier removes the apparent independent small-L singularity from a pointwise upper bound and gives sufficient local signs, but leaves supercritical Z dependence. No numerical experiment or interval certificate in this revision. Existing simulations untouched.
+
+
+Audit clarification, 13.12.2026.: CORE-AUDIT-BRIDGE11 makes the existing strict margin explicit; the admissible regime is unchanged.
+

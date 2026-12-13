@@ -136,6 +136,16 @@ def diag(u,t):
             projected=dict(theta0=theta0,low_delta=float(delta),theta_upper_sample=float(theta),sample_pass=bool(theta<1))
         row["cuts"].append(dict(K=K,Ad=Ad,I=I,J=J,d=d,D=D,P=P,G2=G2,Jdot=Jdot,Pdot=Jdot-d_dot,renewal=I-d,Adot=Adot,parallel=J*J/(2*Ad*G2) if Ad*G2>0 else None,feedback_renewal=renew,feedback_state=state,Ja=Ja,Jc=Jc,contrast=contrast,raw_defect=lhs-raw,donor_defect=Adot-I+J,feedback_defect=Jdot-Jdot_check,tensor_defect=D-Dcheck,sharp_H=H,sharp_QH=QH,HHH=HHH,mixed_J=Jm,clock_upper=upper,clock_source=S5,outer_J=Jout,outer_lambda=outer_lambda,sharp_Pi=Pi,sharp_net=Pi-nu*inner(w,w,r2),projected=projected,h_energy=inner(h,h)/2))
     return row
+def reserve_sign_summary(samples,atol=1e-12,rtol=1e-10):
+    """Classify sampled D=-P signs; this tolerance is not a rigorous error bound."""
+    tolerances=[atol+rtol*max(abs(v["J"]),abs(v["d"])) for v in samples]
+    return dict(
+        negative_reserve_samples=sum(v["P"]>tol for v,tol in zip(samples,tolerances)),
+        raw_negative_reserve_samples=sum(v["P"]>0 for v in samples),
+        positive_reserve_samples=sum(v["P"]<-tol for v,tol in zip(samples,tolerances)),
+        near_zero_reserve_samples=sum(abs(v["P"])<=tol for v,tol in zip(samples,tolerances)),
+        max_reserve_sign_tolerance=max(tolerances,default=0.0),
+    )
 rows=[]; sample=max(1,round(float(os.getenv("SAMPLE",".01"))/dt))
 for i in range(steps+1):
     if i%sample==0 or i==steps:rows.append(diag(u,i*dt))
@@ -145,7 +155,7 @@ for i in range(steps+1):
     acc+=dt*c/3;d=rhs(u+dt*c);del c
     acc+=dt*d/6;del d;u=proj(u+acc);del acc
 t=np.array([v["t"] for v in rows]); cum=lambda y:np.r_[0,np.cumsum(np.diff(t)*(y[1:]+y[:-1])/2)]
-out=dict(scope="sampled periodic Galerkin only; no PSD interval or R3 certificate",n=n,dt=dt,T=T,nu=nu,case=case,seed=seed,samples=len(rows),hstar=hstar,Efinal=rows[-1]["E"],Cfinal=rows[-1]["C"],max_Q=max(v["Q"] for v in rows),max_tailB=max(v["tailB"] for v in rows),max_tailQ=max(v["tailQ"] for v in rows),energy_identity_defect=max(abs(v["energy_defect"]) for v in rows),memory_replay_error=float(max(abs(np.array([v["memory"] for v in rows])-cum(np.array([v["memory_rate"] for v in rows]))))),cuts=[])
+out=dict(schema_version=2,reserve_sign_policy=dict(atol=1e-12,rtol=1e-10,tolerance="atol+rtol*max(abs(J),abs(d))",note="The reserve sign inside tolerance is unresolved; this is a floating-point reporting tolerance, not a rigorous error bound. Raw D, P, integrals and identity defects are unchanged."),scope="sampled periodic Galerkin only; no PSD interval or R3 certificate",n=n,dt=dt,T=T,nu=nu,case=case,seed=seed,samples=len(rows),hstar=hstar,Efinal=rows[-1]["E"],Cfinal=rows[-1]["C"],max_Q=max(v["Q"] for v in rows),max_tailB=max(v["tailB"] for v in rows),max_tailQ=max(v["tailQ"] for v in rows),energy_identity_defect=max(abs(v["energy_defect"]) for v in rows),memory_replay_error=float(max(abs(np.array([v["memory"] for v in rows])-cum(np.array([v["memory_rate"] for v in rows]))))),cuts=[])
 if all(v["quantile"]["active"] for v in rows):
     q=np.array([v["quantile"]["KE"] for v in rows]); ff=np.array([v["quantile"]["F1"] for v in rows])
     out.update(quantile_log_replay=float(max(abs(np.log(q/q[0])-cum(ff)))),quantile_max_KE=float(max(q)),quantile_min_ell=min(v["quantile"]["ell"] for v in rows))
@@ -154,7 +164,7 @@ for j in range(len(cuts)):
     p=get("P"); A=get("Ad"); renewal=get("renewal"); dep=-get("Adot")
     budget=cum(np.maximum(renewal,0)+np.maximum(dep,0)); pw=cum(np.maximum(p,0))
     pr=[v["projected"] for v in cs if v["projected"] is not None]
-    out["cuts"].append(dict(K=cs[0]["K"],negative_reserve_samples=int(np.sum(p>0)),active_high_samples=sum(v["h_energy"]>1e-12 for v in cs),signed_work=float(cum(p)[-1]),positive_work=float(pw[-1]),positive_renewal=float(cum(np.maximum(renewal,0))[-1]),positive_budget_slack=float(budget[-1]-pw[-1]),donor_replay_error=float(max(abs(cum(p)-(A[0]-A+cum(renewal))))),min_D=float(min(get("D"))),max_defects={key:max(abs(v[key]) for v in cs) for key in ("raw_defect","donor_defect","feedback_defect","tensor_defect")},clock_signed_source=float(cum(get("clock_source"))[-1]),outer_positive_samples=int(np.sum(get("outer_lambda")>0)),projected_samples=len(pr),projected_pass=sum(v["sample_pass"] for v in pr)))
+    out["cuts"].append(dict(K=cs[0]["K"],**reserve_sign_summary(cs),active_high_samples=sum(v["h_energy"]>1e-12 for v in cs),signed_work=float(cum(p)[-1]),positive_work=float(pw[-1]),positive_renewal=float(cum(np.maximum(renewal,0))[-1]),positive_budget_slack=float(budget[-1]-pw[-1]),donor_replay_error=float(max(abs(cum(p)-(A[0]-A+cum(renewal))))),min_D=float(min(get("D"))),max_defects={key:max(abs(v[key]) for v in cs) for key in ("raw_defect","donor_defect","feedback_defect","tensor_defect")},clock_signed_source=float(cum(get("clock_source"))[-1]),outer_positive_samples=int(np.sum(get("outer_lambda")>0)),projected_samples=len(pr),projected_pass=sum(v["sample_pass"] for v in pr)))
 out["tail_screen_pass"]=bool(out["max_tailB"]<.001 and out["max_tailQ"]<.001)
 Path("evidence").mkdir(exist_ok=True)
 Path("evidence/trace.json").write_text(json.dumps(rows,indent=2,allow_nan=False))
@@ -162,3 +172,4 @@ Path("evidence/summary.json").write_text(json.dumps(out,indent=2,allow_nan=False
 # Retain actual final modes for subsequent residual/replay, plus initial parameters in summary.
 np.savez_compressed("evidence/final_field.npz",u=u,n=n,nu=nu,dt=dt,T=T)
 print(json.dumps(out,indent=2,allow_nan=False))
+

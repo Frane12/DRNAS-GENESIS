@@ -1,5 +1,13 @@
 # Kontrolna točka — 13.12.2026.
 
+## 13.12.2026. · CORE-AUDIT-BRIDGE11 — aktualna revizija
+
+[Ciljani audit](findings/CORE-AUDIT-BRIDGE11.md) · [Podaci i offline reprodukcija](evidence/CORE-AUDIT-BRIDGE11/README.md).
+Presjek 22:23 Europe/Zagreb: BRIDGE07 9/9, LOCAL-DONOR01 6/6, UNIFIED01 9/9 uspješno; LOCAL-DONOR02 još 2/6 (potvrđeno i 22:26). CONCENTRATION02 sada dovršen 12/12. Uspjeh izvođenja nije prolaz tail screena: LOCAL-DONOR01 0/6 i prva dva LOCAL-DONOR02 0/2; reverse UNIFIED01 još podrazlučen u visokim derivacijama.
+
+UNIFIED01 izvještaj sada odvojeno broji negativan, pozitivan i nerazlučen predznak uz numeričku toleranciju, čuva raw count i sve integrale. Offline replay uklanja K6 roundoff iz negativnih događaja, a zadržava svih 7 stvarnih K2 negativnih uzoraka pri ν=.001. PDE/RK4 AST i sirovi podaci ostaju identični. BRIDGE09 dopunjen je naprijed invariantnim malim kritičnim režimom C≤h; ulazak proizvoljnog podatka u taj režim nije dokazan. Glavni BRIDGE08–10 izvodi i četiri posebna RAW-DYNAMIC36 racionalna prefiksa provjereni. M≈.004 je kratki opaženi broj, ne plafon: BRIDGE07 pri τ=1 daje .0441900581. Nova DNS, rerun i promjena rasporeda NOT_RUN. Globalni R³ most ovim radom nije dokazan.
+
+
 ## 13.12.2026. · FIELD-TRANSFER01
 
 [Integrirani nalaz](findings/FIELD-TRANSFER01.md) · [Naredbe](transfer/README.md) · [Izvori](evidence/FIELD-TRANSFER01/manifest.json) · [Relacije](evidence/FIELD-TRANSFER01/relations.json)
@@ -197,3 +205,4 @@ GND09-R kontrolna točka: [PR #359](https://github.com/Frane12/DRNAS-GENESIS/pul
 
 ## TAIL30 — dvostruki visoki faktor i potpisani impuls (13.12.2026.)
 [Izvod i kontrolna točka](findings/TAIL30_TWO_HIGH.md) · [kod](evidence/TAIL30/check.py) · [sažetak](evidence/TAIL30/summary.json). Za v=P_{<K/4}u i w=u−v točno J(v+αw)=α²J₂+α³J₃. R³ apsolutni impuls lokaliziran visokom disipacijom; trooktavni uvjet A_K<.085029891637 za crossing λ još nije apriorno dokazan. 162 povezane početne evaluacije, najveći defekt 1.5038e−16; nema novog vremenskog DNS-a. Native NEAR38 #423 SUCCESS zasebno. Lokalni nasljednik SHARP26 (432+3=435 stranica) s dopunama SHARP28/GAMMA29/TAIL30, SHA256 29d738a70d84d34270a47f2af2890d0ab056c9947085df4ca49f6645ea4d3a64; prethodne stranice tekstualno identične i tri kontrolna rendera identična. PDF nije binarno učitan; nije objedinjena svaka paralelna grana i javni glavni PDF nije zamijenjen. Dalje: uniformna signed ograda kroz sve obnove, ne poistovjećivati malu zalihu s padom relativnog rada. R³ OPEN.
+

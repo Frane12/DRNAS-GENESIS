@@ -1,5 +1,8 @@
 # DRNAS — središte teorije polja fluida
 
+
+**Aktualni ciljani presjek, 13.12.2026.: [CORE-AUDIT-BRIDGE11](findings/CORE-AUDIT-BRIDGE11.md)** — ispravak numeričke klasifikacije predznaka, matematička dopuna malog kritičnog režima i provjereni BRIDGE07/LOCAL-DONOR/UNIFIED rezultati. [Podaci i reprodukcija](evidence/CORE-AUDIT-BRIDGE11/README.md). Raniji PDF-ovi i nalazi ispod ostaju povijesni izvori; ne poistovjetiti zelene CI ishode s prostornom razlučivošću.
+
 Odluka Frane, 11.12.2026.: postojeća mapa research/navier_stokes/teorija_polja je jedino trajno navigacijsko i istraživačko središte za sve cikluse teorije. Prvo čitaj [STATUS.md](STATUS.md), zatim [kronologiju](findings/INDEX.md), [izvorni protokol](v2/README.md) i [registar formula](v2/formula_ledger.json). Izvor 2.0 i prethodne revizije se ne brišu.
 
 **[Teorija polja fluida 3.0 — glavni dokument (PDF, 120 stranica)](DRNAS_Teorija_polja_fluida_3_0.pdf)**
@@ -87,3 +90,4 @@ Dokazni ledger [#153](https://github.com/Frane12/DRNAS-GENESIS/issues/153), istr
 
 ## MINIMAL05 — završna redukcija geometrijske ograde (13.12.2026.)
 [MINIMAL05](findings/CORE-MINIMAL05.md): uvjetna apriorna H¹ ograda preko pozitivnog viška srednje deformacije nad viskoznim pragom, odnos prema poznatom kriteriju, dealiased audit četvrtog stupnja i neovisne negativne kontrole. MINIMAL04 5/5 PASS; MINIMAL05 numerički rezultati nisu još dostupni pri zapisu. R³ OPEN.
+
