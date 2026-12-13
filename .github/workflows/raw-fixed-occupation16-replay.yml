@@ -1,0 +1,20 @@
+name: RAW FIXED-OCCUPATION16 exact distribution ledger
+on:
+  push:
+    paths:
+      - 'research/navier_stokes/teorija_polja/evidence/RAW-FIXED-OCCUPATION16/check_exact.py'
+      - '.github/workflows/raw-fixed-occupation16-replay.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact ceiling and layer-cake replay
+        run: |
+          cd research/navier_stokes/teorija_polja/evidence/RAW-FIXED-OCCUPATION16
+          python3 check_exact.py > replay.json
+          cat replay.json
+          python3 -c "import json; d=json.load(open('replay.json')); assert (d['cap_exact'],d['layer_cake_exact'],d['composition_exact'],d['shell_exact'],d['scalar_negative_controls'])==(5000,5000,5000,5000,100); assert d['scope']=='ALGEBRA_ONLY'; print('FIXED_OCCUPATION16_EXACT_PASS')"
