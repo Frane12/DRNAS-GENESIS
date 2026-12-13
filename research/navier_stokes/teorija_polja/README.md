@@ -41,3 +41,7 @@ Dokazni ledger [#153](https://github.com/Frane12/DRNAS-GENESIS/issues/153), istr
 
 ## FIELD-GAUSS-SCALE02 — kompresija i selektivna disipacija (13.12.2026.)
 [Egzaktni zakon udjela, Jensenova i vremenska ograda](findings/FIELD-GAUSS-SCALE02.md) · [reprodukcijski kod](evidence/FIELD-GAUSS-SCALE02/audit.py). Šest periodičkih integracija, 206 povezanih snimki; obrat početnog polja mijenja znak prijenosa. Gruba vremenska ograda nije korisna u pilotu. R³ OPEN; glavni PDF i native Core neizmijenjeni.
+
+
+## FIELD-GAUSS-SCALE03 — lokalna anizotropija (13.12.2026.)
+[Matrična ograda kovarijance i potpisanog rada](findings/FIELD-GAUSS-SCALE03.md) · [reprodukcijski kod](evidence/FIELD-GAUSS-SCALE03/audit.py). Devet lokalnih Galerkin integracija, 309 povezanih snimki; nova lokalna ograda ~55–56% uža u pilotima, ali ne certificira pad energije. R³ OPEN; glavni PDF i native Core neizmijenjeni.
