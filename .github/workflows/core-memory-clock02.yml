@@ -64,10 +64,6 @@ jobs:
                       support=float(np.sqrt(inner(ll*(k2>=4*K*K),ll*(k2>=4*K*K))))
                       d["cuts"][-1].update({"J1":J1,"J2":J2,"J3":J3,"J4":J4,"Jraw":Jraw,"J_replay_error":Jraw-J1-J2-J3-J4,"A_H":A,"L_H":L,"renewal_bound_local":bound,"renewal_slack":bound-abs(Jraw),"lambda":lam,"g":g0,"H_g":Hg,"premise_slack":prem,"conditional_slack":-dr,"low_low_support_error":support,"F_net_positive":max(0,P3-DK)})
           '''
-          # The first line is already indented; remove the ten-space YAML literal alignment
-          # from subsequent inserted Python source lines.
-          lines=new.splitlines()
-          new=lines[0]+"\n"+"\n".join(x[10:] for x in lines[1:] if x.strip())+"\n"
           Path("core_memory_clock02.py").write_text(s.replace(old,new+old))
           compile(s.replace(old,new+old),"core_memory_clock02.py","exec")
           PY
