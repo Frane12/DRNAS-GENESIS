@@ -154,3 +154,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 13.12.2026. · [CORE-COMPOSITE44](CORE-COMPOSITE44.md) — egzaktna vremenska koherencija i viskozna rezerva, donorska disipacija i kritična L³ norma; audit 9964 kandidatska prozora COMPOSITE43, bez novih DNS integracija. R³ OPEN.
 
 - 13.12.2026. · [TAIL30 — dvostruka visoka interakcija](TAIL30_TWO_HIGH.md) — egzaktni nestanak linearnog kanala pri rezu K/4, R³ ograda s visokom disipacijom, uvjetna trooktavna kontrakcija, 162 periodičke početne evaluacije; [reprodukcija](../evidence/TAIL30/check.py). R³ OPEN.
+
+- 13.12.2026. · [CORE-COMPOSITE45](CORE-COMPOSITE45.md) — apsorpcija visokih modova kroz potpisani viskozni kredit bez prethodne točkaste pozitivnosti SCHUR operatora; sedam kratkih lokalnih 3D putanja i 441 kandidatski prozor, bez punog viskoznog prozora. R³ OPEN.
