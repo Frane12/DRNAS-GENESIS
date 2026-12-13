@@ -1,0 +1,67 @@
+name: CORE-MINIMAL06 signed memory P0
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'research/challenges/core_minimal06_memory*'
+      - '.github/workflows/core-minimal06.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r runtime/requirements.txt
+      - run: sudo apt-get update && sudo apt-get install -y libssl-dev libboost-dev
+      - run: bash runtime/core/build.sh
+      - run: |
+          mkdir -p runs/memory
+          set -o pipefail
+          python drnas.py --file research/challenges/core_minimal06_memory.json --seconds 240 --out runs/memory | tee runs/memory/response.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: minimal06-native
+          path: runs/memory/
+  dns:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {n: 32, seed: 8124, nu: 0.05, dt: 0.005, T: 0.8, tag: A32}
+          - {n: 48, seed: 8124, nu: 0.05, dt: 0.005, T: 0.8, tag: A48}
+          - {n: 48, seed: 8124, nu: 0.05, dt: 0.0025, T: 0.8, tag: A48fine}
+          - {n: 48, seed: -8125, nu: 0.002, dt: 0.0025, T: 0.3, tag: low-nu-reverse}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5
+      - name: Smoke test
+        run: python research/challenges/core_minimal06_memory.py --n 16 --seed 8124 --nu 0.05 --dt 0.005 --T 0.01 --out smoke
+      - name: Full periodic Galerkin evolution and memory replay
+        run: python research/challenges/core_minimal06_memory.py --n ${{ matrix.n }} --seed ${{ matrix.seed }} --nu ${{ matrix.nu }} --dt ${{ matrix.dt }} --T ${{ matrix.T }} --out evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: minimal06-${{ matrix.tag }}
+          path: |
+            smoke/
+            evidence/
