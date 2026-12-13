@@ -33,3 +33,7 @@ Dokazni ledger [#153](https://github.com/Frane12/DRNAS-GENESIS/issues/153), istr
 
 ## BLOCK-CLOSURE01–14 — životni vijek energetskog lanca
 [Sinteza lifetimea, obnove i uskog rubnog kanala](findings/BLOCK-CLOSURE01-14.md) · [izvorne skripte, rezultati i manifest](evidence/BLOCK-CLOSURE01-14/manifest.json). Globalni R³ OPEN; glavni PDF nije izmijenjen.
+
+
+## FIELD-GAUSS-SCALE01 — objedinjeni fizikalno-matematički zapis (13.12.2026.)
+[Objedinjena energija, geometrija, memorija i prostor skala](findings/FIELD-GAUSS-SCALE01.md) · [reprodukcijski kod](evidence/FIELD-GAUSS-SCALE01/audit.py). Egzaktna jednadžba Gaussove kovarijance u varijabli skale, potpisani rad filtriranih gradijenata, šest periodičkih integracija. R³ OPEN; glavni PDF i native Core neizmijenjeni.

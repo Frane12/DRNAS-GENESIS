@@ -170,3 +170,7 @@ GND09-R kontrolna točka: [PR #359](https://github.com/Frane12/DRNAS-GENESIS/pul
 
 ## LOCAL25 — kružni kanal i odgođena lokalna kontrakcija (13.12.2026.)
 [Egzaktni kontrolni primjer i numerička evaluacija](findings/LOCAL25-CIRCULAR-PIPE.md). Čisti azimutalni mod prstenastog kanala: λ=10.2181133447, E/E₀=e^(−2νλt), N∞=v₀/(2πr₀νλ), E nakon n obilazaka/E₀=(1−n/N∞)². Za ν=.02 N∞≈3.11515, energija nakon 1/2/3 kruga 46.10%/12.81%/.137%. Ugniježđeni lokalni prozori daju dovoljan uvjet odgođene kontrakcije preko neto disipacije i ulaznog rada, ne apriorni dokaz. Simetričan prstenasti kanal, ne opća toroidalna DNS. R³ UNKNOWN.
+
+
+## FIELD-GAUSS-SCALE01 — objedinjeni fizikalno-matematički zapis (13.12.2026.)
+[Objedinjena energija, geometrija, memorija i prostor skala](findings/FIELD-GAUSS-SCALE01.md) · [reprodukcijski kod](evidence/FIELD-GAUSS-SCALE01/audit.py). Egzaktna jednadžba Gaussove kovarijance u varijabli skale, potpisani rad filtriranih gradijenata, šest periodičkih integracija. R³ OPEN; glavni PDF i native Core neizmijenjeni.
