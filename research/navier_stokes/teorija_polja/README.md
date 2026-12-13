@@ -55,3 +55,6 @@ Dokazni ledger [#153](https://github.com/Frane12/DRNAS-GENESIS/issues/153), istr
 
 ## NEAR35 — objedinjena sinteza i lokalna kritična disipacija (13.12.2026.)
 [NEAR35](findings/CORE-DYNAMIC-NEAR35-SYNTHESIS.md) povezuje donorski lanac, kritični spektralni rad, prostornu deformaciju i viskoznu disipaciju s ograničenim certifikatima glatkoće. Četiri lokalne periodičke integracije; native CORE NOT_RUN za ovaj korak, glavni PDF nije izmijenjen, R³ OPEN.
+
+## NEAR36–37 — tenzorska disipacija i dinamika (13.12.2026.)
+[NEAR36–37](findings/CORE-DYNAMIC-NEAR36-37.md): egzaktni Sylvesterov identitet i evolucija tenzora s Hessianom tlaka i komutatorom filtriranja. NEAR37 provjerava Eulerovu derivaciju funkcionala na razlučenim periodičkim poljima, ne zatvoren kontinuumski certifikat. R³ OPEN.
