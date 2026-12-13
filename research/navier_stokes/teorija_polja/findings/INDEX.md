@@ -247,3 +247,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 13.12.2026. · [BRIDGE-DONOR-LOWSTRAIN05 — kvantilno plaćena niska deformacija](BRIDGE-DONOR-LOWSTRAIN05.md) — uvjetna ograda neto obnove s linearnim k troškom umjesto k^(3/2), 1000 racionalnih kontrola i 48 arhivskih spektralnih provjera; neponderirani potpisani rad i R³ OPEN.
 
 - 13.12.2026. · [BRIDGE-DONOR-LOWSTRAIN05-REFINEMENT — podijeljena kvantilna zaliha](BRIDGE-DONOR-LOWSTRAIN05-REFINEMENT.md) — zadržani pozitivni dio viskozne ograde i podjela H_low/H_z, 44.88% niža uniformna konstanta ponderirane pozitivne obnove; 4000 racionalnih konfiguracija, 28000 provjera. [Kod](../evidence/BRIDGE-DONOR-LOWSTRAIN05-REFINEMENT/check.py). Neponderirani kritični rad i R³ OPEN.
+
+- 13.12.2026. · [BRIDGE-DONOR-RESERVE06 — zajednička viskozna rezerva i prepreka neponderiranoj obnovi](BRIDGE-DONOR-RESERVE06.md) — jača uvjetna ograda R, koeficijent 83/72, mobilnost ≤72/155, egzaktna pozitivna trijada pri proizvoljno malom H i skalirajući protuprimjer energetskom plaćanju bez težine. 4001 radijalna, 1000 racionalnih spektralnih, 48 arhivskih i 20 trijadnih provjera; R³ OPEN.
