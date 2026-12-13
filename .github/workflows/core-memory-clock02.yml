@@ -1,0 +1,111 @@
+name: CORE-MEMORY-CLOCK02 resolved renewal
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/core-memory-clock02.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+jobs:
+  dns:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {n: 32, seed: -8125, nu: 0.002, dt: 0.005, T: 2, tag: reverse32}
+          - {n: 48, seed: -8125, nu: 0.002, dt: 0.005, T: 2, tag: reverse48}
+          - {n: 48, seed: -8125, nu: 0.002, dt: 0.0025, T: 2, tag: reverse48fine}
+          - {n: 48, seed: 19373, nu: 0.01, dt: 0.005, T: 2, tag: holdout48}
+          - {n: 32, seed: 8431, nu: 0.05, dt: 0.005, T: 2, tag: viscous32}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5
+      - name: Instrument full periodic solver without altering integrator
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          s=Path("research/challenges/core_minimal06_memory.py").read_text()
+          old="        return d\n"
+          assert s.count(old)==1
+          new='''            v=u*(~H); eta=curl(v)
+                      eta_p=phys(eta); wp=phys(uh)
+                      Gv=np.stack([phys(1j*k[j]*v) for j in range(3)])
+                      Ge=np.stack([phys(1j*k[j]*eta) for j in range(3)])
+                      def work(G0,a0):
+                          return float(np.mean(np.sum(wh*np.einsum("jixyz,jxyz->ixyz",G0,a0),axis=0)))
+                      J1=work(Gv,wh)
+                      J2=work(G,eta_p)
+                      J3=-work(Ge,wp)
+                      ll=curl(nl(v))*H
+                      J4=inner(wH,ll)
+                      Jraw=NK-P3
+                      kn=np.sqrt(k2)
+                      eamp=np.sqrt(np.sum(np.abs(eta)**2,axis=0))
+                      vamp=np.sqrt(np.sum(np.abs(v)**2,axis=0))
+                      A=float(2*np.sum(kn*vamp/np.sqrt(2)+eamp+kn*eamp/K))
+                      L=float(np.sqrt(max(0,inner(ll,ll))))
+                      bound=A*ZH+np.sqrt(2*ZH)*L
+                      c=nu*K*K; delta=c/2; lam=c-A-delta
+                      g0=.1; Hg=P3-g0*cap
+                      prem=.5*DK-g0*cap
+                      dynamic_rhs=Hg+L*L/(2*delta)
+                      dr=NK-DK+lam*ZH-dynamic_rhs
+                      support=float(np.sqrt(inner(ll*(k2>=4*K*K),ll*(k2>=4*K*K))))
+                      d["cuts"][-1].update({"J1":J1,"J2":J2,"J3":J3,"J4":J4,"Jraw":Jraw,"J_replay_error":Jraw-J1-J2-J3-J4,"A_H":A,"L_H":L,"renewal_bound_local":bound,"renewal_slack":bound-abs(Jraw),"lambda":lam,"g":g0,"H_g":Hg,"premise_slack":prem,"conditional_slack":-dr,"low_low_support_error":support,"F_net_positive":max(0,P3-DK)})
+          '''
+          # The first line is already indented; remove the ten-space YAML literal alignment
+          # from subsequent inserted Python source lines.
+          lines=new.splitlines()
+          new=lines[0]+"\n"+"\n".join(x[10:] for x in lines[1:] if x.strip())+"\n"
+          Path("core_memory_clock02.py").write_text(s.replace(old,new+old))
+          compile(s.replace(old,new+old),"core_memory_clock02.py","exec")
+          PY
+      - name: Full dealiased three-dimensional Navier-Stokes evolution
+        run: python core_memory_clock02.py --n ${{ matrix.n }} --seed ${{ matrix.seed }} --nu ${{ matrix.nu }} --dt ${{ matrix.dt }} --T ${{ matrix.T }} --out evidence
+      - name: Verify transfer decomposition, dynamic premise and measured budget
+        run: |
+          python - <<'PY'
+          import json, numpy as np
+          from pathlib import Path
+          s=json.load(open("evidence/summary.json"))
+          r=json.load(open("evidence/trace.json"))
+          t=np.array([v["t"] for v in r]); E=np.array([v["E"] for v in r]); Z=np.array([v["Z"] for v in r])
+          nu=s["nu"]
+          def a(j,k): return np.array([v["cuts"][j][k] for v in r])
+          def integ(x): return float(np.trapezoid(x,x=t))
+          out={"scope":"sampled periodic Galerkin only; no interval or R3 certificate","n":s["n"],"seed":s["seed"],"nu":nu,"dt":s["dt"],"T":s["T"],"Efinal":float(E[-1]),"Zmax":float(max(Z)),"cuts":[]}
+          for j,cc in enumerate(s["cuts"]):
+              K=cc["K"]; J=a(j,"Jraw"); H=a(j,"ZH"); A=a(j,"A_H"); L=a(j,"L_H"); lam=a(j,"lambda")
+              prem=a(j,"premise_slack"); valid=prem>=-1e-10
+              error=max(abs(a(j,"J_replay_error"))); slack=min(a(j,"renewal_slack"))
+              local=a(j,"renewal_bound_local")
+              k=np.arange(-K,K+1); k2=sum(x*x for x in np.meshgrid(k,k,k,indexing="ij")); low=k2<K*K
+              AK=6*np.sqrt(np.sum(k2[low]))+2*np.sqrt(np.sum(k2[low]**2))
+              old=AK*np.sqrt(2*E)*Z
+              # min of two valid bounds; avoid treating sampled comparison as a continuous certificate.
+              joint=np.minimum(old,local)
+              cond=a(j,"conditional_slack")
+              scale=max(1,float(max(abs(J))),float(max(abs(a(j,"P3")))))
+              assert error<=1e-9*scale and slack>=-1e-9*scale
+              assert max(a(j,"low_low_support_error"))<1e-8*scale
+              if np.any(valid): assert min(cond[valid])>=-1e-9*scale
+              out["cuts"].append({"K":K,"samples":len(t),"max_identity_error":float(error),"min_renewal_slack":float(slack),"max_low_low_support_error":float(max(a(j,"low_low_support_error"))),"J_abs":integ(abs(J)),"J_signed":integ(J),"J1_signed":integ(a(j,"J1")),"J2_signed":integ(a(j,"J2")),"J3_signed":integ(a(j,"J3")),"J4_signed":integ(a(j,"J4")),"old_budget":integ(old),"new_budget":integ(local),"min_combined_budget":integ(joint),"improvement_factor":integ(old)/integ(joint) if integ(joint)>0 else None,"lambda_min":float(min(lam)),"lambda_max":float(max(lam)),"lambda_positive_fraction":float(np.mean(lam>0)),"premise_pass_fraction":float(np.mean(valid)),"min_conditional_slack_when_premise":float(min(cond[valid])) if np.any(valid) else None,"positive_net_self_budget":integ(a(j,"F_net_positive")),"A_max":float(max(A)),"L_max":float(max(L))})
+          Path("evidence/memory_clock02.json").write_text(json.dumps(out,indent=2))
+          print(json.dumps(out,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: memory-clock02-${{ matrix.tag }}
+          path: evidence/
