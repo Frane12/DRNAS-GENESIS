@@ -136,3 +136,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 13.12.2026. · [CORE-DYNAMIC-NEAR35-SYNTHESIS](CORE-DYNAMIC-NEAR35-SYNTHESIS.md) — NEAR30–35, egzaktna harmonijska prostorna bilanca i donja ograda kritične disipacije, četiri lokalne 3D integracije, 20 snimki; odvojeni certifikat GAMMA-CONT28 i EXIT71. R³ OPEN.
 
 - [GAMMA29 — dinamika usklađenosti i kapaciteta](GAMMA29_DYNAMICS.md) — egzaktni ponderirani Γ=Aχ, R³ fiksnoskalni pozitivni impuls O(√K) i repno poboljšanje o(√K), 72 fazna stanja i 37 vremenskih uzoraka na 48³–80³; kritična uniformnost OPEN; 13.12.2026.
+
+- 13.12.2026. · [GAMMA-SPLIT31](CORE-GAMMA-SPLIT31.md) — razdvojena L² i gradijentna a posteriori ograda; svih 35 arhivskih rezidualnih normi ponovno potvrđeno, dva nova puna neodrezana prozora h=.002, strogi rast q do t=.009, racionalni checkpoint. Zaseban analitički R³ most bez numeričkog testa; [kod](../evidence/CORE-GAMMA-SPLIT31/split31.py). R³ OPEN.
