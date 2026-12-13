@@ -1,0 +1,74 @@
+name: CORE-UNIFIED01 same-trajectory donor, quantile and signed absorption
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/core-unified01.yml'
+permissions:
+  contents: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  SCRIPT: research/navier_stokes/teorija_polja/evidence/CORE-UNIFIED01/unified.py
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 scipy
+      - name: Independent short full-operator identity checks
+        run: |
+          python -m py_compile "$SCRIPT"
+          N=24 DT=.0025 T=.005 NU=.002 CASE=reverse SAMPLE=.005 python "$SCRIPT"
+          N=24 DT=.001 T=.002 NU=.016 CASE=shear SAMPLE=.001 python "$SCRIPT"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: unified01-smoke
+          path: evidence/
+  dns:
+    needs: smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {n: 48, dt: 0.0025, nu: 0.002, case: reverse, seed: 8125, T: 0.2, sample: 0.01}
+          - {n: 64, dt: 0.0025, nu: 0.002, case: reverse, seed: 8125, T: 0.2, sample: 0.01}
+          - {n: 64, dt: 0.00125, nu: 0.002, case: reverse, seed: 8125, T: 0.2, sample: 0.01}
+          - {n: 96, dt: 0.0025, nu: 0.002, case: reverse, seed: 8125, T: 0.2, sample: 0.01}
+          - {n: 48, dt: 0.001, nu: 0.016, case: shear, seed: 0, T: 0.06, sample: 0.005}
+          - {n: 64, dt: 0.001, nu: 0.016, case: shear, seed: 0, T: 0.06, sample: 0.005}
+          - {n: 64, dt: 0.001, nu: 0.001, case: shear, seed: 0, T: 0.06, sample: 0.005}
+          - {n: 64, dt: 0.0025, nu: 0.002, case: holdout, seed: 27391, T: 0.2, sample: 0.01}
+    env:
+      N: ${{ matrix.n }}
+      DT: ${{ matrix.dt }}
+      NU: ${{ matrix.nu }}
+      CASE: ${{ matrix.case }}
+      SEED: ${{ matrix.seed }}
+      T: ${{ matrix.T }}
+      SAMPLE: ${{ matrix.sample }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 scipy
+      - name: Full dealiased NS with coupled observables
+        run: python "$SCRIPT"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: unified01-${{ matrix.case }}-n${{ matrix.n }}-dt${{ matrix.dt }}-nu${{ matrix.nu }}-seed${{ matrix.seed }}
+          path: evidence/
