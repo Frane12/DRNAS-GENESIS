@@ -269,3 +269,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 13.12.2026. · [RAW-LOW-CLOCK10 — energetski plaćen adaptivni niski sat](RAW-LOW-CLOCK10.md) — apsolutno integrabilan rad trijada ispod Q(t), kompozicija s LOWSTRAIN10 (C=0.507615105), 7 punih periodičkih integracija do 40³, 231 low i 462 RAW provjere, 168 kumulativnih replaya. Srednji sektor i R³ OPEN.
 
 - 13.12.2026. · [BRIDGE-QUARTET-SPLIT11 — razdvajanje kvarteta i poništavanje zajedničkog transporta](BRIDGE-QUARTET-SPLIT11.md) — egzaktno nestaju tri i četiri niske noge; lokalizirana uvjetna ograda visokog kanala, 5000 racionalnih kontrola, 28 arhivskih usporedbi i neovisna enumeracija mješovitog transporta. Mješoviti kanali i R³ OPEN.
+
+- 13.12.2026. · [RAW-MID-BAND11 — lokalizirani srednji pojas](RAW-MID-BAND11.md) — koeficijent sortirane trijade 25/4→5, jedinstveni viskozni budžet, dinamička lokalizacija pozitivnog viška, 10.000 egzaktnih geometrija, 280 band i 56 ledger replaya punog operatora. Potpisani vremenski integral i R³ OPEN.
