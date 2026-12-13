@@ -1,0 +1,20 @@
+name: RAW-RESERVE09 exact spectral replay
+on:
+  push:
+    paths:
+      - 'research/navier_stokes/teorija_polja/evidence/RAW-RESERVE09/check.py'
+      - '.github/workflows/raw-reserve09-exact.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replay rational spectral inequalities
+        run: |
+          cd research/navier_stokes/teorija_polja/evidence/RAW-RESERVE09
+          python3 check.py > replay.json
+          cat replay.json
+          python3 -c "import json; d=json.load(open('replay.json')); assert (d['pointwise_exact'],d['mixtures_exact'],d['positive_tangent_exact'])==(6164,4000,3995); print('RAW_RESERVE09_EXACT_PASS')"
