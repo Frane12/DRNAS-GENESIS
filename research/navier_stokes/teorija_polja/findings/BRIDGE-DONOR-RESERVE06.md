@@ -1,0 +1,44 @@
+# BRIDGE-DONOR-RESERVE06 — joint viscous reserve and obstruction to energy-only unweighted renewal
+13.12.2026. Continuation of MOVING-RENEWAL03, LOWSTRAIN05, LOWSTRAIN05-REFINEMENT, OCCUPATION04, DONOR-TAIL04. Exact deductions on smooth solenoidal unforced R³ prefixes with inherited integrability and small-tail hypotheses where explicitly invoked. Separate exact periodic initial triads and archived Galerkin checks. General R³ regularity OPEN; no bibliographic novelty claim.
+
+## 1. Stronger common viscous lower bound
+Use E=||u||²/2, dα=r|û|²dξ/2, w=r²/(r²+k²), H=∫w dα, B_H=∫r²w dα, Z=||Λu||²/2. Let S and c be the integrated donor and crossing kernels of MOVING-RENEWAL03 and JENSEN03, with s0=19/6, a0=s0+c(1/2)=18990617/5898240. The combined existing viscous reserve D=2ν∫r²[S(k/r)+c(k/r)]dα is not a new physical channel.
+
+For every x≥0,
+(1+x²)(S(x)+c(x)) ≥ a0(1−x²/16).
+Proof by intervals: x≤1/2 gives S=s0 and c≥c(1/2), hence left≥a0. On [1/2,1], S≥S(1)=17/6 and 1+x²≥5/4, so left≥85/24>a0. On [1,2], S≥15/8 and 1+x²≥2, so left≥15/4>a0. On [2,4), S=(15/16)(4−x); dividing by (1−x²/16) yields 15(1+x²)/(4+x)≥75/8>a0. At x≥4 RHS≤0, left≥0. c nonnegative throughout. Integrating with x=k/r and w=1/(1+x²) yields
+D ≥ 2ν a0 [B_H−k²H/16]_+.
+This dominates the previous 2νa0[B_H−4k²H]_+. For fixed a0>0 the coefficient 1/16 cannot be reduced in this particular two-moment form: a spectrum supported at r=k/4 has D=0 and B_H=k²H/16; narrow annuli give the limiting R³ example. The bound is kinematic, not a closed NS law.
+
+## 2. Renewal envelope with no new smallness premise
+R=ℳI−ℳd, P=ℳP, A=ℳA as MOVING-RENEWAL03. Parent estimate:
+R ≤17 L_v C_z+c_* sqrt(C_z) B_z−D.
+Here v=P_{r<k/8}u, z=u−v, H_l,H_z partition H; C_z≤65 H_z, B_z≤B_H+k²H_z. Retain the same sufficient premise H≤h and c_*sqrt(65h)≤a0ν, with valid R³ Sobolev constants. LOWSTRAIN05 gives L_v≤sqrt(129)/(128π) k²sqrt(H_l). Its rational coefficient bound 1105sqrt(129)/(128π c_*sqrt(65))<1/14, together with H_z sqrt(H_l)≤2H^(3/2)/(3sqrt(3)), gives
+17 L_v C_z ≤ (a0ν/36)k²H
+since 2/(42sqrt(3))<1/36. Also c_*sqrt(C_z)B_z≤a0ν(B_H+k²H). Combining with §1 (linear lower bound suffices even when its RHS is negative),
+R ≤ a0ν[(83/72) k²H−B_H].
+No double counting. Compared with LOWSTRAIN05 coefficient 127/14, this is a factor (127/14)/(83/72)=4572/581≈7.86919 smaller; no assertion that actual R falls by that factor. LOWSTRAIN05-REFINEMENT separately kept positive-part viscosity with the older breakpoint 4, yielding coefficient 4.02504705 for the integrated R_+/k budget; the present bound uses a new kernel inequality with breakpoint 1/16 and keeps the split-stock gain.
+
+With ell=L/(2H), B_H≥k²H(1/ell−1) gives a sufficient R≤0 for ell≤72/155≈.464516129 (previous 14/141≈.09929). Outside this range do not infer R>0. E'=-2νZ and 2kH≤Z yield for AC cuts
+∫ R_+/k dt ≤ (a0/4) ∫ [155/72−1/ell]_+ (−dE)
+≤ (1576221211/1698693120) ΔE.
+The uniform coefficient ≈.92790227525, vs LOWSTRAIN05 7.30184028 and its parallel REF refinement 4.02504705. The stronger pointwise version uses actual H and ell. H=0 is handled without division. Units: H in L_phys^4/T², B_H in L_phys²/T², k in L_phys^-1, R in L_phys^4/T³; the weighted energy bound has physical E units.
+On a nondecreasing AC moving cut, the same stock identity A'=R−P−k'A_k gives
+∫(P+a0νB_H)/k dt ≤ A(s)/k(s)−A(t)/k(t)+(1576221211/1698693120)ΔE.
+Not a bound on total positive P, on the full contrast source S_K, or on unweighted R_+. Do not promote the PDE certificate ledger.
+
+## 3. Exact positive-renewal obstruction, including arbitrarily small H
+On T³=[0,2π]³ with spatial-average normalization take k=18 and Fourier modes p=(3,0,0), q=(0,4,0), r=p+q=(3,4,0), with coefficients uhat(p)=a(0,1,0), uhat(q)=a(1,0,0), uhat(r)=−i b(4,−3,0), a,b>0, and conjugates at negatives. All modes solenoidal. For K≥k, c_K=b_K (all initial frequencies <18k/5) and d_K=0 (all <8k/5). Consequently R=<M_k u,N(u)+νΔu> initially, M_k(p)=M_k(q)=0 and M_k(r)=15/8. The exact full convolution at r is −i(7/25)a²(4,−3,0); interactions involving the high mode do not contribute there. Thus
+R(0)=(15/8)(14a²b−1250νb²).
+Choosing b=a²/(250ν) gives R>0 for every a>0, ν>0. Meanwhile H=a²(27/333+64/340)+25b²(125/349)→0 as a→0 for fixed ν. No universal instantaneous nonpositive renewal even for arbitrarily small quantile stock. The explicit test is periodic and does not use physical R³ numerical constants. The donor high-block P is zero initially in this example; this is a counterexample for R, not for P or global smoothness.
+
+R³ version: take real even smooth Fourier bumps in sufficiently small balls around ±p, ±q, with low polarization projected by Leray from (0,1,0) and (1,0,0), respectively. Their positive-frequency sum near r lies in r_frequency>k/4, and the low supports lie strictly below k/4. The convolution projected onto (4,−3,0) at r is nonzero: its symmetrized polarization dot product is 7 at the center, retains positive sign in sufficiently small balls, and the bump convolution is positive there; other low pair sums are separated. Therefore choose nonnegative real even smooth χ supported in these two high balls, with zhat=χ N(v)hat nonzero; z is real solenoidal Schwartz. For u=v+εz, all support still below 8k/5, and M_k v=0, M_k>0 on the high balls. Then R(0)=ε<M_k z,N(v)>+O(ε²), with first coefficient strictly positive. Scale the amplitude of v small first so H(v)<h/2, and choose ε>0 sufficiently small. Hence R(0)>0 and H(u)<h for any h>0 and ν>0, including the inherited small-tail threshold. Local smooth existence and continuity of H,R (e.g. sufficiently high Sobolev norm, dominated integrated K kernels and nonlinear products) give a nonzero short interval with fixed k, H≤h and ∫R_+dt>0. This analytic construction is not a simulated R³ trajectory.
+
+Under exact NS scaling u_λ(x,t)=λu(λx,λ²t), k_λ=λk, ν unchanged, H invariant and R_λ(t)=λ²R(λ²t). Hence ∫R_{λ,+}dt invariant on scaled intervals, but ΔE_λ=λ^-1 ΔE. Thus no universal finite coefficient C(ν,h) can bound unweighted ∫R_+dt by C(ν,h)ΔE for all such smooth prefixes and fixed cuts. This does NOT rule out scale-invariant bounds involving other state information, signed cancellations, stock, or further PDE dynamics. It identifies why simply removing 1/k from the energy-only payment is impossible. No assertion of singularity or infinite renewal.
+
+## 4. Executed tests and provenance
+Local audit.py: 4001 exact rational radial checks on [0,4], 1000 seeded (41606) rational spectra with 12 radii/weights each, exact assertions of the new lower reserve, dominance, Jensen, weighted envelope and split-stock square. Eight actual UNIFIED01 ZIP final fields, CRC PASS, reconstructed B compared to stored trace. At k=2,4,6,8,12 and terminal adaptive K: 48/48 improved lower reserves vs old bound; old zero at all 8 adaptive cuts, new positive at all 8. Max new-minus-direct = −67.07791069730337 (all reserves normalized by 2ν, no numerical violations); adaptive new/direct .3111594–.4743882. This is the combined donor+crossing viscosity, not TAIL04 crossing-only. Random archives fail empirical tail screen; these spectral checks are not a continuum certificate or an independent NS trajectory. In particular archived ell values on terminal adaptive cuts exceed .4645 and diagnostic h is not verified small; no claim that new sufficient sign regime holds there.
+Separate triad.py uses Fraction complex pairs and actual full convolution+Leray evaluation at the high test mode: 20/20 positive R for 4 ν values and 5 amplitudes, smallest H/ν²≈2.69316e−11. This validates the periodic algebra, not the separate R³ bump proof or time integration.
+
+Local audit.py SHA256 62cfe0894ed2c886eb288069148946f00260e0e08d27e1f20130abcf815a71b2; result.json 4ce28215f0c60bbdef5e809f9ef549ad55e2cb132a2277b5b98b39ccda948cf8; triad.py 77d60b156f6c722e99f973f1d5fef1fc921aea830edb5eeabea76b450ca36700; triad_result.json c0ff5447ed208525c84f1167c37ce173660b6dd1257fb6c3b8b4bb7575a865ea. Reproduce radial tests with exact S branches: S=s0 up to 1/2; S=17/6+4(1−x)/3+(1−1/x)/3 to 1; S=15/8+11(2−x)/12+(1/x−1/2)/12 to 2; S=15(4−x)/16 to 4; 0 above. Use c from JENSEN03. Archive IDs in SHAPE01; final-field rFFT multiplicities as previous. For the triad compute Nhat(k)=−i Π_k Σ_{p+q=k}(q·uhat(p))uhat(q) in rational complex arithmetic.
+HEAD initial 93ddbe99512f49ca25201bffa5f0f991c1f10711; reviewed concurrent LOWSTRAIN05-REFINEMENT at 16b93e96c9379625ecf64c6bb8ecd04df726146b, HEAD before write 981bc0cd1066afbba0824d30d7e2bab10259c40b. Preserve its separate results. LOCAL-DONOR02 last checked 5/6 SUCCESS, 256³ active. No DNS duplication, native dispatch or scheduler change; branch-protection read 403, regular non-force create only. No full archival/EXIT audit in this focused cycle. Next: seek a scale-invariant control of signed renewal coupled to actual quantile flux and J_a+J_c rather than an impossible universal energy-only unweighted bound. R³ OPEN.
