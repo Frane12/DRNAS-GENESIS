@@ -70,3 +70,6 @@ Dokazni ledger [#153](https://github.com/Frane12/DRNAS-GENESIS/issues/153), istr
 
 ## COMPOSITE46 — modalna deformacijska ograda i pozitivna obnova
 [CORE-COMPOSITE46](findings/CORE-COMPOSITE46.md) daje težinsku Schurovu ogradu i eksplicitnu kontrolu s pozitivnim visokim impulsom, uz faznu negativnu kontrolu. Sedam lokalnih referentnih integracija, ne native CORE; bez pune viskozne vremenske certifikacije. R³ OPEN.
+
+## COMPOSITE47–52 — međuskalni tok i donorski vremenski budžet
+[CORE-COMPOSITE52](findings/CORE-COMPOSITE52.md): egzaktni međuskalni most, potpisani tok i memorija, donorske zalihe i uvjetna ograda trajanja neto predaje. Šest periodičkih integracija, 19452 preklapajuća prozora, 308 punih viskoznih prozora. Univerzalna kontrola obnove donora ostaje otvorena; R³ OPEN. Glavni PDF i native CORE neizmijenjeni.
