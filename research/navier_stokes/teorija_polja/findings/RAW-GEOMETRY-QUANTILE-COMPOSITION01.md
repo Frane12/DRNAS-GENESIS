@@ -1,0 +1,20 @@
+# RAW-GEOMETRY-QUANTILE-COMPOSITION01
+13.12.2026. Composition of BRIDGE08/09/10, BRIDGE-FEEDBACK-COMPOSITION01 and RAW-PROJECTED42. General R³ regularity OPEN.
+
+## Exact common ledger
+Smooth unforced solenoidal NS on R³, unitary Fourier convention, sufficient decay. E=||u||²/2, C=||Λ^(1/2)u||²/2, Z=||Λu||²/2, B=||Λ^(3/2)u||²/2. E'=-2νZ, C'=P-2νB, P=-<Λu,(u·∇)u>.
+On C>h>0 let K(t) be the unique root H(K,t)=∫w dα=h, dα=r|û|²dξ/2, w=r²/(r²+K²), L=2∫w(1-w)dα, P_H=<ΛWu,N(u)>, B_H=∫r²w dα. Then (log K)'=(P_H-2νB_H)/L, B=B_H+K²h. Q=KE, F=(log Q)'=(P_H-2νB_H)/L-2νZ/E.
+Split only the advector v=P_{r≤K}u, w_hi=u-v, P=P_v+P_w. The signed pair identity of BRIDGE08 gives P_v/C=4κ_K=-4∫[(δv·(x-y))/|x-y|²]dμ_u, dμ_u proportional to |δu|²/|x-y|⁴ dxdy. It does not impose a sign. Let a=19/84,d=149/84, R_K=dνB-P_w, M=log(C/C0)-(a/2)log(E/E0). Exact M'=4κ_K-aν(B/C-Z/E)-R_K/C; B/C≥Z/E by moment inequalities. C_high≤2h, so C_H sqrt(2h)≤dν is sufficient for R_K≥0 using BRIDGE08 Sobolev constant; the actual signed R_K may be used directly.
+New common shape ledger θ=2(C-h)/(KE)∈(0,1] by BRIDGE09. On C>h,
+(log θ)' = (P-2νB)/(C-h)-F.
+Thus C=h+θQ/2 and bounded signed cumulative F controls C; alternatively bounded signed cumulative M' controls C because E≤E0. Neither is an unconditional bound. θ is not a new independent reservoir. At C≤h do not divide by C-h.
+For fixed RAW cuts s (distinct from adaptive K), write I=∫(J_a+J_c-D_s)ds, χ=2804057/1720320. BRIDGE-FEEDBACK-COMPOSITION01 gives C'+(2-χ)νB=12I/7. Hence P=χ νB+12I/7 and R_K=(d-χ)νB-12I/7+4κ_K C. This is a consistency identity, not an additional dissipation. Fixed-cut donor A_s'=I_s-J_H, D_s=d_s-J_H and exact exponential kernel hold with fixed s; moving s would introduce multiplier derivatives. RAW-PROJECTED42 bounds the fixed-cut high deformation block under its premises, not R_K directly; do not identify their signs or add their budgets.
+A sufficient finite-T continuation criterion is uniform bound of ∫[4κ_K-aν(B/C-Z/E)-R_K/C]dt on a final C>h interval (bounded C, use standard critical L∞L³ continuation), or uniform bound of ∫F dt there. Alternatively the fixed-cut continuum signed positive work criterion from COMPOSITION01 supplies C and ∫B. No proof of these apriori bounds for arbitrary data.
+
+## Fresh local numerical regression
+Three actual Fourier pseudospectral full periodic projected NS integrations, RK4, strict component 2/3 mask, box [0,2π]^3, spatial average normalization. Common seed 42 on 16³ real Gaussian vector array, retain 1≤|k|²≤16, multiply exp(-|k|²/12), project, normalize E0=1. ν=.01, T=.05, h=.2 C0≈.49509016682 is a diagnostic quantile only (NOT verified analytic smallness). Adaptive K via Brent root, sample each step; fixed RAW cut s=2; direct advective split and donor derivative, no independent pair-kernel quadrature. Reverse sign control uses -u0.
+n,dt,sign,E(T),C(T),K(T),Q(T)/Q(0),min R_K,min D_s,max θ:
+24,.005,+, .993282418296,2.459347217634,5.486545974970,.991243928894,.347389503095,.020933131475,.721101701398
+32,.0025,+, .993282416222,2.459347778409,5.486550986330,.991244832217,.347390257611,.020933144210,.721102348993
+24,.005,-, .993274871638,2.462471901060,5.496275155803,.992994137148,.347751464483,.020948841648,.721020791346
+K(0)=5.497829036077 for all. Max absolute instantaneous split, memory, RAW and donor identity residuals across all samples: 1.63e-16,8.33e-17,1.74e-17,7.72e-17. On 32³ trapezoid signed F integral=-.008793851086; log Q endpoint discrepancy 1.3164e-7; memory endpoint discrepancy 6.0199e-8. These are sample/quadrature diagnostics, not interval certificates. Spatial and temporal resolution varied together; no independent convergence or R³ extrapolation; no high-resolution CORE dispatch. Earlier chat numerical values and independent pair quadrature were not backed by a verified execution record and are not included as evidence. Current fresh execution only. Next: save full field trajectories, use independent space/time refinements, low ν and concentrated/sign controls, and measure θ, F, M, fixed-cut D_s and donor renewal with consistent kernels. No change to proof ledger.
