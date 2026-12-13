@@ -108,3 +108,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 13.12.2026. · [CORE-DYNAMIC-NEAR19–20](CORE-DYNAMIC-NEAR20.md) — egzaktni prag fiksne amplitude, gotovo prazan rezervoar, ponderirani rad J=Bq', energetsko-vremenski budžet i K^(-1/2) integralna ograda; 10 NEAR20 Galerkin integracija, 930 uzoraka, prostorna nekonvergencija viših skala. [NEAR19 kod](../evidence/CORE-DYNAMIC-NEAR20/near19_test.py) · [NEAR20 kod](../evidence/CORE-DYNAMIC-NEAR20/near20_test.py). R³ OPEN.
 
 - 13.12.2026. · [GAMMA-TURN21 / RAW22](CORE-GAMMA-TURN21-RAW22.md) — archive sign forecasts, exact moving threshold and direct projected NSE second/third derivative checks; 12 state-scale pairs; conditional/periodic only, R³ OPEN. [Reproduction](../evidence/CORE-GAMMA-RAW22/raw22.py).
+
+- 13.12.2026. · [GAMMA-INTERVAL23](CORE-GAMMA-INTERVAL23.md) — egzaktna racionalna lokalna Taylorova majoranta konačnog 3D Galerkinova sustava; 4 povezana slučaja, kritični q′(0)=0, certificirani krajnji prirast na h=.001 i kontinuirani rast na h=.0001. [Reprodukcija](../evidence/CORE-GAMMA-INTERVAL23/interval23.py). Lokalni objedinjeni PDF 425 str.; R³ OPEN.
