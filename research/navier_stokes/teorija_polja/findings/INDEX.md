@@ -214,3 +214,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 13.12.2026. · [RAW-SOLENOIDAL39 — egzaktna solenoidalna embedding ograda](RAW-SOLENOIDAL39.md) — Fourierova projekcija i kubna simetrija daju faktor 2/3 u kvadratu konstante; racionalno M≤3.362636573309, H¹ prag .00475817105. Tri kandidata za replay, bez novog PDE certifikata. R³ OPEN.
 
 - 13.12.2026. · [RAW-FEEDBACK39 — povratno slabljenje deformacije](RAW-FEEDBACK39.md) — egzaktni početni trijadni mehanizam i tri rafinirane periodičke 3D integracije; obrat uz ν=.001 u uzorkovanom intervalu (.0305,.031). R³ OPEN.
+
+- 13.12.2026. · [RAW-FEEDBACK40 — vlastiti negativni kvadrat](RAW-FEEDBACK40.md) — egzaktni potpisani povratni identitet, uvjetna ograda trajanja pozitivnog izleta, četiri periodičke konfiguracije/16 snimki; negativna kontrola univerzalnog pada. R³ OPEN.
