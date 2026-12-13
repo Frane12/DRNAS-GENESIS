@@ -239,3 +239,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 13.12.2026. · [BRIDGE-DONOR-JENSEN03 — konveksna viskozna rezerva](BRIDGE-DONOR-JENSEN03.md) — egzaktne Jensenove donje ograde preko B,Z i kvantilnih momenata; 1000 racionalnih kontrola i 48 završnih spektralnih usporedbi na 8 UNIFIED01 arhiva, 16 poboljšanja. Adaptivni rez još otvoren, R³ OPEN.
 
 - 13.12.2026. · [BRIDGE-MOVING-RENEWAL03 — kumulativna obnova donora](BRIDGE-MOVING-RENEWAL03.md) — ispravljen dokaz zalihe, komutatorska ograda pune obnove i uvjet mobilnosti/KE, 1000 racionalnih radijalnih mjera i 48 periodičkih početnih RHS evaluacija; 13 pozitivnih integriranih obnova. Opći R³ OPEN.
+
+- 13.12.2026. · [BRIDGE-DONOR-TAIL04 — uvjetni momenti visokog repa](BRIDGE-DONOR-TAIL04.md) — egzaktna redukcija crossing rezerve na dva spektralna pojasa; 1000 racionalnih kontrola, 48/48 poboljšanih arhivskih usporedbi, 8/8 pozitivnih ograda na adaptivnom rezu. [Kod](../evidence/BRIDGE-DONOR-TAIL04/audit.py). Potpisana obnova i R³ OPEN.
