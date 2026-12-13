@@ -132,3 +132,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - [SHARP28 — dinamički prag rasta i faze](SHARP28_DYNAMIC_THRESHOLD.md) — egzaktni drugi prag C_rast, 167 arhivskih uzoraka (5 napajanja uz pad Z), 48 faznih RHS kontrola uz fiksni spektar; periodička dijagnostika, apriorna kontrola impulsa i R³ OPEN; 13.12.2026.
 
 - 13.12.2026. · [GAMMA-APOST30](CORE-GAMMA-APOST30.md) — simetrična deformacija, komplementarni nelinearni rad bez nepoznate norme brzine L∞, pet racionalno certificiranih prozora punog periodičkog NS do t=.005, dva nova puna neodrezana reziduala; [kod](../evidence/CORE-GAMMA-APOST30/apost30.py). R³ OPEN.
+
+- 13.12.2026. · [CORE-DYNAMIC-NEAR35-SYNTHESIS](CORE-DYNAMIC-NEAR35-SYNTHESIS.md) — NEAR30–35, egzaktna harmonijska prostorna bilanca i donja ograda kritične disipacije, četiri lokalne 3D integracije, 20 snimki; odvojeni certifikat GAMMA-CONT28 i EXIT71. R³ OPEN.
