@@ -1,0 +1,65 @@
+name: CORE DYNAMIC TURN20 native and archive replay
+on:
+  pull_request:
+    paths:
+      - 'research/navier_stokes/teorija_polja/evidence/CORE-DYNAMIC-TURN20/**'
+      - '.github/workflows/core-dynamic-turn20.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y libssl-dev libboost-dev
+      - run: python -m pip install -r runtime/requirements.txt
+      - run: bash runtime/core/build.sh
+      - name: Native exact turn bracket and dynamic coefficient controls
+        env:
+          PYTHONPATH: runtime/core
+        run: python research/navier_stokes/teorija_polja/evidence/CORE-DYNAMIC-TURN20/audit.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: turn20-native
+          path: |
+            turn20_state/
+            turn20_native.json
+          if-no-files-found: warn
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        tag: [n64, n64fine, n96]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: lifetime19-${{ matrix.tag }}
+          run-id: 49126373116
+          github-token: ${{ github.token }}
+          path: prior
+      - name: Replay dynamic coefficient and retrospective predictions
+        run: python research/navier_stokes/teorija_polja/evidence/CORE-DYNAMIC-TURN20/analyze.py prior/diagnostic.json turn20.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: turn20-${{ matrix.tag }}
+          path: turn20.json
+          if-no-files-found: warn
