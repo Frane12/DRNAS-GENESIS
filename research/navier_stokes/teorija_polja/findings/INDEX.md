@@ -190,3 +190,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 13.12.2026. · [MINIMAL07-GAMMA-SIGNED-EXCESS](CORE-MINIMAL07-GAMMA-SIGNED-EXCESS.md) — Kompozitni geometrijski višak; negativna kontrola univerzalnog predznaka tlaka. R³ OPEN.
 - 13.12.2026. · [MINIMAL07-SIGNED-GEOMETRY-MEMORY](CORE-MINIMAL07-SIGNED-GEOMETRY-MEMORY.md) — Potpisana memorija i prvi dugi periodički test T=7. R³ OPEN.
 - 13.12.2026. · [MINIMAL08-ENERGY-CLOCK](CORE-MINIMAL08-ENERGY-CLOCK.md) — Energetski sat, geometrijski trošak γ_+^4 i uvjetna apriorna Riccatijeva ograda. R³ OPEN.
+
+- 13.12.2026. · [RAW-ANGULAR34 — kutni kapacitet i viskozna apsorpcija visokog bliskog repa](RAW-ANGULAR34.md) — uvjetni rub 3.6K umjesto 5.5K, egzaktna negativna kontrola, 36 RHS dijagnostika, tri periodička prozora i audit 3003 MINIMAL07 arhivskih snimki; prostorna konvergencija K8 odbijena. R³ OPEN.
