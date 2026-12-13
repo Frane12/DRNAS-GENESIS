@@ -1,0 +1,83 @@
+name: CORE-COMPOSITE02 spatial refinement and weighted clock
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/core-composite02.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+jobs:
+  dns:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {n: 48, dt: 0.005, tag: n48}
+          - {n: 64, dt: 0.005, tag: n64}
+          - {n: 64, dt: 0.0025, tag: n64fine}
+          - {n: 80, dt: 0.005, tag: n80}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5
+      - name: Add spectral tail diagnostics to local copy
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          s=Path("research/challenges/core_minimal06_memory.py").read_text()
+          old='        for K in cuts:\n'
+          assert s.count(old)==1
+          new='''        tail=np.max(np.abs(k),axis=0)>=n/4
+          d["tail_Z_fraction"]=inner(om*tail,om*tail)/(2*Z) if Z else 0
+          d["tail_Q_fraction"]=inner(om*tail,k2*om*tail)/Q if Q else 0
+      '''
+          # Indent generated lines consistently with diagnostic function.
+          new='        tail=np.max(np.abs(k),axis=0)>=n/4\n        d["tail_Z_fraction"]=inner(om*tail,om*tail)/(2*Z) if Z else 0\n        d["tail_Q_fraction"]=inner(om*tail,k2*om*tail)/Q if Q else 0\n'
+          Path("core_composite02.py").write_text(s.replace(old,new+old))
+          PY
+      - name: Same-mode full periodic Galerkin evolution
+        run: python core_composite02.py --n ${{ matrix.n }} --seed -8125 --nu 0.002 --dt ${{ matrix.dt }} --T 2 --out evidence
+      - name: Weighted clock, renewal budget and tail audit
+        run: |
+          python - <<'PY'
+          import numpy as np,json
+          from pathlib import Path
+          s=json.load(open("evidence/summary.json"))
+          r=json.load(open("evidence/trace.json"))
+          t=np.array([v["t"] for v in r]); E=np.array([v["E"] for v in r]); Z=np.array([v["Z"] for v in r])
+          nu=s["nu"]
+          def arr(j,k): return np.array([v["cuts"][j][k] for v in r],dtype=float)
+          def integ(x): return float(np.trapezoid(x,x=t))
+          out={"scope":"sampled periodic Galerkin; not continuum certificate","n":s["n"],"dt":s["dt"],"T":s["T"],"Zmax":float(max(Z)),"t_Zmax":float(t[np.argmax(Z)]),"Efinal":float(E[-1]),"tail_Z_fraction_max":max(v["tail_Z_fraction"] for v in r),"tail_Q_fraction_max":max(v["tail_Q_fraction"] for v in r),"tail_Z_at_peak":r[int(np.argmax(Z))]["tail_Z_fraction"],"tail_Q_at_peak":r[int(np.argmax(Z))]["tail_Q_fraction"],"cuts":[]}
+          for j,c in enumerate(s["cuts"]):
+              K=c["K"]
+              k=np.arange(-K,K+1); k2=sum(x*x for x in np.meshgrid(k,k,k,indexing="ij")); low=k2<K*K
+              AK=6*np.sqrt(np.sum(k2[low]))+2*np.sqrt(np.sum(k2[low]**2))
+              B=np.sqrt(2)*AK*E**1.5/(3*nu)
+              H=arr(j,"ZH"); Y=H+B
+              g=np.maximum(np.nan_to_num(arr(j,"gamma"),nan=0),0)
+              f=np.divide(H,Z,out=np.zeros_like(H),where=Z>0)
+              h=np.divide(H,Y,out=np.zeros_like(H),where=Y>0)
+              D=arr(j,"D"); P=arr(j,"P3"); J=arr(j,"N")-P
+              F=np.maximum(P-D,0)
+              beta=2*nu*K*K*np.maximum(1-np.divide(P,D,out=np.ones_like(P),where=D>0),0)
+              Jabs=integ(abs(J)); budget=float(B[0]-B[-1])
+              out["cuts"].append({"K":K,"D_gamma":integ(g**4*Z),"D_eff_periodic":integ(g**4*Z*f*h*h),"fHmax":float(max(f)),"hHmax":float(max(h)),"F_positive_budget":integ(F),"J_abs_budget":Jabs,"J_pos_budget":integ(np.maximum(J,0)),"renewal_bound":budget,"renewal_fraction":Jabs/budget if budget else None,"beta_integral":integ(beta),"min_dissipation_reserve":float(min(D-2*nu*K*K*H))})
+          Path("evidence/composite02.json").write_text(json.dumps(out,indent=2))
+          print(json.dumps(out,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: composite02-${{ matrix.tag }}
+          path: evidence/
