@@ -277,3 +277,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 13.12.2026. · [CORE-ACTIONS-CUMULATIVE-AUDIT12 — provjera dovršenih kampanja](CORE-ACTIONS-CUMULATIVE-AUDIT12.md) — zamrznuti sažeci 16 poslova, negativni RAW rezultati, 384³ recovery, odvojena klasifikacija izvršenja/repnog kriterija/PDE certifikata. R³ OPEN.
 
 - 14.12.2026. · [RAW-MID-DYNAMICS12 — potpisani sat čistog srednjeg kanala](RAW-MID-DYNAMICS12.md) — razdvajanje niskih/mješovitih/čistih/top trijada, kompozicija s κ=10/3, egzaktna fiksnorezna primitiva i otvoreni rubni/kvartični članovi; ranija numerika označena kao neovisno neprovjerena u ovom commitu. R³ OPEN.
+
+- 14.12.2026. · [BRIDGE-QUARTET-MIXED12 — gradijentne ograde mješovitih kvarteta](BRIDGE-QUARTET-MIXED12.md) — potpuna simetrizacija, uniformna razlika neodrezanih simbola, kontrola oba mješovita kanala preko kvantilnih momenata; 12000 geometrijskih i 9 arhivskih usporedbi s punim izlaznim spektrom. Pomični srednji kvantil i R³ OPEN.
