@@ -176,3 +176,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 13.12.2026. · [RAW-FRACTION33 — pooled kapacitet i oštri/glatki most](RAW-FRACTION33.md) — necirkularna uvjetna indukcija za fiksni Q/K, reverse buffer za izvorni RAW08, 68 sirovih RHS dijagnostika, 11 arhivskih PWL serija i neovisni audit native T3-SIGNED-PREFIX26 (10 egzaktnih jetova, 27 kataloških kandidata, 2 holdout povrede). R³ OPEN.
 
 - 13.12.2026. [CORE-COMPOSITE54](CORE-COMPOSITE54.md): vanjsko napajanje, komutator i uvjetna kritična kontrakcija; R³ OPEN.
+
+- 13.12.2026. [COMPOSITE55–56 / MINIMAL P0](CORE-COMPOSITE55-56-MINIMAL-P0.md): potpisana dinamika, zakrivljenost, audit kampanja i otvorene premise.
