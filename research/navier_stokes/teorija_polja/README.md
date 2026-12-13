@@ -82,3 +82,6 @@ Dokazni ledger [#153](https://github.com/Frane12/DRNAS-GENESIS/issues/153), istr
 
 ## MINIMAL02–04 — minimalni sustav i potpisana geometrijska kompenzacija (13.12.2026.)
 [MINIMAL02](findings/CORE-MINIMAL02.md) izdvaja visokofrekvencijsko samorastezanje; [MINIMAL03](findings/CORE-MINIMAL03.md) daje Betchovljev geometrijski identitet; [MINIMAL04](findings/CORE-MINIMAL04.md) daje evoluciju filtrirane deformacije. [Integrirana dopuna kompenzacije](findings/CORE-MINIMAL04-COMPENSATION.md) uvodi Θ_K i egzaktni vremenski ponderirani most do potpisanog HHH budžeta. Četiri periodička DNS, 12 skalnih dijagnostika, bez prostorne konvergencije i bez univerzalne premise. R³ OPEN; glavni PDF nije izmijenjen.
+
+## MINIMAL05 — završna redukcija geometrijske ograde (13.12.2026.)
+[MINIMAL05](findings/CORE-MINIMAL05.md): uvjetna apriorna H¹ ograda preko pozitivnog viška srednje deformacije nad viskoznim pragom, odnos prema poznatom kriteriju, dealiased audit četvrtog stupnja i neovisne negativne kontrole. MINIMAL04 5/5 PASS; MINIMAL05 numerički rezultati nisu još dostupni pri zapisu. R³ OPEN.
