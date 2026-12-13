@@ -112,3 +112,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 13.12.2026. · [GAMMA-INTERVAL23](CORE-GAMMA-INTERVAL23.md) — egzaktna racionalna lokalna Taylorova majoranta konačnog 3D Galerkinova sustava; 4 povezana slučaja, kritični q′(0)=0, certificirani krajnji prirast na h=.001 i kontinuirani rast na h=.0001. [Reprodukcija](../evidence/CORE-GAMMA-INTERVAL23/interval23.py). Lokalni objedinjeni PDF 425 str.; R³ OPEN.
 
 - 13.12.2026. · [GAMMA-TURN24](CORE-GAMMA-TURN24.md) — egzaktna racionalna ograda jedinstvenog lokalnog obrata q′=0, q″<0 u 124-modnom periodičkom Galerkinovu modelu; konstruirani svjedok, interval širine ~1.21e−8; [reprodukcija](../evidence/CORE-GAMMA-TURN24/turn24.py). Lokalni objedinjeni PDF 427 str.; R³ OPEN.
+
+- 13.12.2026. · [GAMMA-PROP25](CORE-GAMMA-PROP25.md) — 20 racionalno certificiranih koraka bez resetiranja pogreške, 19 cijelih prozora pada q nakon obrata u 124-modnom modelu; puni neodrezani periodički početni q″ ima suprotan predznak. [Kod](../evidence/CORE-GAMMA-PROP25/prop25.py), [puni jet](../evidence/CORE-GAMMA-PROP25/full_jets25.py). Lokalni kumulativni PDF 430 str.; R³ OPEN.
