@@ -26,7 +26,7 @@ tests=[
  ("integrated_headroom",[memory,budget,headroom],row({"q1":1,"r":-1}),"IMPLICATION_PROVED"),
  ("missing_memory_cap_control",[memory,headroom,row({"D":-1})],row({"q1":1,"r":-1}),"IMPLICATION_REFUTED"),
  ("young_consequence",[balance,row({"b":1,"d":-1,"y":-1})],row({"v":1,"a":-1,"y":-1}),"IMPLICATION_PROVED"),
- ("two_octave_quarter",[row({"E":-1}),row({"f":-1}),row({"f":16,"E":-1})],row({"f":16,"E":-1}),"IMPLICATION_PROVED")
+ ("two_octave_quarter",[row({"E":-1}),row({"f":-1}),row({"f":1,"F":-1}),row({"F":16,"E":-1})],row({"f":16,"E":-1}),"IMPLICATION_PROVED")
 ]
 # Exact arithmetic audit of the Young slack: for x=sqrt(Var), p=||TN_b||/sqrt(B), h=nu*K²>0,
 # p²/(12h) - (sqrt(2)*p*x - 6h*x²) = (p/sqrt(12h)-sqrt(6h)*x)².
