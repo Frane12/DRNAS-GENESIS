@@ -148,3 +148,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 13.12.2026. · [GAMMA-R3-34](CORE-GAMMA-R3-34.md) — egzaktna geometrijska ograda Hessijana, puni homogeni H⁻¹ rezidual i viskozna apsorpcija; 20/27 dovoljnih globalnih certifikata, 11321 racionalni prozor, osnovni Gaussov vrtlog A=.38 pri ν=.08. [Kod](../evidence/CORE-GAMMA-R3-34/r3_34.py). Opći R³ OPEN.
 
 - 13.12.2026. · [CORE-COMPOSITE43](CORE-COMPOSITE43.md) — NEAR18–42 + SMOOTH10/NEAR11/SCHUR21/TAIL-POOL09, egzaktni potpisani impuls, apsolutni i relativni uvjet rekurzije kritičnog repa, sedam novih referentnih integracija i 36 preklapajućih punih prozora. Univerzalna R³ ograda OPEN.
+
+- 13.12.2026. · [CORE-COMPOSITE35](CORE-COMPOSITE35.md) — R3-33/34 + BRIDGE31/32 + SIGNED30 + GAMMA29/SHARP28: geometrijski mješoviti rad, ortogonalni rezidual i dualna apsorpcija, 4013 prozora i 14/39 dovoljnih spektralnih ulaza; A=.91 pri ν=.08, zasebno 80/160 strogih donorsko-spektralnih prozora. [Kod](../evidence/CORE-COMPOSITE35/composite35.py). Opći R³ OPEN.
