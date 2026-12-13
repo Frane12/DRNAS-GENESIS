@@ -1,0 +1,38 @@
+name: CORE-MINIMAL01 P0
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'research/challenges/core_minimal01.json'
+      - '.github/workflows/core-minimal01.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-proof-obligations:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python runtime/verify_installation.py
+      - run: python -m pip install -r runtime/requirements.txt
+      - run: sudo apt-get update && sudo apt-get install -y libssl-dev libboost-dev
+      - run: bash runtime/core/build.sh
+      - name: Execute native CORE campaign
+        run: |
+          mkdir -p runs/core-minimal01
+          set -o pipefail
+          python3 drnas.py --file research/challenges/core_minimal01.json --seconds 240 --out runs/core-minimal01 | tee runs/core-minimal01/response.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: core-minimal01-evidence
+          path: runs/core-minimal01/
+          if-no-files-found: warn
+          retention-days: 30
