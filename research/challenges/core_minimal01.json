@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "action": "execute",
+  "user_message": "P0: Minimalni sustav DRNAS polja fluida; provjeri posljednju ogradu bez kružnih pretpostavki.",
+  "summary": "CORE-MINIMAL01: formalna bilanca visokih frekvencija i otvorena R3 obveza.",
+  "assumptions": [
+    "Glatko nestlačivo neforsirano NS rješenje, nu>0, fiksni Fourierov prag K. ZH0, ZH1 su početna i završna enstrofija visokih frekvencija; I potpisani integral nelinearnog dotoka; D nenegativni integral viskozne disipacije enstrofije; B nenegativni integral kandidatne ograde F. Sve varijable imaju jedinicu enstrofije. Premisa I<=D+B NE pretpostavlja se u osnovnom testu."
+  ],
+  "task": {
+    "kind": "research_campaign",
+    "objective": "Razdvojiti egzaktne posljedice bilance od nedokazane analitičke ograde. NHC formalne rezultate ne smije proglasiti R3 regularnošću.",
+    "premises": [
+      {
+        "a": {
+          "ZH1": 1,
+          "ZH0": -1,
+          "I": -1,
+          "D": 1
+        },
+        "sense": "=",
+        "b": 0
+      },
+      {
+        "a": {
+          "ZH0": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "ZH1": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "D": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "B": -1
+        },
+        "sense": "<=",
+        "b": 0
+      }
+    ],
+    "obligations": [
+      {
+        "id": "exact_balance_bound",
+        "after": {},
+        "conclusion": {
+          "a": {
+            "ZH1": 1,
+            "ZH0": -1,
+            "I": -1
+          },
+          "sense": "<=",
+          "b": 0
+        }
+      },
+      {
+        "id": "unconditional_candidate_negative_control",
+        "after": {},
+        "conclusion": {
+          "a": {
+            "ZH1": 1,
+            "ZH0": -1,
+            "B": -1
+          },
+          "sense": "<=",
+          "b": 0
+        }
+      },
+      {
+        "id": "derive_uniform_R3_barrier",
+        "after": {
+          "exact_balance_bound": "IMPLICATION_PROVED",
+          "unconditional_candidate_negative_control": "IMPLICATION_REFUTED"
+        },
+        "question": "Iz pune NS jednadžbe izvedi I-D<=B, odnosno jaču N_K <= (1-eta) nu Q_K + F_K, s integralom F_K apriorno omeđenim početnim podatkom, nu,K,T, bez pretpostavljanja sup H1 ili BKM. Fiksni K; puni R3. Ispitaj geometrijske bliske/udaljene članove, potpisani prijenos, tlak kroz Leray, dekoherenciju, vremensku akumulaciju. Formalni skalarni svjedok nije realizirani NS protuprimjer. DNS je samo test, ne dokaz."
+      }
+    ]
+  }
+}
