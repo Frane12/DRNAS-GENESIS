@@ -96,3 +96,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 13.12.2026. · [CORE-RENEWAL-4-8-16](CORE-RENEWAL-4-8-16.md) · Ponovno napajanje repa na skalama 4, 8 i 16. Osam periodičkih simulacija, 16 diskretnih odluka CORE-a i odvojena provjera početnih ograda na R³. [Manifest](../evidence/CORE-RENEWAL-4-8-16/manifest.json).
 
 - 13.12.2026. · [BLOCK-CLOSURE01–14](BLOCK-CLOSURE01-14.md): životni ciklus energetskih pojaseva, negativne kontrole, potpisana obnova i uski rubni kanal. [Manifest](../evidence/BLOCK-CLOSURE01-14/manifest.json). Globalni R³ OPEN.
+
+- 13.12.2026. · [REMOTE-COMMUTATOR14](../../../fluid-theory/source/REMOTE-COMMUTATOR14/FINDING.md) — Lipschitzov spektralni prijelaz, uvjetno iščezavanje udaljenog rada na kritičnim prozorima za Q~m^(2/3), 51/51 arhivskih evaluacija, max defekt 3.47e-18. [Kod](../../../fluid-theory/source/REMOTE-COMMUTATOR14/check.py). Lokalni PDF nasljednik LIFETIME13: 416 str., SHA256 c365dd50bbe86c387951721925b18d91f1a0348070cdd0d057596d93ed15a354; nije binarno učitan. Preostaje bliski rad J_b, R³ OPEN.
