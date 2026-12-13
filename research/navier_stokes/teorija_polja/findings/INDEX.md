@@ -166,3 +166,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 13.12.2026. · [LIFETIME31 — krajnji kontrast i prijenos pogreške](LIFETIME31_ENDPOINT_CERT.md) — egzaktni endpoint lifetime funkcional i stabilnost pod certificiranom PDE pogreškom; racionalni periodički posmični protuprimjer konačnoskalnom pragu A_K≥.18778810, 22 arhivske serije, 4 puna 3D viskozna prozora i jedan N64 prefiks. Ne proturječi asimptotskom kriteriju fiksne putanje; R³ OPEN.
 
 - 13.12.2026. · [CORE-COMPOSITE38](CORE-COMPOSITE38.md) — opći potpisani Gaussov Gram za 2–4 vrtloga, 18 matrica na dvije širine; dva početna dovoljna SIGNED30 kriterija za generičke geometrije, tri perturbacijska trovr­tložna vremenska ulaza u 234 racionalna prozora. [Kod](../evidence/CORE-COMPOSITE38/gram38.py). Opći R³ OPEN.
+
+- 13.12.2026. · [CORE-COMPOSITE39](CORE-COMPOSITE39.md) — kontinuirana Bernstein–Gramova ograda šest normi izvora, 30 panela; puni generički prvi Picardov član na R³, šest konfiguracija s 120 prihvaćenih prozora do t=.1, uključujući amplitude ×1.3. Bez novog globalnog ulaza. [Kod](../evidence/CORE-COMPOSITE39/interval39.py). Opći R³ OPEN.
