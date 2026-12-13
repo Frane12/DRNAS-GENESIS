@@ -1,0 +1,94 @@
+{
+  "scope": "Selected metrics of local exact, archived and fresh periodic checks; no continuum certificate; R3 OPEN",
+  "exact": {
+    "maximum_exact": 5000,
+    "weighted_exact": 5000,
+    "triad_exact": 186,
+    "scaling_exact": 100,
+    "triad_P_r3": "188",
+    "triad_B_r3": "79392",
+    "constant_c": 0.0037131012205889537,
+    "reciprocal": 269.31665489080984,
+    "H1_log_coefficient": 2154.5332391264787,
+    "smooth_log_coefficient": 4309.0664782529575
+  },
+  "archive": {
+    "fields": 12,
+    "field_cut_pairs": 48,
+    "ledger_checks": 96,
+    "time_windows": 24,
+    "hit_brackets": 100,
+    "max_operator_defect": 1.4271971065515536e-15,
+    "max_work_defect": 2.7755575615628914e-17,
+    "max_old_field_defect": 0,
+    "max_log_quadrature_defect": 0.000007070689361045324,
+    "zero_G": 0,
+    "positive_net_rate": 34,
+    "positive_normalized_hit_impulse": 51,
+    "positive_coarse_hit_lower": 0,
+    "positive_tight_hit_lower": 0,
+    "max_G_ratio": 0.5690501192908624,
+    "max_local_cap_ratio": 0.9384718531251406
+  },
+  "fresh": {
+    "scope": "structured 3D perturbation of exact triad",
+    "nu": 0.001,
+    "T": 0.01,
+    "K": 1000000,
+    "Q": 1,
+    "samples": 44,
+    "columns": [
+      "n",
+      "dt",
+      "sign",
+      "net_impulse_scaled_by_K2",
+      "log_growth",
+      "max_edge_Q4",
+      "positive_samples"
+    ],
+    "cases": [
+      [
+        32,
+        0.0005,
+        1,
+        1.9566263140166669,
+        0.00036109937447276923,
+        0.00028698858411115355,
+        11
+      ],
+      [
+        32,
+        0.00025,
+        1,
+        1.9566263140254208,
+        0.0003610993745295921,
+        0.00028698858412467334,
+        11
+      ],
+      [
+        48,
+        0.0005,
+        1,
+        1.9569224529460194,
+        0.0003611904766487746,
+        0.0000011849048734665473,
+        11
+      ],
+      [
+        32,
+        0.0005,
+        -1,
+        -1.8446439299087225,
+        -0.0008205360755732167,
+        0.0003918457355889125,
+        0
+      ]
+    ],
+    "dt_relative_net": 4.473969526942947e-12,
+    "space_relative_net": 0.00015132890366029722,
+    "max_operator_defect": 4.778404985008034e-14,
+    "max_scaled_work_defect": 2.7284841053187847e-12,
+    "max_scaled_H_time_defect": 0.00013277731763694511,
+    "max_energy_time_defect": 7.317100918224906e-11
+  }
+}

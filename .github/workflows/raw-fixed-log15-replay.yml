@@ -1,0 +1,20 @@
+name: RAW FIXED-LOG15 exact concentration ledger
+on:
+  push:
+    paths:
+      - 'research/navier_stokes/teorija_polja/evidence/RAW-FIXED-LOG15/check.py'
+      - '.github/workflows/raw-fixed-log15-replay.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact algebra and sparse triad replay
+        run: |
+          cd research/navier_stokes/teorija_polja/evidence/RAW-FIXED-LOG15
+          python3 check.py > replay.json
+          cat replay.json
+          python3 -c "import json; d=json.load(open('replay.json')); assert (d['maximum_exact'],d['weighted_exact'],d['triad_exact'],d['scaling_exact'])==(5000,5000,186,100); assert d['scope']=='ALGEBRA_ONLY'; print('FIXED_LOG15_EXACT_PASS')"
