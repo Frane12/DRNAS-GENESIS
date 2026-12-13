@@ -110,3 +110,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 13.12.2026. · [GAMMA-TURN21 / RAW22](CORE-GAMMA-TURN21-RAW22.md) — archive sign forecasts, exact moving threshold and direct projected NSE second/third derivative checks; 12 state-scale pairs; conditional/periodic only, R³ OPEN. [Reproduction](../evidence/CORE-GAMMA-RAW22/raw22.py).
 
 - 13.12.2026. · [GAMMA-INTERVAL23](CORE-GAMMA-INTERVAL23.md) — egzaktna racionalna lokalna Taylorova majoranta konačnog 3D Galerkinova sustava; 4 povezana slučaja, kritični q′(0)=0, certificirani krajnji prirast na h=.001 i kontinuirani rast na h=.0001. [Reprodukcija](../evidence/CORE-GAMMA-INTERVAL23/interval23.py). Lokalni objedinjeni PDF 425 str.; R³ OPEN.
+
+- 13.12.2026. · [GAMMA-TURN24](CORE-GAMMA-TURN24.md) — egzaktna racionalna ograda jedinstvenog lokalnog obrata q′=0, q″<0 u 124-modnom periodičkom Galerkinovu modelu; konstruirani svjedok, interval širine ~1.21e−8; [reprodukcija](../evidence/CORE-GAMMA-TURN24/turn24.py). Lokalni objedinjeni PDF 427 str.; R³ OPEN.
