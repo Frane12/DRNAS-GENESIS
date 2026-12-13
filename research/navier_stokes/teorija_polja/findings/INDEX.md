@@ -265,3 +265,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 13.12.2026. · [RAW-LOWSTRAIN10 — kumulativna niska deformacija](RAW-LOWSTRAIN10.md) — sortirana trijadna ograda 25/4, frekvencijski lokalizirani viskozni višak i uvjet nastavka, 5000 racionalnih konfiguracija, 72 početne Fourierove provjere, šest novih periodičkih integracija/210 cut-time provjera; repni kriterij nije prošao. R³ OPEN.
 
 - 13.12.2026. · [BRIDGE-TRIAD-PRIMITIVE10 — inverzno-viskozna potpisana primitiva](BRIDGE-TRIAD-PRIMITIVE10.md) — egzaktna redukcija vremenskog integrala na rubni član A i kvartični izvor; oštri kutni faktor (2−√3)/2; skalno neovisna ograda |A|≤C_A H^(3/2)/ν; 5000 racionalnih kontrola i 42 provjere sedam arhivskih završnih polja. Kvartični integral i R³ OPEN.
+
+- 13.12.2026. · [RAW-LOW-CLOCK10 — energetski plaćen adaptivni niski sat](RAW-LOW-CLOCK10.md) — apsolutno integrabilan rad trijada ispod Q(t), kompozicija s LOWSTRAIN10 (C=0.507615105), 7 punih periodičkih integracija do 40³, 231 low i 462 RAW provjere, 168 kumulativnih replaya. Srednji sektor i R³ OPEN.
