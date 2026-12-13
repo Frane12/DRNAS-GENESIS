@@ -259,3 +259,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 13.12.2026. · [BRIDGE-TRIAD-TIME09 — vremenska memorija potpisanih trijada](BRIDGE-TRIAD-TIME09.md) — egzaktni kubni tangent, viskozno prigušenje s kvartičnim izvorom, 7 novih periodičkih integracija (12³–24³), 63 vremenska uzorka, 189 skalnih dijagnostika, neovisna FFT kontrola; 32³ pokušaji nedovršeni, R³ OPEN.
 
 - 13.12.2026. · [BRIDGE-TRIAD-DYNAMICS09 — vremenska dinamika potpisanih trijada](BRIDGE-TRIAD-DYNAMICS09.md) — egzaktni pojedinačni viskozni sat, 7 novih periodičkih 3D integracija, 184 cut-time dijagnostike i 28 završnih provjera izvora/prigušenja; 32³ prolazi uzorkovani repni prag, k2 obnova raste. Lokalni reprodukcijski paket s punim završnim poljima. R³ OPEN.
+
+- 13.12.2026. · [RAW-RESERVE09 — kvadratna viskozna rezerva i pomaknuti signed impuls](RAW-RESERVE09.md) — oba donora i filtra, egzaktni satovi 19/8 i 25/8, oštri koeficijenti 6 i 26/5, uvjetna pomaknuta kontrakcija, 6.164 točkaste + 4.000 spektralne + 3.995 tangentnih racionalnih provjera. [Kod](../evidence/RAW-RESERVE09/check.py). Puni potpisani impuls i R³ OPEN.
