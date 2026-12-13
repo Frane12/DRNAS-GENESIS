@@ -102,3 +102,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 13.12.2026. · [CORE-SIGNED-NEAR16](CORE-SIGNED-NEAR16.md) — nepovoljni unaprijed napunjeni periodički spektar; 5 integracija, potpisani high-high rad 32,963% E0 na 64³, iznad uvjetne ograde 9%; negativna numerička kontrola konačnog reza, ne R³ dokaz. [Reprodukcija](../evidence/CORE-SIGNED-NEAR16/test.py).
 
 - 13.12.2026. · [CORE-DYNAMIC-NEAR18](CORE-DYNAMIC-NEAR18.md) — egzaktni tangentni identitet relativne spektralne koncentracije q'=γ_b C_b+γ_a C_a−D i kovarijacijska donja ograda disipacije; N48/dt=.005 i N64/dt=.01 do T=.65, max algebraički defekt 3.89e−16; K16 prostorno nekonvergiran, native u tijeku pri zapisu. [Izvorni run](https://github.com/Frane12/DRNAS-GENESIS/actions/runs/49125362792). R³ OPEN.
+
+- 13.12.2026. · [CORE-LOCALITY18](CORE-LOCALITY18.md) — egzaktna dinamička apsorpcija udaljenog visokog rada; PSD uvjet, uvjetni raspon [K/64,5.5K), 6 periodičkih integracija/34 stanja, 24 PSD prolaza i 5 negativnih kontrola fiksnog reza pri ν=.0001. [Reprodukcija](../evidence/CORE-LOCALITY18/check.py). R³ OPEN.
