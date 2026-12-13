@@ -94,3 +94,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 [FIELD-3-0](FIELD-3-0.md) povezuje analitički primjer obnove na torusu, kratkotrajni rad po skalama, bilancu odrezanih modova i 43 konfiguracije periodičke simulacije. Uključuje provjeru predznaka prema finijoj mreži i ograničenja nalaza MIN i CLOSURE. [Glavni PDF](../DRNAS_Teorija_polja_fluida_3_0.pdf) · [Manifest](../evidence/FIELD-3-0/manifest.json). Opća regularnost ostaje otvorena.
 
 - 13.12.2026. · [CORE-RENEWAL-4-8-16](CORE-RENEWAL-4-8-16.md) · Ponovno napajanje repa na skalama 4, 8 i 16. Osam periodičkih simulacija, 16 diskretnih odluka CORE-a i odvojena provjera početnih ograda na R³. [Manifest](../evidence/CORE-RENEWAL-4-8-16/manifest.json).
+
+- 13.12.2026. · [BLOCK-CLOSURE01–14](BLOCK-CLOSURE01-14.md): životni ciklus energetskih pojaseva, negativne kontrole, potpisana obnova i uski rubni kanal. [Manifest](../evidence/BLOCK-CLOSURE01-14/manifest.json). Globalni R³ OPEN.

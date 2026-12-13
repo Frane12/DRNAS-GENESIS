@@ -30,3 +30,6 @@ Dokazni ledger [#153](https://github.com/Frane12/DRNAS-GENESIS/issues/153), istr
 
 ## PACKET-MIN11–13 — dopuna 12.12.2026.
 [Integrirani audit spektralnog napajanja, viskozne memorije i nelinearnog obrata](findings/PACKET-MIN11-13-INTEGRATED-AUDIT.md): egzaktni identiteti, uvjetni nastavak, 23 periodičke simulacije u tri kampanje i negativne kontrole. Nije nova PDF verzija niti dokaz regularnosti.
+
+## BLOCK-CLOSURE01–14 — životni vijek energetskog lanca
+[Sinteza lifetimea, obnove i uskog rubnog kanala](findings/BLOCK-CLOSURE01-14.md) · [izvorne skripte, rezultati i manifest](evidence/BLOCK-CLOSURE01-14/manifest.json). Globalni R³ OPEN; glavni PDF nije izmijenjen.
