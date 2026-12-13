@@ -10,7 +10,7 @@ All terms signed, no additional viscosity and no reset at sign changes. A_k is c
 ## 2. Sharp angular factor before taking absolute values
 Solenoidality gives |q·û_p|≤|p×q| |û_p|/a. Let x=|c−b|/a∈[0,1], y=(c+b)/a≥1. Heron's identity yields
 |c−b| |p×q|/[a(a²+b²+c²)] = x sqrt((y²−1)(1−x²))/(2+y²+x²).
-For fixed x the maximum over y²≥1 occurs at y²=4+x², giving squared maximum t(1−t)/[4(3+t)] with t=x². The maximum over t∈[0,1] occurs at t=2sqrt(3)−3, giving angular cap α=(2−sqrt(3))/2. This is sharp for the angular factor over continuous triangles, not a claim that the common mask's Lipschitz inequality or all polarization factors attain equality simultaneously. Degenerate triangles follow by continuity. Set g=L α/2=7(2−sqrt(3))/48≈.039075806. Then
+For fixed x the maximum over y²≥1 occurs at y²=4+x², giving squared maximum t(1−t)/[4(3+t)] with t=x². The maximum over t∈[0,1] occurs at t=2sqrt(3)−3, giving angular cap α=(2−sqrt(3))/2. This is sharp for the angular factor over continuous triangles, not a claim that the common mask's Lipschitz inequality or all polarization factors attain equality simultaneously. Degenerate triangles follow by continuity. Set g=L α/2=7(2−sqrt(3))/48≈.039075923896. Then
 |wT|/λ≤g |û_p||û_q||û_l|/ν.
 The same coefficient applies to each of the three terms of F when the appropriate u is replaced by N, since N is also solenoidal. No explicit cut factor remains.
 
