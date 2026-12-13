@@ -162,3 +162,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 13.12.2026. · [CORE-COMPOSITE46](CORE-COMPOSITE46.md) — modalno težinska deformacijska ograda, analitička pozitivna kontrola visokog bloka, sedam novih lokalnih 3D integracija i 768 kandidatskih prozora. R³ OPEN.
 
 - 13.12.2026. · [CORE-COMPOSITE37](CORE-COMPOSITE37.md) — četiri egzaktna refleksijska sektora reziduala i puni križni Duhamelov član na R³; 24 konfiguracije, 1593 racionalna prozora, 14 dovoljnih ulaza; tri dodatne usporedbe roditeljske metode, opći Gaussovi momenti za pet geometrija (bez certifikata njihove pune evolucije). [Kod](../evidence/CORE-COMPOSITE37/composite37.py). Opći R³ OPEN.
+
+- 13.12.2026. · [LIFETIME31 — krajnji kontrast i prijenos pogreške](LIFETIME31_ENDPOINT_CERT.md) — egzaktni endpoint lifetime funkcional i stabilnost pod certificiranom PDE pogreškom; racionalni periodički posmični protuprimjer konačnoskalnom pragu A_K≥.18778810, 22 arhivske serije, 4 puna 3D viskozna prozora i jedan N64 prefiks. Ne proturječi asimptotskom kriteriju fiksne putanje; R³ OPEN.
