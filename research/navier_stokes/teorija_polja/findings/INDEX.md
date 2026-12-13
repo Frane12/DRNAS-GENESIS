@@ -198,3 +198,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 13.12.2026. · [CORE-MEMORY-CLOCK02](CORE-MEMORY-CLOCK02.md) — egzaktni četveročlani rastav napajanja, Fourierove ograde normi, dinamički Λ i energetska memorija; COMPOSITE01/02 audit, R³ OPEN.
 
 - 13.12.2026. · [CORE-MEMORY-CLOCK03](CORE-MEMORY-CLOCK03.md) — egzaktno poništavanje J2+J3, simetrični tenzor, spektralni buffer i jednostrana dinamička ograda bez Youngova gubitka. R³ OPEN.
+
+- 13.12.2026. · [RAW-DYNAMIC36 — rigorozni vremenski prefiksi apsorpcije](RAW-DYNAMIC36.md) — stabilnost donjeg ruba spektra, puni početni NS rezidual i eksplicitna analitička lokalna egzistencija; četiri racionalna certifikata punog T³ PDE (.000459–.004906), bez visokofrekvencijskog odrezivanja. [Reprodukcija](../evidence/RAW-DYNAMIC36/check.py). Puni viskozni prozor i R³ OPEN.
