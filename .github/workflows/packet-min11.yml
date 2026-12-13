@@ -1,0 +1,74 @@
+name: PACKET-MIN11 - triad geometry and overlap coherence
+on:
+  pull_request:
+    paths:
+      - 'research/navier_stokes/teorija_polja/evidence/PACKET-MIN11/**'
+      - '.github/workflows/packet-min11.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r runtime/requirements.txt
+      - env:
+          PYTHONPATH: runtime/core
+        run: python research/navier_stokes/teorija_polja/evidence/PACKET-MIN11/core.py --out evidence/core
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: packet-min11-native
+          path: evidence/core/
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - run: python -u research/navier_stokes/teorija_polja/evidence/PACKET-MIN11/triads.py --kind heat --nu 0.01 --n 24 --T 0.002 --dt 0.001 --out smoke/heat
+      - run: python -u research/navier_stokes/teorija_polja/evidence/PACKET-MIN11/triads.py --kind random --nu 0.0005 --n 24 --T 0.002 --dt 0.001 --out smoke/random
+  dns:
+    needs: smoke
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {n: 32, kind: heat, seed: 173, nu: '0.01', dt: '0.001', T: '0.10', tag: exact-heat}
+          - {n: 48, kind: random, seed: 173, nu: '0.0005', dt: '0.0025', T: '0.12', tag: random48}
+          - {n: 64, kind: random, seed: 173, nu: '0.0005', dt: '0.0025', T: '0.12', tag: random64}
+          - {n: 48, kind: random, seed: 917, nu: '0.0005', dt: '0.0025', T: '0.12', tag: holdout}
+          - {n: 64, kind: optimized, seed: 173, nu: '0.0005', dt: '0.00125', T: '0.10', tag: stress64}
+          - {n: 96, kind: optimized, seed: 173, nu: '0.0005', dt: '0.00125', T: '0.10', tag: stress96}
+          - {n: 64, kind: optimized, seed: 173, nu: '0.005', dt: '0.00125', T: '0.10', tag: stress-viscosity}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '2'
+        run: python -u research/navier_stokes/teorija_polja/evidence/PACKET-MIN11/triads.py --kind ${{ matrix.kind }} --seed ${{ matrix.seed }} --nu ${{ matrix.nu }} --n ${{ matrix.n }} --dt ${{ matrix.dt }} --T ${{ matrix.T }} --out evidence/dns
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: packet-min11-${{ matrix.tag }}
+          path: evidence/dns/
