@@ -101,7 +101,6 @@ def run(A,eps,ref,nu=NU,T=Q(100),step_ratio=Q(1,25)):
             return dict(A=A,eps=eps,ref=ref,status='GLOBAL_SWITCH',T=t,steps=n,a=a,b=b,total_ratio=ratio,max_window_ratio=maxratio,rows=rows)
         if t>=T:
             return dict(A=A,eps=eps,ref=ref,status='FINITE_ONLY',T=t,steps=n,a=a,b=b,total_ratio=ratio,max_window_ratio=maxratio,rows=rows)
-        # rational rounded time step, grows with diffusion width; adaptive halving only on failed bootstrap.
         h=min(T-t,Q(max(1,int(step_ratio*(1+2*nu*t)*10000)),10000)); attempts=0
         while True:
             z=step(A,t,h,a,b,ref,nu)
