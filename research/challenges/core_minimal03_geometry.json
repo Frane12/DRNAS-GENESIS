@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0",
+  "action": "execute",
+  "user_message": "P0 MINIMAL03: exact geometry of signed high-high-high excess",
+  "summary": "Betchov geometry: conditional scalar implications, not continuum proof.",
+  "assumptions": [
+    "Gplus and Gminus are nonnegative integrated geometric rates, D nonnegative viscous rate, R=Gplus-Gminus-D. Variables in enstrophy rate units. Geometry identities justified separately; no global bound assumed."
+  ],
+  "task": {
+    "kind": "research_campaign",
+    "objective": "Audit signed geometry and threshold; expose missing cumulative PDE condition.",
+    "premises": [
+      {
+        "a": {
+          "R": 1,
+          "Gplus": -1,
+          "Gminus": 1,
+          "D": 1
+        },
+        "sense": "=",
+        "b": 0
+      },
+      {
+        "a": {
+          "Gplus": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "Gminus": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "D": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "p": -1
+        },
+        "sense": "<=",
+        "b": 0
+      }
+    ],
+    "obligations": [
+      {
+        "id": "signed_geometry_upper",
+        "after": {},
+        "conclusion": {
+          "a": {
+            "R": 1,
+            "Gplus": -1
+          },
+          "sense": "<=",
+          "b": 0
+        }
+      },
+      {
+        "id": "no_universal_instant_decay",
+        "after": {},
+        "conclusion": {
+          "a": {
+            "R": 1
+          },
+          "sense": "<=",
+          "b": 0
+        }
+      },
+      {
+        "id": "signed_geometry_R3_prefix",
+        "after": {
+          "signed_geometry_upper": "IMPLICATION_PROVED",
+          "no_universal_instant_decay": "IMPLICATION_REFUTED"
+        },
+        "question": "Prove an a priori bound of sup_t integral_0^t (Gplus-Gminus-nu Q_H) using PDE evolution of S_w and full pressure/nonlocal terms; do not assume geometry or instantaneous sign control. Betchov identity alone does not provide the estimate. Scalar model is not a PDE counterexample."
+      }
+    ]
+  }
+}
