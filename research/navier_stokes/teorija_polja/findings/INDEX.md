@@ -118,3 +118,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 13.12.2026. · [GAMMA-SUPPORT26](CORE-GAMMA-SUPPORT26.md) — egzaktna dovoljna granica spektralnog reza za početne kvadratne vremenske derivacije, šest racionalnih evaluacija, dinamička bilanca novonastalih modova; [kod](../evidence/CORE-GAMMA-SUPPORT26/support26.py). R³ OPEN.
 
 - 13.12.2026. · [CORE-DYNAMIC-NEAR21–29](CORE-DYNAMIC-NEAR21-29.md) — dyadički budžet, potpisani prijenos, nepovratni trošak, vrijeme obnove, donorski lanac, negativna kontrola η i nova egzaktna evolucija γ. NEAR29: četiri 3D integracije, 104 snimke, usklađenost .9926 na T=.2. R³ OPEN.
+
+- 13.12.2026. · [CORE-SHARP26](CORE-SHARP26.md) — aktivni 2D3C periodički protuprimjer: stvarni oštri donorski rad raste s m, glatki ograničen; suprotni predznaci Pρ čak uz zajednički λ. 245 egzaktnih racionalnih provjera punog početnog operatora, bez vremenske integracije. [Kod](../evidence/CORE-SHARP26/check.py). Lokalni PDF 432 str.; S_K i R³ OPEN.
