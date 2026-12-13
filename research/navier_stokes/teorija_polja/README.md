@@ -49,3 +49,6 @@ Dokazni ledger [#153](https://github.com/Frane12/DRNAS-GENESIS/issues/153), istr
 
 ## FIELD-GAUSS-SCALE04 — potpisano istezanje i međuskalski ostatak (13.12.2026.)
 [Egzaktno razlaganje, oštrija svojstvena ograda i numerička provjera](findings/FIELD-GAUSS-SCALE04.md) · [reprodukcijski kod](evidence/FIELD-GAUSS-SCALE04/audit.py). 12 periodičkih integracija, 222 povezane snimke; uzorkovana ograda rada manja od disipacije u 12/12 kratkih putanja, 78–90% uža od SCALE03. Nisu puni viskozni prozori, nije kontinuumski certifikat. R³ OPEN; glavni PDF i native Core neizmijenjeni.
+
+## CORE-DYNAMIC-NEAR21–29 — spektralna obnova i trajanje usklađenosti (13.12.2026.)
+[Objedinjeni nalaz](findings/CORE-DYNAMIC-NEAR21-29.md): egzaktni energetski ciklusi i donorski lanac; negativne kontrole univerzalnog pada učinkovitosti i koherencije. NEAR29 daje egzaktni zakon promjene kuta u Hilbertovu prostoru. Sljedeća obveza: zajednički vremenski budžet potpisanog donorskog rada i raspoložive energije, bez pretpostavljenog pada γ ili η. R³ OPEN; glavni PDF i native Core neizmijenjeni.
