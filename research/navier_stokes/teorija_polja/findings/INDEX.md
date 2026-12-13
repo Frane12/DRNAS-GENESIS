@@ -279,3 +279,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 14.12.2026. · [RAW-MID-DYNAMICS12 — potpisani sat čistog srednjeg kanala](RAW-MID-DYNAMICS12.md) — razdvajanje niskih/mješovitih/čistih/top trijada, kompozicija s κ=10/3, egzaktna fiksnorezna primitiva i otvoreni rubni/kvartični članovi; ranija numerika označena kao neovisno neprovjerena u ovom commitu. R³ OPEN.
 
 - 14.12.2026. · [BRIDGE-QUARTET-MIXED12 — gradijentne ograde mješovitih kvarteta](BRIDGE-QUARTET-MIXED12.md) — potpuna simetrizacija, uniformna razlika neodrezanih simbola, kontrola oba mješovita kanala preko kvantilnih momenata; 12000 geometrijskih i 9 arhivskih usporedbi s punim izlaznim spektrom. Pomični srednji kvantil i R³ OPEN.
+
+- 14.12.2026. · [BRIDGE-MOVING-BUFFER13 — pomični kvantilni buffer i vremenska primitiva](BRIDGE-MOVING-BUFFER13.md) — C1 komplementarne maske, egzaktna korekcija gibanja rezova i mobilnosti, energetski plaćena L³ vremenska ograda normaliziranog rubnog člana, skalirajući protuprimjer uniformnoj trenutnoj ogradi iz E i h; 5000 racionalnih kontrola i 21 arhivska tangentna usporedba. Potpisani srednji integral i R³ OPEN.
