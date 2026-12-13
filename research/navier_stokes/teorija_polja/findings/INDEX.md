@@ -243,3 +243,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 13.12.2026. · [BRIDGE-DONOR-TAIL04 — uvjetni momenti visokog repa](BRIDGE-DONOR-TAIL04.md) — egzaktna redukcija crossing rezerve na dva spektralna pojasa; 1000 racionalnih kontrola, 48/48 poboljšanih arhivskih usporedbi, 8/8 pozitivnih ograda na adaptivnom rezu. [Kod](../evidence/BRIDGE-DONOR-TAIL04/audit.py). Potpisana obnova i R³ OPEN.
 
 - 13.12.2026. · [BRIDGE-OCCUPATION04 — energetski plaćeno trajanje i ponderirana obnova](BRIDGE-OCCUPATION04.md) — uvjet malog kvantila, egzaktna ograda ∫H² kroz neprolaz dovoljnog režima i ponderirana kumulativna bilanca bez resetiranja donora; [kod](../evidence/BRIDGE-OCCUPATION04/check.py), 1000 racionalnih mjera i 26 arhivskih geometrijskih kontrola. Neponderirani kritični rad i R³ OPEN.
+
+- 13.12.2026. · [BRIDGE-DONOR-LOWSTRAIN05 — kvantilno plaćena niska deformacija](BRIDGE-DONOR-LOWSTRAIN05.md) — uvjetna ograda neto obnove s linearnim k troškom umjesto k^(3/2), 1000 racionalnih kontrola i 48 arhivskih spektralnih provjera; neponderirani potpisani rad i R³ OPEN.
