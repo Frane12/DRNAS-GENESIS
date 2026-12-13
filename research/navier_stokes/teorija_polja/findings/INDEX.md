@@ -182,3 +182,11 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 13.12.2026. · [MINIMAL02–04 / COMPENSATION](CORE-MINIMAL04-COMPENSATION.md) — egzaktni filtrirani tenzor i vremenski ponderirani potpisani kubni budžet; 4/4 periodička DNS, 12 skalnih dijagnostika; Θ_K dijagnostika, R³ OPEN. [CI](https://github.com/Frane12/DRNAS-GENESIS/actions/runs/49146805904).
 
 - 13.12.2026. · [MINIMAL05](CORE-MINIMAL05.md) — viskozni prag, kritični višak srednje deformacije i uvjetna Gronwallova ograda; novo prostorno/vremensko profinjenje i dealiased kubni budžet. R³ OPEN.
+
+- 13.12.2026. · [MINIMAL06-RENEWAL-BUDGET](CORE-MINIMAL06-RENEWAL-BUDGET.md) — Apsolutna integralna ograda neto međuskalne obnove pri fiksnom K. R³ OPEN.
+- 13.12.2026. · [MINIMAL06-HHH-NO-RETURN](CORE-MINIMAL06-HHH-NO-RETURN.md) — Uvjetni kriterij nepovratnog ulaska u disipativni režim. R³ OPEN.
+- 13.12.2026. · [MINIMAL06-GEOMETRIC-NO-RETURN](CORE-MINIMAL06-GEOMETRIC-NO-RETURN.md) — Oštrija determinantalna ograda; dovoljan prag ×27. R³ OPEN.
+- 13.12.2026. · [MINIMAL07-GAMMA-EVOLUTION](CORE-MINIMAL07-GAMMA-EVOLUTION.md) — Egzaktna evolucija geometrijskog koeficijenta i doprinos nulte razine. R³ OPEN.
+- 13.12.2026. · [MINIMAL07-GAMMA-SIGNED-EXCESS](CORE-MINIMAL07-GAMMA-SIGNED-EXCESS.md) — Kompozitni geometrijski višak; negativna kontrola univerzalnog predznaka tlaka. R³ OPEN.
+- 13.12.2026. · [MINIMAL07-SIGNED-GEOMETRY-MEMORY](CORE-MINIMAL07-SIGNED-GEOMETRY-MEMORY.md) — Potpisana memorija i prvi dugi periodički test T=7. R³ OPEN.
+- 13.12.2026. · [MINIMAL08-ENERGY-CLOCK](CORE-MINIMAL08-ENERGY-CLOCK.md) — Energetski sat, geometrijski trošak γ_+^4 i uvjetna apriorna Riccatijeva ograda. R³ OPEN.
