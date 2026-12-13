@@ -2,9 +2,10 @@
 import json,sys
 from pathlib import Path
 
-def segment(a,b,threshold=0.):
+def segment(a,b,threshold=0.,inclusive=False):
     # parameter interval on which linear interpolant exceeds threshold
     a-=threshold; b-=threshold
+    if a==0 and b==0:return (0.,1.) if inclusive else None
     if a>=0 and b>=0:return 0.,1.
     if a<=0 and b<=0:return None
     x=-a/(b-a)
@@ -32,7 +33,7 @@ def analyze(data):
             else: current=0.
             if n:neg+=integral(-v,-z,*n,dt)
             if v>0 and z<0 and first_turn is None:first_turn=a["t"]+dt*v/(v-z)
-            q=segment(a["q"],b["q"],rho)
+            q=segment(a["q"],b["q"],rho,inclusive=True)
             if p and q:
                 l=max(p[0],q[0]);h=min(p[1],q[1])
                 if h>l:
