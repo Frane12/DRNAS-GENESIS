@@ -263,3 +263,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 13.12.2026. · [RAW-RESERVE09 — kvadratna viskozna rezerva i pomaknuti signed impuls](RAW-RESERVE09.md) — oba donora i filtra, egzaktni satovi 19/8 i 25/8, oštri koeficijenti 6 i 26/5, uvjetna pomaknuta kontrakcija, 6.164 točkaste + 4.000 spektralne + 3.995 tangentnih racionalnih provjera. [Kod](../evidence/RAW-RESERVE09/check.py). Puni potpisani impuls i R³ OPEN.
 
 - 13.12.2026. · [RAW-LOWSTRAIN10 — kumulativna niska deformacija](RAW-LOWSTRAIN10.md) — sortirana trijadna ograda 25/4, frekvencijski lokalizirani viskozni višak i uvjet nastavka, 5000 racionalnih konfiguracija, 72 početne Fourierove provjere, šest novih periodičkih integracija/210 cut-time provjera; repni kriterij nije prošao. R³ OPEN.
+
+- 13.12.2026. · [BRIDGE-TRIAD-PRIMITIVE10 — inverzno-viskozna potpisana primitiva](BRIDGE-TRIAD-PRIMITIVE10.md) — egzaktna redukcija vremenskog integrala na rubni član A i kvartični izvor; oštri kutni faktor (2−√3)/2; skalno neovisna ograda |A|≤C_A H^(3/2)/ν; 5000 racionalnih kontrola i 42 provjere sedam arhivskih završnih polja. Kvartični integral i R³ OPEN.
