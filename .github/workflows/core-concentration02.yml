@@ -1,0 +1,102 @@
+name: CORE-CONCENTRATION02 resolution and signed-memory separation
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/core-concentration02.yml'
+permissions:
+  contents: read
+jobs:
+  dns:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {n: 160, lam: 1, nu: 0.001, sign: 1, steps: 12, profile: raw}
+          - {n: 160, lam: 1, nu: 0.001, sign: 1, steps: 24, profile: raw}
+          - {n: 192, lam: 1, nu: 0.001, sign: 1, steps: 24, profile: raw}
+          - {n: 48, lam: 1, nu: 0.001, sign: 1, steps: 24, profile: smooth}
+          - {n: 48, lam: 1, nu: 0.001, sign: 1, steps: 48, profile: smooth}
+          - {n: 64, lam: 1, nu: 0.001, sign: 1, steps: 48, profile: smooth}
+          - {n: 96, lam: 2, nu: 0.001, sign: 1, steps: 48, profile: smooth}
+          - {n: 128, lam: 2, nu: 0.001, sign: 1, steps: 48, profile: smooth}
+          - {n: 128, lam: 4, nu: 0.001, sign: 1, steps: 48, profile: smooth}
+          - {n: 192, lam: 4, nu: 0.001, sign: 1, steps: 48, profile: smooth}
+          - {n: 96, lam: 2, nu: 0.001, sign: -1, steps: 48, profile: smooth}
+          - {n: 96, lam: 2, nu: 0.02, sign: 1, steps: 48, profile: smooth}
+    env:
+      OMP_NUM_THREADS: 1
+      OPENBLAS_NUM_THREADS: 1
+      N: ${{ matrix.n }}
+      LAM: ${{ matrix.lam }}
+      NU: ${{ matrix.nu }}
+      SIGN: ${{ matrix.sign }}
+      STEPS: ${{ matrix.steps }}
+      PROFILE: ${{ matrix.profile }}
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy
+      - name: Full periodic Fourier-Galerkin pilot
+        run: |
+          mkdir -p evidence
+          python - <<'PY'
+          import numpy as np, os, json
+          from scipy.fft import rfftn, irfftn, fftfreq, rfftfreq
+          n,lam,steps=[int(os.environ[k]) for k in ('N','LAM','STEPS')]
+          nu=float(os.environ['NU']); sign=int(os.environ['SIGN']); profile=os.environ['PROFILE']
+          axes=(-3,-2,-1)
+          def fft(u): return rfftn(u,axes=axes,norm='forward',workers=1)
+          def ifft(u): return irfftn(u,s=(n,n,n),axes=axes,norm='forward',workers=1)
+          k=np.array(np.broadcast_arrays(fftfreq(n,1/n)[:,None,None],fftfreq(n,1/n)[None,:,None],rfftfreq(n,1/n)[None,None,:]))
+          r2=np.sum(k*k,axis=0); r=np.sqrt(r2); safe=np.where(r2>0,r2,1.)
+          mask=np.all(3*np.abs(k)<n,axis=0)
+          wt=np.ones(n//2+1); wt[1:-1]=2
+          def proj(u): return (u-k*np.sum(k*u,axis=0)/safe)*mask
+          def cross(a,b): return np.stack((a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]))
+          def inner(a,b,w=1): return float(np.sum(np.real(np.conj(a)*b)*w*wt))
+          x=lam*(np.arange(n)*2*np.pi/n-np.pi)
+          X,Y,Z=np.broadcast_arrays(x[:,None,None],x[None,:,None],x[None,None,:])
+          q=(X*X+Y*Y+Z*Z)/(2.9**2)
+          g=np.exp(-1/np.maximum(1-q,1e-12))* (q<1)
+          pot=np.stack((g*(Y+0.4*X*Z),g*(Z+0.6*X*Y),g*(X+0.3*Y*Z+0.2*X*X)))
+          u=proj(1j*cross(k,fft(pot))); del pot,X,Y,Z,g,q
+          if profile=='smooth': u*=np.exp(-r2/(4*lam)**2)
+          norm0=np.sqrt(0.5*inner(u,u)); u*=sign/norm0
+          def nonlinear(a):
+              return proj(fft(cross(ifft(a),ifft(1j*cross(k,a)))))
+          def rhs(a): return nonlinear(a)-nu*r2*a
+          def metrics(a,t):
+              nl=nonlinear(a)
+              E=.5*inner(a,a); A=.5*inner(a,a,r); Z=.5*inner(a,a,r2); B=.5*inner(a,a,r2*r)
+              P=inner(a,nl,r); G=(P-149*nu*B/84)/(Z*A)
+              D=19*nu/84*(B/A-Z/E)
+              tail=.5*inner(a,a,r2*r*(np.max(np.abs(k),axis=0)>=n/4))/B
+              return dict(t=t,E=E,A=A,Z=Z,B=B,P=P,Gamma=G,D=D,source=G*Z-D,tail_B=tail,energy_nl_defect=inner(a,nl),critical_defect=inner(a,nl-nu*r2*a,r)-P+2*nu*B)
+          dt=(.02 if profile=='raw' else .04)/lam**2.5/steps
+          rows=[metrics(u,0.)]
+          for j in range(steps):
+              a=rhs(u); b=rhs(u+dt*a/2); c=rhs(u+dt*b/2); d=rhs(u+dt*c)
+              u=proj(u+dt*(a+2*b+2*c+d)/6); del a,b,c,d
+              rows.append(metrics(u,(j+1)*dt))
+          assert np.all(np.isfinite([[v for v in row.values()] for row in rows]))
+          E0,A0=rows[0]['E'],rows[0]['A']; integ=0.; errs=[]
+          for j,row in enumerate(rows):
+              if j: integ+=dt*(row['source']+rows[j-1]['source'])/2
+              row['M']=float(np.log(row['A']/A0)-19/168*np.log(row['E']/E0))
+              row['M_quadrature']=integ
+              errs.append(abs(row['M']-integ))
+          summary=dict(scope='periodic localized sampled pilot; R3 OPEN; no certificate',n=n,lam=lam,nu=nu,sign=sign,dt=dt,max_M=max(x['M'] for x in rows),max_Gamma=max(x['Gamma'] for x in rows),min_D=min(x['D'] for x in rows),max_tail_B=max(x['tail_B'] for x in rows),max_memory_replay_error=max(errs),max_energy_nl_defect=max(abs(x['energy_nl_defect']) for x in rows),max_critical_defect=max(abs(x['critical_defect']) for x in rows),tail_screen_pass=bool(max(x['tail_B'] for x in rows)<0.001))
+          summary.update(profile=profile,initial_norm_before_renormalization=float(norm0),initial_B=rows[0]['B'],final_B=rows[-1]['B'],initial_A=A0,final_A=rows[-1]['A'],final_M=rows[-1]['M'],initial_tail_B=rows[0]['tail_B'],final_tail_B=rows[-1]['tail_B'],max_GammaZ=max(x['Gamma']*x['Z'] for x in rows),max_source=max(x['source'] for x in rows),integral_GammaZ=float(np.trapezoid([x['Gamma']*x['Z'] for x in rows],dx=dt)),integral_D=float(np.trapezoid([x['D'] for x in rows],dx=dt)))
+          print(json.dumps(summary,indent=2,allow_nan=False))
+          with open('evidence/summary.json','w') as f: json.dump(summary,f,indent=2,allow_nan=False)
+          with open('evidence/rows.json','w') as f: json.dump(rows,f,indent=2,allow_nan=False)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: concentration02-${{ matrix.profile }}-n${{ matrix.n }}-l${{ matrix.lam }}-nu${{ matrix.nu }}-s${{ matrix.sign }}-steps${{ matrix.steps }}
+          path: evidence/
