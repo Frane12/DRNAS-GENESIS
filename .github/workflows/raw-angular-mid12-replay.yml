@@ -1,0 +1,20 @@
+name: RAW angular MID12 exact and evidence status replay
+on:
+  push:
+    paths:
+      - 'research/navier_stokes/teorija_polja/evidence/RAW-ANGULAR-MID12/**'
+      - '.github/workflows/raw-angular-mid12-replay.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact rational angle certificate and conservative evidence status
+        run: |
+          cd research/navier_stokes/teorija_polja/evidence/RAW-ANGULAR-MID12
+          python3 check.py > exact-replay.json
+          python3 review.py > audit-replay.json
+          python3 -c "import json; d=json.load(open('exact-replay.json')); assert d['exact_fixtures']==10000 and d['positive_leaf_boxes']==7; a=json.load(open('audit-replay.json')); assert a['bridge05_negative']==13 and a['bridge05_screen_pass']==a['concentration01_screen_pass']==0 and a['PDE_certificate']=='NOT_VERIFIED'; print('ANGULAR_MID12_AND_EVIDENCE_REPLAY_PASS')"

@@ -271,3 +271,7 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 13.12.2026. · [BRIDGE-QUARTET-SPLIT11 — razdvajanje kvarteta i poništavanje zajedničkog transporta](BRIDGE-QUARTET-SPLIT11.md) — egzaktno nestaju tri i četiri niske noge; lokalizirana uvjetna ograda visokog kanala, 5000 racionalnih kontrola, 28 arhivskih usporedbi i neovisna enumeracija mješovitog transporta. Mješoviti kanali i R³ OPEN.
 
 - 13.12.2026. · [RAW-MID-BAND11 — lokalizirani srednji pojas](RAW-MID-BAND11.md) — koeficijent sortirane trijade 25/4→5, jedinstveni viskozni budžet, dinamička lokalizacija pozitivnog viška, 10.000 egzaktnih geometrija, 280 band i 56 ledger replaya punog operatora. Potpisani vremenski integral i R³ OPEN.
+
+- 13.12.2026. · [RAW-ANGULAR-MID12 — solenoidalna kutna ograda](RAW-ANGULAR-MID12.md) — κ=10/3, egzaktna Bernsteinova potvrda cijele domene, 10.000 racionalnih kontrola, 280 band i 56 ledger replaya, 33,35% uža dovoljna ograda viška. R³ OPEN.
+
+- 13.12.2026. · [CORE-ACTIONS-CUMULATIVE-AUDIT12 — provjera dovršenih kampanja](CORE-ACTIONS-CUMULATIVE-AUDIT12.md) — zamrznuti sažeci 16 poslova, negativni RAW rezultati, 384³ recovery, odvojena klasifikacija izvršenja/repnog kriterija/PDE certifikata. R³ OPEN.
