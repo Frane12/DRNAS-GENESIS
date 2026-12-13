@@ -180,3 +180,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 13.12.2026. [COMPOSITE55–56 / MINIMAL P0](CORE-COMPOSITE55-56-MINIMAL-P0.md): potpisana dinamika, zakrivljenost, audit kampanja i otvorene premise.
 
 - 13.12.2026. · [MINIMAL02–04 / COMPENSATION](CORE-MINIMAL04-COMPENSATION.md) — egzaktni filtrirani tenzor i vremenski ponderirani potpisani kubni budžet; 4/4 periodička DNS, 12 skalnih dijagnostika; Θ_K dijagnostika, R³ OPEN. [CI](https://github.com/Frane12/DRNAS-GENESIS/actions/runs/49146805904).
+
+- 13.12.2026. · [MINIMAL05](CORE-MINIMAL05.md) — viskozni prag, kritični višak srednje deformacije i uvjetna Gronwallova ograda; novo prostorno/vremensko profinjenje i dealiased kubni budžet. R³ OPEN.
