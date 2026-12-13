@@ -1,0 +1,27 @@
+# EXIT68 — signed angular refinement and time-integrated reconstruction residual
+
+2026-12-13. Same three-Gaussian input and normalization as EXIT64–67, A=.2, nu=.08, T=2.4. No new full DNS evolution or native Core execution. The floating-point pilot node values are data, NOT interval enclosures of the exact Picard reference. This audit bounds the mathematically defined continuous reconstructions of those data.
+
+## 1. Directional inequality
+
+For complex symmetric T, real unit n, P_n=I−nnᵀ, f_T(n)=|P_n T n|. With D=dev T, f_T(n)≤||D||_F/√2 and ||[T,nnᵀ]||_F=√2 f_T(n). The difference of two rank-one orthogonal projections has eigenvalues ±sin(theta),0, where sin(theta)=|n×m|. Hence the commutator difference is bounded by 2 sin(theta)||D||_F. Triangle inequality gives f_T(n)≤f_T(m)+√2||D||_F sin(theta). This is an analytic inequality, not a consequence of random tests.
+
+The convolution of two tensor tent bases is a tensor centered cubic B-spline, a probability density in dimensionless coordinates. For the physical displacement Y from a refined basis center c, E|Y|²=h_ref² (each component is a sum of four centered uniforms, variance h_ref²/3). Since sin(angle(c+Y,c))≤|Y|/|c|, integrated angular contribution per coefficient T is bounded by min(C, f_T(c/|c|)+2C h_ref/|c|), C=||dev T||_F/√2. At c=0 use C. Signed neighboring tensors combine BEFORE norm through dyadic subdivision, with exact positive mask (1,4,6,4,1)/8. Two refinement levels, original coefficient crop |j_i|≤12; refined shape 109³. The rest of the full 49³ convolution is bounded with C, not discarded. The scaling factor is h⁶/(S² 2^(3 levels)) for refined coefficients.
+
+## 2. Arithmetic and time
+
+Uses EXIT67 exact NTT/CRT stress convolution of binary64 input nodes after dyadic coefficient rounding. Coefficients scaled down to <=2²³, integer mask sums and cross products, outward ceiling of component division, verified integer square-root upper/lower bounds. With this cap and grid index range, signed int64 products/sums in tested configuration fit (q <= 2^55, cross products before division < 2^42, accumulated norm sums < 2^47). Rounding a complex symmetric tensor by ≤1/2 per real component costs <3 in Frobenius norm; three mask applications per level accumulate 3(1+3l) per refined coefficient. Initial input rounding is accounted separately. No independent formal verification of implementation.
+
+For time-affine reconstructions a=p1~, b=d2~, stress τ=a*b+b*a+b*b (symmetric tensor convolution). At relative time x, τ=(1−x)τ_i+xτ_(i+1)−x(1−x)τ(Δa,Δb), where the last τ denotes the quadratic stress of endpoint differences. Projection norm integral is convex; unprojected tensor mass majorant of last term is 2||Δa||χ0||Δb||χ0+||Δb||χ0². Thus the panel bound is dt/2(F_i^++F_(i+1)^+)+dt/6(2AB+B²). Endpoint difference component rounding uses IEEE binary64 with absolute errors <=2^-48 for operands <1; all subsequent upper sums rational. All 24 panels and 25 nodes included.
+
+## 3. Executed results
+
+At t=2.4 EXIT67 snapshot bound 0.00054937221830; EXIT68 0.0003032446734350272 (44.8% tighter). Full integral 0.0004989346558162873 <= 0.0006 for the reconstruction, margin 0.00010106534418371272. Rational node and input rounding columns archived; regenerated files also contain diagnostics and elapsed times. 321 rational refinement identity checks and 50,000 floating random complex symmetric directional checks (no positive excess) were run locally; only analytic derivations justify universal inequalities. EXIT67 already bounded reconstructed Gamma and endpoint norm. Those p2 reconstructions were formed from rounded p2 node values; do not identify their error with the residual reconstruction errors without accounting for binary64 addition.
+
+## 4. Conditional transfer to exact p1,d2
+
+Let e1 >= sup chi0(p1−a), e2 >= sup chi0(d2−b) for exact reference and continuous reconstructions. The exact Leray symmetrized bilinear estimate in chi^-1 is (1/2)||v||chi0||w||chi0, also for the not-necessarily-solenoidal reconstructions: for n=e1, |a1 b_perp+b1 a_perp| <= |a||b| by Cauchy–Schwarz. Expand correlated residual difference rather than subtract independent squares. With I1=∫||a||chi0 <= 0.7978081493201898 and I2=∫||b||chi0 <= 0.005827206265530549 (rational archive), the exact Picard residual integral is at most I_rec + I2 e1 +(I1+I2)e2+T(e1 e2+e2²/2). If e1<=.001 and e2<=.0001, upper .00058537739764039 < .0006. If e1<=.005,e2<=.00005, upper .00056885545492323. Negative control .002/.0002 fails. Both exact-reference error assumptions remain OPEN. The exact p2 endpoint chi^-1 error from EXIT67 is a separate requirement. No certification of the original floating-point Picard recurrence, interval spatial approximation to exact reference, or general Navier–Stokes regularity is claimed.
+
+## Reproduce
+
+Python 3 + NumPy/SciPy. From this directory run python exit68_direction.py 2 12 all; python exit68_transfer.py; python exit68_replay.py. The replay uses the archived compact rational outputs without rerunning the pilot; the first two regenerate their full diagnostic JSONs. Imports point to sibling EXIT64 and EXIT67. This commit preserves prior data. Next priority: signed a posteriori spatial consistency/residual of first and second Picard references and exact-reference errors e1,e2 (especially e2), then combine with endpoint error. Do not equate any finite reconstruction result with an interval certificate of the full continuum solution.
