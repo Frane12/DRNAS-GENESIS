@@ -12,7 +12,7 @@ To slijedi iz izravne zamjene; q_ij(ik)=k×P_ij(k). Uređeni parovi (i,j),(j,i) 
 
 (63.1) Za α>0, 2α<B_g+B_h za sve parove, definiramo G_α=C^−1∫exp(α|k|²)|T(k)|²dk. Za D=B_g+B_h−2α, Δc=c_g−c_h, integral se računa točno po Gaussovim momentima. Ako je q_g(x)=Σ_m v_gm x^m, doprinos uređenog para je
 D^−3/2 exp(−|Δc|²/(2D)) Σ_m,n (v_gm·v_hn)(−1)^|n| ∏_{j=1}³ M_{m_j+n_j}(Δc_j,D),
-gdje M₀=1, M₁=d/D, M_{j+1}=(d/D)M_j−(j/D)M_{j−1}. Ovdje d označava jednu komponentu Δc, ne vektor ranijeg para. Rekurzija slijedi deriviranjem funkcije exp((d/D)y−y²/(2D)); ona je točni generator momenta (ik)^j uz fazu exp(−idk). U zbroju ostaju svi križni članovi i njihovi predznaci. Računa se 21 grupa parova, s dvostrukim faktorom za izvan-dijagonalne. G_α≥0. Nema prostornog reza, svi momenti integrirani su na ℝ³.
+gdje M₀=1, M₁=d/D i M_{j+1}=(d/D)M_j−(j/D)M_{j−1}. Ovdje d označava jednu komponentu Δc, ne vektor ranijeg para. Rekurzija slijedi deriviranjem funkcije exp((d/D)y−y²/(2D)); ona je točni generator momenta (ik)^j uz fazu exp(−idk). U zbroju ostaju svi križni članovi i njihovi predznaci. Računa se 21 grupa parova, s dvostrukim faktorom za izvan-dijagonalne. G_α≥0. Nema prostornog reza, svi momenti integrirani su na ℝ³.
 
 (63.2) Cauchy–Schwarz na ∫|k|^{j−1}|T(k)|dk s težinom exp(−αr²) daje
 χ⁰(N(H))² ≤ G_α/√(2α),
