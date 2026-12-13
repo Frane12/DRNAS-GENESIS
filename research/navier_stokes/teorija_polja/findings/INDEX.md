@@ -170,3 +170,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 13.12.2026. · [CORE-COMPOSITE39](CORE-COMPOSITE39.md) — kontinuirana Bernstein–Gramova ograda šest normi izvora, 30 panela; puni generički prvi Picardov član na R³, šest konfiguracija s 120 prihvaćenih prozora do t=.1, uključujući amplitude ×1.3. Bez novog globalnog ulaza. [Kod](../evidence/CORE-COMPOSITE39/interval39.py). Opći R³ OPEN.
 
 - 13.12.2026. [CORE-COMPOSITE52 — sinteza 47–52, potpisani tok i iscrpljivanje donora](CORE-COMPOSITE52.md): egzaktni identiteti, uvjetni vremenski budžet, šest periodičkih integracija; R³ OPEN.
+
+- 13.12.2026. · [RAW-COMPOSITE32 — bliski/udaljeni potpisani impuls](RAW-COMPOSITE32.md) — relativna lokalizacija Q~K^(3/4), apsolutna Q~K^(2/5), hibridna rekurzija, 32 sirove dijagnostike i tri puna 3D viskozna prozora; most prema COMPOSITE52. R³ OPEN.
