@@ -1,0 +1,62 @@
+name: CORE-MINIMAL03 HHH geometry P0
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'research/challenges/core_minimal03_geometry*'
+      - '.github/workflows/core-minimal03.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r runtime/requirements.txt
+      - run: sudo apt-get update && sudo apt-get install -y libssl-dev libboost-dev
+      - run: bash runtime/core/build.sh
+      - run: |
+          mkdir -p runs/geometry
+          set -o pipefail
+          python drnas.py --file research/challenges/core_minimal03_geometry.json --seconds 240 --out runs/geometry | tee runs/geometry/response.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: minimal03-native
+          path: runs/geometry/
+  dns:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {n: 24, seed: 8124, nu: 0.01, dt: 0.005, T: 0.3, tag: A24}
+          - {n: 32, seed: 8124, nu: 0.01, dt: 0.005, T: 0.3, tag: A32}
+          - {n: 32, seed: 8124, nu: 0.01, dt: 0.0025, T: 0.3, tag: A32fine}
+          - {n: 32, seed: 8125, nu: 0.002, dt: 0.0025, T: 0.3, tag: B32}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5
+      - run: python research/challenges/core_minimal03_geometry.py --n ${{ matrix.n }} --seed ${{ matrix.seed }} --nu ${{ matrix.nu }} --dt ${{ matrix.dt }} --T ${{ matrix.T }} --out evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: minimal03-${{ matrix.tag }}
+          path: evidence/
