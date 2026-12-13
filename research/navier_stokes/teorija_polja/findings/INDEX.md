@@ -122,3 +122,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 13.12.2026. · [CORE-SHARP26](CORE-SHARP26.md) — aktivni 2D3C periodički protuprimjer: stvarni oštri donorski rad raste s m, glatki ograničen; suprotni predznaci Pρ čak uz zajednički λ. 245 egzaktnih racionalnih provjera punog početnog operatora, bez vremenske integracije. [Kod](../evidence/CORE-SHARP26/check.py). Lokalni PDF 432 str.; S_K i R³ OPEN.
 
 - 13.12.2026. · [GAMMA-FULL27](CORE-GAMMA-FULL27.md) — eksplicitna lokalna egzistencija i puni neodrezani H¹ rezidual, racionalni certifikat kontinuiranog rasta q do t=.001 za isti TURN24/PROP25 podatak; [reprodukcija](../evidence/CORE-GAMMA-FULL27/full27.py). R³ OPEN.
+
+- 13.12.2026. · [GAMMA-CONT28](CORE-GAMMA-CONT28.md) — tri uzastopna racionalno certificirana prozora punog periodičkog NS, obnovljena referenca, prenesena H¹ pogreška i neodrezani rezidual; strogi rast q do t=.003 za podatak TURN24; [kod](../evidence/CORE-GAMMA-CONT28/cont28.py). R³ OPEN.
