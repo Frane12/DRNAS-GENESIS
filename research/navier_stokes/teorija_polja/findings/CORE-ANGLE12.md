@@ -1,0 +1,25 @@
+# CORE-ANGLE12 — dynamics of crossing-weighted alignment and renewal ratio
+13.12.2026. Extends CORE-NEAR11 and CORE-SMOOTH10, preserving parallel CORE-DYNAMIC-NEAR17 (79cfd97), which uses a distinct relative-concentration tangent with sharp donor. General R³ regularity OPEN.
+
+## Exact dynamics
+Use the multipliers A,C,V, projection b=P_{>=Q}u and assumptions of CORE-NEAR11. X=A b, Y=C N(b), R=||X||², H=||Y||, c=<X,Y>/(sqrt(R)H) when both norms are positive. At zero norms J_b=0 and J_b−νR≤0; no ratio needed. Let r=2ν sqrt(R)/H. Then
+J_b−νR = H²/(4ν) η, η=2rc−r²=c²−(r−c)².
+Positive near net work requires c>0 and 0<r<2c; maximum normalized efficiency for fixed c>0 occurs at r=c. Neither this identity nor c≤1 supplies a closed H bound.
+
+Let L=−Δ, N(v)=−P[(v·∇)v], DN(b)[h]=−P[(h·∇)b+(b·∇)h], b'=P_{>=Q}N(u)−νLb. X'=A b', Y'=C DN(b)[b']. With unit vectors Xh,Yh, exactly
+c'=<X',Yh−cXh>/||X||+<Y',Xh−cYh>/H,
+r'/r=<Xh,X'>/||X||−<Yh,Y'>/H,
+η'=2rc'+2(c−r)r'.
+These are derivatives along the full NS trajectory, not a closed two-variable evolution. The tangent formula gives |c'|≤sqrt(1−c²)(||X'_perp||/||X||+||Y'_perp||/H), with perpendicular components relative to Xh,Yh; upper speed, not forced decorrelation.
+The product rule yields DN(b)[Lb]=L N(b)+2 Σ_j N(∂_j b). Thus the viscous tangent pair is X'_ν=−νLX, Y'_ν=−νLY−2ν C Σ_j N(∂_j b). Common heat and source-mixing terms may have opposite signs in c'. They are directional contributions, not ablated trajectories. Under b→−b, c and its viscous directional derivative change sign, so no universal one-sided nonzero viscous angular drift follows. All angular/log-ratio rates have units inverse time, η,r,c dimensionless.
+
+On a continuous active episode c>0, 0<r<2c, g=log(r/(2c))<0. Exactly g'=r'/r−c'/c. If g'≥κνK²>0 throughout that episode, its remaining duration from s is at most −g(s)/(κνK²). Conditional lifetime bound only; this hypothesis need not hold, and does not control repeated entries or H². The useful window work remains the weighted signed near impulse from SMOOTH10. Do not equate loss of alignment with loss of energy.
+
+## Executed independent tangent audit
+Four full periodic Fourier–Galerkin RK4 integrations, strict cubic dealiasing, normalized means, using prior RAW08 seed73 prefilled family and prior NEAR11 annulus seed119. First three share identical initial Fourier coefficients. N24 dt=.02 ν=.005 T=.12; N32 dt=.02 ν=.005 T=.12; N32 dt=.01 ν=.005 T=.12; N32 dt=.02 ν=.1 T=.2 annulus. E0=1. K4,8, Q=K/4. The Q=1 case excludes nonzero low integer modes, so not a nontrivial remote-transport test there. 42 diagnostics; 17 sampled positive net near work, 12 also Z>0. All 12 jointly active samples have c'>0 and r'>0; g' negative at 8, positive at 4. Across 42, c' positive 30 and negative 12; viscous directional contribution positive 5 and negative 37 (the five positive contributions have negative c, not positive renewal). No sampled angular cap violation.
+Max tangent-split residual 3.61148e−15; heat split residual 4.44089e−16; heat source operator L² defect 5.71428e−15; centered finite-difference tangent c' error 4.70317e−8 and r' error 2.11412e−7 (step 1e−5 along affine state, not a PDE error bound); independent advective tangent L² defect 5.07128e−14 at initial/final states; η reconstruction defect 1.77636e−15.
+N32 dt=.01 ν=.005 K4: t=0,.04,.08,.12, c=.0122229459,.2152920953,.3318906793,.3721955225, r=.0310388740,.0339225114,.0410036189,.0504721134. At .12, η=.0350235550 versus c²=.1385295070, positive net=.4808195231; c'=.3445644740, nonlinear=.3534786227, common heat=−.1155528082, viscous mixing=+.1066386594. In this example positive signed capacity based solely on c² overestimates actual net work by about 3.96x at this sampled state. This is diagnostic, not a uniform factor.
+Spatial convergence not established: at t=.12 K8 c=−.0749983916 N24 versus +.1141953305 N32 with same dt, while N32 dt=.01 gives +.1141992179; even sign differs with grid. At K4 c=.3446891729/.3721962144/.3721955225. Final E=.9734360946/.9731506816/.9731507154/.0437356561. All sampled total energies decrease. No continuous-time certification, no active full-window lifetime result, no R³ approximation, no new native Core run; no proof-ledger admission.
+
+Reproduce: extract local DRNAS_CORE_ANGLE12.zip, run OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python DRNAS_CORE_ANGLE12.py (NumPy/SciPy). Source SHA256 339fc5693c8cf033c6a55374e1849348a404a443f7a31c785517fd7d42de1b7b; full JSON 333bd9f8156a1c6cb616ced7b0061a0e154e81bb7adec4ee0f548e4b50ee6837. Archive includes both initializer dependencies and SHA256 manifest. This textual commit records the derivation and actual results; local code and raw JSON not uploaded here. Parallel NEAR17 high gamma values and adverse NEAR16 remain valid for their different diagnostics.
+Next: bound positive signed window impulse via simultaneous H,c,r dynamics without assuming fixed-sign g', and stress higher scales with identical Fourier coefficients, genuine positive full windows, independently varied initial families. Universal regularity UNKNOWN.
