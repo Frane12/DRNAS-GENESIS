@@ -152,3 +152,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 13.12.2026. · [CORE-COMPOSITE35](CORE-COMPOSITE35.md) — R3-33/34 + BRIDGE31/32 + SIGNED30 + GAMMA29/SHARP28: geometrijski mješoviti rad, ortogonalni rezidual i dualna apsorpcija, 4013 prozora i 14/39 dovoljnih spektralnih ulaza; A=.91 pri ν=.08, zasebno 80/160 strogih donorsko-spektralnih prozora. [Kod](../evidence/CORE-COMPOSITE35/composite35.py). Opći R³ OPEN.
 
 - 13.12.2026. · [CORE-COMPOSITE44](CORE-COMPOSITE44.md) — egzaktna vremenska koherencija i viskozna rezerva, donorska disipacija i kritična L³ norma; audit 9964 kandidatska prozora COMPOSITE43, bez novih DNS integracija. R³ OPEN.
+
+- 13.12.2026. · [TAIL30 — dvostruka visoka interakcija](TAIL30_TWO_HIGH.md) — egzaktni nestanak linearnog kanala pri rezu K/4, R³ ograda s visokom disipacijom, uvjetna trooktavna kontrakcija, 162 periodičke početne evaluacije; [reprodukcija](../evidence/TAIL30/check.py). R³ OPEN.
