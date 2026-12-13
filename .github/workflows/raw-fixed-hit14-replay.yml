@@ -1,0 +1,20 @@
+name: RAW FIXED-HIT14 scalar first-passage replay
+on:
+  push:
+    paths:
+      - 'research/navier_stokes/teorija_polja/evidence/RAW-FIXED-HIT14/first_hit_check.py'
+      - '.github/workflows/raw-fixed-hit14-replay.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact scalar ledger replay
+        run: |
+          cd research/navier_stokes/teorija_polja/evidence/RAW-FIXED-HIT14
+          python3 first_hit_check.py > replay.json
+          cat replay.json
+          python3 -c "import json; d=json.load(open('replay.json')); assert d['exact_scalar_fixtures']==5000 and d['omitted_premise_controls']==2 and d['scope']=='SCALAR_ONLY'; print('FIXED_HIT14_SCALAR_PASS')"
