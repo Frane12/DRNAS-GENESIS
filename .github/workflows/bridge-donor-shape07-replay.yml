@@ -1,0 +1,26 @@
+name: BRIDGE-DONOR-SHAPE07 exact geometry replay
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/bridge-donor-shape07-replay.yml'
+      - 'research/navier_stokes/teorija_polja/evidence/BRIDGE-DONOR-SHAPE07/check.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exact rational regression only (not native CORE or PDE certificate)
+        run: python research/navier_stokes/teorija_polja/evidence/BRIDGE-DONOR-SHAPE07/check.py --exact-only
+      - uses: actions/upload-artifact@v4
+        with:
+          name: donor-shape07-exact
+          path: research/navier_stokes/teorija_polja/evidence/BRIDGE-DONOR-SHAPE07/exact_result.json
+          if-no-files-found: error
