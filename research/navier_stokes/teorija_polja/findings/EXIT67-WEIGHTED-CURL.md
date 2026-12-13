@@ -1,0 +1,24 @@
+# EXIT67 — ponderirana rotacijska ograda prve korekcije
+
+13.12.2026. | Nastavak EXIT66 #411. Isti A=.2, nu=.08, T=2.4, tri Gaussova potencijala, centri, osi i širine. Nema novog DNS-a/native Core izvršenja. Javni zapis prema prethodnom odobrenju vlasnika. Opća regularnost i puni certifikat EXIT64 ostaju otvoreni.
+
+## Analitički most
+Neka e=d1−d1~, k·d1hat=0. Tada r²|ehat|²=|k×(d1hat−d1~hat)|²+|k·d1~hat|². Cauchy–Schwarz: chi0(e) <= sqrt(2*pi^(3/2)/sqrt(alpha)) ||exp(alpha*r²/2) r ehat||_2. Koristimo alpha=.1. W=k×d1hat=i∫ heat T(s,k) ds, T=k×G je polinom Gaussovih grupa EXIT63. Lerayev nazivnik nestaje; divergencija interpolanta ostaje u normi. Normu računamo kao ||W||²+||r d1~hat||²−2 Re<W,k×d1~hat>, s potpisanim križnim članovima.
+
+## Kvadratura
+24-točkasti Gauss u unutarnjem vremenu. Egzaktne čvorove i pozitivne težine definiraju korijeni Legendreova polinoma, disjunktni racionalni predznačni intervali i formula 2(1−x²)/(n² P_(n−1)(x)²). mpmath.iv na 65 znamenki potvrđuje znakove i udaljenost FP reprezentacije. Za kompleksni s u disku radijusa 2.4 oko t/2, L=b_i+b_j ima Re L>=1.232, Re efektivne širine B+2nu(t−s)>=.3, |Im c|<.2, |beta|<.76, |d|<1.41. Zbroj svih prefaktora puta polinom omeđen je r³+3r²; ponderirani L2 izvor <= exp(.4)(r³+3r²)exp(−.075r²), norma <1517<1e5. Cauchy rep za stupanj 47, q<=.5: pogreška vremenske kvadrature u L2 <3.411e−9.
+
+Prostorno: 32 ćelije širine .75 u svakoj osi, [-12,12], 20-točkasti Gauss po ćeliji. Uključeni svi prijelomi tent interpolanta. Pri kompleksnom nastavku jedne koordinate do radijusa četiri poluširine, |Im k_j|<=1.5. Ponderirana Gaussova suma W <332, ponderirana rotacija/divergencija interpolanta <634 (maksimalna nodalna magnituda <.01). Analitički nastavak kvadratnog integranda koristi f(z) conj(f(conj(z))); apsolutna ograda <1e8. Tenzorsko teleskopiranje i Cauchy rep 4^−40 daju apsolutnu pogrešku kvadrata norme <9.148e−12. Izvan kocke r>=12, W je omeđen 3(r³+3r²)exp(−r²/4), cijeli ponderirani rep <8.096e−16; korišten sigurniji budžet 1e−11.
+
+## Aritmetički uvjeti
+Separabilni Gram zbrojevi FP64. Intervalni parametri i koeficijenti (odstupanje reprezentacije <1e−14). Eksponencijala: 20. Taylorov polinom u z/256 i osam kvadriranja, |z|<=128; rep <1e−24. Uz standardnu IEEE binary64 aritmetiku, bez overflowa i smanjene preciznosti BLAS, gamma_n procjena za kompleksni Horner i kvadriranja daje relativni budžet 1e−10. Apsolutni budžet 1e−8 za svaki ponderirani jednodimenzionalni faktor, 1e−14 za koeficijente. Pogreške produkata prenose se teleskopiranjem u diskretnoj L2 normi. Gram/križni zbrojevi imaju dodatak 1e−8*(zbroj normi separabilnih članova)^2, pokriva standardne dot-produkte do 640 članova i zbrojeve do 2^20 članova. Aritmetički uvjetna ograda, ne formalna verifikacija IEEE hardvera, BLAS ni intervalnog backenda.
+
+Neovisna dijagnostika izvora: 3 vremena × 300 modova, max relativni defekt 6.41e−16. Ponovljeni EXIT66 adapter iz iste regeneracije polja: svih 20 panela, razlika objavljenih Bernsteinovih i normnih vrijednosti 0. Lokalni arhiv sadrži 105 hashova sirovih polja i pune skripte.
+
+## Uniformna ograda
+20 nenultih čvorova, dt=.12, maksimalna gornja pogreška na čvorovima .006901881905 (uključen dodatni 1e−9 za završnu konverziju). d1''=nu² r⁴ d1−nu r² NH+NH_t. Pozitivne Gram ograde EXIT65: chi²(NH)<=.433951166241, chi⁴(NH)<=5.626252228486; chi⁴(d1)<=T sup chi⁴(NH). NH_t=−2Q(H,H_t), chi0(NH_t)<=nu(chi1(H)chi2(H)+chi0(H)chi3(H)). Radijalni Gaussovi momenti toplinskog polja daju chi0(d1'')<=.610189882288. Linearna vremenska interpolacija ima ostatak dt²/8 puta tu ogradu, <=.001098341789. Ukupna uniformna gornja ograda <.008001 <.01. d1 premisa zatvorena uz navedene računske pretpostavke. H ograda ostaje iz EXIT66. Ograde d2,z,y još nisu dokazane.
+
+## Racionalni ponovni komparator
+Za svaki panel umjesto uniformne eps_H i eps_d1 upotrebljava se maksimum dviju krajnjih ograda + vremenski i nodalni budžet. S istim rekonstruiranim potpisanim stresom EXIT66, osnovnim K=.5, b=.0015, eta=.0001, a=nu−Kb−eta, računa se F i Gamma u racionalnim gornjim decimalama. X_new<=exp(dt Gamma)(X_old+int F). Uvjetno na eps(d2,z,y) = (.001,.0002,.0001) X_T <=.000431551. Za istodobno trostruke tolerancije (.003,.0006,.0003) X_T<=.001213081<.0015. Četverostruke ne prolaze (.001627092). Te tri premise su otvorene, ne zaključujemo puni X certifikat. Završna chi^-1(V(T)) također nije ograničena; ne tvrdimo raniji globalni izlaz. Ne koristi se periodička DNS pogreška kao gornja ograda. Javni replay je skalarni ponovni račun s panelnim ulazima; potpuni lokalni reprodukcijski ZIP je zaseban, nije učitan na GitHub. 
+
+Sljedeći cilj: potpisana kontrola miješanog izvora d2 preko točnog H i d1, bez troška zbroja normi pojedinih pogrešaka; nakon toga z,y. Za d2,z,y jednolika gornja ograda vlastitog ukupnog linearnog defekta u chi^-1, ako je dokazana, prenosi se množenjem 2 sqrt(T)/sqrt(2 e nu). Nema neovisne stručne recenzije ni main mergea.
