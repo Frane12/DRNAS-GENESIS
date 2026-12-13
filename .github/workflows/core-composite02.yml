@@ -37,11 +37,6 @@ jobs:
           s=Path("research/challenges/core_minimal06_memory.py").read_text()
           old='        for K in cuts:\n'
           assert s.count(old)==1
-          new='''        tail=np.max(np.abs(k),axis=0)>=n/4
-          d["tail_Z_fraction"]=inner(om*tail,om*tail)/(2*Z) if Z else 0
-          d["tail_Q_fraction"]=inner(om*tail,k2*om*tail)/Q if Q else 0
-      '''
-          # Indent generated lines consistently with diagnostic function.
           new='        tail=np.max(np.abs(k),axis=0)>=n/4\n        d["tail_Z_fraction"]=inner(om*tail,om*tail)/(2*Z) if Z else 0\n        d["tail_Q_fraction"]=inner(om*tail,k2*om*tail)/Q if Q else 0\n'
           Path("core_composite02.py").write_text(s.replace(old,new+old))
           PY
