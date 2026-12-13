@@ -67,3 +67,6 @@ Dokazni ledger [#153](https://github.com/Frane12/DRNAS-GENESIS/issues/153), istr
 
 ## COMPOSITE45 — integrirani viskozni kredit visokih modova
 [CORE-COMPOSITE45](findings/CORE-COMPOSITE45.md) spaja SCHUR21 s prozorskom memorijom COMPOSITE44 i odvojenim potpisanim deformacijskim doprinosom. 7 kratkih lokalnih integracija, 441 kandidatski prozor; nema nove native CORE provjere, intervalne certifikacije niti univerzalne premise. R³ OPEN.
+
+## COMPOSITE46 — modalna deformacijska ograda i pozitivna obnova
+[CORE-COMPOSITE46](findings/CORE-COMPOSITE46.md) daje težinsku Schurovu ogradu i eksplicitnu kontrolu s pozitivnim visokim impulsom, uz faznu negativnu kontrolu. Sedam lokalnih referentnih integracija, ne native CORE; bez pune viskozne vremenske certifikacije. R³ OPEN.
