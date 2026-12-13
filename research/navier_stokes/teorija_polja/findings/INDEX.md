@@ -146,3 +146,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 13.12.2026. · [GAMMA-R3-33](CORE-GAMMA-R3-33.md) — racionalna disipativna kontrola pogreške na R³, prijelaz u globalni mali podatak, 3366 prozora i 12/14 dovoljnih certifikata; toplinska referenca A=.30 i nesimetrične perturbacije, prvi Duhamelov član A=.26. [Kod](../evidence/CORE-GAMMA-R3-33/r3_33.py). Opći R³ OPEN.
 
 - 13.12.2026. · [GAMMA-R3-34](CORE-GAMMA-R3-34.md) — egzaktna geometrijska ograda Hessijana, puni homogeni H⁻¹ rezidual i viskozna apsorpcija; 20/27 dovoljnih globalnih certifikata, 11321 racionalni prozor, osnovni Gaussov vrtlog A=.38 pri ν=.08. [Kod](../evidence/CORE-GAMMA-R3-34/r3_34.py). Opći R³ OPEN.
+
+- 13.12.2026. · [CORE-COMPOSITE43](CORE-COMPOSITE43.md) — NEAR18–42 + SMOOTH10/NEAR11/SCHUR21/TAIL-POOL09, egzaktni potpisani impuls, apsolutni i relativni uvjet rekurzije kritičnog repa, sedam novih referentnih integracija i 36 preklapajućih punih prozora. Univerzalna R³ ograda OPEN.
