@@ -144,3 +144,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 13.12.2026. · [GAMMA-R3-32](CORE-GAMMA-R3-32.md) — a posteriori apsorpcija nelinearne pogreške ab<2πθ²ν² na R³, puni egzaktni Gaussov rezidual, globalni dovoljni certifikat posebne obitelji A≤.23 pri ν=.08; 44 racionalne evaluacije i 15 početnih glatko-filtriranih jetova; [kod](../evidence/CORE-GAMMA-R3-32/r3_32.py). Opći R³ OPEN.
 
 - 13.12.2026. · [GAMMA-R3-33](CORE-GAMMA-R3-33.md) — racionalna disipativna kontrola pogreške na R³, prijelaz u globalni mali podatak, 3366 prozora i 12/14 dovoljnih certifikata; toplinska referenca A=.30 i nesimetrične perturbacije, prvi Duhamelov član A=.26. [Kod](../evidence/CORE-GAMMA-R3-33/r3_33.py). Opći R³ OPEN.
+
+- 13.12.2026. · [GAMMA-R3-34](CORE-GAMMA-R3-34.md) — egzaktna geometrijska ograda Hessijana, puni homogeni H⁻¹ rezidual i viskozna apsorpcija; 20/27 dovoljnih globalnih certifikata, 11321 racionalni prozor, osnovni Gaussov vrtlog A=.38 pri ν=.08. [Kod](../evidence/CORE-GAMMA-R3-34/r3_34.py). Opći R³ OPEN.
