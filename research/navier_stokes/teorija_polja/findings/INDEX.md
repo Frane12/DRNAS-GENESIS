@@ -220,3 +220,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 13.12.2026. · [RAW-FEEDBACK41 — donor i normalizirana povratna sprega](RAW-FEEDBACK41.md) — egzaktna bilanca filtrirane zalihe, paralelni/ortogonalni povratni kvadrat, uvjetni lifetime; 7 periodičkih integracija/29 snimki, rafinirani protuprimjer univerzalnom padu. R³ OPEN.
 
 - 13.12.2026. · [RAW-PROJECTED42 — solenoidalni Schurov operator](RAW-PROJECTED42.md) — egzaktna kompresija na solenoidalni prostor, zajednički Cauchy po retku, 8713956 maskiranih parova i neodrezani rep; konstanta prijenosa L² pogreške 94.3372352822 → 53.146482133261. [Kod](../evidence/RAW-PROJECTED42/check.py) i [rezultati](../evidence/RAW-PROJECTED42/result.json). Bez novog vremenskog certifikata; R³ OPEN.
+
+- 13.12.2026. · [BRIDGE-FEEDBACK-COMPOSITION01 — donorska bilanca i kritični integral](BRIDGE-FEEDBACK-COMPOSITION01.md) — egzaktna kompozicija FEEDBACK41/BRIDGE04 preko svih K, racionalna raspodjela crossing disipacije, uvjetni kritični kriterij i audit 5 stvarnih CI sažetaka. Prostorna konvergencija visokih derivacija i R³ OPEN.
