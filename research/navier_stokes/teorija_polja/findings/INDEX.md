@@ -160,3 +160,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 13.12.2026. · [CORE-COMPOSITE36](CORE-COMPOSITE36.md) — dva razmaknuta Gaussova vrtloga oko okomitih osi, egzaktni križni Gaussovi momenti, puni dualni rezidual i SIGNED30 ulaz; 22 konfiguracije, 1143 racionalna prozora, 7 netrivijalnih ulaza i 2 početna prolaza. Zaseban analitički most prema COMPOSITE44/TAIL30 na certificiranom prefiksu. [Kod](../evidence/CORE-COMPOSITE36/composite36.py). Opći R³ OPEN.
 
 - 13.12.2026. · [CORE-COMPOSITE46](CORE-COMPOSITE46.md) — modalno težinska deformacijska ograda, analitička pozitivna kontrola visokog bloka, sedam novih lokalnih 3D integracija i 768 kandidatskih prozora. R³ OPEN.
+
+- 13.12.2026. · [CORE-COMPOSITE37](CORE-COMPOSITE37.md) — četiri egzaktna refleksijska sektora reziduala i puni križni Duhamelov član na R³; 24 konfiguracije, 1593 racionalna prozora, 14 dovoljnih ulaza; tri dodatne usporedbe roditeljske metode, opći Gaussovi momenti za pet geometrija (bez certifikata njihove pune evolucije). [Kod](../evidence/CORE-COMPOSITE37/composite37.py). Opći R³ OPEN.
