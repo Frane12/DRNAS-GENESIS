@@ -168,3 +168,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 13.12.2026. · [CORE-COMPOSITE38](CORE-COMPOSITE38.md) — opći potpisani Gaussov Gram za 2–4 vrtloga, 18 matrica na dvije širine; dva početna dovoljna SIGNED30 kriterija za generičke geometrije, tri perturbacijska trovr­tložna vremenska ulaza u 234 racionalna prozora. [Kod](../evidence/CORE-COMPOSITE38/gram38.py). Opći R³ OPEN.
 
 - 13.12.2026. · [CORE-COMPOSITE39](CORE-COMPOSITE39.md) — kontinuirana Bernstein–Gramova ograda šest normi izvora, 30 panela; puni generički prvi Picardov član na R³, šest konfiguracija s 120 prihvaćenih prozora do t=.1, uključujući amplitude ×1.3. Bez novog globalnog ulaza. [Kod](../evidence/CORE-COMPOSITE39/interval39.py). Opći R³ OPEN.
+
+- 13.12.2026. [CORE-COMPOSITE52 — sinteza 47–52, potpisani tok i iscrpljivanje donora](CORE-COMPOSITE52.md): egzaktni identiteti, uvjetni vremenski budžet, šest periodičkih integracija; R³ OPEN.
