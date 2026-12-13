@@ -287,3 +287,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 14.12.2026. · [RAW-FIXED-HIT14 — prvi prelazak na fiksnom rezu](RAW-FIXED-HIT14.md) — nužni neto impuls ≥(1−2ε)h bez pomične mobilnosti, uvjetni H¹ nastavak i asimptotska nužnost, šest novih T³ integracija do 48³, 264 cut-time provjere, 100 uzorkovanih hitova i 5000 egzaktnih skalarnih bilanci. Srednji impuls i R³ OPEN.
 
 - 14.12.2026. · [RAW-SIGNED-GEOMETRY15 — stroga parnost i dinamika proizvodnje vrtložnosti](RAW-SIGNED-GEOMETRY15.md) — egzaktni h' i P'=J+νK, obvezni u↔−u kontrolni par, kvartični parni izvor i potpisani viskozni kanal; 24 nove pune periodičke početne tangente, 7/12 suprotnih h', bez nove vremenske integracije. R³ OPEN.
+
+- 14.12.2026. · [RAW-PERMUTATION-BRIDGE16 — zajednički multiplikator i potpuna polarizacija](RAW-PERMUTATION-BRIDGE16.md) — egzaktni Betchovljev most P/J/K, S3/S4 i opća polarizacija, 5000 egzaktnih trijada, 12 punih periodičkih tangenti, četiri težine; [CORE osmerostruki CI audit](../../../.github/workflows/core-permutation-bridge16.yml) dodan, izvršenje još nepotvrđeno. R³ OPEN.
