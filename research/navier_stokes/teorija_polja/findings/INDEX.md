@@ -202,3 +202,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 13.12.2026. · [RAW-DYNAMIC36 — rigorozni vremenski prefiksi apsorpcije](RAW-DYNAMIC36.md) — stabilnost donjeg ruba spektra, puni početni NS rezidual i eksplicitna analitička lokalna egzistencija; četiri racionalna certifikata punog T³ PDE (.000459–.004906), bez visokofrekvencijskog odrezivanja. [Reprodukcija](../evidence/RAW-DYNAMIC36/check.py). Puni viskozni prozor i R³ OPEN.
 
 - 13.12.2026. · [CORE-MEMORY-CLOCK04](CORE-MEMORY-CLOCK04.md) — projicirana korelacija mješovitih interakcija, ljuskaste Cauchy ograde i stvarna spektralna disipacija; R³ OPEN.
+
+- 13.12.2026. · [CORE-MEMORY-CLOCK05](CORE-MEMORY-CLOCK05.md) — sinteza modalne korelacije, predznačene vremenske memorije, punog viskoznog ostatka i energetskog sata; R³ OPEN.
