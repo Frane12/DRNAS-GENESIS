@@ -1,4 +1,8 @@
-# Kontrolna točka — 12.12.2026.
+# Kontrolna točka — 13.12.2026.
+
+## 13.12.2026. · CORE-RENEWAL-4-8-16
+
+[Ponovno napajanje repa na skalama 4, 8 i 16](findings/CORE-RENEWAL-4-8-16.md) · [podaci i provjera](evidence/CORE-RENEWAL-4-8-16/manifest.json). U osam periodičkih proračuna skalirani potpisani rad opada na oba prijelaza u svih 278 nizova s punim prozorima. Zajedno s kraćim prozorima pregledano je 5 170 preklapajućih nizova. CORE je provjerio 16 diskretnih odluka. Na R³ ispitane su samo početne ograde deformacije. Jednolika kontrola u vremenu ostaje otvorena. Sljedeća provjera treba obuhvatiti unaprijed napunjen rep.
 
 ## Teorija polja fluida 3.0
 

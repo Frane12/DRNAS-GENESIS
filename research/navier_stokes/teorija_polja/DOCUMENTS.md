@@ -98,3 +98,7 @@ Svi ZIP-ovi ponovno provjereni CRC PASS, lokalni audit programi izlaz 0. Broj st
 
 ## Tekstualna dopuna PACKET-MIN11–13 — 12.12.2026.
 [Integrirani audit](findings/PACKET-MIN11-13-INTEGRATED-AUDIT.md) i [manifest CI artefakata](evidence/PACKET-MIN11-13/audit.json): exact-head izvori i GitHub digest metadata, ZIP bajtovi nisu preuzeti ni lokalno verificirani. Ova dopuna nije novi PDF; referentni 2.9 EXIT04 ostaje neizmijenjen i njegova postojeća hash vrijednost ostaje važeća.
+
+## 13.12.2026. · CORE-RENEWAL-4-8-16
+
+[Ponovno napajanje repa na skalama 4, 8 i 16](findings/CORE-RENEWAL-4-8-16.md) dopunjuje izdanje 3.0. [Arhiva s kodom i certifikatima](evidence/CORE-RENEWAL-4-8-16/DRNAS_CORE_ponovno_napajanje.zip) · [Tablica](evidence/CORE-RENEWAL-4-8-16/result.csv) · [podaci i provjera](evidence/CORE-RENEWAL-4-8-16/manifest.json). Glavni PDF ostaje neizmijenjen.

@@ -1,0 +1,90 @@
+{
+  "id": "CORE-RENEWAL-4-8-16",
+  "date": "2026-12-13",
+  "base_main": "30c917ea2c7b600defad76b645c9289183597a69",
+  "scope": "Unforced periodic 3D NSE, finite numerical trajectories and discrete window comparisons. Separate initial strain bounds on R3.",
+  "pdf_reference": {
+    "file": "DRNAS_Teorija_polja_fluida_3_0.pdf",
+    "pages": 120,
+    "bytes": 2936350,
+    "sha256": "453d16958bd21bcb5a561d598d3acd528accf1f6ede0fe65727d6cf27d503f78",
+    "git_blob": "912cb5f9ecb5e0face15050e553f2b2f52be0f04",
+    "modified": false
+  },
+  "archive": {
+    "file": "DRNAS_CORE_ponovno_napajanje.zip",
+    "sha256": "b9de920efb6de7c892a1fd05b9c9403511feb94e60fda1f60845c71064c057a8",
+    "git_blob": "c5532a73318541ec933507795a980548be16c29f",
+    "bytes": 889867,
+    "files_in_sha256sums": 251
+  },
+  "summary": {
+    "file": "result.csv",
+    "sha256": "2d59fe5c930b123d951e8f8fed78315cc8d82bed1091f6a40a4bf48eec7a6afb"
+  },
+  "verification": {
+    "file": "verify.py",
+    "sha256": "9fec53f24c27da73800ae1765e8c3e73e32ec68a46856f6188b68e9b71799c70",
+    "implementation": "Independent Simpson sums from stored fluxes plus comparison with discrete decisions"
+  },
+  "periodic": {
+    "grids": [
+      48,
+      64,
+      80
+    ],
+    "viscosity": [
+      0.2,
+      0.4
+    ],
+    "seeds": [
+      17,
+      93
+    ],
+    "runs": 8,
+    "cutoffs": [
+      4,
+      8,
+      16
+    ],
+    "window_fraction": [
+      0.2,
+      0.4,
+      0.6,
+      0.8,
+      1
+    ],
+    "chains": [
+      1790,
+      1412,
+      1034,
+      656,
+      278
+    ],
+    "strictly_decreasing_positive": 5170,
+    "overlapping": true,
+    "initial_tail_above_or_at_4": 0,
+    "fields_archived": false
+  },
+  "native_core": {
+    "version": "0.1.2",
+    "mode": "local",
+    "git_blob": "809eafa152e3099e3b4a191a49e0ac041a810762",
+    "check_rup_blob": "c937a8931c98c67b02a5f28a39d0ca3af5ff6d03",
+    "scope": "CNF on 278 full-length discrete chains across 8 runs",
+    "positive_sat": 8,
+    "nondecreasing_positive_unsat": 8,
+    "decisions_reverified": 16
+  },
+  "R3": {
+    "module": "R3-STRAIN-TAIL16",
+    "source": "caf7cc66cadb8f38f200778c413c341d4a1d4da1",
+    "scope": "initial data only",
+    "admitted": 34,
+    "refuted": 8,
+    "unknown": 18,
+    "time_uniform_tail": "UNKNOWN"
+  },
+  "universal_regularity": "UNKNOWN",
+  "proof_memory_promotion": false
+}
