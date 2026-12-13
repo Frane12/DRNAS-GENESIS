@@ -1,0 +1,82 @@
+name: CORE-COMPOSITE01 energy-clock audit
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/core-composite01.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+jobs:
+  dns:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {n: 32, seed: -8125, nu: 0.002, dt: 0.005, T: 4.0, tag: reverse32}
+          - {n: 48, seed: -8125, nu: 0.002, dt: 0.005, T: 4.0, tag: reverse48}
+          - {n: 48, seed: -8125, nu: 0.002, dt: 0.0025, T: 4.0, tag: reverse48fine}
+          - {n: 48, seed: 8125, nu: 0.002, dt: 0.005, T: 4.0, tag: forward48}
+          - {n: 48, seed: 19373, nu: 0.01, dt: 0.005, T: 4.0, tag: holdout48}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5
+      - name: Full periodic Galerkin evolution
+        run: python research/challenges/core_minimal06_memory.py --n ${{ matrix.n }} --seed ${{ matrix.seed }} --nu ${{ matrix.nu }} --dt ${{ matrix.dt }} --T ${{ matrix.T }} --out evidence
+      - name: Composite and geometry-weighted energy clock
+        run: |
+          python - <<'PY'
+          import json, numpy as np
+          from pathlib import Path
+          s=json.load(open("evidence/summary.json"))
+          r=json.load(open("evidence/trace.json"))
+          nu=s["nu"]; t=np.array([v["t"] for v in r])
+          E=np.array([v["E"] for v in r]); Z=np.array([v["Z"] for v in r])
+          def arr(j,k): return np.array([v["cuts"][j][k] for v in r],dtype=float)
+          P=arr(0,"mixed")+arr(0,"P3")
+          Q=(arr(0,"D")+arr(0,"Dlow"))/nu
+          R=Z/E; V=Q/(2*E)-R**2
+          dZ=P-nu*Q; dR=P/E-2*nu*V
+          A=np.maximum(dZ,0)/Z**2
+          def integ(x): return float(np.trapezoid(x,x=t))
+          def prefix(x): return np.r_[0,np.cumsum(np.diff(t)*(x[1:]+x[:-1])/2)]
+          def err(x,y): return float(np.max(np.abs(x-y)))
+          out={"scope":"sampled periodic Galerkin only; no R3 or interval certificate",
+               "n":s["n"],"seed":s["seed"],"nu":nu,"dt":s["dt"],"T":s["T"],
+               "E0":float(E[0]),"Efinal":float(E[-1]),"Zmax":float(max(Z)),
+               "Rmax":float(max(R)),"Vmin":float(min(V)),"Amax_sampled":float(max(A)),
+               "A_energy_cost":integ(A*Z),"logZ_growth":float(np.log(Z[-1]/Z[0])),
+               "energy_prefix_defect":err(E-E[0],prefix(-2*nu*Z)),
+               "logZ_prefix_defect":err(np.log(Z/Z[0]),prefix(dZ/Z)),
+               "R_prefix_defect":err(R-R[0],prefix(dR)),
+               "cuts":[]}
+          for j,c in enumerate(s["cuts"]):
+              g=np.nan_to_num(arr(j,"gamma"),nan=0.0); gp=np.maximum(g,0)**4
+              ZH=arr(j,"ZH"); J=arr(j,"N")-arr(j,"P3")
+              clock=integ(gp*Z)
+              stieltjes=float(np.sum((gp[1:]+gp[:-1])/2*(-np.diff(E)))/(2*nu))
+              out["cuts"].append({"K":c["K"],"D_gamma":clock,"energy_clock":stieltjes,
+                  "clock_defect":abs(clock-stieltjes),"gamma_absmax":float(max(abs(g))),
+                  "ZHmax":float(max(ZH)),"J_abs_budget":integ(abs(J)),
+                  "J_signed_budget":integ(J),"HHH_positive_budget":integ(np.maximum(arr(j,"R3"),0)),
+                  "ZH_prefix_defect":err(ZH-ZH[0],prefix(arr(j,"R3")+J))})
+          assert out["Vmin"]>=-1e-8
+          assert all(c["gamma_absmax"]<=1+1e-10 for c in out["cuts"])
+          Path("evidence/composite.json").write_text(json.dumps(out,indent=2))
+          print(json.dumps(out,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: composite01-${{ matrix.tag }}
+          path: evidence/
