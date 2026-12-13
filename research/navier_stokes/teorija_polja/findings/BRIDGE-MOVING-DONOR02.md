@@ -6,9 +6,9 @@ Zadržati fiksnoskalne filtre i bilance iz COMPOSITION01: Q=K/4, H_high=18K/5, V
 Neka dε(r)=radijalna spektralna energetska mjera (pushforward |û|²dξ/2 pod r=|ξ|), dα=r dε. BRIDGE09/10 kvantil H(k,t)=∫w dα, w=r²/(r²+k²), mobility ℓ=∫w(1−w)dα/H kada H>0, B_H=∫r²w dα. Jensen daje B_H≥k²H(1/ℓ−1). Ako H=0 na nenultom k i nema nulte energije, u=0; ne dijeliti nulom.
 
 Za x=k/r, L(s) kao funkcija s=K/r iznosi:
-0 za s<1/2; 4/3−1/(3s²) za 1/2≤s≤1; 11/12+1/(12s²) za 1≤s≤2; 15/16 za 2≤s≤4; 0 za s>4. Granice pojedinačnih točaka ne utječu na integral. S(x)=∫_x^4 L(s) ds (nula za x≥4). Egzaktno ℳA=∫S(k/r)dα, S(0)=19/6. Budući da 0≤L≤15/16, S(x)≤(15/16)(4−x)_+. Maksimum (15/16)(4−x)(1+x²) na [0,4] je 125/18+65√13/72 =10.19945601257, postignut pri x=(4+√13)/3>2, gdje L=15/16 na cijelom preostalom integralu; dakle i stvarni S ima isti optimalni radijalni koeficijent. Racionalna sigurna ograda <41/4=10.25 (√13<361/100). Tako
+0 za s<1/2; 4/3−1/(3s²) za 1/2≤s≤1; 11/12+1/(12s²) za 1≤s≤2; 15/16 za 2≤s≤4; 0 za s>4. Granice pojedinačnih točaka ne utječu na integral. S(x)=∫_x^4 L(s) ds (nula za x≥4). Egzaktno ℳA=∫S(k/r)dα, S(0)=19/6. Ispravak u BRIDGE-MOVING-RENEWAL03: 0≤L≤1, L(1)=1; prethodna tvrdnja 0≤L≤15/16 u cijelom pojasu bila je netočna. Za x≤1/2 vrijedi S(x)(1+x²)≤95/24. Za 1/2≤x≤2, S(x)≤31/8−x jer L≤1 do 2 i L=15/16 od 2 do 4; (31/8−x)(1+x²) raste na tom intervalu (derivacija −1+(31/4)x−3x²>0), pa je maksimum 75/8. Za 2≤x≤4 vrijedi egzaktno S(x)=(15/16)(4−x), čiji ponderirani maksimum je 125/18+65√13/72 =10.19945601257, pri x=(4+√13)/3>2. Izvorna konačna ograda 41/4 ostaje valjana, sada s ispravnim dokazom. Racionalna sigurna ograda <41/4=10.25 (√13<361/100). Tako
 ℳA(k,t)≤(41/4)H(k,t).
-Također k A_k=∫x L(x)dα≤(255/4) H(k,t), jer x(1+x²)≤68 za 0≤x≤4. Vrijedi za R³ fizičke norme i zasebno normalizirane T³ s istim Fourierovim ponderima; ne poistovjetiti brojčane norme domena.
+Također k A_k=∫x L(x)dα≤(255/4) H(k,t), jer za x≤2 vrijedi L≤1 i x(1+x²)≤10, a za 2≤x≤4 vrijedi L=15/16 i x(1+x²)≤68. Vrijedi za R³ fizičke norme i zasebno normalizirane T³ s istim Fourierovim ponderima; ne poistovjetiti brojčane norme domena.
 
 ## 2. Donorska bilanca na pomičnoj granici
 Za apsolutno kontinuiranu k(t)>0, uz regularnost potrebnu za Leibniz/Fubini (a.e. kod oštrih rezova), egzaktno
