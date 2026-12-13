@@ -1,0 +1,36 @@
+name: CORE NEAR38 native pressure-feedback audit
+on:
+  pull_request:
+    paths:
+      - 'research/navier_stokes/teorija_polja/evidence/CORE-NEAR38-FEEDBACK/**'
+      - '.github/workflows/core-near38-feedback.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y libssl-dev libboost-dev
+      - run: python -m pip install -r runtime/requirements.txt
+      - run: bash runtime/core/build.sh
+      - name: Native conditional feedback and negative-control implications
+        env:
+          PYTHONPATH: runtime/core
+        run: python research/navier_stokes/teorija_polja/evidence/CORE-NEAR38-FEEDBACK/native_audit.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: core-near38-feedback-native
+          path: |
+            near38_native_state/
+            near38_native_results.json
+          if-no-files-found: warn
