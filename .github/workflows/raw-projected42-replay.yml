@@ -1,0 +1,54 @@
+name: RAW-PROJECTED42 exact Schur geometry replay
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/raw-projected42-replay.yml'
+      - 'research/navier_stokes/teorija_polja/evidence/RAW-PROJECTED42/check.py'
+      - 'research/navier_stokes/teorija_polja/evidence/RAW-PROJECTED42/result.json'
+permissions:
+  contents: read
+concurrency:
+  group: raw-projected42-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  exact_geometry:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5
+      - name: Replay integer geometry and compare frozen exact fields
+        working-directory: research/navier_stokes/teorija_polja/evidence/RAW-PROJECTED42
+        run: |
+          set -euo pipefail
+          cp result.json expected.json
+          python check.py
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          expected=json.loads(Path('expected.json').read_text())
+          got=json.loads(Path('result.json').read_text())
+          assert expected.keys()==got.keys()
+          for k,v in expected.items():
+              if k!='max_numerical_slack':
+                  assert got[k]==v,(k,got[k],v)
+          assert got['max_numerical_slack']<=1e-12
+          print('RAW_PROJECTED42_EXACT_FIELDS_PASS; geometry only; no PDE or R3 regularity certificate')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw-projected42-geometry
+          path: research/navier_stokes/teorija_polja/evidence/RAW-PROJECTED42/result.json
+          if-no-files-found: warn
+          retention-days: 30
