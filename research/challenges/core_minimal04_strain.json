@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "action": "execute",
+  "user_message": "P0 MINIMAL04: filtered strain eigenvalue and signed forcing",
+  "summary": "Formal conditional eigenvalue budget and negative controls.",
+  "assumptions": [
+    "L is material derivative of a simple middle eigenvalue; a,b,c,d are signed self, pressure, viscosity and interscale contractions in common units. L=a+b+c+d. m nonnegative margin. No universal sign assumption."
+  ],
+  "task": {
+    "kind": "research_campaign",
+    "objective": "Separate conditional decay from missing pressure and interscale bounds.",
+    "premises": [
+      {
+        "a": {
+          "L": 1,
+          "a": -1,
+          "b": -1,
+          "c": -1,
+          "d": -1
+        },
+        "sense": "=",
+        "b": 0
+      },
+      {
+        "a": {
+          "m": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "a": 1,
+          "c": 1,
+          "m": 1
+        },
+        "sense": "<=",
+        "b": 0
+      }
+    ],
+    "obligations": [
+      {
+        "id": "combined_pressure_stress_bound",
+        "after": {},
+        "conclusion": {
+          "a": {
+            "L": 1,
+            "m": 1,
+            "b": -1,
+            "d": -1
+          },
+          "sense": "<=",
+          "b": 0
+        }
+      },
+      {
+        "id": "decay_without_pressure_stress",
+        "after": {},
+        "conclusion": {
+          "a": {
+            "L": 1
+          },
+          "sense": "<=",
+          "b": 0
+        }
+      },
+      {
+        "id": "R3_cumulative_geometry",
+        "after": {
+          "combined_pressure_stress_bound": "IMPLICATION_PROVED",
+          "decay_without_pressure_stress": "IMPLICATION_REFUTED"
+        },
+        "question": "Prove an a priori signed time integral estimate for the weighted middle eigenvalue using full filtered pressure and interscale contributions, or cubic invariant evolution across degeneracies. The self-plus-viscous premise is conditional, not universal; no global regularity admission."
+      }
+    ]
+  }
+}
