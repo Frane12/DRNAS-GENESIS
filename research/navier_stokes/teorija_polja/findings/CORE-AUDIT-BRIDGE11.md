@@ -119,7 +119,7 @@ Priložena kopija RAW_DYNAMIC36 ima 453 stranice, SHA256 9e5b0c87685307c46702c25
 
 Postojeći RAW-DYNAMIC36 checker iz Git bloba cff64b91ee201dce6c1f3344efc88cc857ce949f ponovno je izvršen racionalnom aritmetikom: 6976 pozitivnih LDL pivota, μ₀=2107/64000,C_K=7837/8 te četiri ista prefiksa .000459,.001055,.002188,.004906. Najmanji pivot 55/1536 nije donja svojstvena granica. Ti su rezultati posebni periodički prefiksi uz konkretne premise; nova negativna RAW rezerva u drugom režimu ne opovrgava ih.
 
-PDF završava na DYNAMIC36 i ne uključuje BRIDGE08–10, PROJECTED42, COMPOSITION01 ni nove DNS kampanje. PROJECTED42 daje manju dovoljnu konstantu 94.3372352822→53.146482133261 (43.6633%), ali time nije automatski produljen nijedan vremenski certifikat. Nova zasebna PDF dopuna ovog audita (6 stranica, presjek 22:23) opisuje aktualni presjek i ispravak; izvorna duga datoteka ostaje povijesna verzija.
+PDF završava na DYNAMIC36 i ne uključuje BRIDGE08–10, PROJECTED42, COMPOSITION01 ni nove DNS kampanje. PROJECTED42 daje manju dovoljnu konstantu 94.3372352822→53.146482133261 (43.6633%), ali time nije automatski produljen nijedan vremenski certifikat. Nova zasebna PDF dopuna ovog audita (osnovnih 6 stranica s presjekom 22:23 i naknadna sedma stranica s presjekom 22:33) opisuje aktualni presjek i ispravak; izvorna duga datoteka ostaje povijesna verzija.
 
 ## 6. Paralelne dopune nakon osnovnog presjeka
 
@@ -132,3 +132,19 @@ Evidencija uključuje izvorne JSON sažetke26 jobova (smoke sadrži dva sažetka
 Prioritet je završiti čitanje već aktivnih profinjenih lokaliziranih poslova, a zatim zadržati samo prostorno i vremenski stabilne signed radove. Za globalni most nedostaje a priori kontrola integralnog F_p ili dokaz pravodobnog ulaska C≤h. Ni opadanje E, ni egzaktna redistribucijska bilanca, ni poboljšana lokalna konstanta to sami ne daju.
 
 Izvori: [BRIDGE07](https://github.com/Frane12/DRNAS-GENESIS/actions/runs/49163148495), [LOCAL-DONOR01](https://github.com/Frane12/DRNAS-GENESIS/actions/runs/49163093221), [LOCAL-DONOR02](https://github.com/Frane12/DRNAS-GENESIS/actions/runs/49164207968), [UNIFIED01](https://github.com/Frane12/DRNAS-GENESIS/actions/runs/49165229304), [CONCENTRATION02](https://github.com/Frane12/DRNAS-GENESIS/actions/runs/49162247067), izvorni nalazi BRIDGE08–10/RAW-SCHUR35/DYNAMIC36/PROJECTED42/BRIDGE-FEEDBACK-COMPOSITION01 u istoj mapi. Kod, točni podaci i manifest: [evidence/CORE-AUDIT-BRIDGE11](../evidence/CORE-AUDIT-BRIDGE11/README.md).
+
+## Dopuna 13.12.2026. u 22:33:18 Europe/Zagreb — LOCAL-DONOR02 sada 4/6
+
+Ovo ažuriranje ne mijenja ranije vremenski označene presjeke. Naknadno su dovršeni job151239850457 (128³, sign+, dt=.0003125) i job151239850505 (192³, sign−, dt=.000625). Pozitivni 192³ i 256³ pri ovoj provjeri još rade. Sva četiri dovršena posla imaju tail_screen_pass=false. Izvorni novi sažeci i izračuni usporedbe: [donor02_update_2233.json](../evidence/CORE-AUDIT-BRIDGE11/donor02_update_2233.json).
+
+| Isti podatak 128³,+,ν=.002,T=.08 | dt=.000625 | dt=.0003125 | Promjena prema finijem |
+|---|---:|---:|---:|
+| završni M | 1.1647370812635867 | 1.1645025112239686 | .0201434% |
+| max P_K4, u oba slučaja t=.005 | .11074857690201817 | .11072591232883283 | .0204691% |
+| memory replay error | .0009319500264608482 | .00002909285017937968 | oko32 puta manje |
+
+Finiji slučaj i dalje doseže max tailB=.7994827562070743 i max tailQ=.8543006961606062. Rani K4 pozitivan rad ostaje u finijim uzorcima t=.0034375–.0065625, uz dodatne uzorke zbog dvostruko manjeg dt; broj uzoraka nije broj neovisnih događaja. Dokazano je bolje vremensko slaganje navedenih opažanja na N128, ne prostorna razlučivost cijelog prozora.
+
+Obrnuti znak na 192³ daje M_final=1.3161997305885618, max P_K4=.10600537173937846, max P_K6=−.05190483605618386; K6 nema pozitivnih uzoraka. Max tailB=.78024484830598, max tailQ=.838936487561271, memory replay error=.012294356626697311. Ovaj obrnuti početni podatak nije prostorno profinjenje pozitivnog N128 podatka. Njegov rezultat ne zatvara postojeći prostorni test.
+
+Izvori: [128³ fine](https://github.com/Frane12/DRNAS-GENESIS/actions/runs/49164207968/job/151239850457), [192³ reverse](https://github.com/Frane12/DRNAS-GENESIS/actions/runs/49164207968/job/151239850505). Nema novog izvođenja simulacije u ovom auditu.

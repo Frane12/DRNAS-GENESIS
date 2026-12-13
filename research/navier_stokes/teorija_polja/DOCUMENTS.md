@@ -124,3 +124,10 @@ Lokalni izvor PDF-a: 68119 bajtova, SHA256 078bc8e2e5f1bd57eb861be880618cd99a44a
 
 
 Konačna spremljena PDF reprezentacija: 93090 bajtova, SHA256 686e166f439b240573b28185237b80da13d2cff6ce2c3bfd613bc4ef96b8ba12; svih šest tekstova i rasteriziranih stranica identično lokalnom izvoru. Binarna razlika je u PDF reprezentaciji, ne u sadržaju stranica.
+
+
+### CORE-AUDIT-BRIDGE11 — aktualna revizija 1, dopuna 22:33
+
+Isti audit PDF sada ima **7 stranica**: prethodnih šest stranica ostalo je tekstualno i pikselno identično, a sedma dodaje nove LOCAL-DONOR02 rezultate (4/6 završeno) i izoliranu vremensku usporedbu na128³. Verzija0 opisana iznad ostaje povijesni presjek; aktualna verzija1 koristi isti stabilni identitet dokumenta.
+
+Lokalni izvor revizije1:114189 bajtova, SHA256 0a15533b2bcc3c1d56abac704a81cf06fafd19d82caab7a81b23ac1ab296b58f. Potvrda spremanja ima veličinu139156 bajtova za spremljenu PDF reprezentaciju; nema tvrdnje o binarnoj identičnosti te reprezentacije s lokalnim izvorom. Manifest čuva obje veličine. Binarni GitHub upload nije izvršen.

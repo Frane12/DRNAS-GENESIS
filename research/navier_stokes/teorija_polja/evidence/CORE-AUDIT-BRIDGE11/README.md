@@ -36,3 +36,8 @@ Za RAW-DYNAMIC36 racionalnu provjeru koristiti izvorni `../RAW-DYNAMIC36/check.p
 ## Status dokaza
 
 Prolaz CI, prolaz empirijskog repa, slaganje mreža i rigorozni intervalni dokaz različite su provjere. `hstar=C(0)/4` iz UNIFIED01 nije potvrđen viskozno mali prag BRIDGE08–10. Novije lokalne tablice u RAW-LEAK-CLOCK-COMPOSITION01 ovim auditom nisu neovisno reproducirane. Nije promijenjena dokazna memorija, workflow niti raspored.
+
+
+## Naknadni presjek 22:33
+
+`donor02_update_2233.json` sadrži dva nova izvorna sažetka: job151239850457 (128³ s finijim dt) i job151239850505 (192³ s obrnutim znakom). LOCAL-DONOR02 pri ovom presjeku ima4/6 završeno; oba nova screen=false. Izvorni `job_summaries.json` ostaje raniji presjek26jobova; nova dva su u dodatku, ukupno28 različitih pregledanih jobova ovih četiriju kampanja. PDF je verzija1 sa7stranica. Nema nove DNS.

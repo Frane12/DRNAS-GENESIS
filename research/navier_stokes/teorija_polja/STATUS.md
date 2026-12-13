@@ -1,5 +1,8 @@
 # Kontrolna točka — 13.12.2026.
 
+
+**Dopuna 13.12.2026. u 22:33 Europe/Zagreb:** LOCAL-DONOR02 sada 4/6; preostali pozitivni 192³ i 256³ još rade. N128 uz samo prepolovljen dt daje razliku završnog M .0201434% i ranog max P_K4 .0204691%; svi dovršeni testovi i dalje padaju empirijski tail screen. Obrnuti 192³ nije profinjenje pozitivnog N128 podatka. [Novi sažeci i usporedba](evidence/CORE-AUDIT-BRIDGE11/donor02_update_2233.json), [tumačenje](findings/CORE-AUDIT-BRIDGE11.md#dopuna-13122026-u-223318-europezagreb--local-donor02-sada-46). PDF audit ima 7 stranica; izvornik RAW_DYNAMIC36 nije mijenjan.
+
 ## 13.12.2026. · CORE-AUDIT-BRIDGE11 — aktualna revizija
 
 [Ciljani audit](findings/CORE-AUDIT-BRIDGE11.md) · [Podaci i offline reprodukcija](evidence/CORE-AUDIT-BRIDGE11/README.md).
