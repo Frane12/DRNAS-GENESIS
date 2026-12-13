@@ -79,3 +79,6 @@ Dokazni ledger [#153](https://github.com/Frane12/DRNAS-GENESIS/issues/153), istr
 
 ## COMPOSITE55–56 / MINIMAL P0 — dinamika i provjera kampanja
 [Objedinjeni nalaz](findings/CORE-COMPOSITE55-56-MINIMAL-P0.md): egzaktni izvodi zakrivljenosti, lokalni numerički obrat, audit svih sedam CI poslova, RAW-FRACTION33 i LIFETIME31 negativne kontrole. R³ OPEN.
+
+## MINIMAL02–04 — minimalni sustav i potpisana geometrijska kompenzacija (13.12.2026.)
+[MINIMAL02](findings/CORE-MINIMAL02.md) izdvaja visokofrekvencijsko samorastezanje; [MINIMAL03](findings/CORE-MINIMAL03.md) daje Betchovljev geometrijski identitet; [MINIMAL04](findings/CORE-MINIMAL04.md) daje evoluciju filtrirane deformacije. [Integrirana dopuna kompenzacije](findings/CORE-MINIMAL04-COMPENSATION.md) uvodi Θ_K i egzaktni vremenski ponderirani most do potpisanog HHH budžeta. Četiri periodička DNS, 12 skalnih dijagnostika, bez prostorne konvergencije i bez univerzalne premise. R³ OPEN; glavni PDF nije izmijenjen.
