@@ -1,0 +1,115 @@
+name: CORE-LOCAL-DONOR02 critical-window high-resolution donor audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/core-local-donor02.yml'
+permissions:
+  contents: read
+jobs:
+  dns:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {n: 96, dt: 0.000625, sign: 1, nu: 0.002}
+          - {n: 128, dt: 0.000625, sign: 1, nu: 0.002}
+          - {n: 128, dt: 0.0003125, sign: 1, nu: 0.002}
+          - {n: 192, dt: 0.000625, sign: 1, nu: 0.002}
+          - {n: 256, dt: 0.000625, sign: 1, nu: 0.002}
+          - {n: 192, dt: 0.000625, sign: -1, nu: 0.002}
+    env:
+      OMP_NUM_THREADS: 1
+      OPENBLAS_NUM_THREADS: 1
+      N: ${{ matrix.n }}
+      DT: ${{ matrix.dt }}
+      SIGN: ${{ matrix.sign }}
+      NU: ${{ matrix.nu }}
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 scipy
+      - name: Full NS donor and signed feedback audit
+        run: |
+          mkdir -p evidence
+          python - <<'PY'
+          import numpy as np, os, json
+          from scipy.fft import rfftn,irfftn,fftfreq,rfftfreq
+          n=int(os.environ['N']); dt=float(os.environ['DT']); sign=int(os.environ['SIGN']); nu=float(os.environ['NU'])
+          T=.08; steps=round(T/dt); sample=1
+          axes=(-3,-2,-1)
+          k=np.array(np.broadcast_arrays(np.rint(fftfreq(n,1/n))[:,None,None],np.rint(fftfreq(n,1/n))[None,:,None],np.rint(rfftfreq(n,1/n))[None,None,:]))
+          r2=np.sum(k*k,axis=0); r=np.sqrt(r2); safe=np.where(r2>0,r2,1.)
+          mask=np.all(3*np.abs(k)<n,axis=0)&(r2>0); edge=np.max(np.abs(k),axis=0)>=n/4
+          wt=np.ones(n//2+1); wt[1:-1]=2
+          def fft(u): return rfftn(u,axes=axes,norm='forward',workers=1)
+          def phys(u): return irfftn(u,s=(n,n,n),axes=axes,norm='forward',workers=1)
+          def cross(a,b): return np.stack((a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]))
+          def curl(u): return 1j*cross(k,u)
+          def proj(u): return (u-k*np.sum(k*u,axis=0)/safe)*mask
+          def inner(a,b,w=1): return float(np.sum(np.real(np.conj(a)*b)*w*wt))
+          def nl(u): return proj(fft(cross(phys(u),phys(curl(u)))))
+          def rhs(u): return nl(u)-nu*r2*u
+          # Identical finite modal initial profile to BRIDGE05 localized branch.
+          a=np.array([1.,-.7,.4])[:,None,None,None]; b=np.array([.3,1.,-.5])[:,None,None,None]
+          band=np.all(np.abs(k)<16,axis=0); phase=np.exp(-1j*(.45*k[0]+.3*k[1]-.2*k[2]))
+          u=proj(curl(a*np.exp(-r2/60)*band)+curl(b*np.exp(-r2/42)*band*phase))
+          u*=sign/np.sqrt(.5*inner(u,u)); del a,b,phase,band
+          cuts=[]
+          for K in (4.,6.):
+              V=np.clip((r2/K**2-1)/3,0,1)-np.clip((4*r2/K**2-1)/3,0,1)/16
+              L=(15/16-V)*(r>=K/4); R=(r2-19*K*K/16)*V
+              assert L.min()>=-1e-14 and R.min()>=-1e-14
+              cuts.append((K,V,L,R))
+          def diag(u,t):
+              N=nl(u); du=N-nu*r2*u
+              E=.5*inner(u,u); A=.5*inner(u,u,r); Z=.5*inner(u,u,r2); B=.5*inner(u,u,r2*r); Q=inner(u,u,r2*r2)
+              Pcrit=inner(u,N,r); gamma=(Pcrit-149*nu*B/84)/(Z*A); Dcrit=19*nu/84*(B/A-Z/E)
+              row=dict(t=t,E=E,A=A,Z=Z,B=B,Q=Q,Gamma=gamma,Dcrit=Dcrit,source=gamma*Z-Dcrit,tailB=.5*inner(u,u,r2*r*edge)/B,tailQ=inner(u,u,r2*r2*edge)/Q,energy_defect=inner(u,N),cuts=[])
+              for K,V,L,R in cuts:
+                  b=u*(r>=K/4); c=b*(r<18*K/5); hz=b*(r>=8*K/5)
+                  nb=nl(b); nc=nl(c); g=nb-nc
+                  J=-inner(u,g,L); Jcheck=inner(b,nb,V)-inner(c,nc,V)
+                  d=nu*inner(hz,hz,R); P=J-d
+                  del nb,nc,b,c,hz
+                  Ad=.5*inner(u,u,L); I=inner(u,du-g,L); Adot=inner(u,du,L); G2=inner(g,g,L)
+                  parallel=J*J/(2*Ad*G2) if Ad*G2>0 else None
+                  row['cuts'].append(dict(K=K,Ad=Ad,J=J,I=I,d=d,P=P,reserve=-P,Adot=Adot,G2=G2,parallel_fraction=parallel,donor_defect=Adot-I+J,work_defect=J-Jcheck))
+              return row
+          rows=[]
+          for i in range(steps+1):
+              if i%sample==0 or i==steps: rows.append(diag(u,i*dt))
+              if i==steps: break
+              a=rhs(u); acc=dt*a/6; b=rhs(u+dt*a/2); del a
+              acc+=dt*b/3; c=rhs(u+dt*b/2); del b
+              acc+=dt*c/3; d=rhs(u+dt*c); del c
+              acc+=dt*d/6; del d; u=proj(u+acc); del acc
+          t=np.array([x['t'] for x in rows]); E=np.array([x['E'] for x in rows]); A=np.array([x['A'] for x in rows])
+          def cum(y): return np.r_[0,np.cumsum(np.diff(t)*(y[1:]+y[:-1])/2)]
+          M=np.log(A/A[0])-19/168*np.log(E/E[0]); replay=cum(np.array([x['source'] for x in rows]))
+          out=dict(scope='periodic sampled Galerkin; no continuum certificate; R3 OPEN',n=n,nu=nu,sign=sign,dt=dt,T=T,initial={k:rows[0][k] for k in ('E','A','Z','B','Q')},max_M=float(max(M)),final_M=float(M[-1]),memory_replay_error=float(max(abs(M-replay))),max_tail_B=max(x['tailB'] for x in rows),max_tail_Q=max(x['tailQ'] for x in rows),max_energy_defect=max(abs(x['energy_defect']) for x in rows),cuts=[])
+          for j in range(len(cuts)):
+              cs=[x['cuts'][j] for x in rows]; P=np.array([x['P'] for x in cs]); Ad=np.array([x['Ad'] for x in cs]); I=np.array([x['I'] for x in cs]); d=np.array([x['d'] for x in cs]); renewal=cum(I-d); work=cum(P)
+              # Positive excursions sampled, no inferred continuous crossing times.
+              pos=np.flatnonzero(P>0)
+              out['cuts'].append(dict(K=cs[0]['K'],positive_samples=len(pos),positive_times=t[pos].tolist(),max_P=float(max(P)),min_reserve=float(-max(P)),max_donor_defect=max(abs(x['donor_defect']) for x in cs),max_work_defect=max(abs(x['work_defect']) for x in cs),donor_replay_error=float(max(abs(work-(Ad[0]-Ad+renewal)))),signed_work=float(work[-1]),positive_work=float(cum(np.maximum(P,0))[-1]),signed_renewal=float(renewal[-1]),positive_renewal=float(cum(np.maximum(I-d,0))[-1]),min_Ad=float(min(Ad)),max_Ad=float(max(Ad)),initial_Ad=float(Ad[0]),positive_sample_details=[dict(t=float(t[i]),P=float(P[i]),Ad=float(Ad[i]),I_minus_d=float(I[i]-d[i]),parallel_fraction=cs[i]['parallel_fraction']) for i in pos]))
+          out['max_tail_B_initial']=rows[0]['tailB']; out['max_tail_Q_initial']=rows[0]['tailQ']
+          for j,cu in enumerate(out['cuts']):
+              cs=[x['cuts'][j] for x in rows]; P=np.array([x['P'] for x in cs]); Ad=np.array([x['Ad'] for x in cs]); I=np.array([x['I'] for x in cs]); d=np.array([x['d'] for x in cs]); Adot=np.array([x['Adot'] for x in cs]);
+              cu['positive_depletion']=float(cum(np.maximum(-Adot,0))[-1]); cu['positive_work_budget']=cu['positive_renewal']+cu['positive_depletion']; cu['positive_budget_slack']=cu['positive_work_budget']-cu['positive_work']; cu['min_net_renewal_during_positive_P']=float(min((I-d)[P>0])) if np.any(P>0) else None
+              cu['max_net_renewal_during_positive_P']=float(max((I-d)[P>0])) if np.any(P>0) else None
+              cu['max_pointwise_budget_excess']=float(max(np.maximum(P,0)-np.maximum(I-d,0)-np.maximum(-Adot,0)))
+          out['tail_screen_pass']=bool(out['max_tail_B']<.001 and out['max_tail_Q']<.001)
+          with open('evidence/summary.json','w') as f: json.dump(out,f,indent=2,allow_nan=False)
+          with open('evidence/trace.json','w') as f: json.dump(rows,f,indent=2,allow_nan=False)
+          print(json.dumps(out,indent=2,allow_nan=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: local-donor02-n${{ matrix.n }}-dt${{ matrix.dt }}-sign${{ matrix.sign }}-nu${{ matrix.nu }}
+          path: evidence/
