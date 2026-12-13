@@ -196,3 +196,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 13.12.2026. · [RAW-SCHUR35 — potpisani matrični kriterij i neodrezani rep](RAW-SCHUR35.md) — egzaktna Schurova ograda vanjskog spektra, 12/14 zamrznutih racionalnih periodičkih provjera (6976 pivota po prolazu), robustna 3D perturbacija i neovisni egzaktni solenoidalni protuprimjer niske ν. Vremenski i R³ kriterij OPEN.
 
 - 13.12.2026. · [CORE-MEMORY-CLOCK02](CORE-MEMORY-CLOCK02.md) — egzaktni četveročlani rastav napajanja, Fourierove ograde normi, dinamički Λ i energetska memorija; COMPOSITE01/02 audit, R³ OPEN.
+
+- 13.12.2026. · [CORE-MEMORY-CLOCK03](CORE-MEMORY-CLOCK03.md) — egzaktno poništavanje J2+J3, simetrični tenzor, spektralni buffer i jednostrana dinamička ograda bez Youngova gubitka. R³ OPEN.
