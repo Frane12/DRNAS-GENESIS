@@ -140,3 +140,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 13.12.2026. · [GAMMA-SPLIT31](CORE-GAMMA-SPLIT31.md) — razdvojena L² i gradijentna a posteriori ograda; svih 35 arhivskih rezidualnih normi ponovno potvrđeno, dva nova puna neodrezana prozora h=.002, strogi rast q do t=.009, racionalni checkpoint. Zaseban analitički R³ most bez numeričkog testa; [kod](../evidence/CORE-GAMMA-SPLIT31/split31.py). R³ OPEN.
 
 - 13.12.2026. · [CORE-DYNAMIC-NEAR36–37](CORE-DYNAMIC-NEAR36-37.md) — egzaktna tenzorska disipacija i nenegativni ostatak, materijalna evolucija G/Q/S s tlakom i komutatorom, četiri kratke NEAR37 referentne integracije. R³ OPEN.
+
+- 13.12.2026. · [GAMMA-R3-32](CORE-GAMMA-R3-32.md) — a posteriori apsorpcija nelinearne pogreške ab<2πθ²ν² na R³, puni egzaktni Gaussov rezidual, globalni dovoljni certifikat posebne obitelji A≤.23 pri ν=.08; 44 racionalne evaluacije i 15 početnih glatko-filtriranih jetova; [kod](../evidence/CORE-GAMMA-R3-32/r3_32.py). Opći R³ OPEN.
