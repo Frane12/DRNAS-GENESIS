@@ -166,3 +166,7 @@ GND09-R kontrolna točka: [PR #359](https://github.com/Frane12/DRNAS-GENESIS/pul
 
 ## TAIL-POOL09 — objedinjena kritična ograda i aktivni restart (13.12.2026.)
 [Egzaktni izvod, racionalni certifikat i arhivska dijagnostika](../../fluid-theory/source/TAIL-POOL09/FINDING.md) — koristi zajedničke kapacitete repova, ne neovisne maksimume ljuski. Dovoljan uvjetni prag na R³ 119,509017 (prije 97,063755), puni potpisani klizni prozor α=1 103,335231 uz zasebnu kontrolu početnih prozora. 10 000 racionalnih intervala; 72 nove evaluacije na 24 spremljena FT31-J polja: visoki samointerakcijski neto rad ≤0 u 72/72, ali apsolutni kriterij prolazi 0/72. Kombiniran RENEWAL-ENERGY09: novi nenegativni aktivni budžet nije veći od prethodnog na istoj putanji. Glavni 120-stranični PDF i povijesni izvori nisu mijenjani; lokalni 403-stranični nasljednik HYBRID08 nije binarno učitan. R³ UNKNOWN, native Core NOT_RUN, sljedeće potpisana kutna koherencija i puni R³ rezidual EXIT69.
+
+
+## LOCAL25 — kružni kanal i odgođena lokalna kontrakcija (13.12.2026.)
+[Egzaktni kontrolni primjer i numerička evaluacija](findings/LOCAL25-CIRCULAR-PIPE.md). Čisti azimutalni mod prstenastog kanala: λ=10.2181133447, E/E₀=e^(−2νλt), N∞=v₀/(2πr₀νλ), E nakon n obilazaka/E₀=(1−n/N∞)². Za ν=.02 N∞≈3.11515, energija nakon 1/2/3 kruga 46.10%/12.81%/.137%. Ugniježđeni lokalni prozori daju dovoljan uvjet odgođene kontrakcije preko neto disipacije i ulaznog rada, ne apriorni dokaz. Simetričan prstenasti kanal, ne opća toroidalna DNS. R³ UNKNOWN.
