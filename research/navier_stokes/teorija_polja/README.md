@@ -58,3 +58,6 @@ Dokazni ledger [#153](https://github.com/Frane12/DRNAS-GENESIS/issues/153), istr
 
 ## NEAR36–37 — tenzorska disipacija i dinamika (13.12.2026.)
 [NEAR36–37](findings/CORE-DYNAMIC-NEAR36-37.md): egzaktni Sylvesterov identitet i evolucija tenzora s Hessianom tlaka i komutatorom filtriranja. NEAR37 provjerava Eulerovu derivaciju funkcionala na razlučenim periodičkim poljima, ne zatvoren kontinuumski certifikat. R³ OPEN.
+
+## COMPOSITE43 — objedinjeni kriterij nastavka (13.12.2026.)
+[CORE-COMPOSITE43](findings/CORE-COMPOSITE43.md) povezuje dinamičku teoriju i paralelne spektralne leme. Nova apsolutna i relativna dovoljna kontrola istog potpisanog impulsa, bez dijeljenja malim rezervoarom u apsolutnoj verziji. Sedam lokalnih referentnih integracija, ne native CORE; univerzalna premisa nije dokazana. R³ OPEN.
