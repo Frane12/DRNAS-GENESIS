@@ -1,0 +1,193 @@
+name: CORE-COMPOSITE-BRIDGE05 independent geometry amplitude and concentration
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/core-composite-bridge05.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+jobs:
+  dns:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {n: 48, seed: 31981, nu: 0.002, dt: 0.0025, amplitude: 1, shape: isotropic, tag: iso48}
+          - {n: 64, seed: 31981, nu: 0.002, dt: 0.0025, amplitude: 1, shape: isotropic, tag: iso64}
+          - {n: 64, seed: 31981, nu: 0.002, dt: 0.0025, amplitude: 0.5, shape: isotropic, tag: ampHalf}
+          - {n: 64, seed: 31981, nu: 0.002, dt: 0.00125, amplitude: 2, shape: isotropic, tag: ampDouble}
+          - {n: 64, seed: -72519, nu: 0.0005, dt: 0.0025, amplitude: 1, shape: helical, tag: helixLow}
+          - {n: 64, seed: 72519, nu: 0.01, dt: 0.0025, amplitude: 1, shape: helical, tag: helixVisc}
+          - {n: 64, seed: 48271, nu: 0.002, dt: 0.0025, amplitude: 1, shape: anisotropic, tag: aniso}
+          - {n: 64, seed: 59317, nu: 0.002, dt: 0.00125, amplitude: 1, shape: localized, tag: local64}
+          - {n: 96, seed: 59317, nu: 0.002, dt: 0.00125, amplitude: 1, shape: localized, tag: local96}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5
+      - name: Run independent critical complement diagnostics on full dealiased NS
+        env:
+          NGRID: ${{ matrix.n }}
+          SEED: ${{ matrix.seed }}
+          NU: ${{ matrix.nu }}
+          DT: ${{ matrix.dt }}
+          AMPLITUDE: ${{ matrix.amplitude }}
+          SHAPE: ${{ matrix.shape }}
+        run: |
+          mkdir -p evidence
+          python - <<'PY'
+          import numpy as np, os, json
+          from pathlib import Path
+          from fractions import Fraction as F
+          assert F(2,3)-F(4,3)/16==F(7,12)
+          assert F(1,9)-F(8,9)/16==F(1,18)
+          assert F(19,8)*F(1,18)*F(12,7)==F(19,84)
+          assert F(19,84)+F(149,84)==2
+          n=int(os.environ["NGRID"]); seed=int(os.environ["SEED"]); nu=float(os.environ["NU"]); dt=float(os.environ["DT"])
+          amp=float(os.environ["AMPLITUDE"]); shape=os.environ["SHAPE"]; T=.5; steps=round(T/dt)
+          k=np.stack(np.meshgrid(*([np.fft.fftfreq(n)*n]*3),indexing="ij"))
+          k2=np.sum(k*k,axis=0); r=np.sqrt(k2); safe=np.where(k2==0,1,k2)
+          mask=np.all(np.abs(k)<n/3,axis=0)&(k2>0)
+          axes=(1,2,3)
+          def fft(x): return np.fft.fftn(x,axes=axes,norm="forward")
+          def phys(x): return np.fft.ifftn(x,axes=axes,norm="forward").real
+          def proj(x): return (x-k*np.sum(k*x,axis=0)/safe)*mask
+          def curl(x): return 1j*np.cross(k,x,axisa=0,axisb=0,axisc=0)
+          def inner(x,y): return float(np.vdot(x,y).real)
+          def nl(x): return proj(fft(np.cross(phys(x),phys(curl(x)),axisa=0,axisb=0,axisc=0)))
+          def rhs(x): return nl(x)-nu*k2*x
+          def strain(x):
+              G=np.stack([phys(1j*k[j]*x) for j in range(3)])
+              return (G+G.swapaxes(0,1))/2
+          def mul(S,x): return np.einsum("ijxyz,jxyz->ixyz",S,x)
+          rng=np.random.default_rng(abs(seed))
+          base=np.fft.fftn(rng.normal(size=(3,24,24,24)),axes=axes,norm="forward")
+          idx=(np.fft.fftfreq(n)*n).round().astype(int)%24
+          u=proj(base[:,idx[:,None,None],idx[None,:,None],idx[None,None,:]]*np.exp(-k2/25)*np.all(np.abs(k)<8,axis=0))
+          if shape=="helical":
+              u=proj((u+curl(u)/np.sqrt(safe))/2)
+          elif shape=="anisotropic":
+              u=proj(u*np.exp(-(k[2]**2)/2))
+          elif shape=="localized":
+              # Same finite Fourier coefficients at both N: a phase-coherent smooth curl of a periodic Gaussian potential.
+              a=np.array([1.,-.7,.4])[:,None,None,None]
+              u=proj(curl(a*np.exp(-k2/60)*np.all(np.abs(k)<16,axis=0)))
+              # add a nonparallel translated potential to avoid a single symmetric test
+              b=np.array([.3,1.,-.5])[:,None,None,None]
+              phase=np.exp(-1j*(.45*k[0]+.3*k[1]-.2*k[2]))
+              u=proj(u+curl(b*np.exp(-k2/42)*np.all(np.abs(k)<16,axis=0)*phase))
+          u*=amp*np.sqrt(2/inner(u,u))*(-1 if seed<0 else 1)
+          # Exact radial shell integral using piecewise-constant low-cut work.
+          rsq=np.rint(k2[mask]).astype(int)
+          rr=np.sqrt(np.unique(rsq))
+          inv=np.divide(1.,rr)
+          widths=np.r_[inv[:-1]-inv[1:],inv[-1]]
+          bins=np.rint(rr**2).astype(int)
+          def integrate_complement(density):
+              s=np.bincount(rsq,weights=density[mask],minlength=int(rsq.max())+1)[bins]
+              return float(np.dot(np.cumsum(s),widths))
+          def diag(t,u):
+              N=nl(u); du=N-nu*k2*u; om=curl(u)
+              e=np.sum(np.abs(u)**2,axis=0)/2; j=np.real(np.sum(np.conj(u)*N,axis=0))
+              E=float(e.sum()); A=float((r*e).sum()); Z=float((k2*e).sum()); B=float((r*k2*e).sum())
+              Pcrit=float((r*j).sum()); P=float((k2*j).sum())
+              Adot=inner(r*u,du); Edot=inner(u,du)
+              S=Pcrit-149*nu*B/84
+              row={"t":t,"E":E,"A":A,"Z":Z,"B":B,"Pcrit":Pcrit,"source":S,"source_density":S/(Z*A) if Z*A>0 else 0.,"Adot":Adot,"energy_defect":Edot+2*nu*Z,"critical_defect":Adot-Pcrit+2*nu*B,"bridge_A_defect":integrate_complement(k2*e)-A,"bridge_P_defect":integrate_complement(k2*j)-Pcrit,"moment_margin":B*E-Z*A,"cubic_margin":B*E*E-A**3,"cuts":[]}
+              Q=2*float((k2*k2*e).sum())
+              row["Q"]=Q
+              row["dimensionless_E_density"]=E*row["source_density"]
+              row["sobolev_work_ratio"]=abs(Pcrit)/(Z*np.sqrt(B)) if Z*B>0 else 0.
+              row["critical_work_ratio"]=abs(Pcrit)/(np.sqrt(A)*B) if A*B>0 else 0.
+              row["effective_k"]=A/E
+              row["normalized_peak_velocity"]=float(np.max(np.sqrt(np.sum(phys(u)**2,axis=0)))/np.sqrt(2*E))
+              row["work_density"]=Pcrit/(Z*A) if Z*A>0 else 0.
+              row["viscous_density"]=149*nu*B/(84*Z*A) if Z*A>0 else 0.
+              row["tail_B_fixed"]={str(L):float((r*k2*e*(r>=L)).sum()/B) if B else 0. for L in (8,12,16,20)}
+              row["tail_Q_fixed"]={str(L):float(2*(k2*k2*e*(r>=L)).sum()/Q) if Q else 0. for L in (8,12,16,20)}
+              edge=np.max(np.abs(k),axis=0)>=n/4
+              row["edge_Q_fraction"]=float(2*(k2*k2*e*edge).sum()/Q) if Q else 0.
+              row["CFL"]=dt*n/(2*np.pi)*float(np.max(np.sum(np.abs(phys(u)),axis=0)))
+              for K in (2.,4.,6.,8.,12.):
+                  high=k2>=K*K; v=u*(~high); w=u*high; eta=curl(v); zeta=curl(w)
+                  NK=inner(zeta,curl(N)); zp=phys(zeta); wp=phys(w)
+                  PK=float(np.mean(np.sum(zp*mul(strain(w),zp),axis=0)))
+                  J=NK-PK
+                  Fhat=proj(fft(mul(strain(v),zp)-2*mul(strain(eta),wp)))*high
+                  f=curl(nl(v))*high
+                  J4=inner(zeta,f)
+                  za=np.sqrt(np.sum(np.abs(zeta)**2,axis=0))
+                  mm=float(np.sum(za*np.sqrt(np.sum(np.abs(Fhat)**2,axis=0))))
+                  mj=float(np.sum(za*np.sqrt(np.sum(np.abs(Fhat+f)**2,axis=0))))
+                  lower=max(J4-mm,-mj); upper=min(J4+mm,mj)
+                  low=P-NK; low_upper=P-PK-lower
+                  L=K; weights=np.maximum(r-k2/L,0)
+                  lowcrit=float(np.sum(weights*j))
+                  lowcap=float(2*E*np.sqrt(2*E*np.sum((r*weights)**2)))
+                  highcrit=float(np.sum(np.divide(k2,np.maximum(L,r))*j))
+                  # RAW weighted split uses the distinct energy functional.
+                  W=np.clip((k2/K**2-1)/3,0,1); U=np.clip((4*k2/K**2-1)/3,0,1); V=W-U/16
+                  R=(k2-19*K*K/16)*V
+                  X=inner(u,V*u)/2; lam=19*nu*K*K/8
+                  b=u*(r>=K/4); h=b*(r>=18*K/5); z=b*((r>=8*K/5)&(r<18*K/5)); c=b*(r<18*K/5)
+                  ell=(15/16-V)*b; Sg=strain(ell)
+                  hp=phys(h); zz=phys(z)
+                  visc=nu*inner(h+z,R*(h+z))
+                  deform=float(np.mean(np.sum(hp*(mul(Sg,hp)+2*mul(Sg,zz)),axis=0)))
+                  D=visc+deform
+                  active=visc>1e-12
+                  ratio=D/visc if active else None
+                  henergy=inner(h,h)/2
+                  zenergy=inner(z,z)/2
+                  Jb=inner(V*b,nl(b)); Ja=inner(V*u,N)-Jb; Jc=inner(V*c,nl(c))
+                  raw_lhs=inner(V*u,du)+lam*X
+                  raw_rhs=Ja+Jc-nu*inner(u,R*(r<8*K/5)*u)-D
+                  row["cuts"].append({"K":K,"J":J,"lower":lower,"upper":upper,"J_replay_defect":inner(zeta,Fhat+f)-J,"low_work":low,"low_upper":low_upper,"wrong_upper_gap":P-PK-upper-low,"low_crit":lowcrit,"low_cap":lowcap,"high_crit":highcrit,"crit_split_defect":lowcrit+highcrit-Pcrit,"raw_reserve":D,"raw_defect":raw_lhs-raw_rhs,"min_R_multiplier":float(R.min())})
+                  row["cuts"][-1].update({"raw_viscous":visc,"raw_deformation":deform,"raw_normalized_reserve":ratio,"h_energy":henergy,"z_energy":zenergy})
+                  tol=2e-8*max(1.,abs(P),abs(PK),abs(J),abs(raw_rhs),abs(raw_lhs),abs(Pcrit))
+                  assert lower<=J+tol and J<=upper+tol and low<=low_upper+tol
+                  assert abs(inner(zeta,Fhat+f)-J)<tol
+                  assert abs(lowcrit)<=lowcap+tol and abs(lowcrit+highcrit-Pcrit)<tol
+                  assert abs(raw_lhs-raw_rhs)<tol and R.min()>=-1e-12
+              tol=2e-8*max(1.,abs(P),abs(Pcrit),A,Z,B)
+              for key in ("energy_defect","critical_defect","bridge_A_defect","bridge_P_defect"): assert abs(row[key])<tol,(key,row[key])
+              assert row["moment_margin"]>=-tol and row["cubic_margin"]>=-tol
+              return row
+          rows=[]
+          for i in range(steps+1):
+              if i%max(1,round(.01/dt))==0 or i==steps: rows.append(diag(i*dt,u))
+              if i==steps: break
+              a=rhs(u); b=rhs(u+dt*a/2); c=rhs(u+dt*b/2); d=rhs(u+dt*c)
+              u=proj(u+dt*(a+2*b+2*c+d)/6)
+          t=np.array([v["t"] for v in rows]); E=np.array([v["E"] for v in rows]); A=np.array([v["A"] for v in rows])
+          S=np.array([v["source"] for v in rows]); Z=np.array([v["Z"] for v in rows])
+          density=S/A
+          integral=np.r_[0,np.cumsum(np.diff(t)*(density[1:]+density[:-1])/2)]
+          logupper=np.log(A[0])+(19/168)*np.log(E/E[0])+integral
+          energy_clock=float(np.sum(.5*(density[:-1]/Z[:-1]+density[1:]/Z[1:])*(-np.diff(E)/(2*nu))))
+          result={"scope":"sampled periodic Galerkin only; no PSD or continuous certificate; R3 OPEN","n":n,"seed":seed,"nu":nu,"dt":dt,"T":T,"samples":len(rows),"Efinal":float(E[-1]),"Afinal":float(A[-1]),"max_A":float(max(A)),"max_log_replay_excess":float(max(np.log(A)-logupper)),"energy_clock_quadrature_defect":abs(energy_clock-float(integral[-1])),"max_identity_defects":{key:max(abs(v[key]) for v in rows) for key in ("energy_defect","critical_defect","bridge_A_defect","bridge_P_defect")},"cuts":[]}
+          result.update({"max_CFL_sampled":max(v["CFL"] for v in rows),"max_Q":max(v["Q"] for v in rows),"max_B":max(v["B"] for v in rows),"max_edge_Q_fraction":max(v["edge_Q_fraction"] for v in rows),"final_tail_B":rows[-1]["tail_B_fixed"],"final_tail_Q":rows[-1]["tail_Q_fixed"],"initial":{key:rows[0][key] for key in ("E","A","Z","B","Q","source_density","normalized_peak_velocity","work_density","viscous_density")},"shape":shape,"amplitude":amp,"max_E_density":max(v["dimensionless_E_density"] for v in rows),"max_sobolev_work_ratio":max(v["sobolev_work_ratio"] for v in rows),"max_critical_work_ratio":max(v["critical_work_ratio"] for v in rows),"max_peak_velocity_ratio":max(v["normalized_peak_velocity"] for v in rows),"signed_log_source_integral":float(integral[-1]),"positive_log_source_integral":float(np.trapezoid(np.maximum(density,0),x=t)),"max_source_density":max(v["source_density"] for v in rows)})
+          for j in range(5):
+              cs=[v["cuts"][j] for v in rows]
+              result["cuts"].append({"K":cs[0]["K"],"max_J_replay_defect":max(abs(c["J_replay_defect"]) for c in cs),"max_RAW_defect":max(abs(c["raw_defect"]) for c in cs),"min_lower_slack":min(c["J"]-c["lower"] for c in cs),"wrong_sign_failures":sum(c["wrong_upper_gap"]<-1e-10 for c in cs),"negative_RAW_samples":sum(c["raw_reserve"]<0 for c in cs),"min_RAW_reserve":min(c["raw_reserve"] for c in cs),"signed_high_critical_work":float(np.trapezoid([c["high_crit"] for c in cs],x=t))})
+              active=[c for c in cs if c["raw_normalized_reserve"] is not None]
+              result["cuts"][-1].update({"active_samples":len(active),"active_high_samples":sum(c["h_energy"]>1e-12 for c in cs),"negative_active_samples":sum(c["raw_normalized_reserve"]<0 for c in active),"min_normalized_reserve":min((c["raw_normalized_reserve"] for c in active),default=None),"signed_viscous_integral":float(np.trapezoid([c["raw_viscous"] for c in cs],x=t)),"signed_deformation_integral":float(np.trapezoid([c["raw_deformation"] for c in cs],x=t))})
+          Path("evidence/trace.json").write_text(json.dumps(rows,indent=2,allow_nan=False))
+          Path("evidence/summary.json").write_text(json.dumps(result,indent=2,allow_nan=False))
+          print(json.dumps(result,indent=2,allow_nan=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: composite-bridge05-${{ matrix.tag }}
+          path: evidence/
