@@ -9,7 +9,7 @@ def run(n,seed,nu,dt,T):
     mask=np.all(np.abs(k)<n/3,axis=0)&(k2>0)
     axes=(1,2,3)
     def fft(x): return np.fft.fftn(x,axes=axes,norm="forward")
-    def phys(x): return np.fft.ifftn(x,axes=axes,norm="forward").real
+    def phys(x): return np.fft.ifftn(x,axes=(-3,-2,-1),norm="forward").real
     def proj(x): return (x-k*np.sum(k*x,axis=0)/safe)*mask
     def curl(x): return 1j*np.cross(k,x,axisa=0,axisb=0,axisc=0)
     def inner(x,y): return float(np.vdot(x,y).real)
