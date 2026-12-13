@@ -178,3 +178,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 13.12.2026. [CORE-COMPOSITE54](CORE-COMPOSITE54.md): vanjsko napajanje, komutator i uvjetna kritična kontrakcija; R³ OPEN.
 
 - 13.12.2026. [COMPOSITE55–56 / MINIMAL P0](CORE-COMPOSITE55-56-MINIMAL-P0.md): potpisana dinamika, zakrivljenost, audit kampanja i otvorene premise.
+
+- 13.12.2026. · [MINIMAL02–04 / COMPENSATION](CORE-MINIMAL04-COMPENSATION.md) — egzaktni filtrirani tenzor i vremenski ponderirani potpisani kubni budžet; 4/4 periodička DNS, 12 skalnih dijagnostika; Θ_K dijagnostika, R³ OPEN. [CI](https://github.com/Frane12/DRNAS-GENESIS/actions/runs/49146805904).
