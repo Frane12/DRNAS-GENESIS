@@ -228,3 +228,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 13.12.2026. · [RAW-LEAK-CLOCK-COMPOSITION01](RAW-LEAK-CLOCK-COMPOSITION01.md) — Relativni energetski sat, normalizirani donorski kernel; raniji numerički dio nije ponovno auditiran.
 
 - 13.12.2026. · [RAW-LEAK-CLOCK-SWEEP02](RAW-LEAK-CLOCK-SWEEP02.md) — Osam spremljenih punih periodičkih putanja, audit izvornog lokalnog JSON-a, odvojene prostorne/vremenske kontrole, preokret pri ν=.02 i negativna kontrola pri ν=.001. [Reprodukcija](../evidence/RAW-LEAK-CLOCK-SWEEP02/check.py). R³ OPEN.
+
+- 13.12.2026. · [RAW-QUANTILE-SHAPE01 — oštra geometrijska ograda spektralne mobilnosti](RAW-QUANTILE-SHAPE01.md) — egzaktna dvostrana ograda L/(KE), 1000 racionalnih kontrola, audit svih 8 UNIFIED01 arhiva s potvrđenim SHA256 i 144 vremenska uzorka; 7 značajno negativnih RAW rezervi na niskoj ν. R³ OPEN.
