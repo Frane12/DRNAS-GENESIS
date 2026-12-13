@@ -16,6 +16,8 @@ Za jedan glatki periodički početni uvjet izvodimo kada se rast energije u poja
 
 [Središte teorije](research/navier_stokes/teorija_polja/README.md) · [Nalazi i ograničenja 3.0](research/navier_stokes/teorija_polja/findings/FIELD-3-0.md) · [Kontrolna točka](research/navier_stokes/teorija_polja/STATUS.md)
 
+**[Prijenos energije između skala](research/navier_stokes/teorija_polja/findings/FIELD-TRANSFER01.md)** · Pet istraživačkih dodataka, negativne kontrole i [dvije prognoze iz početnog stanja](research/navier_stokes/teorija_polja/transfer/README.md). Provjera iz repozitorija pokreće se s `python3 drnas.py --fluid-transfer all --seconds 180`.
+
 [Sinteza 2.9 (PDF)](research/navier_stokes/teorija_polja/DRNAS_Sinteza_2_9_EXIT04.pdf) · [Sinteza 2.8 (PDF)](research/navier_stokes/teorija_polja/DRNAS_Sinteza_2_8_predikcije_3DNS.pdf) · [Raniji pokusi, kôd i sirovi podaci uz 2.8](research/navier_stokes/teorija_polja/DRNAS_3DNS_pokusi_i_podaci.zip) · [Polazna sinteza 2.6](research/navier_stokes/teorija_polja/DRNAS_Objedinjena_sinteza_teorije_fluida_2_6.pdf)
 
 [Prateći registar dopune 2.7 — provjerene relacije, ACTIVE17/18 i ograničenja](research/navier_stokes/teorija_polja/DOPUNA_2_7_REGISTAR.md)

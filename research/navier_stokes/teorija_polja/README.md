@@ -6,6 +6,8 @@ Odluka Frane, 11.12.2026.: postojeća mapa research/navier_stokes/teorija_polja 
 
 Prvih 18 stranica povezuje obnovu energije po frekvencijskim pojasima, lokalnu bilancu i geometriju vrtložnosti s provjerama na sirovim poljima. Slijede sve 102 stranice [izdanja 2.9](DRNAS_Sinteza_2_9_EXIT04.pdf), uključujući 2.8. Izvodi i brojčani rezultati imaju zasebne oznake valjanosti. Pitanje opće regularnosti ostaje otvoreno.
 
+**[FIELD-TRANSFER01 · Faza, gustoća prijenosa i smjer smicanja](findings/FIELD-TRANSFER01.md)** · [Pokretanje kroz drnas.py](transfer/README.md) · [Pet radova i arhivi](evidence/FIELD-TRANSFER01/manifest.json) · [Registar relacija](evidence/FIELD-TRANSFER01/relations.json). Dopuna od 13.12.2026. zadržava lokalne ograde, numeričke prognoze i protuprimjere kao zasebne rezultate.
+
 - [Ponovno napajanje repa na skalama 4, 8 i 16](findings/CORE-RENEWAL-4-8-16.md) · [podaci i provjera](evidence/CORE-RENEWAL-4-8-16/manifest.json) · 13.12.2026.
 - [Nalaz FIELD-3-0](findings/FIELD-3-0.md) i [provjerni podaci](evidence/FIELD-3-0/manifest.json) za javno izdanje od 12.12.2026.
 - [Dokumenti i arhivi](DOCUMENTS.md): točne reference, verzije i dostupnost.

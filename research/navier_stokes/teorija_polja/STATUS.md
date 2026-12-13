@@ -1,5 +1,13 @@
 # Kontrolna točka — 13.12.2026.
 
+## 13.12.2026. · FIELD-TRANSFER01
+
+[Integrirani nalaz](findings/FIELD-TRANSFER01.md) · [Naredbe](transfer/README.md) · [Izvori](evidence/FIELD-TRANSFER01/manifest.json) · [Relacije](evidence/FIELD-TRANSFER01/relations.json)
+
+Pet istraživačkih paketa pokriva ponderirani rad, trenutni tok, obrat neto snage, faznu simetriju i smjer smicanja. Za dva para valova moment M razlikuje polja koja imaju isti C₈ i istu početnu gustoću prijenosa. U osam ciljano odabranih graničnih pokusa četvrti red po amplitudi griješi u četiri predznaka. Šesti red naknadno pokriva prve četiri točke i pogađa četiri nove. Za jednu odvojenu periodičku putanju postoje računalno potpomognute ograde do 0,048.
+
+Sljedeća provjera treba dodati treći val neovisne faze i odvojiti promjene mreže od koraka. Zadržati izvorni MINIMAL07/08 budžet za enstrofiju. RESEARCH_ONLY, NHC i native CORE NOT_RUN, regularnost ℝ³ UNKNOWN. Nema prijenosa u dokaznu memoriju.
+
 ## 13.12.2026. · CORE-RENEWAL-4-8-16
 
 [Ponovno napajanje repa na skalama 4, 8 i 16](findings/CORE-RENEWAL-4-8-16.md) · [podaci i provjera](evidence/CORE-RENEWAL-4-8-16/manifest.json). U osam periodičkih proračuna skalirani potpisani rad opada na oba prijelaza u svih 278 nizova s punim prozorima. Zajedno s kraćim prozorima pregledano je 5 170 preklapajućih nizova. CORE je provjerio 16 diskretnih odluka. Na R³ ispitane su samo početne ograde deformacije. Jednolika kontrola u vremenu ostaje otvorena. Sljedeća provjera treba obuhvatiti unaprijed napunjen rep.
