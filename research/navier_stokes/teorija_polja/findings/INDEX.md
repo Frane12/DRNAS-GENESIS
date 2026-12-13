@@ -192,3 +192,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 13.12.2026. · [MINIMAL08-ENERGY-CLOCK](CORE-MINIMAL08-ENERGY-CLOCK.md) — Energetski sat, geometrijski trošak γ_+^4 i uvjetna apriorna Riccatijeva ograda. R³ OPEN.
 
 - 13.12.2026. · [RAW-ANGULAR34 — kutni kapacitet i viskozna apsorpcija visokog bliskog repa](RAW-ANGULAR34.md) — uvjetni rub 3.6K umjesto 5.5K, egzaktna negativna kontrola, 36 RHS dijagnostika, tri periodička prozora i audit 3003 MINIMAL07 arhivskih snimki; prostorna konvergencija K8 odbijena. R³ OPEN.
+
+- 13.12.2026. · [RAW-SCHUR35 — potpisani matrični kriterij i neodrezani rep](RAW-SCHUR35.md) — egzaktna Schurova ograda vanjskog spektra, 12/14 zamrznutih racionalnih periodičkih provjera (6976 pivota po prolazu), robustna 3D perturbacija i neovisni egzaktni solenoidalni protuprimjer niske ν. Vremenski i R³ kriterij OPEN.
