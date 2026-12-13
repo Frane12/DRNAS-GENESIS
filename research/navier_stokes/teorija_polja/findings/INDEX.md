@@ -106,3 +106,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 13.12.2026. · [CORE-LOCALITY18](CORE-LOCALITY18.md) — egzaktna dinamička apsorpcija udaljenog visokog rada; PSD uvjet, uvjetni raspon [K/64,5.5K), 6 periodičkih integracija/34 stanja, 24 PSD prolaza i 5 negativnih kontrola fiksnog reza pri ν=.0001. [Reprodukcija](../evidence/CORE-LOCALITY18/check.py). R³ OPEN.
 
 - 13.12.2026. · [CORE-DYNAMIC-NEAR19–20](CORE-DYNAMIC-NEAR20.md) — egzaktni prag fiksne amplitude, gotovo prazan rezervoar, ponderirani rad J=Bq', energetsko-vremenski budžet i K^(-1/2) integralna ograda; 10 NEAR20 Galerkin integracija, 930 uzoraka, prostorna nekonvergencija viših skala. [NEAR19 kod](../evidence/CORE-DYNAMIC-NEAR20/near19_test.py) · [NEAR20 kod](../evidence/CORE-DYNAMIC-NEAR20/near20_test.py). R³ OPEN.
+
+- 13.12.2026. · [GAMMA-TURN21 / RAW22](CORE-GAMMA-TURN21-RAW22.md) — archive sign forecasts, exact moving threshold and direct projected NSE second/third derivative checks; 12 state-scale pairs; conditional/periodic only, R³ OPEN. [Reproduction](../evidence/CORE-GAMMA-RAW22/raw22.py).
