@@ -1,5 +1,7 @@
 # DRNAS — središte teorije polja fluida
 
+**[RAW-ANGULAR-MID12](findings/RAW-ANGULAR-MID12.md) · [CORE-ACTIONS-CUMULATIVE-AUDIT12](findings/CORE-ACTIONS-CUMULATIVE-AUDIT12.md)** — novi ciljani presjek 13.12.2026.; kutni koeficijent 10/3, egzaktni replay i konzervativni prostorni status. R³ OPEN. [CI](https://github.com/Frane12/DRNAS-GENESIS/actions/runs/49175873682) · [registar lokalnih PDF-ova](DOCUMENTS.md).
+
 
 **Aktualni ciljani presjek, 13.12.2026.: [CORE-AUDIT-BRIDGE11](findings/CORE-AUDIT-BRIDGE11.md)** — ispravak numeričke klasifikacije predznaka, matematička dopuna malog kritičnog režima i provjereni BRIDGE07/LOCAL-DONOR/UNIFIED rezultati. [Podaci i reprodukcija](evidence/CORE-AUDIT-BRIDGE11/README.md). Raniji PDF-ovi i nalazi ispod ostaju povijesni izvori; ne poistovjetiti zelene CI ishode s prostornom razlučivošću.
 

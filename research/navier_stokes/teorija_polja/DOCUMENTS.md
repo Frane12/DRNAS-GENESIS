@@ -131,3 +131,14 @@ Konačna spremljena PDF reprezentacija: 93090 bajtova, SHA256 686e166f439b240573
 Isti audit PDF sada ima **7 stranica**: prethodnih šest stranica ostalo je tekstualno i pikselno identično, a sedma dodaje nove LOCAL-DONOR02 rezultate (4/6 završeno) i izoliranu vremensku usporedbu na128³. Verzija0 opisana iznad ostaje povijesni presjek; aktualna verzija1 koristi isti stabilni identitet dokumenta.
 
 Lokalni izvor revizije1:114189 bajtova, SHA256 0a15533b2bcc3c1d56abac704a81cf06fafd19d82caab7a81b23ac1ab296b58f. Potvrda spremanja ima veličinu139156 bajtova za spremljenu PDF reprezentaciju; nema tvrdnje o binarnoj identičnosti te reprezentacije s lokalnim izvorom. Manifest čuva obje veličine. Binarni GitHub upload nije izvršen.
+
+
+## RAW-ANGULAR-MID12 — lokalni PDF i kontrolna točka
+13.12.2026. [Znanstveni izvor](findings/RAW-ANGULAR-MID12.md), [audit](findings/CORE-ACTIONS-CUMULATIVE-AUDIT12.md), [CI](https://github.com/Frane12/DRNAS-GENESIS/actions/runs/49175873682). Lokalni datotečni nasljednik prethodnog MID-BAND11 PDF-a: 481+2=483 str.; svi prethodni tekstovi identični; tri prethodna rastera identična, obje nove stranice vizualno pregledane. Ne predstavlja objedinjavanje svake paralelne grane. Binarni prijenos nije izvršen; javni PDF 3.0 i original 2.6 nisu mijenjani.
+
+| Lokalna datoteka | Bajtovi | SHA256 |
+|---|---:|---|
+| DRNAS_RAW_ANGULAR_MID12_dodatak.pdf |51276|003ac61ec48d45a11d21cc5375473b33a249fc84b9e453a4fe6a16aa44ea64ff|
+| DRNAS_Lokalna_sinteza_RAW_ANGULAR_MID12.pdf |10404351|529dffcec8a69201749b2af91fdfeaac48337b77304e81ba7ff199a138b0b551|
+| DRNAS_RAW_ANGULAR_MID12_reprodukcija.zip |3471826|2d8fe88394858f90bb89b71346ef6f6673b2c864365cb1fd529af663a2847eb1|
+ZIP 34 stavke, CRC PASS, s originalnim izvučenim LOW-CLOCK10 poljima i manifestima, kodom i rezultatima. Lokalno ponovno izvršeni check.py, replay.py, review.py. FT31-H/I i posebni R³ certifikati nisu revalidirani; globalna regularnost OPEN.
