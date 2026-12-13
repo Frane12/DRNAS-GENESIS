@@ -76,3 +76,6 @@ Dokazni ledger [#153](https://github.com/Frane12/DRNAS-GENESIS/issues/153), istr
 
 ## COMPOSITE54 — vanjsko napajanje i transportni komutator
 [CORE-COMPOSITE54](findings/CORE-COMPOSITE54.md): egzaktni trokanalni prijenos, dovoljna relativna kontrakcija, negativni rezultat široke norme deformacije. Šest periodičkih integracija; uniformni uvjet i R³ regularnost otvoreni.
+
+## COMPOSITE55–56 / MINIMAL P0 — dinamika i provjera kampanja
+[Objedinjeni nalaz](findings/CORE-COMPOSITE55-56-MINIMAL-P0.md): egzaktni izvodi zakrivljenosti, lokalni numerički obrat, audit svih sedam CI poslova, RAW-FRACTION33 i LIFETIME31 negativne kontrole. R³ OPEN.
