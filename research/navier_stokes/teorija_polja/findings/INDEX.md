@@ -124,3 +124,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 13.12.2026. · [GAMMA-FULL27](CORE-GAMMA-FULL27.md) — eksplicitna lokalna egzistencija i puni neodrezani H¹ rezidual, racionalni certifikat kontinuiranog rasta q do t=.001 za isti TURN24/PROP25 podatak; [reprodukcija](../evidence/CORE-GAMMA-FULL27/full27.py). R³ OPEN.
 
 - 13.12.2026. · [GAMMA-CONT28](CORE-GAMMA-CONT28.md) — tri uzastopna racionalno certificirana prozora punog periodičkog NS, obnovljena referenca, prenesena H¹ pogreška i neodrezani rezidual; strogi rast q do t=.003 za podatak TURN24; [kod](../evidence/CORE-GAMMA-CONT28/cont28.py). R³ OPEN.
+
+- [SHARP27-DNS](SHARP27_DNS.md) — 24 puna 3D početna polja, 96 provjera, 15/24 intervala suprotnog predznaka, 13 vremenskih integracija 48³–96³; konvergencija predznaka, negativna kontrola kasne prostorne konvergencije i obnova uz opadajući E; periodički numerički rezultat, R³ OPEN; 13.12.2026.
