@@ -1,0 +1,141 @@
+{
+  "schema_version": "1.0",
+  "action": "execute",
+  "user_message": "P0 MINIMAL-PARALLEL: signed prefix vs positive accumulation",
+  "summary": "Exact scalar implications of high-frequency enstrophy balance across three slabs.",
+  "assumptions": [
+    "z_i high-frequency enstrophy at slab endpoints; r_i signed net production minus dissipation integral; b nonnegative candidate budget. No PDE realizability assumed. All variables have enstrophy units."
+  ],
+  "task": {
+    "kind": "research_campaign",
+    "objective": "Discriminate signed prefix bounds, endpoint bounds, and recurrent positive accumulation. Separate algebra from R3 realizability.",
+    "premises": [
+      {
+        "a": {
+          "z1": 1,
+          "z0": -1,
+          "r1": -1
+        },
+        "sense": "=",
+        "b": 0
+      },
+      {
+        "a": {
+          "z2": 1,
+          "z1": -1,
+          "r2": -1
+        },
+        "sense": "=",
+        "b": 0
+      },
+      {
+        "a": {
+          "z3": 1,
+          "z2": -1,
+          "r3": -1
+        },
+        "sense": "=",
+        "b": 0
+      },
+      {
+        "a": {
+          "z0": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "z1": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "z2": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "z3": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "b": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "z1": 1,
+          "z0": -1,
+          "b": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "z2": 1,
+          "z0": -1,
+          "b": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "z3": 1,
+          "z0": -1,
+          "b": -1
+        },
+        "sense": "<=",
+        "b": 0
+      }
+    ],
+    "obligations": [
+      {
+        "id": "signed_prefix3",
+        "after": {},
+        "conclusion": {
+          "a": {
+            "r1": 1,
+            "r2": 1,
+            "r3": 1,
+            "b": -1
+          },
+          "sense": "<=",
+          "b": 0
+        }
+      },
+      {
+        "id": "positive_excursions_not_implied",
+        "after": {},
+        "conclusion": {
+          "a": {
+            "r1": 1,
+            "r3": 1,
+            "b": -1
+          },
+          "sense": "<=",
+          "b": 0
+        }
+      },
+      {
+        "id": "uniform_signed_prefix_R3",
+        "after": {
+          "signed_prefix3": "IMPLICATION_PROVED",
+          "positive_excursions_not_implied": "IMPLICATION_REFUTED"
+        },
+        "question": "Prove an a priori bound for all signed prefixes directly from full R3 NS; test composite54 weighted dyadic clock, and distinguish weaker signed criterion from sufficient positive-part budget. Do not infer the prefix premise from total energy alone."
+      }
+    ]
+  }
+}
