@@ -52,3 +52,6 @@ Dokazni ledger [#153](https://github.com/Frane12/DRNAS-GENESIS/issues/153), istr
 
 ## CORE-DYNAMIC-NEAR21–29 — spektralna obnova i trajanje usklađenosti (13.12.2026.)
 [Objedinjeni nalaz](findings/CORE-DYNAMIC-NEAR21-29.md): egzaktni energetski ciklusi i donorski lanac; negativne kontrole univerzalnog pada učinkovitosti i koherencije. NEAR29 daje egzaktni zakon promjene kuta u Hilbertovu prostoru. Sljedeća obveza: zajednički vremenski budžet potpisanog donorskog rada i raspoložive energije, bez pretpostavljenog pada γ ili η. R³ OPEN; glavni PDF i native Core neizmijenjeni.
+
+## NEAR35 — objedinjena sinteza i lokalna kritična disipacija (13.12.2026.)
+[NEAR35](findings/CORE-DYNAMIC-NEAR35-SYNTHESIS.md) povezuje donorski lanac, kritični spektralni rad, prostornu deformaciju i viskoznu disipaciju s ograničenim certifikatima glatkoće. Četiri lokalne periodičke integracije; native CORE NOT_RUN za ovaj korak, glavni PDF nije izmijenjen, R³ OPEN.
