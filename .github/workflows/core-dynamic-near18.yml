@@ -1,0 +1,80 @@
+name: CORE DYNAMIC NEAR18 native and refined DNS
+on:
+  pull_request:
+    paths:
+      - 'research/navier_stokes/teorija_polja/evidence/CORE-DYNAMIC-NEAR18/**'
+      - '.github/workflows/core-dynamic-near18.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y libssl-dev libboost-dev
+      - run: python -m pip install -r runtime/requirements.txt
+      - run: bash runtime/core/build.sh
+      - name: Native boundary, memory and negative control implications
+        env:
+          PYTHONPATH: runtime/core
+        run: python research/navier_stokes/teorija_polja/evidence/CORE-DYNAMIC-NEAR18/audit.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: core-dynamic-near18-native
+          path: |
+            dynamic_near18_state/
+            dynamic_near18_native.json
+          if-no-files-found: warn
+  dns:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - n: 64
+            dt: '0.01'
+            tag: n64
+          - n: 48
+            dt: '0.005'
+            tag: n48fine
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy scipy
+      - name: Repeat phase-selected adverse trajectory
+        run: python research/navier_stokes/teorija_polja/evidence/CORE-DYNAMIC-NEAR17/run.py --n ${{ matrix.n }} --dt ${{ matrix.dt }} --T .65 --nu .005 --out diagnostic.json
+      - name: Summarize sampled diagnostics
+        run: |
+          python - <<'PY'
+          import json
+          r=json.load(open("diagnostic.json"))
+          a=r["rows"]
+          print("NEAR18_MAX_IDENTITY",max(abs(x["identity"]) for x in a))
+          for k in (4,8,16):
+              s=[x for x in a if x["K"]==k]
+              print("NEAR18_PANEL",k,json.dumps(dict(last=s[-1],max_q=max(x["q"] for x in s),max_gamma=max(x["geom"] for x in s),min_covmargin=min(x["covmargin"] for x in s))))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: core-dynamic-near18-${{ matrix.tag }}
+          path: diagnostic.json
+          if-no-files-found: warn
