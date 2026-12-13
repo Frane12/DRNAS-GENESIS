@@ -237,3 +237,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 13.12.2026. · [CORE-AUDIT-BRIDGE11 — predznak, mali kritični režim i najnoviji CORE](CORE-AUDIT-BRIDGE11.md) — neovisna revizija BRIDGE08–10, offline ispravak roundoff brojanja uz očuvane PDE/RK4 i integrale, završni CONCENTRATION02 12/12, BRIDGE07/LOCAL-DONOR/UNIFIED audit te četiri reproducirana posebna DYNAMIC36 prefiksa. [Evidencija](../evidence/CORE-AUDIT-BRIDGE11/README.md). Nema nove DNS ni općeg R³ dokaza.
 
 - 13.12.2026. · [BRIDGE-DONOR-JENSEN03 — konveksna viskozna rezerva](BRIDGE-DONOR-JENSEN03.md) — egzaktne Jensenove donje ograde preko B,Z i kvantilnih momenata; 1000 racionalnih kontrola i 48 završnih spektralnih usporedbi na 8 UNIFIED01 arhiva, 16 poboljšanja. Adaptivni rez još otvoren, R³ OPEN.
+
+- 13.12.2026. · [BRIDGE-MOVING-RENEWAL03 — kumulativna obnova donora](BRIDGE-MOVING-RENEWAL03.md) — ispravljen dokaz zalihe, komutatorska ograda pune obnove i uvjet mobilnosti/KE, 1000 racionalnih radijalnih mjera i 48 periodičkih početnih RHS evaluacija; 13 pozitivnih integriranih obnova. Opći R³ OPEN.
