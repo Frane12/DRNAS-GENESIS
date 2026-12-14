@@ -152,3 +152,13 @@ ZIP 34 stavke, CRC PASS, s originalnim izvučenim LOW-CLOCK10 poljima i manifest
 |DRNAS_Lokalna_sinteza_RAW_COMPOSITE_PROJECTION19.pdf|10610023|20f836106858cdb574388410b5eb11aaa38ea0dc168206e2db0e1f4880c42da9|
 |DRNAS_RAW_COMPOSITE_PROJECTION19_reprodukcija.zip|12904424|d3b179fd2531db80ef222d450d359b541843dbf8d4d9b9dedbb8861744e8d7fa|
 ZIP 51 stavka, CRC i svi novi manifest hashovi provjereni. Neovisni adjoint replay na arhivi, egzaktna konačnodimenzionalna algebra; ne novi DNS niti globalni R³ certifikat.
+
+## RAW-ACTION-TUBE21 — lokalni djelomični nasljednik 14.12.2026.
+[Znanstveni izvor](findings/RAW-ACTION-TUBE21.md), [sažetak](evidence/RAW-ACTION-TUBE21/summary.json). Prethodni PROJECTION19 493 + 3 = 496 stranica. Svih 493 prethodnih tekstova i tri kontrolna rastera identični, tri nove stranice vizualno pregledane. Nije sinkronizacija svih paralelnih PDF grana. Original 2.6 i javni PDF neizmijenjeni. Binarni upload nije izvršen.
+
+| Lokalna datoteka | Bajtovi | SHA256 |
+|---|---:|---|
+| DRNAS_RAW_ACTION_TUBE21_dodatak.pdf |55058|28080330704a3d63bec4cd11af8fd56cd7f37675676dbe52203d34a76a008d0d|
+| DRNAS_Lokalna_sinteza_RAW_ACTION_TUBE21.pdf |10663980|11efde37b727f3ba87f04cdb2a2e270090ef6a68ec182280a5b2a8b77666079e|
+| DRNAS_RAW_ACTION_TUBE21_reprodukcija.zip |30752|da747a241a1628617b9e3799988e0700920476cf8ac284a0b1d44fd29c36183d|
+ZIP 15 stavki uključujući manifest, CRC i svi manifest hashovi provjereni. Sadrži kod, logove i audit sažetke; veliki originalni ulazi nisu duplirani, ID/hash izvora u sažetku. R³ OPEN.

@@ -1,0 +1,17 @@
+name: RAW-ACTION-TUBE21 exact algebra
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'research/navier_stokes/teorija_polja/evidence/RAW-ACTION-TUBE21/check_exact.py'
+      - '.github/workflows/raw-action-tube21.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 research/navier_stokes/teorija_polja/evidence/RAW-ACTION-TUBE21/check_exact.py
