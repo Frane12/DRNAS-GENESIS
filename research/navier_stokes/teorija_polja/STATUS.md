@@ -341,3 +341,7 @@ CLOSURE40 5/5 CI executions completed. Last 480 modes / 512 reference cells (max
 
 ### 14.12.2026. · SIGNED-RAMP61 / 6.8
 [Finding](findings/SIGNED-RAMP61.md) · [reproduction](evidence/SIGNED-RAMP61/check61.py) · [summary](evidence/SIGNED-RAMP61/summary.json). Exact smooth-donor signed split and remote coefficient epsilon_K→0, no prior uniform tail cap; conditional H_K threshold, not original S_K threshold. 23576 rational checks, 6 short periodic integrations, 24 rows, max identity defect 1.00614e−16; spatial signed P sensitivity retained. COUPLED60 completed with no gain; MODAL60 active, no duplicate. H12, near/high action H_K, EXIT_R3 and general R³ OPEN. Local 1261-page PDF from verified 6.7 and 6.7B; [manifest](SIGNED_RAMP61_PDF_MANIFEST.json), binaries not uploaded.
+
+
+### 14.12.2026. · MODAL62 / SIGNED-GAP63
+[MODAL62](findings/H12-MODAL62.md): CI 3327 skalarnih provjera, 0 kršenja; oba ZIP-a SHA/CRC potvrđena lokalno, 17605 strukturnih kontrola. Novi uvjetni H12 1113/16=69.5625/128, sign 547/8, bez SHIFT58 dobitka. [SIGNED-GAP63](findings/SIGNED-GAP63.md): točan radijalni gap, sufiksna memorija istog H_K; dovoljno 40.647355 umjesto 27.805692, univerzalni H_K OPEN. 122545 racionalnih provjera, 18 spremljenih punih 3DNS dijagnostika, max identitet 3.552714e-15, prostor osjetljiv. CI registriran, ne nova DNS. H12, FT31-I, EXIT_R3, globalni R³ OPEN. [Sažetak](evidence/SIGNED-GAP63/summary.json) · [indeks izvora](evidence/SIGNED-GAP63/source_index.json).

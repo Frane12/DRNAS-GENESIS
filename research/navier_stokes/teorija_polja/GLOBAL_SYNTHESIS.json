@@ -60,10 +60,11 @@
       "id": "UNIFORM_SCALE",
       "level": "OTVORENO",
       "depends": [
-        "SIGNED_ACTION"
+        "SIGNED_ACTION",
+        "SIGNED_GAP63"
       ],
       "source": "research/navier_stokes/teorija_polja/findings/RAW-REVISION08.md",
-      "claim": "Uniform high-scale action OR weaker cumulative scale-product premise (SCALE_PRODUCT55), and FT31-I remainder remain open. SIGNED_RAMP61 separates vanishing remote coefficient without a prior uniform tail cap; high-only signed H_K action remains open."
+      "claim": "Uniform high-scale action OR weaker cumulative scale-product premise, and FT31-I remainder remain OPEN. SIGNED-RAMP61 separates vanishing remote work coefficient; SIGNED-GAP63 exact radial gap and suffix memory improve sufficient threshold for SAME H_K to (3/8)(1-exp(-19/8))C2. High-only signed action not bounded universally."
     },
     {
       "id": "H12_PREFIX",
@@ -83,10 +84,11 @@
         "H12_REPLAY56",
         "H12_CLOSURE57",
         "H12_COMPOSE59",
-        "H12_MODAL60"
+        "H12_MODAL60",
+        "H12_MODAL62"
       ],
       "source": "research/navier_stokes/teorija_polja/findings/CORE-GLOBAL-SYNTHESIS48.md",
-      "claim": "Full uninterrupted 128-cell H1 bootstrap, independently reconstructed full residual/phase and both original donor criteria; latest conditional H1 prefix 1109/16 = 69.3125/128 (MODAL60, 16 substeps, fixed 6144 modes); full gate OPEN."
+      "claim": "Full uninterrupted 128-cell H1 bootstrap, independent full residual/phase and both original donor criteria; latest conditional H1 prefix 1113/16 = 69.5625/128 (MODAL62 archived scalar refinement at 256 substeps, fixed 6144 modes), signed 547/8. Full gate OPEN."
     },
     {
       "id": "EXIT71",
@@ -374,6 +376,47 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/H12-MODAL60.md",
       "claim": "CI reconstructed frozen CLOSURE57 start/end hashes for cells 1–69 and exact r1 for cells 60–69; swapped 96 conjugate pairs at 6144-mode budget; new candidate 1109/16 H1 and 1093/16 signed prefix at 16 parts. Targeted same input, no independent full phase/donor gate or global R3 proof."
+    },
+    {
+      "id": "H12_MODAL62",
+      "level": "UVJETNO",
+      "depends": [
+        "H12_MODAL60",
+        "H12_COMPOSE59"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/H12-MODAL62.md",
+      "claim": "CI 3327 rational scalar checks, zero failures; downloaded both ZIP hashes/CRC and 17605 local structural rational checks over 4396 replay events. Fixed 6144 support, 256-part local replay through 1113/16, sign 547/8. SHIFT58 paired traces identical. Residual/phase and full donors OPEN."
+    },
+    {
+      "id": "SIGNED_GAP63",
+      "level": "EGZAKTNO",
+      "depends": [
+        "SIGNED_RAMP61",
+        "NS",
+        "ENERGY"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/SIGNED-GAP63.md",
+      "claim": "Exact radial gap: D_V/K²=(19/8)Z+6Z²/B+6B Var(h)+2B E[(x/K²-1-3h)(h-rho)] with nonnegative gap. Suffix convexity of shorter positive-excursion memories yields larger damping with unchanged source budget."
+    },
+    {
+      "id": "GAP63_TAIL_GATE",
+      "level": "UVJETNO",
+      "depends": [
+        "SIGNED_GAP63",
+        "SIGNED_RAMP61",
+        "TAIL_POOL09"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/SIGNED-GAP63.md",
+      "claim": "Same smooth-donor H_K of SIGNED-RAMP61: limsup H_K<(3/8)(1-exp(-19/8)) C2 sufficient, approx 40.647355 vs 27.805692. Full high-only signed action remains OPEN."
+    },
+    {
+      "id": "GAP63_SNAPSHOTS",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "SIGNED_GAP63"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/SIGNED-GAP63.md",
+      "claim": "Local archived FT31-J full-operator replay of three frozen periodic snapshots (N96 coarse/fine, N128 fine), 18 rows, 9 active; exact radial balance floating defect 3.552714e-15, advection/rotation L2 defect 1.688141e-15. Signed source spatial sensitivity retained, no full-window or R3 extrapolation."
     }
   ],
   "priority": [
@@ -394,6 +437,7 @@
     "compose59": 49327071170,
     "modal60": 49329793119,
     "coupled60": 49330059931,
-    "signed_ramp61": 49344276429
+    "signed_ramp61": 49344276429,
+    "modal62": 49349438119
   }
 }

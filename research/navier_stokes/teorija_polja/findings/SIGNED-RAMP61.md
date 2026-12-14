@@ -48,3 +48,6 @@ Main snapshot 7980 tree entries, 159 workflow files, latest 20 runs and 20 open 
 | 62 | 32 | 0.001 | 0.03229737422930079 | 0.000026198247065796054 |
 
 The N32→N48 difference in this logged P is 6.43% and 21.14% respectively relative to N32. Halving dt at N32 does not remove spatial sensitivity. Signed source spatial convergence remains NOT_ESTABLISHED. No claim of full-window validation, uniform H_K bound, R³ DNS or global regularity. Retain the conditional analytic result and prioritize the high-only signed impulse. MODAL60 still in progress at read; no duplicate launched. No new PDF edition for confirmation of existing results.
+
+## 8. Successor
+[SIGNED-GAP63](SIGNED-GAP63.md) proves a sharper radial damping identity and a suffix convexity composition, raising the sufficient threshold for the SAME H_K (original λ0 kernel) to (3/8)(1−exp(−19/8)) C2. Original universal premise remains OPEN. Retain the old derivation as provenance.

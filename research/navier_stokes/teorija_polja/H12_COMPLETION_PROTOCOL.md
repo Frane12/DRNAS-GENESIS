@@ -22,3 +22,6 @@ COMPOSE59 already completed and documented in findings/H12-COMPOSE59.md. MODAL60
 
 ## E. MODAL60 completed — 14.12.2026.
 [Verified CI outcome](findings/H12-MODAL60.md), run 49329793119 SUCCESS. New 6144-mode candidate at 16 parts: 1109/16 H1, 1093/16 negative prefix. Preserve original 128-cell target, both donor gates and all normalization. Reuse artifact 16789286349 before any new support search; independently audit scalar/phase/full residual and compare refinement. H12_FULL and R3 OPEN. No duplicate job started.
+
+## F. MODAL62 completed
+[Result](findings/H12-MODAL62.md), 1113/16 H1, 547/8 signed. SHIFT58 no paired gain. Two ZIPs locally SHA/CRC verified. Next: independent full residual/phase and donors; new candidate full modal polynomials not stored in artifact, do not repeat scalar refinements. SIGNED-GAP63 parallel analytic result, not H12 certificate.

@@ -107,3 +107,6 @@ Dokazni ledger [#153](https://github.com/Frane12/DRNAS-GENESIS/issues/153), istr
 CLOSURE40 5/5 CI executions completed. Last 480 modes / 512 reference cells (maximum ranking) covered 72/512 = 18/128, t=25/32, same endpoint as PHASE40 480/256. At that endpoint b=.14583076791872357 versus .07604159994762866 for the PHASE40 weighted480 reference (different reference/ranking, not an isolated phase-effect test). Both original terminal donor thresholds remain unevaluated. No new complete H12 certificate. [Final CI job](https://github.com/Frane12/DRNAS-GENESIS/actions/runs/49237643628/job/151476265110) · [SIGNED41 follow-up](https://github.com/Frane12/DRNAS-GENESIS/actions/runs/49242077740) launched on a research branch; its outcomes are not yet admitted. R³ OPEN.
 
 **[H12 SELF46 — lokalna provjera zajedničke samointerakcije i disipacije](findings/CORE-H12-SELF46.md)** · SELF45 rani nosač 3200 modova, 52 arhivirane ćelije; 45,828125/128 kontrola pogreške, 45,203125/128 strogi pad Z prema lokalnom racionalnom replayu. Novi tangent nije sam produljio prefiks na istoj referenci. Neovisna revizija i puni H12 otvoreni.
+
+
+**[SIGNED-GAP63 / MODAL62](findings/SIGNED-GAP63.md)** · [H12 audit](findings/H12-MODAL62.md). Egzaktni radijalni viskozni gap i jači dovoljan uvjet za isti potpisani impuls, uz otvorenu visokoskalnu premisu. H12 uvjetno 69.5625/128. R³ OPEN.
