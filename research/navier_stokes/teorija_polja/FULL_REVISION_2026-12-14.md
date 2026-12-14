@@ -76,3 +76,7 @@ Naknadni [FOCUS47](findings/CORE-H12-FOCUS47.md) (commit 2d6a0d6): lokalni uvjet
 
 ### 14.12.2026. · H12-SHIFT58 — zajednička apsorpcija reziduala i viskoznosti
 [Izvod](findings/H12-SHIFT58.md) · [racionalna provjera](evidence/H12-SHIFT58/check58.py) · [upareni replay](evidence/H12-SHIFT58/replay58.py). Egzaktno Q*=min_{0≤θ≤1}[(1−θ)r1R+θ Lr0A+θ²r0²/(4η)]≤r1R, iz pomaknutog Laplaciana i jedne raspodjele ν. Lokalno 12000 racionalnih nejednakosti, 0 kršenja, 4221 stroga poboljšanja u 6000 apstraktnih slučajeva. H12 archived paired CI registriran, bez tvrdnje rezultata ili nove DNS; 66/128 zadnji uvjetni prefiks, puni donori i R³ OPEN. Paralelni CLOSURE57 run 49315335590 mijenja potporu, a SHIFT58 skalarni prijenos. PDF 6.7 ostaje prethodni verificirani manifest; nema nove binarne verzije pri ovom upisu.
+
+
+### H12-SHIFT58 — CI i revizija povijesnog izvora
+[Rezultat i izvod](findings/H12-SHIFT58.md) · [sažetak](evidence/H12-SHIFT58/summary.json) · [CI 49316595482](https://github.com/Frane12/DRNAS-GENESIS/actions/runs/49316595482) SUCCESS. Upareni H¹ prefiks 65.5625→65.625, negativni 64.6875→64.75, b65 −2.0924% (gornja ograda), ne novi apsolutni rekord 66/128. 12000 racionalnih kontrola, bez kršenja, 749 shift podkoraka. Oba originalna PDF-a 2.6 preuzeta i hashirana; svih 57 tekstova odgovaraju ugrađenim stranicama 7–63 sinteze. Lokalna dvostranična dopuna 6.7 vizualno pregledana, PDF parent 6.7 nije dostupan, nema lažnog kumulativnog izdanja ili uploadanog binarnog dokumenta. R³ i puni H12 OPEN; CLOSURE57 zaseban posao.

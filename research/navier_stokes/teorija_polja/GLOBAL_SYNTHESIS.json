@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_main": "152105083939af4fe78bdfb8f0ef1348f67fe59e",
+  "source_main": "e0fc626e11aedfd39b5af5a0902a808f550b88c3",
   "scope": "Dependency inventory, not proof admission; distinct proof routes are not a proof by conjunction",
   "nodes": [
     {
@@ -302,6 +302,16 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/H12-SHIFT58.md",
       "claim": "Conditional error comparison: shifted Laplacian and signed residual split with optimal clipped theta; Q*<=r1 R. H12 numerical gain not yet verified."
+    },
+    {
+      "id": "H12_SHIFT58_REPLAY",
+      "level": "UVJETNO",
+      "depends": [
+        "H12_SHIFT58",
+        "H12_REPLAY56"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/H12-SHIFT58.md",
+      "claim": "Paired archived scalar gain one 16th cell, b65 2.0924% tighter; not best absolute prefix; residual/phase and donor OPEN."
     }
   ],
   "priority": [
@@ -317,6 +327,7 @@
     "helical54": 49293780681,
     "scale55": 49307744952,
     "quarter56": 49313497482,
-    "closure57": 49315335590
+    "closure57": 49315335590,
+    "shift58": 49316595482
   }
 }
