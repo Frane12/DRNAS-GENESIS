@@ -3,8 +3,10 @@ on:
   push:
     branches: [main]
     paths:
-      - 'research/navier_stokes/teorija_polja/evidence/RAW-HELICAL-H12-51/*.py'
-      - '.github/workflows/core-h12-helical51.yml'
+      # Only original HELICAL51 inputs; follow-up analysis scripts must not replay old profiles.
+      - 'research/navier_stokes/teorija_polja/evidence/RAW-HELICAL-H12-51/export_h12.py'
+      - 'research/navier_stokes/teorija_polja/evidence/RAW-HELICAL-H12-51/audit51.py'
+      - 'research/navier_stokes/teorija_polja/evidence/RAW-HELICAL-H12-51/compare51.py'
   workflow_dispatch:
 permissions:
   contents: read
