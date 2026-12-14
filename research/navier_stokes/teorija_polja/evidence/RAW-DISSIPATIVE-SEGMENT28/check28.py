@@ -8,7 +8,7 @@ from collections import Counter
 HERE=Path(__file__).resolve().parent
 P=HERE.parent
 sys.path.insert(0,str(P/'RAW-SIGNED-SEGMENT27'))
-from check27 import *
+from check27 import (F, up, rt, expup, q2, weight, initial, conv, picard, mul, verify, coeffnorms, sigint, c, rho, threshold, product, group_modes, modal_boxes, key)
 from check26 import exint
 
 C=F(7,2)
