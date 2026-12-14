@@ -29,3 +29,5 @@ CI registered to replay the same proof checks and original NS10 archive (no addi
 
 ## Završni CI audit
 Run [49391068411](https://github.com/Frane12/DRNAS-GENESIS/actions/runs/49391068411), job 152015120497, SUCCESS. Reproduced 3000 exact checks, 27 archive projections; range 0.006832588201428107–0.054255741608186185. Exact radial-zero countercontrol retained. Output artifact 16809526162, digest from Actions metadata; not independently rehashed here. No new DNS in this campaign. See SHELL-BIRTH01 for the non-continuity of the radial diagnostic at empty-shell activation; it does not restore a universal pointwise fraction. R³ OPEN.
+
+Independent archive follow-up: output ZIP 16809526162 SHA256 and CRC PASS; contained JSON SHA256 b543e99c5b90ba19c7a36813b41f90d48008208af98af84c0979729f68620766 matches the prior local JSON exactly.

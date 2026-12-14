@@ -1176,6 +1176,17 @@
       ],
       "claim": "Restart from the same t=.64 periodic state. Decreasing viscosity by 10% gives 6.13x sampled peak F20 and 1.65% higher peak vorticity. Reversing velocity reverses the initial stretching term. Two physical cutoffs and half-step controls. No universal extrapolation.",
       "source": "research/navier_stokes/teorija_polja/findings/VORTEX-DECAY06.md"
+    },
+    {
+      "id": "SHELL_BIRTH01_CI",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "SHELL_BIRTH01_LOCAL",
+        "SHELL_BIRTH01_LIMIT",
+        "SHELL_CONSERVATION01_COUNTER"
+      ],
+      "source": "research/navier_stokes/teorija_polja/evidence/SHELL-BIRTH01/log_review01.json",
+      "claim": "CI 49392424291 4/4 success, 5 ZIP hashes+CRC independently verified, 39 archive checks. Same initial coherent countercontrol reaches sampled Pmax .119513 on N96 and P(.5)=.004851; no sampled .2 hit. Vrad/S .529–.9998 on active sampled positive times. RAW08 sampled memory 0 for 253/1209 windows K8/16; K32 no positive sampled window. No universal interval bound or R3 proof."
     }
   ],
   "priority": [
@@ -1213,6 +1224,7 @@
     "raw_shell_ns08": 49386887790,
     "raw_shell_ns09": 49388074122,
     "raw_shell_ns10": 49389399338,
-    "shell_conservation01": 49391068411
+    "shell_conservation01": 49391068411,
+    "shell_birth01": 49392424291
   }
 }
