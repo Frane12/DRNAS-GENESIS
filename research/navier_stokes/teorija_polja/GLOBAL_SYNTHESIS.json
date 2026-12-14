@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "source_main": "6776c80f031ba8cfafc80ef4ac5daa586110469e",
+  "scope": "Dependency inventory, not proof admission; distinct proof routes are not a proof by conjunction",
+  "nodes": [
+    {
+      "id": "NS",
+      "level": "EGZAKTNO",
+      "depends": [],
+      "source": "research/navier_stokes/teorija_polja/FULL_REVISION_2026-12-14.md",
+      "claim": "Full projected NS, domain-specific normalization"
+    },
+    {
+      "id": "GEOMETRY",
+      "level": "EGZAKTNO",
+      "depends": [
+        "NS"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-GLOBAL-SYNTHESIS48.md",
+      "claim": "Pressure, strain, vorticity and material gradient derived from u"
+    },
+    {
+      "id": "ENERGY",
+      "level": "EGZAKTNO",
+      "depends": [
+        "NS",
+        "GEOMETRY"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-GLOBAL-SYNTHESIS48.md",
+      "claim": "Energy, enstrophy and spectral variance identities"
+    },
+    {
+      "id": "PROJECTED_R3",
+      "level": "EGZAKTNO",
+      "depends": [
+        "ENERGY"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-GLOBAL-SYNTHESIS48.md",
+      "claim": "Projected cubic bound on smooth physical R3"
+    },
+    {
+      "id": "H1_ADAPTER",
+      "level": "UVJETNO",
+      "depends": [
+        "PROJECTED_R3"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-GLOBAL-SYNTHESIS48.md",
+      "claim": "Full residual and strict bootstrap"
+    },
+    {
+      "id": "SIGNED_ACTION",
+      "level": "EGZAKTNO",
+      "depends": [
+        "NS"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/RAW-ACTION-TUBE21.md",
+      "claim": "Clipped sliding endpoint action"
+    },
+    {
+      "id": "UNIFORM_SCALE",
+      "level": "OTVORENO",
+      "depends": [
+        "SIGNED_ACTION"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/RAW-REVISION08.md",
+      "claim": "Uniform high-scale action and FT31-I remainder"
+    },
+    {
+      "id": "H12_PREFIX",
+      "level": "UVJETNO",
+      "depends": [
+        "NS"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-GLOBAL-SYNTHESIS48.md",
+      "claim": "879/16 cells, archived envelopes; 7578 scalar checks"
+    },
+    {
+      "id": "H12_FULL",
+      "level": "OTVORENO",
+      "depends": [
+        "H12_PREFIX",
+        "SIGNED_ACTION"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-GLOBAL-SYNTHESIS48.md",
+      "claim": "Full H12 residual and donor"
+    },
+    {
+      "id": "EXIT71",
+      "level": "UVJETNO",
+      "depends": [
+        "NS"
+      ],
+      "source": "research/fluid-theory/source/EXIT71/FINDING_EXIT71.md",
+      "claim": "Approximation majorants only"
+    },
+    {
+      "id": "EXIT_R3",
+      "level": "OTVORENO",
+      "depends": [
+        "H1_ADAPTER",
+        "EXIT71"
+      ],
+      "source": "research/fluid-theory/import/EXIT63_PENDING.md",
+      "claim": "Full residual, terminal critical norm, historic chains"
+    },
+    {
+      "id": "ENERGY_ONLY",
+      "level": "ODBAČENO",
+      "depends": [
+        "ENERGY"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-GLOBAL-SYNTHESIS48.md",
+      "claim": "Finite energy alone suffices for global regularity"
+    },
+    {
+      "id": "GLOBAL_R3",
+      "level": "OTVORENO",
+      "depends": [
+        "UNIFORM_SCALE"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-GLOBAL-SYNTHESIS48.md",
+      "claim": "Global regularity not established"
+    }
+  ],
+  "priority": [
+    "EXIT_R3",
+    "UNIFORM_SCALE",
+    "H12_FULL"
+  ],
+  "runs": {
+    "focus47": 49249283688,
+    "vortex44": 49242811470
+  }
+}

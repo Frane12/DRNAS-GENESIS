@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'research/challenges/ns_sat_orchestrator.py'
+      - 'research/challenges/ns_global_synthesis.py'
+      - 'research/navier_stokes/teorija_polja/GLOBAL_SYNTHESIS.json'
       - 'research/challenges/ns_sat_workers.json'
       - 'research/challenges/ns_sat_sequence11.py'
       - 'research/challenges/ns_sat_global_clock42.py'
@@ -152,6 +154,8 @@ jobs:
               if test -f prior/ledger.json; then break; fi
             fi
           done
+      - name: GLOBAL SYNTHESIS — verify dependency inventory before selection
+        run: python research/challenges/ns_global_synthesis.py --stage before --out global_synthesis_before.json
       - name: Native SAT selection and contradictory control
         id: plan
         run: |
@@ -182,6 +186,12 @@ jobs:
           args=()
           if [[ "$SELECTED_ROUTE" == IRS06-* ]]; then args+=(--feedback-out ns_orchestrator_results/feedback-proof-graph); fi
           python research/challenges/ns_sat_temporal_graph13.py --orchestrator-dir ns_orchestrator_results --worker worker --out ns_orchestrator_results/temporal-proof-graph "${args[@]}"
+      - name: GLOBAL SYNTHESIS — record dependency inventory after worker
+        if: always()
+        run: |
+          mkdir -p ns_orchestrator_results
+          if test -f global_synthesis_before.json; then cp global_synthesis_before.json ns_orchestrator_results/; fi
+          python research/challenges/ns_global_synthesis.py --stage after --out ns_orchestrator_results/global_synthesis_after.json --communication ns_orchestrator_results/communication.json
       - name: Report exact research verdicts and research communication
         if: always()
         run: |
