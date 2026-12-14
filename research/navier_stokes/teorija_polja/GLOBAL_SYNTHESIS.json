@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_main": "e4b723a845464d88ae7ca5eefccafe2e4e4425ec",
+  "source_main": "8c3fd2ac0673d7fbdd772118555a22113a9661f4",
   "scope": "Dependency inventory, not proof admission; distinct proof routes are not a proof by conjunction",
   "nodes": [
     {
@@ -517,6 +517,62 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/RAW-SHELL-NS01.md",
       "claim": "Run 49369077422 reproduced 30001 rational controls, 890 rows, 12 integrations. Extra local stress case crosses at K=8, but K=16 and 32 below 1/8 through t=.8 with endpoint peaks. T3 diagnostics only."
+    },
+    {
+      "id": "SHELL_NS02_PERIODIC",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "SHELL_NS01_PERIODIC"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/RAW-SHELL-NS03.md",
+      "claim": "Three NS02 runs completed. On 160 cubed r8, r16 and r32 have internal peaks at t=.53, .94 and 1.16. Same-time products are 19.49% and 2.97% below products of separate sampled peaks."
+    },
+    {
+      "id": "SHELL_NS03_ORDER",
+      "level": "ODBAČENO",
+      "depends": [
+        "RAW_SHELL_NS01"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/RAW-SHELL-NS03.md",
+      "claim": "Universal temporal ordering of A or r maxima on [0,2] in periodic unforced flows with zero initial A8 is false. Integer a posteriori enclosure for one explicit 2D3C solution, including omitted modes. No R3 extrapolation."
+    },
+    {
+      "id": "SHELL_NS03_WORK",
+      "level": "EGZAKTNO",
+      "depends": [
+        "RAW_SHELL_NS01",
+        "ENERGY"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/RAW-SHELL-NS03.md",
+      "claim": "P=rK r2K uses the same time. Signed work with weight G=w0 W2K + d WK - P W(K/2) controls P-prime with two nonnegative viscous terms."
+    },
+    {
+      "id": "SHELL_NS03_CONTINUATION",
+      "level": "UVJETNO",
+      "depends": [
+        "SHELL_NS03_WORK"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/RAW-SHELL-NS03.md",
+      "claim": "If P<=1/5 uniformly at all sufficiently high dyadic scales, then limsup k sup Fk/nu² <=7/8 and an H1 bound follows. A passage 1/10 to 1/5 requires integrated positive normalized G-work >=1/10."
+    },
+    {
+      "id": "SHELL_NS03_UNIFORM",
+      "level": "OTVORENO",
+      "depends": [
+        "SHELL_NS03_CONTINUATION"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/RAW-SHELL-NS03.md",
+      "claim": "Prove a uniform bound on joint signed work in the passage band. The energy-only lower passage duration is summable. Fixed-scale passages are possible."
+    },
+    {
+      "id": "SHELL_NS03_PERIODIC",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "SHELL_NS03_WORK",
+        "SHELL_NS02_PERIODIC"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/RAW-SHELL-NS03.md",
+      "claim": "NS03 6/6. T3 sample peaks at K=8,16 reverse from .41,.57 to 1.37,.33 for equal energy and viscosity. Negative J32 on overlap at N96 disappears at N128 with matched dt=.01. No converged backflow claim or R3 inference."
     }
   ],
   "priority": [
@@ -544,6 +600,7 @@
     "signed_window65": 49361980749,
     "common_mask66": 49368410877,
     "raw_shell_ns01": 49369077422,
-    "raw_shell_ns02": 49370531745
+    "raw_shell_ns02": 49370531745,
+    "raw_shell_ns03": 49376055536
   }
 }

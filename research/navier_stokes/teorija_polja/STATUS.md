@@ -368,3 +368,7 @@ CLOSURE40 5/5 CI executions completed. Last 480 modes / 512 reference cells (max
 
 ## 14.12.2026. · RAW-SHELL-NS01 i NS02
 [Izvod i provjere](findings/RAW-SHELL-NS01.md) · [NS01 rezultati](evidence/RAW-SHELL-NS01/local_summary.json) · [lokalni pokusi NS02](evidence/RAW-SHELL-NS02/local_summary.json). CI 49369077422 SUCCESS, 30 001 racionalna provjera, 890 dijagnostičkih redaka, 12 periodičkih integracija. Arhivski integrali za K=22,23 osjetljivi su na mrežu. Novi dovoljan uvjet zahtijeva ograničiti jednostrani rad samo pri rješavanju prolaza 1/8 do 1/4 na visokim skalama. Dodatni ulaz prolazi oba praga na K=8, ali na K=16,32 najveći je omjer na kraju t=0,8 i ispod 1/8. NS02 registriran za t=2 na 128³ i 160³. Provjeriti promjenu s korakom, prostornu osjetljivost i ostaje li maksimum na kraju. H12 i univerzalna regularnost R³ ostaju otvoreni.
+
+## 14.12.2026. · RAW-SHELL-NS02 i NS03
+
+[Analiza i graf](findings/RAW-SHELL-NS03.md) · [Provjere](evidence/RAW-SHELL-NS03/review03.json). NS02 3/3 i NS03 6/6 uspješno. Na torusu postoji računalno ograđen protuprimjer obveznom redoslijedu vrhova za posebnu obitelj rješenja. U punim 3D pokusima na 128³ pri jednakim E₀ i ν par vremena za K=8,16 prelazi s (0,41, 0,57) na (1,37, 0,33) promjenom početnog polja. Na K=32 povrat energije osjetljiv je na mrežu. Sljedeći cilj je uniformno ograničiti istodobni pozitivni rad pri prolazu umnoška od 1/10 do 1/5 na visokim skalama. Izvod daje dovoljan uvjet, univerzalni korak ostaje otvoren. H12 i regularnost na R³ otvoreni.

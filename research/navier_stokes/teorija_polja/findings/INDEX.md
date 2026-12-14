@@ -398,3 +398,4 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 
 - 14.12.2026. · [COMMON-MASK66 result](COMMON-MASK66-result.md) — 24 rows, 294 exported checks; all eight K32 Jb sign discrepancies vanish under same-field common mask; no convergence or R³ proof.
 - 14.12.2026. · [RAW-SHELL-NS01 i NS02](RAW-SHELL-NS01.md) — izravna bilanca omjera i jednostrana procjena rada, uvjetni nastavak, prostorna osjetljivost i test prijelaza na susjedne skale.
+- 14.12.2026. · [RAW-SHELL-NS03](RAW-SHELL-NS03.md) — vremena vrhova i smjer prijenosa, periodički protuprimjer, uvjetna procjena istodobnog rada te pet 3D simulacija.
