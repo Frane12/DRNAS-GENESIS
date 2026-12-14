@@ -1,0 +1,45 @@
+name: CORE TAIL-GAP01 | endpoint defect and signed spectral action
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'research/navier_stokes/teorija_polja/evidence/TAIL-GAP01/*.py'
+      - '.github/workflows/core-tail-gap01.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: core-tail-gap01
+  cancel-in-progress: false
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  SRC: research/navier_stokes/teorija_polja/evidence/TAIL-GAP01
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Fetch frozen source fields and COHERENCE02
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p frozen
+          gh api repos/${{ github.repository }}/actions/artifacts/16807637549/zip > frozen/tail-96-80.zip
+          gh api repos/${{ github.repository }}/actions/artifacts/16806119076/zip > frozen/tail-96-160.zip
+          gh api repos/${{ github.repository }}/actions/artifacts/16806649988/zip > frozen/tail-128-80.zip
+          gh api repos/${{ github.repository }}/actions/artifacts/16812165348/zip > frozen/shell-coherence02.zip
+      - run: python -u "$SRC/tail_gap01.py" --root frozen --out tail_gap01.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tail-gap01
+          path: tail_gap01.json
+          if-no-files-found: error

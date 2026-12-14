@@ -470,3 +470,7 @@ SHELL-BIRTH01 final CI 4/4 SUCCESS. Five ZIP SHA/CRC verified; 39 independent ar
 ## VORTEX-DECAY10 · 14.12.2026.
 
 [Izvod](findings/VORTEX-DECAY10.md) · [Graf i provjere](findings/VORTEX-DECAY10-CHECKS.md). Ako u točki ostaje energija m, lokalni gubitak na zadnjem intervalu duljine τ mora biti barem reda ν m^(3/5) τ^(1/5). Energija mora ući kroz rub prije nego što je tlak prenese preko rastućeg praga brzine. U obrnutom periodičkom pokusu unutarnji rad tlaka mijenja predznak prvo na višem pragu, a globalni prijenos prema sitnijim skalama ostaje pozitivan za rez K=3 na svim uzorcima. Isključenje koncentracije i regularnost ostaju uvjetni.
+
+
+## TAIL-GAP01 / 14.12.2026.
+[Izvod](findings/TAIL-GAP01.md) — egzaktni završni rep jednak globalnom defektu E; Δ>0 ⇒ liminf S_K≥.581665136, slabiji cilj od RAW08 regularnosti .116333027. Spektralni moment spaja DECAY09 i RAW08. 20.000 lokalnih racionalnih kontrola, 9 punih T³ polja, 45 rezova, max operator 2.15e−15. COHERENCE02 CI potvrđen, 4/4 ZIP SHA/CRC; jeftin novi replay registriran. DECAY10 očuvan. H12, EXIT_R3, FT31-I, globalni R³ OPEN.

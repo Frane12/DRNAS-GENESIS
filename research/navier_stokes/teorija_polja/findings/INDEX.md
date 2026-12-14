@@ -425,3 +425,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 14.12.2026. · [VORTEX-DECAY08](VORTEX-DECAY08.md) — difuzija oznake fluida, uvjetna lema o udvostručenjima, [primjer i provjere](VORTEX-DECAY08-CHECKS.md).
 - 14.12.2026. · [VORTEX-DECAY09](VORTEX-DECAY09.md) — zadnji prijelazi, ponderirana trajanja i koncentracija energije, [kontrole i 3D pokusi](VORTEX-DECAY09-CHECKS.md).
 - 14.12.2026. · [VORTEX-DECAY10](VORTEX-DECAY10.md) — minimalni gubitak energije pri koncentraciji, vremensko razdvajanje rubnog toka i rada tlaka, [graf i provjere](VORTEX-DECAY10-CHECKS.md).
+
+- 14.12.2026. · [TAIL-GAP01](TAIL-GAP01.md) — jaka završna L² konvergencija, spektralni defekt i nužni potpisani prag; 20.000 racionalnih + 45 arhivskih provjera, R³ OPEN.

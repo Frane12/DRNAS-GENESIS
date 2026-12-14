@@ -1456,6 +1456,51 @@
       ],
       "claim": "In the reversed-seed periodic test, internal pressure power changes sign near 0.0559 for U=1.5 then 0.2306 for U=1. Including the pressure boundary term keeps U=1 power positive at the 21 sampled times. Nonlinear flux towards modes above K=3 stays positive at all sampled times. Finite tests only.",
       "source": "research/navier_stokes/teorija_polja/findings/VORTEX-DECAY10-CHECKS.md"
+    },
+    {
+      "id": "TAIL_GAP01_ENDPOINT",
+      "level": "EGZAKTNO",
+      "depends": [
+        "NS",
+        "ENERGY"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/TAIL-GAP01.md",
+      "claim": "Fixed low projections have uniform time-Lipschitz L2 bound; weak L2 endpoint exists and lim_K sup_t F_K(t)=E_*−||u_T||²/2. Strong L2 iff zero gap, not regularity."
+    },
+    {
+      "id": "TAIL_GAP01_SIGNED",
+      "level": "UVJETNO",
+      "depends": [
+        "TAIL_GAP01_ENDPOINT"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/TAIL-GAP01.md",
+      "claim": "Positive gap implies liminf S_K≥(1−rho)(1−e^(−d))=.581665136078 for rho=1/16, d=31/32, by RAW08 excursion recurrence. Five times regularity threshold but controls only weaker strong L2 conclusion."
+    },
+    {
+      "id": "TAIL_GAP01_PROFILE",
+      "level": "UVJETNO",
+      "depends": [
+        "TAIL_GAP01_ENDPOINT",
+        "VORTEX_DECAY09_ATOM"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/TAIL-GAP01.md",
+      "claim": "F_K/E≥(1−2EK²/Y)_+²/R, R=2EX/Y². E_*>0, Y→∞ along sequence, R≤R0 implies gap≥E_*/R0; bounded full Phi0 suffices via dual Sobolev. Distinct from point atom proof."
+    },
+    {
+      "id": "TAIL_GAP01_LOCAL",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "TAIL_GAP01_PROFILE"
+      ],
+      "source": "research/navier_stokes/teorija_polja/evidence/TAIL-GAP01/audit.json",
+      "claim": "20000 rational checks, nine original periodic fields, 45 cutoffs, max RHS comparison 2.15e−15; four ZIP hashes+CRC independently verified. No new evolution or R3 extrapolation."
+    },
+    {
+      "id": "SHELL_COHERENCE02_CI",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [],
+      "source": "research/navier_stokes/teorija_polja/findings/SHELL-COHERENCE02.md",
+      "claim": "CI 49396092685 SUCCESS; 12500 rational checks, nine snapshots, independently rehashed output ZIP. Affine irreducible fraction .988315–.999921. Three-knot quadrature insufficient for continuous bound."
     }
   ],
   "priority": [
@@ -1494,6 +1539,7 @@
     "raw_shell_ns09": 49388074122,
     "raw_shell_ns10": 49389399338,
     "shell_conservation01": 49391068411,
-    "shell_birth01": 49392424291
+    "shell_birth01": 49392424291,
+    "shell_coherence02": 49396092685
   }
 }
