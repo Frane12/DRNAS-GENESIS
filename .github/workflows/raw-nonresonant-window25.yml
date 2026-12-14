@@ -1,0 +1,30 @@
+name: RAW-NONRESONANT-WINDOW25 rational full-window audit
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'research/navier_stokes/teorija_polja/evidence/RAW-NONRESONANT-WINDOW25/check25.py'
+      - '.github/workflows/raw-nonresonant-window25.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 research/navier_stokes/teorija_polja/evidence/RAW-NONRESONANT-WINDOW25/check25.py
+      - run: |
+          python3 - <<'PY'
+          import json,hashlib
+          p='research/navier_stokes/teorija_polja/evidence/RAW-NONRESONANT-WINDOW25/results25.json'
+          r=json.load(open(p))
+          assert r['parameters']==48 and len(r['rows'])==192
+          for soft in (False,True):
+              for method,boot,passed in [('heat',18,11),('picard',27,25)]:
+                  a=[x for x in r['rows'] if x['soft']==soft and x['method']==method]
+                  assert len(a)==48 and sum(x['boot'] for x in a)==boot and sum(x['passed'] for x in a)==passed
+          assert hashlib.sha256(open(p,'rb').read()).hexdigest()=='26ce6f827f410d6750b9df0fc3a80e9fe09ec51376aaacba911bdfacb03c20c9'
+          print('Verified 48 rational parameter combinations, 18→27 H1 and 11→25 action passes; T3 only, R3 OPEN.')
+          PY

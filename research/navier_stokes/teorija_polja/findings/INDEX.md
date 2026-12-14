@@ -317,3 +317,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 14.12.2026. · [RAW-HEAT-WINDOW23 — puni viskozni prozor](RAW-HEAT-WINDOW23.md) — egzaktna toplinska referenca s nenultim punim rezidualom, 216 parametarskih kombinacija, oba donora 76 H¹ i 37 akcijskih prolaza (30 stari, 7 dodatnih); tri nove periodičke kontrole, najdulji prihvaćeni prozor 3.125. R³ OPEN.
 
 - 14.12.2026. · [RAW-PICARD-WINDOW24 — rezonantni prvi Duhamelov član i puni viskozni prozor](RAW-PICARD-WINDOW24.md) — 216 uparenih parametara, 105 H¹ i 84 akcijska prolaza po donoru (47 novih, 36 pozitivnih početnih Z), 3 nova periodička DNS i 3 arhivska replaya; R³ OPEN.
+
+- 14.12.2026. · [RAW-NONRESONANT-WINDOW25 — nerezonantni Duhamelov prozor i preklapanje potpora](RAW-NONRESONANT-WINDOW25.md) — 48 parametara, 18→27 H¹ i 11→25 akcijskih prolaza po donoru, 6 novih periodičkih kontrola, puni rezidual 34–76 modova; R³ OPEN.

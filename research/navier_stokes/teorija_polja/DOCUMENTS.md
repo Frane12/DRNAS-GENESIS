@@ -192,3 +192,13 @@ ZIP 12 stavki, manifest 11 datoteka i CRC provjereni. R³ OPEN.
 | DRNAS_Lokalna_sinteza_RAW_PICARD_WINDOW24.pdf |10824675|693c4922d01f4cf0ce2f13fdc05e85c840b24f5888a69c7a9d7712153c5e8975|
 | DRNAS_RAW_PICARD_WINDOW24_reprodukcija.zip |1119903|f815d7c215263b7ecbddd1b73afbef8fe401d0a76e595ffe247bb584fcca0bcb|
 ZIP 16 stavki, manifest 15 datoteka i CRC provjereni. R³ OPEN.
+
+## RAW-NONRESONANT-WINDOW25 — lokalni djelomični nasljednik 14.12.2026.
+[Znanstveni izvor](findings/RAW-NONRESONANT-WINDOW25.md), [sažetak](evidence/RAW-NONRESONANT-WINDOW25/summary.json). PICARD24 505 + 3 = 508 stranica. Tekst svih 505 prethodnih stranica i tri kontrolna rastera identični, tri nove stranice vizualno provjerene. Ne uključuje potpunu sinkronizaciju paralelnih PDF grana. Original 2.6 i javni PDF neizmijenjeni. Binarni upload nije izvršen.
+
+| Lokalna datoteka | Bajtovi | SHA256 |
+|---|---:|---|
+| DRNAS_RAW_NONRESONANT_WINDOW25_dodatak.pdf |55889|d4f83eb7919a4248531b87bfef83bb9b8b34ad97ee7dea624e62165aa010f6e0|
+| DRNAS_Lokalna_sinteza_RAW_NONRESONANT_WINDOW25.pdf |10879463|67b23b4f98169c1456b4a723333d1708e1c95306ae602ca571e59b07b3d6f61f|
+| DRNAS_RAW_NONRESONANT_WINDOW25_reprodukcija.zip |2710746|7f1e6d0dd42a24ba5303cf31015f8d105ae860e3c2d33661f79956b89347bf5f|
+ZIP 14 stavki; CRC i 13 manifest hashova provjereni. R³ OPEN.

@@ -1,0 +1,150 @@
+{
+  "scope": "rational continuous full-PDE periodic T3 certificates for fixed data; separate floating Galerkin controls; general R3 OPEN",
+  "initial_head": "017ac2495a5a835e27f3b2760e9624d854aaec86",
+  "prewrite_head": "017ac2495a5a835e27f3b2760e9624d854aaec86",
+  "previous_ci": {
+    "run": 49202652955,
+    "job": 151363570554,
+    "conclusion": "success"
+  },
+  "inventory": {
+    "tree": 7696,
+    "workflows": 121,
+    "open_prs_reviewed": 25,
+    "recent_runs": 15,
+    "queued": 0,
+    "in_progress": 0
+  },
+  "parameters": 48,
+  "filter_reference_evaluations": 192,
+  "geometry": [
+    {
+      "id": 1,
+      "overlap": 0,
+      "heat_boot": 6,
+      "picard_boot": 11,
+      "heat_pass": 5,
+      "picard_pass": 10
+    },
+    {
+      "id": 2,
+      "overlap": 0,
+      "heat_boot": 6,
+      "picard_boot": 8,
+      "heat_pass": 3,
+      "picard_pass": 8
+    },
+    {
+      "id": 3,
+      "overlap": 6,
+      "heat_boot": 6,
+      "picard_boot": 8,
+      "heat_pass": 3,
+      "picard_pass": 7
+    }
+  ],
+  "per_donor": {
+    "heat_boot": 18,
+    "picard_boot": 27,
+    "heat_pass": 11,
+    "picard_pass": 25,
+    "rescued": 14,
+    "lost": 0
+  },
+  "max_accepted_T": "25/8",
+  "residual_modes": [
+    34,
+    76
+  ],
+  "examples": [
+    {
+      "geo": 1,
+      "A": 0.1,
+      "h": 0.05,
+      "K": 8,
+      "nu": 0.08,
+      "T": "25/128",
+      "old_noncertified_action": 0.13205005808494064,
+      "new_upper": 0.00784965982707,
+      "E0_upper": 0.0002461596561,
+      "E1_upper": 0.00451161870272
+    },
+    {
+      "geo": 3,
+      "A": 0.01,
+      "h": 0.05,
+      "K": 4,
+      "nu": 0.08,
+      "T": "25/32",
+      "old_noncertified_action": 0.08846242400167438,
+      "new_upper": 0.008217318562,
+      "E0_upper": 0.00006747744678,
+      "E1_upper": 0.00076346938424
+    }
+  ],
+  "dns": {
+    "runs": 6,
+    "geo1": {
+      "n_steps": [
+        [
+          40,
+          32
+        ],
+        [
+          40,
+          64
+        ],
+        [
+          48,
+          64
+        ]
+      ],
+      "max_L2": 0.00022045848112746326,
+      "max_H1": 0.004412161509152475,
+      "dt_final_L2": 2.8856426095953745e-9,
+      "space_common_L2": 0.0000011903689683676514
+    },
+    "geo3": {
+      "n_steps": [
+        [
+          24,
+          32
+        ],
+        [
+          24,
+          64
+        ],
+        [
+          32,
+          64
+        ]
+      ],
+      "max_L2": 0.00006040040860705047,
+      "max_H1": 0.0006858547066709394,
+      "dt_final_L2": 2.2264239385043346e-9,
+      "space_common_L2": 0.000004123586951787462
+    },
+    "max_residual_defect": 4.848783373023359e-18,
+    "max_operator_defect": 1.3188726003142258e-18,
+    "max_div": 2.7755575615628914e-17,
+    "sampled_action": 0
+  },
+  "source_sha256": "231e0c6a502bd5fe0d37735606a43cbd9423b9548a40b423a80a7710e5520989",
+  "result_sha256": "26ce6f827f410d6750b9df0fc3a80e9fe09ec51376aaacba911bdfacb03c20c9",
+  "dns_source_sha256": "d70063374306010111de54ba06e3c1af40f32dfd62384228c564677145d9bb44",
+  "dns_result_sha256": "580f5d30eb02228785d03a582b2a65aec5a435a2fb51e9ec9863a1ff866c11fb",
+  "local_artifacts": {
+    "cumulative_pdf": {
+      "pages": 508,
+      "sha256": "67b23b4f98169c1456b4a723333d1708e1c95306ae602ca571e59b07b3d6f61f"
+    },
+    "supplement_pdf": {
+      "pages": 3,
+      "sha256": "d4f83eb7919a4248531b87bfef83bb9b8b34ad97ee7dea624e62165aa010f6e0"
+    },
+    "zip": {
+      "entries": 14,
+      "sha256": "7f1e6d0dd42a24ba5303cf31015f8d105ae860e3c2d33661f79956b89347bf5f"
+    }
+  }
+}
