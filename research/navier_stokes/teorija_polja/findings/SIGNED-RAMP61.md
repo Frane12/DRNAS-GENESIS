@@ -34,3 +34,17 @@ Six short full nonlinear dealiased Fourier-Galerkin RK4 periodic integrations, t
 
 ## 6. Provenance, global synthesis and next obligation
 Main snapshot 7980 tree entries, 159 workflow files, latest 20 runs and 20 open PRs first page (especially #431, #428, #427, #422, #413), rulesets empty, owner admin, protection false. MODAL60 run 49329793119 step reconstruct/compare still in progress at both reads; active job log returned 404 BlobNotFound, no result claimed. COUPLED60 completed and already integrated, no extra H12 prefix, best conditional 17529/256. No new native CORE/MATH/GENESIS/NEMESIS/NHC execution claimed. Original FT31-J archives not rerun; spatial F′ gate and all-renewal budget open. Historic EXIT2.03/2.22 full certificate chain not located; EXIT63 binaries still pending. Library returned both 2.6 PDFs and recovered 1256-page 6.7; SHA256 equals QUARTER_POOL56_PDF_MANIFEST, all 57 standalone 2.6 page texts match synthesis pages 7..63; original 71-page hash e4d81b59e6fc30619ed45079b87ad003a18ceb1d024c0ea2c2300df3e904e9dd, standalone 93f4976c75989d86343ed90d949d3a14351ff4c4da2f53e165f057145383335b. Recovered parent plus 6.7B and new 3-page addendum yields actual 1261-page local 6.8 PDF; 1256+2+3 page texts equal sources, 3 parent raster samples and 3 new raster samples identical, new pages visually inspected, 7 embedded files retained, 435 bookmarks. Parent not claimed a full copy of open PRs. Binaries not uploaded. No change to proof ledger. Independent research decision: smooth donor profile, Q scaling, short pilot seeds and grids. Next: bound H_K (near/high source) or falsify universal candidate; do not rerun same scalar H12 controls, wait for actual modal archive before further residual variants. No assertion of expert review.
+
+## 7. Završeni CI — 14.12.2026., 18:19 audit
+[Run 49344276429](https://github.com/Frane12/DRNAS-GENESIS/actions/runs/49344276429), job 151847700126 SUCCESS, pinned source 95456387b6aa2cca0e8bd919490ffd8f07946189. [Artifact 16785602050](https://github.com/Frane12/DRNAS-GENESIS/actions/runs/49344276429/artifacts/16785602050), 9944 bytes, SHA256 b7c4209cc5d15ea232b0b0f6237a66389f24b47744dd6126aeb134888b110c53 (CI metadata, not independent ZIP verification). CI reproduces 23576 rational checks, six short periodic integrations, 24 sampled rows, max absolute identity defect 1.0061396160665481e-16 and max remote/cap 2.930076031806255e-5. Same frozen cases as local pilot; not additional blind holdout. Last logged signed P is at K=12, where the local panel had Z<=0; it is not an active-window certificate.
+
+| Seed | N | dt | E(T) | P(T), K=12 |
+|---:|---:|---:|---:|---:|
+| 61 | 32 | 0.002 | 0.03206005117604087 | 0.0000847350486372719 |
+| 61 | 48 | 0.002 | 0.0320600477362004 | 0.0000901841058682741 |
+| 61 | 32 | 0.001 | 0.03206005117604075 | 0.00008473504863727146 |
+| 62 | 32 | 0.002 | 0.03229737422930083 | 0.000026198247065795593 |
+| 62 | 48 | 0.002 | 0.03229737331830368 | 0.00003173601974188324 |
+| 62 | 32 | 0.001 | 0.03229737422930079 | 0.000026198247065796054 |
+
+The N32→N48 difference in this logged P is 6.43% and 21.14% respectively relative to N32. Halving dt at N32 does not remove spatial sensitivity. Signed source spatial convergence remains NOT_ESTABLISHED. No claim of full-window validation, uniform H_K bound, R³ DNS or global regularity. Retain the conditional analytic result and prioritize the high-only signed impulse. MODAL60 still in progress at read; no duplicate launched. No new PDF edition for confirmation of existing results.
