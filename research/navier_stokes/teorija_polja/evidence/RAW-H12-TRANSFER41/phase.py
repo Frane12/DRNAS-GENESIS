@@ -57,8 +57,12 @@ def estimate(pol):
     if code:raise ArithmeticError(code)
     top=(out[1]<<60)+out[0]
     amp=(1+F(2,T))**21
-    delta=(amp-1)*(2**41+2*4096)+amp*(2*4096+2*N**3)
-    assert amp*(2**41+2*4096+2*N**3)<2**42
+    # Preserve the old enclosure for <=4096 modes; account for every
+    # quantized complex input when using the expanded UNIFIED48 support.
+    mode_bound=max(4096,len(a)//9)
+    assert mode_bound<=6144
+    delta=(amp-1)*(2**41+2*mode_bound)+amp*(2*mode_bound+2*N**3)
+    assert amp*(2**41+2*mode_bound+2*N**3)<2**42
     mesh=F(root(top),U)
     rounding=up(3*delta/U)
     # Independent direct sum at the maximizer of the integer transform.

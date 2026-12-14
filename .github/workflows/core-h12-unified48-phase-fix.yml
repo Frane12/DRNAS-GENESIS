@@ -1,0 +1,64 @@
+name: CORE H12 UNIFIED48 PHASE FIX | capacity regression and failed supports
+on:
+  push:
+    branches: [research/core-h12-unified48-20261214]
+    paths:
+      - '.github/workflows/core-h12-unified48-phase-fix.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  capacity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check expanded transform and unchanged overflow guards
+        working-directory: research/navier_stokes/teorija_polja/evidence/RAW-H12-TRANSFER41
+        run: |
+          g++ -std=c++17 -O3 -fPIC -shared cube.cpp -o cube.so
+          python test_cube_capacity.py
+  compare:
+    needs: capacity
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        budget: [5120, 6144]
+    name: phasefix-${{ matrix.budget }}-start1-parts16
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: focus47-ranking
+          path: research/navier_stokes/teorija_polja/evidence/RAW-H12-FOCUS47
+          repository: Frane12/DRNAS-GENESIS
+          run-id: 49262904655
+          github-token: ${{ github.token }}
+      - name: Replay failed support with exact original ranking
+        working-directory: research/navier_stokes/teorija_polja/evidence/RAW-H12-FOCUS47
+        run: |
+          echo 'bcaf91f87b3e17e804910de081482b2421784ac519428d83582441ce30ddd2a7  rank47.json' | sha256sum -c -
+          (cd ../RAW-H12-WINDOW39 && g++ -std=c++17 -O3 -fPIC -shared kernel.cpp -o kernel.so)
+          (cd ../RAW-H12-TRANSFER41 && g++ -std=c++17 -O3 -fPIC -shared cube.cpp -o cube.so)
+          (cd ../RAW-H12-BLOCK43 && g++ -std=c++17 -O3 -fPIC -shared replay.cpp -o triads.so)
+          python focus47.py ${{ matrix.budget }} 1 16
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phasefix-${{ matrix.budget }}-start1-parts16
+          path: research/navier_stokes/teorija_polja/evidence/RAW-H12-FOCUS47/focus47-*.json.out
+          if-no-files-found: warn

@@ -124,3 +124,8 @@ $$
 $$
 
 Program na svakom podkoraku prvo reproducira staru racionalnu gornju ogradu za $Z'$ iz arhive. Zatim provjerava da nova nije veća. Nema izmjene referentnog polja, radijusa, podjele koraka ili prenesene pogreške. Ova provjera predznaka ne produljuje samu kontrolu pogreške.
+
+
+## UNIFIED48 — proširenje računalnog kapaciteta
+
+U CI 49262904655 konfiguracije 5120 i 6144 prekinute su u `phase.estimate` s kodom 1, jer je `cube.cpp` odbijao više od 4096 ulaznih modova. To nije matematički neuspjeh. Neka je m=max(4096, broj stvarnih redaka ulaza), m<=6144. U staroj ogradi svako 8192 zamjenjuje se s 2m (po dvije cjelobrojne komponente za svaki ulaz jedne kompleksne transformacije). Dakle delta=(L-1)(2^41+2m)+L(2m+2N^3), uz L=(1+2/T)^21. Provjera L(2^41+2m+2N^3)<2^42 ostaje egzaktna. Za najviše 6144 retka lijeva je strana približno 2.199116e12, strogo manje od 2^42. Granice pojedinih koeficijenata, L1 zbroja 2^41, frekvencija, cjelobrojnog preljeva i neovisne izravne sume nisu relaksirane. Stara ograda ostaje identična za najviše 4096 modova. Lokalna deterministička regresija s 4096, 5120 i 6144 različitih legalnih modova blizu L1 granice i četiri testa odbijanja prošla je; ne predstavlja PDE certifikat. Novi workflow ponavlja samo dvije prekinute konfiguracije iz istog zamrznutog ranga, uz provjeru SHA256. Bez promjene početnog uvjeta, viskoznosti, prenošenja pogreške ili kriterija uspjeha.

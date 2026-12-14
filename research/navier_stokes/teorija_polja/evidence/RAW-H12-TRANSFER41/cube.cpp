@@ -13,7 +13,7 @@ static inline C prod(C a,C b){
 }
 extern "C" int cube(const I* modes,int n,const I* trig,I* result){
     static_assert((-1LL>>1)==-1 && sizeof(C)==16);
-    if(n>4096||n<1)return 1;
+    if(n>6144||n<1)return 1;
     C tw[N];
     for(int i=0;i<N;i++){
         tw[i]={trig[i],trig[(32-i+N)%N]};
