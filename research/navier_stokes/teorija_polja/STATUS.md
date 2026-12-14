@@ -353,3 +353,7 @@ CLOSURE40 5/5 CI executions completed. Last 480 modes / 512 reference cells (max
 
 ## 14.12.2026. · SIGNED-RICCATI64 / širi audit
 [Izvod i odluka](findings/SIGNED-RICCATI64.md), [indeks izvora](evidence/SIGNED-RICCATI64/review_index.json). GAP63 potvrđen i već integriran. Zadržani kvadratni viskozni kredit daje jači dovoljan prag za isti H_K, 41.900063 (GAP63 40.647355), uz sve stare premise. Lokalno 52001 racionalna kontrola bez kršenja; CI tek registriran. H12 69.5625/128, faza/rezidual/donori i univerzalni R3 OPEN. Nema novog DNS-a ni admissiona.
+
+
+## 14.12.2026. · SIGNED-WINDOW65 — stvarno visokoskalno napajanje
+[Protokol](findings/SIGNED-WINDOW65.md), 24 arhivska FT31-J stanja, puni operator, potpisani kanali i prozori; bez nove DNS. Registrirano, ishod još nije potvrđen. H12 i R³ OPEN.
