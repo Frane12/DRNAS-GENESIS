@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_main": "6776c80f031ba8cfafc80ef4ac5daa586110469e",
+  "source_main": "f465bdb298094406c0697d9d793b15fa31c9e0ba",
   "scope": "Dependency inventory, not proof admission; distinct proof routes are not a proof by conjunction",
   "nodes": [
     {
@@ -71,8 +71,8 @@
       "depends": [
         "NS"
       ],
-      "source": "research/navier_stokes/teorija_polja/findings/CORE-H12-UNIFIED48.md",
-      "claim": "1053/16 cells reported by UNIFIED48 PHASE FIX conditional comparison; prior 879/16 with 7578 independent scalar checks; full residual and new phase audit pending"
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-GLOBAL-SYNTHESIS49.md",
+      "claim": "1053/16 cells, archived full-residual premises; 3757 structural trace records checked (not full independent propagation)"
     },
     {
       "id": "H12_FULL",
@@ -110,7 +110,7 @@
         "ENERGY"
       ],
       "source": "research/navier_stokes/teorija_polja/findings/CORE-GLOBAL-SYNTHESIS48.md",
-      "claim": "Finite energy alone suffices for global regularity"
+      "claim": "Finite energy estimate alone is insufficient to establish global regularity; not a claim of a singular NS solution"
     },
     {
       "id": "GLOBAL_R3",
@@ -120,6 +120,34 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/CORE-GLOBAL-SYNTHESIS48.md",
       "claim": "Global regularity not established"
+    },
+    {
+      "id": "PRODUCT_R3_49",
+      "level": "EGZAKTNO",
+      "depends": [
+        "PROJECTED_R3",
+        "ENERGY"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-GLOBAL-SYNTHESIS49.md",
+      "claim": "Sufficient product threshold W<691200 pi^2 nu^4; no conclusion outside threshold"
+    },
+    {
+      "id": "SPECIAL_FAMILY_49",
+      "level": "UVJETNO",
+      "depends": [
+        "PRODUCT_R3_49"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-GLOBAL-SYNTHESIS49.md",
+      "claim": "Specified three-Gaussian family at nu=.08, |A|<=.767; for A=.2 conservative chi^-1 entry by t=32; no early exit claim"
+    },
+    {
+      "id": "EXPOSURE44_49",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "ENERGY"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-GLOBAL-SYNTHESIS49.md",
+      "claim": "Sampled T3 one geometry, 291 archived samples, space/time and coupling screens pass; no continuous PDE bound"
     }
   ],
   "priority": [

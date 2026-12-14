@@ -230,3 +230,6 @@ Lokalni PDF **DRNAS_Cjelovita_revidirana_teorija_6_1_2026-12-14.pdf**, 1232 stra
 
 ### 14.12.2026. — GLOBAL SYNTHESIS48 / 6.3
 [Derivation and audit](findings/CORE-GLOBAL-SYNTHESIS48.md) · [Dependency map](GLOBAL_SYNTHESIS.json) · [Audit summary](evidence/GLOBAL-SYNTHESIS48/summary.json) · [PDF manifest](GLOBAL_SYNTHESIS48_PDF_MANIFEST.json). Physical R³ strain projection C_R=1/(3√(30π)); conditional full-residual H¹ adapter. FOCUS47 7578 independent scalar checks on archived premises, zero violations; 54.9375/128 H¹, 54.1875/128 negative Z'. Full Fourier residual not independently recalculated. Original holdout 2/12, targeted full 6/12. Local PDF 1240 pages, 1235 preserved; binaries not uploaded. GLOBAL SYNTHESIS inventory added to existing orchestrator before/after worker; execution not yet verified. H12 and global R³ OPEN.
+
+### GLOBAL SYNTHESIS49 — DRNAS 6.4, 14.12.2026.
+[Izvod](findings/CORE-GLOBAL-SYNTHESIS49.md) · [PDF manifest](GLOBAL_SYNTHESIS49_PDF_MANIFEST.json). Lokalni PDF 1245 stranica (1240 + 5), 420 oznaka, SHA256 a8911e1a17bd7c734dea72c199e7d42afe57f3d28a1b99f51ace5383634f24b0, bytes 27597564; svih 1240 tekstova stranica i tri uzorkovana rastera jednaka prethodniku. Reprodukcijski paket SHA256 353d89f18e47143e3e7f2a22012f754eed6e9c0d0906b0973c1154b61f66cd1f, 11/11 manifest zapisa. Binarne datoteke nisu uploadane na main. R³ OPEN.

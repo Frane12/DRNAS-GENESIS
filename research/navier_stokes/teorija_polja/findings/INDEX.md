@@ -369,3 +369,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - [CORE-GLOBAL-SYNTHESIS48](CORE-GLOBAL-SYNTHESIS48.md) — 14.12.2026., R³ projected strain, conditional H¹ adapter, FOCUS47 scalar audit. Global R³ OPEN.
 
 - [CORE H12 UNIFIED48 / PHASE FIX](CORE-H12-UNIFIED48.md) — reported conditional H¹ prefix 1053/16 of 128, H12 and R³ open; independent full residual audit pending.
+
+- 14.12.2026. · [GLOBAL SYNTHESIS49](CORE-GLOBAL-SYNTHESIS49.md) — R³ produktni prag i trogaussovska posebna obitelj, 20.000 racionalnih provjera; UNIFIED48 strukturalni audit 3757 tragova, EXPOSURE44 ponovna obrada 291 uzorka; [kod](../evidence/GLOBAL-SYNTHESIS49/check49.py), [sažetak](../evidence/GLOBAL-SYNTHESIS49/summary.json). R³ OPEN.
