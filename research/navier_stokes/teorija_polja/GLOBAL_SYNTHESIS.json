@@ -1396,6 +1396,66 @@
       ],
       "claim": "Five periodic 3D runs. Halving viscosity from 0.00075 to 0.000375 changes fractional loss at the interpolated fourth crossing from 9.1154% to 3.8708%. Two spatial cuts and two time steps for the smaller viscosity. No asymptotic inference.",
       "source": "research/navier_stokes/teorija_polja/findings/VORTEX-DECAY09-CHECKS.md"
+    },
+    {
+      "id": "VORTEX_DECAY10_DISSIPATION",
+      "level": "EGZAKTNO",
+      "depends": [
+        "NS",
+        "ENERGY"
+      ],
+      "claim": "For a smooth solution up to but excluding a finite endpoint, any atom m of the limiting kinetic energy measure requires liminf of the local dissipation integral divided by tau^(1/5) at least c nu m^(3/5). The bounds add over distinct atoms.",
+      "source": "research/navier_stokes/teorija_polja/findings/VORTEX-DECAY10.md"
+    },
+    {
+      "id": "VORTEX_DECAY10_LAYER",
+      "level": "EGZAKTNO",
+      "depends": [
+        "NS",
+        "ENERGY"
+      ],
+      "claim": "For a smooth speed threshold the exact local balance separates pressure transport at the spatial boundary from internal work p w(v/U) (u/|u|)^T S (u/|u|).",
+      "source": "research/navier_stokes/teorija_polja/findings/VORTEX-DECAY10.md"
+    },
+    {
+      "id": "VORTEX_DECAY10_ATOM",
+      "level": "EGZAKTNO",
+      "depends": [
+        "VORTEX_DECAY10_LAYER"
+      ],
+      "claim": "In a shrinking ball the terminal atom equals both earlier net energy influx at intermediate speeds and subsequent signed pressure work across the speed layer U to 2U with canonical pressure trimmed at h^(5/3) and h^3. Times chosen by averaging.",
+      "source": "research/navier_stokes/teorija_polja/findings/VORTEX-DECAY10.md"
+    },
+    {
+      "id": "VORTEX_DECAY10_PRESSURE",
+      "level": "UVJETNO",
+      "depends": [
+        "VORTEX_DECAY10_ATOM",
+        "VORTEX_DECAY10_DISSIPATION",
+        "VORTEX_DECAY09_ATOM"
+      ],
+      "claim": "Either a subsequence of energy losses o(tau^(1/5)) or local divergence of the reciprocal layer pressure-square sums at every point rules out atoms. This excludes first blowup with positive limiting energy and bounded normalized 6/5 profile along a sequence.",
+      "source": "research/navier_stokes/teorija_polja/findings/VORTEX-DECAY10.md"
+    },
+    {
+      "id": "VORTEX_DECAY10_OPEN",
+      "level": "OTVORENO",
+      "depends": [
+        "VORTEX_DECAY09_OPEN",
+        "VORTEX_DECAY10_PRESSURE"
+      ],
+      "claim": "No unconditional control of the signed work or the localized pressure-square sums from energy-class estimates. The escaping profile case also remains open.",
+      "source": "research/navier_stokes/teorija_polja/findings/VORTEX-DECAY10.md"
+    },
+    {
+      "id": "VORTEX_DECAY10_PERIODIC",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "VORTEX_DECAY09_PERIODIC",
+        "VORTEX_DECAY10_LAYER"
+      ],
+      "claim": "In the reversed-seed periodic test, internal pressure power changes sign near 0.0559 for U=1.5 then 0.2306 for U=1. Including the pressure boundary term keeps U=1 power positive at the 21 sampled times. Nonlinear flux towards modes above K=3 stays positive at all sampled times. Finite tests only.",
+      "source": "research/navier_stokes/teorija_polja/findings/VORTEX-DECAY10-CHECKS.md"
     }
   ],
   "priority": [

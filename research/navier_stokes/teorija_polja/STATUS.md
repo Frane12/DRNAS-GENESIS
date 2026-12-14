@@ -466,3 +466,7 @@ SHELL-BIRTH01 final CI 4/4 SUCCESS. Five ZIP SHA/CRC verified; 39 independent ar
 ## VORTEX-DECAY09 · 14.12.2026.
 
 [Procjena fizičkog vremena](findings/VORTEX-DECAY09.md) · [Primjer i pet pokusa](findings/VORTEX-DECAY09-CHECKS.md). Uz omeđen puni normalizirani moment reda 6/5, dovoljno visoki dugi blokovi po m udvostručenja imaju ponderirani trošak barem reda m log m. Uz pozitivnu preostalu energiju i niz presjeka s omeđenim profilom, prvi slom zahtijeva koncentraciju energije u točki. Pri polovljenju viskoznosti gubitak do četvrtog prijelaza pada s 9,12 % na 3,87 %. Zbrajanje trajanja bez pondera i neomeđen profil ostaju otvoreni.
+
+## VORTEX-DECAY10 · 14.12.2026.
+
+[Izvod](findings/VORTEX-DECAY10.md) · [Graf i provjere](findings/VORTEX-DECAY10-CHECKS.md). Ako u točki ostaje energija m, lokalni gubitak na zadnjem intervalu duljine τ mora biti barem reda ν m^(3/5) τ^(1/5). Energija mora ući kroz rub prije nego što je tlak prenese preko rastućeg praga brzine. U obrnutom periodičkom pokusu unutarnji rad tlaka mijenja predznak prvo na višem pragu, a globalni prijenos prema sitnijim skalama ostaje pozitivan za rez K=3 na svim uzorcima. Isključenje koncentracije i regularnost ostaju uvjetni.

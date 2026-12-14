@@ -424,3 +424,4 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 14.12.2026. · [VORTEX-DECAY07](VORTEX-DECAY07.md) — vremenska ograda gubitka, bilanca po smjerovima i skalama, [konačni niz rekorda na R³](VORTEX-DECAY07-PROOF.md).
 - 14.12.2026. · [VORTEX-DECAY08](VORTEX-DECAY08.md) — difuzija oznake fluida, uvjetna lema o udvostručenjima, [primjer i provjere](VORTEX-DECAY08-CHECKS.md).
 - 14.12.2026. · [VORTEX-DECAY09](VORTEX-DECAY09.md) — zadnji prijelazi, ponderirana trajanja i koncentracija energije, [kontrole i 3D pokusi](VORTEX-DECAY09-CHECKS.md).
+- 14.12.2026. · [VORTEX-DECAY10](VORTEX-DECAY10.md) — minimalni gubitak energije pri koncentraciji, vremensko razdvajanje rubnog toka i rada tlaka, [graf i provjere](VORTEX-DECAY10-CHECKS.md).
