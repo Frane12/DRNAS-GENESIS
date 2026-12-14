@@ -1,0 +1,101 @@
+{
+  "scope": "Two matched periodic Fourier-Galerkin RK4 trajectories; three same-field full-output audits including old 80 control; no continuum certificate",
+  "T": 0.12,
+  "dt": 0.0025,
+  "nu": 0.002,
+  "seed": 191903,
+  "new_integrations": 2,
+  "steps": 96,
+  "samples": 14,
+  "cut_time": 42,
+  "triad_checks": 56,
+  "heat_ledgers": 6,
+  "new_weighted_projection_checks": 18,
+  "old_padding_checks": 9,
+  "columns": [
+    "n",
+    "Efinal",
+    "Zfinal",
+    "Pfinal",
+    "max_Q4_edge",
+    "kfinal",
+    "net_middle_K24",
+    "Rrelative_L2",
+    "R_Hminus1",
+    "Jgal",
+    "Jfull"
+  ],
+  "cases": [
+    [
+      80,
+      1.9692284779369633,
+      79.90105497792814,
+      428.72361164142774,
+      0.3933531995507697,
+      14.590179622557912,
+      0.04888649539699323,
+      0.3260477477682124,
+      0.1749555793706712,
+      3393.5323069850856,
+      10382.833739215363
+    ],
+    [
+      96,
+      1.9691666842540037,
+      80.66717208348928,
+      462.9614573656378,
+      0.3810639010024571,
+      14.645432310587099,
+      0.04738959507313729,
+      0.29152098508372926,
+      0.13249315956551416,
+      4257.05813095365,
+      10744.54817906185
+    ],
+    [
+      128,
+      1.9691007784279573,
+      81.55317341844207,
+      512.4599444042591,
+      0.3754809699961418,
+      14.689953134459632,
+      0.045111670783472106,
+      0.2280850900827602,
+      0.0771551072843955,
+      5814.156202761893,
+      10950.980190683651
+    ]
+  ],
+  "heat_K24": {
+    "n96": {
+      "old": 0.11018559262666289,
+      "recent": 0.3941772008443599,
+      "total": 0.5043627934710229,
+      "defect": 0.000020146463980852403
+    },
+    "n128": {
+      "old": 0.11018054226356858,
+      "recent": 0.4047747234053693,
+      "total": 0.5149552656689379,
+      "defect": 0.00004884962349316346
+    }
+  },
+  "common_modes_96_128": {
+    "initial_L2": 0,
+    "final_cube_L2": 0.029624506088046267,
+    "final_cube_grad": 0.1639553388298356,
+    "final_cube_lap": 0.4992371080508924,
+    "final_r9_L2": 0.0007516260215326464
+  },
+  "projection": {
+    "max_combined_defect": 2.7284841053187847e-11,
+    "max_pressure_defect": 3.637978807091713e-11,
+    "old_padding_J_difference": 2.9103830456733704e-11,
+    "combined_bound_128": 9624.11935623979,
+    "separate_bound_128": 93016.32779825639
+  },
+  "sampled_tail_screen_pass": 0,
+  "archive_sha256": "aaf5f54e7609502475a91f133d4a7bdde3d306dea8df4a5b6b69f354a9f2a2fe",
+  "full_summary_sha256": "c35c4fd747af913c1d58b5d039a35c7af58f919857130b74b98f73be53e802cc",
+  "global_R3": "OPEN"
+}
