@@ -417,3 +417,6 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 
 - 14.12.2026. · [RAW-SHELL-NS10](RAW-SHELL-NS10.md) — potpisani radijalni kvadrat i varijanca između/ unutar kanala; 12000 racionalnih provjera; replay devet NS09 polja registriran.
 - 14.12.2026. · [VORTEX-DECAY05](VORTEX-DECAY05.md) — pokretni prag, potpisano rastezanje, površina ruba i nužni vremenski prosjek za mogući slom.
+
+- 14.12.2026. · [SHELL-CONSERVATION01](SHELL-CONSERVATION01.md) — egzaktan periodički protuprimjer univerzalnoj trenutnoj radijalnoj varijanci; CI potvrđen.
+- 14.12.2026. · [SHELL-BIRTH01](SHELL-BIRTH01.md) — egzaktan desni limes aktivacije praznih ljusaka, 3000 racionalnih kontrola i 8 kratkih punih 3D integracija; dulji test registriran. R³ OPEN.

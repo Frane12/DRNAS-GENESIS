@@ -1098,6 +1098,35 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/SHELL-CONSERVATION01.md",
       "claim": "Universal pointwise V_rad>=κS for κ>0 on active periodic band fails: exact smooth 3D trigonometric data K8, P≈.108205, P'≈.153673>0, V_rad=0 exactly. Does not disprove interval or fixed-trajectory asymptotic criteria or R3 regularity."
+    },
+    {
+      "id": "SHELL_CONSERVATION01_CI",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "SHELL_CONSERVATION01_PROJECTION",
+        "SHELL_CONSERVATION01_COUNTER"
+      ],
+      "source": "research/navier_stokes/teorija_polja/evidence/SHELL-CONSERVATION01/summary.json",
+      "claim": "CI 49391068411 SUCCESS, 3000 rational checks and 27 archive projections. Countercontrol P=.108205, P'=.153673, exact Vrad=0; projection bound explains only .683–5.426% of archived radial variance."
+    },
+    {
+      "id": "SHELL_BIRTH01_LIMIT",
+      "level": "EGZAKTNO",
+      "depends": [
+        "SHELL_CONSERVATION01_COUNTER",
+        "SHELL_NS09_MODE_PROJECTION"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/SHELL-BIRTH01.md",
+      "claim": "For smooth periodic initial data b=u, no lattice root hit and D>0, newly activated shell costs approach s_x(0) from the right; Vrad jump is the previously empty active source sum. Proved for finite Galerkin and the specified polynomial datum on T3; not an energy loss or uniform R3 law."
+    },
+    {
+      "id": "SHELL_BIRTH01_LOCAL",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "SHELL_BIRTH01_LIMIT"
+      ],
+      "source": "research/navier_stokes/teorija_polja/evidence/SHELL-BIRTH01/local_summary.json",
+      "claim": "Independent sparse sum .5254605505 = 58.0623% S(0); eight short matched periodic RK4 integrations confirm approach; paired Vrad differences 1.82e-8 spatial, 8.64e-14 temporal; no interval fraction or continuum certificate."
     }
   ],
   "priority": [
@@ -1134,6 +1163,7 @@
     "double_ledger01": 49386537214,
     "raw_shell_ns08": 49386887790,
     "raw_shell_ns09": 49388074122,
-    "raw_shell_ns10": 49389399338
+    "raw_shell_ns10": 49389399338,
+    "shell_conservation01": 49391068411
   }
 }

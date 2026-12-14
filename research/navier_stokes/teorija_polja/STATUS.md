@@ -436,3 +436,7 @@ NS10: potpisana radijalna projekcija, 12000 racionalnih kontrola lokalno. Regist
 
 ## SHELL-CONSERVATION01
 NS10 CI and ZIP verified. [Exact radial countercontrol](findings/SHELL-CONSERVATION01.md): no universal positive instantaneous radial variance fraction on active T³ band. 3000 local rational checks, full sparse convolution and 27 stored-scalar projections. CI registered, no new DNS. Uniform R³ OPEN.
+
+
+## SHELL-BIRTH01 / 14.12.2026.
+SHELL-CONSERVATION01 CI 49391068411 SUCCESS (3000+27). Novi egzaktan desni limes radijalnog troška pri aktivaciji praznih ljusaka; na istom protuprimjeru V_rad(0+)=.52546055 (58.0623% S), ne skok fizičke energije. 3000 racionalnih kontrola i 8 kratkih lokalnih punih T3 integracija, uparena N razlika 1.82e-8. Registrirana ciljana dulja kampanja bez ponavljanja NS09, uz RAW08 sampled memory. [Izvod](findings/SHELL-BIRTH01.md). Uniformni Pρ, H12, FT31-I, EXIT_R3, globalni R³ OPEN.
