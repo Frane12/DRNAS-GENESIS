@@ -428,3 +428,7 @@ NS08 završni audit: run 49386887790 SUCCESS, 80000 racionalnih kontrola, vremen
 
 
 NS10: potpisana radijalna projekcija, 12000 racionalnih kontrola lokalno. Registriran replay 9 originalnih NS09 stanja bez DNS evolucije, s SHA256/CRC i reprodukcijom spremljenih skalara. Univerzalna ograda OPEN.
+
+## VORTEX-DECAY05 · 14.12.2026.
+
+[Izvod i graf](findings/VORTEX-DECAY05.md) · [Provjere](evidence/VORTEX-DECAY05/audit05.json). U 3D pokusu za osnovni prag 20 rubni član daje 99,63 % i 99,90 % integriranoga viskoznog gubitka u bilanci koncentracije. Pokretni prag može promijeniti predznak izmjerene stope. Tri fizička reza i kvadrature do 512³. Pri mogućem slomu na R³ izvedena je nužna donja ograda logaritamskog prosjeka 8π²/27 za navedeni izbor praga i pondera. Gornja ograda za opći nastavak ostaje otvorena.
