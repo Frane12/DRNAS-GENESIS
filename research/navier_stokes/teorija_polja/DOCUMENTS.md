@@ -215,3 +215,6 @@ ZIP 16 stavki, manifest 15 datoteka i CRC provjereni. Stara velika polja nisu du
 
 ### RAW-ERROR-HEAT32 — 2026-12-14
 Local successor DRNAS_Lokalna_sinteza_RAW_ERROR_HEAT32.pdf (513 pages, SHA256 51a156cd11c4b13b8d9e2ce4d7f90c4ac571c740bfb5a767f2d8a84de776cc34); addendum SHA256 4469e19a5c16d89d2482d575fbd1f58f48407bd0451a7766eb85b8088b74cf75; reproduction ZIP SHA256 ba2984c2084443a188a3bab94f738e3419f62ae9eb583015c840a5b8e6faae4e. Local only, not remote binaries; preserves prior 510 pages; not complete parallel PDF synchronization.
+
+### RAW-HOLDOUT35-AUDIT36 — 2026-12-14
+[Scientific source](findings/RAW-HOLDOUT35-AUDIT36.md). Local concise 6.0 successor DRNAS_6_0_A_HOLDOUT35_AUDIT36.pdf (30+4=34 pages, 297771 bytes, SHA256 ced42c12865737f58be448d844fcb83e1f22960a17cc7a24171475e16587f879); 30 old page texts and three old sample rasters unchanged, all four new pages visually inspected. Addendum DRNAS_6_0_A_HOLDOUT35_AUDIT36_dodatak.pdf 56280 bytes SHA256 4d63d9592cfeec6100844b4f1a495bda7067b79f69a303f615539d776dfefce8. Local reproduction DRNAS_HOLDOUT35_AUDIT36_reprodukcija.zip 485446 bytes SHA256 7d29c55c1b691bb3c82a751c29e767af057defd1e50444faf70e01dbe6b4bfc2, 14 entries, CRC + 13 manifest hashes checked. Local only; no remote binary upload, not a replacement for 513-page cumulative branch (bytes unavailable). Original 2.6 preserved. R³ OPEN.
