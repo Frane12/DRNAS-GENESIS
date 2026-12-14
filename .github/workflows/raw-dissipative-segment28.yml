@@ -1,0 +1,38 @@
+name: RAW-DISSIPATIVE-SEGMENT28 rational bootstrap audit
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'research/navier_stokes/teorija_polja/evidence/RAW-DISSIPATIVE-SEGMENT28/check28.py'
+      - '.github/workflows/raw-dissipative-segment28.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 research/navier_stokes/teorija_polja/evidence/RAW-NONRESONANT-WINDOW25/check25.py
+      - run: python3 research/navier_stokes/teorija_polja/evidence/RAW-SIGNED-SEGMENT26/check26.py --segments 32
+      - run: python3 research/navier_stokes/teorija_polja/evidence/RAW-SIGNED-SEGMENT27/check27.py
+      - run: python3 research/navier_stokes/teorija_polja/evidence/RAW-DISSIPATIVE-SEGMENT28/check28.py
+      - run: |
+          python3 - <<'PY'
+          import json
+          from fractions import Fraction as F
+          r=json.load(open('research/navier_stokes/teorija_polja/evidence/RAW-DISSIPATIVE-SEGMENT28/results28.json'))
+          assert r['stats']['parameters']==48 and r['stats']['targeted']==15
+          assert F(r['lattice']['C2_upper']) < F(49,4)
+          assert r['stats']['old_boot']==33 and r['stats']['old_pass']==[33,33]
+          assert r['stats']['boot']>=33 and min(r['stats']['passed'])>=33
+          assert all(not x['old_pass'][i] or x['passed'][i] for x in r['rows'] for i in range(2))
+          print('Dissipative comparison verified. T3 only, R3 OPEN.')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: segment28-rational-ledger
+          path: research/navier_stokes/teorija_polja/evidence/RAW-DISSIPATIVE-SEGMENT28/results28.json
+          if-no-files-found: warn
