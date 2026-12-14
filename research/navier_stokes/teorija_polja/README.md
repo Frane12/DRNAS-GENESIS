@@ -98,3 +98,7 @@ Dokazni ledger [#153](https://github.com/Frane12/DRNAS-GENESIS/issues/153), istr
 **[RAW-UNIFIED-RELATIONS38 — objedinjeni potpisani sat, Gram i nove 3DNS](findings/RAW-UNIFIED-RELATIONS38.md)** (14.12.2026.) · [reprodukcija](evidence/RAW-UNIFIED-RELATIONS38/audit.py) · [rezultati](evidence/RAW-UNIFIED-RELATIONS38/results.json). Sedam lokalnih konfiguracija, negativna kontrola pada Z uz rast ρ; uvjetni H12 ostaje otvoren. R³ OPEN; glavni PDF nije izmijenjen.
 
 **[CORE 35–38 · Od deformacije do lokalne bilance enstrofije](findings/CORE-STRAIN-LOCAL35-38.md)** (14.12.2026.) · [Jednadžbe](evidence/RAW-RELATIONS37/EQUATIONS.md) · [Lokalne ograde i primjer Turn](evidence/RAW-LOCAL38/README.md). H05 pokriven do 6,25 i H12 do 175/288 na osnovnoj mreži. Ostatak H12 i opća regularnost na R³ ostaju otvoreni.
+
+**[CORE COMPOSITION39 — potpisana dinamika](findings/CORE-COMPOSITION39.md)** · 9/9 CI izvršenja; objedinjene bilance, Gram, tlak, toplinski sat i rezidual. Nije novi nativni solver niti zatvorena skalarna teorija.
+
+**[H12 CLOSURE40 / PHASE40](findings/CORE-H12-CLOSURE40.md)** · [CI sažeci i zapisi](evidence/CORE-H12-CLOSURE40/ci-summary40.json) · [kod ograde](evidence/CORE-H12-CLOSURE40/closure40.py) · [fazna ograda](evidence/CORE-H12-CLOSURE40/phase40.py). PHASE40 3/3 izvršenja; najbolji završeni prefiks 36/256 = 18/128, do 25/32, uz postojeće premise kontinuirane usporedbe. CLOSURE40 4/5 završeno pri zapisu. H12 i R³ OPEN; frozen 2/12, ciljano potpuno 6/12. Ne produljuje automatski LOCAL38 certifikat predznaka Z′.
