@@ -425,3 +425,6 @@ NS08 završni audit: run 49386887790 SUCCESS, 80000 racionalnih kontrola, vremen
 
 ## RAW-SHELL-NS09 · završni audit
 3/3 CI SUCCESS, measured source S on matched overlap crossing. N128 radial projection cost 85.7273%, minimum 13.0699%; spatial S difference +0.3117%, dt difference -0.0206%. [Result and provenance](findings/RAW-SHELL-NS09.md). Output ZIP metadata recorded, bytes not independently rehashed. No new DNS in audit. Next reuse saved checkpoints; uniform R³ OPEN.
+
+
+NS10: potpisana radijalna projekcija, 12000 racionalnih kontrola lokalno. Registriran replay 9 originalnih NS09 stanja bez DNS evolucije, s SHA256/CRC i reprodukcijom spremljenih skalara. Univerzalna ograda OPEN.

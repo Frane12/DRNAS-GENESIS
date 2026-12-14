@@ -1001,6 +1001,16 @@
       ],
       "source": "research/navier_stokes/teorija_polja/evidence/RAW-SHELL-NS09/log_review09.json",
       "claim": "CI 49388074122 3/3 success. At K8 overlap passage, N128 S=1.227964, radial dispersion=85.7273% of S, minimum=13.0699%; same-dt S changes +0.3117% from N96, temporal refinement -0.0206%. All preceding scalar samples reproduced within 6.67e-16. Sampled T3 projection costs, not kinetic energy or universal dissipation. Output artifact metadata checked; no independent ZIP rehash or continuum proof."
+    },
+    {
+      "id": "SHELL_NS10_SIGNED_RADIAL",
+      "level": "EGZAKTNO",
+      "depends": [
+        "SHELL_NS09_MODE_PROJECTION",
+        "SHELL_NS07_SQUARE"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/RAW-SHELL-NS10.md",
+      "claim": "Signed shell projection: P'=e+C_+−positive-shell square−nonpositive-shell (D−J)−l. Radial coefficient uses actual transfer T_x/[2ν(x−qK²)U_x]; group variance splits into between and within channels. Finite periodic partition, uniform continuum control OPEN."
     }
   ],
   "priority": [

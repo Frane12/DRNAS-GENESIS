@@ -414,3 +414,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 14.12.2026. · [VORTEX-DECAY04](VORTEX-DECAY04.md) — materijalne putanje, rast vrha uz smanjenje volumena i uvjet nastavka iz vremena i geometrije.
 
 - 14.12.2026. · [RAW-SHELL-NS09](RAW-SHELL-NS09.md) — egzaktna konačnomrežna prostorna projekcija izvora; ciljana rekonstrukcija overlap prolaza registrirana.
+
+- 14.12.2026. · [RAW-SHELL-NS10](RAW-SHELL-NS10.md) — potpisani radijalni kvadrat i varijanca između/ unutar kanala; 12000 racionalnih provjera; replay devet NS09 polja registriran.
