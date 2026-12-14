@@ -1,0 +1,45 @@
+name: CORE H12 WINDOW39 | Paired residual ranking and local NS bounds
+on:
+  push:
+    branches: [core/h12-window39]
+    paths:
+      - '.github/workflows/core-h12-window39.yml'
+      - 'research/navier_stokes/teorija_polja/evidence/RAW-H12-WINDOW39/*.py'
+      - 'research/navier_stokes/teorija_polja/evidence/RAW-H12-WINDOW39/kernel.cpp'
+      - 'research/navier_stokes/teorija_polja/evidence/RAW-H12-WINDOW39/supports.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        case: [weight960, max480, weight480, base320]
+    name: window-${{ matrix.case }}
+    defaults:
+      run:
+        working-directory: research/navier_stokes/teorija_polja/evidence/RAW-H12-WINDOW39
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: g++ -std=c++17 -O3 -fPIC -shared kernel.cpp -o kernel.so
+      - run: python3 window.py ${{ matrix.case }} --fast
+      - uses: actions/upload-artifact@v4
+        with:
+          name: h12-${{ matrix.case }}
+          path: research/navier_stokes/teorija_polja/evidence/RAW-H12-WINDOW39/${{ matrix.case }}.json
+          if-no-files-found: error
+  independent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    name: rebuild-supports-pure-python
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 research/navier_stokes/teorija_polja/evidence/RAW-H12-WINDOW39/panel.py
