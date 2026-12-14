@@ -19,3 +19,6 @@ U GLOBAL_SYNTHESIS prvi prioritet H12_FULL, paralelni UNIFORM_SCALE i EXIT_R3 os
 
 ## D. 14.12.2026. — MODAL60 and COUPLED60
 COMPOSE59 already completed and documented in findings/H12-COMPOSE59.md. MODAL60 run 49329793119 reconstructs modal residual and compares a new fixed-budget candidate; do not duplicate. COUPLED60 independently tests a weighted L2–H1 scalar bound on archived CLOSURE57 rows, paired against COMPOSE59. No additional DNS. If the new weighted route fails to improve, retain the negative result and favor the modal/residual and independent phase gates. Both original donor gates and R3 OPEN.
+
+## E. MODAL60 completed — 14.12.2026.
+[Verified CI outcome](findings/H12-MODAL60.md), run 49329793119 SUCCESS. New 6144-mode candidate at 16 parts: 1109/16 H1, 1093/16 negative prefix. Preserve original 128-cell target, both donor gates and all normalization. Reuse artifact 16789286349 before any new support search; independently audit scalar/phase/full residual and compare refinement. H12_FULL and R3 OPEN. No duplicate job started.

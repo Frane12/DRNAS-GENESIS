@@ -82,10 +82,11 @@
         "SIGNED_ACTION",
         "H12_REPLAY56",
         "H12_CLOSURE57",
-        "H12_COMPOSE59"
+        "H12_COMPOSE59",
+        "H12_MODAL60"
       ],
       "source": "research/navier_stokes/teorija_polja/findings/CORE-GLOBAL-SYNTHESIS48.md",
-      "claim": "Full uninterrupted 128-cell H1 bootstrap, independently reconstructed full residual/phase and both original donor criteria; latest conditional scalar prefix 17529/256 = 68.47265625/128."
+      "claim": "Full uninterrupted 128-cell H1 bootstrap, independently reconstructed full residual/phase and both original donor criteria; latest conditional H1 prefix 1109/16 = 69.3125/128 (MODAL60, 16 substeps, fixed 6144 modes); full gate OPEN."
     },
     {
       "id": "EXIT71",
@@ -363,6 +364,16 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/SIGNED-RAMP61.md",
       "claim": "Independent CI execution reproduces 23576 rational checks and 6 short paired periodic nonlinear RK4 runs, 24 sampled rows, max identity defect 1.00614e−16 and max remote-to-cap ratio 2.93008e−5; same frozen cases, signed source spatial convergence not established."
+    },
+    {
+      "id": "H12_MODAL60",
+      "level": "UVJETNO",
+      "depends": [
+        "H12_CLOSURE57",
+        "H12_COMPOSE59"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/H12-MODAL60.md",
+      "claim": "CI reconstructed frozen CLOSURE57 start/end hashes for cells 1–69 and exact r1 for cells 60–69; swapped 96 conjugate pairs at 6144-mode budget; new candidate 1109/16 H1 and 1093/16 signed prefix at 16 parts. Targeted same input, no independent full phase/donor gate or global R3 proof."
     }
   ],
   "priority": [
