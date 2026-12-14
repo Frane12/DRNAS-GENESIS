@@ -80,3 +80,7 @@ Naknadni [FOCUS47](findings/CORE-H12-FOCUS47.md) (commit 2d6a0d6): lokalni uvjet
 
 ### H12-SHIFT58 — CI i revizija povijesnog izvora
 [Rezultat i izvod](findings/H12-SHIFT58.md) · [sažetak](evidence/H12-SHIFT58/summary.json) · [CI 49316595482](https://github.com/Frane12/DRNAS-GENESIS/actions/runs/49316595482) SUCCESS. Upareni H¹ prefiks 65.5625→65.625, negativni 64.6875→64.75, b65 −2.0924% (gornja ograda), ne novi apsolutni rekord 66/128. 12000 racionalnih kontrola, bez kršenja, 749 shift podkoraka. Oba originalna PDF-a 2.6 preuzeta i hashirana; svih 57 tekstova odgovaraju ugrađenim stranicama 7–63 sinteze. Lokalna dvostranična dopuna 6.7 vizualno pregledana, PDF parent 6.7 nije dostupan, nema lažnog kumulativnog izdanja ili uploadanog binarnog dokumenta. R³ i puni H12 OPEN; CLOSURE57 zaseban posao.
+
+
+### 14.12.2026. · H12 CLOSURE57 completed / COMPOSE59 registered
+[Result and protocol](findings/H12-CLOSURE57.md). CLOSURE57 CI SUCCESS, 209 conjugate pairs changed at fixed 6144 budget; log-derived 68.25/128 H1 and 67.25 signed, 69th cell substep 5 fails. COMPOSE59 registered to recheck original archive and pair SHIFT58 on new envelopes, 16/64/256 local parts. No new DNS, no full donor certification, R³ OPEN. No new PDF.

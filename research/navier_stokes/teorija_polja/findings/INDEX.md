@@ -384,3 +384,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 14.12.2026. · [SCALE-PRODUCT55](SCALE-PRODUCT55.md) — kumulativni potpisani kriterij, zajednički početni H¹ budžet, HELICAL54 vremenski prolaz H12. [Kod](../evidence/SCALE-PRODUCT55/check55.py) · [sažetak](../evidence/SCALE-PRODUCT55/summary.json). Univerzalna premisa i puni H12 OPEN.
 
 - 14.12.2026. · [QUARTER-POOL56 / H12-REPLAY56](QUARTER-POOL56.md) — jedna podsekvenca, direktni pooled prag, 48000 racionalnih intervala; H12 uvjetni prefiks 66/128, 3159 rechecks. R³ OPEN.
+
+- 14.12.2026. · [H12 CLOSURE57](H12-CLOSURE57.md) — CI log-derived 68.25/128 conditional; COMPOSE59 archive replay registered; R³ OPEN.

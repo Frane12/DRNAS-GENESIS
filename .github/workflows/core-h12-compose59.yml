@@ -1,0 +1,42 @@
+name: CORE H12 COMPOSE59 | CLOSURE57 archive plus SHIFT58
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'research/navier_stokes/teorija_polja/evidence/H12-COMPOSE59/replay59.py'
+      - '.github/workflows/core-h12-compose59.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: core-h12-compose59
+  cancel-in-progress: false
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify CLOSURE57 archive and paired scalar composition
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python -m py_compile research/navier_stokes/teorija_polja/evidence/H12-COMPOSE59/replay59.py
+          python research/challenges/ns_global_synthesis.py --stage before --out synthesis-before.json
+          gh api repos/${{ github.repository }}/actions/artifacts/16772174368/zip > closure57.zip
+          python research/navier_stokes/teorija_polja/evidence/H12-COMPOSE59/replay59.py closure57.zip
+          python research/challenges/ns_global_synthesis.py --stage after --out synthesis-after.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: compose59-scalar-replay
+          path: |
+            research/navier_stokes/teorija_polja/evidence/H12-COMPOSE59/replay59.json
+            synthesis-before.json
+            synthesis-after.json

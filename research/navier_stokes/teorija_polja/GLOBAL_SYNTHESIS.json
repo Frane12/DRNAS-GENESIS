@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_main": "e0fc626e11aedfd39b5af5a0902a808f550b88c3",
+  "source_main": "cea04c5a8eedda08b08b92d56dcde827e5b7e4f5",
   "scope": "Dependency inventory, not proof admission; distinct proof routes are not a proof by conjunction",
   "nodes": [
     {
@@ -80,10 +80,11 @@
       "depends": [
         "H12_PREFIX",
         "SIGNED_ACTION",
-        "H12_REPLAY56"
+        "H12_REPLAY56",
+        "H12_CLOSURE57"
       ],
       "source": "research/navier_stokes/teorija_polja/findings/CORE-GLOBAL-SYNTHESIS48.md",
-      "claim": "Full uninterrupted 128-cell H1 bootstrap, independently reconstructed full residual/phase and both original donor criteria; protocol H12_COMPLETION_PROTOCOL.md; current archived conditional prefix 66/128."
+      "claim": "Full uninterrupted 128-cell H1 bootstrap, independently reconstructed full residual/phase and both original donor criteria; latest CI log-derived conditional prefix 273/4=68.25/128."
     },
     {
       "id": "EXIT71",
@@ -312,6 +313,15 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/H12-SHIFT58.md",
       "claim": "Paired archived scalar gain one 16th cell, b65 2.0924% tighter; not best absolute prefix; residual/phase and donor OPEN."
+    },
+    {
+      "id": "H12_CLOSURE57",
+      "level": "UVJETNO",
+      "depends": [
+        "H12_REPLAY56"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/H12-CLOSURE57.md",
+      "claim": "CI log-derived targeted new support, same budget and 16 parts, 68.25/128 H1 and 67.25 sign; independent scalar/phase/residual and donors not complete."
     }
   ],
   "priority": [
