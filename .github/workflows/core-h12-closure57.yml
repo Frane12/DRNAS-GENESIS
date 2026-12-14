@@ -1,0 +1,63 @@
+name: CORE H12 CLOSURE57 | fixed-budget late residual support
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'research/navier_stokes/teorija_polja/evidence/H12-CLOSURE57/worker57.py'
+      - '.github/workflows/core-h12-closure57.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: core-h12-closure57
+  cancel-in-progress: false
+jobs:
+  targeted:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 1f98b388d81363e0680b3d82225e2a05ede5d031
+          path: h12-pinned
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate selection and inventory
+        run: |
+          python -m py_compile research/navier_stokes/teorija_polja/evidence/H12-CLOSURE57/worker57.py
+          python research/navier_stokes/teorija_polja/evidence/H12-CLOSURE57/worker57.py --selftest
+          python research/challenges/ns_global_synthesis.py --stage before --out synthesis-before.json
+      - uses: actions/download-artifact@v4
+        with:
+          name: focus47-ranking
+          path: original-ranking
+          repository: Frane12/DRNAS-GENESIS
+          run-id: 49262904655
+          github-token: ${{ github.token }}
+      - name: Build unchanged exact convolution and phase kernels
+        working-directory: h12-pinned/research/navier_stokes/teorija_polja/evidence
+        run: |
+          (cd RAW-H12-WINDOW39 && g++ -std=c++17 -O3 -fPIC -shared kernel.cpp -o kernel.so)
+          (cd RAW-H12-TRANSFER41 && g++ -std=c++17 -O3 -fPIC -shared cube.cpp -o cube.so)
+          (cd RAW-H12-BLOCK43 && g++ -std=c++17 -O3 -fPIC -shared replay.cpp -o triads.so)
+      - name: Re-rank late omitted residual and compare one frozen candidate
+        run: |
+          python research/navier_stokes/teorija_polja/evidence/H12-CLOSURE57/worker57.py --pinned h12-pinned --original original-ranking/rank47.json --out result57
+      - name: Global inventory after comparison
+        if: always()
+        run: python research/challenges/ns_global_synthesis.py --stage after --out synthesis-after.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: closure57-targeted
+          path: |
+            result57/
+            synthesis-before.json
+            synthesis-after.json
+          if-no-files-found: warn

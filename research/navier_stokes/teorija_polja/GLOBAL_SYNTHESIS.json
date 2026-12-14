@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_main": "01085f27180aff947cff339cd6f87049a30dedc4",
+  "source_main": "c100fcb0b04574c92640fea6ba47c25002767b34",
   "scope": "Dependency inventory, not proof admission; distinct proof routes are not a proof by conjunction",
   "nodes": [
     {
@@ -79,10 +79,11 @@
       "level": "OTVORENO",
       "depends": [
         "H12_PREFIX",
-        "SIGNED_ACTION"
+        "SIGNED_ACTION",
+        "H12_REPLAY56"
       ],
       "source": "research/navier_stokes/teorija_polja/findings/CORE-GLOBAL-SYNTHESIS48.md",
-      "claim": "Full H12 residual and donor"
+      "claim": "Full uninterrupted 128-cell H1 bootstrap, independently reconstructed full residual/phase and both original donor criteria; protocol H12_COMPLETION_PROTOCOL.md; current archived conditional prefix 66/128."
     },
     {
       "id": "EXIT71",
@@ -282,12 +283,22 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/QUARTER-POOL56.md",
       "claim": "Independent 3159 rational scalar rechecks of archived envelopes; local refinement 256 parts completes cell 66/128, full PDE residual and phase bounds not independently reconstructed."
+    },
+    {
+      "id": "POST_H12_GENERALIZATION",
+      "level": "OTVORENO",
+      "depends": [
+        "H12_FULL",
+        "SIGNED_ACTION"
+      ],
+      "source": "research/navier_stokes/teorija_polja/H12_COMPLETION_PROTOCOL.md",
+      "claim": "After full H12 audit, isolate mechanism, generalize assumptions, freeze model for independent adversarial holdout, and verify separate R3 hypotheses; no proof admission."
     }
   ],
   "priority": [
-    "EXIT_R3",
+    "H12_FULL",
     "UNIFORM_SCALE",
-    "H12_FULL"
+    "EXIT_R3"
   ],
   "runs": {
     "focus47": 49249283688,
@@ -295,6 +306,7 @@
     "unified48": 49262904655,
     "unified48_phasefix": 49265414908,
     "helical54": 49293780681,
-    "scale55": 49307744952
+    "scale55": 49307744952,
+    "quarter56": 49313497482
   }
 }
