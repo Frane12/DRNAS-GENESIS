@@ -1336,6 +1336,66 @@
       ],
       "claim": "Selected near-shear periodic full Galerkin run crosses 2,4,8,16 times initial enstrophy by t=9. Fourth interval dissipates 15.54 times the first while its mean normalized production is 40.41 times smaller. Grid, half-step and shear controls. No blowup inference.",
       "source": "research/navier_stokes/teorija_polja/findings/VORTEX-DECAY08-CHECKS.md"
+    },
+    {
+      "id": "VORTEX_DECAY09_LEDGER",
+      "level": "EGZAKTNO",
+      "depends": [
+        "ENERGY",
+        "VORTEX_DECAY08_MARK"
+      ],
+      "claim": "Final crossings bound marker J by a summable 2^(-3k/4) convolution of level-weighted energy losses. The total weighted cost between last crossings is bounded by the cost between first crossings, including intervening dips.",
+      "source": "research/navier_stokes/teorija_polja/findings/VORTEX-DECAY09.md"
+    },
+    {
+      "id": "VORTEX_DECAY09_BLOCK",
+      "level": "UVJETNO",
+      "depends": [
+        "VORTEX_DECAY09_LEDGER",
+        "VORTEX_DECAY08_PROFILE"
+      ],
+      "claim": "Derivation for review. In any sufficiently long R3 block of m doublings with 4^m <= (E_n Y_n)^(1/4)/nu and full profile supremum M <= m^alpha, alpha<1/5, weighted energy cost and weighted physical duration are at least c m log(m)/M^(5/4). No uniform unweighted cost.",
+      "source": "research/navier_stokes/teorija_polja/findings/VORTEX-DECAY09.md"
+    },
+    {
+      "id": "VORTEX_DECAY09_ATOM",
+      "level": "UVJETNO",
+      "depends": [
+        "ENERGY",
+        "VORTEX_DECAY08_PROFILE"
+      ],
+      "claim": "If E(T-) is positive and the full normalized 6/5 profile stays bounded on a sequence approaching first blowup, a shrinking ball carries nonvanishing energy and the terminal energy measure has an atom.",
+      "source": "research/navier_stokes/teorija_polja/findings/VORTEX-DECAY09.md"
+    },
+    {
+      "id": "VORTEX_DECAY09_CONTROL",
+      "level": "EGZAKTNO",
+      "depends": [
+        "VORTEX_DECAY08_OBSTRUCTION"
+      ],
+      "claim": "Smooth compact solenoidal curve satisfies both integrated balances with a nonzero terminal weak trace, bounded profile and logarithmically growing weighted cost per step, yet summable physical times. Static disjoint negative-production background violates local vorticity equation. Not an NS solution.",
+      "source": "research/navier_stokes/teorija_polja/findings/VORTEX-DECAY09-CHECKS.md"
+    },
+    {
+      "id": "VORTEX_DECAY09_OPEN",
+      "level": "OTVORENO",
+      "depends": [
+        "VORTEX_DECAY08_OPEN",
+        "VORTEX_DECAY09_BLOCK",
+        "VORTEX_DECAY09_ATOM",
+        "VORTEX_DECAY09_CONTROL"
+      ],
+      "claim": "Control an escaping profile or exclude concentration and summable physical times in one actual NS solution. The weighted lower bound alone is insufficient.",
+      "source": "research/navier_stokes/teorija_polja/findings/VORTEX-DECAY09.md"
+    },
+    {
+      "id": "VORTEX_DECAY09_PERIODIC",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "VORTEX_DECAY08_PERIODIC"
+      ],
+      "claim": "Five periodic 3D runs. Halving viscosity from 0.00075 to 0.000375 changes fractional loss at the interpolated fourth crossing from 9.1154% to 3.8708%. Two spatial cuts and two time steps for the smaller viscosity. No asymptotic inference.",
+      "source": "research/navier_stokes/teorija_polja/findings/VORTEX-DECAY09-CHECKS.md"
     }
   ],
   "priority": [

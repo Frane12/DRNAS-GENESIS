@@ -462,3 +462,7 @@ SHELL-BIRTH01 final CI 4/4 SUCCESS. Five ZIP SHA/CRC verified; 39 independent ar
 ## VORTEX-DECAY08 · 14.12.2026.
 
 [Uvjetna lema za jednu putanju](findings/VORTEX-DECAY08.md) · [Bilance i provjere](findings/VORTEX-DECAY08-CHECKS.md). Oznaka fluida s difuzijom daje donju ogradu preostalog volumena vrtložnosti. Uz omeđen normalizirani moment reda 6/5 mogući prvi slom zahtijeva neomeđena trajanja udvostručenja u vremenu τ na podnizu. Lokalni test odbacuje primjer iz samih dviju bilanci. Periodički 3D pokus prošao četiri udvostručenja. Neomeđen profil i pretvorba usporavanja u kontrolu fizičkog vremena ostaju otvoreni.
+
+## VORTEX-DECAY09 · 14.12.2026.
+
+[Procjena fizičkog vremena](findings/VORTEX-DECAY09.md) · [Primjer i pet pokusa](findings/VORTEX-DECAY09-CHECKS.md). Uz omeđen puni normalizirani moment reda 6/5, dovoljno visoki dugi blokovi po m udvostručenja imaju ponderirani trošak barem reda m log m. Uz pozitivnu preostalu energiju i niz presjeka s omeđenim profilom, prvi slom zahtijeva koncentraciju energije u točki. Pri polovljenju viskoznosti gubitak do četvrtog prijelaza pada s 9,12 % na 3,87 %. Zbrajanje trajanja bez pondera i neomeđen profil ostaju otvoreni.
