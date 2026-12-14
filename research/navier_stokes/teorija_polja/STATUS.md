@@ -421,3 +421,7 @@ NS07 završni audit: run 49385156899 SUCCESS; 48 arhivskih dijagnostika, max 1.8
 
 
 NS08 završni audit: run 49386887790 SUCCESS, 80000 racionalnih kontrola, vremenski dodatak donjoj ogradi 4.02–4.42%. Stvarni S nije dostupan iz scalar arhive. NS09 registriran za ciljani prefiks .52 i stvarni radijalni/međumodalni/unutarmodalni rezidual; provjeriti run. R³ OPEN.
+
+
+## RAW-SHELL-NS09 · završni audit
+3/3 CI SUCCESS, measured source S on matched overlap crossing. N128 radial projection cost 85.7273%, minimum 13.0699%; spatial S difference +0.3117%, dt difference -0.0206%. [Result and provenance](findings/RAW-SHELL-NS09.md). Output ZIP metadata recorded, bytes not independently rehashed. No new DNS in audit. Next reuse saved checkpoints; uniform R³ OPEN.

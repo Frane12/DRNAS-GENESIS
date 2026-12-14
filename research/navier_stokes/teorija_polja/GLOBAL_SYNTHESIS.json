@@ -991,6 +991,16 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/RAW-SHELL-NS09.md",
       "claim": "Finite Fourier Hilbert-space spatial residual splits into radial shell dispersion, within-shell modal dispersion and within-mode real orthogonal force. No new dynamics; continuum and uniform control open."
+    },
+    {
+      "id": "SHELL_NS09_CI",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "SHELL_NS09_MODE_PROJECTION",
+        "SHELL_NS08_CI"
+      ],
+      "source": "research/navier_stokes/teorija_polja/evidence/RAW-SHELL-NS09/log_review09.json",
+      "claim": "CI 49388074122 3/3 success. At K8 overlap passage, N128 S=1.227964, radial dispersion=85.7273% of S, minimum=13.0699%; same-dt S changes +0.3117% from N96, temporal refinement -0.0206%. All preceding scalar samples reproduced within 6.67e-16. Sampled T3 projection costs, not kinetic energy or universal dissipation. Output artifact metadata checked; no independent ZIP rehash or continuum proof."
     }
   ],
   "priority": [
@@ -1025,6 +1035,7 @@
     "raw_shell_ns06": 49382826640,
     "raw_shell_ns07": 49385156899,
     "double_ledger01": 49386537214,
-    "raw_shell_ns08": 49386887790
+    "raw_shell_ns08": 49386887790,
+    "raw_shell_ns09": 49388074122
   }
 }
