@@ -376,3 +376,7 @@ CLOSURE40 5/5 CI executions completed. Last 480 modes / 512 reference cells (max
 
 ## RAW-SHELL-NS04 · 14.12.2026.
 [Exact remote split and conditional passage criterion](findings/RAW-SHELL-NS04.md). 141000 local rational scalar checks, zero failures. Archived field audit and one targeted overlap crossing prefix registered. No proof admission; high-only signed work, H12 and R3 OPEN.
+
+## VORTEX-DECAY01 · 14.12.2026.
+
+[Izvod i graf](findings/VORTEX-DECAY01.md) · [Pet pokusa](evidence/VORTEX-DECAY01/review04.json). Za prekid i povrat napajanja izvedeni su dovoljni uvjeti za prepolovljenje jake vrtložnosti i zasebno za smanjenje vrha. Na 128³ između 0,50 i 0,60 mjera Z₁₂ pada 45,43 %, a najveća uzorkovana vrtložnost raste 9,91 %. Dvije ponovne integracije s gušćim vrednovanjem odvajaju učinak uzorkovanja od pogreške rezanja. Otvorena je jednolika ograda vremenskih integrala Rayleighova kvocijenta na području jake vrtložnosti. R³ ostaje otvoren.
