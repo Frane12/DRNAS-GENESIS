@@ -1276,6 +1276,66 @@
       ],
       "claim": "In a selected periodic full 3D run Y=4.020, 3.427, 4.787. Net transfer toward larger |k| at cuts 3,4,5 during regrowth, with decreasing Y at large |kx|. Three independent shear records at 0.6353 percent loss through peak three. Strong perturbation excluded due to edge sensitivity.",
       "source": "research/navier_stokes/teorija_polja/findings/VORTEX-DECAY07.md"
+    },
+    {
+      "id": "VORTEX_DECAY08_MARK",
+      "level": "EGZAKTNO",
+      "depends": [
+        "NS",
+        "ENERGY"
+      ],
+      "claim": "Unforced R3. A passive advection-diffusion marker and a bounded nonlinear function of vorticity prove retention of >= V/3 above b=A exp[-4(1+J*)] given J<=J* and nu integral X/(b^2 V)<=1/8. Both diffusion terms included.",
+      "source": "research/navier_stokes/teorija_polja/findings/VORTEX-DECAY08.md"
+    },
+    {
+      "id": "VORTEX_DECAY08_PROFILE",
+      "level": "UVJETNO",
+      "depends": [
+        "VORTEX_DECAY08_MARK",
+        "VORTEX_DECAY07_RETURN"
+      ],
+      "claim": "Proof for review for smooth compact solenoidal R3 data. A finite first singular time with bounded normalized high 6/5 vorticity moment forces unbounded limsup of the intrinsic durations of successive enstrophy doublings and a subsequence of vanishing mean signed normalized stretching. Uses Seregin Theorem 1.1 and disjoint amplitude intervals.",
+      "source": "research/navier_stokes/teorija_polja/findings/VORTEX-DECAY08.md"
+    },
+    {
+      "id": "VORTEX_DECAY08_OBSTRUCTION",
+      "level": "EGZAKTNO",
+      "depends": [
+        "VORTEX_DECAY07_COST"
+      ],
+      "claim": "A smooth divergence-free curve of Gaussian fields satisfies both energy and enstrophy balances, has constant normalized profile and positive efficiency and infinitely many doublings in finite time. Opposite local vorticity rate at zero proves it is NOT an NS solution.",
+      "source": "research/navier_stokes/teorija_polja/findings/VORTEX-DECAY08-CHECKS.md"
+    },
+    {
+      "id": "VORTEX_DECAY08_SPECTRUM",
+      "level": "UVJETNO",
+      "depends": [
+        "NS",
+        "ENERGY"
+      ],
+      "claim": "Cumulative Fourier strain bound by layer cake. An O(log record enstrophy) slab half-width with quantitative complementary Fourier amplitude control at growing records suffices for continuation. Direction may change with time and cutoff.",
+      "source": "research/navier_stokes/teorija_polja/findings/VORTEX-DECAY08-CHECKS.md"
+    },
+    {
+      "id": "VORTEX_DECAY08_OPEN",
+      "level": "OTVORENO",
+      "depends": [
+        "VORTEX_DECAY07_OPEN",
+        "VORTEX_DECAY08_PROFILE",
+        "VORTEX_DECAY08_OBSTRUCTION",
+        "VORTEX_DECAY08_SPECTRUM"
+      ],
+      "claim": "Rule out an escaping normalized profile or intrinsic slowdown with summable physical times. Neither uniform spectral slab control nor full continuation is established.",
+      "source": "research/navier_stokes/teorija_polja/findings/VORTEX-DECAY08.md"
+    },
+    {
+      "id": "VORTEX_DECAY08_PERIODIC",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "VORTEX_DECAY07_PERIODIC"
+      ],
+      "claim": "Selected near-shear periodic full Galerkin run crosses 2,4,8,16 times initial enstrophy by t=9. Fourth interval dissipates 15.54 times the first while its mean normalized production is 40.41 times smaller. Grid, half-step and shear controls. No blowup inference.",
+      "source": "research/navier_stokes/teorija_polja/findings/VORTEX-DECAY08-CHECKS.md"
     }
   ],
   "priority": [

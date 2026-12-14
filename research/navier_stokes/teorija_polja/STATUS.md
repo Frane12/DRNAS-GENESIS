@@ -458,3 +458,7 @@ SHELL-BIRTH01 final CI 4/4 SUCCESS. Five ZIP SHA/CRC verified; 39 independent ar
 ## VORTEX-DECAY07 · 14.12.2026.
 
 [Izvod i graf](findings/VORTEX-DECAY07.md) · [Konstrukcija na R³](findings/VORTEX-DECAY07-PROOF.md) · [Provjere](evidence/VORTEX-DECAY07/audit07.json). U 3D pokusu enstrofija nakon pada prelazi prvi rekord uz neto prijenos energije na sitnije skale. Na cijelom prostoru trajanje oslabljenog rastezanja ulazi u donju ogradu gubitka potrebnog za povratak. Izvedena je konstrukcija proizvoljno dugog konačnog niza rekorda pri zadanoj energiji i viskoznosti uz promjenu početnih podataka. Procjena beskonačnog niza na istoj putanji ostaje otvorena.
+
+## VORTEX-DECAY08 · 14.12.2026.
+
+[Uvjetna lema za jednu putanju](findings/VORTEX-DECAY08.md) · [Bilance i provjere](findings/VORTEX-DECAY08-CHECKS.md). Oznaka fluida s difuzijom daje donju ogradu preostalog volumena vrtložnosti. Uz omeđen normalizirani moment reda 6/5 mogući prvi slom zahtijeva neomeđena trajanja udvostručenja u vremenu τ na podnizu. Lokalni test odbacuje primjer iz samih dviju bilanci. Periodički 3D pokus prošao četiri udvostručenja. Neomeđen profil i pretvorba usporavanja u kontrolu fizičkog vremena ostaju otvoreni.
