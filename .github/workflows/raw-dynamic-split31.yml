@@ -1,0 +1,50 @@
+name: RAW-DYNAMIC-SPLIT31 CORE moving radius audit
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'research/navier_stokes/teorija_polja/evidence/RAW-DYNAMIC-SPLIT31/check31.py'
+      - '.github/workflows/raw-dynamic-split31.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: segment29-rational-ledger
+          run-id: 49219560155
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: research/navier_stokes/teorija_polja/evidence/RAW-PICARD2-SEGMENT29
+      - run: python3 research/navier_stokes/teorija_polja/evidence/RAW-DYNAMIC-SPLIT31/check31.py
+      - run: |
+          python3 - <<'PY'
+          import json
+          from fractions import Fraction as F
+          r=json.load(open('research/navier_stokes/teorija_polja/evidence/RAW-DYNAMIC-SPLIT31/results31.json'))
+          s=r['stats']
+          assert s['parameters']==48 and s['targeted']==8
+          assert s['old_boot']==42 and s['old_pass']==[40,40]
+          assert s['boot']>=42 and min(s['passed'])>=40
+          for row in r['ledger']:
+              for a in row['attempts']:
+                  for t in (a['moving_pure'],a['moving_split']):
+                      last=F(0)
+                      for c in t['trace']:
+                          assert F(c['incoming'])==last
+                          assert F(c['local'])<F(c['cap']) and F(c['incoming'])<F(c['cap'])
+                          assert F(c['end'])<=F(c['local'])
+                          last=F(c['end'])
+          print('Whole-cell moving-radius comparisons and continuity verified. T3 only, R3 OPEN.')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: segment31-rational-ledger
+          path: research/navier_stokes/teorija_polja/evidence/RAW-DYNAMIC-SPLIT31/results31.json
+          if-no-files-found: warn
