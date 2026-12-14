@@ -805,6 +805,34 @@
       ],
       "claim": "Original periodic input. At H=20 the ratio of integrated superlevel volumes is 230.54 and 230.45 at physical cutoffs 192 and 256. Threshold and initial-geometry dependence checked with ten control runs. No universality.",
       "source": "research/navier_stokes/teorija_polja/findings/VORTEX-DECAY03.md"
+    },
+    {
+      "id": "SHELL_NS07_SQUARE",
+      "level": "EGZAKTNO",
+      "depends": [
+        "SHELL_NS05_BAND",
+        "NS"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/RAW-SHELL-NS07.md",
+      "claim": "Exact force-viscous completion of square with all outside-band losses retained; gamma=max(w,4d)≤1, G²≤gamma m/(12K²), |xi|²G²≤4gamma m/3."
+    },
+    {
+      "id": "SHELL_NS07_FORCE",
+      "level": "UVJETNO",
+      "depends": [
+        "SHELL_NS07_SQUARE"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/RAW-SHELL-NS07.md",
+      "claim": "A sufficient but stronger passage premise follows from force cap; uniform high-scale premise OPEN, no new independent regularity proof."
+    },
+    {
+      "id": "SHELL_NS07_LOCAL",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "SHELL_NS07_SQUARE"
+      ],
+      "source": "research/navier_stokes/teorija_polja/evidence/RAW-SHELL-NS07/local_summary.json",
+      "claim": "30000 rational checks, six short T3 evolutions, 90 sampled diagnostics, max full derivative defect 1.28e-15; 74 positive net rates, max P .0874, no critical passage. Archive CI not yet verified."
     }
   ],
   "priority": [

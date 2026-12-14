@@ -407,3 +407,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 
 - 14.12.2026. · [RAW-SHELL-NS06](RAW-SHELL-NS06.md) — NS05 CI rezultat; zajednička maska, zamrznuti i adaptivni množitelj; 8 lokalnih provjera; 32 arhivska rastava registrirana.
 - 14.12.2026. · [VORTEX-DECAY03](VORTEX-DECAY03.md) — volumen, vrijeme izloženosti, viskozni gubici i uvjetni nastavak.
+
+- 14.12.2026. · [RAW-SHELL-NS07](RAW-SHELL-NS07.md) — egzaktni potpuni kvadrat stvarnog nelinearnog rada i viskozne rezerve, 30.000 racionalnih kontrola i 90 lokalnih 3D dijagnostika; uniformna ograda otvorena; arhivski CI registriran.

@@ -396,3 +396,7 @@ CLOSURE40 5/5 CI executions completed. Last 480 modes / 512 reference cells (max
 ## VORTEX-DECAY03 · 14.12.2026.
 
 [Bilanca i graf](findings/VORTEX-DECAY03.md) · [Provjere](evidence/VORTEX-DECAY03/audit03.json). Pri gotovo jednakom vrhu u t=0,40 i 0,64 udio iznad 20 razlikuje se 24,65 puta. Omjer vremenskih integrala tog udjela za cijela dva naleta iznosi 230,45 na najvišem rezu, ali ovisi o pragu i početnom polju. Četiri reza i 10 kontrola. Na R³ je izvedena dovoljna procjena preko volumena i kratkih intervala rada. Jednoliko zatvaranje procjene ostaje otvoreno.
+
+
+## RAW-SHELL-NS07 — 14.12.2026.
+[Izvod](findings/RAW-SHELL-NS07.md): egzaktni potpuni kvadrat potpisanog rada i viskozne rezerve; 30.000 racionalnih kontrola, šest kratkih periodičkih evolucija i 90 dijagnostika, max defekt 1.28e−15. Ograda visokih skala ostaje otvorena. NS07 arhivski CI registriran, provjeriti stvarni run; ne ponavljati arhivsku evoluciju. VORTEX-DECAY03 očuvan. H12/EXIT/R³ OPEN.
