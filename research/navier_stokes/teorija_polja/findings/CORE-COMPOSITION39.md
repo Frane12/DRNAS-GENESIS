@@ -37,3 +37,6 @@ Turn 32 gives peak within previously reported LOCAL38 conditional bracket (.0167
 - [COMPOSITION39 replay](https://github.com/Frane12/DRNAS-GENESIS/actions/runs/49236728023): launched on this branch; it replays moving-clock36, nonlinear-tail37, exact relations37 and local38 in one workflow (not a single new native solver).
 ## Next step
 Use common full-field state, include every signed tail and cross term in a joint error budget; tighten the high-high source cap before attempting H12 continuation. Separate spatial and temporal refinement; repeat fixed frozen holdout without tuning; independent audit of rational comparisons. No update to original holdout count or global regularity claim. This report is not a new main PDF or a merge of every historical DRNAS module.
+
+## Final CI status and H12 follow-up
+COMPOSITION39 replay 9/9 successful executions, not a unified new native solver. [H12 CLOSURE40 and PHASE40](CORE-H12-CLOSURE40.md) now records targeted full-residual comparison through 36/256 = 18/128 (t=25/32), with full-window Galerkin controls distinguished from continuum certificates. Frozen holdout and full-case count unchanged.
