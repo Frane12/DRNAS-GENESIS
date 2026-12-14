@@ -1,0 +1,175 @@
+{
+  "scope": "local source archive audit; periodic Galerkin samples, finite rational algebra; not native CORE or continuum certificate",
+  "source_base": "84787868382e3e04c7c59493f2573cc0713950dd",
+  "archive_sha256": {
+    "DRNAS_modalni_audit.zip": "14846d0defb14ad3b05e437d9a26384ae4c7cba40e5774840da8feb2b973248c",
+    "DRNAS_radijalna_kriticna_nelinearnost.zip": "d00ec37204cb774255465a0bc1b4b5652579ac93897f141b65186c709f1e665a",
+    "DRNAS_helicna_nelinearnost.zip": "ade4a3b42487e5ecb80a041d91577018b7bd4546f736c8599ad51e1d8bf7bdfe"
+  },
+  "source_json_sha256": {
+    "modal/results.json": "421e178365233b81523748dc3729c6ec6c7cc06e1bb387b3662e79b93574c713",
+    "modal/controls.json": "902cab684efed664f1a28c3e579bd8aa15a2703c73c3f35848ee691c9cf745af",
+    "radial/shell_results.json": "ac0837a7a672afed1be8ddf314c2536ded810e14a65f4235fa81d966bf7a944b",
+    "radial/critical_results.json": "1bbe2d085c7d018ed9cb5bd2d59aacc5970300a16ed245cee5bc6c4e8c05d3f5",
+    "helical/helical_results.json": "f2087be802c6ec7418860a7a21434a40f35112feeca5696f36865f17043a5739",
+    "helical/birth_check.json": "f030526c942a271cb4bd97493fafdcd0d03d3e0d14a27136a8a490f86df79eea"
+  },
+  "script_git_blobs": {
+    "modal_audit.py": "a02c12ef6c7d63e357bd168d4ab2ea0d7c2b6d56",
+    "controls.py": "2ee67a667357cf971934823f1d7bfc8f88194e8c",
+    "shell_audit.py": "b810242a098748807558b55e64f8ef3ca0163f74",
+    "critical_audit.py": "8bf09d25b105a48b238b37c641914f89fc9d6543",
+    "helical_audit.py": "2d64e02ddd48e2c632324fb110b8c244f2ae476f",
+    "birth_check.py": "8ba8a8c7ee0ef450fa43ef388595a2076b43c50f"
+  },
+  "archive_crc": "PASS_3_OF_3",
+  "rational_replay": {
+    "critical": 1500,
+    "helical": 2500
+  },
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "modal": {
+    "paths": 12,
+    "rows": 35,
+    "max_defect": 1.4566126083082054e-12,
+    "dense_initial": [
+      {
+        "seed": 49111,
+        "ratio": 0.18549587467417414
+      },
+      {
+        "seed": 49112,
+        "ratio": 0.19902462259685552
+      },
+      {
+        "seed": 49113,
+        "ratio": 0.24361385219426746
+      }
+    ],
+    "pdf47_controls": [
+      {
+        "case": "A",
+        "Fprime": -6.0684523809523725,
+        "parts": {
+          "amp": 0,
+          "phase": 0,
+          "polar": 0,
+          "birth": -6.068452380952381,
+          "visc": 0
+        }
+      },
+      {
+        "case": "B",
+        "Fprime": 89.93154761904756,
+        "parts": {
+          "amp": 0,
+          "phase": 0,
+          "polar": 0,
+          "birth": 89.93154761904762,
+          "visc": 0
+        }
+      }
+    ]
+  },
+  "shell": {
+    "paths": 9,
+    "rows": 29,
+    "max_defect": 2.948752353404416e-13,
+    "finest_terminal": [
+      {
+        "seed": 49201,
+        "shell_total": 0.6783705162005723,
+        "shell_modal": 0.6970988581270682
+      },
+      {
+        "seed": 49202,
+        "shell_total": 0.16764187657886068,
+        "shell_modal": 0.4523088049463865
+      },
+      {
+        "seed": 49203,
+        "shell_total": 0.1541084445241829,
+        "shell_modal": 0.42641063874748
+      }
+    ]
+  },
+  "critical": {
+    "paths": 9,
+    "rows": 27,
+    "exact_cases": 1500,
+    "max_defect": 1.7763568394002505e-15,
+    "ratio_range": [
+      0.004271039244432974,
+      0.48694960084549693
+    ],
+    "finest_terminal": [
+      {
+        "seed": 49201,
+        "ratio": 0.4850828806861778
+      },
+      {
+        "seed": 49202,
+        "ratio": 0.09566699047931877
+      },
+      {
+        "seed": 49203,
+        "ratio": 0.09221175555734817
+      }
+    ]
+  },
+  "helical": {
+    "paths": 9,
+    "rows": 18,
+    "exact_cases": 2500,
+    "max_defect": 1.4210854715202004e-14,
+    "finest_terminal": [
+      {
+        "seed": 49251,
+        "ratio_old": 0.17924967356197807,
+        "Zmin": 2.2790771595995567,
+        "P": 0.04238107415001964
+      },
+      {
+        "seed": 49252,
+        "ratio_old": 0.020825934595760508,
+        "Zmin": 0.09049011430516155,
+        "P": 0.0070463440830568925
+      },
+      {
+        "seed": 49253,
+        "ratio_old": 0.00010080335505997912,
+        "Zmin": 0.00005693389169864726,
+        "P": 0.003041532292687782
+      }
+    ],
+    "birth": {
+      "full_initial_slope": 0.15275411571590564,
+      "galerkin_initial_slope": 0.15275411569602365,
+      "small_step_replay": [
+        {
+          "dt": 0.005,
+          "P": 0.0007628980223046422,
+          "ratio": 0.15257960446092844,
+          "relative_error": 0.0011424322958504226
+        },
+        {
+          "dt": 0.0025,
+          "P": 0.00038166606819269207,
+          "ratio": 0.15266642727707683,
+          "relative_error": 0.0005740494686331173
+        },
+        {
+          "dt": 0.00125,
+          "P": 0.0001908877037441895,
+          "ratio": 0.1527101629953516,
+          "relative_error": 0.0002877349685263246
+        }
+      ]
+    }
+  },
+  "original_full_json_logs_uploaded": false,
+  "universal_regularity": "OPEN",
+  "native_core": "NOT_RUN",
+  "new_ci": "PENDING_AT_COMMIT"
+}

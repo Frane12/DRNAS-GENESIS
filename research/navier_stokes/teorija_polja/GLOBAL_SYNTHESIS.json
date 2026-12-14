@@ -148,6 +148,63 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/CORE-GLOBAL-SYNTHESIS49.md",
       "claim": "Sampled T3 one geometry, 291 archived samples, space/time and coupling screens pass; no continuous PDE bound"
+    },
+    {
+      "id": "MODAL_RADIAL_50",
+      "level": "EGZAKTNO",
+      "depends": [
+        "NS",
+        "ENERGY"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/RAW-MODAL-RADIAL-HELICAL50.md",
+      "claim": "Orthogonal modal and radial active-force projection; preserves all radial energy moments, hidden component contributes to future derivative"
+    },
+    {
+      "id": "SIGNED_CRITICAL_50",
+      "level": "UVJETNO",
+      "depends": [
+        "MODAL_RADIAL_50"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/RAW-MODAL-RADIAL-HELICAL50.md",
+      "claim": "Critical-energy balance and continuation if integral K_rad finite; fixed low frequencies paid by energy; high tail open"
+    },
+    {
+      "id": "HELICAL_CROSS_50",
+      "level": "EGZAKTNO",
+      "depends": [
+        "NS"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/RAW-MODAL-RADIAL-HELICAL50.md",
+      "claim": "Critical work equals twice signed cross-helical work; pure-sector instantaneous birth slope"
+    },
+    {
+      "id": "HELICAL_CONTINUATION_50",
+      "level": "UVJETNO",
+      "depends": [
+        "SIGNED_CRITICAL_50",
+        "HELICAL_CROSS_50"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/RAW-MODAL-RADIAL-HELICAL50.md",
+      "claim": "Continuation if integral min(K_h,K_rad) or integral minority Z_m^2 finite; universal premise open"
+    },
+    {
+      "id": "MODAL_RADIAL_HELICAL_PANEL_50",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "MODAL_RADIAL_50",
+        "HELICAL_CROSS_50"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/RAW-MODAL-RADIAL-HELICAL50.md",
+      "claim": "Local sampled periodic audits; 4000 rational abstract checks; not continuum certification"
+    },
+    {
+      "id": "UNIFORM_HELICAL_TAIL_50",
+      "level": "OTVORENO",
+      "depends": [
+        "HELICAL_CONTINUATION_50"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/RAW-MODAL-RADIAL-HELICAL50.md",
+      "claim": "Uniform high-frequency integrability and minority-sector dynamics for arbitrary R3 data"
     }
   ],
   "priority": [
