@@ -160,3 +160,5 @@ python nested02.py 128 80
 ~~~
 
 Podrazumijevano trajanje dodatnog testa je 0,8. Za produljene pokuse [NS02](../../../../.github/workflows/core-raw-shell-ns02.yml) postavlja trajanje izričito. Obje skupine rabe iste fizičke početne koeficijente. Lokalni dodatni pokusi nisu dio udaljenog pokretanja NS01. Nema nove tvrdnje o H12, FT31-I ni EXIT certifikatima.
+
+[Produljena kampanja RAW-SHELL-NS02, pokretanje 49370531745](https://github.com/Frane12/DRNAS-GENESIS/actions/runs/49370531745) · [parametri i tri identifikatora poslova](../evidence/RAW-SHELL-NS02/registration.json). Status u trenutku upisa je u tijeku. Rezultati do 0,8 u gornjoj tablici dobiveni su zasebno prije pokretanja.
