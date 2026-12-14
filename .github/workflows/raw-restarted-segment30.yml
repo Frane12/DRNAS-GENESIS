@@ -1,0 +1,75 @@
+name: RAW-RESTARTED-SEGMENT30 continuous spectral reference audit
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'research/navier_stokes/teorija_polja/evidence/RAW-RESTARTED-SEGMENT30/check30.py'
+      - '.github/workflows/raw-restarted-segment30.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 research/navier_stokes/teorija_polja/evidence/RAW-NONRESONANT-WINDOW25/check25.py
+      - run: python3 research/navier_stokes/teorija_polja/evidence/RAW-SIGNED-SEGMENT26/check26.py --segments 32
+      - run: python3 research/navier_stokes/teorija_polja/evidence/RAW-SIGNED-SEGMENT27/check27.py
+      - run: python3 research/navier_stokes/teorija_polja/evidence/RAW-DISSIPATIVE-SEGMENT28/check28.py
+      - run: python3 research/navier_stokes/teorija_polja/evidence/RAW-PICARD2-SEGMENT29/check29.py
+      - run: |
+          cd research/navier_stokes/teorija_polja/evidence/RAW-RESTARTED-SEGMENT30
+          python3 - <<'PY'
+          from check30 import *
+          prm=(2,F(1,10),F(1,20),4,F(1,50))
+          a=startfield(prm)
+          direct=defaultdict(lambda:ZERO)
+          for p,v in a.items():
+              for q,w in a.items():
+                  z=addq(p,q)
+                  direct[z]=tuple(x+dot(v,q)*y for x,y in zip(direct[z],w))
+          assert raw_sym(a,a,True)=={q:v for q,v in direct.items() if any(v)}
+          assert boxbern([(0,0),(4,4),(-4,-4)],2)==(0,2)
+          support={q for _,q in references(prm)[1]}
+          dt=1/(prm[-1]*prm[-2]**2*64)
+          pol,raw,end=polynomial(a,support,dt,prm[-1])
+          for j in range(7):
+              direct=defaultdict(lambda:ZERO)
+              for i in range(4):
+                  k=j-i
+                  if not 0<=k<4:continue
+                  for p,v in pol[i].items():
+                      for q,w in pol[k].items():
+                          z=addq(p,q)
+                          direct[z]=tuple(x+dot(v,q)*y for x,y in zip(direct[z],w))
+              assert raw[j]=={q:v for q,v in direct.items() if any(v)}
+          fa=resbox(pol,raw,dt,prm[-1])
+          for s in (F(0),F(1,2),F(1)):
+              for q,b in fa.items():
+                  qq=q2(q)
+                  v=tuple(sum(F(pol[k].get(q,ZERO)[i],Q)*s**k for k in range(4)) for i in range(3))
+                  vt=tuple(sum(F(k*pol[k].get(q,ZERO)[i],Q)*s**(k-1)/dt for k in range(1,4)) for i in range(3))
+                  n=tuple(sum(F(iproj(q,raw[k].get(q,ZERO))[i],qq*Q*Q)*s**k for k in range(7)) for i in range(3))
+                  f=tuple(x+prm[-1]*qq*y-z for x,y,z in zip(vt,v,n))
+                  assert dot(f,f)<=b*b
+          print('Independent convolution and exact sampled residual enclosure controls passed.')
+          PY
+      - run: python3 research/navier_stokes/teorija_polja/evidence/RAW-RESTARTED-SEGMENT30/check30.py
+      - run: |
+          python3 - <<'PY'
+          import json
+          r=json.load(open('research/navier_stokes/teorija_polja/evidence/RAW-RESTARTED-SEGMENT30/results30.json'))
+          s=r['stats']
+          assert s['parameters']==48 and s['targeted']==8
+          assert s['old_boot']==42 and s['old_pass']==[40,40]
+          assert s['boot']>=42 and min(s['passed'])>=40
+          print('Continuous spectral reference comparison verified. T3 only, R3 OPEN.')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: segment30-rational-ledger
+          path: research/navier_stokes/teorija_polja/evidence/RAW-RESTARTED-SEGMENT30/results30.json
+          if-no-files-found: warn
