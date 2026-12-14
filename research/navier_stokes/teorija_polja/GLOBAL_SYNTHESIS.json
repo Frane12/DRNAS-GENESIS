@@ -1069,6 +1069,35 @@
       ],
       "claim": "NS03 periodic field, three spatial cutoffs. For baseline 20, boundary magnitude loss accounts for 99.63% and 99.90% of integrated viscous term. At t=.67 with a rising baseline the measurement falls despite positive fixed-baseline dynamics. Coarea quadratures to 512^3. No R3 extrapolation.",
       "source": "research/navier_stokes/teorija_polja/findings/VORTEX-DECAY05.md"
+    },
+    {
+      "id": "SHELL_NS10_CI",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "SHELL_NS10_SIGNED_RADIAL"
+      ],
+      "source": "research/navier_stokes/teorija_polja/evidence/RAW-SHELL-NS10/log_review10.json",
+      "claim": "12000 rational controls, nine frozen checkpoint fields, CI success, output ZIP SHA256 and CRC independently verified, max identity 5.33e-15. Both receiver feed and donor depletion drive ratio growth. No new evolution, interval integration or R3 proof."
+    },
+    {
+      "id": "SHELL_CONSERVATION01_PROJECTION",
+      "level": "EGZAKTNO",
+      "depends": [
+        "SHELL_NS10_SIGNED_RADIAL",
+        "ENERGY"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/SHELL-CONSERVATION01.md",
+      "claim": "Weighted projection gives radial variance >= squared centered transfer moment divided by centered dual norm; reciprocal multiplier cutoffs retain the excluded-shell transfer. Exact scalar checks and archive replay; not an upper source bound."
+    },
+    {
+      "id": "SHELL_CONSERVATION01_COUNTER",
+      "level": "ODBAČENO",
+      "depends": [
+        "SHELL_CONSERVATION01_PROJECTION",
+        "SHELL_NS09_MODE_PROJECTION"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/SHELL-CONSERVATION01.md",
+      "claim": "Universal pointwise V_rad>=κS for κ>0 on active periodic band fails: exact smooth 3D trigonometric data K8, P≈.108205, P'≈.153673>0, V_rad=0 exactly. Does not disprove interval or fixed-trajectory asymptotic criteria or R3 regularity."
     }
   ],
   "priority": [
@@ -1104,6 +1133,7 @@
     "raw_shell_ns07": 49385156899,
     "double_ledger01": 49386537214,
     "raw_shell_ns08": 49386887790,
-    "raw_shell_ns09": 49388074122
+    "raw_shell_ns09": 49388074122,
+    "raw_shell_ns10": 49389399338
   }
 }

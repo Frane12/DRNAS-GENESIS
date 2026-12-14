@@ -432,3 +432,7 @@ NS10: potpisana radijalna projekcija, 12000 racionalnih kontrola lokalno. Regist
 ## VORTEX-DECAY05 · 14.12.2026.
 
 [Izvod i graf](findings/VORTEX-DECAY05.md) · [Provjere](evidence/VORTEX-DECAY05/audit05.json). U 3D pokusu za osnovni prag 20 rubni član daje 99,63 % i 99,90 % integriranoga viskoznog gubitka u bilanci koncentracije. Pokretni prag može promijeniti predznak izmjerene stope. Tri fizička reza i kvadrature do 512³. Pri mogućem slomu na R³ izvedena je nužna donja ograda logaritamskog prosjeka 8π²/27 za navedeni izbor praga i pondera. Gornja ograda za opći nastavak ostaje otvorena.
+
+
+## SHELL-CONSERVATION01
+NS10 CI and ZIP verified. [Exact radial countercontrol](findings/SHELL-CONSERVATION01.md): no universal positive instantaneous radial variance fraction on active T³ band. 3000 local rational checks, full sparse convolution and 27 stored-scalar projections. CI registered, no new DNS. Uniform R³ OPEN.

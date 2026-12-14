@@ -1,0 +1,43 @@
+name: CORE SHELL-CONSERVATION01 | radial conservation and coherent counterexample
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'research/navier_stokes/teorija_polja/evidence/SHELL-CONSERVATION01/check01.py'
+      - '.github/workflows/core-shell-conservation01.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: core-shell-conservation01
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      SRC: research/navier_stokes/teorija_polja/evidence/SHELL-CONSERVATION01
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install numpy==2.3.5
+      - name: Fetch frozen NS10 shell scalars
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api repos/${{ github.repository }}/actions/artifacts/16807142915/zip > ns10.zip
+      - name: Reproduce rational projections and full sparse Fourier countercontrol
+        run: |
+          python -m py_compile "$SRC/check01.py"
+          python "$SRC/check01.py" --archive ns10.zip --out result01.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shell-conservation01
+          path: result01.json
+          if-no-files-found: error
