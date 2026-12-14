@@ -24,3 +24,17 @@ Floating pilot on the same frozen H02/H03 initial fields, fixed M=128, enlarged 
 New worker uses original check33.py (blob 21ddf6df1b3f45ef76f5641682c0751c0471f2d2), check31.py (643d265814224a71e0773617322efedf505d8ddd), protocol.json (0ad5e425f8c023f340e89802990c1c58337d681f), fixed initial field hashes and exact initial donors. Replays ONLY the two enriched supports with original full non-cutoff rational residual and continuous reference, then baseline, mixed and combined comparators on identical cells. Retains failure traces. Exact results pending at publication. Main prewrite 2e7b10821626c111119974158a307d264324183a, 10 latest open PRs reviewed, no active/queued runs at check, main protected=false. No schedule change, no native CORE dispatch or expensive repeated DNS. Local floating replay and audit available in reproduction packet; no binary upload or new cumulative PDF until exact candidate outcome is available. General R3 regularity OPEN.
 
 Reproduction: python3 research/navier_stokes/teorija_polja/evidence/RAW-HOLDOUT34/check34.py --case H02 (or H03).
+
+## Exact outcome — 14.12.2026
+Run [49227189899](https://github.com/Frane12/DRNAS-GENESIS/actions/runs/49227189899) at a3c949a4be0af36219b43723ba0b3177cf7702fc: both jobs completed SUCCESS (151442303930, 151442304218); actual logs report independent ordered convolution and rational residual controls passed. All three comparators in each case certify 128/128 cells and both donor action bounds below 29/250. Same frozen input, window, acceptance threshold; targeted regression, not independent holdout.
+
+| Case | T | reference modes | full residual modes (max) | I1 | combined E1 | combined sharp S upper | combined ramp S upper |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| H02 | 25/18 | 128 | 1496 | .0031053140482790183 | .005894141426300663 | .0005332805341534359 | .0005328190369126429 |
+| H03 | 25/8 | 202 | 3090 | .0018939258314239748 | .004239494740746281 | .0014856211313895448 | .001481144664753046 |
+
+Exact rational values in source artifacts. Original baseline on enlarged supports already passes; combined comparison further lowers E1 from .009583754837800244 and .006361785945592596 respectively. Original independent HOLDOUT33 score remains 2/12; cumulative targeted regression 4/12 (H01–H04), eight unresolved. No admission to a global R3 proof.
+
+Independent artifact audit: downloaded actual ZIPs 16722474549 and 16723367657. ZIP SHA256 and member SHA256 matched the execution logs; CRC checks passed. All six routes, 768 trace records checked in Fraction arithmetic for strict incoming and whole-cell caps, exact continuity of carried error, terminal E1 equality, all action thresholds. This independently checks trace structure and artifact integrity, not a second full Fourier-residual execution. No new DNS or native CORE run in this follow-up. Prior pending statements above preserved as history. Concurrent main 775332efea80b17ca1ee3128427369075adcfd85 preserved (GRAM-TRIAD33). No active or queued runs at prewrite check. No new PDF in this status follow-up.
+
+Artifacts: H02 ZIP ed8059eaec005001edf0a0fc396ec72f691e97b8d2f00e201d9019be3f5b9a46, result JSON 414f2214475c53a5b291d20b2c6a82a7066a5a0c352572f210173da3059a4c6c; H03 ZIP c50fce6849ae82421d89941745c5f0e49398575600cdd4388ab10686fa611de0, result JSON 95b28ab32feb10b3593a8d9a1ab183bf8db599a9c638eaedfacb4ef22f9f5283. Next: targeted H05/H07 support enrichment without altering frozen input or acceptance; H06/H08–H12 retain all negative outcomes. General R3 OPEN.
