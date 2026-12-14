@@ -162,3 +162,13 @@ ZIP 51 stavka, CRC i svi novi manifest hashovi provjereni. Neovisni adjoint repl
 | DRNAS_Lokalna_sinteza_RAW_ACTION_TUBE21.pdf |10663980|11efde37b727f3ba87f04cdb2a2e270090ef6a68ec182280a5b2a8b77666079e|
 | DRNAS_RAW_ACTION_TUBE21_reprodukcija.zip |30752|da747a241a1628617b9e3799988e0700920476cf8ac284a0b1d44fd29c36183d|
 ZIP 15 stavki uključujući manifest, CRC i svi manifest hashovi provjereni. Sadrži kod, logove i audit sažetke; veliki originalni ulazi nisu duplirani, ID/hash izvora u sažetku. R³ OPEN.
+
+## RAW-SPECTRAL-TUBE22 — lokalni djelomični nasljednik 14.12.2026.
+[Znanstveni izvor](findings/RAW-SPECTRAL-TUBE22.md), [sažetak](evidence/RAW-SPECTRAL-TUBE22/summary.json). ACTION-TUBE21 496 + 3 = 499 stranica. Svih 496 prethodnih tekstova i tri kontrolna rastera identični, tri nove stranice vizualno pregledane. Ne uključuje potpunu sinkronizaciju paralelnih PDF grana. Original 2.6 i javni PDF neizmijenjeni. Binarni upload nije izvršen.
+
+| Lokalna datoteka | Bajtovi | SHA256 |
+|---|---:|---|
+| DRNAS_RAW_SPECTRAL_TUBE22_dodatak.pdf |54696|7592dee30039b4f30512c62d131a2c34c10b223cfe52e2e5a8afdfabe288e75f|
+| DRNAS_Lokalna_sinteza_RAW_SPECTRAL_TUBE22.pdf |10717531|c02352f890875c926f5a3680c48e48f4785dbb50d917b3ae85c3c65509db1937|
+| DRNAS_RAW_SPECTRAL_TUBE22_reprodukcija.zip |38589|d7c787d69d45c5d46adf85003d2bca50b014ffcef943182389d30e66422549bd|
+ZIP 11 stavki, manifest 10 datoteka i CRC provjereni. Izvorni PROJECTION19 arhiv nije dupliciran. R³ OPEN.

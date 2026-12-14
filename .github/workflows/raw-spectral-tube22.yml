@@ -1,0 +1,26 @@
+name: RAW-SPECTRAL-TUBE22 rational full-PDE prefix audit
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'research/navier_stokes/teorija_polja/evidence/RAW-SPECTRAL-TUBE22/check_exact.py'
+      - '.github/workflows/raw-spectral-tube22.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 research/navier_stokes/teorija_polja/evidence/RAW-SPECTRAL-TUBE22/check_exact.py
+      - run: |
+          python3 - <<'PY'
+          import json
+          r=json.load(open('research/navier_stokes/teorija_polja/evidence/RAW-SPECTRAL-TUBE22/exact.json'))
+          assert r['rational_fixtures']==6000
+          assert r['base']==dict(bootstrapped=54,old_pass=54,new_pass=54,rescued=0,rescued_positive=0)
+          assert r['exploratory']==dict(bootstrapped=54,old_pass=10,new_pass=34,rescued=24,rescued_positive=12)
+          print('Verified exact checker counts; periodic local scope, R3 OPEN.')
+          PY
