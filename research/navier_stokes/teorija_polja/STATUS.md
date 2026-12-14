@@ -333,3 +333,7 @@ CLOSURE40 5/5 CI executions completed. Last 480 modes / 512 reference cells (max
 
 ### 14.12.2026. · H12 COMPOSE59 completed / MODAL60 registered
 [Result and next protocol](findings/H12-COMPOSE59.md) · [summary](evidence/H12-COMPOSE59/summary.json). CI 49327071170 SUCCESS; 3276 scalar checks, zero failures, 16/64/256 parts 68.25/68.421875/68.47265625, paired SHIFT58 yields identical endpoints. Full residual/phase and donors OPEN. MODAL60 preregistered one fixed-budget 96-pair swap on reconstructed actual 6144 reference, late data saved for reuse, no repeated 96³ DNS. Outcome pending. R³ OPEN.
+
+
+### 14.12.2026. · COUPLED60 — zajednička L²–H¹ bilanca (dopuna 6.7B)
+[Izvod](findings/H12-COUPLED60.md) · [sažetak](evidence/H12-COUPLED60/summary.json). 12000 lokalnih racionalnih kontrola bez kršenja; nova ponderirana U=b²+κa² ograda uz eksplicitne premise, paired replay registriran. Kanonski COMPOSE59 već integriran u 889a1f7a; aktivni MODAL60 49329793119 zadržan, novi posao ne rekonstruira modove niti ponavlja DNS. PDF 6.7B samo zasebna lokalna dopuna. H12 i R³ OPEN.

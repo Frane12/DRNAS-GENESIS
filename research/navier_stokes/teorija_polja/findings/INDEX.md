@@ -388,3 +388,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 14.12.2026. · [H12 CLOSURE57](H12-CLOSURE57.md) — CI log-derived 68.25/128 conditional; COMPOSE59 archive replay registered; R³ OPEN.
 
 - 14.12.2026. · [H12 COMPOSE59](H12-COMPOSE59.md) — 3276 scalar checks, 68.47265625/128, SHIFT58 no paired gain. MODAL60 preregistered. R³ OPEN.
+
+- 14.12.2026. · [COUPLED60](H12-COUPLED60.md) — weighted L²–H¹ implication, 12000 rational controls, paired replay pending; no duplication of MODAL60.

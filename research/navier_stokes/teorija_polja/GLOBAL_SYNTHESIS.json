@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_main": "72aede044eaa6d0997c2ed558d8925a6ae715631",
+  "source_main": "889a1f7a2d0466e7ed30abfbde4c7397eb1f32a5",
   "scope": "Dependency inventory, not proof admission; distinct proof routes are not a proof by conjunction",
   "nodes": [
     {
@@ -303,7 +303,7 @@
         "H12_PREFIX"
       ],
       "source": "research/navier_stokes/teorija_polja/findings/H12-SHIFT58.md",
-      "claim": "Conditional error comparison: shifted Laplacian and signed residual split with optimal clipped theta; Q*<=r1 R. H12 numerical gain not yet verified."
+      "claim": "Exact shifted-Laplacian residual split given premises; old archive paired gain, no selected shift route on CLOSURE57 in COMPOSE59."
     },
     {
       "id": "H12_SHIFT58_REPLAY",
@@ -333,6 +333,15 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/H12-COMPOSE59.md",
       "claim": "CI rechecked 3276 scalar inequalities; 256 parts reach 17529/256; SHIFT58 no additional paired gain on CLOSURE57. Full PDE/phase and donors remain open."
+    },
+    {
+      "id": "H12_COUPLED60",
+      "level": "EGZAKTNO",
+      "depends": [
+        "H12_COMPOSE59"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/H12-COUPLED60.md",
+      "claim": "Given L2/H1 differential envelopes, U=b²+κa² yields combined scalar bound with α=α0−κν, β=m+κ(g−α); archived application pending."
     }
   ],
   "priority": [
@@ -350,6 +359,7 @@
     "quarter56": 49313497482,
     "closure57": 49315335590,
     "shift58": 49316595482,
-    "compose59": 49327071170
+    "compose59": 49327071170,
+    "modal60": 49329793119
   }
 }

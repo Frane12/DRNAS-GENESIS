@@ -15,3 +15,7 @@ Zamrznuti seed 417150, pet konjugiranih parova, K=6, ν=1/200, amplituda 2/25, T
 
 ## C. Operativna odluka
 U GLOBAL_SYNTHESIS prvi prioritet H12_FULL, paralelni UNIFORM_SCALE i EXIT_R3 ostaju otvoreni. Novi workflow je ograničen na jedan kandidat i samo na izmjene svojih izvršnih datoteka, bez novog rasporeda. Registracija nije uspješan run. CORE-ova postojeća automatizacija i zaštite ostaju neizmijenjene; ovo je dokumentirana istraživačka politika i konkretan CI posao, ne tvrdnja da su zasebni native MATH/NEMESIS moduli pokrenuti. Ne stvarati nov PDF dok nema novog potvrđenog znanstvenog rezultata. Prije daljnjeg pokretanja provjeriti run ID, artefakte i paralelne poslove.
+
+
+## D. 14.12.2026. — MODAL60 and COUPLED60
+COMPOSE59 already completed and documented in findings/H12-COMPOSE59.md. MODAL60 run 49329793119 reconstructs modal residual and compares a new fixed-budget candidate; do not duplicate. COUPLED60 independently tests a weighted L2–H1 scalar bound on archived CLOSURE57 rows, paired against COMPOSE59. No additional DNS. If the new weighted route fails to improve, retain the negative result and favor the modal/residual and independent phase gates. Both original donor gates and R3 OPEN.

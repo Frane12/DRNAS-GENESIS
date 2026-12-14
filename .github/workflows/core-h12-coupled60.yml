@@ -1,0 +1,44 @@
+name: CORE H12 COUPLED60 | joint velocity-gradient storage
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'research/navier_stokes/teorija_polja/evidence/H12-COUPLED60/*.py'
+      - '.github/workflows/core-h12-coupled60.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: core-h12-coupled60
+  cancel-in-progress: false
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Rational weighted-energy checks and paired archived replay
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python -m py_compile research/navier_stokes/teorija_polja/evidence/H12-COUPLED60/*.py
+          python research/challenges/ns_global_synthesis.py --stage before --out synthesis-before.json
+          python research/navier_stokes/teorija_polja/evidence/H12-COUPLED60/check60.py | tee rational60.txt
+          gh api repos/${{ github.repository }}/actions/artifacts/16772174368/zip > closure57.zip
+          python research/navier_stokes/teorija_polja/evidence/H12-COUPLED60/replay60.py closure57.zip
+          python research/challenges/ns_global_synthesis.py --stage after --out synthesis-after.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coupled60-scalar-replay
+          path: |
+            rational60.txt
+            research/navier_stokes/teorija_polja/evidence/H12-COUPLED60/replay60.json
+            synthesis-before.json
+            synthesis-after.json
