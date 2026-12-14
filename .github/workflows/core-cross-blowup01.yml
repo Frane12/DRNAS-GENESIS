@@ -1,0 +1,54 @@
+name: CORE CROSS-BLOWUP01 native and scalar audit
+on:
+  pull_request:
+    paths:
+      - 'research/navier_stokes/teorija_polja/evidence/CORE-CROSS-BLOWUP01/**'
+      - 'research/navier_stokes/teorija_polja/findings/CORE-CROSS-BLOWUP01.md'
+      - '.github/workflows/core-cross-blowup01.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  scalar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python research/navier_stokes/teorija_polja/evidence/CORE-CROSS-BLOWUP01/native_audit.py --scalar-only
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cross-blowup01-scalar
+          path: cross_blowup01_results.json
+          if-no-files-found: warn
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 130
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y libssl-dev libboost-dev
+      - run: python -m pip install -r runtime/requirements.txt
+      - run: bash runtime/core/build.sh
+      - name: Native conditional implications and checked negative controls
+        env:
+          PYTHONPATH: runtime/core
+        run: python research/navier_stokes/teorija_polja/evidence/CORE-CROSS-BLOWUP01/native_audit.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cross-blowup01-native
+          path: |
+            cross_blowup01_results.json
+            cross_blowup01_state/
+          if-no-files-found: warn
