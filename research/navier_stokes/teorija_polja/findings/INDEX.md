@@ -363,3 +363,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - [CORE 35–38 · STRAIN-POWER, STRAIN-ADAPT, RELATIONS i LOCAL](CORE-STRAIN-LOCAL35-38.md) — 14.12.2026. Ograde za proizvodnju i lokalni pad enstrofije na H05 i dijelu H12 te jedinstveni maksimum u kontrolnom primjeru Turn. [Kod i podaci](../evidence/RAW-LOCAL38/README.md).
 
 - 14.12.2026 · [RAW-FIELD-PERTURB43](RAW-FIELD-PERTURB43.md) — egzaktna dinamika neto snage koncentracije, centralna hijerarhija, fazna i normalizirana toplinska perturbacija; lokalni threshold panel 10 konfiguracija/186 stanja i fazni panel 6 konfiguracija/12 stanja, dva od tri početna seeda mijenjaju predznak F uz očuvane modalne energije. [Kod i sažetak](../evidence/RAW-FIELD-PERTURB43/README.md). H12 TRANSFER41/SELF42 uvjetni prefiks 25/16 na zasebnoj grani; R³ OPEN.
+
+- 14.12.2026. · [CORE-VORTEX-EXPOSURE44](CORE-VORTEX-EXPOSURE44.md) — egzaktna lokalna bilanca koncentracije i potpisani ponderirani izvor, povezan s PERTURB43 i orchestratorom #93; predeklarirano profinjenje 96³, 96³ fine dt, 128³. CI rezultati nisu još prihvaćeni; R³ OPEN.

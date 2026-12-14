@@ -1,0 +1,82 @@
+name: CORE VORTEX-EXPOSURE44 | Refined geometry and concentration
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'research/challenges/ns_sat_vortex_exposure44.py'
+      - '.github/workflows/core-vortex-exposure44.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6
+      - run: python research/challenges/ns_sat_vortex_exposure44.py --mode exact --out exposure44-exact
+      - run: python research/challenges/ns_sat_vortex_exposure44.py --mode numeric --n 32 --refine 1 --T .0625 --out exposure44-smoke
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exposure44-exact-smoke
+          path: |
+            exposure44-exact
+            exposure44-smoke
+  refine:
+    needs: exact-smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - n: 96
+            refine: 1
+          - n: 96
+            refine: 2
+          - n: 128
+            refine: 1
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6
+      - name: Replay original full retained periodic NS and local signed concentration
+        run: python research/challenges/ns_sat_vortex_exposure44.py --mode numeric --n ${{ matrix.n }} --refine ${{ matrix.refine }} --out exposure44-out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exposure44-${{ matrix.n }}-${{ matrix.refine }}
+          path: exposure44-out/
+          if-no-files-found: warn
+  compare:
+    needs: refine
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: exposure44-*
+          path: exposure44-input
+      - run: python research/challenges/ns_sat_vortex_exposure44.py --mode collect --root exposure44-input --out exposure44-compare
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exposure44-comparison
+          path: exposure44-compare/
