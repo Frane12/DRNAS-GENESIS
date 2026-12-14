@@ -233,3 +233,7 @@ Lokalni PDF **DRNAS_Cjelovita_revidirana_teorija_6_1_2026-12-14.pdf**, 1232 stra
 
 ### GLOBAL SYNTHESIS49 — DRNAS 6.4, 14.12.2026.
 [Izvod](findings/CORE-GLOBAL-SYNTHESIS49.md) · [PDF manifest](GLOBAL_SYNTHESIS49_PDF_MANIFEST.json). Lokalni PDF 1245 stranica (1240 + 5), 420 oznaka, SHA256 a8911e1a17bd7c734dea72c199e7d42afe57f3d28a1b99f51ace5383634f24b0, bytes 27597564; svih 1240 tekstova stranica i tri uzorkovana rastera jednaka prethodniku. Reprodukcijski paket SHA256 353d89f18e47143e3e7f2a22012f754eed6e9c0d0906b0973c1154b61f66cd1f, 11/11 manifest zapisa. Binarne datoteke nisu uploadane na main. R³ OPEN.
+
+
+### 14.12.2026. · FOURIER-MOMENT54 / 6.5
+[Izvod](findings/FOURIER-MOMENT54.md) · [reprodukcija](evidence/FOURIER-MOMENT54/check54.py) · [HELICAL52 audit](evidence/FOURIER-MOMENT54/replay52.py) · [sažetak](evidence/FOURIER-MOMENT54/summary.json) · [PDF manifest](FOURIER_MOMENT54_PDF_MANIFEST.json). Egzaktna R³ momentna ograda G≥(5/7)H^(-2/5)U^(7/5) iz Fourierove kape, za isti posebni trogaussovski podatak analitički T≤17.343912, sigurni t≥18 (prije 23). 1680 koraka, 3360 racionalnih korijenskih provjera. 8 HELICAL52 arhiva SHA/CRC, 158 stanja, 1422 skalarna audita, H12 prostorno prolazi, wideA/B ne; jedna 96³ dt/2 kontrola registrirana. Nema završene nove DNS pri pisanju, nema globalnog dokaza. H12, FT31-I, rani EXIT, uniformni visoki rep OPEN. Lokalni PDF 6.5: 1250 str. (1245 + 2 CLOCK53 + 3 MOMENT54), svi prethodni tekstovi očuvani, binarni upload nije izvršen.

@@ -1,0 +1,75 @@
+name: CORE HELICAL54 | H12 paired temporal96 refinement
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/core-helical54-temporal.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: drnas-helical54-H12-temporal96
+  cancel-in-progress: false
+jobs:
+  refine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: '9839eb10c271bbcfb5288380b504d69b1638cca5'
+          path: worker
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: frozen-h12-initial
+          path: input
+          repository: Frane12/DRNAS-GENESIS
+          run-id: 49275951436
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: helical52-H12-96-1
+          path: old
+          repository: Frane12/DRNAS-GENESIS
+          run-id: 49277867229
+          github-token: ${{ github.token }}
+      - run: |
+          echo 'ee5fd29564fe857896999a9378f74d69541f2ff735dd76883a73dd4ee259d4fe  input/h12-initial.json' | sha256sum -c -
+          echo '606babc39c0e6fcca0457a89c5a80fa2ea244d5f28371fa75c0ae7c63bdfdd75  old/result-H12-96-1.json' | sha256sum -c -
+      - run: python worker/research/navier_stokes/teorija_polja/evidence/RAW-HELICAL-H12-51/audit51.py --case H12 --n 96 --refine 2 --input input/h12-initial.json --out result-H12-96-2.json
+      - run: python research/navier_stokes/teorija_polja/evidence/FOURIER-MOMENT54/compare54.py old/result-H12-96-1.json result-H12-96-2.json comparison54.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: helical54-H12-96-2
+          path: |
+            result-H12-96-2.json
+            comparison54.json
+          if-no-files-found: warn
+  rational:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python research/navier_stokes/teorija_polja/evidence/FOURIER-MOMENT54/check54.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: moment54-rational
+          path: research/navier_stokes/teorija_polja/evidence/FOURIER-MOMENT54/results54.json
+          if-no-files-found: error
