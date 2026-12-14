@@ -339,3 +339,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 14.12.2026. · [RAW-GRAM-EXCHANGE32 — predznačena Gramova razmjena i prosječenje oštrog reza](RAW-GRAM-EXCHANGE32.md) — egzaktni G_L izvor, razdvajanje unutarnjeg i rubnog rada niskih modova, ograda 97/4 i iščezavanje kumulativnog niskog rada na odabranim rastućim rezovima. Uvjetni preostali kriterij za sve rastuće ulazne frekvencije. Osam periodičkih konfiguracija, 2000 racionalnih kontrola, 22.848 cut evaluacija, 1224 prosjeka i 92 neovisne bulk/edge provjere. [Kod](../evidence/RAW-GRAM-EXCHANGE32/check32.py) · [sažeci svih slučajeva](../evidence/RAW-GRAM-EXCHANGE32/summary.json). R³ OPEN.
 
 - 2026-12-14 — HOLDOUT33 frozen protocol: 2/12 H¹ and signed action passes per donor; 10 bootstrap failures. [CI](https://github.com/Frane12/DRNAS-GENESIS/actions/runs/49225169828), see STATUS.md; no proof admission.
+
+- 2026-12-14 — [RAW-HOLDOUT34](RAW-HOLDOUT34.md): verified HOLDOUT33 archive structure, 1050 cell traces, floating full-output residual localization and targeted H02/H03 support enrichment; exact rational follow-up pending. Original 2/12 preserved; R³ OPEN.
