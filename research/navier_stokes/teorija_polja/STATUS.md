@@ -444,3 +444,6 @@ SHELL-CONSERVATION01 CI 49391068411 SUCCESS (3000+27). Novi egzaktan desni limes
 ## VORTEX-DECAY06 · 14.12.2026.
 
 [Izvod i graf](findings/VORTEX-DECAY06.md) · [Provjere](evidence/VORTEX-DECAY06/audit06.json). Dva glatka polja na R³ s istom energijom i geometrijom iznosa vrtložnosti daju suprotne početne promjene vrha i koncentracije. U periodičkom pokusu na dva reza snižavanje viskoznosti za 10 % od t=0,64 povećalo je maksimum F₂₀ oko 6,13 puta na finijem rezu, a vršnu vrtložnost 1,65 %. Uvjet nastavka iz geometrije svih visokih razina i smjera rastezanja pri rekordima enstrofije. Dokaz uvjeta za proizvoljne podatke ostaje otvoren.
+
+
+SHELL-BIRTH01 confirmed workflow [49392424291](https://github.com/Frane12/DRNAS-GENESIS/actions/runs/49392424291), status completed; no new CI results claimed without logs. Local 6.13R PDF verified, 1276 pages, 453 bookmarks; [manifest](SHELL_BIRTH01_PDF_MANIFEST.json), binaries not uploaded. Parent 6.12R checksum matched. No competing changes overwritten.
