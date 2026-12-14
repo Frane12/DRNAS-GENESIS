@@ -1,0 +1,25 @@
+name: CORE RELATIONS37 | Exact algebra
+on:
+  push:
+    branches: [core/strain-power35]
+    paths:
+      - 'research/navier_stokes/teorija_polja/evidence/RAW-RELATIONS37/identities.py'
+      - '.github/workflows/core-relations37-exact.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 research/navier_stokes/teorija_polja/evidence/RAW-RELATIONS37/identities.py
+      - run: sha256sum research/navier_stokes/teorija_polja/evidence/RAW-RELATIONS37/identities.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: identities37
+          path: research/navier_stokes/teorija_polja/evidence/RAW-RELATIONS37/identities.json
+          if-no-files-found: error

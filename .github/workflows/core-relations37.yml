@@ -1,0 +1,30 @@
+name: CORE RELATIONS37 | Physical balances and error bounds
+on:
+  push:
+    branches: [core/strain-power35]
+    paths:
+      - 'research/navier_stokes/teorija_polja/evidence/RAW-RELATIONS37/bounds.py'
+      - '.github/workflows/core-relations37.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        case: [H05-192, H05-128, H12-320, H12-240]
+    name: balance-${{ matrix.case }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 research/navier_stokes/teorija_polja/evidence/RAW-RELATIONS37/bounds.py ${{ matrix.case }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: balance37-${{ matrix.case }}
+          path: research/navier_stokes/teorija_polja/evidence/RAW-RELATIONS37/${{ matrix.case }}.json
+          if-no-files-found: error

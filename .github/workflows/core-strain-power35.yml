@@ -1,0 +1,49 @@
+name: CORE STRAIN-POWER35 | fixed 128-cell replay
+on:
+  push:
+    branches: [core/strain-power35]
+    paths:
+      - 'research/navier_stokes/teorija_polja/evidence/RAW-STRAIN-POWER35/focus.py'
+      - '.github/workflows/core-strain-power35.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        case: [H02, H03, H12, H01, H04, H05, H07, H06, H08, H09, H10, H11]
+    name: power-${{ matrix.case }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 research/navier_stokes/teorija_polja/evidence/RAW-STRAIN-POWER35/focus.py --case ${{ matrix.case }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: power35-${{ matrix.case }}
+          path: research/navier_stokes/teorija_polja/evidence/RAW-STRAIN-POWER35/power_${{ matrix.case }}.json
+          if-no-files-found: error
+  aggregate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    needs: replay
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: power35-H*
+          path: rows
+          merge-multiple: true
+      - run: python3 research/navier_stokes/teorija_polja/evidence/RAW-STRAIN-POWER35/focus.py --aggregate rows
+      - uses: actions/upload-artifact@v4
+        with:
+          name: power35-summary
+          path: research/navier_stokes/teorija_polja/evidence/RAW-STRAIN-POWER35/summary35.json
+          if-no-files-found: error

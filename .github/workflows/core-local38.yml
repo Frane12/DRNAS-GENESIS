@@ -1,0 +1,31 @@
+name: CORE LOCAL38 | Instantaneous production versus dissipation
+on:
+  push:
+    branches: [core/strain-power35]
+    paths:
+      - 'research/navier_stokes/teorija_polja/evidence/RAW-LOCAL38/rates.py'
+      - 'research/navier_stokes/teorija_polja/evidence/RAW-LOCAL38/turn.py'
+      - '.github/workflows/core-local38.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        case: [H05-192, Turn-320-60, H05-128, H12-320, Turn-192-60, H12-240, Turn-192-30, Turn-128-30]
+    name: rates-${{ matrix.case }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 research/navier_stokes/teorija_polja/evidence/RAW-LOCAL38/rates.py ${{ matrix.case }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: local38-${{ matrix.case }}
+          path: research/navier_stokes/teorija_polja/evidence/RAW-LOCAL38/${{ matrix.case }}.json
+          if-no-files-found: error

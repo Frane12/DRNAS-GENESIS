@@ -256,3 +256,7 @@ Run 49225169828, aggregate job 151436708555, artifact 16722746421. All 12 predec
 
 ### 2026-12-14 RAW-UNIFIED-RELATIONS38
 [Objedinjeni znanstveni zapis](findings/RAW-UNIFIED-RELATIONS38.md), [kod](evidence/RAW-UNIFIED-RELATIONS38/audit.py), [lokalni numerički rezultati](evidence/RAW-UNIFIED-RELATIONS38/results.json). Egzaktni most Q=Z−λE+Φ_P, Q'=P(H_ℓu)+C_P−ν(J−2λZ); nije univerzalni Lyapunov. 7 lokalnih T³ RK4 konfiguracija, 3 seeda, 327 stage/end evaluacija, max algebraic defect 3.82e−14, max integrated defect 4.09e−10. U 3 konfiguracije E,Z padaju ali ρ raste. H12 14/128 najdulji prijavljeni adaptivni prefiks; frozen 2/12 vs targeted 6/12 zadržani. MOVING-CLOCK36 6/6 execution i LOCAL38 curvature 2/2 execution, bez potpunog audita premisa. Nema izmjene PDF-a, native solvera ili dokazne memorije. R³ OPEN. Prioritet: H12 fixed-window gradient error, potpisani C_P, puni PDE rezidual, prostorna/temporalna konvergencija.
+
+## 14.12.2026. · CORE STRAIN-POWER35 do LOCAL38
+
+[Izvodi, provjere i rezultati](findings/CORE-STRAIN-LOCAL35-38.md). Uz pretpostavke kontinuirane usporedbe vrijedi Z′ < 0 za H05 na 192 moda do 6,25 i za H12 na 320 modova do 175/288. Kontrolni primjer Turn ima jedan maksimum u prozoru od 0 do 0,03. Ponovno je provjereno deset arhiva LOCAL38. Izvorni HOLDOUT33 ostaje 2/12, ciljano 6/12 različitih slučajeva. Otvoreni su neovisna revizija ograda, ostatak H12 i globalna regularnost na R³.
