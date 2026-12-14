@@ -319,3 +319,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 14.12.2026. · [RAW-PICARD-WINDOW24 — rezonantni prvi Duhamelov član i puni viskozni prozor](RAW-PICARD-WINDOW24.md) — 216 uparenih parametara, 105 H¹ i 84 akcijska prolaza po donoru (47 novih, 36 pozitivnih početnih Z), 3 nova periodička DNS i 3 arhivska replaya; R³ OPEN.
 
 - 14.12.2026. · [RAW-NONRESONANT-WINDOW25 — nerezonantni Duhamelov prozor i preklapanje potpora](RAW-NONRESONANT-WINDOW25.md) — 48 parametara, 18→27 H¹ i 11→25 akcijskih prolaza po donoru, 6 novih periodičkih kontrola, puni rezidual 34–76 modova; R³ OPEN.
+
+- 14.12.2026. · [RAW-TERMINAL-MEMORY26 — predznačena lokalizacija terminalne memorije](RAW-TERMINAL-MEMORY26.md) — egzaktna redukcija starog potpisanog impulsa na toplinske rubove, dvije energetsko-disipacijske ograde, fiksni α<4/3 i odabrani prozor o(K^−4/3) duž jedne hipotetske first-hit putanje; 10 periodičkih integracija do 48³, 3840 uzorkovanih provjera. [Kod](../evidence/RAW-TERMINAL-MEMORY26/check.py) · [sažetak](../evidence/RAW-TERMINAL-MEMORY26/summary.json). R³ OPEN.
