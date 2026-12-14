@@ -1,0 +1,36 @@
+name: CORE H12 DISSIPATION40 | Dual residual and tangent comparison
+on:
+  push:
+    branches: [core/h12-window39]
+    paths:
+      - '.github/workflows/core-h12-dissipation40.yml'
+      - 'research/navier_stokes/teorija_polja/evidence/RAW-H12-DISSIPATION40/dissipate.py'
+      - 'research/navier_stokes/teorija_polja/evidence/RAW-H12-DISSIPATION40/more.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        case: [weight1920, weight960, weight480, base320, rebuild]
+    name: dissipation-${{ matrix.case }}
+    defaults:
+      run:
+        working-directory: research/navier_stokes/teorija_polja/evidence/RAW-H12-DISSIPATION40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: cd ../RAW-H12-WINDOW39 && g++ -std=c++17 -O3 -fPIC -shared kernel.cpp -o kernel.so
+      - run: python3 dissipate.py ${{ matrix.case }} --fast
+      - uses: actions/upload-artifact@v4
+        if: matrix.case != 'rebuild'
+        with:
+          name: dissipate-${{ matrix.case }}
+          path: research/navier_stokes/teorija_polja/evidence/RAW-H12-DISSIPATION40/${{ matrix.case }}.json
+          if-no-files-found: error
