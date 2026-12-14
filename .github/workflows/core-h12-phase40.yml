@@ -1,0 +1,39 @@
+name: CORE H12 PHASE40 | phase-sensitive exact strain
+on:
+  push:
+    branches: [research/core-h12-closure40-20261214]
+    paths:
+      - '.github/workflows/core-h12-phase40.yml'
+      - 'research/navier_stokes/teorija_polja/evidence/CORE-H12-CLOSURE40/phase40.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  phase:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {budget: 320, cells: 128, ranking: fixed}
+          - {budget: 320, cells: 256, ranking: fixed}
+          - {budget: 480, cells: 256, ranking: weighted}
+    name: phase-H12-${{ matrix.budget }}-${{ matrix.cells }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exact phase-aware supremum and full residual enclosure
+        run: python research/navier_stokes/teorija_polja/evidence/CORE-H12-CLOSURE40/phase40.py ${{ matrix.budget }} ${{ matrix.cells }} ${{ matrix.ranking }} 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase-h12-${{ matrix.budget }}-${{ matrix.cells }}
+          path: |
+            research/navier_stokes/teorija_polja/evidence/CORE-H12-CLOSURE40/h12-*.json
+            research/navier_stokes/teorija_polja/evidence/CORE-H12-CLOSURE40/phase40-stats.json
+          if-no-files-found: warn
