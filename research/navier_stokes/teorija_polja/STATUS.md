@@ -388,3 +388,7 @@ CLOSURE40 5/5 CI executions completed. Last 480 modes / 512 reference cells (max
 ## VORTEX-DECAY02 · 14.12.2026.
 
 [Izvod i graf](findings/VORTEX-DECAY02.md) · [Sedam periodičkih integracija](evidence/VORTEX-DECAY02/review02.json). Uz rez kao na 256³ druga čestica raste 12,56 % dok Z₁₂ pada 52,21 %. Viskoznost sustiže rastezanje oko t=0,679. Točan 3D protuprimjer odbacuje obvezno usporavanje u svakoj fazi rasta. Dovoljan uvjet za nastavak dopušta rijetke nalete. Treba ograničiti volumen njihovih putanja iz operatora. Opća regularnost na R³ ostaje otvorena.
+
+
+## NS05 rezultat / NS06 common mask
+[Audit and frozen multiplier](findings/RAW-SHELL-NS06.md). NS05 success, 96 archived diagnostics; 23/32 spatial sign flips, zero temporal. NS06 exact four-term split, local 8 checks, archive-only worker registered. R³ and H12 OPEN.

@@ -727,6 +727,27 @@
       ],
       "claim": "Seven periodic runs. At the 256-equivalent cutoff local vorticity grew by 12.56% while Z12 fell by 52.21% between .50 and .68. Zero of material growth rate near .67918. All 42 neighboring tracers strengthened over the interval.",
       "source": "research/navier_stokes/teorija_polja/findings/VORTEX-DECAY02.md"
+    },
+    {
+      "id": "SHELL_NS05_PERIODIC",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "SHELL_NS05_BAND",
+        "SHELL_NS04_PERIODIC"
+      ],
+      "source": "research/navier_stokes/teorija_polja/evidence/RAW-SHELL-NS05/log_review05.json",
+      "claim": "NS05 run 49381353619 success, 96 decompositions, 24 frozen fields, max identity 3.12e-17, 23/32 spatial and 0/32 temporal UV sign flips. No continuum sign/convergence claim."
+    },
+    {
+      "id": "SHELL_NS06_MASK",
+      "level": "EGZAKTNO",
+      "depends": [
+        "SHELL_NS05_BAND",
+        "SHELL_NS05_PERIODIC",
+        "COMMON_MASK66_REPLAY"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/RAW-SHELL-NS06.md",
+      "claim": "Exact four-term telescoping of same-field common-mask UV work at frozen and adaptive multiplier coefficients; local 8 synthetic controls. Order-dependent diagnostic, no independent continuation premise."
     }
   ],
   "priority": [
@@ -756,6 +777,7 @@
     "raw_shell_ns01": 49369077422,
     "raw_shell_ns02": 49370531745,
     "raw_shell_ns03": 49376055536,
-    "raw_shell_ns04": 49379554462
+    "raw_shell_ns04": 49379554462,
+    "raw_shell_ns05": 49381353619
   }
 }
