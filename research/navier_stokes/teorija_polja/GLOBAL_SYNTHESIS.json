@@ -1127,6 +1127,55 @@
       ],
       "source": "research/navier_stokes/teorija_polja/evidence/SHELL-BIRTH01/local_summary.json",
       "claim": "Independent sparse sum .5254605505 = 58.0623% S(0); eight short matched periodic RK4 integrations confirm approach; paired Vrad differences 1.82e-8 spatial, 8.64e-14 temporal; no interval fraction or continuum certificate."
+    },
+    {
+      "id": "VORTEX_DECAY06_PAIR",
+      "level": "EGZAKTNO",
+      "depends": [
+        "NS",
+        "VORTEX_DECAY05_EXCESS"
+      ],
+      "claim": "Explicit Schwartz sign pair on R3 at fixed energy, identical initial magnitude level geometry and dissipation. Arbitrarily high peaks can rise or fall. Opposite high-excess changes over O(lambda^(-5/2)) intervals with energy drop O(nu/sqrt(lambda)) across different solutions.",
+      "source": "research/navier_stokes/teorija_polja/findings/VORTEX-DECAY06.md"
+    },
+    {
+      "id": "VORTEX_DECAY06_GEOMETRY",
+      "level": "EGZAKTNO",
+      "depends": [
+        "NS",
+        "ENERGY",
+        "VORTEX_DECAY05_GEOMETRY"
+      ],
+      "claim": "Enstrophy log rate bounded by 4k/sqrt(3) plus 3 beta_k^4 chi_k^3 Y Y_k/(2048 pi^2 nu^3). chi_k is the ratio of rearranged high-tail gradient energy to total vorticity gradient energy. Weighted level area bound included.",
+      "source": "research/navier_stokes/teorija_polja/findings/VORTEX-DECAY06.md"
+    },
+    {
+      "id": "VORTEX_DECAY06_RECORD",
+      "level": "UVJETNO",
+      "depends": [
+        "VORTEX_DECAY06_GEOMETRY"
+      ],
+      "claim": "For k=nu Y/E0 and Y*=nu^4/E0 it suffices to bound beta_k^4 chi_k^3 Y_k/Y* by a constant times 1+log(Y/Y*) at increasing enstrophy records above Y*. Time measured by dissipated energy fraction.",
+      "source": "research/navier_stokes/teorija_polja/findings/VORTEX-DECAY06.md"
+    },
+    {
+      "id": "VORTEX_DECAY06_OPEN",
+      "level": "OTVORENO",
+      "depends": [
+        "VORTEX_DECAY06_PAIR",
+        "VORTEX_DECAY06_RECORD"
+      ],
+      "claim": "Control the weighted geometry and signed alignment over repeated enstrophy records of the same solution. The sign pair excludes immediate damping by concentration alone.",
+      "source": "research/navier_stokes/teorija_polja/findings/VORTEX-DECAY06.md"
+    },
+    {
+      "id": "VORTEX_DECAY06_PERIODIC",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "VORTEX_DECAY05_PERIODIC"
+      ],
+      "claim": "Restart from the same t=.64 periodic state. Decreasing viscosity by 10% gives 6.13x sampled peak F20 and 1.65% higher peak vorticity. Reversing velocity reverses the initial stretching term. Two physical cutoffs and half-step controls. No universal extrapolation.",
+      "source": "research/navier_stokes/teorija_polja/findings/VORTEX-DECAY06.md"
     }
   ],
   "priority": [

@@ -440,3 +440,7 @@ NS10 CI and ZIP verified. [Exact radial countercontrol](findings/SHELL-CONSERVAT
 
 ## SHELL-BIRTH01 / 14.12.2026.
 SHELL-CONSERVATION01 CI 49391068411 SUCCESS (3000+27). Novi egzaktan desni limes radijalnog troška pri aktivaciji praznih ljusaka; na istom protuprimjeru V_rad(0+)=.52546055 (58.0623% S), ne skok fizičke energije. 3000 racionalnih kontrola i 8 kratkih lokalnih punih T3 integracija, uparena N razlika 1.82e-8. Registrirana ciljana dulja kampanja bez ponavljanja NS09, uz RAW08 sampled memory. [Izvod](findings/SHELL-BIRTH01.md). Uniformni Pρ, H12, FT31-I, EXIT_R3, globalni R³ OPEN.
+
+## VORTEX-DECAY06 · 14.12.2026.
+
+[Izvod i graf](findings/VORTEX-DECAY06.md) · [Provjere](evidence/VORTEX-DECAY06/audit06.json). Dva glatka polja na R³ s istom energijom i geometrijom iznosa vrtložnosti daju suprotne početne promjene vrha i koncentracije. U periodičkom pokusu na dva reza snižavanje viskoznosti za 10 % od t=0,64 povećalo je maksimum F₂₀ oko 6,13 puta na finijem rezu, a vršnu vrtložnost 1,65 %. Uvjet nastavka iz geometrije svih visokih razina i smjera rastezanja pri rekordima enstrofije. Dokaz uvjeta za proizvoljne podatke ostaje otvoren.
