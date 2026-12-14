@@ -17,7 +17,7 @@ RANK=HERE47/'rank47.json'
 def native(a,b,same=False):
     # Identical exact kernel and packing as fast.native, only larger output buffer.
     x=fast.pack(a);y=x if same else fast.pack(b)
-    cap=262144
+    cap=524288
     buf=ctypes.create_string_buffer(128*cap)
     n=fast.lib.pairs(x,len(a),y,len(b),int(same),buf,cap)
     if n<0:raise ArithmeticError('Capacity or summation overflow')
@@ -59,8 +59,8 @@ def select47():
         print('FOCUS47_RANK_CELL',j,float(r1),len(fa),flush=True)
         v=end
     keys=sorted((k for k in rank if rank[k]>0),key=lambda k:(-rank[k],k))
-    assert len(keys)>=448 and [r['j'] for r in rows]==list(range(35,47))
-    obj=dict(case=case,h=h,base=sorted(BASE47),pairs=keys[:448],rows=rows,
+    assert len(keys)>=1472 and [r['j'] for r in rows]==list(range(35,47))
+    obj=dict(case=case,h=h,base=sorted(BASE47),pairs=keys[:1472],rows=rows,
              criterion='sum |k|² residual envelope² over 35..46 on original early3200 reference')
     sha=write47(RANK,obj)
     print('FOCUS47_RANK_RESULT',sha,len(keys),flush=True)
@@ -68,7 +68,7 @@ def select47():
 def load47(budget):
     d=json.loads(RANK.read_text())
     assert d['case']==case and F(d['h'])==h and set(map(tuple,d['base']))==BASE47
-    assert budget in (3840,4096)
+    assert budget in (3840,4096,5120,6144)
     keys=list(map(tuple,d['pairs']))[:(budget-3200)//2]
     assert len(set(keys))==len(keys) and all(k>prev.neg(k) and k not in BASE47 for k in keys)
     S=BASE47|{q for k in keys for q in (k,prev.neg(k))}
