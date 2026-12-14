@@ -406,3 +406,7 @@ NS07 završni audit: run 49385156899 SUCCESS; 48 arhivskih dijagnostika, max 1.8
 
 ## DOUBLE-LEDGER01 · 14.12.2026.
 [Joint physical and spectral dynamics](findings/DOUBLE-LEDGER01.md). Exact double telescope, separate production and viscous loss sums, positive allocation with local commutator; weighted renewal cost. 27007 local rational checks, six synthetic states, final identity 1.78e-15 and matrix 5.55e-17. Archived CI registered, no new DNS. Uniform critical premise OPEN.
+
+
+## RAW-SHELL-NS08 — 14.12.2026.
+[Izvod](findings/RAW-SHELL-NS08.md): vremenska projekcija i nužan budžet S≥J²/(4D), egzaktni rastav na vremensku varijancu i ortogonalni gubitak. Lokalno 80.000 Fraction kontrola prošlo; CI tri overlap arhiva registriran. Stvarni S nije dostupan iz spremljenih skalara. R³ OPEN.

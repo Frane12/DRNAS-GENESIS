@@ -409,3 +409,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 14.12.2026. · [VORTEX-DECAY03](VORTEX-DECAY03.md) — volumen, vrijeme izloženosti, viskozni gubici i uvjetni nastavak.
 
 - 14.12.2026. · [RAW-SHELL-NS07](RAW-SHELL-NS07.md) — egzaktni potpuni kvadrat stvarnog nelinearnog rada i viskozne rezerve, 30.000 racionalnih kontrola i 90 lokalnih 3D dijagnostika; uniformna ograda otvorena; arhivski CI registriran.
+
+- 14.12.2026. · [RAW-SHELL-NS08](RAW-SHELL-NS08.md) — egzaktni prostorno-vremenski rastav troška prolaza, 80.000 racionalnih kontrola, arhivski CI registriran.
