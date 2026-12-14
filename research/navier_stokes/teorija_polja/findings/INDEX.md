@@ -406,3 +406,4 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 14.12.2026. · [VORTEX-DECAY02](VORTEX-DECAY02.md) — materijalni vrh, tlak i viskoznost, 3D protuprimjer i uvjet na volumenu putanja.
 
 - 14.12.2026. · [RAW-SHELL-NS06](RAW-SHELL-NS06.md) — NS05 CI rezultat; zajednička maska, zamrznuti i adaptivni množitelj; 8 lokalnih provjera; 32 arhivska rastava registrirana.
+- 14.12.2026. · [VORTEX-DECAY03](VORTEX-DECAY03.md) — volumen, vrijeme izloženosti, viskozni gubici i uvjetni nastavak.

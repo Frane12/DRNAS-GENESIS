@@ -758,6 +758,53 @@
       ],
       "source": "research/navier_stokes/teorija_polja/evidence/RAW-SHELL-NS06/log_review06.json",
       "claim": "CI 32 archived decompositions. 23/32 spatial sign flips reduced only to 19/32 after identical mask; adaptation terms small, shared-field differences dominate summed absolute components for K=4,6, missing modes for K=8. Max telescoping defect 8.67e-19; no continuum convergence."
+    },
+    {
+      "id": "VORTEX_DECAY03_TIME",
+      "level": "EGZAKTNO",
+      "depends": [
+        "ENERGY",
+        "VORTEX_DECAY01_BUDGET"
+      ],
+      "claim": "nu H² times integrated superlevel volume is bounded by the energy drop. The integral is also total particle residence time. A convex two-level truncation measures signed stretching and two viscous losses.",
+      "source": "research/navier_stokes/teorija_polja/findings/VORTEX-DECAY03.md"
+    },
+    {
+      "id": "VORTEX_DECAY03_CAPACITY",
+      "level": "EGZAKTNO",
+      "depends": [
+        "VORTEX_DECAY03_TIME"
+      ],
+      "claim": "In R3 the magnitude loss is bounded below by nu h times the condenser capacity built from the volumes at h and 2h. Separate periodic estimates included.",
+      "source": "research/navier_stokes/teorija_polja/findings/VORTEX-DECAY03.md"
+    },
+    {
+      "id": "VORTEX_DECAY03_ENDPOINT",
+      "level": "UVJETNO",
+      "depends": [
+        "VORTEX_DECAY03_CAPACITY"
+      ],
+      "claim": "On R3, limsup sqrt(h) sup_t M_h / nu^(3/2) < 0.375095667... suffices by weak-L^(3/2) absorption. The same strict bound on short signed work intervals after low-strain elimination suffices.",
+      "source": "research/navier_stokes/teorija_polja/findings/VORTEX-DECAY03.md"
+    },
+    {
+      "id": "VORTEX_DECAY03_OPEN",
+      "level": "OTVORENO",
+      "depends": [
+        "VORTEX_DECAY03_ENDPOINT"
+      ],
+      "claim": "Show that the normalized short-interval stretching remaining after viscous and negative work is below the sufficient threshold. Finite energy alone misses the concentration scaling.",
+      "source": "research/navier_stokes/teorija_polja/findings/VORTEX-DECAY03.md"
+    },
+    {
+      "id": "VORTEX_DECAY03_PERIODIC",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "VORTEX_DECAY02_PERIODIC",
+        "VORTEX_DECAY03_TIME"
+      ],
+      "claim": "Original periodic input. At H=20 the ratio of integrated superlevel volumes is 230.54 and 230.45 at physical cutoffs 192 and 256. Threshold and initial-geometry dependence checked with ten control runs. No universality.",
+      "source": "research/navier_stokes/teorija_polja/findings/VORTEX-DECAY03.md"
     }
   ],
   "priority": [

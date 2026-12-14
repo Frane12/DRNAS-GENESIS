@@ -392,3 +392,7 @@ CLOSURE40 5/5 CI executions completed. Last 480 modes / 512 reference cells (max
 
 ## NS05 rezultat / NS06 common mask
 [Audit and frozen multiplier](findings/RAW-SHELL-NS06.md). NS05 success, 96 archived diagnostics; 23/32 spatial sign flips, zero temporal. NS06 exact four-term split, local 8 checks, archive-only worker registered. R³ and H12 OPEN.
+
+## VORTEX-DECAY03 · 14.12.2026.
+
+[Bilanca i graf](findings/VORTEX-DECAY03.md) · [Provjere](evidence/VORTEX-DECAY03/audit03.json). Pri gotovo jednakom vrhu u t=0,40 i 0,64 udio iznad 20 razlikuje se 24,65 puta. Omjer vremenskih integrala tog udjela za cijela dva naleta iznosi 230,45 na najvišem rezu, ali ovisi o pragu i početnom polju. Četiri reza i 10 kontrola. Na R³ je izvedena dovoljna procjena preko volumena i kratkih intervala rada. Jednoliko zatvaranje procjene ostaje otvoreno.
