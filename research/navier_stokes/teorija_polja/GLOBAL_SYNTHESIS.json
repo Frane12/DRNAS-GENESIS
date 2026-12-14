@@ -973,6 +973,24 @@
       ],
       "source": "research/navier_stokes/teorija_polja/evidence/DOUBLE-LEDGER01/summary.json",
       "claim": "CI 49386537214 SUCCESS; output ZIP SHA256/CRC independently checked, local JSON matches prior hash. 27007 rational regressions, six synthetic states, three original FT31-J snapshots t=9.1. Max archival identity defect 1.07e-14, synthetic matrix 5.55e-17. Net enstrophy growth differs by 73.67% under spatial refinement; no continuum convergence or uniform R3 conclusion."
+    },
+    {
+      "id": "SHELL_NS08_CI",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "SHELL_NS08_COHERENCE"
+      ],
+      "source": "research/navier_stokes/teorija_polja/evidence/RAW-SHELL-NS08/log_review08.json",
+      "claim": "CI 80,000 rational controls, three SHA/CRC-checked scalar archives, temporal variance raises sampled lower bound 4.02–4.42%; actual S unmeasured, R3 open."
+    },
+    {
+      "id": "SHELL_NS09_MODE_PROJECTION",
+      "level": "EGZAKTNO",
+      "depends": [
+        "SHELL_NS08_COHERENCE"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/RAW-SHELL-NS09.md",
+      "claim": "Finite Fourier Hilbert-space spatial residual splits into radial shell dispersion, within-shell modal dispersion and within-mode real orthogonal force. No new dynamics; continuum and uniform control open."
     }
   ],
   "priority": [
@@ -1006,6 +1024,7 @@
     "raw_shell_ns05": 49381353619,
     "raw_shell_ns06": 49382826640,
     "raw_shell_ns07": 49385156899,
-    "double_ledger01": 49386537214
+    "double_ledger01": 49386537214,
+    "raw_shell_ns08": 49386887790
   }
 }

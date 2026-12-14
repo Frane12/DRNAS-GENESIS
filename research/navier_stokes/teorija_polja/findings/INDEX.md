@@ -412,3 +412,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 
 - 14.12.2026. · [RAW-SHELL-NS08](RAW-SHELL-NS08.md) — egzaktni prostorno-vremenski rastav troška prolaza, 80.000 racionalnih kontrola, arhivski CI registriran.
 - 14.12.2026. · [VORTEX-DECAY04](VORTEX-DECAY04.md) — materijalne putanje, rast vrha uz smanjenje volumena i uvjet nastavka iz vremena i geometrije.
+
+- 14.12.2026. · [RAW-SHELL-NS09](RAW-SHELL-NS09.md) — egzaktna konačnomrežna prostorna projekcija izvora; ciljana rekonstrukcija overlap prolaza registrirana.

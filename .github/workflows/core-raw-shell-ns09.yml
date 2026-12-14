@@ -1,0 +1,54 @@
+name: CORE RAW-SHELL-NS09 | measured spatial coherence on crossing
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'research/navier_stokes/teorija_polja/evidence/RAW-SHELL-NS09/*.py'
+      - '.github/workflows/core-raw-shell-ns09.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: core-raw-shell-ns09
+  cancel-in-progress: false
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  SRC: research/navier_stokes/teorija_polja/evidence/RAW-SHELL-NS09
+jobs:
+  overlap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {n: 96, steps: 80, artifact: 16801689743}
+          - {n: 96, steps: 160, artifact: 16804535987}
+          - {n: 128, steps: 80, artifact: 16804596134}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Fetch frozen previous scalar archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT: ${{ matrix.artifact }}
+        run: gh api repos/${{ github.repository }}/actions/artifacts/$ARTIFACT/zip > stress04.zip
+      - name: Reconstruct missing crossing diagnostics
+        env:
+          N: ${{ matrix.n }}
+          COUNT: ${{ matrix.steps }}
+        run: python -u "$SRC/spatial09.py" --n "$N" --steps "$COUNT" --zip stress04.zip --out spatial09.json --checkpoints checkpoints
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raw-shell-ns09-${{ matrix.n }}-${{ matrix.steps }}
+          path: |
+            spatial09.json
+            checkpoints/*.npz
+          if-no-files-found: error

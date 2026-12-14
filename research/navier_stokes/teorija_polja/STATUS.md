@@ -418,3 +418,6 @@ NS07 završni audit: run 49385156899 SUCCESS; 48 arhivskih dijagnostika, max 1.8
 
 ## DOUBLE-LEDGER01 · završni CI
 27007/27007, šest sintetičkih stanja, tri FT31-J snapshot replays. ZIP SHA256/CRC potvrđeni, lokalni JSON identičan po hash-u. Neto Z' prostorno osjetljiv (−73.67%), globalna regularnost OPEN. [Izvod i audit](findings/DOUBLE-LEDGER01.md).
+
+
+NS08 završni audit: run 49386887790 SUCCESS, 80000 racionalnih kontrola, vremenski dodatak donjoj ogradi 4.02–4.42%. Stvarni S nije dostupan iz scalar arhive. NS09 registriran za ciljani prefiks .52 i stvarni radijalni/međumodalni/unutarmodalni rezidual; provjeriti run. R³ OPEN.
