@@ -1,0 +1,32 @@
+name: RAW-SIGNED-SEGMENT26 rational signed window audit
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'research/navier_stokes/teorija_polja/evidence/RAW-SIGNED-SEGMENT26/check26.py'
+      - '.github/workflows/raw-signed-segment26.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 research/navier_stokes/teorija_polja/evidence/RAW-NONRESONANT-WINDOW25/check25.py
+      - run: python3 research/navier_stokes/teorija_polja/evidence/RAW-SIGNED-SEGMENT26/check26.py --segments 32
+      - run: |
+          python3 - <<'PY'
+          import hashlib,json
+          p='research/navier_stokes/teorija_polja/evidence/RAW-SIGNED-SEGMENT26/results26_32.json'
+          r=json.load(open(p))
+          assert r['parameters']==48 and r['segments']==32 and len(r['rows'])==96
+          assert all(x['positive_cells']==0 and x['nonpositive_cells']==32 and x['signed_Av']=='0' for x in r['rows'])
+          for soft in (False,True):
+              a=[x for x in r['rows'] if x['soft']==soft]
+              assert sum(x['boot'] for x in a)==28 and sum(x['passed'] for x in a)==27
+              assert all(not x['old_pass'] or x['passed'] for x in a)
+          assert hashlib.sha256(open(p,'rb').read()).hexdigest()=='429c8e2639764026811cd78c9597cec4919eb254b57d1ccb16c0c357e397ed34'
+          print('Verified 3072 signed cells, 28 H1 and 27 action passes per donor; T3 only, R3 OPEN.')
+          PY

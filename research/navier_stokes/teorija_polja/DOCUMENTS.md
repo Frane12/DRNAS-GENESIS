@@ -202,3 +202,13 @@ ZIP 16 stavki, manifest 15 datoteka i CRC provjereni. R³ OPEN.
 | DRNAS_Lokalna_sinteza_RAW_NONRESONANT_WINDOW25.pdf |10879463|67b23b4f98169c1456b4a723333d1708e1c95306ae602ca571e59b07b3d6f61f|
 | DRNAS_RAW_NONRESONANT_WINDOW25_reprodukcija.zip |2710746|7f1e6d0dd42a24ba5303cf31015f8d105ae860e3c2d33661f79956b89347bf5f|
 ZIP 14 stavki; CRC i 13 manifest hashova provjereni. R³ OPEN.
+
+## RAW-SIGNED-SEGMENT26 — lokalni djelomični nasljednik 14.12.2026.
+[Znanstveni izvor](findings/RAW-SIGNED-SEGMENT26.md), [sažetak](evidence/RAW-SIGNED-SEGMENT26/summary.json). WINDOW25 508 + 2 = 510 stranica. Svih 508 prethodnih tekstova i tri kontrolna rastera identični, obje nove stranice vizualno pregledane. Ne uključuje potpunu sinkronizaciju paralelnih PDF grana. Original 2.6 i javni PDF neizmijenjeni. Binarni upload nije izvršen.
+
+| Lokalna datoteka | Bajtovi | SHA256 |
+|---|---:|---|
+| DRNAS_RAW_SIGNED_SEGMENT26_dodatak.pdf |52052|3d78ae80d7d8c3d9620a7027cd06628305b1cccf5615651d3a331a6d9a4beee9|
+| DRNAS_Lokalna_sinteza_RAW_SIGNED_SEGMENT26.pdf |10930450|fda59a05fe92ef6166fb52591d5a0b6849370bb249a58961fd558eac894f2a2e|
+| DRNAS_RAW_SIGNED_SEGMENT26_reprodukcija.zip |2413268|ab0acf8c5430fa1d0c02da3bcd073b482fc272bda6cd40f062dce3895c724294|
+ZIP 16 stavki, manifest 15 datoteka i CRC provjereni. Stara velika polja nisu duplicirana. R³ OPEN.
