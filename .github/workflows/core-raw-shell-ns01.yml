@@ -1,0 +1,69 @@
+name: CORE RAW-SHELL-NS01 | signed radial growth from unforced 3D NS
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'research/navier_stokes/teorija_polja/evidence/RAW-SHELL-NS01/*.py'
+      - '.github/workflows/core-raw-shell-ns01.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: core-raw-shell-ns01
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install numerical dependencies
+        run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Inventory before
+        run: python research/challenges/ns_global_synthesis.py --stage before --out synthesis-before.json
+      - name: Download three frozen FT31-J checkpoint archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p frozen
+          gh api repos/${{ github.repository }}/actions/artifacts/16543386518/zip > frozen/ft31j-n96.zip
+          gh api repos/${{ github.repository }}/actions/artifacts/16543303021/zip > frozen/ft31j-n96fine.zip
+          gh api repos/${{ github.repository }}/actions/artifacts/16545436123/zip > frozen/ft31j-n128fine.zip
+      - name: Exact rational, archive and full periodic checks
+        env:
+          SRC: research/navier_stokes/teorija_polja/evidence/RAW-SHELL-NS01
+        run: |
+          python -m compileall -q "$SRC"
+          python "$SRC/exact01.py" > exact.json
+          cat exact.json
+          python "$SRC/shell01.py" --root frozen --out archive.json
+          python "$SRC/dns01.py" --out fresh.json
+          python "$SRC/refine01.py"
+          python "$SRC/clock01.py"
+          python "$SRC/report01.py"
+      - name: Inventory after
+        if: always()
+        run: python research/challenges/ns_global_synthesis.py --stage after --out synthesis-after.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw-shell-ns01
+          path: |
+            exact.json
+            archive.json
+            fresh.json
+            refine.json
+            clock.json
+            report.json
+            synthesis-before.json
+            synthesis-after.json
+          if-no-files-found: error
