@@ -293,3 +293,7 @@ CLOSURE40 5/5 CI executions completed. Last 480 modes / 512 reference cells (max
 
 ### 14.12.2026. · HELICAL51 completed / HELICAL52 deduplicated refinement
 [Research ledger](evidence/RAW-HELICAL-H12-51/REFINEMENT52.md). HELICAL51 CI 11/11; H12 Kmin/Krad sampled integral .1201891734 (64³); wideA .2038199481 and wideB .03556704228 (48³). All three fail full screen, H12 only edge on coarse 48³; wide spatial and edge. Retain all nine old runs and frozen input, only three 96³ coarse-step profiles registered, temporal96 NOT_RUN. No proof admission or duplicate baseline simulations. R³ OPEN.
+
+
+### 14.12.2026. · FOURIER-CLOCK53
+[Izvod](findings/FOURIER-CLOCK53.md) · [racionalna reprodukcija](evidence/FOURIER-CLOCK53/check53.py) · [sažetak](evidence/FOURIER-CLOCK53/summary.json). Na R³ za točno određenu trogaussovsku obitelj A=.2, ν=.08 obnovljeni SYNTHESIS49 sat daje T≤22.654894, sigurni t≥23 (prije 32). 16000 racionalnih evaluacija, bez nove DNS. HELICAL52 4/4 success; H12 prostorno kvalificiran, temporal96 NOT_RUN; wideA/B nisu kvalificirani. H12, rani EXIT, uniformni visoki rep i opća R³ regularnost OPEN.
