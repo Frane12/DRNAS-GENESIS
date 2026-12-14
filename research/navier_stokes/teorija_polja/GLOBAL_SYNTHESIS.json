@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_main": "889a1f7a2d0466e7ed30abfbde4c7397eb1f32a5",
+  "source_main": "afe7023c13b10b89a63ce60566c0a0c4be5085ac",
   "scope": "Dependency inventory, not proof admission; distinct proof routes are not a proof by conjunction",
   "nodes": [
     {
@@ -63,7 +63,7 @@
         "SIGNED_ACTION"
       ],
       "source": "research/navier_stokes/teorija_polja/findings/RAW-REVISION08.md",
-      "claim": "Uniform high-scale action OR weaker cumulative scale-product premise (SCALE_PRODUCT55), and FT31-I remainder remain open."
+      "claim": "Uniform high-scale action OR weaker cumulative scale-product premise (SCALE_PRODUCT55), and FT31-I remainder remain open. SIGNED_RAMP61 separates vanishing remote coefficient without a prior uniform tail cap; high-only signed H_K action remains open."
     },
     {
       "id": "H12_PREFIX",
@@ -342,6 +342,27 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/H12-COUPLED60.md",
       "claim": "Given L2/H1 differential envelopes, weighted scalar bound exact; completed paired archived replay at 64/256 parts shows no extra H1 or signed prefix gain (17529/256 and 4309/64 best); independent PDE/phase and donor premises remain open."
+    },
+    {
+      "id": "SIGNED_RAMP61",
+      "level": "UVJETNO",
+      "depends": [
+        "NS",
+        "ENERGY",
+        "SIGNED_ACTION",
+        "TAIL_POOL09"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/SIGNED-RAMP61.md",
+      "claim": "Smooth donor signed multiplier, exact covariance/commutator; remote impulse ≤epsilon_K M_{K/4}, epsilon→0 without prior uniform tail cap. If limsup high-only H_K <(3c_d/8)C2, dyadic tail gate follows; premise OPEN."
+    },
+    {
+      "id": "RAMP61_PERIODIC",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "SIGNED_RAMP61"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/SIGNED-RAMP61.md",
+      "claim": "6 short paired periodic nonlinear RK4 runs, 24 rows, max identity defect 1.00614e−16; signed source spatial convergence not established."
     }
   ],
   "priority": [

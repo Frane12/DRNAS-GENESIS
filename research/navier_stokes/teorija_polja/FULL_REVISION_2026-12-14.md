@@ -92,3 +92,7 @@ Naknadni [FOCUS47](findings/CORE-H12-FOCUS47.md) (commit 2d6a0d6): lokalni uvjet
 
 ### 14.12.2026. · COUPLED60 — zajednička L²–H¹ bilanca (dopuna 6.7B)
 [Izvod](findings/H12-COUPLED60.md) · [sažetak](evidence/H12-COUPLED60/summary.json). 12000 lokalnih racionalnih kontrola bez kršenja; nova ponderirana U=b²+κa² ograda uz eksplicitne premise, paired replay registriran. Kanonski COMPOSE59 već integriran u 889a1f7a; aktivni MODAL60 49329793119 zadržan, novi posao ne rekonstruira modove niti ponavlja DNS. PDF 6.7B samo zasebna lokalna dopuna. H12 i R³ OPEN.
+
+
+### 14.12.2026. · SIGNED-RAMP61 / 6.8
+[Finding](findings/SIGNED-RAMP61.md) · [reproduction](evidence/SIGNED-RAMP61/check61.py) · [summary](evidence/SIGNED-RAMP61/summary.json). Exact smooth-donor signed split and remote coefficient epsilon_K→0, no prior uniform tail cap; conditional H_K threshold, not original S_K threshold. 23576 rational checks, 6 short periodic integrations, 24 rows, max identity defect 1.00614e−16; spatial signed P sensitivity retained. COUPLED60 completed with no gain; MODAL60 active, no duplicate. H12, near/high action H_K, EXIT_R3 and general R³ OPEN. Local 1261-page PDF from verified 6.7 and 6.7B; [manifest](SIGNED_RAMP61_PDF_MANIFEST.json), binaries not uploaded.

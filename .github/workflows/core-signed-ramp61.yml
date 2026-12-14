@@ -1,0 +1,46 @@
+name: CORE SIGNED-RAMP61 | signed smooth donor and full nonlinear pilot
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'research/navier_stokes/teorija_polja/evidence/SIGNED-RAMP61/check61.py'
+      - '.github/workflows/core-signed-ramp61.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: core-signed-ramp61
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install pinned numerical dependency
+        run: python -m pip install numpy==2.3.5
+      - name: Global inventory before
+        run: python research/challenges/ns_global_synthesis.py --stage before --out synthesis-before.json
+      - name: Rational and short full-operator verification
+        run: |
+          python -m py_compile research/navier_stokes/teorija_polja/evidence/SIGNED-RAMP61/check61.py
+          python research/navier_stokes/teorija_polja/evidence/SIGNED-RAMP61/check61.py ramp61.json
+      - name: Global inventory after
+        if: always()
+        run: python research/challenges/ns_global_synthesis.py --stage after --out synthesis-after.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: signed-ramp61-audit
+          path: |
+            ramp61.json
+            synthesis-before.json
+            synthesis-after.json
