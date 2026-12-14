@@ -1,0 +1,41 @@
+name: CORE SIGNED-RICCATI64 | nonlinear signed memory comparison
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'research/navier_stokes/teorija_polja/evidence/SIGNED-RICCATI64/check64.py'
+      - '.github/workflows/core-signed-riccati64.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: core-signed-riccati64
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Inventory before
+        run: python research/challenges/ns_global_synthesis.py --stage before --out synthesis-before.json
+      - name: Exact rational comparison and negative signed inputs
+        run: |
+          python -m py_compile research/navier_stokes/teorija_polja/evidence/SIGNED-RICCATI64/check64.py
+          python research/navier_stokes/teorija_polja/evidence/SIGNED-RICCATI64/check64.py | tee riccati64.json
+      - name: Inventory after
+        if: always()
+        run: python research/challenges/ns_global_synthesis.py --stage after --out synthesis-after.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: signed-riccati64-audit
+          path: |
+            riccati64.json
+            synthesis-before.json
+            synthesis-after.json

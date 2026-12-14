@@ -61,10 +61,11 @@
       "level": "OTVORENO",
       "depends": [
         "SIGNED_ACTION",
-        "SIGNED_GAP63"
+        "SIGNED_GAP63",
+        "RICCATI64_TAIL_GATE"
       ],
       "source": "research/navier_stokes/teorija_polja/findings/RAW-REVISION08.md",
-      "claim": "Uniform high-scale action OR weaker cumulative scale-product premise, and FT31-I remainder remain OPEN. SIGNED-RAMP61 separates vanishing remote work coefficient; SIGNED-GAP63 exact radial gap and suffix memory improve sufficient threshold for SAME H_K to (3/8)(1-exp(-19/8))C2. High-only signed action not bounded universally."
+      "claim": "Uniform high-scale action OR weaker cumulative scale-product premise, and FT31-I remainder remain OPEN. SIGNED-RAMP61 separates vanishing remote work coefficient; SIGNED-GAP63 exact radial gap and suffix memory improve sufficient threshold for SAME H_K to (3/8)(1-exp(-19/8))C2. High-only signed action not bounded universally. SIGNED-RICCATI64 retains quadratic reserve and slightly raises the same conditional H_K threshold to approx 41.900063; no universal bound."
     },
     {
       "id": "H12_PREFIX",
@@ -417,6 +418,27 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/SIGNED-GAP63.md",
       "claim": "Local archived FT31-J full-operator replay of three frozen periodic snapshots (N96 coarse/fine, N128 fine), 18 rows, 9 active; exact radial balance floating defect 3.552714e-15, advection/rotation L2 defect 1.688141e-15. Signed source spatial sensitivity retained, no full-window or R3 extrapolation. Independent CI 49357548274 SUCCESS; ZIP SHA/CRC verified and result JSON byte-identical to local. 122545 rational checks, zero failures."
+    },
+    {
+      "id": "SIGNED_RICCATI64",
+      "level": "EGZAKTNO",
+      "depends": [
+        "SIGNED_GAP63",
+        "SIGNED_RAMP61"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/SIGNED-RICCATI64.md",
+      "claim": "Retain quadratic viscous reserve; on positive suffixes z'+dz+6z²/β≤F implies X_K−Φ_1(X_K;β)≤H_K+ε_K M_{K/4}+z0 with identical signed memory and no sign assumption on F."
+    },
+    {
+      "id": "RICCATI64_TAIL_GATE",
+      "level": "UVJETNO",
+      "depends": [
+        "SIGNED_RICCATI64",
+        "GAP63_TAIL_GATE",
+        "TAIL_POOL09"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/SIGNED-RICCATI64.md",
+      "claim": "Same H_K: sufficient limsup H_K < C2*(3/8)*28*(1-exp(-19/8))/(28-9 exp(-19/8)), approx 41.900063 (+3.08% vs GAP63), universal H_K bound OPEN."
     }
   ],
   "priority": [

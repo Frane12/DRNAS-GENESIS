@@ -349,3 +349,7 @@ CLOSURE40 5/5 CI executions completed. Last 480 modes / 512 reference cells (max
 
 ### 14.12.2026. · GAP63 independent CI SUCCESS / local 6.9R
 [Run 49357548274](https://github.com/Frane12/DRNAS-GENESIS/actions/runs/49357548274), job 151895409420, artifact 16794940292: downloaded ZIP SHA/CRC verified; JSON byte-identical to local. [PDF manifest](SIGNED_GAP63_PDF_MANIFEST.json), 1263 pages, verified 6.7 parent, 7 new pages, original 6.8 bytes unavailable; PDF local only. No repeated DNS, no theorem admission. Next: all-window high-only signed H_K and independent full H12 residual/phase/donors; no further duplicate scalar replay.
+
+
+## 14.12.2026. · SIGNED-RICCATI64 / širi audit
+[Izvod i odluka](findings/SIGNED-RICCATI64.md), [indeks izvora](evidence/SIGNED-RICCATI64/review_index.json). GAP63 potvrđen i već integriran. Zadržani kvadratni viskozni kredit daje jači dovoljan prag za isti H_K, 41.900063 (GAP63 40.647355), uz sve stare premise. Lokalno 52001 racionalna kontrola bez kršenja; CI tek registriran. H12 69.5625/128, faza/rezidual/donori i univerzalni R3 OPEN. Nema novog DNS-a ni admissiona.
