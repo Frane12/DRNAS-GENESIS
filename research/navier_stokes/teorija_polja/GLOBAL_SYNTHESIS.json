@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_main": "a65b1ed0cb33bc845481a2a9d9c2d0bbfe51b7e9",
+  "source_main": "57317ac0eeb3242ac7ba6f6a754f4d78eecde74a",
   "scope": "Dependency inventory, not proof admission; distinct proof routes are not a proof by conjunction",
   "nodes": [
     {
@@ -479,6 +479,44 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/COMMON-MASK66-result.md",
       "claim": "CI 24 rows; 294 exported arithmetic rechecks. K32 8/8 Jb sign changes vanish with common strict 96 mask on same 128 field. Summed absolute direct effect 9.31× common-field difference in this panel; no continuum sign/convergence claim."
+    },
+    {
+      "id": "RAW_SHELL_NS01",
+      "level": "EGZAKTNO",
+      "depends": [
+        "NS",
+        "ENERGY"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/RAW-SHELL-NS01.md",
+      "claim": "Regularized ratio r=A_K/(A_(K/2)+nu²/(16K)) obeys r-prime=2Cov(h,p)-2nu Cov(h,x). One-sided centered radial power gives r-prime+a r<=L."
+    },
+    {
+      "id": "SHELL_NS01_CONTINUATION",
+      "level": "UVJETNO",
+      "depends": [
+        "RAW_SHELL_NS01"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/RAW-SHELL-NS01.md",
+      "claim": "If the limsup of integrated positive upper growth inside 1/8<r<1/4 is <1/8 on dyadic scales, smooth tail contraction and a direct H1 estimate imply continuation on physical R3."
+    },
+    {
+      "id": "SHELL_NS01_UNIFORM",
+      "level": "OTVORENO",
+      "depends": [
+        "SHELL_NS01_CONTINUATION"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/RAW-SHELL-NS01.md",
+      "claim": "Exclude qualifying upward crossings on unbounded sequences of scales near T. Energy alone does not provide the required uniform integral estimate."
+    },
+    {
+      "id": "SHELL_NS01_PERIODIC",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "RAW_SHELL_NS01",
+        "COMMON_MASK66_REPLAY"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/RAW-SHELL-NS01.md",
+      "claim": "Run 49369077422 reproduced 30001 rational controls, 890 rows, 12 integrations. Extra local stress case crosses at K=8, but K=16 and 32 below 1/8 through t=.8 with endpoint peaks. T3 diagnostics only."
     }
   ],
   "priority": [

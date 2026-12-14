@@ -1,0 +1,34 @@
+{
+  "id": "RAW-SHELL-NS02",
+  "parent": "a65b1ed0cb33bc845481a2a9d9c2d0bbfe51b7e9",
+  "initial_data": [
+    "0.12 cos(3y+2z)",
+    "sin(7x)",
+    "2 cos(5x+5y)"
+  ],
+  "nu": 0.01,
+  "K": [
+    8,
+    16,
+    32
+  ],
+  "T": 2,
+  "grid_steps": [
+    [
+      128,
+      200
+    ],
+    [
+      128,
+      400
+    ],
+    [
+      160,
+      200
+    ]
+  ],
+  "question": "After a first r8 crossing do r16 or r32 cross 1/8 and 1/4? Is the peak still at the last sample?",
+  "checks": "Separate step and space effects. Record first interpolated hitting times or null, sampled peak and time, endpoint flag, energy and operator checks. K32 plateau is directionally incomplete on these grids. Preserve negative results and compare r16 separately.",
+  "CI": "registered",
+  "global_R3": "OPEN"
+}

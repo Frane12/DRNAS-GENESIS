@@ -1,0 +1,56 @@
+name: CORE RAW-SHELL-NS02 | successive scales after the first crossing
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'research/navier_stokes/teorija_polja/evidence/RAW-SHELL-NS02/nested02.py'
+      - '.github/workflows/core-raw-shell-ns02.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: core-raw-shell-ns02
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {n: 128, steps: 200}
+          - {n: 128, steps: 400}
+          - {n: 160, steps: 200}
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install numerical dependencies
+        run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Inventory before
+        run: python research/challenges/ns_global_synthesis.py --stage before --out synthesis-before.json
+      - name: Integrate fixed three-mode stress case to T=2
+        env:
+          N: ${{ matrix.n }}
+          COUNT: ${{ matrix.steps }}
+        run: |
+          python -u research/navier_stokes/teorija_polja/evidence/RAW-SHELL-NS02/nested02.py "$N" "$COUNT" --duration 2
+      - name: Inventory after
+        if: always()
+        run: python research/challenges/ns_global_synthesis.py --stage after --out synthesis-after.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw-shell-ns02-${{ matrix.n }}-${{ matrix.steps }}
+          path: |
+            nested-*.json
+            synthesis-before.json
+            synthesis-after.json
+          if-no-files-found: error
