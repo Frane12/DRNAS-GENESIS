@@ -1,0 +1,33 @@
+name: CORE STRAIN-ADAPT36 | H05 and H12
+on:
+  push:
+    branches: [core/strain-power35]
+    paths:
+      - 'research/navier_stokes/teorija_polja/evidence/RAW-STRAIN-ADAPT36/adapt.py'
+      - 'research/navier_stokes/teorija_polja/evidence/RAW-STRAIN-ADAPT36/gram.py'
+      - 'research/navier_stokes/teorija_polja/evidence/RAW-STRAIN-ADAPT36/barrier.py'
+      - 'research/navier_stokes/teorija_polja/evidence/RAW-STRAIN-ADAPT36/modes.json'
+      - '.github/workflows/core-strain-adapt36.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        case: [H05-192, H05-128, H12-320, H12-138, H12-240, H05-64, H12-74]
+    name: adapt-${{ matrix.case }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 research/navier_stokes/teorija_polja/evidence/RAW-STRAIN-ADAPT36/adapt.py ${{ matrix.case }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: adapt36-${{ matrix.case }}
+          path: research/navier_stokes/teorija_polja/evidence/RAW-STRAIN-ADAPT36/${{ matrix.case }}.json
+          if-no-files-found: error
