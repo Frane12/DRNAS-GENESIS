@@ -1,0 +1,86 @@
+name: RAW-HOLDOUT-SEGMENT33 phase-general CORE validation
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'research/navier_stokes/teorija_polja/evidence/RAW-HOLDOUT-SEGMENT33/check33.py'
+      - 'research/navier_stokes/teorija_polja/evidence/RAW-HOLDOUT-SEGMENT33/protocol.json'
+      - '.github/workflows/raw-holdout-segment33.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  holdout:
+    name: holdout-${{ matrix.case }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        include:
+          - {index: 0, case: H01}
+          - {index: 1, case: H02}
+          - {index: 2, case: H03}
+          - {index: 3, case: H04}
+          - {index: 4, case: H05}
+          - {index: 5, case: H06}
+          - {index: 6, case: H07}
+          - {index: 7, case: H08}
+          - {index: 8, case: H09}
+          - {index: 9, case: H10}
+          - {index: 10, case: H11}
+          - {index: 11, case: H12}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 research/navier_stokes/teorija_polja/evidence/RAW-HOLDOUT-SEGMENT33/check33.py --index ${{ matrix.index }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: segment33-${{ matrix.case }}
+          path: research/navier_stokes/teorija_polja/evidence/RAW-HOLDOUT-SEGMENT33/result_${{ matrix.case }}.json
+          if-no-files-found: error
+  aggregate:
+    needs: holdout
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: segment33-H*
+          merge-multiple: true
+          path: holdout33
+      - run: |
+          python3 - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          from fractions import Fraction as F
+          protocol=json.load(open('research/navier_stokes/teorija_polja/evidence/RAW-HOLDOUT-SEGMENT33/protocol.json'))
+          rows=[];missing=[];hashes={}
+          for case in protocol['cases']:
+              p=Path('holdout33')/f"result_{case['id']}.json"
+              if not p.is_file():missing.append(case['id']);continue
+              data=p.read_bytes();hashes[case['id']]=hashlib.sha256(data).hexdigest()
+              obj=json.loads(data);r=obj['row']
+              assert r['case']==case
+              assert not any(r['passed']) or r['boot']
+              if r['boot']:
+                  assert all(not r['passed'][i] or F(r['best_S'][i])<F(protocol['threshold']) for i in range(2))
+              rows.append(r)
+          def stats(rr):
+              return dict(n=len(rr),boot=sum(r['boot'] for r in rr),passed=[sum(r['passed'][i] for r in rr) for i in range(2)],pure_boot=sum(r['pure_boot'] for r in rr),split_boot=sum(r['split_boot'] for r in rr))
+          out=dict(scope='Predeclared deterministic holdout, T3 finite windows, R3 OPEN',planned=12,missing=missing,
+              stats=stats(rows),by_nu={nu:stats([r for r in rows if r['case']['nu']==nu]) for nu in ('1/50','1/100','1/200')},rows=rows,sha256=hashes)
+          Path('holdout33/summary.json').write_text(json.dumps(out,indent=2)+'\n')
+          for r in rows:print('holdout_result',r)
+          print('summary',out['stats'],'by_nu',out['by_nu'],'missing',missing)
+          assert not missing and len(rows)==12
+          print('All predeclared cases accounted for. A successful CI is not a requirement that every mathematical certificate pass. R3 OPEN.')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: segment33-holdout-summary
+          path: holdout33/
+          if-no-files-found: error
