@@ -93,3 +93,6 @@ Dokazni ledger [#153](https://github.com/Frane12/DRNAS-GENESIS/issues/153), istr
 ## MINIMAL05 — završna redukcija geometrijske ograde (13.12.2026.)
 [MINIMAL05](findings/CORE-MINIMAL05.md): uvjetna apriorna H¹ ograda preko pozitivnog viška srednje deformacije nad viskoznim pragom, odnos prema poznatom kriteriju, dealiased audit četvrtog stupnja i neovisne negativne kontrole. MINIMAL04 5/5 PASS; MINIMAL05 numerički rezultati nisu još dostupni pri zapisu. R³ OPEN.
 
+
+
+**[RAW-UNIFIED-RELATIONS38 — objedinjeni potpisani sat, Gram i nove 3DNS](findings/RAW-UNIFIED-RELATIONS38.md)** (14.12.2026.) · [reprodukcija](evidence/RAW-UNIFIED-RELATIONS38/audit.py) · [rezultati](evidence/RAW-UNIFIED-RELATIONS38/results.json). Sedam lokalnih konfiguracija, negativna kontrola pada Z uz rast ρ; uvjetni H12 ostaje otvoren. R³ OPEN; glavni PDF nije izmijenjen.
