@@ -400,3 +400,6 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 14.12.2026. · [RAW-SHELL-NS01 i NS02](RAW-SHELL-NS01.md) — izravna bilanca omjera i jednostrana procjena rada, uvjetni nastavak, prostorna osjetljivost i test prijelaza na susjedne skale.
 - 14.12.2026. · [RAW-SHELL-NS03](RAW-SHELL-NS03.md) — vremena vrhova i smjer prijenosa, periodički protuprimjer, uvjetna procjena istodobnog rada te pet 3D simulacija.
 - 14.12.2026. · [VORTEX-DECAY01](VORTEX-DECAY01.md) — gašenje i obnova rastezanja, vrijeme prepolovljenja, vrh i lokalna difuzija.
+
+- 14.12.2026. · [RAW-SHELL-NS04](RAW-SHELL-NS04.md) — egzaktna udaljena ograda; CI 4/4, [audit](../evidence/RAW-SHELL-NS04/log_review04.json).
+- 14.12.2026. · [RAW-SHELL-NS05](RAW-SHELL-NS05.md) — dvostrana spektralna lokalizacija istog potpisanog rada; 32264 egzaktne kontrole i 12 lokalnih dijagnostika; [kod](../evidence/RAW-SHELL-NS05/local_band05.py); preostali kriterij otvoren.

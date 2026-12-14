@@ -380,3 +380,7 @@ CLOSURE40 5/5 CI executions completed. Last 480 modes / 512 reference cells (max
 ## VORTEX-DECAY01 · 14.12.2026.
 
 [Izvod i graf](findings/VORTEX-DECAY01.md) · [Pet pokusa](evidence/VORTEX-DECAY01/review04.json). Za prekid i povrat napajanja izvedeni su dovoljni uvjeti za prepolovljenje jake vrtložnosti i zasebno za smanjenje vrha. Na 128³ između 0,50 i 0,60 mjera Z₁₂ pada 45,43 %, a najveća uzorkovana vrtložnost raste 9,91 %. Dvije ponovne integracije s gušćim vrednovanjem odvajaju učinak uzorkovanja od pogreške rezanja. Otvorena je jednolika ograda vremenskih integrala Rayleighova kvocijenta na području jake vrtložnosti. R³ ostaje otvoren.
+
+
+## RAW-SHELL-NS05 · 14.12.2026.
+[Annular signed work and NS04 audit](findings/RAW-SHELL-NS05.md). NS04 4/4 CI success, crossing audit from logs. Both very low and very high contributions vanish in normalized L¹ on R³, leaving growing annular work minus exact viscosity. 32264 exact local checks, 12 synthetic snapshot diagnostics, 24 archived field replays registered (no new DNS). H12, EXIT and universal premise OPEN.

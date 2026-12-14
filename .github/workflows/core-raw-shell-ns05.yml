@@ -1,0 +1,57 @@
+name: CORE RAW-SHELL-NS05 | two-sided annular signed work
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'research/navier_stokes/teorija_polja/evidence/RAW-SHELL-NS05/*.py'
+      - '.github/workflows/core-raw-shell-ns05.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: core-raw-shell-ns05
+  cancel-in-progress: false
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  SRC: research/navier_stokes/teorija_polja/evidence/RAW-SHELL-NS05
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Local algebra and independent full operator snapshot controls
+        run: |
+          python research/challenges/ns_global_synthesis.py --stage before --out synthesis-before.json
+          python "$SRC/local_band05.py"
+          python -m py_compile "$SRC/archive05.py"
+      - name: Reuse the three frozen FT31-J checkpoint archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p frozen
+          gh api repos/${{ github.repository }}/actions/artifacts/16543386518/zip > frozen/ft31j-n96.zip
+          gh api repos/${{ github.repository }}/actions/artifacts/16543303021/zip > frozen/ft31j-n96fine.zip
+          gh api repos/${{ github.repository }}/actions/artifacts/16545436123/zip > frozen/ft31j-n128fine.zip
+      - run: python -u "$SRC/archive05.py" --root frozen --out archive05.json
+      - name: Global inventory after
+        if: always()
+        run: python research/challenges/ns_global_synthesis.py --stage after --out synthesis-after.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw-shell-ns05-archive
+          path: |
+            ${{ env.SRC }}/local05.json
+            archive05.json
+            synthesis-before.json
+            synthesis-after.json
+          if-no-files-found: warn

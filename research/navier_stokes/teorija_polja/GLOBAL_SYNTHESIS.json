@@ -562,7 +562,7 @@
         "SHELL_NS03_CONTINUATION"
       ],
       "source": "research/navier_stokes/teorija_polja/findings/RAW-SHELL-NS03.md",
-      "claim": "Prove a uniform bound on joint signed work in the passage band. The energy-only lower passage duration is summable. Fixed-scale passages are possible. NS04 isolates vanishing normalized remote action over the entire interval; high-only signed passage work remains open."
+      "claim": "Prove a uniform bound on joint signed work in the passage band. The energy-only lower passage duration is summable. Fixed-scale passages are possible. NS04 isolates vanishing normalized remote action over the entire interval; high-only signed passage work remains open. NS05 also eliminates the arbitrarily remote high input beyond Λ in normalized L1, not the inner annular work."
     },
     {
       "id": "SHELL_NS03_PERIODIC",
@@ -641,6 +641,36 @@
       ],
       "claim": "Five T3 runs, two resampling checks. N128 sampled Z12 falls 45.43% from .5 to .6 while grid vorticity max rises 9.91%. No control of the continuum truncation error or general R3 inference.",
       "source": "research/navier_stokes/teorija_polja/findings/VORTEX-DECAY01.md"
+    },
+    {
+      "id": "SHELL_NS04_PERIODIC",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "SHELL_NS04_REMOTE",
+        "SHELL_NS03_PERIODIC"
+      ],
+      "source": "research/navier_stokes/teorija_polja/evidence/RAW-SHELL-NS04/log_review04.json",
+      "claim": "Run 49379554462 completed 4/4. 141000 rational controls, 72 archival diagnostics, three overlap trajectories with P8≈.2653–.2670. Remote signed work ~1e-18 on that prefix, high-only net passage ~.1, with nonzero quadrature defects and incomplete spatial convergence. Output ZIP digests metadata only."
+    },
+    {
+      "id": "SHELL_NS05_BAND",
+      "level": "EGZAKTNO",
+      "depends": [
+        "SHELL_NS04_REMOTE",
+        "ENERGY"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/RAW-SHELL-NS05.md",
+      "claim": "Subtract G∞ by exact energy cancellation; output supported below 4K. For ℓ=P_[Q,Λ)u, h=P_>=Λu, J_b−J_ℓ equals contraction with h⊗h and mixed h,ℓ_* at ≥Λ−4K. With Λ=4K+K0^(-3/4)K^(7/4), ∫|J_b−J_ℓ|/M→0 by energy and high-gradient tail. Combined with NS04 both distant extremes vanish in normalized L1 for a fixed smooth R3 prefix."
+    },
+    {
+      "id": "SHELL_NS05_PASSAGE",
+      "level": "UVJETNO",
+      "depends": [
+        "SHELL_NS05_BAND",
+        "SHELL_NS04_PASSAGE"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/RAW-SHELL-NS05.md",
+      "claim": "Same NS04 limsup passage premise, replace high-only signed work with band-only work minus full viscous credit; equivalent since normalized L1 error vanishes. Growing annulus not fixed local band; premise remains OPEN."
     }
   ],
   "priority": [
