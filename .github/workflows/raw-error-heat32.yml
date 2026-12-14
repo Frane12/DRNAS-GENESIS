@@ -1,0 +1,37 @@
+name: RAW-ERROR-HEAT32 high-output rational error audit
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'research/navier_stokes/teorija_polja/evidence/RAW-ERROR-HEAT32/check32.py'
+      - '.github/workflows/raw-error-heat32.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 research/navier_stokes/teorija_polja/evidence/RAW-NONRESONANT-WINDOW25/check25.py
+      - run: python3 research/navier_stokes/teorija_polja/evidence/RAW-SIGNED-SEGMENT26/check26.py --segments 32
+      - run: python3 research/navier_stokes/teorija_polja/evidence/RAW-ERROR-HEAT32/check32.py
+      - run: |
+          python3 - <<'PY'
+          import json
+          from fractions import Fraction as F
+          r=json.load(open('research/navier_stokes/teorija_polja/evidence/RAW-ERROR-HEAT32/results32.json'))
+          s=r['stats']
+          assert s['parameters']==28 and s['tail_bounds']==196
+          assert s['old_pass']==s['new_pass']==54 and s['improved_actions']==0
+          assert [s['caps'][k]['improved'] for k in ('1/2','1','2','4','8','16','32')]==[0,0,23,26,28,28,28]
+          assert all(F(z['cap'])<=F(z['baseline']) for row in r['rows'] for z in row['caps'].values())
+          print('High-output rational error bounds and negative original-action result verified. Inherited T3 prefix only; R3 OPEN.')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw-error-heat32-ledger
+          path: research/navier_stokes/teorija_polja/evidence/RAW-ERROR-HEAT32/results32.json
+          if-no-files-found: warn

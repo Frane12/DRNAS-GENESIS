@@ -212,3 +212,6 @@ ZIP 14 stavki; CRC i 13 manifest hashova provjereni. R³ OPEN.
 | DRNAS_Lokalna_sinteza_RAW_SIGNED_SEGMENT26.pdf |10930450|fda59a05fe92ef6166fb52591d5a0b6849370bb249a58961fd558eac894f2a2e|
 | DRNAS_RAW_SIGNED_SEGMENT26_reprodukcija.zip |2413268|ab0acf8c5430fa1d0c02da3bcd073b482fc272bda6cd40f062dce3895c724294|
 ZIP 16 stavki, manifest 15 datoteka i CRC provjereni. Stara velika polja nisu duplicirana. R³ OPEN.
+
+### RAW-ERROR-HEAT32 — 2026-12-14
+Local successor DRNAS_Lokalna_sinteza_RAW_ERROR_HEAT32.pdf (513 pages, SHA256 51a156cd11c4b13b8d9e2ce4d7f90c4ac571c740bfb5a767f2d8a84de776cc34); addendum SHA256 4469e19a5c16d89d2482d575fbd1f58f48407bd0451a7766eb85b8088b74cf75; reproduction ZIP SHA256 ba2984c2084443a188a3bab94f738e3419f62ae9eb583015c840a5b8e6faae4e. Local only, not remote binaries; preserves prior 510 pages; not complete parallel PDF synchronization.
