@@ -1,0 +1,83 @@
+name: CORE HELICAL52 | archive-reuse spatial refinement
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/core-helical52-refine.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: drnas-helical52-frozen-profiles
+  cancel-in-progress: false
+jobs:
+  refine:
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        case: [H12, wideA, wideB]
+    name: helical52-${{ matrix.case }}-96-1
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '9839eb10c271bbcfb5288380b504d69b1638cca5'
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: frozen-h12-initial
+          path: input
+          repository: Frane12/DRNAS-GENESIS
+          run-id: 49275951436
+          github-token: ${{ github.token }}
+      - run: echo 'ee5fd29564fe857896999a9378f74d69541f2ff735dd76883a73dd4ee259d4fe  input/h12-initial.json' | sha256sum -c -
+      - run: python research/navier_stokes/teorija_polja/evidence/RAW-HELICAL-H12-51/audit51.py --case ${{ matrix.case }} --n 96 --refine 1 --input input/h12-initial.json --out result-${{ matrix.case }}-96-1.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: helical52-${{ matrix.case }}-96-1
+          path: result-*.json
+          if-no-files-found: error
+  compare:
+    needs: refine
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: helical51-*
+          path: results/old
+          repository: Frane12/DRNAS-GENESIS
+          run-id: 49275951436
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: frozen-h12-initial
+          path: results/old/frozen-h12-initial
+          repository: Frane12/DRNAS-GENESIS
+          run-id: 49275951436
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: helical52-*
+          path: results/new
+      - run: python research/navier_stokes/teorija_polja/evidence/RAW-HELICAL-H12-51/compare52.py results
+      - uses: actions/upload-artifact@v4
+        with:
+          name: comparison52
+          path: comparison52.json
+          if-no-files-found: error

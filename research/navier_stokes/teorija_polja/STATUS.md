@@ -289,3 +289,7 @@ CLOSURE40 5/5 CI executions completed. Last 480 modes / 512 reference cells (max
 
 ### 14.12.2026. · MODAL–RADIAL–HELICAL50 (znanstvena dopuna)
 [Izvod](findings/RAW-MODAL-RADIAL-HELICAL50.md) · [reprodukcija](evidence/RAW-MODAL-RADIAL-HELICAL50/README.md) · [lokalni sažetak i izvorni hashovi](evidence/RAW-MODAL-RADIAL-HELICAL50/summary.json). Egzaktni modalni/radijalni ortogonalni rastav, potpisani kritični rad i helični sektori. C′+νB≤min(K_h,K_rad)/(2ν); alternativno C′+νB≤108 S₁⁴ S½⁴ C min(Z⁺,Z⁻)²/ν³. Dovoljni uvjeti nastavka, univerzalna integrabilnost otvorena. Fiksni niski R³ dio K_rad ograničen E²K⁴/(2π²). Ponovljeno 1500+2500 egzaktnih algebarskih kontrola; numerički lokalni T³ paneli do 32³; šest skripti preneseno s identičnim blob hashovima. Puni izvorni lokalni JSON i ZIP nisu uploadani; novi CI replay i njegov artefakt odvojeni su od lokalnih rezultata. Nema proof admission, native CORE ili novog PDF-a, ne mijenjati H12, EXIT i frozen holdout statuse. Prioritet: visoki dio K_rad i manjinski sektor, neovisni adversarijalni panel.
+
+
+### 14.12.2026. · HELICAL51 completed / HELICAL52 deduplicated refinement
+[Research ledger](evidence/RAW-HELICAL-H12-51/REFINEMENT52.md). HELICAL51 CI 11/11; H12 Kmin/Krad sampled integral .1201891734 (64³); wideA .2038199481 and wideB .03556704228 (48³). All three fail full screen, H12 only edge on coarse 48³; wide spatial and edge. Retain all nine old runs and frozen input, only three 96³ coarse-step profiles registered, temporal96 NOT_RUN. No proof admission or duplicate baseline simulations. R³ OPEN.
