@@ -357,3 +357,7 @@ CLOSURE40 5/5 CI executions completed. Last 480 modes / 512 reference cells (max
 
 ## 14.12.2026. · SIGNED-WINDOW65 — stvarno visokoskalno napajanje
 [Protokol](findings/SIGNED-WINDOW65.md), 24 arhivska FT31-J stanja, puni operator, potpisani kanali i prozori; bez nove DNS. Registrirano, ishod još nije potvrđen. H12 i R³ OPEN.
+
+
+## 14.12.2026. · WINDOW65 verified / COMMON-MASK66 registered
+[Rezultat](findings/SIGNED-WINDOW65-result.md), [sažetak](evidence/SIGNED-WINDOW65/summary.json), [neovisna aritmetika](evidence/SIGNED-WINDOW65/audit65.py). SUCCESS, 72 rows, 594 checks, max identity 1.43e-17 and operator 1.75e-15. K32 8/8 spatial Jb sign flips, zero full positive sampled windows. [COMMON-MASK66](findings/COMMON-MASK66.md) exact polynomial missing-mode split, fixed 128 archive compared on 96 mask, registered only; H12/FT31-I/EXIT/global R³ OPEN. RICCATI64 52001 checks CI SUCCESS, conditional threshold only.

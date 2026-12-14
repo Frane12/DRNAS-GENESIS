@@ -1,0 +1,51 @@
+name: CORE COMMON-MASK66 | isolate missing-mode and common-field signed work
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'research/navier_stokes/teorija_polja/evidence/COMMON-MASK66/check66.py'
+      - '.github/workflows/core-common-mask66.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: core-common-mask66
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install numpy==2.3.5 scipy==1.16.3
+      - run: python research/challenges/ns_global_synthesis.py --stage before --out synthesis-before.json
+      - name: Fetch frozen 128 fine and WINDOW65 results
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/${{ github.repository }}/actions/artifacts/16545436123/zip > fine.zip
+          gh api repos/${{ github.repository }}/actions/artifacts/16793588944/zip > window65.zip
+      - name: Independent audit and same-field common-mask test
+        run: |
+          python research/navier_stokes/teorija_polja/evidence/SIGNED-WINDOW65/audit65.py window65.zip
+          python research/navier_stokes/teorija_polja/evidence/COMMON-MASK66/check66.py --fine fine.zip --audit window65.zip --out mask66.json
+      - if: always()
+        run: python research/challenges/ns_global_synthesis.py --stage after --out synthesis-after.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: common-mask66-audit
+          path: |
+            mask66.json
+            synthesis-before.json
+            synthesis-after.json
+          if-no-files-found: warn

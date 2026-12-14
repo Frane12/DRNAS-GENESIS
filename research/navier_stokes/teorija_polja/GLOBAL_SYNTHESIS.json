@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_main": "afe7023c13b10b89a63ce60566c0a0c4be5085ac",
+  "source_main": "79678b6745e268322b52321b1020e1d5cd797347",
   "scope": "Dependency inventory, not proof admission; distinct proof routes are not a proof by conjunction",
   "nodes": [
     {
@@ -439,6 +439,36 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/SIGNED-RICCATI64.md",
       "claim": "Same H_K: sufficient limsup H_K < C2*(3/8)*28*(1-exp(-19/8))/(28-9 exp(-19/8)), approx 41.900063 (+3.08% vs GAP63), universal H_K bound OPEN."
+    },
+    {
+      "id": "WINDOW65_SPLIT",
+      "level": "EGZAKTNO",
+      "depends": [
+        "SIGNED_GAP63",
+        "SIGNED_RAMP61",
+        "NS"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/SIGNED-WINDOW65.md",
+      "claim": "Constant plateau cancellation Jb=<(V-15/16)b,N(b)> and two-high-input strain identity; fixed-state bound only."
+    },
+    {
+      "id": "WINDOW65_REPLAY",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "WINDOW65_SPLIT",
+        "SIGNED_GAP63"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/SIGNED-WINDOW65-result.md",
+      "claim": "CI 72 rows, 594 exported arithmetic rechecks, full operator defect 1.75e-15; 48 active rows Jll+, Jlh-, Jhh-; K32 8/8 spatial Jb sign changes and no active sampled endpoints. Zero full positive sampled windows; no R3 comparison."
+    },
+    {
+      "id": "COMMON_MASK66_IDENTITY",
+      "level": "EGZAKTNO",
+      "depends": [
+        "WINDOW65_SPLIT"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/COMMON-MASK66.md",
+      "claim": "Exact degree-1/2/3 missing-mode difference; plateau makes wr=0 when removed modes >=2K, leaving linear forcing and quadratic strain. No universal sign or convergence."
     }
   ],
   "priority": [

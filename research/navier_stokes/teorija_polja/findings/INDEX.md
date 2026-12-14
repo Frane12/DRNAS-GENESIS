@@ -392,3 +392,6 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 14.12.2026. · [COUPLED60](H12-COUPLED60.md) — weighted L²–H¹ implication, 12000 rational controls, paired replay pending; no duplication of MODAL60.
 
 - 14.12.2026. · [SIGNED-RAMP61](SIGNED-RAMP61.md) — smooth signed donor and conditional high-only action; 6 short periodic audits. R³ OPEN.
+
+- 14.12.2026. · [SIGNED-WINDOW65 result](SIGNED-WINDOW65-result.md) — 72 archived diagnostics, 594 arithmetic rechecks; missing high-band sign resolution, zero full positive sampled windows; R³ OPEN.
+- 14.12.2026. · [COMMON-MASK66](COMMON-MASK66.md) — exact same-field missing-mode decomposition, preregistered replay; no new DNS.
