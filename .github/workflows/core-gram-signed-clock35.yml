@@ -1,0 +1,37 @@
+name: CORE GRAM-SIGNED-CLOCK35 full NS replay
+on:
+  push:
+    paths:
+      - 'research/navier_stokes/teorija_polja/evidence/RAW-GRAM-SIGNED-CLOCK35/*.py'
+      - '.github/workflows/core-gram-signed-clock35.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [0, 1, 2, 3, 4]
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy scipy
+      - name: Exact scalar checks and full retained periodic NS replay
+        working-directory: research/navier_stokes/teorija_polja/evidence/RAW-GRAM-SIGNED-CLOCK35
+        run: |
+          python exact35.py
+          python check35.py ${{ matrix.case }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gram-clock35-case-${{ matrix.case }}
+          path: |
+            research/navier_stokes/teorija_polja/evidence/RAW-GRAM-SIGNED-CLOCK35/part*.json
+            research/navier_stokes/teorija_polja/evidence/RAW-GRAM-SIGNED-CLOCK35/exact.json
