@@ -29,9 +29,9 @@ def native(a,b,same=False):
     return out
 
 def enable47():
+    controls();prev.controls(case)
     fast.enable()
     prev.raw_sym=native
-    controls();prev.controls(case)
 
 def write47(path,obj):
     data=(json.dumps(obj,default=str,sort_keys=True,separators=(',',':'))+'\n').encode()
