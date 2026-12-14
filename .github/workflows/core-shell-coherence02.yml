@@ -1,0 +1,45 @@
+name: CORE SHELL-COHERENCE02 | logarithmic shell profile and coherence
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'research/navier_stokes/teorija_polja/evidence/SHELL-COHERENCE02/check02.py'
+      - '.github/workflows/core-shell-coherence02.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: core-shell-coherence02
+  cancel-in-progress: false
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      SRC: research/navier_stokes/teorija_polja/evidence/SHELL-COHERENCE02
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Fetch frozen Fourier states
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p frozen
+          gh api repos/${{ github.repository }}/actions/artifacts/16807637549/zip > frozen/ns09-96-80.zip
+          gh api repos/${{ github.repository }}/actions/artifacts/16806119076/zip > frozen/ns09-96-160.zip
+          gh api repos/${{ github.repository }}/actions/artifacts/16806649988/zip > frozen/ns09-128-80.zip
+      - name: Reproduce full-operator log curvature and exact scalar checks
+        run: python -u "$SRC/check02.py" --root frozen --out result02.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shell-coherence02
+          path: result02.json
+          if-no-files-found: error

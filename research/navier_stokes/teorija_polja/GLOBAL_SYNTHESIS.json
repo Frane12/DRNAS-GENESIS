@@ -1187,6 +1187,27 @@
       ],
       "source": "research/navier_stokes/teorija_polja/evidence/SHELL-BIRTH01/log_review01.json",
       "claim": "CI 49392424291 4/4 success, 5 ZIP hashes+CRC independently verified, 39 archive checks. Same initial coherent countercontrol reaches sampled Pmax .119513 on N96 and P(.5)=.004851; no sampled .2 hit. Vrad/S .529–.9998 on active sampled positive times. RAW08 sampled memory 0 for 253/1209 windows K8/16; K32 no positive sampled window. No universal interval bound or R3 proof."
+    },
+    {
+      "id": "SHELL_COHERENCE02_PROFILE",
+      "level": "EGZAKTNO",
+      "depends": [
+        "SHELL_NS10_SIGNED_RADIAL",
+        "SHELL_BIRTH01_LIMIT",
+        "SHELL_CONSERVATION01_PROJECTION"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/SHELL-COHERENCE02.md",
+      "claim": "Full operator on active occupied periodic shells: (log U_x)'=4ν(x-r)α_x−2νx. Affine log-rate projection gives R=V−Bz²/Q. For fixed three shells with coefficients annihilating constants and x, ∫V≥∫R≥|ΔL|²/(16ν²∫H) under finite H and occupancy. Persistent coherence implies constant log curvature; no universal positive bound."
+    },
+    {
+      "id": "SHELL_COHERENCE02_LOCAL",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "SHELL_COHERENCE02_PROFILE",
+        "SHELL_NS09_CI"
+      ],
+      "source": "research/navier_stokes/teorija_polja/evidence/SHELL-COHERENCE02/summary.json",
+      "claim": "12500 exact scalar controls, nine frozen full fields. Affine residual 98.8315–99.9921% of observed radial variance. Endpoint log curvature changes near −.761, but three-point quadrature errors near 2.69 prohibit interval certification. No new DNS or uniform R3 bound."
     }
   ],
   "priority": [

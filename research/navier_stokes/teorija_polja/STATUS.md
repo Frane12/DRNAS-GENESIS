@@ -450,3 +450,7 @@ SHELL-BIRTH01 confirmed workflow [49392424291](https://github.com/Frane12/DRNAS-
 
 
 SHELL-BIRTH01 final CI 4/4 SUCCESS. Five ZIP SHA/CRC verified; 39 independent archive checks. N96 Pmax .119513 at .10, end .00485059 at .50, no sampled .2 hit; raw signed sampled windows K8/16 nonpositive, K32 no windows. [Final audit](findings/SHELL-BIRTH01.md) · [6.13R final PDF manifest](SHELL_BIRTH01_FINAL_PDF_MANIFEST.json). Parallel DECAY06 preserved. Uniform signed source, H12, FT31-I, EXIT and R³ OPEN. Binaries local only.
+
+
+## SHELL-COHERENCE02 · 14.12.2026.
+[Log-shell curvature](findings/SHELL-COHERENCE02.md). Exact full-operator affine profile obstruction and conditional endpoint lower bound on radial variance; 12500 local rational checks, nine verified archived fields, no new DNS. R/V 98.8315–99.9921%; three sampled times insufficient for continuous integral. CI registered, global R³ OPEN.
