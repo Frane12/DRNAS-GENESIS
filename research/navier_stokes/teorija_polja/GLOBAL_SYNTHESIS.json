@@ -1510,6 +1510,45 @@
       ],
       "source": "research/navier_stokes/teorija_polja/evidence/TAIL-GAP01/audit.json",
       "claim": "CI 49405382600 SUCCESS. Output ZIP 16814268662 independently SHA256/CRC checked; tail_gap01.json byte-identical to local. 20000 exact regressions, nine T3 fields/45 cutoffs, max RHS error 2.15e−15. No new evolution, no universal R3 result."
+    },
+    {
+      "id": "TAIL_RATE02_POINTWISE",
+      "level": "EGZAKTNO",
+      "depends": [
+        "TAIL_GAP01_ENDPOINT",
+        "ENERGY"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/TAIL-RATE02.md",
+      "claim": "For R3 smooth prefix, Δ≤F_K(t)+C E(t)^(3/2) (T−t)K^(5/2); positive Δ implies Y≥c Δ^(9/5) E(t)^(-6/5) (T−t)^(-4/5). Exact c defined in source."
+    },
+    {
+      "id": "TAIL_RATE02_AVERAGE",
+      "level": "EGZAKTNO",
+      "depends": [
+        "TAIL_RATE02_POINTWISE"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/TAIL-RATE02.md",
+      "claim": "With A=∫Y and τ=T−t, Δ≤A/(2K²τ)+(C1/√3) E(t)K^(3/2)√(τA); optimization gives A≥c2 Δ^(7/5) E(t)^(-4/5)τ^(1/5). Combine with pointwise integrated bound by max, not sum."
+    },
+    {
+      "id": "TAIL_RATE02_TRACE",
+      "level": "UVJETNO",
+      "depends": [
+        "TAIL_RATE02_POINTWISE",
+        "TAIL_RATE02_AVERAGE",
+        "TAIL_GAP01_ENDPOINT"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/TAIL-RATE02.md",
+      "claim": "If liminf τ^(4/5)Y=0 or liminf (E(t)−E_*)/τ^(1/5)=0, then Δ=0 and strong L² endpoint. Does not preclude H1 blowup."
+    },
+    {
+      "id": "TAIL_RATE02_LOCAL",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "TAIL_RATE02_AVERAGE"
+      ],
+      "source": "research/navier_stokes/teorija_polja/evidence/TAIL-RATE02/audit.json",
+      "claim": "9000 Fraction regressions, 4 frozen ZIP SHA/CRC checks, 11520 sampled cutoff/interval comparisons on 6 T3 panels from two initial families, no violations; bounds very loose. No new evolution, no certified continuum convergence."
     }
   ],
   "priority": [

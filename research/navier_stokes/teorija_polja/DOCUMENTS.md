@@ -245,3 +245,6 @@ Lokalni PDF **DRNAS_Cjelovita_revidirana_teorija_6_1_2026-12-14.pdf**, 1232 stra
 
 ### 14.12.2026. · QUARTER-POOL56 / 6.7 CI potvrđen
 [Run 49313497482](https://github.com/Frane12/DRNAS-GENESIS/actions/runs/49313497482) / job 151737081572 SUCCESS on 510b73c8034e4fab27f10efbdf6f88d5376c3f81. Log reproducira 48000 intervala, 3159 skalarnih kontrola, bez kršenja, 256-part local H12 through 66/128, sign 16621/256; artefakt 16766450414, prijavljeni digest, nije neovisno preuzet u ovom koraku. GLOBAL_SYNTHESIS prije/poslije izvršen u uspješnom poslu. Tri Python blob SHA jednaka lokalno izvršenim skriptama. [PDF manifest 6.7](QUARTER_POOL56_PDF_MANIFEST.json), 1256 stranica, 433 oznake, svih 1253 roditeljskih tekstova očuvano, tri nove stranice vizualno provjerene. Reprodukcijski ZIP 11/11 hash. Binarni upload nije izvršen. R³ opća regularnost, puni H12 rezidual i donori OPEN; novi DNS/native CORE NOT_RUN. Dalje: ciljana puna rezidualna potpora, validacija faznog guarda prije povećanja broja modova.
+
+
+- 6.15R (15.12.2026.): [TAIL-RATE02 manifest](TAIL_RATE02_PDF_MANIFEST.json), 1284 stranice, lokalno verified; binarni PDF pending. Izvodi i reproducibilni worker [TAIL-RATE02](findings/TAIL-RATE02.md).

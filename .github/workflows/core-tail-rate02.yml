@@ -1,0 +1,40 @@
+name: CORE TAIL-RATE02 | terminal dissipation bounds and archive replay
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'research/navier_stokes/teorija_polja/evidence/TAIL-RATE02/check.py'
+      - '.github/workflows/core-tail-rate02.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: core-tail-rate02
+  cancel-in-progress: false
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch frozen scalar archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p frozen
+          gh api repos/${{ github.repository }}/actions/artifacts/16814268662/zip > frozen/tail-gap01-ci.zip
+          gh api repos/${{ github.repository }}/actions/artifacts/16809202671/zip > frozen/birth-72coarse.zip
+          gh api repos/${{ github.repository }}/actions/artifacts/16810240195/zip > frozen/birth-72fine.zip
+          gh api repos/${{ github.repository }}/actions/artifacts/16810245245/zip > frozen/birth-96.zip
+      - run: python research/navier_stokes/teorija_polja/evidence/TAIL-RATE02/check.py --root frozen --out tail-rate02.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tail-rate02
+          path: tail-rate02.json
+          if-no-files-found: error

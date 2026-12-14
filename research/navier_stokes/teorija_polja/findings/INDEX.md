@@ -427,3 +427,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 14.12.2026. · [VORTEX-DECAY10](VORTEX-DECAY10.md) — minimalni gubitak energije pri koncentraciji, vremensko razdvajanje rubnog toka i rada tlaka, [graf i provjere](VORTEX-DECAY10-CHECKS.md).
 
 - 14.12.2026. · [TAIL-GAP01](TAIL-GAP01.md) — jaka završna L² konvergencija, spektralni defekt i nužni potpisani prag; 20.000 racionalnih + 45 arhivskih provjera, R³ OPEN.
+
+- 15.12.2026. · [TAIL-RATE02](TAIL-RATE02.md) — globalni završni defekt i nužna brzina disipacije; 9000 egzaktnih i 11520 arhivskih usporedbi; R³ OPEN.

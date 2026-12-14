@@ -477,3 +477,7 @@ SHELL-BIRTH01 final CI 4/4 SUCCESS. Five ZIP SHA/CRC verified; 39 independent ar
 
 
 TAIL-GAP01 završni CI 49405382600 SUCCESS; izlazni ZIP SHA/CRC neovisno PASS, JSON identičan lokalnom. 6.14R PDF (1281 str., 458 oznaka), lokalno verificiran, [manifest](TAIL_GAP01_PDF_MANIFEST.json); binarni prijenos pending. R³ OPEN.
+
+
+## TAIL-RATE02 / 15.12.2026.
+[Izvod](findings/TAIL-RATE02.md) — egzaktne globalne nužne ograde Y≥c Δ^(9/5) E^(-6/5) τ^(-4/5) i A≥c2 Δ^(7/5) E^(-4/5) τ^(1/5). UVJETNO jaki L² trag, ne H¹ nastavak. 9000 Fraction, 4 ZIP SHA/CRC, 11520 uparenih uzorkovanih prozora, bez kršenja i novih DNS. [6.15R manifest](TAIL_RATE02_PDF_MANIFEST.json), PDF lokalni, CI registriran. R³ OPEN.
