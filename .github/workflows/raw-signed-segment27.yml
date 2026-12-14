@@ -1,0 +1,36 @@
+name: RAW-SIGNED-SEGMENT27 modal local tube audit
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'research/navier_stokes/teorija_polja/evidence/RAW-SIGNED-SEGMENT27/check27.py'
+      - '.github/workflows/raw-signed-segment27.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 research/navier_stokes/teorija_polja/evidence/RAW-NONRESONANT-WINDOW25/check25.py
+      - run: python3 research/navier_stokes/teorija_polja/evidence/RAW-SIGNED-SEGMENT26/check26.py --segments 32
+      - run: python3 research/navier_stokes/teorija_polja/evidence/RAW-SIGNED-SEGMENT27/check27.py
+      - run: |
+          python3 - <<'PY'
+          import json
+          r=json.load(open('research/navier_stokes/teorija_polja/evidence/RAW-SIGNED-SEGMENT27/results27.json'))
+          assert r['parameters']==48 and len(r['rows'])==96 and len(r['levels'])==288
+          for soft in (False,True):
+              a=[x for x in r['rows'] if x['soft']==soft]
+              assert len(a)==48 and sum(x['boot'] for x in a)>=28 and sum(x['passed'] for x in a)>=27
+              assert all(not x['old_pass'] or x['passed'] for x in a)
+          print('Frozen-panel comparison verified. T3 only, R3 OPEN.')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: segment27-rational-ledger
+          path: research/navier_stokes/teorija_polja/evidence/RAW-SIGNED-SEGMENT27/results27.json
+          if-no-files-found: warn
