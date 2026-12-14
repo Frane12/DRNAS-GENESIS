@@ -474,3 +474,6 @@ SHELL-BIRTH01 final CI 4/4 SUCCESS. Five ZIP SHA/CRC verified; 39 independent ar
 
 ## TAIL-GAP01 / 14.12.2026.
 [Izvod](findings/TAIL-GAP01.md) — egzaktni završni rep jednak globalnom defektu E; Δ>0 ⇒ liminf S_K≥.581665136, slabiji cilj od RAW08 regularnosti .116333027. Spektralni moment spaja DECAY09 i RAW08. 20.000 lokalnih racionalnih kontrola, 9 punih T³ polja, 45 rezova, max operator 2.15e−15. COHERENCE02 CI potvrđen, 4/4 ZIP SHA/CRC; jeftin novi replay registriran. DECAY10 očuvan. H12, EXIT_R3, FT31-I, globalni R³ OPEN.
+
+
+TAIL-GAP01 završni CI 49405382600 SUCCESS; izlazni ZIP SHA/CRC neovisno PASS, JSON identičan lokalnom. 6.14R PDF (1281 str., 458 oznaka), lokalno verificiran, [manifest](TAIL_GAP01_PDF_MANIFEST.json); binarni prijenos pending. R³ OPEN.

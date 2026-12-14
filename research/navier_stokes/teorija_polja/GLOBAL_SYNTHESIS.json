@@ -1501,6 +1501,15 @@
       "depends": [],
       "source": "research/navier_stokes/teorija_polja/findings/SHELL-COHERENCE02.md",
       "claim": "CI 49396092685 SUCCESS; 12500 rational checks, nine snapshots, independently rehashed output ZIP. Affine irreducible fraction .988315–.999921. Three-knot quadrature insufficient for continuous bound."
+    },
+    {
+      "id": "TAIL_GAP01_CI",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "TAIL_GAP01_LOCAL"
+      ],
+      "source": "research/navier_stokes/teorija_polja/evidence/TAIL-GAP01/audit.json",
+      "claim": "CI 49405382600 SUCCESS. Output ZIP 16814268662 independently SHA256/CRC checked; tail_gap01.json byte-identical to local. 20000 exact regressions, nine T3 fields/45 cutoffs, max RHS error 2.15e−15. No new evolution, no universal R3 result."
     }
   ],
   "priority": [
@@ -1540,6 +1549,7 @@
     "raw_shell_ns10": 49389399338,
     "shell_conservation01": 49391068411,
     "shell_birth01": 49392424291,
-    "shell_coherence02": 49396092685
+    "shell_coherence02": 49396092685,
+    "tail_gap01": 49405382600
   }
 }
