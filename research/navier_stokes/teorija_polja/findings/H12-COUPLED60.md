@@ -17,3 +17,13 @@ Lokalno check60.py: 6000 determinističkih racionalnih nejednakosti i 6000 kontr
 
 ## 4. Provenijencija
 Pregledani zadnjih 20 runs, otvoreni PR-ovi prve stranice (posebno #431, #428, #427, #413, #374, #372), 66 registriranih worker konfiguracija, orkestrator, RAW08, TAIL-POOL09, LIFETIME13, REMOTE-COMMUTATOR14, SCALE55, EXIT63_PENDING, CLOSURE57/SHIFT58/COMPOSE59, pinned TRANSFER41/BLOCK43/SELF45. Nisu ponovljeni FT31-J arhivski DNS-i; njihov spatial F' gate ostaje otvoren. Library pretraga pronašla oba izvorna PDF 2.6 (njihov hash i 57/57 podudaranje u prethodnom SHIFT58 ciklusu), plan 11.12.; puni 6.7 i izvorni EXIT ZIP 2.03/2.22 nisu pronađeni. Nema novog native SAT/MATH/NEMESIS pokretanja. Dopuna 6.7B je 2-stranični lokalni PDF, obje stranice renderirane i vizualno pregledane; nije kompletni nasljednik 1256-straničnog PDF-a 6.7 niti binarni upis u main. Stari 2.6 i povijest neizmijenjeni. Odluka o κ izboru i jeftinom testu samostalna, bez vanjske recenzije.
+
+## 5. Završeni COUPLED60 — audit CI logova, 14.12.2026.
+[Run 49330059931](https://github.com/Frane12/DRNAS-GENESIS/actions/runs/49330059931), job 151796452337 SUCCESS, source 9cf940d816cf02f8ec55af1e4781c3a81fdf1ca0. [Artifact 16775633841](https://github.com/Frane12/DRNAS-GENESIS/actions/runs/49330059931/artifacts/16775633841), 827551 B, SHA256 ac38a8e379256a089ac78242eb37bab835d62c873d900e0418d969a5e2d9742b (CI metadata, not independent ZIP hash verification). CI: 6000 weighted inequalities + 6000 zero-weight checks, 859 negative beta, zero failures; 3276 archived scalar rechecks, zero failures, minimum slacks 1.5650635431820924e-18, 5.083837143840887e-17, 1.7275993497442957e-25. These are check counts/slacks, not errors of a PDE solution.
+
+| Parts | H1 off/on | Signed off/on | First failed cell/substep |
+|---:|---|---|---|
+| 64 | 4379/64 | 1077/16 | 69/28 |
+| 256 | 17529/256 | 4309/64 | 69/122 |
+
+Both paired decisions: prefix_improved=False, signed_improved=False. The exact conditional algebra is retained for synthesis; no new H12 prefix, no new DNS, no independent full residual reconstruction, no proof admission. No universal conclusion about other weights or initial data. MODAL60 is in progress; prioritize that independent residual route rather than repeating the same scalar replay. Full H12 and global R3 remain OPEN. This audit reads CI logs and artifact metadata, not an independent reconstruction of the ZIP contents.
