@@ -414,3 +414,7 @@ NS07 završni audit: run 49385156899 SUCCESS; 48 arhivskih dijagnostika, max 1.8
 ## VORTEX-DECAY04 · 14.12.2026.
 
 [Izvod i graf](findings/VORTEX-DECAY04.md) · [Provjere](evidence/VORTEX-DECAY04/audit04.json). Egzaktan periodički primjer dopušta rast vrha uz početni pad volumena na svim regularnim unutarnjim pragovima. U zasebnom pokusu između 0,26 i 0,68 rana skupina slabi za 48,8 %, kasna jača za 74,9 % po geometrijskoj sredini omjera. Nakon 0,68 svih 7.105 kasnih čestica do 0,80 slabi uz pozitivan integral rastezanja. Na R³ izvedena je vremenska nejednakost za ponderirani višak i nužna granica razlika brzine pri mogućem slomu. Opća konačnost integrala ostaje otvorena.
+
+
+## DOUBLE-LEDGER01 · završni CI
+27007/27007, šest sintetičkih stanja, tri FT31-J snapshot replays. ZIP SHA256/CRC potvrđeni, lokalni JSON identičan po hash-u. Neto Z' prostorno osjetljiv (−73.67%), globalna regularnost OPEN. [Izvod i audit](findings/DOUBLE-LEDGER01.md).
