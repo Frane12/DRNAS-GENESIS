@@ -361,3 +361,7 @@ CLOSURE40 5/5 CI executions completed. Last 480 modes / 512 reference cells (max
 
 ## 14.12.2026. · WINDOW65 verified / COMMON-MASK66 registered
 [Rezultat](findings/SIGNED-WINDOW65-result.md), [sažetak](evidence/SIGNED-WINDOW65/summary.json), [neovisna aritmetika](evidence/SIGNED-WINDOW65/audit65.py). SUCCESS, 72 rows, 594 checks, max identity 1.43e-17 and operator 1.75e-15. K32 8/8 spatial Jb sign flips, zero full positive sampled windows. [COMMON-MASK66](findings/COMMON-MASK66.md) exact polynomial missing-mode split, fixed 128 archive compared on 96 mask, registered only; H12/FT31-I/EXIT/global R³ OPEN. RICCATI64 52001 checks CI SUCCESS, conditional threshold only.
+
+
+## 14.12.2026. · COMMON-MASK66 confirmed / 6.10R
+[Rezultat](findings/COMMON-MASK66-result.md), [sažetak](evidence/COMMON-MASK66/summary.json), [audit](evidence/COMMON-MASK66/audit66.py). Run 49368410877 SUCCESS, 24 rows, 294 checks, identity defect 2.08e-17. All eight K32 Jb sign flips disappear on same-field common mask. Direct effect 9.31× common-field change, panel only. [Local PDF manifest](WINDOW65_MASK66_PDF_MANIFEST.json), 1264 pages, 1261 parent text matches, 3 new pages visually verified. Binary not uploaded. Parallel RAW-SHELL-NS01 49369077422 active, preserve; next audit its full-window and resolution results. H12/FT31-I/EXIT/global R³ OPEN.

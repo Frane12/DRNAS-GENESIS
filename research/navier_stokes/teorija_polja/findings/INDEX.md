@@ -395,3 +395,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 
 - 14.12.2026. · [SIGNED-WINDOW65 result](SIGNED-WINDOW65-result.md) — 72 archived diagnostics, 594 arithmetic rechecks; missing high-band sign resolution, zero full positive sampled windows; R³ OPEN.
 - 14.12.2026. · [COMMON-MASK66](COMMON-MASK66.md) — exact same-field missing-mode decomposition, preregistered replay; no new DNS.
+
+- 14.12.2026. · [COMMON-MASK66 result](COMMON-MASK66-result.md) — 24 rows, 294 exported checks; all eight K32 Jb sign discrepancies vanish under same-field common mask; no convergence or R³ proof.

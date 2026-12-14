@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_main": "79678b6745e268322b52321b1020e1d5cd797347",
+  "source_main": "a65b1ed0cb33bc845481a2a9d9c2d0bbfe51b7e9",
   "scope": "Dependency inventory, not proof admission; distinct proof routes are not a proof by conjunction",
   "nodes": [
     {
@@ -469,6 +469,16 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/COMMON-MASK66.md",
       "claim": "Exact degree-1/2/3 missing-mode difference; plateau makes wr=0 when removed modes >=2K, leaving linear forcing and quadratic strain. No universal sign or convergence."
+    },
+    {
+      "id": "COMMON_MASK66_REPLAY",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "COMMON_MASK66_IDENTITY",
+        "WINDOW65_REPLAY"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/COMMON-MASK66-result.md",
+      "claim": "CI 24 rows; 294 exported arithmetic rechecks. K32 8/8 Jb sign changes vanish with common strict 96 mask on same 128 field. Summed absolute direct effect 9.31× common-field difference in this panel; no continuum sign/convergence claim."
     }
   ],
   "priority": [
@@ -493,6 +503,8 @@
     "modal62": 49349438119,
     "signed_gap63": 49357548274,
     "signed_riccati64": 49360641266,
-    "signed_window65": 49361980749
+    "signed_window65": 49361980749,
+    "common_mask66": 49368410877,
+    "raw_shell_ns01": 49369077422
   }
 }
