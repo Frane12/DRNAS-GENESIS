@@ -101,21 +101,24 @@ def run(folder):
     data={}
     for rec in json.loads((HERE/'archives.json').read_text()):
         key=rec['key'];run=rec['campaign']
-        path=folder/('ci'+run)/(rec['name']+'.zip')
-        assert hashlib.sha256(path.read_bytes()).hexdigest()==rec['archive_sha256']
-        with zipfile.ZipFile(path) as a:
-            assert a.testzip() is None and a.namelist()==[key+'.json']
-            raw=a.read(key+'.json')
-            assert hashlib.sha256(raw).hexdigest()==rec['json_sha256']
         alt=(HERE if run=='40' else HERE.parent/'RAW-H12-WINDOW39')/(key+'.json')
-        if alt.exists():assert alt.read_bytes()==raw
+        if folder is None:
+            raw=alt.read_bytes()
+        else:
+            path=folder/('ci'+run)/(rec['name']+'.zip')
+            assert hashlib.sha256(path.read_bytes()).hexdigest()==rec['archive_sha256']
+            with zipfile.ZipFile(path) as a:
+                assert a.testzip() is None and a.namelist()==[key+'.json']
+                raw=a.read(key+'.json')
+            if alt.exists():assert alt.read_bytes()==raw
+        assert hashlib.sha256(raw).hexdigest()==rec['json_sha256']
         data[run,key]=json.loads(raw)
     assert len(data)==8
     results=summarize(data)
     results['numerical']=dns(results['intersections'])
     (HERE/'results.json').write_text(json.dumps(results,indent=2,sort_keys=True)+'\n')
-    print('Compared',len(data),'archives,',results['steps_across_all_paths'],'accepted steps,',results['common_intervals'],'common intervals')
+    print('Compared',len(data),'traces,',results['steps_across_all_paths'],'accepted steps,',results['common_intervals'],'common intervals')
 
 if __name__=='__main__':
     if not __debug__:raise SystemExit('assertions required')
-    run(Path(sys.argv[1]))
+    run(Path(sys.argv[1]) if len(sys.argv)>1 else None)
