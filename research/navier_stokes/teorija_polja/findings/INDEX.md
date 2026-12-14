@@ -380,3 +380,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 14.12.2026. · [FOURIER-CLOCK53](FOURIER-CLOCK53.md) — Fourier splitting i simetrizirana nelinearnost obnavljaju produktni sat R³: t≥23 umjesto 32 za posebni podatak. [Reprodukcija](../evidence/FOURIER-CLOCK53/check53.py). HELICAL52 prostorni H12 prolaz, vremenska 96 i široki pojas otvoreni. R³ OPEN.
 
 - 14.12.2026. · [FOURIER-MOMENT54](FOURIER-MOMENT54.md) — egzaktna momentna ograda, sigurni R³ rok 18 za posebni ulaz; neovisni HELICAL52 arhivski audit. [Kod](../evidence/FOURIER-MOMENT54/check54.py). Global R³ OPEN.
+
+- 14.12.2026. · [SCALE-PRODUCT55](SCALE-PRODUCT55.md) — kumulativni potpisani kriterij, zajednički početni H¹ budžet, HELICAL54 vremenski prolaz H12. [Kod](../evidence/SCALE-PRODUCT55/check55.py) · [sažetak](../evidence/SCALE-PRODUCT55/summary.json). Univerzalna premisa i puni H12 OPEN.

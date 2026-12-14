@@ -237,3 +237,7 @@ Lokalni PDF **DRNAS_Cjelovita_revidirana_teorija_6_1_2026-12-14.pdf**, 1232 stra
 
 ### 14.12.2026. · FOURIER-MOMENT54 / 6.5
 [Izvod](findings/FOURIER-MOMENT54.md) · [reprodukcija](evidence/FOURIER-MOMENT54/check54.py) · [HELICAL52 audit](evidence/FOURIER-MOMENT54/replay52.py) · [sažetak](evidence/FOURIER-MOMENT54/summary.json) · [PDF manifest](FOURIER_MOMENT54_PDF_MANIFEST.json). Egzaktna R³ momentna ograda G≥(5/7)H^(-2/5)U^(7/5) iz Fourierove kape, za isti posebni trogaussovski podatak analitički T≤17.343912, sigurni t≥18 (prije 23). 1680 koraka, 3360 racionalnih korijenskih provjera. 8 HELICAL52 arhiva SHA/CRC, 158 stanja, 1422 skalarna audita, H12 prostorno prolazi, wideA/B ne; jedna 96³ dt/2 kontrola registrirana. Nema završene nove DNS pri pisanju, nema globalnog dokaza. H12, FT31-I, rani EXIT, uniformni visoki rep OPEN. Lokalni PDF 6.5: 1250 str. (1245 + 2 CLOCK53 + 3 MOMENT54), svi prethodni tekstovi očuvani, binarni upload nije izvršen.
+
+
+### DRNAS 6.6 / SCALE-PRODUCT55 (14.12.2026.)
+[Izvod](findings/SCALE-PRODUCT55.md) · [Manifest](SCALE_PRODUCT55_PDF_MANIFEST.json). Lokalni kumulativni PDF 1253 str., 429 oznaka, roditeljskih 1250 tekstova identično, 3 roditeljska i 3 nova rastera identična. SHA256 cfb08b7203b385228c5b8b70be943f774904656bf89557ca14bc65cef796ac91. Binarni PDF/ZIP nije uploadan. Global R³ OPEN.

@@ -1,0 +1,31 @@
+name: CORE SCALE-PRODUCT55 | rational regression and synthesis inventory
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'research/navier_stokes/teorija_polja/evidence/SCALE-PRODUCT55/check55.py'
+      - '.github/workflows/core-scale-product55.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rational:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python research/challenges/ns_global_synthesis.py --stage before --out synthesis-before.json
+          python research/navier_stokes/teorija_polja/evidence/SCALE-PRODUCT55/check55.py --rational-only | tee scale55-rational.json
+          python research/challenges/ns_global_synthesis.py --stage after --out synthesis-after.json
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scale55-rational-and-synthesis
+          path: |
+            scale55-rational.json
+            synthesis-before.json
+            synthesis-after.json

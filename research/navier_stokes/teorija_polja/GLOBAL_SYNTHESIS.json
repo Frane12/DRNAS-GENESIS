@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_main": "fed46f1468a6625f617c4168662a2641a36a7f90",
+  "source_main": "f442ff576d2825f9d134cf921e8756dd7b8c91b6",
   "scope": "Dependency inventory, not proof admission; distinct proof routes are not a proof by conjunction",
   "nodes": [
     {
@@ -63,7 +63,7 @@
         "SIGNED_ACTION"
       ],
       "source": "research/navier_stokes/teorija_polja/findings/RAW-REVISION08.md",
-      "claim": "Uniform high-scale action and FT31-I remainder"
+      "claim": "Uniform high-scale action OR weaker cumulative scale-product premise (SCALE_PRODUCT55), and FT31-I remainder remain open."
     },
     {
       "id": "H12_PREFIX",
@@ -234,6 +234,35 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/FOURIER-MOMENT54.md",
       "claim": "8 original artifact ZIPs verified; 158 sampled states and 1422 independent scalar diagnostics, H12 spatial gate only; temporal96 registered, wideA/B fail; no full PDE proof."
+    },
+    {
+      "id": "TAIL_POOL09",
+      "level": "UVJETNO",
+      "depends": [
+        "NS",
+        "ENERGY"
+      ],
+      "source": "research/fluid-theory/source/TAIL-POOL09/FINDING.md",
+      "claim": "Conditional continuation if limsup critical dyadic tail below C; physical R3 only."
+    },
+    {
+      "id": "SCALE_PRODUCT55",
+      "level": "UVJETNO",
+      "depends": [
+        "SIGNED_ACTION",
+        "TAIL_POOL09"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/SCALE-PRODUCT55.md",
+      "claim": "Exact scale-product bound with shared H1 initial-tail budget; decay on both parity products suffices for continuation. Universal premise open."
+    },
+    {
+      "id": "HELICAL54_TEMPORAL55",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "HELICAL52_ARCHIVE54"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/SCALE-PRODUCT55.md",
+      "claim": "H12 sampled T3 spatial+temporal qualified; 74 archived states, 666 scalar rechecks, no full residual certificate."
     }
   ],
   "priority": [
@@ -245,6 +274,7 @@
     "focus47": 49249283688,
     "vortex44": 49242811470,
     "unified48": 49262904655,
-    "unified48_phasefix": 49265414908
+    "unified48_phasefix": 49265414908,
+    "helical54": 49293780681
   }
 }
