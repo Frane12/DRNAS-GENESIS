@@ -21,6 +21,13 @@ def support(field,n):
     fa=prev.resbox(pol,raw,F(1,50),nu)
     assert len(base)<=n and n%2==0
     s=prev.enrich(base,{q:x*q2(q) for q,x in fa.items()},(n-len(base))//2)
+    if len(s)<n:
+        # The first seed box has only 236 modes. Rank the whole second
+        # residual against a fixed 128-mode pilot for larger budgets.
+        pilot=support(field,128)
+        pol,raw,end=prev.polynomial(field,pilot,F(1,50),nu)
+        fa=prev.resbox(pol,raw,F(1,50),nu)
+        s=prev.enrich(pilot,{q:x*q2(q) for q,x in fa.items()},(n-len(pilot))//2)
     assert len(s)==n
     return s
 
