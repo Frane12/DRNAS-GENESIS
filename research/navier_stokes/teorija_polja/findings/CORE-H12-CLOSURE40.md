@@ -1,0 +1,32 @@
+# H12 CLOSURE40 — targeted continuation
+14 December 2026. Research only; initial H12 and both original donor score thresholds unchanged. H12 seed 417150, 5 conjugate pairs, K=6, nu=1/200, amplitude=2/25, T=50/9. T^3, not R^3. Parent: CORE COMPOSITION39.
+
+## Full residual comparisons
+For e=u-v, f=v_t+nu A v-N(v), a=||e||, b=||grad e||, D=||Ae||, preserve the existing norm and square barriers from ADAPT36.
+The alternate L2 comparison uses <e,-f> <= ||f||_{H^-1} b and Young with theta nu:
+(a^2)'/2 <= [g-(1-theta)nu]a^2 + ||f||_{H^-1}^2/(4 theta nu).
+For H1 split f at fixed integer cutoff L:
+(b^2)'/2 <= [CG g+shift(R,(1-theta)nu)]b^2 + m A_i^2 + R ||grad f_low|| + ||f_high||^2/(4 theta nu) whenever b<R.
+The full residual includes all convolution outputs; no error is reset. Theta in {1/8,1/4,1/2}; old bounds remain candidates; the smallest strictly valid upper endpoint is carried. A new weighted support heuristic sums residual ranking with remaining linear amplification. The rank is only a selection heuristic, not a proof premise. At T the two unchanged scores must be strictly <29/250.
+[Closure40 code](../evidence/CORE-H12-CLOSURE40/closure40.py) · [CI](https://github.com/Frane12/DRNAS-GENESIS/actions/runs/49237643628).
+
+## First completed outcomes
+- 320 modes, 128 reference cells: 14/128, same as ADAPT36; selected H1 methods norm=6 and square=8, no split variant chosen. Failure on cell15, incoming b=.05257231858487301. Job 151476264912.
+- 320 modes, 256 reference cells: 31/256 = 15.5/128, through 775/1152. Incoming b at failed cell32=.09027824560167104. Selected norm=9, square=29. Job 151476264590. Neither beats the prior 15.75/128 scalar-only subdivision diagnostic. Three other configurations still running at this snapshot; no score or new coverage claim.
+- COMPOSITION39: all nine CI jobs executed successfully. That is execution, not H12 closure.
+
+## Local independent numerical full horizon
+Reconstructed the initial integer lattice from frozen seed using the same rounding rule. Fourier-Galerkin RK4, strict 3 max_i|k_i|<n, Leray projection. No forcing. All retained nonlinear interactions, no continuum tail enclosure. Separate timestep and spatial refinements. Numerical Zdot and rhodot are negative at all sampled steps on every grid.
+|n|steps|E(T)|Z(T)|rho(T)|outer retained shell J fraction at T|
+|---:|---:|---:|---:|---:|---:|
+|32|128|.00292770556639908|.03422090692029147|11.68864359621426|.14661844|
+|32|256|.00292770556391968|.03422090672309414|11.68864353875750|.14661844|
+|40|256|.00291121955530084|.03309798330115936|11.36911272833871|.02258167|
+|48|128|.00291229773517771|.03311847659205061|11.37194051006937|.00939684|
+|48|256|.00291229773358899|.03311847649187864|11.37194048187678|.00939684|
+Initial E=.014691377372328522, Z=.705214925421223, rho=48.001961119691074. Final Z spatial difference 40->48 at 256 steps ~.0619%, temporal difference at 48 ~1.00e-10 absolute. Outer shell diagnostic is not an error bound. No claim of rigorous full interval decay or passing the two donor scores.
+
+## Phase-sensitive exact Fourier bound
+For each of four time Bernstein controls, form exact Fourier coefficients of each real squared norm: ||S_v(x)||_F^2, |Av(x)|^2, ||S_Av(x)||_F^2. The supremum is bounded by c_0 + 2 sum_{k>0}|c_k| using conjugate symmetry, with exact integer convolution and upward integer roots. This retains genuine Fourier phase cancellations before taking norms and is independent of point sampling. Min with existing valid directional bounds. Use sqrt(2/3) times Frobenius bound for g and m to preserve trace-free operator and Frobenius premises. No guarantee that the bound improves; compare on unchanged H12.
+[Phase40 code](../evidence/CORE-H12-CLOSURE40/phase40.py) and [workflow](../../../../.github/workflows/core-h12-phase40.yml).
+No merge into main, no new frozen holdout, no global regularity claim. Pending CI must be analyzed by certificate output, not merely success status.
