@@ -1208,6 +1208,74 @@
       ],
       "source": "research/navier_stokes/teorija_polja/evidence/SHELL-COHERENCE02/summary.json",
       "claim": "12500 exact scalar controls, nine frozen full fields. Affine residual 98.8315–99.9921% of observed radial variance. Endpoint log curvature changes near −.761, but three-point quadrature errors near 2.69 prohibit interval certification. No new DNS or uniform R3 bound."
+    },
+    {
+      "id": "VORTEX_DECAY07_COST",
+      "level": "EGZAKTNO",
+      "depends": [
+        "NS",
+        "ENERGY",
+        "VORTEX_DECAY06_GEOMETRY"
+      ],
+      "claim": "R3 integral norms. Betchov identity and symmetric strain rearrangement give nu^3 (Y prime)_+ <= C G Y^3, C=1/(55296 pi^2). Time spent with P <= (1-eta) nu X raises 1/Y by at least eta nu/E(start) per unit time while recovery spends a weighted dissipation budget.",
+      "source": "research/navier_stokes/teorija_polja/findings/VORTEX-DECAY07.md"
+    },
+    {
+      "id": "VORTEX_DECAY07_RETURN",
+      "level": "EGZAKTNO",
+      "depends": [
+        "VORTEX_DECAY07_COST"
+      ],
+      "claim": "Fixed-factor regrowth from bounded Y has finite count on disjoint intervals. Infinite record doublings require summability of 2^(-j)/Gbar_j, with Gbar averaged against dissipation on each doubling interval.",
+      "source": "research/navier_stokes/teorija_polja/findings/VORTEX-DECAY07.md"
+    },
+    {
+      "id": "VORTEX_DECAY07_SHEAR",
+      "level": "EGZAKTNO",
+      "depends": [
+        "NS"
+      ],
+      "claim": "Exact periodic shear class. For each fixed x frequency, the scaled enstrophy has a pulsed limit on the viscosity^(-1/3) time scale. Independent initial modes give separated successive records.",
+      "source": "research/navier_stokes/teorija_polja/findings/VORTEX-DECAY07-PROOF.md"
+    },
+    {
+      "id": "VORTEX_DECAY07_LOCALIZE",
+      "level": "EGZAKTNO",
+      "depends": [
+        "VORTEX_DECAY07_SHEAR"
+      ],
+      "claim": "Localize the family of exact zero-pressure shear solutions via a slowly varying vector potential. Fourier L1 plus volume-normalized H1 stability for fixed finite time transfers strict inequalities to smooth compactly supported R3 data.",
+      "source": "research/navier_stokes/teorija_polja/findings/VORTEX-DECAY07-PROOF.md"
+    },
+    {
+      "id": "VORTEX_DECAY07_FINITE",
+      "level": "EGZAKTNO",
+      "depends": [
+        "VORTEX_DECAY07_LOCALIZE",
+        "ENERGY"
+      ],
+      "claim": "Derivation for review. At fixed energy and viscosity, varying smooth compact R3 data permits any prescribed finite count of record increases with intervening dips and arbitrarily small total fractional energy loss. Initial enstrophy is unbounded across the family.",
+      "source": "research/navier_stokes/teorija_polja/findings/VORTEX-DECAY07-PROOF.md"
+    },
+    {
+      "id": "VORTEX_DECAY07_OPEN",
+      "level": "OTVORENO",
+      "depends": [
+        "VORTEX_DECAY07_RETURN",
+        "VORTEX_DECAY07_FINITE"
+      ],
+      "claim": "Estimate the dissipation-weighted deformation and growth factor at infinitely many record doublings for one fixed solution. No claim of global regularity or blowup.",
+      "source": "research/navier_stokes/teorija_polja/findings/VORTEX-DECAY07.md"
+    },
+    {
+      "id": "VORTEX_DECAY07_PERIODIC",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "VORTEX_DECAY06_PERIODIC",
+        "VORTEX_DECAY07_SHEAR"
+      ],
+      "claim": "In a selected periodic full 3D run Y=4.020, 3.427, 4.787. Net transfer toward larger |k| at cuts 3,4,5 during regrowth, with decreasing Y at large |kx|. Three independent shear records at 0.6353 percent loss through peak three. Strong perturbation excluded due to edge sensitivity.",
+      "source": "research/navier_stokes/teorija_polja/findings/VORTEX-DECAY07.md"
     }
   ],
   "priority": [

@@ -454,3 +454,7 @@ SHELL-BIRTH01 final CI 4/4 SUCCESS. Five ZIP SHA/CRC verified; 39 independent ar
 
 ## SHELL-COHERENCE02 · 14.12.2026.
 [Log-shell curvature](findings/SHELL-COHERENCE02.md). Exact full-operator affine profile obstruction and conditional endpoint lower bound on radial variance; 12500 local rational checks, nine verified archived fields, no new DNS. R/V 98.8315–99.9921%; three sampled times insufficient for continuous integral. CI registered, global R³ OPEN.
+
+## VORTEX-DECAY07 · 14.12.2026.
+
+[Izvod i graf](findings/VORTEX-DECAY07.md) · [Konstrukcija na R³](findings/VORTEX-DECAY07-PROOF.md) · [Provjere](evidence/VORTEX-DECAY07/audit07.json). U 3D pokusu enstrofija nakon pada prelazi prvi rekord uz neto prijenos energije na sitnije skale. Na cijelom prostoru trajanje oslabljenog rastezanja ulazi u donju ogradu gubitka potrebnog za povratak. Izvedena je konstrukcija proizvoljno dugog konačnog niza rekorda pri zadanoj energiji i viskoznosti uz promjenu početnih podataka. Procjena beskonačnog niza na istoj putanji ostaje otvorena.

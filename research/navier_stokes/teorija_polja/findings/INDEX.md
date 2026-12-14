@@ -421,3 +421,4 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 14.12.2026. · [SHELL-CONSERVATION01](SHELL-CONSERVATION01.md) — egzaktan periodički protuprimjer univerzalnoj trenutnoj radijalnoj varijanci; CI potvrđen.
 - 14.12.2026. · [SHELL-BIRTH01](SHELL-BIRTH01.md) — egzaktan desni limes aktivacije praznih ljusaka, 3000 racionalnih kontrola i 8 kratkih punih 3D integracija; dulji test registriran. R³ OPEN.
 - 14.12.2026. · [VORTEX-DECAY06](VORTEX-DECAY06.md) — kontrolirane promjene viskoznosti i predznaka, egzaktan par polja na R³ i uvjet pri rekordima enstrofije.
+- 14.12.2026. · [VORTEX-DECAY07](VORTEX-DECAY07.md) — vremenska ograda gubitka, bilanca po smjerovima i skalama, [konačni niz rekorda na R³](VORTEX-DECAY07-PROOF.md).
