@@ -1,0 +1,22 @@
+name: RAW COMPOSITE PROJECTION19 exact adjoint ledger
+on:
+  push:
+    paths:
+      - 'research/navier_stokes/teorija_polja/evidence/RAW-COMPOSITE-PROJECTION19/check_exact.py'
+      - '.github/workflows/raw-composite-projection19-replay.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Exact finite-dimensional projection and signed weight replay
+        run: |
+          cd research/navier_stokes/teorija_polja/evidence/RAW-COMPOSITE-PROJECTION19/
+          python3 check_exact.py > replay.json
+          cat replay.json
+          python3 -c "import json; d=json.load(open('replay.json')); assert (d['fixtures'],d['weight_checks'])==(5000,10000); assert d['scope']=='EXACT_FINITE_DIMENSIONAL_ALGEBRA_ONLY' and d['global_R3']=='OPEN'; print('COMPOSITE_PROJECTION19_EXACT_PASS')"

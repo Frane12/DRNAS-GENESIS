@@ -142,3 +142,13 @@ Lokalni izvor revizije1:114189 bajtova, SHA256 0a15533b2bcc3c1d56abac704a81cf06f
 | DRNAS_Lokalna_sinteza_RAW_ANGULAR_MID12.pdf |10404351|529dffcec8a69201749b2af91fdfeaac48337b77304e81ba7ff199a138b0b551|
 | DRNAS_RAW_ANGULAR_MID12_reprodukcija.zip |3471826|2d8fe88394858f90bb89b71346ef6f6673b2c864365cb1fd529af663a2847eb1|
 ZIP 34 stavke, CRC PASS, s originalnim izvučenim LOW-CLOCK10 poljima i manifestima, kodom i rezultatima. Lokalno ponovno izvršeni check.py, replay.py, review.py. FT31-H/I i posebni R³ certifikati nisu revalidirani; globalna regularnost OPEN.
+
+## RAW-COMPOSITE-PROJECTION19 — lokalni djelomični nasljednik 14.12.2026.
+[Znanstveni izvor](findings/RAW-COMPOSITE-PROJECTION19.md), [sažetak i provenance](evidence/RAW-COMPOSITE-PROJECTION19/summary.json). Prethodni OCCUPATION16 491 str. + 2 = 493, svih 491 prethodnih tekstova i tri kontrolna rastera identična, dvije nove stranice vizualno pregledane. Nije sinkronizacija svih paralelnih PDF-ova; original 2.6 i javni PDF nisu zamijenjeni. Binarni upload nije izvršen.
+
+|Datoteka|Bajtovi|SHA256|
+|---|---:|---|
+|DRNAS_RAW_COMPOSITE_PROJECTION19_dodatak.pdf|49604|16f400feb05e28bfbce5bca1187dae60f195d2a339b850052f6d456b9e574360|
+|DRNAS_Lokalna_sinteza_RAW_COMPOSITE_PROJECTION19.pdf|10610023|20f836106858cdb574388410b5eb11aaa38ea0dc168206e2db0e1f4880c42da9|
+|DRNAS_RAW_COMPOSITE_PROJECTION19_reprodukcija.zip|12904424|d3b179fd2531db80ef222d450d359b541843dbf8d4d9b9dedbb8861744e8d7fa|
+ZIP 51 stavka, CRC i svi novi manifest hashovi provjereni. Neovisni adjoint replay na arhivi, egzaktna konačnodimenzionalna algebra; ne novi DNS niti globalni R³ certifikat.
