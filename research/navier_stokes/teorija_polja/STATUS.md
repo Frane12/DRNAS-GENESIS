@@ -345,3 +345,7 @@ CLOSURE40 5/5 CI executions completed. Last 480 modes / 512 reference cells (max
 
 ### 14.12.2026. · MODAL62 / SIGNED-GAP63
 [MODAL62](findings/H12-MODAL62.md): CI 3327 skalarnih provjera, 0 kršenja; oba ZIP-a SHA/CRC potvrđena lokalno, 17605 strukturnih kontrola. Novi uvjetni H12 1113/16=69.5625/128, sign 547/8, bez SHIFT58 dobitka. [SIGNED-GAP63](findings/SIGNED-GAP63.md): točan radijalni gap, sufiksna memorija istog H_K; dovoljno 40.647355 umjesto 27.805692, univerzalni H_K OPEN. 122545 racionalnih provjera, 18 spremljenih punih 3DNS dijagnostika, max identitet 3.552714e-15, prostor osjetljiv. CI registriran, ne nova DNS. H12, FT31-I, EXIT_R3, globalni R³ OPEN. [Sažetak](evidence/SIGNED-GAP63/summary.json) · [indeks izvora](evidence/SIGNED-GAP63/source_index.json).
+
+
+### 14.12.2026. · GAP63 independent CI SUCCESS / local 6.9R
+[Run 49357548274](https://github.com/Frane12/DRNAS-GENESIS/actions/runs/49357548274), job 151895409420, artifact 16794940292: downloaded ZIP SHA/CRC verified; JSON byte-identical to local. [PDF manifest](SIGNED_GAP63_PDF_MANIFEST.json), 1263 pages, verified 6.7 parent, 7 new pages, original 6.8 bytes unavailable; PDF local only. No repeated DNS, no theorem admission. Next: all-window high-only signed H_K and independent full H12 residual/phase/donors; no further duplicate scalar replay.

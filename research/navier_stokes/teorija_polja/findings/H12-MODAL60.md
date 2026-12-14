@@ -24,3 +24,6 @@ The r1 quantities are gradient-residual upper bounds in the same normalization, 
 
 ## Decision
 Retain new reference and negative control COUPLED60. Reuse artifact before expensive new DNS or changing modal support again. Next audit full residual/phase and rational scalar transport from candidate60; compare fixed-reference 16 vs 64/256 substeps without extrapolating beyond archived cells. Both original donor criteria, full uninterrupted 128-cell bootstrap and general R³ remain OPEN. No additional job launched in this status audit; no new cumulative PDF version in this step. No native solver or independent expert review claimed.
+
+## Follow-up verification (MODAL62)
+Both archives downloaded, SHA256 and CRC checked, including original candidate/rank digests. See [MODAL62](H12-MODAL62.md) and [structural audit](../evidence/H12-MODAL62/audit62.py). This does not independently reconstruct full PDE/phase premises.
