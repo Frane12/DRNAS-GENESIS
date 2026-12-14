@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_main": "cea04c5a8eedda08b08b92d56dcde827e5b7e4f5",
+  "source_main": "72aede044eaa6d0997c2ed558d8925a6ae715631",
   "scope": "Dependency inventory, not proof admission; distinct proof routes are not a proof by conjunction",
   "nodes": [
     {
@@ -81,10 +81,11 @@
         "H12_PREFIX",
         "SIGNED_ACTION",
         "H12_REPLAY56",
-        "H12_CLOSURE57"
+        "H12_CLOSURE57",
+        "H12_COMPOSE59"
       ],
       "source": "research/navier_stokes/teorija_polja/findings/CORE-GLOBAL-SYNTHESIS48.md",
-      "claim": "Full uninterrupted 128-cell H1 bootstrap, independently reconstructed full residual/phase and both original donor criteria; latest CI log-derived conditional prefix 273/4=68.25/128."
+      "claim": "Full uninterrupted 128-cell H1 bootstrap, independently reconstructed full residual/phase and both original donor criteria; latest conditional scalar prefix 17529/256 = 68.47265625/128."
     },
     {
       "id": "EXIT71",
@@ -322,6 +323,16 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/H12-CLOSURE57.md",
       "claim": "CI log-derived targeted new support, same budget and 16 parts, 68.25/128 H1 and 67.25 sign; independent scalar/phase/residual and donors not complete."
+    },
+    {
+      "id": "H12_COMPOSE59",
+      "level": "UVJETNO",
+      "depends": [
+        "H12_CLOSURE57",
+        "H12_SHIFT58_REPLAY"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/H12-COMPOSE59.md",
+      "claim": "CI rechecked 3276 scalar inequalities; 256 parts reach 17529/256; SHIFT58 no additional paired gain on CLOSURE57. Full PDE/phase and donors remain open."
     }
   ],
   "priority": [
@@ -338,6 +349,7 @@
     "scale55": 49307744952,
     "quarter56": 49313497482,
     "closure57": 49315335590,
-    "shift58": 49316595482
+    "shift58": 49316595482,
+    "compose59": 49327071170
   }
 }
