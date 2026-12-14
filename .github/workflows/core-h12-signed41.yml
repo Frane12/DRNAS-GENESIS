@@ -1,0 +1,59 @@
+name: CORE H12 SIGNED41 | signed strain and continuous grid
+on:
+  push:
+    branches: [research/core-h12-signed41-20261214]
+    paths:
+      - '.github/workflows/core-h12-signed41.yml'
+      - 'research/navier_stokes/teorija_polja/evidence/CORE-H12-SIGNED41/signed41.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5
+      - name: Integer Fourier and Sylvester controls
+        run: python research/navier_stokes/teorija_polja/evidence/CORE-H12-SIGNED41/signed41.py exact
+  comparison:
+    needs: exact
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {budget: 320, cells: 256, ranking: fixed, grid: 32}
+          - {budget: 320, cells: 256, ranking: fixed, grid: 64}
+          - {budget: 480, cells: 256, ranking: weighted, grid: 32}
+          - {budget: 480, cells: 256, ranking: weighted, grid: 64}
+    name: signed-H12-${{ matrix.budget }}-${{ matrix.grid }}
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5
+      - name: Signed continuous spatial enclosure and full residual
+        run: python research/navier_stokes/teorija_polja/evidence/CORE-H12-SIGNED41/signed41.py ${{ matrix.budget }} ${{ matrix.cells }} ${{ matrix.ranking }} 1 ${{ matrix.grid }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: signed-h12-${{ matrix.budget }}-${{ matrix.grid }}
+          path: |
+            research/navier_stokes/teorija_polja/evidence/CORE-H12-CLOSURE40/h12-*.json
+            research/navier_stokes/teorija_polja/evidence/CORE-H12-SIGNED41/signed41-stats.json
+          if-no-files-found: warn
