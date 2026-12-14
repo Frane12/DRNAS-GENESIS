@@ -1,0 +1,35 @@
+name: RAW-HEAT-WINDOW23 rational full-window audit
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'research/navier_stokes/teorija_polja/evidence/RAW-HEAT-WINDOW23/check.py'
+      - '.github/workflows/raw-heat-window23.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 research/navier_stokes/teorija_polja/evidence/RAW-HEAT-WINDOW23/check.py
+      - run: |
+          python3 - <<'PY'
+          import json,hashlib
+          p='research/navier_stokes/teorija_polja/evidence/RAW-HEAT-WINDOW23/results.json'
+          data=open(p,'rb').read()
+          r=json.loads(data)
+          assert r['distinct_PDE_parameters']==216
+          for name in ('soft','sharp'):
+              s=r[name]
+              assert all(s[k]==v for k,v in dict(trials=216,full_window_bootstrap=76,old_pass=30,new_pass=37,rescued=7,positive_new=25,positive_rescued=3).items())
+          assert hashlib.sha256(data).hexdigest()=='ac67fed3b67424f38fcf80048ca6ee38f7c751f26846ed7c4fc4c35c5cb4291f'
+          print('Verified exact rational full-window decisions and local result hash; T3 only, R3 OPEN.')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raw-heat-window23-results
+          path: research/navier_stokes/teorija_polja/evidence/RAW-HEAT-WINDOW23/results.json
+          retention-days: 30

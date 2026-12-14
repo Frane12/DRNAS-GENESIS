@@ -1,0 +1,100 @@
+{
+  "scope": "Full untruncated T3 PDE sufficient H1 and RAW08 action bounds on one full viscous window, one cyclic shear family, not a holdout; R3 OPEN",
+  "parent": "486fe7986dbf75053fb54ca3736ba4e1449da9f6",
+  "prior_ci": {
+    "run": 49191770015,
+    "job": 151328406472,
+    "status": "success",
+    "log_read": true
+  },
+  "workflow_inventory": 119,
+  "open_prs_inspected": 25,
+  "active_runs": 0,
+  "queued_runs": 0,
+  "parameters": {
+    "A": [
+      0.01,
+      0.1,
+      0.5,
+      1
+    ],
+    "h": [
+      0.0001,
+      0.01,
+      0.05
+    ],
+    "K": [
+      4,
+      8,
+      16
+    ],
+    "k_over_K": [
+      1,
+      1.5,
+      2
+    ],
+    "nu": [
+      0.02,
+      0.08
+    ]
+  },
+  "distinct_parameters": 216,
+  "per_filter": {
+    "bootstrap": 76,
+    "old_pass": 30,
+    "new_pass": 37,
+    "rescued": 7,
+    "positive_new": 25,
+    "positive_rescued": 3,
+    "bootstrap_not_pass": 140,
+    "action_not_pass_after_bootstrap": 39
+  },
+  "example": {
+    "A": 0.01,
+    "h": 0.0001,
+    "K": 4,
+    "k": 4,
+    "nu": 0.02,
+    "T": "25/8",
+    "Z0_over_B0": "1/32",
+    "E0_upper": "19640580829521571/3906250000000000000000",
+    "E1_upper": "12847571071832557411/500000000000000000000000",
+    "old": "966448508214355819669/5000000000000000000000",
+    "soft": "40022660642300603060437/1000000000000000000000000",
+    "sharp": "20700371490368511549687/500000000000000000000000",
+    "residual_modes": 12
+  },
+  "dns": {
+    "runs": [
+      [
+        32,
+        128
+      ],
+      [
+        32,
+        256
+      ],
+      [
+        40,
+        128
+      ]
+    ],
+    "scope": "Floating periodic controls; ramp donor; N48/256 timed out",
+    "max_l2": 0.000001838114117953887,
+    "max_grad": 0.000009250097213772456,
+    "max_operator_difference": 4.9071696518168124e-21,
+    "max_divergence": 2.4473203366854e-24,
+    "absolute_dt_difference": 4.187900827986379e-15,
+    "absolute_space_difference": 6.462226043142684e-17,
+    "sampled_action": 5.169878828456422e-18
+  },
+  "hashes": {
+    "checker_sha256": "a4c0270a45763fb3afbccfb27170cd2ab96a82aa3f9abaa4ff1c986a94f469e1",
+    "results_sha256": "ac67fed3b67424f38fcf80048ca6ee38f7c751f26846ed7c4fc4c35c5cb4291f",
+    "dns_py_sha256": "ac9ca22fa03a93eeb3c9e5ee615aed36a23b41a43be8e50ea4871bd47bf038f2",
+    "dns_json_sha256": "a7950848c3131ad475ed85662f2dde47fe0fae5e53699f67860c570aaa54224f",
+    "local_pdf_sha256": "ef167d86b489560f72282a178e3742b02c617ca3f500ad07653ac0e3542921cd",
+    "local_zip_sha256": "ed92a66826d156c4ace7273f0e791a6188c8101ce05ee1666d0ee2ab88823f7e"
+  },
+  "local_pdf_pages": 502
+}

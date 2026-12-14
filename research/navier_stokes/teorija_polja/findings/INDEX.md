@@ -313,3 +313,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 14.12.2026. · [CORE-COMPOSITE-REFINE20 — uparene 96³/128³ integracije, toplinski ledger i rezidual putanje](CORE-COMPOSITE-REFINE20.md) — dvije pune periodičke integracije, 42 cut-time i 56 trijadnih provjera, šest toplinskih ledgera, 18 novih + 9 kontrolnih projekcijskih usporedbi. R u H^-1 pada 0.175→0.077, ali 128³ spektralni rep ne prolazi; uvjetna ograda pogreške putanje, bez kontinuumskog certifikata. R³ OPEN.
 
 - 14.12.2026. · [RAW-SPECTRAL-TUBE22 — spektralno odabrana ograda potpisanog impulsa](RAW-SPECTRAL-TUBE22.md) — 6000 racionalnih kontrola, 108 punih kratkih T³ PDE prefiksa, 24 dodatna akcijska prolaza na istraživačkom panelu, 30 arhivskih usporedbi i tri nove periodičke kontrole. R³ OPEN.
+
+- 14.12.2026. · [RAW-HEAT-WINDOW23 — puni viskozni prozor](RAW-HEAT-WINDOW23.md) — egzaktna toplinska referenca s nenultim punim rezidualom, 216 parametarskih kombinacija, oba donora 76 H¹ i 37 akcijskih prolaza (30 stari, 7 dodatnih); tri nove periodičke kontrole, najdulji prihvaćeni prozor 3.125. R³ OPEN.
