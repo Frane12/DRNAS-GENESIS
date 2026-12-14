@@ -372,3 +372,7 @@ CLOSURE40 5/5 CI executions completed. Last 480 modes / 512 reference cells (max
 ## 14.12.2026. · RAW-SHELL-NS02 i NS03
 
 [Analiza i graf](findings/RAW-SHELL-NS03.md) · [Provjere](evidence/RAW-SHELL-NS03/review03.json). NS02 3/3 i NS03 6/6 uspješno. Na torusu postoji računalno ograđen protuprimjer obveznom redoslijedu vrhova za posebnu obitelj rješenja. U punim 3D pokusima na 128³ pri jednakim E₀ i ν par vremena za K=8,16 prelazi s (0,41, 0,57) na (1,37, 0,33) promjenom početnog polja. Na K=32 povrat energije osjetljiv je na mrežu. Sljedeći cilj je uniformno ograničiti istodobni pozitivni rad pri prolazu umnoška od 1/10 do 1/5 na visokim skalama. Izvod daje dovoljan uvjet, univerzalni korak ostaje otvoren. H12 i regularnost na R³ otvoreni.
+
+
+## RAW-SHELL-NS04 · 14.12.2026.
+[Exact remote split and conditional passage criterion](findings/RAW-SHELL-NS04.md). 141000 local rational scalar checks, zero failures. Archived field audit and one targeted overlap crossing prefix registered. No proof admission; high-only signed work, H12 and R3 OPEN.

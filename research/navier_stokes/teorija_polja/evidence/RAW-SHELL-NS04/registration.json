@@ -1,0 +1,49 @@
+{
+  "id": "RAW-SHELL-NS04",
+  "source_main": "45cea224f579e5f4751ad847586423641e5cf087",
+  "scope": "Exact remote bound for joint P_K, conditional R3 continuation; separate periodic snapshots and targeted overlap prefix",
+  "local_rational_checks": 141000,
+  "local_failures": 0,
+  "ci_status": "registered_pending_actual_run",
+  "previous_runs": [
+    49376055536,
+    49370531745,
+    49361980749
+  ],
+  "archive_artifacts": [
+    16543386518,
+    16543303021,
+    16545436123
+  ],
+  "archive_K": [
+    8,
+    16,
+    32
+  ],
+  "K0": "1/2",
+  "stress": {
+    "case": "overlap",
+    "nu": 0.003,
+    "T": 0.8,
+    "K": 8,
+    "matrix": [
+      [
+        96,
+        80
+      ],
+      [
+        96,
+        160
+      ],
+      [
+        128,
+        80
+      ]
+    ],
+    "reason": "NS03 stores scalar histories, new split needs actual fields; stop at .8"
+  },
+  "threshold": "limsup high-only signed passage integral < 1/10; OPEN",
+  "global_R3": "OPEN",
+  "H12_full": "OPEN",
+  "proof_admission": false
+}

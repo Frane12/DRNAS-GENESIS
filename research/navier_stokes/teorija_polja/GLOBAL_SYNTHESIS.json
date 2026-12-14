@@ -562,7 +562,7 @@
         "SHELL_NS03_CONTINUATION"
       ],
       "source": "research/navier_stokes/teorija_polja/findings/RAW-SHELL-NS03.md",
-      "claim": "Prove a uniform bound on joint signed work in the passage band. The energy-only lower passage duration is summable. Fixed-scale passages are possible."
+      "claim": "Prove a uniform bound on joint signed work in the passage band. The energy-only lower passage duration is summable. Fixed-scale passages are possible. NS04 isolates vanishing normalized remote action over the entire interval; high-only signed passage work remains open."
     },
     {
       "id": "SHELL_NS03_PERIODIC",
@@ -573,6 +573,27 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/RAW-SHELL-NS03.md",
       "claim": "NS03 6/6. T3 sample peaks at K=8,16 reverse from .41,.57 to 1.37,.33 for equal energy and viscosity. Negative J32 on overlap at N96 disappears at N128 with matched dt=.01. No converged backflow claim or R3 inference."
+    },
+    {
+      "id": "SHELL_NS04_REMOTE",
+      "level": "EGZAKTNO",
+      "depends": [
+        "SHELL_NS03_WORK",
+        "SIGNED_RAMP61",
+        "ENERGY"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/RAW-SHELL-NS04.md",
+      "claim": "Joint test multiplier G is bounded and radially Lipschitz. Floor M>=nu²/(16K) and Q=K0^(3/5)K^(2/5) imply ∫_0^T |J_a|/M→0 by integrable high-gradient tail. No prior uniform critical tail bound."
+    },
+    {
+      "id": "SHELL_NS04_PASSAGE",
+      "level": "UVJETNO",
+      "depends": [
+        "SHELL_NS04_REMOTE",
+        "SHELL_NS03_CONTINUATION"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/RAW-SHELL-NS04.md",
+      "claim": "Uniform limsup signed high-only work minus full viscous credit on passage intervals 1/10<P_K<1/5 <1/10 suffices for continuation. Universal premise OPEN."
     }
   ],
   "priority": [
