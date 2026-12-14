@@ -1,0 +1,72 @@
+{
+  "id": "RAW-SHELL-NS03",
+  "base": "1f916b8f4f5486d61a3ab7a12ea5d919038a9adc",
+  "prior": 49370531745,
+  "description": "Test simultaneous maxima, sign of nonlinear energy transfer and strain resolved along local velocity and vorticity. A signed transfer and a dissipation projection are different observables.",
+  "scope": "T3. Exploratory reverse and overlap examples selected by lower dimensional shear scan. Independent resolution checks on nonzero z perturbation. No blind holdout. Integer enclosures certify only 2D3C examples.",
+  "case_initial": "u=(0.12 cos(3y+2z), a sin(p x), sum b cos(s x+q y)). For integer enclosures replace the first component with 0.",
+  "fields": {
+    "original": {
+      "nu": 0.01,
+      "p": 7,
+      "a": 1,
+      "sqb": [
+        [
+          5,
+          5,
+          2
+        ]
+      ]
+    },
+    "reverse": {
+      "nu": 0.01,
+      "p": 7,
+      "a": 2,
+      "sqb": [
+        [
+          3,
+          2,
+          "12/13"
+        ],
+        [
+          0,
+          7,
+          "5/13"
+        ]
+      ]
+    },
+    "overlap": {
+      "nu": 0.003,
+      "p": 4,
+      "a": 2,
+      "sqb": [
+        [
+          1,
+          7,
+          1
+        ]
+      ]
+    }
+  },
+  "matrix": [
+    "original 128 200",
+    "reverse 96 400",
+    "reverse 128 200",
+    "overlap 96 400",
+    "overlap 128 200"
+  ],
+  "K_pairs": [
+    [
+      8,
+      16
+    ],
+    [
+      16,
+      32
+    ]
+  ],
+  "acceptance": "Separate peak values, ordering, signed gates and time/space sensitivity. Archive all outcomes even if the expected order fails. K32 directional cutoff unresolved. No proof admission.",
+  "T": 2,
+  "CI": "registered",
+  "global_R3": "OPEN"
+}
