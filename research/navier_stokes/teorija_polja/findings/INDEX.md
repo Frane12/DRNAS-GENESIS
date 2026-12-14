@@ -403,3 +403,4 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 
 - 14.12.2026. · [RAW-SHELL-NS04](RAW-SHELL-NS04.md) — egzaktna udaljena ograda; CI 4/4, [audit](../evidence/RAW-SHELL-NS04/log_review04.json).
 - 14.12.2026. · [RAW-SHELL-NS05](RAW-SHELL-NS05.md) — dvostrana spektralna lokalizacija istog potpisanog rada; 32264 egzaktne kontrole i 12 lokalnih dijagnostika; [kod](../evidence/RAW-SHELL-NS05/local_band05.py); preostali kriterij otvoren.
+- 14.12.2026. · [VORTEX-DECAY02](VORTEX-DECAY02.md) — materijalni vrh, tlak i viskoznost, 3D protuprimjer i uvjet na volumenu putanja.

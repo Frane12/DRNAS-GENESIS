@@ -671,6 +671,62 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/RAW-SHELL-NS05.md",
       "claim": "Same NS04 limsup passage premise, replace high-only signed work with band-only work minus full viscous credit; equivalent since normalized L1 error vanishes. Growing annulus not fixed local band; premise remains OPEN."
+    },
+    {
+      "id": "VORTEX_DECAY02_JET",
+      "level": "EGZAKTNO",
+      "depends": [
+        "VORTEX_DECAY01_BUDGET",
+        "GEOMETRY"
+      ],
+      "claim": "D_t^2 omega = -Hess(p) omega plus the viscous terms including the transport commutator. For positive rho, signed relative acceleration includes the square of the direction derivative.",
+      "source": "research/navier_stokes/teorija_polja/findings/VORTEX-DECAY02.md"
+    },
+    {
+      "id": "VORTEX_DECAY02_CONCAVITY",
+      "level": "ODBAČENO",
+      "depends": [
+        "VORTEX_DECAY02_JET"
+      ],
+      "claim": "Universal initial deceleration at a growing spatial vorticity maximum fails on T3. Explicit rational 3D initial data give positive relative acceleration 32550457/343470000 on both leading branches.",
+      "source": "research/navier_stokes/teorija_polja/findings/VORTEX-DECAY02.md"
+    },
+    {
+      "id": "VORTEX_DECAY02_DURATION",
+      "level": "UVJETNO",
+      "depends": [
+        "VORTEX_DECAY02_JET"
+      ],
+      "claim": "A lower bound eta>0 on -rho_ddot/rho^3 along one growing particle yields upper bounds on duration and height until its first stall.",
+      "source": "research/navier_stokes/teorija_polja/findings/VORTEX-DECAY02.md"
+    },
+    {
+      "id": "VORTEX_DECAY02_VOLUME",
+      "level": "UVJETNO",
+      "depends": [
+        "VORTEX_DECAY02_JET"
+      ],
+      "claim": "Exponential volume tail with rate p>3/2 for the normalized trajectory integral B guarantees small L^(3/2) vorticity tail and continuation.",
+      "source": "research/navier_stokes/teorija_polja/findings/VORTEX-DECAY02.md"
+    },
+    {
+      "id": "VORTEX_DECAY02_OPEN",
+      "level": "OTVORENO",
+      "depends": [
+        "VORTEX_DECAY02_VOLUME"
+      ],
+      "claim": "Derive, or falsify, a uniform volume tail from the full pressure and viscosity terms. A finite sample at fixed times cannot prove it.",
+      "source": "research/navier_stokes/teorija_polja/findings/VORTEX-DECAY02.md"
+    },
+    {
+      "id": "VORTEX_DECAY02_PERIODIC",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "VORTEX_DECAY02_DURATION",
+        "VORTEX_DECAY01_PERIODIC"
+      ],
+      "claim": "Seven periodic runs. At the 256-equivalent cutoff local vorticity grew by 12.56% while Z12 fell by 52.21% between .50 and .68. Zero of material growth rate near .67918. All 42 neighboring tracers strengthened over the interval.",
+      "source": "research/navier_stokes/teorija_polja/findings/VORTEX-DECAY02.md"
     }
   ],
   "priority": [
