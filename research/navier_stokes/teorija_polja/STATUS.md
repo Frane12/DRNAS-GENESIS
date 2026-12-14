@@ -400,3 +400,5 @@ CLOSURE40 5/5 CI executions completed. Last 480 modes / 512 reference cells (max
 
 ## RAW-SHELL-NS07 — 14.12.2026.
 [Izvod](findings/RAW-SHELL-NS07.md): egzaktni potpuni kvadrat potpisanog rada i viskozne rezerve; 30.000 racionalnih kontrola, šest kratkih periodičkih evolucija i 90 dijagnostika, max defekt 1.28e−15. Ograda visokih skala ostaje otvorena. NS07 arhivski CI registriran, provjeriti stvarni run; ne ponavljati arhivsku evoluciju. VORTEX-DECAY03 očuvan. H12/EXIT/R³ OPEN.
+
+NS07 završni audit: run 49385156899 SUCCESS; 48 arhivskih dijagnostika, max 1.86e−15, pozitivno 42/48. Izvodi i manifest 6.12R evidentirani. Uniformna ograda OTVORENA.
