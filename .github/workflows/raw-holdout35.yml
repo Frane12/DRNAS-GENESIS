@@ -1,0 +1,32 @@
+name: RAW-HOLDOUT35 low-viscosity targeted support refinement
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'research/navier_stokes/teorija_polja/evidence/RAW-HOLDOUT35/check35.py'
+      - 'research/navier_stokes/teorija_polja/evidence/RAW-HOLDOUT35/support.json'
+      - '.github/workflows/raw-holdout35.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: raw-holdout35-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  targeted:
+    name: refinement-${{ matrix.case }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [H05, H07]
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 research/navier_stokes/teorija_polja/evidence/RAW-HOLDOUT35/check35.py --case ${{ matrix.case }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw-holdout35-${{ matrix.case }}
+          path: research/navier_stokes/teorija_polja/evidence/RAW-HOLDOUT35/result_${{ matrix.case }}.json
+          if-no-files-found: warn
