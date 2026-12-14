@@ -410,3 +410,7 @@ NS07 završni audit: run 49385156899 SUCCESS; 48 arhivskih dijagnostika, max 1.8
 
 ## RAW-SHELL-NS08 — 14.12.2026.
 [Izvod](findings/RAW-SHELL-NS08.md): vremenska projekcija i nužan budžet S≥J²/(4D), egzaktni rastav na vremensku varijancu i ortogonalni gubitak. Lokalno 80.000 Fraction kontrola prošlo; CI tri overlap arhiva registriran. Stvarni S nije dostupan iz spremljenih skalara. R³ OPEN.
+
+## VORTEX-DECAY04 · 14.12.2026.
+
+[Izvod i graf](findings/VORTEX-DECAY04.md) · [Provjere](evidence/VORTEX-DECAY04/audit04.json). Egzaktan periodički primjer dopušta rast vrha uz početni pad volumena na svim regularnim unutarnjim pragovima. U zasebnom pokusu između 0,26 i 0,68 rana skupina slabi za 48,8 %, kasna jača za 74,9 % po geometrijskoj sredini omjera. Nakon 0,68 svih 7.105 kasnih čestica do 0,80 slabi uz pozitivan integral rastezanja. Na R³ izvedena je vremenska nejednakost za ponderirani višak i nužna granica razlika brzine pri mogućem slomu. Opća konačnost integrala ostaje otvorena.
