@@ -182,3 +182,13 @@ ZIP 11 stavki, manifest 10 datoteka i CRC provjereni. Izvorni PROJECTION19 arhiv
 | DRNAS_Lokalna_sinteza_RAW_HEAT_WINDOW23.pdf |10770740|ef167d86b489560f72282a178e3742b02c617ca3f500ad07653ac0e3542921cd|
 | DRNAS_RAW_HEAT_WINDOW23_reprodukcija.zip |1843578|ed92a66826d156c4ace7273f0e791a6188c8101ce05ee1666d0ee2ab88823f7e|
 ZIP 12 stavki, manifest 11 datoteka i CRC provjereni. R³ OPEN.
+
+## RAW-PICARD-WINDOW24 — lokalni djelomični nasljednik 14.12.2026.
+[Znanstveni izvor](findings/RAW-PICARD-WINDOW24.md) · [sažetak](evidence/RAW-PICARD-WINDOW24/summary.json). WINDOW23 502 + 3 = 505 stranica; prethodni tekstovi identični, tri kontrolna rastera identična, tri nove stranice vizualno pregledane. Nije potpuna sinkronizacija paralelnih grana; original 2.6 neizmijenjen. Binarni upload nije izvršen.
+
+| Lokalna datoteka | Bajtovi | SHA256 |
+|---|---:|---|
+| DRNAS_RAW_PICARD_WINDOW24_dodatak.pdf |55245|30afd4bec7592ff380e591ed70199896d8630a8459294a1985cc51ce5e22eaf9|
+| DRNAS_Lokalna_sinteza_RAW_PICARD_WINDOW24.pdf |10824675|693c4922d01f4cf0ce2f13fdc05e85c840b24f5888a69c7a9d7712153c5e8975|
+| DRNAS_RAW_PICARD_WINDOW24_reprodukcija.zip |1119903|f815d7c215263b7ecbddd1b73afbef8fe401d0a76e595ffe247bb584fcca0bcb|
+ZIP 16 stavki, manifest 15 datoteka i CRC provjereni. R³ OPEN.

@@ -1,0 +1,34 @@
+name: RAW-PICARD-WINDOW24 rational full-window audit
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'research/navier_stokes/teorija_polja/evidence/RAW-PICARD-WINDOW24/picard24.py'
+      - '.github/workflows/raw-picard-window24.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONPATH: research/navier_stokes/teorija_polja/evidence/RAW-HEAT-WINDOW23
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 research/navier_stokes/teorija_polja/evidence/RAW-PICARD-WINDOW24/picard24.py
+      - run: |
+          python3 - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          p=Path('research/navier_stokes/teorija_polja/evidence/RAW-PICARD-WINDOW24/picard24_results.json')
+          r=json.loads(p.read_text())
+          expected=dict(n=216,baseline_boot=76,boot=105,baseline_pass=37,passed=84,rescued=47,lost=0,positive_rescued=36,max_A_pass='1')
+          assert r['sharp']==r['soft']==expected
+          assert hashlib.sha256(p.read_bytes()).hexdigest()=='d23e7b5908f082997126dd3a02d96409866243e0f047e527ca5121fe4944d0a0'
+          print('Verified exact rational full-window decisions and local result hash; T3 only, R3 OPEN.')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raw-picard-window24-results
+          path: research/navier_stokes/teorija_polja/evidence/RAW-PICARD-WINDOW24/picard24_results.json
