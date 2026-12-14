@@ -1,0 +1,66 @@
+name: CORE COMPOSITION39 | integrated full NS replay
+on:
+  push:
+    branches: [research/core-composition39-20261214]
+    paths:
+      - '.github/workflows/core-composition39.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  signed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [0, 1, 2, 3, 4, 5]
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy scipy
+      - name: Replay moving clock and nonlinear tail together
+        run: |
+          cd research/navier_stokes/teorija_polja/evidence/RAW-GRAM-MOVING-CLOCK36
+          python check36.py ${{ matrix.case }}
+          cd ../RAW-GRAM-NONLINEAR-TAIL37
+          python check37.py ${{ matrix.case }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: composition39-signed-${{ matrix.case }}
+          path: |
+            research/navier_stokes/teorija_polja/evidence/RAW-GRAM-MOVING-CLOCK36/part*.json
+            research/navier_stokes/teorija_polja/evidence/RAW-GRAM-NONLINEAR-TAIL37/part*.json
+          if-no-files-found: error
+  local:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [H05-192, H12-320, Turn-320-60]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exact relations and instantaneous signed balance
+        run: |
+          python research/navier_stokes/teorija_polja/evidence/RAW-RELATIONS37/identities.py
+          python research/navier_stokes/teorija_polja/evidence/RAW-LOCAL38/rates.py ${{ matrix.case }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: composition39-local-${{ matrix.case }}
+          path: |
+            research/navier_stokes/teorija_polja/evidence/RAW-RELATIONS37/identities.json
+            research/navier_stokes/teorija_polja/evidence/RAW-LOCAL38/${{ matrix.case }}.json
+          if-no-files-found: error

@@ -1,0 +1,40 @@
+name: CORE H12 CLOSURE40 | signed residual and viscosity split
+on:
+  push:
+    branches: [research/core-h12-closure40-20261214]
+    paths:
+      - '.github/workflows/core-h12-closure40.yml'
+      - 'research/navier_stokes/teorija_polja/evidence/CORE-H12-CLOSURE40/closure40.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  h12:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        include:
+          - {budget: 320, cells: 128, ranking: fixed, split: 1}
+          - {budget: 320, cells: 256, ranking: fixed, split: 1}
+          - {budget: 320, cells: 256, ranking: weighted, split: 1}
+          - {budget: 480, cells: 256, ranking: weighted, split: 1}
+          - {budget: 480, cells: 512, ranking: maximum, split: 1}
+    name: H12-${{ matrix.budget }}-${{ matrix.cells }}-${{ matrix.ranking }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Full Fourier residual and continuous comparison
+        run: python research/navier_stokes/teorija_polja/evidence/CORE-H12-CLOSURE40/closure40.py ${{ matrix.budget }} ${{ matrix.cells }} ${{ matrix.ranking }} ${{ matrix.split }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: h12-${{ matrix.budget }}-${{ matrix.cells }}-${{ matrix.ranking }}
+          path: research/navier_stokes/teorija_polja/evidence/CORE-H12-CLOSURE40/h12-*.json
+          if-no-files-found: warn
