@@ -1,0 +1,52 @@
+name: RAW-STRAIN-SEGMENT32 CORE final G2 case
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'research/navier_stokes/teorija_polja/evidence/RAW-STRAIN-SEGMENT32/check32.py'
+      - '.github/workflows/raw-strain-segment32.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: segment31-rational-ledger
+          run-id: 49222965366
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: research/navier_stokes/teorija_polja/evidence/RAW-DYNAMIC-SPLIT31
+      - run: python3 research/navier_stokes/teorija_polja/evidence/RAW-STRAIN-SEGMENT32/check32.py
+      - run: |
+          python3 - <<'PY'
+          import json
+          from fractions import Fraction as F
+          r=json.load(open('research/navier_stokes/teorija_polja/evidence/RAW-STRAIN-SEGMENT32/results32.json'))
+          s=r['stats']
+          assert s['parameters']==48 and s['targeted']==1
+          assert s['old_boot']==47 and s['old_pass']==[47,47]
+          assert s['boot']>=47 and min(s['passed'])>=47
+          for a in r['ledger']:
+              d=a['reference']
+              assert F(d['integrated_strain'])<=F(d['integrated_gradient'])/2+F(1,10**18)
+              for route in a['routes'].values():
+                  for t in (route['moving_pure'],route['moving_split']):
+                      last=F(0)
+                      for c in t['trace']:
+                          assert F(c['incoming'])==last
+                          assert F(c['local'])<F(c['cap']) and F(c['incoming'])<F(c['cap'])
+                          assert F(c['end'])<=F(c['local'])
+                          last=F(c['end'])
+          print('Final G2 matched strain and refinement comparison verified. T3 only, R3 OPEN.')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: segment32-rational-ledger
+          path: research/navier_stokes/teorija_polja/evidence/RAW-STRAIN-SEGMENT32/results32.json
+          if-no-files-found: warn
