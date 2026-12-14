@@ -1,0 +1,46 @@
+name: DRNAS full theory source snapshot 2026-12-14
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'research/navier_stokes/teorija_polja/FULL_REVISION_2026-12-14_sources.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          python3 - <<'PY'
+          import json,hashlib,subprocess,zipfile
+          from pathlib import Path
+          root=Path('research/navier_stokes/teorija_polja')
+          m=json.loads((root/'FULL_REVISION_2026-12-14_sources.json').read_text())
+          head=m['source_commit']; sums=[]
+          with zipfile.ZipFile('DRNAS_frozen_sources_2026-12-14.zip','w',zipfile.ZIP_DEFLATED,compresslevel=6) as z:
+              for e in m['entries']:
+                  p=e['path']
+                  data=subprocess.check_output(['git','show',head+':'+p])
+                  git_hash=hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()
+                  assert git_hash==e['git_blob'] and len(data)==e['bytes'],p
+                  z.writestr(p,data)
+                  sums.append(hashlib.sha256(data).hexdigest()+'  '+p)
+              for p in (root/'FULL_REVISION_2026-12-14.md',root/'FULL_REVISION_2026-12-14_sources.json'):
+                  data=p.read_bytes()
+                  z.writestr(str(p),data)
+                  sums.append(hashlib.sha256(data).hexdigest()+'  '+str(p))
+              z.writestr('SHA256SUMS','\n'.join(sums)+'\n')
+          with zipfile.ZipFile('DRNAS_frozen_sources_2026-12-14.zip') as z:
+              assert z.testzip() is None
+          print('Pinned source commit:',head,'verified blobs:',len(m['entries']),'ZIP SHA256:',hashlib.sha256(Path('DRNAS_frozen_sources_2026-12-14.zip').read_bytes()).hexdigest())
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DRNAS-frozen-theory-sources-2026-12-14
+          path: DRNAS_frozen_sources_2026-12-14.zip
+          if-no-files-found: error
