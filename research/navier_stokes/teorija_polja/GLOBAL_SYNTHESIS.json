@@ -842,6 +842,59 @@
       ],
       "source": "research/navier_stokes/teorija_polja/evidence/RAW-SHELL-NS07/log_review07.json",
       "claim": "NS07 CI success, 16 FT31-J snapshots N96/N128, 48 new diagnoses; max identity 1.86e-15, full derivative 1.89e-15, positive net 42/48, max P .117214. No uniform passage control."
+    },
+    {
+      "id": "DOUBLE_LEDGER01_MASS",
+      "level": "EGZAKTNO",
+      "depends": [
+        "ENERGY",
+        "RAW_SHELL_NS01",
+        "VORTEX_DECAY03_TIME"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DOUBLE-LEDGER01.md",
+      "claim": "Both dyadic telescopes: sum_h hM_h=Z=3 sum_K K² A_K. Finite panels retain explicit positive boundary complements."
+    },
+    {
+      "id": "DOUBLE_LEDGER01_DYNAMICS",
+      "level": "EGZAKTNO",
+      "depends": [
+        "DOUBLE_LEDGER01_MASS",
+        "VORTEX_DECAY03_TIME",
+        "NS"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DOUBLE-LEDGER01.md",
+      "claim": "Separate global sums of signed physical and spectral production equal ∫ω·Sω, both loss sums equal ν||gradω||². Thus the same enstrophy equation; no pointwise or modal equivalence."
+    },
+    {
+      "id": "DOUBLE_LEDGER01_MATRIX",
+      "level": "EGZAKTNO",
+      "depends": [
+        "DOUBLE_LEDGER01_MASS",
+        "GEOMETRY"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DOUBLE-LEDGER01.md",
+      "claim": "Nonnegative C_hK=ν∫θ_h|R_Kω|² allocates the same global kinetic dissipation. Physical marginal has exact commutator; not local strain dissipation."
+    },
+    {
+      "id": "DOUBLE_LEDGER01_PRICE",
+      "level": "EGZAKTNO",
+      "depends": [
+        "DOUBLE_LEDGER01_MASS",
+        "SHELL_NS03_WORK"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DOUBLE-LEDGER01.md",
+      "claim": "ν³ sum_K K∫P_K≤2ΔE/(3γ); exactly 2ν³ sum_K K∫(m_(νK²)+sqrt(2)m_(2νK²))=ΔE. Same budget, finite weighted cost does not exclude unlimited scales."
+    },
+    {
+      "id": "DOUBLE_LEDGER01_BRIDGE",
+      "level": "UVJETNO",
+      "depends": [
+        "DOUBLE_LEDGER01_PRICE",
+        "VORTEX_DECAY03_ENDPOINT",
+        "SHELL_NS07_FORCE"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DOUBLE-LEDGER01.md",
+      "claim": "Finite-periodic-volume critical vorticity-tail bridge; existing physical and spectral continuation conditions remain distinct. Uniform critical concentration OPEN."
     }
   ],
   "priority": [

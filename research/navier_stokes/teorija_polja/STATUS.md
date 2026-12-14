@@ -402,3 +402,7 @@ CLOSURE40 5/5 CI executions completed. Last 480 modes / 512 reference cells (max
 [Izvod](findings/RAW-SHELL-NS07.md): egzaktni potpuni kvadrat potpisanog rada i viskozne rezerve; 30.000 racionalnih kontrola, šest kratkih periodičkih evolucija i 90 dijagnostika, max defekt 1.28e−15. Ograda visokih skala ostaje otvorena. NS07 arhivski CI registriran, provjeriti stvarni run; ne ponavljati arhivsku evoluciju. VORTEX-DECAY03 očuvan. H12/EXIT/R³ OPEN.
 
 NS07 završni audit: run 49385156899 SUCCESS; 48 arhivskih dijagnostika, max 1.86e−15, pozitivno 42/48. Izvodi i manifest 6.12R evidentirani. Uniformna ograda OTVORENA.
+
+
+## DOUBLE-LEDGER01 · 14.12.2026.
+[Joint physical and spectral dynamics](findings/DOUBLE-LEDGER01.md). Exact double telescope, separate production and viscous loss sums, positive allocation with local commutator; weighted renewal cost. 27007 local rational checks, six synthetic states, final identity 1.78e-15 and matrix 5.55e-17. Archived CI registered, no new DNS. Uniform critical premise OPEN.
