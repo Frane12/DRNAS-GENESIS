@@ -1,0 +1,39 @@
+name: CORE H12 SHIFT58 | paired rational residual absorption
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'research/navier_stokes/teorija_polja/evidence/H12-SHIFT58/*.py'
+      - '.github/workflows/core-h12-shift58.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exact rational regression and paired archived replay
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python research/challenges/ns_global_synthesis.py --stage before --out synthesis-before.json
+          python research/navier_stokes/teorija_polja/evidence/H12-SHIFT58/check58.py | tee rational58.txt
+          gh api repos/${{ github.repository }}/actions/artifacts/16743435000/zip > audit49_16743435000.zip
+          python research/navier_stokes/teorija_polja/evidence/H12-SHIFT58/replay58.py audit49_16743435000.zip
+          python research/challenges/ns_global_synthesis.py --stage after --out synthesis-after.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: h12-shift58-paired-replay
+          path: |
+            rational58.txt
+            research/navier_stokes/teorija_polja/evidence/H12-SHIFT58/replay58.json
+            synthesis-before.json
+            synthesis-after.json

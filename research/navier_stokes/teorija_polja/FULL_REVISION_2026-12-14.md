@@ -72,3 +72,7 @@ Naknadni [FOCUS47](findings/CORE-H12-FOCUS47.md) (commit 2d6a0d6): lokalni uvjet
 
 ### 14.12.2026. · H12 completion and generalization protocol / CLOSURE57
 [Protocol](H12_COMPLETION_PROTOCOL.md) · [targeted worker](evidence/H12-CLOSURE57/worker57.py). Priority H12_FULL, then mechanism isolation/generalization and frozen independent tests; R³ obligations remain parallel OPEN. One fixed 6144-mode candidate, retain 1024 early pairs and rank 448 late pairs over cells 47–66; original rank and reference pinned, no repeated 96³ DNS, no guard increase or altered donor threshold. Registered CI, outcome not yet verified. No new PDF, no proof admission.
+
+
+### 14.12.2026. · H12-SHIFT58 — zajednička apsorpcija reziduala i viskoznosti
+[Izvod](findings/H12-SHIFT58.md) · [racionalna provjera](evidence/H12-SHIFT58/check58.py) · [upareni replay](evidence/H12-SHIFT58/replay58.py). Egzaktno Q*=min_{0≤θ≤1}[(1−θ)r1R+θ Lr0A+θ²r0²/(4η)]≤r1R, iz pomaknutog Laplaciana i jedne raspodjele ν. Lokalno 12000 racionalnih nejednakosti, 0 kršenja, 4221 stroga poboljšanja u 6000 apstraktnih slučajeva. H12 archived paired CI registriran, bez tvrdnje rezultata ili nove DNS; 66/128 zadnji uvjetni prefiks, puni donori i R³ OPEN. Paralelni CLOSURE57 run 49315335590 mijenja potporu, a SHIFT58 skalarni prijenos. PDF 6.7 ostaje prethodni verificirani manifest; nema nove binarne verzije pri ovom upisu.
