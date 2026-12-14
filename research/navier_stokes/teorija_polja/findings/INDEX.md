@@ -341,3 +341,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 2026-12-14 — HOLDOUT33 frozen protocol: 2/12 H¹ and signed action passes per donor; 10 bootstrap failures. [CI](https://github.com/Frane12/DRNAS-GENESIS/actions/runs/49225169828), see STATUS.md; no proof admission.
 
 - 2026-12-14 — [RAW-HOLDOUT34](RAW-HOLDOUT34.md): verified HOLDOUT33 archive structure, 1050 cell traces, floating full-output residual localization and targeted H02/H03 support enrichment; exact rational follow-up pending. Original 2/12 preserved; R³ OPEN.
+
+- 14.12.2026. · [RAW-GRAM-TRIAD33 — kontinuirana prosječna Gramova težina i ciklička helička poništenja](RAW-GRAM-TRIAD33.md) — egzaktni parni θ(min) filtar, Vandermondeov faktor, ograda 9pW_r kroz prijelazni pojas i uniformni nužni prosječni first-hit izvor bez naknadnog izbora reza. Osam periodičkih konfiguracija, 160.000 geometrijskih i 1.703.232 dijagnostičkih heličkih evaluacija; 816 dinamičkih panela. Rubni trijadni izvori ostaju, R³ OPEN. [Kod](../evidence/RAW-GRAM-TRIAD33/check33.py) · [sažeci svih slučajeva](../evidence/RAW-GRAM-TRIAD33/summary.json).
