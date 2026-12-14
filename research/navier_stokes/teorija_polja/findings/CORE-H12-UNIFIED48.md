@@ -1,0 +1,17 @@
+# H12 UNIFIED48 — completed comparison and phase capacity correction
+14.12.2026. Research record from actual CI job logs; targeted periodic T³, conditional comparison only, not a new independent full residual audit or proof admission.
+
+## Frozen comparison
+Same H12 seed 417150, five conjugate pairs, K=6, ν=1/200, amplitude 2/25, T=50/9, cell h=25/576. No reset. Support chosen from the original early 3200-mode ranking over cells 35–46. [UNIFIED48](https://github.com/Frane12/DRNAS-GENESIS/actions/runs/49262904655), commit 8788a0f7a513909ef45481d242a557d3fc1674f3: ranking and 4096/32 completed, 5120 and 6144 jobs failed in phase.estimate at cell 2 (ArithmeticError:1), not a failure of a mathematical inequality. [Correction](https://github.com/Frane12/DRNAS-GENESIS/commit/1f98b388d81363e0680b3d82225e2a05ede5d031) raised the cube input count limit to 6144 and expanded the rounding enclosure using m=max(4096,number of rows), delta=(L−1)(2^41+2m)+L(2m+2N³), L=(1+2/T_int)^21. Kept other guards and checked the strict amplitude cap. [PHASE FIX run](https://github.com/Frane12/DRNAS-GENESIS/actions/runs/49265414908) completed 3/3 including synthetic capacity regression and both failed configurations, with identical ranking SHA256 bcaf91f87b3e17e804910de081482b2421784ac519428d83582441ce30ddd2a7. Regression checks passed for 4096/5120/6144; four guard tests passed. This is not a full PDE audit.
+
+| Support / substeps | H¹ prefix /128 | Z′<0 prefix /128 | First failed H¹ cell,substep | First nonnegative sign-bound cell,substep |
+|---|---:|---:|---|---|
+| FOCUS47 4096/16 | 879/16 | 867/16 | 55,16 | 55,4 |
+| UNIFIED48 4096/32 | 881/16 | 1737/32 | 56,3 | 55,10 |
+| PHASE FIX 5120/16 | 471/8 | 929/16 | 59,15 | 59,2 |
+| PHASE FIX 6144/16 | 1053/16 | 519/8 | 66,14 | 65,15 |
+
+The best reported conditional comparison covers 51.416015625% of the frozen horizon, t=2925/1024, with negative enstrophy derivative bound to t=4325/1536. At 6144 support, r1 ratios to the 3200 reference over cells 35–46 range .3382700767–.3692194870 (63.08–66.17% smaller). At cell 54 b=.029979864926713277 versus .08697226956585706 for 4096/32 (different supports and substeps; descriptive comparison only). Prefix length increases 19.7952% relative to FOCUS47; temporal doubling alone extends 0.125 original cells. A nonnegative upper bound is not evidence that the actual derivative becomes nonnegative. CI result JSON reported SHA256: 4096/32 a666c127c2f64015af332f04c6110002d48d811a3beb2adbe88a31f36635ff5c; 5120/16 f7c9b95232349b72b1f37d5304bba71eca8d6d426a52a5cdee867e564af7a4da; 6144/16 96c7c7f76be2250b6b5991a1b43273cbf46fbe62b01c457782458b4298da05b6. These are log-reported digests, not independently downloaded/rehashed in this review.
+
+## Implication and next decision
+Prioritize audit of the enlarged phase enclosure and archived residual/endpoint chains, then inspect the carried H¹ error and sign budget near cells 64–66, with particular attention to residual reductions versus nonlinear comparison growth. Do not extrapolate a linear trend in support count to a full certificate. Consider spectral error splitting or larger exact support only with safe arithmetic and resource bounds. No terminal donor scores, H12 full OPEN, global R³ OPEN, original holdout 2/12 and targeted full 6/12 unchanged. No new PDF edition or admission. Earlier audited FOCUS47 evidence remains [GLOBAL SYNTHESIS48](CORE-GLOBAL-SYNTHESIS48.md). VORTEX-EXPOSURE44 also completed in CI, but its scientific outcome is not assessed here.

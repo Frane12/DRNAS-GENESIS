@@ -367,3 +367,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 14.12.2026. · [CORE-VORTEX-EXPOSURE44](CORE-VORTEX-EXPOSURE44.md) — egzaktna lokalna bilanca koncentracije i potpisani ponderirani izvor, povezan s PERTURB43 i orchestratorom #93; predeklarirano profinjenje 96³, 96³ fine dt, 128³. CI rezultati nisu još prihvaćeni; R³ OPEN.
 
 - [CORE-GLOBAL-SYNTHESIS48](CORE-GLOBAL-SYNTHESIS48.md) — 14.12.2026., R³ projected strain, conditional H¹ adapter, FOCUS47 scalar audit. Global R³ OPEN.
+
+- [CORE H12 UNIFIED48 / PHASE FIX](CORE-H12-UNIFIED48.md) — reported conditional H¹ prefix 1053/16 of 128, H12 and R³ open; independent full residual audit pending.
