@@ -309,3 +309,7 @@ CLOSURE40 5/5 CI executions completed. Last 480 modes / 512 reference cells (max
 
 ### 14.12.2026. · SCALE-PRODUCT55 / 6.6
 [Izvod](findings/SCALE-PRODUCT55.md) · [reprodukcija](evidence/SCALE-PRODUCT55/check55.py) · [sažetak](evidence/SCALE-PRODUCT55/summary.json) · [PDF manifest](SCALE_PRODUCT55_PDF_MANIFEST.json). UVJETNO: M_{4^n k0}≤P_n[M_{k0}+2G_{0,≥2k0}/(k0ν²)], P_n→0 na obje parnosti dovoljan za nastavak. Strogo slabiji kriterij od pojedinačne uniformne kontrakcije na razini rekurzije; univerzalna premisa OPEN. 60000 racionalnih kontrola. HELICAL54 2/2 success, 4 ZIP SHA/CRC, 74 stanja i 666 skalarnih provjera; temporal 1.164552e−9 relativno, sampled H12 prostor/vrijeme/rub PASS, puni certifikat 1053/16 od 128 nepromijenjen. WideA/B ne prolaze. Lokalni PDF 1253 str., 1250 roditeljskih tekstova očuvano. Binarni upload nije izvršen. R³ OPEN.
+
+
+### 14.12.2026. · SCALE-PRODUCT55 CI confirmed
+[Run 49307744952](https://github.com/Frane12/DRNAS-GENESIS/actions/runs/49307744952) / job 151716674343 SUCCESS on d27dea378c5f4c1ac16eba871136c367dd14535a. Log confirms 60000 rational assertions, defect 0; GLOBAL_SYNTHESIS before/after 28 nodes, R³ OTVORENO. Artifact 16762742070, log ZIP SHA256 6f70f63d91c2edd999e2fe0245b7964099ed1705ccccb69af2a44587499bb936. Code blob equal local 35f415fe4f04d9d6c15c41cb0e8b7bcea4f0c8d5. New job is rational regression only; do not duplicate HELICAL54. Next: cumulative signed scale action for arbitrary data and H12 full-residual cells 64–66; wideA/B retain failed screens. No proof admission or binary upload.
