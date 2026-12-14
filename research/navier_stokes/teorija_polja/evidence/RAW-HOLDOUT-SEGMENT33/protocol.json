@@ -1,0 +1,121 @@
+{
+  "scope": "New deterministic holdout; seeds and protocol fixed before execution; no external blinding; normalized T3",
+  "cases": [
+    {
+      "id": "H01",
+      "seed": 330041,
+      "pairs": 3,
+      "K": 4,
+      "nu": "1/50",
+      "amplitude": "1/25"
+    },
+    {
+      "id": "H02",
+      "seed": 337960,
+      "pairs": 4,
+      "K": 6,
+      "nu": "1/50",
+      "amplitude": "2/25"
+    },
+    {
+      "id": "H03",
+      "seed": 345879,
+      "pairs": 5,
+      "K": 4,
+      "nu": "1/50",
+      "amplitude": "1/25"
+    },
+    {
+      "id": "H04",
+      "seed": 353798,
+      "pairs": 3,
+      "K": 6,
+      "nu": "1/50",
+      "amplitude": "2/25"
+    },
+    {
+      "id": "H05",
+      "seed": 361717,
+      "pairs": 4,
+      "K": 4,
+      "nu": "1/100",
+      "amplitude": "1/25"
+    },
+    {
+      "id": "H06",
+      "seed": 369636,
+      "pairs": 5,
+      "K": 6,
+      "nu": "1/100",
+      "amplitude": "2/25"
+    },
+    {
+      "id": "H07",
+      "seed": 377555,
+      "pairs": 3,
+      "K": 4,
+      "nu": "1/100",
+      "amplitude": "1/25"
+    },
+    {
+      "id": "H08",
+      "seed": 385474,
+      "pairs": 4,
+      "K": 6,
+      "nu": "1/100",
+      "amplitude": "2/25"
+    },
+    {
+      "id": "H09",
+      "seed": 393393,
+      "pairs": 5,
+      "K": 4,
+      "nu": "1/200",
+      "amplitude": "1/25"
+    },
+    {
+      "id": "H10",
+      "seed": 401312,
+      "pairs": 3,
+      "K": 6,
+      "nu": "1/200",
+      "amplitude": "2/25"
+    },
+    {
+      "id": "H11",
+      "seed": 409231,
+      "pairs": 4,
+      "K": 4,
+      "nu": "1/200",
+      "amplitude": "1/25"
+    },
+    {
+      "id": "H12",
+      "seed": 417150,
+      "pairs": 5,
+      "K": 6,
+      "nu": "1/200",
+      "amplitude": "2/25"
+    }
+  ],
+  "window": "T=1/(nu*K*K)",
+  "initial": "Seeded random wavevectors, independently randomized real and imaginary transverse polarizations; one low pair, remaining high pairs",
+  "threshold": "29/250",
+  "rounding_scale": "9000000000000000000",
+  "methods": [
+    "SEGMENT31 moving pure with strain",
+    "SEGMENT31 moving spectral with strain"
+  ],
+  "budget": [
+    {
+      "cells": 64,
+      "initial_extra_pairs": 16
+    },
+    {
+      "cells": 128,
+      "additional_pairs": 16
+    }
+  ],
+  "acceptance": "Strict whole-cell H1 bootstrap; separate sharp and ramp action pass; all output modes retained in PDE residual; record every failed or successful case. No modification of acceptance thresholds or test panel after observing results.",
+  "limitations": "Not a statistically independent sample from arbitrary initial data; no global or R3 claim."
+}
