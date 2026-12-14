@@ -237,3 +237,6 @@ GND09-R kontrolna točka: [PR #359](https://github.com/Frane12/DRNAS-GENESIS/pul
 
 ### 2026-12-14 RAW-ERROR-HEAT32
 Conditional full NS high-output error estimate; 28 inherited certified paths, 196 tail bounds, 56 action checks (54 pass unchanged), 7 archived fields, no new DNS. Relative donor/global continuation open. Parallel STRAIN32 reports 48/48 selected panel; HOLDOUT33 active run 49225169828; not independently replayed. See findings/RAW-ERROR-HEAT32.md and evidence/RAW-ERROR-HEAT32/summary.json. EXIT63 binary and historical chains pending.
+
+### 2026-12-14 HOLDOUT33 — independent protocol outcome, negative result retained
+Run 49225169828, aggregate job 151436708555, artifact 16722746421. All 12 predeclared cases executed, none missing; H¹ bootstrap and both signed action tests pass only H01 and H04 (2/12 each). By viscosity ν=.02:2/4, ν=.01:0/4, ν=.005:0/4. All other cases fail the bootstrap before action certification; CI SUCCESS means complete execution, not certificate success. Log verified, artifacts not independently replayed. Do not mix this panel with selected STRAIN32 48/48. Prioritize bootstrap loss diagnostics, preserve frozen protocol; no universal R³ claim.
