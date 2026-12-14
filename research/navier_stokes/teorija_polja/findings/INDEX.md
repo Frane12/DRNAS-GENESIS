@@ -374,3 +374,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 
 
 - 14.12.2026. · [RAW-MODAL-RADIAL-HELICAL50](RAW-MODAL-RADIAL-HELICAL50.md) — egzaktni modalni i radijalni rastav, potpisani kritični rad, helični cross-harmonic minimum i uvjet manjinske enstrofije. 4000 ponovljenih racionalnih kontrola, lokalni periodički paneli, šest identičnih izvornih skripti, [sažetak](../evidence/RAW-MODAL-RADIAL-HELICAL50/summary.json). R³ OPEN; native CORE NOT_RUN.
+
+- 14.12.2026. · [HELICAL-H12-51](../evidence/RAW-HELICAL-H12-51/README.md) — exact sector-resolved bound K_pair ≤ K_h, 14641 scalar integer checks; preregistered H12 and wide-band sampled panel. CI pending, R³ OPEN.

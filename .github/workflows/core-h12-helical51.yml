@@ -1,0 +1,92 @@
+name: CORE H12 HELICAL51 | signed nonlinear mechanism and wide-band holdout
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'research/navier_stokes/teorija_polja/evidence/RAW-HELICAL-H12-51/*.py'
+      - '.github/workflows/core-h12-helical51.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  frozen-input:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: '1f98b388d81363e0680b3d82225e2a05ede5d031'
+          path: frozen-h12
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python research/navier_stokes/teorija_polja/evidence/RAW-HELICAL-H12-51/export_h12.py frozen-h12 h12-initial.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frozen-h12-initial
+          path: h12-initial.json
+          if-no-files-found: error
+  replay:
+    needs: frozen-input
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {case: H12, n: 48, refine: 1}
+          - {case: H12, n: 64, refine: 1}
+          - {case: H12, n: 48, refine: 2}
+          - {case: wideA, n: 32, refine: 1}
+          - {case: wideA, n: 48, refine: 1}
+          - {case: wideA, n: 32, refine: 2}
+          - {case: wideB, n: 32, refine: 1}
+          - {case: wideB, n: 48, refine: 1}
+          - {case: wideB, n: 32, refine: 2}
+    name: helical51-${{ matrix.case }}-${{ matrix.n }}-${{ matrix.refine }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: frozen-h12-initial
+          path: input
+      - run: python research/navier_stokes/teorija_polja/evidence/RAW-HELICAL-H12-51/audit51.py --case ${{ matrix.case }} --n ${{ matrix.n }} --refine ${{ matrix.refine }} --input input/h12-initial.json --out result-${{ matrix.case }}-${{ matrix.n }}-${{ matrix.refine }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: helical51-${{ matrix.case }}-${{ matrix.n }}-${{ matrix.refine }}
+          path: result-*.json
+          if-no-files-found: error
+  compare:
+    needs: replay
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: helical51-*
+          path: results
+      - run: python research/navier_stokes/teorija_polja/evidence/RAW-HELICAL-H12-51/compare51.py results
+      - uses: actions/upload-artifact@v4
+        with:
+          name: comparison51
+          path: comparison51.json
+          if-no-files-found: error
