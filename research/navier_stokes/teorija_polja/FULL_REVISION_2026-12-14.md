@@ -60,3 +60,7 @@ Naknadni [FOCUS47](findings/CORE-H12-FOCUS47.md) (commit 2d6a0d6): lokalni uvjet
 
 ### 14.12.2026. · SCALE-PRODUCT55 / 6.6
 [Izvod](findings/SCALE-PRODUCT55.md) · [reprodukcija](evidence/SCALE-PRODUCT55/check55.py) · [sažetak](evidence/SCALE-PRODUCT55/summary.json) · [PDF manifest](SCALE_PRODUCT55_PDF_MANIFEST.json). UVJETNO: M_{4^n k0}≤P_n[M_{k0}+2G_{0,≥2k0}/(k0ν²)], P_n→0 na obje parnosti dovoljan za nastavak. Strogo slabiji kriterij od pojedinačne uniformne kontrakcije na razini rekurzije; univerzalna premisa OPEN. 60000 racionalnih kontrola. HELICAL54 2/2 success, 4 ZIP SHA/CRC, 74 stanja i 666 skalarnih provjera; temporal 1.164552e−9 relativno, sampled H12 prostor/vrijeme/rub PASS, puni certifikat 1053/16 od 128 nepromijenjen. WideA/B ne prolaze. Lokalni PDF 1253 str., 1250 roditeljskih tekstova očuvano. Binarni upload nije izvršen. R³ OPEN.
+
+
+### 14.12.2026. · QUARTER-POOL56 / H12-REPLAY56
+[Izvod](findings/QUARTER-POOL56.md) · [racionalna provjera](evidence/QUARTER-POOL56/check56.py) · [replay](evidence/QUARTER-POOL56/replay56.py) · [sažetak](evidence/QUARTER-POOL56/summary.json). Uvjetni R³ kriterij na jednoj 4-adic podsekvenci C4=960π²/121; 48000 intervala, +31.04% prema C2/2. H12 3159 racionalnih kontrola, bez kršenja, s arhiviranim premisama; 256 podkoraka kroz cijelu ćeliju 66, bez resetiranja; 66/128, signed 16621/256. Puni rezidual, oba donora i opća R³ regularnost OPEN. Nova CI registracija jeftinog replaya, ne DNS. Bez duplikata HELICAL54.

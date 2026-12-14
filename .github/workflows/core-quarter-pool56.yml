@@ -1,0 +1,39 @@
+name: CORE QUARTER-POOL56 | rational tail gate and archived H12 replay
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'research/navier_stokes/teorija_polja/evidence/QUARTER-POOL56/*.py'
+      - '.github/workflows/core-quarter-pool56.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  rational-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify quarter-adic continuum coefficient
+        run: |
+          python research/challenges/ns_global_synthesis.py --stage before --out synthesis-before.json
+          python research/navier_stokes/teorija_polja/evidence/QUARTER-POOL56/check56.py | tee rational56.json
+      - name: Reuse immutable H12 archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/${{ github.repository }}/actions/artifacts/16743435000/zip > audit49_16743435000.zip
+          python research/navier_stokes/teorija_polja/evidence/QUARTER-POOL56/replay56.py audit49_16743435000.zip
+          python research/challenges/ns_global_synthesis.py --stage after --out synthesis-after.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: quarter56-rational-replay
+          path: |
+            rational56.json
+            research/navier_stokes/teorija_polja/evidence/QUARTER-POOL56/h12_replay56.json
+            synthesis-before.json
+            synthesis-after.json

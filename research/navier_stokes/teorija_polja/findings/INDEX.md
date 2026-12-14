@@ -382,3 +382,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 14.12.2026. · [FOURIER-MOMENT54](FOURIER-MOMENT54.md) — egzaktna momentna ograda, sigurni R³ rok 18 za posebni ulaz; neovisni HELICAL52 arhivski audit. [Kod](../evidence/FOURIER-MOMENT54/check54.py). Global R³ OPEN.
 
 - 14.12.2026. · [SCALE-PRODUCT55](SCALE-PRODUCT55.md) — kumulativni potpisani kriterij, zajednički početni H¹ budžet, HELICAL54 vremenski prolaz H12. [Kod](../evidence/SCALE-PRODUCT55/check55.py) · [sažetak](../evidence/SCALE-PRODUCT55/summary.json). Univerzalna premisa i puni H12 OPEN.
+
+- 14.12.2026. · [QUARTER-POOL56 / H12-REPLAY56](QUARTER-POOL56.md) — jedna podsekvenca, direktni pooled prag, 48000 racionalnih intervala; H12 uvjetni prefiks 66/128, 3159 rechecks. R³ OPEN.
