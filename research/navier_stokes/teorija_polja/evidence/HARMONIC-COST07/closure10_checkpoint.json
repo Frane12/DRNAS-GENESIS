@@ -1236,5 +1236,125 @@
     },
     "decision": "Same P0; alternative sufficient record-volume density condition, test signed pressure and Q²/Y on same record trajectories, do not impose monotone V or create new campaign.",
     "global_R3": "OPEN"
+  },
+  "record_log_638R": {
+    "source_main": "2dc1ec93f796b9de0c6da7f276b0750e6150a109",
+    "scope": "Exact Jensen/Fubini + exact periodic negative control + authenticated diagnostic replay; no new DNS",
+    "algebra": {
+      "rational_AMGM": 10000,
+      "violations": 0,
+      "Cstar_over_CS6": "823543/1048576",
+      "initial_logV_rate_plus": "-308326149/1253540050",
+      "initial_logV_rate_minus": "319893051/1253540050",
+      "audit_code_sha256": "1511f1f9742a8d9442ce9a40415101ccac82215155e3865b651961fadcf1a9df",
+      "audit_json_sha256": "ffdfc4a32b4d48f6c22b7aea083b1c37e53cc874470971082e9c4683429b1caf"
+    },
+    "replay": {
+      "new_authenticated_artifact_ids": [
+        16920737416,
+        16919776218,
+        16922562688,
+        16920743103,
+        16924295378,
+        16922077955
+      ],
+      "nodes": 774,
+      "record_blocks_sampled": 4,
+      "not_reached": 14,
+      "continuous_certificates": 0,
+      "max_Fubini_defect": 1.3877787807814457e-17,
+      "max_Jensen_defect": 0,
+      "max_record_energy_residual": 9.524399915000759e-7,
+      "max_integrated_terms_defect": 1.1102230246251565e-16,
+      "max_identity_defect": 2.220446049250313e-15,
+      "max_volume_balance_error": 0.000016487086212935154,
+      "max_Q_balance_error": 0.000016548083468848063,
+      "max_sample_energy_residual": 0.0000026746123886756124,
+      "code_sha256": "c2d3ff830ee5d1e325b2ddf1c0a90a3d03623885b1206d847601de420e91f191",
+      "json_sha256": "175d798e951117ea080a1ca32347b6cef7f69dca40b40b3e7e266cdcf9f16dab",
+      "Re480_N128_L01": {
+        "energy_loss": 0.008954654502752124,
+        "dissipation_sampled": 0.008954706983458448,
+        "Abar": -0.18566780104341668
+      }
+    },
+    "runs": {
+      "volume_balance19": {
+        "run": 49616908047,
+        "status": "4/4 SUCCESS at audit",
+        "new_artifacts": [
+          16920737416,
+          16919776218
+        ]
+      },
+      "pressure_reversal20": {
+        "run": 49620731333,
+        "status": "2/4 SUCCESS; 2 active at audit",
+        "new_artifacts": [
+          16922562688,
+          16920743103
+        ]
+      },
+      "pressure_excess20": {
+        "run": 49624882051,
+        "status": "2/4 SUCCESS; 2 active at audit",
+        "new_artifacts": [
+          16924295378,
+          16922077955
+        ]
+      },
+      "arbitrary_reversal21": {
+        "run": 49631699348,
+        "status": "3/30 SUCCESS; 6 active, 21 queued at audit",
+        "new_artifacts": []
+      }
+    },
+    "pr433": {
+      "run": 49502512752,
+      "windows": 4,
+      "max_signed_sum_defect": 4.163336342344337e-17,
+      "max_endpoint_defect": 1.4708167059285238e-7
+    },
+    "raw08": {
+      "new_q_windows_tested": 0,
+      "new_q_violations": null,
+      "new_continuous_certificates": 0
+    },
+    "source_index": [
+      "both 2.6 Library excerpts",
+      "6.37R parent",
+      "HARMONIC-COST07",
+      "GLOBAL_SYNTHESIS",
+      "DOCUMENTS",
+      "closure10_checkpoint",
+      "EXIT63_PENDING",
+      "12 open PRs",
+      "10 recent commits",
+      "two new workflows",
+      "five relevant runs",
+      "six new authenticated ZIPs",
+      "two retained PR433 ZIPs"
+    ],
+    "missing": [
+      "full EXIT 2.03/2.22 certificates",
+      "11 Dec plan PDF",
+      "exhaustive earlier conversations",
+      "new full fields and independent dt refinement",
+      "native direct dispatch",
+      "remote binary transfer"
+    ],
+    "pdf": {
+      "version": "6.38R",
+      "pages": 1351,
+      "toc_entries": 514,
+      "attachments": 19,
+      "sha256": "9fd90ac81a5521c003c43fa9a188c731f676eda3bfc8253486076e36d3db228e",
+      "parent_sha256": "93c4990fa22535907b5cfcaccb83764182af9e2d5615e7d3e688a7cb56b1af1c",
+      "supplement_sha256": "a762b6eb5ba2999c0d8fbcf903334affdfdd511d9a6aacc3e716e6638b8b34f4",
+      "zip_sha256": "bc3736bf3b13e5dfd48ffd1436bb571a9bd88b2b4820f29a71891ff1f74862c2",
+      "remote_binary_uploaded": false
+    },
+    "decision": "Same P0; weighted signed pressure or existing high shear. No monotonic V and no duplicate.",
+    "global_R3": "OPEN"
   }
 }
