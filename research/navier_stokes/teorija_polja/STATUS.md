@@ -501,3 +501,5 @@ STRESS-ANGULAR03 CI 49444163294 SUCCESS, log and digest metadata reviewed. [Izvo
 
 ## EXIT-WINDOW02 / 15.12.2026.
 EXIT-WINDOW01 CI 49452381439 SUCCESS; 9000 Fraction, 15 radial checks. [Izvod](findings/EXIT-WINDOW02.md): squared relative energy and tensor residual, optimized Young parameter; half the preceding weighted threshold in the zero-residual case. 12000 exact checks, 36 full T³ RHS diagnostics, 16 scalar optimizer checks, max energy defect 3.6603e−16. No new DNS or R³ certificate. [6.20R PDF manifest](EXIT_WINDOW02_PDF_MANIFEST.json), binaries local only. CI registered. H12, FT31-I, EXIT_R3, uniform signed action and global R³ OPEN. [Checkpoint](evidence/EXIT-WINDOW02/checkpoint.json).
+
+EXIT-WINDOW02 CI 49459591045 SUCCESS; independently downloaded ZIP SHA/CRC PASS, result JSON byte-identical to local, exact counts and defects unchanged. Remote worker blob differs from local, code byte identity unresolved and recorded. No further PDF version, no proof admission. R³ OPEN.

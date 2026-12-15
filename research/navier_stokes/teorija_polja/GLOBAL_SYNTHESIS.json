@@ -1771,6 +1771,15 @@
       ],
       "source": "research/navier_stokes/teorija_polja/evidence/EXIT-WINDOW02/local_summary.json",
       "claim": "12000 Fraction regressions, 36 instantaneous T3 full RHS diagnostics on 12 field/viscosity pairs, 16 optimizer checks; max energy identity defect 3.6603e−16. No evolved DNS or continuum trajectory certificate."
+    },
+    {
+      "id": "EXIT_WINDOW02_CI",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "EXIT_WINDOW02_LOCAL"
+      ],
+      "source": "research/navier_stokes/teorija_polja/evidence/EXIT-WINDOW02/log_review02.json",
+      "claim": "CI 49459591045 SUCCESS, independently downloaded ZIP SHA256 and CRC match, result JSON byte-identical to local 12000/36/16 diagnostics. Reported worker blob differs from local; source byte identity unresolved. No evolved DNS or actual R3 certificate."
     }
   ],
   "priority": [
@@ -1816,6 +1825,7 @@
     "stress_cov01": 49426262122,
     "stress_memory02": 49435240298,
     "stress_angular03": 49444163294,
-    "exit_window01": 49452381439
+    "exit_window01": 49452381439,
+    "exit_window02": 49459591045
   }
 }
