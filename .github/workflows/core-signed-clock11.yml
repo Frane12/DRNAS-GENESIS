@@ -1,0 +1,61 @@
+name: CORE SIGNED-CLOCK11
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/core-signed-clock11.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - grid: 60
+            artifact: 16857438615
+            digest: 710cf5dc05dd4025979f9edd030d49a0f40978ed19013e8447f249e408831351
+          - grid: 72
+            artifact: 16858375545
+            digest: 86e31e4d2158b7ccde2254780942ff0ac424a9ee454e1d437d45e3e2c6ffeb10
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install numpy
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          ART: ${{ matrix.artifact }}
+          DIGEST: ${{ matrix.digest }}
+        run: |
+          gh api repos/$GITHUB_REPOSITORY/actions/artifacts/$ART/zip > frozen.zip
+          echo "$DIGEST  frozen.zip" | sha256sum -c
+          python - <<'PY'
+          import json,zipfile,pathlib,numpy as np
+          with zipfile.ZipFile('frozen.zip') as z:
+              d={pathlib.PurePosixPath(n).name:json.loads(z.read(n)) for n in z.namelist() if pathlib.PurePosixPath(n).name in ['meta.json','geometry.json','pressure.json','dissipation.json']}
+          m=d['meta.json']; t,E,Y,div=np.array(m['trace']).T; nu=m['nu']; ch={}
+          for lane in ['geometry','pressure','dissipation']:
+              q=d[lane+'.json']; assert q['hash']==m['hash']
+              ch.update({k:np.array([v[k] for v in q['records']]) for k in q['records'][0]})
+          F=ch['F']; G=ch['Pt']-nu*ch['Xt']; residual=ch['Pt']-ch['stretch2']-ch['Bp']-ch['V']
+          assert np.max(abs(F-ch['P']+nu*ch['X']))<1e-10
+          rows=[]
+          for a in [0.,.1]:
+              for cutoff in [1e-8,1e-4,1e-2]:
+                  mask=(F>cutoff)&(Y>0)&(Y>=np.maximum.accumulate(Y)-1e-10)
+                  b=F[mask]/(Y[mask]*(Y[mask]+a)); den=2*F[mask]*Y[mask]
+                  terms=np.array([ch['stretch2'][mask]/den,ch['Bp'][mask]/den,ch['V'][mask]/den,-nu*ch['Xt'][mask]/den,-b*(2*Y[mask]+a)/Y[mask],residual[mask]/den])
+                  actual=G[mask]/den-b*(2*Y[mask]+a)/Y[mask]
+                  assert np.allclose(terms.sum(axis=0),actual)
+                  rows.append(dict(a=a,cutoff=cutoff,count=int(mask.sum()),max_signed=float(max(actual)),min_signed=float(min(actual)),max_abs_residual=float(max(abs(terms[-1]))),positive_fraction=float(np.mean(actual>0)),term_min=terms.min(axis=1).tolist(),term_max=terms.max(axis=1).tolist()))
+          out=dict(grid=m['N'],rows=rows,terms=['stretch','pressure','viscous','palinstrophy_derivative','normalization','projection_residual'],scope='sampled archived periodic diagnostics, not continuous bounds or proof; cutoff excludes small F and must not be used for universal inference')
+          pathlib.Path('signed-clock.json').write_text(json.dumps(out,indent=2))
+          print('SIGNED_CLOCK11_FINAL',json.dumps(out))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: signed-clock11-${{ matrix.grid }}
+          path: signed-clock.json
