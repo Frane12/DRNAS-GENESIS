@@ -209,6 +209,51 @@ jobs:
           # It satisfies the balances and E X>=Y²/2 with equality, not a PDE solution.
           # Its gross signed source grows exponentially in r, so no closure
           # follows just from the scalar ledger. Do not equate P' with a sign.
+          # Signed geometry and exact completed square, on the same retained fields.
+          # V is perpendicular to u; no norm-only replacement of P.
+          angles=[]; gaps=[]; capacities=[]; norms=[]; ids=[]
+          for frame,ei,yi,xi,pi,fi in zip(states,E,Y,c['X'],c['P'],F):
+              u=g.lift(frame)
+              N=g.rhs(u)+nu*g.k2*u
+              V=(g.k2-yi/(2*ei))*u
+              vnorm=math.sqrt(max(0.,g.inner(V,V)))
+              nnorm=math.sqrt(max(0.,g.inner(N,N)))
+              pp=g.inner(V,N)
+              assert abs(pp-pi)<1e-8*max(1.,abs(pi))
+              assert abs(g.inner(u,N))<1e-9*max(1.,nnorm)
+              z=vnorm/yi
+              aa=pp/(yi*vnorm) if vnorm>1e-12 else 0.
+              rho=pp/(vnorm*nnorm) if min(vnorm,nnorm)>1e-12 else 0.
+              if vnorm>1e-12:
+                  assert abs(rho)<=1+1e-9
+              cap=aa**2/(4*nu)-nu/(2*ei)
+              gap=nu*(z-aa/(2*nu))**2
+              defect=fi/yi**2-cap+gap
+              assert abs(defect)<1e-8*max(1.,abs(cap),abs(gap))
+              angles.append(rho); capacities.append(cap); gaps.append(gap)
+              norms.append(aa); ids.append(defect)
+          angles,capacities,gaps,norms,ids=map(np.asarray,(angles,capacities,gaps,norms,ids))
+          geometry_record=[]
+          for row in windows:
+              lo,hi=row['start'],row['end']
+              # Quadrature uses interpolants of sampled diagnostic values, not a continuum bound.
+              def rr_integral(values):
+                  return sum(quad(lambda q:float(np.interp(q,t,values))*float(dy(q)/y(q)),
+                                  max(lo,s),min(hi,h),epsabs=1e-9,limit=200)[0]
+                             for s,h in record if min(hi,h)>max(lo,s))
+              actual=rr_integral(b); cap=rr_integral(capacities); gap=rr_integral(gaps)
+              assert abs(actual-cap+gap)<1e-7*max(1.,abs(cap),abs(gap))
+              aa2=rr_integral(norms**2)
+              energy_floor=nu*math.log(2)**2/(2*cap) if cap>0 else None
+              mask=(t>=lo)&(t<=hi)
+              geometry_record.append(dict(n=row['n'],record_net_integral_sampled=actual,
+                   record_capacity_integral_sampled=cap,record_square_gap_integral_sampled=gap,
+                   record_effective_feed_square_integral_sampled=aa2,
+                   sampled_angle_min=float(min(angles[mask])),sampled_angle_max=float(max(angles[mask])),
+                   diagnostic_energy_floor=energy_floor,actual_energy_loss=row['energy_loss'],
+                   identity_defect=actual-cap+gap))
+          geometry_square=dict(max_identity_defect=peak(ids),windows=geometry_record,
+              scope='signed geometric identity on retained Galerkin states; sampled record quadrature; no apriori source bound')
           # End of zero-safe ledger. No extrapolation from finite record levels.
           # Independent scalar control: the heat-only single mode has F<0,
           # B' may have either sign in the general ledger; no theorem from samples.
@@ -217,7 +262,7 @@ jobs:
              max_Xprime_defect=xerr,max_Bprime_defect=berr,max_pressure_projection_defect=peak(pres),
              cubic_identity_defect=cerr,cubic_prefix=cubic_prefix,
              production_record_prefix=production_record_prefix,
-             global_R3='UNKNOWN')
+             geometry_square=geometry_square,global_R3='UNKNOWN')
           Path('closure10.json').write_text(json.dumps(out,indent=2,allow_nan=False))
           print('RECHARGE_CLOSURE10_FINAL',json.dumps(out,allow_nan=False))
           PY
