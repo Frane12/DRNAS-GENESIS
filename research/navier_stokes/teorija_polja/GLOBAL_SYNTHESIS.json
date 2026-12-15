@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_main": "399b021b06bbb6d8d3e3605bac5519e508233961",
+  "source_main": "24441641cd85ca6791f0bc32a5e85803b05748f7",
   "scope": "Dependency inventory, not proof admission; distinct proof routes are not a proof by conjunction",
   "nodes": [
     {
@@ -2118,9 +2118,47 @@
       ],
       "source": "research/navier_stokes/teorija_polja/evidence/HARMONIC-COST07/closure10_checkpoint.json",
       "claim": "49535856880 both 60/72 SUCCESS; 72³ a=0 signed b' integral .0410607488253, pressure +.00333819763, residual 1.22e-9; distinct from clipped rotational pressure cancellation. Same archived fields."
+    },
+    {
+      "id": "RECHARGE_CLOSURE10_CUBIC_BUDGET",
+      "level": "EGZAKTNO",
+      "depends": [
+        "RECHARGE_CLOSURE10_CRITICAL_CUTOFF"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
+      "claim": "Moving cubic tail and Bernoulli signed work: A_Pi>=3nu^4/(8C)[r-4A²E0/nu²]+. Necessity on hypothetical finite H1 breakdown, not kinetic dissipation."
+    },
+    {
+      "id": "RECHARGE_CLOSURE10_LOCAL_PRESSURE",
+      "level": "EGZAKTNO",
+      "depends": [
+        "RECHARGE_CLOSURE10_CUBIC_BUDGET"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
+      "claim": "Pi=Pi_far+Pi_lo+Pi_* via spatial kernel and speed/perpendicular vorticity mask. Far and low action bounded by energy on finite T; d~H^-1/4 on record, m~H^1/12,a~H^7/12."
+    },
+    {
+      "id": "RECHARGE_CLOSURE10_LOCAL_PRESSURE_BOUND",
+      "level": "OTVORENO",
+      "depends": [
+        "RECHARGE_CLOSURE10_LOCAL_PRESSURE",
+        "RECHARGE_CLOSURE10_SOURCE"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
+      "claim": "Need liminf A_*/r<3nu^4/(8C) along unbounded record levels, or signed work bound. Statewise scaling obstruction; no universal temporal control."
+    },
+    {
+      "id": "RECHARGE_CLOSURE10_LOCAL_PRESSURE_TEST",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "RECHARGE_CLOSURE10_LOCAL_PRESSURE"
+      ],
+      "source": "research/navier_stokes/teorija_polja/evidence/HARMONIC-COST07/local_pressure_summary.json",
+      "claim": "12000 rational, 36 R3 Gaussian quadratures, max finest defect 1.409e-15. Replayed 643 archived T3 states from 49536885308; 7301 sampled windows, 27 near-empty, 0 continuous certs, max identity defect 5.747e-17. Not new independent trajectories."
     }
   ],
   "priority": [
+    "RECHARGE_CLOSURE10_LOCAL_PRESSURE_BOUND",
     "RECHARGE_CLOSURE10_SOURCE",
     "H12_FULL",
     "UNIFORM_SCALE",
@@ -2193,6 +2231,16 @@
       "run": 49535856880,
       "status": "success",
       "head": "7ca9c55770446aa9e4e1975db20036c41c432644"
+    },
+    "recharge_closure10_local_pressure": {
+      "run": 49536885308,
+      "status": "success; local archive replay",
+      "artifact_ids": [
+        16879230072,
+        16878485602
+      ],
+      "samples": 643,
+      "scope": "no new evolution or proof admission"
     }
   }
 }

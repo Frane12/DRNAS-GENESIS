@@ -110,3 +110,5 @@ CLOSURE40 5/5 CI executions completed. Last 480 modes / 512 reference cells (max
 
 
 **[SIGNED-GAP63 / MODAL62](findings/SIGNED-GAP63.md)** · [H12 audit](findings/H12-MODAL62.md). Egzaktni radijalni viskozni gap i jači dovoljan uvjet za isti potpisani impuls, uz otvorenu visokoskalnu premisu. H12 uvjetno 69.5625/128. R³ OPEN.
+
+**[RECHARGE-CLOSURE10 / 6.30R — lokalni potpisani tlačni budžet](findings/HARMONIC-COST07.md)** · [reprodukcija](evidence/HARMONIC-COST07/check_local_pressure.py) · [rezultati](evidence/HARMONIC-COST07/local_pressure_summary.json). Egzaktna lokalizacija, uvjetni nastavak, R³ OPEN.

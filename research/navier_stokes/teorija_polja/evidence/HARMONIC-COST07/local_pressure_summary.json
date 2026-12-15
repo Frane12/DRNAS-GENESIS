@@ -1,0 +1,171 @@
+{
+  "date": "2026-12-15",
+  "source_main": "24441641cd85ca6791f0bc32a5e85803b05748f7",
+  "scope": "same P0; archived T3 replay and R3 instantaneous kernel test; no new evolution",
+  "run": 49536885308,
+  "source_head": "399b021b06bbb6d8d3e3605bac5519e508233961",
+  "artifacts": {
+    "joined": {
+      "id": 16879230072,
+      "sha256": "4c5a6b9081c0608f2afe80f8e9db097df3826e0cdfcfb06a9c3bb7578fcbdc1a",
+      "crc": true
+    },
+    "fields": {
+      "id": 16878485602,
+      "sha256": "a31d273c3e0fd0c2f2de98314d2d6b9bd61cf1bd575a30e17bf3ce232a70bee1",
+      "crc": true
+    },
+    "internal_states_sha_verified": 3
+  },
+  "local_source_sha256": "f3fe7c8711a65cbd51f692bff6f453201f54a67d266f3286dcde37e48d049478",
+  "local_result_sha256": "e3d2a6cd56c3ef451ae29a388317cf152619db4ecf036f58b8af32099da5ba2b",
+  "source_blob": "b03ef8eb53ded2150bee87ae38733827b1d75992",
+  "scalar": {
+    "cases": 12000,
+    "equalities": 1202,
+    "violations": 0
+  },
+  "kernel": {
+    "rows": 36,
+    "orders": [
+      12,
+      24,
+      48
+    ],
+    "max_abs_defect": [
+      0.0005327847882783607,
+      1.1205346789333603e-9,
+      1.4085954624931674e-15
+    ],
+    "max_bound_ratio": 0.025114833780745503,
+    "radial_cutoff": 12
+  },
+  "ledger": {
+    "N": [
+      36,
+      48,
+      36
+    ],
+    "dt": [
+      0.0125,
+      0.0125,
+      0.00625
+    ],
+    "samples": [
+      161,
+      161,
+      321
+    ],
+    "nu": 0.0025,
+    "max_identity_defect": 5.746271514173174e-17,
+    "identity_violations": 0,
+    "identity_tol": 1e-10,
+    "max_band_residual": 1.9384305272041047e-10,
+    "energy_residual": [
+      2.5125734826048074e-13,
+      1.976515479062968e-11,
+      8.464479117620272e-13
+    ],
+    "trace_max": 1.7763568394002505e-15,
+    "positive_windows": [
+      1225,
+      1225,
+      4851
+    ],
+    "near_empty": [
+      7,
+      7,
+      13
+    ],
+    "continuum_certified": 0,
+    "q_crossings": 0,
+    "S_sampled_K2": [
+      0.09794545411011732,
+      0.0978571588358337,
+      0.09794545405045535
+    ],
+    "max_source_quadrature_defect": [
+      0.0000020162607626966755,
+      0.0000020304562111314595,
+      5.04062111314485e-7
+    ],
+    "hold48": {
+      "final_E": [
+        0.2922531906957351,
+        0.16330583141627336,
+        0.030842003070701257
+      ],
+      "dissipation": [
+        0.010319283224240501,
+        0.010292708475958114,
+        0.002986983136856657
+      ],
+      "positive_transfer": [
+        [
+          4.467448359120519e-18,
+          0.0005726563278303907,
+          0.003314146255471725
+        ],
+        [
+          0.21131432854484727,
+          1.4492511808238447e-18,
+          2.1514106061482858e-51
+        ],
+        [
+          0,
+          0.03714313250410292,
+          1.441082348048885e-20
+        ]
+      ],
+      "return_transfer": [
+        [
+          7.64616850630395e-18,
+          0.21131432854484725,
+          3.614090759837776e-35
+        ],
+        [
+          0.0005726563278303906,
+          3.349592901441079e-18,
+          0.03714313250410292
+        ],
+        [
+          0.0033141462554717254,
+          0,
+          3.208247100950704e-19
+        ]
+      ],
+      "band_residual": [
+        -1.184790876518349e-10,
+        1.7931761631118093e-10,
+        -4.107327672420169e-11
+      ],
+      "doubling_costs": [
+        0.007335798026277263,
+        0.012406890148535688
+      ],
+      "second_Bp": 0.003122526551857983,
+      "second_projection_integral": -0.007363614783058316,
+      "second_weighted_time": 0.0008664339650403531,
+      "weighted_floor": 0.0008664339756999317
+    }
+  },
+  "sources": [
+    "Library titles: original unified 2.6 and alternate 2.6",
+    "6.29R main",
+    "RAW-REVISION08",
+    "#416",
+    "RADIAL-BUDGET05",
+    "EXIT63_PENDING",
+    "#291 comments 7734557245,7734635744,7735547852,7735645306"
+  ],
+  "modules": {
+    "ns_sat_run": 49468801264,
+    "proof_chain": "success",
+    "AUTO": "success",
+    "autonomous_research": "success",
+    "global_clock42_audit": "skipped",
+    "native_new_execution": false
+  },
+  "decision": "P0 same local pressure time-bound; no proof admission; old certificates unverified; no redundant run",
+  "global_R3": "OPEN"
+}
