@@ -267,12 +267,15 @@ jobs:
               up=inv(uu); om=inv(gq.curl(uu))
               dens=dot(vp,cross(up,om))
               speed=np.sqrt(dot(up,up))
-              return float(dens.mean()), np.array([np.mean(dens*np.maximum(0.,1-mm/np.maximum(speed,1e-300))) for mm in Ms])
+              h3=np.array([np.mean(np.maximum(speed-mm,0.)**3)**(1/3) for mm in Ms])
+              om6=float(np.mean(dot(om,om)**3)**(1/6))
+              return float(dens.mean()), np.array([np.mean(dens*np.maximum(0.,1-mm/np.maximum(speed,1e-300))) for mm in Ms]),h3,om6
           tails=[]; defects=[]; refinements=[]; slack=[]; caps=[]; excesses=[]; gaps_tail=[]
+          margins=[]; holder_defects=[]; margin_defects=[]; ratios=[]; weighted_refinements=[]
           gq=Grid(2*m['N'],m['M'],nu)
           for ii,(frame,ei,yi,xi,pi,fi) in enumerate(zip(states,E,Y,c['X'],c['P'],F)):
               Ms=thresholds[ii]*np.asarray(multipliers)
-              pt,ph=clipped(g,frame,ei,yi,Ms)
+              pt,ph,h3,om6=clipped(g,frame,ei,yi,Ms)
               vnorm=math.sqrt(max(0.,xi-yi**2/(2*ei)))
               z=vnorm/yi; ms=Ms/math.sqrt(yi)
               pl=pt-ph
@@ -285,9 +288,21 @@ jobs:
               assert np.min(sl)>=-1e-9*max(1.,abs(pt)/yi**2)
               assert np.max(abs(err))<1e-8*max(1.,np.max(abs(cp)),np.max(abs(gp)))
               tails.append(ph); defects.append(err); slack.append(sl); caps.append(cp); excesses.append(ex); gaps_tail.append(gp)
+              # Statewise Holder ratio, not a claimed universal T3 Sobolev constant.
+              cc=h3*om6/math.sqrt(xi) if xi>0 else np.zeros_like(h3)
+              delta=np.maximum(0.,1-cc/nu)
+              ee=1/(2*ei)
+              holder=ph-h3*om6*vnorm
+              # Multiplicative inequality avoids division by a vanishing margin.
+              md=4*nu*delta*(fi/yi**2+(nu-cc/2)*ee)-ms**2
+              assert np.max(holder)<1e-8*max(1.,abs(pi),np.max(abs(ph)))
+              assert np.max(md)<1e-8*max(1.,np.max(ms**2))
+              ratios.append(cc/nu);margins.append(delta);holder_defects.append(holder);margin_defects.append(md)
               # independent physical quadrature at frozen selected node indices
               if ii%10==0 or ii==len(states)-1:
-                  pt2,ph2=clipped(gq,frame,ei,yi,Ms)
+                  pt2,ph2,h32,om62=clipped(gq,frame,ei,yi,Ms)
+                  cc2=h32*om62/math.sqrt(xi) if xi>0 else np.zeros_like(h32)
+                  weighted_refinements.append(dict(index=ii,max_abs_ratio_difference=float(np.max(abs(cc2/nu-cc/nu))),max_abs_margin_difference=float(np.max(abs(np.maximum(0.,1-cc2/nu)-delta)))))
                   assert abs(pt2-pi)<1e-8*max(1.,abs(pi))
                   refinements.append(dict(index=ii,max_abs_tail_work_difference=float(np.max(abs(ph2-ph))),tail_work_difference=(ph2-ph).tolist()))
           tails,defects,slack,caps,excesses,gaps_tail=map(np.asarray,(tails,defects,slack,caps,excesses,gaps_tail))
@@ -311,6 +326,29 @@ jobs:
           clipped_tail=dict(eta=eta,M0_unit=m0,multipliers=multipliers,max_identity_defect=peak(defects),
               min_low_work_slack=float(np.min(slack)),quadrature_refinements=refinements,windows=clipped_windows,
               scope='sampled signed Lamb work on archived T3 fields; clipping not bandlimited, N vs 2N quadrature at selected nodes; no interval or R3 bound')
+          # Same record-energy budget, now using a continuous absorption margin.
+          margins,ratios,holder_defects,margin_defects=map(np.asarray,(margins,ratios,holder_defects,margin_defects))
+          margin_windows=[]
+          for row in windows:
+              lo,hi=row['start'],row['end']
+              for jj,k in enumerate(multipliers):
+                  rr0=row['n']*math.log(2)
+                  # Time quadrature of interpolated margin; not certified between nodes.
+                  integral=0.
+                  for s,h in record:
+                      aa0,bb0=max(lo,s),min(hi,h)
+                      if bb0<=aa0:continue
+                      cuts0=np.unique(np.r_[aa0,t[(t>aa0)&(t<bb0)],bb0])
+                      integral+=sum(quad(lambda q:float(np.interp(q,t,margins[:,jj]))*float(dy(q)/y(q))/(1+math.log(float(y(q))/Y[0])),x0,x1,epsabs=1e-11)[0] for x0,x1 in zip(cuts0[:-1],cuts0[1:]))
+                  floor=2*nu**2*Y[0]/(k*m0)**2*integral
+                  margin_windows.append(dict(n=row['n'],M0_multiple=k,weighted_margin_sampled=integral,energy_floor_sampled=floor,actual_energy_loss=row['energy_loss'],margin_floor_minus_cost=floor-row['energy_loss']))
+          margin_audit=dict(ratio='||h_M||3 ||omega||6 / (nu sqrt(X)); discrete normalized T3 norms, not R3 constant',
+              maximum_positive_holder_defect=max(0.,float(np.max(holder_defects))),
+              maximum_positive_weighted_inequality_defect=max(0.,float(np.max(margin_defects))),
+              positive_margin_counts=np.sum(margins>0,axis=0).tolist(),
+              max_ratio=np.max(ratios,axis=0).tolist(),min_ratio=np.min(ratios,axis=0).tolist(),
+              quadrature_refinement=weighted_refinements,windows=margin_windows,
+              scope='sampled Holder bound and interpolated record margin, no certified between-node inequality or universal regularity')
           # End of zero-safe ledger. No extrapolation from finite record levels.
           # Independent scalar control: the heat-only single mode has F<0,
           # B' may have either sign in the general ledger; no theorem from samples.
@@ -319,7 +357,7 @@ jobs:
              max_Xprime_defect=xerr,max_Bprime_defect=berr,max_pressure_projection_defect=peak(pres),
              cubic_identity_defect=cerr,cubic_prefix=cubic_prefix,
              production_record_prefix=production_record_prefix,
-             geometry_square=geometry_square,clipped_tail=clipped_tail,global_R3='UNKNOWN')
+             geometry_square=geometry_square,clipped_tail=clipped_tail,margin_audit=margin_audit,global_R3='UNKNOWN')
           Path('closure10.json').write_text(json.dumps(out,indent=2,allow_nan=False))
           print('RECHARGE_CLOSURE10_FINAL',json.dumps(out,allow_nan=False))
           PY
