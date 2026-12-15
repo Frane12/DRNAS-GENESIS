@@ -1,0 +1,86 @@
+{
+  "id": "HARMONIC-COST07",
+  "campaign": "parallel common-field analysis",
+  "run": 49492373463,
+  "head": "dc149860ce71ae7c5ee8e0e39c421accdf88afd7",
+  "url": "https://github.com/Frane12/DRNAS-GENESIS/actions/runs/49492373463",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "name": "evolve",
+      "id": 152361924691,
+      "conclusion": "success",
+      "started_at": "2026-12-15T07:55:23Z",
+      "completed_at": "2026-12-15T07:56:32Z"
+    },
+    {
+      "name": "measure (geometry)",
+      "id": 152362530252,
+      "conclusion": "success",
+      "started_at": "2026-12-15T07:56:35Z",
+      "completed_at": "2026-12-15T07:57:26Z"
+    },
+    {
+      "name": "measure (dissipation)",
+      "id": 152362530301,
+      "conclusion": "success",
+      "started_at": "2026-12-15T07:56:36Z",
+      "completed_at": "2026-12-15T07:57:42Z"
+    },
+    {
+      "name": "measure (pressure)",
+      "id": 152362530399,
+      "conclusion": "success",
+      "started_at": "2026-12-15T07:56:35Z",
+      "completed_at": "2026-12-15T07:57:25Z"
+    },
+    {
+      "name": "audit",
+      "id": 152363109788,
+      "conclusion": "success",
+      "started_at": "2026-12-15T07:57:44Z",
+      "completed_at": "2026-12-15T07:58:08Z"
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "harmonic-cost07-lane-pressure",
+      "id": 16856640438,
+      "digest": "sha256:b405d9ae626341c4fc1eddde017ad43e1f902e40b69745ae37d4258ad4f4566e"
+    },
+    {
+      "name": "harmonic-cost07-lane-dissipation",
+      "id": 16856498087,
+      "digest": "sha256:92746989477ffd518ed87454f144631a94039df878ba2fbdf19aa842ec4b7a7c"
+    },
+    {
+      "name": "harmonic-cost07-joined",
+      "id": 16856079115,
+      "digest": "sha256:8fc2696ca7b79576c095a8654ef41dace8b4cbfdc2bb55fb17a75ba390ffd052"
+    },
+    {
+      "name": "harmonic-cost07-lane-geometry",
+      "id": 16855757633,
+      "digest": "sha256:89b0d61f8d8097974bbb88e74f2c876355fcb43cbac6e263a5b6be895dab1c24"
+    },
+    {
+      "name": "harmonic-cost07-fields",
+      "id": 16855074921,
+      "digest": "sha256:0fc484328c9e9574acdfbd320cf2714c398bebdfcb06debd388494dd96c6452c"
+    }
+  ],
+  "joined_sha256_recomputed": true,
+  "joined_zip_crc": true,
+  "replayed_json_exact": [
+    "hold36/summary.json",
+    "hold48/summary.json",
+    "hold_dt/summary.json",
+    "hold36-comparison.json"
+  ],
+  "scope": "Replay from the three sampled channels, not a second evolution. Periodic data only.",
+  "native_sat_this_run": false,
+  "nhc_certificate": false,
+  "proof_admission": false,
+  "global_R3": "OPEN",
+  "next": "Check late pressure and Galerkin residual for eps=0.20, nu=0.0025 with 60^3 and 72^3, dt=0.0125, no duplicate of completed 36/48 panels. Seek independent upper bounds for block sums of K_n."
+}

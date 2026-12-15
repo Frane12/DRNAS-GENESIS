@@ -449,3 +449,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 15.12.2026. · [RADIAL-BUDGET05](RADIAL-BUDGET05.md) — egzaktna ponderirana radijalna ograda, uvjetna potpisana primitiva; 6000 racionalnih kontrola i 45 T3 uzoraka, univerzalni kriterij OTVOREN.
 
 - 15.12.2026. · [STRAIN-POLAR06](STRAIN-POLAR06.md) — PSD polarizacijska kapica, ista potpisana enstrofijska primitiva; 6000 lokalnih racionalnih kontrola i 16 T3 dijagnostika; R³ OPEN.
+
+- 15.12.2026. · [HARMONIC-COST07](HARMONIC-COST07.md) — stvarna disipacija po udvostručenju, potpisani tlak i geometrija na istim putanjama. CI 49492373463 uspješan. Kasni tlačni doprinos i univerzalna ograda ostaju otvoreni.
