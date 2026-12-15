@@ -1,0 +1,175 @@
+name: CORE IMPULSE-RESPONSE24
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/core-impulse-response24.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evolve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - {grid: 64, re: 10, width: 0.45, family: twisted}
+          - {grid: 64, re: 80, width: 0.45, family: twisted}
+          - {grid: 64, re: 240, width: 0.45, family: twisted}
+          - {grid: 96, re: 80, width: 0.45, family: twisted}
+          - {grid: 96, re: 240, width: 0.45, family: twisted}
+          - {grid: 128, re: 240, width: 0.45, family: twisted}
+          - {grid: 64, re: 80, width: 0.30, family: twisted}
+          - {grid: 96, re: 80, width: 0.30, family: twisted}
+          - {grid: 64, re: 80, width: 0.45, family: axial}
+          - {grid: 96, re: 80, width: 0.45, family: axial}
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5
+      - name: Localized solenoidal impulse, nonlinear versus heat evolution
+        env:
+          N: ${{ matrix.grid }}
+          RE: ${{ matrix.re }}
+          WIDTH: ${{ matrix.width }}
+          FAMILY: ${{ matrix.family }}
+        run: |
+          python - <<'PY'
+          import numpy as np, json, os
+          N=int(os.environ['N']); Re=float(os.environ['RE']); w=float(os.environ['WIDTH']); family=os.environ['FAMILY']
+          nu=.015
+          k=np.fft.fftfreq(N)*N
+          K=np.array(np.meshgrid(k,k,k,indexing='ij')); K2=np.sum(K*K,axis=0)
+          mask=(np.max(abs(K),axis=0)<N/3)&(K2>0); safe=np.where(K2>0,K2,1)
+          ax=(1,2,3); dx=2*np.pi/N; dv=dx**3
+          def fft(u): return np.fft.fftn(u,axes=ax,norm='forward')
+          def inv(u): return np.fft.ifftn(u,axes=ax,norm='forward').real
+          def proj(u): return (u-K*np.sum(K*u,axis=0)/safe)*mask
+          def cross(a,b): return np.cross(a,b,axisa=0,axisb=0,axisc=0)
+          def curl(u): return 1j*cross(K,u)
+          def rhs(u): return proj(fft(cross(inv(u),inv(curl(u)))))-nu*K2*u
+          def peak(u): return float(np.sqrt(np.sum(u*u,axis=0)).max())
+          x=2*np.pi*np.arange(N)/N-np.pi
+          X,Y,Z=np.meshgrid(x,x,x,indexing='ij')
+          r=np.sqrt(X*X+Y*Y+Z*Z)
+          g=np.exp((np.cos(X)+np.cos(Y)+np.cos(Z)-3)/w**2)
+          if family=='axial':
+              A=np.stack([0*g,0*g,g])
+          else:
+              # Smooth periodic factors, localized around the impulse.
+              A=np.stack([.45*g*np.sin(Z)/w,.35*g*np.sin(X)/w,g])
+          u0=proj(curl(fft(A)))
+          # Fixed continuum amplitude scale across grids, not a gridwise peak renormalization.
+          u0*=Re*nu
+          U=peak(inv(u0)); Re_measured=U*w/nu
+          T=8*w/U; ts=np.linspace(0,T,129)
+          # A fixed spatial shell hierarchy and a fixed centre at the impulse.
+          radii=w*np.array([1.,1.5,2.,3.,4.,5.])
+          shell_masks=[(r>=a)&(r<b) for a,b in zip(np.r_[0.,radii],np.r_[radii,np.inf])]
+          ball_masks=[r<a for a in radii]
+          order=np.argsort(r.ravel()); sorted_r=r.ravel()[order]
+          tail=mask&(np.max(abs(K),axis=0)>=2*N/9)
+          def total(a): return float(a.sum()*dv)
+          def audit(t,u,linear):
+              ur=inv(u); e=np.sum(ur*ur,axis=0)/2; E=total(e); Q=float(np.mean(e*e))
+              grad=np.stack([inv(1j*K[j]*u) for j in range(3)],axis=1)
+              ge=np.einsum('ixyz,ijxyz->jxyz',ur,grad)
+              directional=np.sum(ur*ge,axis=0)
+              lap=inv(-K2*u)
+              diss=nu*np.sum(grad*grad,axis=(0,1))
+              diffusion=nu*np.sum(ur*lap,axis=0)+diss
+              if linear:
+                  ad=0*e; pw=0*e; p=0*e; ut=nu*lap; Kgeom=0.
+              else:
+                  adv=np.einsum('jxyz,ijxyz->ixyz',ur,grad)
+                  ph=1j*np.sum(K*fft(adv),axis=0)/safe*mask
+                  p=np.fft.ifftn(ph,norm='forward').real
+                  gp=inv(1j*K*ph)
+                  ad=-directional; pw=-np.sum(ur*gp,axis=0)
+                  ut=inv(rhs(u))
+                  q=p+(2./3.)*e; q-=q.mean()
+                  B=float(np.mean(q*q)); G=float(np.mean(np.sum(ge*ge,axis=0)))
+                  P=float(np.mean(q*directional))
+                  Kgeom=max(P,0.)**2/(B*G) if B>0 and G>0 else 0.
+              edot=np.sum(ur*ut,axis=0)
+              residual=edot-ad-pw-diffusion+diss
+              # Exact pointwise Galerkin budget with explicit residual, not independent face quadrature.
+              shells=[]
+              for m in shell_masks:
+                  shells.append(dict(E=total(e[m]),dE=total(edot[m]),advection=total(ad[m]),pressure=total(pw[m]),
+                      diffusion=total(diffusion[m]),dissipation=total(diss[m]),residual=total(residual[m])))
+              balls=[]
+              for m in ball_masks:
+                  # Positive outward flux equals minus integrated transport source.
+                  balls.append(dict(E=total(e[m]),out_advection=-total(ad[m]),out_pressure=-total(pw[m]),
+                      out_diffusion=-total(diffusion[m]),dissipation=total(diss[m]),residual=total(residual[m])))
+              cs=np.cumsum(e.ravel()[order])*dv
+              quant=[float(sorted_r[min(np.searchsorted(cs,z*E),len(cs)-1)]) for z in (.5,.8,.9)]
+              a2=np.sum(abs(u)**2,axis=0)
+              return dict(t=float(t),tau=float(t*U/w),diffusion_time=float(nu*t/w**2),E=E,Q=Q,
+                  r_rms=float(np.sqrt(total(r*r*e)/E)),r50=quant[0],r80=quant[1],r90=quant[2],
+                  Veff=float(E*E/total(e*e)),K=Kgeom,dissipation=total(diss),dE=total(edot),
+                  residual_l1=total(abs(residual)),global_balance_error=total(edot+diss),
+                  max_velocity=peak(ur),tail_enstrophy=float(np.sum((K2*a2)[tail])/np.sum(K2*a2)),
+                  relative_divergence=float(np.sqrt(np.sum(abs(np.sum(K*u,axis=0))**2)/np.sum(K2*a2))),
+                  shells=shells,balls=balls)
+          ns=[]; heat=[]; u=u0.copy(); t=0.; steps=0
+          for target in ts:
+              while t<target-1e-13:
+                  dt=min(.012,.35/(N*max(peak(inv(u)),1e-12)),.6/(nu*K2[mask].max()),target-t)
+                  a=rhs(u); b=rhs(u+dt*a/2); c=rhs(u+dt*b/2); d=rhs(u+dt*c)
+                  u=proj(u+dt*(a+2*b+2*c+d)/6); t+=dt; steps+=1
+              ns.append(audit(float(target),u,False))
+              heat.append(audit(float(target),u0*np.exp(-nu*K2*target),True))
+          def summarize(records):
+              es=np.array([z['E'] for z in records]); e0=es[0]
+              ds=np.array([z['dissipation'] for z in records])
+              rr=np.array([z['r_rms'] for z in records])
+              clocks=np.array([z['K'] for z in records])
+              I=float(np.trapezoid(clocks,x=ts)/(U*w))
+              sh=[]
+              for i in range(len(shell_masks)):
+                  ss=[z['shells'][i] for z in records]
+                  a=np.array([z['E'] for z in ss]); ip=int(np.argmax(a))
+                  terms={key:float(np.trapezoid([z[key] for z in ss],x=ts)) for key in ('advection','pressure','diffusion','dissipation','residual')}
+                  predicted=terms['advection']+terms['pressure']+terms['diffusion']-terms['dissipation']+terms['residual']
+                  sh.append(dict(shell=i,initial_fraction=float(a[0]/e0),peak_fraction_of_E0=float(a[ip]/e0),
+                    final_fraction_of_E0=float(a[-1]/e0),peak_tau=float(ts[ip]*U/w),peak_at_end=bool(ip==len(ts)-1),
+                    max_drawup_over_E0=float(np.max(a-np.minimum.accumulate(a))/e0),integrated_terms=terms,
+                    budget_error_over_E0=float((a[-1]-a[0]-predicted)/e0)))
+              bs=[]
+              for i,rad in enumerate(radii):
+                  ss=[z['balls'][i] for z in records]
+                  a=es-np.array([z['E'] for z in ss]); ip=int(np.argmax(a))
+                  terms={key:float(np.trapezoid([z[key] for z in ss],x=ts)) for key in ('out_advection','out_pressure','out_diffusion','dissipation','residual')}
+                  bs.append(dict(radius=float(rad),radius_over_width=float(rad/w),initial_outside_fraction=float(a[0]/e0),
+                    peak_outside_fraction=float(a[ip]/e0),final_outside_fraction=float(a[-1]/e0),
+                    peak_tau=float(ts[ip]*U/w),peak_at_end=bool(ip==len(ts)-1),integrated_terms=terms))
+              # Descriptive fits, only where positive radial second-moment increment is resolved.
+              delta=rr**2-rr[0]**2
+              valid=(ts>0)&(delta>1e-8*w*w)
+              slope=float(np.polyfit(np.log(ts[valid]),np.log(delta[valid]),1)[0]) if valid.sum()>=5 else None
+              return dict(energy_ratio=float(es[-1]/e0),Q_ratio=records[-1]['Q']/records[0]['Q'],
+                  initial_r_rms=float(rr[0]),final_r_rms=float(rr[-1]),max_r_rms=float(rr.max()),
+                  radial_second_moment_log_slope=slope,fit_count=int(valid.sum()),
+                  max_tail_enstrophy=float(max(z['tail_enstrophy'] for z in records)),
+                  max_global_balance_error=float(max(abs(z['global_balance_error']) for z in records)),
+                  integrated_energy_error_over_E0=float((es[-1]-e0+np.trapezoid(ds,x=ts))/e0),
+                  I_star=I,I_star_coarse=float(np.trapezoid(clocks[::2],x=ts[::2])/(U*w)),
+                  shell_results=sh,ball_results=bs)
+          out=dict(grid=N,Re_nominal=Re,Re_measured=Re_measured,width=w,family=family,nu=nu,U=U,T=T,steps=steps,
+              radii=radii.tolist(),NS=summarize(ns),HEAT=summarize(heat),NS_records=ns,HEAT_records=heat,
+              scope='Smooth localized periodic curl initial condition; no forcing for t>=0. Same initial spectral field for nonlinear incompressible NS and exact linear heat. Finite Galerkin experiment, not a Dirac distribution, acoustic wave, finite propagation speed, or proof. Shell flux from integrated transport terms with explicit Galerkin residual; radial peaks include initial and terminal censoring; periodic distances. Fixed analytic amplitude parameter across grids; measured Re reported.')
+          open('impulse-response.json','w').write(json.dumps(out,indent=2,allow_nan=False))
+          print('IMPULSE_RESPONSE24_FINAL',json.dumps({k:v for k,v in out.items() if not k.endswith('_records')},allow_nan=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: impulse-response24-${{ matrix.family }}-${{ matrix.grid }}-${{ matrix.re }}-${{ matrix.width }}
+          path: impulse-response.json
