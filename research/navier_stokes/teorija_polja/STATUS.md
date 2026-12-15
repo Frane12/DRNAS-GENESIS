@@ -521,3 +521,6 @@ Izvorni run 49476825291 neuspješan zbog transpozicije u očekivanom hashu 128-8
 
 ## RADIAL-BUDGET05 — 15.12.2026.
 [Izvod](findings/RADIAL-BUDGET05.md): radijalni layer-cake po dA, uvjetno H1 nastavak iz potpisane primitive. 6000 racionalnih kontrola, 45 uzorkovanih dijagnostika, devet kratkih T3 evolucija. 15/15 lokalnih prekoračenja apsorbirano u zbrojenoj ogradi; univerzalna primitiva otvorena. RADIAL-GATE04 popravljeni CI 49485087177 SUCCESS očuvan. Lokalni PDF 6.23R manifest, binarni prijenos nije izveden. Novi CI registriran, provjeriti run ID.
+
+
+STRAIN-POLAR06: 6000 rational checks and 16 instantaneous periodic diagnostics, multimodal cap .7037–.8091 of RADIAL-BUDGET05. Coherent shear no improvement; universal premise OPEN. Previous CI 49486149710 success. New archive worker registered, not yet confirmed. PDF 6.24R manifest; binary not uploaded.

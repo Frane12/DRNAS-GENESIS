@@ -1887,6 +1887,44 @@
       ],
       "source": "research/navier_stokes/teorija_polja/evidence/RADIAL-BUDGET05/local_summary.json",
       "claim": "6000 exact rational controls, 9 short full periodic Galerkin RK4 paths, 45 sampled diagnostics. Weighted cap 15.03–18.79% tighter; 15/15 control samples qmax>1 with signed L<0; positive L at lower viscosity retained. No certified continuum convergence."
+    },
+    {
+      "id": "RADIAL_BUDGET05_CI",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "RADIAL_BUDGET05_LOCAL"
+      ],
+      "source": "research/navier_stokes/teorija_polja/evidence/RADIAL-BUDGET05/registration.json",
+      "claim": "CI 49486149710 success, output digest from upload log; no independent output ZIP rehash in this audit."
+    },
+    {
+      "id": "STRAIN_POLAR06_CAP",
+      "level": "EGZAKTNO",
+      "depends": [
+        "RADIAL_BUDGET05_WEIGHTED",
+        "NS"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/STRAIN-POLAR06.md",
+      "claim": "PSD strain covariance C with trace B yields monotone Fourier cap D=sqrt(B lambda_max(C))≤B. Minimum with prior cap narrows the same signed weighted high stretching budget. Coherent shear can saturate D=B."
+    },
+    {
+      "id": "STRAIN_POLAR06_CONTINUATION",
+      "level": "UVJETNO",
+      "depends": [
+        "STRAIN_POLAR06_CAP",
+        "RADIAL_BUDGET05_CONTINUATION"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/STRAIN-POLAR06.md",
+      "claim": "Same signed upper primitive condition with L_new≤L_old; no universal control or new R3 regularity proof."
+    },
+    {
+      "id": "STRAIN_POLAR06_LOCAL",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "STRAIN_POLAR06_CAP"
+      ],
+      "source": "research/navier_stokes/teorija_polja/evidence/STRAIN-POLAR06/local_summary.json",
+      "claim": "6000 rational checks and 16 sampled instantaneous T3 diagnostics; multimodal cap ratios .7037–.8091, max identity defect 6.32e-16, coherent and circular controls. Not DNS evolution or interval validation."
     }
   ],
   "priority": [
@@ -1935,6 +1973,7 @@
     "exit_window01": 49452381439,
     "exit_window02": 49459591045,
     "exit_product03": 49467712150,
-    "radial_gate04_failed": 49476825291
+    "radial_gate04_failed": 49476825291,
+    "radial_budget05": 49486149710
   }
 }

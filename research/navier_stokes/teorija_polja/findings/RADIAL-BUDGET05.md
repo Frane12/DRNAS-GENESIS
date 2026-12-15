@@ -30,3 +30,7 @@ Na [0,2π]³ s prostornim prosjecima, za x_j=|k|², b_j=Σ_{|k|²=x_j} |k| |ŵ_k
 
 ## 4. Kontrolna točka
 RADIAL-GATE04 originalni CI 49476825291: analitičke kontrole PASS, replay FAIL na SHA-256. Paralelni ispravak s očuvanom provjerom i ispravljenim očekivanim digestom potvrđen u main bcd6d7b056e01f2d152c6cacaecc6457c96275b9; novi run 49485087177 SUCCESS. Ne ponavljati taj arhivski pokus. NS-SAT 49468801264: proof_chain i autonomous_research SUCCESS, AUTO aktivan pri provjeri. Nije novo native SAT/MATH/NHC izvršenje ovim pokusom. Otvoreni PR i relevantni nalazi pregledani ciljano; neovisni potpuni povijesni EXIT, H12, FT31-I i sve arhive nisu ponovno verificirani. Sljedeće testirati signed primitivu na spremljenim NS09/FT31-J putanjama ako imaju dovoljne vremenske čvorove, zatim tražiti apriornu ogradu iz punog nelinearnog prijenosa. Bez ponavljanja skupe evolucije. GLOBAL_R3 OPEN; proof admission false.
+
+
+## CI audit
+[49486149710](https://github.com/Frane12/DRNAS-GENESIS/actions/runs/49486149710) SUCCESS, job 152341247943, reported output ZIP SHA256 06ed68f62a8cc29824ac2c9368927aaf183bf150b49f27a20e8a199a75fe0f42. Output not independently downloaded/rehashed in this audit. No change to proof status.
