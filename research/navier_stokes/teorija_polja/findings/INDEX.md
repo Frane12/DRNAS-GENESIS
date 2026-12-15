@@ -453,3 +453,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 15.12.2026. · [HARMONIC-COST07](HARMONIC-COST07.md) — stvarna disipacija po udvostručenju, potpisani tlak i geometrija na istim putanjama. CI 49492373463 uspješan. Kasni tlačni doprinos i univerzalna ograda ostaju otvoreni.
 - 15.12.2026. · [STRAIN-TIME07](STRAIN-TIME07.md) — egzaktna vremenska bilanca polarizacije, posmični protuprimjer univerzalnoj dekoherenciji, 6 prethodnih lokalnih evolucija. R³ OPEN.
 - 15.12.2026. · [RECHARGE-ANGLE08](RECHARGE-ANGLE08.md) — kutna donja ograda, pojačani toplinski trošak, jedinstveni kritični dyadički ledger; 7 lokalnih T³ integracija i 6 uparenih izvještaja prijelaza. [Sažetak](../evidence/RECHARGE-ANGLE08/local_summary.json). R³ OPEN.
+
+- 15.12.2026. · [RECHARGE-CLOSURE10 / 6.31R](HARMONIC-COST07.md#15122026--631r--harmonijska-tlačna-obnova-i-kontrola-punog-impulsa) — harmonijski ponderirani potpisani tlak, egzaktna dvobilančna negativna kontrola i puni momentum rezidual; 27 B′ i 51 kubično zamrznuto stanje. R³ OPEN.

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_main": "24441641cd85ca6791f0bc32a5e85803b05748f7",
+  "source_main": "4247869ecd58a5a528a4b4f01c1da1df0d367e94",
   "scope": "Dependency inventory, not proof admission; distinct proof routes are not a proof by conjunction",
   "nodes": [
     {
@@ -2145,7 +2145,7 @@
         "RECHARGE_CLOSURE10_SOURCE"
       ],
       "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
-      "claim": "Need liminf A_*/r<3nu^4/(8C) along unbounded record levels, or signed work bound. Statewise scaling obstruction; no universal temporal control."
+      "claim": "Need liminf A_*/r<3nu^4/(8C) along unbounded record levels, or signed work bound. Statewise scaling obstruction; no universal temporal control. Equivalent working sufficient targets include finite integral Q_g/(1+r) against -dE, derived by weighted corollary. Do not treat as new independent premise."
     },
     {
       "id": "RECHARGE_CLOSURE10_LOCAL_PRESSURE_TEST",
@@ -2155,6 +2155,35 @@
       ],
       "source": "research/navier_stokes/teorija_polja/evidence/HARMONIC-COST07/local_pressure_summary.json",
       "claim": "12000 rational, 36 R3 Gaussian quadratures, max finest defect 1.409e-15. Replayed 643 archived T3 states from 49536885308; 7301 sampled windows, 27 near-empty, 0 continuous certs, max identity defect 5.747e-17. Not new independent trajectories."
+    },
+    {
+      "id": "RECHARGE_CLOSURE10_HARMONIC_PRESSURE",
+      "level": "EGZAKTNO",
+      "depends": [
+        "RECHARGE_CLOSURE10_LOCAL_PRESSURE",
+        "RECHARGE_CLOSURE10_CUBIC_BUDGET"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
+      "claim": "Corollary on hypothetical finite H1 breakdown: liminf weighted local pressure action / log(1+r) >= 3nu^4/(8C); weighted signed work >=3nu^3/(4C). w=1/(1+r); retain positive storage, angular diffusion and threshold motion."
+    },
+    {
+      "id": "RECHARGE_CLOSURE10_TWO_BALANCE_COUNTERMODEL",
+      "level": "EGZAKTNO",
+      "depends": [
+        "ENERGY"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
+      "claim": "Compact smooth solenoidal rescaled profile satisfies exact E and Y global balances with Y~(T-t)^(-4/5), E_T>0; actual full momentum residual >=c/(T-t). Not NS solution. Reject sufficiency of E,Y and instantaneous constraints alone."
+    },
+    {
+      "id": "RECHARGE_CLOSURE10_CUBIC_BPRIME_REPLAY",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "RECHARGE_CLOSURE10_CUBIC_BUDGET",
+        "RECHARGE_CLOSURE10_IDENTITIES"
+      ],
+      "source": "research/navier_stokes/teorija_polja/evidence/HARMONIC-COST07/cubic_bprime_summary.json",
+      "claim": "27 frozen Bprime states max defect 2.22045e-16, 51 cubic states x 2 cutoffs x 2 quadratures, high cutoff inactive, lower cutoff 9 positive/6 negative/1 unresolved active per case. No new evolution, no continuous proof."
     }
   ],
   "priority": [
@@ -2241,6 +2270,14 @@
       ],
       "samples": 643,
       "scope": "no new evolution or proof admission"
+    },
+    "harmonic_cost07_automatic_repeat": {
+      "run": 49549386677,
+      "status": "5/5 SUCCESS; automatic repeat, not independent evidence"
+    },
+    "recharge_closure10_harmonic_pressure_replay": {
+      "run": 49536885308,
+      "status": "local independent formula replay, 27 Bprime + 51 cubic frozen samples; no new run"
     }
   }
 }

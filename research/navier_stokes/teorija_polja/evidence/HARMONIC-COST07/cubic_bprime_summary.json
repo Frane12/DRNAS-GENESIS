@@ -1,0 +1,213 @@
+{
+  "date": "2026-12-15",
+  "source_main": "4247869ecd58a5a528a4b4f01c1da1df0d367e94",
+  "scope": "same P0; no DNS evolution; T3 spatial means; 2N quadrature, not continuum certification",
+  "run": 49536885308,
+  "source_head": "399b021b06bbb6d8d3e3605bac5519e508233961",
+  "archive_sha256": "a31d273c3e0fd0c2f2de98314d2d6b9bd61cf1bd575a30e17bf3ce232a70bee1",
+  "artifact_id": 16878485602,
+  "state_shas": [
+    "828918faf518df108be327058abdb99751cc12b08f9fe66e5f426e81f5a9a0b1",
+    "4a7d336b86e917bd11fc22bdfa7a18bf00dfd37b7d895d72c88f7d0bf6b785ef",
+    "3c797258cedb8a0990110379b479df1e99d253d6d8145e197f0f80c4128007b7"
+  ],
+  "case_names": [
+    "hold36",
+    "hold48",
+    "hold_dt"
+  ],
+  "N": [
+    36,
+    48,
+    36
+  ],
+  "dt": [
+    0.0125,
+    0.0125,
+    0.00625
+  ],
+  "nu": 0.0025,
+  "symbolic": {
+    "periodic_normalized": [
+      "5/8",
+      "3/2",
+      "2",
+      "1/4",
+      "1/4"
+    ],
+    "countermodel_residuals": [
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "scope": "two-balance countermodel only; full momentum residual diverges"
+  },
+  "bprime": {
+    "frames": [
+      9,
+      9,
+      9
+    ],
+    "max_defects": {
+      "bprime": 2.220446049250313e-16,
+      "Pprime": 4.579669976578771e-16,
+      "Yprime": 6.661338147750939e-16,
+      "Xprime": 4.263256414560601e-14
+    },
+    "hold48_term_ranges": {
+      "stretch": [
+        0.028927250058949444,
+        0.2595155709342561
+      ],
+      "pressure": [
+        -0.00016475954473736933,
+        0.0024730526575043503
+      ],
+      "viscous_P": [
+        -0.0075392651670357245,
+        -2.365530820247543e-22
+      ],
+      "nonlinear_X": [
+        -0.017315369437653126,
+        -8.856831668032163e-22
+      ],
+      "positive_viscous_X": [
+        0.00001225490196078432,
+        0.0042492694208092026
+      ],
+      "normalization": [
+        -0.14116468031694912,
+        -0.000024509803921568637
+      ],
+      "projection": [
+        -0.001960310684364321,
+        1.5584825189481164e-32
+      ]
+    }
+  },
+  "cubic": {
+    "frames": [
+      17,
+      17,
+      17
+    ],
+    "cutoffs": [
+      "k0 sqrt(H/Y0)",
+      "0.5 k0 sqrt(H/Y0)"
+    ],
+    "k0_sampled_2N": [
+      1.4282766058198129,
+      1.4282854991101346,
+      1.4282766058198129
+    ],
+    "quadratures": [
+      "N",
+      "2N"
+    ],
+    "pairs": 204,
+    "inactive_pairs": 108,
+    "cauchy_positive_defects": 0,
+    "high_cutoff_active": [
+      0,
+      0,
+      0
+    ],
+    "lower_cutoff_active": [
+      16,
+      16,
+      16
+    ],
+    "positive_W": [
+      9,
+      9,
+      9
+    ],
+    "negative_W": [
+      6,
+      6,
+      6
+    ],
+    "unresolved_W": [
+      1,
+      1,
+      1
+    ],
+    "sign_tol": 1e-10,
+    "max_2N_rotation_defect": 1.3010426069826053e-18,
+    "hold48": {
+      "W_2N": [
+        -0.000382311606323736,
+        0.00031928753006923435
+      ],
+      "W_grid_difference": 1.2897892133728432e-7,
+      "pressure_ibp_defects": [
+        0.0000013856349270314436,
+        1.5563184491947178e-7
+      ],
+      "viscous_ibp_defects": [
+        1.2028171891647049e-7,
+        1.3003529587200628e-8
+      ],
+      "max_projection_2N": 2.6659326809677246e-7
+    }
+  },
+  "prior_ledger": {
+    "source": "6.30R; not new windows",
+    "states": 643,
+    "windows": 7301,
+    "near_empty": 27,
+    "continuum_certified": 0,
+    "q_crossings": 0,
+    "doubling_costs": [
+      0.007335798026,
+      0.012406890149
+    ],
+    "global_loss": 0.023598974837,
+    "global_residual": 1.97652e-11,
+    "max_band_residual": 1.93843e-10,
+    "max_identity_defect": 5.74627e-17,
+    "identity_violations": 0,
+    "tol": 1e-10
+  },
+  "script_blobs": {
+    "cubic": "f32163176a01929abe3bc913f9009612937cf00f",
+    "bprime": "4facaf361fc4ee0b31326030dacb5c108133d488"
+  },
+  "local_full_result_sha256": {
+    "cubic": "3da90eae4ce45f039f79c824ed4ebf11c5835a27d3d65ff1f2fbbc708a9c812f",
+    "bprime": "f4c1366b138fe018a368478241888d964442154dad871d66e045146443626a82"
+  },
+  "pr433": {
+    "head": "9a2d6a5a18d5c9204b5b0de0f9d4e6f72f23e4f",
+    "merged": false,
+    "run": 49536057698,
+    "status": "both SUCCESS",
+    "independent_output_download": false
+  },
+  "repeated_run": {
+    "run": 49549386677,
+    "status": "5/5 SUCCESS, audit log read; not independent experiment"
+  },
+  "decision": "same P0; harmonic weighted local pressure upper bound remains OPEN; reject sufficiency of two balances; no new native SAT or DNS",
+  "global_R3": "OPEN",
+  "source_index": [
+    "6.30R canonical main",
+    "GLOBAL_SYNTHESIS.json",
+    "#291 7737066106 and 7737186212",
+    "#416",
+    "RAW-REVISION08",
+    "EXIT63_PENDING",
+    "both 2.6 Library title excerpts",
+    "20 recent runs,196 workflow paths",
+    "#433 and latest job logs",
+    "6.30R archived fields and ledger"
+  ],
+  "missing": [
+    "11.12 completion plan PDF",
+    "full older EXIT certificates/PDE adapter",
+    "native CORE/MATH/NHC execution in this cycle",
+    "continuous time certification",
+    "binary PDF/ZIP remote transfer"
+  ]
+}

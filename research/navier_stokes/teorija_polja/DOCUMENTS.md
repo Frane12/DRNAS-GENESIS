@@ -257,3 +257,7 @@ Lokalni kumulativni PDF 1315 str., 500 oznaka, 8 priloga, SHA256 44c4311f86fa0de
 
 ### 15.12.2026. · 6.28R RECHARGE-CLOSURE10 — kontinuirana apsorpcijska margina
 [Kanonski izvod](findings/HARMONIC-COST07.md) · [reprodukcijska kontrola](evidence/HARMONIC-COST07/check_margin.py) · [checkpoint](evidence/HARMONIC-COST07/closure10_checkpoint.json) · [manifest](RECHARGE_CLOSURE10_MARGIN_PDF_MANIFEST.json). Lokalni kumulativni PDF 1317 str., 502 oznake, 9 priloga, SHA256 dfecf60dd087aa862a21344def681429da8c19c6b8dd7b07ca694dd3f4f36bf4. Svih 1315 roditeljskih tekstova, pet rastera, 500 oznaka i osam priloga očuvano; dvije nove stranice vizualno i pikselno provjerene. ZIP CRC provjeren; binarne datoteke lokalne, ne uploadane. CI 49524426473 SUCCESS, bez nove evolucije. Univerzalna regularnost OPEN.
+
+
+### 15.12.2026. · 6.31R RECHARGE-CLOSURE10 — harmonijska tlačna obnova
+[Kanonski izvod](findings/HARMONIC-COST07.md) · [reprodukcija kubične bilance](evidence/HARMONIC-COST07/check_cubic_pressure_budget.py) · [puni B′ audit](evidence/HARMONIC-COST07/check_bprime_full.py) · [sažetak](evidence/HARMONIC-COST07/cubic_bprime_summary.json) · [manifest](RECHARGE_CLOSURE10_HARMONIC_PRESSURE_PDF_MANIFEST.json). Lokalni kumulativni PDF 1327 str., 507 oznaka, 12 priloga; očuvano svih 1323 roditeljskih tekstova stranica, 5 rastera, 506 oznaka i 11 priloga. Četiri nove stranice raster i vizualno provjerene. SHA256 52cd65ad1aef7bd2a6c98d41f0ca49dfe0bbabdbf9a2d24c03868b306df86292. ZIP CRC i 6 SHA provjereni. Binarne datoteke lokalne, ne uploadane. Global R³ OPEN.
