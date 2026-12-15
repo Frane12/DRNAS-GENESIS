@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_main": "024c3043daf26c6ddb97abf2feaec2e710ea4b44",
+  "source_main": "7360bd74fec36cd4661589145d6098f84cd07613",
   "scope": "Dependency inventory, not proof admission; distinct proof routes are not a proof by conjunction",
   "nodes": [
     {
@@ -2275,10 +2275,39 @@
       "id": "RECHARGE_CLOSURE10_SHEAR_TEMPORAL_BOUND",
       "level": "OTVORENO",
       "depends": [
-        "RECHARGE_CLOSURE10_SHEAR_REDUCTION"
+        "RECHARGE_CLOSURE10_SHEAR_REDUCTION",
+        "RECHARGE_CLOSURE10_TERMINAL_CLOCK"
       ],
       "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
-      "claim": "Same P0 as LOCAL_PRESSURE_BOUND: prove finite weighted B_n of signed high-frequency shear work, or blockwise nonsummable energy cost. Equivalent reformulation, not an additional independent premise. Global R3 OPEN."
+      "claim": "Same P0 as LOCAL_PRESSURE_BOUND: prove finite weighted B_n of signed high-frequency shear work, or blockwise nonsummable energy cost. Equivalent reformulation, not an additional independent premise. Global R3 OPEN. 6.36R permits integrable terminal-clock amplification; same open bound, not a new independent hypothesis."
+    },
+    {
+      "id": "RECHARGE_CLOSURE10_TERMINAL_CLOCK",
+      "level": "EGZAKTNO",
+      "depends": [
+        "RECHARGE_CLOSURE10_SHEAR_REDUCTION",
+        "ENERGY"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
+      "claim": "6.36R: R(t)=(T−t)+(E(t)−E_T)/(νY0), q=R/R0. Any w(q)≥1 in L1(0,1) amplifies amplitude, low-frequency cutoff, and reduces near distance while removed dual cost ≤ C R0∫_0^q w→0. Noncausal terminal proof reduction, no bound on remaining signed work."
+    },
+    {
+      "id": "BAND_CLOCK17_OVERLAP",
+      "level": "EGZAKTNO",
+      "depends": [
+        "ENERGY"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
+      "claim": "For K_j=K_ref 2^j, M_j=K_ref 2^(j/2), ∑_{j≥J} D_j/j≤ total viscous high-tail energy loss→0, even for overlapping time windows; weighted membership ≤1. Does not imply vanishing normalized exposure K_j D_j/ν²."
+    },
+    {
+      "id": "BAND_CLOCK17_REPLAY",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "BAND_CLOCK17_OVERLAP"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
+      "claim": "4 authenticated BAND17 ZIP diagnostic replays, 2166 nodes, 20 sampled max windows (10 full viscous), exact exposure reproduction, max physical balance 1.23218e−10. 2 authenticated PR433 JSONs, arithmetic Bprime sum defect 4.16334e−17; no fresh full-field or continuum certificate."
     }
   ],
   "priority": [
@@ -2399,14 +2428,40 @@
     },
     "band_clock17": {
       "run": 49599102959,
-      "status": "IN_PROGRESS at check; do not duplicate",
-      "head": "6063b21a733b369e1b3b13c4f8d57a0cbeea848e"
+      "status": "4/4 SUCCESS; independently downloaded SHA/CRC 4 ZIPs and replayed diagnostic traces",
+      "head": "6063b21a733b369e1b3b13c4f8d57a0cbeea848e",
+      "artifact_ids": [
+        16909311162,
+        16907614703,
+        16909653837,
+        16912255924
+      ],
+      "nodes": 2166,
+      "sampled_windows": 20,
+      "full_viscous_windows": 10,
+      "max_balance": 1.2321817177696204e-10,
+      "raw08_q_windows_tested": 0
     },
     "recharge_closure10_shear_replay": {
       "run": 49536885308,
       "status": "local frozen replay, no new run or DNS",
       "archive_sha256": "a31d273c3e0fd0c2f2de98314d2d6b9bd61cf1bd575a30e17bf3ce232a70bee1",
       "result_sha256": "4ca9a381fc5de1a162ca059f14258b1d821ca1f912ba123819d312fa5bb93011"
+    },
+    "local_power18": {
+      "run": 49607265330,
+      "status": "1/4 SUCCESS, 3 in progress at check; do not duplicate",
+      "head": "903321e1c1c0288af092fba82bb30612d6a66af7"
+    },
+    "recharge_closure10_terminal_audit": {
+      "run": 49502512752,
+      "status": "2 output ZIPs independently downloaded SHA/CRC, signed Bprime arithmetic replay only",
+      "artifact_ids": [
+        16861630328,
+        16861370897
+      ],
+      "max_signed_sum_defect": 4.163336342344337e-17,
+      "max_endpoint_defect": 1.4708167063448574e-7
     }
   }
 }
