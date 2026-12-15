@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_main": "8160f013ad691e4127ab28227a105f8c571f1da9",
+  "source_main": "7ca9c55770446aa9e4e1975db20036c41c432644",
   "scope": "Dependency inventory, not proof admission; distinct proof routes are not a proof by conjunction",
   "nodes": [
     {
@@ -2038,10 +2038,11 @@
       "level": "OTVORENO",
       "depends": [
         "RECHARGE_CLOSURE10_BLOCK",
-        "RECHARGE_ANGLE08_CRITICAL"
+        "RECHARGE_ANGLE08_CRITICAL",
+        "RECHARGE_CLOSURE10_CRITICAL_CUTOFF"
       ],
       "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
-      "claim": "P0 same energy-bankruptcy path: derive signed clipped excess block bound from full R3 on a fixed trajectory; signed pressure, geometry and renewal, no circular finite-energy premise. No assumption of monotone individual costs."
+      "claim": "P0 same energy-bankruptcy path: derive a priori time control of signed clipped excess or critical cutoff M_theta on a fixed arbitrary R3 trajectory, sufficient for nonvanishing record margin or reciprocal cost divergence; coupled pressure/viscosity, no circular finite-energy premise."
     },
     {
       "id": "RECHARGE_CLOSURE10_MARGIN",
@@ -2070,6 +2071,53 @@
       ],
       "source": "research/navier_stokes/teorija_polja/evidence/HARMONIC-COST07/closure10_checkpoint.json",
       "claim": "CI 49524426473 SUCCESS both 60/72; 1288 sampled checks, max positive Holder defect 2.636e-23, multiplicative defect 0, 16 uncertified reports, 12000 exact scalar controls. 72³ margin lower 6.445956e-6 vs loss .011101231246; zero first three thresholds. No new DNS or R3 proof."
+    },
+    {
+      "id": "RECHARGE_CLOSURE10_SIGNED_ABSORPTION",
+      "level": "EGZAKTNO",
+      "depends": [
+        "RECHARGE_CLOSURE10_IDENTITIES",
+        "RECHARGE_CLOSURE10_MARGIN"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
+      "claim": "delta=(1-P_h/(nu X))_+; 4nu delta(b+nu delta e)<=m², exact completed-square defect for delta>0; zero-safe, dominates earlier norm/Lamb/positive signed margin. No a priori source bound."
+    },
+    {
+      "id": "RECHARGE_CLOSURE10_CRITICAL_CUTOFF",
+      "level": "UVJETNO",
+      "depends": [
+        "RECHARGE_CLOSURE10_SIGNED_ABSORPTION",
+        "RECHARGE_CLOSURE10_BLOCK"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
+      "claim": "First signed absorption cutoff M_theta, gamma=1-theta at crossing, no monotonicity needed; D>=2nu²theta int Y/M_theta² dr. Divergence or positive limsup record-block density of M_theta<=A sqrt(Y(1+r)) excludes finite H1 breakdown. Universal premise OPEN."
+    },
+    {
+      "id": "RECHARGE_CLOSURE10_CUTOFF_OBSTRUCTION",
+      "level": "EGZAKTNO",
+      "depends": [
+        "RECHARGE_CLOSURE10_CRITICAL_CUTOFF"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
+      "claim": "Sobolev only gives M_theta<=C Y/[(1-theta)nu], yielding summable cost order 1/Y in r, not bankruptcy. Hypothetical breakdown forces density of bounded scaled cutoffs to vanish. No universal contradiction."
+    },
+    {
+      "id": "RECHARGE_CLOSURE10_ABSORPTION_TEST",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "RECHARGE_CLOSURE10_SIGNED_ABSORPTION"
+      ],
+      "source": "research/navier_stokes/teorija_polja/evidence/HARMONIC-COST07/closure10_checkpoint.json",
+      "claim": "24000 exact Fraction checks, 180 instantaneous T3 checks, 45 ascending, 15 positive signed vs 9 Lamb, scaled square defect 2.221e-16; zero positive defect. Existing CI 49536057698 60³ SUCCESS, 72³ pending at commit; no continuum/DNS proof."
+    },
+    {
+      "id": "PHYSICAL_CLOCK12_LEDGER",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "RECHARGE_CLOSURE10_IDENTITIES"
+      ],
+      "source": "research/navier_stokes/teorija_polja/evidence/HARMONIC-COST07/closure10_checkpoint.json",
+      "claim": "49535856880 both 60/72 SUCCESS; 72³ a=0 signed b' integral .0410607488253, pressure +.00333819763, residual 1.22e-9; distinct from clipped rotational pressure cancellation. Same archived fields."
     }
   ],
   "priority": [
@@ -2134,6 +2182,17 @@
     "harmonic_cost07_repeat": 49515257184,
     "block_clock10": 49517410416,
     "signed_clock11": 49520240001,
-    "recharge_closure10_margin": 49524426473
+    "recharge_closure10_margin": 49524426473,
+    "recharge_closure10_absorption": {
+      "run": 49536057698,
+      "pr": 433,
+      "head": "9a2d6a5ab18d5c9204b5b0de0f9d4e6f72f23e4f",
+      "status": "60 success; 72 in progress at review"
+    },
+    "physical_clock12": {
+      "run": 49535856880,
+      "status": "success",
+      "head": "7ca9c55770446aa9e4e1975db20036c41c432644"
+    }
   }
 }
