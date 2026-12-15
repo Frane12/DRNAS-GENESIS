@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_main": "b4837da67b3d230b44dd9541a70ebc022e87546c",
+  "source_main": "8160f013ad691e4127ab28227a105f8c571f1da9",
   "scope": "Dependency inventory, not proof admission; distinct proof routes are not a proof by conjunction",
   "nodes": [
     {
@@ -2042,6 +2042,34 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
       "claim": "P0 same energy-bankruptcy path: derive signed clipped excess block bound from full R3 on a fixed trajectory; signed pressure, geometry and renewal, no circular finite-energy premise. No assumption of monotone individual costs."
+    },
+    {
+      "id": "RECHARGE_CLOSURE10_MARGIN",
+      "level": "EGZAKTNO",
+      "depends": [
+        "RECHARGE_CLOSURE10_IDENTITIES"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
+      "claim": "Continuous clipped absorption margin delta=(1-c/nu)+, c=||h||3 ||omega||6/sqrt(X). 4nu delta[b+(nu-c/2)/(2E)]<=m², exact pointwise bound on smooth prefix, zero-safe."
+    },
+    {
+      "id": "RECHARGE_CLOSURE10_MARGIN_RECORD",
+      "level": "UVJETNO",
+      "depends": [
+        "RECHARGE_CLOSURE10_MARGIN",
+        "RECHARGE_CLOSURE10_BLOCK"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
+      "claim": "D[a,d]>=2nu²Y0/M0² integral delta/(1+r)dr. Divergent weighted record margin or positive limsup dyadic block mean excludes finite H1 breakdown. Universal premise OPEN; not a new independent route."
+    },
+    {
+      "id": "RECHARGE_CLOSURE10_MARGIN_CI",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "RECHARGE_CLOSURE10_MARGIN"
+      ],
+      "source": "research/navier_stokes/teorija_polja/evidence/HARMONIC-COST07/closure10_checkpoint.json",
+      "claim": "CI 49524426473 SUCCESS both 60/72; 1288 sampled checks, max positive Holder defect 2.636e-23, multiplicative defect 0, 16 uncertified reports, 12000 exact scalar controls. 72³ margin lower 6.445956e-6 vs loss .011101231246; zero first three thresholds. No new DNS or R3 proof."
     }
   ],
   "priority": [
@@ -2102,6 +2130,10 @@
     "recharge_closure10_cubic": 49503686372,
     "recharge_closure10_gross": 49504408131,
     "recharge_closure10_geometry": 49511444094,
-    "recharge_closure10_clipped": 49514082158
+    "recharge_closure10_clipped": 49514082158,
+    "harmonic_cost07_repeat": 49515257184,
+    "block_clock10": 49517410416,
+    "signed_clock11": 49520240001,
+    "recharge_closure10_margin": 49524426473
   }
 }
