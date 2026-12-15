@@ -489,3 +489,7 @@ TAIL-RATE02 CI 49416909609 SUCCESS; output hash metadata, not independently reha
 
 ## STRESS-MEMORY02 / 15.12.2026.
 STRESS-COV01 CI SUCCESS 27/27; max operator 2.155e−15. [Izvod](findings/STRESS-MEMORY02.md): stvarni vodeći niskofrekvencijski koeficijent Duhamelove memorije dan integriranim devijatorom, eksplicitna χ−1 ograda za EXIT. 6000 racionalnih kontrola, 18 R³ Gaussian RHS i 12 sintetičkih memorijskih dijagnostika, max kvadratura 6.76e−15. Nema nove DNS. [6.17R manifest](STRESS_MEMORY02_PDF_MANIFEST.json), binaries local only. CI registriran, R³ OPEN.
+
+
+## STRESS-ANGULAR03 / 15.12.2026.
+STRESS-MEMORY02 CI 49435240298 SUCCESS, log and output digest metadata reviewed. [Izvod](findings/STRESS-ANGULAR03.md): angular Minkowski cap 2/15 and C=.10395957; stronger terminal-defect necessary rate c=3.55238383. Explicit conditional low χ⁻¹ error adapter using L² error, residual and heat memory. 9000 Fraction, 24 full-space RHS, 36 pair and 12 prescribed memory diagnostics, max Fourier quadrature 6.073e−15, no violations. New targeted CI registered, no DNS. [6.18R PDF manifest](STRESS_ANGULAR03_PDF_MANIFEST.json), binaries local only. H12, FT31-I, EXIT_R3, uniform signed action and global R³ OPEN.

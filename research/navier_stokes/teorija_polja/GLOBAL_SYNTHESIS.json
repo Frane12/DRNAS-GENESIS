@@ -1634,6 +1634,55 @@
       ],
       "source": "research/navier_stokes/teorija_polja/evidence/STRESS-MEMORY02/registration.json",
       "claim": "6000 exact Fraction controls, 3 analytic R3 Gaussian initial fields/18 instantaneous diagnostics and 12 prescribed synthetic stress memory diagnostics, quadrature defect 6.76e−15; no DNS or holdout."
+    },
+    {
+      "id": "STRESS_MEMORY02_CI",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "STRESS_MEMORY02_LOCAL"
+      ],
+      "source": "research/navier_stokes/teorija_polja/evidence/STRESS-MEMORY02/log_review02.json",
+      "claim": "CI 49435240298 success; 6000 exact checks, 18 Gaussian RHS, 12 prescribed histories; max quadrature 6.7523e−15, max sphere 6.4452e−16, 0 violations; output metadata only."
+    },
+    {
+      "id": "STRESS_ANGULAR03_FORCE",
+      "level": "EGZAKTNO",
+      "depends": [
+        "STRESS_COV01_FORCE",
+        "STRESS_MEMORY02_LIMIT"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/STRESS-ANGULAR03.md",
+      "claim": "Minkowski before spatial integration: avg |Nhat(rn)|²≤(2π)^−3 r²(2/15)||u||₂⁴, strictly improves worst spherical STRESS-COV01 bound; no sign or lattice inference."
+    },
+    {
+      "id": "STRESS_ANGULAR03_RATE",
+      "level": "EGZAKTNO",
+      "depends": [
+        "STRESS_ANGULAR03_FORCE",
+        "TAIL_RATE02_POINTWISE"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/STRESS-ANGULAR03.md",
+      "claim": "Low-work C=.1039595734978; terminal positive defect implies c=3.5523838320 in prior pointwise bound, exponents unchanged."
+    },
+    {
+      "id": "STRESS_ANGULAR03_EXIT",
+      "level": "UVJETNO",
+      "depends": [
+        "STRESS_ANGULAR03_FORCE",
+        "STRESS_MEMORY02_EXIT"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/STRESS-ANGULAR03.md",
+      "claim": "Low χ−1 error of nonlinear Duhamel term bounded by radial heat kernel times sqrt(8/15)||a||₂||e||₂, without spatial error moment. Initial error, residual envelope, high tail and normalization separate; EXIT not certified."
+    },
+    {
+      "id": "STRESS_ANGULAR03_LOCAL",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "STRESS_ANGULAR03_FORCE",
+        "STRESS_ANGULAR03_EXIT"
+      ],
+      "source": "research/navier_stokes/teorija_polja/evidence/STRESS-ANGULAR03/registration.json",
+      "claim": "9000 Fraction, 24 analytic full-space Gaussian RHS diagnostics, 36 paired and 12 prescribed memory diagnostics; max Fourier quadrature 6.073e−15, Gram 3.187e−16, zero violations. Not DNS."
     }
   ],
   "priority": [
@@ -1676,6 +1725,7 @@
     "shell_coherence02": 49396092685,
     "tail_gap01": 49405382600,
     "tail_rate02": 49416909609,
-    "stress_cov01": 49426262122
+    "stress_cov01": 49426262122,
+    "stress_memory02": 49435240298
   }
 }

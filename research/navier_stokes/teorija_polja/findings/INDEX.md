@@ -433,3 +433,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 15.12.2026. · [STRESS-COV01](STRESS-COV01.md) — kutna kovarijanca Lerayeve sile, oštrija TAIL-RATE02 konstanta i minimalna globalna jezgra; 9000 racionalnih kontrola, 18 sintetičkih RHS dijagnostika, replay registriran.
 
 - 15.12.2026. · [STRESS-MEMORY02](STRESS-MEMORY02.md) — egzaktni vodeći niskofrekvencijski koeficijent vremenski integriranog stresa; uvjetna EXIT ograda i analitičke Gaussian kontrole.
+
+- 15.12.2026. · [STRESS-ANGULAR03](STRESS-ANGULAR03.md) — kutna Minkowskijeva ograda i uvjetni niskofrekvencijski χ⁻¹ adapter pogreške, 9000 racionalnih i 72 numeričke dijagnostike.
