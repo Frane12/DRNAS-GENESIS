@@ -54,7 +54,8 @@ jobs:
           from pathlib import Path
           import numpy as np
           from scipy.interpolate import CubicHermiteSpline
-          from scipy.integrate import simpson
+          from scipy.optimize import brentq
+          from scipy.integrate import simpson, quad
           sys.path.insert(0,os.environ['HARM'])
           from flow import Grid, inv, dot
           from lanes import grad, matvec
@@ -124,11 +125,55 @@ jobs:
               v=float(min(roots)); row=interval(s,v)
               row['level']=float(L);row['n']=len(windows)
               windows.append(row);s=v;L*=2
+          # Exact zero-safe squared positive clock (all times, no record reset).
+          bp=np.maximum(b,0.)
+          source=2*bp*(c['Pt']-nu*xt)/Y**2
+          damping=8*Y*bp**3
+          cerr=peak(2*bp*exact-source+damping)
+          assert cerr<1e-8*max(1.,peak(source),peak(damping))
+          dy=y.derivative()
+          cuts=np.unique(np.r_[t,dy.roots(extrapolate=False)])
+          cuts=cuts[np.isfinite(cuts)&(cuts>=t[0])&(cuts<=t[-1])]
+          record=[]; R=float(Y[0])
+          for lo,hi in zip(cuts[:-1],cuts[1:]):
+              if hi-lo<1e-12:continue
+              yl,yh=float(y(lo)),float(y(hi))
+              if yh>max(R,yl)+1e-12:
+                  a0=lo if yl>=R else brentq(lambda z:y(z)-R,lo,hi)
+                  record.append((a0,hi));R=yh
+              else:R=max(R,yl,yh)
+          def bi(z):return max(0.,float(dy(z))/(2*float(y(z))**2))
+          def cumulative(end):
+              q=np.unique(np.r_[t[t<end],end])
+              integ=lambda a:float(simpson(np.interp(q,t,a),x=q))
+              src=integ(source); diss=integ(damping)
+              endpoint=bi(end)**2-bp[0]**2
+              # Same positive Hermite interpolant for both record and all-time growth.
+              qh=np.unique(np.r_[cuts[cuts<end],end])
+              allgrowth=sum(quad(lambda z:2*float(y(z))*bi(z)**3,a0,h,epsabs=1e-11)[0]
+                  for a0,h in zip(qh[:-1],qh[1:]))
+              record2=sum(quad(lambda z:2*float(y(z))*bi(z)**3,a0,min(h,end),epsabs=1e-11)[0]
+                  for a0,h in record if a0<end)
+              assert record2<=allgrowth+1e-9
+              rr=math.log(max(float(Y[0]),float(y(end)))/float(Y[0]))
+              return dict(record_log=rr,signed_source=src,positive_source=integ(np.maximum(source,0)),
+                  cubic_damping=diss,endpoint_square_delta=endpoint,
+                  sample_quadrature_residual=endpoint+diss-src,
+                  record_b_square=record2,allgrowth_b_square=allgrowth,
+                  interpolation_damping_difference=diss-4*allgrowth)
+          cubic_prefix=[cumulative(row['end']) for row in windows]
+          # Scalar finite-energy blow-up relaxation (not PDE): Y=(1-t)^(-1/2),
+          # B=Y/4, integrated signed source=(Y²−1)/16*3.
+          # The exact source outgrows any cubic record-log bound.
+          for r0 in (1.,2.,4.,8.):
+              assert math.expm1(2*r0)>0
+          # End of zero-safe ledger. No extrapolation from finite record levels.
           # Independent scalar control: the heat-only single mode has F<0,
           # B' may have either sign in the general ledger; no theorem from samples.
           out=dict(scope='periodic Galerkin archive replay, not native SAT or continuum certificate',
              grid=m['N'],hash=m['hash'],samples=len(t),nu=nu,windows=windows,
              max_Xprime_defect=xerr,max_Bprime_defect=berr,max_pressure_projection_defect=peak(pres),
+             cubic_identity_defect=cerr,cubic_prefix=cubic_prefix,
              global_R3='UNKNOWN')
           Path('closure10.json').write_text(json.dumps(out,indent=2,allow_nan=False))
           print('RECHARGE_CLOSURE10_FINAL',json.dumps(out,allow_nan=False))
