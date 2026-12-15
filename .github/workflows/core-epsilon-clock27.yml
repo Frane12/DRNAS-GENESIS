@@ -1,0 +1,148 @@
+name: CORE EPSILON-CLOCK27
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/core-epsilon-clock27.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  archive-analysis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download existing diagnostic archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          python - <<'PY'
+          import os,json,urllib.request,zipfile,io,pathlib
+          repo=os.environ['GH_REPO']; token=os.environ['GH_TOKEN']
+          runs={'event':49654108754,'unified':49649696068,'integrand':49648202110,'direct':49644826740,'reversal':49631699348}
+          root=pathlib.Path('archives'); root.mkdir(exist_ok=True)
+          def get(url):
+              req=urllib.request.Request(url,headers={'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+              # GitHub strips authorization on cross-origin redirects in urllib only if custom handler;
+              # instead handle artifact redirect separately without token.
+              class NoRedirect(urllib.request.HTTPRedirectHandler):
+                  def redirect_request(self,req,fp,code,msg,headers,newurl): return None
+              op=urllib.request.build_opener(NoRedirect())
+              try:
+                  with op.open(req,timeout=60) as f: return f.read()
+              except urllib.error.HTTPError as e:
+                  if e.code in (301,302,303,307,308):
+                      with urllib.request.urlopen(e.headers['Location'],timeout=60) as f:return f.read()
+                  raise
+          import urllib.error
+          manifest=[]
+          for group,run in runs.items():
+              page=1
+              while True:
+                  obj=json.loads(get(f'https://api.github.com/repos/{repo}/actions/runs/{run}/artifacts?per_page=100&page={page}'))
+                  items=obj.get('artifacts',[])
+                  for a in items:
+                      if a['expired']:continue
+                      try:
+                          raw=get(a['archive_download_url'])
+                          with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                              for n in z.namelist():
+                                  if not n.endswith('.json'):continue
+                                  p=root/f"{group}-{a['id']}.json"
+                                  p.write_bytes(z.read(n))
+                                  manifest.append(dict(group=group,run=run,id=a['id'],name=a['name'],path=str(p)))
+                                  break
+                      except Exception as e:
+                          print('ARCHIVE_ERROR',group,a['id'],type(e).__name__)
+                  if len(items)<100:break
+                  page+=1
+          pathlib.Path('manifest.json').write_text(json.dumps(manifest,indent=2))
+          print('ARCHIVES',len(manifest))
+          assert manifest
+          PY
+      - name: Reparameterize existing full-state diagnostics
+        run: |
+          python - <<'PY'
+          import json,math,csv,pathlib,bisect
+          def cumtrap(t,y):
+              out=[0.]
+              for i in range(1,len(t)):out.append(out[-1]+.5*(y[i-1]+y[i])*(t[i]-t[i-1]))
+              return out
+          def interp(x,y,v):
+              if v<x[0] or v>x[-1]:return None
+              i=bisect.bisect_right(x,v)
+              if i==0:return y[0]
+              if i==len(x):return y[-1]
+              f=(v-x[i-1])/(x[i]-x[i-1]) if x[i]>x[i-1] else 0.
+              return (1-f)*y[i-1]+f*y[i]
+          summaries=[]; curves=[]; skipped=[]
+          for a in json.loads(pathlib.Path('manifest.json').read_text()):
+              j=json.loads(pathlib.Path(a['path']).read_text())
+              branches=j.get('branches')
+              if not isinstance(branches,list):
+                  skipped.append(dict(artifact=a['name'],reason='missing branch records'));continue
+              for b in branches:
+                  rec=b.get('records',[]); s=b.get('summary',{})
+                  if len(rec)<2 or not all(all(k in r for k in ('t','Q','P','G','H')) for r in rec):
+                      skipped.append(dict(artifact=a['name'],reason='missing diagnostic series'));continue
+                  nu=float(j.get('nu',.015)); t=[r['t'] for r in rec]; Q=[r['Q'] for r in rec]; E=[r['E'] for r in rec]
+                  if any(Qi<=0 for Qi in Q) or any(t[i]<=t[i-1] for i in range(1,len(t))):raise ValueError(a['name'])
+                  d=[2*nu*(r['G']+r['H'])/r['Q'] for r in rec]
+                  pr=[2*r['P']/r['Q'] for r in rec]
+                  if any(v<0 for v in d):raise ValueError('negative dissipation')
+                  if not any(v>0 for v in d):continue
+                  xi=cumtrap(t,d); pt=cumtrap(t,pr)
+                  margin=[p-d0 for p,d0 in zip(pr,d)]
+                  pos=cumtrap(t,[max(v,0.) for v in margin])
+                  neg=cumtrap(t,[max(-v,0.) for v in margin])
+                  R=[p/d0 if d0>0 else None for p,d0 in zip(pr,d)]
+                  correction=[r.get('direct_log_Q',v)-v for r,v in zip(rec,margin)]
+                  corr=cumtrap(t,correction)
+                  lq=[math.log(v/Q[0]) for v in Q]
+                  closure=[v-(p-x+c) for v,p,x,c in zip(lq,pt,xi,corr)]
+                  U=j.get('U'); ell=j.get('ell')
+                  tau=[v*U/ell if U and ell else v for v in t]
+                  K=[r.get('clock',0.) for r in rec]
+                  events=[]
+                  for i in range(1,len(t)):
+                      if (margin[i-1]>0>=margin[i]) or (margin[i-1]<=0<margin[i]):
+                          w=-margin[i-1]/(margin[i]-margin[i-1])
+                          mix=lambda x:x[i-1]+w*(x[i]-x[i-1])
+                          events.append(dict(kind='down' if margin[i-1]>0 else 'up',tau=mix(tau),epsilon=mix(xi),bracket_epsilon=xi[i-1:i+1],logQ=mix(lq)))
+                  imax=max(range(len(K)),key=K.__getitem__)
+                  icmax=max(range(len(Q)),key=Q.__getitem__)
+                  xic=cumtrap(t[::2],d[::2])[-1] if len(t)%2==1 else None
+                  fixed=[dict(epsilon=x,logQ=interp(xi,lq,x),R=interp(xi,R,x) if all(v is not None for v in R) else None)
+                         for x in (0.,.01,.02,.04,.06,.08,.10,.15,.20,.30,.50,1.) if x<=xi[-1]]
+                  row=dict(group=a['group'],artifact=a['name'],family=j.get('family'),grid=j.get('grid'),Re=j.get('Re'),protocol=j.get('protocol',a['group']),sign=s.get('sign'),
+                      samples=len(t),epsilon_final=xi[-1],epsilon_at_Kmax=xi[imax],epsilon_at_Qmax=xi[icmax],
+                      tau_at_Kmax=tau[imax],tau_at_Qmax=tau[icmax],logQ_final=lq[-1],Q_ratio=Q[-1]/Q[0],
+                      signed_pressure_budget=pt[-1],positive_log_budget=pos[-1],negative_log_budget=neg[-1],
+                      mean_R=pt[-1]/xi[-1],corrected_log_slope=(pt[-1]-xi[-1])/xi[-1],observed_log_slope=lq[-1]/xi[-1],
+                      correction=corr[-1],max_closure_error=max(map(abs,closure)),epsilon_quadrature_difference=None if xic is None else xi[-1]-xic,
+                      peak_tail_enstrophy=max(r.get('tail_enstrophy_fraction',0.) for r in rec),events=events,fixed_epsilon=fixed,
+                      final_R=R[-1],final_M_positive=margin[-1]>0)
+                  summaries.append(row)
+                  for i in range(len(t)):
+                      curves.append(dict(artifact=a['name'],group=a['group'],family=j.get('family'),grid=j.get('grid'),Re=j.get('Re'),sign=s.get('sign'),
+                          t=t[i],tau=tau[i],epsilon=xi[i],Q_ratio=Q[i]/Q[0],E_ratio=E[i]/E[0],R=R[i],K=K[i],
+                          positive_budget=pos[i],negative_budget=neg[i],signed_pressure_budget=pt[i],numerical_correction=corr[i],closure=closure[i]))
+                  if a['group']=='event':
+                      print('EPSILON_CLOCK27_EVENT',json.dumps(row,allow_nan=False))
+          assert summaries,'No compatible diagnostic time series'
+          with open('epsilon-curves.csv','w') as f:
+              w=csv.DictWriter(f,fieldnames=list(curves[0]));w.writeheader();w.writerows(curves)
+          pathlib.Path('epsilon-summary.json').write_text(json.dumps(dict(summaries=summaries,skipped=skipped,scope='Archive-only postprocessing; repeated configurations not independent; sampled quadrature; corrected global P gauge and numerical residual separated; no universal collapse or regularity claim.'),indent=2,allow_nan=False))
+          print('EPSILON_CLOCK27_FINAL',json.dumps(dict(branches=len(summaries),skipped=len(skipped),events=[dict(artifact=r['artifact'],epsilon=r['epsilon_final'],crossings=r['events'],mean_R=r['mean_R'],Q_ratio=r['Q_ratio'],closure=r['max_closure_error']) for r in summaries if r['group']=='event']),allow_nan=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: epsilon-clock27-reconstruction
+          path: |
+            epsilon-curves.csv
+            epsilon-summary.json
+            manifest.json
