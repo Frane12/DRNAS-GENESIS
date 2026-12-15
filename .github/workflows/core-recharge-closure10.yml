@@ -167,6 +167,48 @@ jobs:
           # The exact source outgrows any cubic record-log bound.
           for r0 in (1.,2.,4.,8.):
               assert math.expm1(2*r0)>0
+          # Same record ledger, but normalize gross positive production by the
+          # running maximum Y, so X' (and positive viscous recovery) drops out.
+          ps=CubicHermiteSpline(t,c['P'],c['Pt'])
+          dp=ps.derivative()
+          a_initial=max(float(ps(t[0])),0.)/Y[0]**2
+          def gross_prefix(end):
+              boundary=np.unique(np.r_[t[t<end],end,
+                  [x for pair in record for x in pair if t[0]<x<end]])
+              held=float(Y[0]); src=loss=0.
+              part_src={k:0. for k in ('stretch2','Bp','V','projection_defect')}
+              for lo,hi in zip(boundary[:-1],boundary[1:]):
+                  mid=(lo+hi)/2
+                  active=any(a0<=mid<=h for a0,h in record)
+                  H=lambda z:float(y(z)) if active else held
+                  weight=lambda z:2*max(float(ps(z)),0.)/H(z)**4
+                  src+=quad(lambda z:weight(z)*float(dp(z)),lo,hi,epsabs=1e-11)[0]
+                  for k in part_src:
+                      a=pres if k=='projection_defect' else c[k]
+                      part_src[k]+=quad(lambda z:weight(z)*float(np.interp(z,t,a)),lo,hi,epsabs=1e-11)[0]
+                  if active:
+                      loss+=quad(lambda z:4*(max(float(ps(z)),0.)/H(z)**2)**2
+                          *float(dy(z))/H(z),lo,hi,epsabs=1e-11)[0]
+                      held=max(held,float(y(hi)))
+              a_end=max(float(ps(end)),0.)/held**2
+              defect=a_end*a_end-a_initial*a_initial+loss-src
+              assert abs(defect)<1e-7*max(1.,abs(src),abs(loss))
+              return dict(record_log=math.log(held/Y[0]),signed_production_source=src,
+                  source_parts_sampled=part_src,source_quadrature_difference=src-sum(part_src.values()),
+                  gross_record_damping=loss,gross_endpoint_square=a_end*a_end,
+                  gross_balance_defect=defect)
+          production_record_prefix=[gross_prefix(row['end']) for row in windows]
+          # P and Y are independently interpolated. The sampled physical
+          # inequality A>=b is exact, but do not claim a certified between-node gap.
+          for old,new in zip(cubic_prefix,production_record_prefix):
+              new['record_net_b_square']=old['record_b_square']
+              new['record_domination_margin_interpolant']=new['gross_record_damping']/4-old['record_b_square']
+          assert np.min(c['X']-Y**2/(2*E))>=-1e-9
+          # Scalar witness: Y=(1-t)^(-1/2), E=2nu/Y,
+          # X=Y³/(4nu), P=Y³/2 with nu>0; A=Y/2.
+          # It satisfies the balances and E X>=Y²/2 with equality, not a PDE solution.
+          # Its gross signed source grows exponentially in r, so no closure
+          # follows just from the scalar ledger. Do not equate P' with a sign.
           # End of zero-safe ledger. No extrapolation from finite record levels.
           # Independent scalar control: the heat-only single mode has F<0,
           # B' may have either sign in the general ledger; no theorem from samples.
@@ -174,6 +216,7 @@ jobs:
              grid=m['N'],hash=m['hash'],samples=len(t),nu=nu,windows=windows,
              max_Xprime_defect=xerr,max_Bprime_defect=berr,max_pressure_projection_defect=peak(pres),
              cubic_identity_defect=cerr,cubic_prefix=cubic_prefix,
+             production_record_prefix=production_record_prefix,
              global_R3='UNKNOWN')
           Path('closure10.json').write_text(json.dumps(out,indent=2,allow_nan=False))
           print('RECHARGE_CLOSURE10_FINAL',json.dumps(out,allow_nan=False))
