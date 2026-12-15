@@ -1,0 +1,125 @@
+name: CORE LOCAL-POWER18
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/core-local-power18.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evolve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        grid: [96, 128]
+        re: [240, 480]
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 scipy
+      - name: Local energy and physical stress budget on fixed volumes
+        env:
+          N: ${{ matrix.grid }}
+          RE: ${{ matrix.re }}
+        run: |
+          python - <<'PY'
+          import numpy as np, json, os
+          N=int(os.environ['N']); Re=float(os.environ['RE']); nu=.015; ell=.5
+          k=np.fft.fftfreq(N)*N
+          K=np.array(np.meshgrid(k,k,k,indexing='ij')); K2=np.sum(K*K,axis=0)
+          mask=(np.max(abs(K),axis=0)<N/3)&(K2>0); safe=np.where(K2>0,K2,1)
+          ax=(1,2,3)
+          def fft(u): return np.fft.fftn(u,axes=ax,norm='forward')
+          def inv(u): return np.fft.ifftn(u,axes=ax,norm='forward').real
+          def proj(u): return (u-K*np.sum(K*u,axis=0)/safe)*mask
+          def cross(a,b): return np.cross(a,b,axisa=0,axisb=0,axisc=0)
+          def curl(u): return 1j*cross(K,u)
+          def nl(u): return proj(fft(cross(inv(u),inv(curl(u)))))
+          def rhs(u): return nl(u)-nu*K2*u
+          def peak(u): return float(np.sqrt(np.sum(u*u,axis=0)).max())
+          def l1(u): return float(np.sqrt(np.sum(abs(u)**2,axis=0)).sum())
+          def dot(u,v): return float(np.real(np.vdot(u,v)))
+          def energy(u): return np.sum(abs(u)**2,axis=0)/2
+          x=2*np.pi*np.arange(N)/N-np.pi
+          X,Y,Z=np.meshgrid(x,x,x,indexing='ij')
+          def g(cx,cy,cz):
+              return np.exp((np.cos(X-cx)+np.cos(Y-cy)+np.cos(Z-cz)-3)/ell**2)
+          a=g(-.45*ell,.2*ell,0); b=g(.55*ell,-.3*ell,.3*ell); c=g(.1*ell,.5*ell,-.4*ell)
+          A=np.stack([a-.65*b,.8*c-.4*a,b-.7*c])
+          # Add a smooth localized oscillatory perturbation, same continuum field at both grids.
+          A+=.05*np.stack([c*np.cos(10*Y+2*X),a*np.sin(10*Z+2*Y),b*np.cos(10*X+2*Z)])
+          u=proj(curl(fft(A))); u*= (Re*nu/ell)/peak(inv(u))
+          from scipy.ndimage import uniform_filter
+          U=peak(inv(u)); T=4*ell/U
+          dx=2*np.pi/N
+          widths=[.25,.5,1.]
+          sizes=[max(1,2*int(round(w/(2*dx)))+1) for w in widths]
+          E0=float(energy(u).sum()); Y0=float((2*K2*energy(u)).sum()); Ymax=Y0
+          def fields(u):
+              ur=inv(u); e=np.sum(ur*ur,axis=0)/2
+              grad=np.stack([inv(1j*K[j]*u) for j in range(3)],axis=1)
+              strain=(grad+grad.swapaxes(0,1))/2
+              diss=2*nu*np.sum(strain*strain,axis=(0,1))
+              adv=np.einsum('jxyz,ijxyz->ixyz',ur,grad)
+              ah=fft(adv)
+              ph=1j*np.sum(K*ah,axis=0)/safe*mask
+              gp=np.stack([np.fft.ifftn(1j*K[j]*ph,norm='forward').real for j in range(3)])
+              ut=inv(rhs(u))
+              lap=inv(-K2*u)
+              residual=ut+adv+gp-nu*lap
+              ad=-np.sum(ur*adv,axis=0)
+              pw=-np.sum(ur*gp,axis=0)
+              visc=nu*np.sum(ur*lap,axis=0)+diss
+              rw=np.sum(ur*residual,axis=0)
+              edot=np.sum(ur*ut,axis=0)
+              assert np.max(abs(edot-ad-pw-visc+diss-rw))<1e-8*max(1,float(np.max(abs(edot))))
+              return e,np.stack([ad,pw,visc,diss,rw])
+          e0,f=fields(u); e=e0.copy(); integ=np.zeros_like(f); t=0.; steps=0; last=0.
+          maxe=[float(uniform_filter(e,size=s,mode='wrap').max()) for s in sizes]
+          rows=[]; nextout=T/48
+          def snapshot(t,e):
+              rows.append(dict(t=t,mean=float(e.mean()),max=float(e.max()),participation_fraction=float(e.mean()**2/np.mean(e*e)),cube_max=[float(uniform_filter(e,size=s,mode='wrap').max()) for s in sizes]))
+          snapshot(0.,e)
+          while t<T-1e-13:
+              dt=min(.012,.35/(N*max(peak(inv(u)),1e-12)),.6/(nu*K2[mask].max()),T-t,nextout-t)
+              if dt<=1e-13:
+                  nextout=min(T,nextout+T/48); continue
+              a=rhs(u); b=rhs(u+dt*a/2); c=rhs(u+dt*b/2); d=rhs(u+dt*c)
+              u=proj(u+dt*(a+2*b+2*c+d)/6); t+=dt; steps+=1
+              Ymax=max(Ymax,float((2*K2*energy(u)).sum()))
+              if t>=nextout-1e-12 or t>=T-1e-12:
+                  e,g=fields(u); integ+=(t-last)*(f+g)/2
+                  f=g; last=t
+                  snapshot(t,e)
+                  maxe=[max(a,b) for a,b in zip(maxe,rows[-1]['cube_max'])]
+                  nextout=min(T,nextout+T/48)
+          budget=integ[0]+integ[1]+integ[2]-integ[3]+integ[4]
+          err=e-e0-budget
+          summary=[]
+          for s,mx in zip(sizes,maxe):
+              dose=uniform_filter(integ[3],size=s,mode='wrap')
+              loc=np.unravel_index(np.argmax(dose),dose.shape)
+              avg=lambda a: float(uniform_filter(a,size=s,mode='wrap')[loc])
+              summary.append(dict(cube_side=s*dx,volume=(s*dx)**3,peak_energy_density_sample=mx,
+                  initial_max_energy_density=float(uniform_filter(e0,size=s,mode='wrap').max()),
+                  final_max_energy_density=float(uniform_filter(e,size=s,mode='wrap').max()),
+                  max_cumulative_dissipation=float(dose[loc]),mean_cumulative_dissipation=float(dose.mean()),
+                  at_peak_dissipation_cube=dict(initial_energy=avg(e0),final_energy=avg(e),
+                      advection=avg(integ[0]),pressure=avg(integ[1]),viscous_transport=avg(integ[2]),
+                      dissipation=avg(integ[3]),galerkin_residual_work=avg(integ[4]),quadrature_residual=avg(err))))
+          out=dict(grid=N,Re=Re,nu=nu,ell=ell,U=U,T=T,steps=steps,E0=E0,Eend=float(e.mean()),Y0=Y0,Ymax=Ymax,
+              mean_dissipation=float(integ[3].mean()),mean_balance_residual=float(err.mean()),max_abs_local_quadrature_residual=float(abs(err).max()),
+              summary=summary,records=rows,scope='New periodic Galerkin evolution; local physical density per unit mass, multiply by physical rho and velocity units squared only after calibration. Fixed periodic cubes not material volumes. Pointwise projection residual work retained. 48-interval trapezoid diagnostics, no continuous-time or continuum certificate. Cubes differ slightly in actual width between grids.')
+          open('local-power.json','w').write(json.dumps(out,indent=2,allow_nan=False))
+          print('LOCAL_POWER18_FINAL',json.dumps(out,allow_nan=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: local-power18-${{ matrix.grid }}-${{ matrix.re }}
+          path: local-power.json
