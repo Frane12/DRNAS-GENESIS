@@ -265,3 +265,30 @@ Ista nužna ograda slijedi za Qrad i Vsharp, pa je strogo manji liminf za bilo k
 Ulaz lokalni DRNAS_RECHARGE_CLOSURE10_6_32R_reprodukcija.zip, SHA256 a0fe93510d361ae094f9385ce77749d7326cd22dc74a672763ff242d49229b87, član DRNAS_speed_normal_ledger.json (run 49536885308). PDF SHA256 1c82570691d323f4c1f6a17c899ab07f3ac1747661dc551f270036e9a2a9d618 potvrđen prema manifestu. Koristi pohranjeni Wc, D, V, A, ne novi izračun polja. Dijagnostika pune Π i nižeg praga (mult=.5), nije lokalni Π*; 96 aktivnih od 204 svih starih panela, 108 praznih. Max pozitivni defekt Wc²/(4D)−V među aktivnima 0. Na hold48/96: ∫Qrad=2.232109698246095e−6, ∫Wc²/(4D)=2.7295423203892007e−6, ∫V=.00021766348046895997, ∫A=.03749879052022107. Qrad/V=.01025486541627, Qrad/A=.00005952484512914. hold36/36,72 i hold48/48,96 i hold_dt/36,72 integrali Qrad redom 2.2308825136993084e−6, 2.2255213917126155e−6, 2.2342901836512616e−6, 2.232109698246095e−6, 2.230882493444339e−6, 2.225521370101944e−6. Qrad/V u [.01022620,.01026124]. Nisu neovisne putanje, ni dokaz univerzalnog omjera. Dtot i Vsharp nisu izračunati iz arhive jer potrebni puni prostorni podaci nisu u lokalnom reprodukcijskom ZIP-u. Ograda testirana na spremljenom Wc, uz ranije reziduale centriranja; ne certifikat.
 
 Reprodukcija: otvori ZIP preko zipfile.ZipFile, json.loads(z.read('DRNAS_speed_normal_ledger.json')); za svaki case i grid in (N,2*N) filtriraj rows po grid i mult=.5; qplus=[max(0,r['Wc'])**2/(4*r['D']) if r['D']>0 else 0 for r in rows]; numpy.trapezoid(qplus,[r['t'] for r in rows]); analogno integriraj V,A. Za aktivne provjeri Wc²/(4D)−V. Nema nove DNS niti novih kontinuumskih RAW08 prozora. PR #433 otvoren; oba replay posla run 49502512752 potvrđeno SUCCESS (jobs 152396287753 i 152396288236). Nema novog native CORE/NHC izvršenja ni dispatcha. Sljedeća obveza unutar istog P0: iz punog impulsa dobiti povijesnu ogradu ∫Qplus=o(r) ili dovoljnu strogu konstantu, i pri dostupnosti punih polja izračunati Dtot,Vsharp,Qplus za aktivni stvarni prag i lokalni Π*. Ne mijenjati status global R³. Ova tekstualna dopuna ne izrađuje umjetnu novu PDF verziju.
+
+
+## 15.12.2026. · RECHARGE-CLOSURE10 — vremenski potpisani blokovi i energetski omjer
+
+EGZAKTNO: agregacija potpisanog rada. UVJETNO: kriterij nastavka uz rekordnu donju ogradu 6.30R. NUMERIČKI: ponovno računanje postojećeg uzorkovanog T³ ledgera, ne nova DNS. Global R³ OPEN. Isti P0.
+
+Zadrži L_I=∫_I Dtot, W_I=∫_I W_k(Π*). Definiraj B_I=(W_I)_+²/(2L_I), nula za L_I=0 (W_I=0). Za svaku konačnu podjelu P intervala [0,t] u disjunktne intervale:
+
+    B_[0,t] ≤ Σ_{I∈P} B_I ≤ ∫₀ᵗ Qplus.
+
+Ista prva nejednakost vrijedi pod usitnjavanjem bilo kojeg bloka: (Σ W_i)_+ ≤ Σ(W_i)_+ i ponderirani Cauchy. Nije dopušteno preklapanje intervala. Iz kubične bilance i konačnog uklonjivog A_R slijedi, za L=L_[0,t],
+
+    B_[0,t] ≥ (1/2)[ν√L−√(2A_R)]_+².
+
+Prema tome na hipotetskom konačnom H¹ slomu za bilo koju takvu podjelu (uključujući jednu cjelinu, neovisno o broju blokova):
+
+    liminf B_[0,t]/r(t) ≥ 3ν⁴/(8C).
+
+Ovo opravdava vremensko poništavanje unutar prefiksa, ali samo uz kontrolu prefiksa pri približavanju T; mali saldo na proizvoljnom konačnom kraju ne ograničava raniji maksimum (skalarni primjer dva uzastopna jednaka L s W i −W ima nulti ukupni dual i nenulti prvi).
+
+Veza s energetskim bankrotom: t_j prvo dosezanje H=2^jY0, I_j=[t_j,t_{j+1}], e_j=E(t_j)−E(t_{j+1})=ν∫_{I_j}Y. Pretpostavimo hipotetski slom, stoga postoje sva t_j. S_N=Σ_{j=0}^{N−1}B_{I_j}, r(t_N)=N ln2, te liminf S_N/N ≥ κ=3ν⁴ ln2/(8C)>0. Abelovom sumacijom slijedi Σ B_{I_j}/(j+1)=∞ (za svaki dovoljno veliki N, S_N≥κ' N, 0<κ'<κ). Nasuprot tome Σ e_j≤E0. Stoga bi bilo dovoljno iz punog impulsa dokazati
+
+    B_{I_j} ≤ K(u0,ν,T)(j+1)e_j
+
+za sve dovoljno velike j, ili općenitije konačnost Σ B_{I_j}/(j+1). Kod e_j=0 nema dosegnutog pozitivnog rekordnog bloka; inače omjer postoji. Hipotetski slom zahtijeva limsup B_{I_j}/[(j+1)e_j]=∞, ne da svaki blok ima visok omjer. Ovo je eksplicitna formulacija iste neispunjene vremenske obveze, ne dokaz univerzalnog K. Ne poistovjetiti B s kinetičkom energijom: K ima dimenzije B/energija=L³/T² (r,j bezdimenzijski).
+
+Arhiv: lokalni ZIP 6.32R SHA256 a0fe93510d361ae094f9385ce77749d7326cd22dc74a672763ff242d49229b87, CRC bez pogreške; DRNAS_speed_normal_ledger.json, run 49536885308. Koristi Wc i D, pa B_rad=(∫Wc)_+²/(4∫D), nije B_I za lokalni Π*. Niži prag mult=.5; 17 čvorova po panelu, 6 povezanih panela. Trapez na svakom od 16 uzastopnih intervala; agregiraj susjedne intervale u 1,2,4,8,16 jednakobrojnih blokova, usporedi s trapezom trenutnog Qrad. 30 monotonic/dual provjera, max pozitivni defekt 0 (algebarska provjera na diskretnim vrijednostima, ne kontinuumska). hold48/96: W_net=7.284587797732424e−6, W_positive=.000320553129569367, W_negative_magnitude=.0003132685417716346, ∫D=.09636652180923025. Sume B_rad po 1/2/4/8/16 blokova redom 1.376650790819281e−10, 1.8782770342081842e−6, 1.8812318764470482e−6, 2.018120373571034e−6, 2.1290866878966574e−6; ∫Qrad=2.232109698246095e−6. Omjer cijelog bloka prema ∫Qrad=.00006167487162037778, ne univerzalan. Preostali neto rad ne treba brkati s ranijim W (necentriranim), niti s kinetičkom disipacijom. Nijedan od ovih intervala nije potvrđeni novi rekordni blok za kriterij, Dtot i Π* nisu dostupni. Reprodukcija: filtriraj rows po grid=N ili 2N i mult=.5, za susjedne čvorove izračunaj dW=Δt*(Wc_i+Wc_{i+1})/2, dD analogno; za b∈{1,2,4,8,16} sumiraj uzastopne grupe po 16/b i računaj Σ max(W,0)^2/(4D), s nulom za D=0; usporedi s np.trapezoid(max(Wc,0)^2/(4D),t). Nema novog CORE dispatcha, DNS ni kontinuumskih RAW08 prozora. Prioritet ostaje dokazati povijesnu energetsku ogradu za stvarne rekordne blokove; mali konačni dijagnostički saldo sam po sebi nije dovoljan. Bez nove PDF verzije.
