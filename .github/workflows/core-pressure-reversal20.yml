@@ -1,0 +1,165 @@
+name: CORE PRESSURE-REVERSAL20
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/core-pressure-reversal20.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evolve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        grid: [96, 128]
+        re: [240, 480]
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5
+      - name: Reproduce forward state, reverse velocity and audit concentration clock
+        env:
+          N: ${{ matrix.grid }}
+          RE: ${{ matrix.re }}
+        run: |
+          python - <<'PY'
+          import numpy as np, json, os
+          N=int(os.environ['N']); Re=float(os.environ['RE']); nu=.015; ell=.5
+          k=np.fft.fftfreq(N)*N
+          K=np.array(np.meshgrid(k,k,k,indexing='ij')); K2=np.sum(K*K,axis=0)
+          mask=(np.max(abs(K),axis=0)<N/3)&(K2>0); safe=np.where(K2>0,K2,1)
+          ax=(1,2,3)
+          def fft(u): return np.fft.fftn(u,axes=ax,norm='forward')
+          def inv(u): return np.fft.ifftn(u,axes=ax,norm='forward').real
+          def proj(u): return (u-K*np.sum(K*u,axis=0)/safe)*mask
+          def cross(a,b): return np.cross(a,b,axisa=0,axisb=0,axisc=0)
+          def curl(u): return 1j*cross(K,u)
+          def nl(u): return proj(fft(cross(inv(u),inv(curl(u)))))
+          def rhs(u): return nl(u)-nu*K2*u
+          def peak(u): return float(np.sqrt(np.sum(u*u,axis=0)).max())
+          def l1(u): return float(np.sqrt(np.sum(abs(u)**2,axis=0)).sum())
+          def dot(u,v): return float(np.real(np.vdot(u,v)))
+          def energy(u): return np.sum(abs(u)**2,axis=0)/2
+          x=2*np.pi*np.arange(N)/N-np.pi
+          X,Y,Z=np.meshgrid(x,x,x,indexing='ij')
+          def g(cx,cy,cz):
+              return np.exp((np.cos(X-cx)+np.cos(Y-cy)+np.cos(Z-cz)-3)/ell**2)
+          a=g(-.45*ell,.2*ell,0); b=g(.55*ell,-.3*ell,.3*ell); c=g(.1*ell,.5*ell,-.4*ell)
+          A=np.stack([a-.65*b,.8*c-.4*a,b-.7*c])
+          # Add a smooth localized oscillatory perturbation, same continuum field at both grids.
+          A+=.05*np.stack([c*np.cos(10*Y+2*X),a*np.sin(10*Z+2*Y),b*np.cos(10*X+2*Z)])
+          u=proj(curl(fft(A))); u*= (Re*nu/ell)/peak(inv(u))
+          U=peak(inv(u)); T=4*ell/U
+          box_volume=(2*np.pi)**3
+          names=['pressure','diffusion','selective_dissipation','galerkin_residual','advection_quadrature','pressure_quadrature','diffusion_quadrature']
+          records=[]
+          def audit(t,u):
+              ur=inv(u); e=np.sum(ur*ur,axis=0)/2; E=float(e.mean()); Q=float(np.mean(e*e))
+              assert E>0 and Q>0
+              grad=np.stack([inv(1j*K[j]*u) for j in range(3)],axis=1)
+              ge=np.einsum('ixyz,ijxyz->jxyz',ur,grad)
+              adv=np.einsum('jxyz,ijxyz->ixyz',ur,grad)
+              ah=fft(adv); ph=1j*np.sum(K*ah,axis=0)/safe*mask
+              p=np.fft.ifftn(ph,norm='forward').real
+              gp=inv(1j*K*ph)
+              lap=inv(-K2*u); ut=inv(rhs(u))
+              residual=ut+adv+gp-nu*lap
+              diss=nu*np.sum(grad*grad,axis=(0,1))
+              ad=-np.sum(ur*adv,axis=0); pw=-np.sum(ur*gp,axis=0)
+              diff=nu*np.sum(ur*lap,axis=0)+diss
+              rw=np.sum(ur*residual,axis=0); edot=np.sum(ur*ut,axis=0)
+              assert float(np.max(abs(edot-ad-pw-diff+diss-rw)))<1e-8*max(1.,float(np.max(abs(edot))))
+              rate=lambda z: 2*float(z.mean())/E-2*float(np.mean(e*z))/Q
+              Rp=-2*float(np.mean(p*np.sum(ur*ge,axis=0)))/Q
+              Rd=2*nu*float(np.mean(np.sum(ge*ge,axis=0)))/Q
+              Rv=rate(-diss)
+              Rr=rate(rw); Ra=rate(ad); Rpa=rate(pw)-Rp; Rda=rate(diff)-Rd
+              terms=np.array([Rp,Rd,Rv,Rr,Ra,Rpa,Rda])
+              direct=rate(edot)
+              assert abs(float(terms.sum())-direct)<1e-8*max(1.,abs(direct),float(np.abs(terms).sum()))
+              directional=np.sum(ur*ge,axis=0)
+              q=p+(2./3.)*e; q-=q.mean()
+              q2=float(np.mean(q*q)); directional2=float(np.mean(directional*directional))
+              G=float(np.mean(np.sum(ge*ge,axis=0)))
+              P=float(np.mean(q*directional))
+              P_original=float(np.mean(p*directional))
+              H=float(np.mean(e*np.sum(grad*grad,axis=(0,1))))
+              den=np.sqrt(q2*directional2)
+              chi=max(P,0.)/den if den>0 else 0.
+              Upar2=directional2/G if G>0 else 0.
+              clock=chi*chi*Upar2
+              direct_Q=2*float(np.mean(e*edot))/Q
+              continuum_Q=2*(P_original-nu*G-nu*H)/Q
+              corrected_Q=2*(P-nu*G-nu*H)/Q
+              bound=16./(27.*nu)*clock
+              actual_norm_bound=2.*q2/(3.*nu*Q)*clock
+              records.append(dict(t=t,E=E,Q=Q,V_fraction=E*E/Q,V_effective=box_volume*E*E/Q,
+                 P=P,P_original=P_original,G=G,H=H,chi=chi,U_parallel_squared=Upar2,clock=clock,
+                 q_norm_ratio=float(np.sqrt(q2/Q)),direct_log_Q=direct_Q,continuum_log_Q=continuum_Q,
+                 corrected_log_Q=corrected_Q,Q_rate_numerical_correction=direct_Q-corrected_Q,
+                 geometric_bound=bound,actual_norm_bound=actual_norm_bound,
+                 bound_excess=corrected_Q-bound,
+                 pressure_to_fourth_moment_dissipation=P/(nu*(G+H)) if G+H>0 else 0.,
+                 Y=float(np.mean(np.sum(grad*grad,axis=(0,1)))),terms=terms.tolist(),direct_log_derivative=direct,
+                 pressure_mean_power=float(pw.mean()),projection_mean_power=float(rw.mean()),
+                 max_velocity=peak(ur),identity_residual=float(terms.sum()-direct)))
+          def advance(u,duration,intervals,collect):
+              t=0.; steps=0; nextout=duration/intervals
+              if collect: audit(0.,u)
+              while t<duration-1e-13:
+                  dt=min(.012,.35/(N*max(peak(inv(u)),1e-12)),.6/(nu*K2[mask].max()),duration-t,nextout-t)
+                  if dt<=1e-13:
+                      nextout=min(duration,nextout+duration/intervals); continue
+                  a=rhs(u); b=rhs(u+dt*a/2); c=rhs(u+dt*b/2); d=rhs(u+dt*c)
+                  u=proj(u+dt*(a+2*b+2*c+d)/6); t+=dt; steps+=1
+                  if t>=nextout-1e-12 or t>=duration-1e-12:
+                      if collect: audit(t,u)
+                      nextout=min(duration,nextout+duration/intervals)
+              return u,steps
+          audit(0.,u); initial_forward=records.pop()
+          u,steps_forward=advance(u,T,96,False)
+          audit(T,u); terminal_forward=records.pop()
+          u=-u
+          duration=2*T
+          u,steps_reverse=advance(u,duration,192,True)
+          ts=np.array([r['t'] for r in records]); assert len(ts)==193 and np.all(np.diff(ts)>0)
+          assert abs(records[0]['E']-terminal_forward['E'])<1e-10*max(1.,terminal_forward['E'])
+          assert abs(records[0]['Q']-terminal_forward['Q'])<1e-10*max(1.,terminal_forward['Q'])
+          assert abs(records[0]['P']+terminal_forward['P'])<1e-10*max(1.,abs(terminal_forward['P']))
+          terms=np.array([r['terms'] for r in records])
+          fine=np.trapezoid(terms,x=ts,axis=0); coarse=np.trapezoid(terms[::2],x=ts[::2],axis=0)
+          vs=np.array([r['V_fraction'] for r in records]); qs=np.array([r['Q'] for r in records])
+          rates=np.array([r['direct_log_derivative'] for r in records]); ps=np.array([r['P'] for r in records])
+          clocks=np.array([r['clock'] for r in records]); bounds=np.array([r['geometric_bound'] for r in records])
+          errors=np.array([r['Q_rate_numerical_correction'] for r in records])
+          q_rates=np.array([r['direct_log_Q'] for r in records])
+          first=lambda condition: next((float(ts[i]) for i,v in enumerate(condition) if v),None)
+          imin=int(np.argmin(vs)); imax=int(np.argmax(qs))
+          actual=float(np.log(vs[-1]/vs[0])); actualQ=float(np.log(qs[-1]/qs[0]))
+          summary=dict(forward_initial=initial_forward,forward_final=terminal_forward,reverse_initial=records[0],reverse_final=records[-1],
+            minimum_volume=records[imin],maximum_Q=records[imax],
+            minimum_volume_ratio=float(vs[imin]/vs[0]),maximum_Q_ratio=float(qs[imax]/qs[0]),final_volume_ratio=float(vs[-1]/vs[0]),
+            first_nonconcentrating_pressure_time=first(ps<=0),first_nonnegative_volume_rate_time=first(rates>=0),
+            first_nonpositive_Q_rate_time=first(q_rates<=0),
+            pressure_concentrating_sample_fraction=float(np.mean(ps>0)),volume_decreasing_sample_fraction=float(np.mean(rates<0)),
+            clock_integral=float(np.trapezoid(clocks,x=ts)),clock_integral_coarse=float(np.trapezoid(clocks[::2],x=ts[::2])),
+            integrated_bound=float(np.trapezoid(bounds,x=ts)),integrated_numerical_Q_correction=float(np.trapezoid(errors,x=ts)),
+            maximum_sample_bound_excess=float(max(r['bound_excess'] for r in records)),maximum_q_norm_ratio=float(max(r['q_norm_ratio'] for r in records)),
+            Q_log_growth=actualQ,Q_log_balance_error=float(actualQ-np.trapezoid(q_rates,x=ts)),
+            integrated_terms=dict(zip(names,fine.tolist())),log_balance_error=float(actual-fine.sum()),
+            quadrature_change=float(np.max(abs(fine-coarse))))
+          out=dict(grid=N,Re=Re,nu=nu,T_forward=T,T_reverse=duration,steps_forward=steps_forward,steps_reverse=steps_reverse,
+            summary=summary,records=records,scope='Reproduce VOLUME-BALANCE19 terminal field with same RK4 schedule, then negate velocity and evolve with positive viscosity for twice the original duration. Periodic Galerkin finite-time experiment, no time-step convergence or universal regularity claim. Signed projection and quadrature corrections are explicit. Sampled crossings are not certified continuous-time crossings.')
+          open('pressure-reversal.json','w').write(json.dumps(out,indent=2,allow_nan=False))
+          print('PRESSURE_REVERSAL20_FINAL',json.dumps(dict(grid=N,Re=Re,summary=summary,scope=out['scope']),allow_nan=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pressure-reversal20-${{ matrix.grid }}-${{ matrix.re }}
+          path: pressure-reversal.json
