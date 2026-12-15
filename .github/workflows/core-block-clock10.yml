@@ -1,0 +1,97 @@
+name: CORE BLOCK-CLOCK10 | cumulative record budget
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/core-block-clock10.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - grid: 60
+            artifact: 16857438615
+            digest: 710cf5dc05dd4025979f9edd030d49a0f40978ed19013e8447f249e408831351
+          - grid: 72
+            artifact: 16858375545
+            digest: 86e31e4d2158b7ccde2254780942ff0ac424a9ee454e1d437d45e3e2c6ffeb10
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install numpy scipy
+      - name: Authenticate source archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ART: ${{ matrix.artifact }}
+          DIGEST: ${{ matrix.digest }}
+        run: |
+          gh api repos/$GITHUB_REPOSITORY/actions/artifacts/$ART/zip > frozen.zip
+          echo "$DIGEST  frozen.zip" | sha256sum -c
+      - name: Record block budget and negative control
+        run: |
+          python - <<'PY'
+          import json, zipfile, pathlib, math
+          import numpy as np
+          from scipy.interpolate import CubicHermiteSpline
+          from scipy.optimize import brentq
+          from scipy.integrate import quad
+          with zipfile.ZipFile('frozen.zip') as z:
+              d={pathlib.PurePosixPath(n).name:json.loads(z.read(n)) for n in z.namelist() if pathlib.PurePosixPath(n).name in ['meta.json','geometry.json','pressure.json','dissipation.json']}
+          m=d['meta.json']; t,E,Y,div=np.array(m['trace']).T; nu=m['nu']
+          ch={}
+          for lane in ['geometry','pressure','dissipation']:
+              q=d[lane+'.json']; assert q['hash']==m['hash']
+              ch.update({k:np.array([v[k] for v in q['records']]) for k in q['records'][0]})
+          F=ch['F']; assert max(abs(F-ch['P']+nu*ch['X']))<1e-10
+          y=CubicHermiteSpline(t,Y,2*F); dy=y.derivative()
+          cuts=np.unique(np.r_[t,dy.roots(extrapolate=False)])
+          cuts=cuts[np.isfinite(cuts)&(cuts>=t[0])&(cuts<=t[-1])]
+          record=[]; R=Y[0]
+          for s,v in zip(cuts[:-1],cuts[1:]):
+              ys,yv=float(y(s)),float(y(v))
+              if yv>max(R,ys)+1e-12:
+                  lo=s if ys>=R else brentq(lambda x:y(x)-R,s,v)
+                  record.append((lo,v))
+              R=max(R,ys,yv)
+          rows=[]
+          for a in [0.,.1]:
+              n=0; L0=Y[0]+a
+              while L0*2**(n+1)<=R+a:
+                  L=L0*2**n; H=2*L; J=cost=dr=0.
+                  for s,v in record:
+                      if y(v)+a<=L or y(s)+a>=H: continue
+                      lo=s if y(s)+a>=L else brentq(lambda x:y(x)+a-L,s,v)
+                      hi=v if y(v)+a<=H else brentq(lambda x:y(x)+a-H,s,v)
+                      J+=quad(lambda x:dy(x)**2/(2*y(x)*(y(x)+a)**2),lo,hi)[0]
+                      cost+=nu*quad(y,lo,hi)[0]
+                      dr+=math.log((y(hi)+a)/(y(lo)+a))
+                  assert abs(dr-math.log(2))<1e-8
+                  assert cost+1e-9>=nu*dr**2/(2*J)
+                  rows.append(dict(a=a,n=n,J=J,cost=cost,J_over_n1=J/(n+1)))
+                  n+=1
+          blocks=[]
+          for a in [0.,.1]:
+              rr=[r for r in rows if r['a']==a]; N=1
+              while 2*N<=len(rr):
+                  block=rr[N:2*N]; S=sum(r['J'] for r in block); cost=sum(r['cost'] for r in block)
+                  lower=nu*math.log(2)**2*N*N/(2*S)
+                  assert cost+1e-9>=lower
+                  blocks.append(dict(a=a,N=N,J_over_N2=S/N**2,cost=cost,lower=lower))
+                  N*=2
+          # Exact scalar obstruction: Y=(1-t)^(-1/2), b=Y/4, J_n=2^n/4.
+          # Finite energy alone cannot establish the target. Not a PDE counterexample.
+          out=dict(grid=m['N'],rows=rows,blocks=blocks,scalar_J=[2**n/4 for n in range(16)],scope='Archived periodic interpolants only; no universal bound, no new DNS; scalar obstruction not a PDE solution')
+          pathlib.Path('block-clock.json').write_text(json.dumps(out,indent=2))
+          print('BLOCK_CLOCK10_FINAL',json.dumps(out))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: block-clock10-${{ matrix.grid }}
+          path: block-clock.json
