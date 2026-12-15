@@ -1,0 +1,507 @@
+name: CORE EVENT-LEDGER26
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/core-event-ledger26.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evolve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - {family: abc-mixed, grid: 64, re: 960, seed: 17, protocol: direct}
+          - {family: abc-mixed, grid: 96, re: 960, seed: 17, protocol: direct}
+          - {family: taylor-green, grid: 64, re: 480, seed: 17, protocol: reverse}
+          - {family: taylor-green, grid: 96, re: 480, seed: 17, protocol: reverse}
+          - {family: vortex-packets, grid: 64, re: 480, seed: 17, protocol: reverse}
+          - {family: vortex-packets, grid: 96, re: 480, seed: 17, protocol: reverse}
+          - {family: taylor-green, grid: 64, re: 960, seed: 17, protocol: direct}
+          - {family: taylor-green, grid: 96, re: 960, seed: 17, protocol: direct}
+          - {family: impulse-twisted, grid: 64, re: 240, seed: 17, protocol: direct}
+          - {family: random-multiscale, grid: 64, re: 480, seed: 29, protocol: reverse}
+          - {family: abc-mixed, grid: 128, re: 960, seed: 17, protocol: direct}
+          - {family: taylor-green, grid: 128, re: 960, seed: 17, protocol: direct}
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5
+      - name: "Event ledger: full tangent and signed concentration margin"
+        env:
+          N: ${{ matrix.grid }}
+          RE: ${{ matrix.re }}
+          FAMILY: ${{ matrix.family }}
+          SEED: ${{ matrix.seed }}
+          PROTOCOL: ${{ matrix.protocol }}
+        run: |
+          python - <<'PY'
+          import numpy as np, json, os
+          N=int(os.environ['N']); Re=float(os.environ['RE']); nu=.015
+          family=os.environ['FAMILY']; seed=int(os.environ['SEED']); rng=np.random.default_rng(seed)
+          protocol=os.environ['PROTOCOL']
+          k=np.fft.fftfreq(N)*N
+          K=np.array(np.meshgrid(k,k,k,indexing='ij')); K2=np.sum(K*K,axis=0)
+          mask=(np.max(abs(K),axis=0)<N/3)&(K2>0); safe=np.where(K2>0,K2,1)
+          ax=(1,2,3)
+          def fft(u): return np.fft.fftn(u,axes=ax,norm='forward')
+          def inv(u): return np.fft.ifftn(u,axes=ax,norm='forward').real
+          def proj(u): return (u-K*np.sum(K*u,axis=0)/safe)*mask
+          def cross(a,b): return np.cross(a,b,axisa=0,axisb=0,axisc=0)
+          def curl(u): return 1j*cross(K,u)
+          def nl(u): return proj(fft(cross(inv(u),inv(curl(u)))))
+          def rhs(u): return nl(u)-nu*K2*u
+          def peak(u): return float(np.sqrt(np.sum(u*u,axis=0)).max())
+          def l1(u): return float(np.sqrt(np.sum(abs(u)**2,axis=0)).sum())
+          def dot(u,v): return float(np.real(np.vdot(u,v)))
+          def energy(u): return np.sum(abs(u)**2,axis=0)/2
+          x=2*np.pi*np.arange(N)/N-np.pi
+          X,Y,Z=np.meshgrid(x,x,x,indexing='ij')
+          def random_modes(count,kmin,kmax,amp_power=1.):
+              # Fixed analytic trigonometric polynomial, independent of grid.
+              w=np.zeros((3,N,N,N))
+              for j in range(count):
+                  while True:
+                      m=rng.integers(-kmax,kmax+1,size=3)
+                      if kmin<=np.linalg.norm(m)<=kmax: break
+                  m2=float(m@m)
+                  a=rng.normal(size=3); a-=m*(a@m)/m2
+                  b=rng.normal(size=3); b-=m*(b@m)/m2
+                  phase=m[0]*X+m[1]*Y+m[2]*Z
+                  w+=(a[:,None,None,None]*np.cos(phase)+b[:,None,None,None]*np.sin(phase))/m2**(amp_power/2)
+              return w
+          is_impulse=family.startswith('impulse-')
+          radius=np.sqrt(X*X+Y*Y+Z*Z)
+          if is_impulse:
+              width=.45
+              g=np.exp((np.cos(X)+np.cos(Y)+np.cos(Z)-3)/width**2)
+              A=np.stack([0*g,0*g,g]) if family=='impulse-axial' else np.stack([.45*g*np.sin(Z)/width,.35*g*np.sin(X)/width,g])
+              u=proj(curl(fft(A)))
+          elif family=='taylor-green':
+              w=np.stack([np.sin(X)*np.cos(Y)*np.cos(Z),-np.cos(X)*np.sin(Y)*np.cos(Z),np.zeros_like(X)])
+              w+=.08*random_modes(12,1,4,1.)
+              u=proj(fft(w))
+          elif family=='abc-mixed':
+              w=np.stack([np.sin(Z)+.8*np.cos(Y),.9*np.sin(X)+np.cos(Z),.8*np.sin(Y)+.9*np.cos(X)])
+              w+=.35*random_modes(16,2,5,1.5)
+              u=proj(fft(w))
+          elif family=='vortex-packets':
+              A=np.zeros((3,N,N,N))
+              for j in range(6):
+                  c=rng.uniform(-1.5,1.5,3); width=rng.uniform(.25,.65)
+                  g=np.exp((np.cos(X-c[0])+np.cos(Y-c[1])+np.cos(Z-c[2])-3)/width**2)
+                  A+=rng.normal(size=3)[:,None,None,None]*g
+              u=proj(curl(fft(A)))
+          elif family=='anisotropic-sheets':
+              A=np.stack([np.exp(12*(np.cos(Y)-1))*np.sin(X+Z),
+                  np.exp(9*(np.cos(Z-.4)-1))*np.cos(2*X+Y),
+                  np.exp(14*(np.cos(X+.2)-1))*np.sin(Y-2*Z)])
+              A+=.04*random_modes(16,2,7,1.)
+              u=proj(curl(fft(A)))
+          elif family=='random-low':
+              u=proj(fft(random_modes(36,1,4,1.)))
+          elif family=='random-multiscale':
+              w=random_modes(24,1,4,1.)+1.4*random_modes(36,5,9,.5)+.7*random_modes(24,10,14,.5)
+              u=proj(fft(w))
+          else: raise ValueError(family)
+          a2=np.sum(abs(u)**2,axis=0)
+          ell=float(np.sqrt(a2.sum()/np.sum(K2*a2)))
+          # For impulses keep the analytic amplitude fixed across grids.
+          if is_impulse:
+              u*=Re*nu
+          else:
+              u*= (Re*nu/ell)/peak(inv(u))
+          U=peak(inv(u)); T=4*ell/U
+          Re_nominal=Re; Re=U*ell/nu
+          assert np.isfinite(T) and T>0
+          box_volume=(2*np.pi)**3
+          names=['pressure','diffusion','selective_dissipation','galerkin_residual','advection_quadrature','pressure_quadrature','diffusion_quadrature']
+          records=[]
+          nodes={}
+          dx=2*np.pi/N; dv=dx**3
+          def blocks(a,b):
+              m=N//b
+              return a.reshape(m,b,m,b,m,b).sum(axis=(1,3,5))*dv
+          def face_budget(J,m):
+              b=N//m
+              inward=np.zeros((m,m,m)); gross=np.zeros_like(inward)
+              for axis in range(3):
+                  face=.5*(J[axis]+np.roll(J[axis],-1,axis=axis))
+                  f=np.take(face.reshape(m,b,m,b,m,b),b-1,axis=2*axis+1)
+                  axes=([2,4],[1,4],[1,3])[axis]
+                  out=f.sum(axis=tuple(axes))*dx**2
+                  inc=np.roll(out,1,axis=axis)
+                  inward+=inc-out
+                  gross+=np.maximum(inc,0)+np.maximum(-out,0)
+              return inward,gross
+          def network(t,e,edot,diss,rw,J,q,directional,ge,clock,JQ,Qsource,Qdiss):
+              result={}
+              for m in (4,8,16):
+                  b=N//m
+                  Ecell=blocks(e,b); Ed=blocks(edot,b); D=blocks(diss,b); R=blocks(rw,b)
+                  inward,gross=face_budget(J,m)
+                  inwardQ,_=face_budget(JQ,m)
+                  Qcell=blocks(e*e,b); Qrate=blocks(2*e*edot,b)
+                  Qs=blocks(Qsource,b); Qd=blocks(Qdiss,b); Qres=blocks(2*e*rw,b)
+                  # Global gauge held fixed. Local positive parts are gauge-dependent.
+                  Pi=blocks(q*directional,b)
+                  Bi=blocks(q*q,b); Gi=blocks(np.sum(ge*ge,axis=0),b)
+                  ps=np.maximum(Pi,0); den=Bi*Gi
+                  localK=np.divide(ps*ps,den,out=np.zeros_like(ps),where=den>0)
+                  rho=max(float(Pi.sum()),0.)/float(ps.sum()) if ps.sum()>0 else 0.
+                  weighted=float(np.sum(Gi*localK)/Gi.sum()) if Gi.sum()>0 else 0.
+                  bound=rho*rho*weighted
+                  # Stronger exact factorization uses sum of positive local P.
+                  uncancelled=float(ps.sum()**2/(Bi.sum()*Gi.sum())) if Bi.sum()*Gi.sum()>0 else 0.
+                  tol=1e-10*max(1.,abs(bound),abs(clock),abs(uncancelled))
+                  assert clock<=bound+tol and abs(clock-rho*rho*uncancelled)<=tol
+                  qerr=Qrate-inwardQ-Qs+Qd-Qres
+                  if m not in nodes or t==0.:
+                      nodes[m]=dict(low=Ecell.copy(),gain=np.zeros_like(Ecell),positive=np.zeros_like(Ecell),prev=Ed.copy(),t=t)
+                  z=nodes[m]
+                  if t>z['t']:
+                      z['positive']+=.5*(np.maximum(z['prev'],0)+np.maximum(Ed,0))*(t-z['t'])
+                  z['gain']=np.maximum(z['gain'],Ecell-z['low'])
+                  z['low']=np.minimum(z['low'],Ecell)
+                  z['prev']=Ed.copy(); z['t']=t
+                  err=Ed-inward+D-R
+                  result[str(m)]=dict(r=2*np.pi/m,max_energy=float(Ecell.max()),max_density=float(Ecell.max()/(2*np.pi/m)**3),
+                    max_net_in=float(inward.max()),max_gross_face_in=float(gross.max()),max_sample_drawup=float(z['gain'].max()),
+                    max_positive_variation=float(z['positive'].max()),max_drawup_over_r=float(z['gain'].max()/(2*np.pi/m)),
+                    max_drawup_over_r3=float(z['gain'].max()/(2*np.pi/m)**3),
+                    flux_net_sum=float(inward.sum()),face_balance_l1=float(abs(err).sum()),direct_energy_rate_l1=float(abs(Ed).sum()),
+                    max_direct_accumulation_rate=float(Ed.max()),total_energy=float(Ecell.sum()),
+                    rho=rho,weighted_local_K=weighted,cancellation_bound=bound,uncancelled_K=uncancelled,
+                    K_identity_error=float(clock-rho*rho*uncancelled),K_bound_excess=float(clock-bound),
+                    P_positive_sum=float(ps.sum()),P_negative_sum=float(np.minimum(Pi,0).sum()),
+                    max_Q_density=float(Qcell.max()/(2*np.pi/m)**3),
+                    Q_face_balance_l1=float(abs(qerr).sum()),Q_direct_rate_l1=float(abs(Qrate).sum()),
+                    Q_flux_net_sum=float(inwardQ.sum()),Q_source_sum=float(Qs.sum()),Q_dissipation_sum=float(Qd.sum()),
+                    Q_total=float(Qcell.sum()))
+              return result
+          def audit(t,u):
+              ur=inv(u); e=np.sum(ur*ur,axis=0)/2; E=float(e.mean()); Q=float(np.mean(e*e))
+              assert E>0 and Q>0
+              grad=np.stack([inv(1j*K[j]*u) for j in range(3)],axis=1)
+              ge=np.einsum('ixyz,ijxyz->jxyz',ur,grad)
+              adv=np.einsum('jxyz,ijxyz->ixyz',ur,grad)
+              ah=fft(adv); ph=1j*np.sum(K*ah,axis=0)/safe*mask
+              p=np.fft.ifftn(ph,norm='forward').real
+              gp=inv(1j*K*ph)
+              lap=inv(-K2*u); ut=inv(rhs(u))
+              residual=ut+adv+gp-nu*lap
+              diss=nu*np.sum(grad*grad,axis=(0,1))
+              ad=-np.sum(ur*adv,axis=0); pw=-np.sum(ur*gp,axis=0)
+              diff=nu*np.sum(ur*lap,axis=0)+diss
+              rw=np.sum(ur*residual,axis=0); edot=np.sum(ur*ut,axis=0)
+              assert float(np.max(abs(edot-ad-pw-diff+diss-rw)))<1e-8*max(1.,float(np.max(abs(edot))))
+              rate=lambda z: 2*float(z.mean())/E-2*float(np.mean(e*z))/Q
+              Rp=-2*float(np.mean(p*np.sum(ur*ge,axis=0)))/Q
+              Rd=2*nu*float(np.mean(np.sum(ge*ge,axis=0)))/Q
+              Rv=rate(-diss)
+              Rr=rate(rw); Ra=rate(ad); Rpa=rate(pw)-Rp; Rda=rate(diff)-Rd
+              terms=np.array([Rp,Rd,Rv,Rr,Ra,Rpa,Rda])
+              direct=rate(edot)
+              assert abs(float(terms.sum())-direct)<1e-8*max(1.,abs(direct),float(np.abs(terms).sum()))
+              directional=np.sum(ur*ge,axis=0)
+              q=p+(2./3.)*e; q-=q.mean()
+              q2=float(np.mean(q*q)); directional2=float(np.mean(directional*directional))
+              G=float(np.mean(np.sum(ge*ge,axis=0)))
+              P=float(np.mean(q*directional))
+              P_original=float(np.mean(p*directional))
+              H=float(np.mean(e*np.sum(grad*grad,axis=(0,1))))
+              den=np.sqrt(q2*directional2)
+              chi=max(P,0.)/den if den>0 else 0.
+              Upar2=directional2/G if G>0 else 0.
+              clock=chi*chi*Upar2
+              # Exact tangent of the finite-dimensional Galerkin state.
+              uth=rhs(u)
+              gradut=np.stack([inv(1j*K[j]*uth) for j in range(3)],axis=1)
+              gedot=np.einsum('ixyz,ijxyz->jxyz',ut,grad)+np.einsum('ixyz,ijxyz->jxyz',ur,gradut)
+              advdot=np.einsum('jxyz,ijxyz->ixyz',ut,grad)+np.einsum('jxyz,ijxyz->ixyz',ur,gradut)
+              pth=1j*np.sum(K*fft(advdot),axis=0)/safe*mask
+              qt=np.fft.ifftn(pth,norm='forward').real+(2./3.)*edot
+              qt-=qt.mean()
+              ddot=np.sum(ut*ge+ur*gedot,axis=0)
+              Pdot_pressure=float(np.mean(qt*directional))
+              Pdot_motion=float(np.mean(q*np.sum(ut*ge,axis=0)))
+              Pdot_gradient=float(np.mean(q*np.sum(ur*gedot,axis=0)))
+              Pd=Pdot_pressure+Pdot_motion+Pdot_gradient
+              Bd=2*float(np.mean(q*qt)); Gd=2*float(np.mean(np.sum(ge*gedot,axis=0)))
+              grad2=np.sum(grad*grad,axis=(0,1))
+              Hd=float(np.mean(edot*grad2+2*e*np.sum(grad*gradut,axis=(0,1))))
+              Cdir=2*H-G; Cd=2*Hd-Gd
+              Ccheck=0.; Cdcheck=0.
+              for j in range(3):
+                  a=cross(ur,grad[:,j]); at=cross(ut,grad[:,j])+cross(ur,gradut[:,j])
+                  Ccheck+=float(np.mean(np.sum(a*a,axis=0)))
+                  Cdcheck+=2*float(np.mean(np.sum(a*at,axis=0)))
+              assert abs(Cdir-Ccheck)<=1e-8*max(1.,abs(Ccheck),abs(G),abs(H))
+              assert abs(Cd-Cdcheck)<=1e-8*max(1.,abs(Cdcheck),abs(Gd),abs(Hd))
+              D=nu*(3*G+Cdir); Ddot=nu*(3*Gd+Cd)
+              margin=2*P-D
+              margin_terms=np.array([2*Pdot_pressure,2*Pdot_motion,2*Pdot_gradient,-3*nu*Gd,-nu*Cd])
+              Mdot=float(margin_terms.sum())
+              Rs=2*P/D if D>0 else 0.
+              Rdot=2*Pd/D-Rs*Ddot/D if D>0 else 0.
+              # Algebraic factorization of Q-rate; numerical Galerkin correction separate.
+              potential=q2*clock/(3*nu)
+              mismatch=3*nu*(np.sqrt(G)-np.sqrt(q2*clock)/(3*nu))**2
+              negpressure=2*max(-P,0.)
+              sqerr=margin-(potential-mismatch-nu*Cdir-negpressure)
+              assert abs(sqerr)<=1e-8*max(1.,abs(margin),abs(potential),abs(mismatch),abs(nu*Cdir),abs(negpressure))
+              # No division by P: positive-part square is C1 across P=0.
+              pp=max(P,0.)
+              if q2>0 and G>0:
+                  kP=2*pp*Pd/(q2*G)
+                  kB=-clock*Bd/q2
+                  kG=-clock*Gd/G
+              else:
+                  kP=kB=kG=0.
+              kdot=kP+kB+kG
+              # Network faces use fixed pressure gauge; no attribution of global q to a unique physical node.
+              J=(e+p)*ur-nu*ge
+              JQ=((e*e/3.+2*e*q)*ur)-2*nu*e*ge
+              Qsource=2*q*directional
+              Qdiss=2*nu*np.sum(ge*ge,axis=0)+2*e*diss
+              network_stats=network(t,e,edot,diss,rw,J,q,directional,ge,clock,JQ,Qsource,Qdiss)
+              # Geometry and exact positive growth budget on same state.
+              S=.5*(grad+np.swapaxes(grad,0,1))
+              omega=inv(curl(u))
+              stretch=np.einsum('ixyz,ijxyz,jxyz->xyz',omega,S,omega)
+              geom=dict(enstrophy=float(np.mean(np.sum(omega*omega,axis=0))/2),
+                  mean_stretching=float(stretch.mean()),positive_stretching=float(np.maximum(stretch,0).mean()),
+                  strain2=float(np.mean(np.sum(S*S,axis=(0,1)))))
+              L=2*max(P-nu*(G+H),0.)/Q
+              radial=None
+              if is_impulse:
+                  # Exact heat control using precisely the branch initial field.
+                  eh=np.sum(inv(heat_initial*np.exp(-nu*K2*t))**2,axis=0)/2
+                  # Use same initial and current periodic metric and radii.
+                  shell_edges=[0.,.45,.675,.9,1.35,1.8,2.25,np.inf]
+                  shells=[]
+                  for a,b in zip(shell_edges[:-1],shell_edges[1:]):
+                      m=(radius>=a)&(radius<b)
+                      shells.append(dict(E=float(e[m].sum()*dv),E_heat=float(eh[m].sum()*dv),
+                          advection=float(ad[m].sum()*dv),pressure=float(pw[m].sum()*dv),
+                          diffusion=float(diff[m].sum()*dv),dissipation=float(diss[m].sum()*dv),
+                          residual=float(rw[m].sum()*dv)))
+                  radial=dict(r_rms=float(np.sqrt(np.mean(radius*radius*e)/E)),
+                      r_rms_heat=float(np.sqrt(np.mean(radius*radius*eh)/eh.mean())),
+                      E_heat=float(eh.mean()),shells=shells)
+              direct_Q=2*float(np.mean(e*edot))/Q
+              continuum_Q=2*(P_original-nu*G-nu*H)/Q
+              corrected_Q=2*(P-nu*G-nu*H)/Q
+              bound=16./(27.*nu)*clock
+              actual_norm_bound=q2/(3.*nu*Q)*clock
+              spectral_energy=np.sum(abs(u)**2,axis=0)
+              tail=mask & (np.max(abs(K),axis=0)>=2*N/9)
+              tail_energy=float(spectral_energy[tail].sum()/spectral_energy.sum())
+              tail_enstrophy=float(np.sum((K2*spectral_energy)[tail])/np.sum(K2*spectral_energy))
+              div_rel=float(np.sqrt(np.sum(abs(np.sum(K*u,axis=0))**2)/np.sum(K2*spectral_energy)))
+              records.append(dict(t=t,E=E,Q=Q,V_fraction=E*E/Q,V_effective=box_volume*E*E/Q,
+                 P=P,P_original=P_original,G=G,H=H,chi=chi,U_parallel_squared=Upar2,clock=clock,
+                 pressure_variance=q2,Pdot=Pd,pressure_variance_dot=Bd,Gdot=Gd,Kdot=kdot,Kdot_terms=[kP,kB,kG],
+                 network=network_stats,geometry=geom,positive_physical_Q_rate=L,radial=radial,
+                 event=dict(C=Cdir,Cdot=Cd,Gdot=Gd,Hdot=Hd,D=D,Ddot=Ddot,M=margin,Mdot=Mdot,
+                   R_signed=Rs,Rdot=Rdot,margin_terms=margin_terms.tolist(),potential=potential,
+                   mismatch=mismatch,direction_loss=nu*Cdir,negative_pressure=negpressure,
+                   square_identity_error=sqerr,C_identity_error=Cdir-Ccheck,Cdot_identity_error=Cd-Cdcheck),
+                 q_norm_ratio=float(np.sqrt(q2/Q)),direct_log_Q=direct_Q,continuum_log_Q=continuum_Q,
+                 corrected_log_Q=corrected_Q,Q_rate_numerical_correction=direct_Q-corrected_Q,
+                 geometric_bound=bound,actual_norm_bound=actual_norm_bound,
+                 bound_excess=corrected_Q-bound,
+                 pressure_to_fourth_moment_dissipation=P/(nu*(G+H)) if G+H>0 else 0.,
+                 Y=float(np.mean(np.sum(grad*grad,axis=(0,1)))),terms=terms.tolist(),direct_log_derivative=direct,
+                 pressure_mean_power=float(pw.mean()),projection_mean_power=float(rw.mean()),
+                 max_velocity=peak(ur),identity_residual=float(terms.sum()-direct),
+                 tail_energy_fraction=tail_energy,tail_enstrophy_fraction=tail_enstrophy,relative_divergence=div_rel))
+          def advance(u,duration,intervals,collect):
+              t=0.; steps=0; nextout=duration/intervals
+              if collect: audit(0.,u)
+              while t<duration-1e-13:
+                  dt=min(.012,.35/(N*max(peak(inv(u)),1e-12)),.6/(nu*K2[mask].max()),duration-t,nextout-t)
+                  if dt<=1e-13:
+                      nextout=min(duration,nextout+duration/intervals); continue
+                  a=rhs(u); b=rhs(u+dt*a/2); c=rhs(u+dt*b/2); d=rhs(u+dt*c)
+                  u=proj(u+dt*(a+2*b+2*c+d)/6); t+=dt; steps+=1
+                  if t>=nextout-1e-12 or t>=duration-1e-12:
+                      if collect: audit(t,u)
+                      nextout=min(duration,nextout+duration/intervals)
+              return u,steps
+          heat_initial=u.copy()
+          audit(0.,u); initial_field=records.pop()
+          # Select the initial sign using pressure work only; no forward preparation.
+          # The opposite sign is a paired control at Re480 on the screening grid.
+          if protocol=='reverse':
+              terminal,_=advance(u.copy(),T,96,False)
+              heat_initial=terminal.copy()
+              records.clear(); nodes.clear()
+              audit(0.,terminal); terminal_forward=records.pop()
+              adverse_sign=-1
+          else:
+              terminal=u.copy()
+              terminal_forward=initial_field
+              adverse_sign=1 if initial_field['P']>=0 else -1
+          duration=3*T
+          def run_branch(sign):
+              global heat_initial
+              records.clear(); nodes.clear()
+              heat_initial=sign*terminal
+              u,steps=advance(sign*terminal,duration,288,True)
+              ts=np.array([r['t'] for r in records]); assert len(ts)==289 and np.all(np.diff(ts)>0)
+              assert abs(records[0]['E']-terminal_forward['E'])<1e-10*max(1.,terminal_forward['E'])
+              assert abs(records[0]['Q']-terminal_forward['Q'])<1e-10*max(1.,terminal_forward['Q'])
+              assert abs(records[0]['P']-sign*terminal_forward['P'])<1e-10*max(1.,abs(terminal_forward['P']))
+              terms=np.array([r['terms'] for r in records])
+              fine=np.trapezoid(terms,x=ts,axis=0); coarse=np.trapezoid(terms[::2],x=ts[::2],axis=0)
+              vs=np.array([r['V_fraction'] for r in records]); qs=np.array([r['Q'] for r in records])
+              es=np.array([r['E'] for r in records])
+              rates=np.array([r['direct_log_derivative'] for r in records]); ps=np.array([r['P'] for r in records])
+              prs=np.array([r['pressure_to_fourth_moment_dissipation'] for r in records])
+              clocks=np.array([r['clock'] for r in records]); bounds=np.array([r['geometric_bound'] for r in records])
+              errors=np.array([r['Q_rate_numerical_correction'] for r in records])
+              q_rates=np.array([r['direct_log_Q'] for r in records])
+              imin=int(np.argmin(vs)); imax=int(np.argmax(qs))
+              actual=float(np.log(vs[-1]/vs[0])); actualQ=float(np.log(qs[-1]/qs[0]))
+              # A meaningful positive episode must precede the crossing; initial zero is not recovery.
+              def episodes(z,tol):
+                  active=z>tol
+                  starts=np.flatnonzero(active & ~np.r_[False,active[:-1]])
+                  ends=np.flatnonzero(~active & np.r_[False,active[:-1]])
+                  return dict(active_samples=int(active.sum()),starts=[float(ts[j]) for j in starts],
+                    exits=[float(ts[j]) for j in ends],ongoing_at_end=bool(active[-1]),
+                    final_sustained_exit=float(ts[ends[-1]]) if len(ends) and not active[-1] else None)
+              p_ep=episodes(prs,1e-6); q_ep=episodes(q_rates*T,1e-6); v_ep=episodes(-rates*T,1e-6)
+              checkpoints=[]
+              for j in [96,192,288]:
+                  assert abs(ts[j]*U/ell-j/24)<1e-8
+                  checkpoints.append(dict(tau=float(ts[j]*U/ell),
+                    I_star=float(np.trapezoid(clocks[:j+1],x=ts[:j+1])/(U*ell)),
+                    positive_log_Q=float(np.trapezoid(np.maximum(q_rates[:j+1],0.),x=ts[:j+1])),
+                    min_volume_ratio=float(np.min(vs[:j+1])/vs[0]),
+                    max_Q_ratio=float(np.max(qs[:j+1])/qs[0]),
+                    final_volume_ratio=float(vs[j]/vs[0])))
+              kt=np.array([r['Kdot_terms'] for r in records])
+              ki=np.trapezoid(kt,x=ts,axis=0); kic=np.trapezoid(kt[::2],x=ts[::2],axis=0)
+              kd=clocks[-1]-clocks[0]
+              kdiagnostic=dict(delta_K=float(kd),integrated_Kdot_terms=ki.tolist(),
+                derivative_closure_error=float(kd-ki.sum()),nested_quadrature_difference=float(np.max(abs(ki-kic))),
+                positive_Kdot_exposure=float(np.trapezoid(np.maximum(kt.sum(axis=1),0),x=ts)),
+                negative_Kdot_exposure=float(np.trapezoid(np.maximum(-kt.sum(axis=1),0),x=ts)),
+                max_K=float(clocks.max()),max_K_tau=float(ts[np.argmax(clocks)]*U/ell),
+                interval_I_star_increments=[checkpoints[0]['I_star'],checkpoints[1]['I_star']-checkpoints[0]['I_star'],checkpoints[2]['I_star']-checkpoints[1]['I_star']],
+                network_final=records[-1]['network'])
+              Ls=np.array([r['positive_physical_Q_rate'] for r in records])
+              network_summary={}
+              for m in ('4','8','16'):
+                  ns=[r['network'][m] for r in records]
+                  integral=lambda key:float(np.trapezoid([z[key] for z in ns],x=ts)/(U*ell))
+                  network_summary[m]=dict(rho_min=float(min(z['rho'] for z in ns)),rho_max=float(max(z['rho'] for z in ns)),
+                      I_uncancelled=integral('uncancelled_K'),I_local_weighted=integral('weighted_local_K'),
+                      I_cancellation_bound=integral('cancellation_bound'),
+                      max_K_identity_error=float(max(abs(z['K_identity_error']) for z in ns)),
+                      max_K_bound_excess=float(max(z['K_bound_excess'] for z in ns)),
+                      max_E_face_error=float(max(z['face_balance_l1'] for z in ns)),
+                      max_Q_face_error=float(max(z['Q_face_balance_l1'] for z in ns)),
+                      final_drawup=ns[-1]['max_sample_drawup'],final_drawup_over_r=ns[-1]['max_drawup_over_r'],
+                      final_drawup_over_r3=ns[-1]['max_drawup_over_r3'])
+              impulse_summary=None
+              if is_impulse:
+                  rad=[r['radial'] for r in records]
+                  es0=records[0]['E']*box_volume
+                  shell_summary=[]
+                  for i in range(len(rad[0]['shells'])):
+                      ss=[z['shells'][i] for z in rad]
+                      arr=np.array([z['E'] for z in ss]); ip=int(np.argmax(arr))
+                      heat=np.array([z['E_heat'] for z in ss]); ih=int(np.argmax(heat))
+                      ints={key:float(np.trapezoid([z[key] for z in ss],x=ts)) for key in ('advection','pressure','diffusion','dissipation','residual')}
+                      predicted=ints['advection']+ints['pressure']+ints['diffusion']-ints['dissipation']+ints['residual']
+                      shell_summary.append(dict(shell=i,peak_tau=float(ts[ip]*U/ell),heat_peak_tau=float(ts[ih]*U/ell),
+                          peak_censored=bool(ip in (0,len(ts)-1)),heat_peak_censored=bool(ih in (0,len(ts)-1)),
+                          max_drawup_over_E0=float(np.max(arr-np.minimum.accumulate(arr))/es0),
+                          heat_max_drawup_over_E0=float(np.max(heat-np.minimum.accumulate(heat))/es0),
+                          integrated_terms=ints,balance_error_over_E0=float((arr[-1]-arr[0]-predicted)/es0)))
+                  impulse_summary=dict(r_rms_initial=rad[0]['r_rms'],r_rms_final=rad[-1]['r_rms'],
+                      r_rms_heat_final=rad[-1]['r_rms_heat'],shells=shell_summary)
+              ev=[r['event'] for r in records]
+              ms=np.array([z['M'] for z in ev]); mds=np.array([z['Mdot'] for z in ev])
+              rs=np.array([z['R_signed'] for z in ev]); rds=np.array([z['Rdot'] for z in ev])
+              mt=np.array([z['margin_terms'] for z in ev]); mint=np.trapezoid(mt,x=ts,axis=0)
+              scale=qs[0]*U/ell
+              # Strict sign crossings; bracket interpolation is an estimate, not event localization.
+              events=[]
+              for i in range(1,len(ts)):
+                  if (ms[i-1]>0 and ms[i]<=0) or (ms[i-1]<=0 and ms[i]>0):
+                      w=float(-ms[i-1]/(ms[i]-ms[i-1]))
+                      interp=lambda a:float((1-w)*a[i-1]+w*a[i])
+                      row=dict(kind='down' if ms[i-1]>0 else 'up',tau=interp(ts)*U/ell,
+                        bracket_tau=[float(ts[i-1]*U/ell),float(ts[i]*U/ell)],
+                        Mdot=interp(mds),Rdot=interp(rds),Kdot=interp(kt.sum(axis=1)),
+                        margin_terms=[interp(mt[:,k]) for k in range(5)],
+                        rho16=interp(np.array([r['network']['16']['rho'] for r in records])),
+                        C_over_G=interp(np.array([z['C']/r['G'] if r['G']>0 else 0. for z,r in zip(ev,records)])),
+                        tail_enstrophy=max(records[i-1]['tail_enstrophy_fraction'],records[i]['tail_enstrophy_fraction']))
+                      # Contributions accumulated since preceding sign change, or start of observation.
+                      start=events[-1]['bracket_index'] if events else 0
+                      row['preceding_integrated_terms']=np.trapezoid(mt[start:i+1],x=ts[start:i+1],axis=0).tolist()
+                      row['bracket_index']=i
+                      events.append(row)
+              event_summary=dict(crossings=events,initial_R_signed=float(rs[0]),final_R_signed=float(rs[-1]),
+                max_R_signed=float(rs.max()),positive_M_at_end=bool(ms[-1]>0),
+                Mdot_integral_error_over_scale=float((ms[-1]-ms[0]-mint.sum())/max(scale,1e-300)),
+                Rdot_integral_error=float(rs[-1]-rs[0]-np.trapezoid(rds,x=ts)),
+                Mdot_nested_quadrature_difference_over_scale=float(np.max(abs(mint-np.trapezoid(mt[::2],x=ts[::2],axis=0)))/max(scale,1e-300)),
+                integrated_margin_terms=mint.tolist(),
+                max_C_identity_error=float(max(abs(z['C_identity_error']) for z in ev)),
+                max_Cdot_identity_error=float(max(abs(z['Cdot_identity_error']) for z in ev)),
+                positive_K_time_with_nonpositive_M_fraction=float(np.mean((clocks>1e-12*U*U)&(ms<=0))),
+                positive_M_time_fraction=float(np.mean(ms>0)))
+              summary=dict(sign=sign,steps=steps,initial=records[0],final=records[-1],K_diagnostics=kdiagnostic,event_summary=event_summary,
+                positive_physical_log_budget=float(np.trapezoid(Ls,x=ts)),network_summary=network_summary,impulse_summary=impulse_summary,
+                checkpoints=checkpoints,I_star=float(np.trapezoid(clocks,x=ts)/(U*ell)),
+                final_log_Q_rate_dimensionless=float(q_rates[-1]*ell/U),
+                final_log_V_rate_dimensionless=float(rates[-1]*ell/U),
+                actual_norm_bound_excess_max=float(max(r['corrected_log_Q']-r['actual_norm_bound'] for r in records)),
+                minimum_volume=records[imin],maximum_Q=records[imax],
+                minimum_volume_ratio=float(vs[imin]/vs[0]),maximum_Q_ratio=float(qs[imax]/qs[0]),final_volume_ratio=float(vs[-1]/vs[0]),
+                rebound_from_minimum=float(vs[-1]/vs[imin]),final_energy_ratio=float(es[-1]/es[0]),
+                meaningful_initial_pressure_concentration=bool(prs[0]>1e-6),
+                initial_fourth_moment_growth=bool(q_rates[0]*T>1e-6),
+                pressure_episodes=p_ep,Q_growth_episodes=q_ep,volume_contraction_episodes=v_ep,
+                clock_integral=float(np.trapezoid(clocks,x=ts)),clock_integral_coarse=float(np.trapezoid(clocks[::2],x=ts[::2])),
+                positive_log_Q_exposure=float(np.trapezoid(np.maximum(q_rates,0.),x=ts)),
+                negative_log_Q_exposure=float(np.trapezoid(np.maximum(-q_rates,0.),x=ts)),
+                integrated_bound=float(np.trapezoid(bounds,x=ts)),integrated_numerical_Q_correction=float(np.trapezoid(errors,x=ts)),
+                maximum_sample_bound_excess=float(max(r['bound_excess'] for r in records)),maximum_q_norm_ratio=float(max(r['q_norm_ratio'] for r in records)),
+                maximum_tail_energy=float(max(r['tail_energy_fraction'] for r in records)),
+                maximum_tail_enstrophy=float(max(r['tail_enstrophy_fraction'] for r in records)),
+                maximum_relative_divergence=float(max(r['relative_divergence'] for r in records)),
+                maximum_sample_energy_increase=float(max(0.,np.max(np.diff(es)))),
+                Q_log_growth=actualQ,Q_log_balance_error=float(actualQ-np.trapezoid(q_rates,x=ts)),
+                integrated_terms=dict(zip(names,fine.tolist())),log_balance_error=float(actual-fine.sum()),
+                quadrature_change=float(np.max(abs(fine-coarse))))
+              return dict(summary=summary,records=list(records))
+          branches=[run_branch(adverse_sign)]
+          if protocol=='direct' and N==64 and Re_nominal==480 and not is_impulse:
+              branches.append(run_branch(-adverse_sign))
+          out=dict(family=family,protocol=protocol,seed=seed,grid=N,Re=Re,Re_nominal=Re_nominal,nu=nu,ell=ell,U=U,
+            T=duration,tau_final=duration*U/ell,initial_field=initial_field,
+            adverse_sign=adverse_sign,branches=branches,
+            scope='Finite periodic Galerkin event ledger. Direct and prepared-reversal branches explicitly distinguished. Mdot split into pressure, velocity, energy-gradient and two viscous tangent terms. Sign crossings bracketed by diagnostic samples, not proof of causality or continuum regularity. Global pressure gauge fixed; high spectral tails and numerical errors retained.')
+          open('event-ledger.json','w').write(json.dumps(out,indent=2,allow_nan=False))
+          print('EVENT_LEDGER26_FINAL',json.dumps(dict(family=family,protocol=protocol,seed=seed,grid=N,Re=Re,Re_nominal=Re_nominal,ell=ell,U=U,T=duration,tau_final=duration*U/ell,
+            adverse_sign=adverse_sign,summaries=[b['summary'] for b in branches],scope=out['scope']),allow_nan=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: event-ledger26-${{ matrix.family }}-${{ matrix.grid }}-${{ matrix.re }}-${{ matrix.seed }}-${{ matrix.protocol }}
+          path: event-ledger.json
