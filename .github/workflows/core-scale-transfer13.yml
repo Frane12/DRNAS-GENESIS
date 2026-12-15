@@ -1,0 +1,80 @@
+name: CORE SCALE-TRANSFER13
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/core-scale-transfer13.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evolve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        grid: [48, 72]
+        seed: [17, 91]
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy
+      - name: Independent dealiased periodic Navier Stokes evolution
+        env:
+          N: ${{ matrix.grid }}
+          SEED: ${{ matrix.seed }}
+        run: |
+          python - <<'PY'
+          import numpy as np,json,os
+          N=int(os.environ['N']); seed=int(os.environ['SEED']); rng=np.random.default_rng(seed)
+          k=np.fft.fftfreq(N)*N
+          K=np.array(np.meshgrid(k,k,k,indexing='ij')); K2=np.sum(K*K,axis=0); safe=np.where(K2>0,K2,1)
+          mask=(np.max(abs(K),axis=0)<N/3)&(K2>0)
+          axes=(1,2,3)
+          def proj(v): return (v-K*np.sum(K*v,axis=0)/safe)*mask
+          def fft(v): return np.fft.fftn(v,axes=axes,norm='forward')
+          def inv(v): return np.fft.ifftn(v,axes=axes,norm='forward').real
+          def curl(v): return 1j*np.cross(K,v,axisa=0,axisb=0,axisc=0)
+          nu=.015
+          def nl(v): return proj(fft(np.cross(inv(v),inv(curl(v)),axisa=0,axisb=0,axisc=0)))
+          def rhs(v): return nl(v)-nu*K2*v
+          # Identical low-mode random coefficients across resolutions.
+          base=rng.normal(size=(3,16,16,16))
+          q=np.fft.fftn(base,axes=axes,norm='forward')
+          v=np.zeros((3,N,N,N),complex)
+          for i in range(-5,6):
+            for j in range(-5,6):
+              for l in range(-5,6):
+                if 1<=i*i+j*j+l*l<=25: v[:,i%N,j%N,l%N]=q[:,i%16,j%16,l%16]
+          v=proj(v); v/=np.sqrt(np.sum(abs(v)**2))
+          def measure(v,t):
+            w=nl(v); e=np.sum(abs(v)**2,axis=0)/2; tr=np.real(np.sum(v.conj()*w,axis=0)); diss=2*nu*K2*e
+            shells=[]
+            for lo in [1,2,4,8,16]:
+              s=(K2>=lo**2)&(K2<(2*lo)**2)&mask
+              if not np.any(s): continue
+              T=float(tr[s].sum()); D=float(diss[s].sum()); E=float(e[s].sum())
+              shells.append(dict(k=lo,E=E,T=T,D=D,ratio=T/D if D>1e-20 else None,flux=float(-tr[K2<lo**2].sum()),complete=2*lo<=N/3))
+            return dict(t=t,E=float(e.sum()),Y=float((2*K2*e).sum()),transfer_residual=float(tr.sum()),shells=shells)
+          rows=[measure(v,0.)]; t=0.; loss=0.
+          while t<.6-1e-12:
+            speed=np.max(np.sqrt(np.sum(inv(v)**2,axis=0)))
+            dt=min(.006,.2/(N*max(speed,1e-12)),.4/(nu*max(K2[mask])),.6-t)
+            a=rhs(v); b=rhs(v+dt*a/2); c=rhs(v+dt*b/2); d=rhs(v+dt*c)
+            old=float(np.sum(K2*np.sum(abs(v)**2,axis=0)))
+            v=proj(v+dt*(a+2*b+2*c+d)/6)
+            new=float(np.sum(K2*np.sum(abs(v)**2,axis=0)))
+            loss+=nu*dt*(old+new)/2; t+=dt
+            if t-rows[-1]['t']>=.05 or t>=.6-1e-12: rows.append(measure(v,t))
+          out=dict(grid=N,seed=seed,nu=nu,rows=rows,energy_residual=rows[-1]['E']-rows[0]['E']+loss,scope='New periodic dealiased Galerkin evolutions; no continuum proof; incomplete shells flagged. Scaling control is analytic: u_lambda=lambda*u(lambda*x,lambda^2*t), local Reynolds invariant; no claim of numerical scaling test.')
+          open('scale.json','w').write(json.dumps(out,indent=2))
+          print('SCALE_TRANSFER13_FINAL',json.dumps(out))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scale-transfer13-${{ matrix.grid }}-${{ matrix.seed }}
+          path: scale.json
