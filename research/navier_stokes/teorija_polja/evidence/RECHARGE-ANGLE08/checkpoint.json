@@ -1,0 +1,72 @@
+{
+  "id": "RECHARGE-ANGLE08",
+  "source_main": "f24a4e4366a57ca7d22100cb58709410fa345b0a",
+  "checked_sources": [
+    "DRNAS_Objedinjena_sinteza_teorije_fluida_2_6.pdf (library excerpt)",
+    "DRNAS_Teorija_polja_fluida_2_6.pdf (library excerpt)",
+    "RAW-REVISION08",
+    "issue 416",
+    "issue 291 comment 7727471521",
+    "RAW-TERMINAL-FORCE27",
+    "RADIAL-BUDGET05",
+    "STRAIN-POLAR06",
+    "STRAIN-TIME07 local source+ZIP",
+    "HARMONIC-COST07 finding, code, registration, artifact metadata",
+    "GLOBAL_SYNTHESIS",
+    "findings/INDEX"
+  ],
+  "inventory": {
+    "workflows": 191,
+    "open_pr_first_page": 50,
+    "recent_runs": 30,
+    "tree_truncated": false
+  },
+  "runs": {
+    "harmonic_cost07": {
+      "id": 49492373463,
+      "status": "success",
+      "field_artifact": 16855074921,
+      "field_zip_sha256": "0fc484328c9e9574acdfbd320cf2714c398bebdfcb06debd388494dd96c6452c"
+    },
+    "strain_polar06": {
+      "id": 49487273610,
+      "status": "success"
+    },
+    "ns_sat_auto": {
+      "id": 49468801264,
+      "status": "success",
+      "worker": "IRS36",
+      "result": "UNKNOWN",
+      "scope": "specified unforced periodic initial datum only",
+      "certified_fine_steps": 80,
+      "endpoint_time_approx": 0.07461696027356611,
+      "nhc": false
+    },
+    "lemma_continuation": {
+      "id": 49492102749,
+      "status": "success",
+      "scope": "job status only, result not independently audited"
+    }
+  },
+  "worker_status": "registered, run ID not yet verified",
+  "do_not_repeat": [
+    "HARMONIC hold36/48/hold_dt",
+    "STRAIN-POLAR06 NS09 archive",
+    "RADIAL-BUDGET05 pilot",
+    "RADIAL-GATE04 successful hash-corrected replay"
+  ],
+  "open": [
+    "uniform signed S_K or critical M²",
+    "HARMONIC-COST07 late pressure projection residual",
+    "H12",
+    "FT31-I",
+    "EXIT full certificates"
+  ],
+  "limitations": [
+    "No full independent audit of all historic PRs, archived binaries, early EXIT rational certificate genealogy, or plan 11.12 file; original 2.6 excerpts only",
+    "No independent binary upload of PDF/ZIP or direct download of HARMONIC field ZIP in current local environment; registered Actions job will authenticate input",
+    "Local 3D numerical pilot sampled only; no native MATH/SAT/NHC execution in this pilot"
+  ],
+  "global_R3": "OPEN",
+  "proof_admission": false
+}

@@ -1925,6 +1925,84 @@
       ],
       "source": "research/navier_stokes/teorija_polja/evidence/STRAIN-POLAR06/local_summary.json",
       "claim": "6000 rational checks and 16 sampled instantaneous T3 diagnostics; multimodal cap ratios .7037–.8091, max identity defect 6.32e-16, coherent and circular controls. Not DNS evolution or interval validation."
+    },
+    {
+      "id": "STRAIN_POLAR06_CI",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "STRAIN_POLAR06_LOCAL"
+      ],
+      "source": "research/navier_stokes/teorija_polja/evidence/STRAIN-POLAR06/registration.json",
+      "claim": "CI 49487273610 SUCCESS; 18 frozen NS09 diagnostics, cap ratio .7727244493–.8777536987, defect 2.15464675490507e-15; not trajectory certificate."
+    },
+    {
+      "id": "STRAIN_TIME07_DYNAMIC",
+      "level": "EGZAKTNO",
+      "depends": [
+        "STRAIN_POLAR06_CAP",
+        "NS"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/STRAIN-TIME07.md",
+      "claim": "Finite-band covariance derivative and D'+νm²D≤√(31/15)∫|n|; relative coherence q may rise while D falls in exact T3 shear. No uniform nonlinear source control."
+    },
+    {
+      "id": "STRAIN_TIME07_LOCAL",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "STRAIN_TIME07_DYNAMIC"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/STRAIN-TIME07.md",
+      "claim": "Prior local 10000 rational checks, 36 T3 diagnostics and 8 shear controls; max defect 1.7764e-14; source+result hashes checked, binary package local."
+    },
+    {
+      "id": "HARMONIC_COST07",
+      "level": "UVJETNO",
+      "depends": [
+        "NS"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
+      "claim": "Weighted doubling cost ≥ν ln2/2; conditional actual ΔE_n≥ν/(2K_n), block upper bounds sufficient; scalar CLOCK42 obstruction. CI 49492373463 success, late pressure residual unresolved."
+    },
+    {
+      "id": "RECHARGE_ANGLE08_ENDPOINT",
+      "level": "EGZAKTNO",
+      "depends": [
+        "NS",
+        "SIGNED_ACTION"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/RECHARGE-ANGLE08.md",
+      "claim": "Monotone heat q_h≤q_s and isometric filtered lift yield ||Q||²≥2B_t sin²δ; modewise heat Cauchy yields ∫tail |A|²≥2ν∫|Qhat|²/(1−e^-2νr²τ)≥4νB_t sin²δ."
+    },
+    {
+      "id": "RECHARGE_ANGLE08_CRITICAL",
+      "level": "UVJETNO",
+      "depends": [
+        "RECHARGE_ANGLE08_ENDPOINT",
+        "SIGNED_ACTION"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/RECHARGE-ANGLE08.md",
+      "claim": "Dyadic weighted ledger exact: ν sin²δ Σ K B_end≤∫||Λ^-1/2 N||², disjoint intervals per scale even with overlap across scales. Finite critical stress suffices for continuation and limits critical renewals; universal integrability OPEN."
+    },
+    {
+      "id": "RECHARGE_ANGLE08_LOCAL",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "RECHARGE_ANGLE08_ENDPOINT",
+        "RECHARGE_ANGLE08_CRITICAL"
+      ],
+      "source": "research/navier_stokes/teorija_polja/evidence/RECHARGE-ANGLE08/local_summary.json",
+      "claim": "7 local integrations, 377 samples, 1508 scale diagnostics, 6 paired crossing reports, 7 unresolved near-empty ratios, 0 certified continuous windows; positive sampled stress margins, defect 6.162e-15; no interval PDE error."
+    },
+    {
+      "id": "RECHARGE_ANGLE08_UNIFORM",
+      "level": "OTVORENO",
+      "depends": [
+        "RECHARGE_ANGLE08_CRITICAL",
+        "RADIAL_BUDGET05_CONTINUATION",
+        "HARMONIC_COST07"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/RECHARGE-ANGLE08.md",
+      "claim": "A priori critical signed action or critical stress bound along one fixed arbitrary R3 trajectory; not implied by E'=-νY; prefilled tail and no required q-crossing at blowup remain."
     }
   ],
   "priority": [
@@ -1974,6 +2052,9 @@
     "exit_window02": 49459591045,
     "exit_product03": 49467712150,
     "radial_gate04_failed": 49476825291,
-    "radial_budget05": 49486149710
+    "radial_budget05": 49486149710,
+    "strain_polar06": 49487273610,
+    "harmonic_cost07": 49492373463,
+    "ns_sat_auto_20261215": 49468801264
   }
 }
