@@ -1,0 +1,134 @@
+name: CORE DYADIC-BRIDGE16
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/core-dyadic-bridge16.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evolve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        grid: [72, 96]
+        re: [120, 240]
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5
+      - name: New concentrated field and dyadic source budget
+        env:
+          N: ${{ matrix.grid }}
+          RE: ${{ matrix.re }}
+        run: |
+          python - <<'PY'
+          import numpy as np, json, os
+          N=int(os.environ['N']); Re=float(os.environ['RE']); nu=.015; ell=.5
+          k=np.fft.fftfreq(N)*N
+          K=np.array(np.meshgrid(k,k,k,indexing='ij')); K2=np.sum(K*K,axis=0)
+          mask=(np.max(abs(K),axis=0)<N/3)&(K2>0); safe=np.where(K2>0,K2,1)
+          ax=(1,2,3)
+          def fft(u): return np.fft.fftn(u,axes=ax,norm='forward')
+          def inv(u): return np.fft.ifftn(u,axes=ax,norm='forward').real
+          def proj(u): return (u-K*np.sum(K*u,axis=0)/safe)*mask
+          def cross(a,b): return np.cross(a,b,axisa=0,axisb=0,axisc=0)
+          def curl(u): return 1j*cross(K,u)
+          def nl(u): return proj(fft(cross(inv(u),inv(curl(u)))))
+          def rhs(u): return nl(u)-nu*K2*u
+          def peak(u): return float(np.sqrt(np.sum(u*u,axis=0)).max())
+          def l1(u): return float(np.sqrt(np.sum(abs(u)**2,axis=0)).sum())
+          def dot(u,v): return float(np.real(np.vdot(u,v)))
+          def energy(u): return np.sum(abs(u)**2,axis=0)/2
+          x=2*np.pi*np.arange(N)/N-np.pi
+          X,Y,Z=np.meshgrid(x,x,x,indexing='ij')
+          def g(cx,cy,cz):
+              return np.exp((np.cos(X-cx)+np.cos(Y-cy)+np.cos(Z-cz)-3)/ell**2)
+          a=g(-.45*ell,.2*ell,0); b=g(.55*ell,-.3*ell,.3*ell); c=g(.1*ell,.5*ell,-.4*ell)
+          A=np.stack([a-.65*b,.8*c-.4*a,b-.7*c])
+          # Add a smooth localized oscillatory perturbation, same continuum field at both grids.
+          A+=.035*np.stack([c*np.cos(8*Y),a*np.sin(8*Z),b*np.cos(8*X)])
+          u=proj(curl(fft(A))); u*= (Re*nu/ell)/peak(inv(u))
+          U=peak(inv(u)); T=3*ell/U
+          cuts=[4,8,16,24]  # 24 at 72 is near cutoff; flag all tail truncation
+          E0=float(energy(u).sum()); Y0=float((2*K2*energy(u)).sum())
+          accD=0.; t=0.; steps=0; Ymax=Y0
+          edge_mask=np.max(abs(K),axis=0)>=.8*N/3
+          records=[]
+          def audit(t,u):
+              e=energy(u); n=nl(u); rows=[]
+              for q in cuts:
+                  lo=u*(K2<(q/2)**2); v=u*(K2<q*q); m=v-lo; w=u-v
+                  hi=K2>=q*q
+                  H=float(e[hi].sum()); Hhalf=float(e[K2>=(q/2)**2].sum())
+                  D=float((2*nu*K2*e)[hi].sum()); Pi=dot(w,n)
+                  vreal=inv(v); lreal=inv(lo); wr=inv(w)
+                  Vs=peak(vreal); Ms=Vs+peak(lreal)
+                  Vb=l1(v); Mb=Vb+l1(lo)
+                  rho_s=(Vs*Vs+Ms*Ms)/(nu*q)**2
+                  rho_b=(Vb*Vb+Mb*Mb)/(nu*q)**2
+                  # Fourier l1 gives a rigorous sup-norm upper bound for the represented polynomial,
+                  # apart from floating-point arithmetic; sampled maxima are diagnostic only.
+                  lowlow=nl(lo)*hi
+                  source=nl(v)*hi
+                  source_error=float(np.sqrt(dot(lowlow,lowlow)))
+                  L=float(np.sqrt(dot(source,source)))
+                  mnorm=float(np.sqrt(dot(m,m)))
+                  source_bound=2*q*Mb*mnorm
+                  strain=0.
+                  for j in range(3):
+                      dv=inv(1j*K[j]*v)
+                      strain-=float(np.mean(wr[j]*np.sum(wr*dv,axis=0)))
+                  inject=dot(w,source); split_error=abs(Pi-strain-inject)
+                  lhs=Pi-D+nu*q*q*H
+                  rhs_bound=(Vb*Vb+Mb*Mb)/nu*Hhalf
+                  assert source_error<1e-10*max(1,E0)
+                  assert split_error<1e-10*max(1,E0)
+                  assert L<=source_bound+1e-10
+                  assert lhs<=rhs_bound+1e-10
+                  rows.append(dict(K=q,H=H,Hhalf=Hhalf,Pi=Pi,D=D,source=L,source_power=inject,strain_power=strain,
+                      lowlow_residual=source_error,split_error=split_error,source_bound=source_bound,
+                      lhs=lhs,rhs_bound=rhs_bound,rho_sample=rho_s,rho_l1=rho_b,
+                      dyadic_pair=q in (8,16),cutoff_near=q>=.8*N/3))
+              records.append(dict(t=t,turnovers=t*U/ell,E=float(e.sum()),Y=float((2*K2*e).sum()),
+                  edge_fraction=float(e[edge_mask].sum()/max(e.sum(),1e-300)),energy_residual=float(e.sum()-E0+accD),rows=rows))
+          audit(t,u); nextout=T/12
+          while t<T-1e-13:
+              dt=min(.012,.35/(N*max(peak(inv(u)),1e-12)),.6/(nu*K2[mask].max()),T-t,nextout-t)
+              if dt<=1e-13:
+                  nextout=min(T,nextout+T/12); continue
+              a=rhs(u); ub=u+dt*a/2; b=rhs(ub); uc=u+dt*b/2; c=rhs(uc); ud=u+dt*c; d=rhs(ud)
+              diss=lambda z: float((2*nu*K2*energy(z)).sum())
+              accD+=dt*(diss(u)+2*diss(ub)+2*diss(uc)+diss(ud))/6
+              u=proj(u+dt*(a+2*b+2*c+d)/6); t+=dt; steps+=1
+              Ymax=max(Ymax,float((2*K2*energy(u)).sum()))
+              if t>=nextout-1e-12 or t>=T-1e-12:
+                  audit(t,u); nextout=min(T,nextout+T/12)
+              assert np.isfinite(Ymax)
+          assert abs(records[-1]['energy_residual'])<1e-4*E0
+          summary=[]
+          for q in cuts:
+              rr=[r for rec in records for r in rec['rows'] if r['K']==q]
+              summary.append(dict(K=q,rho_l1_max=max(r['rho_l1'] for r in rr),rho_sample_max=max(r['rho_sample'] for r in rr),
+                  rho_l1_min=min(r['rho_l1'] for r in rr),max_split_error=max(r['split_error'] for r in rr),
+                  max_lowlow_residual=max(r['lowlow_residual'] for r in rr),
+                  max_tail_fraction=max(r['H']/max(r['Hhalf'],1e-300) for r in rr),
+                  max_source_bound_fraction=max(r['source']/max(r['source_bound'],1e-300) for r in rr),
+                  max_lhs_bound_fraction=max(r['lhs']/max(r['rhs_bound'],1e-300) for r in rr),
+                  sufficient_threshold_at_samples=all(r['rho_l1']<.25 for r in rr),
+                  cutoff_near=rr[0]['cutoff_near']))
+          out=dict(grid=N,Re=Re,U=U,ell=ell,nu=nu,steps=steps,E0=E0,Y0=Y0,Ymax=Ymax,summary=summary,records=records,
+              scope='New periodic dealiased Galerkin evolution; exact dyadic identities and sufficient inequality at snapshots, floating point; rho<1/4 at all sufficiently high dyadic thresholds uniformly in time would give H1 bound, but sampled finite cutoffs do not certify that. No continuum or R3 proof.')
+          open('dyadic-bridge.json','w').write(json.dumps(out,indent=2,allow_nan=False))
+          print('DYADIC_BRIDGE16_FINAL',json.dumps(dict(grid=N,Re=Re,E0=E0,Y0=Y0,Ymax=Ymax,final=records[-1],summary=summary),allow_nan=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dyadic-bridge16-${{ matrix.grid }}-${{ matrix.re }}
+          path: dyadic-bridge.json
