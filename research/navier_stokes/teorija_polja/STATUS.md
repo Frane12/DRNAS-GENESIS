@@ -524,3 +524,7 @@ Izvorni run 49476825291 neuspješan zbog transpozicije u očekivanom hashu 128-8
 
 
 STRAIN-POLAR06: 6000 rational checks and 16 instantaneous periodic diagnostics, multimodal cap .7037–.8091 of RADIAL-BUDGET05. Coherent shear no improvement; universal premise OPEN. Previous CI 49486149710 success. New archive worker registered, not yet confirmed. PDF 6.24R manifest; binary not uploaded.
+
+
+## 15.12.2026. · RECHARGE-CLOSURE10 / 6.27R
+[Izvod](findings/HARMONIC-COST07.md) · [checkpoint](evidence/HARMONIC-COST07/closure10_checkpoint.json) · [PDF manifest](RECHARGE_CLOSURE10_PDF_MANIFEST.json). Run 49514082158 SUCCESS 60/72³, 1288 sampled clipped checks, max 8.591e−14, no tolerance violations, 16 uncertified block reports. 12000 local exact algebra controls, 9263 negative excess. Signed R_M retained; sufficient ∫R_M dr=O(L²) on unbounded traversed blocks, not established. Pressure renewal threshold ν³/(24 C_S³) for same common C_S. Archive spectral ledger re-read: 8541 sampled windows, 30 unresolved near-empty observations, zero continuous certificates. PR #433 not merged, workflow at 0ac05ed6; no fresh DNS, no native SAT or universal proof. Parent 6.26R intact, 6.27R local, binary upload pending. P0 existing energy-bankruptcy path only; H12, FT31-I, EXIT and global R³ OPEN.

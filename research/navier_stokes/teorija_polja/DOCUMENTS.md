@@ -248,3 +248,8 @@ Lokalni PDF **DRNAS_Cjelovita_revidirana_teorija_6_1_2026-12-14.pdf**, 1232 stra
 
 
 - 6.15R (15.12.2026.): [TAIL-RATE02 manifest](TAIL_RATE02_PDF_MANIFEST.json), 1284 stranice, lokalno verified; binarni PDF pending. Izvodi i reproducibilni worker [TAIL-RATE02](findings/TAIL-RATE02.md).
+
+
+### 15.12.2026. · 6.27R RECHARGE-CLOSURE10
+[Kanonski izvod](findings/HARMONIC-COST07.md) · [reprodukcijska kontrola](evidence/HARMONIC-COST07/closure10_check_square.py) · [kontrolna točka](evidence/HARMONIC-COST07/closure10_checkpoint.json) · [PDF manifest](RECHARGE_CLOSURE10_PDF_MANIFEST.json).
+Lokalni kumulativni PDF 1315 str., 500 oznaka, 8 priloga, SHA256 44c4311f86fa0de7a3b67965f84de62bf17bc35f89201fe22b62c711ed7dca7e. Očuvano svih 1312 roditeljskih tekstova stranica, 5 uzorkovanih rastera, 497 oznaka i 7 priloga; tri nove stranice vizualno i pikselno potvrđene. ZIP CRC i ugrađeni bajtovi provjereni. Binarni PDF/ZIP lokalno, NE udaljeno uploadani. Izvorni 2.6 nije mijenjan. Nova egzaktna odrezana bilanca i uvjetna rekordna ograda; CI 49514082158 SUCCESS, ne nova DNS ni globalni dokaz.

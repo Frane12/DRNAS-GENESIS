@@ -37,3 +37,38 @@ Za odvojeni ulaz ε=0,20 završili su razvoj polja, tri usporedne analize i zaje
 Drugi pad energije promijenio se za 0,177 % pri profinjenju mreže i za 4,41·10⁻¹¹ u apsolutnom iznosu pri prepolovljenom vremenskom koraku na 36³. Na 48³ omjer padova iznosi 1,691. U drugom prozoru apsolutna vrijednost integrala ostatka projekcije i dalje je veća od apsolutne vrijednosti integrala tlačnog člana. Ostatak mjeri razliku u cijelom P′, a ne pogrešku samo u tlaku. Fizička uloga tlaka u kasnom prozoru ostaje nerazriješena. Dva prijelaza ne dokazuju harmonijsku ogradu.
 
 **Sljedeći prioritet** je usporediti isti ε=0,20 na 60³ i 72³ pri dt=0,0125, razlučiti ∫Bp i ∫R te tražiti ogradu zbroja Kₙ iz dinamike. Ne zbrajati prijelaze različitih mreža kao dodatne događaje na jednoj putanji. Globalna regularnost ostaje otvorena.
+
+
+## 15.12.2026. · 6.27R — potpisani odrezani rad, isti RECHARGE-CLOSURE10
+
+**EGZAKTNO (glatki NS), UVJETNO (nastavak), NUMERIČKI (T³), globalni R³ OTVORENO.** Nastavlja #291, #416, PRESSURE-RENEWAL09/SPLIT10, HARMONIC-COST07, RECORD-CLOCK09 i postojeći PR #433. Ne uvodi novi worker, novu evoluciju ni dodatni raspored.
+
+### Zajednička bilanca i revizija predznaka
+
+Fizički R³ s dovoljnim padom ili T³ uz dosljednu normalizaciju, ν>0, E=||u||²/2, Y=||ω||²>0, X=||Δu||², P=<ω,Sω>, F=P−νX, E'=-νY, Y'=2F. Na glatkim prozorima E>0. N=Π(u×ω), V=−Δu−Yu/(2E). <u,N>=<u,V>=0, P=<V,N>, ||V||²=X−Y²/(2E). Za C=<Δ²u,N>, W=||∇Δu||², X'=2C−2νW. Materijalno diferenciranje ω^T(∇u)ω daje P'=||Sω||²−∫ω·Hess(p)ω+νV0 (V0 puni viskozni diferencijal produkcije), jer D_tω=(∇u)ω, D_t∇u=−(∇u)²−Hess p+νΔ∇u i (∇u)ω=Sω. Stoga za b=F/Y² vrijedi b'=(P'−2νC+2ν²W)/Y²−4F²/Y³. Pozitivni 2ν²W ostaje; projekcijski rezidual periodičke truncacije mjeri se posebno, ne naziva se fizičkim tlakom.
+
+Za M≥0, w_M=min(|u|,M)u/|u|, h_M=u−w_M, nula u u=0. Oba su paralelna s u; ne traži se njihova solenoidalnost. P_l=<V,w_M×ω>, P_h=<V,h_M×ω>, P=P_l+P_h, P_l≤M sqrt(Y)||V||. Neka η∈[0,1), μ=(1−η)ν, z=||V||/Y, m=M/sqrt(Y), R_M=(P_h−ηνX)/Y², ell_M=mz−P_l/Y²≥0. Iz X/Y²=z²+1/(2E) slijedi **egzaktni identitet**
+    
+    b = m²/(4μ) − μ/(2E) + R_M − μ(z−m/(2μ))² − ell_M.
+
+Ne dijeli se s ||V||; valja i za V=0. Svi članovi na fizičkom R³ imaju dimenziju T/L³. Niski i visoki dio označavaju amplitudu brzine, NE Fourierove ljuske. Potpisani R_M može biti negativan. Ni veliki M ni mali relativni kut sami ne dokazuju kontrolu b. Za 0<η<1, jedna dopuštena raspodjela ν je fiksna prije mjerenja.
+
+### Ista rekordna obveza, sada samo potpisani višak
+
+H(t)=max_{s≤t}Y(s), r=log(H/Y0), τ(r)=prvo dosezanje. Na rekordnim razinama a.e. H=Y, dr=2bY dt, b>0. Na traversiranom bloku [L,2L], L>0, J(L)=∫b(τ(r))dr i D(L)=E(τ(L))−E(τ(2L)) zadovoljavaju D J≥ν L²/2, jer je rekordni gubitak (ν/2)∫1/b, a Cauchy daje umnožak. Nema resetiranja na privremenim padovima. Odaberi M0>0 iz početnih podataka (npr. ν sqrt(Y0/(2E0))) i M(r)=M0 sqrt((Y/Y0)(1+r)) na rekordima. C0=M0²/(4μY0). Iz gornjeg identiteta:
+
+    J(L) ≤ C0 (L+3L²/2) + ∫_[L,2L] R_M(τ(r)) dr.
+
+Dovoljna uvjetna meta jest ∫R_M dr≤C1 L² uz istu konačnu C1(u0,ν,T) na neograničenom nizu dosegnutih L. Ne treba pointwise kontrola ni pozitivni dio. Na hipotetskom konačnom H¹ slomu τ(L)→T, D(L)→0 pa J/L²→∞; stoga i **potpisani integral R_M/L²→+∞**. Ne tvrdimo da je ta nužnost nemoguća. Dodatno ograda s kvadratnim i niskim slack članom ostaje jača od njihove eliminacije.
+
+Veza s postojećim PRESSURE-RENEWAL09: za zajedničku valjanu Soboljevljevu konstantu C_S, ||ω||_6≤C_S sqrt(X), H_M=∫(|u|−M)_+³/3, P_h≤C_S(3H_M)^(1/3) sqrt(X)||V||≤C_S(3H_M)^(1/3) X. Za η=1/2, H_M≤ν³/(24 C_S³) implicira R_M≤0 i Y'≤M²Y/ν. Ovo je osam puta veći dovoljni prag u odnosu na raniji ν³/(192 C_S³), uz istu konstantu. Za fiksni M i hipotetski konačni slom mora se dogoditi obnova od H_M=0 do tog praga ako M postavimo iznad trenutačnog maksimuma brzine; inače Gronwall i H¹ nastavak. Raniji test impulsa v²u/|u|, v=(|u|−M)_+, daje H'_M+ν∫v|∇|u||²≤ν^(-1)∫p²v, jer advekcija iščezava i 1−M²/|u|² daje faktor ≤2v. Minimalni tlačni integral po obnovi je ν⁴/(24C_S³), nije stvarna disipacija E. Univerzalna konačnost tog integrala ili rekordnog potpisanog viška ostaje otvorena.
+
+### Provjere i negativne kontrole
+
+- Lokalno 12000 egzaktnih Fraction kontrola identiteta, 9263 s negativnim viškom, 0 kršenja (apstraktna algebra, ne native SAT ni PDE). Reprodukcija: `python ../evidence/HARMONIC-COST07/closure10_check_square.py`.
+- [RECORD-CLOCK09](https://github.com/Frane12/DRNAS-GENESIS/actions/runs/49500762369) i [geometrijski replay](https://github.com/Frane12/DRNAS-GENESIS/actions/runs/49511444094), 60³/72³, 161 stanje po mreži, isti ε=.20, ν=.0025, dt=.0125. Na 72³ prvi i drugi pad energije .006827971889901141, .011101231246144816. Geometrijski bruto kapacitet / oduzeti kvadrat po rekordu: 6.2342099554 / 6.1384316561 i .4758945047 / .4183928241; normirana stvarna akcija .0957782993 i .0575016806. Kvadratni član poništava ~98.46% i 87.92% bruto kapaciteta. Geometrijski defekt 1.066e−14. To je razlog da se ne baca potpisani gubitak.
+- [RECHARGE-CLOSURE10 odrezani replay](https://github.com/Frane12/DRNAS-GENESIS/actions/runs/49514082158) SUCCESS na oba posla, source `0ac05ed61841dea0e0de60139060c6373f83b4e8`, PR #433 još odvojen od maina. 322 uzorkovana stanja × 4 zamrznuta praga M0 = (1,16,64,256)ν sqrt(Y0/(2E0)), η=.5; 1288 provjera, max defekt 8.591e−14; 17 čvorova po mreži i 2N kvadratura za odrezani nebandlimitirani produkt; max razlika 5.6946e−5 (60³), 1.9189e−5 (72³). 16 izvještaja po blokovima nisu kontinuumski certificirani; nema kršenja radnih algebraičkih tolerancija. Nema nove DNS. Na 72³ za M0 faktor 1 oba potpisana integrala .09660046 i .05923571; faktor 256 u drugom −.00209788 ali grubi niski član 113.55: velik M čini ogradu slabom. Iz toga ne slijedi uniformno C1. Izvorni ulazni ZIP hash provjeren u CI, izlazni SHA iz metapodataka/logova, izlazni ZIP nije neovisno preuzet u ovom ciklusu. [Kontrolna točka](../evidence/HARMONIC-COST07/closure10_checkpoint.json).
+- Priloženi DRNAS_Trosak_udvostrucenja.pdf, SHA256 06e8d0bfae85527c1fa63913b1e7b6d485b20639e99d1a7181291c4a7d898dd4: prijavljen jeftiniji drugi prijelaz (2D3C), interval [0.89125312,0.89313248], certifikacijski program nije neovisno izvršen. Ne pretpostavljati monotonost. R³ konačna konstrukcija s promjenom početnog polja ostaje za neovisan lokalizacijski audit; ne predstavlja beskonačan niz na jednom polju. DRNAS_Blokovi_enstrofije.pdf, SHA256 761534111f28b3c9bdda3482f873ef44d8cee47dfd2bc0f0253797b778f24e18: egzaktni blokovski Cauchy i potpisani izvor provjereni iz Y'=2F; prijavljeno treće udvostručenje na 144³, ΔE=.03428025, bez novog CI ili ponavljanja sirovih polja. Skalarnu CLOCK42 kontrolu ne nazivati PDE protuprimjerom.
+- Javna vanjska provjera 15.12.: [Alpöge–Buckmaster repo](https://github.com/tristanbuckmaster/navier-stokes) još navodi da certifikat i njegova intervalna verifikacija nisu u repozitoriju; [CMI](https://www.claymath.org/millennium-problems/) navodi NS kao aktivan problem. Ne tretirati prijavljeni neforsirani slom ni DRNAS regularnost kao ustanovljeni rezultat.
+
+**Sljedeći dokazni korak unutar iste grane:** iz punog R³ operatora dobiti uniformnu kontrolu ∫R_M dr na neograničenom nizu blokova, uz PRESSURE-SPLIT10 i potpisane geometrijske gubitke, uključujući predznak tlaka. H12, FT31-I, EXIT63 certifikati i uniformni S_K nisu ovime zatvoreni; native SAT/MATH/NHC izvršenje nije potvrđeno. Binarni 6.27R lokalno verificiran, samo tekst/manifest u mainu; PR workflow ne spajati bez neovisne recenzije.

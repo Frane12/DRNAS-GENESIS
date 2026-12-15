@@ -2003,9 +2003,49 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/RECHARGE-ANGLE08.md",
       "claim": "A priori critical signed action or critical stress bound along one fixed arbitrary R3 trajectory; not implied by E'=-νY; prefilled tail and no required q-crossing at blowup remain."
+    },
+    {
+      "id": "RECHARGE_CLOSURE10_IDENTITIES",
+      "level": "EGZAKTNO",
+      "depends": [
+        "NS",
+        "ENERGY",
+        "HARMONIC_COST07"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
+      "claim": "Exact zero-safe signed B' and clipped Lamb work completed square: b=m²/(4μ)−μ/(2E)+R_M−μ(z−m/(2μ))²−ell_M. No division by V; retain +2ν²W in B', signed pressure and damping."
+    },
+    {
+      "id": "RECHARGE_CLOSURE10_BLOCK",
+      "level": "UVJETNO",
+      "depends": [
+        "RECHARGE_CLOSURE10_IDENTITIES"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
+      "claim": "Same record energy cost D J≥ν L²/2. Uniform signed ∫R_M dr≤C L² on unbounded traversed record blocks suffices for H1 continuation; pressure renewal threshold ν³/(24 C_S³) at eta=.5, not unconditional."
+    },
+    {
+      "id": "RECHARGE_CLOSURE10_CI",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "RECHARGE_CLOSURE10_IDENTITIES"
+      ],
+      "source": "research/navier_stokes/teorija_polja/evidence/HARMONIC-COST07/closure10_checkpoint.json",
+      "claim": "49511444094 and 49514082158 SUCCESS on same archived 60/72³ fields; 12000 exact scalar controls, 1288 sampled clipped checks, max 8.591e−14, clipped quadrature differences up to 5.6946e−5; 16 uncertified block reports, no new DNS or R3 proof."
+    },
+    {
+      "id": "RECHARGE_CLOSURE10_SOURCE",
+      "level": "OTVORENO",
+      "depends": [
+        "RECHARGE_CLOSURE10_BLOCK",
+        "RECHARGE_ANGLE08_CRITICAL"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
+      "claim": "P0 same energy-bankruptcy path: derive signed clipped excess block bound from full R3 on a fixed trajectory; signed pressure, geometry and renewal, no circular finite-energy premise. No assumption of monotone individual costs."
     }
   ],
   "priority": [
+    "RECHARGE_CLOSURE10_SOURCE",
     "H12_FULL",
     "UNIFORM_SCALE",
     "EXIT_R3"
@@ -2056,6 +2096,12 @@
     "strain_polar06": 49487273610,
     "harmonic_cost07": 49492373463,
     "ns_sat_auto_20261215": 49468801264,
-    "recharge_angle08": 49495633293
+    "recharge_angle08": 49495633293,
+    "record_clock09": 49500762369,
+    "recharge_closure10": 49502512752,
+    "recharge_closure10_cubic": 49503686372,
+    "recharge_closure10_gross": 49504408131,
+    "recharge_closure10_geometry": 49511444094,
+    "recharge_closure10_clipped": 49514082158
   }
 }
