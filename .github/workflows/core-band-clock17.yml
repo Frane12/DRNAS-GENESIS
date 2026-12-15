@@ -1,0 +1,123 @@
+name: CORE BAND-CLOCK17
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/core-band-clock17.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evolve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        grid: [96, 128]
+        re: [240, 480]
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5
+      - name: New concentrated field and sliding-window transition-band budget
+        env:
+          N: ${{ matrix.grid }}
+          RE: ${{ matrix.re }}
+        run: |
+          python - <<'PY'
+          import numpy as np, json, os
+          N=int(os.environ['N']); Re=float(os.environ['RE']); nu=.015; ell=.5
+          k=np.fft.fftfreq(N)*N
+          K=np.array(np.meshgrid(k,k,k,indexing='ij')); K2=np.sum(K*K,axis=0)
+          mask=(np.max(abs(K),axis=0)<N/3)&(K2>0); safe=np.where(K2>0,K2,1)
+          ax=(1,2,3)
+          def fft(u): return np.fft.fftn(u,axes=ax,norm='forward')
+          def inv(u): return np.fft.ifftn(u,axes=ax,norm='forward').real
+          def proj(u): return (u-K*np.sum(K*u,axis=0)/safe)*mask
+          def cross(a,b): return np.cross(a,b,axisa=0,axisb=0,axisc=0)
+          def curl(u): return 1j*cross(K,u)
+          def nl(u): return proj(fft(cross(inv(u),inv(curl(u)))))
+          def rhs(u): return nl(u)-nu*K2*u
+          def peak(u): return float(np.sqrt(np.sum(u*u,axis=0)).max())
+          def l1(u): return float(np.sqrt(np.sum(abs(u)**2,axis=0)).sum())
+          def dot(u,v): return float(np.real(np.vdot(u,v)))
+          def energy(u): return np.sum(abs(u)**2,axis=0)/2
+          x=2*np.pi*np.arange(N)/N-np.pi
+          X,Y,Z=np.meshgrid(x,x,x,indexing='ij')
+          def g(cx,cy,cz):
+              return np.exp((np.cos(X-cx)+np.cos(Y-cy)+np.cos(Z-cz)-3)/ell**2)
+          a=g(-.45*ell,.2*ell,0); b=g(.55*ell,-.3*ell,.3*ell); c=g(.1*ell,.5*ell,-.4*ell)
+          A=np.stack([a-.65*b,.8*c-.4*a,b-.7*c])
+          # Add a smooth localized oscillatory perturbation, same continuum field at both grids.
+          A+=.05*np.stack([c*np.cos(10*Y+2*X),a*np.sin(10*Z+2*Y),b*np.cos(10*X+2*Z)])
+          u=proj(curl(fft(A))); u*= (Re*nu/ell)/peak(inv(u))
+          U=peak(inv(u)); T=4*ell/U
+          cuts=np.array([4.,8.,16.,24.,32.]); K0=1.
+          lower=np.sqrt(cuts*K0); masks=np.array([(K2>=m*m)&(K2<q*q)&mask for m,q in zip(lower,cuts)])
+          edge=np.max(abs(K),axis=0)>=.8*N/3
+          E0=float(energy(u).sum()); Y0=float((2*K2*energy(u)).sum()); Ymax=Y0
+          def measure(u):
+              e=energy(u)
+              return np.r_[e.sum(),[e[m].sum() for m in masks]]
+          def rates(u):
+              n=nl(u); e=energy(u); tr=np.real(np.sum(u.conj()*n,axis=0)); d=2*nu*K2*e
+              P=np.r_[tr.sum(),[tr[m].sum() for m in masks]]
+              D=np.r_[d.sum(),[d[m].sum() for m in masks]]
+              return n-nu*K2*u,np.stack([P,D])
+          initial=measure(u); acc=np.zeros((2,len(cuts)+1)); t=0.; steps=0
+          ts=[0.]; histories=[acc.copy()]; energies=[initial.copy()]; edges=[float(energy(u)[edge].sum()/E0)]
+          max_balance=0.
+          while t<T-1e-13:
+              dt=min(.012,.35/(N*max(peak(inv(u)),1e-12)),.6/(nu*K2[mask].max()),T-t)
+              a,ra=rates(u); b,rb=rates(u+dt*a/2); c,rc=rates(u+dt*b/2); d,rd=rates(u+dt*c)
+              u=proj(u+dt*(a+2*b+2*c+d)/6)
+              acc+=dt*(ra+2*rb+2*rc+rd)/6
+              t+=dt; steps+=1; e=energy(u); Ymax=max(Ymax,float((2*K2*e).sum()))
+              H=measure(u); err=H-initial-acc[0]+acc[1]
+              max_balance=max(max_balance,float(max(abs(err))))
+              ts.append(t); histories.append(acc.copy()); energies.append(H); edges.append(float(e[edge].sum()/max(H[0],1e-300)))
+              assert np.isfinite(Ymax)
+          tt=np.array(ts); hh=np.array(histories); ee=np.array(energies)
+          assert max_balance<1e-4*E0
+          assert abs(acc[0,0])<1e-9*max(1,E0)
+          summary=[]
+          for j,(q,m) in enumerate(zip(cuts,lower),1):
+              tau=1/(nu*q*q); duration=min(tau,T)
+              # Exact max for piecewise-linear cumulative dissipated energy, not continuum.
+              end=max(0.,tt[-1]-duration)
+              candidates=np.unique(np.clip(np.r_[tt,tt-duration,0.,end],0.,end))
+              def window(z,i,start):
+                  return np.interp(start+duration,tt,hh[:,z,i])-np.interp(start,tt,hh[:,z,i])
+              dwin=window(1,j,candidates); i=int(np.argmax(dwin)); start=float(candidates[i])
+              D=float(dwin[i]); P=float(window(0,j,start))
+              delta=float(np.interp(start+duration,tt,ee[:,j])-np.interp(start,tt,ee[:,j]))
+              W=float(q*D/nu**2)
+              # Exact continuum identity is D=P-delta; evaluate all interpolated windows.
+              residual=float(D-P+delta)
+              summary.append(dict(K=float(q),M=float(m),tau=float(tau),window_duration=float(duration),
+                  full_viscous_window=bool(tau<=T),worst_start=start,normalized_exposure=W,
+                  normalized_net_flux=float(q*P/nu**2),normalized_storage_change=float(q*delta/nu**2),
+                  window_balance=residual,band_initial=float(initial[j]),band_final=float(ee[-1,j]),
+                  normalized_exposure_bound_from_total_energy=float(q*E0/nu**2),
+                  cutoff_near=bool(q>=.8*N/3)))
+          # Scalar finite-energy obstruction: Y=c*nu**1.5/sqrt(T*-t).
+          # For disjoint consecutive dyadic viscous intervals the cost sums geometrically.
+          scalar=[dict(K=2**j,exposure=2.,energy_cost=float(2*nu**2/2**j)) for j in range(12)]
+          out=dict(grid=N,Re=Re,nu=nu,ell=ell,U=U,steps=steps,E0=E0,Eend=float(ee[-1,0]),Y0=Y0,Ymax=Ymax,
+              Yend=float((2*K2*energy(u)).sum()),max_balance=max_balance,max_edge_fraction=max(edges),
+              summary=summary,scalar_nested_window_control=scalar,
+              scope='New periodic dealiased Galerkin evolution; max over piecewise-linear integrated step diagnostics, not continuous certificate. Band flux is net signed transfer into [M,K). Scalar control is not a PDE solution; no universal smallness threshold asserted. Finite resolution cannot prove uniform asymptotic decay.')
+          open('band-clock.json','w').write(json.dumps(out,indent=2,allow_nan=False))
+          np.savez_compressed('band-clock-trace.npz',t=tt,budgets=hh,energies=ee,cuts=cuts,lower=lower)
+          print('BAND_CLOCK17_FINAL',json.dumps(out,allow_nan=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: band-clock17-${{ matrix.grid }}-${{ matrix.re }}
+          path: |
+            band-clock.json
+            band-clock-trace.npz
