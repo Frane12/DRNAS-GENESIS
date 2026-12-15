@@ -497,3 +497,7 @@ STRESS-MEMORY02 CI 49435240298 SUCCESS, log and output digest metadata reviewed.
 
 ## EXIT-WINDOW01 / 15.12.2026.
 STRESS-ANGULAR03 CI 49444163294 SUCCESS, log and digest metadata reviewed. [Izvod](findings/EXIT-WINDOW01.md): sharp normalized X²≤||e||₂||∇e||₂/(2π), relative error dissipation, conditional integrated small-data restart within a verified smooth window. 9000 Fraction, 15 radial R³ quadratures, max ratio defect 4.44e−16; no DNS. [6.19R manifest](EXIT_WINDOW01_PDF_MANIFEST.json), local binaries only. New CI registered; no EXIT or global proof admission. [Checkpoint](evidence/EXIT-WINDOW01/checkpoint.json).
+
+
+## EXIT-WINDOW02 / 15.12.2026.
+EXIT-WINDOW01 CI 49452381439 SUCCESS; 9000 Fraction, 15 radial checks. [Izvod](findings/EXIT-WINDOW02.md): squared relative energy and tensor residual, optimized Young parameter; half the preceding weighted threshold in the zero-residual case. 12000 exact checks, 36 full T³ RHS diagnostics, 16 scalar optimizer checks, max energy defect 3.6603e−16. No new DNS or R³ certificate. [6.20R PDF manifest](EXIT_WINDOW02_PDF_MANIFEST.json), binaries local only. CI registered. H12, FT31-I, EXIT_R3, uniform signed action and global R³ OPEN. [Checkpoint](evidence/EXIT-WINDOW02/checkpoint.json).

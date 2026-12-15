@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_main": "277a89dcd6d3b0dfc00a16e89c28cf51d91c0dec",
+  "source_main": "921a4cb309253c77be774314d5550db2cdc6a791",
   "scope": "Dependency inventory, not proof admission; distinct proof routes are not a proof by conjunction",
   "nodes": [
     {
@@ -1733,6 +1733,44 @@
       ],
       "source": "research/navier_stokes/teorija_polja/evidence/EXIT-WINDOW01/registration.json",
       "claim": "9000 Fraction regressions and 15 full-space radial quadratures, maximum extremizer ratio defect 4.44e−16; within fixed 1e−10 tolerance; no DNS or interval-certified EXIT."
+    },
+    {
+      "id": "EXIT_WINDOW01_CI",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "EXIT_WINDOW01_LOCAL"
+      ],
+      "source": "research/navier_stokes/teorija_polja/evidence/EXIT-WINDOW01/log_review01.json",
+      "claim": "CI 49452381439 SUCCESS, 9000 rational checks and 15 radial quadratures, maximum extremizer defect 4.44e−16. Log and output metadata reviewed, not a trajectory certificate."
+    },
+    {
+      "id": "EXIT_WINDOW02_SQUARE",
+      "level": "EGZAKTNO",
+      "depends": [
+        "EXIT_WINDOW01_ENERGY",
+        "EXIT_WINDOW01_INTERPOLATION"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/EXIT-WINDOW02.md",
+      "claim": "Assuming no small-data hit in verified smooth R3 window, y=||e||², residual f0+Pi div R, envelope U: e^(−4A(b)) y(b)^2 +16π²(1−θ)ν ∫ e^(−4A)m^4≤e^(−4A(b))U(b)^2. H=||R||₂ envelope, Young split; no unconditional regularity."
+    },
+    {
+      "id": "EXIT_WINDOW02_RESTART",
+      "level": "UVJETNO",
+      "depends": [
+        "EXIT_WINDOW02_SQUARE",
+        "EXIT_WINDOW01_RESTART"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/EXIT-WINDOW02.md",
+      "claim": "Strict reverse inequality guarantees positive-measure small-data hit on certified prefix. For pure tensor residual, optimal θ=4C/(3C+sqrt(9C²+8BC)); for zero residual halves prior weighted threshold. No universal dominance for nonzero residual."
+    },
+    {
+      "id": "EXIT_WINDOW02_LOCAL",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "EXIT_WINDOW02_SQUARE"
+      ],
+      "source": "research/navier_stokes/teorija_polja/evidence/EXIT-WINDOW02/local_summary.json",
+      "claim": "12000 Fraction regressions, 36 instantaneous T3 full RHS diagnostics on 12 field/viscosity pairs, 16 optimizer checks; max energy identity defect 3.6603e−16. No evolved DNS or continuum trajectory certificate."
     }
   ],
   "priority": [
