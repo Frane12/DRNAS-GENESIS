@@ -1,0 +1,181 @@
+name: CORE RAW-SCALE15
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/core-raw-scale15.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evolve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        grid: [72, 96]
+        re: [60, 120]
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5
+      - name: Raw Navier Stokes spectral split and frozen model test
+        env:
+          N: ${{ matrix.grid }}
+          RE: ${{ matrix.re }}
+        run: |
+          python - <<'PY'
+          import numpy as np, json, os
+          N=int(os.environ['N']); Re=float(os.environ['RE']); nu=.015; ell=.5
+          k=np.fft.fftfreq(N)*N
+          K=np.array(np.meshgrid(k,k,k,indexing='ij')); K2=np.sum(K*K,axis=0)
+          safe=np.where(K2>0,K2,1); mask=(np.max(abs(K),axis=0)<N/3)&(K2>0)
+          ax=(1,2,3)
+          def fft(u): return np.fft.fftn(u,axes=ax,norm='forward')
+          def inv(u): return np.fft.ifftn(u,axes=ax,norm='forward').real
+          def proj(u): return (u-K*np.sum(K*u,axis=0)/safe)*mask
+          def cross(a,b): return np.cross(a,b,axisa=0,axisb=0,axisc=0)
+          def curl(u): return 1j*cross(K,u)
+          def inner(a,b): return float(np.real(np.vdot(a,b)))
+          def peak(u): return float(np.sqrt(np.sum(u*u,axis=0)).max())
+          x=2*np.pi*np.arange(N)/N-np.pi
+          X,Y,Z=np.meshgrid(x,x,x,indexing='ij')
+          def g(cx,cy,cz):
+              return np.exp((np.cos(X-cx)+np.cos(Y-cy)+np.cos(Z-cz)-3)/ell**2)
+          # New three-packet, noncoplanar vector potential, not CONCENTRATION14's pair.
+          A=np.stack([g(.4*ell,-.6*ell,0)-.5*g(-ell,.2*ell,.4*ell),
+                      .8*g(-.45*ell,.65*ell,.35*ell),
+                      g(0,0,-.55*ell)-.6*g(.6*ell,.3*ell,.5*ell)])
+          u=proj(curl(fft(A))); u*= (Re*nu/ell)/peak(inv(u))
+          U=peak(inv(u)); T=3*ell/U
+          cut=np.array([4,8,12,16,20]); nq=len(cut)+1
+          bins=np.searchsorted(cut,np.sqrt(K2),side='right').ravel()
+          def tail(z):
+              b=np.bincount(bins,weights=z.ravel(),minlength=nq)
+              return np.r_[b.sum(),np.cumsum(b[:0:-1])[::-1]]
+          def energy(u): return np.sum(abs(u)**2,axis=0)/2
+          def rates(u):
+              e=energy(u)
+              w=proj(fft(cross(inv(u),inv(curl(u)))))
+              tr=np.real(np.sum(u.conj()*w,axis=0))
+              return w-nu*K2*u, np.stack([tail(e),tail(tr),tail(2*nu*K2*e)])
+          H0=tail(energy(u)); E0=H0[0]; acc=np.zeros((3,nq))
+          t=0.; steps=0; Y0=float(np.sum(2*K2*energy(u))); Ymax=Y0
+          edge_mask=np.max(abs(K),axis=0)>=.8*N/3
+          records=[]; max_split_error=0.
+          # Frozen calibration, not re-fit to any new data.
+          c0=3.87; candidate=4.2
+          def record(t,u):
+              global max_split_error
+              e=energy(u); H=tail(e); Y=float(np.sum(2*K2*e))
+              full_nl=proj(fft(cross(inv(u),inv(curl(u)))))
+              rows=[]
+              for j,k0 in enumerate(cut,1):
+                  w=u*(K2>=k0*k0); v=u-w
+                  vreal=inv(v); wr=inv(w)
+                  source=proj(fft(cross(vreal,inv(curl(v)))))*(K2>=k0*k0)
+                  deform=inner(w,fft(cross(vreal,inv(curl(w)))))
+                  inject=inner(w,source); actual=inner(w,full_nl)
+                  # Independent direct strain contraction: -mean(w_i w_j d_j v_i).
+                  strain=0.
+                  for m in range(3):
+                      dv=inv(1j*K[m]*v)
+                      strain-=float(np.mean(wr[m]*np.sum(wr*dv,axis=0)))
+                  err=max(abs(actual-deform-inject),abs(strain-deform))
+                  max_split_error=max(max_split_error,err)
+                  L=float(np.sqrt(np.sum(abs(source)**2)))
+                  source_bound=float(np.sqrt(2*H[j])*L)
+                  assert abs(inject)<=source_bound+1e-12
+                  I,P,D=acc[:,j]; change=H[j]-H0[j]
+                  alpha=float(change/(U*k0*I)) if I>1e-24 else None
+                  beta=float(D/(2*nu*k0*k0*I)) if I>1e-24 else None
+                  eta=float(D/P) if P>1e-20 else None
+                  c=float(k0*ell*change/D) if D>1e-20 else None
+                  rows.append(dict(K=int(k0),q=float(k0*ell),H=float(H[j]),Pi=actual,
+                      deform=deform,source=inject,source_norm=L,source_bound=source_bound,
+                      direct_strain=strain,split_error=err,integral_H=float(I),
+                      integral_Pi=float(P),integral_D=float(D),alpha=alpha,beta=beta,
+                      eta=eta,c_eff=c,eta_frozen=float(k0*ell/(k0*ell+c0*Re/60)),
+                      eta_candidate_floor=float(k0*ell/(k0*ell+candidate*Re/60)),
+                      floor_violated=(bool(eta+1e-6<k0*ell/(k0*ell+candidate*Re/60)) if eta is not None else None),
+                      balance=float(change-P+D)))
+              records.append(dict(t=t,turnovers=t*U/ell,E=float(H[0]),Y=Y,
+                  edge_fraction=float(e[edge_mask].sum()/H[0]),rows=rows,
+                  total_balance=float(H[0]-E0-acc[1,0]+acc[2,0])))
+          record(0.,u); nextout=T/12
+          while t<T-1e-13:
+              dt=min(.012,.35/(N*max(peak(inv(u)),1e-12)),.6/(nu*K2[mask].max()),T-t,nextout-t)
+              if dt<=1e-13:
+                  nextout=min(T,nextout+T/12); continue
+              a,ra=rates(u); b,rb=rates(u+dt*a/2); c,rc=rates(u+dt*b/2); d,rd=rates(u+dt*c)
+              u=proj(u+dt*(a+2*b+2*c+d)/6)
+              acc+=dt*(ra+2*rb+2*rc+rd)/6
+              t+=dt; steps+=1
+              Ymax=max(Ymax,float(np.sum(2*K2*energy(u))))
+              if t>=nextout-1e-12 or t>=T-1e-12:
+                  record(t,u); nextout=min(T,nextout+T/12)
+              assert np.isfinite(Ymax)
+          assert max_split_error<1e-10*max(1,E0)
+          assert max(abs(r['balance']) for rec in records for r in rec['rows'])<1e-4*E0
+          assert abs(records[-1]['total_balance'])<1e-4*E0
+          out=dict(grid=N,Re=Re,ell=ell,U=U,nu=nu,steps=steps,Y0=Y0,Ymax=Ymax,
+              max_split_error=max_split_error,frozen_c=c0,candidate_c=candidate,
+              records=records,scope='New periodic dealiased Galerkin evolution; exact split checked at snapshots; RK quadrature; no universal certificate. eta only for positive net flux. Candidate lower floor is falsifiable, not theorem; model extrapolation across Re is unvalidated.')
+          open('raw-scale.json','w').write(json.dumps(out,indent=2,allow_nan=False))
+          print('RAW_SCALE15_FINAL',json.dumps(out,allow_nan=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raw-scale15-${{ matrix.grid }}-${{ matrix.re }}
+          path: raw-scale.json
+  source-control:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5
+      - name: Empty-tail source counterexample to time-uniform relative growth bound
+        run: |
+          python - <<'PY'
+          import numpy as np,json
+          N=16; nu=.015; K0=2.1
+          k=np.fft.fftfreq(N)*N
+          K=np.array(np.meshgrid(k,k,k,indexing='ij')); K2=np.sum(K*K,axis=0)
+          mask=(np.max(abs(K),axis=0)<N/3)&(K2>0)
+          def proj(u): return (u-K*np.sum(K*u,axis=0)/np.where(K2>0,K2,1))*mask
+          def fft(u): return np.fft.fftn(u,axes=(1,2,3),norm='forward')
+          def inv(u): return np.fft.ifftn(u,axes=(1,2,3),norm='forward').real
+          def rhs(u):
+              curl=1j*np.cross(K,u,axisa=0,axisb=0,axisc=0)
+              return proj(fft(np.cross(inv(u),inv(curl),axisa=0,axisb=0,axisc=0)))-nu*K2*u
+          X,Y,Z=np.meshgrid(2*np.pi*np.arange(N)/N,2*np.pi*np.arange(N)/N,2*np.pi*np.arange(N)/N,indexing='ij')
+          u0=proj(fft(np.stack([np.sin(Y),np.sin(2*X),np.zeros_like(X)])))*(K2<K0*K0)
+          U=float(np.sqrt(np.sum(inv(u0)**2,axis=0)).max())
+          hi=K2>=K0*K0
+          H=lambda u: float(np.sum(abs(u[:,hi])**2)/2)
+          source=H(rhs(u0)); assert source>0
+          rows=[]
+          for T in [.1,.05,.025,.0125,.00625]:
+              u=u0.copy(); dt=T/16; I=0.
+              for _ in range(16):
+                  a=rhs(u); b=rhs(u+dt*a/2); c=rhs(u+dt*b/2); d=rhs(u+dt*c)
+                  I+=dt*(H(u)+2*H(u+dt*a/2)+2*H(u+dt*b/2)+H(u+dt*c))/6
+                  u=proj(u+dt*(a+2*b+2*c+d)/6)
+              alpha=H(u)/(U*K0*I)
+              rows.append(dict(T=T,H=H(u),H_over_T2=H(u)/T**2,alpha=alpha,T_alpha=T*alpha))
+          out=dict(K=K0,U=U,source_energy=source,expected_T_alpha=3/(U*K0),rows=rows,
+              scope='Smooth periodic 2D-in-3D source control. As T->0 H~source_energy*T^2, alpha~3/(UKT). Refutes time-uniform alpha bound for all windows, not fixed 3-turnover calibration or NS regularity.')
+          assert rows[-1]['alpha']>rows[0]['alpha']*10
+          open('source-control.json','w').write(json.dumps(out,indent=2))
+          print('RAW_SCALE15_SOURCE_CONTROL',json.dumps(out))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raw-scale15-source-control
+          path: source-control.json
