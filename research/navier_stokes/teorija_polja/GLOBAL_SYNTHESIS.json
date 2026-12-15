@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_main": "e83f8c3d581d295fca07b1559ee7af1cd2a2d211",
+  "source_main": "b4837da67b3d230b44dd9541a70ebc022e87546c",
   "scope": "Dependency inventory, not proof admission; distinct proof routes are not a proof by conjunction",
   "nodes": [
     {
@@ -1848,6 +1848,16 @@
       ],
       "source": "research/navier_stokes/teorija_polja/evidence/RADIAL-GATE04/local_summary.json",
       "claim": "12000 Fraction controls, 24 R3 radial-angular extremizer panels, 18 alternative density panels, max relative defect 1.2212453270876722e−15; no DNS or continuum trajectory certificate."
+    },
+    {
+      "id": "RADIAL_GATE04_REPLAY",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "RADIAL_GATE04_LOCAL",
+        "SIGNED_ACTION"
+      ],
+      "source": "research/navier_stokes/teorija_polja/evidence/RADIAL-GATE04/erratum_local.json",
+      "claim": "Nine rehashed immutable periodic fields, 36 sampled rows, max discrete all-radius/dyadic 1.042757872; balance defect 1.6654e-16, projected RHS difference 2.1547e-15. Same-K matched pairs: P_rho difference 7.01144% space vs 0.00105103% time; no continuum error bound or uniform S_K."
     }
   ],
   "priority": [
@@ -1895,6 +1905,7 @@
     "stress_angular03": 49444163294,
     "exit_window01": 49452381439,
     "exit_window02": 49459591045,
-    "exit_product03": 49467712150
+    "exit_product03": 49467712150,
+    "radial_gate04_failed": 49476825291
   }
 }

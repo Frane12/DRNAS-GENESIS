@@ -31,7 +31,8 @@ jobs:
       - name: Reproduce local radial and angular checks
         run: |
           echo '3d45fe0481f2edcb2afd755698c50067b2f5b8fd0e241659d18055e6e8e12510  '${SRC}/check.py | sha256sum -c -
-          echo '8cebdbda1f33ca6d56db16948c4e854014ae96a519e8c5c918c467c8425cbf1d  '${SRC}/replay.py | sha256sum -c -
+          echo 'fec47038360bd84628d58f38163ac331f52622cdcc80f7bf43acd332471c1f59  '${SRC}/replay.py | sha256sum -c -
+          echo '71bee4dd8849ec6788428f20ea34e27e92832882009f497a50ce1f9a36fd235f  '${SRC}/compare.py | sha256sum -c -
           python -u "$SRC/check.py"
       - name: Fetch immutable NS09 checkpoints
         env:
@@ -43,10 +44,13 @@ jobs:
           gh api repos/${{ github.repository }}/actions/artifacts/16806649988/zip > frozen/128-80.zip
       - name: Replay full projected RHS on stored states only
         run: python -u "$SRC/replay.py" frozen
+      - name: Compare matched radii and separate spatial and temporal differences
+        run: python -u "$SRC/compare.py"
       - uses: actions/upload-artifact@v4
         with:
           name: radial-gate04
           path: |
             research/navier_stokes/teorija_polja/evidence/RADIAL-GATE04/result.json
             research/navier_stokes/teorija_polja/evidence/RADIAL-GATE04/replay.json
+            research/navier_stokes/teorija_polja/evidence/RADIAL-GATE04/paired.json
           if-no-files-found: error

@@ -513,3 +513,7 @@ EXIT-PRODUCT03 CI 49467712150 SUCCESS; log-reviewed 9 Gaussian pairs, zero symbo
 
 ## RADIAL-GATE04 / 15.12.2026.
 [Izvod](findings/RADIAL-GATE04.md): egzaktni optimalni kontinuirani radijalni kapacitet, uvjetni prag C_cont=137.942944 uz sve radijuse; ne zamjenjuje dyadički 119.509017. 12000 Fraction, 24 ekstremizatorske i 18 alternativnih R³ kvadratura, max defekt 1.22125e−15. Novi CI registrira 9 spremljenih NS09 polja, bez nove evolucije. Aktivni NS-SAT 49468801264: proof_chain i autonomous_research SUCCESS, AUTO aktivan pri čitanju, universal UNKNOWN. [6.22R manifest](RADIAL_GATE04_PDF_MANIFEST.json), binaries local only. H12, FT31-I, historic EXIT, uniform S_K and global R³ OPEN. [Checkpoint](evidence/RADIAL-GATE04/checkpoint.json).
+
+
+## 15.12.2026. · RADIAL-GATE04 erratum 6.22R-a
+Izvorni run 49476825291 neuspješan zbog transpozicije u očekivanom hashu 128-80 ZIP-a; 3/3 ponovno preuzeta arhiva potvrđene starijim TAIL-GAP01 digestima, CRC 3/3. Lokalni replay 36 redaka uspješan; ista skala P_rho razlika 7.01144% pri prostornom profinjenju nasuprot 0.00105103% pri prepolovljenom dt. Ne zaključivati konvergenciju ili S_K iz repnog kapaciteta. [Nalaz](findings/RADIAL-GATE04.md), [kontrolna točka](evidence/RADIAL-GATE04/checkpoint.json). NS-SAT AUTO 49468801264 aktivan; ne duplicirati. H12, FT31-I, R³ OPEN. Binarni 6.22R-a lokalno, manifest u repozitoriju.

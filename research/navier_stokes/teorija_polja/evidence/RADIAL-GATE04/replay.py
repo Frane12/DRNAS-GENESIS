@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'RAW-SHELL-NS01'))
 from shell01 import Grid
-CASES={'96-80':'3db5cfbb3ff8c3aa03af24964eaeee335bf26db0456df74b183db486b0e65060','96-160':'b7c3f79a8280985acc9ee9a9709696d8ad1b93b2fec8ca283a9d6bcf39cbc6df','128-80':'34c507117537debb92bd2caf628b3235b94a30ba756b05c62df2e617893ba98e'}
+CASES={'96-80':'3db5cfbb3ff8c3aa03af24964eaeee335bf26db0456df74b183db486b0e65060','96-160':'b7c3f79a8280985acc9ee9a9709696d8ad1b93b2fec8ca283a9d6bcf39cbc6df','128-80':'34c507117537debb92bd2caf628b3235b94a30ab756b05c62df2e617893ba98e'}
 def main():
     root=Path(sys.argv[1]); rows=[]
     for tag,digest in CASES.items():
