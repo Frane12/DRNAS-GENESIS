@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_main": "7360bd74fec36cd4661589145d6098f84cd07613",
+  "source_main": "6ab5650542ef7d412ab27e5efdc7e7d1a6561cac",
   "scope": "Dependency inventory, not proof admission; distinct proof routes are not a proof by conjunction",
   "nodes": [
     {
@@ -2308,10 +2308,40 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
       "claim": "4 authenticated BAND17 ZIP diagnostic replays, 2166 nodes, 20 sampled max windows (10 full viscous), exact exposure reproduction, max physical balance 1.23218e−10. 2 authenticated PR433 JSONs, arithmetic Bprime sum defect 4.16334e−17; no fresh full-field or continuum certificate."
+    },
+    {
+      "id": "RECHARGE_CLOSURE10_VOLUME_COST",
+      "level": "EGZAKTNO",
+      "depends": [
+        "ENERGY",
+        "HARMONIC_COST07",
+        "RECHARGE_CLOSURE10_MARGIN_RECORD"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
+      "claim": "6.37R: Q=∫(|u|²/2)², V=E²/Q. Sharp amplitude cutoff and optimization give b≤C*Q²/(ν⁷Y), C*=(823543/1048576)C_S⁶. D[L,2L]≥ν⁸/(2C*)∫V²Y/E⁴ dr on record levels. Alternative sufficient bound for same P0; no new premise in high-shear route."
+    },
+    {
+      "id": "RECHARGE_CLOSURE10_VOLUME_DENSITY",
+      "level": "OTVORENO",
+      "depends": [
+        "RECHARGE_CLOSURE10_VOLUME_COST"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
+      "claim": "Positive density of record levels with (1+r)V²Y/E⁴≥a>0 on arbitrarily large blocks excludes finite H1 blowup. Not proved; scaling excludes universal state-only logarithmic bound. Pressure/dissipation signed, no monotonic V premise."
+    },
+    {
+      "id": "RECHARGE_CLOSURE10_VOLUME_REPLAY",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "RECHARGE_CLOSURE10_VOLUME_COST"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
+      "claim": "Authenticated 4 LOCAL18 and 2 VOLUME19 ZIPs; 12 local ledgers, 194 volume nodes, max arithmetic defects 1.345e−14 and 1.665e−16; max local residual .264879 and log-volume residual 1.60821e−5. No new RAW08 q-window test or continuum certification."
     }
   ],
   "priority": [
     "RECHARGE_CLOSURE10_SHEAR_TEMPORAL_BOUND",
+    "RECHARGE_CLOSURE10_VOLUME_DENSITY",
     "RECHARGE_CLOSURE10_SOURCE",
     "H12_FULL",
     "UNIFORM_SCALE",
@@ -2450,8 +2480,18 @@
     },
     "local_power18": {
       "run": 49607265330,
-      "status": "1/4 SUCCESS, 3 in progress at check; do not duplicate",
-      "head": "903321e1c1c0288af092fba82bb30612d6a66af7"
+      "status": "4/4 SUCCESS; downloaded and authenticated 4 ZIPs; replayed diagnostics",
+      "head": "903321e1c1c0288af092fba82bb30612d6a66af7",
+      "artifact_ids": [
+        16918021246,
+        16914478284,
+        16912228133,
+        16912059609
+      ],
+      "nodes": 196,
+      "local_ledgers": 12,
+      "max_arithmetic_defect": 1.3448010066641203e-14,
+      "max_local_quadrature_residual": 0.26487918057857485
     },
     "recharge_closure10_terminal_audit": {
       "run": 49502512752,
@@ -2462,6 +2502,41 @@
       ],
       "max_signed_sum_defect": 4.163336342344337e-17,
       "max_endpoint_defect": 1.4708167063448574e-7
+    },
+    "volume_balance19": {
+      "run": 49616908047,
+      "status": "2/4 SUCCESS; 128³ jobs active at check; no duplicate",
+      "head": "27b4c6a93295a171d3bc636d5b7f88955207f813",
+      "artifact_ids": [
+        16917653422,
+        16916268066
+      ],
+      "nodes": 194,
+      "max_log_residual": 0.00001608212972292744
+    },
+    "pressure_reversal20": {
+      "run": 49620731333,
+      "status": "4 in progress at check; no duplicate",
+      "head": "45db9a5b23e0a728845ab0369fbebf7714299b4d"
     }
+  },
+  "minimal_core_637R": {
+    "exact": [
+      "NS",
+      "ENERGY",
+      "HARMONIC_COST07",
+      "RECHARGE_CLOSURE10_CUBIC_BUDGET"
+    ],
+    "equivalent_reductions": [
+      "RECHARGE_CLOSURE10_ANGULAR_CUTOFF",
+      "RECHARGE_CLOSURE10_SHEAR_REDUCTION",
+      "RECHARGE_CLOSURE10_TERMINAL_CLOCK"
+    ],
+    "alternative_sufficient_routes": [
+      "RECHARGE_CLOSURE10_SHEAR_TEMPORAL_BOUND",
+      "RECHARGE_CLOSURE10_VOLUME_DENSITY"
+    ],
+    "note": "Do not require both alternatives or count them as independently established premises. Keep RAW08, H12, FT31-I and EXIT scoped; no claim that they close global R3. Same P0, no new campaign.",
+    "global_R3": "OPEN"
   }
 }
