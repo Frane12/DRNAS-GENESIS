@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-15",
-  "source_main": "66fb501a594af13579c228165de94cc2c67b917c",
+  "date": "2026-12-16",
+  "source_main": "d1389b01e8a6ca7eca5d331d2e2a59411a5d5ead",
   "scope": "log-derived archived Galerkin replay, exact scalar identity, no continuum certificate",
   "pr": 433,
   "pr_head": "0ac05ed61841dea0e0de60139060c6373f83b4e8",
@@ -1564,6 +1564,117 @@
       "remote binary transfer"
     ],
     "decision": "Same P0; B_hi signed history bound or cubic route; no duplicated campaign.",
+    "global_R3": "OPEN"
+  },
+  "quartic_directional_641R": {
+    "scope": "Exact smooth R3 conditional reduction; static T3 diagnostic and archive replay, not continuum",
+    "source_commit": "d1389b01e8a6ca7eca5d331d2e2a59411a5d5ead",
+    "source_parent": "1f537ef321ba05a3598af7cca2086c12aa9d93a5",
+    "concurrent_preserved": "12dd53b77c1ec91eab9c4dc2f03b801524230516",
+    "code_sha256": "1a68418be196d83d5b45a17c8664fb1f475896cecc68ee3c261743433a150577",
+    "json_sha256": "a131cc04ea60b221fe4ef5c3581abbae64ed068bb4e1c20290e7df2ae6bea2db",
+    "static": {
+      "rational_cases": 10000,
+      "checks": 40000,
+      "violations": 0,
+      "quadratures": 12,
+      "max_abs_square_defect": 2.9899638320785016e-11,
+      "max_scaled_square_defect": 2.855023050669328e-16,
+      "max_contact": 0.21980235844320203,
+      "contact_adverse_96": 0.0006608055551219473,
+      "affine_variance_ratio_adverse_96": 0.5440544149556829,
+      "adverse_96_positive": {
+        "P_hi_longitudinal": 376.76253756320983,
+        "P_hi_transverse": -2169.408720697996,
+        "net_margin": 143.13693756320995
+      }
+    },
+    "epsilon27": {
+      "run": 49660793690,
+      "job": 152958527077,
+      "artifact": 16936476661,
+      "sha256": "f80f8d1946c91b6190dcaf3286de6746dd62f17bbef994452c16966640ffb3b0",
+      "crc": true,
+      "branches": 90,
+      "nodes": 22266,
+      "transient_Q_rise": 16,
+      "end_Q_rise": 0,
+      "max_net_defect": 3.1086244689504383e-15,
+      "max_reconstruction_defect": 2.220446049250313e-16,
+      "max_log_residual": 0.00002203083425267316,
+      "branches_above_diagnostic_1e_5": 8,
+      "continuum_certificates": 0
+    },
+    "runs": {
+      "direct22": {
+        "id": 49644826740,
+        "success": 21,
+        "total": 21
+      },
+      "impulse24": {
+        "id": 49648784770,
+        "success": 9,
+        "total": 10,
+        "active": 1
+      },
+      "geometric23": {
+        "id": 49648202110,
+        "success": 10,
+        "total": 14,
+        "active": 3,
+        "queued": 1
+      },
+      "unified25": {
+        "id": 49649696068,
+        "success": 16,
+        "total": 17,
+        "active": 1
+      },
+      "event26": {
+        "id": 49654108754,
+        "success": 5,
+        "total": 12,
+        "active": 2,
+        "queued": 5
+      }
+    },
+    "pr433": {
+      "run": 49502512752,
+      "status": "2/2 SUCCESS, PR open; local old zip audit",
+      "second_72_energy_loss": 0.011101231246144816,
+      "second_signed_bprime": -0.0692352425468317,
+      "second_viscous_X_recovery": 0.0015178507750593176,
+      "endpoint_error": 1.4708167059285238e-7
+    },
+    "raw08": {
+      "new_q_windows_tested": 0,
+      "new_q_violations": null,
+      "new_continuous_certificates": 0,
+      "previous_ledger_unchanged": true
+    },
+    "pdf": {
+      "version": "6.41R",
+      "pages": 1360,
+      "toc_entries": 517,
+      "attachments": 22,
+      "sha256": "4d1395ae033e174a5e54334f213b12e88bb5488574c0f406f895ae51c03c1d08",
+      "parent_sha256": "3d968bb7e98c429b735eb444beb633fd15a5251f4fcede4bb5ce03ce79386e6c",
+      "supplement_sha256": "dcc898989eac0746d7c2a2e47c68fb5b65dc4e2361ebeaa15a30cbeadad26994",
+      "zip_sha256": "f65d44726315ab06185b51cc6f25204c04dbe6046c84a5878e3a17311f456b80",
+      "verification": "all 1357 prior page texts, 5 prior raster samples, 21 prior attachments, previous outlines, 3 new pages raster-equal to visually checked supplement",
+      "remote_binary_uploaded": false,
+      "zip_entries_sha_verified": 8
+    },
+    "missing": [
+      "full EXIT 2.03/2.22 certificates",
+      "11 Dec plan PDF",
+      "exhaustive earlier conversations and complete workflow inventory",
+      "full new EPSILON27 fields",
+      "independent dt refinement",
+      "native direct dispatch",
+      "remote binary transfer"
+    ],
+    "decision": "same P0, retain signed square; no new campaign. Need dynamic time control on same R3 trajectory.",
     "global_R3": "OPEN"
   }
 }
