@@ -1549,6 +1549,53 @@
       ],
       "source": "research/navier_stokes/teorija_polja/evidence/TAIL-RATE02/audit.json",
       "claim": "9000 Fraction regressions, 4 frozen ZIP SHA/CRC checks, 11520 sampled cutoff/interval comparisons on 6 T3 panels from two initial families, no violations; bounds very loose. No new evolution, no certified continuum convergence."
+    },
+    {
+      "id": "TAIL_RATE02_CI",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "TAIL_RATE02_LOCAL"
+      ],
+      "source": "research/navier_stokes/teorija_polja/evidence/TAIL-RATE02/audit.json",
+      "claim": "CI 49416909609 SUCCESS, 9000 rational regressions, 11520 sampled comparisons, no violations; output ZIP digest metadata only, not rehashed here."
+    },
+    {
+      "id": "STRESS_COV01_FORCE",
+      "level": "EGZAKTNO",
+      "depends": [
+        "NS",
+        "ENERGY"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/STRESS-COV01.md",
+      "claim": "Projected stress Fourier cap |Nhat(k)|²≤(2π)^−3 |k|² a(n)(trR−a(n)); radial average A=(4(trR)²−2trR²)/15. Weighted L² force bound, retains anisotropy but not sign."
+    },
+    {
+      "id": "STRESS_COV01_RAW",
+      "level": "UVJETNO",
+      "depends": [
+        "STRESS_COV01_FORCE"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/STRESS-COV01.md",
+      "claim": "Apply to RAW08 after subtracting constant by energy cancellation, or NS05 annular remainder. Upper estimate alone does not close uniform critical action."
+    },
+    {
+      "id": "STRESS_COV01_RATE",
+      "level": "EGZAKTNO",
+      "depends": [
+        "STRESS_COV01_FORCE",
+        "TAIL_RATE02_POINTWISE"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/STRESS-COV01.md",
+      "claim": "C_new=(√2/3)C_old; positive Δ implies same TAIL-RATE02 exponents with c_new=2.8958788225…; no new global conclusion."
+    },
+    {
+      "id": "STRESS_COV01_LOCAL",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "STRESS_COV01_FORCE"
+      ],
+      "source": "research/navier_stokes/teorija_polja/evidence/STRESS-COV01/registration.json",
+      "claim": "9000 Fraction regressions, six synthetic periodic instantaneous fields, 18 diagnostics; max operator error 5.45e−16, cap ratio .42446–.47116. No DNS evolution or spatial convergence."
     }
   ],
   "priority": [

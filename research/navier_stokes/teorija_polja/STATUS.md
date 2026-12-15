@@ -481,3 +481,7 @@ TAIL-GAP01 završni CI 49405382600 SUCCESS; izlazni ZIP SHA/CRC neovisno PASS, J
 
 ## TAIL-RATE02 / 15.12.2026.
 [Izvod](findings/TAIL-RATE02.md) — egzaktne globalne nužne ograde Y≥c Δ^(9/5) E^(-6/5) τ^(-4/5) i A≥c2 Δ^(7/5) E^(-4/5) τ^(1/5). UVJETNO jaki L² trag, ne H¹ nastavak. 9000 Fraction, 4 ZIP SHA/CRC, 11520 uparenih uzorkovanih prozora, bez kršenja i novih DNS. [6.15R manifest](TAIL_RATE02_PDF_MANIFEST.json), PDF lokalni, CI registriran. R³ OPEN.
+
+
+## STRESS-COV01 / 15.12.2026.
+TAIL-RATE02 CI 49416909609 SUCCESS; output hash metadata, not independently rehashed. [Kutna kovarijanca sile i minimalna jezgra](findings/STRESS-COV01.md): C_new/C_old=√2/3, c_new=2.89587882…; RAW08 i NS05 primjene, 9000 Fraction i 18 sintetičkih 3D RHS provjera, max operator 5.45e−16. Arhivski replay 9 originalnih NS09 stanja registriran, bez nove evolucije. [6.16R manifest](STRESS_COV01_PDF_MANIFEST.json), binaries local only. Global R³ OPEN.
