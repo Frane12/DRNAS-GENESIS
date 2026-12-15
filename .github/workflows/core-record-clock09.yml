@@ -1,0 +1,127 @@
+name: CORE RECORD-CLOCK09 | harmonic proof obligation on frozen fields
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/core-record-clock09.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: core-record-clock09
+  cancel-in-progress: false
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - grid: 60
+            artifact: 16857438615
+            digest: 710cf5dc05dd4025979f9edd030d49a0f40978ed19013e8447f249e408831351
+          - grid: 72
+            artifact: 16858375545
+            digest: 86e31e4d2158b7ccde2254780942ff0ac424a9ee454e1d437d45e3e2c6ffeb10
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Authenticate immutable HARMONIC archive, extract diagnostics only
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ART: ${{ matrix.artifact }}
+          DIGEST: ${{ matrix.digest }}
+        run: |
+          set -euo pipefail
+          gh api repos/$GITHUB_REPOSITORY/actions/artifacts/$ART/zip > frozen.zip
+          echo "$DIGEST  frozen.zip" | sha256sum -c
+          python - <<'PY'
+          import zipfile,pathlib
+          names={'meta.json','geometry.json','pressure.json','dissipation.json','summary.json'}
+          with zipfile.ZipFile('frozen.zip') as z:
+              for name in z.namelist():
+                  leaf=pathlib.PurePosixPath(name).name
+                  if leaf in names:
+                      pathlib.Path(leaf).write_bytes(z.read(name))
+          assert all(pathlib.Path(n).exists() for n in names)
+          PY
+      - name: Record-only energy cost, signed acceleration and scalar negative control
+        run: |
+          python - <<'PY'
+          import json,math
+          import numpy as np
+          from scipy.interpolate import CubicHermiteSpline
+          from scipy.optimize import brentq
+          from scipy.integrate import quad
+          from pathlib import Path
+          read=lambda f:json.loads(Path(f+'.json').read_text())
+          meta=read('meta')
+          t,E,Y,div=np.array(meta['trace']).T
+          nu=meta['nu']; ch={}
+          for lane in ('geometry','pressure','dissipation'):
+              obj=read(lane)
+              assert obj['hash']==meta['hash'] and len(obj['records'])==len(t)
+              ch.update({k:np.array([v[k] for v in obj['records']]) for k in obj['records'][0]})
+          F=ch['F']; G=ch['Pt']-nu*ch['Xt']
+          assert np.max(abs(F-ch['P']+nu*ch['X']))<1e-10
+          y=CubicHermiteSpline(t,Y,2*F); dy=y.derivative()
+          e=CubicHermiteSpline(t,E,-nu*Y)
+          breaks=np.unique(np.r_[t,dy.roots(extrapolate=False)])
+          breaks=breaks[np.isfinite(breaks)&(breaks>=t[0])&(breaks<=t[-1])]
+          record=[]; R=float(Y[0])
+          for s,v in zip(breaks[:-1],breaks[1:]):
+              if v-s<1e-12: continue
+              ys,yv=float(y(s)),float(y(v))
+              if yv>max(R,ys)+1e-12:
+                  lo=s if ys>=R else brentq(lambda z:y(z)-R,s,v)
+                  record.append((lo,v)); R=yv
+              else: R=max(R,yv,ys)
+          def calc(a):
+              L0=float(Y[0]+a); rows=[]; previous=float(t[0]); n=0
+              while L0*2**(n+1)<=R+a+1e-12:
+                  L=L0*2**n; top=2*L; pieces=[]
+                  for s,v in record:
+                      ys,yv=float(y(s)+a),float(y(v)+a)
+                      if yv<=L or ys>=top: continue
+                      lo=s if ys>=L else brentq(lambda z:y(z)+a-L,s,v)
+                      hi=v if yv<=top else brentq(lambda z:y(z)+a-top,s,v)
+                      if hi>lo: pieces.append((lo,hi))
+                  assert pieces
+                  end=pieces[-1][1]
+                  rec=sum(nu*quad(lambda z:float(y(z)),s,v,epsabs=1e-11)[0] for s,v in pieces)
+                  J=sum(quad(lambda z:float(dy(z)**2/(2*y(z)*(y(z)+a)**2)),s,v,epsabs=1e-10)[0] for s,v in pieces)
+                  dr=sum(math.log((float(y(v))+a)/(float(y(s))+a)) for s,v in pieces)
+                  lower=nu*dr**2/(2*J)
+                  cost=float(e(previous)-e(end))
+                  full=nu*float(y.integrate(previous,end))
+                  # These inequalities apply exactly to the positive interpolant,
+                  # not a certified continuum solution. E spline is independent.
+                  assert abs(dr-math.log(2))<1e-8
+                  assert rec+1e-9>=lower and full+1e-9>=rec
+                  mask=(t>=previous)&(t<=end)&(F>1e-10)&(Y>=np.maximum.accumulate(Y)-1e-10)
+                  b=F[mask]/(Y[mask]*(Y[mask]+a))
+                  # db/dr on a strictly increasing record, r=log((Y+a)/(Y0+a)).
+                  accel=G[mask]/(2*F[mask]*Y[mask])-b*(2*Y[mask]+a)/Y[mask]
+                  rows.append(dict(n=n,a=a,start=previous,end=end,record_log=dr,record_cost=rec,full_energy_loss=cost,full_integrated_loss=full,energy_residual=cost-full,cauchy_floor=lower,J=J,harmonic_cost=(n+1)*cost,record_b_max_sample=float(max(b)) if len(b) else None,record_db_dr_max_sample=float(max(accel)) if len(accel) else None,pressure_min=float(min(ch['Bp'][mask])) if len(b) else None,pressure_max=float(max(ch['Bp'][mask])) if len(b) else None))
+                  previous=end; n+=1
+              return rows
+          # Scalar finite-energy witness, not a PDE solution:
+          # Y=(1-t)^(-1/2), E=2nu sqrt(1-t), dyadic loss=nu*2^-n.
+          costs=[nu*2.**(-n) for n in range(60)]
+          assert abs(sum(costs)-2*nu)<1e-12 and 60*costs[-1]<1e-12
+          out=dict(case=meta['case'],grid=meta['N'],field_sha256=meta['hash'],nu=nu,rows=calc(0.)+calc(.1),sampled_max_projection_defect=float(max(abs(ch['Pt']-ch['stretch2']-ch['Bp']-ch['V']))),scalar_negative_control='PASS (not a PDE solution)',proof_obligation='uniform record b(r) <= C(1+r), or block-integrated b <= C L^2 along arbitrarily large traversed blocks; not established',scope='T3 archived diagnostic Hermite interpolants; no new DNS, no independent field replay, no continuum or R3 proof')
+          Path('record-clock.json').write_text(json.dumps(out,indent=2,allow_nan=False))
+          print('RECORD_CLOCK09_FINAL',json.dumps(out,allow_nan=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: record-clock09-${{ matrix.grid }}
+          path: record-clock.json
+          if-no-files-found: error
+          retention-days: 30
