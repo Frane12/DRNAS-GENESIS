@@ -743,5 +743,168 @@
       "continuous time certification",
       "binary PDF/ZIP remote transfer"
     ]
+  },
+  "speed_normal_revision": {
+    "date": "2026-12-15",
+    "source_main": "51ccef879d8672887c02eb314af10fa484a1c6d5",
+    "scope": "Same P0; archived T3 fields; zero-mean full Pi; lower diagnostic threshold, not Pi_*; 17 sampled nodes, no continuous certificate",
+    "archive_run": 49536885308,
+    "artifact": 16878485602,
+    "archive_sha256": "a31d273c3e0fd0c2f2de98314d2d6b9bd61cf1bd575a30e17bf3ce232a70bee1",
+    "state_sha_verified": 3,
+    "crc_verified": true,
+    "script_blob": "285a80ba99d5db4e8d86cc36cdfc590c29e0eba0",
+    "local_full_result_sha256": "e7b6240d866afb7f42b4abae803fccc95047d83523764874eff9f80608bd5f87",
+    "symbolic": {
+      "projected_cross": [
+        "6/5",
+        "-3/5",
+        "0"
+      ],
+      "norm_sq": "9/5",
+      "birth_ratio": "3/t"
+    },
+    "panels": 204,
+    "inactive": 108,
+    "active": 96,
+    "cauchy_positive_defects": 0,
+    "variance_positive_defects": 0,
+    "lower_panels": [
+      [
+        "hold36",
+        36,
+        0.03751245761555131,
+        0.010026118025447752,
+        0.00021762328955067647,
+        0.000007942010741376402,
+        0.000010865525118414621
+      ],
+      [
+        "hold36",
+        72,
+        0.0375149320126442,
+        0.010029754900877028,
+        0.00021762926857795523,
+        0.000008235004298879535,
+        4.842938855953036e-7
+      ],
+      [
+        "hold48",
+        48,
+        0.03749840712662556,
+        0.010044650709577024,
+        0.00021774084650687638,
+        0.000008330870468019872,
+        0.0000020743169590052465
+      ],
+      [
+        "hold48",
+        96,
+        0.03749879052022107,
+        0.01002940612358157,
+        0.00021766348046895997,
+        0.0000071131831080904285,
+        2.1883460359038427e-7
+      ],
+      [
+        "hold_dt",
+        36,
+        0.03751245758258536,
+        0.010026118016203293,
+        0.00021762328930914707,
+        0.00000794201019232558,
+        0.000010865525109003658
+      ],
+      [
+        "hold_dt",
+        72,
+        0.03751493197968584,
+        0.010029754891248981,
+        0.00021762926831778655,
+        0.00000823500389980392,
+        4.842940827472297e-7
+      ]
+    ],
+    "lower_panel_columns": [
+      "case",
+      "grid",
+      "integral_A",
+      "integral_V0",
+      "integral_V",
+      "integral_W",
+      "max_scalar_cancel_defect"
+    ],
+    "hold48_96": {
+      "positive_W_integral": 0.0003204300511995549,
+      "negative_W_integral": 0.0003133168680914645,
+      "ratio": 0.005804546692021595
+    },
+    "ci": {
+      "scale_transfer13": {
+        "run": 49562855003,
+        "jobs": 4,
+        "status": "success",
+        "rows": 52,
+        "max_transfer_residual": 1.6479873021779667e-17,
+        "max_global_ci_residual": 1.1892941464974882e-8,
+        "max_trapezoid_band_residual": 0.00006166327506559877
+      },
+      "scale_concentration14": {
+        "run": 49565058901,
+        "jobs": 4,
+        "status": "success",
+        "doublings": 0,
+        "max_balance": 1.8118341028883211e-13,
+        "band_8_12_N96_width04": {
+          "E0": 0.00001357547294636233,
+          "E1": 0.00006633646863356931,
+          "net": 0.00010868242576434294,
+          "D": 0.00005592143010394748
+        }
+      },
+      "raw_scale15": {
+        "run": 49567492118,
+        "jobs": 5,
+        "status": "success",
+        "rows": 260,
+        "active": 240,
+        "violations_candidate_4_2": 174,
+        "tolerance": 0.000001,
+        "strict_frozen_3_87_below": 184,
+        "max_split": 9.098624631498353e-16,
+        "max_balance": 9.183235769039122e-13,
+        "source_control_T_alpha_last": 1.0099087732523861,
+        "source_control_H_over_T2_last": 0.2247852510625764
+      }
+    },
+    "pr433": {
+      "state": "open",
+      "run": 49502512752,
+      "replay_jobs": 2,
+      "max_Bprime_defect_N72": 1.1102230246251565e-16,
+      "doubling_costs_N72": [
+        0.006827971889901141,
+        0.011101231246144816
+      ],
+      "second_signed_Bprime": -0.0692352425468317,
+      "second_positive_viscous_recovery": 0.0015178507750593176
+    },
+    "prior_ledger": {
+      "states": 643,
+      "windows": 7301,
+      "near_empty": 27,
+      "q_crossings": 0,
+      "continuous_certified": 0,
+      "scope": "not new windows"
+    },
+    "decision": "P0 centered normal Pi_* temporal upper bound remains open; reject uniform relative birth rate, keep additive source; no new native SAT or DNS by this cycle; no new RAW08 q-window certificates",
+    "global_R3": "OPEN",
+    "missing": [
+      "full EXIT 2.03/2.22 certificates",
+      "11 Dec completion plan",
+      "full native CORE/NHC execution",
+      "new CI artifact independent downloads",
+      "binary PDF/ZIP upload"
+    ]
   }
 }

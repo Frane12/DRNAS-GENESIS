@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_main": "4247869ecd58a5a528a4b4f01c1da1df0d367e94",
+  "source_main": "51ccef879d8672887c02eb314af10fa484a1c6d5",
   "scope": "Dependency inventory, not proof admission; distinct proof routes are not a proof by conjunction",
   "nodes": [
     {
@@ -2145,7 +2145,7 @@
         "RECHARGE_CLOSURE10_SOURCE"
       ],
       "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
-      "claim": "Need liminf A_*/r<3nu^4/(8C) along unbounded record levels, or signed work bound. Statewise scaling obstruction; no universal temporal control. An additional sufficient (not claimed equivalent) target is finite integral Q_g/(1+r) against -dE, derived by weighted corollary. Do not treat as new independent premise."
+      "claim": "Need liminf A_*/r<3nu^4/(8C) along unbounded record levels, or signed work bound. Statewise scaling obstruction; no universal temporal control. An additional sufficient (not claimed equivalent) target is finite integral Q_g/(1+r) against -dE, derived by weighted corollary. Do not treat as new independent premise. Centered normal V_* is a smaller sufficient target; signed prefix alternative; universal time bound still OPEN."
     },
     {
       "id": "RECHARGE_CLOSURE10_LOCAL_PRESSURE_TEST",
@@ -2184,6 +2184,63 @@
       ],
       "source": "research/navier_stokes/teorija_polja/evidence/HARMONIC-COST07/cubic_bprime_summary.json",
       "claim": "27 frozen Bprime states max defect 2.22045e-16, 51 cubic states x 2 cutoffs x 2 quadratures, high cutoff inactive, lower cutoff 9 positive/6 negative/1 unresolved active per case. No new evolution, no continuous proof."
+    },
+    {
+      "id": "RECHARGE_CLOSURE10_SIGNED_PREFIX",
+      "level": "UVJETNO",
+      "depends": [
+        "RECHARGE_CLOSURE10_CUBIC_BUDGET"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
+      "claim": "liminf S_delta*/r <3δν²/(4C) sufficient for H1 continuation; weighted adverse work universally finite, unweighted premise OPEN"
+    },
+    {
+      "id": "RECHARGE_CLOSURE10_SPEED_LEVEL",
+      "level": "EGZAKTNO",
+      "depends": [
+        "RECHARGE_CLOSURE10_CUBIC_BUDGET",
+        "ENERGY"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
+      "claim": "Initially empty speed-level signed F_a=R_a+νaD_a; inverse-square weighted ledger ≤E0/a, not unweighted control"
+    },
+    {
+      "id": "RECHARGE_CLOSURE10_NORMAL_WORK",
+      "level": "EGZAKTNO",
+      "depends": [
+        "RECHARGE_CLOSURE10_LOCAL_PRESSURE",
+        "RECHARGE_CLOSURE10_SPEED_LEVEL"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
+      "claim": "Center scalar speed function; Cauchy normal variance bound, necessary liminf integrated V_*/r≥3ν⁴/(8C) at hypothetical H1 breakdown. Exact material angle equation; no fixed-sign damping."
+    },
+    {
+      "id": "RECHARGE_CLOSURE10_NORMAL_REPLAY",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "RECHARGE_CLOSURE10_NORMAL_WORK"
+      ],
+      "source": "research/navier_stokes/teorija_polja/evidence/HARMONIC-COST07/speed_normal_summary.json",
+      "claim": "204 sampled archived checks, 108 inactive, 96 active; zero positive Cauchy/variance defects; hold48/96 low-threshold centered/full action .00580455, scalar cancellation defect 2.188e-7. Full Pi not Pi_*, no DNS evolution or continuum certificate."
+    },
+    {
+      "id": "RECHARGE_CLOSURE10_EMPTY_BIRTH",
+      "level": "EGZAKTNO",
+      "depends": [
+        "NS",
+        "ENERGY"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
+      "claim": "Schwartz R3 two Fourier bumps with Q_Ku0=0 but Q_KN(u0) nonzero. H_K~At²; H_K/(UK integral H_K)~3/(UKt) unbounded even for fixed smooth solution; true energy transfer O(t²). Additive source norm inequality; no counterexample to regularity or uniform RAW08 S_K."
+    },
+    {
+      "id": "RECHARGE_CLOSURE10_RELATIVE_RATE_MODEL",
+      "level": "ODBAČENO",
+      "depends": [
+        "RECHARGE_CLOSURE10_EMPTY_BIRTH"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
+      "claim": "Uniform all-duration relative birth rate false; RAW15 sampled candidate floor fails 174/240. No conclusion for different fixed-duration conditional estimates."
     }
   ],
   "priority": [
@@ -2278,6 +2335,22 @@
     "recharge_closure10_harmonic_pressure_replay": {
       "run": 49536885308,
       "status": "local independent formula replay, 27 Bprime + 51 cubic frozen samples; no new run"
+    },
+    "scale_transfer13": {
+      "run": 49562855003,
+      "status": "4/4 success, logs audited"
+    },
+    "scale_concentration14": {
+      "run": 49565058901,
+      "status": "4/4 success, logs audited; no doubling"
+    },
+    "raw_scale15": {
+      "run": 49567492118,
+      "status": "5/5 success, logs audited; relative rate negative control and model violations"
+    },
+    "recharge_closure10_normal_replay": {
+      "run": 49536885308,
+      "status": "local frozen replay 204 checks, no new evolution"
     }
   }
 }
