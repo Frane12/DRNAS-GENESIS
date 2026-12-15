@@ -1706,7 +1706,7 @@
       "id": "EXIT_WINDOW01_ENERGY",
       "level": "EGZAKTNO",
       "depends": [
-        "EXIT_WINDOW01_INTERPOLATION"
+        "NS"
       ],
       "source": "research/navier_stokes/teorija_polja/findings/EXIT-WINDOW01.md",
       "claim": "Relative error energy with verified M'=αM+F, α≥negative strain and F≥full residual: weighted integral of ||∇e||²≤exp(−2A(b))M(b)²/(2ν). Smooth prefix assumption."
@@ -1716,10 +1716,13 @@
       "level": "UVJETNO",
       "depends": [
         "EXIT_WINDOW01_ENERGY",
-        "STRESS_ANGULAR03_EXIT"
+        "EXIT_WINDOW01_INTERPOLATION"
       ],
       "source": "research/navier_stokes/teorija_polja/findings/EXIT-WINDOW01.md",
-      "claim": "With certified full approximation norm P, margin m=(β−P)+, verified smooth window and independent β (conservative ν), ∫m⁴>M(b)^4/(8π²ν) guarantees a positive-measure set of small-data restart times; stronger weighted variant. Not a fixed-time or earlier-regularity certificate."
+      "claim": "With certified full approximation norm P, margin m=(β−P)+, verified smooth window and independent β (conservative ν), ∫m⁴>M(b)^4/(8π²ν) guarantees a positive-measure set of small-data restart times; stronger weighted variant. Not a fixed-time or earlier-regularity certificate.",
+      "related": [
+        "STRESS_ANGULAR03_EXIT"
+      ]
     },
     {
       "id": "EXIT_WINDOW01_LOCAL",
@@ -1774,6 +1777,7 @@
     "tail_rate02": 49416909609,
     "stress_cov01": 49426262122,
     "stress_memory02": 49435240298,
-    "stress_angular03": 49444163294
+    "stress_angular03": 49444163294,
+    "exit_window01": 49452381439
   }
 }
