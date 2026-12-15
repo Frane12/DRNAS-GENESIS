@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_main": "51ccef879d8672887c02eb314af10fa484a1c6d5",
+  "source_main": "024c3043daf26c6ddb97abf2feaec2e710ea4b44",
   "scope": "Dependency inventory, not proof admission; distinct proof routes are not a proof by conjunction",
   "nodes": [
     {
@@ -2241,10 +2241,48 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
       "claim": "Uniform all-duration relative birth rate false; RAW15 sampled candidate floor fails 174/240. No conclusion for different fixed-duration conditional estimates."
+    },
+    {
+      "id": "RECHARGE_CLOSURE10_ANGULAR_CUTOFF",
+      "level": "EGZAKTNO",
+      "depends": [
+        "RECHARGE_CLOSURE10_CUBIC_BUDGET",
+        "RECHARGE_CLOSURE10_LOCAL_PRESSURE"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
+      "claim": "6.33R/6.34R: fastest-volume layer cake, degree-3 PV kernel, exact integrated contact cancellation; combined H,Y amplitude and distance cutoffs yield finite removed dual cost. Same harmonic obligation, not independent closure."
+    },
+    {
+      "id": "RECHARGE_CLOSURE10_SHEAR_REDUCTION",
+      "level": "EGZAKTNO",
+      "depends": [
+        "RECHARGE_CLOSURE10_ANGULAR_CUTOFF",
+        "RECHARGE_CLOSURE10_CUBIC_BUDGET"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
+      "claim": "6.35R: F=g(|u|)u⊗u, <Phi,div F>=0, W_F=−<Phi,P_T div F>; K=max(K0(1+Y/Y0)^(3/16), K0(H/Y0)^(7/48)), finite low-frequency dual cost and equivalence of full and high-shear harmonic cost. Exact PV symbol norm sqrt(6)/5 and 0≤alpha≤min(2,q²/14). Sharp Fourier split is not compact spatial localization."
+    },
+    {
+      "id": "RECHARGE_CLOSURE10_SHEAR_REPLAY",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "RECHARGE_CLOSURE10_SHEAR_REDUCTION"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
+      "claim": "20,000 rational algebra checks, zero failures; hold48 t=2 frozen T3 on 96³/144³, 2/4 active panels, high shear W change .001425%, max transport quadrature residual 6.892e-10, split 2.711e-20. No new DNS or temporal certificate."
+    },
+    {
+      "id": "RECHARGE_CLOSURE10_SHEAR_TEMPORAL_BOUND",
+      "level": "OTVORENO",
+      "depends": [
+        "RECHARGE_CLOSURE10_SHEAR_REDUCTION"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
+      "claim": "Same P0 as LOCAL_PRESSURE_BOUND: prove finite weighted B_n of signed high-frequency shear work, or blockwise nonsummable energy cost. Equivalent reformulation, not an additional independent premise. Global R3 OPEN."
     }
   ],
   "priority": [
-    "RECHARGE_CLOSURE10_LOCAL_PRESSURE_BOUND",
+    "RECHARGE_CLOSURE10_SHEAR_TEMPORAL_BOUND",
     "RECHARGE_CLOSURE10_SOURCE",
     "H12_FULL",
     "UNIFORM_SCALE",
@@ -2351,6 +2389,24 @@
     "recharge_closure10_normal_replay": {
       "run": 49536885308,
       "status": "local frozen replay 204 checks, no new evolution"
+    },
+    "dyadic_bridge16": {
+      "run": 49590431013,
+      "status": "4/4 SUCCESS; no sufficient contraction in 16 sampled config/scale comparisons; log audit, no independent output ZIP download",
+      "head": "534dc1f1fb4f414cc966fba6a82f2a0d47c87c85",
+      "max_final_energy_residual": 6.247408840254209e-12,
+      "max_split": 7.934625179117916e-15
+    },
+    "band_clock17": {
+      "run": 49599102959,
+      "status": "IN_PROGRESS at check; do not duplicate",
+      "head": "6063b21a733b369e1b3b13c4f8d57a0cbeea848e"
+    },
+    "recharge_closure10_shear_replay": {
+      "run": 49536885308,
+      "status": "local frozen replay, no new run or DNS",
+      "archive_sha256": "a31d273c3e0fd0c2f2de98314d2d6b9bd61cf1bd575a30e17bf3ce232a70bee1",
+      "result_sha256": "4ca9a381fc5de1a162ca059f14258b1d821ca1f912ba123819d312fa5bb93011"
     }
   }
 }
