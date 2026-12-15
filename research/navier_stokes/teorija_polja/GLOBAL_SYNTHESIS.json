@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_main": "66fb501a594af13579c228165de94cc2c67b917c",
+  "source_main": "d1389b01e8a6ca7eca5d331d2e2a59411a5d5ead",
   "scope": "Dependency inventory, not proof admission; distinct proof routes are not a proof by conjunction",
   "nodes": [
     {
@@ -2411,6 +2411,24 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
       "claim": "B_hi(L)<=3L/4+.5 log L+C on unbounded reached record blocks suffices. Not proved, same P0; no universal sign or monotonic V."
+    },
+    {
+      "id": "RECHARGE_CLOSURE10_QUARTIC_DIRECTIONAL_SQUARE",
+      "level": "EGZAKTNO",
+      "depends": [
+        "RECHARGE_CLOSURE10_LOGQ_HIGH_REDUCTION"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
+      "claim": "6.41R: high longitudinal vs transverse signed work differs by integrable low transport. Weighted scalar projection f(e) cancels; P_hi^L-(1-theta)nu G-nu W=A_f/(4c)-c||gamma-z/(2c)||_2^2-nu W_ang. Same block criterion up to a constant; signs need not match pointwise."
+    },
+    {
+      "id": "RECHARGE_CLOSURE10_QUARTIC_DIRECTIONAL_REPLAY",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "RECHARGE_CLOSURE10_QUARTIC_DIRECTIONAL_SQUARE"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
+      "claim": "12 static T3 panels, scaled square defect 2.85502e-16. Keep large negative square; no continuum assertion. EPSILON27 archive 90 branches, 22266 nodes; 16 transient Q rises, 0 end rises; not independent samples or universal theorem."
     }
   ],
   "priority": [
@@ -2714,6 +2732,52 @@
         "run": 49654108754,
         "status": "queued"
       }
+    },
+    "campaign_status_641R": {
+      "direct_concentration22": {
+        "run": 49644826740,
+        "success": 21,
+        "total": 21
+      },
+      "impulse_response24": {
+        "run": 49648784770,
+        "success": 9,
+        "total": 10,
+        "active": 1
+      },
+      "geometric_integrand23": {
+        "run": 49648202110,
+        "success": 10,
+        "total": 14,
+        "active": 3,
+        "queued": 1
+      },
+      "unified_field25": {
+        "run": 49649696068,
+        "success": 16,
+        "total": 17,
+        "active": 1
+      },
+      "event_ledger26": {
+        "run": 49654108754,
+        "success": 5,
+        "total": 12,
+        "active": 2,
+        "queued": 5
+      },
+      "epsilon_clock27": {
+        "run": 49660793690,
+        "success": 1,
+        "total": 1,
+        "artifact_id": 16936476661,
+        "sha256": "f80f8d1946c91b6190dcaf3286de6746dd62f17bbef994452c16966640ffb3b0",
+        "branches": 90,
+        "nodes": 22266,
+        "transient_Q_rise": 16,
+        "end_Q_rise": 0,
+        "max_log_residual": 0.00002203083425267316,
+        "continuum_certificates": 0
+      }
     }
   },
   "minimal_core_637R": {
@@ -2794,6 +2858,28 @@
       "RECHARGE_CLOSURE10_LOGQ_HIGH_BOUND"
     ],
     "note": "High log-Q bound is a one-sided sufficient reduction of record-log route, not a fourth independent premise. Keep signed viscosity and do not assume volume monotonicity. Same P0.",
+    "global_R3": "OPEN"
+  },
+  "minimal_core_641R": {
+    "exact": [
+      "NS",
+      "ENERGY",
+      "HARMONIC_COST07",
+      "RECHARGE_CLOSURE10_CUBIC_BUDGET"
+    ],
+    "equivalent_reductions": [
+      "RECHARGE_CLOSURE10_ANGULAR_CUTOFF",
+      "RECHARGE_CLOSURE10_SHEAR_REDUCTION",
+      "RECHARGE_CLOSURE10_TERMINAL_CLOCK",
+      "RECHARGE_CLOSURE10_QUARTIC_DIRECTIONAL_SQUARE"
+    ],
+    "alternative_sufficient_routes": [
+      "RECHARGE_CLOSURE10_SHEAR_TEMPORAL_BOUND",
+      "RECHARGE_CLOSURE10_VOLUME_DENSITY",
+      "RECHARGE_CLOSURE10_RECORD_LOG_BOUND",
+      "RECHARGE_CLOSURE10_LOGQ_HIGH_BOUND"
+    ],
+    "note": "Same P0; equivalence only of high signed block-bound forms up to finite additive constant. Variance-only condition stronger, not necessary. No new independent closure premise. Preserve signed negative squares; no monotonic Q/V. Cubic and quartic routes are alternatives, RAW08 remains scoped.",
     "global_R3": "OPEN"
   }
 }
