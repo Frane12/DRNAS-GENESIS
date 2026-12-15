@@ -519,6 +519,81 @@ jobs:
           signed_work_audit=dict(max_cap_defect=max(signed_def),flux_quadrature_refinement=signed_ref,
               windows=signed_windows,
               scope='signed work and clipping-flux identity; retained periodic fields, non-bandlimited quadrature, no independent apriori bound or continuum certification')
+          # Full rotational PDE directional derivative of signed clipped work.
+          # W_M[f] is the derivative with respect to velocity, keeping M fixed.
+          # The moving cutoff contributes -M' int_(speed>M) g/speed.
+          # Use a padded grid with Nyquist > 2M: no quadratic alias for
+          # the uncut Lamb vector. The clipping quadrature itself is sampled.
+          from flow import ft
+          raw_source_nodes=[]
+          def raw_source_node(ii):
+              frame=states[ii]; yi=Y[ii]; ei=E[ii]; xi=c['X'][ii]
+              gg=Grid(4*(m['M']+1),m['M'],nu)
+              uu=gg.lift(frame)
+              rhs=gg.lift(g.pack(g.rhs(g.lift(frame))))
+              u0=inv(uu); om0=inv(gg.curl(uu)); q0=inv(gg.k2*uu)
+              ell=cross(u0,om0); dens=dot(q0,ell)
+              ellhat=ft(ell)
+              gradpi=gg.k*(dot(gg.k,ellhat)/np.maximum(gg.k2,1.))
+              visc=-nu*gg.k2*uu
+              # This correction includes retained-mode truncation and mean
+              # convention. It must not be discarded in a Galerkin test.
+              resid=rhs-(ellhat-gradpi+visc)
+              Ms=thresholds[ii]*np.asarray(multipliers)
+              H=held_sample[ii]; rr=math.log(H/Y[0])
+              rdot=max(0.,2*F[ii]/yi) if yi>=H-1e-10 else 0.
+              Md=Ms*.5*(1+1/(1+rr))*rdot
+              def eval_at(v,ms):
+                  a=inv(v); o=inv(gg.curl(v)); q=inv(gg.k2*v)
+                  speed=np.sqrt(dot(a,a))
+                  density=dot(q,cross(a,o))
+                  return np.array([np.mean(np.maximum(0.,1-mm/np.maximum(speed,1e-100))*density) for mm in ms])
+              speed=np.sqrt(dot(u0,u0))
+              s_safe=np.maximum(speed,1e-100)
+              alphas=np.array([np.maximum(0.,1-mm/s_safe) for mm in Ms])
+              # Safe coefficient only on the active set.
+              ds=np.zeros_like(alphas)
+              cut=[]
+              for j,mm in enumerate(Ms):
+                  mask=speed>mm
+                  ds[j,mask]=mm/speed[mask]**2
+                  cut.append(float(np.mean(np.where(mask,dens/s_safe,0.))))
+              cut=np.asarray(cut)
+              def W(f):
+                  f0=inv(f); fw=inv(gg.curl(f)); fq=inv(gg.k2*f)
+                  dg=dot(fq,ell)+dot(q0,cross(f0,om0)+cross(u0,fw))
+                  d_speed=dot(u0,f0)/s_safe
+                  return np.array([np.mean(a*dg+d*d_speed*dens) for a,d in zip(alphas,ds)])
+              n=W(ellhat); pr=W(-gradpi); vi=W(visc); re=W(resid)
+              measured=W(rhs); moving=-Md*cut
+              reconstructed=n+pr+vi+re
+              defect=float(np.max(abs(measured-reconstructed)))
+              assert defect<1e-8*max(1.,float(np.max(abs(measured))))
+              G=eval_at(uu,Ms)/H**2
+              normalized=(measured+moving)/H**2-2*rdot*G
+              # Independent central directional finite differences, not a
+              # time evolution or certified derivative at a clipping kink.
+              fd=[]
+              for eps in (1e-5,5e-6):
+                  hp=H*math.exp(eps*rdot); hm=H*math.exp(-eps*rdot)
+                  d=(eval_at(uu+eps*rhs,Ms+eps*Md)/hp**2-
+                     eval_at(uu-eps*rhs,Ms-eps*Md)/hm**2)/(2*eps)
+                  fd.append(d)
+              return dict(index=ii,t=float(t[ii]),R=rr,Rdot_sampled=rdot,
+                  G=G.tolist(),Gprime=normalized.tolist(),
+                  lamb_source=(n/H**2).tolist(),bernoulli_pressure_source=(pr/H**2).tolist(),
+                  viscous_source=(vi/H**2).tolist(),galerkin_residual_source=(re/H**2).tolist(),
+                  moving_cutoff_source=(moving/H**2).tolist(),
+                  record_normalization=(-2*rdot*G).tolist(),
+                  max_linearity_defect=defect,
+                  fd_errors=[float(np.max(abs(d-normalized))) for d in fd],
+                  fd_difference=float(np.max(abs(fd[1]-fd[0]))))
+          for ii in sorted(set(range(0,len(states),10))|{len(states)-1}):
+              raw_source_nodes.append(raw_source_node(ii))
+          raw_source_audit=dict(nodes=raw_source_nodes,
+              max_linearity_defect=max(x['max_linearity_defect'] for x in raw_source_nodes),
+              max_fd_errors=[max(x['fd_errors'][j] for x in raw_source_nodes) for j in range(2)],
+              scope='17 retained states per grid; padded full quadratic operator plus separate Galerkin residual, sampled clipping, no time integral certification or R3 bound')
           # End of zero-safe ledger. No extrapolation from finite record levels.
           # Independent scalar control: the heat-only single mode has F<0,
           # B' may have either sign in the general ledger; no theorem from samples.
@@ -527,7 +602,7 @@ jobs:
              max_Xprime_defect=xerr,max_Bprime_defect=berr,max_pressure_projection_defect=peak(pres),
              cubic_identity_defect=cerr,cubic_prefix=cubic_prefix,
              production_record_prefix=production_record_prefix,
-             geometry_square=geometry_square,clipped_tail=clipped_tail,margin_audit=margin_audit,lamb_audit=lamb_audit,signed_work_audit=signed_work_audit,global_R3='UNKNOWN')
+             geometry_square=geometry_square,clipped_tail=clipped_tail,margin_audit=margin_audit,lamb_audit=lamb_audit,signed_work_audit=signed_work_audit,raw_source_audit=raw_source_audit,global_R3='UNKNOWN')
           Path('closure10.json').write_text(json.dumps(out,indent=2,allow_nan=False))
           print('RECHARGE_CLOSURE10_FINAL',json.dumps(out,allow_nan=False))
           PY
