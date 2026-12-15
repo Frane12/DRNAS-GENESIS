@@ -441,3 +441,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 15.12.2026. · [EXIT-WINDOW02](EXIT-WINDOW02.md) — kvadrat relativne energije, tenzorski rezidual i optimalni Youngov parametar; 12000 racionalnih, 36 periodičkih RHS i 16 skalarnih provjera; uvjetni EXIT.
 
 - 15.12.2026. · [EXIT-PRODUCT03](EXIT-PRODUCT03.md) — robustna H¹ okolina specifičnog trogaussovskog podatka i uvjetni produktni restart; egzaktni momenti i racionalne provjere; R³ OPEN.
+
+- 15.12.2026. · [RADIAL-GATE04](RADIAL-GATE04.md) — egzaktni kontinuirani radijalni kapacitet i uvjetni prag istezanja uz sve radijuse; 12000 racionalnih kontrola, 42 radijalno-kutne dijagnostike; arhivski CI registriran, R³ OPEN.

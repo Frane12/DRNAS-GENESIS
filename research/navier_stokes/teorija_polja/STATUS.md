@@ -507,3 +507,9 @@ EXIT-WINDOW02 CI 49459591045 SUCCESS; independently downloaded ZIP SHA/CRC PASS,
 
 ## EXIT-PRODUCT03 / 15.12.2026.
 [Izvod](findings/EXIT-PRODUCT03.md): neovisna revizija SYNTHESIS48/49 i primjena Millerovog objavljenog praga; A=.2 ν=.08 trogaussovski podatak s proizvoljnim solenoidalnim H¹ perturbacijama do r=2 (oba relativna normna budžeta, .946235 praga), r=2.83 prema DRNAS produktnom pragu (.992307). Uvjetni produktni prozor iz EXIT-WINDOW02 bez Fourierova omotača aproksimacije. Devet egzaktnih Gaussian parova, dva nulta simbolička defekta, 1000+72 racionalnih provjera; no DNS. [Manifest 6.21R](EXIT_PRODUCT03_PDF_MANIFEST.json), binaries local only. CI registered, not yet verified. H12, FT31-I, historic EXIT certificates and universal R³ OPEN. [Checkpoint](evidence/EXIT-PRODUCT03/checkpoint.json).
+
+
+EXIT-PRODUCT03 CI 49467712150 SUCCESS; log-reviewed 9 Gaussian pairs, zero symbolic defects, 1000+72 controls. Local source/result SHA and ZIP CRC confirmed; remote archive digest metadata only.
+
+## RADIAL-GATE04 / 15.12.2026.
+[Izvod](findings/RADIAL-GATE04.md): egzaktni optimalni kontinuirani radijalni kapacitet, uvjetni prag C_cont=137.942944 uz sve radijuse; ne zamjenjuje dyadički 119.509017. 12000 Fraction, 24 ekstremizatorske i 18 alternativnih R³ kvadratura, max defekt 1.22125e−15. Novi CI registrira 9 spremljenih NS09 polja, bez nove evolucije. Aktivni NS-SAT 49468801264: proof_chain i autonomous_research SUCCESS, AUTO aktivan pri čitanju, universal UNKNOWN. [6.22R manifest](RADIAL_GATE04_PDF_MANIFEST.json), binaries local only. H12, FT31-I, historic EXIT, uniform S_K and global R³ OPEN. [Checkpoint](evidence/RADIAL-GATE04/checkpoint.json).

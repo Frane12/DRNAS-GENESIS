@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_main": "921a4cb309253c77be774314d5550db2cdc6a791",
+  "source_main": "e83f8c3d581d295fca07b1559ee7af1cd2a2d211",
   "scope": "Dependency inventory, not proof admission; distinct proof routes are not a proof by conjunction",
   "nodes": [
     {
@@ -1810,6 +1810,44 @@
       ],
       "source": "research/navier_stokes/teorija_polja/evidence/EXIT-PRODUCT03/local_summary.json",
       "claim": "9 exact ordered physical Gaussian moment pairs using direct curl, 3 solenoidal checks, two symbolic defects zero, 1000 Fraction product checks and 72 panel implications. No evolved DNS; no interval-certified trajectory."
+    },
+    {
+      "id": "EXIT_PRODUCT03_CI",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "EXIT_PRODUCT03_LOCAL"
+      ],
+      "source": "research/navier_stokes/teorija_polja/evidence/EXIT-PRODUCT03/checkpoint.json",
+      "claim": "CI 49467712150 SUCCESS; logs match nine Gaussian pairs, three solenoidal checks, symbolic defects [0,0], 1000+72 scalar checks. Workflow includes exact source and JSON hashes. Remote output ZIP digest metadata only; no trajectory certificate."
+    },
+    {
+      "id": "RADIAL_GATE04_CAPACITY",
+      "level": "EGZAKTNO",
+      "depends": [
+        "TAIL_POOL09",
+        "NS"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/RADIAL-GATE04.md",
+      "claim": "Continuous all-radius tail cap k F_k≤M: sharp radial capacity over [m,R], optimal density 2M/r² below a=R/6^(1/5), proportional r⁴ above a; I≤(3/√2)6^(-2/5)√M R². Exact Abel/concavity proof and transverse Fourier extremizer. No trajectory implication without premise."
+    },
+    {
+      "id": "RADIAL_GATE04_RESTART",
+      "level": "UVJETNO",
+      "depends": [
+        "RADIAL_GATE04_CAPACITY",
+        "TAIL_POOL09"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/RADIAL-GATE04.md",
+      "claim": "Uniform all-real-radius high tail cap M/ν²<(10/3)π² 6^(4/5)≈137.942944 implies H1 continuation via strain projection, layer-cake, Betchov and fixed low remainder. Distinct from dyadic-only 119.509; no improvement if only dyadic caps available. Universal signed-action premise OPEN."
+    },
+    {
+      "id": "RADIAL_GATE04_LOCAL",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "RADIAL_GATE04_CAPACITY"
+      ],
+      "source": "research/navier_stokes/teorija_polja/evidence/RADIAL-GATE04/local_summary.json",
+      "claim": "12000 Fraction controls, 24 R3 radial-angular extremizer panels, 18 alternative density panels, max relative defect 1.2212453270876722e−15; no DNS or continuum trajectory certificate."
     }
   ],
   "priority": [
@@ -1856,6 +1894,7 @@
     "stress_memory02": 49435240298,
     "stress_angular03": 49444163294,
     "exit_window01": 49452381439,
-    "exit_window02": 49459591045
+    "exit_window02": 49459591045,
+    "exit_product03": 49467712150
   }
 }
