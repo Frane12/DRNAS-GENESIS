@@ -391,3 +391,54 @@ Prethodni frakcijski dokaz neovisno dopušta m_Y=m0(1+Y/Y0)^(1/8), d_Y=d0(1+Y/Y0
 Neovisna lokalna provjera (izvršeno): 27 simboličkih Laplaciana homogenih kubičnih polinoma, 10000 egzaktnih racionalnih provjera kontrakcije kontaktnog člana na traceless gradijentima, 10000 Lipschitz provjera pozitivnog dijela; 0 kršenja; dva eksponenta poništena točno, norma² 90. Kod DRNAS_angular_harmonic_algebra.py SHA256 7ed45338c88a2495416d74f929435f816d42f422c93972927d5aad458c082e4f, JSON 36a6cc60b79bbe271f5b212833ed0f86f035a66150656e1332111cca9af80ee5. Ponovljena samo postojeća kvadratura uz m_H,d_H (ne max/min, koji je analitički zaključak), hold48 t=0,2,4, 96³ i t=2 na 144³. Isti arhiv iz 49536885308, SHA a31d273c3e0fd0c2f2de98314d2d6b9bd61cf1bd575a30e17bf3ce232a70bee1, CRC i unutarnji hash provjereni. 8 panela, 3 aktivna, 5 praznih; stvarni viši prag neaktivan; 0 pozitivnih Cauchy defekata. t=2, niži prag: 96³ Wfull=.000274270659183, Wm=.000248499039281, Wnear=−.000175457515331, Wfar=.000201226696179; kontakt 2.43905e−9. Na 144³ Wnear=−.000175456695986, kontakt −1.03337e−10. Max identitetski split defekt 1.85125e−19; |ΔWnear|=8.19345e−10. To je diskretna dualnost, prostorna kvadratura, ne vremenski certifikat ni nova DNS. Lokalni kod DRNAS_angular_harmonic_check.py SHA256 6b168cca995f8df205bbd51ed7b77c7856b8f86c1de1024860d6c270d0550038, JSON a7391e08a8d749c303946458dee7b8e055215002a69427da9dafac4d235e1f28.
 
 Kontrolna točka: ponovno pročitani stvarni logovi #433, run 49502512752, jobovi 152396287753 (72³) i 152396288236 (60³), oba SUCCESS, artefakti 16861630328/16861370897 (listing, ne novi download). Na 72³ prvi i drugi ΔE .006827971889901/.011101231246145, drugi neto b' integral −.06923524255, pozitivni viskozni_X .001517850775, max B' identitetski defekt 1.11e−16; max instant projekcijski defekt .00547272565 (60³ .01653959945). Razlika trapeza i endpointa u drugom prozoru 1.47e−7. Nije kontinuumski certifikat. Raniji 643-stanja energetski/RAW08 ledger ostaje kanonski, ovdje nema novih q-prijelaza ni novih kontinuiranih prozora; ne izvoditi tvrdnju o nula kršenja RAW08 iz neprovedenog testa. EXIT63_PENDING pregledan, puni stari 2.03/2.22 certifikati nisu pronađeni u ovom ciklusu. Konkurentni CORE DYADIC-BRIDGE16 commit 534dc1f1fb4f414cc966fba6a82f2a0d47c87c85, push run 49590431013 IN_PROGRESS, ne duplicirati; to je paralelna pomoćna spektralna ograda, ne zatvoren globalni most. #433 otvoren. Nema dostupnog izravnog Actions dispatcha ni potvrđenog novog native CORE/MATH/NHC izvršenja u ovom ciklusu. Lokalna provjera koristi stvarne spremljene podatke, ne simulira uspjeh modula.
+
+
+## 15.12.2026. · 6.35R RECHARGE-CLOSURE10 — jedna posmična jezgra, zajednički amplitudno-spektralni rez
+
+EGZAKTNO: ekvivalencija potpisanih operatora i konačan budžet uklonjivih modova. UVJETNO: nastavak H¹ po HARMONIC-COST07/6.30R. NUMERIČKI: jedna arhivska T³ snimka na dvije kvadrature. Global R³ OPEN. Isti P0, bez nove kampanje. Roditelj 6.34R (main 053c25450a8ccc1062d6ac55b63cdfddd9f2f06e). Konkurentni HEAD 6063b21a733b369e1b3b13c4f8d57a0cbeea848e dodao je samo .github/workflows/core-band-clock17.yml; taj posao ne prepisujemo niti dupliciramo.
+
+Na glatkom neforsiranom nestlačivom opadajućem R³ NS, ν>0, E=||u||₂²/2, Y=||∇u||₂², E′=−νY, H=max_{τ≤t}Y(τ), Y₀>0. Zadrži k=k₀ sqrt(H/Y₀), s=|u|, v=(s−k)₊, Φ=v²u/s, D=2∫v|∇s|²+∫v²s|∇(u/s)|²; nula na s=0. F=g(s)u⊗u, g=(1−m/s)₊², m iz kombiniranog 6.34R reza. F je amplitudno odrezani tenzor, ne Fourierov rep solenoidalnog polja. Definiraj a=v²/s. U fiksnom trenutku div u=0 daje
+
+    u·div F=(g s+g′ s²) u·∇s,  ⟨Φ,div F⟩=∫u·∇G(s)=0, G′=a(g s+g′s²).
+
+Primitiva uz G=0 ispod k opravdava integraciju i na prijelomu reza. Poisson −Δp_F=∂i∂j Fij daje ∇p_F=−P_L div F, P_L longitudinalna i P_T=I−P_L Lerayjeva projekcija. Zato egzaktno
+
+    −⟨Φ,∇p_F⟩=−⟨Φ,P_T div F⟩.
+
+Ne tvrdi se da je tlak transverzalan: jednaki su potpisani integrali na ovom testu. Nema vremenskog deriviranja m ili k.
+
+### Konačan budžet sporih prostornih modova
+
+Neka Q_{≤K} bude oštri Fourierov rez na |ξ|≤K; Q_{>K}=I−Q_{≤K}. Definiraj A_F=P_T div F, W_T^>=−⟨Φ,Q_{>K}A_F⟩. Za svaki operator a s Fourierovim simbolom norme ≤C|ξ| na simetričnim tenzorima vrijedi
+
+    ||Λ^(−1/2)Q_{≤K}a(F)||₂²≤C E₀²K⁴,    ||Q_{≤K}a(F)||∞≤C E₀K⁴.
+
+Dokaz: unitarni Fourier, ||F̂||_F≤(2π)^(−3/2)||F||₁≤(2π)^(−3/2)2E₀, integracija |ξ| po kugli u R³; za drugu ogradu inverzni Fourier. Vrijedi za A_F i bliski pv operator iz prethodnog odjeljka. Prethodne dualne ograde ||Λ^(1/2)Φ||₂²≤C||v||₃D, ||v||₃≤C E₀^(1/4)Y^(1/4) i ||Φ||₁²≤C D(2E₀)^(5/3)k^(−7/3) daju
+
+    |W_low|²/(2D)≤C min(E₀^(9/4)Y^(1/4)K⁴, E₀^(11/3)k^(−7/3)K⁸).
+
+Na D=0 je Φ=0 i omjer 0. Odaberi K=max(K₀(1+Y/Y₀)^(3/16), K₀(H/Y₀)^(7/48)), K₀>0 frekvencija. Prva majoranta integrabilna kad prevladava trenutni rez, jer 1/4+4·3/16=1; druga integrabilna kad prevladava rekordni, jer 8·7/48−7/6=0. Ne kombinirati krive majorante. W_full−W_T^>=W_m+W_T^≤, pa je A_rem=∫₀ᵀ|W_full−W_T^>|²/(2D)dt<∞ iz prethodnog amplitudnog budžeta i ovog dokaza.
+
+Za disjunktne rekordne intervale I_n, L_n=∫_I D, B_n(W)=(∫_I W)₊²/(2L_n), uz nulu kad L_n=0. Pozitivni dio 1-Lipschitz i Cauchy daju
+
+    |√B_n(W_full)−√B_n(W_T^>)|²≤∫_I|W_full−W_T^>|²/(2D).
+
+Stoga je konačnost Σ B_n/(n+1) ekvivalentna za puni rad i W_T^>. Isto za neponderirani zbroj. Ovo je novi ekvivalentni oblik iste otvorene vremenske obveze, ne dokaz univerzalne konačnosti. Dimenzije K=L⁻¹, A_F=L/T², W=L⁶/T⁴, D=L⁴/T³, B=L⁸/T⁴. Kinetička energija ima dimenziju L⁵/T².
+
+### Veza s kutnim harmonikom i RAW08
+
+Za n=ξ/|ξ|, simetrični F̂, a_pv=grad p_F−kontakt iz 6.33R: Fourierov simbol je
+
+    i|ξ|[2P_n F̂ n−3n(nᵀF̂ n−tr F̂/3)]/5, P_n=I−nnᵀ.
+
+Izravno iz kontaktnog simbola −i|ξ|(n tr F̂+2F̂ n)/5. Dva vektora ortogonalna, izotropni dio i čisto poprečni beztragi dio nestaju. Norma operatora na simetričnom Frobeniusovu prostoru točno sqrt(6)/5 puta |ξ|, jer u bazi n=e₃ preostaje (2F₁₃,2F₂₃,F₁₁+F₂₂−2F₃₃)/5. Za kompleksne koeficijente vrijedi primjenom na realni i imaginarni dio. Bliski pv množitelj α(q)=1−15 j₂(q)/q², q=|ξ|d; α(0)=0. Egzaktno 1−α=(15/16)∫_{−1}^1(1−x²)²cos(qx)dx. Gustoća ima masu 1 i drugi moment 1/7, pa 0≤α≤min(2,q²/14). Time vrijedi prethodna ograda niskih modova i za bliski pv. Preostali W_near,high ima isti kriterij konačnosti kao W_full uz prethodne konačne miješane i udaljene budžete. Oštri Fourierov rez nije prostorno lokalna jezgra; ne tvrditi da preostali operator ima kompaktan nosač.
+
+Za W_T^> ostaje samo S_F=∫_{|ξ|>K}|ξ||P_n F̂ n|² dξ, ista algebra kao RAW08 kritični stres, ali amplitudno odrezani F. Cauchy daje B_n(W_T^>)≤C∫_I||v||₃ S_F dt. Nema potrebe dokazivati zasebnu longitudinalnu i posmičnu vremensku ogradu. Ipak nije dokazana konačnost ponderiranog S_F ni B_n, niti se smije prenijeti kontrola punog neodrezanog stresa bez dokaza. P0: kontrolirati potpisani integral W_T^> na istoj proizvoljnoj R³ putanji ili dokazati blokovski energetski bankrot. Fizički: preostaje stvarni nelinearni rad visokofrekvencijskog posmika brzog tenzora, a ne zasebno napajanje tlaka.
+
+### Provjera i kontrolna točka
+
+Lokalno izvršeno 20.000 egzaktnih Fraction kontrola (10.000 simetričnih tenzora, 10.000 traceless gradijenata/transport), bez kršenja; momenti 1 i 1/7, kvadrat norme 6/25 i eksponenti točni. DRNAS_angular_spectral_algebra.py SHA256 785d84f3e374f9ba5c0313921b2d5636ad6c24098115b8a8983297fc2f768eb1; JSON 0fadc3e421ea568320641ace806c64ff7f4fb70efccaea552c1a7f4f496cdeb0. Reprodukcija: Random(15122026), racionalni simetrični 3x3 tenzori, n=e3; provjeri normu²≤6/25 ||F||_F², split i izotropni null. Racionalni jedinični e=(2z,2w,1−z²−w²)/(1+z²+w²), u=se, traceless A=∇u, ds=Aᵀe, g,g′ racionalni; provjeri kontrakciju u·div F=(gs+g′s²)u·ds. Ovo nije PDE test.
+
+Reproducirana jedino stara hold48 putanja, t=2, iz ZIP-a run 49536885308, SHA256 a31d273c3e0fd0c2f2de98314d2d6b9bd61cf1bd575a30e17bf3ce232a70bee1, CRC i unutarnji hash 4a7d336b86e917bd11fc22bdfa7a18bf00dfd37b7d895d72c88f7d0bf6b785ef provjereni. Mreže kvadrature 96³ i 144³, K₀=4, kombinirani m,d,K, dva praga (stvarni viši neaktivan, dijagnostički niži aktivan). K≈4.91356. Pri 144³, niži prag: Wnear=−.0001476537997, Wnear,low=−.0001040058645, Wnear,high=−.00004364793518. W_T^>=−.0001405034869; W_T^≤=.0001564864878. Max split 2.711e−20 za W_T, max ortogonalni rezidual 1.356e−19; transportna kvadraturna razlika 6.892e−10→1.845e−10. Relativna promjena W_T^> .001425%. To je jedna stara snimka, ne nova DNS ni rekordni blok, 2/4 panela prazna. Razdvojiti algebarski defekt od nebandlimitiranog kvadraturnog ostatka. Reprodukcija DRNAS_angular_spectral_closure.py SHA256 34f7c1814593033ceeebd82fc74b7a9ca6108c2cb30ddbd1b6c3925b52cbb861 i JSON 4ca9a381fc5de1a162ca059f14258b1d821ca1f912ba123819d312fa5bb93011, lokalni ZIP.
+
+DYADIC-BRIDGE16 run 49590431013: 4/4 SUCCESS, Re=120/240, ν=.015, 72³/96³. Na 96³ Re240 E0=.15881088017, E(T)=.14471862713, ΔE=.01409225304, Ymax/Y0≈1.17685, nema dosegnutog udvostručenja; maksimalni konačni energetski rezidual svih poslova 6.24741e−12, max split 7.93463e−15. Dovoljni kriterij ρ<1/4 nije zadovoljen ni u jednoj od 16 konfiguracija skala; to nije protuprimjer za regularnost. Na 96³ Re240, K16 max ρ_sample=4249.82, ρ_l1=38915.43; max odnos pozitivnog lhs prema gruboj ogradi 5.4099e−6. Ne ponavljati kampanju. Oznake 120/240 su Re, ne broj koraka. PR #433 run 49502512752 oba SUCCESS; na 72³ dvije cijene .00682797189 i .01110123125, drugi integral b′=−.06923524255, pozitivni viskozni_X=.001517850775, max B′ identitetski defekt 1.11e−16; projekcijski ostatak .00547272565 (60³ .01653959945). Arhive novih CI izlaza nisu neovisno preuzete. Nema novih certifikata RAW08 prozora ni tvrdnje o nula kršenja: prethodni ledger 643 stanja, 7301 uzorkovani prozor, 27 skoro praznih, nula kontinuumskih certifikata; zaseban geometrijski Duhamelov dokaz iz postojeće teorije ponovno pregledan. Bez novih prijelaza ρ→1/4 u ovom ciklusu. EXIT63 ostaje djelomičan uvoz, 2.03/2.22 certifikati nisu pronađeni. Nema izravnog Actions dispatcha ili potvrđenog novog native CORE/MATH/NHC izvršenja; glavni posao je stvarna lokalna provjera i analitički izvod. Inventar 200 .github/workflows unosa, 10 otvorenih PR-ova pregledano, BAND-CLOCK17 run 49599102959 IN_PROGRESS na 6063b21a; ne duplicirati. Izvorni 2.6 očuvan. Lokalni PDF 6.35R 1342 stranice, 511 oznaka, 16 priloga; očuvano svih 1339 prethodnih tekstova, 5 rastera, 510 oznaka, 15 priloga. Nova 3 lista vizualno pregledana. PDF SHA256 ec7f56f253ce7ae31969cf15bd852363f1372ca6d375e4ea9b59bb10c5b257d0; ZIP SHA256 9286cd94faedfbb7402e549d898f2a71a2345c8612cc8e32e30ca378bad33b46, CRC i 6 SHA. Binarni upload nije izvršen. Global R³ OPEN.
