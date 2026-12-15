@@ -349,6 +349,86 @@ jobs:
               max_ratio=np.max(ratios,axis=0).tolist(),min_ratio=np.min(ratios,axis=0).tolist(),
               quadrature_refinement=weighted_refinements,windows=margin_windows,
               scope='sampled Holder bound and interpolated record margin, no certified between-node inequality or universal regularity')
+          # Same 6.28R absorption inequality, now with actual Lamb-vector
+          # geometry rather than Holder alone. No new evolution.
+          # For h=(1-M/|u|)_+u and w=u-h, c_L=||h x omega||/sqrt(X),
+          # m_L=||w x omega||/Y. c_L <= c_H and m_L <= M/sqrt(Y).
+          # Signed c_S=(<V,h x omega>)_+/(||V|| sqrt(X)) <= c_L.
+          # The signed version is a diagnostic using the actual work, not an
+          # independent a priori estimate. All clipped quadratures are sampled.
+          def lamb_quant(g0,frame,ei,yi,xi,Ms):
+              uu=g0.lift(frame)
+              vp=inv((g0.k2-yi/(2*ei))*uu)
+              up=inv(uu); om=inv(g0.curl(uu))
+              lamb=cross(up,om)
+              speed=np.sqrt(dot(up,up))
+              ls=dot(lamb,lamb)
+              vnorm=math.sqrt(max(0.,g0.inner((g0.k2-yi/(2*ei))*uu,(g0.k2-yi/(2*ei))*uu)))
+              den=vnorm*math.sqrt(xi)
+              rows=[]
+              for mm in Ms:
+                  wh=np.maximum(0.,1-mm/np.maximum(speed,1e-300))
+                  wl=1-wh
+                  cl=math.sqrt(max(0.,float(np.mean(wh**2*ls))))/math.sqrt(xi)
+                  ml=math.sqrt(max(0.,float(np.mean(wl**2*ls))))/yi
+                  ph=float(np.mean(wh*dot(vp,lamb)))
+                  cs=max(0.,ph)/den if den>1e-12 else cl
+                  rows.append((cl,ml,cs))
+              return np.array(rows)
+          ldata=[]; ldref=[]; lerrors=[]; lcounts=[]
+          for ii,(frame,ei,yi,xi,fi) in enumerate(zip(states,E,Y,c['X'],F)):
+              Ms=thresholds[ii]*np.asarray(multipliers)
+              vals=lamb_quant(g,frame,ei,yi,xi,Ms)
+              cl,ml,cs=vals.T; mh=Ms/math.sqrt(yi)
+              ch=nu*ratios[ii]
+              dl=np.maximum(0.,1-cl/nu); ds=np.maximum(0.,1-cs/nu)
+              ee=1/(2*ei)
+              errs=[cl-ch,cs-cl,ml-mh,
+                    4*nu*dl*(fi/yi**2+(nu-cl/2)*ee)-ml**2,
+                    4*nu*ds*(fi/yi**2+(nu-cs/2)*ee)-ml**2]
+              for err in errs: assert float(np.max(err))<1e-8*max(1.,abs(fi/yi**2),float(np.max(mh**2)))
+              lerrors.append([max(0.,float(np.max(err))) for err in errs])
+              ldata.append(vals)
+              if ii%10==0 or ii==len(states)-1:
+                  vals2=lamb_quant(gq,frame,ei,yi,xi,Ms)
+                  ldref.append(dict(index=ii,max_abs_c_l_ratio=float(np.max(abs(vals2[:,0]-cl))/nu),
+                       max_abs_c_s_ratio=float(np.max(abs(vals2[:,2]-cs))/nu),
+                       max_abs_low_m=float(np.max(abs(vals2[:,1]-ml)))))
+          ldata=np.asarray(ldata)
+          cl,ml,cs=ldata[:,:,0],ldata[:,:,1],ldata[:,:,2]
+          dl=np.maximum(0.,1-cl/nu);ds=np.maximum(0.,1-cs/nu)
+          # On a record b>0, 1/b >= 4nu*delta/m_H^2.
+          # Use the same frozen denominator as 6.28R for a fair comparison.
+          # The tighter m_L denominator is evaluated only at positive sampled
+          # record nodes, with explicit unresolved zero/near-zero handling.
+          lw=[]
+          for row in windows:
+              lo,hi=row['start'],row['end']
+              for jj,k in enumerate(multipliers):
+                  def weighted(v):
+                      ans=0.
+                      for s,h in record:
+                          a0,h0=max(lo,s),min(hi,h)
+                          if h0<=a0:continue
+                          cc=np.unique(np.r_[a0,t[(t>a0)&(t<h0)],h0])
+                          ans+=sum(quad(lambda q:float(np.interp(q,t,v))*float(dy(q)/y(q))/(1+math.log(float(y(q))/Y[0])),x0,x1,epsabs=1e-11)[0] for x0,x1 in zip(cc[:-1],cc[1:]))
+                      return ans
+                  factor=2*nu**2*Y[0]/(k*m0)**2
+                  fl=factor*weighted(dl[:,jj]);fs=factor*weighted(ds[:,jj])
+                  mask=(t>=lo)&(t<=hi)&(F>1e-10)&(Y>=np.maximum.accumulate(Y)-1e-10)
+                  valid=mask&(ml[:,jj]>1e-12)
+                  unresolved=int(np.count_nonzero(mask&~valid))
+                  # pointwise fraction of exact inverse b captured by tighter floor
+                  frac=4*nu*dl[valid,jj]*b[valid]/ml[valid,jj]**2
+                  assert not len(frac) or max(frac)<=1+1e-7
+                  lw.append(dict(n=row['n'],M0_multiple=k,lamb_floor_sampled=fl,
+                      signed_work_floor_sampled=fs,actual_energy_loss=row['energy_loss'],
+                      valid_record_nodes=int(np.count_nonzero(valid)),unresolved_nodes=unresolved,
+                      max_tight_inverse_fraction=float(max(frac)) if len(frac) else None))
+          lamb_audit=dict(max_positive_defects=np.max(np.asarray(lerrors),axis=0).tolist(),
+             lamb_positive_counts=np.sum(dl>0,axis=0).tolist(),signed_positive_counts=np.sum(ds>0,axis=0).tolist(),
+             quadrature_refinement=ldref,windows=lw,
+             scope='same retained T3 fields; positive signed work uses measured V; no continuum or R3 closure')
           # End of zero-safe ledger. No extrapolation from finite record levels.
           # Independent scalar control: the heat-only single mode has F<0,
           # B' may have either sign in the general ledger; no theorem from samples.
@@ -357,7 +437,7 @@ jobs:
              max_Xprime_defect=xerr,max_Bprime_defect=berr,max_pressure_projection_defect=peak(pres),
              cubic_identity_defect=cerr,cubic_prefix=cubic_prefix,
              production_record_prefix=production_record_prefix,
-             geometry_square=geometry_square,clipped_tail=clipped_tail,margin_audit=margin_audit,global_R3='UNKNOWN')
+             geometry_square=geometry_square,clipped_tail=clipped_tail,margin_audit=margin_audit,lamb_audit=lamb_audit,global_R3='UNKNOWN')
           Path('closure10.json').write_text(json.dumps(out,indent=2,allow_nan=False))
           print('RECHARGE_CLOSURE10_FINAL',json.dumps(out,allow_nan=False))
           PY
