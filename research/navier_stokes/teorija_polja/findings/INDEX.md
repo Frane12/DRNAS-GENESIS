@@ -439,3 +439,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 15.12.2026. · [EXIT-WINDOW01](EXIT-WINDOW01.md) — oštra interpolacija cijelog spektra, relativna energija i uvjetni EXIT na vremenskom prozoru; 9000 racionalnih i 15 radijalnih provjera.
 
 - 15.12.2026. · [EXIT-WINDOW02](EXIT-WINDOW02.md) — kvadrat relativne energije, tenzorski rezidual i optimalni Youngov parametar; 12000 racionalnih, 36 periodičkih RHS i 16 skalarnih provjera; uvjetni EXIT.
+
+- 15.12.2026. · [EXIT-PRODUCT03](EXIT-PRODUCT03.md) — robustna H¹ okolina specifičnog trogaussovskog podatka i uvjetni produktni restart; egzaktni momenti i racionalne provjere; R³ OPEN.

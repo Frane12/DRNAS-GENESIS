@@ -1,0 +1,36 @@
+name: CORE EXIT-PRODUCT03 | robust Gaussian data and product restart
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'research/navier_stokes/teorija_polja/evidence/EXIT-PRODUCT03/check.py'
+      - '.github/workflows/core-exit-product03.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: core-exit-product03
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install sympy==1.14.0
+      - name: Verify source and reproduce exact moments
+        working-directory: research/navier_stokes/teorija_polja/evidence/EXIT-PRODUCT03
+        run: |
+          echo '40dd62b53d1b818f8daae960c3260ba2e245555506bd452021ebad8c282dbe93  check.py' | sha256sum -c -
+          python -u check.py
+          echo '59c227f02051fd92fe1f1dcb5105943b2cc9b13af90cf332a9fbe923fd82e26c  result.json' | sha256sum -c -
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exit-product03
+          path: research/navier_stokes/teorija_polja/evidence/EXIT-PRODUCT03/result.json
+          if-no-files-found: error

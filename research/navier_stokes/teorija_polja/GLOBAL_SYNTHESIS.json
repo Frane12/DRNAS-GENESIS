@@ -1780,6 +1780,36 @@
       ],
       "source": "research/navier_stokes/teorija_polja/evidence/EXIT-WINDOW02/log_review02.json",
       "claim": "CI 49459591045 SUCCESS, independently downloaded ZIP SHA256 and CRC match, result JSON byte-identical to local 12000/36/16 diagnostics. Reported worker blob differs from local; source byte identity unresolved. No evolved DNS or actual R3 certificate."
+    },
+    {
+      "id": "EXIT_PRODUCT03_ROBUST",
+      "level": "EGZAKTNO",
+      "depends": [
+        "PRODUCT_R3_49",
+        "NS"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/EXIT-PRODUCT03.md",
+      "claim": "For exact A=.2 ν=.08 three-Gaussian curl input, arbitrary real solenoidal H1 perturbations with both relative norms ≤2 pass published Miller product criterion (ratio ≤.946235); ≤2.83 pass rederived DRNAS SYNTHESIS49 criterion (ratio ≤.992307). Restricted initial-data neighborhood, not arbitrary-data regularity or historic trajectory certification."
+    },
+    {
+      "id": "EXIT_PRODUCT03_WINDOW",
+      "level": "UVJETNO",
+      "depends": [
+        "PRODUCT_R3_49",
+        "EXIT_WINDOW02_SQUARE"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/EXIT-PRODUCT03.md",
+      "claim": "On a verified smooth window, weighted relative-energy budget and certified B≥||u||₂,h≥||grad p||₂ imply restart if 2(1−θ)ν∫e^(−2A)(sqrt(Wc)/B−h)_+²>e^(−2A(b))Y(b). No Fourier norm required; all premises and full residual still needed."
+    },
+    {
+      "id": "EXIT_PRODUCT03_LOCAL",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "EXIT_PRODUCT03_ROBUST",
+        "EXIT_PRODUCT03_WINDOW"
+      ],
+      "source": "research/navier_stokes/teorija_polja/evidence/EXIT-PRODUCT03/local_summary.json",
+      "claim": "9 exact ordered physical Gaussian moment pairs using direct curl, 3 solenoidal checks, two symbolic defects zero, 1000 Fraction product checks and 72 panel implications. No evolved DNS; no interval-certified trajectory."
     }
   ],
   "priority": [
