@@ -1,0 +1,106 @@
+name: CORE SCALE-CONCENTRATION14
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/core-scale-concentration14.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evolve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        grid: [72, 96]
+        width: ['0.60','0.40']
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5
+      - name: Localized vortical packet evolution and signed tail budget
+        env:
+          N: ${{ matrix.grid }}
+          WIDTH: ${{ matrix.width }}
+        run: |
+          python - <<'PY'
+          import numpy as np, json, os, math
+          N=int(os.environ['N']); ell=float(os.environ['WIDTH']); nu=.015
+          k=np.fft.fftfreq(N)*N
+          K=np.array(np.meshgrid(k,k,k,indexing='ij')); K2=np.sum(K*K,axis=0)
+          safe=np.where(K2>0,K2,1); mask=(np.max(abs(K),axis=0)<N/3)&(K2>0)
+          axes=(1,2,3)
+          def proj(v): return (v-K*np.sum(K*v,axis=0)/safe)*mask
+          def fft(v): return np.fft.fftn(v,axes=axes,norm='forward')
+          def inv(v): return np.fft.ifftn(v,axes=axes,norm='forward').real
+          def cross(a,b): return np.cross(a,b,axisa=0,axisb=0,axisc=0)
+          def curl(v): return 1j*cross(K,v)
+          x=2*np.pi*np.arange(N)/N-np.pi
+          X,Y,Z=np.meshgrid(x,x,x,indexing='ij')
+          g1=np.exp((np.cos(X-.35*ell)+np.cos(Y)+np.cos(Z)-3)/ell**2)
+          g2=np.exp((np.cos(X+.35*ell)+np.cos(Y-.45*ell)+np.cos(Z+.25*ell)-3)/ell**2)
+          # Nonaxisymmetric overlapping, differently oriented localized vortical packets.
+          A=np.stack([.75*g2, .3*g1*np.sin(Z)/ell, g1-.35*g2])
+          v=proj(curl(fft(A)))
+          peak=lambda u: float(np.sqrt(np.sum(u*u,axis=0)).max())
+          v*= (.9/ell)/peak(inv(v))
+          U0=peak(inv(v)); E0=float(np.sum(abs(v)**2)/2)
+          thresholds=[4,8,12,16,20]
+          # Tail cutoff is shared across grids. Tail itself remains truncated.
+          bins=np.searchsorted(thresholds,np.sqrt(K2),side='right').ravel()
+          nb=len(thresholds)+1
+          def tail(z):
+              b=np.bincount(bins,weights=z.ravel(),minlength=nb)
+              return np.r_[b.sum(),np.cumsum(b[:0:-1])[::-1]]
+          def state(v):
+              e=np.sum(abs(v)**2,axis=0)/2
+              return tail(e),float(np.sum(2*K2*e)),float(e[np.max(abs(K),axis=0)>=.8*N/3].sum())
+          def rhs(v,u=None):
+              if u is None: u=inv(v)
+              w=proj(fft(cross(u,inv(curl(v)))))
+              tr=np.real(np.sum(v.conj()*w,axis=0))
+              diss=nu*K2*np.sum(abs(v)**2,axis=0)
+              return w-nu*K2*v,tail(tr),tail(diss)
+          T=3*ell/U0; t=0.; steps=0; totalPi=np.zeros(nb); totalD=np.zeros(nb)
+          init,Y0,edge=state(v); record=Y0; crossings=[]; level=2*Y0; rows=[]
+          def snapshot(t,v):
+              E,Y,edge=state(v)
+              return dict(t=t,turnovers=t*U0/ell,E=E.tolist(),Y=Y,edge_fraction=edge/max(E[0],1e-300),Pi_integral=totalPi.tolist(),D_integral=totalD.tolist(),balance=(E-init-totalPi+totalD).tolist())
+          rows.append(snapshot(0,v)); nextout=T/30
+          while t<T-1e-13:
+              u=inv(v); speed=peak(u)
+              dt=min(.012,.35/(N*max(speed,1e-12)),.6/(nu*K2[mask].max()),T-t)
+              oldE,oldY,_=state(v)
+              a,pa,da=rhs(v,u); b,pb,db=rhs(v+dt*a/2); c,pc,dc=rhs(v+dt*b/2); d,pd,dd=rhs(v+dt*c)
+              v=proj(v+dt*(a+2*b+2*c+d)/6)
+              totalPi+=dt*(pa+2*pb+2*pc+pd)/6
+              totalD+=dt*(da+2*db+2*dc+dd)/6
+              newE,newY,_=state(v)
+              while newY>=level and newY>oldY:
+                  f=(level-oldY)/(newY-oldY)
+                  if not 0<=f<=1: break
+                  crossings.append(dict(level=level,t=t+f*dt,E=float((1-f)*oldE[0]+f*newE[0])))
+                  level*=2
+              record=max(record,newY); t+=dt; steps+=1
+              if t>=nextout or t>=T-1e-13:
+                  rows.append(snapshot(t,v)); nextout+=T/30
+              if not np.isfinite(newY): raise RuntimeError('nonfinite state')
+          prev=E0
+          for c in crossings:
+              c['energy_cost']=prev-c['E']; prev=c['E']
+          end=rows[-1]
+          assert abs(end['Pi_integral'][0])<1e-8*max(1,E0)
+          assert max(abs(np.array(end['balance'])))<1e-4*E0
+          out=dict(grid=N,width=ell,nu=nu,peak_u0=U0,Re_peak_width=U0*ell/nu,initial_energy=E0,initial_Y=Y0,max_sampled_step_Y=record,steps=steps,thresholds=['all']+thresholds,rows=rows,doubling_crossings=crossings,scope='Independent periodic projected dealiased Galerkin evolutions. Matched characteristic Reynolds, not exact R3 scaling. Tail cutoffs shared but truncated; no continuum certificate. Crossing costs use step interpolation, and no crossings means no doubling-cost evidence.')
+          open('concentration.json','w').write(json.dumps(out,indent=2))
+          print('SCALE_CONCENTRATION14_FINAL',json.dumps(out))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scale-concentration14-${{ matrix.grid }}-${{ matrix.width }}
+          path: concentration.json
