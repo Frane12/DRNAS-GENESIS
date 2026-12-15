@@ -1596,6 +1596,44 @@
       ],
       "source": "research/navier_stokes/teorija_polja/evidence/STRESS-COV01/registration.json",
       "claim": "9000 Fraction regressions, six synthetic periodic instantaneous fields, 18 diagnostics; max operator error 5.45e−16, cap ratio .42446–.47116. No DNS evolution or spatial convergence."
+    },
+    {
+      "id": "STRESS_COV01_CI",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "STRESS_COV01_LOCAL"
+      ],
+      "source": "research/navier_stokes/teorija_polja/evidence/STRESS-COV01/log_review01.json",
+      "claim": "CI 49426262122 success, 9 archived T3 fields/27 diagnostics, max operator defect 2.155e−15; cap ratio .4084–.4129, output digest metadata not independently rehashed."
+    },
+    {
+      "id": "STRESS_MEMORY02_LIMIT",
+      "level": "EGZAKTNO",
+      "depends": [
+        "NS",
+        "ENERGY",
+        "STRESS_COV01_FORCE"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/STRESS-MEMORY02.md",
+      "claim": "For nonlinear Duhamel term D on R3, K^(−5)||L_K D(t)||₂²→||dev ∫₀ᵗR(s)ds||_F²/(50π²) uniformly on bounded smooth prefix t<T, using integrable total stress. No high-frequency bound."
+    },
+    {
+      "id": "STRESS_MEMORY02_EXIT",
+      "level": "UVJETNO",
+      "depends": [
+        "STRESS_MEMORY02_LIMIT"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/STRESS-MEMORY02.md",
+      "claim": "Explicit low-frequency χ−1 remainder from first moment, or second moment with fixed-centre stress parity, and heat factor; full initial term, high tail and PDE adapter still open."
+    },
+    {
+      "id": "STRESS_MEMORY02_LOCAL",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "STRESS_MEMORY02_LIMIT"
+      ],
+      "source": "research/navier_stokes/teorija_polja/evidence/STRESS-MEMORY02/registration.json",
+      "claim": "6000 exact Fraction controls, 3 analytic R3 Gaussian initial fields/18 instantaneous diagnostics and 12 prescribed synthetic stress memory diagnostics, quadrature defect 6.76e−15; no DNS or holdout."
     }
   ],
   "priority": [
@@ -1637,6 +1675,7 @@
     "shell_birth01": 49392424291,
     "shell_coherence02": 49396092685,
     "tail_gap01": 49405382600,
-    "tail_rate02": 49416909609
+    "tail_rate02": 49416909609,
+    "stress_cov01": 49426262122
   }
 }

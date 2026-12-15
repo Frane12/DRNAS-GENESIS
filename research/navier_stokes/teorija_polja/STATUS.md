@@ -485,3 +485,7 @@ TAIL-GAP01 završni CI 49405382600 SUCCESS; izlazni ZIP SHA/CRC neovisno PASS, J
 
 ## STRESS-COV01 / 15.12.2026.
 TAIL-RATE02 CI 49416909609 SUCCESS; output hash metadata, not independently rehashed. [Kutna kovarijanca sile i minimalna jezgra](findings/STRESS-COV01.md): C_new/C_old=√2/3, c_new=2.89587882…; RAW08 i NS05 primjene, 9000 Fraction i 18 sintetičkih 3D RHS provjera, max operator 5.45e−16. Arhivski replay 9 originalnih NS09 stanja registriran, bez nove evolucije. [6.16R manifest](STRESS_COV01_PDF_MANIFEST.json), binaries local only. Global R³ OPEN.
+
+
+## STRESS-MEMORY02 / 15.12.2026.
+STRESS-COV01 CI SUCCESS 27/27; max operator 2.155e−15. [Izvod](findings/STRESS-MEMORY02.md): stvarni vodeći niskofrekvencijski koeficijent Duhamelove memorije dan integriranim devijatorom, eksplicitna χ−1 ograda za EXIT. 6000 racionalnih kontrola, 18 R³ Gaussian RHS i 12 sintetičkih memorijskih dijagnostika, max kvadratura 6.76e−15. Nema nove DNS. [6.17R manifest](STRESS_MEMORY02_PDF_MANIFEST.json), binaries local only. CI registriran, R³ OPEN.

@@ -431,3 +431,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 15.12.2026. · [TAIL-RATE02](TAIL-RATE02.md) — globalni završni defekt i nužna brzina disipacije; 9000 egzaktnih i 11520 arhivskih usporedbi; R³ OPEN.
 
 - 15.12.2026. · [STRESS-COV01](STRESS-COV01.md) — kutna kovarijanca Lerayeve sile, oštrija TAIL-RATE02 konstanta i minimalna globalna jezgra; 9000 racionalnih kontrola, 18 sintetičkih RHS dijagnostika, replay registriran.
+
+- 15.12.2026. · [STRESS-MEMORY02](STRESS-MEMORY02.md) — egzaktni vodeći niskofrekvencijski koeficijent vremenski integriranog stresa; uvjetna EXIT ograda i analitičke Gaussian kontrole.
