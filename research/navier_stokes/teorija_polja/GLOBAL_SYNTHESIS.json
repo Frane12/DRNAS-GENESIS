@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_main": "6ab5650542ef7d412ab27e5efdc7e7d1a6561cac",
+  "source_main": "2dc1ec93f796b9de0c6da7f276b0750e6150a109",
   "scope": "Dependency inventory, not proof admission; distinct proof routes are not a proof by conjunction",
   "nodes": [
     {
@@ -2337,6 +2337,42 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
       "claim": "Authenticated 4 LOCAL18 and 2 VOLUME19 ZIPs; 12 local ledgers, 194 volume nodes, max arithmetic defects 1.345e−14 and 1.665e−16; max local residual .264879 and log-volume residual 1.60821e−5. No new RAW08 q-window test or continuum certification."
+    },
+    {
+      "id": "RECHARGE_CLOSURE10_RECORD_LOG",
+      "level": "EGZAKTNO",
+      "depends": [
+        "RECHARGE_CLOSURE10_VOLUME_COST"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
+      "claim": "6.38R: A=log(Q/Q0), D(L)>=c0 L exp(3L/2-2 Abar_L); Abar_L equals integral of signed alpha weighted by w_L. Jensen/Fubini on finite smooth R3 prefix; no monotonicity premise."
+    },
+    {
+      "id": "RECHARGE_CLOSURE10_RECORD_LOG_BOUND",
+      "level": "OTVORENO",
+      "depends": [
+        "RECHARGE_CLOSURE10_RECORD_LOG"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
+      "claim": "Sufficient if Abar_L-3L/4-(1/2)log L is bounded above along unbounded reached blocks. A priori bound not proved."
+    },
+    {
+      "id": "RECHARGE_CLOSURE10_VOLUME_MONOTONE",
+      "level": "ODBAČENO",
+      "depends": [
+        "RECHARGE_CLOSURE10_VOLUME_COST"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
+      "claim": "Universal monotonic V false on T3: exact nonplanar solenoidal Fourier data with (log V)'(0)=-308326149/1253540050 for c=8 and nu=3/200. Not an R3 blowup counterexample."
+    },
+    {
+      "id": "RECHARGE_CLOSURE10_RECORD_LOG_REPLAY",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "RECHARGE_CLOSURE10_RECORD_LOG"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
+      "claim": "Six SHA/CRC verified diagnostic ZIPs, 774 nodes, 4 reached sampled blocks, 14 not reached; no continuum certification."
     }
   ],
   "priority": [
@@ -2505,19 +2541,63 @@
     },
     "volume_balance19": {
       "run": 49616908047,
-      "status": "2/4 SUCCESS; 128³ jobs active at check; no duplicate",
+      "status": "4/4 SUCCESS at audit",
       "head": "27b4c6a93295a171d3bc636d5b7f88955207f813",
       "artifact_ids": [
         16917653422,
         16916268066
       ],
       "nodes": 194,
-      "max_log_residual": 0.00001608212972292744
+      "max_log_residual": 0.00001608212972292744,
+      "new_artifacts": [
+        16920737416,
+        16919776218
+      ]
     },
     "pressure_reversal20": {
       "run": 49620731333,
-      "status": "4 in progress at check; no duplicate",
-      "head": "45db9a5b23e0a728845ab0369fbebf7714299b4d"
+      "status": "2/4 SUCCESS; 2 active at audit",
+      "head": "45db9a5b23e0a728845ab0369fbebf7714299b4d",
+      "new_artifacts": [
+        16922562688,
+        16920743103
+      ]
+    },
+    "pressure_excess20": {
+      "run": 49624882051,
+      "status": "2/4 SUCCESS; 2 active at audit",
+      "new_artifacts": [
+        16924295378,
+        16922077955
+      ]
+    },
+    "arbitrary_reversal21": {
+      "run": 49631699348,
+      "status": "3/30 SUCCESS; 6 active, 21 queued at audit",
+      "new_artifacts": []
+    },
+    "record_log_638R": {
+      "new_authenticated_artifact_ids": [
+        16920737416,
+        16919776218,
+        16922562688,
+        16920743103,
+        16924295378,
+        16922077955
+      ],
+      "nodes": 774,
+      "record_blocks_sampled": 4,
+      "not_reached": 14,
+      "continuous_certificates": 0,
+      "max_Fubini_defect": 1.3877787807814457e-17,
+      "max_Jensen_defect": 0,
+      "max_record_energy_residual": 9.524399915000759e-7,
+      "max_integrated_terms_defect": 1.1102230246251565e-16,
+      "max_identity_defect": 2.220446049250313e-15,
+      "max_volume_balance_error": 0.000016487086212935154,
+      "max_Q_balance_error": 0.000016548083468848063,
+      "max_sample_energy_residual": 0.0000026746123886756124,
+      "scope": "T3 normalized sampled diagnostics; no full fields, no new RAW08"
     }
   },
   "minimal_core_637R": {
@@ -2537,6 +2617,26 @@
       "RECHARGE_CLOSURE10_VOLUME_DENSITY"
     ],
     "note": "Do not require both alternatives or count them as independently established premises. Keep RAW08, H12, FT31-I and EXIT scoped; no claim that they close global R3. Same P0, no new campaign.",
+    "global_R3": "OPEN"
+  },
+  "minimal_core_638R": {
+    "exact": [
+      "NS",
+      "ENERGY",
+      "HARMONIC_COST07",
+      "RECHARGE_CLOSURE10_CUBIC_BUDGET"
+    ],
+    "equivalent_reductions": [
+      "RECHARGE_CLOSURE10_ANGULAR_CUTOFF",
+      "RECHARGE_CLOSURE10_SHEAR_REDUCTION",
+      "RECHARGE_CLOSURE10_TERMINAL_CLOCK"
+    ],
+    "alternative_sufficient_routes": [
+      "RECHARGE_CLOSURE10_SHEAR_TEMPORAL_BOUND",
+      "RECHARGE_CLOSURE10_VOLUME_DENSITY",
+      "RECHARGE_CLOSURE10_RECORD_LOG_BOUND"
+    ],
+    "note": "Alternative sufficient routes of same P0; record log bound is Jensen/Fubini reformulation of volume-cost, not independent hypothesis. Monotonic V rejected on T3. Global R3 OPEN.",
     "global_R3": "OPEN"
   }
 }
