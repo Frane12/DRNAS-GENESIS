@@ -1,6 +1,6 @@
 {
   "date": "2026-12-15",
-  "source_main": "db2267a9c9efde4fd93e66182f90c50cc41c9fc5",
+  "source_main": "203306f452cbc8c03c21002e20f2b381b1b6902f",
   "scope": "log-derived archived Galerkin replay, exact scalar identity, no continuum certificate",
   "pr": 433,
   "pr_head": "0ac05ed61841dea0e0de60139060c6373f83b4e8",
@@ -1355,6 +1355,106 @@
       "remote_binary_uploaded": false
     },
     "decision": "Same P0; weighted signed pressure or existing high shear. No monotonic V and no duplicate.",
+    "global_R3": "OPEN"
+  },
+  "r3_volume_countercontrol_639R": {
+    "date": "2026-12-15",
+    "source_commit": "203306f452cbc8c03c21002e20f2b381b1b6902f",
+    "scope": "Exact analytic localization of periodic initial data to Schwartz R3; numerical initial-time FFT diagnostic, not new DNS or continuum certification",
+    "analytic": {
+      "status": "EGZAKTNO",
+      "nu": 0.015,
+      "c": 16,
+      "alpha_inf_lower_rational": "1553268/12791225",
+      "alpha_inf": 0.15929051769073638,
+      "beta_inf": -0.3539843952417568,
+      "effective_R0": null,
+      "conclusion": "Universal monotone V and nonincreasing Q false on physical R3; no singularity claim"
+    },
+    "local": {
+      "code_sha256": "3f3de15139631d51b1e28b78c7af7d0e39edf0501f568d78883ff07739657fd9",
+      "json_sha256": "e193110770d94557aa1fbfbee18543d52ed09bea2815faf1cd0ae07a6f70507d",
+      "rational_replay": 10000,
+      "fft_quadratures": 7,
+      "max_rms_div": 2.0237922427861148e-8,
+      "R8_N160_to192_beta_abs_change": 0.00003076431521718,
+      "R12_N192_c16_alpha": 0.13438858490818875,
+      "R12_N192_c16_beta": -0.33028089771566455,
+      "first_attempt": "NaN from zero Nyquist denominator; repaired and rerun",
+      "interval_certificates": 0
+    },
+    "runs": {
+      "arbitrary_reversal21": {
+        "run": 49631699348,
+        "success": 18,
+        "total": 30,
+        "active": 6,
+        "queued": 6,
+        "sign_summaries": 21,
+        "volume_decreases": 18,
+        "max_log_balance_error": 0.0000018403178073719134,
+        "continuous_certificates": 0,
+        "ABC64_Re960_plus": {
+          "energy_loss_total": 2.039846732934606,
+          "Y_final_over_Y_start": 2.466588531425648,
+          "not_isolated_record_cost": true
+        }
+      },
+      "direct_concentration22": {
+        "run": 49644826740,
+        "success": 3,
+        "total": 21,
+        "active": 4,
+        "queued": 14
+      },
+      "pressure_reversal20": {
+        "run": 49620731333,
+        "success": 3,
+        "total": 4,
+        "active": 1
+      },
+      "pressure_excess20": {
+        "run": 49624882051,
+        "success": 3,
+        "total": 4,
+        "cancelled": 1
+      }
+    },
+    "raw08": {
+      "new_q_windows_tested": 0,
+      "new_q_violations": null,
+      "new_continuous_certificates": 0,
+      "previous_sampled_ledger_unchanged": true
+    },
+    "pr433": {
+      "run": 49502512752,
+      "status": "2/2 SUCCESS, PR open; retained ZIPs reread, not new DNS",
+      "second_72_energy_loss": 0.011101231246144816,
+      "second_signed_bprime": -0.0692352425468317,
+      "second_viscous_X_recovery": 0.0015178507750593176,
+      "endpoint_error": 1.4708167059285238e-7
+    },
+    "pdf": {
+      "version": "6.39R",
+      "pages": 1354,
+      "toc_entries": 515,
+      "attachments": 20,
+      "sha256": "4a84548945f05e290f8c0a2d8a21bc3751145106913f51ba05abd5b18c225156",
+      "parent_sha256": "9fd90ac81a5521c003c43fa9a188c731f676eda3bfc8253486076e36d3db228e",
+      "supplement_sha256": "0155945217cf7362d83ef9ad70634a55b3d2c4201e31418e44cab80bdaceeff1",
+      "zip_sha256": "76139aff278d28a717dce6b8f2c10c20242f09be75c3f10d5c0700e44a225c53",
+      "remote_binary_uploaded": false,
+      "verification": "all 1351 previous page texts, 5 raster samples, old attachment hashes, 3 new pages visually inspected"
+    },
+    "missing": [
+      "full EXIT 2.03/2.22 certificates",
+      "11 Dec plan PDF",
+      "exhaustive earlier conversations",
+      "new full fields and independent dt refinement",
+      "native direct dispatch",
+      "remote binary transfer"
+    ],
+    "decision": "Same P0; history-dependent block bound or high signed work; reject monotone V or nonincreasing Q as premise; no duplicate run",
     "global_R3": "OPEN"
   }
 }
