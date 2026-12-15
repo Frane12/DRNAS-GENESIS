@@ -1,0 +1,105 @@
+name: CORE HARMONIC-COST07 | common-field doubling costs
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'research/navier_stokes/teorija_polja/evidence/HARMONIC-COST07/*.py'
+      - '.github/workflows/core-harmonic-cost07.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: core-harmonic-cost07
+  cancel-in-progress: false
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  SRC: research/navier_stokes/teorija_polja/evidence/HARMONIC-COST07
+jobs:
+  evolve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Evolve three paired 3D cases once
+        run: |
+          for test in hold36 hold48 hold_dt; do
+            python -u "$SRC/flow.py" "$test" inputs
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: harmonic-cost07-fields
+          path: inputs/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
+  measure:
+    needs: evolve
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        lane: [geometry, pressure, dissipation]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: harmonic-cost07-fields
+          path: inputs
+      - name: Evaluate a single channel on identical snapshots
+        env:
+          LANE: ${{ matrix.lane }}
+        run: |
+          for test in hold36 hold48 hold_dt; do
+            python -u "$SRC/lanes.py" "inputs/$test" "$LANE"
+            mkdir -p "results/$test"
+            cp "inputs/$test/$LANE.json" "results/$test/"
+            if [ "$LANE" = geometry ]; then
+              cp "inputs/$test/meta.json" "results/$test/"
+            fi
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: harmonic-cost07-lane-${{ matrix.lane }}
+          path: results/
+          if-no-files-found: error
+  audit:
+    needs: measure
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: harmonic-cost07-lane-*
+          merge-multiple: true
+          path: results
+      - name: Check signs, join digests and compare first passages
+        run: |
+          python -u "$SRC/audit.py" results/hold36 results/hold48 results/hold_dt
+          python -u "$SRC/compare.py" results hold36 hold48 hold_dt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: harmonic-cost07-joined
+          path: results/
+          if-no-files-found: error
