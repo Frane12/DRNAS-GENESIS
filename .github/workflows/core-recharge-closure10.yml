@@ -429,6 +429,96 @@ jobs:
              lamb_positive_counts=np.sum(dl>0,axis=0).tolist(),signed_positive_counts=np.sum(ds>0,axis=0).tolist(),
              quadrature_refinement=ldref,windows=lw,
              scope='same retained T3 fields; positive signed work uses measured V; no continuum or R3 closure')
+          # Signed low/high work: retain negative high work, and independently
+          # recover the clipped work from vorticity stretching and cutoff flux.
+          # Exact continuum identity (smooth u, Lipschitz amplitude clipping):
+          # <V,h x omega> = int alpha*j + (u.omega)(omega.grad alpha)
+          #                          - |omega|²/2 (u.grad alpha).
+          # Clipped quadratures are NOT spectrally exact; report refinement.
+          def signed_quant(g0,frame,ei,yi,xi,Ms):
+              uu=g0.lift(frame)
+              v=(g0.k2-yi/(2*ei))*uu
+              up=inv(uu); om=inv(g0.curl(uu)); vp=inv(v)
+              vn=math.sqrt(max(0.,g0.inner(v,v)))
+              A=grad(g0,uu)
+              speed=np.sqrt(dot(up,up))
+              speed_safe=np.maximum(speed,1e-100)
+              grad_speed=np.einsum('i...,ij...->j...',up,A)/speed_safe
+              density=dot(vp,cross(up,om))
+              j=dot(om,matvec(A,om))
+              helic=dot(up,om); om2=dot(om,om)
+              vals=[]
+              for mm in Ms:
+                  alpha=np.maximum(0.,1-mm/speed_safe)
+                  da=np.zeros_like(speed)
+                  mask=speed>mm
+                  da[mask]=mm/speed[mask]**2
+                  ga=grad_speed*da
+                  ph=float(np.mean(alpha*density))
+                  pl=float(np.mean((1-alpha)*density))
+                  v1=float(np.mean(alpha*j))
+                  v2=float(np.mean(helic*dot(om,ga)))
+                  v3=float(np.mean(-.5*om2*dot(up,ga)))
+                  vals.append((ph,pl,v1,v2,v3))
+              return vn,np.array(vals)
+          signed_data=[]; signed_ref=[]; signed_def=[]; signed_frac=[]; signed_count=[]
+          for ii,(frame,ei,yi,xi,pi,fi) in enumerate(zip(states,E,Y,c['X'],c['P'],F)):
+              Ms=thresholds[ii]*np.asarray(multipliers)
+              vn,vs=signed_quant(g,frame,ei,yi,xi,Ms)
+              ph,pl,v1,v2,v3=vs.T
+              zz=vn/yi; ee=1/(2*ei); bb=fi/yi**2
+              assert np.max(abs(ph+pl-pi))<1e-8*max(1.,abs(pi))
+              # For z=0 the nonlinear work vanishes; no ascending record.
+              frac=np.zeros(len(Ms)); dmax=0.; available=0
+              if vn>1e-12 and xi>0:
+                  m_s=np.maximum(0.,pl)/(yi*vn)
+                  c_s=ph/(vn*math.sqrt(xi))
+                  beta=nu-c_s
+                  # If c_s<0, use z sqrt(z²+e)>=z² (not the opposite).
+                  # If c_s>=0, use z sqrt(z²+e)<=z²+e/2.
+                  cap_direct=m_s**2/(4*nu)-nu*ee+ph/yi**2
+                  cap=cap_direct.copy()
+                  good=beta>0
+                  cap[good]=np.minimum(cap[good],m_s[good]**2/(4*beta[good])-(nu-np.maximum(c_s[good],0.)/2)*ee)
+                  dmax=max(0.,float(np.max(bb-cap)))
+                  assert dmax<1e-8*max(1.,abs(bb),float(np.max(abs(cap))))
+                  if bb>1e-10:
+                      valid=cap>0
+                      frac[valid]=np.minimum(1.,bb/cap[valid])
+                      available=int(np.count_nonzero(valid))
+              signed_data.append(vs);signed_def.append(dmax);signed_frac.append(frac);signed_count.append(available)
+              if ii%10==0 or ii==len(states)-1:
+                  _,vs2=signed_quant(gq,frame,ei,yi,xi,Ms)
+                  err=vs[:,0]-np.sum(vs[:,2:5],axis=1)
+                  err2=vs2[:,0]-np.sum(vs2[:,2:5],axis=1)
+                  signed_ref.append(dict(index=ii,max_abs_flux_defect_N=float(np.max(abs(err))),
+                      max_abs_flux_defect_2N=float(np.max(abs(err2))),
+                      max_abs_work_change=float(np.max(abs(vs2[:,0]-vs[:,0])))))
+          signed_data=np.asarray(signed_data);signed_frac=np.asarray(signed_frac)
+          signed_windows=[]
+          for row in windows:
+              lo,hi=row['start'],row['end']
+              # For positive record b, b/cap <= 1. Integrate with nu*Y dt;
+              # the exact continuum bound is nu/2 int 1/cap dr.
+              # Interpolating sampled fractions is only a numerical diagnostic.
+              def rec_time(v):
+                  ans=0.
+                  for s,h in record:
+                      a0,h0=max(lo,s),min(hi,h)
+                      if h0<=a0:continue
+                      cc=np.unique(np.r_[a0,t[(t>a0)&(t<h0)],h0])
+                      ans+=sum(quad(lambda q:nu*float(y(q))*float(np.interp(q,t,v)),x0,x1,epsabs=1e-11)[0] for x0,x1 in zip(cc[:-1],cc[1:]))
+                  return ans
+              per=[rec_time(signed_frac[:,jj]) for jj in range(len(multipliers))]
+              best=rec_time(np.max(signed_frac,axis=1))
+              rec_cost=rec_time(np.ones(len(t)))
+              assert best<=rec_cost+1e-9
+              signed_windows.append(dict(n=row['n'],cost_floor_by_fixed_threshold_sampled=per,
+                  pointwise_best_floor_sampled=best,record_energy_loss=rec_cost,
+                  full_energy_loss=row['energy_loss'],fraction_record_cost=best/rec_cost))
+          signed_work_audit=dict(max_cap_defect=max(signed_def),flux_quadrature_refinement=signed_ref,
+              windows=signed_windows,
+              scope='signed work and clipping-flux identity; retained periodic fields, non-bandlimited quadrature, no independent apriori bound or continuum certification')
           # End of zero-safe ledger. No extrapolation from finite record levels.
           # Independent scalar control: the heat-only single mode has F<0,
           # B' may have either sign in the general ledger; no theorem from samples.
@@ -437,7 +527,7 @@ jobs:
              max_Xprime_defect=xerr,max_Bprime_defect=berr,max_pressure_projection_defect=peak(pres),
              cubic_identity_defect=cerr,cubic_prefix=cubic_prefix,
              production_record_prefix=production_record_prefix,
-             geometry_square=geometry_square,clipped_tail=clipped_tail,margin_audit=margin_audit,lamb_audit=lamb_audit,global_R3='UNKNOWN')
+             geometry_square=geometry_square,clipped_tail=clipped_tail,margin_audit=margin_audit,lamb_audit=lamb_audit,signed_work_audit=signed_work_audit,global_R3='UNKNOWN')
           Path('closure10.json').write_text(json.dumps(out,indent=2,allow_nan=False))
           print('RECHARGE_CLOSURE10_FINAL',json.dumps(out,allow_nan=False))
           PY
