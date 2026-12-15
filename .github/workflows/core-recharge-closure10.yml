@@ -1,0 +1,141 @@
+name: CORE RECHARGE-CLOSURE10 | independent archive acceleration ledger
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/core-recharge-closure10.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: recharge-closure10-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - grid: 60
+            artifact: 16857438615
+            digest: 710cf5dc05dd4025979f9edd030d49a0f40978ed19013e8447f249e408831351
+          - grid: 72
+            artifact: 16858375545
+            digest: 86e31e4d2158b7ccde2254780942ff0ac424a9ee454e1d437d45e3e2c6ffeb10
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      HARM: research/navier_stokes/teorija_polja/evidence/HARMONIC-COST07
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: db2267a9c9efde4fd93e66182f90c50cc41c9fc5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Authenticate immutable retained states
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ART: ${{ matrix.artifact }}
+          DIGEST: ${{ matrix.digest }}
+        run: |
+          set -euo pipefail
+          gh api repos/$GITHUB_REPOSITORY/actions/artifacts/$ART/zip > frozen.zip
+          echo "$DIGEST  frozen.zip" | sha256sum -c
+          unzip -q frozen.zip -d frozen
+      - name: Recompute viscous recovery and nonlinear acceleration on same states
+        run: |
+          python - <<'PY'
+          import hashlib,json,os,sys,math
+          from pathlib import Path
+          import numpy as np
+          from scipy.interpolate import CubicHermiteSpline
+          from scipy.integrate import simpson
+          sys.path.insert(0,os.environ['HARM'])
+          from flow import Grid, inv, dot
+          from lanes import grad, matvec
+          paths=list(Path('frozen').rglob('meta.json'))
+          assert len(paths)==1
+          p=paths[0].parent
+          read=lambda f:json.loads((p/(f+'.json')).read_text())
+          m=read('meta')
+          with (p/'states.npy').open('rb') as f:
+              assert hashlib.file_digest(f,'sha256').hexdigest()==m['hash']
+          states=np.load(p/'states.npy',mmap_mode='r',allow_pickle=False)
+          t,E,Y,div=np.array(m['trace']).T
+          nu=m['nu']; g=Grid(m['N'],m['M'],nu)
+          channels={}
+          for lane in ['geometry','pressure','dissipation']:
+              data=read(lane)
+              assert data['hash']==m['hash'] and len(data['records'])==len(t)
+              for k in data['records'][0]:
+                  assert k not in channels
+                  channels[k]=np.asarray([row[k] for row in data['records']])
+          c=channels
+          assert len(states)==len(t) and np.all(Y>0)
+          C=[];W=[];xt=[];ene=[]
+          # X'=2<C>−2nu W; C=−<Delta²u,(u.grad)u>.
+          # Retained cubic averages are exact for 3M<N, up to roundoff.
+          for frame in states:
+              u=g.lift(frame)
+              v=g.k2*u
+              adv=matvec(grad(g,u),inv(u))
+              C.append(-float(np.mean(dot(inv(g.k2*v),adv))))
+              W.append(g.inner(v,g.k2*v))
+              xt.append(2*g.inner(v,g.k2*g.rhs(u)))
+              ene.append(g.inner(u,u)/2)
+          C,W,xt,ene=map(np.asarray,(C,W,xt,ene))
+          def peak(x):return float(np.max(np.abs(x)))
+          xerr=peak(xt-(2*C-2*nu*W))
+          assert xerr<1e-8*max(1.,peak(xt))
+          assert peak(xt-c['Xt'])<1e-8*max(1.,peak(xt))
+          assert peak(ene-E)<1e-10
+          F=c['F']; b=F/Y**2
+          assert peak(F-c['P']+nu*c['X'])<1e-10
+          pres=c['Pt']-c['stretch2']-c['Bp']-c['V']
+          parts=dict(stretch=c['stretch2']/Y**2,pressure=c['Bp']/Y**2,
+                     production_visc=c['V']/Y**2,nonlinear_X=-2*nu*C/Y**2,
+                     viscous_X_recovery=2*nu**2*W/Y**2,
+                     normalization=-4*F**2/Y**3,projection_defect=pres/Y**2)
+          exact=(c['Pt']-nu*xt)/Y**2-4*F**2/Y**3
+          berr=peak(sum(parts.values())-exact)
+          assert berr<1e-8*max(1.,peak(exact))
+          y=CubicHermiteSpline(t,Y,2*F)
+          e=CubicHermiteSpline(t,E,-nu*Y)
+          def interval(s,v):
+              q=np.unique(np.r_[s,t[(t>s)&(t<v)],v])
+              z=lambda a:np.interp(q,t,a)
+              integ=lambda a:float(simpson(z(a),x=q))
+              return dict(start=float(s),end=float(v),energy_loss=float(e(s)-e(v)),
+                  signed_parts={k:integ(a) for k,a in parts.items()},
+                  positive_parts={k:integ(np.maximum(a,0)) for k,a in parts.items()},
+                  signed_Bprime=integ(exact),positive_Bprime=integ(np.maximum(exact,0)),
+                  endpoint_B_delta=float(np.interp(v,t,b)-np.interp(s,t,b)))
+          windows=[]
+          s=float(t[0]); L=Y[0]
+          while True:
+              roots=y.solve(2*L,extrapolate=False)
+              roots=roots[np.isfinite(roots)&(roots>s+1e-10)&(roots<=t[-1])]
+              if not len(roots):break
+              v=float(min(roots)); row=interval(s,v)
+              row['level']=float(L);row['n']=len(windows)
+              windows.append(row);s=v;L*=2
+          # Independent scalar control: the heat-only single mode has F<0,
+          # B' may have either sign in the general ledger; no theorem from samples.
+          out=dict(scope='periodic Galerkin archive replay, not native SAT or continuum certificate',
+             grid=m['N'],hash=m['hash'],samples=len(t),nu=nu,windows=windows,
+             max_Xprime_defect=xerr,max_Bprime_defect=berr,max_pressure_projection_defect=peak(pres),
+             global_R3='UNKNOWN')
+          Path('closure10.json').write_text(json.dumps(out,indent=2,allow_nan=False))
+          print('RECHARGE_CLOSURE10_FINAL',json.dumps(out,allow_nan=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: recharge-closure10-${{ matrix.grid }}
+          path: closure10.json
+          if-no-files-found: error
+          retention-days: 30
