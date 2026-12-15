@@ -1,0 +1,159 @@
+name: CORE PRESSURE-EXCESS20
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/core-pressure-excess20.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evolve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        grid: [96, 128]
+        orientation: [1, -1]
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5
+      - name: Adversarial pressure sign reversal and fourth moment production
+        env:
+          N: ${{ matrix.grid }}
+          SIGN: ${{ matrix.orientation }}
+        run: |
+          python - <<'PY'
+          import numpy as np, json, os
+          N=int(os.environ['N']); nu=.015; ell=1.
+          k=np.fft.fftfreq(N)*N
+          K=np.array(np.meshgrid(k,k,k,indexing='ij')); K2=np.sum(K*K,axis=0)
+          mask=(np.max(abs(K),axis=0)<N/3)&(K2>0); safe=np.where(K2>0,K2,1)
+          ax=(1,2,3)
+          def fft(u): return np.fft.fftn(u,axes=ax,norm='forward')
+          def inv(u): return np.fft.ifftn(u,axes=ax,norm='forward').real
+          def proj(u): return (u-K*np.sum(K*u,axis=0)/safe)*mask
+          def cross(a,b): return np.cross(a,b,axisa=0,axisb=0,axisc=0)
+          def curl(u): return 1j*cross(K,u)
+          def nl(u): return proj(fft(cross(inv(u),inv(curl(u)))))
+          def rhs(u): return nl(u)-nu*K2*u
+          def peak(u): return float(np.sqrt(np.sum(u*u,axis=0)).max())
+          def l1(u): return float(np.sqrt(np.sum(abs(u)**2,axis=0)).sum())
+          def dot(u,v): return float(np.real(np.vdot(u,v)))
+          def energy(u): return np.sum(abs(u)**2,axis=0)/2
+          x=2*np.pi*np.arange(N)/N-np.pi
+          X,Y,Z=np.meshgrid(x,x,x,indexing='ij')
+          sign=int(os.environ['SIGN'])
+          # Explicit periodic 2D base with exact positive concentration work,
+          # plus a divergence-free nonplanar perturbation for new 3D runs.
+          v=np.stack([np.sin(Y)+.6*np.sin(2*X)*np.cos(Y),
+                      np.sin(2*X)-1.2*np.cos(2*X)*np.sin(Y),
+                      np.zeros_like(X)])
+          base=proj(fft(v))
+          # Independent analytic control, normalized spatial integrals.
+          ur=inv(base); e=np.sum(ur*ur,axis=0)/2
+          grad=np.stack([inv(1j*K[j]*base) for j in range(3)],axis=1)
+          ge=np.einsum('ixyz,ijxyz->jxyz',ur,grad)
+          adv=np.einsum('jxyz,ijxyz->ixyz',ur,grad)
+          ph=1j*np.sum(K*fft(adv),axis=0)/safe*mask
+          p=np.fft.ifftn(ph,norm='forward').real
+          A=float(np.mean(p*np.sum(ur*ge,axis=0)))
+          Q=float(np.mean(e*e)); E=float(e.mean())
+          D=float(np.mean(np.sum(grad*grad,axis=(0,1))))
+          G=float(np.mean(np.sum(ge*ge,axis=0)))
+          W=float(np.mean(e*np.sum(grad*grad,axis=(0,1))))
+          measured=[E,Q,A,D,G,W]
+          exact=[29/40,117041/160000,7911/680000,19/4,18923/8000,8139/3200]
+          assert np.allclose(measured,exact,rtol=1e-10,atol=1e-12)
+          control=[]
+          for c in [8.,-8.]:
+              qrate=2*(c*A-nu*(G+W))/Q
+              vrate=-2*nu*D/E-qrate
+              control.append(dict(amplitude=c,initial_log_Q_rate=qrate,initial_log_volume_rate=vrate))
+          assert control[0]['initial_log_Q_rate']>0 and control[0]['initial_log_volume_rate']<0
+          assert control[1]['initial_log_Q_rate']<0
+          del ur,e,grad,ge,adv,ph,p,base
+          v+=.1*np.stack([np.sin(Z),np.cos(Z),np.sin(X)+np.cos(Y)])
+          u=sign*8*proj(fft(v)); del v
+          U=peak(inv(u)); T=4*ell/U; Re=U*ell/nu
+          box_volume=(2*np.pi)**3
+          names=['pressure','diffusion','selective_dissipation','galerkin_residual','advection_quadrature','pressure_quadrature','diffusion_quadrature']
+          records=[]
+          def audit(t,u):
+              ur=inv(u); e=np.sum(ur*ur,axis=0)/2; E=float(e.mean()); Q=float(np.mean(e*e))
+              assert E>0 and Q>0
+              grad=np.stack([inv(1j*K[j]*u) for j in range(3)],axis=1)
+              ge=np.einsum('ixyz,ijxyz->jxyz',ur,grad)
+              adv=np.einsum('jxyz,ijxyz->ixyz',ur,grad)
+              ah=fft(adv); ph=1j*np.sum(K*ah,axis=0)/safe*mask
+              p=np.fft.ifftn(ph,norm='forward').real
+              gp=inv(1j*K*ph)
+              lap=inv(-K2*u); ut=inv(rhs(u))
+              residual=ut+adv+gp-nu*lap
+              diss=nu*np.sum(grad*grad,axis=(0,1))
+              ad=-np.sum(ur*adv,axis=0); pw=-np.sum(ur*gp,axis=0)
+              diff=nu*np.sum(ur*lap,axis=0)+diss
+              rw=np.sum(ur*residual,axis=0); edot=np.sum(ur*ut,axis=0)
+              assert float(np.max(abs(edot-ad-pw-diff+diss-rw)))<1e-8*max(1.,float(np.max(abs(edot))))
+              rate=lambda z: 2*float(z.mean())/E-2*float(np.mean(e*z))/Q
+              Rp=-2*float(np.mean(p*np.sum(ur*ge,axis=0)))/Q
+              Rd=2*nu*float(np.mean(np.sum(ge*ge,axis=0)))/Q
+              Rv=rate(-diss)
+              Rr=rate(rw); Ra=rate(ad); Rpa=rate(pw)-Rp; Rda=rate(diff)-Rd
+              terms=np.array([Rp,Rd,Rv,Rr,Ra,Rpa,Rda])
+              direct=rate(edot)
+              qdirect=2*float(np.mean(e*edot))/Q
+              qvis=2*float(np.mean(e*diss))/Q
+              qphys=-Rp-Rd-qvis
+              qcorrection=qdirect-qphys
+              assert abs(float(terms.sum())-direct)<1e-8*max(1.,abs(direct),float(np.abs(terms).sum()))
+              records.append(dict(t=t,E=E,Q=Q,V_fraction=E*E/Q,V_effective=box_volume*E*E/Q,
+                 Y=float(np.mean(np.sum(grad*grad,axis=(0,1)))),terms=terms.tolist(),direct_log_derivative=direct,
+                 Q_log_derivative=qdirect,Q_pressure=-Rp,Q_diffusion=-Rd,Q_weighted_dissipation=-qvis,Q_correction=qcorrection,
+                 pressure_mean_power=float(pw.mean()),projection_mean_power=float(rw.mean()),
+                 max_velocity=peak(ur),identity_residual=float(terms.sum()-direct)))
+          audit(0.,u); t=0.; steps=0; nextout=T/96
+          while t<T-1e-13:
+              dt=min(.012,.35/(N*max(peak(inv(u)),1e-12)),.6/(nu*K2[mask].max()),T-t,nextout-t)
+              if dt<=1e-13:
+                  nextout=min(T,nextout+T/96); continue
+              a=rhs(u); b=rhs(u+dt*a/2); c=rhs(u+dt*b/2); d=rhs(u+dt*c)
+              u=proj(u+dt*(a+2*b+2*c+d)/6); t+=dt; steps+=1
+              if t>=nextout-1e-12 or t>=T-1e-12:
+                  audit(t,u); nextout=min(T,nextout+T/96)
+          ts=np.array([r['t'] for r in records]); terms=np.array([r['terms'] for r in records])
+          assert np.all(np.diff(ts)>0) and len(ts)==97
+          fine=np.trapezoid(terms,x=ts,axis=0); coarse=np.trapezoid(terms[::2],x=ts[::2],axis=0)
+          actual=float(np.log(records[-1]['V_fraction']/records[0]['V_fraction']))
+          summary=dict(initial=records[0],final=records[-1],V_growth_factor=float(np.exp(actual)),actual_log_growth=actual,
+            integrated_terms=dict(zip(names,fine.tolist())),coarse_integrated_terms=dict(zip(names,coarse.tolist())),
+            log_balance_error=float(actual-fine.sum()),quadrature_change=float(np.max(abs(fine-coarse))),
+            physical_log_growth=float(fine[:3].sum()),numerical_log_correction=float(fine[3:].sum()),
+            pressure_positive_sample_fraction=float(np.mean(terms[:,0]>0)),
+            minimum_direct_log_derivative=float(min(r['direct_log_derivative'] for r in records)),
+            maximum_direct_log_derivative=float(max(r['direct_log_derivative'] for r in records)))
+          qterms=np.array([[r[k] for k in ['Q_pressure','Q_diffusion','Q_weighted_dissipation','Q_correction']] for r in records])
+          qint=np.trapezoid(qterms,x=ts,axis=0)
+          qactual=float(np.log(records[-1]['Q']/records[0]['Q']))
+          qnet=qterms[:,:3].sum(axis=1)
+          summary.update(Q_log_growth=qactual,Q_log_balance_error=float(qactual-qint.sum()),
+              Q_integrated_terms=dict(zip(['pressure','diffusion','weighted_dissipation','numerical_correction'],qint.tolist())),
+              Q_positive_physical_log_budget=float(np.trapezoid(np.maximum(qnet,0),x=ts)),
+              Q_negative_physical_log_budget=float(np.trapezoid(np.maximum(-qnet,0),x=ts)),
+              Q_peak_ratio=float(max(r['Q'] for r in records)/records[0]['Q']),
+              V_min_ratio=float(min(r['V_fraction'] for r in records)/records[0]['V_fraction']),
+              Q2_time_integral_est=float(np.trapezoid([r['Q']**2 for r in records],x=ts)))
+          out=dict(grid=N,Re=Re,orientation=sign,nu=nu,T=T,steps=steps,analytic_control=dict(measured=measured,exact=exact,states=control),summary=summary,records=records,
+            scope='Exact periodic trigonometric negative control and new sign-paired 3D initial data with nonplanar perturbation; periodic Galerkin numerical evolution. Q uses normalized spatial mean; separate signed numerical corrections, 96 diagnostic intervals. No uniform or continuum proof, and opposite initial velocities are not reversed viscous trajectories.')
+          open('pressure-excess.json','w').write(json.dumps(out,indent=2,allow_nan=False))
+          print('PRESSURE_EXCESS20_FINAL',json.dumps(dict(grid=N,Re=Re,orientation=sign,analytic_control=out['analytic_control'],summary=summary,scope=out['scope']),allow_nan=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pressure-excess20-${{ matrix.grid }}-${{ matrix.orientation }}
+          path: pressure-excess.json
