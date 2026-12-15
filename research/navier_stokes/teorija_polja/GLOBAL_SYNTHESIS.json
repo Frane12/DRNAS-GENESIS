@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_main": "8c3fd2ac0673d7fbdd772118555a22113a9661f4",
+  "source_main": "277a89dcd6d3b0dfc00a16e89c28cf51d91c0dec",
   "scope": "Dependency inventory, not proof admission; distinct proof routes are not a proof by conjunction",
   "nodes": [
     {
@@ -1683,6 +1683,53 @@
       ],
       "source": "research/navier_stokes/teorija_polja/evidence/STRESS-ANGULAR03/registration.json",
       "claim": "9000 Fraction, 24 analytic full-space Gaussian RHS diagnostics, 36 paired and 12 prescribed memory diagnostics; max Fourier quadrature 6.073e−15, Gram 3.187e−16, zero violations. Not DNS."
+    },
+    {
+      "id": "STRESS_ANGULAR03_CI",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "STRESS_ANGULAR03_LOCAL"
+      ],
+      "source": "research/navier_stokes/teorija_polja/evidence/STRESS-ANGULAR03/log_review03.json",
+      "claim": "CI 49444163294 success; 9000 exact checks and 72 full-space/paired/prescribed diagnostics; max quadrature defect 6.073e−15, no violations; output metadata only."
+    },
+    {
+      "id": "EXIT_WINDOW01_INTERPOLATION",
+      "level": "EGZAKTNO",
+      "depends": [
+        "NS"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/EXIT-WINDOW01.md",
+      "claim": "For X=(2π)^−3/2∫r^−1|vhat| with unitary Fourier, X²≤||v||₂||∇v||₂/(2π), sharp on real solenoidal H¹; whole R³ spectrum."
+    },
+    {
+      "id": "EXIT_WINDOW01_ENERGY",
+      "level": "EGZAKTNO",
+      "depends": [
+        "EXIT_WINDOW01_INTERPOLATION"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/EXIT-WINDOW01.md",
+      "claim": "Relative error energy with verified M'=αM+F, α≥negative strain and F≥full residual: weighted integral of ||∇e||²≤exp(−2A(b))M(b)²/(2ν). Smooth prefix assumption."
+    },
+    {
+      "id": "EXIT_WINDOW01_RESTART",
+      "level": "UVJETNO",
+      "depends": [
+        "EXIT_WINDOW01_ENERGY",
+        "STRESS_ANGULAR03_EXIT"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/EXIT-WINDOW01.md",
+      "claim": "With certified full approximation norm P, margin m=(β−P)+, verified smooth window and independent β (conservative ν), ∫m⁴>M(b)^4/(8π²ν) guarantees a positive-measure set of small-data restart times; stronger weighted variant. Not a fixed-time or earlier-regularity certificate."
+    },
+    {
+      "id": "EXIT_WINDOW01_LOCAL",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "EXIT_WINDOW01_INTERPOLATION",
+        "EXIT_WINDOW01_RESTART"
+      ],
+      "source": "research/navier_stokes/teorija_polja/evidence/EXIT-WINDOW01/registration.json",
+      "claim": "9000 Fraction regressions and 15 full-space radial quadratures, maximum extremizer ratio defect 4.44e−16; within fixed 1e−10 tolerance; no DNS or interval-certified EXIT."
     }
   ],
   "priority": [
@@ -1726,6 +1773,7 @@
     "tail_gap01": 49405382600,
     "tail_rate02": 49416909609,
     "stress_cov01": 49426262122,
-    "stress_memory02": 49435240298
+    "stress_memory02": 49435240298,
+    "stress_angular03": 49444163294
   }
 }

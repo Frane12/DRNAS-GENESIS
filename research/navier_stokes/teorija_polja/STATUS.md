@@ -493,3 +493,7 @@ STRESS-COV01 CI SUCCESS 27/27; max operator 2.155e−15. [Izvod](findings/STRESS
 
 ## STRESS-ANGULAR03 / 15.12.2026.
 STRESS-MEMORY02 CI 49435240298 SUCCESS, log and output digest metadata reviewed. [Izvod](findings/STRESS-ANGULAR03.md): angular Minkowski cap 2/15 and C=.10395957; stronger terminal-defect necessary rate c=3.55238383. Explicit conditional low χ⁻¹ error adapter using L² error, residual and heat memory. 9000 Fraction, 24 full-space RHS, 36 pair and 12 prescribed memory diagnostics, max Fourier quadrature 6.073e−15, no violations. New targeted CI registered, no DNS. [6.18R PDF manifest](STRESS_ANGULAR03_PDF_MANIFEST.json), binaries local only. H12, FT31-I, EXIT_R3, uniform signed action and global R³ OPEN.
+
+
+## EXIT-WINDOW01 / 15.12.2026.
+STRESS-ANGULAR03 CI 49444163294 SUCCESS, log and digest metadata reviewed. [Izvod](findings/EXIT-WINDOW01.md): sharp normalized X²≤||e||₂||∇e||₂/(2π), relative error dissipation, conditional integrated small-data restart within a verified smooth window. 9000 Fraction, 15 radial R³ quadratures, max ratio defect 4.44e−16; no DNS. [6.19R manifest](EXIT_WINDOW01_PDF_MANIFEST.json), local binaries only. New CI registered; no EXIT or global proof admission. [Checkpoint](evidence/EXIT-WINDOW01/checkpoint.json).

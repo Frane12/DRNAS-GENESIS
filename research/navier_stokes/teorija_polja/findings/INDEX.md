@@ -435,3 +435,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 15.12.2026. · [STRESS-MEMORY02](STRESS-MEMORY02.md) — egzaktni vodeći niskofrekvencijski koeficijent vremenski integriranog stresa; uvjetna EXIT ograda i analitičke Gaussian kontrole.
 
 - 15.12.2026. · [STRESS-ANGULAR03](STRESS-ANGULAR03.md) — kutna Minkowskijeva ograda i uvjetni niskofrekvencijski χ⁻¹ adapter pogreške, 9000 racionalnih i 72 numeričke dijagnostike.
+
+- 15.12.2026. · [EXIT-WINDOW01](EXIT-WINDOW01.md) — oštra interpolacija cijelog spektra, relativna energija i uvjetni EXIT na vremenskom prozoru; 9000 racionalnih i 15 radijalnih provjera.
