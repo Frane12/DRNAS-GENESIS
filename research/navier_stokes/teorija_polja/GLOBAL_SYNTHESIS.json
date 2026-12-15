@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_main": "203306f452cbc8c03c21002e20f2b381b1b6902f",
+  "source_main": "66fb501a594af13579c228165de94cc2c67b917c",
   "scope": "Dependency inventory, not proof admission; distinct proof routes are not a proof by conjunction",
   "nodes": [
     {
@@ -2392,6 +2392,25 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
       "claim": "Seven initial-time FFT quadratures on large periodic boxes; R=8 N160 to 192 changes beta(c8) by 3.07643e-5. R=12 N192 c16 by homogeneity: alpha=.13438858, beta=-.33028090. No interval error or time evolution; not the source of the analytic sign."
+    },
+    {
+      "id": "RECHARGE_CLOSURE10_LOGQ_HIGH_REDUCTION",
+      "level": "EGZAKTNO",
+      "depends": [
+        "RECHARGE_CLOSURE10_RECORD_LOG",
+        "RECHARGE_CLOSURE10_SHEAR_REDUCTION"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
+      "claim": "6.40R regularized log Q, amplitude m~sqrt(1+Y/Y0), frequency K~(1+Y/Y0)^1/4(1+Q/Q0)^1/8; finite upper remainder after absorbing part of radial viscosity; D(L)>=c0/4 exp(-2 C_fin) L exp(3L/2-2 B_hi). One-sided, not equivalence."
+    },
+    {
+      "id": "RECHARGE_CLOSURE10_LOGQ_HIGH_BOUND",
+      "level": "OTVORENO",
+      "depends": [
+        "RECHARGE_CLOSURE10_LOGQ_HIGH_REDUCTION"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
+      "claim": "B_hi(L)<=3L/4+.5 log L+C on unbounded reached record blocks suffices. Not proved, same P0; no universal sign or monotonic V."
     }
   ],
   "priority": [
@@ -2627,6 +2646,74 @@
       "run": 49644826740,
       "head": "e0c7ece7e8aeb4c53b2775b29e4dfea7fd363b98",
       "status": "3/21 SUCCESS; 4 active, 14 queued at audit; existing run not dispatched by this cycle"
+    },
+    "logQ_high_640R": {
+      "artifact_ids": [
+        16930743468,
+        16934476917,
+        16935362450
+      ],
+      "nodes": 1156,
+      "sign_branches": 4,
+      "reached_blocks": 8,
+      "not_reached": 4,
+      "continuous_certificates": 0,
+      "max_Fubini_defect": 1.0408340855860843e-17,
+      "max_block_energy_residual": 0.000013228412631072217,
+      "max_regularized_logQ_endpoint": 7.657339586020218e-8,
+      "max_total_energy_residual": 0.000022762786809238378,
+      "static_quadratures": 12,
+      "max_split_with_contact": 2.62742605450228e-12,
+      "max_uncorrected_contact": 0.21980235844102936,
+      "contact_adverse_96": 0.0006608056,
+      "rational_cases": 10000,
+      "checks_per_case": 4,
+      "algebra_violations": 0,
+      "scope": "T3 means, finite interpolation, no new DNS or R3 certificate",
+      "run": 49644826740
+    },
+    "campaign_status_640R": {
+      "arbitrary_reversal21": {
+        "run": 49631699348,
+        "success": 30,
+        "total": 30
+      },
+      "direct_concentration22": {
+        "run": 49644826740,
+        "success": 19,
+        "total": 21,
+        "active": 2
+      },
+      "pressure_reversal20": {
+        "run": 49620731333,
+        "success": 3,
+        "total": 4,
+        "cancelled": 1
+      },
+      "pressure_excess20": {
+        "run": 49624882051,
+        "success": 3,
+        "total": 4,
+        "cancelled": 1
+      },
+      "geometric_integrand23": {
+        "run": 49648202110,
+        "status": "queued"
+      },
+      "impulse_response24": {
+        "run": 49648784770,
+        "success": 9,
+        "total": 10,
+        "active": 1
+      },
+      "unified_field25": {
+        "run": 49649696068,
+        "status": "queued"
+      },
+      "event_ledger26": {
+        "run": 49654108754,
+        "status": "queued"
+      }
     }
   },
   "minimal_core_637R": {
@@ -2686,6 +2773,27 @@
       "RECHARGE_CLOSURE10_RECORD_LOG_BOUND"
     ],
     "note": "Same P0. Alternative sufficient criteria only; universal monotone V and nonincreasing Q now rejected in physical R3 by exact localized data. No new independent closure premise. Global R3 OPEN.",
+    "global_R3": "OPEN"
+  },
+  "minimal_core_640R": {
+    "exact": [
+      "NS",
+      "ENERGY",
+      "HARMONIC_COST07",
+      "RECHARGE_CLOSURE10_CUBIC_BUDGET"
+    ],
+    "equivalent_reductions": [
+      "RECHARGE_CLOSURE10_ANGULAR_CUTOFF",
+      "RECHARGE_CLOSURE10_SHEAR_REDUCTION",
+      "RECHARGE_CLOSURE10_TERMINAL_CLOCK"
+    ],
+    "alternative_sufficient_routes": [
+      "RECHARGE_CLOSURE10_SHEAR_TEMPORAL_BOUND",
+      "RECHARGE_CLOSURE10_VOLUME_DENSITY",
+      "RECHARGE_CLOSURE10_RECORD_LOG_BOUND",
+      "RECHARGE_CLOSURE10_LOGQ_HIGH_BOUND"
+    ],
+    "note": "High log-Q bound is a one-sided sufficient reduction of record-log route, not a fourth independent premise. Keep signed viscosity and do not assume volume monotonicity. Same P0.",
     "global_R3": "OPEN"
   }
 }
