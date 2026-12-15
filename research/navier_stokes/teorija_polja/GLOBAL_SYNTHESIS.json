@@ -1858,6 +1858,35 @@
       ],
       "source": "research/navier_stokes/teorija_polja/evidence/RADIAL-GATE04/erratum_local.json",
       "claim": "Nine rehashed immutable periodic fields, 36 sampled rows, max discrete all-radius/dyadic 1.042757872; balance defect 1.6654e-16, projected RHS difference 2.1547e-15. Same-K matched pairs: P_rho difference 7.01144% space vs 0.00105103% time; no continuum error bound or uniform S_K."
+    },
+    {
+      "id": "RADIAL_BUDGET05_WEIGHTED",
+      "level": "EGZAKTNO",
+      "depends": [
+        "RADIAL_GATE04_CAPACITY",
+        "NS"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/RADIAL-BUDGET05.md",
+      "claim": "Layer-cake integrated in the cumulative radial capacity dA gives ||S_w||_3^3≤3∫A(|ξ|)|Ŝ_w|²; Betchov yields weighted high stretching bound. No uniform cap needed in derivation."
+    },
+    {
+      "id": "RADIAL_BUDGET05_CONTINUATION",
+      "level": "UVJETNO",
+      "depends": [
+        "RADIAL_BUDGET05_WEIGHTED",
+        "RADIAL_GATE04_RESTART"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/RADIAL-BUDGET05.md",
+      "claim": "Uniform upper bound of signed primitive ∫ L/(G+G_ref) suffices for H1 continuation; L=∫[(2/√6)A−νr²]r²|û|². RADIAL-GATE04 absorption is a special case. Universal bound and RAW08 S_K OPEN."
+    },
+    {
+      "id": "RADIAL_BUDGET05_LOCAL",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "RADIAL_BUDGET05_WEIGHTED"
+      ],
+      "source": "research/navier_stokes/teorija_polja/evidence/RADIAL-BUDGET05/local_summary.json",
+      "claim": "6000 exact rational controls, 9 short full periodic Galerkin RK4 paths, 45 sampled diagnostics. Weighted cap 15.03–18.79% tighter; 15/15 control samples qmax>1 with signed L<0; positive L at lower viscosity retained. No certified continuum convergence."
     }
   ],
   "priority": [

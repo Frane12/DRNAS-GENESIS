@@ -445,3 +445,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 15.12.2026. · [RADIAL-GATE04](RADIAL-GATE04.md) — egzaktni kontinuirani radijalni kapacitet i uvjetni prag istezanja uz sve radijuse; 12000 racionalnih kontrola, 42 radijalno-kutne dijagnostike; arhivski CI registriran, R³ OPEN.
 
 - 15.12.2026. · [RADIAL-GATE04 erratum](RADIAL-GATE04.md#ispravak-15122026--622r-a-lokalni-upareni-replay) — ispravljen digest bez slabljenja provjere, 9 pohranjenih T³ polja / 36 dijagnostika, prostor P_rho razlika 7.01144%, nova CI provjera registrirana za push; R³ OPEN.
+
+- 15.12.2026. · [RADIAL-BUDGET05](RADIAL-BUDGET05.md) — egzaktna ponderirana radijalna ograda, uvjetna potpisana primitiva; 6000 racionalnih kontrola i 45 T3 uzoraka, univerzalni kriterij OTVOREN.

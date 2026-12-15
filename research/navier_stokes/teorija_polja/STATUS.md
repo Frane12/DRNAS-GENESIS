@@ -517,3 +517,7 @@ EXIT-PRODUCT03 CI 49467712150 SUCCESS; log-reviewed 9 Gaussian pairs, zero symbo
 
 ## 15.12.2026. · RADIAL-GATE04 erratum 6.22R-a
 Izvorni run 49476825291 neuspješan zbog transpozicije u očekivanom hashu 128-80 ZIP-a; 3/3 ponovno preuzeta arhiva potvrđene starijim TAIL-GAP01 digestima, CRC 3/3. Lokalni replay 36 redaka uspješan; ista skala P_rho razlika 7.01144% pri prostornom profinjenju nasuprot 0.00105103% pri prepolovljenom dt. Ne zaključivati konvergenciju ili S_K iz repnog kapaciteta. [Nalaz](findings/RADIAL-GATE04.md), [kontrolna točka](evidence/RADIAL-GATE04/checkpoint.json). NS-SAT AUTO 49468801264 aktivan; ne duplicirati. H12, FT31-I, R³ OPEN. Binarni 6.22R-a lokalno, manifest u repozitoriju.
+
+
+## RADIAL-BUDGET05 — 15.12.2026.
+[Izvod](findings/RADIAL-BUDGET05.md): radijalni layer-cake po dA, uvjetno H1 nastavak iz potpisane primitive. 6000 racionalnih kontrola, 45 uzorkovanih dijagnostika, devet kratkih T3 evolucija. 15/15 lokalnih prekoračenja apsorbirano u zbrojenoj ogradi; univerzalna primitiva otvorena. RADIAL-GATE04 popravljeni CI 49485087177 SUCCESS očuvan. Lokalni PDF 6.23R manifest, binarni prijenos nije izveden. Novi CI registriran, provjeriti run ID.

@@ -1,0 +1,38 @@
+name: CORE RADIAL-BUDGET05 | signed weighted radial enstrophy
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'research/navier_stokes/teorija_polja/evidence/RADIAL-BUDGET05/check.py'
+      - '.github/workflows/core-radial-budget05.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: core-radial-budget05
+  cancel-in-progress: false
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  SRC: research/navier_stokes/teorija_polja/evidence/RADIAL-BUDGET05
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install numpy==2.3.5
+      - name: Verify source and reproduce short periodic pilot
+        run: |
+          echo '4b2994a37f13d4e2cd487387d853dbf9c8e96d0ab05c6ce873bedce141304a58  '${SRC}/check.py | sha256sum -c -
+          python -u "$SRC/check.py" "$SRC/result.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: radial-budget05
+          path: research/navier_stokes/teorija_polja/evidence/RADIAL-BUDGET05/result.json
+          if-no-files-found: error
