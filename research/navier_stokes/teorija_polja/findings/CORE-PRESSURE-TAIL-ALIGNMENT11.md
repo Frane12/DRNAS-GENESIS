@@ -1,0 +1,23 @@
+# CORE-PRESSURE-TAIL-ALIGNMENT11 — 16.12.2026
+Exact amplitude split and conditional concentration criterion, continuation ENERGY-CLOCK10 and earlier HARMONIC-COST07 amplitude truncation. No claim of bibliographic novelty, unconditional regularity or independent new geometry. R³ OPEN.
+
+On smooth sufficiently decaying R³ NS prefix, e=|u|²/2, E=∫e, Y=∫|∇u|², Q=∫e², G=∫|∇e|², H=∫e|∇u|²≥G/2, P=∫p u·∇e. For spatially constant time-dependent m≥0 let h=(|u|−m)_+, F=(1−m/|u|)_+² u⊗u (zero at u=0), L=u⊗u−F. Pressure via Riesz transforms p_F+p_L, with respective signed works P_F,P_L. Frobenius |L|≤2m|u|, |F|=h²≤h|u|. Let C_q denote tensor pressure map L^q→L^q bound, C_S homogeneous Sobolev constant for ∥e∥6≤C_S sqrt(G).
+|P_L|≤∥p_L∥4∥u∥4 sqrt(G)≤4 C_4 m sqrt(QG).
+|P_F|≤∥p_F∥_{12/5}∥u∥12 sqrt(G)≤C_{12/5}∥h∥3∥u∥12² sqrt(G)≤2 C_S C_{12/5}∥h∥3 G.
+Define B_F=P_F/G (zero if G=0), C_h=2 C_S C_{12/5}. B_F has viscosity units, and |B_F|≤C_h ∥h∥3. Direct optimization with D≥1.5νG gives for A=log[(Q+Q0)/(2Q0)]:
+A'≤8 C_4² m²/ν + 2(P_F−νG/2)/(Q+Q0).
+Indeed P−D≤P_F−νG/2 +4 C_4 m sqrt(QG)−νG and last two terms ≤4 C_4² m²Q/ν. Signed inequality, not absolute replacement; positive-part variant bounds positive A' as well using [P_F−νG/2]_+. Take m=m0 sqrt(1+Y/Y0), ∫m²≤m0²(T+E0/(νY0)). Therefore only remaining obstruction in this route is unbounded signed cumulative excess ∫(B_F−ν/2)G/(Q+Q0) dt. Sufficient: this integral bounded above uniformly on [0,T), e.g. its positive part integrable, or B_F≤ν/2 eventually. Tail smallness C_h∥h∥3≤ν/2 sufficient but not necessary. Then Q bounded and L∞L4 Serrin continuation on finite T. A finite-energy-only uniform estimate of the tail cannot follow: fixed-E concentration scaling u_lambda=lambda^(3/2)v(lambda x) has Y~lambda², m~lambda, while ∥(|u_lambda|−m)_+∥3~lambda^(1/2)∥v∥3. This is a sequence of different initial states, not blowup.
+
+Exact coupling factorization for v=p_F u, g=∇e, using decaying pressure gauge (mean-zero periodic in numerics): B_F=K_F a_F, K_F=∥v∥2/∥g∥2, a_F=<v,g>/(∥v∥2∥g∥2)∈[-1,1]. It is correlation in L², not pointwise angle. Gauge affects K and a separately, not P_F. For nonzero norms, normalized vectors n_v=v/∥v∥, n_g=g/∥g∥:
+a_F'=<v_t,n_g−a_F n_v>/∥v∥ + <g_t,n_v−a_F n_g>/∥g∥,
+v_t=p_F,t u+p_F u_t, g_t=∇(u·u_t), p_F,t=R_i R_j (F_ij)_t. With b=(1−m/s)_+, s=|u|, F=b²u⊗u, derivative b² is 2b 1_{s>m}(-m'/s+m s_t/s²), zero at s=0; threshold crossing introduces no delta. This gives exact angle evolution, no uniform sign. The geometric gate is K_F a_F≤ν/2 (or signed integrated excess bound), not required decay of tail amplitude. This is a sufficient reduction, not a proof of the gate; earlier frequency split remains valid.
+
+## Executed targeted replay
+Actual N32 strict 2/3 rotational Fourier-Galerkin RK4, ν=.03, dt=.0025, fixed adverse checkpoint from FEEDBACK09 (identical trajectory prefix, not independent experiment), t=0,.0125,.025,.0375,.075. Diagnostics on padded 64³/96³ grids; no new higher-resolution PDE evolution. Pressure from tensor Poisson split (6 symmetric components). Mean-zero pressure, physical L3 tail using box volume (2π)^3, ratios of consistent spatial means. Threshold m=f U0 sqrt(Y/Y0), f=.15,.3,.5, U0=17.1016022913, mean Y0=22.7391793854. This threshold also has finite ∫m² by energy. 30 paired sample/cut diagnostics, max abs pressure-work split defect in spatial means 2.8422e−14, max 64→96 difference in B_F 6.77175e−6; these check arithmetic/quadrature on fixed Galerkin states, not continuum convergence.
+For f=.3 on 96³, columns t, tail_L3, K_F, a_F, B_F:
+0,9.8827203,1.5136797,.02579778,.03904958
+.0125,9.9819209,1.5366976,.02383101,.03662106
+.025,10.0263817,1.5505773,.01255898,.01947367
+.0375,9.9841024,1.5437034,-.00541601,-.00836072
+.075,9.4453383,1.4349219,-.02498120,-.03584608
+Initial to .025 tail increases 1.454%, K_F increases 2.437%, alignment drops ~51.32%; B_F drops ~50.13%, despite stronger raw norm. Both P_F and P_L negative at .0375 and .075 for all cuts, while initial signs both positive. Example geometric loss of alignment, not universal; cutoff and pressure-gauge dependence of factors retained. At .025 B_F still exceeds ν/2 for f=.3, so sufficient gate is not universally satisfied even after full M reversal; at .0375 it holds on sample. No whole-time sign certificate. Local scripts /mnt/data/drnas_pressure_tail11.py and DRNAS_pressure_tail11.json, parent checkpoint and bridge code. No new native workflow/automation. Next: derive control of angle renewal from actual pressure/velocity gradient evolution, test across existing arbitrary fields and refine true spatial evolution; no universal proof.
