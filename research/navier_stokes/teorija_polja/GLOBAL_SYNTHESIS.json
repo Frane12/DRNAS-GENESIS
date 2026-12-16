@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_main": "d1389b01e8a6ca7eca5d331d2e2a59411a5d5ead",
+  "source_main": "6c1dadb0810de26dbb0d77233d8b9c1cc6c68df5",
   "scope": "Dependency inventory, not proof admission; distinct proof routes are not a proof by conjunction",
   "nodes": [
     {
@@ -2429,6 +2429,15 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
       "claim": "12 static T3 panels, scaled square defect 2.85502e-16. Keep large negative square; no continuum assertion. EPSILON27 archive 90 branches, 22266 nodes; 16 transient Q rises, 0 end rises; not independent samples or universal theorem."
+    },
+    {
+      "id": "RECHARGE_CLOSURE10_QUARTIC_PACKET_CENTER",
+      "level": "EGZAKTNO",
+      "depends": [
+        "RECHARGE_CLOSURE10_QUARTIC_DIRECTIONAL_SQUARE"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
+      "claim": "6.42R: nested conditional projection on e and connected superlevel component. A_g-A_c=G_c, M_g-M_c=G_c/(4c); signed work unchanged. Variance-only sufficient target no worse, not established. Same P0."
     }
   ],
   "priority": [
@@ -2778,6 +2787,35 @@
         "max_log_residual": 0.00002203083425267316,
         "continuum_certificates": 0
       }
+    },
+    "campaign_status_642R": {
+      "impulse_response24": {
+        "run": 49648784770,
+        "success": 10,
+        "total": 10
+      },
+      "unified_field25": {
+        "run": 49649696068,
+        "success": 17,
+        "total": 17
+      },
+      "geometric_integrand23": {
+        "run": 49648202110,
+        "success": 11,
+        "total": 14,
+        "active": 3
+      },
+      "event_ledger26": {
+        "run": 49654108754,
+        "success": 10,
+        "total": 12,
+        "active": 2
+      },
+      "epsilon_clock27": {
+        "run": 49660793690,
+        "success": 1,
+        "total": 1
+      }
     }
   },
   "minimal_core_637R": {
@@ -2880,6 +2918,29 @@
       "RECHARGE_CLOSURE10_LOGQ_HIGH_BOUND"
     ],
     "note": "Same P0; equivalence only of high signed block-bound forms up to finite additive constant. Variance-only condition stronger, not necessary. No new independent closure premise. Preserve signed negative squares; no monotonic Q/V. Cubic and quartic routes are alternatives, RAW08 remains scoped.",
+    "global_R3": "OPEN"
+  },
+  "minimal_core_642R": {
+    "exact": [
+      "NS",
+      "ENERGY",
+      "HARMONIC_COST07",
+      "RECHARGE_CLOSURE10_CUBIC_BUDGET"
+    ],
+    "equivalent_reductions": [
+      "RECHARGE_CLOSURE10_ANGULAR_CUTOFF",
+      "RECHARGE_CLOSURE10_SHEAR_REDUCTION",
+      "RECHARGE_CLOSURE10_TERMINAL_CLOCK",
+      "RECHARGE_CLOSURE10_QUARTIC_DIRECTIONAL_SQUARE",
+      "RECHARGE_CLOSURE10_QUARTIC_PACKET_CENTER"
+    ],
+    "alternative_sufficient_routes": [
+      "RECHARGE_CLOSURE10_SHEAR_TEMPORAL_BOUND",
+      "RECHARGE_CLOSURE10_VOLUME_DENSITY",
+      "RECHARGE_CLOSURE10_RECORD_LOG_BOUND",
+      "RECHARGE_CLOSURE10_LOGQ_HIGH_BOUND"
+    ],
+    "note": "Same P0; packet centering is exact reduction of signed quartic expression, not new independent premise. Net work unchanged, retain squares. No temporal bound or global proof.",
     "global_R3": "OPEN"
   }
 }

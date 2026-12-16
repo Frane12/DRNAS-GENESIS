@@ -1676,5 +1676,133 @@
     ],
     "decision": "same P0, retain signed square; no new campaign. Need dynamic time control on same R3 trajectory.",
     "global_R3": "OPEN"
+  },
+  "packet_center_642R": {
+    "date": "2026-12-16",
+    "source_main": "6c1dadb0810de26dbb0d77233d8b9c1cc6c68df5",
+    "scope": "same P0",
+    "packet": {
+      "rational_cases": 10000,
+      "exact_checks": 30000,
+      "violations": 0,
+      "grids": [
+        48,
+        72,
+        96,
+        128
+      ],
+      "A_global_128": 0.0012561769427759145,
+      "A_component_128": 0.0012277047929894341,
+      "P_128": 0.00016860139368742123,
+      "net_128": -0.021111010498955897,
+      "max_orthogonal_defect": 2.31e-17,
+      "contact_128": 4.28e-18,
+      "A_c_relative_change_96_128": 0.0393,
+      "scope": "instantaneous periodic quadrature, no continuum certificate"
+    },
+    "event": {
+      "run": 49654108754,
+      "artifacts": [
+        {
+          "id": 16939734516,
+          "sha256": "60326bd7d5fd49ea940b6ccb7536128ac78b21accd68fdb8d81109265f53b367"
+        },
+        {
+          "id": 16944441849,
+          "sha256": "18fa42429b061e927bdb7b8ebbbc9bb3a4d46e0c68714e79df0ae18a8d341c6b"
+        }
+      ],
+      "crc": true,
+      "nodes": 578,
+      "reached_blocks": 4,
+      "unreached_blocks": 2,
+      "continuum_certificates": 0,
+      "max_fubini_defect": 2.78e-17,
+      "max_log_residual": 0.000002974,
+      "max_energy_residual": 0.000021,
+      "deltaE_64": [
+        1.06030842977,
+        1.28606808674,
+        2.53484242236
+      ],
+      "deltaE_96": [
+        1.05514756127,
+        1.27471585864,
+        2.48519392123
+      ],
+      "Ymax_ratio_96": 11.57681861,
+      "Q_end_ratio_96": 0.7641298783,
+      "E_end_ratio_96": 0.90417288,
+      "scope": "T3 means, correlated grids, interpolated records, no full fields"
+    },
+    "runs": {
+      "impulse_response24": {
+        "run": 49648784770,
+        "success": 10,
+        "total": 10
+      },
+      "unified_field25": {
+        "run": 49649696068,
+        "success": 17,
+        "total": 17
+      },
+      "geometric_integrand23": {
+        "run": 49648202110,
+        "success": 11,
+        "total": 14,
+        "active": 3
+      },
+      "event_ledger26": {
+        "run": 49654108754,
+        "success": 10,
+        "total": 12,
+        "active": 2
+      },
+      "epsilon_clock27": {
+        "run": 49660793690,
+        "success": 1,
+        "total": 1
+      }
+    },
+    "workflow_inventory": 212,
+    "pr433": {
+      "run": 49502512752,
+      "success": 2,
+      "total": 2,
+      "second_72_energy_loss": 0.01110123125,
+      "second_signed_bprime": -0.06923524255,
+      "second_viscous_X_recovery": 0.001517850775,
+      "endpoint_error": 1.47082e-7
+    },
+    "raw08": {
+      "new_q_windows_tested": 0,
+      "new_q_violations": null,
+      "new_continuous_certificates": 0,
+      "previous_ledger_unchanged": true
+    },
+    "pdf": {
+      "version": "6.42R",
+      "pages": 1363,
+      "toc_entries": 518,
+      "attachments": 23,
+      "sha256": "36c6dd237962738356636a35db3cc6bc94bd647f42f2cdcd477f582812272c9e",
+      "parent_sha256": "4d1395ae033e174a5e54334f213b12e88bb5488574c0f406f895ae51c03c1d08",
+      "supplement_sha256": "c2dd472f2b1e10b8217f4ac4d8b4cf41ff503f07d10efcb261d1299e29ad585c",
+      "zip_sha256": "83e0f6e35bc533e38c85ea45caa64404d42feb7308189205c9652d848e9068fe",
+      "verification": "1360 previous page texts, 5 prior raster samples, 517 outlines, 22 prior attachment hashes; 3 new pages raster-equal to visually inspected supplement",
+      "remote_binary_uploaded": false,
+      "zip_entries_sha_verified": 13
+    },
+    "missing": [
+      "full EXIT 2.03/2.22 certificates",
+      "11 Dec plan PDF",
+      "exhaustive historical audit",
+      "full EVENT26 fields",
+      "independent dt refinement",
+      "native direct dispatch",
+      "remote binary transfer"
+    ],
+    "decision": "same P0: signed temporal block bound, no new campaign",
+    "global_R3": "OPEN"
   }
 }
