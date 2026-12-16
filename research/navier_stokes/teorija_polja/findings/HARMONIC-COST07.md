@@ -1051,3 +1051,56 @@ Obje ograde imaju subkritične težine u odnosu na viskozni sat. Skalarni kompat
 ### 5. Izveden lokalni arhivski replay
 
 Ulaz postojeći 6.49R reprodukcijski ZIP SHA256 71446e0e8def0b0065eea899305da5b753314d6db29b915c4d82a898cde4d948, CRC OK, state SHA 37429d436ebacbe3ae735b41b2fbcd2980d0eb4393b4f1844b20eddc8fde6db3. Hold72 PR433, 41 prethodno uzorkovani T³ čvor, ρ=1/16, ν=.0025. Odabran dijagnostički η=1000 u jedinicama periodičkih sredina, ne R³ univerzalni prag. K2/4/8 margin .003125/.0015625/.00078125; interpolacija g kubičnim Hermiteom s PDE nagibima, neovisni kubični splajnovi U,V. Na K2 od t=1.593724523 do 4 trajanje 2.406275477, ∫dθ=.1190841624, ∫χdθ=4.0779507775, log_gain=3.9588731648, rezidual +6.54974e−6. K4 od 3.243708157 do 4 trajanje .7562918432, ∫dθ=.2303721628, ∫χdθ=2.7125588500, log_gain=2.4821847527, rezidual −1.93446e−6. Oba događaja desno cenzurirana, NE izmjereno ukupno trajanje života. K8 nema opaženog praga. Na 41/21/11 čvorova ponderirana interpolirana okupacija ΣK_j T_j=7.83771833/7.83773340/7.83778140; max apsolutni rezidual normaliziranog sata 6.55e−6/1.014e−4/.001322. To je osjetljivost interpolacije, ne evolucijski dt refinement. Ponderirana pozitivna varijacija .04946351815/.04946329240/.04945842656; 1,1,0 interpolirana potpuna udvostručenja margine, ΣN_j/K_j²=.3125 na sve tri dijagnostičke gustoće. Ograda okupacije 944.0154769, periodička gruba ograda varijacije 91.64004696 i broja 101434.9505; valjane formule, vrlo široke, evaluirane FP. Na svih 41 čvorova nema pozitivnog defekta dvije točkaste algebarske ograde (ΣK² F≤2Y/3 i ε≤(1−ρ)F), min V=4.95e−30; nije kontinuumski certifikat. Kritični a_K uz testni a_*=.5: za K2 21 čvor sigurno iznad, 19 ispod, 1 neodlučiv prema granicama 2KF≤A≤sqrt(2FG); K4 0/38/3, K8 0/41/0. Nije evaluacija neizračunate konstante c_ρ iz prethodne leme. Stari fizički E gubitak .02360038692173222. Reprodukcija lifetime.py SHA256 7ed1c4501a26e59bf751573c4a6899f3a39127c59bd57eaad0e15a6a8ff1658c, lifetime.json SHA256 4e792a6d07807902fc42d1f8292835169b3cc2cccd474cd84b993eb66f979f06; poziv python lifetime.py <6.49R zip> <output json>. Nema novih RAW08 prozora, kontinuumskih certifikata, punih 161 stanja ili DNS. Broj kontinuumskih kršenja nepoznat. Ad hoc korisnički nastavak: bez novog native dispatcha, kampanje, PDF verzije, rasporeda ili duplikata satnog izvještaja. P0 ostaje kontrola potpisanog normaliziranog viskoznog sata. R³ OPEN.
+
+
+## 16.12.2026 — RECHARGE-CLOSURE10: fizikalna gustoća energije po m³, prostorni kontrast i cijena trajanja
+
+EGZAKTNO: lokalna nejednakost na ugniježđenim kockama i globalna višeskalna ograda okupacije na R³; NUMERIČKI: replay prethodno spremljenih T³ maksimuma kocki, bez novih evolucija. Isti P0. Baza 38948b135f6cc33a00fd3f7bbd141625a897ca8c. Pri pregledu HEAD caca2434d13a36c49764d140917d627922d289f5, konkurentni rad o impulsu i početnom jetu očuvan. Ne tvrdi se bibliografska novost.
+
+### 1. Dimenzije i egzaktni lokalni sink
+
+Neka rho_f>0 označava konstantnu masenu gustoću (nije spektralni parametar rho). e= rho_f |u|²/2 [J/m³], E_phys=∫e=rho_f E, Y=∫|∇u|². Za fizikalni tlak p_phys, glatko neforsirano nestlačivo NS daje
+
+    ∂t e + div[(e+p_phys)u − ν∇e] = −rho_f ν|∇u|².
+
+Za fiksnu kocku integrirati cijeli potpisani rubni tok; za pomičnu granicu oduzeti e v_boundary iz toka. Tlak može i napajati i prazniti kocku. Važna preciznost: rho_f ν|∇u|² je lokalni sink Laplacian-forme energetskog ledgera. Fizičko ireverzibilno zagrijavanje u Newtonovom fluidu je 2rho_f ν|S|², S=sym∇u, s viskoznim rubnim tokom −2rho_f ν S u; lokalno se dvije bilance razlikuju divergencijom, globalno su jednake uz opadanje ili periodičke rubove. Nije dopušteno lokalnu ogradu |∇u|² bez korekcije proglasiti ogradom 2|S|² (npr. kruta rotacija). U nastavku D_P je Laplacian-form sink.
+
+Za kocku C stranice ℓ unutar roditeljske kocke P stranice 2ℓ, d_c=mean_C e, d_a=mean_(P\C) e, d_p=(d_c+7d_a)/8. D_P=rho_f ν∫_P |∇u|². Postavi w=sqrt(e). Slabo lančano pravilo daje |∇w|²≤rho_f |∇u|²/2; Cauchy daje ∫_P w≤ℓ³(sqrt(d_c)+7sqrt(d_a)). Stoga ∫_P (w−mean_P w)²≥(7/8)ℓ³(sqrt(d_c)−sqrt(d_a))². Neumannova Poincareova konstanta na kocki stranice 2ℓ je 4ℓ²/π². Kombiniranjem:
+
+    D_P ≥ (7π²/16)νℓ(sqrt(d_c)−sqrt(d_a))²,
+    D_P/|P| ≥ (7π²/128)ν ℓ^(−2)(sqrt(d_c)−sqrt(d_a))².
+
+Jedinice su W i W/m³. Vrijedi za svaki položaj djeteta unutar roditelja i u svakom trenutku; nema pretpostavke zajedničkog centra. Ovo nije donja ograda NETO promjene E_P jer rubni tok može nadoknaditi sink. Kada d_c≥4d_p, onda d_a≤d_c/7, pa D_P≥g4 ν ℓ d_c, g4=(7π²/16)(1−1/sqrt(7))²≈1.67073735. Ako dodatno d_c≥η rho_f ν²/ℓ² tijekom intervala trajanja Δt, onda
+
+    ∫ D_P dt ≥ g4 η rho_f ν³ Δt/ℓ
+             = g4 η rho_f ν² ℓ θ, θ=νΔt/ℓ².
+
+Za parove prostor-vrijeme s disjunktnim roditeljima u svakom vremenu troškove smijemo zbrojiti i usporediti s E_phys(s)−E_phys(t). Kod ugniježđenih ili preklapajućih roditelja ne zbrajati istu disipaciju, osim uz eksplicitnu kontrolu multiplicitetom. θ nije dokazano uniformno odozdo za svaki prijelaz. Pri polovljenju ℓ, ista E_C daje osam puta veću gustoću; kritični d_c∼ℓ^(−2) daje četiri puta veću gustoću i upola manji E_C. Čak i fiksno pozitivan θ dopušta sumabilni trošak ∼ℓ; ovo samo po sebi ne zatvara P0.
+
+### 2. Višeskalni budžet stvarne prostorne gustoće bez prebrojavanja energije
+
+Na R³, neka K_j=2^j K0, ℓ_j=K_j^(−1) i d_j(t)=sup_x mean_(x+[0,ℓ_j]^3) e(x,t). Definiraj M_j=d_j ℓ_j³/rho_f. Za disjunktne Fourierove ljuske u_i s K_(i−1)≤|ξ|<K_i, i∈Z, y_i=||∇u_i||₂², Σy_i=Y. Unitarnom Fourierovom normalizacijom C_F=(2π)^(-3/2)sqrt(4π/3). Za bilo koju kocku stranice ℓ_j, Minkowski i Parseval/Cauchy daju
+
+    K_j sqrt(2M_j) ≤ Σ_(i≤j) 2C_F 2^(-(j−i)/2) sqrt(y_i)
+                       + Σ_(i>j) 2^(1−(i−j)) sqrt(y_i).
+
+Za i≤j koristimo ||u_i||∞≤C_F K_i^(3/2)||u_i||₂ i volumen kocke; za i>j globalni ||u_i||₂≤2sqrt(y_i)/K_i. Granica konačnih Fourierovih zbrojeva valjana je u L² za svaku kocku, a desna strana konvergira po Cauchyju. Supremum lokacije ne ovisi o izboru ljuske; ne pretpostavljamo isto središte kroz skale ili vrijeme. Diskretna Youngova nejednakost i geometrijski kernel daju
+
+    Σ_(j∈Z) K_j² M_j ≤ C_d Y,
+    C_d = (1/2)[2 C_F/(1−2^(-1/2)) + 2]^2 ≈ 4.16839635224.
+
+Ekvivalentno Σ_j ℓ_j d_j ≤ C_d rho_f Y. Ovdje zbroj nije zbroj kinetičkih zaliha nego dokazano kontroliran ponderirani funkcional. Tonelli i E_phys′=−rho_f νY:
+
+    ∫_s^t Σ_j ℓ_j d_j(τ) dτ ≤ (C_d/ν)[E_phys(s)−E_phys(t)].
+
+Za fizički kritični prag d_j≥η rho_f ν²/ℓ_j², neka T_j bude ukupna mjera takvih vremena. Tada Σ_j T_j/ℓ_j ≤ C_d [E_phys(s)−E_phys(t)]/(η rho_f ν³). To je prostorna inačica prethodne spektralne okupacije, bez pretpostavke da spektralni rep živi u volumenu ℓ³. Dimenzije: Σ ℓ d je J/m², vremenski integral J s/m². Vrijedi za glatki opadajući NS, točkasti korak već za H¹. Nije ograda Σ νT_j/ℓ_j²; geometrijski niz vremena ∼ℓ_j²/ν ostaje kompatibilan. R³ konstantu NE prenositi na periodičke sredine.
+
+### 3. Stvarni arhivski diskretni replay
+
+Ponovno otvoreni lokalni reprodukcijski ZIP-ovi 6.43R i 6.44R, 6 unutarnjih ZIP-ova GEOMETRIC23-vortex64/96/128 i EVENT26-TG64/96/128; CRC svih 8 ZIP-ova provjeren. Izvorni workflowovi pročitani na commitovima 91e23c9b2234c6fb9e44086492164bc95088fa16 i d1f9c4c023ed8e9632ac1bc0be2a0385ccb162f0: blocks(a,b) koristi ugniježđene fiksne 4/8/16 kocke po osi, energija je zbroj čvorova puta dx³, E i Y prostorne sredine. Arhiv sadrži 7 grana (4 vortex, 3 TG obrat), 2023 vremenska čvora, ne 7 neovisnih početnih stanja. Nema punih koeficijenata ili lokacija odabranih maksimuma.
+
+Na diskretnoj kocki djeteta s b=N/m točaka po osi i roditelju 2b točaka, diskretna Neumannova prva nenulta svojstvena vrijednost za rubno slobodni graf je λ_d=4sin²(π/(4b))/dx². Isti dokaz varijance i nejednakost za razliku normi daju diskretnu ogradu (7/4)ν λ_d ℓ³(sqrt(d_c)−sqrt(d_a))² u jedinicama kinematičke energije. Globalni periodički nearest-neighbor kvadrat razlika ≤ V_box Y spektrom (|exp(ik dx)−1|/dx≤|k|). Zato se diskretna lokalna donja ograda može usporediti s GLOBALNIM ν V_box Y, ne s nepohranjenim lokalnim spektrom. Odabrati dijete s najvećim d_c, koristiti d_a≤(8d_p,max−d_c)/7 i pozitivni dio razlike korijena. Maksimumi roditelja i djeteta nisu nužno na istom mjestu; ovo je konzervativna ograda, ne rekonstruirana stvarna okolina. Uzimamo max dviju ograda, ne zbroj.
+
+4046 skala-čvor provjera, 0 prekoračenja diskretne ograde prema GLOBALNOM sinku uz toleranciju 1e−10 max(1,global), 0 defekata ugniježđenosti d_parent,max≤d_child,max≤8d_parent,max. Maks. apsolutni defekt konzistencije E_cell=d_cell ℓ³ i ukupne E=V_box E_mean 1.09139e−11, Simpson globalni energetски rezidual max 4.34033e−7 (kinematički integrali T³). Integrali max diskretne ograde (Simpson, ne kontinuumski certifikat): vortex+ N128 .06394512477, globalni gubitak 62.16218424; 145/73 čvora .06394809899/.06393734154; TG reverse N128 .20792492759, globalni gubitak 1844.02510907. Maks udio ograde u globalnom trenutnom sinku preko svih 7 grana .003892496. Ograda je vrlo konzervativna. Na N128 vortex+ za ℓ=π/8 max gustoća 239.4260085→127.9629101 (−46.5543%), donja ograda prosječne snage po roditeljskom volumenu 1.87209254→.74131372 (−60.4019%). TG reverse N128 na istom ℓ: 315.43609→259.60304, ograda .63686777→.61718455; najveća gustoća na gruboj ℓ=π/2 istodobno raste 98.73883→114.13097. Nema univerzalnog monotoničnog smirivanja svih kocki. Maks omjer d_child,max/d_parent,max 2.389211; nijedan uzorkovani omjer maksimuma nije ≥4 (ne zaključivati da nijedan pojedinačni roditelj/dijete nema omjer ≥4). Nije test R³, stvarni kontinualni prostorni integrali kocki nisu certificirani. Simulacijske kinematičke jedinice, ne J/m³ ili W/m³ bez skale brzine, duljine, vremena i rho_f.
+
+Lokalni reproducibilni kod density_audit.py SHA256 dab7a26365359673822153a715a054e52a5f6dba617fe3a0fa79cfe395335fa8; density_audit.json SHA256 26c454e6bcafab449504f82118c8457e6c3a20bb71dacd1fb911c83ff97045ad. Izvorni ZIP i JSON hashovi u rezultatu. Ne tvrdi se udaljeni binarni prijenos. Nema novih DNS, RAW08 prozora, kontinuumskih certifikata, rasporeda ili duplikata e-maila. Daljnji P0: kontrolirati potpisani lokalni dotok (tlak + advekcija + viskozni transport) u istim prostor-vremenskim kockama i trajanje kontrasta u kvadratnom viskoznom satu, ne zamijeniti E_C s d_c. Global R³ OPEN.
