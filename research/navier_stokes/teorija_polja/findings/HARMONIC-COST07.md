@@ -1771,3 +1771,50 @@ Ovdje o(1) čine početna zaliha i dokazano vanjsko trijadno gašenje; ne dijeli
 ### 4. Stvarno izveden numerički audit
 
 Lokalni /mnt/data/drnas_triad_corridor/audit.py SHA256 eb81e9c3237ed820d1fa9812dda01e7b94593d4818ade16ec8ddd7706cb01cdf, audit.json SHA256 fb5c458ff814124d86ce5cf67e4741245be792b5add17e2b28fc1982e2520c0f. Ponovno generirani statički TG i localized curl ± polinomi prethodnih provjera; N40, T³ side 2π, rho_f=1, ulazni kubični band≤8, produkt≤16<20. Periodički fizički integrali u normaliziranim simulacijskim jedinicama, C_F,T=sqrt(27/(2π)^3) iz broja cjelobrojnih modova za K_i≥1. Dvije geometrije, 3 stanja uključujući obrat predznaka, 4 disjunktne radijalne ljuske gornjih K=2,4,8,16, šest rezova K2..64. Izravno iz spektralnih trilinearnih termina, neovisna rekonstrukcija punog i high-only RHS. Prvi lokalni pokušaj imao pogrešan znak u kodu za simetrizaciju već potpisanih termina; assertion otkrio defekt, ispravljen u zbroj t+t^T pri grupiranju, ponovljeni test uspješan. 159 usporedbi (81 vanjski rez, 78 ponderirani amplitudni bound). Max aps. defekt rastava 2.3758773e−14, neponderirana antisimetrija 7.1054274e−15, max grupni omjer prema ogradi 9.7929812e−6, max vanjski omjer 3.6369661e−7, max ponderirani amplitudni omjer 6.4862812e−8; numerički ostatak zabranjenih grupa 1.0935041e−19. Nula opaženih prekoračenja testiranih konačnih ograda nakon korekcije. Ograde vrlo konzervativne. Nema novih PDE evolucija, vremenske provjere R_J, kontinuumskih certifikata niti dokaza asimptotskog ponašanja beskonačnog spektralnog repa. Ne poistovjetiti numeričku provjeru četiri ljuske s dokazom koridora. Nema dupliciranja CI/recovery kampanje, promjene rasporeda ili nove kumulativne PDF verzije u ovom koraku. Sljedeći P0: iz sirovog NS operatora izvesti kontrolu disipacijski ponderirane amplitude ili jače potpisano poništenje unutar preostalog koridora, ne ponavljati eliminaciju već zatvorenih vanjskih pojaseva.
+
+
+## 16.12.2026 · 6.52R — potpisani rekordni budžet srednje svojstvene vrijednosti
+
+EGZAKTNO na glatkom dovoljno opadajućem neforsiranom nestlačivom R³ NS prefiksu, ν>0; UVJETNO nastavak; NUMERIČKI T³ replay. Isti P0, ne nova neovisna grana. Base main 092d28b9ca4f91c8f42f9ee1ceba1453b958113e (polinomni trijadni koridor), paralelni 3d87e0b i ac85f8c očuvani. Poznati Betchov identitet i literatura kriterija srednje svojstvene vrijednosti (Miller, ARMA 235 (2020), 99–139, DOI 10.1007/s00205-019-01419-z); ne tvrdi se bibliografska novost.
+
+### 1. Egzaktni globalni geometrijski izvor
+
+E=||u||₂²/2 (energija po konstantnoj masenoj gustoći), Y=||∇u||₂²=||ω||₂², X=||Δu||₂², P=∫ω·Sω, S=(∇u+∇uᵀ)/2. E′=−νY, Y′=2P−2νX. Sve norme su fizički prostorni integrali, ne periodičke sredine. Ω=(∇u−∇uᵀ)/2, Ω²=(ω⊗ω−|ω|²I)/4. Integracijom po dijelovima i div u=0, ∫tr((∇u)³)=0; razvijanjem tr(S+Ω)³=tr(S³)+3tr(SΩ²) i tr(S³)=3det S, slijedi P=−4∫det S. Također ||S||₂²=Y/2, ||∇S||₂²=X/2. Ovo nije točkasta jednakost vrtložne produkcije i determinante.
+
+Za λ₁≤λ₂≤λ₃, zbroj nula, β=−2det S/|S|² (0 ako S=0). β=λ₂·2(−λ₁λ₃)/|S|², |β|≤|λ₂|. Egzaktno Y′+2νX=4∫β|S|². Planarna kontrola diag(−a,0,a): β=0; diag(−2a,a,a), a>0: β=2a/3; obrat S→−S mijenja predznak. Lokalne algebarske kontrole, ne R³ putanje. Velika kompresija sama nije dokaz rasta enstrofije.
+
+### 2. Integrabilni rez i kritična apsorpcija
+
+Fiksni ℓ₀>0 iz početnih podataka, L=Y/(νℓ₀), ∫L dt≤E(s)/(ν²ℓ₀) iz E′. q=(β−L)₊; β=min(β,L)+q. Potpisani niski rad ≤2LY, visoki 4∫q|S|². Volumen potpore q≤Y/(2L²) za Y>0; Y=0 daje nulto opadajuće polje. Neka C_S bude valjana homogena Soboljevljeva konstanta na R³, ||S||₆≤C_S||∇S||₂. Ako ||q||₃/₂≤ν/(2C_S²), visoki rad≤νX. Inače definiraj g=2∫q|S|²/(||q||₂ Y^(1/4) X^(3/4)), ili 0 pri nultom nazivniku. Hölder i interpolacija daju 0≤g≤C_S^(3/2), jer ||S||₄²≤C_S^(3/2)Y^(1/4)X^(3/4)/2. Visoki rad=2g||q||₂Y^(1/4)X^(3/4). Young a x^(3/4)≤νx+27a⁴/(256ν³) daje
+
+    Y′+νX ≤ [2L+(27/(16ν³)) g⁴||q||₂⁴ 1_bad]Y,
+    bad={||q||₃/₂>ν/(2C_S²)}.
+
+Dimenzije β,L s⁻¹, ||q||₃/₂ kao ν, g bezdimenzijski. Ne primjenjivati R³ konstantu na T³ sredine. Mala kritična norma se apsorbira, ne pretpostavlja se da je univerzalno mala.
+
+### 3. Ista meta energetskog bankrota, sada iz srednje svojstvene vrijednosti
+
+R(t)=g⁴||q||₂⁴ 1_bad/Y. Za b=(P−νX)/Y² slijedi b≤1/(νℓ₀)+27 R/(32ν³). Integracijom log Y bez resetiranja privremenih padova preko prvih dostizanja τ(r),τ(2r), r=log(Y/Y(s)) na rekordima, dμ=−dE=νYdt, D(r)=μ([τ(r),τ(2r)]),
+
+    r ≤ 2E(s)/(ν²ℓ₀)+(27/(16ν⁴))∫_[τ(r),τ(2r)] R dμ,
+    D(r) ≥ (16ν⁴/27)[r−2E(s)/(ν²ℓ₀)]₊/R̄_r,
+
+gdje je R̄_r disipacijski ponderirani prosjek R, kad su D,R̄_r pozitivni. Ako R̄_r=0 i r>2E(s)/(ν²ℓ₀), blok je nemoguć. R ima dimenziju Y. Ako R̄_r≤Cr na neograničenom nizu dosegnutih blokova s uniformnim C, D(r) ne može težiti nuli, suprotno konačnom E pri hipotetskom konačnom H¹ slomu. Alternativno je dovoljna ∫_r^{2r}R(τ(z))dz≤C′r² jer tada J(r)≤C″r² i postojeći rekordni Cauchy. Ovo su UVJETNE alternative istog P0, ne nove obavezne neovisne premise. Hipotetski slom zahtijeva R̄_r/r→∞. Iz E′ to ne slijedi jer kontrolira ∫Y, ne R. Nema globalnog dokaza.
+
+### 4. RAW08 geometrijski audit
+
+Na repu P_{≥K/2}, v↦(√m v,√(1−m)v) je izometrija. Toplinski faktor radijalno opada, m raste, pa q toplinski evoluiranog v ne raste (negativna kovarijanca). Cauchy po komponentama daje kut ≥arcsin√r−arcsin√ρ. Za finalni v i toplinsku početnu sliku z, minimiziranje ||v−z||² po ||z|| daje donju ogradu 2B(t)sin² tog kuta; ako z=0 vrijedi trivijalno. Duhamel/Cauchy u vremenu daje ||Q||²≤(2ν)⁻¹∫||A||² (∫ |ξ|² exp(−2ν(t−τ)|ξ|²)dτ≤1/(2ν)). Stresni integral nije disipirana kinetička energija. Egzaktno na glatkom prefiksu; endpoint replay samo kontrola geometrije.
+
+### 5. Stvarno izveden replay 64³/96³ i saldo
+
+Ulazi postojeći TG Re960, ν=.015, 4 stanja po mreži na indeksima 0,164,238,288; SHA256/CRC provjereni 16971649183/16982212996; audit metadata 16982667320. Fourierovi polinomi b=21/31, N>3b za globalne kubične projekcijske identitete. Eigenvalue clipping kvadratura nije polinomna/certificirana. 1479/2105 koraka, N/dt nisu zasebno kontrolirani. Ista putanja, ne dva neovisna ulaza. T³ sredine, bez SI kalibracije.
+
+8 stanja: max Betchov aps. defekt 1.4552e−11, rel. 4.3846e−16; max Y′ defekt 1.4552e−11; 24 odrezana panela, max split 2.9104e−11, nema opaženih prekoračenja niskog rada i volumena na mreži. Odabir L=c sqrt(Y0_mean/2) Y_mean/Y0_mean, c=.25,1,4. c=.25 na 96³: udio visokog rada u potpisanom 2P 17.36%,16.00%,3.94%,1.79%; aktivni volumen 1.72%,2.97%,.483%,.115%. c=1,4 bez aktivnih čvorova. Ne dokazuje vremensko iščezavanje niti R³ prag. Završno 96³ vs 64³ Y +2.11%, P +24.58%, X +54.21%; viši gradijenti nisu konvergirani.
+
+RAW08: 30 susjednih endpoint usporedbi (4 neodređena q zbog gotovo praznog početnog repa); 2 opažena prijelaza K=2 na istoj putanji u dvije mreže. 96³ q .02742514→.28423191, B 77.99177→76.15754, F 2.138935→21.646403, ΔE=1.83423162, νK²Δt=.00845489, ||Q||²=89.16554≥10.90860. 64³ omjer 8.1751, 96³ 8.1739. Nula opaženih kršenja dviju endpoint ograda; svih 30 unutarnjih intervala necertificirano. S_K i kontinuumski broj kršenja nepoznati. Endpoint (Z(t)−e^−λΔt Z(s))/max(B endpoints)=.2513059 uključuje Z<0 početak i nije pozitivni izlet; ne uspoređivati s uvjetnim .116333 pragom. Dvotočkasti Pρ trapez .2046051, defekt −.0467008.
+
+96³ endpoint ΔE=7.48017065; disjunktni pojasevi [0,2),[2,4),[4,8),[8,∞): trapez neto J −41.27784/5.91662/21.00598/14.35524, D .97453/1.30358/2.10515/3.75804. Max trenutna antisimetrija 5.68434e−14 i split 4.26326e−14; globalni vremenski rezidual .66113 (8.84% endpoint gubitka), max pojasni 14.57873: nedovoljno uzoraka za pouzdani vremenski saldo. Bruto parni prijenosi u lokalnom audit.json. Ne zbrajati ugniježđene repove. PR433 60/72 izlazni ZIP CRC/SHA ponovno provjereni: 4 prozora, max suma B′ 4.16334e−17 i endpoint 1.47082e−7, drugi 72³ ΔE=.01110123, pozitivni 2ν²W/Y² integral .001517850775; ostaje projekcijski ostatak .00547272565. PR otvoren, ne spajati konflikt.
+
+INCREMENT39 49766635926 i SHELL43 49769451844 oba 2/2 uspješna, ista polja, ne nove evolucije. SHELL43 max split 5.68434e−14; 96³ završni K8 unweighted recharge 157.58105, diss 63.98113, net +93.59992: ne tvrditi da sva napajanja pobjeđuje viskoznost. 128³ CHECKPOINT37 49744630872 aktivan pri pregledu, 96 recovery 49753901034 uspješan. 30 recentnih runova pregledano; workflow list endpoint odbijen, GitHub direktorij i raniji indeks djelomični; nema novog native NHC/SAT dispatcha. Izvorni 2.6 dokumenti (oba) pregledani odabrani isječci; stari EXIT primarni certifikati nisu pronađeni, plan 11.12 nije ponovno lociran, FT31-I nije u cijelosti auditiran.
+
+Reprodukcija: lokalni audit.py SHA256 53f3aef9b6534230428a098714fb090b9a581c51e8199419f93ed6e657eddfd1, audit.json 34f6b1d936aea3c77c17df421e5806dfb2e3adc9a8c25b5b12276a9d955b7fef. Ulazni ZIP 64³ f58a141d1f119a49856475f808941043a99b2b7428c3e1515475a20278c0b253, 96³ 4f4204e68e086dbb80a9661bf94a71a706491235cfa020045ecbc1960774f739; NPZ 1e0c20d5eb209173ff98b1e2b1abdccec577241ac0bb5197ab9d02eec074aac8 / a44e16547e3a86e34878cc180cf9fc264c1d11c910420dbfe36642a8f06aa6ab. Lokalni nasljednik 6.52R i reprodukcijski ZIP, binarni transfer nije izvršen. Prioritet: iz dinamike kontrolirati R̄_r/r ili postojeći signed corridor liminf na istoj R³ putanji, bez novih neovisnih grana. Global R³ OPEN.

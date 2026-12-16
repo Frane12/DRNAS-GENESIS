@@ -2645,6 +2645,45 @@
       ],
       "source": "research/navier_stokes/teorija_polja/evidence/HARMONIC-COST07/closure10_checkpoint.json",
       "claim": "Two authenticated N16 T3 smoke states at 32/48 padded evaluation. 64 split checks; max split 1.611e-17, commutator 2.168e-18. PR433 output ledger checked on four windows; no continuum certificate."
+    },
+    {
+      "id": "RECHARGE_CLOSURE10_DETERMINANT_CLIP",
+      "level": "EGZAKTNO",
+      "depends": [
+        "NS",
+        "ENERGY"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
+      "claim": "Betchov P=-4 integral det S; beta=-2det S/|S|² has |beta|<=|lambda2|. L=Y/(nu*l0) time integrable; critical clipped q=(beta-L)+ small L3/2 absorbed, else signed effective g gives Y'+nu X <= [2L+27g^4||q||2^4/(16nu^3)]Y."
+    },
+    {
+      "id": "RECHARGE_CLOSURE10_DETERMINANT_RECORD_GATE",
+      "level": "UVJETNO",
+      "depends": [
+        "RECHARGE_CLOSURE10_DETERMINANT_CLIP",
+        "HARMONIC_COST07"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
+      "claim": "R=g^4||q||2^4 1_bad/Y. D(r)Rbar_r >= (16nu^4/27)[r-2E(s)/(nu²*l0)]_+. Sufficient Rbar_r<=Cr on unbounded reached record blocks, or integral record R<=Cr²; same P0 alternative."
+    },
+    {
+      "id": "RECHARGE_CLOSURE10_DETERMINANT_RECORD_BOUND",
+      "level": "OTVORENO",
+      "depends": [
+        "RECHARGE_CLOSURE10_DETERMINANT_RECORD_GATE"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
+      "claim": "Prove universal upper bound Rbar_r/r on some unbounded sequence, or existing signed high-only/corridor gate; not implied by E'."
+    },
+    {
+      "id": "RECHARGE_CLOSURE10_STRAIN_REPLAY",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "RECHARGE_CLOSURE10_DETERMINANT_CLIP",
+        "ENERGY"
+      ],
+      "source": "research/navier_stokes/teorija_polja/evidence/HARMONIC-COST07/closure10_checkpoint.json",
+      "claim": "Authenticated TG64/96 four checkpoints each. Betchov max absolute 1.4552e-11; 24 clipping panels; 2 endpoint angle checks on same path, no continuum certification; temporal residual large, higher derivatives not converged."
     }
   ],
   "priority": [
@@ -3545,5 +3584,62 @@
       "RECHARGE_CLOSURE10_FIXED_SLOW_FLUX"
     ],
     "next_p0": "RECHARGE_CLOSURE10_HHH_BOUND"
+  },
+  "minimal_core_652R": {
+    "exact": [
+      "NS",
+      "ENERGY",
+      "HARMONIC_COST07",
+      "RECHARGE_CLOSURE10_CUBIC_BUDGET",
+      "RECHARGE_CLOSURE10_SLOW_NET_SUBROOT",
+      "RECHARGE_CLOSURE10_DETERMINANT_CLIP"
+    ],
+    "equivalent_reductions": [
+      "RECHARGE_CLOSURE10_ANGULAR_CUTOFF",
+      "RECHARGE_CLOSURE10_SHEAR_REDUCTION",
+      "RECHARGE_CLOSURE10_TERMINAL_CLOCK",
+      "RECHARGE_CLOSURE10_QUARTIC_DIRECTIONAL_SQUARE",
+      "RECHARGE_CLOSURE10_QUARTIC_PACKET_CENTER"
+    ],
+    "alternative_sufficient_routes": [
+      "RECHARGE_CLOSURE10_SHEAR_TEMPORAL_BOUND",
+      "RECHARGE_CLOSURE10_VOLUME_DENSITY",
+      "RECHARGE_CLOSURE10_RECORD_LOG_BOUND",
+      "RECHARGE_CLOSURE10_LOGQ_HIGH_BOUND",
+      "RECHARGE_CLOSURE10_FIXED_TEST_TAIL_BOUND",
+      "RECHARGE_CLOSURE10_IMPLICIT_TEST_TAIL_BOUND",
+      "RECHARGE_CLOSURE10_NET_HIGH_BOUND",
+      "RECHARGE_CLOSURE10_SHELL_LIMINF",
+      "RECHARGE_CLOSURE10_HHH_GATE",
+      "RECHARGE_CLOSURE10_DETERMINANT_RECORD_GATE"
+    ],
+    "note": "Same P0, no new independent proof premise. Known Betchov/middle eigenvalue identity connected to record cost; signed corridor alternative preserved. R3 OPEN.",
+    "global_R3": "OPEN",
+    "validation": [
+      "RECHARGE_CLOSURE10_MASK_CONTACT",
+      "RECHARGE_CLOSURE10_SLOW_HIGH32_DT64",
+      "RECHARGE_CLOSURE10_CLIPPED_PROJECTION",
+      "RECHARGE_CLOSURE10_SLOW_HIGH32_TG96_ABC64",
+      "RECHARGE_CLOSURE10_ALIAS_QUADRATURE",
+      "RECHARGE_CLOSURE10_SLOW_HIGH32_FINAL",
+      "RECHARGE_CLOSURE10_DENSITY_PRESSURE_REPLAY",
+      "RECHARGE_CLOSURE10_SMOKE_REPLAY",
+      "RECHARGE_CLOSURE10_STRAIN_REPLAY"
+    ],
+    "source_main": "092d28b9ca4f91c8f42f9ee1ceba1453b958113e",
+    "validation_update": "Local pressure reduction within P0; remote work bounded on critical-density band at fixed multiple of l; static R3 and old T3 sample audit only.",
+    "parallel_review": [
+      "CORE-PHASE-LATTICE35-AUDIT",
+      "CORE-TRANSFER-PHASE-P0-BRIDGE",
+      "CORE-SPATIAL-TRANSFER-DENSITY-P0-AUDIT"
+    ],
+    "ledger_ref": "evidence/HARMONIC-COST07/closure10_checkpoint.json#strain_record_652R",
+    "auxiliary": [
+      "RECHARGE_CLOSURE10_TENT_CONTRAST",
+      "RECHARGE_CLOSURE10_REMOTE_DENSITY_ABSORPTION",
+      "RECHARGE_CLOSURE10_DENSITY_LIFETIME_BOUND",
+      "RECHARGE_CLOSURE10_FIXED_SLOW_FLUX"
+    ],
+    "next_p0": "RECHARGE_CLOSURE10_DETERMINANT_RECORD_BOUND"
   }
 }
