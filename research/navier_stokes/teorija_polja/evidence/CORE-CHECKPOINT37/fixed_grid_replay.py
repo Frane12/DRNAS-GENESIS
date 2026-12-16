@@ -29,7 +29,7 @@ g=initialize(N)
 u=np.zeros_like(g["u"])
 ix=ks%N
 u[:,ix[:,None,None],ix[None,:,None],ix[None,None,:]]=block
-K=g["K"]; K2=g["K2"]; mask=g["mask"]; b=int(np.max(abs(K[:,mask])))
+K=g["K"]; K2=g["K2"]; mask=g["mask"]; b=int(round(float(np.max(abs(K[:,mask])))))
 rhs=g["rhs"]; proj=g["proj"]; inv=g["inv"]; peak=g["peak"]
 for key in ("u","w","X","Y","Z","radius","a2","spe","speed"):
     g.pop(key,None)
@@ -72,7 +72,7 @@ def measure(v,n,m,cutoff):
     qidx=kcompact%n; zidx=np.arange(b+1)
     def ft(x):return np.fft.rfftn(x,norm="forward")
     def it(x):return np.fft.irfftn(x,s=(n,n,n),axes=(0,1,2),norm="forward")
-    k=np.fft.fftfreq(n)*n; kz=np.fft.rfftfreq(n)*n
+    k=np.rint(np.fft.fftfreq(n)*n); kz=np.rint(np.fft.rfftfreq(n)*n)
     kx=k[:,None,None]; ky=k[None,:,None]; kz=kz[None,None,:]
     kv=(kx,ky,kz)
     k2=kx*kx+ky*ky+kz*kz
