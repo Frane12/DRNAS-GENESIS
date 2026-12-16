@@ -2476,6 +2476,27 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
       "claim": "D(L)≥c_* L exp(3L/2−2 B_*(L)); sufficient B_*≤3L/4+.5 log L+C is OPEN. Full signed budgets differ by at most a constant; no new premise."
+    },
+    {
+      "id": "RECHARGE_CLOSURE10_SLOW_NET_SUBROOT",
+      "level": "EGZAKTNO",
+      "depends": [
+        "RECHARGE_CLOSURE10_LOGQ_HIGH_REDUCTION",
+        "RECHARGE_CLOSURE10_FIXED_TEST_TAIL",
+        "RECHARGE_CLOSURE10_IMPLICIT_TEST_TAIL"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
+      "claim": "6.45R: signed and absolute slow work bounded by C sqrt(M Dg)+C, M integrable by energy; on hypothetical finite H1 blowup if Dg diverges, slow action o(sqrt(Dg)) by prefix/tail splitting, else O(1). Net high budgets of GAP31/implicit tests inherit this gap; absorbed B_hi adds theta Dg separately."
+    },
+    {
+      "id": "RECHARGE_CLOSURE10_NET_HIGH_BOUND",
+      "level": "UVJETNO",
+      "depends": [
+        "RECHARGE_CLOSURE10_SLOW_NET_SUBROOT",
+        "RECHARGE_CLOSURE10_RECORD_LOG"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
+      "claim": "H_net + C_m sqrt(M Dg) ≤ 3L/4+.5 log L+C along unbounded reached record blocks suffices; still OPEN. If Dg=O(log²L) then a strict logarithmic margin suffices; if Dg=O(L²), a strict linear margin suffices. Alternative same P0, not independent closure premise."
     }
   ],
   "priority": [
@@ -3085,6 +3106,33 @@
       "RECHARGE_CLOSURE10_IMPLICIT_TEST_TAIL_BOUND"
     ],
     "note": "Same P0; implicit Q_a=aE gives alternate test with no explicit movement cost but weaker viscosity; preserve fixed, ADAPTIVE30 and GAP31. Compare slow/high signed ledgers. No global proof.",
+    "global_R3": "OPEN"
+  },
+  "minimal_core_645R": {
+    "exact": [
+      "NS",
+      "ENERGY",
+      "HARMONIC_COST07",
+      "RECHARGE_CLOSURE10_CUBIC_BUDGET",
+      "RECHARGE_CLOSURE10_SLOW_NET_SUBROOT"
+    ],
+    "equivalent_reductions": [
+      "RECHARGE_CLOSURE10_ANGULAR_CUTOFF",
+      "RECHARGE_CLOSURE10_SHEAR_REDUCTION",
+      "RECHARGE_CLOSURE10_TERMINAL_CLOCK",
+      "RECHARGE_CLOSURE10_QUARTIC_DIRECTIONAL_SQUARE",
+      "RECHARGE_CLOSURE10_QUARTIC_PACKET_CENTER"
+    ],
+    "alternative_sufficient_routes": [
+      "RECHARGE_CLOSURE10_SHEAR_TEMPORAL_BOUND",
+      "RECHARGE_CLOSURE10_VOLUME_DENSITY",
+      "RECHARGE_CLOSURE10_RECORD_LOG_BOUND",
+      "RECHARGE_CLOSURE10_LOGQ_HIGH_BOUND",
+      "RECHARGE_CLOSURE10_FIXED_TEST_TAIL_BOUND",
+      "RECHARGE_CLOSURE10_IMPLICIT_TEST_TAIL_BOUND",
+      "RECHARGE_CLOSURE10_NET_HIGH_BOUND"
+    ],
+    "note": "Same P0. No new functional; compare full-viscosity net high budgets and retain theta term for absorbed variants. Slow action may diverge, sub-root control only. Global R3 OPEN.",
     "global_R3": "OPEN"
   }
 }
