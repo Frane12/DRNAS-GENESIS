@@ -1,0 +1,76 @@
+name: NEMESIS OpenAI NS audit 01
+on:
+  push:
+    branches: [research/nemesis-openai-ns-audit01]
+    paths: ['.github/workflows/nemesis-openai-ns-audit01.yml']
+permissions:
+  contents: read
+jobs:
+  exact-obligations:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r runtime/requirements.txt
+      - name: Run native DRNAS CORE with NEMESIS and NHC
+        shell: bash
+        run: |
+          mkdir -p audit-openai
+          python - <<'PY'
+          import json, pathlib, subprocess, sys
+          from fractions import Fraction as F
+          out = pathlib.Path('audit-openai')
+          def eq(**a): return dict(a=a,sense='=',b=0)
+          def le(**a): return dict(a=a,sense='<=',b=0)
+          def nn(*names): return [le(**{n:-1}) for n in names]
+          # Paper Theorem 1.1 and Lemma 10.4: E=||u||_2^2/2, D=nu*int Y, W=int <f,u>.
+          energy = [eq(E=1,D=1,W=-1),*nn('E','D')]
+          # F2=(int ||f||_2)^2; W<=F2/2 is the separately derived Cauchy/time-integral premise.
+          force_bound = energy+[le(W=2,F2=-1),*nn('F2')]
+          # Paper p.16, leading-core exponents only. unit=1 on physical slice, homogeneous relaxation.
+          scales = [*nn('unit','h'),le(h=100,unit=-1),
+                    eq(e=2,unit=-1,h=6),eq(d=1,e=-1,unit=1),
+                    eq(b=2,unit=1,h=2)]
+          cases = [
+              ('forced-energy-bound',force_bound,le(E=2,D=2,F2=-1),'IMPLICATION_PROVED'),
+              ('forced-rest-energy-positive-allowed',energy,le(E=1),'IMPLICATION_REFUTED'),
+              ('unforced-from-rest',energy+[eq(W=1)],le(E=1),'IMPLICATION_PROVED'),
+              ('unforced-positive-initial-energy-budget',[eq(E=1,D=1,E0=-1),*nn('E','D','E0')],le(E=1,E0=-1),'IMPLICATION_PROVED'),
+              ('unforced-positive-initial-energy-not-zero',[eq(E=1,D=1,E0=-1),*nn('E','D','E0')],le(E=1),'IMPLICATION_REFUTED'),
+              ('core-energy-exponent',scales,le(unit=47,e=-100),'IMPLICATION_PROVED'),
+              ('core-integrable-dissipation-exponent',scales,le(unit=-53,d=-100),'IMPLICATION_PROVED'),
+              ('core-speed-negative-exponent',scales,le(b=2,unit=1),'IMPLICATION_PROVED'),
+          ]
+          summary = []
+          for name,rows,conclusion,expected in cases:
+              task = dict(kind='ns_lemma',premises=rows,conclusion=conclusion)
+              proposal = dict(schema_version='1.0',action='execute',user_message=name,summary='OpenAI NS scope audit: exact affine consequences only',assumptions=['PDE premise supplied separately; not a continuum certificate.'],task=task)
+              p=out/(name+'.json'); p.write_text(json.dumps(proposal,indent=2))
+              run=subprocess.run([sys.executable,'drnas.py','--file',str(p),'--out',str(out/name),'--seconds','60'],capture_output=True,text=True)
+              (out/(name+'.stdout')).write_text(run.stdout)
+              (out/(name+'.stderr')).write_text(run.stderr)
+              try:
+                  report=json.loads(run.stdout); outcome=report.get('ns_lemma',{}).get('outcome',report.get('verdict'))
+              except (ValueError,TypeError):
+                  outcome='NOT_RUN'
+              summary.append(dict(name=name,expected=expected,observed=outcome,returncode=run.returncode))
+              print(name,expected,outcome,flush=True)
+          # Independent rational consistency/negative controls, not additional PDE certificates.
+          h=F(1,200); e=F(1,2)-3*h; d=e-1; b=-F(1,2)-h
+          assert e>0 and d>-1 and b<0
+          assert F(1)+F(1)==F(2) # forced rest, E=1,D=1,W=2
+          summary_data=dict(scope='Affine energy and leading-core exponents only; no verification of Proposition 9.9, no DNS, no Lean rebuild, no universal regularity claim.',cases=summary,rational_control=dict(h=str(h),energy=str(e),dissipation=str(d),speed=str(b)))
+          (out/'summary.json').write_text(json.dumps(summary_data,indent=2))
+          assert all(x['returncode']==0 and x['observed']==x['expected'] for x in summary), summary
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nemesis-openai-ns-audit01
+          path: audit-openai
+          retention-days: 30
