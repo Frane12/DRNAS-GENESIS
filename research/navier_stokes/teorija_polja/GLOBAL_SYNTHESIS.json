@@ -2966,6 +2966,35 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-GAUSSIAN-DETAIL-RENEWAL-BUDGET.md",
       "claim": "Same two invariant periodic shear paths, six refinement runs, nine replay final ascents of three actual records, 81 independent physical nonlinear tangent snapshots. Max relative mu tangent defect 9.13e-15, physical covariance defect 6.33e-15, signed ell endpoint residual 1.05e-13, energy residual 1.79e-11. No R3 numerical cap."
+    },
+    {
+      "id": "P0_GAUSSIAN_LENGTH_VARIATION_NOGO",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_GAUSSIAN_RECORD_SCALE_PRICE",
+        "ENERGY"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-GAUSSIAN-DETAIL-RENEWAL-BUDGET.md",
+      "claim": "Sum of unweighted total characteristic length variation on completed disjoint final record ascents <=2 C E0/nu²+sqrt(E0/Y0)/(1-2^(-1/2)), C<5.780. Thus divergence of unweighted length-cycle variation is not a viable closure target. Relative variation or weighted production remains open."
+    },
+    {
+      "id": "P0_GAUSSIAN_MATERIAL_RECHARGE",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_GAUSSIAN_DETAIL_RENEWAL",
+        "ENERGY"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-GAUSSIAN-DETAIL-RENEWAL-BUDGET.md",
+      "claim": "Rev3 shrinking filtered material path B=Rplus-Rminus; Rplus counts every discounted positive source F=A+Pi-nu(D-k/sigma) before cancellation. Volume-preserving paths yield spatial aggregate M_s<=K(E(a) Delta E)^(3/4) s^(3/4)/nu³ [1-(s/sigma(a))^5]^(1/4) using pressure L^(3/2), Sobolev and energy. All-scale log-volume integral finite; no critical cell count or harmonic closure."
+    },
+    {
+      "id": "P0_GAUSSIAN_MATERIAL_RECHARGE_REPLAY",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_GAUSSIAN_MATERIAL_RECHARGE"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-GAUSSIAN-DETAIL-RENEWAL-BUDGET.md",
+      "claim": "Authenticated RECHARGE-ANGLE08 artifact 16858375545: 18 same-field state-width panels N96 plus 4 N144. Two disjoint zoom windows, mean positive recharge .92030117/1.26910734 and negative .02275508/.03170780; net C still declines. Local tangent residual <=1.565e-15, endpoint quadrature <=5.044e-6, energy <=1.280e-11. One T3 trajectory, no new DNS/R3 certificate."
     }
   ],
   "priority": [
@@ -3559,6 +3588,42 @@
       "unverified_prior_RAW08_windows": 18,
       "local_script_sha256": "3909b55e407bfad328f900fa452302b3288fb091b27b781dae32c5a831483569",
       "local_json_sha256": "bc370494ae5bb89bbb36080f817fc9e69c7a28a584a735056a6bef4c58aa07ee"
+    },
+    "gaussian_material_recharge_20261216": {
+      "source_main": "26bdc6629d2f0af61dde4f8616d3ac06ddd47262",
+      "source_pdf_sha256": "56539ef211b952a1bd68efb4b0f80786ade7cac4e043b05595085dd4279d9b91",
+      "archive_id": 16858375545,
+      "archive_sha256": "86e31e4d2158b7ccde2254780942ff0ac424a9ee454e1d437d45e3e2c6ffeb10",
+      "states_sha256": "37429d436ebacbe3ae735b41b2fbcd2980d0eb4393b4f1844b20eddc8fde6db3",
+      "scope": "R3 analytical positive-history bound; T3 archive-only diagnostic at 18+4 state-width panels",
+      "zoom_windows": [
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          3.6
+        ]
+      ],
+      "Rplus": [
+        0.9203011711099713,
+        1.2691073362958067
+      ],
+      "Rminus": [
+        0.022755084522246512,
+        0.03170780316418338
+      ],
+      "energy_losses": [
+        0.006804263420121526,
+        0.012177299236784789
+      ],
+      "max_local_tangent_residual": 1.56472057533108e-15,
+      "max_endpoint_quadrature_residual": 0.0000050431347486945555,
+      "max_energy_residual": 1.2795495565876003e-11,
+      "unverified_prior_RAW08_windows": 18,
+      "local_script_sha256": "84b328677b8e8116954c9cf860bb00a1f033c78e770a57df7d2a335f683cd8fc",
+      "local_json_sha256": "427e2429bd0cb18db27f3cb873a7f4846060a1942edbb487aff4a1fc102d996a"
     }
   },
   "minimal_core_637R": {
