@@ -2517,6 +2517,27 @@
       ],
       "source": "research/navier_stokes/teorija_polja/evidence/HARMONIC-COST07/closure10_checkpoint.json",
       "claim": "Two authenticated paired 64³ TG scalar archives, 578 nodes, 1734 bridge checks. dt refinement stable but persistent projection/quadrature correction; no continuum certificate. TG96/ABC64 pending."
+    },
+    {
+      "id": "RECHARGE_CLOSURE10_CLIPPED_PROJECTION",
+      "level": "EGZAKTNO",
+      "depends": [
+        "NS",
+        "ENERGY",
+        "RECHARGE_CLOSURE10_SLOW_NET_SUBROOT",
+        "RECHARGE_CLOSURE10_MASK_CONTACT"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
+      "claim": "Uniform cubical-mask clipped-stress complement remainder bounded by m sqrt(Q)(sqrt(G)+sqrt(W/2)); weighted action <= 4 sqrt(3) C_A sqrt(MD)/sqrt(nu); same-path sub-root. Validation only; polynomial correction and universal high work OPEN."
+    },
+    {
+      "id": "RECHARGE_CLOSURE10_SLOW_HIGH32_TG96_ABC64",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "RECHARGE_CLOSURE10_CLIPPED_PROJECTION"
+      ],
+      "source": "research/navier_stokes/teorija_polja/evidence/HARMONIC-COST07/closure10_checkpoint.json",
+      "claim": "578 archived scalar nodes, 2 SHA/CRC inputs; 7 reached/3 unreached interpolated record blocks; not continuum certification."
     }
   ],
   "priority": [
@@ -3184,6 +3205,39 @@
     "validation": [
       "RECHARGE_CLOSURE10_MASK_CONTACT",
       "RECHARGE_CLOSURE10_SLOW_HIGH32_DT64"
+    ]
+  },
+  "minimal_core_647R": {
+    "exact": [
+      "NS",
+      "ENERGY",
+      "HARMONIC_COST07",
+      "RECHARGE_CLOSURE10_CUBIC_BUDGET",
+      "RECHARGE_CLOSURE10_SLOW_NET_SUBROOT"
+    ],
+    "equivalent_reductions": [
+      "RECHARGE_CLOSURE10_ANGULAR_CUTOFF",
+      "RECHARGE_CLOSURE10_SHEAR_REDUCTION",
+      "RECHARGE_CLOSURE10_TERMINAL_CLOCK",
+      "RECHARGE_CLOSURE10_QUARTIC_DIRECTIONAL_SQUARE",
+      "RECHARGE_CLOSURE10_QUARTIC_PACKET_CENTER"
+    ],
+    "alternative_sufficient_routes": [
+      "RECHARGE_CLOSURE10_SHEAR_TEMPORAL_BOUND",
+      "RECHARGE_CLOSURE10_VOLUME_DENSITY",
+      "RECHARGE_CLOSURE10_RECORD_LOG_BOUND",
+      "RECHARGE_CLOSURE10_LOGQ_HIGH_BOUND",
+      "RECHARGE_CLOSURE10_FIXED_TEST_TAIL_BOUND",
+      "RECHARGE_CLOSURE10_IMPLICIT_TEST_TAIL_BOUND",
+      "RECHARGE_CLOSURE10_NET_HIGH_BOUND"
+    ],
+    "note": "Same P0; clipped complement split is a validation lemma and not a new independent closure premise. Preserve polynomial correction, slow sub-root, full viscosity and sign. Global R3 OPEN.",
+    "global_R3": "OPEN",
+    "validation": [
+      "RECHARGE_CLOSURE10_MASK_CONTACT",
+      "RECHARGE_CLOSURE10_SLOW_HIGH32_DT64",
+      "RECHARGE_CLOSURE10_CLIPPED_PROJECTION",
+      "RECHARGE_CLOSURE10_SLOW_HIGH32_TG96_ABC64"
     ]
   }
 }

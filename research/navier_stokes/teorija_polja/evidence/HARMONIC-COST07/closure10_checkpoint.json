@@ -2329,5 +2329,128 @@
     },
     "decision": "Do not duplicate active TG96/ABC64. Separate projection residual from quadrature on same states; no universal bound yet.",
     "global_R3": "OPEN"
+  },
+  "clipped_projection_647R": {
+    "source_main": "4ab8f3fafb7fddc17e2d93f00d5bdd06cdab15de",
+    "scope": "Exact clipped-stress complement estimate and sampled periodic scalar replay; no new DNS",
+    "run": 49711049700,
+    "run_head": "a21d3ad9bcf1f9a0b04928cff1c652e3a5505e66",
+    "jobs": [
+      153131584592,
+      153131584626
+    ],
+    "artifacts": [
+      16963368437,
+      16964458136
+    ],
+    "artifact_sha256": [
+      "9e88b3bddb87ed71df235fad0a524fe169b90b25104cf7380f01064e0bd74b09",
+      "404ae05503306db5901e94337ac95f2505e8da0cd5ea43eac18c540540d801e6"
+    ],
+    "crc_verified": true,
+    "scalar_nodes": 578,
+    "bridge_checks": 1734,
+    "split_checks": 1734,
+    "max_bridge_defect": 4.894088606599567e-14,
+    "max_split_defect": 4.8183679268731794e-14,
+    "arithmetic_violations_above_1e_10": 0,
+    "max_relative_energy_residual": 7.462798757676769e-7,
+    "instantaneous_checks": 54,
+    "instantaneous_max_split": 3.552713678800501e-14,
+    "clipped_leray_m2": {
+      "grids": [
+        48,
+        64,
+        96
+      ],
+      "D_U": 55.33333333333333,
+      "D_F": [
+        33.07982493166824,
+        33.08535932172052,
+        33.09660762687441
+      ],
+      "D_L_96": 22.236725706458852,
+      "holder_96": 2157.0038610879387
+    },
+    "TG96": {
+      "H_L": -0.11260788100563728,
+      "H_T": -0.06741327016883311,
+      "S": -0.0034368177377602366,
+      "A_numerical": -0.009442960929812503,
+      "Y_ratio": 11.576818613280764,
+      "block_ln2": {
+        "energy_cost": 1.2747158586432192,
+        "H_L": -0.01594754118457936,
+        "H_T": 0.0222297325789355,
+        "S": -0.10569317989871625,
+        "physical": -0.12164072108329452,
+        "numerical": -0.00023636176764508097
+      }
+    },
+    "ABC64": {
+      "H_L": -0.05115413848283659,
+      "H_T": -0.038540302189783104,
+      "S": -0.00008468712380105617,
+      "A_numerical": 0.0003514620285670916,
+      "Y_ratio": 3.467809314295236
+    },
+    "reached_interpolated_blocks": 7,
+    "unreached": 3,
+    "continuum_certificates": 0,
+    "raw08": {
+      "new_windows_tested": 0,
+      "violations": null
+    },
+    "runs": {
+      "SLOW_HIGH32": "4/6 main + smoke; TG96 and ABC64 dt/2 active",
+      "PR433": "open; 49502512752 and 49536057698 2/2",
+      "GEOMETRIC23": "complete",
+      "EVENT26": "complete",
+      "UNIFIED25": "complete",
+      "IMPULSE24": "complete"
+    },
+    "reviewed": {
+      "workflows": 213,
+      "recent_runs": 25,
+      "open_pr_page": 30,
+      "prior_titles_2_6_found": 2,
+      "issues": [
+        416,
+        433
+      ],
+      "older_conversation_search": "targeted; incomplete",
+      "parallel_audit": "CORE-HALFBAND-PROJECTION33-AUDIT.md"
+    },
+    "limitations": [
+      "no full new fields",
+      "same Re but grid-dependent peak normalization",
+      "EXIT 2.03/2.22 and 11.12 plan unavailable",
+      "native dispatch not performed",
+      "binary upload pending"
+    ],
+    "local_sha256": {
+      "proof": "0d07153afa2336eaaeff08ea02393b7785f8d0e263fc9f45385ad888b3a43715",
+      "code": "ef37a417ccf56521808cbe7210d470996fb53a8abd22e538d050788f7744389e",
+      "json": "923d687ed669ded91844a0bf39dd657eee186267e7253b10b17077cc3bee6604"
+    },
+    "pdf": {
+      "version": "6.47R",
+      "parent": "6.46R",
+      "pages": 1378,
+      "bookmarks": 523,
+      "attachments": 28,
+      "pdf_filename": "DRNAS_Cjelovita_teorija_6_47R_2026-12-16.pdf",
+      "pdf_sha256": "331bd254a8600b95136fc8e9d2d447597945b7e4e6623ee314c46ae98c3065a4",
+      "parent_sha256": "2e0a1ba0ad63c40a1119f34fa30fd0018e24b19458761d18e85d862846846cde",
+      "pdf_bytes": 36220397,
+      "addendum_filename": "DRNAS_Dopuna_6_47R_RECHARGE_CLOSURE10.pdf",
+      "addendum_sha256": "4d4df8003def558cfd6f47ce0b0a07f3f8af7ebde6aa3d0dd7e577df0a228909",
+      "zip_filename": "DRNAS_RECHARGE_CLOSURE10_6_47R_reprodukcija.zip",
+      "zip_sha256": "0f0b70b2f82d3356d2f377426caa4906fe8637c721cd2dfa9b2404a53438d84a",
+      "remote_binary_uploaded": false,
+      "verification": "1375 previous page texts, 5 raster samples, 522 old bookmarks, all 27 old attachment hashes; 3 new pages rendered and visually inspected. ZIP CRC and 7 payload SHA verified."
+    },
+    "decision": "Same P0; split polynomial correction and clipped remainder without new functional or campaign. Complete existing pairs; preserve identical checkpoint if padded audit needed.",
+    "global_R3": "OPEN"
   }
 }

@@ -554,3 +554,7 @@ HARMONIC-COST07 49549386677 automatski pokrenut wildcard okidačem nakon integra
 
 ## 16.12.2026. · RECHARGE-CLOSURE10 / 6.46R
 [Izvod](findings/HARMONIC-COST07.md) · [checkpoint](evidence/HARMONIC-COST07/closure10_checkpoint.json). Maskirani kontakt nije nužno aliasing, egzaktna komplementarna korekcija i puni/maskirani Galerkinov kvartični budžet. TG64 SLOW-HIGH32 dt 1/.5, 2 SHA/CRC arhiva, 578 čvorova, max bridge 2.493e−14, fizička korekcija −.0167220 kroz putanju; TG96/ABC64 još aktivni/queued, ne duplicirati. GEOMETRIC23 14/14, EVENT26 12/12. RAW08 novih prozora 0, kršenja neodređena. P0 isti, R³ OPEN. Lokalni 6.46R PDF, binarni prijenos pending.
+
+
+## 16.12.2026. · RECHARGE-CLOSURE10 / 6.47R
+[Izvod](findings/HARMONIC-COST07.md) · [checkpoint](evidence/HARMONIC-COST07/closure10_checkpoint.json). Egzaktno odvajanje polinomnog projekcijskog rada i amplitudnog ostatka; kubična uniformna L^p ograda, ponderirani bound 4√3 C_A√(MD)/√ν; o(√D) na istoj hipotetskoj slomnoj putanji. 54 trenutne provjere, 578 novih čvorova SLOW-HIGH32, 3468 bridge/split provjera, max 4.8941e−14; 7 dosegnutih/3 nedosegnuta bloka, max rel. energetski rezidual 7.463e−7. SLOW-HIGH32 4/6 i smoke, TG96/ABC64 dt/2 aktivni. RAW08 novih prozora 0, kršenja neodređena. P0 isti, R³ OPEN. Lokalni 6.47R PDF, binarni prijenos pending.
