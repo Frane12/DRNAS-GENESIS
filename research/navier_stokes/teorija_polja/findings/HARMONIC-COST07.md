@@ -902,3 +902,53 @@ Jensen na konačnom bloku. Dovoljno je dokazati A_L≤(1/3)log L+C na neogranič
 Ulaz lokalni DRNAS_RECHARGE_CLOSURE10_6_49R_reprodukcija.zip, SHA256 71446e0e8def0b0065eea899305da5b753314d6db29b915c4d82a898cde4d948, CRC valjan; član ledger.json, state SHA 37429d436ebacbe3ae735b41b2fbcd2980d0eb4393b4f1844b20eddc8fde6db3 (isti hold72, artefakt 16858375545 iz postojeće grane #433). 41 uzorkovani čvor 0..4, korak dijagnostike .1, ν=.0025. F1=RAW K2 B; F2,F4,F8 zbrojevi disjunktnih pojaseva, G i J analogno. Za odabrani testni ρ=.25, β=4/3, maksimalni M_K/F_{K/2}(t) na aktivnim uzorcima K2=.4035137340, K4=.1588150313, K8=.05399051862; broj iznad .25 redom 15/41, 0/40, 0/39 (prag aktivnosti parent>1e−12 E0). Omjeri M_K^*/F_{K/2}^* .3869485598,.1562403815,.05399051862; nisu isti kao istovremeni omjeri. Truncirani Zβ za j=1..3 max .189083185014, završni .182800934774, D0=1.53, max Zβ/D0=.123583781055. Konačna agregatna aritmetička ograda 0 pozitivnih defekata na 41 čvoru; ne znači test svih skala. Neovisna Simpsonova kvadratura potpisane memorije na 41 čvoru daje max apsolutni rezidual K1/2/4/8 =1.12322e−7/1.07138e−6/2.10577e−7/1.53028e−7; pri poduzorkovanju na 21 čvor najveći 1.70715e−5, na 11 čvorova 2.70185e−4 (kvadraturna osjetljivost, NE evolucijski dt refinement). E loss .0236003869217, rezidual −4.27477e−10 iz starog ledgera; ne brojiti kao novu fizikalnu putanju. Nema novih RAW08 prozora, kontinuumskih certifikata niti neovisne provjere svih 161 punih Fourierovih stanja u ovom koraku. Stvarna arhiva 391 MB nije dostupna u lokalnom sandboxu ovog koraka, samo provjereni 6.49R dijagnostički ZIP. PR433 ostaje otvoren, SLOW-HIGH32 6/6 plus smoke SUCCESS. Lokalni phase_memory.py SHA256 ca38714f97af48794aeaaf5eb06de2b09d052466de98590d240a2fbf9fcc3805, phase_memory.json 8e3c96d837f92653c7425f680e8908d6e6d9135f692611c6a56fe8951e842682; reprodukcija iz ledger.json: za svaki K izračunati M=F−exp(−2νK²t)F[0], source=J−ν(G−2K²F); Simpson na svakom prefiksu s eksponencijalnom težinom, zatim ε i ponderirani konačni zbroj. Nema tvrdnje o udaljenom prijenosu tih dviju lokalnih datoteka.
 
 Sinteza: postojeći CORE final-log audit navodi 53/53 krajnji pad Q i 52/53 rast Veff u povezanim granama, te 10/10 NS–heat parova s većim Veff u NS; nije neovisni univerzalni dokaz. Sada je precizna obveza unutar P0 ograničiti rekordni log-prosjek viška stvarne potpisane memorije. Ne pokretati duplicirane kampanje. Bez nove kumulativne PDF verzije, rasporeda ili native dispatcha u ovom ad hoc koraku. Global R³ OPEN.
+
+
+## 16.12.2026 — RECHARGE-CLOSURE10: egzaktna dinamika aktivnog viška i koercivno viskozno prigušenje
+
+EGZAKTNO na glatkom neforsiranom R³ prefiksu s ν>0 i dovoljnim Soboljevljevim normama; također na fiksnom periodičkom spektralnom modelu uz njegove konzistentne bilance. UVJETNI kriterij nastavka, NUMERIČKI replay starih čvorova. Isti P0, bez nove kampanje. Baza 587eaf3b8c1680d7322171b3c772693a1b9aee76; konkurentni CORE-ENERGY-BRIDGE-CELL01 (2a5b80d55d7f02be4a712e49b1c08b42f82da494) očuvan, njegove 5 evolucija nisu novi test ovog koraka. Ne tvrdi se bibliografska novost.
+
+### 1. Aktivna bilanca sa svim viskoznim članovima
+
+Neka F_j=||P_{≥K_j}u||₂²/2, G_j=||∇P_{≥K_j}u||₂², J_j=⟨P_{≥K_j}u,N⟩, K_j=2^j K0, β=4/3, 0<ρ<2^(−β), λ_j=2νK_j². F_j′=J_j−νG_j. Definiraj a_j=e^(−λ_j t)F_j(0), g_j=F_j−ρ F_{j−1}−a_j, ε_j=[g_j]_+, Z=Σ_{j≥1}K_j^β ε_j. Postavi U_j=J_j−ρ J_{j−1}, E_ann=F_{j−1}−F_j, G_ann=G_{j−1}−G_j. Egzaktno
+
+    g_j′ + λ_j g_j = U_j − ν V_j,
+    V_j = (1−ρ)(G_j−2K_j²F_j) + ρ(2K_j² E_ann−G_ann) ≥ 0.
+
+Prvi zagradjeni član je nenegativan na repu |ξ|≥K_j, drugi na disjunktnoj ljusci K_{j−1}≤|ξ|<K_j (Parseval). Izvod: oduzmi ρ puta roditeljsku bilancu i a_j′, dodaj λ_j g_j; toplinski inicijalni član se poništi. Pozitivni dio je apsolutno kontinuiran, ε_j′=1_{g_j>0}g_j′ a.e., uključujući nultu razinu. Z(0)=0. Nema resetiranja na obnovama niti dijeljenja praznim repovima. Za svaki konačni zbroj i u limesu na dovoljno glatkom kompaktnom prefiksu (apsolutno sumabilne težinske bilance iz visokih Soboljevljevih normi):
+
+    Z′ = J_active − D_active,
+    J_active = Σ K_j^β 1_{g_j>0} U_j,
+    D_active = ν Σ K_j^β [2K_j² ε_j + 1_{g_j>0} V_j] ≥ 0.
+
+Ovo je bilanca ponderiranog VIŠKA, ne ukupna kinetička disipacija; ugniježđene repove ne brojiti kao neovisni E. J_active može imati oba predznaka. [Z]=L^(11/3)/T², [D_active]=[Z]/T na R³. Oštar rez samo L²/Parseval, bez nedopuštenih Lp multiplikatorskih tvrdnji.
+
+### 2. Koercivni gubitak, neovisan o broju skala
+
+ε_j≤(1−ρ)F_j≤(1−ρ)E. Za bilo koji realni k>0,
+    Σ_{K_j≤k} K_j^β ε_j ≤ (1−ρ)E k^β/(1−2^(−β)),
+    D_active ≥ 2ν k² Σ_{K_j>k} K_j^β ε_j.
+Za Z>0 odaberi k^β = θ Z(1−2^(−β))/[(1−ρ)E], θ=2/(β+2) (maksimizira (1−θ)θ^(2/β)). Slijedi
+    D_active ≥ κρ ν E^(−2/β) Z^(1+2/β),
+    κρ = [2β/(β+2)] [2/(β+2)]^(2/β) [(1−2^(−β))/(1−ρ)]^(2/β).
+Za β=4/3, ρ=1/4, κρ≈.2681406647253962, Z′≤J_active−κρ ν Z^(5/2)/E^(3/2). Vrijedi i za proizvoljan konačni dyadički prefiks s njegovim Z, bez pretpostavke monotone putanje. Z=0 trivijalno, E=0 daje nulto polje; k se ne mora poklapati s mrežom. Nije dokaz da neto J_active podliježe ovoj ogradi. Smanjenje E pojačava donju ogradu pri fiksnom Z.
+
+### 3. Zajednička fizička i rekordna vremenska kontrola
+
+Iz Sβ=Σ_{j≥0}K_j^β F_j, Parseval i geometrijski zbroj daju Sβ≤[2(1−2^(−β))]^(−1)∫|ξ|^β |û|². Hölder između 2E i Y te Z≤Sβ daju za β=4/3
+    Z^(3/2)≤sqrt(E) Y/[2(1−2^(−β))^(3/2)],
+    ∫_s^t Z^(3/2) dτ ≤ [E(s)^(3/2)−E(t)^(3/2)]/[3ν(1−2^(−β))^(3/2)].
+Egzaktna posljedica E′=−νY, bez dodatne premise. Može se dodatno množiti desnu stranu s (1−ρ)^(3/2) koristeći ε_j≤(1−ρ)F_j; numerički replay dolje koristi slabiju ogradu. Fizičko vrijeme nije rekordno vrijeme: ∫Z^(3/2)dt konačan ne implicira A_L≤log L/3+C. Negativna skalarna kontrola Y=(1−t)^(−3/4), E′=−νY s E0>4ν, Z/D0=(1−t)^(−1/12)−1, b=Y′/(2Y²)=(3/8)(1+Z/D0)^3; integral Z^(3/2) konačan ali log(1+Z/D0)=r/9 i A_L=L/6. Nije NS putanja niti protuprimjer NS regularnosti.
+
+Za R=D0+Z (D0>0 iz prethodnog mosta), A_L=1/L∫_L^{2L}log(R(τ(r))/D0)dr. Egzaktno Fubini daje
+    A_L=∫_0^{τ(2L)} w_L(t) [J_active−D_active]/R dt,
+    w_L=max(0,min(1,(2L−r(t))/L)), r(t)=log(max_{s≤t}Y(s)/Y0).
+Dovoljno je dokazati ∫ w_L [J_active−κρν E^(−3/2)Z^(5/2)]/R dt ≤ (log L)/3+C na neograničenom nizu dosegnutih L. Jači točkasti uvjet nije nužan. Stvarna bilanca i prethodna D(L)≥cL exp(−3A_L) zatvaraju sve ostale korake; vremenska ograda potpisanog napajanja ostaje OTVORENA. Ne zamijeniti potpisani rad apsolutnim bez kontrole gubitka. Nema proglašenja globalne regularnosti.
+
+### 4. Arhivska provjera
+
+Stvarno izveden lokalni replay renewal.py SHA256 29a4fbb43a5a8ecdcd7c6f1c665cf7e0ce9522fbd9cd32540b070988a1d1151f, renewal.json SHA256 2c386bd51544bf31a3924a907508d12be0997c2ebddb37ecf18755f3a86917af. Ulaz 6.49R reprodukcijski ZIP SHA 71446e0e8def0b0065eea899305da5b753314d6db29b915c4d82a898cde4d948, CRC OK, state SHA 37429d436ebacbe3ae735b41b2fbcd2980d0eb4393b4f1844b20eddc8fde6db3, PR433 hold72, 41 prethodno uzorkovani T³ čvor, ν=.0025, ρ=.25, β=4/3. Nije nova evolucija. Maks aritmetički defekt g′ identiteta 1.0842e−17; V_j, obje spektralne razlike nenegativne na svim 123 kombinacijama skala/čvora. Koercivna donja ograda na 15 aktivnih čvorova: nijedno uzorkovano prekoračenje, najmanji D_active/donja ograda ≈545.13 (ograda preširoka za dokaz ravnoteže). U jedinicama periodičkih sredina Simpson ∫Z_trunc^(3/2)=.0767425954, desna ograda 7.112184739; nisu R³ fizički integrali.
+
+K2: interpolacija g kubičnim Hermiteom s RHS nagibima, neovisni kubični splajnovi U,V. Interpolirana aktivacija t≈2.541086763, pozitivni U integral .08100078263, povrat .001111645785, νV .005798468279, λ ε .001546137026, završni ε=.07254459904, rezidual .00000006750464. Osnovno + dodatno prigušenje čine ≈9.19% neto U, nije prevladalo dovod na ovom prozoru. K4/K8 nemaju pozitivne pohranjene čvorove; interpolirani sitni rani pozitivni režnjevi ovise o poduzorkovanju i gotovo praznim repovima, NE potvrđeni događaji. Sve tri skale ponderirani saldo rezidual 2.34053e−7 (41 čvor), 3.97817e−6 (21), 2.41864e−5 (11). To je osjetljivost dijagnostičke interpolacije/kvadrature, ne evolucijski dt refinement. Ponderirana bilanca 41 čvor: neto J=.201307948302, dodatni νV=.014611226304, osnovni .003896021277, Zfinal=.182800934774. Stari fizički E gubitak .0236003869217, rezidual −4.27477e−10; ne zbrajati sa Z. Bez novih RAW08 prozora, broj kontinuumskih kršenja nepoznat, kontinuumski certifikati 0. Puna 161-stanja arhiva nije lokalno dostupna; ne tvrdi se da je ponovno obrađena.
+
+Konkretni P0 cilj: gornja ograda potpisanog J_active naspram egzaktne disipacije kroz rekordne prozore; korisnija od postulata trajno negativnog toka. Konkurentni ćelijski pilot pokazuje R_h oba predznaka te m=4/m=8 ovisnost, u skladu s odlukom zadržati neto predznak; ne miješati ćelijske i spektralne budžete. Bez nove DNS/CI kampanje, native dispatcha, novog rasporeda ili umjetne kumulativne PDF verzije. Ovo je ad hoc nastavak korisnika, ne duplikat satnog izvještaja. Global R³ OPEN.
