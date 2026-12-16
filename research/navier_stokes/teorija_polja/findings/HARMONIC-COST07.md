@@ -1722,3 +1722,52 @@ Originalni run 49744630872: smoke SUCCESS, 96 failure (omitted_trans indeks 164:
 - Lokalna reprodukcija: audit.py SHA256 4a55b8a4a8df3b89a3b9e7df1e34b43820a67195f5b7e77b7a58974d84e20b11, audit.json 88adcc59e26e6061440baefb29cfe612ba3dda3d4a879fb2800441e7a1398f58; triad_audit.py SHA256 ffd99d86182fc7475ee6c0e25b81765d0fb887a90069d8aadf4b1774761686a7, triad_audit.json ece8119e6489ab904f2ec55ea554ff1673c6c2bada951758aa77c67f54d352cd. Slabija Besselova kernel kontrola samo dijagnostika, zamijenjena mean-shift mostom 8103435.
 
 Stari izvor sinteze 2.6 ponovno lociran i pregledani relevantni isječci: kolektivna varijanca, geometrijski trošak, numerički višemodni preokreti; ne tvrditi punu novu reviziju svih stranica. EXIT63_PENDING provjeren: izvorni 2.03/2.22/T2.355 certifikati nisu u dostupnim materijalima; binarni uvoz nedovršen. Relevantni vanjski kontekst (ne preuzeti kao dokaz ovog kriterija): Cheskidov–Dai, Regularity criteria for the 3D Navier–Stokes and MHD equations, DOI 10.1017/S0013091525100813, online 26.06.2025; Bradshaw–Grujić, DOI 10.1007/s00205-016-1069-9. Nema novog DNS-a, native CORE/NHC izvršenja ni dupliciranog dispatcha; potpuna 96/128 arhiva još nije dostupna. Sljedeći P0: ciljano razlučiti h-h-h potpisanu trijadnu memoriju na svim postojećim punim checkpointovima, uz zasebnu disipaciju i zalihe, tražiti mali liminf na jednoj R³ putanji. Global R³ OPEN.
+
+
+## 16.12.2026 — RECHARGE-CLOSURE10: polinomni trijadni koridor i disipacijski ponderirana amplituda
+
+EGZAKTNE analitičke ograde na glatkom opadajućem neforsiranom R³ NS prefiksu; UVJETNI kriterij nastavka, NUMERIČKI samo fiksni periodički Fourierovi polinomi. Nastavlja e16dd837e7cfdf8b9fa54eaead3b5f20b0f8084a i 810343549e2882c610b38ca5db6287ed09ea7510, zadržava 6.51R sintezu. Ne tvrdi se bibliografska novost. Isti P0, ne nova nezavisna grana. Cilj je dati eksplicitne rastuće rezove umjesto prethodnog dijagonalnog M(K), te izolirati konkretnu preostalu amplitudnu obvezu.
+
+### 1. Grupirani trijadni bound s derivacijom najniže frekvencije
+
+K_i=2^i K0, u_i=P_{K_i/2≤|ξ|<K_i}u, U_i=||u_i||₂, a_i=||grad u_i||₂, Y=Σa_i², E_phys=rho_f||u||₂²/2, E_phys′=−rho_f νY. K=K_J, α∈(1,2), w_K(ξ)=min(1,(|ξ|/K)^α). Φ_K^c=−rho_f Re<w_K u,(u·grad)u>. Na glatkom prefiksu rastavi Φ na G_abc za sortirane indekse a≤b≤c: svaka grupa sadrži sve različite uređene permutacije triju faktora (test, advectirani, advector), uključujući jednako indeksirane faktore bez multipliciranja. Ovdje G_abc označava potpisani rad grupe, ne kvartičnu normu G prethodnih odjeljaka.
+
+Za svaku fiksnu advectirajuću ljusku, integracija po dijelovima i div u_d=0 daju antisimetrizaciju test/advectirani faktor. U Fourieru uparen izraz ima razliku simbola w_K(ξ)−w_K(η), gdje ξ=η+p i p je frekvencija advectirajućeg faktora; 1/2 pri zbroju po svim uređenim permutacijama. Nosač zahtijeva c−b≤2 (dovoljna, namjerno široka ograda). Ako a≥J+1, svi faktori su na |ξ|≥K i grupa je egzaktno nula.
+
+Postavi W_c=min(1,(K_c/K)^α), C_F=(2π)^(-3/2)sqrt(4π/3) (unitarni Fourier). Ako najniža ljuska a advectira, vrijedi |w_K(ξ)−w_K(η)|≤8(K_a/K_c) W_c. Za K_a≤K_c/8, segment između visokih vektora ostaje između 3K_c/8 i K_c, i |grad w_K|≤(8/3)α W_c/K_c a.e.; za K_a>K_c/8 dovoljna je razlika ≤W_c. Derivacija na advectiranom faktoru ≤K_c. Ako je a testni ili advectirani faktor, solenoidalnost advectora daje jednakost kontrakcije s jednom ili drugom frekvencijom, tako da derivaciju možemo prenijeti na niski faktor i koristiti ≤K_a. Razlika težina ≤W_c. Fourier L¹ najnižeg faktora (s faktorom konvolucijske normalizacije) ≤C_F K_a^(3/2) U_a, druga dva faktora L². Zbrajanjem najviše šest permutacija slijedi valjana konzervativna ograda
+    |G_abc| ≤ C_tri rho_f K_a^(5/2) U_a U_b U_c W_c, C_tri=48 C_F.
+To uključuje ponovljene indekse. Nema Lp omeđenosti oštrih radijalnih projektora, samo Parseval i Fourierov Cauchy. Ne postoji univerzalni predznak pojedine trijade. Grupiranjem se uklanja zajednički transport, ne uklanjaju se stvarne deformacije.
+
+### 2. Eksplicitni donji i gornji rez koridora iz ukupne disipacije
+
+Neka U_s=||u(s)||₂, s<T fiksno, ΔE_phys=E_phys(s)−E_phys(T−). M=K_m≤K, L=K_n≥K, E_phys ne raste. Za sve grupe s a≤m:
+    Σ_(a≤min(m,b)) K_a^(5/2) U_a ≤ U_s min(M,K_c)^(5/2)/sqrt(1−2^(-5)).
+Za c−2≤b≤c vrijedi U_b U_c≤16 a_b a_c/K_c², a Σ_c Σ_(b=c−2)^c a_b a_c≤3Y. Maksimum K W_c min(M,K_c)^(5/2)/K_c² po c je ≤K^(1−α) M^(α+1/2): za K_c≤M izraz raste, za M≤K_c≤K pada jer α<2, iznad K također pada. Stoga
+    K/(rho_f ν²) ∫_s^T Σ_(a≤m)|G_abc| dt
+      ≤ C_g U_s ΔE_phys/(rho_f ν³) K^(1−α) M^(α+1/2),
+    C_g=48 C_F ·16·3/sqrt(1−2^(-5)).
+Zbroj je preko sortiranih trojki; integrali do T opravdani nenegativnom majorantom i E′. S M dyadički zaokruženim naniže od K0 (K/K0)^θ, 0<θ<(α−1)/(α+1/2), desna strana teži nuli. Dopušten je i rubni θ=(α−1)/(α+1/2): tada stvarni faktor K W_c min(M,K_c)^(5/2)/K_c² uniformno je omeđen (ovisno o K0), a za svaki fiksni c teži nuli; dominirana konvergencija prema sumabilnom ∫Σ_(c,b) a_b a_c daje nulu. Ovo je eksplicitni polinomni M, jači od prethodnog sporog dijagonalnog izbora.
+
+Za grupe s K_c≥L i nenultim G vrijedi a≤J. Istim postupkom
+    K/(rho_f ν²) ∫_s^T Σ_(K_c≥L)|G_abc| dt
+      ≤ C_g U_s/ν² · K^(7/2)/L² · ∫_s^T Σ_(K_i≥L/4) a_i² dt.
+Za L dyadički zaokružen naviše od K0 (K/K0)^(7/4), faktor je omeđen, a rep integrirane enstrofije ide u nulu iz konačnog ukupnog energetskog gubitka. Na preklopu dviju vanjskih regija koristimo gornji zbroj, u stvarnom rastavu svaku trijadu brojimo jednom. Preostala Φ_mid je potpisani zbroj grupa s M<K_a≤K_b≤K_c<L. Dokazano
+    K/(rho_f ν²) ∫_s^T |Φ_K^c−Φ_mid| dt →0.
+Jače vrijedi za zbroj apsolutnih grupiranih doprinosa izvan koridora. Za α=1.5 i k=K/K0, granice su M/K0≈k^(1/4) i L/K0≈k^(7/4); širina nije fiksni broj ljuski oko J. Ne tvrditi točkasto iščezavanje svih vanjskih transfera. Prethodna nužna doza hipotetskog sloma daje liminf_J K/(rho_f ν²) ∫Φ_mid≥2^(−α)q_*. Nije dokazana kontradikcija.
+
+### 3. Disipacijski ponderirana kritična amplituda unutar koridora
+
+Definiraj bezdimenzijsku amplitudu σ_a=sqrt(K_a) U_a/ν, r_i=K_i a_i²/ν [1/s], H_Ji=(K/K_i)min(1,(K_i/K)^α). Prethodni F_J(s,T)=∫Σ_i H_Ji r_i dt. Za jednu grupu iz odjeljka 1, uz K_b≥K_c/4:
+    K|G_abc|/(rho_f ν²)
+      ≤32 C_tri H_Jc 2^(-2(c−a)) σ_a sqrt(r_b r_c).
+Uvedi C_c(t)=1_(m<c<n) Σ_(a=m+1)^c 2^(-2(c−a))σ_a(t),
+    C_i^*(t)=1_(m<i<n) max_(c=i,i+1,i+2) C_c(t).
+Zbroji nad a≤b≤c, c−2≤b, koristi sqrt(r_b r_c)≤(r_b+r_c)/2 i H_J,i+k≤2^k H_Ji za k=0,1,2. Faktor zbroja najviše (1+2+4)/2+3/2=5. Slijedi
+    K/(rho_f ν²) Σ_mid |G_abc| ≤ C_A Σ_i H_Ji r_i C_i^*, C_A=160 C_tri.
+Ovo je stvarna vremenski ovisna amplituda najnižeg faktora u trijadama, ponderirana stvarnim disipacijskim događajima, ne uniformni supremum svih brzina niti pretpostavljena statistička nekoherencija. Definiraj R_J= (∫_s^T Σ_i H_Ji r_i C_i^* dt)/F_J za F_J>0, inače 0; dopušteno +∞. Iz kontinuirane potpisane bilance D_K^c=W_K^c(s)−W_K^c(T−)+∫Φ_K^c, 2^(−α) F_J≤K D_K^c/(rho_f ν²), nenegativne konačne zalihe W_K^c(T−) te K W_K^c(s)/(rho_f ν²)→0, slijedi
+    2^(−α) F_J ≤ o(1)+C_A R_J F_J.
+Ovdje o(1) čine početna zaliha i dokazano vanjsko trijadno gašenje; ne dijelimo ako F_J=0. Ako na neograničenom podnizu R_J≤(2^(−α)−δ)/C_A, za neki δ>0, tada F_J→0 na podnizu i slijedi nastavak po kriteriju 8103435. Obrnuto, hipotetski konačni slom zahtijeva liminf_J R_J≥2^(−α)/C_A, jer F_J tada ima strogo pozitivnu donju granicu. Nije nužno da je svaki pojedini σ_a velik, već odgovarajući disipacijski prosjek. Procjena koristi apsolutne grupe i ne iscrpljuje dodatna potpisana poništenja. Ne tvrdi se da ukupna energija ili konačan ∫Y kontroliraju R_J dovoljno malo. Nova konkretna meta: dinamički ograničiti ovaj prosjek ili izravno potpisani Φ_mid. Global R³ OPEN.
+
+### 4. Stvarno izveden numerički audit
+
+Lokalni /mnt/data/drnas_triad_corridor/audit.py SHA256 eb81e9c3237ed820d1fa9812dda01e7b94593d4818ade16ec8ddd7706cb01cdf, audit.json SHA256 fb5c458ff814124d86ce5cf67e4741245be792b5add17e2b28fc1982e2520c0f. Ponovno generirani statički TG i localized curl ± polinomi prethodnih provjera; N40, T³ side 2π, rho_f=1, ulazni kubični band≤8, produkt≤16<20. Periodički fizički integrali u normaliziranim simulacijskim jedinicama, C_F,T=sqrt(27/(2π)^3) iz broja cjelobrojnih modova za K_i≥1. Dvije geometrije, 3 stanja uključujući obrat predznaka, 4 disjunktne radijalne ljuske gornjih K=2,4,8,16, šest rezova K2..64. Izravno iz spektralnih trilinearnih termina, neovisna rekonstrukcija punog i high-only RHS. Prvi lokalni pokušaj imao pogrešan znak u kodu za simetrizaciju već potpisanih termina; assertion otkrio defekt, ispravljen u zbroj t+t^T pri grupiranju, ponovljeni test uspješan. 159 usporedbi (81 vanjski rez, 78 ponderirani amplitudni bound). Max aps. defekt rastava 2.3758773e−14, neponderirana antisimetrija 7.1054274e−15, max grupni omjer prema ogradi 9.7929812e−6, max vanjski omjer 3.6369661e−7, max ponderirani amplitudni omjer 6.4862812e−8; numerički ostatak zabranjenih grupa 1.0935041e−19. Nula opaženih prekoračenja testiranih konačnih ograda nakon korekcije. Ograde vrlo konzervativne. Nema novih PDE evolucija, vremenske provjere R_J, kontinuumskih certifikata niti dokaza asimptotskog ponašanja beskonačnog spektralnog repa. Ne poistovjetiti numeričku provjeru četiri ljuske s dokazom koridora. Nema dupliciranja CI/recovery kampanje, promjene rasporeda ili nove kumulativne PDF verzije u ovom koraku. Sljedeći P0: iz sirovog NS operatora izvesti kontrolu disipacijski ponderirane amplitude ili jače potpisano poništenje unutar preostalog koridora, ne ponavljati eliminaciju već zatvorenih vanjskih pojaseva.
