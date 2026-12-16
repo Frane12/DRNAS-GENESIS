@@ -33,7 +33,8 @@ del ref,ref_u
 nu=g["nu"]; U=g["U"]; ell=g["ell"]; samples=g["samples"]
 dt_scale=g["dt_scale"]; tau_end=g["tau_end"]; duration=tau_end*ell/U
 rhs=g["rhs"]; proj=g["proj"]; inv=g["inv"]; peak=g["peak"]
-b=int(np.max(np.abs(K[:,mask])))
+b=int(round(float(np.max(np.abs(K[:,mask])))))
+assert b==(N-1)//3
 assert N%2==0 and b<N/3
 targets=[0,round(samples*6.833333333333333/12),round(samples*9.916666666666666/12),samples] if tau_end==12 else [0,samples]
 targets=sorted(set(targets))
@@ -58,7 +59,7 @@ def padded(v,n):
     return np.fft.ifftshift(z,axes=(1,2,3))
 def measure(v,n,m,cutoff):
     # Half-spectrum FFTs limit peak memory for 128^3 evolution + 272^3 audit.
-    k=np.fft.fftfreq(n)*n; kz=np.fft.rfftfreq(n)*n
+    k=np.rint(np.fft.fftfreq(n)*n); kz=np.rint(np.fft.rfftfreq(n)*n)
     kk=(k[:,None,None],k[None,:,None],kz[None,None,:])
     k2=kk[0]**2+kk[1]**2+kk[2]**2; safe=np.where(k2>0,k2,1.)
     keep=(abs(kk[0])<=b)&(abs(kk[1])<=b)&(abs(kk[2])<=b)
