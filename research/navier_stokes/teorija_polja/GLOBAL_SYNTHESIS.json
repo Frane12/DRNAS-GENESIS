@@ -3606,6 +3606,35 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-ADAPTIVE-SPECTRAL-SHIFT.md",
       "claim": "48 sampled static T3 panels N31/63, eight fields, three mask thresholds. Max split L2 defect 6.024e-15, norm partition defect 1.759e-13, no sampled violations. Reversed triad active while original inactive. Sharp mask quadrature not continuum-certified; no DNS."
+    },
+    {
+      "id": "P0_REV3_FULL_VISCOSITY_MASK_OVERLAP",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_REV3_JOINT_PERPENDICULAR_MASK",
+        "P0_REV3_DIRECT_SIGNED_ENERGY_PRICE"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-ADAPTIVE-SPECTRAL-SHIFT.md",
+      "claim": "Retain X_b=||curl²b||² including low output viscosity; V_*=4nu(P-nu X_b)_+/(Y_bY)<=V. Self-adjoint projection localizes the pairing. K_A=||1_A h||3||1_A omega_b||6||1_A R||2/X_b<=C_S kappa||1_A h||3, h=|ell|/|omega_b|. Young gives V_* /(n+1)<=4nu(K_A-nu/2)_+X_b/[(n+1)Y_bY]+4c."
+    },
+    {
+      "id": "P0_REV3_CRITICAL_OVERLAP_BLOCK_CONTINUATION",
+      "level": "UVJETNO",
+      "depends": [
+        "P0_REV3_FULL_VISCOSITY_MASK_OVERLAP",
+        "P0_REV3_EVERY_BLOCK_SIGNED_PRICE"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-ADAPTIVE-SPECTRAL-SHIFT.md",
+      "claim": "Hypothetical finite H1 breakdown requires liminf over every late dyadic block of sum int_J (K_A-nu/2)_+ X_b/[(n+1)Y_b] dt >= (log2)^2/2. Strict smaller liminf on an unbounded sequence suffices. No universal excess integral bound proved."
+    },
+    {
+      "id": "P0_REV3_CRITICAL_OVERLAP_STATIC_AUDIT",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_REV3_FULL_VISCOSITY_MASK_OVERLAP"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-ADAPTIVE-SPECTRAL-SHIFT.md",
+      "claim": "48 T3 static sampled panels, 5 viscosity values, 240 scalar tests; max pairing split defect 7.772e-15, physical vs Fourier defect 7.105e-15, zero sampled bound excess; 166 good, 12 active, zero observed good-active overlap (not a universal law). No DNS or continuum certification."
     }
   ],
   "priority": [
@@ -4681,6 +4710,50 @@
       "local_json_sha256": "1ca74a5937d4c39f9068ba657b879bffd4e473f04053d8a4183ff5c161751597",
       "global_R3": "OPEN",
       "next": "Bound time-weighted actual masked force on true late final ascents, not shrinking volume alone."
+    },
+    "rev3_critical_overlap_20261217": {
+      "source_main": "8a1a53e56e91dc04c09003876c390a1714fa3204",
+      "source_commit": "b5ab424edf2ff77e192f450f3c468f41c5b151a4",
+      "spatial_panels": 48,
+      "scalar_checks": 240,
+      "grid": [
+        31,
+        63
+      ],
+      "viscosities": [
+        0.001,
+        0.03,
+        0.3,
+        3,
+        30
+      ],
+      "max_pairing_split_defect": 7.771561172376096e-15,
+      "max_physical_pairing_defect": 7.105427357601002e-15,
+      "sampled_violations": 0,
+      "good": 166,
+      "active": 12,
+      "good_active": 0,
+      "run_ids_rechecked": [
+        49648202110,
+        49648784770,
+        49649696068,
+        49654108754,
+        49660793690,
+        49777187164,
+        49777255129,
+        49815176375,
+        49495633293,
+        49502512752,
+        49915322266,
+        49912588715
+      ],
+      "jobs_success": 72,
+      "jobs_skipped": 1,
+      "unverified_RAW08_interior_windows": 18,
+      "script_sha256": "11884af1e6ae8cc403fbeff812f1e37c741686a6c8f5d88eb176251ee40eb1a2",
+      "json_sha256": "d9b43c22294b0b8ab7941a7ba16669c7fb617e9a306e2eb7bd8036662771e22a",
+      "global_R3": "OPEN",
+      "next": "Full-state time replay of K_A and actual P_A,P_C, X_b on matched resolved true final ascents; bound weighted excess, no new proxy absent temporal evidence."
     }
   },
   "minimal_core_637R": {
