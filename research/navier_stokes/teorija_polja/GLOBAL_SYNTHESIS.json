@@ -3113,6 +3113,46 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-GAUSSIAN-DETAIL-RENEWAL-BUDGET.md",
       "claim": "Authenticated archived T3 fields, 7 distinct times, 9 same-state panels N72/96. chi0=.33412..47200, normalized partition defect <=4.45e-16; chi0^3=.03730..10516. Orientation fraction decreases on sampled growing trajectory, not universal damping. Sampled clipping not beneficial. No R3 K or time criterion verification."
+    },
+    {
+      "id": "P0_REV3_SMOOTH_RECORD_ENVELOPE",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_REV3_ORIENTATION_ABSORPTION",
+        "P0_REV3_RECIPROCAL_GEOMETRY_COST"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-GAUSSIAN-DETAIL-RENEWAL-BUDGET.md",
+      "claim": "For fixed k_n=beta(n+1)Yn/(6c0) on complete first-hit intervals, F=sqrt(|S|²+k²)-k, A=||grad F||², T=||F||², B=Z/2, calG=(A/B)^(3/2)(2T/Y)/[(n+1)ell]. On final ascents clipped G_n<=6.792057 calG; threshold/record jumps nonpositive."
+    },
+    {
+      "id": "P0_REV3_SIGNED_AMPLITUDE_PRESSURE_CLOCK",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_REV3_SMOOTH_RECORD_ENVELOPE"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-GAUSSIAN-DETAIL-RENEWAL-BUDGET.md",
+      "claim": "Exact smooth amplitude NS budgets and log-envelope rate 3A'/2A+T'/T-B'/B-3Y'/2Y. Hessian pressure direct B',Y' work zero; T'_pressure=2k int m:H, A'_pressure=2 sum int R_j:[partial_j H-H partial_j log r], bounded by 2sqrt(B-A) times contrast norm. No universal sign or integrability."
+    },
+    {
+      "id": "P0_REV3_SIGNED_CLOCK_CONTINUATION",
+      "level": "UVJETNO",
+      "depends": [
+        "P0_REV3_SMOOTH_RECORD_ENVELOPE",
+        "P0_REV3_SIGNED_AMPLITUDE_PRESSURE_CLOCK",
+        "P0_REV3_RECIPROCAL_GEOMETRY_COST"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-GAUSSIAN-DETAIL-RENEWAL-BUDGET.md",
+      "claim": "Uniform upper bound on cumulative signed log-clock integral minus log(n+1), or sharper actual jump-adjusted sum, caps clipped G_n and yields harmonic energy contradiction. Must include full first-hit intervals and partial final interval. No such universal bound proved."
+    },
+    {
+      "id": "P0_REV3_SIGNED_CLOCK_ARCHIVE_AUDIT",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_REV3_SIGNED_AMPLITUDE_PRESSURE_CLOCK",
+        "P0_REV3_ORIENTATION_ARCHIVE_AUDIT"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-GAUSSIAN-DETAIL-RENEWAL-BUDGET.md",
+      "claim": "Authenticated T3 archive, 24 panels/19 distinct times with N96 and three N128 same-state checks, 23 negative pressure log rates and one zero. Pressure integral -.55408 and -.34252 in first two sampled windows; net log envelope grows. Max log-rate residual .00191652 (N128 .000389119); no continuum sign or R3 closure."
     }
   ],
   "priority": [
@@ -3815,6 +3855,42 @@
       "unverified_prior_RAW08_windows": 18,
       "local_script_sha256": "ccf257bdf6e9012e6934c66f9b5c9df0f887a008f4f49aaa5648dbd1f71f49e4",
       "local_json_sha256": "ffa38ac0d42ab839c7ddd77f94e2fd82fb15792bb11879a72e948334ce5846da"
+    },
+    "rev3_signed_envelope_clock_20261216": {
+      "source_main": "12c53bf2a3109ee1bf602f6e6d558fa8414f732b",
+      "scope": "R3 exact analytical envelope and signed pressure clock; T3 archived approximate record windows, quadrature diagnostics",
+      "artifact_id": 16858375545,
+      "state_sha256": "37429d436ebacbe3ae735b41b2fbcd2980d0eb4393b4f1844b20eddc8fde6db3",
+      "unique_snapshots": 19,
+      "panels": 24,
+      "padding": [
+        96,
+        128
+      ],
+      "pressure_negative_panels": 23,
+      "pressure_zero_panels": 1,
+      "pressure_positive_panels": 0,
+      "log_changes": [
+        0.957982094851431,
+        0.9341413970090761,
+        0.2943313121573445
+      ],
+      "pressure_integrals": [
+        -0.5540841158137749,
+        -0.34252241046960574,
+        -0.09722874290983592
+      ],
+      "sampled_jump_ratios": [
+        0.4383727547710725,
+        0.5133954839536454
+      ],
+      "max_log_rate_abs_defect": 0.00191651897531242,
+      "max_n128_log_rate_abs_defect": 0.00038911865475232954,
+      "max_pressure_covariance_abs_defect": 0.0046498291081691345,
+      "max_endpoint_integration_defect": 0.00041571010749841264,
+      "unverified_prior_RAW08_windows": 18,
+      "local_script_sha256": "64b240cbd2360149ef12a264378bf3ffd0c6651117df15809a49d260c61b176d",
+      "local_json_sha256": "168861e6cc9c3eabc29901697769f907872324b35a8e3d6fb962034eb1f7c243"
     }
   },
   "minimal_core_637R": {
