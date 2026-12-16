@@ -3153,6 +3153,46 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-GAUSSIAN-DETAIL-RENEWAL-BUDGET.md",
       "claim": "Authenticated T3 archive, 24 panels/19 distinct times with N96 and three N128 same-state checks, 23 negative pressure log rates and one zero. Pressure integral -.55408 and -.34252 in first two sampled windows; net log envelope grows. Max log-rate residual .00191652 (N128 .000389119); no continuum sign or R3 closure."
+    },
+    {
+      "id": "P0_REV3_DIRECT_EFFECTIVE_ENVELOPE",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_REV3_SMOOTH_RECORD_ENVELOPE",
+        "P0_REV3_RECIPROCAL_GEOMETRY_COST"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-EFFECTIVE-ENVELOPE-RESET.md",
+      "claim": "Direct Newton test F on actual eta gives eta<=c_gamma^-2 A/B and phi<=c_gamma^-2 2T/Y; G_eff<=c_gamma^-5 calG, C=2.29222452 at gamma=1/6 instead of 6.79205648 for larger clipped chi. Reciprocal price constant improves 8.77987-fold; not a physical speedup."
+    },
+    {
+      "id": "P0_REV3_EXACT_THRESHOLD_RESET",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_REV3_SMOOTH_RECORD_ENVELOPE",
+        "P0_REV3_SIGNED_AMPLITUDE_PRESSURE_CLOCK"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-EFFECTIVE-ENVELOPE-RESET.md",
+      "claim": "At fixed S, -partial_logk log calG=3<k²/r²>_A+2<k/r>_T in [0,5]. Log record jump=-log((n+2)/(n+1))-integral of sensitivity in log k. Diagnostic, not physical dissipation. No universal positive floor proved."
+    },
+    {
+      "id": "P0_REV3_DYADIC_EFFECTIVE_PRICE",
+      "level": "UVJETNO",
+      "depends": [
+        "P0_REV3_DIRECT_EFFECTIVE_ENVELOPE",
+        "P0_REV3_RECIPROCAL_GEOMETRY_COST"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-EFFECTIVE-ENVELOPE-RESET.md",
+      "claim": "On disjoint dyadic record-index blocks, sum DeltaE>=D0/C_gamma² (sum_good w_n)²/(sum_good w_n H_n²), H_n=ess sup calG on final ascent and w_n=1/(n+1). Good harmonic mass tends to log2. Uniform denominator cap on an unbounded subsequence of blocks suffices; hypothetical finite blowup requires denominator divergence. No universal cap proved."
+    },
+    {
+      "id": "P0_REV3_RESET_SPECTRAL_ARCHIVE",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_REV3_EXACT_THRESHOLD_RESET",
+        "P0_REV3_SIGNED_CLOCK_ARCHIVE_AUDIT"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-EFFECTIVE-ENVELOPE-RESET.md",
+      "claim": "T3 same archive 19 distinct stored times, two padding comparisons, reset 96/128. Reset scalar defect 2.22e-16; band balance 3.73e-17, integrated band residual 1.934e-5. K2 sampled memory .1001197945 vs conditional threshold .1163330272, no sampled complete transition; interior unverified."
     }
   ],
   "priority": [
@@ -3891,6 +3931,31 @@
       "unverified_prior_RAW08_windows": 18,
       "local_script_sha256": "64b240cbd2360149ef12a264378bf3ffd0c6651117df15809a49d260c61b176d",
       "local_json_sha256": "168861e6cc9c3eabc29901697769f907872324b35a8e3d6fb962034eb1f7c243"
+    },
+    "rev3_reset_spectral_ledger_20261216": {
+      "source_main": "3d3ef02a2837db4f170d526f20d6a33f2f7579b9",
+      "scope": "R3 exact effective envelope and conditional dyadic target; T3 archive-only signed transfers",
+      "artifact_id": 16858375545,
+      "state_sha256": "37429d436ebacbe3ae735b41b2fbcd2980d0eb4393b4f1844b20eddc8fde6db3",
+      "unique_snapshots": 19,
+      "stored_spectra": 161,
+      "reset_panels": 4,
+      "band_panels": 21,
+      "energy_loss": 0.023600386921732164,
+      "global_sink_all_trace": 0.023600386954264786,
+      "largest_forward": 0.2114981742868881,
+      "largest_return": 0.0007761302843309771,
+      "max_instant_defect": 3.729655473350135e-17,
+      "max_integrated_band_defect": 0.000019333380116833693,
+      "max_reset_defect": 2.220446049250313e-16,
+      "raw08_K2_sampled_memory": 0.10011979450514578,
+      "raw08_conditional_threshold": 0.11633302721567071,
+      "raw08_positive_sample_pairs": 1225,
+      "near_empty_scale_snapshot_exclusions": 32,
+      "completed_sampled_transitions": 0,
+      "unverified_prior_RAW08_windows": 18,
+      "script_sha256": "a6f55f7e168d32882499b69e60d15026ab81b41aca2a45468273f1ace1850bb7",
+      "json_sha256": "2be26f134f7658f6ecccbffdc2000f5ca47b1ad364d5fb30195c0cc69592276c"
     }
   },
   "minimal_core_637R": {
