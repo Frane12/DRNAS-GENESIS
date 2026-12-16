@@ -2773,5 +2773,201 @@
     ],
     "decision": "Use existing CHECKPOINT37, retain signed near pressure and advection, no duplicate campaign, P0 remains open.",
     "global_R3": "OPEN"
+  },
+  "shell_flux_651R": {
+    "date": "2026-12-16",
+    "source_main": "e16dd837e7cfdf8b9fa54eaead3b5f20b0f8084a",
+    "parallel_criterion": "810343549e2882c610b38ca5db6287ed09ea7510",
+    "scope": "analytical fixed-slow flux reduction on smooth R3; two full retained T3 smoke states only; no new evolution or continuous certificate",
+    "sources_reviewed": [
+      "2.6 unified original selected excerpts on geometry and collective dynamics",
+      "2.6 theory original selected synthesis excerpt",
+      "6.50R parent PDF",
+      "HARMONIC-COST07 current main",
+      "GLOBAL_SYNTHESIS",
+      "RAW08 issue 416",
+      "EXIT63_PENDING",
+      "PR433 output ZIP 60/72",
+      "CHECKPOINT37 smoke and 96 failed log",
+      "Cheskidov-Dai DOI 10.1017/S0013091525100813",
+      "Bradshaw-Grujic DOI 10.1007/s00205-016-1069-9"
+    ],
+    "runs": {
+      "PR433": {
+        "id": 49502512752,
+        "jobs": [
+          152396287753,
+          152396288236
+        ],
+        "success": 2,
+        "total": 2,
+        "pr_open": true,
+        "mergeable": false
+      },
+      "checkpoint37": {
+        "id": 49744630872,
+        "smoke": "success",
+        "N96": "failure",
+        "N128": "in_progress",
+        "failed_assertion": {
+          "index": 164,
+          "key": "omitted_trans",
+          "a": -149.06453868178323,
+          "b": -203.09095209228903
+        }
+      },
+      "recover96": {
+        "id": 49753901034,
+        "job": 153271810788,
+        "status": "in_progress",
+        "artifacts": 0
+      }
+    },
+    "archives": [
+      {
+        "id": 16972649403,
+        "sha256": "e029db3742b631237c2809bebcb0388baafe827f1becd2b15e9a052c3ed398da",
+        "crc": "OK",
+        "full_states": 2
+      },
+      {
+        "id": 16861370897,
+        "sha256": "1c381d3d3bf50be4bbbefb15e876c7fae7430f85c9c2bd63d2d8a11a07fec793",
+        "crc": "OK"
+      },
+      {
+        "id": 16861630328,
+        "sha256": "07adf201c4092ea7ea82fb737f610bcf57e610179b3a1d29384f60355d46c95a",
+        "crc": "OK"
+      }
+    ],
+    "smoke": {
+      "N": 16,
+      "padded": [
+        32,
+        48
+      ],
+      "nu": 0.015,
+      "Re": 80,
+      "state_indices": [
+        0,
+        8
+      ],
+      "duration": 0.049492053654569365,
+      "normalization": "T3 spatial means; no physical SI calibration",
+      "bands": [
+        "[0,2)",
+        "[2,4)",
+        "[4,8)",
+        "[8,infinity)"
+      ],
+      "net_transfer_trapezoid": [
+        -0.0004970396276372824,
+        0.00044985111281078553,
+        0.000047188491793459116,
+        2.3033037706818972e-11
+      ],
+      "dissipation_trapezoid": [
+        0.002296650557910617,
+        0.0003704372428039351,
+        0.0000758473351899086,
+        5.423549354773108e-13
+      ],
+      "energy_change": [
+        -0.0027953968147746977,
+        0.00008170376321515321,
+        -0.000028631025650871934,
+        1.1065231633246606e-11
+      ],
+      "actual_endpoint_energy_loss": 0.002742324066145185,
+      "global_trapezoid_residual": 6.110703016307356e-7,
+      "max_band_trapezoid_residual": 0.000002289893208302777,
+      "max_antisymmetry": 4.098256108533895e-18,
+      "max_shell_sum_defect": 6.938893903907228e-18,
+      "max_rot_adv_L2": 6.556107786822341e-16,
+      "max_padding_difference": 1.3877787807814457e-17,
+      "raw08": {
+        "endpoint_comparisons": 4,
+        "observed_endpoint_crossings": 0,
+        "full_viscous_windows": 0,
+        "unresolved_internal_intervals": 4,
+        "near_empty_initial": 1,
+        "S_K": null,
+        "continuous_violations": null,
+        "certificate_count": 0
+      },
+      "triad": {
+        "alpha": 1.5,
+        "M": [
+          2,
+          4
+        ],
+        "K": [
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          256
+        ],
+        "checks": 64,
+        "split": 1.6107178524987775e-17,
+        "commutator": 2.168404344971009e-18,
+        "high_cancellation": 1.3552527156068805e-19,
+        "padded_max": 4.440892098500626e-16,
+        "weight_violations": 0
+      }
+    },
+    "PR433_reaudit": {
+      "windows": 4,
+      "max_sum_defect": 4.163336342344337e-17,
+      "max_endpoint_defect": 1.4708167059285238e-7,
+      "max_reported_Xprime": 5.684341886080802e-14,
+      "max_reported_Bprime": 1.1102230246251565e-16,
+      "second72": {
+        "energy_loss": 0.011101231246144816,
+        "positive_recovery": 0.0015178507750593176,
+        "Bprime": -0.0692352425468317,
+        "max_projection_defect": 0.005472725648262872
+      },
+      "max_projection60": 0.016539599454543613
+    },
+    "local_sha256": {
+      "audit_code": "4a55b8a4a8df3b89a3b9e7df1e34b43820a67195f5b7e77b7a58974d84e20b11",
+      "audit_result": "88adcc59e26e6061440baefb29cfe612ba3dda3d4a879fb2800441e7a1398f58",
+      "triad_code": "ffd99d86182fc7475ee6c0e25b81765d0fb887a90069d8aadf4b1774761686a7",
+      "triad_result": "ece8119e6489ab904f2ec55ea554ff1673c6c2bada951758aa77c67f54d352cd"
+    },
+    "pdf": {
+      "version": "6.51R",
+      "parent": "6.50R",
+      "pages": 1391,
+      "add_pages": 5,
+      "bookmarks": 527,
+      "attachments": 32,
+      "parent_sha256": "93443493b1e17db1936b5ef5526c73f474ccadb8aaa3da06382b7e636464d892",
+      "pdf_filename": "DRNAS_Cjelovita_teorija_6_51R_2026-12-16.pdf",
+      "pdf_sha256": "a3b3ccea2a0a8aa68f028eb24c0ca808b6b8b3eb983b6dc9f913f83d6d2fa945",
+      "pdf_bytes": 37158157,
+      "addendum_filename": "DRNAS_Dopuna_6_51R_RECHARGE_CLOSURE10.pdf",
+      "addendum_sha256": "f0cb45bb6258773c861c93ec35afe4c844e5a46e2188696019985b4ea069851c",
+      "zip_filename": "DRNAS_RECHARGE_CLOSURE10_6_51R_reprodukcija.zip",
+      "zip_sha256": "14b0c09947f693790e7a43e5119b5cd290a7c40d83aae41912b184dd20312499",
+      "remote_binary_uploaded": false,
+      "verification": "All 1386 parent page texts and 31 embedded digests verified; all prior bookmark entries preserved, five added rendered pages visually reviewed, ZIP CRC checked."
+    },
+    "limitations": [
+      "full workflow inventory/dispatch not exposed via available connector",
+      "production 96/128 fields not yet available",
+      "only two smoke states; no time convergence or continuous RAW08 certificate",
+      "original 2.03/2.22/T2.355 EXIT chains not retrieved",
+      "FT31-I not fully reaudited",
+      "no new native CORE/NHC execution",
+      "binary transfer pending"
+    ],
+    "decision": "Continue existing CHECKPOINT37, analyze h-h-h signed flux; no duplicate jobs; no universal regularity claim",
+    "global_R3": "OPEN"
   }
 }
