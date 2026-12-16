@@ -996,3 +996,58 @@ za dosegnute blokove s τ(2L)≥t0. Dovoljno je dokazati gornju ogradu zadnjeg P
 ### 4. Lokalni reproducibilni replay
 
 Ulaz postojeći 6.49R reprodukcijski ZIP SHA256 71446e0e8def0b0065eea899305da5b753314d6db29b915c4d82a898cde4d948, CRC OK, state SHA 37429d436ebacbe3ae735b41b2fbcd2980d0eb4393b4f1844b20eddc8fde6db3 (hold72 PR433); 41 prethodno uzorkovani čvor 0..4, ν=.0025, prostorne sredine T³. Usporedba ρ=.25 i .0625 na K=2,4,8: aktivni čvorovi 15,0,0 naspram 25,9,0 (svi roditelji na tim čvorovima >1e−12 E0). Za .0625 Zfinal=Zmax=.5313418153165; 41-čvorna Hermite/spline interpolacija aktivnih intervala daje ponderirani J=.5731382349038, D=.04179656802541, rezidual 1.4843811e−7. Poduzorkovani 21/11 čvorova reziduali 3.50386e−6/−9.07407e−6; bez novih dt evolucija. Izravna Simpsonova kvadratura neglatke aktivne maske ima rezidual .005557, zato nije zamjena za aktivne intervale. Dva interpolirana pozitivna podintervala na skali bez pozitivnog čvora, nisu potvrđene aktivacije. Max točkasti identitetski defekt 1.1493e−17. Konačni TRUNCIRANI S_γ (K1/2/4/8) 7.280343563, izračunljiva gornja ograda 27.978938945; nula pozitivnih defekata na 41 čvoru samo za tu konačnu sumu, ne za H svih modova. Iz 6 postojećih parnih T matrica neovisna rekonstrukcija J_active preko razlika težina i antisimetrije, max defekt 5.5511e−17. Kritični rep iz istih F_K,G_K: sqrt(2K F_K)≤a_K≤(2F_K G_K)^(1/4); na završnom čvoru K2 [.8812366,1.1359679], K4 [.4966533,.5764356], K8 [.1632026,.1844923], periodičke sredine, bez prijenosa R³ konstanti ili usporedbe s neizračunatim c_ρ. Algebraic negative control N=8/16/32/64 Sγ=9/17/33/65, Z=0, Y gornja ograda ≤11.947779 u normalizaciji K0=1. Nije NS evolucija. Fizički stari gubitak E=.02360038692173222 (ne zbrajati sa Z), rezidual −4.27477e−10. Lokalni source_audit.py SHA256 c7b4ff31de24dd94d4ee917462a7aeeb0bfdf6cd34cfd9f7f495f356d636b399, source_audit.json a8b481f7e493214cfd4a146a15c4b20961e5f6a4a6176df684bcd9921a7dff0e, reproducirati pozivom python source_audit.py <6.49R zip> <output json>. Nema novih RAW08 prozora, kontinuumskih certifikata, novih punih polja ili DNS evolucija; broj kontinuumskih kršenja nepoznat. Ad hoc korisnički nastavak, bez zasebnog native dispatcha, novog rasporeda, PDF verzije ili duplikata satnog e-maila. Daljnji P0: kontrolirati potpisani kritični višak ponderiran stvarnim prigušenjem, ne forsirati monotoni pad. R³ OPEN.
+
+
+## 16.12.2026 — RECHARGE-CLOSURE10: trajanje kritičnog napajanja i ponderirani broj obnova iz punog nelinearnog operatora
+
+EGZAKTNO na glatkom opadajućem neforsiranom R³ NS prefiksu, ν>0. UVJETNI kriterij nastavka, NUMERIČKI replay starih periodičkih čvorova. Ista postojeća P0 obveza. Baza 821e9387041da6ead07dcc7ee00889b1196505a5; neposredno prije upisa pregledan HEAD dd82089c56d3b0fd4afe05d8ad7893df23083144, paralelni rad na radijalnom toku/impulsnom modelu ostaje očuvan, nije neovisni dokaz ove leme. Bez tvrdnje bibliografske novosti.
+
+### 1. Egzaktni nelinearno-viskozni sat
+
+Zadržavamo K_j=2^j K0, β=4/3, ρ=1/16, a_j=exp(−2νK_j²t)F_j(0), ε_j=[F_j−ρ F_{j−1}−a_j]_+, U_j=J_j−ρJ_{j−1}, V_j≥0 iz prethodnog izvoda. Na {ε_j>0} postavi d_j=νV_j+2νK_j²ε_j>0, χ_j=U_j/d_j (potpisan, može biti negativan), θ_j′=d_j/ε_j≥2νK_j². Egzaktno ε_j′=U_j−d_j i
+
+    (log ε_j)′=(χ_j−1) θ_j′.
+
+Na intervalu [s,t] na kojem ε_j≥δ_j>0: za bilo koji σ∈(0,1],
+    2σνK_j²(t−s) ≤ σ∫_s^t dθ_j
+       ≤ log(ε_j(s)/δ_j) + ∫_s^t (χ_j−1+σ)_+ dθ_j.
+Ako χ_j≤1−σ, trajanje iznad praga je najviše log(ε_j(s)/δ_j)/(2σνK_j²). Općenito, na zatvorenom ciklusu s istim nenultim krajnjim ε vrijedi ∫χ_j dθ_j=∫dθ_j. Trajna obnova zahtijeva potpisanu nelinearnu dozu; ν sam ne dokazuje da će se svaki ciklus zatvoriti. Na ε=0 ne dijelimo; ε′=0 a.e. na nultoj razini.
+
+Zajednički sat prethodnog P0: R=D0+Z, Z=ΣK_j^β ε_j, ω_j=K_j^β ε_j/R, Σω_j≤1. Na kompaktnom glatkom prefiksu, uz prethodne opravdane sumabilnosti,
+    (log R)′ = Σ_{ε_j>0} ω_j(χ_j−1)θ_j′.
+Pripadajući A_L=∫ w_L(t) Σ ω_j(χ_j−1) θ_j′ dt točno je raniji rekordni prosjek, uključujući oba predznaka i cijelu povijest. Težina poništava dijeljenje u blizini ε=0 kad se koristi izvorni produkt K_j^β(U_j−d_j)/R. Viskozni sat nije fizičko vrijeme niti suma nezavisne kinetičke energije.
+
+### 2. Univerzalna ograda fizičkog trajanja na svim skalama
+
+Za η>0, δ_j=ην²/K_j, T_j(s,t)=|{τ∈[s,t]:ε_j(τ)≥δ_j}|. Na fizičkim R³ integralima η je bezdimenzijski. Budući da ε_j≤(1−ρ)F_j, Parseval i dyadički geometrijski zbroj daju
+    Σ_{j≥1} K_j² ε_j ≤ (1−ρ)/2 ∫ Σ_{K_j≤|ξ|}K_j² |û|² dξ ≤ 2(1−ρ)Y/3.
+Stoga ην² ΣK_j 1_{ε_j≥δ_j}≤2(1−ρ)Y/3. Tonelli i E′=−νY:
+    Σ_{j≥1} K_j T_j(s,t) ≤ 2(1−ρ)[E(s)−E(t)]/(3ην³).
+Ograda vrijedi za proizvoljan interval, s preklapanjem događaja na različitim skalama bez dvostrukog energetskog zbrajanja. [Σ K_j T_j]=T/L. Dodatno za kritični rep A(K,t)=||Λ^(1/2)P_{≥K}u||₂², Tonelli daje ∫_0^∞ A(K,t)dK=Y(t); stoga za a_*>0 i k_*(t)=sup{K≥0:A(K,t)≥a_*²} (prazan skup→0) vrijedi ∫_s^t k_* dτ≤[E(s)−E(t)]/(νa_*²). Ovo je fizička mjera trajanja, NE ograda kvadratnog viskoznog sata.
+
+### 3. Puni nelinearni operator ograničava broj ponovnih udvostručenja
+
+N=−Π div(u⊗u), l_j=P_{<K_j}u. Nestlačivost i ukupno ⟨u,N⟩=0 daju točno J_j=−⟨l_j,N⟩=−∫∇l_j:(u⊗u). Dakle
+    |U_j|≤2E(||∇l_j||∞+ρ||∇l_{j−1}||∞).
+Ne koristi se Lp omeđenost oštrog radijalnog reza. Norme gradijenta Frobenius. Za unitarnu Fourierovu normalizaciju, C_F=(2π)^(-3/2)√(4π/3). Uvedi sve disjunktne dyadičke ljuske K_{i−1}≤|ξ|<K_i, i∈Z, y_i=∫_ljuska |ξ|²|û|², Σ_i y_i=Y. Fourier Cauchy–Schwarz daje ||∇l_j||∞≤C_F Σ_{i≤j}K_i^(3/2)√y_i. Ako p_j=K_j^(−3/2)||∇l_j||∞, diskretna Youngova nejednakost za geometrijski kernel 2^(−3n/2), n≥0, daje ||p||_{ell²}≤C_F √Y/(1−2^(−3/2)). Posljedično ||K_j^(−3/2)U_j||_{ell²(j≥1)}≤2E(1+ρ2^(−3/2)) C_F √Y/(1−2^(−3/2)).
+
+Iz egzaktne aktivne bilance (ε_j′)_+≤|U_j|, pa [(ε_j^(3/2))′]_+≤(3/2)√ε_j |U_j|. Cauchy–Schwarz preko j, s prethodnom ograda ΣK_j² ε_j, daje
+    Σ_{j≥1} K_j^(−1/2) [(ε_j^(3/2))′]_+ ≤ C_ren E Y,
+    C_ren=3 C_F (1+ρ2^(−3/2))/(1−2^(−3/2)) √(2(1−ρ)/3).
+Integracija, E′=−νY, Tonelli:
+    Σ K_j^(−1/2) Var_+(ε_j^(3/2);[s,t])
+      ≤ C_ren [E(s)²−E(t)²]/(2ν).
+Za ρ=1/16, C_ren≈.48729870145 na R³ s unitarnom normalizacijom (realna aproksimacija egzaktne konstante). Za periodičke sredine na (2π)^3 analogni dokaz koristi broj rešetkastih točaka ≤27K_i³ kad K_i≥1 i nulti gradijent moda 0; valjana, šira C_F,T=√27 i C_ren,T≈19.48509978. Ne prenositi R³ konstantu na sredine.
+
+N_j(s,t) broj disjunktnih potpunih uzlaznih prijelaza ε_j od δ_j do 2δ_j, sa svim obnovama (ne brojiti proizvoljno preklopljene prozore). Svaki košta barem (2^(3/2)−1)δ_j^(3/2) pozitivne varijacije. Zato
+    Σ_{j≥1} N_j(s,t)/K_j²
+     ≤ C_ren [E(s)²−E(t)²]/[2(2^(3/2)−1)η^(3/2)ν⁴].
+Ovo je stvarna nova ograda broja obnovljenih napajanja, s punim nelinearnim operatorom i bez postulata o faznom smirivanju. Na svakoj fiksnoj skali konačan broj dvostrukih obnova na cijeloj putanji; ε_j^(3/2) ima i konačnu negativnu varijaciju jer je nenegativna. Na repu vremena s→T obe gornje ograde teže nuli, ali ne isključuju događaje koji migriraju u K→∞. Za globalno postojeću glatku putanju, pri fiksnom K, konačnom broju δ→2δ prijelaza i konačnom trajanju iznad δ slijedi eventualno ε_j<2δ (inače bi ili bilo novih prijelaza ili beskonačno trajanje iznad δ). To ne dokazuje da putanja globalno postoji niti da događaj nužno završava prije hipotetskog konačnog T.
+
+### 4. Točna preostala prepreka
+
+Obje ograde imaju subkritične težine u odnosu na viskozni sat. Skalarni kompatibilni raspored jedan događaj po K_j, T_j=c/(νK_j²), N_j=1: ΣK_j T_j i ΣN_j/K_j² konačni, ali ΣνK_j²T_j divergentan. Može mu se dodijeliti geometrijski sumabilni fizički trošak razmjera ν²/K_j; nije NS putanja, nego provjera da dobivene dvije ograde ne impliciraju nesumabilnost potrebnu P0. Ranija meta A_L≤(log L)/3+C na neograničenim dosegnutim blokovima ostaje otvorena; nova egzaktna kompozicija A_L iz odjeljka 1 pokazuje da treba kontrolirati stvarni potpisani višak u normaliziranom satu, ne samo fizičko trajanje. Ne tvrditi da ∫k_* dt kontrolira ∫k_*² dt. Global R³ OPEN.
+
+### 5. Izveden lokalni arhivski replay
+
+Ulaz postojeći 6.49R reprodukcijski ZIP SHA256 71446e0e8def0b0065eea899305da5b753314d6db29b915c4d82a898cde4d948, CRC OK, state SHA 37429d436ebacbe3ae735b41b2fbcd2980d0eb4393b4f1844b20eddc8fde6db3. Hold72 PR433, 41 prethodno uzorkovani T³ čvor, ρ=1/16, ν=.0025. Odabran dijagnostički η=1000 u jedinicama periodičkih sredina, ne R³ univerzalni prag. K2/4/8 margin .003125/.0015625/.00078125; interpolacija g kubičnim Hermiteom s PDE nagibima, neovisni kubični splajnovi U,V. Na K2 od t=1.593724523 do 4 trajanje 2.406275477, ∫dθ=.1190841624, ∫χdθ=4.0779507775, log_gain=3.9588731648, rezidual +6.54974e−6. K4 od 3.243708157 do 4 trajanje .7562918432, ∫dθ=.2303721628, ∫χdθ=2.7125588500, log_gain=2.4821847527, rezidual −1.93446e−6. Oba događaja desno cenzurirana, NE izmjereno ukupno trajanje života. K8 nema opaženog praga. Na 41/21/11 čvorova ponderirana interpolirana okupacija ΣK_j T_j=7.83771833/7.83773340/7.83778140; max apsolutni rezidual normaliziranog sata 6.55e−6/1.014e−4/.001322. To je osjetljivost interpolacije, ne evolucijski dt refinement. Ponderirana pozitivna varijacija .04946351815/.04946329240/.04945842656; 1,1,0 interpolirana potpuna udvostručenja margine, ΣN_j/K_j²=.3125 na sve tri dijagnostičke gustoće. Ograda okupacije 944.0154769, periodička gruba ograda varijacije 91.64004696 i broja 101434.9505; valjane formule, vrlo široke, evaluirane FP. Na svih 41 čvorova nema pozitivnog defekta dvije točkaste algebarske ograde (ΣK² F≤2Y/3 i ε≤(1−ρ)F), min V=4.95e−30; nije kontinuumski certifikat. Kritični a_K uz testni a_*=.5: za K2 21 čvor sigurno iznad, 19 ispod, 1 neodlučiv prema granicama 2KF≤A≤sqrt(2FG); K4 0/38/3, K8 0/41/0. Nije evaluacija neizračunate konstante c_ρ iz prethodne leme. Stari fizički E gubitak .02360038692173222. Reprodukcija lifetime.py SHA256 7ed1c4501a26e59bf751573c4a6899f3a39127c59bd57eaad0e15a6a8ff1658c, lifetime.json SHA256 4e792a6d07807902fc42d1f8292835169b3cc2cccd474cd84b993eb66f979f06; poziv python lifetime.py <6.49R zip> <output json>. Nema novih RAW08 prozora, kontinuumskih certifikata, punih 161 stanja ili DNS. Broj kontinuumskih kršenja nepoznat. Ad hoc korisnički nastavak: bez novog native dispatcha, kampanje, PDF verzije, rasporeda ili duplikata satnog izvještaja. P0 ostaje kontrola potpisanog normaliziranog viskoznog sata. R³ OPEN.
