@@ -1,0 +1,104 @@
+name: NEMESIS P0 pressure-vorticity signed clock
+on:
+  push:
+    branches: [research/nemesis-pressure-vorticity-signed-clock]
+    paths: ['.github/workflows/nemesis-pressure-vorticity-signed-clock.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r runtime/requirements.txt
+      - name: Exact full projected periodic NS tangent and native implication checks
+        shell: bash
+        run: |
+          mkdir -p audit-pressure-vorticity
+          python - <<'PY'
+          import json, pathlib, subprocess, sys
+          from fractions import Fraction as F
+          out=pathlib.Path('audit-pressure-vorticity')
+          Z=(F(0),)*3
+          def dot(a,b): return sum(x*y for x,y in zip(a,b))
+          def add(a,b): return tuple(x+y for x,y in zip(a,b))
+          def scale(a,s): return tuple(s*x for x in a)
+          def proj(k,a):
+              n=dot(k,k)
+              return add(a,scale(k,-dot(k,a)/n)) if n else Z
+          # Real odd trigonometric vector field: uhat(k)=i*a[k], a[-k]=-a[k].
+          # B(a,b) represents -Leray((u_a dot grad) u_b) in the same convention.
+          # All output modes are retained; there is no Galerkin truncation.
+          def bil(a,b):
+              d={}
+              for p,ap in a.items():
+                  for q,bq in b.items():
+                      c=dot(ap,q)
+                      if not c: continue
+                      k=add(p,q)
+                      d[k]=add(d.get(k,Z),scale(bq,c))
+              return {k:v for k,t in d.items() if any(v:=proj(k,t))}
+          def plus(*args):
+              d={}
+              for a in args:
+                  for k,v in a.items(): d[k]=add(d.get(k,Z),v)
+              return {k:v for k,v in d.items() if any(v)}
+          def A(a): return {k:scale(v,dot(k,k)) for k,v in a.items()}
+          def mul(a,s): return {k:scale(v,s) for k,v in a.items()}
+          def inner(a,b): return sum(dot(v,b.get(k,Z)) for k,v in a.items())
+          modes=[((1,0,0),(0,0,-1)),((0,1,0),(1,0,0)),((1,1,0),(1,-1,1)),((0,0,1),(0,1,0)),((1,0,1),(1,-1,-1)),((0,1,1),(2,-1,1)),((1,1,1),(-2,1,1))]
+          a={}
+          for k,v in modes:
+              v=tuple(map(F,v))
+              assert dot(k,v)==0
+              a[k]=v
+              a[tuple(-x for x in k)]=scale(v,-1)
+          B=bil(a,a); Aa=A(a)
+          X=inner(Aa,Aa); H=2*inner(Aa,B)
+          nu=H/(2*X)
+          at=plus(B,mul(Aa,-nu))
+          Xp=2*inner(Aa,A(at))
+          Hp=2*(inner(A(at),B)+inner(Aa,plus(bil(at,a),bil(a,at))))
+          gap=Hp-2*nu*Xp
+          rp=gap/(2*nu*X)
+          assert inner(a,B)==0
+          assert all(dot(k,v)==0 for k,v in at.items())
+          assert (nu,H,X,Hp,Xp,gap,rp)==(F(4,105),F(16),F(210),F(24184,21),F(8,35),F(1410712,1225),F(176339,2450))
+          exact=dict(scope='T^3 exact rational Fourier tangent, spatial mean normalization, cutoff M=1 (all nonzero modes), fixed positive viscosity; no R^3 proof or blowup claim.',modes=modes,nu=str(nu),H=str(H),X=str(X),Hp=str(Hp),Xp=str(Xp),gap=str(gap),rprime=str(rp))
+          (out/'exact.json').write_text(json.dumps(exact,indent=2))
+          print('EXACT T3 GATE COUNTEREXAMPLE',json.dumps(exact),flush=True)
+          # Native NS-lemma checker receives the independently established rational
+          # premises. Its result checks affine consequences, not the PDE derivation.
+          premises=[dict(a={'Hp':21},sense='=',b=24184),dict(a={'Xp':35},sense='=',b=8),dict(a={'g':105,'Hp':-105,'Xp':8},sense='=',b=0)]
+          cases=[('downward-gate',dict(a={'g':1},sense='<=',b=0),'IMPLICATION_REFUTED'),('positive-gap',dict(a={'g':-1},sense='<=',b=-1),'IMPLICATION_PROVED')]
+          summary=[]
+          for name,conclusion,expected in cases:
+              task=dict(kind='ns_lemma',premises=premises,conclusion=conclusion)
+              proposal=dict(schema_version='1.0',action='execute',user_message=name,summary='P0 exact T3 tangent: affine consequence only',assumptions=['Exact periodic Fourier premise verified separately; no R3 claim.'],task=task)
+              p=out/(name+'.json');p.write_text(json.dumps(proposal,indent=2))
+              run=subprocess.run([sys.executable,'drnas.py','--file',str(p),'--out',str(out/name),'--seconds','60'],capture_output=True,text=True)
+              (out/(name+'.stdout')).write_text(run.stdout)
+              (out/(name+'.stderr')).write_text(run.stderr)
+              try:
+                  report=json.loads(run.stdout); outcome=report.get('ns_lemma',{}).get('outcome',report.get('verdict'))
+              except (ValueError,TypeError):
+                  outcome='NOT_RUN'
+              summary.append(dict(name=name,expected=expected,observed=outcome,returncode=run.returncode))
+              print(name,expected,outcome,flush=True)
+          (out/'summary.json').write_text(json.dumps(dict(exact=exact,native_affine=summary,global_R3='OPEN',scope='No full trajectory scan or continuum NHC certificate.'),indent=2))
+          assert all(c['returncode']==0 and c['observed']==c['expected'] for c in summary), summary
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nemesis-pressure-vorticity-signed-clock
+          path: audit-pressure-vorticity
+          retention-days: 30
