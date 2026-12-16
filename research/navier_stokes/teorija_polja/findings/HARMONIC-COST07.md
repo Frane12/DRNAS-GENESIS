@@ -952,3 +952,47 @@ Stvarno izveden lokalni replay renewal.py SHA256 29a4fbb43a5a8ecdcd7c6f1c665cf7e
 K2: interpolacija g kubičnim Hermiteom s RHS nagibima, neovisni kubični splajnovi U,V. Interpolirana aktivacija t≈2.541086763, pozitivni U integral .08100078263, povrat .001111645785, νV .005798468279, λ ε .001546137026, završni ε=.07254459904, rezidual .00000006750464. Osnovno + dodatno prigušenje čine ≈9.19% neto U, nije prevladalo dovod na ovom prozoru. K4/K8 nemaju pozitivne pohranjene čvorove; interpolirani sitni rani pozitivni režnjevi ovise o poduzorkovanju i gotovo praznim repovima, NE potvrđeni događaji. Sve tri skale ponderirani saldo rezidual 2.34053e−7 (41 čvor), 3.97817e−6 (21), 2.41864e−5 (11). To je osjetljivost dijagnostičke interpolacije/kvadrature, ne evolucijski dt refinement. Ponderirana bilanca 41 čvor: neto J=.201307948302, dodatni νV=.014611226304, osnovni .003896021277, Zfinal=.182800934774. Stari fizički E gubitak .0236003869217, rezidual −4.27477e−10; ne zbrajati sa Z. Bez novih RAW08 prozora, broj kontinuumskih kršenja nepoznat, kontinuumski certifikati 0. Puna 161-stanja arhiva nije lokalno dostupna; ne tvrdi se da je ponovno obrađena.
 
 Konkretni P0 cilj: gornja ograda potpisanog J_active naspram egzaktne disipacije kroz rekordne prozore; korisnija od postulata trajno negativnog toka. Konkurentni ćelijski pilot pokazuje R_h oba predznaka te m=4/m=8 ovisnost, u skladu s odlukom zadržati neto predznak; ne miješati ćelijske i spektralne budžete. Bez nove DNS/CI kampanje, native dispatcha, novog rasporeda ili umjetne kumulativne PDF verzije. Ovo je ad hoc nastavak korisnika, ne duplikat satnog izvještaja. Global R³ OPEN.
+
+
+## 16.12.2026 — RECHARGE-CLOSURE10: kontrola nelinearnog izvora preko aktivnog prigušenja i kritičnog repa
+
+EGZAKTNE analitičke ograde na glatkom neforsiranom R³ prefiksu; UVJETNA blokovska meta nastavka; NUMERIČKI replay starih T³ čvorova. Ista dokazna obveza P0, bez tvrdnje bibliografske novosti. Baza prethodnog izvoda 4996e3be52568656dd1206320e670d1cd288a4ab; pri svježem pregledu HEAD 9d21eac7d6051fec718cf81c23a790a03a02521c, paralelni CHECKPOINT37 i NETWORK02 očuvani, ne duplicirati njihovo izvršenje.
+
+### 1. Zašto pooštriti prag
+
+Zadržavamo definicije prethodnog izvoda K_j=2^j K0, β=4/3, a_j=exp(−2νK_j²t)F_j(0), ε_j=[F_j−ρ F_{j−1}−a_j]_+, Z=Σ_{j≥1}K_j^β ε_j, J_active i D_active (nenegativan) te Z′=J_active−D_active. Nova dovoljna postavka je 0<ρ<2^(−γ), γ=β+2=10/3; konkretno ρ=1/16. To je novi izbor parametra istog funkcionala, ne isti Z kao za ρ=1/4, niti RAW08 funkcional. Nije nužan prag regularnosti.
+
+Neka S_γ=Σ_{j≥0}K_j^γ F_j. Iz F_j≤ρF_{j−1}+a_j+ε_j i D_active≥2νΣ_{j≥1}K_j^γ ε_j slijedi za konačne prefikse pa monotonim limesom:
+
+    (1−ρ 2^γ) S_γ ≤ K0^γ E0 + Σ_{j≥1} K_j^γ a_j + D_active/(2ν).
+
+Na svakom fiksnom t≥t0>0 toplinski početni zbroj omeđen je samo E0,K0,ν,t0 (eksponencijalni rep). Za H=||Λ^(5/3)u||₂², Λ=sqrt(−Δ), disjunktne ljuske daju
+    H ≤ 2K0^γ E + 2(2^γ−1)S_γ
+      ≤ H_* + C_ρ D_active/ν,
+    C_ρ=(2^γ−1)/(1−ρ 2^γ).
+Prva nejednakost slijedi zbrojem 2(2K_j)^γ(F_j−F_{j+1}) i doprinosom |ξ|<K0; teleskopiranje, rubni rep nestaje za glatko polje. H_* konačna vremenski uniformna konstanta na [t0,T), iz gornjeg toplinskog zbroja i E0. Za ρ=1/16 C_ρ≈24.53621576 i 1−ρ2^γ≈.3700394751. [H]=L^(5/3)/T², [D_active/ν]=[H]. Na t=0 može se uzeti konačan početni H ako je u0 dovoljno gladak.
+
+Oštrina PRAGA ovog algebarskog argumenta, ne NS praga: za ρ≥q=2^(−γ) konstruiraj konačni niz F_j=q^j (0≤j≤N), F_{N+1}=0, K0=1 u fiksnim jedinicama, a_j≥0. Sve ε_j=0, aktivna disipacija 0; S_γ=N+1. Niz se može realizirati glatkim solenoidalnim Fourierovim paketima s konjugiranom simetrijom unutar disjunktnih otvorenih ljuski, s masama F_j−F_{j+1}; E=1, Y≤2Σ4^(j+1)(F_j−F_{j+1}) uniformno konačan jer 4q<1, H raste barem 2(1−q)N. To nije putanja NS s istim početnim podatkom. Dokazuje samo da E,Y i neaktivnost viška uz stari prag ne kontroliraju višu normu algebarski. Posebno ne odbacuje prethodnu valjanu ρ=1/4 ogradu za H^(2/3).
+
+### 2. Puni nelinearni operator i kritični rep
+
+Na glatkom kompaktnom prefiksu u R³, s=β/2=2/3, uvedi W(t,ξ)=Σ_{j≥1} K_j^β 1_{g_j>0}(1_{|ξ|≥K_j}−ρ 1_{|ξ|≥K_{j−1}}). Za oba nenegativna zbroja vrijedi geometrijska ograda, pa |W|≤|ξ|^β/(1−2^(−β)) jer ρ2^β<1. J_active=⟨Wu,−Π div(u⊗u)⟩ (realni L² produkt), Π Leray. Parseval:
+    |J_active| ≤ (1−2^(−β))^(-1) ||Λ^(s+1)u||₂ ||Λ^s(u⊗u)||₂.
+Ne koristi se Lp omeđenost oštrog radijalnog multiplikatora. Homogeno frakcijsko Leibnizovo pravilo (Grafakos–Oh, The Kato-Ponce Inequality, DOI 10.1080/03605302.2013.822885) i R³ Soboljevljeva ulaganja L³←Hdot^(1/2), L⁶←Hdot¹ daju |J_active|≤C_β ||Λ^(1/2)u||₂ H. Sve konstante C u analitičkoj ogradi ostaju dokazano konačne, bez izmišljene numeričke evaluacije.
+
+Jači lokalizirani oblik: za fiksni M>0, l=P_{|ξ|<M}u, h=u−l, a_M=||Λ^(1/2)h||₂. U⊗U=h⊗h+l⊗u+h⊗l. Visoki-visoki član daje ||Λ^s(h⊗h)||₂≤C a_M sqrt(H); za ostale članove Leibniz i Fourier Cauchy daju ||l||∞≤C M^(3/2)sqrt(E0), ||Λ^s l||∞≤C M^(s+3/2)sqrt(E0). Prethodni momentni most za isti pooštreni ρ daje ||Λ^s u||₂²≤C_ρ' R, R=D0+Z, D0>0. Zato niski članovi ≤C_M sqrt(R), gdje konstanta ovisi o M,E0,D0,ρ, ne o rekordnom indeksu. Slijedi
+    |J_active|≤C a_M H + C_M sqrt(HR)
+               ≤ (c_ρ a_M/ν + 1/4)D_active + C a_M H_* + B_M R.
+Zadnja nejednakost: H≤H_*+C_ρ D_active/ν, sqrt(x+y)≤sqrt(x)+sqrt(y), Young za sqrt(D_active R), R≥D0; c_ρ=C C_ρ ne ovisi o M, B_M ovisi o M,ν,t0,E0,D0,ρ. [a_M]=[ν]=L²/T, [J_active]=[Z]/T. Ne tvrdi se da je a_M univerzalno mali; fiksni M ne smije se potajno zamijeniti vremenski promjenjivim bez kontrole B_M.
+
+### 3. Jedna preostala potpisana obveza, ne nova kampanja
+
+Iz Z′=J_active−D_active:
+    (log R)′ ≤ (c_ρ a_M/ν−3/4) D_active/R + B_M + C H_* a_M/R.
+Posljednja dva člana integrabilna su na [t0,T) za konačan hipotetski T: a_M≤(2E0 Y)^(1/4), ∫Y dt≤E0/ν, R≥D0. Početni glatki prefiks [0,t0] doprinosi konačnom C. Raniji Fubini s istim rekordnim w_L i A_L=mean_[L,2L] log(R(τ(r))/D0) daje
+    A_L ≤ C_(M,T,u0,ν,ρ,t0) + ∫_{t0}^{τ(2L)} w_L (c_ρ a_M/ν−3/4) D_active/R dt
+za dosegnute blokove s τ(2L)≥t0. Dovoljno je dokazati gornju ogradu zadnjeg POTPISANOG integrala ≤(log L)/3+C na neograničenom nizu dosegnutih L. Jači dovoljan oblik zamjenjuje zagradu pozitivnim dijelom. Tada prethodna D(L)≥c L exp(−3A_L) isključuje konačan H¹ slom. Ovaj korak je uvjetna redukcija izvora na kritični visoki rep i normalizirano prigušenje; ne dokazuje tu vremensku ogradu. Uniformno mali a_M za neki fiksni M je jači poznati tip kritičnog kriterija, ne dokazana posljedica E′. E kontrolira ∫a_M dt, ali ne produkt s D_active/R. NS skaliranje u_λ=λu(λx,λ²t) čuva Hdot^(1/2) i smanjuje E s λ, što dodatno upozorava protiv zaključka iz same konačne energije. Global R³ OPEN.
+
+### 4. Lokalni reproducibilni replay
+
+Ulaz postojeći 6.49R reprodukcijski ZIP SHA256 71446e0e8def0b0065eea899305da5b753314d6db29b915c4d82a898cde4d948, CRC OK, state SHA 37429d436ebacbe3ae735b41b2fbcd2980d0eb4393b4f1844b20eddc8fde6db3 (hold72 PR433); 41 prethodno uzorkovani čvor 0..4, ν=.0025, prostorne sredine T³. Usporedba ρ=.25 i .0625 na K=2,4,8: aktivni čvorovi 15,0,0 naspram 25,9,0 (svi roditelji na tim čvorovima >1e−12 E0). Za .0625 Zfinal=Zmax=.5313418153165; 41-čvorna Hermite/spline interpolacija aktivnih intervala daje ponderirani J=.5731382349038, D=.04179656802541, rezidual 1.4843811e−7. Poduzorkovani 21/11 čvorova reziduali 3.50386e−6/−9.07407e−6; bez novih dt evolucija. Izravna Simpsonova kvadratura neglatke aktivne maske ima rezidual .005557, zato nije zamjena za aktivne intervale. Dva interpolirana pozitivna podintervala na skali bez pozitivnog čvora, nisu potvrđene aktivacije. Max točkasti identitetski defekt 1.1493e−17. Konačni TRUNCIRANI S_γ (K1/2/4/8) 7.280343563, izračunljiva gornja ograda 27.978938945; nula pozitivnih defekata na 41 čvoru samo za tu konačnu sumu, ne za H svih modova. Iz 6 postojećih parnih T matrica neovisna rekonstrukcija J_active preko razlika težina i antisimetrije, max defekt 5.5511e−17. Kritični rep iz istih F_K,G_K: sqrt(2K F_K)≤a_K≤(2F_K G_K)^(1/4); na završnom čvoru K2 [.8812366,1.1359679], K4 [.4966533,.5764356], K8 [.1632026,.1844923], periodičke sredine, bez prijenosa R³ konstanti ili usporedbe s neizračunatim c_ρ. Algebraic negative control N=8/16/32/64 Sγ=9/17/33/65, Z=0, Y gornja ograda ≤11.947779 u normalizaciji K0=1. Nije NS evolucija. Fizički stari gubitak E=.02360038692173222 (ne zbrajati sa Z), rezidual −4.27477e−10. Lokalni source_audit.py SHA256 c7b4ff31de24dd94d4ee917462a7aeeb0bfdf6cd34cfd9f7f495f356d636b399, source_audit.json a8b481f7e493214cfd4a146a15c4b20961e5f6a4a6176df684bcd9921a7dff0e, reproducirati pozivom python source_audit.py <6.49R zip> <output json>. Nema novih RAW08 prozora, kontinuumskih certifikata, novih punih polja ili DNS evolucija; broj kontinuumskih kršenja nepoznat. Ad hoc korisnički nastavak, bez zasebnog native dispatcha, novog rasporeda, PDF verzije ili duplikata satnog e-maila. Daljnji P0: kontrolirati potpisani kritični višak ponderiran stvarnim prigušenjem, ne forsirati monotoni pad. R³ OPEN.
