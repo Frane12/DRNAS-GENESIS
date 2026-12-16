@@ -2838,6 +2838,25 @@
       ],
       "source": "research/navier_stokes/teorija_polja/evidence/HARMONIC-COST07/clipped_audit.py",
       "claim": "8724 exact scalar checks; 8 archived T3 snapshots, 24 source panels, 48 clipping panels; original-grid quintic defect .07949; corrected same-state endpoint padding 6 panels max rel 1.51e-16. No R3 numerical/time certificate. Disjoint spectral ledger max antisym 1.82e-11, 18 RAW08 interior windows unverified."
+    },
+    {
+      "id": "RAW08_SHEAR_TRUE_TRANSITION",
+      "level": "EGZAKTNO",
+      "depends": [
+        "HARMONIC_COST07",
+        "ENERGY"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
+      "claim": "Exact invariant 2.5D T3 solution has q=1/16→1/4 while J_B=0, B nonincreasing; rigorous S_K>=.17904747 > frozen threshold. Finite-cut adverse control only, not R3 asymptotic or blowup."
+    },
+    {
+      "id": "RAW08_SHEAR_TRUE_TRANSITION_REPLAY",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "RAW08_SHEAR_TRUE_TRANSITION"
+      ],
+      "source": "research/navier_stokes/teorija_polja/evidence/HARMONIC-COST07/shear_transition.py",
+      "claim": "Same periodic invariant class, three ODE refinements; one transition, finest S lower .1865825143, energy residual <=5.51e-14. No interval DNS certificate."
     }
   ],
   "priority": [
@@ -3325,6 +3344,20 @@
       "unverified_RAW08_windows": 18,
       "scope": "Archive-only T3 physical integrals; R3 OPEN",
       "script_sha256": "f91037360bfde13c2a4d8da7c69fba4726dbad990c5737d2db881e0a00ebc464"
+    },
+    "raw08_shear_transition_20261216": {
+      "source_main": "43961989402bf8b94df4bd8d9b9c4d3eee6bc9d8",
+      "scope": "T3 exact invariant class, analytic finite-scale counterexample; 3 local numerical refinement runs",
+      "K": 4,
+      "nu": 0.015,
+      "shear": 150,
+      "transitions": 1,
+      "analytic_S_lower": 0.17904747,
+      "numeric_S_lower": 0.1865825142885279,
+      "unverified_prior_RAW08_windows": 18,
+      "script_sha256": "7aa9307b1d9b97aa1e86fd2d93a477cbd2f9a4d96d6f4b8922bd451648200213",
+      "results_sha256": "d75bd6879edbd729cc67a40bdc401f1a1a536f841741e51cc4a0bdfccb674008",
+      "nemesis_reviewed_run": 49815176375
     }
   },
   "minimal_core_637R": {
