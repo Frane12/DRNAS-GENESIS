@@ -2601,5 +2601,64 @@
     },
     "decision": "Same P0, improve fixed-state quadrature bound; no new independent premise, no duplicate evolution; need full fields for spatial audit",
     "global_R3": "OPEN"
+  },
+  "fixed_state_649R": {
+    "date": "2026-12-16",
+    "source_main": "a88353d6588cfb2b1dfd11dd3d830f3d983151ae",
+    "scope": "fixed-state T3 numerical audit and exact alias lemma, not PDE certificate",
+    "pr": 433,
+    "run": 49502512752,
+    "artifact": 16858375545,
+    "archive_sha256": "86e31e4d2158b7ccde2254780942ff0ac424a9ee454e1d437d45e3e2c6ffeb10",
+    "states_sha256": "37429d436ebacbe3ae735b41b2fbcd2980d0eb4393b4f1844b20eddc8fde6db3",
+    "retained": 161,
+    "ledger_samples": 41,
+    "pair_samples": 6,
+    "frames": [
+      85,
+      147
+    ],
+    "padding": [
+      144,
+      192
+    ],
+    "energy_loss": 0.02360038692173222,
+    "energy_residual": -4.2747673109633233e-10,
+    "band_residual_max": 3.5190112544422614e-8,
+    "net": [
+      -0.20742557337898268,
+      0.1736041648965977,
+      0.03175071507461471,
+      0.0020706934077702153
+    ],
+    "dissipation": [
+      0.010319286957402139,
+      0.010292762994954322,
+      0.0025823260271192485,
+      0.0004060105147797766
+    ],
+    "raw08": {
+      "sampled_windows": 93,
+      "sampled_above_conditional_threshold": 0,
+      "near_empty": 13,
+      "observed_crossings": 0,
+      "full_positive_viscous_windows": 0,
+      "continuous_violations": null,
+      "certificates": 0,
+      "S": {
+        "2": 0.09609010107186097,
+        "3": 0.04423643647536164,
+        "4": null,
+        "8": null,
+        "16": null
+      },
+      "max_memory_residual": 0.00003213936115738919
+    },
+    "new_bound_192": 0.0003646789402409118,
+    "old_bound_192": 0.0006954070779108744,
+    "global_R3": "OPEN",
+    "next": "Use full fields on existing trajectory; phase-memory J,H,C,alpha,G,R on fixed cuts; narrow sign enclosure; prove signed cumulative high-work/nesummable cost rather than new independent routes",
+    "pdf_sha256": "f56048a70bb2609ea58a90780ece3bc9497cc97cea1a2091dc6f7a1311998c44",
+    "zip_sha256": "71446e0e8def0b0065eea899305da5b753314d6db29b915c4d82a898cde4d948"
   }
 }

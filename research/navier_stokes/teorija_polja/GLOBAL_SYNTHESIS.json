@@ -3303,5 +3303,48 @@
       "RECHARGE_CLOSURE10_ALIAS_QUADRATURE",
       "RECHARGE_CLOSURE10_SLOW_HIGH32_FINAL"
     ]
+  },
+  "minimal_core_649R": {
+    "exact": [
+      "NS",
+      "ENERGY",
+      "HARMONIC_COST07",
+      "RECHARGE_CLOSURE10_CUBIC_BUDGET",
+      "RECHARGE_CLOSURE10_SLOW_NET_SUBROOT"
+    ],
+    "equivalent_reductions": [
+      "RECHARGE_CLOSURE10_ANGULAR_CUTOFF",
+      "RECHARGE_CLOSURE10_SHEAR_REDUCTION",
+      "RECHARGE_CLOSURE10_TERMINAL_CLOCK",
+      "RECHARGE_CLOSURE10_QUARTIC_DIRECTIONAL_SQUARE",
+      "RECHARGE_CLOSURE10_QUARTIC_PACKET_CENTER"
+    ],
+    "alternative_sufficient_routes": [
+      "RECHARGE_CLOSURE10_SHEAR_TEMPORAL_BOUND",
+      "RECHARGE_CLOSURE10_VOLUME_DENSITY",
+      "RECHARGE_CLOSURE10_RECORD_LOG_BOUND",
+      "RECHARGE_CLOSURE10_LOGQ_HIGH_BOUND",
+      "RECHARGE_CLOSURE10_FIXED_TEST_TAIL_BOUND",
+      "RECHARGE_CLOSURE10_IMPLICIT_TEST_TAIL_BOUND",
+      "RECHARGE_CLOSURE10_NET_HIGH_BOUND"
+    ],
+    "note": "Same P0; alias bound is fixed-state numerical validation, not a new independent closure premise. Preserve all signed terms. Global R3 OPEN.",
+    "global_R3": "OPEN",
+    "validation": [
+      "RECHARGE_CLOSURE10_MASK_CONTACT",
+      "RECHARGE_CLOSURE10_SLOW_HIGH32_DT64",
+      "RECHARGE_CLOSURE10_CLIPPED_PROJECTION",
+      "RECHARGE_CLOSURE10_SLOW_HIGH32_TG96_ABC64",
+      "RECHARGE_CLOSURE10_ALIAS_QUADRATURE",
+      "RECHARGE_CLOSURE10_SLOW_HIGH32_FINAL"
+    ],
+    "source_main": "a88353d6588cfb2b1dfd11dd3d830f3d983151ae",
+    "validation_update": "Existing fixed-state alias quadrature improved by exact polynomial subtraction and H1/H2 splitting. Existing hold72 full-field archive replay; not a new independent condition.",
+    "parallel_review": [
+      "CORE-PHASE-LATTICE35-AUDIT",
+      "CORE-TRANSFER-PHASE-P0-BRIDGE",
+      "CORE-SPATIAL-TRANSFER-DENSITY-P0-AUDIT"
+    ],
+    "ledger_ref": "evidence/HARMONIC-COST07/closure10_checkpoint.json#fixed_state_649R"
   }
 }
