@@ -1104,3 +1104,56 @@ Na diskretnoj kocki djeteta s b=N/m točaka po osi i roditelju 2b točaka, diskr
 4046 skala-čvor provjera, 0 prekoračenja diskretne ograde prema GLOBALNOM sinku uz toleranciju 1e−10 max(1,global), 0 defekata ugniježđenosti d_parent,max≤d_child,max≤8d_parent,max. Maks. apsolutni defekt konzistencije E_cell=d_cell ℓ³ i ukupne E=V_box E_mean 1.09139e−11, Simpson globalni energetски rezidual max 4.34033e−7 (kinematički integrali T³). Integrali max diskretne ograde (Simpson, ne kontinuumski certifikat): vortex+ N128 .06394512477, globalni gubitak 62.16218424; 145/73 čvora .06394809899/.06393734154; TG reverse N128 .20792492759, globalni gubitak 1844.02510907. Maks udio ograde u globalnom trenutnom sinku preko svih 7 grana .003892496. Ograda je vrlo konzervativna. Na N128 vortex+ za ℓ=π/8 max gustoća 239.4260085→127.9629101 (−46.5543%), donja ograda prosječne snage po roditeljskom volumenu 1.87209254→.74131372 (−60.4019%). TG reverse N128 na istom ℓ: 315.43609→259.60304, ograda .63686777→.61718455; najveća gustoća na gruboj ℓ=π/2 istodobno raste 98.73883→114.13097. Nema univerzalnog monotoničnog smirivanja svih kocki. Maks omjer d_child,max/d_parent,max 2.389211; nijedan uzorkovani omjer maksimuma nije ≥4 (ne zaključivati da nijedan pojedinačni roditelj/dijete nema omjer ≥4). Nije test R³, stvarni kontinualni prostorni integrali kocki nisu certificirani. Simulacijske kinematičke jedinice, ne J/m³ ili W/m³ bez skale brzine, duljine, vremena i rho_f.
 
 Lokalni reproducibilni kod density_audit.py SHA256 dab7a26365359673822153a715a054e52a5f6dba617fe3a0fa79cfe395335fa8; density_audit.json SHA256 26c454e6bcafab449504f82118c8457e6c3a20bb71dacd1fb911c83ff97045ad. Izvorni ZIP i JSON hashovi u rezultatu. Ne tvrdi se udaljeni binarni prijenos. Nema novih DNS, RAW08 prozora, kontinuumskih certifikata, rasporeda ili duplikata e-maila. Daljnji P0: kontrolirati potpisani lokalni dotok (tlak + advekcija + viskozni transport) u istim prostor-vremenskim kockama i trajanje kontrasta u kvadratnom viskoznom satu, ne zamijeniti E_C s d_c. Global R³ OPEN.
+
+
+## 16.12.2026 — RECHARGE-CLOSURE10: tent-smoothed maksimalna gustoća i lokalizacija trajanja tlačnog napajanja
+
+EGZAKTNO na dovoljno glatkom opadajućem neforsiranom R³ NS prefiksu; UVJETNA ograda trajanja koncentracije; NUMERIČKI samo trenutni puni T³ operator na Fourierovim polinomima. Isti P0, bez tvrdnje bibliografske novosti. Baza 43c9ad7b5ab3faff0cc06c8df4c2842d5e059a4a; pri pregledu HEAD 463a32cf2a1bbcf26018ab50603bc777300300df. Konkurentni CORE-CONCENTRATION-ENERGY-CLOCK10 koristi globalni kvartični Q i nije dokaz ove lokalne leme. Očuvati oba izvoda, bez dupliciranja kampanja.
+
+### 1. Maksimalna fizikalna gustoća bez pozitivnog difuzijskog dotoka
+
+Neka rho_f>0 konstantna masena gustoća, e=rho_f|u|²/2, E_phys=∫e, Y=∫|∇u|², E_phys′=−rho_f νY. Koristi fizički tlak p. Definiraj b_l=l^(-3)1_{[-l/2,l/2]^3}, phi_l=b_l*b_l=l^(-3)Π_i(1−|z_i|/l)_+, masu jedan i potporu [-l,l]^3. ebar_l(x)=∫phi_l(y−x)e(y)dy, m_l=max_x ebar_l(x). Na glatkom opadajućem netrivijalnom prefiksu m_l>0 i maksimum je dosegnut; na kompaktnom prefiksu uz dovoljnu glatkoću m_l je lokalno Lipschitz, a a.e. derivacija m_l′ ograničena je maksimumom parcijalne vremenske derivacije preko aktivnih centara. Slijedi iz standardnog argumenta diferencijacije maksimuma, ne iz pretpostavke glatke putanje centra. Konvolucija sa glatkim e je prostorno C² iako phi ima rubove.
+
+Iz e_t+div[(e+p)u−ν∇e]=−rho_f ν|∇u|²:
+    ∂t ebar_l=A_l(x)+P_l(x)+νΔ_x ebar_l−D_l(x),
+    A_l=∫∇_y phi_l(y−x)·u e,
+    P_l=∫∇_y phi_l(y−x)·u p=−∫phi_l u·∇p,
+    D_l=rho_f ν∫phi_l|∇u|².
+Na svakom aktivnom centru ∇_x ebar_l=0 i Δ_x ebar_l≤0. U A_l može se oduzeti bilo koja prostorno konstantna brzina jer ∫e∇phi_l=0; u P_l se ne smije automatski oduzeti brzina, samo konstantni tlak (div u=0). To je Laplacian-form lokalni sink, ne lokalno Newtonovo zagrijavanje bez korekcije divergencije. Sve stope imaju W/m³.
+
+### 2. Eksplicitno prigušenje kontrasta između l i 2l
+
+Za mjeru phi_l distribucije X+Z, X,Z nezavisni uniformni na kocki stranice l, Neumannova Poincareova nejednakost na produktnoj kocki daje Var_phi(f)≤(2 l²/π²)∫phi_l|∇f|²: primijeni Poincare na f(X+Z), oba gradijenta jednaka ∇f. Komponentno za u:
+    D_l ≥ (π²ν/l²)(ebar_l−rho_f|ubar_l|²/2).
+Ponderirani Cauchy daje rho_f|ubar_l|²/2≤C_2 ebar_(2l), C_2=∫phi_l²/phi_(2l)=(8log2−4)^3≈3.68922446417. U 1D integral je 4∫_0^1(1−z)²/(1−z/2) dz=8log2−4; produkt daje kub. Zato na maksimalnom centru
+    D_l ≥ (π²ν/l²)[m_l−C_2 m_(2l)]_+.
+Na režimu m_l≥γ m_(2l), γ>C_2, vrijedi D_l≥c_gamma ν m_l/l², c_gamma=π²(1−C_2/γ); za γ=4, c_4≈.766807899039. m_l je stvarni ponderirani prosjek, ne raniji diskretni maksimum nepomične kocke. Budući da phi_l=b_l*b_l, m_l≤sup_x mean_cube_l e; prethodna višeskalna okupacijska ograda vrijedi i za m_l. Ne zbrajati ove dvije dijagnostike kao neovisni E.
+
+### 3. Udaljeni tlak ima konačan normalizirani budžet čak uz izbor sve sitnije skale
+
+Za svaki aktivni centar x, podijeli kanonski R³ tlak p=∂i∂j(-Δ)^(-1)(rho_f u_i u_j) na bliski dio od stresova |z−x|≤R i daleki dio izvora |z−x|>R. R>sqrt(3)l; gradient dalekog tlaka nema kontaktni singularni dio na potpori phi_l. Za n=(y−z)/|y−z| i v=u(z), kontrakcija treće derivacije Newtonova kernela ima brojnik 3|v|²n+6(v·n)v−15(v·n)²n, nazivnik 4π|y−z|⁴. Pisanje v=a n+b, b·n=0 daje kvadrat norme brojnik=36a⁴+9|b|⁴≤36|v|⁴. Zato
+    |∇p_far(y)|≤(3rho_f/(2π))∫_(|z−x|>R) |u(z)|²/|y−z|⁴ dz.
+Uz d=R−sqrt(3)l>0, Hölder eksponenti 3,3/2 i ||u||_6≤C_S sqrt(Y):
+    sup_supp |∇p_far|≤C_p rho_f Y/d²,
+    C_p=(3/(2π))(4π/3)^(2/3) C_S².
+Koristi ∫_(|w|≥d)|w|^(−6) dw=4π/(3d³). Potpisani daleki rad P_far=−∫phi_l u·∇p_far; stoga |P_far|≤sup|∇p_far| sqrt(2m_l/rho_f). Na kritičnom režimu m_l≥η rho_f ν²/l², η>0:
+    |P_far|/m_l ≤ C_far Y l/(sqrt(η) ν d²), C_far=sqrt(2)C_p.
+Odaberi fiksnu referentnu duljinu L0>0 i R_l=sqrt(3)l+sqrt(l L0). Tada za svaku skalu i svaki maksimalni centar u kritičnom režimu
+    |P_far|/m_l ≤ C_far Y/(sqrt(η)ν L0).
+Desna strana integrabilna je stvarnim energetskim gubitkom:
+    ∫_(kritični režim) |P_far|/m_l dt ≤ C_far [E_phys(s)−E_phys(t)]/(sqrt(η)rho_f ν² L0).
+Vrijedi i za mjerljiv izbor l(t),x(t) kad je režim aktivan; ne znači da je derivacija log m_l(t) pri pomičnoj skali bez člana l′∂_l. Za istodobne skale može se koristiti konveksno ponderiranje, ne neograničen zbroj. R_l→0 kada l→0, ali R_l/l raste, pa ne tvrditi da samo najbliža susjedna kocka napaja jezgru. Dimenzije Y=L³/T², rho_f Y/d²=Pa/m, normalizirani rad=1/T. Nema prijenosa R³ kernela na periodičke podatke.
+
+### 4. Uvjetna ograda trajanja i točna preostala prepreka
+
+Na fiksnoj skali l, intervalu [s,t] na kojem oba uvjeta m_l≥γ m_(2l) i m_l≥η rho_f ν²/l² vrijede, definiraj I_l(t)=sup_(maksimalni centri x)(A_l(x)+P_near,l(x)), P_near s prethodno definiranom R_l. Egzaktne ograde daju a.e.
+    (log m_l)′ ≤ I_l/m_l − c_gamma ν/l² + C_far Y/(sqrt(η)ν L0).
+Integriranjem:
+    c_gamma ν(t−s)/l² ≤ log(m_l(s)/m_l(t)) + ∫_s^t I_l/m_l dt + C_far ΔE_phys/(sqrt(η)rho_f ν² L0).
+Ako je I_l/m_l≤(1−σ)c_gamma ν/l² na tom intervalu, 0<σ≤1, dobivamo eksplicitnu gornju ogradu
+    t−s ≤ l²/(σ c_gamma ν) [log(m_l(s) l²/(η rho_f ν²)) + C_far ΔE_phys/(sqrt(η)rho_f ν² L0)].
+Opći nužni uvjet za dugo održavanje jezgre je velika doza potpisanog bliskog izvora. Nismo dokazali univerzalni uvjet o I_l, niti da će kontrast režim nužno završiti prije hipotetskog sloma. Ograda ne vrijedi preko prekida režima bez segmentiranja. Uz prirodno NS skaliranje u_lambda(x,t)=lambda u(lambda x,lambda²t), m_(l/lambda) raste lambda², kontrast i viskozni sat ostaju isti, E_phys pada 1/lambda. Dakle ovaj korak lokalizira prepreku, ne daje automatski nesumabilnu cijenu za migraciju prema malim skalama. Global R³ OPEN.
+
+### 5. Stvarna lokalna provjera (bez evolucije)
+
+flux_audit.py SHA256 8b6df40398f83dec0bca5c619dcae5b4afc18475ef24b1b45fecfcf18207786f, flux_audit.json SHA256 0d04c926e762b00cae1ac825b53cd54a7ca560011eafec8d7cee58e066788141. Lokalno izvršeno na T³ side 2π, N64, TG i lokalizirani curl tri različito centrirana trigonometrijska potencijala (bandwidth≤8) s obrnutim predznakom, 2 geometrije/3 stanja, 5 l=.35,.7,1,1.3,1.5, dvije ν=.015,.05, rho_f=1 u simulacijskim jedinicama. Nema Fourierovog odrezivanja nelinearnih produktnih modova: najviši kubični indeks 24<32. Tlak i puni NS trenutni operator; derivacija gustoće iz u·u_t neovisno uspoređena s advekcijom, tlakom, difuzijom, sinkom. Tent filter točan Fourierov faktor Π sinc(k_i l/2)^2 sa sinc=sin(x)/x. Coarse 2l<π, ne preklapa se periodička potpora. Numerički maksimumi BFGS iz 12 najviših mrežnih lokalnih maksimuma, nema certificiranog globalnog optimuma. 30 kombinacija, max aps. rezidual 1.3145041e−13; max gradijent na kandidatima 3.11695e−7, najveća svojstvena Hessiana −2.45357e−6, max difuzijski dotok −.00819584435, 0 uzorkovanih prekoračenja dviju ograda uz 1e−8; 8 kombinacija s omjerom≥4, max omjer 4.6153037. Na lokalizirani+ l=1.3 ν=.015: m=17.01188039, m2=4.12528681, advekcija +2.19787597, tlak +.33597659, difuzija −1.12733088, sink 5.03536029, variance ograda 1.40065451, contrast ograda .15704684, tangent −3.62883860. Ista početna forma, trenutni amplitudni faktor 3 pri nepromijenjenom ν: e i viskozni članovi ×9, advekcija i tlak ×27; na istom kandidatu omjer 4.12380548, m=153.10692350, dotok 68.41401917, ukupni lokalni sink+difuzijski izlaz 55.46422047, tangent +12.94979869. Izračun skaliranja, nije nova evolucija niti certifikat globalnog maksimuma. Pokazuje zašto čak visok kontrast nije razlog za univerzalan trenutni negativni znak. 50000 FP smjerova trećeg kernela max norm/6=.99998650, analitički dokaz ne ovisi o uzorkovanju. Nema vremenskog testa trajanja ni numeričke provjere R³ far/near razdvajanja; ne tvrditi 0 kontinuumskih kršenja. Stari 2023 arhivski čvorovi kocki nemaju potrebna tent polja; ne brojiti kao novu validaciju. Ovaj ad hoc korak ne otvara novu kampanju, raspored, native dispatch ili umjetnu PDF verziju. Sljedeća P0 obveza: stvarna potpisana doza I_l/m_l na aktivnim rekordnim intervalima uz promjene skala, bez resetiranja logaritamskog budžeta. R³ OPEN.
