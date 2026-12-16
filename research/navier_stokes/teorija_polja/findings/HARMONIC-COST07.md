@@ -1421,3 +1421,55 @@ Ovo kontrolira sve fiksne dyadičke skale u jednom budžetu, uključujući obnav
 Lokalni renewal_audit.py SHA256 2cc394fe7655193a870ac5612de8d78f6f40dae839fedbb470bcc4b5570f2970, renewal_audit.json SHA256 d1e1b37ce040873de13021fb4d5825cd41bcc951e1fcf8f0922d05431589a118. Ulaz relative_density_audit.json SHA256 9b73c4633e603c960a478c1c6a3e82b2b6e1928cacf9ab61d00cd3e5f3d02111, isti TG i lokalizirani curl ± početni trigonometrijski polinomi, isti 30 centara/skala iz prethodne 60-kombinacijske provjere (ν nije parametar trenutnog g). Neovisna evaluacija brzine analitičkim trigonometrijskim formulama, normalizacija na prethodnoj 64³ mreži. Produktna Gauss-Legendre kvadratura na svakoj polovici osi tent potpore, 12 i 20 točaka po polovici. Nema novog NS vremenskog razvoja. Maks aps. defekt ∫g=0 3.55271e−15; defekt A=(B/2)(e_ul−e_izl) 6.03961e−14; razlika A prema prethodnoj neovisnoj Fourierovoj kubičnoj evaluaciji 1.77725e−12, razlika k 2.84217e−14. Maks promjena B pri 12→20 točaka .00635121 (apsolutni integrand nije gladak); nisu intervalne ograde kvadrature. Maks B/analitička gornja ograda .20236275, maks prekoračenje mean-shift ograde −.02243576; 10 pozitivnih, 10 negativnih i 10 numerički gotovo nultih A (prag 1e−8). Nema opaženog prekoračenja tih točkastih ograda; nije provjera trajanja, R³ kontinuuma ili broja TV događaja.
 
 Primjer localized+, l=1.3, mrežni relativni maksimum: B=2.897251061, e_ul=18.840055063, e_izl=18.837030709, A=.004381157344, k=16.215463414, k_(2l)=4.108568686. Relativna razlika ulaza i izlaza ≈.01605%, iako je brzina izmjene velika. Na drugom, mrežnom maksimumu ukupne energije istog polja B=3.355433741, e_ul=19.213305432, e_izl=18.719870168, A=.827844667; odabir centra je bitan. Simulacijske jedinice, bez SI kalibracije. Analitička kontrola u→−u na fiksnom polju: g→−g, B ostaje isti, e_ul/e_izl se zamijene, A mijenja predznak; nije vremenski obrat NS. Nema novih RAW08 prozora niti kontinuumskih certifikata. Kod i JSON lokalni, bez tvrdnje udaljenog binarnog prijenosa. Ad hoc korisnički nastavak: bez novog dispatcha, rasporeda ili umjetne PDF verzije. Sljedeći korak: na stvarnim spremljenim vremenskim poljima provjeriti vezu energetskog kontrasta ulaz/izlaz, napajanja tlakom i rekordnih razina, ne brojiti samo bruto cirkulaciju. Global R³ OPEN.
+
+
+## 16.12.2026 — RECHARGE-CLOSURE10: energetski značajna obnova gustoće i Beltrami negativna kontrola
+
+EGZAKTNO na glatkom dovoljno opadajućem neforsiranom R³ NS prefiksu, ν>0, konstantna fizikalna gustoća rho_f; EGZAKTNA negativna kontrola predznaka na T³. NUMERIČKI: stvarno izveden lokalni replay fiksnih T³ polja i kvadratura točnog rješenja, ne nova DNS. Baza 2646856f157f6fe4789a2ae9714be0143a28d81f, isti P0, ne nova neovisna grana ni tvrdnja bibliografske novosti. Pri provjeri originalni CHECKPOINT37 49744630872: smoke success, 96 failure, 128 in_progress. Ne duplicirati recovery.
+
+### 1. Zašto se trajanje samog pozitivnog predznaka ne smije postulirati
+
+Na torusu stranice 2π u normaliziranim jedinicama postavi U=(sin z,sin x+cos z,cos x), curl U=U, div U=0, ΔU=−U, u=a(t)U, a(t)=a0 exp(−νt), p=−rho_f a²|U|²/2 uz proizvoljnu prostorno konstantnu kalibraciju. To je točno neforsirano NS rješenje, jer je konvekcija gradijent |u|²/2. Za tent filter f=sinc(l/2)², f2=sinc(l)², sinc(s)=sin(s)/s. bar u=afU, |U|²/2=1+sin x cos z i bar(|U|²/2)=1+f² sin x cos z. Dakle k_l=rho_f a²(1−f²) je prostorno konstantan. Iz filtriranja U·grad(|U|²/2)=(cos x sin 2z−sin 2x sin z)/2=:F(x,z), čiji modovi imaju dvije različite frekvencije 1,2 po osima, dobiva se
+    P_rel=rho_f a³ f(f2−f²) F, A_rel=−P_rel, D_rel=2ν k_l.
+Za l=ν=1, a0=.1, c(0)=(0,0,π/4), c′=afU(c), pomaci x,z po apsolutnoj vrijednosti ≤a0 f/ν<.1 za sva t≥0. Zato F(c)=cos x sin z(cos z−sin x)>0 i f²>f2 (tan(l/2)>l/2). Slijedi A_rel>0, B_l>0 i e_ul−e_izl>0 za svako konačno t, iako k_l eksponencijalno pada i A_rel+P_rel=0. Ovo pobija zahtjev konačnog trajanja samog pozitivnog predznaka na periodičkoj domeni; nije R³ protuprimjer, nije kritični režim jakog napajanja i ne pobija regularnost. Potrebno je pragovati stvarni energetski značajan rad, zadržavajući potpisano poništenje.
+
+### 2. Puni tlak i transport daju kontrolu pozitivne varijacije korijena relativne gustoće
+
+Zadržavamo fizikalni e=rho_f|u|²/2, phi_l tent, v_l(x)=bar_l u, w(y)=u(y)−v_l(x), k_l(x)=rho_f bar_l|w|²/2, κ_l(t)=sup_x k_l(x,t). E_phys=∫e, Y=∫|grad u|², E_phys′=−rho_f νY. Pretpostavimo glatki prefiks s dovoljnim opadanjem i Soboljevljevim normama; κ_l je lokalno Lipschitz, maksimum dosegnut za κ_l>0, a pri κ_l=0 svi lokalni prozori imaju nultu varijancu i u je prostorno konstantan, odnosno nula na R³ s konačnom E. Ograde ne zahtijevaju visok kontrast κ_l/m_(2l), lokalizaciju tlaka ni glatku trajektoriju maksimuma.
+
+Na C=x+[-l,l]^3 treba kontrolirati neponderirani w, jer tent nestaje na rubu. Podijeli C na osam kocki stranice l s centrima z=x+(±l/2,±l/2,±l/2). Na svakoj C_z vrijedi phi_l(y−z)≥1/(8l³), stoga ||u−v_l(z)||²_(L²(C_z))≤16l³κ_l/rho_f. Za svaki par centara x,z definiraj μ_overlap=∫min(phi_l(y−x),phi_l(y−z))dy. Produkt minimuma jednodimenzionalnih faktora daje donju ogradu μ_overlap≥(3/4)^6=:μ0, jer jednodimenzionalni preklop za pomak h s |h|≤l/2 iznosi (1−|h|/(2l))². Integracija |v_l(x)−v_l(z)|² prema toj preklopnoj mjeri i |a+b|²≤2(|a|²+|b|²) daje |v_l(x)−v_l(z)|²≤8κ_l/(rho_f μ0). Minkowski na svakoj kocki, zbroj kvadrata na disjunktnih osam kocki i Holder daju
+    ||w||_(L^(3/2)(C)) ≤ C_w l² sqrt(κ_l/rho_f), C_w=4(4+sqrt(8/μ0))≈42.817679405.
+Također |v_l|≤||phi_l||_(6/5)||u||6=l^(−1/2)(10/11)^(5/2)||u||6, pa
+    ||w||_(L6(C))≤c6||u||6, c6=1+sqrt(2)(10/11)^(5/2)≈2.114379938.
+Na R³, kanonski tlak p=rho_f R_i R_j(u_i u_j) zadovoljava ||p||3≤C_P rho_f ||u||6² za konačnu tensor Calderon-Zygmund konstantu C_P. Koristi homogenu Soboljevljevu konstantu C_S s ||u||6≤C_S sqrt(Y). Uz ||grad phi_l||∞≤sqrt(3)/l⁴ i interpolaciju ||w||3³≤||w||_(3/2)||w||6²:
+    |A_rel|+|P_rel|
+     ≤ sqrt(3)/l⁴ ||w||_(L^(3/2)(C)) [rho_f ||w||_(L6(C))²/2+||p||3]
+     ≤ C sqrt(rho_f κ_l) Y/l²,
+    C=sqrt(3) C_w C_S²(c6²/2+C_P).
+Sve ograde za svaki centar x; C je konačan, ne evaluiramo nepoznate operatorne konstante numerički i ne prenosimo R³ C na T³. [A]=[P]=W/m³. Na maksimumu κ_l difuzija je nepozitivna, transport v_l·grad k_l iščezava i D_rel≥0, stoga
+    κ_l′ ≤ C sqrt(rho_f κ_l) Y/l²,
+    Var_+(sqrt(κ_l);[s,t]) ≤ C [E_phys(s)−E_phys(t)]/(2sqrt(rho_f)ν l²).
+Drugi rezultat slijedi i regularizacijom sqrt(κ_l+ε) pa ε→0; pozitivna varijacija definirana supremumom preko konačnih particija. Ovo je kontrola stvarne relativne gustoće, uključujući ponovno napajanje istih parova i zamjene materijalnih oznaka. Ne zahtijeva TV-promjenu parova.
+
+### 3. Ograda energetskog troška i trajanja jakog izvora
+
+Za bilo koji interval [s,t] s povećanjem κ_l, gornja varijacijska ograda daje stvarnu donju cijenu
+    ΔE_phys ≥ (2 sqrt(rho_f) ν l²/C) [sqrt(κ_l(t))−sqrt(κ_l(s))]_+.
+Za potpun uzlazni prijelaz κ_l od eta rho_f ν²/l² do 2eta rho_f ν²/l² (eta>0) slijedi ΔE_phys ≥ 2(√2−1)√eta rho_f ν² l/C. Broj takvih disjunktnih obnova na fiksnoj skali je konačan, bez obzira na promjenu centara. Za vremenski disjunktne događaje čak na različitim fiksnim skalama l_j vrijedi
+    Σ_events l_j ≤ C ΔE_phys,total/[2(√2−1)√eta rho_f ν²].
+Ne zbrajati preklopljene događaje kroz više skala bez dodatnog argumenta; ovo nije isti ledger kao broj TV-obnova. Niti se time dokazuje nesumabilna cijena: l_j=l0 2^(−j) ima konačan zbroj. NS skaliranje u_lambda=λu(λx,λ²t) daje κ_(l/λ),lambda=λ²κ_l, E_phys,lambda=E_phys/λ i trajanje/λ². Cijena ∝l ima upravo to skaliranje. To ne isključuje jači dinamički rezultat na jednoj fiksnoj putanji.
+
+Na režimu κ_l≥eta rho_f ν²/l², definiraj S_l= sup_x [(B_l/2)(e_ul−e_izl)_+ +(P_rel)_+]/κ_l (B=0 doprinos 0). Iz punog bounda slijedi
+    ∫_(kritični režim ∩ [s,t]) S_l dr ≤ C ΔE_phys/(√eta rho_f ν² l).
+Ako je dodatno S_l≥bν/l², b>0, ukupna mjera TAKVIH vremena ≤ C l ΔE_phys/(b√eta rho_f ν³). Ovo je konačan budžet energetски značajnog pozitivnog izvora po fiksnoj skali, nije ograda trajanja samog predznaka ni konačan kvadratni viskozni sat svih skala. S_l uzima zbroj pozitivnih dijelova i zato ne koristi sva potpisana poništenja.
+
+Kompozicija s postojećim kontrastnim prigušenjem: na neprekinutom intervalu s κ_l≥γ m_(2l), γ>C_a, eta rho_f ν²/l²≤κ_l≤M0 rho_f ν²/l², prethodna lema daje D_rel≥c_rel(γ)νκ_l/l², c_rel=π²(1−sqrt(C_a/γ))². Tada
+    (log κ_l)′≤ S_l−c_rel ν/l²,
+    t−s ≤ l² log(M0/eta)/(c_rel ν) + C l ΔE_phys/(c_rel √eta rho_f ν³).
+Sada ne pretpostavljamo da je bliski dotok manji od disipacije: puni dotok je kontroliran stvarnim energetskim gubitkom, uz pretpostavke režima. Ranija direktna okupacijska ograda također daje subkritičan vremenski budžet; ne tvrdi se da je ova nužno stroža. Za P0 još treba jača, nesumabilna kontrola niza stvarnih koncentracijskih prijelaza i veza s rekordnim D(L)J(L)≥ν L²/2. Global R³ OPEN.
+
+### 4. Stvarno izveden lokalni audit
+
+duration_audit.py SHA256 57765ab7679dabe5f974844f171157d796e54c11cc565dcc004fffab1a6a3dbc, duration_audit.json SHA256 188f6c805a38a7d961f513b026ebca398df75d9e0c7e7d18b8bd935d26be3d5a. Ulazi relative_density_audit.json SHA256 9b73c4633e603c960a478c1c6a3e82b2b6e1928cacf9ab61d00cd3e5f3d02111 i renewal_audit.json SHA256 d1e1b37ce040873de13021fb4d5825cd41bcc951e1fcf8f0922d05431589a118. Isti TG/localized± početni Fourierovi polinomi, 30 starih centara/skala; neovisna evaluacija lokalnih L^(3/2), L6 normi na produktnoj Gauss-Legendre kvadraturi 12/20 po polovici osi; puni periodički tlak iz tensor Poissonova operatora, globalne fizičke norme na 64³/96³ istog stanja. Max razlika kvadrature L^(3/2) .000104356, L6 5.58173e−7, globalnog ||p||3 6.14511e−7; max ratio L^(3/2) prema cover ogradi .177380, L6 prema normnoj .489385. Max omjer |A|+|P| prema direktnoj Holderovoj ogradi s izračunatim normama .00453957, prema široj cover/Holder ogradi .0001370495; 0 opaženih prekoračenja uz 1e−8. Za κ u dijagnostici uzet stari mrežni maksimum, ne certificirani globalni maksimum; R³ Soboljevljeve/Riesz konstante nisu numerički provjerene. Ograda je vrlo konzervativna. Max defect stare neovisne exchange rekonstrukcije 1.74172e−12. Nema novog vremenskog DNS-a.
+
+Točna Beltrami kontrola iz odj.1: analitička evolucija u, samo numerička ODE integracija centra u τ=f a0(1−exp(−νt))/ν te nezavisna Gauss kvadratura na 7 vremena 0,.1,.5,1,2,5,10. Max |A+P| 3.38813e−20, max |k_quad−k_exact| 6.50521e−19, relativni A defekt 2.14856e−16; predznak za sva konačna vremena proizlazi iz analitičkog dokaza, ne uzorkovanja. Pri t=0 A=6.307717e−5, e_ul−e_izl=.001373399, k=.0015471212; pri t=10 A=5.175284e−18 i k=3.188854e−12. Simulacijske jedinice, ne kalibrirani SI. Nema novih RAW08 prozora, kontinuumskih certifikata, nezavisnih PDE evolucija ili punih CHECKPOINT37 polja. Nema novog dispatcha, rasporeda ili umjetne PDF verzije. Sljedeća obveza: spojiti dokaz stvarnih energetskih obnova s nesumabilnim rekordnim troškom; ne pokušavati dokazati konačno trajanje pozitivnog predznaka samog po sebi. Global R³ OPEN.
