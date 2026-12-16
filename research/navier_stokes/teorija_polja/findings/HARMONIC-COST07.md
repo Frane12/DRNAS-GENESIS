@@ -866,3 +866,39 @@ Koristimo Σj⁻²≤π²/6 i integralni test za repove. Apsolutna konvergencija
 RAW08: 93 uzorkovana pozitivna Z prozora (K2:78, K3:15), S_sampled_endpoint=.0960901011,.0442364365; 0/93 iznad uvjetnog praga .116333027, 13 gotovo praznih opažanja; K4/8/16 bez pozitivnih prozora (S neodređen); nema opaženog q prijelaza 1/16→1/4, niti punih pozitivnih viskoznih prozora. Max P memorijski rezidual 3.214e−5. Kontinuumskih certifikata 0; kontinuumska kršenja nepoznata. Prethodnih 7301 prozora ne zbrajamo kao neovisne putanje. Interpolirani gubici Y+.1 udvostručenja .0073357977433 i .0124033530161; razlikovati od neodrezanog Y u PR433. PR433 B' audit i pozitivan 2ν²W ostaju nepromijenjeni.
 
 **Sinteza:** P0 ostaje univerzalna kontrola potpisanog visokog rada uz viskoznost ili nesumabilna cijena. Nova lema samo pouzdanija dijagnostika, bez nove neovisne dokazne premise. Paralelni CORE-PHASE-LATTICE35-AUDIT, CORE-TRANSFER-PHASE-P0-BRIDGE i CORE-SPATIAL-TRANSFER-DENSITY-P0-AUDIT očuvani, zadnji most uvjetan. SLOW-HIGH32 6/6 + smoke uspješno; PR433 oba povijesna replay joba uspješna, PR otvoren i konfliktan. Nema novog dispatcha, punih SLOW-HIGH32 polja, povijesnih EXIT certifikata ni iscrpnog arhivskog pregleda. Izvorni 2.6 očuvan. R³ OTVORENO.
+
+
+## 16.12.2026 — RECHARGE-CLOSURE10: rekordni ponderirani višak fazne memorije
+
+EGZAKTNO: agregatna nejednakost i redukcija postojeće 6.37R/6.38R rekordne cijene, na glatkom neforsiranom R³ NS prefiksu. UVJETNO: nastavak. NUMERIČKI: novi izračun iz 41 prethodno spremljenog T³ dijagnostičkog čvora, bez nove evolucije. Global R³ OPEN. Nastavlja CORE-TRANSFER-PHASE-P0-BRIDGE i 6.49R; nije zasebna kampanja niti tvrdnja bibliografske novosti. Pri pregledu zadnji commit 44efd76bc6e80a470d4abec6633ff59b65280058 (dovršeni spatial relaxation/impulse log audit), očuvan.
+
+### Ista potpisana memorija, ali dopušteni lokalni viškovi
+
+E=||u||₂²/2, Y=||∇u||₂², E′=−νY, F_K=||P_{≥K}u||₂²/2, G_K=||∇P_{≥K}u||₂², J_K=⟨P_{≥K}u,N(u)⟩. Za fiksni K, F_K′=J_K−νG_K. Egzaktno za svako t na glatkom prefiksu:
+    M_K(t)=F_K(t)−exp(−2νK²t)F_K(0)
+          =∫₀ᵗ exp(−2νK²(t−s)) [J_K−ν(G_K−2K²F_K)] ds.
+Dodatni viskozni gubitak je nenegativan. M_K može imati oba predznaka. Nije RAW08 S_K, niti čisti nelinearni rad bez viskoznosti.
+
+K_j=2^j K_0, β=4/3, fiksiraj 0<ρ<2^(−β), definiraj isti trenutak (ne supremume različitih trenutaka):
+    ε_j(t)=[M_{K_j}(t)−ρF_{K_{j−1}}(t)]_+, j≥1,
+    Zβ(t)=Σ_{j≥1} K_j^β ε_j(t),
+    Sβ(t)=Σ_{j≥0} K_j^β F_{K_j}(t).
+Za svaki konačni J, F_j≤exp(−2νK_j²t)F_j(0)+ρ F_{j−1}+ε_j. Množenjem s K_j^β i zbrojem, zatim Tonellijem/monotonim limesom:
+    (1−ρ 2^β) Sβ(t)≤K_0^β E_0+Σ_{j≥1}K_j^β F_j(0)+Zβ(t).
+Početni zbroj konačan jer F_j(0)≤Y_0/(2K_j²) i β<2. Za |ξ|≥K0 vrijedi Σ_{K_j≤|ξ|}K_j^β≥(|ξ|/2)^β; za |ξ|<K0 kontrola E_0. Dakle ||Λ^(2/3)u||₂²≤C_ρ(D0+Zβ), D0=K0^β E_0+Y_0 K0^(β−2)>0 za netrivijalno početno polje. Dimenzije D0,Zβ=L^(11/3)/T². Nulti slučaj trivijalan. Nema dijeljenja praznim repovima. Veći pojedinačni omjeri nisu zabranjeni: njihov ponderirani višak ulazi u Zβ, bez pretvaranja u zasebnu kinetičku disipaciju. Zβ≤Sβ jer 0≤ε_j≤F_j.
+
+### Izravna kompozicija s postojećim energetskim bankrotom
+
+Q=||u||₄⁴/4. Sobolev Hdot^(3/4) i interpolacija između 2/3 i 1 daju Q≤C||Λ^(2/3)u||₂³ sqrt(Y)≤C(D0+Zβ)^(3/2) sqrt(Y). U već izvedenoj 6.37R ogradi b=(P−νX)/Y²≤C_* Q²/(ν⁷Y) stoga
+    b≤C_b (1+Zβ/D0)^3, C_b=C(ρ)D0³/ν⁷.
+C_b ovisi o početnim podacima, K0,ν,ρ i valjanim R³ Soboljevljevim konstantama, ne o rekordnom indeksu. Na dosegnutim rekordima r=log(max Y/Y0), τ(r)=prvo dosezanje, b>0 a.e. po razini. Za stvarni D(L)=E(τ(L))−E(τ(2L)), prethodni rekordni sat daje
+    D(L)≥c ∫_L^(2L) (1+Zβ(τ(r))/D0)^(-3) dr
+        ≥c L exp(−3 A_L),
+    A_L=(1/L)∫_L^(2L) log(1+Zβ(τ(r))/D0) dr, c=ν/(2C_b)>0.
+Jensen na konačnom bloku. Dovoljno je dokazati A_L≤(1/3)log L+C na neograničenom nizu dosegnutih L s uniformnim C; tada D(L)≥c exp(−3C)>0, suprotno D(L)→0 iz konačnog E na hipotetskom konačnom slomu. Ne mora se dokazati kontrakcija svake skale ni uniformna omeđenost Zβ. Nužno pri hipotetskom slomu A_L−(1/3)log L→+∞. Ova blokovska meta slabija je od zahtjeva uniformnog Zβ, nije dokazana. Egzaktno iz osnovnog budžeta već slijedi ∫₀ᵀ Zβ dt≤∫Sβ dt≤C K0^(β−2)E0/ν, koristeći F_j≤Y/(2K_j²); vremenska L¹ kontrola ne daje automatski logaritamski prosjek po rekordima. Ovo identificira istu nezatvorenu dinamiku, ne dokaz regularnosti. Dimenzije C_b=T/L³, c=L⁵/T². T³ sredine se ne prenose na R³ konstante.
+
+### Stvarni arhivski replay (bez novih polja)
+
+Ulaz lokalni DRNAS_RECHARGE_CLOSURE10_6_49R_reprodukcija.zip, SHA256 71446e0e8def0b0065eea899305da5b753314d6db29b915c4d82a898cde4d948, CRC valjan; član ledger.json, state SHA 37429d436ebacbe3ae735b41b2fbcd2980d0eb4393b4f1844b20eddc8fde6db3 (isti hold72, artefakt 16858375545 iz postojeće grane #433). 41 uzorkovani čvor 0..4, korak dijagnostike .1, ν=.0025. F1=RAW K2 B; F2,F4,F8 zbrojevi disjunktnih pojaseva, G i J analogno. Za odabrani testni ρ=.25, β=4/3, maksimalni M_K/F_{K/2}(t) na aktivnim uzorcima K2=.4035137340, K4=.1588150313, K8=.05399051862; broj iznad .25 redom 15/41, 0/40, 0/39 (prag aktivnosti parent>1e−12 E0). Omjeri M_K^*/F_{K/2}^* .3869485598,.1562403815,.05399051862; nisu isti kao istovremeni omjeri. Truncirani Zβ za j=1..3 max .189083185014, završni .182800934774, D0=1.53, max Zβ/D0=.123583781055. Konačna agregatna aritmetička ograda 0 pozitivnih defekata na 41 čvoru; ne znači test svih skala. Neovisna Simpsonova kvadratura potpisane memorije na 41 čvoru daje max apsolutni rezidual K1/2/4/8 =1.12322e−7/1.07138e−6/2.10577e−7/1.53028e−7; pri poduzorkovanju na 21 čvor najveći 1.70715e−5, na 11 čvorova 2.70185e−4 (kvadraturna osjetljivost, NE evolucijski dt refinement). E loss .0236003869217, rezidual −4.27477e−10 iz starog ledgera; ne brojiti kao novu fizikalnu putanju. Nema novih RAW08 prozora, kontinuumskih certifikata niti neovisne provjere svih 161 punih Fourierovih stanja u ovom koraku. Stvarna arhiva 391 MB nije dostupna u lokalnom sandboxu ovog koraka, samo provjereni 6.49R dijagnostički ZIP. PR433 ostaje otvoren, SLOW-HIGH32 6/6 plus smoke SUCCESS. Lokalni phase_memory.py SHA256 ca38714f97af48794aeaaf5eb06de2b09d052466de98590d240a2fbf9fcc3805, phase_memory.json 8e3c96d837f92653c7425f680e8908d6e6d9135f692611c6a56fe8951e842682; reprodukcija iz ledger.json: za svaki K izračunati M=F−exp(−2νK²t)F[0], source=J−ν(G−2K²F); Simpson na svakom prefiksu s eksponencijalnom težinom, zatim ε i ponderirani konačni zbroj. Nema tvrdnje o udaljenom prijenosu tih dviju lokalnih datoteka.
+
+Sinteza: postojeći CORE final-log audit navodi 53/53 krajnji pad Q i 52/53 rast Veff u povezanim granama, te 10/10 NS–heat parova s većim Veff u NS; nije neovisni univerzalni dokaz. Sada je precizna obveza unutar P0 ograničiti rekordni log-prosjek viška stvarne potpisane memorije. Ne pokretati duplicirane kampanje. Bez nove kumulativne PDF verzije, rasporeda ili native dispatcha u ovom ad hoc koraku. Global R³ OPEN.
