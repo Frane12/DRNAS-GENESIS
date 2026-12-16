@@ -2906,6 +2906,36 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-GAUSSIAN-DETAIL-RENEWAL-BUDGET.md",
       "claim": "Same invariant T3 shear ODE path, 3 joint refinements, 81/121/161 log scales, max relative recurrence defect 1.15e-11, Parseval 3.33e-15, no positive sampled violations. No R3 numerical cap."
+    },
+    {
+      "id": "P0_GAUSSIAN_COMPULSORY_RECORD_RENEWAL",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_GAUSSIAN_DETAIL_RENEWAL",
+        "ENERGY"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-GAUSSIAN-DETAIL-RENEWAL-BUDGET.md",
+      "claim": "Every actual completed doubling Y_n->2Y_n has positive gradient-square excess >=50% of terminal Y vs heat-only reference; squared positive amplitude gap >=8.5786%. All a<=a_n=Y_n/(6X_end): >=1/3 terminal Gaussian detail positive excess, >=1/9 terminal detail mass in local 25%-excess region, R3 volume >=(8pi a)^(3/2)/12. Not count of material vortices."
+    },
+    {
+      "id": "P0_GAUSSIAN_COMPULSORY_RECORD_PRICE",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_GAUSSIAN_COMPULSORY_RECORD_RENEWAL",
+        "P0_GAUSSIAN_DETAIL_RENEWAL"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-GAUSSIAN-DETAIL-RENEWAL-BUDGET.md",
+      "claim": "Every doubling costs E-square decrease >=4nu² Y_n(sqrt(3/2)-1)²/C_* times [a_n^(3/2)/3+a_n^(5/2)/(5nu tau_n)]. Disjoint records telescope; critical shrinking scale still permits summable costs. Harmonic closure OPEN."
+    },
+    {
+      "id": "P0_GAUSSIAN_COMPULSORY_RECORD_REPLAY",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_GAUSSIAN_COMPULSORY_RECORD_RENEWAL",
+        "RAW08_SHEAR_TRUE_TRANSITION"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-GAUSSIAN-DETAIL-RENEWAL-BUDGET.md",
+      "claim": "Two exact invariant T3 solution classes with changed amplitude and viscosity, 3 underlying completed doublings, 9 replay windows, 45 detail panels. Finest gradient excess fractions .57469/.61145/.64152; detail at a_n .47003/.52543/.56013; max energy residual 1.68e-11, Parseval rel 1.55e-12; no general DNS or R3 certificate."
     }
   ],
   "priority": [
@@ -3442,6 +3472,38 @@
       "unverified_prior_RAW08_windows": 18,
       "local_script_sha256": "d517c39a921c2b5b38d1f8041bedb6335018a6aa79a0d358e2309cca0403f992",
       "local_json_sha256": "1e87cc3987642d58cd4bb417d8c51dd4168c0c26603190aa3b3cccde644b4c1f"
+    },
+    "gaussian_compulsory_record_renewal_20261216": {
+      "source_main": "2ce1af30dadee22e649b2f91307a58b165b30356",
+      "scope": "R3 exact analytical record inequalities; T3 invariant ODE numerical diagnostics",
+      "distinct_paths": 2,
+      "distinct_completed_records": 3,
+      "replay_windows": 9,
+      "scale_panels": 45,
+      "viscosities": [
+        0.015,
+        0.04
+      ],
+      "gradient_positive_fractions": [
+        0.5746894434531119,
+        0.6114502246543327,
+        0.64151836152194
+      ],
+      "detail_positive_fractions_at_an": [
+        0.47002576410817015,
+        0.5254332066613884,
+        0.5601256932387714
+      ],
+      "energy_losses": [
+        7.4302444617260335,
+        49.96866446826789,
+        84.50625060657512
+      ],
+      "max_energy_residual": 1.6825651982799172e-11,
+      "max_parseval_relative": 1.5504463943593204e-12,
+      "unverified_prior_RAW08_windows": 18,
+      "local_script_sha256": "9be11bfb207fbba31cf4a5d36b5bfcbedef34cf7cf35db434435b0b6b446b476",
+      "local_json_sha256": "7bedcf93d16f331fb4fa763ed05d3a3233839b00f5ff8078bb4f04bf79b22913"
     }
   },
   "minimal_core_637R": {
