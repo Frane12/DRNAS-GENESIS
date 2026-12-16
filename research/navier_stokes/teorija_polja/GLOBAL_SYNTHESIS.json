@@ -2763,6 +2763,35 @@
       ],
       "source": "research/navier_stokes/teorija_polja/evidence/HARMONIC-COST07/mixed_band_clock_audit.py",
       "claim": "8 TG96/128 snapshots, 24 panels, 18 nonempty; energy transport zero residual 6.53e-13, edge residual 3.64e-12, log defects <=1.42e-14, determinant relative 2.34e-15. No temporal block or R3 certificate."
+    },
+    {
+      "id": "P0_DOUBLE_CENTER_PHASE_GATE",
+      "level": "EGZAKTNO",
+      "depends": [
+        "HARMONIC_COST07",
+        "P0_MIXED_BAND_EXACT_BALANCE"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
+      "claim": "Combines existing curl Gram defect and centered Fourier bound: H_+ <= C_H(Y_h V_h)^(1/4) sqrt(Q V2) eta_+; genuine R3 phase-only initial-data controls preserve all quadratic spectral moments and change sign. Not a time bound."
+    },
+    {
+      "id": "P0_DOUBLE_CENTER_RECORD_CONDITION",
+      "level": "UVJETNO",
+      "depends": [
+        "P0_DOUBLE_CENTER_PHASE_GATE",
+        "P0_MIXED_BAND_RECORD_CLOCK"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
+      "claim": "Finiteness of the record-weighted active integral of f^3 sigma q^2 g^2 eta_+^4 suffices for continuation. Its universal finiteness is OPEN."
+    },
+    {
+      "id": "P0_PHASE_CONTROL_REPLAY",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_DOUBLE_CENTER_PHASE_GATE"
+      ],
+      "source": "research/navier_stokes/teorija_polja/evidence/HARMONIC-COST07/phase_audit.py",
+      "claim": "24 static periodic panels, identical helical moments at four phases, signed H changes; max triad identity defect 2.22e-15, no evolution or R3 numerical certificate."
     }
   ],
   "priority": [
