@@ -3462,6 +3462,35 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-LATE-RECORD-TWO-CUTOFF-BUDGET.md",
       "claim": "Artifact 16858375545 authenticated, 42 panels (40 valid) 34 times, N72 + N96 padding. Max instant D' defect 2.842e-14, integrated D defect 2.685e-4; near-empty initial normalized log defect .051338. Early nominal brackets mixed-dominated, not late R3 record criterion or convergence."
+    },
+    {
+      "id": "P0_REV3_INVARIANT_OUTPUT_SHIFT",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_REV3_EXPANDING_CUTOFFS"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-LATE-RECORD-TWO-CUTOFF-BUDGET.md",
+      "claim": "Full H is orthogonal to b, so P_hh=<R_hi,H_hi>+<R_lo,H_lo>, R=(curl²-M²)b. eta=||R_hi||²/Z_hi in [0,1]. Shifted low-output Fourier bound is 6sqrt(2)/sqrt(315) times the prior absolute constant, paid from original final-ascent energy."
+    },
+    {
+      "id": "P0_REV3_SHIFTED_FORCE_CONTINUATION",
+      "level": "UVJETNO",
+      "depends": [
+        "P0_REV3_INVARIANT_OUTPUT_SHIFT",
+        "P0_REV3_EXPANDING_FORCE_CONTINUATION"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-LATE-RECORD-TWO-CUTOFF-BUDGET.md",
+      "claim": "At hypothetical finite first H1 breakdown sum int_J eta||H_hi||²/Y_b >= 2nu[(N-n0)log2-K_shift]; strict liminf average below 2nu log2 suffices. No uniform bound on weighted force or nonzero projection credit proved."
+    },
+    {
+      "id": "P0_REV3_SHIFTED_ARCHIVE_REPLAY",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_REV3_INVARIANT_OUTPUT_SHIFT",
+        "P0_REV3_ARCHIVED_RESIDUAL_REPLAY"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-LATE-RECORD-TWO-CUTOFF-BUDGET.md",
+      "claim": "Authenticated existing T3 retained fields, 42 panels/40 valid, ratios shifted/unshifted proxy .0929168,.3293385,.4225235; shift identity abs residual 4.16334e-17, no sampled upper violations. Not new DNS, final-ascent or continuum certification."
     }
   ],
   "priority": [
@@ -4390,6 +4419,25 @@
         "separate": "cubic weighted harmonic exposure remains a distinct sufficient route, do not add ledger observables",
         "obstruction": "finite-record and varying-data examples do not imply infinite record sequence"
       }
+    },
+    "rev3_shift_20261216": {
+      "source_main": "185186fc8a1e17a92de72f22131275dc9b2e3d1e",
+      "source_commit": "a8ada885b025fc87a92743bdacc37003b34bddfe",
+      "artifact_id": 16858375545,
+      "states_sha256": "37429d436ebacbe3ae735b41b2fbcd2980d0eb4393b4f1844b20eddc8fde6db3",
+      "panels": 42,
+      "valid": 40,
+      "ratios": [
+        0.09291681520013494,
+        0.32933846385738924,
+        0.4225234958810211
+      ],
+      "max_shift_abs_defect": 4.163336342344337e-17,
+      "max_sampled_upper_violation": 0,
+      "max_padding_force_difference": 4.336808689942018e-19,
+      "unverified_RAW08_interior_windows": 18,
+      "global_R3": "OPEN",
+      "next": "Bound weighted high-output force on true final ascents, including spectra far above M."
     }
   },
   "minimal_core_637R": {
