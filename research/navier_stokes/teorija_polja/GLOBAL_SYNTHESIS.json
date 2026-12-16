@@ -2936,6 +2936,36 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-GAUSSIAN-DETAIL-RENEWAL-BUDGET.md",
       "claim": "Two exact invariant T3 solution classes with changed amplitude and viscosity, 3 underlying completed doublings, 9 replay windows, 45 detail panels. Finest gradient excess fractions .57469/.61145/.64152; detail at a_n .47003/.52543/.56013; max energy residual 1.68e-11, Parseval rel 1.55e-12; no general DNS or R3 certificate."
+    },
+    {
+      "id": "P0_GAUSSIAN_RECORD_SCALE_CLOCK",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_GAUSSIAN_COMPULSORY_RECORD_RENEWAL",
+        "ENERGY"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-GAUSSIAN-DETAIL-RENEWAL-BUDGET.md",
+      "claim": "Exact centered vorticity scale evolution mu'=2(H-mu P)/Y-2nu V, ell=mu^(-1/2). On final ascent Yn<=Y<=2Yn, full-PDE barrier X<=c_a^4(2Yn)^3/nu^4 gives ell>=.1905 nu²/Yn. R3 Fourier constants."
+    },
+    {
+      "id": "P0_GAUSSIAN_RECORD_SCALE_PRICE",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_GAUSSIAN_RECORD_SCALE_CLOCK",
+        "ENERGY"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-GAUSSIAN-DETAIL-RENEWAL-BUDGET.md",
+      "claim": "On each final record ascent (-ell')_+<=C Y/nu, exact C<5.780. Actual energy loss >=nu²/C times total negative length variation. Disjoint ascents sum variation <=C E0/nu²; geometric contraction still permits summable costs. Harmonic closure OPEN."
+    },
+    {
+      "id": "P0_GAUSSIAN_RECORD_SCALE_REPLAY",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_GAUSSIAN_RECORD_SCALE_CLOCK",
+        "P0_GAUSSIAN_COMPULSORY_RECORD_REPLAY"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-GAUSSIAN-DETAIL-RENEWAL-BUDGET.md",
+      "claim": "Same two invariant periodic shear paths, six refinement runs, nine replay final ascents of three actual records, 81 independent physical nonlinear tangent snapshots. Max relative mu tangent defect 9.13e-15, physical covariance defect 6.33e-15, signed ell endpoint residual 1.05e-13, energy residual 1.79e-11. No R3 numerical cap."
     }
   ],
   "priority": [
@@ -3504,6 +3534,31 @@
       "unverified_prior_RAW08_windows": 18,
       "local_script_sha256": "9be11bfb207fbba31cf4a5d36b5bfcbedef34cf7cf35db434435b0b6b446b476",
       "local_json_sha256": "7bedcf93d16f331fb4fa763ed05d3a3233839b00f5ff8078bb4f04bf79b22913"
+    },
+    "gaussian_record_scale_clock_20261216": {
+      "source_main": "780b7d2323140e074f362ffb59e5ef3dd808c7b7",
+      "scope": "R3 analytical barrier and contraction price; periodic invariant ODE numerical tangent diagnostics",
+      "distinct_paths": 2,
+      "distinct_completed_records": 3,
+      "replay_windows": 9,
+      "physical_tangent_panels": 81,
+      "ell_ratios": [
+        0.508509119692037,
+        0.609326196765156,
+        0.6305711624436829
+      ],
+      "energy_losses": [
+        7.409540984997875,
+        49.549679248130815,
+        84.50625060657512
+      ],
+      "max_mu_relative": 9.127904619124636e-15,
+      "max_physical_covariance_relative": 6.325262063203779e-15,
+      "max_ell_endpoint_residual": 1.0441647546599597e-13,
+      "max_energy_residual": 1.787725523172412e-11,
+      "unverified_prior_RAW08_windows": 18,
+      "local_script_sha256": "3909b55e407bfad328f900fa452302b3288fb091b27b781dae32c5a831483569",
+      "local_json_sha256": "bc370494ae5bb89bbb36080f817fc9e69c7a28a584a735056a6bef4c58aa07ee"
     }
   },
   "minimal_core_637R": {
