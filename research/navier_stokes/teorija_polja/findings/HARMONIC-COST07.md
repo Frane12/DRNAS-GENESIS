@@ -1611,3 +1611,57 @@ Posebno vrijedi ako ΔE_i=o(rho_f ν²/K_i). Obrnuto, hipotetski konačni slom n
 Lokalni /mnt/data/drnas_shell_dose/audit.py SHA256 c776223a79608ac56e2c9df4f8fc9e2c45ec3c268696205635acf56646bbdf22, audit.json SHA256 439ffd5944117c101b3e1364591932cbed844056463bb7d9615cd6098b76f6e3. Ponovno generirani isti TG i localized curl ± polinomi na 48³ (ulazni kubični band≤8, produkt≤16), periodički fizički integrali u normaliziranim simulacijskim jedinicama; ne nova vremenska evolucija. Isti 24 prethodna uzorkovana centra/scale iz multiscale_audit.json, provjeren njegov SHA u izlazu. Dva odvojena nisko-visoka para (a=1,b=4) localized±, zapravo jedna geometrija i obrat znaka, ne neovisni slučajevi; tlak iz tensor Poissonova operatora i iz derivacija gradijenata nezavisno rekonstruiran. Max L2 defekt 1.47145e−18, ||p_ab||₂=.0008937985, gornja ograda .039597495, omjer .0225721. 24 ponderirane repne usporedbe α=1.5, max omjer uzorkovanog izvora prema široj ogradi 5.61992e−9, max ponderirani pressure/Besov omjer .000202921. Nema uzorkovanih prekoračenja, ali ograde su vrlo široke; nisu intervalno certificirani maksimumi, nisu R³ numerički test ni provjera kriterija u beskonačnom repu. U periodičkom normaliziranom dokazu korišten C_F,T=sqrt(27/(2π)^3) za K_i≥1 i nulti mod nula; nije korištena R³ konstanta. Primjer točno jedne široke odvojene ljuske nije dokaz analitičkog poništenja; dokaz je odj.1.
 
 Stari hold72 ledger iz 6.49R ZIP (CRC OK, SHA256 zabilježen u audit.json): 41/161 arhivskih čvorova, ν=.0025, prostorne sredine pretvorene množenjem (2π)^3 u integrale, rho_f=1 samo simulacijska normalizacija. ΔE integrirani po pojasevima [0,2),[2,4),[4,8),[8,∞) redom 2.559701332,2.553122058,.640546522,.100710995. Za potpune pojedinačne ljuske [2,4),[4,8) q_i (K_i=4,8) ≈1.633998e6,.8198995e6; zadnji agregat NIJE jedna ljuska i nema njegovog gornjeg K, ne tvrditi asimptotski trend niti usporedbu s neizračunatim R³ pragom. Ukupni stari fizički integral gubitka 5.854081013, globalni rezidual sredina −4.27477e−10. Nema novih RAW08 prozora ili kontinuumskih certifikata. Puna vremenska CHECKPOINT37 polja nisu dostupna ovom auditu. Nema nove kampanje, PDF verzije ili promjene rasporeda. Sljedeći konkretni P0 cilj: na punoj postojećoj vremenskoj arhivi izračunati disjunktne ljuskaste doze q_i i iz potpisanog operatora pokušati dokazati njihov asimptotski pad na jednoj putanji; ne zamijeniti to konačnom numeričkom mrežom. R³ OPEN.
+
+
+## 16.12.2026 — RECHARGE-CLOSURE10: potpisana bilanca ljuski i kriterij rijetkih niskih kritičnih doza
+
+EGZAKTNO na glatkom opadajućem neforsiranom R³ NS prefiksu; UVJETNI kriterij nastavka, stroža logička meta od zahtjeva q_i→0 u svim ljuskama. NUMERIČKI samo ponovna kvadratura postojećeg grubog T³ ledgera. Baza 83272c8b8b164912b2a7e6854cac75a1afe51e0b, isti P0, ne tvrdi se bibliografska novost. Pri pregledu originalni CHECKPOINT37 49744630872 smoke success, 96 failure, 128 in_progress; bez dupliciranja recoveryja.
+
+### 1. Disjunktne ljuske i potpisani transfer
+
+K_i=2^i K0, l_i=K_i^(-1), u_i=P_{K_i/2≤|ξ|<K_i}u. E_i=rho_f||u_i||₂²/2, Y_i=||grad u_i||₂², E_phys=ΣE_i, Y=ΣY_i. Za glatki prefiks:
+    T_ik=−rho_f∫ u_i·(u·grad)u_k dx,
+    T_ik=−T_ki, T_ii=0,
+    E_i′=Σ_k T_ik−rho_f νY_i.
+Tlak je ortogonalan solenoidalnim projekcijama; u realnom prostoru ostaje bitan, ali ne treba ga dvaput dodati spektralnom ledgeru. Antisimetrija slijedi integracijom po dijelovima i div u=0. Nema pretpostavke samo susjednog prijenosa. T_ik ima jedinicu W, ne W/m³. Gustoća m_l i κ_l ostaju J/m³.
+
+Za fiksni α∈(1,2), J, w_Ji=min(1,(K_i/K_J)^α), W_J(t)=Σ_i w_Ji E_i(t), D_J(s,t)=Σ_i w_Ji ΔE_i(s,t), ΔE_i=rho_f ν∫_s^t Y_i dr. Egzaktna potpisana bilanca:
+    D_J(s,t)=W_J(s)−W_J(t)+∫_s^t Φ_J dr,
+    Φ_J=Σ_i w_Ji Σ_k T_ik=1/2 Σ_ik (w_Ji−w_Jk)T_ik.
+Na kompaktnom glatkom prefiksu zbrojevi opravdani glatkoćom (ili limit konačnih aproksimacija). Φ_J=−rho_f⟨(I−w_J)u,N(u)⟩ gdje N=−Π div(u⊗u); ukupni ⟨u,N⟩=0. Za fiksni J simbol I−w_J nula iznad K_J, pa Fourier Cauchy daje ||grad(I−w_J)u||∞≤C K_J^(5/2)||u||₂, a |Φ_J|≤rho_f||grad(I−w_J)u||∞||u||₂². Prema tome Φ_J integrabilan do svakog konačnog T uz E_phys≤E0, i W_J(T−) postoji iz bilance i konačne D_J. Nije nužno nula; ne pretpostaviti jaku konvergenciju u L² pri hipotetskom slomu.
+
+### 2. Uklanjanje zahtjeva uniformnog pada svih visokih ljuski
+
+Iz prethodne leme za bilo koji fiksni s<T definiraj
+    q_i(s,T)=K_i ΔE_i(s,T)/(rho_f ν²),
+    F_J(s,T)=K_J D_J(s,T)/(rho_f ν²)
+            =Σ_(i≥J) 2^(-(i−J))q_i + Σ_(i<J)2^(-(α−1)(J−i))q_i.
+F_J konačan za svaki J jer ΣΔE_i konačan. Ne poistovjetiti s oštrim repom Σ_(i≥J) ili s q_J. U prethodnom izvodu za κ_l=sup_x k_l(x,t) i b_J(t)=l_J sqrt(κ_l(t))/(sqrt(rho_f)ν) vrijedi
+    b_J(t)≤b_J(s)+(C_α/2)F_J(s,T), s≤t<T.
+NOVI most na ukupnu gustoću bez spore Besselove rekurzije: neka v_l=phi_l*u, m_l=sup_x bar_l e. Ranija mean-shift lema daje ||v_l−v_(2l)||∞≤sqrt(2(C_2−1)κ_(2l)/rho_f), C_2=(8log2−4)^3. Teleskopiraj do beskonačno velike širine; ||v_L||∞≤||phi_L||₂||u||₂→0 uniformno u t iz E0. Za A_J(t)=l_J² m_(l_J)(t)/(rho_f ν²), iz bar e=k_l+rho_f|v_l|²/2 i sqrt(a+b)≤sqrt a+sqrt b:
+    sqrt(A_J(t)) ≤ b_J(t)+sqrt(C_2−1) Σ_(n≥1)2^(-n)b_(J−n)(t).
+Za F_J kernel gore neposredno F_(J−n)≤2^((α−1)n)F_J (provjeri svaki i u trima područjima i<J−n, J−n≤i<J, i≥J). Budući α<2:
+    sup_(s≤t<T) sqrt(A_J(t)) ≤ I_J(s)+C_eff F_J(s,T),
+    C_eff=(C_α/2)[1+sqrt(C_2−1)/(2^(2−α)−1)],
+    I_J(s)=b_J(s)+sqrt(C_2−1)Σ_(n≥1)2^(-n)b_(J−n)(s)→0.
+Dokaz posljednje tvrdnje: na fiksnom glatkom s, b_i(s)≤l_i||u(s)||∞/(sqrt(2)ν), i za velike l_i alternativno b_i(s)≤sqrt(E_phys(s)/(rho_fν² l_i)) iz phi_l≤l^(-3). Razdijeli sumu na i≥fiksni J0 i i<J0: prvi dio O((1+J−J0)l_J), drugi O(2^(-(J−J0))). Sve serije konačne. Ovo ne traži gornju ogradu pojedinačnih q_i.
+
+### 3. Hipotetski slom zahtijeva kritičnu dozu NA SVAKOM dovoljno visokom rezu
+
+Koristi već izvedenu rekordnu blagu NS procjenu ||grad u(t_record)||∞≤C_G U_record²/ν za dovoljno velike rekorde U=||u||∞. Ako je T konačan slom, U neomeđen. Za SVAKI dovoljno velik J odaberi prvi rekord U_J=ν K_J/(4sqrt(3) C_G); t_J→T i t_J≥s. Tada oko maksimalne brzine |u|≥U_J/2 u kugli radijusa ν/(2 C_G U_J)=2sqrt(3)l_J, koja obuhvaća tent potporu. Zato
+    A_J(t_J)≥c_rec=1/(384 C_G²).
+Prethodni most daje
+    liminf_(J→∞) F_J(s,T) ≥ sqrt(c_rec)/C_eff=:q_*>0,
+za SVAKI fiksni s<T ako bi postojao konačan slom. Dakle dovoljan kriterij je liminf F_J(s,T)<q_* (posebno F_J→0 samo na neograničenom podnizu J). To je slabija obveza od q_i→0, ne zahtijeva smirivanje svih ljuski niti uniformni limsup q_i. Ne tvrdi se da je liminf samog q_i dovoljan: susjedne ljuske mogu održavati F_J. Ne zamijeniti redoslijed limita s→T i J→∞.
+
+Za glatko početno stanje u(s), K_J W_J(s)/(rho_fν²)≤K_J^(1−α)Σ_i K_i^α E_i(s)/(rho_fν²)→0 (α>1, H¹ i L²). Iz potpisane bilance i W_J(T−)≥0 slijedi dodatni nužni uvjet sloma:
+    liminf_J K_J/(rho_fν²) ∫_s^T Φ_J dt ≥ q_*.
+Suficijentno je da ovaj potpisani integral padne ispod q_* na neograničenom nizu J. To je konkretna meta iz punog nelinearnog operatora, ne iz postulata o pozitivnoj kaskadi. Nije opravdano poistovjetiti neto Φ_J s D_J (razlika W_J(s)−W_J(T−)). Iz same E′ slijedi samo ΣΔE_i<∞, što dopušta ΔE_i∝1/K_i i F_J konstantnog reda; ne izvodi se nužna kontradikcija. OTVORENO: dokaz da potpisani normalizirani Φ_J ili F_J ima dovoljno mali liminf na proizvoljnoj R³ putanji. Global R³ OPEN.
+
+### 4. Stvarno izveden lokalni replay
+
+Ulaz 6.49R reprodukcijski ZIP SHA256 71446e0e8def0b0065eea899305da5b753314d6db29b915c4d82a898cde4d948, CRC OK, state SHA 37429d436ebacbe3ae735b41b2fbcd2980d0eb4393b4f1844b20eddc8fde6db3. 41 od 161 spremljenih čvorova hold72, ν=.0025, t=0..4, četiri postojeća disjunktna pojasa [0,2),[2,4),[4,8),[8,∞). Množenje sredina s (2π)^3 daje prostorne integrale u simulacijskim jedinicama, rho_f=1; ne SI kalibracija. Ponovno izračunata Simpson integracija J_i i νY_i, max aps. pojasni rezidual 8.72891e−6 u integralima (stari srednji rezidual 3.51901e−8). Za oštre rezove K=2,4,8, tablica neto ulaz, porast zalihe, disipacija repa:
+    2: 51.4519577501, 48.1575852366, 3.2943795749;
+    4: 8.3894075930, 7.6481484084, .7412575171;
+    8: .5136359418, .4129274990, .1007109949.
+Disipirani udio neto ulaza 6.40%,8.84%,19.61%; preostalo je rast zalihe uz mali kvadraturni rezidual. Ne predstavlja neovisne količine za zbrajanje preko ugniježđenih rezova. Oštra normalizirana doza K D_tail/(rho_fν²) 1.054201e6,4.744048e5,1.289101e5. Za α=1.5 iz grubih pojaseva, točni w_Ji unutar agregata [0,2) nisu poznati; uz donju 0 i gornju min(1,(2/K)^α) za taj agregat dobivamo intervale dijagnostičkog F_J: K2 [1.054201e6,1.873306e6], K4 [2.108403e6,2.687597e6], K8 [2.104221e6,2.513773e6]. Ostali pojasevi imaju odgovarajuće gornje K ili w=1. To nisu rigorozni vremenski intervali zbog uzorkovanja, ali pokazuju zašto samo pad oštrog repa nije dokaz pada ponderiranog kriterija. R³ konstante i prag nisu numerički evaluirani. Na 21/11 čvorova max pojasni rezidual .000149885/.00306679, samo osjetljivost kvadrature, ne evolucijski refinement. Na 6 spremljenih T matrica i 3 težine (18 provjera, konstantne unutar četiri agregirana pojasa), max aps. defekt identiteta w·T1 = 1/2 Σ(w_i−w_k)T_ik =7.57727e−15; ne rekonstruira punu matricu svih ljuski. Nema punih novih Fourierovih stanja, RAW08 prozora ili kontinuumskih certifikata. Lokalni shell_flux.py SHA256 eefba10fcaafdac35e60717e4a34a44173c2523a98e0071464714b276ebaa8f2, shell_flux.json SHA256 285d07606491e24ffa25775fec1a930bfbbbfe9a188303c1a5d58f974ab68c55. Izvršiti python shell_flux.py <6.49R zip> <output json>. Bez nove DNS, rasporeda ili PDF verzije. Sljedeći P0: razlučiti potpisanu trijadnu razmjenu koja održava normalizirani integral Φ_J pri svakom rezu; zadržati konačnu zalihu, ne brojiti bruto transfer kao gubitak.
