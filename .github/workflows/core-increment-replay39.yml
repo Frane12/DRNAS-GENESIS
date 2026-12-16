@@ -1,0 +1,94 @@
+name: CORE INCREMENT-REPLAY39
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/core-increment-replay39.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {grid: 64, run: '49740508017', artifact: checkpoint36-tg64-re960}
+          - {grid: 96, run: '49753901034', artifact: checkpoint37-recover96-fields}
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5
+      - name: Fetch existing full states
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh run download ${{ matrix.run }} -n ${{ matrix.artifact }} -D fields
+      - name: Signed high-only Gaussian mixture flux (no evolution)
+        run: |
+          python - <<'PY'
+          import numpy as np, pathlib,json,hashlib
+          paths=list(pathlib.Path("fields").rglob("fourier-checkpoints.npz"))
+          assert len(paths)==1,paths
+          p=paths[0]; alpha=1.5; nu=.015
+          data=np.load(p,allow_pickle=False); rows=[]
+          for name in sorted(data.files,key=lambda s:int(s.split("_")[-1])):
+              u=data[name]; N=u.shape[1]; assert u.shape==(3,N,N,N)
+              k=np.rint(np.fft.fftfreq(N)*N).astype(int)
+              kx,ky,kz=np.meshgrid(k,k,k,indexing="ij",sparse=True)
+              K=(kx,ky,kz); K2=kx*kx+ky*ky+kz*kz; r=np.sqrt(K2)
+              b=(N-1)//3
+              assert np.max(np.abs(u[:,np.maximum(np.maximum(abs(kx),abs(ky)),abs(kz))>b]))<1e-10
+              div=sum(K[i]*u[i] for i in range(3))
+              assert np.linalg.norm(div.ravel())<1e-10*max(1.,np.linalg.norm(u.ravel()))
+              ax=(1,2,3)
+              inv=lambda a:np.fft.ifftn(a,axes=ax,norm="forward").real
+              fft=lambda a:np.fft.fftn(a,axes=ax,norm="forward")
+              def curl(h):
+                  return 1j*np.stack([ky*h[2]-kz*h[1],kz*h[0]-kx*h[2],kx*h[1]-ky*h[0]])
+              def cross(a,c):return np.stack([a[1]*c[2]-a[2]*c[1],a[2]*c[0]-a[0]*c[2],a[0]*c[1]-a[1]*c[0]])
+              panels=[]
+              for M in (0,2,4,8):
+                  h=u*(r>=M); hr=inv(h); vort=inv(curl(h))
+                  # (h.grad)h = grad(|h|²/2) - h cross curl(h).
+                  # The gradient pairs to zero with every solenoidal Fourier filter.
+                  nonlinear=fft(cross(hr,vort))
+                  spectrum=np.sum((h.conj()*nonlinear).real,axis=0)
+                  assert abs(spectrum.sum())<=1e-10*max(1.,np.abs(spectrum).sum())
+                  direct=0.
+                  for j in range(3):
+                      direct+=hr[j]*inv(1j*K[j]*h)
+                  advh=fft(direct)
+                  advspec=-np.sum((h.conj()*advh).real,axis=0)
+                  for cut in (4,8,16,32,64):
+                      # Sum weights directly for numerical stability at small q.
+                      v=np.zeros_like(r)
+                      for j in range(40):
+                          v+=(1-2**(-alpha))*2**(-alpha*j)*(-np.expm1(-(2**j*r/cut)**2))
+                      v[0,0,0]=0
+                      flux=float(np.sum(v*spectrum))
+                      flux_direct=float(np.sum(v*advspec))
+                      assert abs(flux-flux_direct)<=1e-9*max(1.,abs(flux),abs(flux_direct))
+                      diss=float(nu*np.sum(v*K2*np.sum(abs(h)**2,axis=0)))
+                      panels.append(dict(M=M,K=cut,flux=flux,flux_direct=flux_direct,
+                          diss=diss,normalized_rate=cut*flux/nu**2,
+                          signed_balance=flux-diss))
+              rows.append(dict(index=int(name.split("_")[-1]),tau=int(name.split("_")[-1])/24,
+                  grid=N,energy=float(np.sum(abs(u)**2)/2),
+                  enstrophy=float(np.sum(K2*np.sum(abs(u)**2,axis=0))),panels=panels))
+          out=dict(input_sha256=hashlib.sha256(p.read_bytes()).hexdigest(),alpha=alpha,nu=nu,rows=rows,
+                   scope="Periodic spatial means; instantaneous signed Gaussian-weighted flux, not accumulated dose. Same snapshots as CHECKPOINT36/37; no new trajectory, no R3 threshold comparison. Cubic pairing resolved by original N>3b. High-only field h is a diagnostic, not independent NS solution.")
+          pathlib.Path("increment-replay39.json").write_text(json.dumps(out,indent=2,allow_nan=False))
+          print("INCREMENT_REPLAY39_FINAL",json.dumps(out,allow_nan=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: increment-replay39-tg${{ matrix.grid }}
+          path: increment-replay39.json
+          if-no-files-found: error
