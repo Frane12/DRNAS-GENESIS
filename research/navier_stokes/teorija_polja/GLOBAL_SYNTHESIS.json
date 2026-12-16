@@ -3370,6 +3370,98 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-CUBIC-LOW-INPUT-BUDGET.md",
       "claim": "12 static T3 panels N31/63, 6 solenoidal families. Max projected advective/Lamb discrepancy 6.63e-15, force split defect 1.71e-13, helicity variance defect 7.11e-15. Shear J=288 but H=0; triad H²=40.5 of J=567; mixed helicity H²=5.292 of J=13.23. Not DNS or R3 certificate."
+    },
+    {
+      "id": "P0_REV3_INVARIANT_NULL_TEST",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_REV3_PROJECTED_LAMB_FORCE",
+        "P0_REV3_HIGH_HIGH_FORCE_COST"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-INVARIANT-NULL-TEST-BUDGET.md",
+      "claim": "Full high-high force orthogonal to b,curl b; subtract these directions from cubic dual test. Distinct low-output force norm cutoff paid by energy. Output-filtered force not generally invariant-null."
+    },
+    {
+      "id": "P0_REV3_FIXED_ENERGY_OBSTRUCTION",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_REV3_HIGH_HIGH_FORCE_COST"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-CONCENTRATION-ASCENT-OBSTRUCTION.md",
+      "claim": "Varying smooth concentrated R3 initial fields with fixed energy give cheap short actual ascents and unbounded pointwise charge; not a single infinite record trajectory."
+    },
+    {
+      "id": "P0_REV3_FINAL_ASCENT_RECHARGE",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_REV3_INVARIANT_NULL_TEST"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-HIGH-PASS-RECHARGE-AND-RECORD-ASCENTS.md",
+      "claim": "Weighted high-pass recharge paid by energy. On true late final ascents, mixed normalized enstrophy work summably bounded for polynomial input cutoff; internal signed net must carry N log2 minus finite error."
+    },
+    {
+      "id": "P0_REV3_REGRESSION_RECORD_CRITERION",
+      "level": "UVJETNO",
+      "depends": [
+        "P0_REV3_FINAL_ASCENT_RECHARGE"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-HELICAL-REGRESSION-RECORD-CRITERION.md",
+      "claim": "Exact least-squares residual R=C²b-alpha Cb-beta b orthogonal to b,Cb; matched cutoff internal force pairing and square. At hypothetical breakdown sum int rho||H||²/Y_b >= 2nu(N log2-O(1))."
+    },
+    {
+      "id": "P0_REV3_RESIDUAL_MEMORY",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_REV3_REGRESSION_RECORD_CRITERION"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-REGRESSION-RESIDUAL-DYNAMICS.md",
+      "claim": "Absolute residual D'=2<R,p(C)N_b>-2nu||CR||²; heat-memory estimate and nonnegative cutoff reset credits. Normalized rho viscosity sign can be either sign; adverse T3 example and R3 packet construction."
+    },
+    {
+      "id": "P0_REV3_QUADRATIC_RENEWAL",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_REV3_RESIDUAL_MEMORY"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-QUADRATIC-RESIDUAL-RENEWAL.md",
+      "claim": "At nondegenerate zero residual D''=2||p(C)N_b||². Explicit T3 two-eigenvalue local NS has D(t)=(14/5)t²+O(t³) and positive production at first order; no persistent zero residual premise."
+    },
+    {
+      "id": "P0_REV3_RENEWAL_VISCOSITY_EVOLUTION",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_REV3_QUADRATIC_RENEWAL"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-RESIDUAL-RENEWAL-VISCOSITY-COMPARISON.md",
+      "claim": "Parallel 5cf2cadd: 2D3C periodic NS, nu=.01,.1,.5, T=2. Finest damping/renewal 13.44%,53.02%,99.50%. Residual growth need not imply enstrophy growth; not R3 or late records."
+    },
+    {
+      "id": "P0_REV3_EXPANDING_CUTOFFS",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_REV3_FINAL_ASCENT_RECHARGE"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-LATE-RECORD-TWO-CUTOFF-BUDGET.md",
+      "claim": "On late final ascents, input Lambda_n=Lambda0*2^(2n/5), output M_n=M0*2^(4n/9); absolute mixed normalized and low-output signed work uniformly paid by energy. Additional factors (n+1)^(2/5),(n+1)^(2/9) cost o(N) in total. Not for full cubic I_n ledger."
+    },
+    {
+      "id": "P0_REV3_EXPANDING_FORCE_CONTINUATION",
+      "level": "UVJETNO",
+      "depends": [
+        "P0_REV3_EXPANDING_CUTOFFS"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-LATE-RECORD-TWO-CUTOFF-BUDGET.md",
+      "claim": "Hypothetical finite H1 breakdown requires sum over final ascents int ||P_>=M H||²/Y_b >= 2nu(N log2-O(1)), or o(N) error with larger weighted cutoffs. No uniform upper bound, no use of full-H invariant cancellations for high-output force alone."
+    },
+    {
+      "id": "P0_REV3_ARCHIVED_RESIDUAL_REPLAY",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_REV3_RESIDUAL_MEMORY",
+        "P0_REV3_EXPANDING_CUTOFFS"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-LATE-RECORD-TWO-CUTOFF-BUDGET.md",
+      "claim": "Artifact 16858375545 authenticated, 42 panels (40 valid) 34 times, N72 + N96 padding. Max instant D' defect 2.842e-14, integrated D defect 2.685e-4; near-empty initial normalized log defect .051338. Early nominal brackets mixed-dominated, not late R3 record criterion or convergence."
     }
   ],
   "priority": [
@@ -4237,6 +4329,67 @@
       "local_json_sha256": "cc3995b0debbb443aa3107b079c36839b1fc7909dc118f7534dd37ed5a9d5880",
       "next": "Measure ell, its longitudinal/low output credits and actual signed U_H on accepted-step record histories with N/dt convergence; no new campaign.",
       "global_R3": "OPEN"
+    },
+    "rev3_expanding_cutoffs_20261216": {
+      "source_main": "fea62991c93f869d171b90c4ec7b1c564639760f",
+      "source_commit": "fd7022a83539284fcf749abe6170c59590d6a74f",
+      "artifact_id": 16858375545,
+      "states_sha256": "37429d436ebacbe3ae735b41b2fbcd2980d0eb4393b4f1844b20eddc8fde6db3",
+      "scope": "retained T3 Galerkin tangents at saved snapshots; R3 estimates separate",
+      "stored_times": 161,
+      "panels": 42,
+      "valid": 40,
+      "distinct_times": 34,
+      "grid": [
+        72,
+        96
+      ],
+      "sample_stride": 5,
+      "solver_dt": 0.0125,
+      "stored_dt": 0.025,
+      "near_empty_exclusions": 2,
+      "max_Dprime_defect": 2.842170943040401e-14,
+      "max_D_integral_defect": 0.0002685300016942449,
+      "max_log_integral_defect": 0.05133807200337337,
+      "max_same_state_pN2_diff": 1.1368683772161603e-13,
+      "local_code_sha256": "dba64552d3a41e3a9f9f23327d23f399c5aebcdc7ee9a8187c296af564de7699",
+      "local_results_sha256": "65515b7485d46a066d1b15022337f387c93ce5456aa54964132cb6790bb4b9ee",
+      "run_ids_rechecked": [
+        49648202110,
+        49648784770,
+        49649696068,
+        49654108754,
+        49660793690,
+        49777187164,
+        49777255129,
+        49815176375,
+        49495633293,
+        49502512752
+      ],
+      "success_jobs": 68,
+      "unverified_RAW08_interior_windows": 18,
+      "parallel": [
+        "5cf2cadd5e2f77152b0ca2593aae7ace3f0d98b0",
+        "fea62991c93f869d171b90c4ec7b1c564639760f"
+      ],
+      "global_R3": "OPEN",
+      "next": "Bound remaining signed high-high/high-output mean on one trajectory; complete accepted-step ledger before numerical validation.",
+      "synthesis": {
+        "minimal_chain": [
+          "original energy identity",
+          "disjoint final ascents",
+          "paid expanding mixed/low-output work",
+          "signed internal growth",
+          "conditional force threshold"
+        ],
+        "redundant_as_independent_premises": [
+          "helicity regression",
+          "residual memory",
+          "zero-residual renewal"
+        ],
+        "separate": "cubic weighted harmonic exposure remains a distinct sufficient route, do not add ledger observables",
+        "obstruction": "finite-record and varying-data examples do not imply infinite record sequence"
+      }
     }
   },
   "minimal_core_637R": {
