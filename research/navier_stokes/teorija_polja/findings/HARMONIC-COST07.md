@@ -1818,3 +1818,37 @@ RAW08: 30 susjednih endpoint usporedbi (4 neodređena q zbog gotovo praznog poč
 INCREMENT39 49766635926 i SHELL43 49769451844 oba 2/2 uspješna, ista polja, ne nove evolucije. SHELL43 max split 5.68434e−14; 96³ završni K8 unweighted recharge 157.58105, diss 63.98113, net +93.59992: ne tvrditi da sva napajanja pobjeđuje viskoznost. 128³ CHECKPOINT37 49744630872 aktivan pri pregledu, 96 recovery 49753901034 uspješan. 30 recentnih runova pregledano; workflow list endpoint odbijen, GitHub direktorij i raniji indeks djelomični; nema novog native NHC/SAT dispatcha. Izvorni 2.6 dokumenti (oba) pregledani odabrani isječci; stari EXIT primarni certifikati nisu pronađeni, plan 11.12 nije ponovno lociran, FT31-I nije u cijelosti auditiran.
 
 Reprodukcija: lokalni audit.py SHA256 53f3aef9b6534230428a098714fb090b9a581c51e8199419f93ed6e657eddfd1, audit.json 34f6b1d936aea3c77c17df421e5806dfb2e3adc9a8c25b5b12276a9d955b7fef. Ulazni ZIP 64³ f58a141d1f119a49856475f808941043a99b2b7428c3e1515475a20278c0b253, 96³ 4f4204e68e086dbb80a9661bf94a71a706491235cfa020045ecbc1960774f739; NPZ 1e0c20d5eb209173ff98b1e2b1abdccec577241ac0bb5197ab9d02eec074aac8 / a44e16547e3a86e34878cc180cf9fc264c1d11c910420dbfe36642a8f06aa6ab. Lokalni nasljednik 6.52R i reprodukcijski ZIP, binarni transfer nije izvršen. Prioritet: iz dinamike kontrolirati R̄_r/r ili postojeći signed corridor liminf na istoj R³ putanji, bez novih neovisnih grana. Global R³ OPEN.
+
+
+## 16.12.2026 — Minimalna sinteza rekordnog projiciranog operatora
+
+Objedinjenje postojećeg P0, bez nove neovisne premise, nove evolucije ili tvrdnje o bibliografskoj novosti. Roditelj 6.52R; pregledani main 49fe8fbe0000d26936b6cc237692ad3442808fc5, CORE-PRECURSOR-MEMORY47 i postojeći PR433 komentari 7767070011, 7767193059, 7767246063, 7767297614, 7767354936. U nastavku samostalno ponovno izvedena analitička jezgra; nije zasebni NHC certifikat. Stariji odrez β, tlačni izvor i spektralni koridor ostaju pomoćne/alternativne formulacije, ne dodatne nužne leme.
+
+**EGZAKTNO.** Glatki dovoljno opadajući neforsirani nestlačivi R³ NS prefiks, ν>0, E=||u||₂²/2 (po masenoj gustoći), Y=||∇u||₂², X=||Δu||₂², S=sym∇u, N=Π[(u·∇)u]. E′=−νY; Betchov daje Y′+2νX=4∫β|S|², β=−2det S/|S|² (0 pri S=0). κ=sqrt(2/27), ψ=κ|S|, g=ψ−β≥0. Za c=−λ_min(S), d=λ_max(S)−λ₂(S), β=c(c²−d²)/(3c²+d²); g=(κ|S|−c/3)+4cd²/[3(3c²+d²)], oba člana nenegativna. Na S=0 sve se definira nulom. Geometrijski deficit g nije toplinska disipacija.
+
+Za Y(s)=Y0>0 i ℓ0>0 fiksno, Yn=2^nY0, t_n prvo dosezanje Yn nakon s, puni disjunktni blokovi [t_n,t_(n+1)], L_n=Yn/(νℓ0), q=(ψ−L_n)_+, Z=∫q², V=Z^(4/3), U=S/|S| na aktivnoj potpori. Kako ψ²≤2|S|²/27, ∫ψ²=Y/27 i Y≤2Yn, q≤ψ²/(4L_n) daje ||q||₁≤Q*=νℓ0/54. Na granici blokova L raste, V ima nepozitivni skok; nema resetiranja. S_t−νΔS=−sym∇N, pa testiranje s κqU i integracija po dijelovima daje
+
+    Z′/2+ν∫|∇q|²+ν D_geo=κ∫div(qU)·N,
+    D_geo=∫_{q>0}qψ|∇U|²≥0.
+
+Na aktivnoj potpori ψ≥L_n>0; izvan nje qU=0. Chain rule a.e./aproksimacija pozitivnog dijela. Tlak uključen kroz Π, nije zanemaren. |∇(qU)|²=|∇q|²+q²|∇U|²≤|∇q|²+qψ|∇U|²; |div(qU)|²≤3|∇(qU)|².
+
+**EGZAKTNA ograda, uvjetni nastavak.** Razdvoji IZLAZNE Fourierove frekvencije N=Nlo+Nhi pri M=M0(1+Y/Yref)^(1/6), M0,Yref>0 fiksni. N=Π div(u⊗u); kompaktna Fourierova potpora niskog reza i ||u⊗u||₁≤2E(s) daju ||∇Nlo||∞≤C M^5 E(s). Nema vremenskog diferenciranja projektora. Piši R_hi=κ∫div(qU)·Nhi sa stvarnim predznakom. Niski rad u izvornom obliku −κ∫qU:sym∇Nlo omeđen je C Q* E(s)M^5. Nash daje ν||∇q||₂²≥a* Z^(5/3), a*=ν/(C_N Q*^(4/3)). Pomnoži s Z^(1/3), pa Young s eksponentima 6 i 6/5 apsorbira niski rad:
+
+    (3/8)V′+(a*/2)Z²+ν Z^(1/3)D_geo ≤ f_E+Z^(1/3) R_hi,
+    f_E=C0 M^6,  ∫_s^T f_E≤C0 M0^6[(T−s)+E(s)/(νYref)].
+
+C0 ovisi o fiksnim parametrima, ne o rekordnom indeksu ili budućim maksimumima. Alternativno Cauchy/Young na R_hi daje R_hi≤ν/2(∫|∇q|²+D_geo)+(1/(9ν))∫_{q>0}|Nhi|². Tada s prilagođenim C0 vrijedi (3/8)V′+(a*/4)Z²+(ν/2)Z^(1/3)D_geo≤f_E+Z^(1/3)/(9ν)∫_{q>0}|Nhi|². Potpisani oblik je primaran; kvadratni proxy može izgubiti poništavanje. D_geo i f_E nisu dodatni neovisni energetski računi.
+
+**Rekordni most.** β=min(ψ,L_n)+q−g, pa Hölder, Sobolev i Young daju Y′+νX+4∫g|S|²≤(2L_n+Cβ Z²)Y, Cβ=27 C_S^6/(16ν³). Koristi završni uspon [σ_n,t_(n+1)] od posljednjeg dodira Yn, gdje Y≥Yn. Samo ondje L_n≤Y/(νℓ0); ne pretpostaviti isto na punim blokovima. Za N_r dosegnutih udvostručenja,
+
+    N_r log 2 + P_r ≤ 2E(s)/(ν²ℓ0)+ Cβ Σ_full∫Z²,
+    P_r=Σ_final∫(νX+4∫g|S|²)/Y dt ≥0.
+
+Definiraj H_r=Σ_full∫Z^(1/3)R_hi dt i G_r=Σ_full∫Z^(1/3)D_geo dt. Zbrajanjem integralnih bilanci preko nepozitivnih skokova slijedi
+
+    H_r ≥ (a*/(2Cβ))[N_r log 2+P_r−2E(s)/(ν²ℓ0)]_+ + νG_r − 3V(s)/8 − ∫_s^T f_E.
+
+Ne zbrajati preklopljene blokove. Za hipotetski konačni H¹ slom N_r→∞. Dovoljno je dokazati H_r=o(N_r) duž neograničenog niza rekordnih razina (ili odgovarajući strogo manji linearni koeficijent); alternativno sublinearni pozitivni kvadratni proxy. To još NIJE izvedeno iz NS. E′ kontrolira ∫Y, ne visokofrekvencijski potpisani rad. Dimenzije: ψ,L s⁻¹, Q* L³/T, Z i Y L³/T², M L⁻¹, N L/T². Spektralni high-only liminf i 6.52R Rbar/r ostaju alternativni dovoljni putevi. Nhi u ovoj bilanci označava izlazni rez operatora, NE samo hhh trijade; ne izjednačavati te izraze.
+
+**Verifikacijska razina.** Izvodi gore ponovno algebarski pregledani, bez nove numeričke evolucije. Raniji PR komentari bilježe statičke racionalne/periodičke kontrole, nisu neovisno ponovno izvršene u ovom objedinjavanju. 64/96 polja i 6.52R bilanca ostaju referenca; 128 CHECKPOINT37 pri pregledu aktivan. CORE-PRECURSOR-MEMORY47 daje zaseban nužni trošak razmjera ρν²/K po prijelazu, koji može biti sumabilan; ne predstavlja traženu nesumabilnu cijenu. Nema novih RAW08 prozora, kontinuumskih certifikata, dupliciranog dispatcha ili umjetne PDF verzije. Sljedeći P0: kontrola H_r iz punog potpisanog operatora na istoj putanji, uz G_r i stvarnu disipaciju, ne samo apsolutni proxy. Global R³ OPEN.
