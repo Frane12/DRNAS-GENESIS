@@ -1,0 +1,442 @@
+\documentclass[a4paper,english,oldauthorstyle]{lipics-v2021}
+\hideLIPIcs
+\usepackage{booktabs,tikz}
+
+\title{Spectral Energy Transfer at Enstrophy Doublings in Three-Dimensional Navier--Stokes Flow}
+\titlerunning{Spectral Transfer at Enstrophy Doublings}
+\author{Frane Drnas}{Independent researcher, Croatia}{}{}{}
+\authorrunning{F. Drnas}
+\Copyright{Frane Drnas}
+\renewcommand{\subjclassHeading}{\textcolor{lipicsGray}{\fontsize{9}{12}\sffamily\bfseries Mathematics Subject Classification (2020)\enskip}}
+\ccsdesc{35Q30, 76D05, 76F65}
+\keywords{Navier--Stokes equations, enstrophy growth, spectral transfer, shear flow, localization}
+\category{Research preprint, version 1.0, 16 December 2026. Unrefereed.}
+\supplement{\href{https://github.com/Frane12/DRNAS-GENESIS/tree/main/research/navier_stokes/spectral-records}{DRNAS-GENESIS / spectral-records. Source, data and reproducibility instructions.}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\pn}{\mathbb P}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\bk}{\mathcal B}
+\newcommand{\av}{\mathop{\rm av}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\iq}{\mathrm i}
+\definecolor{sea}{RGB}{0,108,112}
+\definecolor{rust}{RGB}{168,68,31}
+\begin{document}
+\hypersetup{pdftitle={Spectral Energy Transfer at Enstrophy Doublings in Three-Dimensional Navier-Stokes Flow},pdfauthor={Frane Drnas},pdfsubject={Independent research preprint, v1.0, 16 December 2026}}
+\maketitle
+\begin{abstract}
+How much energy must enter high frequencies when the squared gradient norm first doubles? For smooth unforced flow on $\R^3$ we obtain a lower bound of $81\pi^2\nu^2/32$ on the largest net gain above a radial cutoff, multiplied by that cutoff. A continuous ramp gives a related bound and permits estimates for interactions far from the selected scale. We then test a possible converse. At fixed viscosity and initial energy, smooth compactly supported initial data can produce arbitrarily large time-weighted transfer within a factor two of a maximizing cutoff at an arbitrarily high prescribed record index. Different indices may require different data. A second construction gives arbitrarily long finite runs of increasing gains. The proofs use modulated periodic shears and a stability estimate on the whole space. These examples rule out certain uniform upper bounds based on individual records. The problem of an infinite sequence along one solution remains open in this analysis.
+\end{abstract}
+
+\section{The question and the distinction between trajectories}
+A flow can lose energy overall while gaining energy at high frequencies. Even a decrease in the energy reaching a moving cutoff needs interpretation. The cutoff may have moved faster than the transfer, or the energy that reached it may have dissipated. We separate these effects at times selected by the solution.
+
+Consider the unforced equations
+\begin{equation}\label{ns}
+ \partial_t u+(u\cdot\nabla)u+\nabla p=\nu\Delta u,\qquad
+ \nabla\cdot u=0,\qquad \nu>0 .
+\end{equation}
+We use physical integrals on $\R^3$, the unitary Fourier transform with phase $-x\cdot\xi$, and smooth solutions with the Sobolev regularity required below. Write
+\[
+ E=\tfrac12\|u\|_2^2,\qquad Y=\|\nabla u\|_2^2=\|\operatorname{curl}u\|_2^2,\qquad Z=\|\Delta u\|_2^2.
+\]
+Our enstrophy convention is $Y$, with no factor $1/2$. For $Y(0)>0$, let $t_n$ be the first time $Y$ reaches $Y_n=2^nY(0)$. We consider only completed intervals $I_n=[t_n,t_{n+1}]$. Inside one such interval $Y\le 2Y_n$. It may dip below $Y_n$.
+
+For $K>0$ the sharp tail is $F_K^0=\tfrac12\int_{|\xi|\ge K}|\widehat u(\xi)|^2\dd\xi$. For $\eps>0$ set
+\begin{equation}\label{ramp}
+ m_K(r)=\min\{1,\max\{0,(r/K-1)/\eps\}\},\qquad
+ F_K^\eps=\tfrac12\la m_K(|D|)u,u\ra .
+\end{equation}
+Unless otherwise specified, $\eps=1/4$ and $F_K=F_K^\eps$. The multiplier occurs once in this energy. Define
+\begin{equation}\label{record}
+ M_n^\eps=\max_{K>0}K\big(F_K^\eps(t_{n+1})-F_K^\eps(t_n)\big),\qquad
+ K_n\in\operatorname*{arg\,max}_{K>0} K\,\Delta F_K^\eps.
+\end{equation}
+Here $\Delta$ in front of a scalar observable denotes its endpoint difference. The cutoff stays fixed during each interval. Its choice uses both endpoints. We usually omit $\eps$ on $M_n$. Write $\Pi_K(v)=-\la m_K(|D|)v,(v\cdot\nabla)v\ra$ and $P_{[l,h]}$ for a radial Fourier projection. For $b=t_{n+1}$ put
+\begin{equation}\label{band}
+ \bk_n(H)=\frac{K_n}{\nu^2}\int_{I_n} e^{-2\nu K_n^2(b-t)}
+ \Pi_{K_n}\big(P_{[K_n/H,HK_n]}u(t)\big)\dd t,\qquad H>1 .
+\end{equation}
+This restricts all three factors of the nonlinear term. The projected field is sampled from the full solution.
+
+\begin{theorem}[Finite records on the whole space]\label{main}
+Fix $\nu,E_*>0$. For every sufficiently large integer $n$ and every $B>0$, there exist solenoidal $C_c^\infty(\R^3)$ initial data with $E(0)=E_*$ whose solution is smooth through $t_{n+1}$ and satisfies
+\[
+ M_n/\nu^2>B,\qquad \bk_n(2)>B .
+\]
+The bounds hold for every maximizing cutoff. Also, for each positive integer $q$ there are data with the same prescribed viscosity and energy having $q$ consecutive strict increases of $M_n$. The run may start arbitrarily late.
+\end{theorem}
+
+The order of quantifiers matters. The first assertion allows the data to depend on $n$ and $B$. The second requires a single solution for each finite run. Neither assertion supplies one solution with infinitely many records in finite time. In particular these results do not settle the problem formulated by Fefferman~\cite{clay}. Sections~\ref{local} and~\ref{endpoint} give necessary estimates for such a sequence.
+
+\smallskip\noindent\textbf{Context.}\quad
+The strain estimate in Section~\ref{moments} follows Miller~\cite{miller}. Periodic shears with a transported component are classical, including the examples discussed by Bardos and Titi~\cite{bt}. Jeong and Yoneda~\cite{jy} study vortex stretching and dissipation. Kang, Yun and Protas~\cite{kyp} study maximal amplification of enstrophy numerically. For localization and solution concepts see Tao~\cite{tao}. Our question concerns a particular maximization of a signed spectral increment, and whether restricting the three interacting frequencies can bound it at a late record. We give the localization argument used here in full.
+
+\section{A lower bound at every completed record}\label{moments}
+\begin{proposition}\label{gain}
+For any two times $s<t$ with $\Delta Y>0$,
+\begin{equation}\label{moment}
+ \max_{K>0} K\,\Delta F_K^\eps
+ \ \ge\ \frac{(\Delta Y)^{3/2}}{\sqrt{24 Z(t)}}\,d_\eps,\qquad
+ d_\eps=\sqrt{\frac{3}{3+3\eps+\eps^2}} .
+\end{equation}
+For a completed first-hit doubling of a solution of \eqref{ns} on $\R^3$ this gives
+\begin{equation}\label{constant}
+ M_n^\eps\ge c_\eps\nu^2,\qquad
+ c_\eps=\frac{81\pi^2}{32}\,d_\eps .
+\end{equation}
+In particular $c_{1/4}=(81\pi^2/32)\sqrt{48/61}$.
+\end{proposition}
+\begin{proof}
+The ramp is the average of sharp tails $F^0_{aK}$ over $1\le a\le 1+\eps$. Denote the averages of $a^{-j}$ by $d_j'$ and use $d_j'=1$ at $\eps=0$. Tonelli's theorem gives
+\[
+ \int_0^\infty K F_K^\eps\dd K=d_2'Y/4,\qquad
+ \int_0^\infty K^3 F_K^\eps\dd K=d_4' Z/8.
+\]
+Put $g=K(\Delta F_K^\eps)_+$, $m=\int g$ and $M=\sup g$. Thus $m\ge d_2'\Delta Y/4$ and $\int K^2 g\dd K\le d_4'Z(t)/8$. The integral of
+$(K^2-(m/M)^2)(g-M{\bf1}_{[0,m/M]})$ is nonnegative. It follows that
+$m^3/(3M^2)\le\int K^2g\dd K$. Since $(d_2')^3/d_4'=d_\eps^2$, this proves \eqref{moment}. Continuity and $K F_K^\eps\le\min(KE,Y/(2K))$ give attainment on $\R^3$. For the sharp periodic version one includes the atom at the cutoff.
+
+For clarity we record the constants in the second step. With $S=(\nabla u+\nabla u^\top)/2$ the strain identity gives $Y'/2=P-\nu Z$, $P=-4\int\det S$. The identities $\|S\|_2^2=Y/2$, $\|\nabla S\|_2^2=Z/2$, the bound $|\det S|\le |S|^3/(3\sqrt6)$, interpolation and the sharp whole-space Sobolev inequality give~\cite[Section 4]{miller}
+\begin{equation}\label{miller}
+ P\le A(YZ)^{3/4},\quad A=\frac{4C_S^{3/2}}{3\sqrt6\,2^{3/2}},\quad
+ C_S=\frac{(2/\pi)^{2/3}}{\sqrt3},\quad A^4=\frac{16}{19683\pi^4}.
+\end{equation}
+At $t_{n+1}$ the derivative is nonnegative, so $Z(t_{n+1})\le A^4(2Y_n)^3/\nu^4$. Substitution gives \eqref{constant}. No sharpness of the combined bound is asserted.
+\end{proof}
+
+\section{What an infinite sequence would require}\label{local}
+Fix $\eps=1/4$, write $c=c_{1/4}$, and take $K=K_n$. Set $D_K=\nu\la m_K(|D|)\nabla u,\nabla u\ra$. The pressure drops out by incompressibility. Since $F'_K=\Pi_K-D_K$ and $D_K\ge 2\nu K^2 F_K$, the weight $w(t)=\exp(-2\nu K^2(b-t))$ gives for any $a\in I_n$
+\begin{equation}\label{damped}
+ K\int_a^b w\Pi_K(u)\dd t
+ = K(F_K(b)-w(a)F_K(a))+K\int_a^b w(D_K-2\nu K^2F_K)\dd t .
+\end{equation}
+At $a=t_n$ the left hand side is at least $c\nu^2$. This estimate keeps the sign of the transfer.
+
+\begin{lemma}[Removing distant frequencies]\label{remote}
+For $2l\le K$, $h\ge4K$ and $v=P_{[l,h]}u$,
+\begin{align}
+ K|\Pi_K(u)-\Pi_K(v)|&\le C\sqrt E\,Y\left(l^{5/2}/K+K^{7/2}/h^2\right),\label{r1}\\
+ K|\Pi_K(u)-\Pi_K(v)|&\le C\sqrt K\,Y^{3/2}\left((l/K)^{3/2}+(K/h)^2\right).\label{r2}
+\end{align}
+The constants are independent of $l,h,K$.
+\end{lemma}
+\begin{proof}
+Let $a=P_{<l}u$, $z=u-a$, and $m=m_K(|D|)$. The term containing two low inputs has zero pairing with $mz$. Thus
+\[
+ \Pi_K(u)-\Pi_K(z)
+ =-\la mz,(z\cdot\nabla)a\ra-\la mz,(a\cdot\nabla)z\ra .
+\]
+In the first term both copies of $z$ have contributing frequencies at least $K/2$ in modulus. In the second term skew-adjointness of $a\cdot\nabla$ produces half a commutator. For input $\eta$ and output $\xi$ with $|\xi-\eta|\le l$,
+\[
+ |m_K(|\xi|)-m_K(|\eta|)|\,|\eta|\le C|\xi-\eta|.
+\]
+Indeed, if the difference is nonzero both moduli lie between $K/2$ and $5K/4+l$. Cauchy--Schwarz in the two high factors now bounds the sum by
+$C(Y/K^2)\int |p||\widehat a(p)|\dd p$.
+The integral is bounded by both $Cl^{5/2}\sqrt E$ and $Cl^{3/2}\sqrt Y$.
+
+For $\Pi_K(z)-\Pi_K(v)$ use cancellation of the total transfer and move the derivative onto $(1-m)z=(1-m)v$. In the difference of the two products one frequency exceeds $h$ and the other must exceed $h/2$. The product costs at most $CY/h^2$ in $L^1$, by splitting off the factor above $h$ and restricting its partner before pairing. The gradient of the low output has supremum bounded by both $CK^{5/2}\sqrt E$ and $CK^{3/2}\sqrt Y$. Multiplying by $K$ proves the assertions.
+\end{proof}
+
+\begin{proposition}[A necessary contribution near the selected scales]\label{onepath}
+Suppose infinitely many records occur on one solution with $t_n\uparrow T<\infty$. Then $K_n\to\infty$. Fix $k_*>0$ and set
+\[
+ l_n=k_*(K_n/k_*)^{2/5},\qquad h_n=k_*(K_n/k_*)^{7/4},\qquad v_n=P_{[l_n,h_n]}u .
+\]
+Then
+\begin{equation}\label{liminf}
+ \liminf_{n\to\infty}\ \frac{K_n}{\nu^2}
+ \int_{I_n} w\Pi_{K_n}(v_n)\dd t\ \ge c .
+\end{equation}
+The same bound holds without $w$. If $r_n=\nu^2 K_n/Y_n\ge\rho>0$ on a subsequence, a fixed factor $H=H(\rho)$ suffices on that subsequence to retain at least $c/2$ in \eqref{band}, even when the integral starts at the later time
+\begin{equation}\label{latewindow}
+ a_n=\max\{t_n,\ t_{n+1}-\log(4/(cr_n))/(2\nu K_n^2)\}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+By the low output argument $K|\Pi_K|\le CK^{7/2}E(0)^{3/2}$. Bounded $K$ along a subsequence would contradict \eqref{damped} since $|I_n|\to0$. For large $n$ both terms in the parentheses in \eqref{r1} equal $k_*^{3/2}$. Therefore the absolute integrated errors, with or without the weight, have finite sum by $E'=-\nu Y$. This proves \eqref{liminf} and its unweighted version.
+
+Throughout $I_n$, $KF_K\le Y_n/K=\nu^2/r_n$, so $r_n\le 1/c$. If $a_n>t_n$, the initial term in \eqref{damped} costs at most $c\nu^2/4$. The terminal term is at least $c\nu^2$. If $a_n=t_n$, the original bound applies. With $l=K/H$, $h=HK$, $H\ge4$, use $Y\le2Y_n$ and $\int w\dd t\le(2\nu K^2)^{-1}$ in \eqref{r2}. The normalized error is at most $Cr_n^{-3/2}(H^{-3/2}+H^{-2})$. Choose $H$ to make this less than $c/4$.
+\end{proof}
+
+One sufficient hypothesis for $\inf r_n>0$ is bounded $L_n=Y_n^2|I_n|/\nu^3$. Indeed, $\|m_Ku\|_3\le C\sqrt{Y/K}$ by interpolation, so $K|\Pi_K|\le C\sqrt K\,Y^{3/2}$ by H\"older and Sobolev. Consequently $c\le C L_n\sqrt{r_n}$. The energy identity alone gives no such upper bound on $L_n$. The band in \eqref{liminf} can widen in relative terms.
+
+\section{Periodic shears and the gain at a late record}\label{shears}
+All periodic integrals below are spatial means on $(\R/2\pi\mathbb Z)^3$. These numbers are never used as whole-space norms in \eqref{constant}. We first work at zero viscosity. For an integer $m\ge1$ and amplitude $\beta>0$ consider
+\begin{equation}\label{shear}
+ V(t,x,y,z)=(\beta\sin(my),0,\sin(x-s\sin(my))),\qquad s=\beta t .
+\end{equation}
+This is an exact Euler solution with constant pressure. Differentiation gives
+\[
+ Y(t)=\tfrac12(1+\beta^2m^2)+\tfrac14m^2s^2 .
+\]
+The vertical velocity has frequencies of radii $q_j=\sqrt{1+j^2m^2}$. The energy at $q_0$ is $J_0(s)^2/4$ and the combined energy at $q_j$, $j\ge1$, is $J_j(s)^2/2$. Here $J_j$ is the Bessel function of the first kind, as follows by expanding $\exp(-\iq s\sin(my))$. The horizontal energy $\beta^2/4$ at radius $m$ stays constant.
+
+\subsection{Tuning the initial data to a prescribed index}\label{tuning}
+Set $m=2^n$ and $\beta^2=2/m-1/m^2$. Then $Y_0=m$, $Y_n=m^2$, and the two relevant phases are
+\[
+ s_- =2\sqrt{1-1/m},\qquad s_+=2\sqrt{2-1/m}.
+\]
+Write $\kappa=K/m$. The objective in \eqref{record}, divided by $m$, converges uniformly to
+\begin{equation}\label{limobj}
+ G(\kappa)=\kappa\sum_{j\ge0} m_\kappa(j)\,d_j,\qquad
+ d_j=\frac{2-{\bf1}_{j=0}}4\big[J_j(\sqrt8)^2-J_j(2)^2\big] .
+\end{equation}
+Indeed $q_j/m\to j$. On compact positive $\kappa$ intervals, smooth dependence and the factorial Bessel tails give uniform convergence. The energy bound at zero and the second moment bound at infinity are uniform because $Y(t_{n+1})/m^2=2$. These observations also justify taking maxima.
+
+\begin{lemma}\label{max}
+The unique maximum of $G$ is at $8/5$ and exceeds $0.14$. For large $n$ every maximizing cutoff for \eqref{shear} satisfies $1.55<K/m<1.70$.
+\end{lemma}
+\begin{proof}
+Set $T_i=\sum_{j\ge i}d_j=-\sum_{j<i}d_j$. The following strict rational bounds suffice.
+\[
+ .002<T_1<.004,\quad .089<T_2<.090,\quad .036<T_3<.037,\quad J_2(\sqrt8)^2>.45^2 .
+\]
+For $z=1,2$ insert the adjacent partial sums through terms 12 and 13, starting at zero, in
+$J_j(2\sqrt z)=z^{j/2}\sum_{\ell\ge0}(-z)^\ell/(\ell!(\ell+j)!)$ for $j=0,1,2$. The remaining magnitudes decrease, and the endpoints for each value have the same sign. Square the two bounds for the series, order them, multiply by $z^j$ and take the indicated differences. File \texttt{late.py} checks these inequalities using rational arithmetic.
+
+On $[0,3]$ the objective is piecewise linear. The interior knots are $0.8,1,1.6,2,2.4$, where the values are respectively $0.8T_1,T_2,1.6T_2,2T_3,2.4T_3$. For $\kappa\ge3$ only $j\ge4$ can contribute. With $e_j=J_j(\sqrt8)^2/2$ for positive $j$,
+\[
+ G(\kappa)\le\tfrac45\sum_{j\ge4}j e_j
+ \le\tfrac15\sum_{j\ge4}j^2 e_j
+ \le\tfrac15(1-2J_2(\sqrt8)^2)<.12 .
+\]
+Here $\kappa m_\kappa(j)\le4j/5$, and $\sum_{j\ge1}j^2e_j=1$ by Parseval applied to the differentiated phase. The unique maximum follows. Uniform convergence gives the last assertion.
+\end{proof}
+
+\smallskip\noindent\textbf{Interactions across the ramp.}\quad
+For $1.55\le K/m\le1.70$ and large $m$, $[K/2,2K]$ contains the shear and $q_1,q_2,q_3$, and excludes $q_0,q_4,q_5,\ldots$ with strict margins. The ramp is zero on $q_0,q_1$ and one on $q_j$ for $j\ge3$. The nonlinear transfer couples only neighboring vertical modes through the shear. More explicitly, for vertical coefficients $c_j=J_{-j}(s)$, $j\in\mathbb Z$, the transfer per unit $s$ is
+\begin{equation}\label{pair}
+ \frac14\sum_{j\in\mathbb Z}\big(m_K(q_{|j|})-m_K(q_{|j+1|})\big)c_j c_{j+1}.
+\end{equation}
+This follows from $\partial_s c_j=(c_{j+1}-c_{j-1})/2$. Removing both endpoints of the spectrum outside the band preserves every term with nonzero weight difference. Thus $\Pi_K(P_{[K/2,2K]}V)=\Pi_K(V)$ throughout the interval. This equality relies on the location of the shear. A narrower band can give zero.
+
+\subsection{Long runs for one periodic shear}\label{arcsine}
+For $m=\beta=1$ the first times are $s_n=2\sqrt{2^n-1}$. In this subsection allow any fixed $\eps>0$.
+\begin{lemma}\label{runs}
+For the unscaled inviscid periodic shear, $M_n^\eps/2^{n/2}$ tends to a strictly positive constant. In particular $M_{n+1}^\eps/M_n^\eps\to\sqrt2$.
+\end{lemma}
+\begin{proof}
+Put $p=2^{n/2}$. The probability measure assigning mass $J_j(s)^2$ to $j/p$ for $j\in\mathbb Z$ has characteristic function
+\[
+ \sum_j J_j(s)^2 e^{\iq j\theta/p}
+ =\frac{1}{2\pi}\int_0^{2\pi}
+ e^{\iq s(\sin(y+\theta/p)-\sin y)}\dd y .
+\]
+This is the Fourier autocorrelation identity. When $s/p\to a$, dominated convergence gives the characteristic function of $a\cos U$ with $U$ uniform on $[0,2\pi]$. Thus the corresponding radial law of $\sqrt{1+j^2}/p$ converges weakly to that of $a|\cos U|$. For $s_n$ and $s_{n+1}$ we have $a=2$ and $\sqrt8$, respectively. The horizontal energy cancels. At $K=p\kappa$ the limiting objective divided by $p$ is
+\[
+ G_*(\kappa)=\frac{\kappa}{4}\,\mathbb E
+ [m_\kappa(\sqrt8|\cos U|)-m_\kappa(2|\cos U|)] .
+\]
+It is positive for $2<\kappa<\sqrt8$. On compact positive intervals the functions $\kappa m_\kappa(r)$ are uniformly Lipschitz in $\kappa$ independently of $r$, giving uniform convergence by a finite net. The bounds $K F_K\le\min(KE,Y/(2K))$ control both ends uniformly after division by $p$. Consequently the maxima converge to $\max G_*>0$.
+\end{proof}
+Here the mediating shear remains at frequency one. For a fixed factor $H$ it eventually leaves the maximizing band. Lemma~\ref{runs} concerns the full gain. The tuned family of Section~\ref{tuning} addresses the distinct question about the band itself.
+
+\section{Passage to finite energy on the whole space}\label{whole}
+We give the stability argument because multiplying a periodic velocity by a spatial cutoff would introduce both a divergence error and an order-one error in the advective term. Instead the amplitude changes the underlying shear solution before spatial localization.
+
+\subsection{Frozen amplitude and a solenoidal approximation}
+Fix $m,\beta$, a finite comparison time $T_0$ and a viscosity $\mu>0$. For $0\le a\le1$ let
+\begin{align}
+ V_a^\mu(t,x,y,z)&=(a\beta e^{-\mu m^2t}\sin(my),0,a\,\Im(e^{\iq x}h(t,y;a))),\label{frozen}\\
+ h_t&=\mu(h_{yy}-h)-\iq a\beta e^{-\mu m^2t}\sin(my)h,\qquad h(0,y;a)=1 .\nonumber
+\end{align}
+Each frozen field solves \eqref{ns} at viscosity $\mu$ with constant pressure. At $\mu=0$ we have $h=\exp(-\iq a\beta t\sin(my))$. For each fixed derivative order the profiles converge uniformly on this finite interval as $\mu\downarrow0$, also after differentiation in $a$. Indeed, subtract the limiting scalar equation. The source from diffusion applied to the smooth limit and the coefficient difference are $O(\mu)$ in each fixed periodic Sobolev norm. The diffusion of the difference has nonpositive energy pairing. Differentiating first in $a$ and in $y$, applying the product rule and Gronwall, and using one-dimensional Sobolev embedding gives the assertion.
+
+Take a smooth $a(X)$ with values in $[0,1]$, equal to one on the unit cube $Q$ and supported in its $\eta$-neighborhood. Write $\mathbf x=(x,y,z)$ and use the potential
+\[
+ \mathcal A(t,\mathbf x,X)=
+ \big(0,-a(X)\Re(e^{\iq x}h(t,y;a(X))),
+ -a(X)\beta e^{-\mu m^2t}\cos(my)/m\big).
+\]
+Its fast curl is $V_{a(X)}^\mu$. For $R\ge1$ put
+\[
+ U_R(t,\mathbf x)=\operatorname{curl}_{\mathbf x}
+       [\mathcal A(t,\mathbf x,\mathbf x/R)] .
+\]
+The curl differentiates both arguments. Thus $U_R$ is compactly supported and solenoidal, and equals $V_{a(X)}^\mu+R^{-1}\operatorname{curl}_X\mathcal A$ evaluated at $X=\mathbf x/R$.
+
+\begin{lemma}[Stability on a fixed time interval]\label{stab}
+For fixed positive $\mu$, fixed cutoff and fixed $T_0$, the unforced whole-space solution $u_R$ with initial datum $U_R(0)$ exists smoothly through $T_0$ for all sufficiently large $R$. Uniformly for $0\le t\le T_0$,
+\begin{equation}\label{approx}
+ \|u_R-U_R\|_{X_R}
+ :=\|(1+|\xi|)\widehat{(u_R-U_R)}\|_1+
+      R^{-3/2}\|u_R-U_R\|_{H^1}
+ \le C/R .
+\end{equation}
+The constant can depend on all fixed parameters.
+\end{lemma}
+\begin{proof}
+A smooth profile $f(t,\mathbf x,X)$, periodic in $\mathbf x$ and supported in a fixed compact set in $X$, has a uniformly bounded $X_R$ norm upon evaluation at $X=\mathbf x/R$. In fact its fast Fourier coefficients $f_k(t,X)$ give the transform
+\[
+ \sum_{k\in\mathbb Z^3} R^3\widehat f_k(t,R(\xi-k)).
+\]
+The weighted $L^1$ norm is bounded by the sum of $\int(1+|k|+|\zeta|)|\widehat f_k(\zeta)|\dd\zeta$. The scaled $L^2$ term follows by the same change of variables and the triangle inequality. These sums converge by smoothness and compact support.
+
+The unprojected residual $f_R=\partial_tU_R-\mu\Delta U_R+(U_R\cdot\nabla)U_R$ is a finite sum of such profiles multiplied by $R^{-j}$ with $j\ge1$. All order-zero terms cancel by \eqref{frozen} and its constant pressure. Hence $\|f_R\|_{X_R}\le C/R$ and $\|U_R\|_{X_R}\le C$. The product estimate in $X_R$ follows from the weighted convolution inequality and $\|f\|_{W^{1,\infty}}\le C\|f\|_{X_R}$. The Leray projection $\pn$ is bounded in this norm by its matrix symbol. Also
+\[
+ \|e^{\mu\tau\Delta}\pn\operatorname{div}F\|_{X_R}
+ \le C(\mu\tau)^{-1/2}\|F\|_{X_R} .
+\]
+Let $z=u_R-U_R$. In its mild equation the source is $-\pn f_R$ and the divergence term uses $U_R\otimes z+z\otimes U_R+z\otimes z$. While $\|z\|_{X_R}\le1$,
+\[
+ \|z(t)\|_{X_R}\le C T_0/R+C_\mu\int_0^t(t-s)^{-1/2}\|z(s)\|_{X_R}\dd s .
+\]
+Taking the supremum after multiplication by $e^{-\sigma t}$ bounds the integral operator by $C_\mu\sqrt{\pi/\sigma}$. Choose $\sigma$ so this is below $1/2$. This gives \eqref{approx} with a constant allowed to grow like $e^{\sigma T_0}$. For large $R$ this improves the bootstrap. The same integrable kernel gives contraction on short intervals in $C_t X_R$, with lifespan depending on the norm bound and $\mu$. Smooth data persist by the usual differentiated energy estimate in $H^k$ for integer $k\ge3$, with growth controlled by $\|\nabla u_R\|_\infty$. This proves continuation to $T_0$.
+\end{proof}
+
+\subsection{Convergence of spectral observables}
+For each fixed profile, uniformly on the comparison interval,
+\begin{align}
+ R^{-3} Y(u_R)&\longrightarrow\int_{\R^3}Y_{\rm per}(V_{a(X)}^\mu)\dd X,\label{obs}\\
+ R^{-3} F_K(u_R)&\longrightarrow\int_{\R^3}F_{K,{\rm per}}(V_{a(X)}^\mu)\dd X.\nonumber
+\end{align}
+The analogous statement holds for $\Pi_K$ and for the band-restricted $\Pi_K$ when the band edges stay uniformly away from the fast modes present. The ramp limit is uniform for $K$ in compact subsets of $(0,\infty)$. We detail the argument.
+
+By \eqref{approx}, replacing the solution by the evaluated leading profile costs $O(R^{-1})$ in $X_R$. All multipliers used here have modulus at most one, so even the projected fields have uniform $L^\infty$ bounds through Fourier $L^1$. A trilinear integral divided by $R^3$ is controlled using a supremum norm and two scaled $L^2$ norms, with the derivative on one $L^2$ factor. Now truncate the absolutely convergent fast Fourier series. On each remaining packet the multiplier symbol at $k+\zeta/R$ can be replaced by its value at $k$, up to $o(1)$ in $X_R$ by dominated convergence. This is uniform in $K$ under the stated separation for band edges and by the ramp's Lipschitz bound. The leading profile has only the shear and vertical frequencies specified in Section~\ref{shears}. Modes from the correction curl cost $O(R^{-1})$ even if an edge meets them. Finally, a product with nonzero total fast frequency integrates to $o(R^3)$ by the Riemann--Lebesgue lemma after the change of variables $\mathbf x=R X$. The zero sums give exactly the periodic means. The truncation errors tend uniformly to zero. This proves \eqref{obs} and the transfer limits.
+
+After $R\to\infty$ we can send $\eta\downarrow0$. The portion outside $Q$ has measure $O(\eta)$ and bounded frozen observables, uniformly in $a$. Thus the limits become the periodic values at $a=1$. Sending $\mu\downarrow0$ last yields the inviscid shear. Equivalently, for a given accuracy choose $\mu$ small, then $\eta$ small, then $R$ large. No uniform inviscid stability estimate in Lemma~\ref{stab} is needed.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Fix a sufficiently large index $n$ and the tuned shear of Section~\ref{tuning}. Choose $T_0$ strictly past its target doubling. All positive record crossings of the inviscid profile are transverse and unique. Uniform convergence of $R^{-3}Y$, including the initial value, puts the first hits in arbitrarily small neighborhoods of those crossings. Indeed, before a fixed neighborhood the limiting function is separated from the target on a compact interval, and just after the crossing it is strictly above. The $n=0$ starting time is fixed.
+
+The bounds near $K=0,\infty$ used in Lemma~\ref{max} persist for the scaled spatial integrals by \eqref{obs} and the energy bound. The strict gap away from the maximizing neighborhood therefore places all actual maximizers in $1.55<K/m<1.70$ for sufficiently accurate approximations. On this entire closed neighborhood the band edges avoid the participating lattice frequencies for large $m$. The flux convergence above applies uniformly there, and for this fixed $m$ the exponential weight tends uniformly to one as $\mu\downarrow0$. In the periodic limit the band integral times $K$ equals the objective at that same cutoff by \eqref{pair}. It follows, for example, that for appropriate parameters both
+\[
+ R^{-3} M_n>0.10m,\qquad
+ R^{-3}K_n\int_{I_n}w\,\Pi_{K_n}(P_{[K_n/2,2K_n]}u_R)\dd t>0.10m .
+\]
+Here $w$ uses $\mu$. For fixed sufficiently small $\mu$ and $\eta$, increasing $R$ makes both quantities before volume normalization, divided by $\mu^2$, larger than $B$. For the other assertion take $m=\beta=1$ and any finite run of strict increases provided by Lemma~\ref{runs}. Apply the same convergence to its finite list of endpoints. With sufficiently small errors every strict inequality persists for the same $u_R$.
+
+Finally put $a_0=\nu/\mu$, $\lambda=a_0^2 E(u_R(0))/E_*$ and
+\[
+ u(t,\mathbf x)=a_0\lambda\,u_R(a_0\lambda^2 t,\lambda\mathbf x).
+\]
+This field solves \eqref{ns}, has the prescribed energy and preserves the record indices. Cutoffs scale by $\lambda$, $M_n$ scales by $a_0^2$, and the exponent in \eqref{band} is invariant. The normalized quantities $M_n/\nu^2$ and $\bk_n(H)$ are unchanged from their values at viscosity $\mu$. Initial compact support and smoothness persist. This completes the proof.
+\end{proof}
+
+\section{Reproducible checks and negative controls}\label{num}
+The computations serve different purposes. The certificate for the limiting knots uses rational arithmetic. The remaining computations are floating-point diagnostics. In particular the passage from periodic shear to whole-space dynamics uses the proof in Section~\ref{whole}.
+
+\subsection{Two flows at the same viscosity}
+We first compare the unit shear with the periodic initial velocity
+\[
+ u_0(x,y,z)=(\sin y,\ 0.2\sin(z+0.2),\ \sin x)
+\]
+at $\nu=0.0025$. For this three-dimensional example we used dealiased Fourier--Galerkin truncation $|k_i|\le\lfloor(N-1)/3\rfloor$, Leray projection, fourth-order Runge--Kutta with step $0.0125$ and cubic Hermite interpolation for threshold crossings. We tested $N=36,48,72,96$ and repeated $N=36$ with half the time step. For each endpoint pair we maximize over the knots $K=|k|$ and $K=|k|/(1+\eps)$. Between consecutive knots the objective is affine. Table~\ref{baseline} reports signed integrated transfer $J=K\int\Pi_K\dd t$ and integrated loss $L=K\int D_K\dd t$.
+
+\begin{table}[htbp]
+\caption{Periodic spatial means for a ramp of width $1/4$. The gains include $K$. The two initial velocities differ only in the middle component, but their maximizing cutoffs and record times can differ.}\label{baseline}
+\centering\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Velocity & $Y/Y_0$ & $K$ & $J$ & $L$ & $M_n=J-L$\\
+\midrule
+Three-dimensional, $96^3$ & $1\to2$ & 1.13137 & .287435 & .003279 & .284156\\
+ & $2\to4$ & 1.78885 & .236973 & .013502 & .223471\\
+ & $4\to8$ & 4.00000 & .236899 & .061869 & .175030\\
+\midrule
+Unit shear, $|j|\le96$ & $1\to2$ &1.13137& .269822& .003246& .266576\\
+ & $2\to4$ &2.52982& .245347& .011149& .234198\\
+ & $4\to8$ &4.07922& .421564& .070895& .350669\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In the first flow the increase in $L$ accounts for $99.85\%$ of the decline in $M_n$ between the last two rows for that flow. This is an accounting identity at different maximizing cutoffs. The interval lengths increase from $1.49433$ to $2.21638$. The mean transfer $J/|I_n|$ decreases from $0.15858$ to $0.10689$. If instead we hold the earlier cutoff fixed, the next $J$ is $-0.04488$. Holding $K=4$ on both steps gives $J=0.04006$ and $0.23690$. Thus a reversal across one cut can coincide with strong forward transfer across another.
+
+For the third record the $72^3$ and $96^3$ gains differ by $0.000098$ to the precision shown. Widening the ramp to $\eps=1$ gives $0.14470,0.14752,0.11870$ at $96^3$. For the $72^3$ field set $a=P_{<2}u$ and $z=u-a$. The time integrals of the two terms in the proof of Lemma~\ref{remote} at $K=4$, before multiplication by $K$, are $-0.015622$ and $+0.067988$, respectively. The full integral is $0.059183$. The opposite signs hold at all 91 sampled times. This separates exchange with low modes from advection by them. Over five runs, three widths and three steps the largest absolute residual in the unscaled energy budget was below $5.2\cdot10^{-9}$. This checks quadrature and implementation consistency. It gives no rigorous spatial discretization error.
+
+\subsection{The shear tests}
+For the unit shear the viscous calculation integrates the Fourier coefficients of \eqref{frozen} with $a=1$. At phase $s=\beta t$ put $d=\mu m^2/\beta$. For either shear family the evolution is
+\begin{equation}\label{ode}
+ \frac{\dd c_j}{\dd s}
+ =\tfrac12 e^{-ds}(c_{j+1}-c_{j-1})-d(j^2+m^{-2})c_j,\qquad c_j(0)={\bf1}_{j=0}.
+\end{equation}
+We truncate symmetrically and zero the two exterior neighbors. The flux \eqref{pair} in phase units acquires the factor $e^{-ds}$. An independent calculation uses the energy change of the masked coefficients and the known viscosity. We used DOP853 with relative and absolute tolerances $2\cdot10^{-11}$ and $2\cdot10^{-13}$. Records were located by event detection. The unit shear used $|j|\le40,64,96$ with maximum steps $0.12,0.06,0.03$, respectively, through $s=24$. At $\mu=0,10^{-6},10^{-5},10^{-4},0.001,0.0025,0.005,0.01,0.02,0.05$, the respective numbers of completed doublings were $7,7,7,6,4,3,2,1,1,0$. Across 114 completed intervals including refinements, the largest absolute balance residual was below $1.2\cdot10^{-11}$. The inviscid Bessel calculation also covers $0\le n\le20$ for five ramp choices including the sharp limit.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.5cm,y=3.0cm,font=\footnotesize]
+\foreach \y in {0,0.4,0.8,1.2,1.6}{
+ \draw[black!14] (0,\y)--(6.23,\y);
+ \node[left,black!75] at (0,\y) {\y};
+}
+\foreach \x in {0,...,6}{\node[below] at (\x,0) {\x};}
+\draw[black!55] (0,1.76)--(0,0)--(6.25,0);
+\node[anchor=west] at (0,1.87) {Gain $M_n$ at the maximizing ramp};
+\node at (3,-.24) {Record index $n$};
+\draw[sea,thick] plot[mark=*,mark size=1.6pt] coordinates {(0,.26866)(1,.23621)(2,.38670)(3,.55933)(4,.83081)(5,1.1706)(6,1.58848)};
+\draw[rust,thick,dashed] plot[mark=square*,mark size=1.55pt] coordinates {(0,.26658)(1,.23420)(2,.35067)};
+\draw[sea,thick] (.35,1.55)--(.8,1.55) node[right,black] {$\mu=10^{-5}$};
+\draw[rust,thick,dashed] (.35,1.35)--(.8,1.35) node[right,black] {$\mu=0.0025$};
+\end{tikzpicture}
+\caption{Unit periodic shear. The shorter line ends at the last completed doubling detected by phase 24. No zero values are imputed. Each point uses the corresponding pair of first hits.}\label{gains}
+\end{figure}
+
+For the tuned shears we tested the inviscid formula at every index $2\le n\le32$ with two spectral truncations and two quadratures. The maximum difference between gain divided by $m$ and the integrated band flux in the same units was below $4.7\cdot10^{-13}$. These computations evaluate separate examples analytically in the mode index. They do not resolve $2^{32}$ spatial cells.
+
+We also ran \eqref{ode} for $n=2,4,8,12,16,24,32$ and eight values of $d$, through $s=6$. The initial horizontal contribution to $Y/m^2$ is $\beta^2/2$. Its time-dependent contribution is $\beta^2e^{-2ds}/2$. We located the first crossings of 1 and 2 for $Y/m^2$. Both refinements ($|j|\le18,36$ and maximum steps $0.04,0.02$) agreed on completion. For $d=0,10^{-4},10^{-3},0.005,0.01$ all 35 parameter pairs completed. For $d=0.025,0.05,0.1$ all 21 pairs remained incomplete at the horizon. In every completed case the factor-two band gave the full exponentially weighted transfer, whereas the factor-$1.3$ band excluded the shear and gave zero. For $n=8$, $d=0.01$ we found $K/m=1.600003$, $M_n/m=0.139644$ and weighted transfer multiplied by $K/m$ of $0.156403$. The parameter $d$ fixes a scaled viscosity, so $\mu$ varies with $n$ in this test. The fixed-viscosity statement in Theorem~\ref{main} uses the final rescaling.
+
+\subsection{Direct whole-space check of the comparison field}
+For a separate quadrature test choose the rapidly decaying envelope $a(X)=e^{-|X|^2/2}$ with $m=\beta=1$ and $\mu=0$. We evaluate the curl in Section~\ref{whole} and its derivatives in physical space. With $C_R=\pi^{3/2}R^3$, the predicted limits are $E(U_R)/C_R\to1/2$ and $Y(U_R)/C_R\to1+t^2/(4\cdot 2^{3/2})$, by integration of $a^2$ and $a^4$. At $t=2\cdot2^{3/4}$ the second limit is two. Table~\ref{gauss} compares that prediction with direct quadrature. This test concerns the residual of an approximate field. It is separate from the compact cutoff and the positive-viscosity stability proof.
+
+\begin{table}[htbp]
+\caption{Gaussian localization at the indicated time. The defect is $\|\partial_t U_R+(U_R\cdot\nabla)U_R\|_2/\sqrt{C_R}$. Quadrature uses $X\in[-5.5,5.5]^3$, uniform nodes in the first two coordinates and Gauss--Legendre nodes in the third.}\label{gauss}
+\centering\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$R$ & $E/C_R$ & $Y/C_R$ & Defect & $R$ times defect\\
+\midrule
+3  & .582996 & 3.119322 & .282348 & .84705\\
+6  & .520836 & 2.263611 & .121447 & .72868\\
+12 & .505208 & 2.064721 & .057983 & .69580\\
+24 & .501302 & 2.016107 & .028643 & .68743\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Each radius was checked at zero and the indicated time with two node counts. Changing all node counts by a factor $1.5$ changed the reported normalized gradient integral by less than $1.4\cdot10^{-9}$. The largest computed normalized divergence norm was below $5\cdot10^{-17}$. These differences do not enclose the error from the omitted tails of the integration domain.
+
+\section{A fixed band from an endpoint condition}\label{endpoint}
+Proposition~\ref{onepath} used a lower bound on $r_n$ for the maximizing cutoff. A different choice of cutoff allows us to replace that hypothesis by a condition at a single time. This also distinguishes an observable to track across records from an upper bound on the transfer in a single record.
+
+\begin{corollary}\label{alt}
+Suppose, on a set of completed record intervals on $\R^3$, that
+\[
+ \sup_{K>0} K F_K(t_{n+1})\le B_0\nu^2
+\]
+with a common finite constant $B_0$. On each such interval there exists a cutoff $K'_n$ with
+\[
+ \frac{1}{10B_0}\le\frac{\nu^2K'_n}{Y_n}\le\frac1{c'},\qquad
+ K'_n\Delta F_{K'_n}\ge c'\nu^2,\qquad c'=2^{-3/2}c .
+\]
+For these cutoffs a fixed band factor $H(B_0)$ and a terminal window as in \eqref{latewindow} with $c'$ in place of $c$ retain at least $c'/2$ in the corresponding normalized transfer.
+\end{corollary}
+\begin{proof}
+With $g$ as in Proposition~\ref{gain}, $\int g\ge Y_n/5$ for this ramp. On $0<K<Y_n/(10 B_0\nu^2)$, the endpoint hypothesis gives $g\le B_0\nu^2$. The deleted mass is at most $Y_n/10$. Apply the same moment argument to $g$ set to zero below the threshold. Its retained mass is at least half the lower bound used in \eqref{moment}, and its second moment can only decrease. The resulting maximum loses at most the factor $2^{-3/2}$. The upper frequency bound follows from $K'_n F_{K'_n}(t_{n+1})\le Y_n/K'_n$. The last part of Proposition~\ref{onepath} now applies verbatim because it only used a lower bound on the gain and the frequency ratio.
+\end{proof}
+This hypothesis is scale invariant. It is not a consequence of a uniform bound on $E$ by the estimates here. At fixed energy, concentrating smooth data by $v_\lambda(x)=\lambda^{3/2}v(\lambda x)$ multiplies $\sup_K K F_K$ by $\lambda$. This scaling calculation concerns separate fields and gives no information on whether such concentration is attainable along one trajectory.
+
+\clearpage
+\section{What remains unresolved}
+Proposition~\ref{onepath} imposes a signed lower bound on a hypothetical finite-time sequence. Theorem~\ref{main} blocks an upper bound uniform over data of fixed energy and viscosity at a single sufficiently late index. The constructed examples have no uniform initial gradient bound. In the large-volume limit $r_n$ becomes small and $L_n$ becomes large. The proof gives no example with infinitely many doublings accumulating in finite time.
+
+A further estimate would need to use information shared by successive records of the same solution. Corollary~\ref{alt} separates the case of bounded terminal spectral tails along a subsequence from the case where the corresponding scaled suprema diverge. One precise target is a deficit below $c$ by a fixed positive amount in the normalized left side of \eqref{liminf} on an infinite subsequence under the finite-time hypothesis. For the case $r_n\ge\rho$ one can instead investigate the shorter intervals in \eqref{latewindow} with the appropriate reduced bound. Neither deficit follows from the numerical tables. The distinction between choosing the data once and choosing them at each index is central to this question.
+
+\smallskip\noindent\textbf{Reproducibility and status.}\quad
+The accompanying directory contains the rational checks, the numerical programs, the tables and the parameter lists. The numerical tests use double precision, and the knot bounds use rational arithmetic. No claim of priority or independent verification is made. OpenAI's ChatGPT assisted with mathematical development, coding, numerical analysis and drafting. This preprint is offered for critical examination.
+
+\begin{thebibliography}{9}
+\bibitem{bt} C. Bardos and E. S. Titi. Loss of smoothness and energy conserving rough weak solutions for the 3d Euler equations. \href{https://arxiv.org/abs/0906.2029}{arXiv:0906.2029}.
+\bibitem{clay} C. L. Fefferman. \href{https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf}{Existence and Smoothness of the Navier--Stokes Equation}. Official problem description, Clay Mathematics Institute.
+\bibitem{jy} I.-J. Jeong and T. Yoneda. Vortex stretching and anomalous dissipation for the incompressible 3D Navier--Stokes equations. \href{https://arxiv.org/abs/2001.02333}{arXiv:2001.02333}.
+\bibitem{kyp} D. Kang, D. Yun and B. Protas. Maximum amplification of enstrophy in 3D Navier--Stokes flows. \href{https://doi.org/10.1017/jfm.2020.204}{Journal of Fluid Mechanics, 2020}.
+\bibitem{miller} E. Miller. A regularity criterion for the Navier--Stokes equation involving only the middle eigenvalue of the strain tensor. \href{https://arxiv.org/abs/1710.05569v4}{arXiv:1710.05569v4}.
+\bibitem{tao} T. Tao. Localisation and compactness properties of the Navier--Stokes global regularity problem. \href{https://arxiv.org/abs/1108.1165}{arXiv:1108.1165}.
+\end{thebibliography}
+\end{document}

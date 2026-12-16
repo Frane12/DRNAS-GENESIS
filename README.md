@@ -10,6 +10,10 @@ Projekt Frane Drnas · DRNAS Scientific Library
 
 DRNAS istražuje kako deformacija, tlak i viskoznost određuju rast vrtložnosti i razmjenu energije između materijalnih područja. Svaku novu predikciju uspoređujemo s vremenskom evolucijom pune nelinearne 3D Navier–Stokesove jednadžbe na unaprijed određenim početnim poljima. Bilježimo i promašaje, horizont prognoze te osjetljivost na mrežu, vremenski korak i domenu.
 
+**[Spectral Energy Transfer at Enstrophy Doublings — preprint na engleskom (PDF, 12 str.)](research/navier_stokes/spectral-records/DRNAS_Spectral_Transfer.pdf)** · [LaTeX, dokazi, podaci i ponovljive provjere](research/navier_stokes/spectral-records)
+
+Rad razmatra prijenos energije pri udvostručenju enstrofije na ℝ³. Za svaki dovoljno kasni indeks mogu se odabrati glatki početni podaci s velikim prijenosom unutar pojasa [K/2, 2K]. Ostaje otvoreno može li jedna putanja ostvariti beskonačan niz u konačnom vremenu. Rukopis još nije recenziran.
+
 **[Teorija polja fluida 3.0 — glavni dokument (PDF, 120 stranica)](research/navier_stokes/teorija_polja/DRNAS_Teorija_polja_fluida_3_0.pdf)**
 
 Za jedan glatki periodički početni uvjet izvodimo kada se rast energije u pojasu frekvencija mora vratiti. U 43 numeričke konfiguracije ispitujemo prijenos energije, utjecaj mreže i pouzdanost kratkoročnih prognoza. Opća globalna regularnost ostaje otvorena.
