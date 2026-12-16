@@ -3332,6 +3332,44 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-CUBIC-LOW-INPUT-BUDGET.md",
       "claim": "12 static periodic full-tangent panels, 5150 exact rational Hessian eigenvalue checks; max square defect 3.92e-13, dual 1.78e-15, but coarse shear C quadrature .27608 (refined 1D residual 5.68e-14). Mixed C residual .00561 at N63 low threshold. Archive recombination 24 panels/19 times: integrated full qC vs I ratios 17.46,10.60,9.51; no high-high force computation on archive, new DNS, or continuum certificate."
+    },
+    {
+      "id": "P0_REV3_PROJECTED_LAMB_FORCE",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_REV3_HIGH_HIGH_FORCE_COST"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-CUBIC-LOW-INPUT-BUDGET.md",
+      "claim": "H=P_hi Leray(b cross curl b). Exact orthogonal L2 identity ||b cross curl b||²=||H||²+||P_low Leray ell||²+||(1-Leray)ell||². Credits are force norms, not kinetic dissipation."
+    },
+    {
+      "id": "P0_REV3_HELICITY_DEFECT",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_REV3_PROJECTED_LAMB_FORCE"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-CUBIC-LOW-INPUT-BUDGET.md",
+      "claim": "D_b=Y_b-<b,curl b>²/||b||²=min_alpha||curl b-alpha b||² (zero if b=0). ||H||²<=||ell||²<=||b||inf² D_b<=||b||inf² Y. D_b/||b||² is signed curl spectral variance."
+    },
+    {
+      "id": "P0_REV3_ALIGNMENT_FORCE_CONTINUATION",
+      "level": "UVJETNO",
+      "depends": [
+        "P0_REV3_HELICITY_DEFECT",
+        "P0_REV3_FORCE_CONTINUATION"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-CUBIC-LOW-INPUT-BUDGET.md",
+      "claim": "Q_N<=J_N<=Z_N<=nu^-1 sum int ||b||inf²(D_b/Y)/(n+1)² (-dE). Finite J_N or liminf J_N/h_N below 2nu² log(2)/C_* suffices by prior necessary force bound. No uniform cap proved; signed work remains preferred."
+    },
+    {
+      "id": "P0_REV3_ALIGNMENT_STATIC_AUDIT",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_REV3_PROJECTED_LAMB_FORCE",
+        "P0_REV3_HELICITY_DEFECT"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-CUBIC-LOW-INPUT-BUDGET.md",
+      "claim": "12 static T3 panels N31/63, 6 solenoidal families. Max projected advective/Lamb discrepancy 6.63e-15, force split defect 1.71e-13, helicity variance defect 7.11e-15. Shear J=288 but H=0; triad H²=40.5 of J=567; mixed helicity H²=5.292 of J=13.23. Not DNS or R3 certificate."
     }
   ],
   "priority": [
@@ -4176,6 +4214,29 @@
       "local_script_sha256": "c08f459c02b3f193449196197f26ca88495b3ede672875c6ba86c347da05b593",
       "local_json_sha256": "fe6765fda54b464560dad3b4734bd8db5175d08c0eee68fb403f32ccb33bb8f5",
       "next": "Full accepted-step H,d,q,C and omitted-output ledger with actual first-hit resets, matched dt/N; seek signed upper bound or force budget below harmonic threshold."
+    },
+    "rev3_alignment_20261216": {
+      "source_main": "717dbbac0d5593cd97fd18259ddd000ac6e1cdf8",
+      "source_commit": "efb1d1994aa860a2f22580625fb633a61930e562",
+      "scope": "R3 exact projection and helicity defect identities; static T3 full nonlinear audit",
+      "static_panels": 12,
+      "static_grid": [
+        31,
+        63
+      ],
+      "max_force_identity_error": 6.628132089160921e-15,
+      "max_projection_balance_error": 1.7053025658242404e-13,
+      "max_alignment_identity_error": 1.7763568394002505e-15,
+      "max_variance_error": 7.105427357601002e-15,
+      "run_ids_rechecked": [
+        49502512752
+      ],
+      "success_jobs_rechecked": 2,
+      "unverified_RAW08_interior_windows": 18,
+      "local_script_sha256": "ebac221478aa0875e2566af5db038eb800ba7defb6d1c6e6f5b1240a4431c128",
+      "local_json_sha256": "cc3995b0debbb443aa3107b079c36839b1fc7909dc118f7534dd37ed5a9d5880",
+      "next": "Measure ell, its longitudinal/low output credits and actual signed U_H on accepted-step record histories with N/dt convergence; no new campaign.",
+      "global_R3": "OPEN"
     }
   },
   "minimal_core_637R": {
