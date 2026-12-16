@@ -1804,5 +1804,144 @@
     ],
     "decision": "same P0: signed temporal block bound, no new campaign",
     "global_R3": "OPEN"
+  },
+  "fixed_test_tail_643R": {
+    "date": "2026-12-16",
+    "source_main": "caef79d3b6e30e1036340f7515726f23dddbd515",
+    "scope": "same P0; fixed threshold per record-block prefix; no new campaign",
+    "algebra": {
+      "cases": 6000,
+      "groups": 24000,
+      "violations_after_correction": 0
+    },
+    "static": {
+      "panels": 65,
+      "active": 45,
+      "empty": 20,
+      "grids": [
+        24,
+        48,
+        96,
+        128
+      ],
+      "max_energy_residual": 6.22e-14,
+      "max_split_with_contact": 1.65e-12,
+      "tail_defects": [
+        428.6003,
+        33.6846,
+        14.3025,
+        8.6125
+      ],
+      "normalized_defects": [
+        0.03426,
+        0.002692,
+        0.001402,
+        0.0006884
+      ],
+      "continuum_certificates": 0
+    },
+    "vortex": {
+      "run": 49648202110,
+      "artifacts": [
+        16932224425,
+        16938300590,
+        16950110521
+      ],
+      "sha256": [
+        "1b3090ace99cc142bdeefbc3e0ec9357c43ef7c25510e29f19fdb0f4449acf97",
+        "39a8d823174c958edbbd8bb6809cc64cdda391d0fcaeffc81ad1860a1bc36858",
+        "652df94dc427acf1d6b2442469cb060b9d5812a7d72a2f2ca3ee602074746da9"
+      ],
+      "crc": true,
+      "nodes": 1156,
+      "first_double_reached": 4,
+      "second_double_unreached": 4,
+      "first_deltaE": [
+        0.16779823,
+        0.165580958,
+        0.165208878
+      ],
+      "max_window_energy_residual": 2.11e-7,
+      "max_energy_residual": 2.47e-7,
+      "max_log_Q_residual": 0.00000594,
+      "tail_max": [
+        0.173809,
+        0.081668,
+        0.039134
+      ],
+      "Ymax_ratio_128": 2.35973683,
+      "Qend_ratio_128": 0.50749835,
+      "continuum_certificates": 0
+    },
+    "runs": {
+      "geometric23": {
+        "run": 49648202110,
+        "success": 12,
+        "total": 14,
+        "active": 2
+      },
+      "event26": {
+        "run": 49654108754,
+        "success": 10,
+        "total": 12,
+        "active": 2
+      },
+      "unified25": {
+        "run": 49649696068,
+        "success": 17,
+        "total": 17
+      },
+      "impulse24": {
+        "run": 49648784770,
+        "success": 10,
+        "total": 10
+      },
+      "epsilon27": {
+        "run": 49660793690,
+        "success": 1,
+        "total": 1
+      }
+    },
+    "workflow_inventory": 212,
+    "pr433": {
+      "open": true,
+      "run": 49502512752,
+      "second_72_loss": 0.01110123125,
+      "second_signed_bprime": -0.06923524255,
+      "second_viscous_recovery": 0.001517850775,
+      "endpoint_error": 1.47e-7
+    },
+    "raw08": {
+      "new_q_windows_tested": 0,
+      "new_q_violations": null,
+      "new_continuous_certificates": 0,
+      "previous_ledger_unchanged": true
+    },
+    "pdf": {
+      "version": "6.43R",
+      "pages": 1366,
+      "toc_entries": 519,
+      "attachments": 24,
+      "sha256": "796f9eb34e2cb3d741bf716486681a2807d2f48756f20d06de3f85d610c4553e",
+      "parent_sha256": "36c6dd237962738356636a35db3cc6bc94bd647f42f2cdcd477f582812272c9e",
+      "supplement_sha256": "62515ad3e9eeec4fd308c02b36360f1b4ec1770a14d199f4a12cf82709defc9c",
+      "zip_sha256": "de454e207b7d661db1c359dc190f3a14211468ef807fe94b9ee456c4a53bef6b",
+      "previous_texts_verified": 1363,
+      "previous_rasters_verified": 5,
+      "previous_attachments_verified": 23,
+      "zip_entries_sha_verified": 13,
+      "remote_binary_uploaded": false
+    },
+    "missing": [
+      "full EXIT 2.03/2.22 certificates",
+      "11 Dec plan PDF",
+      "full historical audit",
+      "full GEOMETRIC/EVENT fields",
+      "independent dt refinement",
+      "native dispatch",
+      "binary upload"
+    ],
+    "decision": "same signed temporal block bound, now cutoff may be fixed per block with uniform constants; no duplicate",
+    "global_R3": "OPEN"
   }
 }

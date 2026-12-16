@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_main": "6c1dadb0810de26dbb0d77233d8b9c1cc6c68df5",
+  "source_main": "caef79d3b6e30e1036340f7515726f23dddbd515",
   "scope": "Dependency inventory, not proof admission; distinct proof routes are not a proof by conjunction",
   "nodes": [
     {
@@ -2438,6 +2438,25 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
       "claim": "6.42R: nested conditional projection on e and connected superlevel component. A_g-A_c=G_c, M_g-M_c=G_c/(4c); signed work unchanged. Variance-only sufficient target no worse, not established. Same P0."
+    },
+    {
+      "id": "RECHARGE_CLOSURE10_FIXED_TEST_TAIL",
+      "level": "EGZAKTNO",
+      "depends": [
+        "RECHARGE_CLOSURE10_LOGQ_HIGH_REDUCTION",
+        "RECHARGE_CLOSURE10_QUARTIC_PACKET_CENTER"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
+      "claim": "6.43R R_a=Q_a+Q0+2aE≥Q+Q0, R_a'=2[P_a−νG_a−ν(W_a+aY)], W_a+aY≥W. Same finite slow budget uniformly a. Fixed per-prefix cutoff, not adaptive time derivative."
+    },
+    {
+      "id": "RECHARGE_CLOSURE10_FIXED_TEST_TAIL_BOUND",
+      "level": "UVJETNO",
+      "depends": [
+        "RECHARGE_CLOSURE10_FIXED_TEST_TAIL"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
+      "claim": "D(L)≥c_* L exp(3L/2−2[B_hi,a+A_a(0)]). a_L=(Q0/E0)L^β costs β log L; B_hi,a≤3L/4+(1/2−β)log L+C is sufficient but OPEN. a=0 gives 6.40R. No additional independent premise."
     }
   ],
   "priority": [
@@ -2816,6 +2835,35 @@
         "success": 1,
         "total": 1
       }
+    },
+    "campaign_status_643R": {
+      "geometric23": {
+        "run": 49648202110,
+        "success": 12,
+        "total": 14,
+        "active": 2
+      },
+      "event26": {
+        "run": 49654108754,
+        "success": 10,
+        "total": 12,
+        "active": 2
+      },
+      "unified25": {
+        "run": 49649696068,
+        "success": 17,
+        "total": 17
+      },
+      "impulse24": {
+        "run": 49648784770,
+        "success": 10,
+        "total": 10
+      },
+      "epsilon27": {
+        "run": 49660793690,
+        "success": 1,
+        "total": 1
+      }
     }
   },
   "minimal_core_637R": {
@@ -2941,6 +2989,30 @@
       "RECHARGE_CLOSURE10_LOGQ_HIGH_BOUND"
     ],
     "note": "Same P0; packet centering is exact reduction of signed quartic expression, not new independent premise. Net work unchanged, retain squares. No temporal bound or global proof.",
+    "global_R3": "OPEN"
+  },
+  "minimal_core_643R": {
+    "exact": [
+      "NS",
+      "ENERGY",
+      "HARMONIC_COST07",
+      "RECHARGE_CLOSURE10_CUBIC_BUDGET"
+    ],
+    "equivalent_reductions": [
+      "RECHARGE_CLOSURE10_ANGULAR_CUTOFF",
+      "RECHARGE_CLOSURE10_SHEAR_REDUCTION",
+      "RECHARGE_CLOSURE10_TERMINAL_CLOCK",
+      "RECHARGE_CLOSURE10_QUARTIC_DIRECTIONAL_SQUARE",
+      "RECHARGE_CLOSURE10_QUARTIC_PACKET_CENTER"
+    ],
+    "alternative_sufficient_routes": [
+      "RECHARGE_CLOSURE10_SHEAR_TEMPORAL_BOUND",
+      "RECHARGE_CLOSURE10_VOLUME_DENSITY",
+      "RECHARGE_CLOSURE10_RECORD_LOG_BOUND",
+      "RECHARGE_CLOSURE10_LOGQ_HIGH_BOUND",
+      "RECHARGE_CLOSURE10_FIXED_TEST_TAIL_BOUND"
+    ],
+    "note": "Same P0; test-tail cutoff family includes a=0; optimize per block with explicit log cost, no new independent route; signed losses retained; monotonicity false in general. Global R3 OPEN.",
     "global_R3": "OPEN"
   }
 }
