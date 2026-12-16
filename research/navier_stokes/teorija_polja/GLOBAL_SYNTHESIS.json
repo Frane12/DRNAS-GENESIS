@@ -2734,6 +2734,35 @@
       ],
       "source": "research/navier_stokes/teorija_polja/evidence/HARMONIC-COST07/tail_reserve_gate_audit.py",
       "claim": "24 snapshot panels 96/128, 6 empty; max Cauchy ratio .982779; H/(nu X)>1 for final m8 states after third record, not full interval or R3 proof."
+    },
+    {
+      "id": "P0_MIXED_BAND_EXACT_BALANCE",
+      "level": "EGZAKTNO",
+      "depends": [
+        "HARMONIC_COST07",
+        "ENERGY"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
+      "claim": "Fixed high band: F_lh=F_hh=0, F_ll only in M<=|xi|<2M; mixed enstrophy bound retains sqrt(Y_l). Exact log e, log Y_h, log mu identities; joint reserve/variance gate."
+    },
+    {
+      "id": "P0_MIXED_BAND_RECORD_CLOCK",
+      "level": "UVJETNO",
+      "depends": [
+        "P0_MIXED_BAND_EXACT_BALANCE",
+        "P0_HIGH_TAIL_RESERVE_GATE"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
+      "claim": "On good record ascents of hypothetical blowup, both B_h=int(H-2nu X_h)/Y_h and C_mu=log(mu_b/mu_a)+int F_ll/E_h-2nu int mu differ from log2 by errors summable with harmonic weight; mixed enstrophy and mixed strain energy work absolutely summable in that weight. A divergent harmonic subset failing either signed requirement excludes blowup; no universal bound established."
+    },
+    {
+      "id": "P0_MIXED_BAND_REPLAY",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_MIXED_BAND_EXACT_BALANCE"
+      ],
+      "source": "research/navier_stokes/teorija_polja/evidence/HARMONIC-COST07/mixed_band_clock_audit.py",
+      "claim": "8 TG96/128 snapshots, 24 panels, 18 nonempty; energy transport zero residual 6.53e-13, edge residual 3.64e-12, log defects <=1.42e-14, determinant relative 2.34e-15. No temporal block or R3 certificate."
     }
   ],
   "priority": [
@@ -3204,6 +3233,23 @@
       "unverified_interior_windows": 18,
       "scope": "T3 archive-only; no new run; global R3 OPEN",
       "script_sha256": "fe0f19552e3affa2354d483dab4ae0d88952dbb374d54670edd395e4cbf2a516"
+    },
+    "mixed_band_clock_20261216": {
+      "source_main": "9f7b7450a2bb93ed56ce6578ac69b43f2e789732",
+      "source_runs": [
+        49753901034,
+        49744630872
+      ],
+      "artifacts": [
+        16982212996,
+        16995626801
+      ],
+      "snapshots": 8,
+      "panels": 24,
+      "nonempty": 18,
+      "unverified_RAW08_windows": 18,
+      "scope": "Archive-only T3 physical integrals; R3 OPEN",
+      "script_sha256": "f91037360bfde13c2a4d8da7c69fba4726dbad990c5737d2db881e0a00ebc464"
     }
   },
   "minimal_core_637R": {
