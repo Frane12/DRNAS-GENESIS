@@ -2705,6 +2705,35 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
       "claim": "8 archived TG snapshots 96/128, 24 fixed-cut panels, 6 active, no sampled P<=C violation after correcting C; 18 interior windows unverified. Max transfer pairing defect 5.68434e-14 and radial identity 1.42109e-14. No convergence or R3 certificate."
+    },
+    {
+      "id": "P0_HIGH_TAIL_RESERVE_GATE",
+      "level": "EGZAKTNO",
+      "depends": [
+        "HARMONIC_COST07",
+        "ENERGY"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
+      "claim": "2E_h Y_h <= nu^4/a_S^4 implies H<=nu X. Optimize positive surplus via G(R); energy-based low cut m_n~[(n+1)2^n]^(2/5). No universal small reserve."
+    },
+    {
+      "id": "P0_HIGH_TAIL_RESERVE_RECORD_BUDGET",
+      "level": "UVJETNO",
+      "depends": [
+        "P0_HIGH_TAIL_RESERVE_GATE",
+        "RAW08_GAP63_PHYSICAL_BUDGET"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
+      "claim": "Q_n=2nu int E_h Y_h on final ascent <= actual energy budget in unweighted sum; weighted sum Y_n^2 Q_n/(n+1) finite suffices for continuation. Weighted summability remains OPEN."
+    },
+    {
+      "id": "P0_HIGH_TAIL_RESERVE_REPLAY",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_HIGH_TAIL_RESERVE_GATE"
+      ],
+      "source": "research/navier_stokes/teorija_polja/evidence/HARMONIC-COST07/tail_reserve_gate_audit.py",
+      "claim": "24 snapshot panels 96/128, 6 empty; max Cauchy ratio .982779; H/(nu X)>1 for final m8 states after third record, not full interval or R3 proof."
     }
   ],
   "priority": [
