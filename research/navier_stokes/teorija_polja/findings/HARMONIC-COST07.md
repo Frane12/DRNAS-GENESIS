@@ -1665,3 +1665,60 @@ Ulaz 6.49R reprodukcijski ZIP SHA256 71446e0e8def0b0065eea899305da5b753314d6db29
     4: 8.3894075930, 7.6481484084, .7412575171;
     8: .5136359418, .4129274990, .1007109949.
 Disipirani udio neto ulaza 6.40%,8.84%,19.61%; preostalo je rast zalihe uz mali kvadraturni rezidual. Ne predstavlja neovisne količine za zbrajanje preko ugniježđenih rezova. Oštra normalizirana doza K D_tail/(rho_fν²) 1.054201e6,4.744048e5,1.289101e5. Za α=1.5 iz grubih pojaseva, točni w_Ji unutar agregata [0,2) nisu poznati; uz donju 0 i gornju min(1,(2/K)^α) za taj agregat dobivamo intervale dijagnostičkog F_J: K2 [1.054201e6,1.873306e6], K4 [2.108403e6,2.687597e6], K8 [2.104221e6,2.513773e6]. Ostali pojasevi imaju odgovarajuće gornje K ili w=1. To nisu rigorozni vremenski intervali zbog uzorkovanja, ali pokazuju zašto samo pad oštrog repa nije dokaz pada ponderiranog kriterija. R³ konstante i prag nisu numerički evaluirani. Na 21/11 čvorova max pojasni rezidual .000149885/.00306679, samo osjetljivost kvadrature, ne evolucijski refinement. Na 6 spremljenih T matrica i 3 težine (18 provjera, konstantne unutar četiri agregirana pojasa), max aps. defekt identiteta w·T1 = 1/2 Σ(w_i−w_k)T_ik =7.57727e−15; ne rekonstruira punu matricu svih ljuski. Nema punih novih Fourierovih stanja, RAW08 prozora ili kontinuumskih certifikata. Lokalni shell_flux.py SHA256 eefba10fcaafdac35e60717e4a34a44173c2523a98e0071464714b276ebaa8f2, shell_flux.json SHA256 285d07606491e24ffa25775fec1a930bfbbbfe9a188303c1a5d58f974ab68c55. Izvršiti python shell_flux.py <6.49R zip> <output json>. Bez nove DNS, rasporeda ili PDF verzije. Sljedeći P0: razlučiti potpisanu trijadnu razmjenu koja održava normalizirani integral Φ_J pri svakom rezu; zadržati konačnu zalihu, ne brojiti bruto transfer kao gubitak.
+
+
+## 16.12.2026 — RECHARGE-CLOSURE10: eliminacija fiksno sporih trijada iz kritične potpisane doze
+
+EGZAKTNO na glatkom opadajućem neforsiranom R³ NS prefiksu, ν>0; UVJETNA redukcija postojećeg kriterija nastavka; NUMERIČKI neovisan replay dva puna spremljena T³ Galerkin stanja. Isti P0, ne nova kampanja niti tvrdnja bibliografske novosti. Paralelni commit 810343549e2882c610b38ca5db6287ed09ea7510 već je izveo jači mean-shift most i liminf kriterij; ne duplicirati slabiju Besselovu konvoluciju. Taj most koristi α∈(1,2) i q_*=sqrt(c_rec)/C_eff>0. Sada precizno razlučujemo koji potpisani transfer mora preživjeti na svim visokim rezovima.
+
+### 1. Kontinuirana težina usporediva s postojećim ljuskama
+
+Za K=K_J i α∈(1,2) uzmi radijalni Fourierov multiplikator w_K(ξ)=min(1,(|ξ|/K)^α). Na ljusci K_i/2≤|ξ|<K_i vrijedi 2^(−α) w_Ji≤w_K≤w_Ji, w_Ji=min(1,(K_i/K_J)^α). Ne uspoređivati predznake dvaju različitih transfera; uspoređuju se nenegativne disipacije. Definiraj
+    W_K^c=rho_f <u,w_K u>/2,
+    D_K^c(s,t)=rho_f ν ∫_s^t ∫ w_K |ξ|² |u_hat|² dξ dr,
+    Φ_K^c=−rho_f <w_K u,(u·grad)u>.
+Egzaktno D_K^c=W_K^c(s)−W_K^c(t)+∫Φ_K^c. Tlak/Leray ne daje dodatni spektralni rad jer w_K u solenoidalno. Φ_K^c=rho_f <(1−w_K)u,(u·grad)u> integrabilan do konačnog T za fiksni K, iz Fourierove ograde ||grad(1−w_K)u||∞≤C K^(5/2)||u||₂ i E≤E0. W_K^c(T−) postoji iz bilance, ne pretpostaviti W_K^c(T−)=0. Za fiksni glatki s<T, K W_K^c(s)/(rho_f ν²)→0 iz w_K≤(|ξ|/K)^α i H¹∩L². Ako je T konačan slom, prethodni kriterij 8103435 i usporedba disipacija daju nužno
+    liminf_(J→∞) K_J/(rho_f ν²) ∫_s^T Φ_(K_J)^c dt ≥ 2^(−α) q_*.
+Sve težine bezdimenzijske, [Φ]=W, K∫Φ/(rho_fν²) bezdimenzijski.
+
+### 2. Točan rastav bez dvostrukog brojanja
+
+Za bilo koji fiksni M>0 neka v=P_{|ξ|<M}u, h=u−v. Oba su solenoidalna. Puni potpisani transfer je
+    Φ_K^c = Φ_test + Φ_advected + Φ_advector + Φ_hhh,
+    Φ_test=−rho_f <w_K v,(u·grad)u>,
+    Φ_advected=−rho_f <w_K h,(u·grad)v>,
+    Φ_advector=−rho_f <w_K h,(v·grad)h>,
+    Φ_hhh=−rho_f <w_K h,(h·grad)h>.
+To je disjunktna algebarska raspodjela testnog, advectiranog i advectirajućeg faktora; nije pretpostavka lokalnosti trijada. Ako je jedan od tri faktora iz fiksnog sporog pojasa, njegova ukupna kritična doza nestaje. Precizno definiraj r_{K,M}(ξ)=min(1,((|ξ|+M)/K)^(α−1)), R_{K,M}=||r_{K,M}(D) grad h||₂. Za K≥M:
+
+(a) Integracijom po dijelovima i Fourier Cauchy,
+    K|Φ_test| ≤ C rho_f K^(1−α) M^(α+5/2) ||u||₂³.
+(b) Budući K w_K(ξ)≤|ξ| r_{K,M}(ξ),
+    K|Φ_advected| ≤ rho_f ||u||₂ ||grad v||∞ R_{K,M}
+                 ≤ C rho_f M^(5/2)||u||₂² R_{K,M}.
+(c) Neka D_v=v·grad, antisimetričan u L². Tada 2<w_K h,D_v h>=<h,[w_K,D_v]h>. U unitarnom Fourieru komutator ima kernel i(2π)^(-3/2)(w_K(η+p)−w_K(η))(η·v_hat(p))h_hat(η), p=ξ−η, |p|<M. Iz radijalnog Lipschitz/marginalnog derivacijskog bounda (vrijedi i preko loma pri |ξ|=K):
+    K|w_K(η+p)−w_K(η)|≤α |p| r_{K,M}(η).
+Cauchy po η i integral po p daju
+    K|Φ_advector| ≤ C_α rho_f || |p| v_hat ||₁ ||h||₂ R_{K,M}
+                  ≤ C_α rho_f M^(5/2)||u||₂² R_{K,M}.
+Nema Lp omeđenosti oštrog projektora, samo L² i kompaktna Fourierova potpora v. Puni dokaz za glatki prefiks, ne predznak pojedinog člana. Za fiksni M, r→0 točkasto kad K→∞, 0≤r≤1, a ∫_s^T ||grad h||₂²≤E0/(rho_fν). Tonelli, dominirana konvergencija i Cauchy u vremenu daju ∫R_{K,M}dt≤sqrt(T−s)(∫R²dt)^(1/2)→0. Stoga
+    lim_(J→∞) K_J ∫_s^T (|Φ_test|+|Φ_advected|+|Φ_advector|)dt=0.
+To je L¹ vremenska kontrola cijelog fiksno sporog ostatka, ne samo neto poništenje. Vrijedi za svaki fiksni M,s. Konstante mogu rasti s M; ne zamijeniti redoslijed limita M,K.
+
+### 3. Jedina preostala kritična doza u ovom putu
+
+Za fiksni K,M, Φ_hhh=+rho_f <(1−w_K)h,(h·grad)h> također integrabilan do T istom argumentacijom kao puni transfer. Na hipotetskom konačnom slomu, za svaki fiksni M>0 i s<T:
+    liminf_(J→∞) K_J/(rho_fν²) ∫_s^T Φ_hhh(K_J,M) dt ≥ 2^(−α)q_*.
+Dakle ako makar za jedan fiksni M,s taj liminf bude ispod praga, slijedi nastavak. Dijagonalno se može odabrati M(K_J)→∞, M(K_J)/K_J→0 tako sporo da normalizirani L¹ ostatak i dalje ide u nulu: za M_n→∞ iz prethodnog limita odaberi sve veće J_n s ostatkom <1/n za sve J≥J_n i M_n/K_J≤1/n; koristi M_n na [J_n,J_(n+1)). To nije univerzalna apriorna brzina M(K). Preostaje pokazati mali liminf stvarnog h-h-h rada, uz punu viskoznost i konačnu zalihu; nije dovoljno da ||h||₂→0 na fiksnom vremenu. NS skaliranje (u_λ=λu(λx,λ²t), K→λK, M→λM) ostavlja K∫Φ/(rho_fν²) nepromijenjen, premda E→E/λ. Konačna energija i geometrijski sumabilni troškovi stoga ne daju automatski kontradikciju. Stari rekordni D(L)J(L)≥ν L²/2 ostaje alternativna dovoljna formulacija istog P0, ne još jedna obvezna lema. Global R³ OPEN.
+
+### 4. Neovisni replay stvarnih spremljenih polja
+
+Originalni run 49744630872: smoke SUCCESS, 96 failure (omitted_trans indeks 164: −149.06453868178323 naspram −203.09095209228903; dijagnostički assertion, ne singularnost), 128 active. Recovery96 49753901034 job 153271810788 active, bez artefakta pri provjeri. Preuzeti smoke artefakt 16972649403, SHA256 e029db3742b631237c2809bebcb0388baafe827f1becd2b15e9a052c3ed398da, CRC i ulazni kanonski Fourier hash verificirani. To su samo dva postojeća puna N16 stanja (0,8), ν=.015, Re80, τ∈{0,.2}, fizičko simulacijsko trajanje .049492053654569365 (ell²=2E0/Y0). 32³/48³ padded evaluacija ISTIH stanja, ne refinement DNS. Prostorne sredine T³ (rho_f=1 u simulacijskim jedinicama); ne koristiti R³ konstante na tim brojevima.
+- Disjunktni pojasevi [0,2),[2,4),[4,8),[8,∞): max antisimetrija T_ij 4.09826e−18, defekt Σ_j T_ij−J_i 6.93889e−18, rotacijski/advektivni puni RHS L² defekt 6.55611e−16; max padded razlika E,Y,J,T,E′ 1.38778e−17. Ukupni neto transfer defekt 5.07261e−18. Točkaste ograde provjerene; nisu certifikat vremenske bilance.
+- Dvotočkasti trapez (NE egzaktni integral): neto prijenos −.000497039628/.000449851113/.000047188492/.000000000023033; disipacija .002296650558/.000370437243/.000075847335/.000000000000542; stvarni endpoint ΔE=.002742324066; globalni rezidual 6.11070e−7, max pojasni rezidual 2.28989e−6. Zasebno promjena zalihe: −.002795396815/+.000081703763/−.000028631026/+1.10652e−11. Nema vremenskog uzorkovanja bruto pozitivnog/povratnog rada; ne tvrditi nula kontinuumskih kršenja.
+- RAW08 iz punog trenutnog J_B,J_F,D_B,D_F i Pρ, K=2,4,8,16: 4 endpoint usporedbe, 0 opaženih endpoint q:1/16→1/4 prijelaza, 0 punih viskoznih prozora, sva 4 unutarnja intervala neodlučiva, 1 gotovo prazan početni rep K16; kontinuumska kršenja i S_K nepoznati. K2 q .0274251400→.0275693517, K4 ~0→.00036884965. Endpoint ||Q||² (Galerkinski stvarni Duhamel ostatak) za K2 .0011598810148, no geometrijski prijelazni bound nije aktivan. Nema nove validacije lifetime praga. 
+- 64 trijadne usporedbe (2 stanja ×2 paddinga ×2 M=2,4 ×8 K=2..256, α=1.5). Maks split 1.61072e−17, komutator 2.16840e−18, high-only cancellation 1.35525e−19; 0 opaženih kršenja usporedbi nenegativnih težina, max grid razlika 4.44089e−16. Isti N16 polinom, visoki K iznad svih modova testira samo algebraičku težinu. Na završnom stanju, M2, K4: puni Φ=.0069028510, Φ_test=−.0047651763, Φ_advected=.0107221250, Φ_advector=.0009056244, Φ_hhh=.00004027788. Doprinosi imaju različite predznake. K4/16/64/256 skalirani neto niski ostatak .02745029/.01547291/.00773646/.00386823, očekivano za fiksno bandlimitirano polje; nije asimptotika singularne putanje.
+- PR433 49502512752 oba SUCCESS, PR otvoren, mergeable false; preuzeti 60/72 izlazni artefakti 16861370897/16861630328, SHA256 1c381d3d3bf50be4bbbefb15e876c7fae7430f85c9c2bd63d2d8a11a07fec793 / 07adf201c4092ea7ea82fb737f610bcf57e610179b3a1d29384f60355d46c95a i CRC verificirani. Četiri prozora, max suma potpisanih B′ dijelova−integral 4.16334e−17, max endpoint defekt 1.47082e−7; max trenutni X′ defekt prijavljen 5.68434e−14, B′ 1.11022e−16. Drugi 72³ prijelaz ΔE=.011101231246, +2ν²W/Y² integral .001517850775, neto B′ −.06923524255, max projekcijski ostatak .00547272565 (60³ .01653959945). Ovo je neovisni audit izlaznog ledgera, ne ponovno računanje 161 punog 60/72 polja. Ne spajati konfliktni PR.
+- Lokalna reprodukcija: audit.py SHA256 4a55b8a4a8df3b89a3b9e7df1e34b43820a67195f5b7e77b7a58974d84e20b11, audit.json 88adcc59e26e6061440baefb29cfe612ba3dda3d4a879fb2800441e7a1398f58; triad_audit.py SHA256 ffd99d86182fc7475ee6c0e25b81765d0fb887a90069d8aadf4b1774761686a7, triad_audit.json ece8119e6489ab904f2ec55ea554ff1673c6c2bada951758aa77c67f54d352cd. Slabija Besselova kernel kontrola samo dijagnostika, zamijenjena mean-shift mostom 8103435.
+
+Stari izvor sinteze 2.6 ponovno lociran i pregledani relevantni isječci: kolektivna varijanca, geometrijski trošak, numerički višemodni preokreti; ne tvrditi punu novu reviziju svih stranica. EXIT63_PENDING provjeren: izvorni 2.03/2.22/T2.355 certifikati nisu u dostupnim materijalima; binarni uvoz nedovršen. Relevantni vanjski kontekst (ne preuzeti kao dokaz ovog kriterija): Cheskidov–Dai, Regularity criteria for the 3D Navier–Stokes and MHD equations, DOI 10.1017/S0013091525100813, online 26.06.2025; Bradshaw–Grujić, DOI 10.1007/s00205-016-1069-9. Nema novog DNS-a, native CORE/NHC izvršenja ni dupliciranog dispatcha; potpuna 96/128 arhiva još nije dostupna. Sljedeći P0: ciljano razlučiti h-h-h potpisanu trijadnu memoriju na svim postojećim punim checkpointovima, uz zasebnu disipaciju i zalihe, tražiti mali liminf na jednoj R³ putanji. Global R³ OPEN.
