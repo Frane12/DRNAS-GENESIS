@@ -1,0 +1,40 @@
+# P0 REV3 — dual omitted-mode work and a cumulative numerical defect budget
+16 Dec 2026. Additive support for CORE-P0-REV3-SLOW-GROWTH-CUBIC-PROJECTION-AUDIT.md (actual start/prewrite main e6bc776405c006f3755cc20c038b746bac60952e) and the existing cubic ledger in CORE-P0-REV3-EFFECTIVE-ENVELOPE-RESET.md. No new evolution, independent campaign, or proof of global regularity. This is a different diagnostic: control of the projection work itself rather than another replay of the log clock.
+
+## Exact dual identity and sharp geometric bound (periodic or R3 spectral truncation)
+Take a smooth real divergence-free band-limited u, orthogonal Fourier cutoff P, Leray projection L, with P commuting with spatial derivatives and L. Define N=L(u cross curl u), R=(1-P)N. The full NS tangent is N+nu Delta u; the retained Galerkin tangent differs by -R. Fix k>0, S=sym grad u, b=|S|², r=sqrt(b+k²), F=r-k, m=S/r, T=int F², A=int |grad F|², B=int |grad S|²=Z/2, chi=A/B. Use physical spatial integrals or consistently normalized torus means. The direct correction to the instantaneous T derivative is
+    dT_proj=-2 int F m:sym grad R.
+Since Fm=S-km and S is spectrally retained, the pairing of S with sym grad R is zero. Integration by parts and solenoidality of R give exactly
+    dT_proj=-2 k int R . (1-P)L div m.
+This holds without a pressure sign hypothesis. Pressure is included in N through L; this is not isolated pressure work. Both Y' and Z' have zero direct omitted-mode correction, by orthogonality.
+
+For a nonzero frequency xi rotate coordinates so xi/|xi|=e1. For a symmetric complex tensor M, |L(xi) M xi|²=|xi|²(|M21|²+|M31|²)<=|xi|² |M|²/2. This inequality is sharp for a pure transverse shear. Consequently
+    ||(1-P)L div m||2² <= ||(1-P)grad m||2²/2.
+By partial_j m=(partial_j S-m partial_j F)/r and partial_j F=m:partial_j S,
+    k² ||grad m||2² <= int [|grad S|²-(2-|m|²)|grad F|²] <= B-A.
+Thus two rigorous instantaneous caps are
+    |dT_proj| <= 2 k ||(1-P)L div m||2 ||R||2
+               <= sqrt(2(B-A)) ||R||2.
+The first is spectrally selective and can be much tighter. The sign of the dual pairing remains unrestricted. Under u->-u, R is unchanged and m reverses, so the sign flips (for the same frozen k).
+
+## Exact cubic signed ledger correction on an entire numerical path
+For the previously defined frozen D_n=(n+1)²Y_n² and W=T³/D_n, I-density=T² A chi²/D_n, L_cubic=(T²/D_n) T'_full+2nu I-density. On any smooth Galerkin interval I_n the correction to L_cubic is exactly
+    dL_proj=(T²/D_n)dT_proj.
+Let q=T²/D_n. Define C_N=sum_{n<N} int_In q ||R||2² dt and J_N=sum int_In q k_n² ||(1-P)L div m||2² dt, using the same actual frozen thresholds as the cubic ledger. Cauchy-Schwarz, on the disjoint completed intervals, yields
+    |sum int dL_proj| <= sum int |dL_proj| <= 2 sqrt(C_N J_N).
+Alternatively J_N<= (1/2)sum int q (B-A) dt. Both caps allow all descents and do not assume monotone Z or F. No extra jump error arises when evaluating the full tangent versus the retained tangent on the SAME numerical path, because the threshold reset is identical. This is a defect budget for tangent/diagnostic evaluation on a fixed path, NOT a bound on the error between that path and the actual continuum trajectory or its first-hit times. In the previous P0 exposure inequality S_N<=C_* I_N, using the signed cubic source to estimate I_N involves division by 2nu. Thus the corresponding uncertainty in that *source-based estimate* of exposure on the same path is bounded by (C_*/nu)sqrt(C_N J_N), if the interval integrals have themselves been accurately controlled. No claim that this bound vanishes at hypothetical breakdown. Need matched time/grid evolution, true first-hit interpolation, and uniform cumulative projection control; finite-prefix spectral convergence alone is insufficient. Physical units: [T]=L³/t², [A]=[B]=L/t², [R]=L/t², [m]=1, [k]=1/t, [q]=1, [C_N]=L⁵/t³, [J_N]=L/t, [sqrt(C_N J_N)]=L³/t². Consistent with W and integrated L_cubic. [C_*/nu]=t²/L³. No use of normalized periodic means to assert R3 bounds.
+
+## Executed independent dual pairing audit on existing actual T3 fields
+Used authenticated existing ZIPs 16982212996 (96³, sha256 4f4204e68e086dbb80a9661bf94a71a706491235cfa020045ecbc1960774f739) and 16995626801 (128³, sha256 79a70a20691c0f8238bfbcfc9732e346b31fac05c891dbb7565ac5ffa53fa1b9); SHA256 and ZIP CRC checked in script. No new DNS. Strict original component masks checked. FFT of m evaluated on padded grid, projected divergence assembled from six symmetric components, Leray applied and discarded band paired independently with omitted N. Compare to direct physical strain pairing. nu=.015, periodic beta=.07001400420140048; normalized means throughout. At u_288 use nominal n=3 as in preceding audit; u_164 nominal n=1 (Y/Y0=3.1832753; not an independently located true first-hit interval).
+ 
+| state | T'_proj direct | dual cap | geometric cap | L_proj | dual L cap |
+|---|---:|---:|---:|---:|---:|
+|96 evolved, pad144, u_288| -1422.0610650 |6165.6452617|179480.0405856|-.01779917453|.07717207005|
+|128 evolved, pad192, u_288| -1415.6705539 |5986.5538980|136571.2779026|-.02178539144|.09212554410|
+|96 evolved, pad144, u_164| -437.1085988|1313.4687613|9974.9426856|-1.96518873663|5.90520072669|
+|96 evolved, pad192, u_164| -437.0796632|1320.6162902|9974.8834920|-1.96505485894|5.93732373420|
+
+Max abs direct vs dual residual 2.274e-13, same algebraic tangent in two distinct forms (not temporal residual). All four panels satisfy spectral divergence bound and geometric cap at numerical accuracy. Dual cap improves geometric cap by factors ~29.1 and ~22.8 at the two final states; dual bound is still 4.34 and 4.23 times measured abs work, so not an error certificate close enough to claim negligible projection. Fraction 2 k²||(1-P)L div m||²/(B-A) is .001180116 and .001921476 at these two final states, .017528213 at u_164 pad192. These small fractions coexist with large previous projection corrections: tail fraction alone does not control relative cubic work because R, q and I-density matter. At u_164 same evolved field pad144->192, relative difference in direct work ~6.62e-5, in dual cap ~.00541; not a certified spatial quadrature error. Different evolved 96 and 128 states are not a convergence pair for the earlier u_164 diagnostic; no dt or full-interval cumulative check. Nominal record indices are diagnostic only. Local script audit.py sha256 2b90e10d1d15e00df87add87e8e95e8d208ab1ed524af740c55290e7c04a366c. Results JSON sha256 respectively 384ab6fd89f3abc5c562e3d4a62b04c332a163497782ac8ef3b9afc72a5b3bcd, 421a0d354e2f142bb639ae574dee0c2b639a87edc8e7e1269aea56e56562a0df, bac6ab87b8d1be500ed5002c2a673646bb482ac82dc12e4716943bc3b2043bdf, 60a06068456d65a473c1a2fcaf82f733c60cb8911904784311ddd6eae3b2ccb7. Local files, no claim of remote script upload. Reproduce from six-component Fourier derivative, orthogonal high-output mask, Leray divergence and Parseval, as specified above.
+
+## Operational ledger
+Actual HEAD e6bc7764 unchanged on prewrite check; its push run list empty. Fresh targeted run/job/artifact lists same IDs as preceding ledger: priority runs 49648202110/49648784770/49649696068/49654108754/49660793690 14/10/17/12/1 successes; RECORD-BLOCK49 49777187164 and RECORD-WINDOW 49777255129 4/4 each; NEMESIS 49815176375 1/1; RECHARGE-ANGLE08 49495633293 3/3; PR433 49502512752 2/2. Re-read existing RECORD-BLOCK49 job 153350979184 log (26254 chars, artifact 16990086800), no new result counted. No new relevant run/job/artifact ID established in these scoped lists; no exhaustive run discovery. No duplicate workflow, new solver evolution, R3 numerical or native interval certificate. Existing cubic P0 and 18 unresolved RAW08 interior windows retained. Next one priority: incorporate q||R||² and q k²||Pout L div m||² into existing accepted-step cubic ledger, integrate jointly with signed L and actual resets on matched dt/grid refinements, not another endpoint-only campaign. Universal continuum bound on the signed cubic source remains OPEN.
