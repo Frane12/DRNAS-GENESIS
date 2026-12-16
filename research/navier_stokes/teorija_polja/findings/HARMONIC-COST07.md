@@ -1200,3 +1200,84 @@ Nova statička R³ kvadratura: u=(-y,x,0) exp(-|x|²/2), glatko solenoidalno; 3 
 PR433 run 49502512752 2/2 success, PR otvoren, checkpoint37 run 49744630872 smoke success, 96/128 replay još aktivni pri pregledu, checkpoint36 uspješan. Nema dupliciranja. 6.49R hold72 ZIP 71446e0e8def0b0065eea899305da5b753314d6db29b915c4d82a898cde4d948, state SHA 37429d436ebacbe3ae735b41b2fbcd2980d0eb4393b4f1844b20eddc8fde6db3: nova analiza osjetljivosti poduzorkovanja ISTIH 41/21/11 čvorova, ne nova evolucija. T³ prostorne sredine, E gubitak .02360038692173222, 41 čvor globalni rezidual −4.27477e−10. Max pojasni rezidual 3.51901e−8/6.04253e−7/1.23636e−5. Disjunktni pojasevi [0,2),[2,4),[4,8),[8,∞): neto Simpson −.207425573/.173604165/.031750715/.002070693; disipacija .010319287/.010292763/.002582326/.000406011. Pozitivni i povratni neto rad po pojasu linearno (JSON), ne bruto parna razmjena. Šest prethodnih T matrica, max antisimetrija 2.776e−17. RAW08: 93/24/7 uzorkovanih prozora, 0 iznad uvjetnog praga .116333027216 uz toleranciju 1e−10 na svakoj gustoći uzorkovanja; S_K2=.0960901011 sve tri, K3=.0442364365/.0370588603/.0373143004. Na 41 čvoru 13 gotovo praznih skala-čvorova, 0 punih viskoznih prozora, 0 opaženih q:1/16→1/4 prijelaza; K4/K8/K16 nemaju pozitivan prozor, NE 0 kršenja. Kontinuumska kršenja nepoznata, certifikati 0. Max kvadraturni defekt memorije 3.21394e−5. Nema novih punih polja. API popisa workflowa odbijen; neposredni popis runova i poslova čitljiv. Stari plan 11.12. lociran, primarni EXIT ZIP za T2.355 i izvorni 2.03/2.22 certifikati nisu locirani; FT31-I nije ponovno u cijelosti provjeren. Native CORE/NHC/SAT nije pokrenut.
 
 Globalna minimalna jezgra ostaje E′, Y′, rekordni D(L)J(L)≥ν L²/2. Novi rezultat smanjuje lokalni tlakni problem na bliski izvor na kritičnom rasponu, ne uvodi novu neovisnu granu. OTVORENO: univerzalna potpisana doza bliskog advektivnog/tlačnog napajanja i most na J(L)≤C L² na neograničenim blokovima. Proučiti iste rezove na stvarnim poljima CHECKPOINT37 nakon završetka; bez dupliciranja i bez resetiranja. Global R³ OPEN. Lokalni nasljednik 6.50R, 1386 stranica, sačuvan 2.6; binarni prijenos nije izvršen.
+
+
+## 16.12.2026 — RECHARGE-CLOSURE10: relativna gustoća i afina komponenta, lokalna doza napajanja
+
+EGZAKTNO na glatkom dovoljno opadajućem neforsiranom R³ NS prefiksu, ν>0, konstantna fizikalna masena gustoća rho_f>0; UVJETNO trajanje. NUMERIČKI: trenutni puni T³ operator, ne nove evolucije. Nastavlja 6f92778adef4d211b41b5bd3778d7e290e008816 i 6.50R (7fe6a3f10c25bc1d2212ded8395d081145b29a56); pri pregledu HEAD ac38f3946e0c96c4a4354f396522bfa8c192b681, paralelni PRESSURE-TAIL-ALIGNMENT11 očuvan. Zadržava isti P0, ne uvodi novu neovisnu dokaznu obvezu. Bez tvrdnje bibliografske novosti.
+
+### 1. Iz punog lokalnog NS: relativna gustoća, ne samo ukupna energija
+
+Koristi prethodni tent filter phi_l=l^(-3) Π_i(1−|z_i|/l)_+, masu jedan, potporu [-l,l]^3 i oznaku bar za konvoluciju pri fiksnom l. Neka e=rho_f|u|²/2, v=bar u, w(y)=u(y)−v(x), k_l(x)=rho_f bar(|w|²)/2=bar e−rho_f|v|²/2. Definiraj M=rho_f|v|²/2, G=grad_x v, D_rel=rho_f ν(bar(|grad u|²)−|G|²)≥0. Sve e,k_l,M imaju jedinicu J/m³. G je matrica, ne prethodni globalni skalar G=∫|grad e|²; oznake lokalne ovom odjeljku.
+
+Za svaki x i fiksni l, ∫phi_l w=0, pa iz u_t+u·grad u=−grad p/rho_f+νΔu egzaktno slijedi
+
+    (∂t+v·grad_x) k_l
+      = A_rel + P_rel + νΔ_x k_l − D_rel,
+    A_rel = ∫ grad_y phi_l(y−x) · (rho_f |w|² w/2) dy,
+    P_rel = −∫ phi_l w·grad_y p dy = ∫ p w·grad_y phi_l dy.
+
+Dokaz: k_t=rho_f∫phi_l w·u_t, jer se derivacija v poništava. U advektivnom članu zamijeni w·(u·grad u) s u·grad(|w|²/2), integriraj po dijelovima i rastavi u=v+w. Konstantni v daje −v·grad_x k_l; derivacija v u grad_x k_l ponovno iščezava. Viskozni član je νΔ_x k_l−rho_f ν(bar(|grad u|²)−|grad v|²) diferenciranjem kvadrata. Tlak može imati oba predznaka. Bilo koji prostorno konstantni tlačni gradijent nema izravan neto rad P_rel, budući da je bar w=0. Ovo NIJE tvrdnja da nema rada na M ili ukupnoj bar e. D_rel je razlika Laplacian-form sinkova, ne nova nezavisna fizikalna disipacija niti lokalno Newtonovo zagrijavanje. Ukupni i relativni ledger ne zbrajati.
+
+Na maksimumu kappa_l(t)=max_x k_l(x,t)>0 (dovoljno glatko i opadajuće), v·grad k_l=0 i Δ k_l≤0. Kao ranije, maksimum je lokalno Lipschitz na kompaktnom glatkom prefiksu, a njegova derivacija a.e. omeđena je najvećim parcijalnim tangentom među aktivnim centrima. Maksimalni centri ukupne i relativne gustoće NE moraju biti isti.
+
+### 2. Neafini viskozni gubitak i zajednički Besselov kontrast
+
+Neka q(y)=w(y)−G(y−x), bar q=0 jer je filter centriran. Bar grad_y q=0, bar(|grad q|²)=D_rel/(rho_f ν). Za tent mjeru bar((y_i−x_i)(y_j−x_j))=(l²/6)δ_ij. Definiraj k_aff=rho_f l²|G|²/12. Produktna Neumannova Poincareova ograda iz prethodnog izvoda daje bar(|q|²)≤2 l² bar(|grad q|²)/π². Obrnuti trokut u ponderiranom L² daje egzaktno
+
+    D_rel ≥ π²ν/l² [sqrt(k_l)−sqrt(k_aff)]_+².
+
+Afino polje na potpori može imati k_l=k_aff>0 i D_rel=0; ne smije se tvrditi univerzalno D_rel≥cν k_l/l² bez dodatnog kontrasta. Primjer G=diag(1,−1,0), l=1, rho_f=1, lokalno u=G(y−x), k_l=1/6, D_rel=0. Ovo nije globalna konačnoenergetska NS putanja.
+
+Jača kontrola afine komponente proizlazi iz ORTOGONALNOSTI u L²(phi_(2l)dy). Četiri funkcije phi_l/phi_(2l) i −∂_i phi_l/phi_(2l), i=1,2,3, uzete kao nula izvan potpore phi_l, međusobno su ortogonalne po paritetu. Njihovi kvadrati normi: C_2=(8log2−4)^3 i C_g/l² za svaku derivaciju, C_g=8log2 (8log2−4)^2. U 1D za derivaciju integral je 4/l³∫_0^l (1−r/(2l))^(-1)dr=8log2/l². Bessel komponentno na u daje
+
+    M/C_2 + k_aff/C_a ≤ bar_(2l)e(x),    C_a=C_g/6≈2.206586300648.
+
+Nema dodatnog faktora tri jer su derivacijske funkcije ortogonalne. C_2≈3.689224464172. Ako bar_l e(x)≥γ bar_(2l)e(x), γ≥C_2 i γ>C_a, onda k_aff≤(C_a/γ)k_l: iz Bessela k_aff≤C_a(bar_2l e−M/C_2)≤(C_a/γ)(bar_l e−M). Slijedi
+
+    D_rel ≥ c_rel(γ) ν k_l/l², c_rel(γ)=π²(1−sqrt(C_a/γ))².
+    c_rel(4)≈0.653252292463.
+
+Na maksimumu kappa_l ista ograda vrijedi ako kappa_l≥γ m_(2l), γ>C_a (tada je dovoljno k_aff≤C_a m_(2l)). To je uvjet o relativnom maksimumu, ne smije se automatski prenijeti uvjet o maksimumu ukupne gustoće na drugi centar.
+
+Veza s postojećim m_l: m_l=max bar_l e, M≤C_2 bar_2l e, stoga m_l≤kappa_l+C_2 m_(2l). U kritičnim gustoćnim jedinicama a_l=l²m_l, z_l=l²kappa_l:
+    a_l≤z_l+α a_(2l), α=C_2/4≈0.922306116043<1.
+Na dyadičkim skalama l_j=2^(-j)l0, a_j≤α^j a_0+Σ_(i=1)^j α^(j−i) z_i. Dakle veliki ukupni kritični gustoćni maksimum ne može se neograničeno skrivati samo u zajedničkom gibanju kroz hijerarhiju. Ako a_l≥a_(2l), na maksimalnom centru m_l vrijedi k_l≥(1−α)m_l. To nije tvrdnja da kontrola ovog Morrey-tipa sama zatvara regularnost ili postojeći rekordni kriterij. Skaliranje ne daje nesumabilnu cijenu.
+
+### 3. Jača lokalizacija tlaka i eksplicitna gornja ograda bliskog izvora
+
+P_far je tlak od izvora rho_f u_i u_j izvan kugle B_R(x), R=a+d, a=sqrt(3)l, d>0. Na potpori phi_l i svim segmentima od x do y, udaljenost izvora≥d. P_rel,far=−∫phi_l w·(grad p_far(y)−grad p_far(x)). Cauchy, bar|y−x|²=l²/2:
+
+    |P_rel,far| ≤ l sqrt(k_l/rho_f) sup_supp ||Hess p_far||_op.
+
+Za Newtonov kernel G_N=1/(4πr), ranija kontrakcija treće derivacije na v⊗v ima brojnik f(n)=3|v|² n+6(v·n)v−15(v·n)²n, ||f||≤6|v|². Za bilo koji smjer derivacije jedinične norme, ||Df||≤54|v|²/r (Dn≤1/r, D(v·n)≤|v|/r); derivacija r^(-4) doprinosi najviše 24|v|²/r^5. Dakle kontrakcija četvrte derivacije ≤78|v|²/(4πr^5). Ovo je gruba operatorna konstanta, ne optimum. Hölder 3 i 3/2, homogeni Sobolev ||u||6≤C_S sqrt(Y), ∫_(r≥d) r^(-15/2) dx=(8π/9)d^(-9/2) daju
+    sup ||Hess p_far||≤ C_H rho_f Y/d³,
+    C_H=(78/(4π))(8π/9)^(2/3) C_S².
+
+Na režimu k_l≥η rho_f ν²/l², odabir d=(l² L0)^(1/3) za fiksnu L0 daje
+    |P_rel,far|/k_l ≤ C_H Y/(sqrt(η) ν L0),
+    ∫_(režim) |P_rel,far|/k_l dt ≤ C_H ΔE_phys/(sqrt(η)rho_f ν² L0).
+Ovo je dovoljni odabrani razmak, ne tvrdnja minimalnosti. Za l<L0 manji je od prethodnog sqrt(l L0), zbog točne eliminacije konstantne tlačne sile. Ograda točkastog rada vrijedi uz mjerljive odabire centara/skala, ali derivacija maksimuma pri pomičnoj skali zahtijeva poseban član; ne prebrojavati preklopljene događaje.
+
+Komplementarno novoj 6.50R lokalno-gustoćnoj ogradi: ∫_(B_r(y))e≤(4π/3)(r+a)^3 m_l. Layer cake daje ∫_(r≥d)e/r^5≤(10π/3)(1+a/d)^3 m_l/d². Iz četvrtog kernela slijedi ||Hess p_far||≤130(1+a/d)^3 m_l/d². Na maksimalnom centru kappa_l, ako kappa_l≥γ m_(2l), onda m_l≤(1+C_2/γ)kappa_l. Ako dodatno kappa_l≤M0 rho_f ν²/l², uz d=b l,
+    |P_rel,far|/kappa_l ≤ 130(1+C_2/γ) sqrt(M0)(1+sqrt(3)/b)^3/b² × ν/l².
+Ovo pada kao b^(-2), nasuprot b^(-1) kod ukupne gustoće (konstante nisu iste). U fiksnom kritičnom rasponu može se odabrati b dovoljno velik da bude ≤c_rel(γ)/2. Dvije daleke ograde su alternativne za isti rad, ne zbrajaju se.
+
+Za preostali p_near od stresova u B_R, standardna L^(3/2) ograda Rieszova tlačnog operatora daje ||p_near||_(3/2)≤C_CZ rho_f ||u||_(L³(B_R))². Budući da ||grad phi_l||∞≤sqrt(3)/l^4 i div_y w=0, s C=[-l,l]^3+x:
+    |A_rel+P_rel,near|
+    ≤ sqrt(3) rho_f/l^4 [ (1/2)||w||_(L³(C))³ + C_CZ ||w||_(L³(C)) ||u||_(L³(B_R))² ].
+Svi članovi su W/m³; ova gornja ograda koristi puni lokalni kubični moment i Poissonov operator, ne sam E/m³ niti uniformni maksimum brzine. Potpisani stvarni izvor I_rel=sup_aktivni centri(A_rel+P_rel,near) može biti daleko manji. U ovoj apsolutnoj procjeni bliski stres koristi u, ne nedopušteno odrezani w⊗w bez dodatnih rubnih članova. Nije dokazana univerzalna integrabilnost normaliziranog bliskog rada.
+
+### 4. Uvjetno trajanje, bez novog kriterija koji se proglašava zatvorenim
+
+Na fiksnom l intervalu s kappa_l≥γ m_(2l), γ>C_a, kappa_l≥η rho_f ν²/l², globalna daleka ograda daje
+    (log kappa_l)'≤ I_rel/kappa_l − c_rel(γ)ν/l² + C_H Y/(sqrt(η)νL0).
+Na dodatnom kritičnom gornjem rasponu M0 i fiksnom višekratniku b koji apsorbira pola gubitka:
+    c_rel(γ)ν(t−s)/(2l²)≤log(M0/η)+∫_s^t I_rel/kappa_l dt.
+Dakle ako je I_rel/kappa_l≤c_rel(γ)ν/(4l²), trajanje≤4l² log(M0/η)/(c_rel(γ)ν). Premisa o bliskom dotoku ostaje OTVORENA, nije izvedena iz E'. Puni NS, relativna varijanca, afina komponenta i daleki tlak sada su eksplicitno razdvojeni; potrebno dokazati kontrolu potpisane bliske doze na istim putanjama i povezati s postojećim rekordnim D(L)J(L)≥ν L²/2. Nema globalnog dokaza.
+
+### 5. Stvarno izvedena trenutna numerička provjera
+
+Lokalni relative_density_audit.py SHA256 2bd64c0b88a68896b78b2400665839d506044a1795beff23a5350b1bece65a9c; relative_density_audit.json SHA256 9b73c4633e603c960a478c1c6a3e82b2b6e1928cacf9ab61d00cd3e5f3d02111. N64 T³, ρ_f=1, iste TG i lokalizirane ± Fourierove početne forme kao flux_audit, dvije geometrije/tri stanja, 5 l=.35,.7,1,1.3,1.5, dvije ν=.015,.05, za svako dva mrežno odabrana centra (max ukupni i max relativni): 60 kombinacija, ne 60 neovisnih stanja. Puni trenutni NS RHS, najviši produktni kubični mod≤24<32, bez trunciranja na ulazni band. Izravno k_t=bar(u·u_t)−v·bar u_t, nezavisna konvolucija kubičnog w pri zamrznutom v, zasebno relativni tlak, transport, difuzija i D_rel. Maks apsolutni defekt 1.31983313e−12, dodavanje umjetnog konstantnog vektora (.7,−1.2,.5) gradijentu tlaka mijenja P_rel za najviše 1.11022302e−14. Maks Bessel LHS−RHS −.05655070814; maks neafini bound−D_rel −3.60525189e−5; parent-only −3.61654872e−5; 16 kombinacija zadovoljava lokalni ukupni kontrast γ≥C_2, maks kontrast bound−D_rel −3.64505167. Nema uzorkovanih prekoračenja tih ograda iznad 1e−8. To su točkaste aritmetičke provjere, ne vremenski kontinuum, ne intervalno certificirani maksimumi, ne nova DNS. Centri odabrani na mreži: gradijent k nije nužno nula, zato je transport zadržan u numeričkom saldu. Nema numeričkog testa R³ Hessian far/near razdvajanja; njegova ograda je analitička.
+
+Primjer lokalizirani+, l=1.3, ν=.015, mrežni relativni maksimum: ukupno ebar=16.742567107, k_l=16.215463414, M=.527103693, k_aff=4.754791639 (afina energija nije ortogonalni dio k_l), bar_2l e=4.114263405, A_rel=.004381157, P_rel=5.224947267, transport −1.721165309, difuzija −1.429363108, D_rel=4.531528440, tangent −2.452728433, defekt −5.28466e−14. Neafina donja ograda .298611273 (6.59% stvarnog D_rel). Na mrežnom maksimumu ukupnog e iste skale: k=15.968808256, A_rel=.827844667, P_rel=1.278185069; različiti centri i dotoci. Svi brojevi u simulacijskim jedinicama, bez SI kalibracije; bez kontinuumske vremenske provjere i novih RAW08 prozora. Kod i JSON lokalni, nije izvršen binarni prijenos. Ad hoc korisnički nastavak: bez novog CI dispatcha, rasporeda ili umjetne PDF verzije. R³ OPEN.
