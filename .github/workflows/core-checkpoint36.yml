@@ -1,0 +1,61 @@
+name: CORE CHECKPOINT36
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/core-checkpoint36.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  PROTOCOL: direct
+  SEED: '17'
+  FAMILY: taylor-green
+  DT_SCALE: '1'
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      N: '16'
+      RE: '80'
+      TAU_END: '0.2'
+      SAMPLES: '8'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5
+      - run: python research/navier_stokes/teorija_polja/evidence/CORE-CHECKPOINT36/checkpoint_audit.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: checkpoint36-smoke
+          path: |
+            checkpoint-audit.json
+            fourier-checkpoints.npz
+          if-no-files-found: error
+  replay:
+    needs: smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      N: '64'
+      RE: '960'
+      TAU_END: '12'
+      SAMPLES: '288'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5
+      - run: python research/navier_stokes/teorija_polja/evidence/CORE-CHECKPOINT36/checkpoint_audit.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: checkpoint36-tg64-re960
+          path: |
+            checkpoint-audit.json
+            fourier-checkpoints.npz
+          if-no-files-found: error
