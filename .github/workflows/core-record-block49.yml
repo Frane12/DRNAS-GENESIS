@@ -1,0 +1,70 @@
+name: CORE RECORD-BLOCK49
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/core-record-block49.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  PROTOCOL: direct
+  SEED: '17'
+  FAMILY: taylor-green
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      N: '16'
+      RE: '80'
+      TAU_END: '0.2'
+      SAMPLES: '8'
+      DT_SCALE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5
+      - run: python research/navier_stokes/teorija_polja/evidence/CORE-RECORD-BLOCK49/record_block.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: record-block49-smoke
+          path: |
+            record-step-ledger.npz
+            record-block49.json
+          if-no-files-found: error
+  records:
+    needs: smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - {grid: 64, dt: '1', tag: base64}
+          - {grid: 64, dt: '0.5', tag: half64}
+          - {grid: 96, dt: '1', tag: base96}
+    env:
+      N: ${{ matrix.grid }}
+      RE: '960'
+      TAU_END: '12'
+      SAMPLES: '288'
+      DT_SCALE: ${{ matrix.dt }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5
+      - run: python research/navier_stokes/teorija_polja/evidence/CORE-RECORD-BLOCK49/record_block.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: record-block49-${{ matrix.tag }}
+          path: |
+            record-step-ledger.npz
+            record-block49.json
+          if-no-files-found: error
