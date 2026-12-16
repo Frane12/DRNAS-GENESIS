@@ -3491,6 +3491,63 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-LATE-RECORD-TWO-CUTOFF-BUDGET.md",
       "claim": "Authenticated existing T3 retained fields, 42 panels/40 valid, ratios shifted/unshifted proxy .0929168,.3293385,.4225235; shift identity abs residual 4.16334e-17, no sampled upper violations. Not new DNS, final-ascent or continuum certification."
+    },
+    {
+      "id": "P0_REV3_ADAPTIVE_OUTPUT_SHIFT",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_REV3_INVARIANT_OUTPUT_SHIFT",
+        "P0_REV3_EXPANDING_CUTOFFS"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-ADAPTIVE-SPECTRAL-SHIFT.md",
+      "claim": "REV3.15 sigma=min(U/B,(n+1)M²), M²<=sigma<=U/B; eta_ad<=eta_M. Shifted low-output payment O((n+1)Delta E_n) gives o(N) error from original energy, with unweighted M_n; do not combine full polynomial enhancements."
+    },
+    {
+      "id": "P0_REV3_ADAPTIVE_SHIFT_OBSTRUCTION",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_REV3_ADAPTIVE_OUTPUT_SHIFT"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-ADAPTIVE-SPECTRAL-SHIFT.md",
+      "claim": "Two-shell radii squared (1,R²), weights (R²,1), yield optimal eta=1-4R²/(R²+1)² ->1. No uniform positive norm credit from spectral centering alone. Static spectral obstruction, not a growing trajectory."
+    },
+    {
+      "id": "P0_REV3_SIGNED_ACTIVE_FORCE_GATE",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_REV3_ADAPTIVE_OUTPUT_SHIFT"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-ADAPTIVE-SPECTRAL-SHIFT.md",
+      "claim": "s=2(P-nu Z)/Y_b=a/(2nu)-d-g, a=1_{P>nu Z} P²/(Z Y_b), d=(-s)_+, g=active scalar square; zero at Z=0. a<=eta_ad||H_hi||²/Y_b. Signed growth gate retains negative and subviscous losses."
+    },
+    {
+      "id": "P0_REV3_HARMONIC_ACTIVE_ENERGY_PRICE",
+      "level": "UVJETNO",
+      "depends": [
+        "P0_REV3_SIGNED_ACTIVE_FORCE_GATE",
+        "P0_REV3_SHIFTED_FORCE_CONTINUATION"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-ADAPTIVE-SPECTRAL-SHIFT.md",
+      "claim": "Hypothetical finite H1 breakdown requires sum A_n>=2nu[(N-n0)log2-o(N)+sum(D_n+G_n)], A_n=int a. Abel implies liminf [sum int_J W/(n+1)(-dE)]/log N >=2nu² log2, W=1_{P>nu Z}P²/(Z Y_b Y). Energy-integrability of W/(n+1), e.g. uniform O(n+1) W, suffices; not proved."
+    },
+    {
+      "id": "P0_REV3_SIGNED_ACTIVE_ARCHIVE",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_REV3_SIGNED_ACTIVE_FORCE_GATE",
+        "P0_REV3_SHIFTED_ARCHIVE_REPLAY"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-ADAPTIVE-SPECTRAL-SHIFT.md",
+      "claim": "Authenticated archive 16858375545: 90 panels/88 valid, stride2 retained N72, N96 same-state padding. Active proxy/raw ratios 0,.032913,0; sampled signed net -.00505576,.00854677,-.02464857 (last incomplete). Scalar square residual 2.78e-17, shift 6.94e-17; early log quadrature defect .05133 remains. No late final-ascent or continuum certification."
+    },
+    {
+      "id": "P0_REV3_SIGNED_ENERGY_LEDGER_REPLAY",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_REV3_SIGNED_ACTIVE_ARCHIVE"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-ADAPTIVE-SPECTRAL-SHIFT.md",
+      "claim": "81 retained archived T3 states, advective disjoint-band recomputation. Low-middle forward .2113282171 return .0005867288 net .2107414883; global loss .0236003869217, sink .0236003869271, residual 5.37e-12; max integrated band residual 2.21e-9. K=4,8,12 sampled q maxima .03589,.01076,.00547, no eligible RAW08 excursions; 18 earlier windows unresolved, continuous violations unknown."
     }
   ],
   "priority": [
@@ -4438,6 +4495,63 @@
       "unverified_RAW08_interior_windows": 18,
       "global_R3": "OPEN",
       "next": "Bound weighted high-output force on true final ascents, including spectra far above M."
+    },
+    "rev3_signed_active_20261216": {
+      "source_main": "ee087872b0ae055f20c671f5680325488be077cc",
+      "source_commit": "c9b6f912f0a41dbcc529a297616768e9509c9a74",
+      "parallel_refs": [
+        "f12e5684c0ad9aa97b60e7eeffd65a4eba741a1b",
+        "ee087872b0ae055f20c671f5680325488be077cc"
+      ],
+      "artifact_id": 16858375545,
+      "states_sha256": "37429d436ebacbe3ae735b41b2fbcd2980d0eb4393b4f1844b20eddc8fde6db3",
+      "panels": 90,
+      "valid": 88,
+      "active_ratios": [
+        0,
+        0.03291301703894827,
+        0
+      ],
+      "max_square_defect": 2.7755575615628914e-17,
+      "max_shift_defect": 6.938893903907228e-17,
+      "energy_panels": 81,
+      "energy_loss": 0.02360038692173211,
+      "sink": 0.02360038692710245,
+      "energy_residual": 5.370369079993331e-12,
+      "max_band_residual": 2.2024749368049212e-9,
+      "raw08_K": [
+        4,
+        8,
+        12
+      ],
+      "raw08_q_max": [
+        0.03588784770619616,
+        0.010756443654758252,
+        0.005470843317474547
+      ],
+      "raw08_eligible_excursions": 0,
+      "unverified_RAW08_interior_windows": 18,
+      "run_ids": [
+        49648202110,
+        49648784770,
+        49649696068,
+        49654108754,
+        49660793690,
+        49777187164,
+        49777255129,
+        49815176375,
+        49495633293,
+        49502512752
+      ],
+      "success_jobs": 68,
+      "local_sha256": {
+        "signed_audit": "267066419461023eb609734122de757b2c4404e139ddc1bf4ccab87b54beada3",
+        "signed_results": "0e4de4dc8fc0d08e945aa3e0d2f8636e0f313c5d564c5616bfee6ce884e63135",
+        "energy_audit": "2b1143d46ddf261c5deda38910ba008ef2c1d32811f7dd5420b19a660c95e213",
+        "energy_results": "d51ec62d8fe6c9cf668ca8cec696278013ed4801bd265d18d80f944e650d10d3"
+      },
+      "next": "Bound W/(n+1) in original energy measure on true late final ascents, or falsify proposed bound. No further scalar shift absent evidence.",
+      "global_R3": "OPEN"
     }
   },
   "minimal_core_637R": {
