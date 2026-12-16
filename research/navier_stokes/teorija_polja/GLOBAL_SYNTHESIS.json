@@ -2457,6 +2457,25 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
       "claim": "D(L)≥c_* L exp(3L/2−2[B_hi,a+A_a(0)]). a_L=(Q0/E0)L^β costs β log L; B_hi,a≤3L/4+(1/2−β)log L+C is sufficient but OPEN. a=0 gives 6.40R. No additional independent premise."
+    },
+    {
+      "id": "RECHARGE_CLOSURE10_IMPLICIT_TEST_TAIL",
+      "level": "EGZAKTNO",
+      "depends": [
+        "RECHARGE_CLOSURE10_FIXED_TEST_TAIL"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
+      "claim": "Q_a=aE defines causal implicit threshold; Q/3≤Z≤Q; active volume≤3V_eff; eliminate a′ exactly, W_eff may be less than W."
+    },
+    {
+      "id": "RECHARGE_CLOSURE10_IMPLICIT_TEST_TAIL_BOUND",
+      "level": "UVJETNO",
+      "depends": [
+        "RECHARGE_CLOSURE10_IMPLICIT_TEST_TAIL",
+        "RECHARGE_CLOSURE10_RECORD_LOG"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
+      "claim": "D(L)≥c_* L exp(3L/2−2 B_*(L)); sufficient B_*≤3L/4+.5 log L+C is OPEN. Full signed budgets differ by at most a constant; no new premise."
     }
   ],
   "priority": [
@@ -2864,6 +2883,34 @@
         "success": 1,
         "total": 1
       }
+    },
+    "implicit_test_tail_644R": {
+      "run": 49654108754,
+      "artifact": 16953082091,
+      "sha256": "ba206f52b85d806825f3fe2ae93d5625f4fd8a29d6f161335a1cc03e76f074cf",
+      "crc": true,
+      "new_nodes": 289,
+      "total_nodes": 867,
+      "grid": 128,
+      "Ymax_ratio": 11.35999334,
+      "E_final_ratio": 0.90457609,
+      "Q_final_ratio": 0.76678692,
+      "deltaE": [
+        1.053767974,
+        1.275008393,
+        2.505353178
+      ],
+      "weighted": [
+        1.053767974,
+        2.550016785,
+        7.516059534
+      ],
+      "max_energy_residual": 0.00004289,
+      "fubini_defect": 8.33e-17,
+      "reached_blocks": 2,
+      "unreached_blocks": 1,
+      "tail_max": 0.13623,
+      "continuum_certificates": 0
     }
   },
   "minimal_core_637R": {
@@ -3013,6 +3060,31 @@
       "RECHARGE_CLOSURE10_FIXED_TEST_TAIL_BOUND"
     ],
     "note": "Same P0; test-tail cutoff family includes a=0; optimize per block with explicit log cost, no new independent route; signed losses retained; monotonicity false in general. Global R3 OPEN.",
+    "global_R3": "OPEN"
+  },
+  "minimal_core_644R": {
+    "exact": [
+      "NS",
+      "ENERGY",
+      "HARMONIC_COST07",
+      "RECHARGE_CLOSURE10_CUBIC_BUDGET"
+    ],
+    "equivalent_reductions": [
+      "RECHARGE_CLOSURE10_ANGULAR_CUTOFF",
+      "RECHARGE_CLOSURE10_SHEAR_REDUCTION",
+      "RECHARGE_CLOSURE10_TERMINAL_CLOCK",
+      "RECHARGE_CLOSURE10_QUARTIC_DIRECTIONAL_SQUARE",
+      "RECHARGE_CLOSURE10_QUARTIC_PACKET_CENTER"
+    ],
+    "alternative_sufficient_routes": [
+      "RECHARGE_CLOSURE10_SHEAR_TEMPORAL_BOUND",
+      "RECHARGE_CLOSURE10_VOLUME_DENSITY",
+      "RECHARGE_CLOSURE10_RECORD_LOG_BOUND",
+      "RECHARGE_CLOSURE10_LOGQ_HIGH_BOUND",
+      "RECHARGE_CLOSURE10_FIXED_TEST_TAIL_BOUND",
+      "RECHARGE_CLOSURE10_IMPLICIT_TEST_TAIL_BOUND"
+    ],
+    "note": "Same P0; implicit Q_a=aE gives alternate test with no explicit movement cost but weaker viscosity; preserve fixed, ADAPTIVE30 and GAP31. Compare slow/high signed ledgers. No global proof.",
     "global_R3": "OPEN"
   }
 }

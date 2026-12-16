@@ -114,7 +114,7 @@
     "06e8d0bfae85527c1fa63913b1e7b6d485b20639e99d1a7181291c4a7d898dd4",
     "761534111f28b3c9bdda3482f873ef44d8cee47dfd2bc0f0253797b778f24e18"
   ],
-  "decision": "same P0; harmonic weighted local pressure upper bound remains OPEN; reject sufficiency of two balances; no new native SAT or DNS",
+  "decision": "same P0; compare fixed, record-adaptive and implicit cutoff without claiming dominance; preserve GAP31; slow/high ledger before new reparametrizations",
   "older_audits": "RAW08 issue and source, EXIT63_PENDING, global synthesis reviewed; full historic certificates not replayed",
   "global_R3": "OPEN",
   "margin_revision": {
@@ -1942,6 +1942,127 @@
       "binary upload"
     ],
     "decision": "same signed temporal block bound, now cutoff may be fixed per block with uniform constants; no duplicate",
+    "global_R3": "OPEN"
+  },
+  "implicit_test_tail_644R": {
+    "source_main": "4c969f828e0705bbe9305d323ec9e285376fba62",
+    "scope": "Exact analytic implicit threshold; static periodic quadrature, no DNS evolution or continuum certificate",
+    "rational": {
+      "cases": 5000,
+      "checks": 30000,
+      "violations": 0
+    },
+    "static": {
+      "panels": 12,
+      "grids": [
+        24,
+        48,
+        96
+      ],
+      "nu": [
+        0.015,
+        0.005
+      ],
+      "root_residual": 9.1e-13,
+      "energy_residual": 6.22e-14,
+      "split_residual": 9.1e-13,
+      "fd_relative": 3.87e-7,
+      "indicator_pde_relative": [
+        3.3429,
+        0.52856,
+        0.07214
+      ],
+      "Z_over_Q": [
+        0.39864,
+        0.40148
+      ],
+      "W_eff_over_W": [
+        0.78463,
+        0.79187
+      ]
+    },
+    "event26": {
+      "run": 49654108754,
+      "artifact": 16953082091,
+      "sha256": "ba206f52b85d806825f3fe2ae93d5625f4fd8a29d6f161335a1cc03e76f074cf",
+      "crc": true,
+      "new_nodes": 289,
+      "total_nodes": 867,
+      "grid": 128,
+      "Ymax_ratio": 11.35999334,
+      "E_final_ratio": 0.90457609,
+      "Q_final_ratio": 0.76678692,
+      "deltaE": [
+        1.053767974,
+        1.275008393,
+        2.505353178
+      ],
+      "weighted": [
+        1.053767974,
+        2.550016785,
+        7.516059534
+      ],
+      "max_energy_residual": 0.00004289,
+      "fubini_defect": 8.33e-17,
+      "reached_blocks": 2,
+      "unreached_blocks": 1,
+      "tail_max": 0.13623,
+      "continuum_certificates": 0
+    },
+    "raw08": {
+      "new_windows_tested": 0,
+      "violations": null,
+      "previous_ledger_unchanged": true
+    },
+    "runs": {
+      "GEOMETRIC23": {
+        "run": 49648202110,
+        "success": 13,
+        "total": 14
+      },
+      "EVENT26": {
+        "run": 49654108754,
+        "success": 11,
+        "total": 12
+      },
+      "orchestrator": {
+        "run": 49690745270,
+        "proof_chain": "success",
+        "autonomous_research": "success",
+        "AUTO": "in_progress at inspection"
+      }
+    },
+    "pr433": {
+      "run": 49502512752,
+      "success": 2,
+      "endpoint_defect": 1.471e-7,
+      "positive_viscous_recovery": 0.001517850775
+    },
+    "pdf": {
+      "version": "6.44R",
+      "parent": "6.43R",
+      "pages": 1369,
+      "bookmarks": 520,
+      "attachments": 25,
+      "pdf_filename": "DRNAS_Cjelovita_teorija_6_44R_2026-12-16.pdf",
+      "pdf_sha256": "3342904e6400d1527cb497544256e93321b6d9308c84a5609dbd98f554357bd8",
+      "pdf_bytes": 36056387,
+      "parent_sha256": "796f9eb34e2cb3d741bf716486681a2807d2f48756f20d06de3f85d610c4553e",
+      "addendum_filename": "DRNAS_Dopuna_6_44R_RECHARGE_CLOSURE10.pdf",
+      "addendum_sha256": "e1a2b2d306e74a96df09b7e17a2df7d0ed5dfa1bcf38e6c5a2f787aa246401b4",
+      "zip_filename": "DRNAS_RECHARGE_CLOSURE10_6_44R_reprodukcija.zip",
+      "zip_sha256": "f939b9753f82f2af45de1135390f94b79bf8a380463f27bba19281eb2b8f3a1f",
+      "zip_entries_sha_verified": 14,
+      "remote_binary_uploaded": false,
+      "verification": "1366 previous page texts, 5 raster samples, 519 bookmarks, all 24 old attachments; 3 new pages visually inspected; ZIP CRC and 14 payload SHA verified."
+    },
+    "code_sha256": {
+      "proof_644": "915cd7ec7ac45be14ae7bbebab81bcf93251fdf4f12781ecb554406449e2bdff",
+      "check_rational": "81e5b288284cdbb74c99795e9f0216296b7392e0d1adc83a7414967aa5975aa3",
+      "check_implicit": "da307be7933c8676772c6fe90152fdcf358f65c01d700cd852262e6b7dbfe099",
+      "replay_event": "b0d80f7ff074b40127fafa22f7c27d9f46b9f33fe2c5e17714be7d471904c43b"
+    },
+    "decision": "same P0; compare fixed, record-adaptive and implicit cutoff without claiming dominance; preserve GAP31; slow/high ledger before new reparametrizations",
     "global_R3": "OPEN"
   }
 }
