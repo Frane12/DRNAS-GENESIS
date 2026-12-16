@@ -2877,6 +2877,35 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-RAW08-ENERGY-PAID-RENEWAL-LIFETIME.md",
       "claim": "Same periodic shear path, three ODE refinement replays; max modal Duhamel residual 9.77e-15, weighted action 4.501429, modewise lower 3.030989, band lower .488119, geometric lower .0104054. T3 means only; no R3 numerical cap."
+    },
+    {
+      "id": "P0_GAUSSIAN_DETAIL_RENEWAL",
+      "level": "EGZAKTNO",
+      "depends": [
+        "ENERGY",
+        "RAW08_ENERGY_PAID_BAND_LIFETIME"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-GAUSSIAN-DETAIL-RENEWAL-BUDGET.md",
+      "claim": "Exact Gaussian total variance decomposition and all-scale positive detail renewal measure vs heat reference, bounded by C*(E(s)^2-E(t)^2)/nu^4 with lifetime weight a/(nu*tau). Full C recovery via positive heat-weighted detail sum. Eulerian renewal diagnostic, not material birth count."
+    },
+    {
+      "id": "P0_GAUSSIAN_FULL_NODE_COST",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_GAUSSIAN_DETAIL_RENEWAL"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-GAUSSIAN-DETAIL-RENEWAL-BUDGET.md",
+      "claim": "Fixed-scale full node positive gap gives W=nu² V_sigma/sigma <= ||Q||². Interpolated E-square price >= C^-1 max(2nu² W^1.5/sqrt(G),nu W^2.5/(tau G^1.5)), G=||grad Q||². Critical ell shrinkage still allows costs proportional to ell²; harmonic closure remains open."
+    },
+    {
+      "id": "P0_GAUSSIAN_DETAIL_REPLAY",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_GAUSSIAN_FULL_NODE_COST",
+        "RAW08_SHEAR_TRUE_TRANSITION"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-GAUSSIAN-DETAIL-RENEWAL-BUDGET.md",
+      "claim": "Same invariant T3 shear ODE path, 3 joint refinements, 81/121/161 log scales, max relative recurrence defect 1.15e-11, Parseval 3.33e-15, no positive sampled violations. No R3 numerical cap."
     }
   ],
   "priority": [
@@ -3394,6 +3423,25 @@
       "unverified_prior_RAW08_windows": 18,
       "local_script_sha256": "857ea59add414698aeb05be263075a52da93d0e512ba26ce7aa9e67fd906d4a2",
       "local_json_sha256": "ea9ded7411ec0e1e9f81f075e7f73331bcfff0ec4abd9c4dc18852f92e4ef5f7"
+    },
+    "gaussian_detail_renewal_20261216": {
+      "source_main": "c2b9f1c2389ea32a8105b2764ccf9c8701e879bf",
+      "scope": "R3 exact analytical inequality; T3 same invariant ODE path, joint refinement; no general DNS",
+      "replay_count": 3,
+      "underlying_paths": 1,
+      "scale_samples": [
+        81,
+        121,
+        161
+      ],
+      "stress_action": 4.503266967353875,
+      "positive_detail_moment1": 0.0203403693188723,
+      "positive_detail_moment3": 0.00012621467795565882,
+      "max_recurrence_rel": 1.1505146286144686e-11,
+      "max_parseval_rel": 3.3306690738754696e-15,
+      "unverified_prior_RAW08_windows": 18,
+      "local_script_sha256": "d517c39a921c2b5b38d1f8041bedb6335018a6aa79a0d358e2309cca0403f992",
+      "local_json_sha256": "1e87cc3987642d58cd4bb417d8c51dd4168c0c26603190aa3b3cccde644b4c1f"
     }
   },
   "minimal_core_637R": {
