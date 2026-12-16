@@ -1281,3 +1281,74 @@ Dakle ako je I_rel/kappa_l≤c_rel(γ)ν/(4l²), trajanje≤4l² log(M0/η)/(c_r
 Lokalni relative_density_audit.py SHA256 2bd64c0b88a68896b78b2400665839d506044a1795beff23a5350b1bece65a9c; relative_density_audit.json SHA256 9b73c4633e603c960a478c1c6a3e82b2b6e1928cacf9ab61d00cd3e5f3d02111. N64 T³, ρ_f=1, iste TG i lokalizirane ± Fourierove početne forme kao flux_audit, dvije geometrije/tri stanja, 5 l=.35,.7,1,1.3,1.5, dvije ν=.015,.05, za svako dva mrežno odabrana centra (max ukupni i max relativni): 60 kombinacija, ne 60 neovisnih stanja. Puni trenutni NS RHS, najviši produktni kubični mod≤24<32, bez trunciranja na ulazni band. Izravno k_t=bar(u·u_t)−v·bar u_t, nezavisna konvolucija kubičnog w pri zamrznutom v, zasebno relativni tlak, transport, difuzija i D_rel. Maks apsolutni defekt 1.31983313e−12, dodavanje umjetnog konstantnog vektora (.7,−1.2,.5) gradijentu tlaka mijenja P_rel za najviše 1.11022302e−14. Maks Bessel LHS−RHS −.05655070814; maks neafini bound−D_rel −3.60525189e−5; parent-only −3.61654872e−5; 16 kombinacija zadovoljava lokalni ukupni kontrast γ≥C_2, maks kontrast bound−D_rel −3.64505167. Nema uzorkovanih prekoračenja tih ograda iznad 1e−8. To su točkaste aritmetičke provjere, ne vremenski kontinuum, ne intervalno certificirani maksimumi, ne nova DNS. Centri odabrani na mreži: gradijent k nije nužno nula, zato je transport zadržan u numeričkom saldu. Nema numeričkog testa R³ Hessian far/near razdvajanja; njegova ograda je analitička.
 
 Primjer lokalizirani+, l=1.3, ν=.015, mrežni relativni maksimum: ukupno ebar=16.742567107, k_l=16.215463414, M=.527103693, k_aff=4.754791639 (afina energija nije ortogonalni dio k_l), bar_2l e=4.114263405, A_rel=.004381157, P_rel=5.224947267, transport −1.721165309, difuzija −1.429363108, D_rel=4.531528440, tangent −2.452728433, defekt −5.28466e−14. Neafina donja ograda .298611273 (6.59% stvarnog D_rel). Na mrežnom maksimumu ukupnog e iste skale: k=15.968808256, A_rel=.827844667, P_rel=1.278185069; različiti centri i dotoci. Svi brojevi u simulacijskim jedinicama, bez SI kalibracije; bez kontinuumske vremenske provjere i novih RAW08 prozora. Kod i JSON lokalni, nije izvršen binarni prijenos. Ad hoc korisnički nastavak: bez novog CI dispatcha, rasporeda ili umjetne PDF verzije. R³ OPEN.
+
+
+## 16.12.2026 — RECHARGE-CLOSURE10: materijalni parovi, radijalno-poprečna dinamika i prostorno-vremenski budžet relativne gustoće
+
+EGZAKTNO na glatkom neforsiranom R³ NS prefiksu, ν>0, konstantna fizikalna gustoća rho_f; UVJETNO trajanje poprečnog režima, NUMERIČKI trenutne T³ provjere. Nastavlja prethodni relativni tent ledger 06896b962044bee13e747f8776cb64b323ac133f i prijašnju Hesseovu ogradu udaljenog tlaka. Pri provjeri HEAD 3e9635f376b0f40564787679803758b85140fa08, CHECKPOINT37 recovery i njegova korekcija sačuvani. Nema novog dispatcha ni tvrdnje o bibliografskoj novosti. Cilj ista P0 obveza.
+
+### 1. Iz golih jednadžbi: materijalna dva mjesta
+
+Za dvije materijalne trajektorije X(t),B(t) prije mogućeg sloma, r=B−X, w=u(B)−u(X), a=−[grad p(B)−grad p(X)]/rho_f+ν[Δu(B)−Δu(X)], p fizički tlak, vrijedi r′=w, w′=a. Konvektivni član nije izostavljen: sadržan je u materijalnoj derivaciji. Na r≠0, w≠0 postavi d=|r|, s=|w|, n=r/d, q=w/s, μ=n·q, v_L=n·w, w_T=w−v_L n. Diferenciranjem:
+
+    d′=s μ=v_L, s′=q·a,
+    n′=(w−v_L n)/d, q′=(a−(q·a)q)/s,
+    μ′=(1−μ²)s/d+(n−μq)·a/s,
+    v_L′=|w_T|²/d+n·a,
+    (rho_f |w_T|²/2)′=rho_f w_T·a−rho_f (v_L/d)|w_T|²,
+    (r·w)′=s²+r·a.
+
+Posljednji član u poprečnoj energetskoj bilanci prenosi relativnu energiju između radijalnog i poprečnog gibanja: kompresija v_L<0 ga čini pozitivnim, ekspanzija negativnim. U zbroju s radijalnom energijom poništava se. Ne poistovjetiti poprečnu brzinu para s vrtložnošću polja ni njegovu energiju s dodatnom kinetičkom zalihom. Svi energetski izrazi para su rho_f puta kvadrat brzine, jedinice gustoće J/m³. Nema dijeljenja pri w=0 ili r=0; primjenjujemo jednadžbu samo na pozitivnom pragu s,d.
+
+### 2. Egzaktni životni vijek režima geometrije; potreban tlačni/viskozni impuls
+
+Za fiksnu l>0 i pozitivne d_-,d_+,c0, 0<mu0<1, d_- l≤d≤d_+ l i s≥c0 ν/l. Ako μ≤−mu0 na cijelom [t1,t2], d′≤−mu0 c0 ν/l, pa
+
+    t2−t1 ≤ (d_+−d_-)/(mu0 c0) l²/ν.
+
+Ista ograda za trajno udaljavanje μ≥mu0. Ovo je trajanje JEDNOG neprekinutog materijalnog para u zadanom režimu, ne vrijeme života cijelog vrtloga, ne ukupno trajanje nakon izmjena parova. Za poprečni režim |μ|≤mu0, geometrijski član μ′ ima donju ogradu c_geom ν/l², c_geom=(1−mu0²)c0/d_+. Suprotno geometrijskom razdvajanju može raditi diferencijalno ubrzanje.
+
+Na svakom trenutku podijeli izvor kanonskog tlaka oko sredine (X+B)/2, far izvori izvan kugle polumjera d_+ l/2+h, h>0. Na segmentu između materijalnih točaka udaljenost od far izvora≥h. Prethodna analitička Hesseova ograda daje ||Hess p_far||≤C_H rho_f Y/h³. Postavi a_far=−δgrad p_far/rho_f, a_near=−δgrad p_near/rho_f+νδΔu, dakle a=a_far+a_near. Definiraj potpisani otpor geometrijskom udaljavanju
+
+    I_pair=−(n−μq)·a_near/s,
+    F_pair=−(n−μq)·a_far/s.
+
+Viskozni diferencijalni član ovdje nije nužno negativan niti lokalna disipacija; zadržava se s predznakom. Kako ||n−μq||=sqrt(1−μ²)≤1, |a_far|≤d_+ l C_H Y/h³, izbor h=(l² L0)^(1/3) (fiksni L0>0) daje
+
+    |F_pair| ≤ C_H d_+ Y/(c0 ν L0),
+    ∫_(t1)^(t2) |F_pair| dt ≤ C_H d_+ [E_phys(t1)−E_phys(t2)]/(c0 rho_f ν² L0).
+
+Vrijedi uz pomičnu sredinu jer se dijeli trenutni prostorni izvor, ne diferencira maska. Integriranjem μ′=geom−I_pair−F_pair:
+
+    c_geom ν(t2−t1)/l²
+      ≤ 2mu0 + ∫_(t1)^(t2) I_pair dt
+          + C_H d_+ ΔE_phys/(c0 rho_f ν² L0).
+
+Ako I_pair≤(1−σ)c_geom ν/l² na cijelom režimu za σ∈(0,1], trajanje je ≤l²/(σ c_geom ν) [2mu0+C_H d_+ ΔE_phys/(c0 rho_f ν² L0)]. Općenito ostaje otvoren kumulativni POTPISANI otpor bliskog tlaka i diferencijalne viskoznosti, uključujući promjenu materijalnih parova. Ne tvrditi da E′ kontrolira taj integral, niti da se svaka koherentna konfiguracija raspada u zadanom univerzalnom vremenu. Uvjeti d≤d_+l,s≥c0ν/l,|μ|≤mu0 nisu izvedeni automatski iz maksimalne relativne gustoće. Ovo je geometrijska redukcija, ne završni P0 dokaz.
+
+Negativne kontrole: točno periodičko neforsirano rješenje u=(exp(−νt)sin y,0,0), konstantan tlak. Materijalni par s y=0,π/2 ima smjer q=(1,0,0) za svako konačno t, iako s=exp(−νt)→0. Dakle relativni smjer može ostati koherentan zauvijek, bez održavanja jakog napajanja. Razmak na podignutom torusu r=((1−exp(−νt))/ν,π/2,0), μ raste od 0, par može izaći iz zadanog prostornog režima. Druga egzaktna lokalna kontrola: u=Ω e_z×x, p=rho_f Ω²(x²+y²)/2; za horizontalni par s=|Ω|d, μ=0, a=−Ω²r. Tlačni kutni član poništava geometrijski član, w·a=0, νδΔu=0. To je globalno afino beskonačnoenergetsko polje na R³, nije dopuštena konačnoenergetska putanja niti protuprimjer regularnosti. Pokazuje da održavanje kuta nije isto što i neto energetsko napajanje, pa se kutna doza ne smije automatski proglasiti disipacijom.
+
+### 3. Gustoća energije i broj kubika: egzaktni prostorno-vremenski budžet
+
+Za postojeći tent filter phi_l, nepromijenjen k_l(x)=rho_f/2[bar |u|²−|bar u|²], vrijedi identitet parova
+
+    k_l(x)=rho_f/4 ∫∫ phi_l(a)phi_l(b)|u(x+a)−u(x+b)|² da db.
+
+Ovo su dva nezavisna mjesta uzorkovana iz istog volumenskog filtra u ISTOM trenutku, ne jedan materijalni par praćen kroz cijelo vrijeme. Neka Y=∫|grad u|². Jensen na segmentu od a do b i translacijska invarijantnost dx daju
+    ∫|u(x+a)−u(x+b)|² dx ≤ ∫|(a−b)·grad u(x)|² dx.
+Za nezavisne tent pomake kovarijanca razlike je (l²/3)I, jer kovarijanca jednog pomaka iznosi (l²/6)I. Tonelli daje
+
+    ∫ k_l dx ≤ rho_f l² Y/12,
+    ∫_(t1)^(t2) ∫ k_l/l² dx dt ≤ [E_phys(t1)−E_phys(t2)]/(12ν).
+
+Vrijedi i za mjerljivo l(t)>0 jer ne diferencira filter; NE zbrajati desnu stranu preko svih l bez dodatne višeskalne kontrole. Na fiksnoj l i za eta>0, Ω_(l,eta)(t)={x:k_l(x,t)≥eta rho_f ν²/l²}, slijedi iz Markovljeve nejednakosti
+
+    ∫_(t1)^(t2) |Ω_(l,eta)(t)| dt ≤ l⁴ ΔE_phys/(12 eta rho_f ν³).
+
+Jedinica m³ s, a k_l ostaje J/m³. Ako je |Ω|≥c l³ tijekom određenog režima, ukupno trajanje tog režima ≤l ΔE_phys/(12 c eta rho_f ν³). Ovo je kontrola količine prostora i trajanja, ne samo najveće vrijednosti u jednoj točki; ne pretpostavlja materijalnost filtra ili nepomično središte. Ne kontrolira maksimalnu gustoću bez donje prostorne mjere. Na torusu s fizičkim integralima i periodiziranim tentom vrijedi isti segmentni dokaz (na podignutoj domeni). Dimenzijski NS skaliranje l→l/λ, u→λu, T→T/λ², E→E/λ dopušta sumabilne cijene na sve sitnijim skalama. Globalni P0 i regularnost R³ OPEN.
+
+### 4. Stvarno izvedena točkasta provjera, ne DNS
+
+Lokalni samostalni pair_lifetime.py SHA256 3a67da3ce0393639c0e60c39b5848ceeea8c73800c09e47504ef6f7d74449af2, pair_lifetime.json SHA256 46ac90d7a62e799a758ff10fc90e9755e019cd1094eff303d1333bc0d36d5ec9. Polazne geometrije iz prethodnog relative_density_audit.py SHA256 2bd64c0b88a68896b78b2400665839d506044a1795beff23a5350b1bece65a9c; ponovno generirane istim formulama. N=64, T³ side 2π, TG i lokalizirani curl ±, bandwidth≤8, puni trenutni tlak i NS RHS s poznatom kvadratnom potporom≤16, bez trunciranja na ulazni band. 3 l=.35,.7,1.3, 24 reproducibilna para po stanju/l (tent pomaci, seed 20261216) oko mrežnog relativnog maksimuma, dvije ν=.015,.05, ukupno 432 kombinacije (216 parova, dva ν), ne nezavisne evolucije. Fourier evaluacija na off-grid točkama. Neovisna centralna razlika uz u(t±h,x±hu(x)) iz u±h u_t i pomaka prvog reda, h=2e−5 i 1e−5, provjerava trenutni tangent, NE evolucijsku konvergenciju. Maks. aps. pogreške μ′,v_L′,(|w_T|²/2)′,(r·w)′ za h=1e−5 redom 5.21656e−6,4.46073e−6,3.57313e−5,3.84098e−6; prethodni h daje približno 4 puta veće. Najveći skalirani defekt s nazivnikom max(1,abs(tangent)) 5.44477e−6. U 352 uzorkovane kombinacije s |μ|≤.5 i s≥ν/l, tlačni kutni doprinos negativan u 295, viskozni u 193, ukupni μ′ negativan u 132. Nisu provjere trajanja ni univerzalnog predznaka. Nema testa far/near R³ razdvajanja na periodičkim poljima.
+
+9 zasebnih statičkih spektralnih/prostornih provjera ∫k_l: nezavisno iz konvolucije i iz Parsevala rho_f/2 Σ(1−|phi_hat|²)|u_hat|² uz fizički faktor volumena (2π)^3; maks aps. defekt 2.84217e−14, Y defekt 5.68435e−14. Omjer stvarnog ∫k_l prema l²Y/12 od .309838 do .970953; nema prekoračenja iznad 1e−9. Nisu novi DNS ili kontinuumski certifikati vremenskog integrala. Točno shear rješenje provjereno analitički, dodatne vrijednosti u JSON; rigid rotation negativna kontrola analitička. Nema novih RAW08 prozora, broj kontinuumskih kršenja nepoznat. Nema novog rasporeda, PDF verzije niti dupliciranja CHECKPOINT37. Sljedeći P0 korak: kontrolirati stvarnu potpisanu blisku dozu uz prebacivanje među materijalnim parovima na istim punim poljima, povezati s postojećim rekordnim D(L)J(L)≥ν L²/2. R³ OPEN.
