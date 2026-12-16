@@ -3548,6 +3548,36 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-ADAPTIVE-SPECTRAL-SHIFT.md",
       "claim": "81 retained archived T3 states, advective disjoint-band recomputation. Low-middle forward .2113282171 return .0005867288 net .2107414883; global loss .0236003869217, sink .0236003869271, residual 5.37e-12; max integrated band residual 2.21e-9. K=4,8,12 sampled q maxima .03589,.01076,.00547, no eligible RAW08 excursions; 18 earlier windows unresolved, continuous violations unknown."
+    },
+    {
+      "id": "P0_REV3_DIRECT_SIGNED_ENERGY_PRICE",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_REV3_SIGNED_ACTIVE_FORCE_GATE",
+        "P0_REV3_ADAPTIVE_OUTPUT_SHIFT"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-ADAPTIVE-SPECTRAL-SHIFT.md",
+      "claim": "Each actual late final ascent has int s>=log2-epsilon_n; sum epsilon_n/(n+1)<infty from existing low input/output and endpoint budgets. V=2nu s_+/Y<=W, W-V=2nu g/Y; active ratio 4(x-1)/x², x=P/(nu Z). No extra energy."
+    },
+    {
+      "id": "P0_REV3_EVERY_BLOCK_SIGNED_PRICE",
+      "level": "UVJETNO",
+      "depends": [
+        "P0_REV3_DIRECT_SIGNED_ENERGY_PRICE",
+        "P0_REV3_HARMONIC_ACTIVE_ENERGY_PRICE"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-ADAPTIVE-SPECTRAL-SHIFT.md",
+      "claim": "At hypothetical finite H1 breakdown, every late dyadic record block must pay liminf sum int V/(n+1) dmu>=2nu²(log2)², also above any fixed cap of V/(n+1). Finiteness on any divergent harmonic subset or strictly lower block liminf excludes breakdown. No universal above-cap bound proved."
+    },
+    {
+      "id": "P0_REV3_SIGNED_BLOCK_DIAGNOSTIC",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_REV3_DIRECT_SIGNED_ENERGY_PRICE",
+        "P0_REV3_SIGNED_ACTIVE_ARCHIVE"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-ADAPTIVE-SPECTRAL-SHIFT.md",
+      "claim": "Recombined six SHA verified archive diagnostics, 88 valid prior panels; shiftHi=2P/Y_b, normalization corrected before integration. Max s readback 1.04e-17, square 3.05e-20, zero sampled V>W violations. Middle V/W=.621706; no new DNS or true late final ascent certificate."
     }
   ],
   "priority": [
@@ -4551,6 +4581,51 @@
         "energy_results": "d51ec62d8fe6c9cf668ca8cec696278013ed4801bd265d18d80f944e650d10d3"
       },
       "next": "Bound W/(n+1) in original energy measure on true late final ascents, or falsify proposed bound. No further scalar shift absent evidence.",
+      "global_R3": "OPEN"
+    },
+    "rev3_direct_signed_block_20261216": {
+      "source_main": "f6066f5307737edf1dade31c04a25b6b86070ba5",
+      "source_commit": "46b64c483e76305ef9f46d9cc5b153cce4da78e3",
+      "scope": "SHA-verified prior diagnostic recombination only, no new fields or DNS",
+      "artifact_id": 16858375545,
+      "valid_panels": 88,
+      "excluded_panels": 2,
+      "windows": [
+        {
+          "t": [
+            0.05,
+            2.025
+          ],
+          "V_harm": 0,
+          "W_harm": 0
+        },
+        {
+          "t": [
+            2.025,
+            3.5
+          ],
+          "V_harm": 5.341728825457132e-8,
+          "W_harm": 8.592050281390808e-8
+        },
+        {
+          "t": [
+            3.5,
+            4
+          ],
+          "V_harm": 0,
+          "W_harm": 0,
+          "incomplete": true
+        }
+      ],
+      "max_readback": 1.0408340855860843e-17,
+      "max_square": 3.049318610115481e-20,
+      "violations_sampled": 0,
+      "energy_global_residual": 5.370369079993331e-12,
+      "raw08_unverified_prior_windows": 18,
+      "raw08_continuous_violations": "UNKNOWN",
+      "script_sha256": "1c3e130be547b00a3b6293f674f7f00a5b78fb94ee43c247929c6eb720724a7f",
+      "results_sha256": "138dba7eea6537c4a0bd8bdd2d0cc54dd9016923355610e05a0c0f8baf712129",
+      "next": "Bound above-cap V price along unbounded late record blocks, or falsify; no additional scalar shift.",
       "global_R3": "OPEN"
     }
   },
