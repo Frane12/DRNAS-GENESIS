@@ -3244,6 +3244,94 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-EFFECTIVE-ENVELOPE-RESET.md",
       "claim": "Recombined existing 24 T3 panels/19 distinct times, no new DNS. Max local defect 1.40354e-7, integrated window defect 1.79192e-5, accumulated 1.66049e-5; same approximate brackets, no continuum certificate."
+    },
+    {
+      "id": "P0_REV3_SLOW_ENVELOPE_GROWTH",
+      "level": "UVJETNO",
+      "depends": [
+        "P0_REV3_DYADIC_EFFECTIVE_PRICE",
+        "P0_REV3_EXACT_THRESHOLD_RESET"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-SLOW-GROWTH-CUBIC-PROJECTION-AUDIT.md",
+      "claim": "Reciprocal harmonic summability permits H_n=O(sqrt(log(n+2))) as sufficient, even on a subset of divergent corresponding harmonic-log mass. Jensen gives necessary weighted mean log gain in terms of block energy loss. No universal clock bound."
+    },
+    {
+      "id": "P0_REV3_DUAL_OMITTED_OUTPUT",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_REV3_CUBIC_SIGNED_LEDGER"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-CUBIC-DUAL-PROJECTION-BUDGET.md",
+      "claim": "On a fixed Galerkin path dT_proj=-2k<R,(1-P)L div m>; spectral symmetric transverse factor 1/2 and Hessian residual give geometric cap sqrt(2(B-A))||R||. Cumulative cubic error <=2 sqrt(C_N J_N) for the corresponding weighted defect integrals, not a continuum path error bound."
+    },
+    {
+      "id": "P0_REV3_TG_OMITTED_OUTPUT_AUDIT",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_REV3_DUAL_OMITTED_OUTPUT",
+        "P0_REV3_CUBIC_ARCHIVE_RECOMBINATION"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-CUBIC-LOW-OUTPUT-BUDGET.md",
+      "claim": "Parallel notes e6bc7764,034a8f64,77edb774: two actual TG evolved endpoints and same-state padding. Projection cancels ~55%/52% full cubic instantaneous L; max direct-vs-dual abs defect 2.274e-13, evolved-grid retained cubic L differs ~27.8%. Not converged cumulative exposure or R3."
+    },
+    {
+      "id": "P0_REV3_PAID_LOW_OUTPUT",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_REV3_CUBIC_SIGNED_LEDGER"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-CUBIC-LOW-OUTPUT-BUDGET.md",
+      "claim": "M_n=M0(Yn/Y0)^(1/5)(n+1)^(3/5), frozen per full I_n. Absolute q U_lowout integrated <=3c0 M0^5 E0²/(10pi² beta nu Y0), using original energy law and Fourier ball bound. High output remains."
+    },
+    {
+      "id": "P0_REV3_PAID_LOW_INPUT",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_REV3_PAID_LOW_OUTPUT"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-CUBIC-LOW-INPUT-BUDGET.md",
+      "claim": "Lambda_n=Lambda0(n+1)^(4/5); absolute mixed low-input work integrated <=2 C_lowinput Lambda0^(5/2) E0^(3/2)/(3nu). Then low-output high-high also paid; only signed high-high/high-output remains, viscosity not counted twice."
+    },
+    {
+      "id": "P0_REV3_CONVEX_TEST_VISCOSITY",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_REV3_PAID_LOW_INPUT",
+        "P0_REV3_CUBIC_SIGNED_LEDGER"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-CUBIC-LOW-INPUT-BUDGET.md",
+      "claim": "G=grad_S(F²/2), Hessian eigenvalues 1-k/r and 1-k³/r³ in [0,1]. C=A+V=int grad G:grad S, ||grad G||²<=C<=B. For d=P_hi Leray div G, C-2||d||² is sum of three nonnegative contraction/projection deficits."
+    },
+    {
+      "id": "P0_REV3_HIGH_HIGH_FORCE_COST",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_REV3_CONVEX_TEST_VISCOSITY",
+        "P0_REV3_PAID_LOW_INPUT",
+        "P0_REV3_PAID_LOW_OUTPUT"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-CUBIC-LOW-INPUT-BUDGET.md",
+      "claim": "H=P_hi N_hh, U_H=-2<d,H>. Complete U_H-nu C=||H||²/(2nu)-2nu||d+H/(2nu)||²-nu(C-2||d||²). Retain half viscosity and actual resets; cumulative Q_N=sum int q||H||² >=2nu² C_N-2nu K where C_N=sum int q C and K paid low budgets+W0/3."
+    },
+    {
+      "id": "P0_REV3_FORCE_CONTINUATION",
+      "level": "UVJETNO",
+      "depends": [
+        "P0_REV3_HIGH_HIGH_FORCE_COST",
+        "P0_REV3_CUBIC_PAID_EXPOSURE"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-CUBIC-LOW-INPUT-BUDGET.md",
+      "claim": "At hypothetical finite first H1 breakdown Q_N >=(2nu²/C_*)[log(2) h_N-C_E]-2nu K; hence liminf Q_N/h_N >=2nu² log(2)/C_*. Finite Q or smaller asymptotic ratio suffices. Q<=nu^-1 int ||b||inf²/(n+1)² (-dE) is a lossy proxy, not proved bounded. No claim this is weaker than signed criterion."
+    },
+    {
+      "id": "P0_REV3_FORCE_STATIC_AND_ARCHIVE_AUDIT",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_REV3_CONVEX_TEST_VISCOSITY",
+        "P0_REV3_HIGH_HIGH_FORCE_COST"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-CUBIC-LOW-INPUT-BUDGET.md",
+      "claim": "12 static periodic full-tangent panels, 5150 exact rational Hessian eigenvalue checks; max square defect 3.92e-13, dual 1.78e-15, but coarse shear C quadrature .27608 (refined 1D residual 5.68e-14). Mixed C residual .00561 at N63 low threshold. Archive recombination 24 panels/19 times: integrated full qC vs I ratios 17.46,10.60,9.51; no high-high force computation on archive, new DNS, or continuum certificate."
     }
   ],
   "priority": [
@@ -4044,6 +4132,50 @@
         "DRNAS_Rupe_i_plan_dovrsetka_teorije_2026-12-11.pdf"
       ],
       "source_search_scope": "overview snippets only"
+    },
+    "rev3_convex_force_20261216": {
+      "source_main": "a2d95185455a413176295e8d4abf421d4daf3fff",
+      "scope": "R3 exact convex Hessian, high-high force necessary cost; T3 static tangent and prior archive recombination",
+      "static_panels": 12,
+      "static_grid": [
+        31,
+        63
+      ],
+      "rational_checks": 5150,
+      "max_square_abs_defect": 3.921307722976053e-13,
+      "max_dual_abs_defect": 1.7763568394002505e-15,
+      "max_full_ledger_abs_defect": 0.022086562345439376,
+      "shear_refined_1d_abs_defect": 5.684341886080802e-14,
+      "archive_id": 16858375545,
+      "archive_panels": 24,
+      "archive_distinct_times": 19,
+      "qC_to_I_ratios": [
+        17.45686368545507,
+        10.60256424382487,
+        9.511766178932007
+      ],
+      "archived_H_measured": false,
+      "run_ids": [
+        49648202110,
+        49648784770,
+        49649696068,
+        49654108754,
+        49660793690,
+        49777187164,
+        49777255129,
+        49815176375,
+        49495633293,
+        49502512752
+      ],
+      "success_jobs": 68,
+      "pr433_jobs": [
+        152396287753,
+        152396288236
+      ],
+      "unverified_RAW08_interior_windows": 18,
+      "local_script_sha256": "c08f459c02b3f193449196197f26ca88495b3ede672875c6ba86c347da05b593",
+      "local_json_sha256": "fe6765fda54b464560dad3b4734bd8db5175d08c0eee68fb403f32ccb33bb8f5",
+      "next": "Full accepted-step H,d,q,C and omitted-output ledger with actual first-hit resets, matched dt/N; seek signed upper bound or force budget below harmonic threshold."
     }
   },
   "minimal_core_637R": {
