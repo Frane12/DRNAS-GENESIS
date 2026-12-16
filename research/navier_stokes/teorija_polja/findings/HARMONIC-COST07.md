@@ -1352,3 +1352,72 @@ Jedinica m³ s, a k_l ostaje J/m³. Ako je |Ω|≥c l³ tijekom određenog reži
 Lokalni samostalni pair_lifetime.py SHA256 3a67da3ce0393639c0e60c39b5848ceeea8c73800c09e47504ef6f7d74449af2, pair_lifetime.json SHA256 46ac90d7a62e799a758ff10fc90e9755e019cd1094eff303d1333bc0d36d5ec9. Polazne geometrije iz prethodnog relative_density_audit.py SHA256 2bd64c0b88a68896b78b2400665839d506044a1795beff23a5350b1bece65a9c; ponovno generirane istim formulama. N=64, T³ side 2π, TG i lokalizirani curl ±, bandwidth≤8, puni trenutni tlak i NS RHS s poznatom kvadratnom potporom≤16, bez trunciranja na ulazni band. 3 l=.35,.7,1.3, 24 reproducibilna para po stanju/l (tent pomaci, seed 20261216) oko mrežnog relativnog maksimuma, dvije ν=.015,.05, ukupno 432 kombinacije (216 parova, dva ν), ne nezavisne evolucije. Fourier evaluacija na off-grid točkama. Neovisna centralna razlika uz u(t±h,x±hu(x)) iz u±h u_t i pomaka prvog reda, h=2e−5 i 1e−5, provjerava trenutni tangent, NE evolucijsku konvergenciju. Maks. aps. pogreške μ′,v_L′,(|w_T|²/2)′,(r·w)′ za h=1e−5 redom 5.21656e−6,4.46073e−6,3.57313e−5,3.84098e−6; prethodni h daje približno 4 puta veće. Najveći skalirani defekt s nazivnikom max(1,abs(tangent)) 5.44477e−6. U 352 uzorkovane kombinacije s |μ|≤.5 i s≥ν/l, tlačni kutni doprinos negativan u 295, viskozni u 193, ukupni μ′ negativan u 132. Nisu provjere trajanja ni univerzalnog predznaka. Nema testa far/near R³ razdvajanja na periodičkim poljima.
 
 9 zasebnih statičkih spektralnih/prostornih provjera ∫k_l: nezavisno iz konvolucije i iz Parsevala rho_f/2 Σ(1−|phi_hat|²)|u_hat|² uz fizički faktor volumena (2π)^3; maks aps. defekt 2.84217e−14, Y defekt 5.68435e−14. Omjer stvarnog ∫k_l prema l²Y/12 od .309838 do .970953; nema prekoračenja iznad 1e−9. Nisu novi DNS ili kontinuumski certifikati vremenskog integrala. Točno shear rješenje provjereno analitički, dodatne vrijednosti u JSON; rigid rotation negativna kontrola analitička. Nema novih RAW08 prozora, broj kontinuumskih kršenja nepoznat. Nema novog rasporeda, PDF verzije niti dupliciranja CHECKPOINT37. Sljedeći P0 korak: kontrolirati stvarnu potpisanu blisku dozu uz prebacivanje među materijalnim parovima na istim punim poljima, povezati s postojećim rekordnim D(L)J(L)≥ν L²/2. R³ OPEN.
+
+
+## 16.12.2026 — RECHARGE-CLOSURE10: obnova materijalnih oznaka i gustoćni saldo, višeskalna cijena zamjene
+
+EGZAKTNO na glatkom dovoljno opadajućem neforsiranom R³ NS prefiksu, ν>0, konstantna fizikalna masena gustoća rho_f; NUMERIČKI neovisna trenutna kvadratura postojećih T³ polja. Nastavlja f6e4c0ca3c37fda6a80e452129707548981922a0, relativni tent ledger 06896b962044bee13e747f8776cb64b323ac133f i višeskalni gustoćni bound 43c9ad7b5ab3faff0cc06c8df4c2842d5e059a4a. Isti P0, ne nova kampanja ni tvrdnja bibliografske novosti. Pri provjeri originalni CHECKPOINT37 run 49744630872: smoke success, 96 failure, 128 in_progress; recovery pokrenut u paralelnom radu i očuvan, nije dupliciran.
+
+### 1. Obnova parova bez stvaranja nove energetske zalihe
+
+Na fiksnom l>0 neka phi_l(z)=l^(-3) Π_i(1−|z_i|/l)_+, bar označava konvoluciju pri centru x, v_l=bar u, w(y)=u(y)−v_l(x), k_l(x)=rho_f bar|w|²/2. Razmatraj glatku putanju centra c′=v_l(c,t). Uz materijalnu mapu X(a,t) i očuvanje volumena, jednočlana vjerojatnosna gustoća na početnim materijalnim oznakama a je phi_l(X(a,t)−c(t)), masa jedan. Dvočlana mjera je njezin produkt sa samom sobom. U trenutnim prostornim varijablama definiraj
+
+    g_l(y;x,t)=(u(y,t)−v_l(x,t))·grad_y phi_l(y−x),  B_l(x,t)=∫|g_l|dy.
+    ∫g_l dy=0,  ∫(g_l)_+dy=∫(g_l)_−dy=B_l/2.
+
+Ovdje (g)_−=max(−g,0). Derivacija materijalne težine po putanji centra je g_l gotovo svugdje; tent je Lipschitz, bez površinske delta mjere u prvom derivatu. Neka e_w=rho_f|w|²/2. Za B_l>0 definiraj e_ul, e_izl kao sredine e_w s normaliziranim težinama (g)_+, (g)_−. Egzaktno iz relativne bilance:
+
+    A_rel=∫ g_l e_w dy = (B_l/2)(e_ul−e_izl).
+
+Za B_l=0 nema dotoka. Jedinice: B_l [1/s], e_ul,e_izl [J/m³], A_rel [W/m³]. Ovo su ulaz/izlaz TEŽINE prostornog filtra u materijalnim oznakama, ne nužno prijelaz kroz oštru fizičku plohu. Puna relativna gustoća je rho_f/4 dvostruki prosjek |u(y)−u(z)|²; derivacija produktne mjere daje isti A_rel jer ∫phi_l(z)|u(y)−u(z)|² dz=|w(y)|²+2k_l/rho_f i ∫g=0. Preostala materijalna derivacija brzina para daje relativni tlačni rad te νΔ k_l−D_rel iz prethodnog izvoda. Točan identitet ne pretpostavlja statističku neovisnost dinamike dvaju parova; produkt je definicija trenutačnog uzorkovanja.
+
+Za normu ukupne varijacije vjerojatnosnih mjera d_TV=1/2 L¹, brzina varijacije produktne mjere ≤(1/2)∫∫ |g(y)phi_l(z)+phi_l(y)g(z)| dy dz ≤B_l. Prema tome potpuno zamijenjeni parovi (d_TV≥δ>0) na intervalu zahtijevaju ∫B_l(c(t),t)dt≥δ. Ne poistovjetiti TV s kinetičkom energijom. Proizvoljan skok centra ili njegov izbor c′≠v_l ima dodatni član (v_l−c′)·grad phi_l; ovaj bound se odnosi na fizičku izmjenu uz lokalno prosječno gibanje, ne na besplatno premještanje mjernog prozora. Puni tlak i viskoznost zadržavaju se u saldu, a obnova materijalnih oznaka sama ne garantira ni rast ni pad energije.
+
+Komplementarno: za τ_l=bar(w⊗w), J3=rho_f bar(|w|²w)/2, Jp=bar(pw) egzaktno A_rel=−div_x J3−rho_f τ_l:grad v_l i P_rel=−div_x Jp, jer div v_l=0. Na opadajućem polju ili periodički, integral relativnog tlaka kroz sav prostor je nula, integral A_rel=−rho_f∫τ_l:S(v_l)dx. Dakle cirkulacija/redistribucija unutar relativnog polja razlikuje se od konverzije s filtriranim srednjim gibanjem. Lokalni tlak nije nužno malen. Ovdje ne pretpostavljamo da je neto deformacijski rad negativan.
+
+### 2. Analitička ograda brzine zamjene iz stvarne gustoće roditeljskog volumena
+
+Zadržavamo C_2=∫phi_l²/phi_(2l)=(8log2−4)^3 i C_g=8log2 (8log2−4)^2 iz prethodne Besselove leme, ∫|grad phi_l|²/phi_(2l)=3C_g/l². Uz v_(2l)=bar_(2l)u, k_(2l)=rho_f bar_(2l)|u−v_(2l)|²/2, Cauchy daje
+
+    |v_l−v_(2l)|² ≤ 2(C_2−1) k_(2l)/rho_f,
+    B_l² ≤ (3C_g/l²) [2k_(2l)/rho_f+|v_l−v_(2l)|²]
+           ≤ 6C_g C_2 k_(2l)/(rho_f l²).
+
+Prva ograda koristi phi_l/phi_(2l)−1 u L²(phi_(2l)), čiji je kvadrat norme C_2−1. Druga slijedi iz ponderiranog Cauchyja i varijancije oko v_l u roditeljskom filtru. Ne koristiti neintegrabilnu težinu |grad phi_l|²/phi_l na rubu tent filtra. Ovo je kontrola stvarne zamjene relativnim gibanjem u okolnom volumenu, ne apsolutnim uniformnim driftom. C_2≈3.68922446417, C_g≈13.23951780389, 6C_g C_2≈293.06131785563. Slabi prostorni derivati dovoljni.
+
+Iz prethodne ∫k_(2l)dx≤rho_f (2l)²Y/12 slijedi
+
+    ∫ B_l² dx ≤ 2C_g C_2 Y,
+    ∫_s^t ∫ B_l² dx dt ≤ 2C_g C_2 ΔE_phys/(rho_f ν),
+
+s 2C_g C_2≈97.68710595188. Vrijedi za fiksnu l ili prostorno jednaku mjerljivu l(t) jer se ne diferencira filter. Na kritičnom skupu Ω_(l,eta)={x:k_l≥eta rho_f ν²/l²}, eta>0, prethodna okupacija i Cauchy u prostoru-vremenu daju
+
+    ∫_s^t ∫_Ω B_l dx dt ≤ sqrt(C_g C_2/(6eta)) l² ΔE_phys/(rho_f ν²).
+
+Jedinica m³: volumen-ekvivalent obnove težina, NE broj fizičkih čestica ili energija. Budući da div v_l=0, centarska mapa pri fiksnoj l čuva volumen. Za bilo koju mjerljivu obitelj disjunktnih intervala po početnom centru a, cijelih u Ω, na kojima produktna mjera materijalnih oznaka prijeđe d_TV≥δ, broj N(a) zadovoljava ∫ N(a) da≤desna strana/δ. Ne implicira uniformni broj na svakoj pojedinoj trajektoriji.
+
+### 3. Jača zajednička ograda potpunih obnova kroz sve prostorne skale
+
+Neka l_j=2^(-j)l0, m_l=max_x bar_l e. Prethodna višeskalna gustoćna lema daje Σ_j l_j m_(l_j)≤C_d rho_f Y, C_d≈4.16839635224; tent m_l je ≤maksimalne kockaste gustoće jer phi_l=b_l*b_l. Definiraj B_j*=sup_x B_(l_j)(x,t). Kako k_(2l)≤m_(2l),
+
+    Σ_j l_j³ (B_j*)² ≤ 6 C_g C_2/rho_f Σ_j l_j m_(2l_j)
+                       = 3 C_g C_2/rho_f Σ_j l_j m_(l_j)
+                       ≤ 3 C_g C_2 C_d Y.
+
+Za konačan podskup skala koristimo ≤punom dyadičkom zbroju. Tonelli. Neka I_j bude vremenski skup kad postoji k_(l_j)≥eta rho_f ν²/l_j². Tada Σ_j 1_(I_j)/l_j≤C_d Y/(eta ν²). Cauchy u prostoru indeksa i fizičkom vremenu, te E_phys′=−rho_f νY, daju
+
+    Σ_j l_j ∫_(I_j ∩ [s,t]) B_j* dt
+      ≤ C_d sqrt(3 C_g C_2/eta) ΔE_phys/(rho_f ν²).
+
+Za svaku j odaberi bilo koji niz disjunktnih vremenskih intervala unutar I_j∩[s,t], svaki uz vlastitu kontinuiranu putanju centra c′=v_(l_j), na kojima je k_(l_j)(c(t),t) iznad praga i promjena materijalne produktne mjere d_TV≥δ. Neka N_j bude broj takvih potpune-δ obnova. Ne brojiti više istodobnih centara na istoj skali kao jedan događaj niti proizvoljno preklopljene prozore; za prostorne obitelji vrijedi zasebna prethodna integralna ograda. Tada
+
+    Σ_j l_j N_j ≤ C_d sqrt(3 C_g C_2) ΔE_phys/(δ sqrt(eta)rho_f ν²)
+                ≈50.4583748147 ΔE_phys/(δ sqrt(eta)rho_f ν²).
+
+Ovo kontrolira sve fiksne dyadičke skale u jednom budžetu, uključujući obnavljanje parova na različitim mjestima. Nema zbrajanja iste kinetičke zalihe ili lokalne disipacije. [Σ l_j N_j]=m. Dokazuje konačan broj δ-obnova na svakoj fiksnoj skali pod navedenim uvjetima, ne konačan ukupan broj preko beskonačno mnogo skala. Jedan događaj po geometrijski padajućoj l_j ima sumabilni trošak Σ l_j; ne zaključivati da je dokazano nemoguće beskonačno mnogo obnova. Niti je svaka energetska obnova nužno δ-promjena oznaka (npr. ista populacija može biti tlačno napajana). Za završetak P0 treba kontrolirati potpisanu energetsku RAZLIKU e_ul−e_izl i relativni tlak na istoj putanji te vezu s rekordnim troškom. Ako je e_ul≤e_izl, A_rel≤0 bez obzira na B_l; obrnut predznak moguć. Konačna brzina zamjene ili ponderiran broj nisu dokaz univerzalnog pada te razlike. R³ OPEN.
+
+### 4. Stvarno izveden numerički replay
+
+Lokalni renewal_audit.py SHA256 2cc394fe7655193a870ac5612de8d78f6f40dae839fedbb470bcc4b5570f2970, renewal_audit.json SHA256 d1e1b37ce040873de13021fb4d5825cd41bcc951e1fcf8f0922d05431589a118. Ulaz relative_density_audit.json SHA256 9b73c4633e603c960a478c1c6a3e82b2b6e1928cacf9ab61d00cd3e5f3d02111, isti TG i lokalizirani curl ± početni trigonometrijski polinomi, isti 30 centara/skala iz prethodne 60-kombinacijske provjere (ν nije parametar trenutnog g). Neovisna evaluacija brzine analitičkim trigonometrijskim formulama, normalizacija na prethodnoj 64³ mreži. Produktna Gauss-Legendre kvadratura na svakoj polovici osi tent potpore, 12 i 20 točaka po polovici. Nema novog NS vremenskog razvoja. Maks aps. defekt ∫g=0 3.55271e−15; defekt A=(B/2)(e_ul−e_izl) 6.03961e−14; razlika A prema prethodnoj neovisnoj Fourierovoj kubičnoj evaluaciji 1.77725e−12, razlika k 2.84217e−14. Maks promjena B pri 12→20 točaka .00635121 (apsolutni integrand nije gladak); nisu intervalne ograde kvadrature. Maks B/analitička gornja ograda .20236275, maks prekoračenje mean-shift ograde −.02243576; 10 pozitivnih, 10 negativnih i 10 numerički gotovo nultih A (prag 1e−8). Nema opaženog prekoračenja tih točkastih ograda; nije provjera trajanja, R³ kontinuuma ili broja TV događaja.
+
+Primjer localized+, l=1.3, mrežni relativni maksimum: B=2.897251061, e_ul=18.840055063, e_izl=18.837030709, A=.004381157344, k=16.215463414, k_(2l)=4.108568686. Relativna razlika ulaza i izlaza ≈.01605%, iako je brzina izmjene velika. Na drugom, mrežnom maksimumu ukupne energije istog polja B=3.355433741, e_ul=19.213305432, e_izl=18.719870168, A=.827844667; odabir centra je bitan. Simulacijske jedinice, bez SI kalibracije. Analitička kontrola u→−u na fiksnom polju: g→−g, B ostaje isti, e_ul/e_izl se zamijene, A mijenja predznak; nije vremenski obrat NS. Nema novih RAW08 prozora niti kontinuumskih certifikata. Kod i JSON lokalni, bez tvrdnje udaljenog binarnog prijenosa. Ad hoc korisnički nastavak: bez novog dispatcha, rasporeda ili umjetne PDF verzije. Sljedeći korak: na stvarnim spremljenim vremenskim poljima provjeriti vezu energetskog kontrasta ulaz/izlaz, napajanja tlakom i rekordnih razina, ne brojiti samo bruto cirkulaciju. Global R³ OPEN.
