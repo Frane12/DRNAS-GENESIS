@@ -2995,6 +2995,45 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-GAUSSIAN-DETAIL-RENEWAL-BUDGET.md",
       "claim": "Authenticated RECHARGE-ANGLE08 artifact 16858375545: 18 same-field state-width panels N96 plus 4 N144. Two disjoint zoom windows, mean positive recharge .92030117/1.26910734 and negative .02275508/.03170780; net C still declines. Local tangent residual <=1.565e-15, endpoint quadrature <=5.044e-6, energy <=1.280e-11. One T3 trajectory, no new DNS/R3 certificate."
+    },
+    {
+      "id": "P0_REV3_SIGNED_STRAIN_ABSORPTION",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_GAUSSIAN_MATERIAL_RECHARGE",
+        "ENERGY"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-GAUSSIAN-DETAIL-RENEWAL-BUDGET.md",
+      "claim": "Rev3 d0 coarse correction delta0=int d0-nu Z in [0,5nuY/s0]. With b=beta(n+1)Y, p=(g_+-d0/2-b f²)_+, a=p/f², K=||Newton*a||inf, exact clipped ledger and Y'/2 <= (K-nu)Z/2+bY/2+delta0/2-P_--L. Active region implies J>sqrt(6)/2 and m_def>m_c/4. R3 analytic only."
+    },
+    {
+      "id": "P0_REV3_ACTIVE_STRAIN_MASS",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_REV3_SIGNED_STRAIN_ABSORPTION"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-GAUSSIAN-DETAIL-RENEWAL-BUDGET.md",
+      "claim": "K³<=M²/(27pi² b), M=int_{p>0} f². Supercritical K>nu requires M>3sqrt(3)pi nu^(3/2)sqrt(b). Not fixed fraction, number of nodes or sufficient condition for growth."
+    },
+    {
+      "id": "P0_REV3_SUPERCRITICAL_HARMONIC_EXPOSURE",
+      "level": "UVJETNO",
+      "depends": [
+        "P0_REV3_SIGNED_STRAIN_ABSORPTION",
+        "ENERGY"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-GAUSSIAN-DETAIL-RENEWAL-BUDGET.md",
+      "claim": "Harmonic sum of bY/2 and coarse correction paid by energy and finite T. Finiteness of sum_n 1/(n+1) int_Jn (K_n-nu)_+ Z/Y dt excludes finite H1 blowup; signed credit P_-+L retained. Finiteness OPEN; not original Q universal bound."
+    },
+    {
+      "id": "P0_REV3_SIGNED_STRAIN_ARCHIVE_AUDIT",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_REV3_SIGNED_STRAIN_ABSORPTION",
+        "P0_GAUSSIAN_MATERIAL_RECHARGE_REPLAY"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-GAUSSIAN-DETAIL-RENEWAL-BUDGET.md",
+      "claim": "Authenticated existing 72³ archive, 7 unique snapshots, 15 state-width/padding panels, max signed ledger residual 6.66e-16 and spectral d0 discrepancy 7.78e-11. Five active panels, zero p can coexist with net growth. T3 screened sampled diagnostics, not R3 continuation certificate."
     }
   ],
   "priority": [
@@ -3624,6 +3663,27 @@
       "unverified_prior_RAW08_windows": 18,
       "local_script_sha256": "84b328677b8e8116954c9cf860bb00a1f033c78e770a57df7d2a335f683cd8fc",
       "local_json_sha256": "427e2429bd0cb18db27f3cb873a7f4846060a1942edbb487aff4a1fc102d996a"
+    },
+    "rev3_strain_absorption_20261216": {
+      "source_main": "36af7282d82330e711943929c6dc1a6b2aa49217",
+      "scope": "R3 exact signed absorption inequality and necessary mass; authenticated single T3 archive, sampled diagnostic only",
+      "artifact_id": 16858375545,
+      "state_sha256": "37429d436ebacbe3ae735b41b2fbcd2980d0eb4393b4f1844b20eddc8fde6db3",
+      "pdf_sha256": "56539ef211b952a1bd68efb4b0f80786ade7cac4e043b05595085dd4279d9b91",
+      "unique_snapshots": 7,
+      "panels": 15,
+      "nonempty_positive_excess_panels": 5,
+      "s0_values": [
+        0.016,
+        0.256
+      ],
+      "max_signed_ledger_abs": 6.661338147750939e-16,
+      "max_det_vs_direct_abs": 2.220446049250313e-16,
+      "max_d0_spectral_rel": 7.779160648979655e-11,
+      "unverified_prior_RAW08_windows": 18,
+      "local_script_sha256": "44dbf201d619849625390e0bb6d6415468444f21db269b9177bfbb3c21044a31",
+      "local_narrow_json_sha256": "cad95d7646178bf98211936fef46c008e496e0f702b4b52b424591de884fcf5b",
+      "local_wide_json_sha256": "66ab3933b355d05af38b8ad5c7ff3c0bda9df7d69ec6662cb15cee3d64ff7e7a"
     }
   },
   "minimal_core_637R": {
