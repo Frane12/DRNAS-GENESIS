@@ -3193,6 +3193,57 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-EFFECTIVE-ENVELOPE-RESET.md",
       "claim": "T3 same archive 19 distinct stored times, two padding comparisons, reset 96/128. Reset scalar defect 2.22e-16; band balance 3.73e-17, integrated band residual 1.934e-5. K2 sampled memory .1001197945 vs conditional threshold .1163330272, no sampled complete transition; interior unverified."
+    },
+    {
+      "id": "P0_REV3_ADVERSE_ENVELOPE_PRESSURE_SIGN",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_REV3_SIGNED_AMPLITUDE_PRESSURE_CLOCK"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-ENVELOPE-PRESSURE-SIGN-CONTROL.md",
+      "claim": "Parallel main e90d1ab: finite Fourier control and localized compact solenoidal R3 family, actual initial record threshold, positive pressure log rate and initially growing Y. Refutes universal nonpositive pressure contribution, not global regularity; beta dimension time/L³ corrected in cubic ledger."
+    },
+    {
+      "id": "P0_REV3_CUBIC_PAID_EXPOSURE",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_REV3_DIRECT_EFFECTIVE_ENVELOPE",
+        "P0_REV3_WEIGHTED_ACTIVATION_LIFETIME"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-EFFECTIVE-ENVELOPE-RESET.md",
+      "claim": "Harmonic supercritical exposure S_N<=C_* sum over full I_n int T_k² A_k chi²/D_n, D_n=(n+1)²Y_n² frozen, chi=A/B, C_*=8 C_gamma²/(729pi² beta nu²). Uses Y>=Yn only on final ascents before nonnegative extension."
+    },
+    {
+      "id": "P0_REV3_CUBIC_SIGNED_LEDGER",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_REV3_CUBIC_PAID_EXPOSURE",
+        "P0_REV3_SIGNED_AMPLITUDE_PRESSURE_CLOCK",
+        "P0_REV3_EXACT_THRESHOLD_RESET"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-EFFECTIVE-ENVELOPE-RESET.md",
+      "claim": "W=T_k³/D_n; L=T_k²[U-2nu(V+A(1-chi²))]/D_n. Exact L=W'/3+2nu T_k² A chi²/D_n; reset W decreases by at least 1-(n+1)²/[4(n+2)²]. Sum L=2nu I_N+(W_end-W0+R_N)/3. Signed pressure retained; no A' or grad H."
+    },
+    {
+      "id": "P0_REV3_CUBIC_CONTINUATION",
+      "level": "UVJETNO",
+      "depends": [
+        "P0_REV3_CUBIC_SIGNED_LEDGER",
+        "P0_REV3_RECIPROCAL_GEOMETRY_COST",
+        "P0_REV3_ADVERSE_ENVELOPE_PRESSURE_SIGN"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-EFFECTIVE-ENVELOPE-RESET.md",
+      "claim": "Uniform upper bound on signed cumulative L (or its reset-adjusted net) along any unbounded sequence of completed record counts suffices for continuation. Hypothetical breakdown forces growth at least (2nu/C_*)[log2 H_N-C_E]+(W_end-W0+R_N)/3. Universal bound open."
+    },
+    {
+      "id": "P0_REV3_CUBIC_ARCHIVE_RECOMBINATION",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_REV3_CUBIC_SIGNED_LEDGER",
+        "P0_REV3_SIGNED_CLOCK_ARCHIVE_AUDIT"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-EFFECTIVE-ENVELOPE-RESET.md",
+      "claim": "Recombined existing 24 T3 panels/19 distinct times, no new DNS. Max local defect 1.40354e-7, integrated window defect 1.79192e-5, accumulated 1.66049e-5; same approximate brackets, no continuum certificate."
     }
   ],
   "priority": [
@@ -3956,6 +4007,43 @@
       "unverified_prior_RAW08_windows": 18,
       "script_sha256": "a6f55f7e168d32882499b69e60d15026ab81b41aca2a45468273f1ace1850bb7",
       "json_sha256": "2be26f134f7658f6ecccbffdc2000f5ca47b1ad364d5fb30195c0cc69592276c"
+    },
+    "rev3_cubic_amplitude_20261216": {
+      "source_main": "e90d1ab24f88b87e3d91deaff3b8d970f71f9f89",
+      "scope": "R3 exact analytical reduction; recombination of existing periodic clock panels only",
+      "artifact_id": 16858375545,
+      "input_sha256": "168861e6cc9c3eabc29901697769f907872324b35a8e3d6fb962034eb1f7c243",
+      "states_sha256": "37429d436ebacbe3ae735b41b2fbcd2980d0eb4393b4f1844b20eddc8fde6db3",
+      "panels": 24,
+      "unique_times": 19,
+      "max_local_defect": 1.4035383741339835e-7,
+      "max_window_defect": 0.000017919168398716767,
+      "cumulative_defect": 0.00001660493979160904,
+      "reset_drops": [
+        0.8923703670665171,
+        0.34636226492128436
+      ],
+      "unverified_RAW08_interior_windows": 18,
+      "script_sha256": "a670f6dce70aa484ee1810a55628f63e189a8f8c81a2814a5c244ed76d7af5b4",
+      "json_sha256": "94052ec513663a6b8c6d0d2cf27234db6117de2b9b79a7c60dae04f51a079027",
+      "job_counts": {
+        "49502512752": 2,
+        "49648202110": 14,
+        "49648784770": 10,
+        "49649696068": 17,
+        "49654108754": 12,
+        "49660793690": 1,
+        "49777187164": 4,
+        "49777255129": 4,
+        "49815176375": 1
+      },
+      "new_dispatch": false,
+      "source_search": [
+        "DRNAS_Objedinjena_sinteza_teorije_fluida_2_6.pdf",
+        "DRNAS_Teorija_polja_fluida_2_6.pdf",
+        "DRNAS_Rupe_i_plan_dovrsetka_teorije_2026-12-11.pdf"
+      ],
+      "source_search_scope": "overview snippets only"
     }
   },
   "minimal_core_637R": {
