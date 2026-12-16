@@ -1,0 +1,63 @@
+name: CORE CHECKPOINT37 recover96
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/core-checkpoint37-recover96.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: core-checkpoint37-recover96
+  cancel-in-progress: false
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  PROTOCOL: direct
+  SEED: '17'
+  FAMILY: taylor-green
+  DT_SCALE: '1'
+  N: '96'
+  RE: '960'
+  TAU_END: '12'
+  SAMPLES: '288'
+jobs:
+  recover96:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5
+      - name: Production-grid integer-mask regression
+        run: |
+          python - <<'PY'
+          import numpy as np
+          b=31
+          for n in (96,192,208):
+              k=np.rint(np.fft.fftfreq(n)*n)
+              z=np.rint(np.fft.rfftfreq(n)*n)
+              assert np.count_nonzero(abs(k)<=b)==63
+              assert np.count_nonzero(z<=b)==32
+              assert k[b]==z[b]==b
+              print(n, 'integer mask OK', flush=True)
+          k=np.fft.fftfreq(96)*96
+          assert np.array_equal(abs(k)<32,abs(np.rint(k))<=31)
+          PY
+      - name: Recover only lost 96-grid checkpoints
+        run: python research/navier_stokes/teorija_polja/evidence/CORE-CHECKPOINT37/fixed_checkpoint_audit.py
+      - name: Preserve Fourier checkpoints even on diagnostic failure
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: checkpoint37-recover96-fields
+          path: fourier-checkpoints.npz
+          if-no-files-found: warn
+      - name: Preserve scalar diagnostic separately
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: checkpoint37-recover96-audit
+          path: checkpoint-audit.json
+          if-no-files-found: warn
