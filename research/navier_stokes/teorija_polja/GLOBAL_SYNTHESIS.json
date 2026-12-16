@@ -3074,6 +3074,45 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-GAUSSIAN-DETAIL-RENEWAL-BUDGET.md",
       "claim": "Two archived T3 snapshots, 96/128 same-state padding, four widths and five logarithmic scale nodes, 16 panels. No sampled scale or log quadrature violation; minimum witnessed integral 1.8553969 vs .9960675. No transported history, R3 potential or continuation certificate."
+    },
+    {
+      "id": "P0_REV3_ORIENTATION_ABSORPTION",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_REV3_SIGNED_STRAIN_ABSORPTION"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-GAUSSIAN-DETAIL-RENEWAL-BUDGET.md",
+      "claim": "Exact |grad S|²=|grad f|²+f²|grad(S/f)|² a.e.; orientation and amplitude-clipped Newton form gives 2 int p/Z<=chi_n K, 0<=chi_n<=chi0=2||grad f||²/Z<=1. Actual eta=2 int p/(KZ)<=chi_n, retaining all signed credits."
+    },
+    {
+      "id": "P0_REV3_RECIPROCAL_GEOMETRY_COST",
+      "level": "UVJETNO",
+      "depends": [
+        "P0_REV3_ORIENTATION_ABSORPTION",
+        "P0_REV3_WEIGHTED_ACTIVATION_LIFETIME",
+        "P0_REV3_RELATIVE_ACTIVE_LENGTH_CRITERION"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-GAUSSIAN-DETAIL-RENEWAL-BUDGET.md",
+      "claim": "G_n=chi_n^(3/2)phi/((n+1)ell). For records except a set of finite harmonic weight, DeltaE_n ess sup G_n²>=729pi² beta nu³ log2/[2(n+1)]. Uniform G_n cap or mu-integrability suffices for continuation, not proved. At hypothetical blowup bounded-G records have finite harmonic weight."
+    },
+    {
+      "id": "P0_REV3_FIXED_ENERGY_ADVERSE_FAMILY",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_REV3_ORIENTATION_ABSORPTION"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-GAUSSIAN-DETAIL-RENEWAL-BUDGET.md",
+      "claim": "Construct genuine compact smooth R3 solenoidal initial fields with fixed energy, initially increasing Y, K>nu, ell->0, phi and eta bounded below; therefore energy-only instantaneous phi/ell or eta^(3/2)phi/ell cap is impossible. Different initial data, not a same-trajectory or blowup counterexample."
+    },
+    {
+      "id": "P0_REV3_ORIENTATION_ARCHIVE_AUDIT",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_REV3_ORIENTATION_ABSORPTION",
+        "P0_REV3_SIGNED_STRAIN_ARCHIVE_AUDIT"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-GAUSSIAN-DETAIL-RENEWAL-BUDGET.md",
+      "claim": "Authenticated archived T3 fields, 7 distinct times, 9 same-state panels N72/96. chi0=.33412..47200, normalized partition defect <=4.45e-16; chi0^3=.03730..10516. Orientation fraction decreases on sampled growing trajectory, not universal damping. Sampled clipping not beneficial. No R3 K or time criterion verification."
     }
   ],
   "priority": [
@@ -3750,6 +3789,32 @@
       "unverified_prior_RAW08_windows": 18,
       "local_script_sha256": "32e4ef9e402428c2f5d557ee6e040a1fc190a7cf4fcb738b14b5e6b6d2602655",
       "local_json_sha256": "2335977506f674a1847b7cdf1c2b53d0ec2c644cb945582f52c46659c3bd3fa4"
+    },
+    "rev3_orientation_geometry_20261216": {
+      "source_main": "f42893a03ce83835f549d7019691ec3b96bb5687",
+      "scope": "R3 exact improved absorption, reciprocal cost and fixed-energy adverse family; T3 static gradient geometry only",
+      "artifact_id": 16858375545,
+      "state_sha256": "37429d436ebacbe3ae735b41b2fbcd2980d0eb4393b4f1844b20eddc8fde6db3",
+      "unique_snapshots": 7,
+      "panels": 9,
+      "padding": [
+        72,
+        96
+      ],
+      "exact_scalar_checks": 10000,
+      "chi_range": [
+        0.33412463161115363,
+        0.47200389921075564
+      ],
+      "chi_cubed_range": [
+        0.03730142977808205,
+        0.10515665406683565
+      ],
+      "max_partition_relative": 4.440892098500626e-16,
+      "max_parseval_relative": 4.440892098500626e-16,
+      "unverified_prior_RAW08_windows": 18,
+      "local_script_sha256": "ccf257bdf6e9012e6934c66f9b5c9df0f887a008f4f49aaa5648dbd1f71f49e4",
+      "local_json_sha256": "ffa38ac0d42ab839c7ddd77f94e2fd82fb15792bb11879a72e948334ce5846da"
     }
   },
   "minimal_core_637R": {
