@@ -1,0 +1,82 @@
+name: CORE CHECKPOINT37 record window
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/core-checkpoint37-record-window.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: core-checkpoint37-record-window
+  cancel-in-progress: false
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      N: '64'
+      DT_SCALE: '1'
+      STOP_INDEX: '165'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5
+      - name: Fetch authenticated archived restart
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh run download 49740508017 -n checkpoint36-tg64-re960 -D fields
+      - name: Smoke on existing field
+        run: |
+          python -m py_compile research/navier_stokes/teorija_polja/evidence/CORE-CHECKPOINT37/record_window_replay.py
+          python research/navier_stokes/teorija_polja/evidence/CORE-CHECKPOINT37/record_window_replay.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: checkpoint37-record-window-smoke
+          path: |
+            record-window-ledger.json
+            partial-ledger.json
+          if-no-files-found: warn
+  record:
+    needs: smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - {grid: 64, dt: '1', run: '49740508017', artifact: checkpoint36-tg64-re960, tag: base64}
+          - {grid: 64, dt: '0.5', run: '49740508017', artifact: checkpoint36-tg64-re960, tag: half64}
+          - {grid: 96, dt: '1', run: '49753901034', artifact: checkpoint37-recover96-fields, tag: base96}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5
+      - name: Fetch authenticated archived restart
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh run download ${{ matrix.run }} -n ${{ matrix.artifact }} -D fields
+      - name: Targeted signed force ledger
+        env:
+          N: ${{ matrix.grid }}
+          DT_SCALE: ${{ matrix.dt }}
+        run: python research/navier_stokes/teorija_polja/evidence/CORE-CHECKPOINT37/record_window_replay.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: checkpoint37-record-window-${{ matrix.tag }}
+          path: |
+            record-window-ledger.json
+            partial-ledger.json
+          if-no-files-found: warn
