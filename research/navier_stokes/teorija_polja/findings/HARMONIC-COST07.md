@@ -2014,3 +2014,39 @@ Strogo manji liminf dovoljan je za nastavak uz sve ranije uvjete; univerzalna go
      [−0.33061319,3.68294856,3.45653884],
      [−0.20763265,−1.22436105,4.50970523]].
 Ukupni potpisani rad +10.98351289×1e−6. Ovo su ponderirane regije dvaju sintetičkih curl centara i pozadine, ne fizički certificirane vrtložne jezgre niti udaljeni udjeli. Polinom top10% ukupni rad N32 −5.30223687e−5; oba predznaka su moguća. Nema intervalne tolerancije, vremenskog certifikata, izmjerenog RAW08 prijelaza, reaudita EXIT/FT31 niti punog binarnog PDF-a. Sljedeće: zadržati isti P0, iz arhiviranih 3DNS punih polja i vremena mjeriti konvergirani near rad, razdvojiti usporedive i neusporedive ulazne ljuske te geometrijsku orijentaciju; najprije verificirati kvadraturu kernela i postojeći RECORD-BLOCK49. Global R³ OPEN.
+
+
+## 16.12.2026 — Zajednički posmični kanal: naprezanje, geometrija, RAW08 i rekordni kriterij
+
+GLOBAL SYNTHESIS/P0, nastavlja postojeći trostruko-visoki i prostorni rastav, ne nova kampanja. Baza b49c4d916c7d964646db5fbb329233aecf01ee8e. Run 49777187164 pri čitanju 2/3 glavnih poslova; 96 job 153350979147 in_progress. Nema novog dispatcha. Sljedeći identiteti su Fourierova/Leray algebra i njihovo spajanje s postojećim kriterijem, bez tvrdnje o bibliografskoj novosti.
+
+**EGZAKTNO — ortogonalna projekcija zajedničkog kanala.** Na glatkom dovoljno opadajućem neforsiranom R³ prefiksu, zadrži q=(psi−L_n)+, U=S/|S| na aktivnoj potpori, Q=qU, Z=||q||₂², w=P_>K u, T=w⊗w, κ²=2/27. Koristi unitarni Fourierov zapis i realni dio kompleksnog Hilbertova skalarnog produkta. Za ξ≠0, n=ξ/|ξ|, P_n=I−n⊗n, definiraj na simetričnim tenzorima
+    C_n H=n⊗(P_n H n)+(P_n H n)⊗n.
+Za ξ=0 svi ponderirani izrazi nula. C_n je ortogonalna projekcija ranga 2 na simetrične posmične tenzore n⊗a+a⊗n, a⊥n: C_n²=C_n=C_n*, |C_n H|²=2|P_n H n|². Iz prethodnog punog simbola slijedi Ahat(ξ) T=−|ξ|² C_n T/2. Izotropni stres i svi ostali ortogonalni simetrični kanali ne stvaraju taj projicirani gradijent. C_n Shat=Shat zbog div u=0, dok C_n Qhat općenito nije Qhat jer je Q=κ(1−L_n/psi)_+ S moduliran prostorom. To je kompatibilnost simetričnog gradijenta, ne izravan postotak fizičke energije.
+
+Neka σ=1−χ(ξ/M), isti glatki izlazni rez iz prethodne leme. Definiraj a=|ξ| sqrt(σ) C_n Qhat, b=|ξ| sqrt(σ) C_n That, D_s=||a||₂², B_s=||b||₂², c=Re<a,b>/sqrt(D_s B_s) ako je nazivnik pozitivan, inače c=0. Tada EGZAKTNO
+    W_smooth=(κ/2) Re<a,b>=(κ/2) sqrt(D_s B_s) c,
+    B_s=2∫σ |ξ|² |P_n That n|² dξ=2||sqrt(σ)(D) P div T||₂²,
+    |c|≤1.
+Isti transverzalni stres pojavljuje se u RAW08 (ondje T=u⊗u, ovdje visokoulazni w⊗w i izlazni rez); ne izjednačavati različite težine, Duhamelovu memoriju i trenutni rad. Negativni c označava negativni rad ovog izvora, ne nužno kinetičku disipaciju. Pri u→−u na fiksnom polju Q mijenja znak, T ne, c i W mijenjaju znak. Nije reverzija viskozne evolucije. Projekcija vrijedi za puni glatki visoki operator; near kernel pomnožen prostornom maskom općenito nije ista Fourierova ortogonalna projekcija. Koristi prethodnu integrabilnu ogradu far samo ako se prebacuje između tih zapisa; ne odbijaj isti rad dvaput.
+
+**EGZAKTNO — zajednički disipativni oslonac.** Zadrži D=D_rad+D_geo=∫(|∇q|²+q psi |∇U|²). Chain rule a.e. daje ||∇Q||₂²=∫(|∇q|²+q²|∇U|²) i D≥||∇Q||₂²≥D_s. Plancherel i ortogonalnost daju potpunu nenegativnu razdiobu:
+    D−D_s=L_n∫q |∇U|² + ∫|ξ|² |(I−C_n) Qhat|² + ∫|ξ|²(1−σ)|C_n Qhat|².
+Prvi član je postojeća unutarnja orijentacijska razlika, drugi nekompatibilna komponenta odrezanog gradijenta, treći niskoizlazni posmični dio. Nisu dodatna tri fizička sinka; dijelovi istog D. Na aktivnoj potpori q>0 vrijedi psi>L_n>0, pa izbjegavamo singularnost U; za q=0 produži Q nulom. Za fiksni L_n=0 formalno Q=κS, prva i druga razlika nestaju, ali P0 koristi L_n>0. Na fiksnom vremenu ne diferencira se K,M ili σ.
+
+**UVJETNO — izravni rekordni kriterij s koherencijom.** Iz prethodne apsorpcije niskih ulaza/miješanih kanala i niskog izlaza, uključujući prijelaz oštrog u glatki rez, uz proizvoljnu ukupnu apsorpciju a*/4:
+    (3/8)V′+ν Z^(1/3)D ≤ Z^(1/3) W_smooth+(a*/4)Z²+f,
+    V=Z^(4/3), f=C(1+Y/Yref), ∫_s^T f finite iz E′=−νY.
+Ne zahtijeva numerički mali c. Za η=1/4 potpisani kvadrat daje točno
+    W_smooth−(ν/4)D_s = −(ν/4)||a−(κ/ν)b||₂² + (κ²/(4ν))B_s.
+Oštrije uz stvarni predznak i Cauchy/Young:
+    W_smooth−(ν/4)D_s ≤ (κ²/(4ν)) B_s c_+², c_+=max(c,0).
+Podijeli postojeći D na (3/4)D+(1/4)D_s+(1/4)(D−D_s), primijeni Nash na 3/4 D_rad i zadrži ostatke. Slijedi
+    (3/8)V′+(a*/2)Z²+(3ν/4)Z^(1/3)D_geo+(ν/4)Z^(1/3)(D−D_s)
+       ≤ f+(κ²/(4ν)) Z^(1/3) B_s c_+².
+Za N dovršenih disjunktnih prvih rekordnih udvostručenja definiraj C_N=Σ∫Z^(1/3)B_s c_+², I_N=Σ∫Z^(1/3)(D−D_s), G_N kao ranije i J_N=(3/8)Σ(V^-−V^+) uključujući završni skok. Isti rekordni most (P_N nenegativni penal na završnim usponima) daje
+    (κ²/(4ν)) C_N−(3ν/4)G_N−(ν/4)I_N−J_N
+      ≥ (a*/(2Cβ))[N log 2+P_N−2E(s)/(ν²ℓ0)]_+ +(3/8)[V(t_N+)−V(s+)]−∫f.
+Dakle za hipotetski konačni H¹ slom liminf neto lijeve strane/N mora biti ≥a*log2/(2Cβ). Konačan C_N kao N→∞ dovoljan je za nastavak, kao i strogo manji liminf neto/N. C_N nije dokazan integrabilan; niti činjenica da je |c|≤1 dokazuje regularnost. Ovo je novi dovoljno jak oblik ISTE P0 obveze, ne nezavisan aksiom ili ekvivalencija svih kriterija. D_geo i I_N djelomično opisuju iste geometrijske gubitke, ali ovdje različite točno razdijeljene udjele D, ne neovisno zbrojene pune gubitke. Dimenzije D_s=L_length/T², B_s=L_length^5/T⁴, W=L_length³/T³; κ² B_s/ν ima jedinice W. E′ kontrolira ∫Y, ne C_N.
+
+**STVARNO IZVRŠENO lokalno, bez DNS.** Reprodukcija `research/navier_stokes/teorija_polja/evidence/HARMONIC-COST07/shared_shear_audit.py`, git blob 3f6d426638efb289e735ed2cb89093b19f44a88a, lokalni SHA256 d67f2acf076d48405a5f640c944885724fc8b4558e0c726ed7eb0f1a8ff1a565; izlaz JSON SHA256 89f51f4ddcbac4a6291c7c8161f31953b9655ebf8b10ef4ca8914ba27a0d9697 (JSON lokalno, nije učitan). Seed 20261216, 500 racionalnih konfiguracija × šest egzaktnih provjera projekcije, svih 3000 prošlo. Periodički statički audit T³, 25/33/49³ (neparne mreže bez Nyquist ravnine), 2 analitička solenoidalna polja (polinom i dva sintetička lokalizirana curla), 3 kvantilna praga, K=1.5,M=2, ν=.015, 18 panela, ne 18 neovisnih DNS putanja. Max aps. defekt W projekcije 8.8092e−20, B_s−2||sqrt(σ)N||² 1.3878e−17, potpuni kvadrat 2.0655e−17. Min Young margin na oba predznaka (algebarska kontrola −Q) +3.6769e−7, min diskretni ||∇Q||²−D_s +1.0833e−4, min zasebni chain-rule D−||∇Q||² +2.2626e−5. Uzorci |c| od .00887819 do .06243079; D_s/D od .25517 do .44261 (dijagnostika, ne univerzalni udio). Na top10% N49 polinom c=−.04136660, W=−5.28505217e−5, D_s/D=.31532256; dva curla c=+.02361821, W=+1.10076349e−5, D_s/D=.44260369. N25/33/49 polinom c=−.04200187/−.04176996/−.04136660; dva curla +.02391393/+.02368118/+.02361821. Svi integrali su prostorne sredine T³. Max relativna razlika diskretne spektralne ||∇Q||² i zasebne chain-rule kvadrature .133234 zbog odrezanog nebandlimitiranog Q; ne tvrdi se konvergirana geometrijska disipacija ili intervalni certifikat. Nema novih RAW08 prozora, stvarnog vremenskog C_N, reaudita EXIT/FT31 ni punog PDF-a. Sljedeći korak: na postojećim punim vremenskim arhivima mjeriti c,B_s,D_s,D,D_geo i C_N na istim rekordnim blokovima, oba predznaka i kvadraturu; ne proglašavati mali c s dva statička polja univerzalnim zakonom. Global R³ OPEN.
