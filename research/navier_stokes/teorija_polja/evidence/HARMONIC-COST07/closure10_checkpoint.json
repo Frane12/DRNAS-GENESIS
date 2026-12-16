@@ -2210,5 +2210,124 @@
     },
     "decision": "Same P0; compare net high work with all associated viscosity, slow term sub-root only, no claim of uniform absolute bound. No duplicate simulation.",
     "global_R3": "OPEN"
+  },
+  "mask_contact_646R": {
+    "source_main": "466c57ef18918f99a22f2a09b6b06fb0af18b912",
+    "scope": "Exact masked-contact and Galerkin ledger correction, periodic scalar replay; no new DNS",
+    "run": 49711049700,
+    "run_head": "a21d3ad9bcf1f9a0b04928cff1c652e3a5505e66",
+    "jobs": [
+      153131584608,
+      153131584676
+    ],
+    "artifacts": [
+      16959857027,
+      16961225243
+    ],
+    "artifact_sha256": [
+      "85953d7aa787203027f167eb1551e521e585ff1e3707093372cb611418c4a2eb",
+      "cc2c4b3e0efb8002667d47433fa8e808c50b97f5b3d0c01ea5e0ebd4907f5473"
+    ],
+    "crc_verified": true,
+    "scalar_nodes": 578,
+    "paired_same_path": true,
+    "dt_scales": [
+      1,
+      0.5
+    ],
+    "steps": [
+      1479,
+      2725
+    ],
+    "exact_control": {
+      "shells": [
+        0,
+        0,
+        8,
+        -57,
+        49
+      ],
+      "full": 0,
+      "retained": 8,
+      "omitted": -8,
+      "fft_16_retained": 7.999999999999998
+    },
+    "max_bridge_defect": 2.493e-14,
+    "arithmetic_checks": 1734,
+    "violations_above_1e_10": 0,
+    "energy_residual_relative_fine": 7.274425537690139e-7,
+    "delta_final_enstrophy_ratio": 2.2874353078350396e-8,
+    "full_path_factor1_fine": {
+      "high_L": -0.10460444428035061,
+      "high_T": -0.059944366088079376,
+      "contact": 0.0019087509835786526,
+      "IBP": 3.533065251410282e-7,
+      "low_transport": 0.046569182482375154,
+      "numerical_A": -0.016722009075571698
+    },
+    "block_ln2_fine": {
+      "energy_cost": 1.2860680868481182,
+      "high_L": -0.015808048655627408,
+      "high_T": 0.022352662083029884,
+      "slow": -0.10571984535896121,
+      "physical": -0.12152789401458833,
+      "numerical": -0.000748108016086628
+    },
+    "reached_interpolated_blocks": 8,
+    "unreached": 2,
+    "continuum_certificates": 0,
+    "raw08": {
+      "new_windows_tested": 0,
+      "violations": null
+    },
+    "pr433": {
+      "open": true,
+      "run": 49502512752,
+      "max_Bprime_defect": 1.1102230246251565e-16,
+      "projection_defect": 0.005472725648262872,
+      "viscous_recovery": 0.0015178507750593176
+    },
+    "runs": {
+      "GEOMETRIC23": "14/14 success",
+      "EVENT26": "12/12 success",
+      "SLOW_HIGH32": "2/6 main success, smoke success, 2 running, 2 queued",
+      "NS_SAT": 49690745270,
+      "lemma_continuation": 49714210020
+    },
+    "reviewed": {
+      "workflows": 213,
+      "recent_runs": 25,
+      "open_pr_page": 30,
+      "prior_titles_2_6_found": 2,
+      "old_conversation_search": "targeted; not exhaustive",
+      "issues": [
+        416,
+        433
+      ]
+    },
+    "local_sha256": {
+      "proof": "c1b756bf34d0e8adc243a17ac84c01e8bec166b45b3c782a9c4260f4f1d27bd7",
+      "code": "5c81dfc0737287a5a19f11bd40e1aa5959a3504237c983fc381906ec176d35de",
+      "json": "9e7952bd73f531a7ab2bacbb5acd9044785b2a5b4de74c12cf1b5af20c9101b4"
+    },
+    "pdf": {
+      "version": "6.46R",
+      "parent": "6.45R",
+      "pages": 1375,
+      "bookmarks": 522,
+      "attachments": 27,
+      "pdf_filename": "DRNAS_Cjelovita_teorija_6_46R_2026-12-16.pdf",
+      "pdf_sha256": "2e0a1ba0ad63c40a1119f34fa30fd0018e24b19458761d18e85d862846846cde",
+      "pdf_bytes": 36161112,
+      "parent_sha256": "80ac695dadbc5c8e177a67e88c5f5586ccd83d9a581058f4ad60573a41eb1afc",
+      "addendum_filename": "DRNAS_Dopuna_6_46R_RECHARGE_CLOSURE10.pdf",
+      "addendum_sha256": "82b26dd04172dea52b082119cd2a825e129c558ccb31a07badb2c9a417b514fa",
+      "zip_filename": "DRNAS_RECHARGE_CLOSURE10_6_46R_reprodukcija.zip",
+      "zip_sha256": "831022f9edf21ad58d888d9ce48dee8d6616814e4e42af34bafc255875db2936",
+      "remote_binary_uploaded": false,
+      "verification": "1372 previous page texts, 5 raster samples, 521 old bookmarks and all 26 attachments preserved; 3 new pages visually inspected; ZIP CRC and 7 payload SHA verified."
+    },
+    "decision": "Do not duplicate active TG96/ABC64. Separate projection residual from quadrature on same states; no universal bound yet.",
+    "global_R3": "OPEN"
   }
 }

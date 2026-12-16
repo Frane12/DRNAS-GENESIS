@@ -550,3 +550,7 @@ HARMONIC-COST07 49549386677 automatski pokrenut wildcard okidačem nakon integra
 
 ## 16.12.2026. · RECHARGE-CLOSURE10 / 6.45R
 [Izvod](findings/HARMONIC-COST07.md) · [checkpoint](evidence/HARMONIC-COST07/closure10_checkpoint.json). Spori potpisani/apsolutni rad o(sqrt(Dg)) na hipotetskom slomu kad Dg divergirа, inače omeđen; puna viskoznost u H_net, apsorpcijski θ dodatak ne zanemarivati. 20.000 Fraction provjera; 867 ponovljenih arhivskih skalara, 6 dosegnutih i 3 nedosegnuta bloka, max fizički rezidual .000751079, split 1.11e−16, bez kontinuumskih certifikata. GEOMETRIC23 13/14, EVENT26 11/12, NS-SAT AUTO aktivan; ne duplicirati. Novi RAW08 prozori 0, kršenja neodređena. P0 neto potpisani visoki rad i Dg ili nesumabilna cijena. Global R³ OPEN.
+
+
+## 16.12.2026. · RECHARGE-CLOSURE10 / 6.46R
+[Izvod](findings/HARMONIC-COST07.md) · [checkpoint](evidence/HARMONIC-COST07/closure10_checkpoint.json). Maskirani kontakt nije nužno aliasing, egzaktna komplementarna korekcija i puni/maskirani Galerkinov kvartični budžet. TG64 SLOW-HIGH32 dt 1/.5, 2 SHA/CRC arhiva, 578 čvorova, max bridge 2.493e−14, fizička korekcija −.0167220 kroz putanju; TG96/ABC64 još aktivni/queued, ne duplicirati. GEOMETRIC23 14/14, EVENT26 12/12. RAW08 novih prozora 0, kršenja neodređena. P0 isti, R³ OPEN. Lokalni 6.46R PDF, binarni prijenos pending.

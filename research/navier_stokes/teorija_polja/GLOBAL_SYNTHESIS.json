@@ -2497,6 +2497,26 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
       "claim": "H_net + C_m sqrt(M Dg) ≤ 3L/4+.5 log L+C along unbounded reached record blocks suffices; still OPEN. If Dg=O(log²L) then a strict logarithmic margin suffices; if Dg=O(L²), a strict linear margin suffices. Alternative same P0, not independent closure premise."
+    },
+    {
+      "id": "RECHARGE_CLOSURE10_MASK_CONTACT",
+      "level": "EGZAKTNO",
+      "depends": [
+        "NS",
+        "ENERGY",
+        "RECHARGE_CLOSURE10_SLOW_NET_SUBROOT"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
+      "claim": "Full stress contact zero; masked contact equals negative complementary pairing, not generally zero even on padded quadrature. Exact Galerkin quartic correction with full vs masked pressure. Rational periodic counterexample +8/-8. Not continuum regularity."
+    },
+    {
+      "id": "RECHARGE_CLOSURE10_SLOW_HIGH32_DT64",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "RECHARGE_CLOSURE10_MASK_CONTACT"
+      ],
+      "source": "research/navier_stokes/teorija_polja/evidence/HARMONIC-COST07/closure10_checkpoint.json",
+      "claim": "Two authenticated paired 64³ TG scalar archives, 578 nodes, 1734 bridge checks. dt refinement stable but persistent projection/quadrature correction; no continuum certificate. TG96/ABC64 pending."
     }
   ],
   "priority": [
@@ -3134,5 +3154,36 @@
     ],
     "note": "Same P0. No new functional; compare full-viscosity net high budgets and retain theta term for absorbed variants. Slow action may diverge, sub-root control only. Global R3 OPEN.",
     "global_R3": "OPEN"
+  },
+  "minimal_core_646R": {
+    "exact": [
+      "NS",
+      "ENERGY",
+      "HARMONIC_COST07",
+      "RECHARGE_CLOSURE10_CUBIC_BUDGET",
+      "RECHARGE_CLOSURE10_SLOW_NET_SUBROOT"
+    ],
+    "equivalent_reductions": [
+      "RECHARGE_CLOSURE10_ANGULAR_CUTOFF",
+      "RECHARGE_CLOSURE10_SHEAR_REDUCTION",
+      "RECHARGE_CLOSURE10_TERMINAL_CLOCK",
+      "RECHARGE_CLOSURE10_QUARTIC_DIRECTIONAL_SQUARE",
+      "RECHARGE_CLOSURE10_QUARTIC_PACKET_CENTER"
+    ],
+    "alternative_sufficient_routes": [
+      "RECHARGE_CLOSURE10_SHEAR_TEMPORAL_BOUND",
+      "RECHARGE_CLOSURE10_VOLUME_DENSITY",
+      "RECHARGE_CLOSURE10_RECORD_LOG_BOUND",
+      "RECHARGE_CLOSURE10_LOGQ_HIGH_BOUND",
+      "RECHARGE_CLOSURE10_FIXED_TEST_TAIL_BOUND",
+      "RECHARGE_CLOSURE10_IMPLICIT_TEST_TAIL_BOUND",
+      "RECHARGE_CLOSURE10_NET_HIGH_BOUND"
+    ],
+    "note": "Same P0; masked-contact and Galerkin correction are validation obligations, not a new independent proof route. Separate finite-model residual, quadrature and dt before interpreting high-work signs. Global R3 OPEN.",
+    "global_R3": "OPEN",
+    "validation": [
+      "RECHARGE_CLOSURE10_MASK_CONTACT",
+      "RECHARGE_CLOSURE10_SLOW_HIGH32_DT64"
+    ]
   }
 }
