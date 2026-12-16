@@ -72,17 +72,28 @@ jobs:
           assert inner(a,B)==0
           assert all(dot(k,v)==0 for k,v in at.items())
           assert (nu,H,X,Hp,Xp,gap,rp)==(F(4,105),F(16),F(210),F(24184,21),F(8,35),F(1410712,1225),F(176339,2450))
-          exact=dict(scope='T^3 exact rational Fourier tangent, spatial mean normalization, cutoff M=1 (all nonzero modes), fixed positive viscosity; no R^3 proof or blowup claim.',modes=modes,nu=str(nu),H=str(H),X=str(X),Hp=str(Hp),Xp=str(Xp),gap=str(gap),rprime=str(rp))
+          exact=dict(scope='T^3 exact rational Fourier tangent, spatial mean normalization, initial Fourier support M=1; all generated modes retained, fixed positive viscosity; no R^3 proof or blowup claim.',modes=modes,nu=str(nu),H=str(H),X=str(X),Hp=str(Hp),Xp=str(Xp),gap=str(gap),rprime=str(rp))
           (out/'exact.json').write_text(json.dumps(exact,indent=2))
           print('EXACT T3 GATE COUNTEREXAMPLE',json.dumps(exact),flush=True)
           # Native NS-lemma checker receives the independently established rational
           # premises. Its result checks affine consequences, not the PDE derivation.
-          premises=[dict(a={'Hp':21},sense='=',b=24184),dict(a={'Xp':35},sense='=',b=8),dict(a={'g':105,'Hp':-105,'Xp':8},sense='=',b=0)]
-          cases=[('downward-gate',dict(a={'g':1},sense='<=',b=0),'IMPLICATION_REFUTED'),('positive-gap',dict(a={'g':-1},sense='<=',b=-1),'IMPLICATION_PROVED')]
+          # Homogenize affine constants using s >= 0; s=1 recovers the exact tangent.
+          def row(a,sense='<='):
+              return dict(a=a,sense=sense,b=0)
+          premises=[row({'Hp':21,'s':-24184},'='),row({'Xp':35,'s':-8},'='),row({'g':105,'Hp':-105,'Xp':8},'='),row({'s':-1})]
+          cases=[('downward-gate',premises,row({'g':1}),'IMPLICATION_REFUTED'),('positive-gap',premises,row({'g':-1,'s':1}),'IMPLICATION_PROVED')]
+          # Conditional integrated two-compartment energy balances over two blocks.
+          # q_i = signed inflow to packet, d_i and h_i = dissipation; a,b >= 0.
+          balance=[]
+          for i in (1,2):
+              j=i-1
+              balance += [row({f'b{i}':1,f'b{j}':-1,f'q{i}':1,f'd{i}':1},'='),row({f'a{i}':1,f'a{j}':-1,f'q{i}':-1,f'h{i}':1},'='),row({f'd{i}':-1}),row({f'h{i}':-1})]
+          balance += [row({f'{v}{i}':-1}) for v in ('a','b') for i in (0,1,2)]
+          cases += [('net-recharge-bound',balance,row({'q1':1,'q2':1,'b0':-1}),'IMPLICATION_PROVED'),('repeated-recharge-not-bounded-by-exterior-initial-energy',balance+[row({'q1':-1}),row({'q2':1})],row({'q1':1,'q2':-1,'b0':-1}),'IMPLICATION_REFUTED')]
           summary=[]
-          for name,conclusion,expected in cases:
+          for name,premises,conclusion,expected in cases:
               task=dict(kind='ns_lemma',premises=premises,conclusion=conclusion)
-              proposal=dict(schema_version='1.0',action='execute',user_message=name,summary='P0 exact T3 tangent: affine consequence only',assumptions=['Exact periodic Fourier premise verified separately; no R3 claim.'],task=task)
+              proposal=dict(schema_version='1.0',action='execute',user_message=name,summary='P0 native homogeneous implication: conditional only',assumptions=['Fourier tangent or integrated balance premises are separate from the affine proof; no R3 claim.'],task=task)
               p=out/(name+'.json');p.write_text(json.dumps(proposal,indent=2))
               run=subprocess.run([sys.executable,'drnas.py','--file',str(p),'--out',str(out/name),'--seconds','60'],capture_output=True,text=True)
               (out/(name+'.stdout')).write_text(run.stdout)
@@ -93,6 +104,8 @@ jobs:
                   outcome='NOT_RUN'
               summary.append(dict(name=name,expected=expected,observed=outcome,returncode=run.returncode))
               print(name,expected,outcome,flush=True)
+              if run.returncode or outcome != expected:
+                  print(run.stdout,run.stderr,flush=True)
           (out/'summary.json').write_text(json.dumps(dict(exact=exact,native_affine=summary,global_R3='OPEN',scope='No full trajectory scan or continuum NHC certificate.'),indent=2))
           assert all(c['returncode']==0 and c['observed']==c['expected'] for c in summary), summary
           PY
