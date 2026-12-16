@@ -1,0 +1,42 @@
+# P0 — vector acceleration, stretching residence and actual R3 reactivation
+16 Dec 2026. Continuation of 0cc5d6e (bending geometry) and 20a2d2e (record clock), coordinated with orchestrator e19811cfacd4de14a8b6443e1f970dc876bbb5f8 (double-centered phase gate). Reviewed FIELD-PRESSURE-STRETCH-EVOLUTION 1a9c84c (already has J' and both pressure signs), PHYSICAL-CLOCK12 7ca9c55, ALIGNMENT-DYNAMICS12 b066466, GAMMA29 1ee6e6a. Do not count the known scalar stretch evolution or generic alignment quotient as new. Distinct step here: coupled vector acceleration for the actual projected field, local Riccati episode accounting and a same-solution R3 renewal across the signed high-production threshold. No bibliographic novelty claim.
+
+## Exact coupled vector identity, all projection terms retained
+Use smooth unforced finite-energy solenoidal R3 NS prefix, nu>0. Fix M within a block, w=P_{>=M}u, v=u-w, P_L Leray, Nmix=(v.grad)v+(v.grad)w+(w.grad)v. Define
+    F=P_{<M} P_L[(w.grad)w]-P_{>=M} P_L Nmix,
+    (partial_t+w.grad)w=-grad p_w+nu Delta w+F,
+    -Delta p_w=tr[(grad w)^2].
+F is divergence free and includes low-output self interaction as well as all mixed inputs. For full w=u take F=0. Write D=partial_t+w.grad, L=D-nu Delta, S=sym grad w, Omega=skew grad w, omega=curl w, G=curl F, S_F=sym grad F, P=Hess p_w, b=S omega. Omega omega=0. Then
+    L omega=b+G,
+    L S=-S²-Omega²-P+S_F,
+    L b=-P omega+S_F omega+S G-2nu sum_k (partial_k S)(partial_k omega).
+The S² omega terms cancel exactly in the product rule and Omega² omega=0. For unprojected Euler, D² omega=-P omega; here viscosity and projection are retained. The transport-diffusion evolution of b has the exact energy identity
+    (1/2) d||b||2²/dt+nu||grad b||2²=<b,R_b>,
+where R_b is the complete RHS of L b. Consequently ||b(t)||2<=||b(s)||2+int_s^t||R_b||2 dr on smooth prefixes (regularize at zero). b is a product and not supported solely above M. No high-frequency Poincare gap assumed for b. H=2<omega,b>, so H>2nu X requires ||b||2>nu X/sqrt(Y_h) for Y_h=||omega||2²>0. This source condition is exact but no finite uniform bound on R_b is established.
+
+## Pointwise Riccati balance and complete-excursion residence
+Where a=|omega|>0, xi=omega/a, s=xi.S xi and l=(I-xi tensor xi)S xi. From the direction equation in 0cc5d6e,
+    L s+s²=|l|²-xi.P xi+V_s+R_s,
+    V_s=4nu sum_k (partial_k log a)(partial_k xi).S xi
+       +2nu |grad xi|² s
+       -2nu sum_k (partial_k xi).S(partial_k xi)
+       -4nu sum_k (partial_k xi).(partial_k S)xi,
+    R_s=xi.S_F xi+2 l.G/a.
+All terms have units T^-2; s has T^-1. No assertion of negative viscous sign for V_s. In deterministic material coordinates, D s+s²=R where R=|l|²-xi.P xi+V_s+R_s+nu Delta s. For every complete connected excursion of s(t)>h>0 along a material trajectory with a>0 and s equal to h at both ends:
+    int_excursion s² dt=int_excursion R dt <=int_excursion R_+ dt.
+Summing disjoint complete excursions gives h² times total occupied physical time <=int_union R_+ dt. For incomplete excursions include the endpoint difference s(start)-s(end) exactly. This is a conditional residence bound, not a universal bound on the positive source R or the weighted global clock. In particular multiplying by a² does not preserve the negative Riccati term: even in unforced Euler D(a²s)=a²[s²+|l|²-xi.P xi]. This follows from D a=a s, and explains why negative s² alone cannot absorb the enstrophy-weighted production. Do not divide by a at zeros; the coupled b,omega equations are nonsingular there. This is not a proof of global regularity.
+
+## Same-trajectory reactivation: analytic adverse control
+First on normalized 2pi T3 consider U0=(cos y,0,cos x). The unforced NS invariant 2.5D class is U=(V(y,t),0,W(x,y,t)); V_t=nu V_yy and W_t+V W_x=nu Delta_xy W. Its pressure is spatially constant (tr grad U²=0). The Euler member is U=(cos y,0,cos(x-t cos y)). At t=0, omega=(0,sin x,sin y), S omega=(-sin x sin y,0,0), J=mean omega.S omega=0, Y=X=1, J'(0)=mean |S omega|²=1/4. The viscous cubic derivative is zero at t=0 by componentwise inversion parity: U0 even, omega,S and their Laplacians odd. Hence J'(0)=1/4 for every viscosity in these nondimensional units. Executed independent SymPy differentiation of explicit Euler U(t): J_t(0)=sin²x sin²y, mean 1/4, also symbolic divergence and pressure source exactly zero. No DNS.
+
+Transfer to actual R3 finite-energy smooth data, rather than treating periodic controls as R3 solutions. Let Bper=(0,sin x,sin y), curl Bper=U0. Choose a nonzero nonnegative even smooth compact cutoff chi, U_L=curl[chi(x/L) Bper], fixed sufficiently large L. Then U_L is compactly supported smooth solenoidal and componentwise even, giving J_L(0)=int omega.S omega=0 and the integrated viscous part of J_L'(0)=0 by parity. Gradient and vorticity are chi(x/L) times periodic fields plus O(L^-1) on an O(L³) support. In particular
+    int |S_L omega_L|²=(L³/4) int chi^4 + o(L³).
+Since tr[(grad U0)^2]=0 pointwise, pressure Poisson source tr[(grad U_L)^2]=O(L^-1) on that support, with L² norm O(L^1/2). Hessian pressure multiplier -xi_i xi_j/|xi|² bounded on L² implies ||P_L||2=O(L^1/2) (P_L here pressure Hessian, not Leray). Thus |int omega_L.P_L omega_L|<=||omega_L tensor omega_L||2||P_L||2=O(L²). The exact integrated stretch equation gives
+    J_L'(0)=(L³/4) int chi^4+o(L³)>0
+for L sufficiently large, independently of viscosity. This is not an approximation of an R3 time trajectory by periodic DNS.
+
+Fix such a datum U_L. For viscosity epsilon in [0,1] (after nondimensionalizing), standard local high-Sobolev energy estimate d||U||_Hm/dt<=C_m ||U||_Hm², m>=8, with viscous term dissipative, gives common time delta and uniform Hm bound; PDE and its time derivative give uniform bounds on J'', X on a possibly shorter common interval. Smooth Euler at epsilon=0 and NS at positive epsilon are local strong solutions; no global assumption. Therefore, if d=J_L'(0)>0, one can choose t1>0 independent of epsilon sufficiently short that J(t1)>=d t1/2. With X uniformly bounded, choose epsilon>0 small enough that J(t1)>epsilon X(t1). Initially J(0)=0 and Y'(0)=-2epsilon X(0)<0; at t1, Y'(t1)=2(J(t1)-epsilon X(t1))>0. This is actual threshold reactivation on one unforced smooth finite-energy R3 solution. At any prescribed physical nu>0 use amplitude/time scaling u(x,t)=A U_{nu/A}(x,At) with A large. At both times the full NS equations hold; no external force or change of viscosity along that trajectory.
+Moreover for any prescribed fixed M>0, apply exact NS scaling u_lambda(x,t)=lambda u(lambda x,lambda²t) at the same nu. Initial high projection is componentwise even so H_M(0)=0. At t1/lambda², in original variables high projection cutoff is M/lambda -> 0 and converges strongly in H² (indeed Hm) to u(t1/A) with corresponding original crossing time. Cubic strain production converges by Sobolev interpolation, full X scales lambda³. Thus H_M>2nu X at the later time for sufficiently large lambda. The same holds for any chosen cutoff family M_lambda=o(lambda) with fixed references. No proof of arbitrary repeated crossings, record doubling or singularity; does not disprove regularity or a bound depending on history. It refutes universal forward invariance of the inactive H<=2nu X state even for actual R3 local solutions, not just independently chosen static phases. On T3 pressure can be identically constant; in R3 proof it is merely subleading in the initial localization estimate, not assumed zero thereafter.
+
+## Operational / next
+Main at start and recheck e19811c. NEMESIS OpenAI NS audit 01 run 49815176375 job 153482414775 completed success; read actual logs (six scoped implications proved, two refuted as expected, affine energy/leading-core exponents only), artifact metadata ID 17007852101 digest c73bb4dd7d26b8d35ea2e1b4bb37ceb3e5b58994534c583ecfdf2306ee287b8f. Archive bytes not independently downloaded/rehashed; no claim to verify Proposition 9.9, Lean rebuild or PDE theorem. No exhaustive Actions list. Executed local symbolic 2.5D check described above, no new DNS, no NHC or interval certificate. This is a precise obstruction to one-way decay, not a new unrelated branch or a repetition of static phase controls. Next P0 priority: quantitatively bound *repeated* excursions along the same trajectory, using the coupled b,omega source budget and actual signed record weights; no monotone s/eta/beta or energy-only episode assumption. If only a conditional bound can be derived, label the missing estimate explicitly. Global R3 OPEN.
