@@ -1473,3 +1473,59 @@ Sada ne pretpostavljamo da je bliski dotok manji od disipacije: puni dotok je ko
 duration_audit.py SHA256 57765ab7679dabe5f974844f171157d796e54c11cc565dcc004fffab1a6a3dbc, duration_audit.json SHA256 188f6c805a38a7d961f513b026ebca398df75d9e0c7e7d18b8bd935d26be3d5a. Ulazi relative_density_audit.json SHA256 9b73c4633e603c960a478c1c6a3e82b2b6e1928cacf9ab61d00cd3e5f3d02111 i renewal_audit.json SHA256 d1e1b37ce040873de13021fb4d5825cd41bcc951e1fcf8f0922d05431589a118. Isti TG/localized± početni Fourierovi polinomi, 30 starih centara/skala; neovisna evaluacija lokalnih L^(3/2), L6 normi na produktnoj Gauss-Legendre kvadraturi 12/20 po polovici osi; puni periodički tlak iz tensor Poissonova operatora, globalne fizičke norme na 64³/96³ istog stanja. Max razlika kvadrature L^(3/2) .000104356, L6 5.58173e−7, globalnog ||p||3 6.14511e−7; max ratio L^(3/2) prema cover ogradi .177380, L6 prema normnoj .489385. Max omjer |A|+|P| prema direktnoj Holderovoj ogradi s izračunatim normama .00453957, prema široj cover/Holder ogradi .0001370495; 0 opaženih prekoračenja uz 1e−8. Za κ u dijagnostici uzet stari mrežni maksimum, ne certificirani globalni maksimum; R³ Soboljevljeve/Riesz konstante nisu numerički provjerene. Ograda je vrlo konzervativna. Max defect stare neovisne exchange rekonstrukcije 1.74172e−12. Nema novog vremenskog DNS-a.
 
 Točna Beltrami kontrola iz odj.1: analitička evolucija u, samo numerička ODE integracija centra u τ=f a0(1−exp(−νt))/ν te nezavisna Gauss kvadratura na 7 vremena 0,.1,.5,1,2,5,10. Max |A+P| 3.38813e−20, max |k_quad−k_exact| 6.50521e−19, relativni A defekt 2.14856e−16; predznak za sva konačna vremena proizlazi iz analitičkog dokaza, ne uzorkovanja. Pri t=0 A=6.307717e−5, e_ul−e_izl=.001373399, k=.0015471212; pri t=10 A=5.175284e−18 i k=3.188854e−12. Simulacijske jedinice, ne kalibrirani SI. Nema novih RAW08 prozora, kontinuumskih certifikata, nezavisnih PDE evolucija ili punih CHECKPOINT37 polja. Nema novog dispatcha, rasporeda ili umjetne PDF verzije. Sljedeća obveza: spojiti dokaz stvarnih energetskih obnova s nesumabilnim rekordnim troškom; ne pokušavati dokazati konačno trajanje pozitivnog predznaka samog po sebi. Global R³ OPEN.
+
+
+## 16.12.2026 — RECHARGE-CLOSURE10: zajednička višeskalna varijacija stvarne gustoće iz punog NS operatora
+
+EGZAKTNO na glatkom dovoljno opadajućem neforsiranom R³ NS prefiksu, ν>0, konstantna fizikalna gustoća rho_f; NUMERIČKI samo fiksni periodički Fourierovi polinomi. Nastavlja 9b8e16603e2615d1e1bed04e2b57a677303c0df8. Isti P0, bez tvrdnje bibliografske novosti. Cilj je ukloniti prethodnu potrebu da se obnove gustoće na RAZLIČITIM skalama događaju u disjunktnim vremenskim intervalima; ne tvrdi se da je time dokazana nesumabilna cijena. Pri pregledu originalni CHECKPOINT37 run 49744630872: smoke success, 96 failure, 128 in_progress, API daje samo smoke artefakt 16972649403. Recovery već pokrenut u prethodnom paralelnom radu; ne duplicirati.
+
+### 1. Lokalni izvor i pokriće potpore
+
+Neka K_j=2^j K0, l_j=1/K_j za j∈Z, phi_l tent filter prethodnih odjeljaka, v_l=bar_l u, w=u−v_l(x), k_l(x)=rho_f bar_l|w|²/2, κ_l=sup_x k_l(x). E_phys′=−rho_f νY, Y=∫|grad u|². Puni relativni izvor A_l=∫grad phi_l·w rho_f|w|²/2, P_l=∫grad phi_l·w p. Na C=x+[-l,l]^3 može se oduzeti prostorno konstantni tlak bar_l p(x), jer div_y w=0. Postavi U_l(x)=||w||_(L4(C)), V_l(x)=||p−bar_l p(x)||_(L2(C)). Iz ranijeg argumenta pokrića osam kocki i preklopa tent mjera:
+    ||w||_(L2(C))≤ C_w l^(3/2) sqrt(κ_l/rho_f),
+    C_w=sqrt(8)(4+sqrt(8/μ0)), μ0=(3/4)^6.
+Hölder i ||grad phi_l||∞≤sqrt(3)/l⁴ daju
+    l² (|A_l|+|P_l|)/sqrt(rho_f κ_l)
+        ≤sqrt(3) C_w [ (1/2) l^(-1/2) U_l² + l^(-1/2) V_l/rho_f ].
+Koristi κ_l>0; nulti slučaj trivijalno u=0 na R³. To je točkasta kontrola za svaki centar, bez glatkog praćenja maksimuma. Ne zamijeniti ||w||_(L2(C)) ponderiranom normom uz singularnu inverznu tent težinu.
+
+### 2. Brzinske ljuske: zbroj bez faktora broja skala
+
+Unitarnom Fourierovom normalizacijom C_F=(2π)^(-3/2)sqrt(4π/3), neka u_i oštra disjunktna ljuska K_i/2≤|ξ|<K_i, a_i=||grad u_i||₂, Σ_i a_i²=Y. Koriste se samo L² projektori i Bernstein/Cauchy, bez Lp omeđenosti oštrog radijalnog reza. Za i≤j, oscilacija u_i−bar_l u_i između dviju točaka C omeđena je 2sqrt(3)l||grad u_i||∞, ||grad u_i||∞≤C_F K_i^(3/2)a_i. Za i>j, ||u_i||4²≤||u_i||∞||u_i||₂≤4 C_F K_i^(-1/2)a_i², ||phi_l||_(4/3)≤l^(-3/4). Minkowski zato daje
+    l_j^(-1/4) sup_x U_(l_j)(x) ≤ A_j,
+    A_j = L Σ_(i≤j) 2^(-3(j−i)/2) a_i + H Σ_(i>j) 2^(-(i−j)/4) a_i,
+    L=2sqrt(3) 8^(1/4) C_F, H=2sqrt(C_F)(1+8^(1/4)).
+Diskretna Youngova nejednakost:
+    Σ_j A_j² ≤ L_A² Y,
+    L_A=L/(1−2^(-3/2))+H 2^(-1/4)/(1−2^(-1/4)).
+Granica konačnih Fourierovih zbrojeva valjana u lokalnom L4 (u∈H1); geometrijski kernel daje apsolutnu sumabilnost svake desne strane. Točna razlika brzina uklanja skoro uniformne niske modove; visoki modovi imaju pad u L4.
+
+### 3. Puni Poissonov tlak: izravni dokaz sumabilne poluderivacije u ljuskama
+
+Neka p_i odgovarajuće tlačne ljuske, b_i=K_i^(1/2)||p_i||₂/rho_f. Za i≤j, ||grad p_i||∞≤C_F K_i^(5/2)||p_i||₂; za i>j koristi globalni L² i ||phi_l||₂≤l^(-3/2). Kao gore,
+    l_j^(-1/2) sup_x V_(l_j)(x)/rho_f ≤ B_j,
+    B_j = L_p Σ_(i≤j) 2^(-2(j−i)) b_i + H_p Σ_(i>j) 2^(-(i−j)/2) b_i,
+    L_p=2sqrt(3)sqrt(8) C_F, H_p=1+sqrt(8).
+
+Poissonov tensor simbol ima Frobeniusovu normu jedan: |p_hat|≤rho_f |(u⊗u)_hat|_F. Za ulazne ljuske a≤b (ovdje a,b cijeli indeksi), produkt u_a⊗u_b ima potporu |ξ|<2K_b i ||u_a⊗u_b||₂≤4 C_F K_a^(1/2)K_b^(-1)a_a a_b. Zbroj izlaznih težina Σ_(i≤b+1) K_i^(1/2)=sqrt(2) K_b^(1/2)/(1−2^(-1/2)). Preko svih uređenih parova, simetrija faktor najviše 2 i Cauchy Σ_b a_(b−n)a_b≤Y:
+    Σ_i b_i ≤ C_P Y, C_P=8sqrt(2) C_F/(1−2^(-1/2))².
+Dokaz prvo na konačnim ulaznim ljuskama, zatim u→u u L4, produkti u L2, tlak u L2 po Parsevalu i Fatou. Nema pretpostavke lokalnosti tlaka u stvarnom prostoru. To je standardni tip Besov produktne ograde, ovdje eksplicitno izveden za isti funkcional. Posljedično
+    Σ_j B_j ≤ L_B C_P Y,
+    L_B=L_p/(1−2^(-2))+H_p 2^(-1/2)/(1−2^(-1/2)).
+Ne zanemaruje se daleki tlak niti se neovisno zbraja isti tlačni rad više puta bez matematičke ograde.
+
+### 4. Jači zajednički energetski budžet stvarnih obnova
+
+Definiraj S_j=l_j² sup_x (|A_(l_j)|+|P_(l_j)|)/sqrt(rho_f κ_(l_j)). Odjeljci 1–3 daju egzaktne točkaste ograde
+    S_j ≤ sqrt(3) C_w (A_j²/2+B_j),
+    Σ_j S_j ≤ C_* Y, C_*=sqrt(3) C_w (L_A²/2+L_B C_P).
+Konstanta konačna, neovisna o broju skala i K0. [S_j]=[Y]=L³/T². Ograda koristi pune izvore, a potpisani neto rad može biti puno manji. Na maksimumu κ_l difuzija nepozitivna, transport iščezava, D_rel≥0, pa l_j² (sqrt(κ_(l_j)))′_+ ≤ sqrt(rho_f) S_j/2 a.e. Regularizacija korijena kao ranije. Tonelli i E_phys′ daju za proizvoljan interval:
+    Σ_j l_j² Var_+(sqrt(κ_(l_j));[s,t])
+      ≤ C_* ΔE_phys/(2sqrt(rho_f)ν).
+NOVO naspram 9b8e166: jedan budžet za SVE skale, događaji na različitim skalama SMIJU se vremenski preklapati; ne zbrajamo iste fizikalne gubitke, nego summabilnu normnu ogradu iz disjunktnih Fourierovih ljuski. Na svakoj pojedinoj skali računati samo disjunktne uzlazne prijelaze. N_j broj potpunih prijelaza κ_j od η_j rho_f ν²/l_j² do 2η_j rho_f ν²/l_j², s unaprijed fiksnim η_j>0. Tada
+    Σ_j sqrt(η_j) l_j N_j ≤ C_* ΔE_phys/[2(sqrt(2)−1)rho_f ν²].
+Vrijedi bez identičnog centra kroz vrijeme i bez pretpostavke TV-zamjene parova. Kontrola repa: za j≥J desna strana se može zamijeniti s vremenskim integralom sqrt(3)C_w(A_j²/2+B_j) samo tih skala, koji teži nuli kad J→∞ jer je zbroj integrabilan. Time se dobiva konkretan spektralno razlučen budžet, ne samo globalni Y po svakom kubiku. Nema procjene BRZINE tog nestajanja prema l_J. Jedna obnova po l_j=2^(-j)l0 uz fiksni η ima sumabilni trošak, pa još ne slijedi globalna regularnost. Potrebna je dinamička zabrana kaskade ili jači rekordni budžet na istoj proizvoljnoj R³ putanji; skaliranje NS upozorava protiv bezuvjetne uniformne cijene po događaju iz same E i ν. Ne uvoditi novu kampanju. Global R³ OPEN.
+
+### 5. Izveden lokalni audit
+
+Lokalni multiscale_audit.py SHA256 576bc4dec7a227beae7c7c7471e508c3c6044fc0e7730ae50137e6bccd33a101, multiscale_audit.json SHA256 42cfd4911821a49c0031b7660f495d4aa29f3f80f57198bb867605024bfa0b79. Ponovno generirani isti TG i localized curl ± Fourierovi polinomi prethodnih provjera; N80, T³ side 2π, rho_f=1, ulazni band≤8, tlak band≤16, kvadratni tlak i četvrti brzinski moment band≤32<40, bez trunciranja izvora na ulazni band. Točna box/tent Fourierova multiplikacija u realnoj aritmetici, FP evaluacija na mrežno maksimalnim relativnim centrima. 8 dyadičkih l od 2 do 1/64, tri stanja, 24 kombinacije, ne neovisne putanje. Periodički C_F,T=sqrt(27/(2π)^3) iz broja cjelobrojnih modova za K_i≥1, nulti mod brzine/tlaka isključen; R³ konstante nisu zamijenjene sredinama. Maks relativni omjer prema cover L² ogradi .18682959, prema brzinskom kernelu .06508295, prema tlačnom kernelu .19208425; max |A|+|P| prema izravnom lokalnom Hölderu .00348723, prema široj shell ogradi .00000279398. Max omjer tlačnog ponderiranog zbroja prema C_P Y .00159326. Max tlak covariance/gradient identitetski defekt 8.69527e−13, max Y shell defekt 4.54747e−13. Nema opaženog prekoračenja tih konačnih dijagnostičkih ograda. Ograde su jako široke; ovo ne validira globalne maksimuma ni kontinuumski vremenski broj događaja. Primjer localized±: Y=2439.581619 (fizički integrali u normaliziranim simulacijskim jedinicama), Σ K_i^(1/2)||p_i||₂=169.121603, sum normalized source kroz 8 skala=5.344509, izravni lokalni Holder zbroj=1655.900651. Nema SI kalibracije. Nema novog DNS-a, 161 arhivskih punih stanja ili novih RAW08 prozora; nisu dostupna puna CHECKPOINT37 polja iz promatranog runa pri provjeri. Nema promjene rasporeda ni umjetne PDF verzije. Sljedeći konkretni P0 cilj: na stvarnim vremenskim poljima odrediti brzinu gašenja visokofrekvencijskog repa zajedničkog izvora A_j²/2+B_j u odnosu na l_j i povezati s postojećom rekordnom cijenom, ne ponavljati statičke identitete kao dokaz globalne regularnosti.
