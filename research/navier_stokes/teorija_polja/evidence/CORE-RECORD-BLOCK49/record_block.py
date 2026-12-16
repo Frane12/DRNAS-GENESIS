@@ -16,6 +16,9 @@ assert np.array_equal(mask,g["mask"]),(N,"mask mismatch")
 assert N>3*int(np.max(abs(K[:,mask])))
 u=g["u"]; nu=g["nu"]; U=g["U"]; ell=g["ell"]; duration=g["duration"]
 dt_scale=g["dt_scale"]; samples=g["samples"]; inv=g["inv"]; rhs=g["rhs"]; proj=g["proj"]; peak=g["peak"]
+# Validate metadata immediately, rather than discovering missing keys after evolution.
+assert all(k in g for k in ("input_sha256","tau_end","duration","U","ell","nu"))
+assert abs(U*ell/nu-float(os.environ["RE"]))<1e-8*max(1.,float(os.environ["RE"]))
 vol=(2*np.pi)**3; E0=vol*float(np.sum(abs(u)**2)/2); Y0=vol*float(np.sum(K2*np.sum(abs(u)**2,axis=0)))
 cuts=[0,2,4,8]; radial=np.sqrt(K2)
 scalar_inv=lambda z:np.fft.ifftn(z,norm="forward").real
@@ -86,7 +89,7 @@ while True:
         fixed_lower_cut_diagnostics=dict(zip(map(str,cuts),Bj)),
         midpoint_crossing_is_not_certified=True))
     left=right;j+=1
-meta=dict(N=N,dt_scale=dt_scale,nu=nu,Re=g["Re"],steps=steps,tau_end=g["tau_end"],
+meta=dict(N=N,dt_scale=dt_scale,nu=nu,Re=U*ell/nu,steps=steps,tau_end=g["tau_end"],
           E0=E0,Y0=Y0,volume=vol,input_sha256=g["input_sha256"],
           source_sha256=hashlib.sha256(src.encode()).hexdigest(),
           columns=["t","E","Y","X","P_rhs","P_det_0","P_det_2","P_det_4","P_det_8"],
