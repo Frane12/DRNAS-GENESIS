@@ -2684,6 +2684,27 @@
       ],
       "source": "research/navier_stokes/teorija_polja/evidence/HARMONIC-COST07/closure10_checkpoint.json",
       "claim": "Authenticated TG64/96 four checkpoints each. Betchov max absolute 1.4552e-11; 24 clipping panels; 2 endpoint angle checks on same path, no continuum certification; temporal residual large, higher derivatives not converged."
+    },
+    {
+      "id": "RAW08_GAP63_PHYSICAL_BUDGET",
+      "level": "EGZAKTNO",
+      "depends": [
+        "ENERGY",
+        "SIGNED_GAP63"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
+      "claim": "On disjoint positive-excess windows the whole signed radial viscous ledger is bounded by (1-rho) times actual energy loss; complete zero-to-zero excursions have the same integrated signed source. Not an unsummable record cost; no double counting."
+    },
+    {
+      "id": "CHECKPOINT37_RAW08_TRANSFER_REPLAY",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "ENERGY",
+        "SIGNED_GAP63",
+        "RAW08_GAP63_PHYSICAL_BUDGET"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
+      "claim": "8 archived TG snapshots 96/128, 24 fixed-cut panels, 6 active, no sampled P<=C violation after correcting C; 18 interior windows unverified. Max transfer pairing defect 5.68434e-14 and radial identity 1.42109e-14. No convergence or R3 certificate."
     }
   ],
   "priority": [
@@ -3137,6 +3158,23 @@
     "checkpoint36_650R": {
       "run": 49740508017,
       "status": "completed success"
+    },
+    "checkpoint37_raw08_transfer_20261216": {
+      "source_main": "1d045736442233a09a68c67d2a0b13129d078df0",
+      "source_runs": [
+        49753901034,
+        49744630872
+      ],
+      "artifacts": [
+        16982212996,
+        16995626801
+      ],
+      "snapshots": 8,
+      "cut_panels": 24,
+      "active": 6,
+      "unverified_interior_windows": 18,
+      "scope": "T3 archive-only; no new run; global R3 OPEN",
+      "script_sha256": "fe0f19552e3affa2354d483dab4ae0d88952dbb374d54670edd395e4cbf2a516"
     }
   },
   "minimal_core_637R": {
