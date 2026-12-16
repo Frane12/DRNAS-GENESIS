@@ -1,0 +1,71 @@
+name: CORE SLOW-HIGH32
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/core-slow-high32.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  PROTOCOL: direct
+  SEED: '17'
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      N: '16'
+      RE: '80'
+      FAMILY: abc-mixed
+      DT_SCALE: '1'
+      TAU_END: '0.2'
+      SAMPLES: '8'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5
+      - run: python research/navier_stokes/teorija_polja/evidence/CORE-SLOW-HIGH32/slow_high_ledger.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: slow-high32-smoke
+          path: slow-high32.json
+          if-no-files-found: error
+  evolve:
+    needs: smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - {family: taylor-green, grid: 64, dt: '1'}
+          - {family: taylor-green, grid: 64, dt: '0.5'}
+          - {family: taylor-green, grid: 96, dt: '1'}
+          - {family: taylor-green, grid: 96, dt: '0.5'}
+          - {family: abc-mixed, grid: 64, dt: '1'}
+          - {family: abc-mixed, grid: 64, dt: '0.5'}
+    env:
+      N: ${{ matrix.grid }}
+      RE: '960'
+      FAMILY: ${{ matrix.family }}
+      DT_SCALE: ${{ matrix.dt }}
+      TAU_END: '12'
+      SAMPLES: '288'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5
+      - name: Signed high and slow pressure work with full viscosity
+        run: python research/navier_stokes/teorija_polja/evidence/CORE-SLOW-HIGH32/slow_high_ledger.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: slow-high32-${{ matrix.family }}-${{ matrix.grid }}-dt${{ matrix.dt }}
+          path: slow-high32.json
+          if-no-files-found: error
