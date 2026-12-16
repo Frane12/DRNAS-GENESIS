@@ -1157,3 +1157,46 @@ Opći nužni uvjet za dugo održavanje jezgre je velika doza potpisanog bliskog 
 ### 5. Stvarna lokalna provjera (bez evolucije)
 
 flux_audit.py SHA256 8b6df40398f83dec0bca5c619dcae5b4afc18475ef24b1b45fecfcf18207786f, flux_audit.json SHA256 0d04c926e762b00cae1ac825b53cd54a7ca560011eafec8d7cee58e066788141. Lokalno izvršeno na T³ side 2π, N64, TG i lokalizirani curl tri različito centrirana trigonometrijska potencijala (bandwidth≤8) s obrnutim predznakom, 2 geometrije/3 stanja, 5 l=.35,.7,1,1.3,1.5, dvije ν=.015,.05, rho_f=1 u simulacijskim jedinicama. Nema Fourierovog odrezivanja nelinearnih produktnih modova: najviši kubični indeks 24<32. Tlak i puni NS trenutni operator; derivacija gustoće iz u·u_t neovisno uspoređena s advekcijom, tlakom, difuzijom, sinkom. Tent filter točan Fourierov faktor Π sinc(k_i l/2)^2 sa sinc=sin(x)/x. Coarse 2l<π, ne preklapa se periodička potpora. Numerički maksimumi BFGS iz 12 najviših mrežnih lokalnih maksimuma, nema certificiranog globalnog optimuma. 30 kombinacija, max aps. rezidual 1.3145041e−13; max gradijent na kandidatima 3.11695e−7, najveća svojstvena Hessiana −2.45357e−6, max difuzijski dotok −.00819584435, 0 uzorkovanih prekoračenja dviju ograda uz 1e−8; 8 kombinacija s omjerom≥4, max omjer 4.6153037. Na lokalizirani+ l=1.3 ν=.015: m=17.01188039, m2=4.12528681, advekcija +2.19787597, tlak +.33597659, difuzija −1.12733088, sink 5.03536029, variance ograda 1.40065451, contrast ograda .15704684, tangent −3.62883860. Ista početna forma, trenutni amplitudni faktor 3 pri nepromijenjenom ν: e i viskozni članovi ×9, advekcija i tlak ×27; na istom kandidatu omjer 4.12380548, m=153.10692350, dotok 68.41401917, ukupni lokalni sink+difuzijski izlaz 55.46422047, tangent +12.94979869. Izračun skaliranja, nije nova evolucija niti certifikat globalnog maksimuma. Pokazuje zašto čak visok kontrast nije razlog za univerzalan trenutni negativni znak. 50000 FP smjerova trećeg kernela max norm/6=.99998650, analitički dokaz ne ovisi o uzorkovanju. Nema vremenskog testa trajanja ni numeričke provjere R³ far/near razdvajanja; ne tvrditi 0 kontinuumskih kršenja. Stari 2023 arhivski čvorovi kocki nemaju potrebna tent polja; ne brojiti kao novu validaciju. Ovaj ad hoc korak ne otvara novu kampanju, raspored, native dispatch ili umjetnu PDF verziju. Sljedeća P0 obveza: stvarna potpisana doza I_l/m_l na aktivnim rekordnim intervalima uz promjene skala, bez resetiranja logaritamskog budžeta. R³ OPEN.
+
+## 16.12.2026. · 6.50R — apsorpcija udaljenog tlaka pri kritičnoj gustoći i audit trajanja
+
+EGZAKTNO na glatkom opadajućem neforsiranom R³ NS prefiksu; UVJETNO trajanje; statička numerika R³, arhivski T³. Isti P0. Dopunjuje upravo prethodni tent-smoothed izvod (ne broji ga kao novo neovisno otkriće), ne otvara novu kampanju. Pregledani main 6f92778adef4d211b41b5bd3778d7e290e008816, PR433 i #416, CORE-CONCENTRATION-ENERGY-CLOCK10. Ne tvrdi se bibliografska novost.
+
+### 1. Udaljeni tlak može se apsorbirati već na fiksnom višekratniku skale
+
+Zadržavamo prethodne definicije e=rho_f|u|²/2, phi_l, m_l=max phi_l*e, a=sqrt(3)l, D_l, c_gamma=π²(1−C_2/gamma), C_2=(8log2−4)^3. Na glatkom prefiksu pri kontrastu m_l≥gamma m_(2l), gamma>C_2, D_l≥c_gamma ν m_l/l², uz maksimalni centar i nepozitivni difuzijski dotok. Neka R=a+d, d>0, razdvajanje Poissonova stresnog izvora po |z−x|>R. Za svaku kuglu B_b(y) vrijedi
+
+    ∫_(B_b(y)) e ≤ m_l (4π/3)(b+a)^3,
+
+jer integral konvolucije phi_l*e na B_(b+a)(y) obuhvaća cijelu masu B_b. Layer-cake (nenegativna mjera):
+
+    ∫_(|z−y|≥d) e(z)|z−y|^(-4) dz
+    ≤ 4∫_d^∞ r^(-5) ∫_(B_r(y)) e dr
+    ≤ (16π/3)(1+a/d)^3 m_l/d.
+
+Uz normu trećeg Newtonova kernela iz prethodnog izvoda i |u|²=2e/rho_f slijedi
+
+    sup_(supp phi_l) |∇p_far| ≤ 16(1+a/d)^3 m_l/d.
+
+Ovo je druga (lokalno-gustoćna) ograda od prethodne globalne C_p rho_f Y/d²; obje vrijede istodobno, može se uzeti minimum. U kritičnom rasponu eta rho_f ν²/l²≤m_l≤M rho_f ν²/l², eta>0, M≥eta fiksan, za d=b l:
+
+    |P_far|/m_l ≤ 16 sqrt(2M) (1+sqrt(3)/b)^3 /b × ν/l².
+
+Koeficijent teži nuli kad b→∞. Za fiksne M, gamma>C_2 odaberi b dovoljno velik da bude ≤c_gamma/2. Na fiksnoj skali l, intervalu [s,t] na kojem vrijede kontrast i kritični raspon, za I_l=sup aktivnih centara (A_l+P_near,l), egzaktno slijedi
+
+    (log m_l)' ≤ I_l/m_l − c_gamma ν/(2l²),
+    c_gamma ν(t−s)/(2l²) ≤ log(M/eta)+∫_s^t I_l/m_l dr.
+
+Ako je I_l/m_l≤c_gamma ν/(4l²) a.e. na tom intervalu, t−s≤4 l² log(M/eta)/(c_gamma ν). Općenito ostaje potpisani integral I_l/m_l; ne pretpostaviti njegov znak. Udaljeni rez sada je fiksni višekratnik l, za razliku od sqrt(l L0) u prethodnom bezuvjetno integrabilnom globalnom budžetu, koji ne traži gornji M. Ovo su dvije komplementarne ograde istog dalekog rada, ne dva troška. [P/m]=T^-1, [∇p]=Pa/m, [ν/l²]=T^-1. Razdvajanje izvora primjenjuje se trenutno; promjenjiva l u derivaciji zahtijeva dodatni član. Kod prekida kontrasta ili kritičnog raspona segmentirati; ne zbrajati preklapajuće događaje. Nema univerzalnog trajanja, ne slijedi nesumabilna cijena, nije dokaz P0.
+
+### 2. Stvarno izvedena dodatna verifikacija
+
+Lokalni audit.py SHA256 9ba775bfbed3378f230ec97c8219166d6e9039e3fea49cf221a7eb2c38b6fcf2, audit.json 9fb3464563620e6d5c5a7440ba619177b35769f5b3d7b162bb67fe15b2547f5f. 10001 racionalnih provjera kernel polinoma 36−(9−18s+45s²)=(1−s)(27+45s)≥0, s∈[0,1]; dokaz je faktorizacija. Numerička provjera konstante C_2 integracijom jednog faktora, FP razlika 0. Ponovno očitano 30 prethodnih tent panela (SHA 0d04c926e762b00cae1ac825b53cd54a7ca560011eafec8d7cee58e066788141), max aps. nezavisno presložen rezidual 1.24345e−13, max(D_bound−D) −.00144667. Ista amplifikacija ×3 daje tangent +12.9498 pri kontrastu 4.1238 na numeričkom maksimumu, ne certifikat globalnog maksimuma. Nisu nove DNS.
+
+Nova statička R³ kvadratura: u=(-y,x,0) exp(-|x|²/2), glatko solenoidalno; 3 širine (.2,.5,1), 2 d/l (2,4), 2 položaja. Izravan integral ∇p_far na sfernim koordinatama oko odabranog centra, 24/48 Gauss–Legendre točaka radijalno i polarno, 48/96 azimutalnih, od R do R+12 (rep nije rigorozno omeđen). Analitički ||u||₆²=(6π^(3/2)/(81 sqrt(3)))^(1/3), sup e=1/(2 exp(1)) za rho_f=1; u provjeri gustoćne ograde korišten sup e≥m_l (konzervativno, nije numerički maksimum certificiran). 12 trenutnih usporedbi, najveća razlika kvadratura 2.29947e−11, max omjer prema Hölderovoj ogradi .079499, prema konzervativnoj gustoćnoj ogradi .00882409; 0 opaženih prekoračenja, ne neovisni vremenski test ni kontinuumski certifikat.
+
+### 3. Ledger i globalna sinteza
+
+PR433 run 49502512752 2/2 success, PR otvoren, checkpoint37 run 49744630872 smoke success, 96/128 replay još aktivni pri pregledu, checkpoint36 uspješan. Nema dupliciranja. 6.49R hold72 ZIP 71446e0e8def0b0065eea899305da5b753314d6db29b915c4d82a898cde4d948, state SHA 37429d436ebacbe3ae735b41b2fbcd2980d0eb4393b4f1844b20eddc8fde6db3: nova analiza osjetljivosti poduzorkovanja ISTIH 41/21/11 čvorova, ne nova evolucija. T³ prostorne sredine, E gubitak .02360038692173222, 41 čvor globalni rezidual −4.27477e−10. Max pojasni rezidual 3.51901e−8/6.04253e−7/1.23636e−5. Disjunktni pojasevi [0,2),[2,4),[4,8),[8,∞): neto Simpson −.207425573/.173604165/.031750715/.002070693; disipacija .010319287/.010292763/.002582326/.000406011. Pozitivni i povratni neto rad po pojasu linearno (JSON), ne bruto parna razmjena. Šest prethodnih T matrica, max antisimetrija 2.776e−17. RAW08: 93/24/7 uzorkovanih prozora, 0 iznad uvjetnog praga .116333027216 uz toleranciju 1e−10 na svakoj gustoći uzorkovanja; S_K2=.0960901011 sve tri, K3=.0442364365/.0370588603/.0373143004. Na 41 čvoru 13 gotovo praznih skala-čvorova, 0 punih viskoznih prozora, 0 opaženih q:1/16→1/4 prijelaza; K4/K8/K16 nemaju pozitivan prozor, NE 0 kršenja. Kontinuumska kršenja nepoznata, certifikati 0. Max kvadraturni defekt memorije 3.21394e−5. Nema novih punih polja. API popisa workflowa odbijen; neposredni popis runova i poslova čitljiv. Stari plan 11.12. lociran, primarni EXIT ZIP za T2.355 i izvorni 2.03/2.22 certifikati nisu locirani; FT31-I nije ponovno u cijelosti provjeren. Native CORE/NHC/SAT nije pokrenut.
+
+Globalna minimalna jezgra ostaje E′, Y′, rekordni D(L)J(L)≥ν L²/2. Novi rezultat smanjuje lokalni tlakni problem na bliski izvor na kritičnom rasponu, ne uvodi novu neovisnu granu. OTVORENO: univerzalna potpisana doza bliskog advektivnog/tlačnog napajanja i most na J(L)≤C L² na neograničenim blokovima. Proučiti iste rezove na stvarnim poljima CHECKPOINT37 nakon završetka; bez dupliciranja i bez resetiranja. Global R³ OPEN. Lokalni nasljednik 6.50R, 1386 stranica, sačuvan 2.6; binarni prijenos nije izvršen.

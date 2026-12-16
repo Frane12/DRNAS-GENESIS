@@ -2557,6 +2557,44 @@
       ],
       "source": "research/navier_stokes/teorija_polja/evidence/HARMONIC-COST07/closure10_checkpoint.json",
       "claim": "Final paired refinements 578 new scalar nodes, SHA/CRC checked, 7 reached/3 unreached; spatial correction persists; no new physical trajectories or continuum certificates."
+    },
+    {
+      "id": "RECHARGE_CLOSURE10_TENT_CONTRAST",
+      "level": "EGZAKTNO",
+      "depends": [
+        "NS",
+        "ENERGY"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
+      "claim": "Tent-filtered maximal physical energy density; explicit local contrast sink c_gamma nu m/l², nonpositive filtered diffusion at maxima, Laplacian ledger, not guaranteed monotonicity."
+    },
+    {
+      "id": "RECHARGE_CLOSURE10_REMOTE_DENSITY_ABSORPTION",
+      "level": "EGZAKTNO",
+      "depends": [
+        "RECHARGE_CLOSURE10_TENT_CONTRAST",
+        "ENERGY"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
+      "claim": "Layer-cake pressure far-field bound 16(1+a/d)^3 m_l/d; absorb remote work with d=b l on bounded critical-density band. Previous uniform energy-integrable far bound uses d=sqrt(l L0). Neither controls near work."
+    },
+    {
+      "id": "RECHARGE_CLOSURE10_DENSITY_LIFETIME_BOUND",
+      "level": "UVJETNO",
+      "depends": [
+        "RECHARGE_CLOSURE10_REMOTE_DENSITY_ABSORPTION"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
+      "claim": "Fixed-scale contrast lifetime bound with signed near pressure+advection dose; universal near-work bound and bridge to nonsummable record energy cost OPEN."
+    },
+    {
+      "id": "RECHARGE_CLOSURE10_DENSITY_PRESSURE_REPLAY",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "RECHARGE_CLOSURE10_REMOTE_DENSITY_ABSORPTION"
+      ],
+      "source": "research/navier_stokes/teorija_polja/evidence/HARMONIC-COST07/closure10_checkpoint.json",
+      "claim": "12 static R3 quadratures, 30 prior T3 tangent panels rechecked, one prior hold72 sampled ledger decimation; no new evolution, no continuous certificate."
     }
   ],
   "priority": [
@@ -3002,6 +3040,14 @@
         16966416303
       ],
       "nodes": 578
+    },
+    "checkpoint37_650R": {
+      "run": 49744630872,
+      "status": "in_progress at inspection; smoke success; replay 96/128 active"
+    },
+    "checkpoint36_650R": {
+      "run": 49740508017,
+      "status": "completed success"
     }
   },
   "minimal_core_637R": {
@@ -3346,5 +3392,54 @@
       "CORE-SPATIAL-TRANSFER-DENSITY-P0-AUDIT"
     ],
     "ledger_ref": "evidence/HARMONIC-COST07/closure10_checkpoint.json#fixed_state_649R"
+  },
+  "minimal_core_650R": {
+    "exact": [
+      "NS",
+      "ENERGY",
+      "HARMONIC_COST07",
+      "RECHARGE_CLOSURE10_CUBIC_BUDGET",
+      "RECHARGE_CLOSURE10_SLOW_NET_SUBROOT"
+    ],
+    "equivalent_reductions": [
+      "RECHARGE_CLOSURE10_ANGULAR_CUTOFF",
+      "RECHARGE_CLOSURE10_SHEAR_REDUCTION",
+      "RECHARGE_CLOSURE10_TERMINAL_CLOCK",
+      "RECHARGE_CLOSURE10_QUARTIC_DIRECTIONAL_SQUARE",
+      "RECHARGE_CLOSURE10_QUARTIC_PACKET_CENTER"
+    ],
+    "alternative_sufficient_routes": [
+      "RECHARGE_CLOSURE10_SHEAR_TEMPORAL_BOUND",
+      "RECHARGE_CLOSURE10_VOLUME_DENSITY",
+      "RECHARGE_CLOSURE10_RECORD_LOG_BOUND",
+      "RECHARGE_CLOSURE10_LOGQ_HIGH_BOUND",
+      "RECHARGE_CLOSURE10_FIXED_TEST_TAIL_BOUND",
+      "RECHARGE_CLOSURE10_IMPLICIT_TEST_TAIL_BOUND",
+      "RECHARGE_CLOSURE10_NET_HIGH_BOUND"
+    ],
+    "note": "Same P0, not independent closure premise. Signed near work and link to nonsummable record cost OPEN. No duplicate evolution.",
+    "global_R3": "OPEN",
+    "validation": [
+      "RECHARGE_CLOSURE10_MASK_CONTACT",
+      "RECHARGE_CLOSURE10_SLOW_HIGH32_DT64",
+      "RECHARGE_CLOSURE10_CLIPPED_PROJECTION",
+      "RECHARGE_CLOSURE10_SLOW_HIGH32_TG96_ABC64",
+      "RECHARGE_CLOSURE10_ALIAS_QUADRATURE",
+      "RECHARGE_CLOSURE10_SLOW_HIGH32_FINAL",
+      "RECHARGE_CLOSURE10_DENSITY_PRESSURE_REPLAY"
+    ],
+    "source_main": "6f92778adef4d211b41b5bd3778d7e290e008816",
+    "validation_update": "Local pressure reduction within P0; remote work bounded on critical-density band at fixed multiple of l; static R3 and old T3 sample audit only.",
+    "parallel_review": [
+      "CORE-PHASE-LATTICE35-AUDIT",
+      "CORE-TRANSFER-PHASE-P0-BRIDGE",
+      "CORE-SPATIAL-TRANSFER-DENSITY-P0-AUDIT"
+    ],
+    "ledger_ref": "evidence/HARMONIC-COST07/closure10_checkpoint.json#density_pressure_650R",
+    "auxiliary": [
+      "RECHARGE_CLOSURE10_TENT_CONTRAST",
+      "RECHARGE_CLOSURE10_REMOTE_DENSITY_ABSORPTION",
+      "RECHARGE_CLOSURE10_DENSITY_LIFETIME_BOUND"
+    ]
   }
 }
