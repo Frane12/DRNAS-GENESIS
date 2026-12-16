@@ -2538,6 +2538,25 @@
       ],
       "source": "research/navier_stokes/teorija_polja/evidence/HARMONIC-COST07/closure10_checkpoint.json",
       "claim": "578 archived scalar nodes, 2 SHA/CRC inputs; 7 reached/3 unreached interpolated record blocks; not continuum certification."
+    },
+    {
+      "id": "RECHARGE_CLOSURE10_ALIAS_QUADRATURE",
+      "level": "EGZAKTNO",
+      "depends": [
+        "RECHARGE_CLOSURE10_CLIPPED_PROJECTION"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
+      "claim": "Fixed-state periodic cubical band pairing alias bound O((N-3b)^-2) using H² clipped stress and exact polynomial norm moments; no Galerkin-to-continuum or universal R3 assertion."
+    },
+    {
+      "id": "RECHARGE_CLOSURE10_SLOW_HIGH32_FINAL",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "RECHARGE_CLOSURE10_CLIPPED_PROJECTION",
+        "RECHARGE_CLOSURE10_SLOW_HIGH32_TG96_ABC64"
+      ],
+      "source": "research/navier_stokes/teorija_polja/evidence/HARMONIC-COST07/closure10_checkpoint.json",
+      "claim": "Final paired refinements 578 new scalar nodes, SHA/CRC checked, 7 reached/3 unreached; spatial correction persists; no new physical trajectories or continuum certificates."
     }
   ],
   "priority": [
@@ -2973,6 +2992,16 @@
       "unreached_blocks": 1,
       "tail_max": 0.13623,
       "continuum_certificates": 0
+    },
+    "slow_high32_final_648R": {
+      "run": 49711049700,
+      "head": "a21d3ad9bcf1f9a0b04928cff1c652e3a5505e66",
+      "status": "smoke + 6/6 SUCCESS; two final scalar ZIPs downloaded and replayed",
+      "artifact_ids": [
+        16964729138,
+        16966416303
+      ],
+      "nodes": 578
     }
   },
   "minimal_core_637R": {
@@ -3238,6 +3267,41 @@
       "RECHARGE_CLOSURE10_SLOW_HIGH32_DT64",
       "RECHARGE_CLOSURE10_CLIPPED_PROJECTION",
       "RECHARGE_CLOSURE10_SLOW_HIGH32_TG96_ABC64"
+    ]
+  },
+  "minimal_core_648R": {
+    "exact": [
+      "NS",
+      "ENERGY",
+      "HARMONIC_COST07",
+      "RECHARGE_CLOSURE10_CUBIC_BUDGET",
+      "RECHARGE_CLOSURE10_SLOW_NET_SUBROOT"
+    ],
+    "equivalent_reductions": [
+      "RECHARGE_CLOSURE10_ANGULAR_CUTOFF",
+      "RECHARGE_CLOSURE10_SHEAR_REDUCTION",
+      "RECHARGE_CLOSURE10_TERMINAL_CLOCK",
+      "RECHARGE_CLOSURE10_QUARTIC_DIRECTIONAL_SQUARE",
+      "RECHARGE_CLOSURE10_QUARTIC_PACKET_CENTER"
+    ],
+    "alternative_sufficient_routes": [
+      "RECHARGE_CLOSURE10_SHEAR_TEMPORAL_BOUND",
+      "RECHARGE_CLOSURE10_VOLUME_DENSITY",
+      "RECHARGE_CLOSURE10_RECORD_LOG_BOUND",
+      "RECHARGE_CLOSURE10_LOGQ_HIGH_BOUND",
+      "RECHARGE_CLOSURE10_FIXED_TEST_TAIL_BOUND",
+      "RECHARGE_CLOSURE10_IMPLICIT_TEST_TAIL_BOUND",
+      "RECHARGE_CLOSURE10_NET_HIGH_BOUND"
+    ],
+    "note": "Same P0; alias bound is fixed-state numerical validation, not a new independent closure premise. Preserve all signed terms. Global R3 OPEN.",
+    "global_R3": "OPEN",
+    "validation": [
+      "RECHARGE_CLOSURE10_MASK_CONTACT",
+      "RECHARGE_CLOSURE10_SLOW_HIGH32_DT64",
+      "RECHARGE_CLOSURE10_CLIPPED_PROJECTION",
+      "RECHARGE_CLOSURE10_SLOW_HIGH32_TG96_ABC64",
+      "RECHARGE_CLOSURE10_ALIAS_QUADRATURE",
+      "RECHARGE_CLOSURE10_SLOW_HIGH32_FINAL"
     ]
   }
 }
