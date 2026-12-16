@@ -1,0 +1,23 @@
+# P0 — critical geometric activation barrier and exact near-pure angular adverse control
+2026-12-16. Analytic continuation of 9487876b43dabd0886133a0880d4acb53457fb4c on separate research branch, with earlier signed-clock and centered spectral variance lemmas. Smooth unforced finite-energy R3 prefix; fixed spatial Fourier cut and rotation shell per interval. No bibliographic novelty claim; no full DNS, native NEMESIS/NHC run, or global proof in this step.
+
+## Exact high-band critical product and donor barrier
+Let A=-Delta, w=P_{>=2K}u, v=u-w, e=||w||2^2=2E_h, Y_h=||grad w||2^2, X_h=||Aw||2^2, X=||Au||2^2. Let Nmix=B(v,v)+B(v,w)+B(w,v), F=-<w,Nmix>, G=-2<Aw,Nmix>, H=-2<Aw,B(w,w)>. Then e'=2F-2nu Y_h and Y_h'=H+G-2nu X_h. Set Q=eY_h. The previous angular/radial bounds give H_+<=C g Y_h^(3/4) X_h^(3/4), where g=min(sqrt(eta),sigma^(3/4),sigma^(3/4)*sqrt(eta+zeta)) with one common universal C. Cauchy Y_h^2<=e X_h implies H_+/X_h<=C g Q^(1/4), and H_+/X<=C g Q^(1/4). Empty fields have H=0. Thus Qg^4<=(2nu/C)^4 excludes positive P0 surplus pointwise.
+Exact derivative:
+ Q'=2Y_h F+eG+eH-2nu(Y_h^2+eX_h).
+Set S=2Y_h F+eG. For g<=g_* with g_*>0 on interval [s,t], Q_*= (2nu/(C g_*))^4. If Q(s)+int_s^t S_+ < Q_*, a first hitting argument implies Q<Q_* throughout: before first hitting, Q'+2nu Y_h^2<=S since H<=2nu X_h. Consequently H<=2nu X_h<=2nu X and the P0 high surplus vanishes. For g_*=0 the high source is zero without a threshold.
+Apply to final ascents J_n with the fixed cuts of 20a2d2e. If this condition holds on a set of record indices of divergent harmonic weight, log2<=C_L(n+1) Delta E_n on that set. Summing gives contradiction to finite energy; no finite first H1 breakdown. This is a sufficient donor-budget criterion, not a derivation of the donor bound for arbitrary solutions. Q is scale invariant under NS scaling (units match nu^4); S is not merely the kinetic energy supply F. G involves enstrophy supply and cannot be dropped. No proof yet that any fixed solution satisfies the threshold on a harmonic divergent subsequence.
+
+## Actual smooth-data negative control for geometry-only pointwise smallness
+Let q=x²+y²+z², a=(dy psi,-dx psi,0) with psi=(x²-y²)exp(-q), b=(dy chi,-dx chi,0) with chi=4xy(x²-y²)exp(-2q). Schwartz solenoidal with rotation modes +/-2 and +/-4. Using actual SymPy polynomial/Gaussian integration independently executed in this session:
+ e_a=3sqrt(2)pi^(3/2)/8; Y_a=9e_a; X_a=99e_a;
+ e_b=15pi^(3/2)/128; Y_b=26e_b; X_b=780e_b.
+ T0=<b,B(a,a)>=3pi^(3/2)/64.
+ -2[<Aa,B(a,b)+B(b,a)>+<Ab,B(a,a)>]=-T0.
+ Angular selection removes all other cubic pairings. For U=L(a-epsilon b), epsilon>0,
+ H(U)=L³ epsilon T0, X(U)=L²(X_a+epsilon²X_b).
+ Choose L=4nu(X_a+epsilon²X_b)/(epsilon T0), then H/(2nu X)=2, so full unforced enstrophy derivative at t=0 is 2nu X>0.
+ With shell 2<=|m|<4, eta=epsilon²Y_b/(Y_a+epsilon²Y_b)->0. With common mu=Y/e, sigma=1-Y²/(eX)->2/11; zeta=epsilon²(X_b-2mu Y_b+mu²e_b)/(X-Y²/e)->0. Hence g->0, but H/(2nu X) stays 2 because Q grows like epsilon^-4. These are valid smooth initial data for actual local unforced NS solutions; strict production persists on a short interval by continuity, without asserting a uniform lifetime.
+ Under exact NS scaling U_lambda(x)=lambda U(lambda x), E scales lambda^-1, Q=eY is invariant, H and X scale lambda³, angular/radial ratios unchanged at zero spatial cut. Thus E may be prescribed arbitrarily small while eta,zeta arbitrarily small and H/(2nu X)=2. For any fixed positive cutoff, sending lambda to infinity gives the same strict inequality and ratios arbitrarily close to the zero-cut values: in rescaled variables the cutoff tends to zero, convergence in all finite H^s, so H,X_h and moments converge. This does not claim uniformity for arbitrary moving cut, does not exhibit blowup, and does not disprove a time-history estimate along a single solution. It refutes a geometry-only smallness threshold for pointwise suppression independent of the critical product.
+ Numerical evaluation of exact formulas (nu=1, zero spatial cut): epsilon=.1,.01,.001 gives eta=.00634311098412921,.0000638319540786563,.000000638359881067591; zeta=.0458791664433377,.000482204748135171,.00000482450579857360; g^4=1.79236854702391e-5,1.79373057097108e-9,1.79372967694441e-13; production ratio exactly 2 in all cases. These are not DNS results.
+ Reproduction: use D(p,x,k)=diff(p,x)-2*k*x*p; build polynomial amplitudes for a,b. A_j=-sum D(D(j_i,x_l,k_j),x_l,k_j). For B(i,j) use sum i_l D(j_m,x_l,k_j), exponent k_i+k_j. Integrate monomials with exponent k using zero for odd powers and product Gamma((n+1)/2)/k^((n+1)/2) otherwise. Evaluate listed pairings and moments. No change to main. GLOBAL R3 OPEN.
