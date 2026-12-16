@@ -2857,6 +2857,26 @@
       ],
       "source": "research/navier_stokes/teorija_polja/evidence/HARMONIC-COST07/shear_transition.py",
       "claim": "Same periodic invariant class, three ODE refinements; one transition, finest S lower .1865825143, energy residual <=5.51e-14. No interval DNS certificate."
+    },
+    {
+      "id": "RAW08_ENERGY_PAID_BAND_LIFETIME",
+      "level": "EGZAKTNO",
+      "depends": [
+        "ENERGY",
+        "RAW08_GAP63_PHYSICAL_BUDGET"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-RAW08-ENERGY-PAID-RENEWAL-LIFETIME.md",
+      "claim": "On smooth R3 prefixes, HLS bounds integral ||Lambda^(-1/2)A||² by C(E(s)²-E(t)²)/nu, not the stronger critical N stress. Capped RAW08 crossing costs >=4nu² B_D sin²(delta)/(C R(1-exp(-2nu R² tau))); finite time-frequency multiplicity budget and finite renewal count for bounded R and positive Bmin. No unrestricted harmonic closure."
+    },
+    {
+      "id": "RAW08_ENERGY_PAID_LIFETIME_REPLAY",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "RAW08_ENERGY_PAID_BAND_LIFETIME",
+        "RAW08_SHEAR_TRUE_TRANSITION"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-RAW08-ENERGY-PAID-RENEWAL-LIFETIME.md",
+      "claim": "Same periodic shear path, three ODE refinement replays; max modal Duhamel residual 9.77e-15, weighted action 4.501429, modewise lower 3.030989, band lower .488119, geometric lower .0104054. T3 means only; no R3 numerical cap."
     }
   ],
   "priority": [
@@ -3358,6 +3378,22 @@
       "script_sha256": "7aa9307b1d9b97aa1e86fd2d93a477cbd2f9a4d96d6f4b8922bd451648200213",
       "results_sha256": "d75bd6879edbd729cc67a40bdc401f1a1a536f841741e51cc4a0bdfccb674008",
       "nemesis_reviewed_run": 49815176375
+    },
+    "raw08_energy_paid_lifetime_20261216": {
+      "source_main": "f26b8f9b81b2785786dc7c76bf2880feb3ad766e",
+      "scope": "R3 analytic finite-band bound; T3 same invariant ODE replay; no new DNS",
+      "K": 4,
+      "R": 8,
+      "nu": 0.015,
+      "transition_count": 1,
+      "duration": 0.004090092641105667,
+      "energy_loss": 0.6907795497963889,
+      "weighted_stress_action": 4.501429067306253,
+      "modewise_lower": 3.030989267410609,
+      "max_modal_duhamel_residual": 9.77e-15,
+      "unverified_prior_RAW08_windows": 18,
+      "local_script_sha256": "857ea59add414698aeb05be263075a52da93d0e512ba26ce7aa9e67fd906d4a2",
+      "local_json_sha256": "ea9ded7411ec0e1e9f81f075e7f73331bcfff0ec4abd9c4dc18852f92e4ef5f7"
     }
   },
   "minimal_core_637R": {
