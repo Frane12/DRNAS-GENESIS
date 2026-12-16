@@ -2792,6 +2792,52 @@
       ],
       "source": "research/navier_stokes/teorija_polja/evidence/HARMONIC-COST07/phase_audit.py",
       "claim": "24 static periodic panels, identical helical moments at four phases, signed H changes; max triad identity defect 2.22e-15, no evolution or R3 numerical certificate."
+    },
+    {
+      "id": "P0_CONVEX_VORTICITY_RECORD",
+      "level": "EGZAKTNO",
+      "depends": [
+        "HARMONIC_COST07"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-CONVEX-VORTICITY-RECORD-GEOMETRY.md",
+      "claim": "Pressure-free full convex vorticity log-reservoir, exact viscosity and joint longitudinal/angular cost; low-source absolute harmonic sum paid by E. High temporal source remains open."
+    },
+    {
+      "id": "P0_SCREENED_VORTICITY_ABSORPTION",
+      "level": "UVJETNO",
+      "depends": [
+        "P0_CONVEX_VORTICITY_RECORD"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-SCREENED-ENERGY-DISSIPATION-CLOCK.md",
+      "claim": "Positive resolvent form bound and critical equality absorption; fixed-energy adverse smooth initial data rule out automatic pointwise smallness."
+    },
+    {
+      "id": "P0_CLIPPED_NEWTON_CLOCK",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_CONVEX_VORTICITY_RECORD",
+        "P0_SCREENED_VORTICITY_ABSORPTION"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
+      "claim": "Clip V at b=c*(n+1)Y, use Newton form (no radius penalty), low part energy-paid. On supercritical active sets alpha theta ||g||2||grad g||2>7pi nu²/8; finite inverse-tail lifetime measure <=64E0/(49pi²nu^5)."
+    },
+    {
+      "id": "P0_CLIPPED_NEWTON_RECORD_BOUND",
+      "level": "UVJETNO",
+      "depends": [
+        "P0_CLIPPED_NEWTON_CLOCK"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
+      "claim": "Finiteness of weighted active integral of theta int(V-b)+|omega|^4/Q² suffices. Equivalently control product (alpha theta)^2 M_g L_b/(n+1) with respect to the finite inverse-tail measure; not proved universally."
+    },
+    {
+      "id": "P0_CLIPPED_NEWTON_REPLAY",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_CLIPPED_NEWTON_CLOCK"
+      ],
+      "source": "research/navier_stokes/teorija_polja/evidence/HARMONIC-COST07/clipped_audit.py",
+      "claim": "8724 exact scalar checks; 8 archived T3 snapshots, 24 source panels, 48 clipping panels; original-grid quintic defect .07949; corrected same-state endpoint padding 6 panels max rel 1.51e-16. No R3 numerical/time certificate. Disjoint spectral ledger max antisym 1.82e-11, 18 RAW08 interior windows unverified."
     }
   ],
   "priority": [
