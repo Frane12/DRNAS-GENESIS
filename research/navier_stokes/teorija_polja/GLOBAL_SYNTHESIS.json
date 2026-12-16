@@ -2595,6 +2595,56 @@
       ],
       "source": "research/navier_stokes/teorija_polja/evidence/HARMONIC-COST07/closure10_checkpoint.json",
       "claim": "12 static R3 quadratures, 30 prior T3 tangent panels rechecked, one prior hold72 sampled ledger decimation; no new evolution, no continuous certificate."
+    },
+    {
+      "id": "RECHARGE_CLOSURE10_SHELL_LIMINF",
+      "level": "UVJETNO",
+      "depends": [
+        "NS",
+        "ENERGY",
+        "RECHARGE_CLOSURE10_TENT_CONTRAST"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
+      "claim": "8103435: mean-shift bridge and critical weighted shell dissipation liminf below q_* sufficient for continuation. F_J uses actual disjoint shell dissipation, not cumulative transfer. All high cutoffs necessary at hypothetical blowup."
+    },
+    {
+      "id": "RECHARGE_CLOSURE10_FIXED_SLOW_FLUX",
+      "level": "EGZAKTNO",
+      "depends": [
+        "NS",
+        "ENERGY"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
+      "claim": "Continuous radial multiplier comparable to shell weights. For fixed M, K times L1-in-time absolute contribution of all interactions with low test/advected/advector factor tends to zero; weighted commutator and dominated convergence. No interchange of M,K."
+    },
+    {
+      "id": "RECHARGE_CLOSURE10_HHH_GATE",
+      "level": "UVJETNO",
+      "depends": [
+        "RECHARGE_CLOSURE10_SHELL_LIMINF",
+        "RECHARGE_CLOSURE10_FIXED_SLOW_FLUX"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
+      "claim": "At hypothetical finite R3 blowup, normalized signed h-h-h flux liminf >= 2^-alpha q_* for every fixed M,s. Sufficient small liminf is alternative P0 criterion, not a proof of the premise."
+    },
+    {
+      "id": "RECHARGE_CLOSURE10_HHH_BOUND",
+      "level": "OTVORENO",
+      "depends": [
+        "RECHARGE_CLOSURE10_HHH_GATE"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/HARMONIC-COST07.md",
+      "claim": "Prove small liminf for actual high-only signed flux on one arbitrary R3 trajectory, or nonsummable true record cost; not implied by energy."
+    },
+    {
+      "id": "RECHARGE_CLOSURE10_SMOKE_REPLAY",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "RECHARGE_CLOSURE10_FIXED_SLOW_FLUX",
+        "ENERGY"
+      ],
+      "source": "research/navier_stokes/teorija_polja/evidence/HARMONIC-COST07/closure10_checkpoint.json",
+      "claim": "Two authenticated N16 T3 smoke states at 32/48 padded evaluation. 64 split checks; max split 1.611e-17, commutator 2.168e-18. PR433 output ledger checked on four windows; no continuum certificate."
     }
   ],
   "priority": [
@@ -3441,5 +3491,59 @@
       "RECHARGE_CLOSURE10_REMOTE_DENSITY_ABSORPTION",
       "RECHARGE_CLOSURE10_DENSITY_LIFETIME_BOUND"
     ]
+  },
+  "minimal_core_651R": {
+    "exact": [
+      "NS",
+      "ENERGY",
+      "HARMONIC_COST07",
+      "RECHARGE_CLOSURE10_CUBIC_BUDGET",
+      "RECHARGE_CLOSURE10_SLOW_NET_SUBROOT"
+    ],
+    "equivalent_reductions": [
+      "RECHARGE_CLOSURE10_ANGULAR_CUTOFF",
+      "RECHARGE_CLOSURE10_SHEAR_REDUCTION",
+      "RECHARGE_CLOSURE10_TERMINAL_CLOCK",
+      "RECHARGE_CLOSURE10_QUARTIC_DIRECTIONAL_SQUARE",
+      "RECHARGE_CLOSURE10_QUARTIC_PACKET_CENTER"
+    ],
+    "alternative_sufficient_routes": [
+      "RECHARGE_CLOSURE10_SHEAR_TEMPORAL_BOUND",
+      "RECHARGE_CLOSURE10_VOLUME_DENSITY",
+      "RECHARGE_CLOSURE10_RECORD_LOG_BOUND",
+      "RECHARGE_CLOSURE10_LOGQ_HIGH_BOUND",
+      "RECHARGE_CLOSURE10_FIXED_TEST_TAIL_BOUND",
+      "RECHARGE_CLOSURE10_IMPLICIT_TEST_TAIL_BOUND",
+      "RECHARGE_CLOSURE10_NET_HIGH_BOUND",
+      "RECHARGE_CLOSURE10_SHELL_LIMINF",
+      "RECHARGE_CLOSURE10_HHH_GATE"
+    ],
+    "note": "Same P0. Stronger parallel mean-shift shell liminf criterion retained rather than duplicated. Fixed slow trijads removed from critical flux; high-only signed bound OPEN. No new independent closure premise. R3 OPEN.",
+    "global_R3": "OPEN",
+    "validation": [
+      "RECHARGE_CLOSURE10_MASK_CONTACT",
+      "RECHARGE_CLOSURE10_SLOW_HIGH32_DT64",
+      "RECHARGE_CLOSURE10_CLIPPED_PROJECTION",
+      "RECHARGE_CLOSURE10_SLOW_HIGH32_TG96_ABC64",
+      "RECHARGE_CLOSURE10_ALIAS_QUADRATURE",
+      "RECHARGE_CLOSURE10_SLOW_HIGH32_FINAL",
+      "RECHARGE_CLOSURE10_DENSITY_PRESSURE_REPLAY",
+      "RECHARGE_CLOSURE10_SMOKE_REPLAY"
+    ],
+    "source_main": "e16dd837e7cfdf8b9fa54eaead3b5f20b0f8084a",
+    "validation_update": "Local pressure reduction within P0; remote work bounded on critical-density band at fixed multiple of l; static R3 and old T3 sample audit only.",
+    "parallel_review": [
+      "CORE-PHASE-LATTICE35-AUDIT",
+      "CORE-TRANSFER-PHASE-P0-BRIDGE",
+      "CORE-SPATIAL-TRANSFER-DENSITY-P0-AUDIT"
+    ],
+    "ledger_ref": "evidence/HARMONIC-COST07/closure10_checkpoint.json#shell_flux_651R",
+    "auxiliary": [
+      "RECHARGE_CLOSURE10_TENT_CONTRAST",
+      "RECHARGE_CLOSURE10_REMOTE_DENSITY_ABSORPTION",
+      "RECHARGE_CLOSURE10_DENSITY_LIFETIME_BOUND",
+      "RECHARGE_CLOSURE10_FIXED_SLOW_FLUX"
+    ],
+    "next_p0": "RECHARGE_CLOSURE10_HHH_BOUND"
   }
 }
