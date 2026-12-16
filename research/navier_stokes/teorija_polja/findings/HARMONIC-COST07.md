@@ -1937,3 +1937,35 @@ Zadnji identitet izravno slijedi diferenciranjem integrala po L, ne zahtijeva di
 |3|2.534793186903503|2.534792674730210|7.604378024190630|2.021e−7|
 
 Max half64 |D_j−ΔE_j|/D_j=9.822e−8; max |net_growth−.25|=6.080e−8. Razlika krajnjeg Y/Y0 2.2874e−8, E/E0 −2.9747e−11, max razlika interpoliranih vremena prvog dodira 2.5323e−8. Formalni R³ rez obuhvaća sve modove na T³, .25−B_formal=−.0014581894,−.0039543790,−.0092331385; ne interpretirati kao univerzalni test. Odstupanja su usporedba dviju diskretizacija, ne rigorozna pogreška kontinuuma. N96 job 153350979147 u tijeku pri pregledu. Nema novog dispatcha, novog RAW08 prozora ni broja kršenja RAW08; originalni EXIT/FT31 certifikati i binarni PDF nisu ponovno verificirani. Odluka: prvo završiti postojeću prostornu kontrolu, zatim na raspoloživim punim poljima izračunati Φ i njezin ponderirani doprinos H_N zajedno sa stvarnim sinkovima; bez nove paralelne kampanje. Global R³ OPEN.
+
+
+## 16.12.2026 — Redukcija na dva visoka ulaza i visoki izlaz
+
+GLOBAL SYNTHESIS/P0, nastavak istog dokaznog puta. HEAD 1e2a7a803151f6d0f6f3f6464fc7c6a54f2f16af; RECORD-BLOCK49 run 49777187164 još 2/3 glavnih poslova, 96 job 153350979147 in_progress pri provjeri. Nije pokrenut novi worker. Uspoređen prethodni signed rank i postojeća Nash/record bilanca (odjeljci 16.12.). EGZAKTNO na glatkom dovoljno opadajućem neforsiranom R³ prefiksu, s kanonskim tlakom i E=||u||₂²/2, Y=||∇u||₂². U fiksnom rekordnom bloku zadrži L_n=Y_n/(νℓ0), q=(ψ−L_n)+, Z=||q||₂², U=S/|S| na aktivnoj potpori, κ²=2/27, ||q||₁≤Q*, a*=ν/(C_N Q*^(4/3)). Na pojedinom vremenu uzmi ortogonalni Fourierov rez v=P_≤K u, w=P_>K u, A=∇v, B=∇w, S_v=sym A. P označava Leray. Definiraj Nww=P div(w⊗w); p_mix i p_ww kanonski tlaci s −Δp_mix=tr(A²+AB+BA), −Δp_ww=tr(B²); Hessian L² identitet slijedi iz Plancherela. Svi rezovi su zamrznuti u trenutnoj algebri, nema vremenskog diferenciranja projektora.
+
+R=−κ∫qU:sym∇P div(u⊗u) je ukupni potpisani nelinearni rad u Z′/2. U materijalnoj formulaciji R=−κ∫qU:[sym(∇u)²+Hess p], gdje sym(∇u)² ovdje znači sym((∇u)(∇u)), NE (sym∇u)²; puni advektivni član integrira na nulu. Piši R_mix=−κ∫qU:[sym(A²+AB+BA)+Hess p_mix]. Budući da ∫κqU:(w·∇S)=∫q w·∇ψ=0, egzaktna kompozicija glasi
+
+    W=−κ∫qU:sym∇P_>M Nww,
+    R_out=−κ∫qU:sym∇P_≤M Nww,
+    R_adv=−κ∫qU:(w·∇S_v),
+    R=W+R_out+R_mix+R_adv.
+
+Predznak R_adv je bitan; ne izostavljati advekciju po miješanim kanalima. R_mix uključuje i niski-niski, i niski-visoki, i visoki-niski gradijentni izvor, s pripadajućim tlakom. Nije tvrđeno da se isti kanali u N pojedinačno poništavaju. Tlačni Hessian L² norma jednaka je normi izvora; |tr(A B)|≤|A||B|, ||AB||_F≤||A||_F||B||_F, ||A||₂+2||B||₂≤sqrt(5Y) ortogonalno. Stoga
+
+    |R_mix|≤2 sqrt(5) κ sqrt(Z Y) ||A||∞
+    |R_adv|≤κ sqrt(Z) ||w||₂ ||∇S_v||∞
+    |R_out|≤ C κ Q* E(s) M^5.
+
+U unitarnom Fourierovu zapisu ||∇v||∞≤(2π)^(-3/2) sqrt(4π/5) K^(5/2) sqrt(2E(s)), ||∇S_v||∞≤C K^(7/2) sqrt(2E(s)). Posljednja ograda slijedi iz ||w⊗w||₁≤2E(s) i integralnog momenta |ξ|² na kugli M. Stoga pomnoženo sa Z^(1/3):
+
+    Z^(1/3)|R_mix| ≤ C Z^(5/6) Y^(1/2) K^(5/2)
+    Z^(1/3)|R_adv| ≤ C Z^(5/6) K^(7/2)
+    Z^(1/3)|R_out| ≤ C Z^(1/3) M^5.
+
+Young (12/5,12/7) za prva dva daje ε Z² + Cε Y^(6/7) K^(30/7), odnosno ε Z² + Cε K^6. Young (6,6/5) za treći daje ε Z² + Cε M^6. Izaberi K=K0(1+Y/Yref)^(1/30), M=M0(1+Y/Yref)^(1/6), K0,M0,Yref>0 fiksni s odgovarajućim jedinicama; Y^(6/7) K^(30/7)≤C(1+Y/Yref), K^6∼(1+Y/Yref)^(1/5), M^6∼(1+Y/Yref). Svi ostatci vremenski integrabilni iz E′=−νY, bez budućeg maksimuma Y. Za proizvoljnu željenu ukupnu apsorpciju ε raspodijeli ε/3 na tri člana. Nema univerzalnog negativnog predznaka. Dimenzije R=L_length³/T³; pomnoženi R=L_length⁴/T^(11/3), a* Z² ista; konstante K0,M0,Yref,E(s),ν,Q* nose jedinice.
+
+**DOVOLJNI KRITERIJ (UVJETNO).** Uz ukupnu apsorpciju a*/2 prethodna Nash/record bilanca vrijedi sa H_N^www=Σ_full∫ Z^(1/3) W dt umjesto H_N (raniji R_hi), istim G_N, J_N, P_N i novim integrabilnim f=C(1+Y/Yref):
+    H_N^www−ν G_N−J_N ≥ (a*/(2Cβ))[N log 2+P_N−2E(s)/(ν²ℓ0)]_+ + (3/8)[V(t_N+)−V(s+)]−∫f.
+Ako hipotetski H¹ slom, nužno liminf (H_N^www−νG_N−J_N)/N ≥ a* log2/(2Cβ). Strogo manji liminf dovoljan je za nastavak. Novi rezultat izdvaja i sve niske ULAZNE frekvencije, ne samo izlazne. Zaista preostaje interakcija dva visoka ulaza s visokim izlazom; pragovi K i M različiti, ne tvrdi se da su tri frekvencije jednake ili da su to samo lokalne trijade. Nije dokazana gornja ograda W; nema ekvivalencije s ranijim dovoljnim kriterijem bez dodatne kontrole apsorbiranog Z². OTVORENO global R³. Povezivanje s energetskim troškom: za fiksni v i regularan rang M_psi, β≤ψ, ∫ψ²=Y/27, stoga ΔE≥27ν[ΔM_psi−∫T_v+ν∫D_v] na tom intervalu, ali predznak i kumulativni učinak T_v nisu kontrolirani; ne zbrajati ugniježđene v kao neovisne troškove.
+
+**STVARNO LOKALNO IZVRŠENO**, ne DNS: `research/navier_stokes/teorija_polja/evidence/HARMONIC-COST07/triple_high_input_audit.py`, na T³ side 2π, 32/48/64³, analitički solenoidalni polinom i obrnuti predznak, 2 para (K,M)=(1.1,2.1),(1.8,3.1), pragovi 98/90/75 percentila ψ, 36 panela (6 stanja s mrežama, ne 36 neovisnih putanja). Puni FFT projicirani operator, zaseban Hessian iz svake matrice, korekcija advekcije. Maks aps. defekt ukupnog splita 4.46344e−8; puni operator vs materijalni oblik 1.25059e−7 (odrezani test nije bandlimitiran, diskretna advekcijska nula nije egzaktna); matrica materijalnog splita 2.16840e−19. Minimalni margin bound−|R_mix|=.0013014344, bound−|R_adv|=.0001109391 u prostornim sredinama; nema uzorkovanih prekoračenja tih dviju Cauchy/Plancherel ograda. N64 +u K1.1 M2.1 gornjih 2%: R=−1.88193175e−5, W=−1.88442579e−5, R_mix=−2.97196560e−9, R_adv=1.31198503e−9, R_out=2.72255114e−8; −u svi potpisani radovi mijenjaju znak. 6 egzaktnih racionalnih provjera Young eksponenata prošlo. Ovo je statička kontrola identiteta i normi, bez R³ numeričkog testa, integracije vremena, intervalne pogreške ili neovisnog native CORE/NHC certifikata. N96 RECORD-BLOCK49 još aktivan; RAW08 prozori neizmjereni, stari EXIT/FT31 certifikati i binarni PDF nisu ponovno provjereni. Prioritet: iz postojeće arhive vremenski razložiti W, tlak i disipaciju za iste rekordne pragove, ne pokretati duplicirane kampanje. Nema novog rasporeda ili umjetne PDF verzije.
