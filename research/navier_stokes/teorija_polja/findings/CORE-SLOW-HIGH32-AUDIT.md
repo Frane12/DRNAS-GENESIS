@@ -1,0 +1,29 @@
+# 16.12.2026 — CORE SLOW-HIGH32: ciljani potpisani ledger nakon završetka EVENT26 i GEOMETRIC23
+
+Polazište potvrđen main ac84dede524533a0edd37d9b1b915be7167a4692 (6.45R), prethodni operativni GAP31 4c969f828e0705bbe9305d323ec9e285376fba62. Orkestar 6.45R već obradio 867 starih TG čvorova, ne računati ih kao novost; NS-SAT research orchestrator run 49690745270 proof_chain/autonomous_research SUCCESS, AUTO in progress pri pregledu. P0 ostaje isti: stvarni kumulativni potpisani visoki rad s punom viskoznošću, ili nesumabilna energetska cijena na proizvoljnoj R³ putanji.
+
+## Novi završeni rezultati (log i artifact listing, ZIP nije ponovno preuzet)
+EVENT26 run 49654108754 job 152934606020 artifact 16958101946, GEOMETRIC23 run 49648202110 job 152913396435 artifact 16959390416. ABC mixed Re960 seed17 direct sign+, 128³, isti E/Q/Y, 3930 koraka i K, jedna putanja s dvije dijagnostike, ne dva neovisna uzorka. Oboje SUCCESS. Ranije N64/N96 korišteni samo kao referenca mreže.
+| N | Q(T)/Q0 | Y(T)/Y0 | max tail enstrophy | tau M down |
+|---|---:|---:|---:|---:|
+|64|.90077157065|3.4678093143|.12926626488|3.4488043482|
+|96|.90142113113|3.4250917897|.03719997442|3.4498492920|
+|128|.90152809938|3.4188750524|.01197682939|3.4502371767|
+
+N128 E(T)/E0=.95138692973; Qmax/Q0=1.00696740672; Vmin/V0=.97164863341, Vend/V0=1.00400319268; Kmax=.13667845884 pri tau=1.0833333; jedan M down u bracketu [3.4166667,3.4583333], bez ponovne uzorkovane aktivacije M>0, ali P i kontrakcija V ponovno aktivni na kraju, što nije isto. R_final=.38093234, pozitivni fizički log-Q budžet .00694293288, negativna izloženost .11060720069, integrirani numerical Q correction −.00000892162, endpoint residual 2.01070e−7. Kdot closure 1.32942e−6, nested quadrature diff 3.94123e−5. 96→128: Q ratio relativna razlika .01187%, Y ratio .1815%, rep pada 3.106 puta, crossing diff .000387885 manji od sample intervala. Stabilnost odabranih skalara nije neovisna dt konvergencija; nema kontinuumskog certifikata. Mdot pri prijelazu −3559.953675, članovi [−44030.73105,−3427.00546,+44854.93956,−398.83626,−558.32046]; ne postoji univerzalni zaključak iz jednog ABC i jednog TG slučaja. Pozitivni K uz nepozitivni M .2629758 udjela uzoraka prema event summary. 
+Sve prioritetne stare kampanje: GEOMETRIC23 14/14, EVENT26 12/12, UNIFIED25 17/17, IMPULSE24 10/10, EPSILON27 1/1, DIRECT22 21/21, ukupno 75/75 uspješnih poslova, ne 75 neovisnih DNS.
+
+## Egzaktno — kontrola arbitrarne promjene Fourierova praga, ista obveza
+Koristi 6.40R–6.45R m, F, Phi=eu, R0=Q+Q0, osnovni cutoff K=K0(1+Y/Y0)^(1/4)(1+Q/Q0)^(1/8), punu viskoznost i rekordnu težinu w_L. Za fiksne 0<a<b, razlika visokih Lerayevih radova pri cutoffovima aK,bK jest rad na annular bandu aK<|xi|<=bK. Koristeći istu Fourierovu L∞ procjenu kao 6.40R (||F||1<=2E0, simbol norme <=|xi|), te ||Phi||1<=sqrt(2EQ), dobiva se
+    |P_hi,aK - P_hi,bK|/R0 <= C_lo b^4 (1+Y/Y0)
+s C_lo iz 6.45R. Puna viskoznost poništava se pri razlici H_net. Zato
+    |H_net,aK(L)-H_net,bK(L)| <= 2 C_lo b^4 (T+E0/(nu Y0)).
+Isto za longitudinalni rad jer simbol longitudinalne projekcije ima normu <=1. Konstanta ovisi o fiksnim faktorima, ne o rekordnom bloku; ne vrijedi uniformno za faktore koji divergiraju s L. Nije nova nezavisna lema ni dokaz regularnosti, nego posljedica ranije niskofrekvencijske kontrole: fiksno podešavanje cutoffa ne može popraviti asimptotski P0 za neograničen iznos. U R³ P/R0 i Dg rate imaju dimenziju 1/T, integrali bezdimenzijski. T³ sredine u testu odvojene, bez primjene R³ konstanti.
+
+## Stvarni operativni korak — nedostajući podaci, ne još jedna preparametrizacija
+Binarni skalarni arhivi prethodnih kampanja ne daju P_m/P_lo/P_hi ni izravnu dt studiju. Sve relevantne stare DNS završene. Stoga dodan jedan ciljani SLOW-HIGH32 workflow koji mjeri upravo nedostajući kanal i vremensku stabilnost. Nema ponavljanja stare široke matrice. Novi skript commit d011729df8f1be4580a4989090dd95f5dfac54f1 (pročitan natrag), workflow commit a21d3ad9bcf1f9a0b04928cff1c652e3a5505e66, potvrđen push run 49711049700.
+- Ponovno korištena EVENT26 inicijalizacija i RK4, TG64/96 dt_scale=1 i .5, ABC64 kontrola 1/.5, Re960, isti seed17, tau=12, isti uzorci 288 intervala; odvojena dt studija na istoj mreži, između mreža inicijalizacija zadržava stari način skaliranja amplitude.
+- F iz brzog tenzora s m0=U/4, K0=1/ell, tri fiksna faktora .5/1/2. Na svakom stanju P_m, P_lo, P_hi longitudinalni i Leray, puna Dg,Dw, signed slow i H_net, apsolutni slow, kontakt, IBP, gauge i Galerkin/numerical A ostatak. Nije deklarirano da su kontakt i IBP nula; rezanje amplituda na kolokacijskoj mreži može aliasirati. Nema padded kvadrature, to je daljnja ograda.
+- Egzaktni aritmetički split u kontinuumu P=P_m+P_lo^L+P_hi^L i P_hi^L(gradient)-P_hi^T+<Phi,Q_lo div F>=<Phi,div F>; kontinuumski kontakt iščezava, diskretni ostaje eksplicitno. Ponderirani Abar, fizički/direct/numerical ledger i trošak dosegnutih rekordnih blokova odvojeni; interpolirani running max nije certifikat prvog kontinuumskog dosezanja.
+- Smoke job 153131408867 SUCCESS, artifact 16959811060, N16 ABC Re80, 9 uzoraka, 16 RK koraka, tau=.2: max split 7.2845e−19, max bridge 6.8101e−19, max kontakt 6.94835e−6, max high IBP 5.5431e−8, A quadrature 2.77194e−8, energy residual/E0 1.86005e−8; max tail .119268, 0 dosegnutih rekordnih blokova. Ovo je tehnički smoke, ne fizički zaključak ni validacija P0. Svih šest glavnih poslova queued pri pregledu: 153131584550,153131584592,153131584608,153131584626,153131584676,153131584761. Ne duplicirati. 
+Sljedeći prioritet: analizirati isključivo nove SLOW-HIGH32 rezultate i odvojiti stvarnu vremensku stabilnost od kolokacijske pogreške; ako su clipping kontakt/IBP preveliki, ciljano rafinirati samo dijagnostiku ili padded kvadraturu, ne uvoditi novi funkcional. Global R³ OPEN.
