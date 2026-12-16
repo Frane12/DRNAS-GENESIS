@@ -1529,3 +1529,85 @@ Vrijedi bez identičnog centra kroz vrijeme i bez pretpostavke TV-zamjene parova
 ### 5. Izveden lokalni audit
 
 Lokalni multiscale_audit.py SHA256 576bc4dec7a227beae7c7c7471e508c3c6044fc0e7730ae50137e6bccd33a101, multiscale_audit.json SHA256 42cfd4911821a49c0031b7660f495d4aa29f3f80f57198bb867605024bfa0b79. Ponovno generirani isti TG i localized curl ± Fourierovi polinomi prethodnih provjera; N80, T³ side 2π, rho_f=1, ulazni band≤8, tlak band≤16, kvadratni tlak i četvrti brzinski moment band≤32<40, bez trunciranja izvora na ulazni band. Točna box/tent Fourierova multiplikacija u realnoj aritmetici, FP evaluacija na mrežno maksimalnim relativnim centrima. 8 dyadičkih l od 2 do 1/64, tri stanja, 24 kombinacije, ne neovisne putanje. Periodički C_F,T=sqrt(27/(2π)^3) iz broja cjelobrojnih modova za K_i≥1, nulti mod brzine/tlaka isključen; R³ konstante nisu zamijenjene sredinama. Maks relativni omjer prema cover L² ogradi .18682959, prema brzinskom kernelu .06508295, prema tlačnom kernelu .19208425; max |A|+|P| prema izravnom lokalnom Hölderu .00348723, prema široj shell ogradi .00000279398. Max omjer tlačnog ponderiranog zbroja prema C_P Y .00159326. Max tlak covariance/gradient identitetski defekt 8.69527e−13, max Y shell defekt 4.54747e−13. Nema opaženog prekoračenja tih konačnih dijagnostičkih ograda. Ograde su jako široke; ovo ne validira globalne maksimuma ni kontinuumski vremenski broj događaja. Primjer localized±: Y=2439.581619 (fizički integrali u normaliziranim simulacijskim jedinicama), Σ K_i^(1/2)||p_i||₂=169.121603, sum normalized source kroz 8 skala=5.344509, izravni lokalni Holder zbroj=1655.900651. Nema SI kalibracije. Nema novog DNS-a, 161 arhivskih punih stanja ili novih RAW08 prozora; nisu dostupna puna CHECKPOINT37 polja iz promatranog runa pri provjeri. Nema promjene rasporeda ni umjetne PDF verzije. Sljedeći konkretni P0 cilj: na stvarnim vremenskim poljima odrediti brzinu gašenja visokofrekvencijskog repa zajedničkog izvora A_j²/2+B_j u odnosu na l_j i povezati s postojećom rekordnom cijenom, ne ponavljati statičke identitete kao dokaz globalne regularnosti.
+
+
+## 16.12.2026 — RECHARGE-CLOSURE10: kritična doza disipacije po ljusci i kvantitativni rep gustoće
+
+EGZAKTNE analitičke ograde na glatkom opadajućem neforsiranom R³ NS prefiksu; UVJETNI kriterij nastavka s eksplicitnim dokazom; NUMERIČKI samo fiksna periodička polja i stari grubi ledger. Baza 558c47da896b0078384c48d584341841bbcf1750; isti P0, bez tvrdnje bibliografske novosti. Cilj je brzina gašenja zajedničkog izvora po ljuskama. Originalni CHECKPOINT37 49744630872: smoke success, 96 failure, 128 in_progress pri provjeri. Nema novog dispatcha, ne duplicirati recovery.
+
+### 1. Nestlačivost pojačava lokalnost Poissonova tlaka
+
+Zadržavamo K_i=2^i K0, l_i=K_i^(-1), i∈Z, a_i=||grad u_i||₂ za disjunktne oštre radijalne ljuske K_i/2≤|ξ|<K_i, Σa_i²=Y. b_i=K_i^(1/2)||p_i||₂/rho_f. Za pojedini uređeni ulazni par u_a,u_b (a≤b), p_ab=rho_f ∂i∂j(-Δ)^(-1)(u_(a,i) u_(b,j)). Oba polja su solenoidalna, pa
+    -Δ p_ab=rho_f Σ_ij (∂j u_(a,i))(∂i u_(b,j)).
+Ako b−a≥3, izlazni Fourierov nosač je 3K_b/8≤|ξ|<2K_b. Parseval, Cauchy za matričnu kontrakciju i Bernstein daju
+    ||p_ab||₂/rho_f ≤ (8/3)^2 C_F K_a^(3/2)K_b^(-2) a_a a_b.
+Dodatni faktor K_a/K_b u usporedbi s prijašnjim produktnim boundom; ne tvrdi se univerzalni predznak tlaka. Za b−a≤2 ostaje prethodni bound 4C_F K_a^(1/2)K_b^(-1) a_a a_b. Zbrojem izlaznih težina K_i^(1/2), i≤b+1, obje se procjene mogu objediniti:
+    Σ_i K_i^(1/2)||P_i p_ab||₂/rho_f
+       ≤ C_0 2^(-3(b−a)/2) a_a a_b,
+    C_0=16sqrt(2) C_F/(1−2^(-1/2)).
+Uzimamo široku konstantu 16 jer 4*2^(b−a)≤16 za bliske ljuske, a (8/3)^2<16 za udaljene. C_F kao prethodno, unitarni Fourier. Nema nedopuštenih Lp oštrih projekcija.
+
+### 2. Kvantitativna repna ograda iz stvarnih ljuski
+
+Fiksiraj 1<α<2 (npr. α=3/2) i J. Definiraj težinu
+    w_i=min(1,2^(α(i−J))).
+Za j≥J je w_j=1; omjer w_j/w_i≤2^(α(j−i)_+). Koristimo prethodni dokaz S_j≤sqrt(3) C_w(A_j²/2+B_j), A_j i B_j geometrijske konvolucije a_i i b_i, njihove konstante L,H,L_p,H_p iz 558c47d. Diskretna Youngova nejednakost na sqrt(w_j) A_j, odnosno w_j B_j daje
+    Σ_j w_j A_j² ≤ L_Aα² Σ_i w_i a_i²,
+    L_Aα=L/(1−2^(-(3/2−α/2)))+H 2^(-1/4)/(1−2^(-1/4)),
+    Σ_j w_j B_j ≤ L_Bα Σ_i w_i b_i,
+    L_Bα=L_p/(1−2^(-(2−α)))+H_p 2^(-1/2)/(1−2^(-1/2)).
+Za pressure par u_a,u_b izlaz i≤b+1 ima w_i≤2^α w_b. Zadržavanjem dodatnog low-high poništenja iz odj.1 i koristeći w_b/w_a≤2^(α(b−a)), simetriju faktor ≤2 i Cauchy na sqrt(w_i)a_i:
+    Σ_i w_i b_i ≤ C_Pα Σ_i w_i a_i²,
+    C_Pα=2^(1+α) C_0/(1−2^(-(3/2−α/2))).
+Dokaz prvo na konačnim ulaznim ljuskama, zatim L4 konvergencija brzine, L2 produkata/tlaka i Fatou. Odatle
+
+    Σ_(j≥J) S_j ≤ C_α Σ_i min(1,(K_i/K_J)^α) a_i²,
+    C_α=sqrt(3) C_w(L_Aα²/2+L_Bα C_Pα).
+
+Ovo je jača lokalizacija od samog C_*Y. Spore ljuske imaju geometrijski pad s eksponentom α>1, visoke ljuske ostaju s punom težinom. Dimenzije S_j i a_i² = L³/T². Ne dokazuje brzinu gašenja visoke DISIPACIJE; daje egzaktni kernel kojim se ona prenosi u izvor gustoće.
+
+### 3. Kritična doza disipacije po pojedinoj ljusci
+
+Na [0,T), T<∞ hipotetsko maksimalno glatko vrijeme, u0 glatko opadajuće i omeđeno. Neka
+    d_i=∫_0^T a_i² dt,  ΔE_i=rho_f ν d_i,  q_i=K_i d_i/ν=K_i ΔE_i/(rho_f ν²).
+Iz ukupnog E′=−rho_f νY slijedi Σ d_i≤E_phys(0)/(rho_f ν). ΔE_i je stvarna disjunktna viskozno disipirana energija, NE neto transfer ni ugniježđeni rep. q_i bezdimenzijski.
+
+U prethodnoj varijacijskoj ogradi po jednoj skali l_J² (sqrt κ_J)'_+ ≤sqrt(rho_f) S_J/2 primijeni novi rep:
+    sup_(t<T) l_J sqrt(κ_J(t))/(sqrt(rho_f)ν)
+       ≤ l_J sqrt(κ_J(0))/(sqrt(rho_f)ν)
+           + (C_α/(2ν)) K_J Σ_i w_i d_i.
+Identitet težina za i≥J: K_J w_i/K_i=2^(-(i−J)); za i<J: 2^(-(α−1)(J−i)). Ako Qcrit=limsup_(i→∞) q_i<∞, zbroj na i≥I omeđuje (Qcrit+ε)L_q, L_q=2+2^(-(α−1))/(1−2^(-(α−1))). Dio i<I teži nuli kao K_J^(1−α) jer Σ_i d_i<∞ i K_i≤K_I. Početni član teži nuli jer u0 omeđen. Dakle
+
+    limsup_(J→∞) sup_(t<T) l_J² κ_J(t)/(rho_f ν²)
+       ≤ (C_α L_q Qcrit/2)².
+
+U posebnom slučaju q_i→0, slijedi uniformno nestajanje kritične relativne gustoće. Ovo je kontrola svih prethodno razmatranih obnova na jednoj putanji, bez zbrajanja iste energije preko skala.
+
+### 4. Izravna veza s nastavkom glatkog rješenja, ne samo kriterij bez dokaza
+
+Prethodna Besselova relacija 06896b9 daje m_l≤κ_l+C_2 m_(2l), C_2=(8log2−4)^3<4, za m_l=max phi_l*e i e=rho_f|u|²/2. U kritičnim gustoćnim jedinicama a_J^dens=l_J² m_J/(rho_f ν²), z_J^dens=l_J² κ_J/(rho_f ν²):
+    a_J^dens≤z_J^dens+(C_2/4) a_(J−1)^dens.
+Za fiksnu nisku skalu sup a_J^dens konačan iz m_l≤E_phys(0)/l³. Iteracijom i geometrijskim zbrojem
+    limsup_J sup_(t<T) a_J^dens ≤ (C_α L_q Qcrit/2)²/(1−C_2/4).
+Posebno q_i→0 implicira uniformno nestajanje ukupne kritične gustoće. Nije potrebno postulirati monotono smirivanje.
+
+Dokaz da je dovoljno malo uniformno kritično m_l doista kriterij nastavka: pretpostavimo suprotno konačan H1 slom. Tada ||u||∞ mora biti neomeđen (ako je omeđen, enstrofijska bilanca P≤||u||∞ sqrt(YX), Young i Gronwall daju omeđen H1 i standardni nastavak glatkog rješenja). Odaberi vremena t_n<T prvog dosega sve većih rekorda U_n=||u(t_n)||∞, tako da ||u||∞≤U_n na cijelom prethodnom intervalu. Na [t0,t_n], t0=t_n−γν/U_n²≥0 za velike n. Blaga NS formula s konvektivnim izvorom P(u·grad u) daje za τ>0
+    ||grad u(t0+τ)||∞ ≤ C_h U_n/sqrt(ντ)
+      + C_k ∫_0^τ ||u||∞ ||grad u(t0+s)||∞/sqrt(ν(τ−s)) ds.
+Konstante univerzalne: ∇ e^(νtΔ) P ima L1 kernel ≤C_k/sqrt(νt) jer P=I+∂i∂j(-Δ)^(-1) i ∫_(νt)^∞ ||∂³ G_s||1 ds≤C/sqrt(νt). Nema L∞ omeđenosti samog Leray operatora. Za M(τ)=sup_(0<s≤τ) sqrt(νs)||grad u(t0+s)||∞ dobiva se
+    M(τ)≤C_h U_n + π C_k U_n sqrt(τ/ν) M(τ).
+Odaberi γ>0 s π C_k sqrtγ≤1/2. Pri t_n:
+    ||grad u(t_n)||∞ ≤ C_G U_n²/ν, C_G=2C_h/sqrtγ.
+Na točki maksimuma (ili proizvoljno blizu maksimuma uz manji radijus) tada |u|≥U_n/2 na kugli radijusa r_n=ν/(2C_G U_n). Glatko opadanje daje dosegnut maksimum. Odaberi dyadičku l_J s r_n/(2sqrt3)<l_J≤r_n/sqrt3; cijela tent potpora je unutar kugle. Slijedi
+    m_(l_J)(t_n)≥rho_f U_n²/8,
+    l_J² m_(l_J)(t_n)/(rho_f ν²) ≥ c_rec=1/(384 C_G²)>0.
+Kako U_n→∞, J→∞. Kontradikcija s uniformno malom kritičnom gustoćom. Dakle dovoljan kriterij je
+    limsup_(i→∞) K_i ΔE_i/(rho_f ν²)
+       < 2 sqrt((1−C_2/4)c_rec)/(C_α L_q).
+Posebno vrijedi ako ΔE_i=o(rho_f ν²/K_i). Obrnuto, hipotetski konačni slom nužno zahtijeva limsup kritične doze ≥pozitivan univerzalni prag. Ovaj dokaz je uvjetni, ne izvodi q_i→0 iz konačnog ΣΔE_i. Geometrijski niz ΔE_i=c rho_f ν²/K_i ima konačan ukupni budžet uz q_i=c. To je skalarni protuprimjer zaključku iz same energije, ne NS putanja. Pravi preostali P0 zadatak: na jednoj proizvoljnoj R³ putanji kontrolirati q_i, odnosno pokazati dodatnu nelinearnu zabranu održavanja kritične doze u beskonačnom repu. Nije zatvoren globalni dokaz niti dokazana nesumabilna cijena.
+
+### 5. Stvarno izveden audit
+
+Lokalni /mnt/data/drnas_shell_dose/audit.py SHA256 c776223a79608ac56e2c9df4f8fc9e2c45ec3c268696205635acf56646bbdf22, audit.json SHA256 439ffd5944117c101b3e1364591932cbed844056463bb7d9615cd6098b76f6e3. Ponovno generirani isti TG i localized curl ± polinomi na 48³ (ulazni kubični band≤8, produkt≤16), periodički fizički integrali u normaliziranim simulacijskim jedinicama; ne nova vremenska evolucija. Isti 24 prethodna uzorkovana centra/scale iz multiscale_audit.json, provjeren njegov SHA u izlazu. Dva odvojena nisko-visoka para (a=1,b=4) localized±, zapravo jedna geometrija i obrat znaka, ne neovisni slučajevi; tlak iz tensor Poissonova operatora i iz derivacija gradijenata nezavisno rekonstruiran. Max L2 defekt 1.47145e−18, ||p_ab||₂=.0008937985, gornja ograda .039597495, omjer .0225721. 24 ponderirane repne usporedbe α=1.5, max omjer uzorkovanog izvora prema široj ogradi 5.61992e−9, max ponderirani pressure/Besov omjer .000202921. Nema uzorkovanih prekoračenja, ali ograde su vrlo široke; nisu intervalno certificirani maksimumi, nisu R³ numerički test ni provjera kriterija u beskonačnom repu. U periodičkom normaliziranom dokazu korišten C_F,T=sqrt(27/(2π)^3) za K_i≥1 i nulti mod nula; nije korištena R³ konstanta. Primjer točno jedne široke odvojene ljuske nije dokaz analitičkog poništenja; dokaz je odj.1.
+
+Stari hold72 ledger iz 6.49R ZIP (CRC OK, SHA256 zabilježen u audit.json): 41/161 arhivskih čvorova, ν=.0025, prostorne sredine pretvorene množenjem (2π)^3 u integrale, rho_f=1 samo simulacijska normalizacija. ΔE integrirani po pojasevima [0,2),[2,4),[4,8),[8,∞) redom 2.559701332,2.553122058,.640546522,.100710995. Za potpune pojedinačne ljuske [2,4),[4,8) q_i (K_i=4,8) ≈1.633998e6,.8198995e6; zadnji agregat NIJE jedna ljuska i nema njegovog gornjeg K, ne tvrditi asimptotski trend niti usporedbu s neizračunatim R³ pragom. Ukupni stari fizički integral gubitka 5.854081013, globalni rezidual sredina −4.27477e−10. Nema novih RAW08 prozora ili kontinuumskih certifikata. Puna vremenska CHECKPOINT37 polja nisu dostupna ovom auditu. Nema nove kampanje, PDF verzije ili promjene rasporeda. Sljedeći konkretni P0 cilj: na punoj postojećoj vremenskoj arhivi izračunati disjunktne ljuskaste doze q_i i iz potpisanog operatora pokušati dokazati njihov asimptotski pad na jednoj putanji; ne zamijeniti to konačnom numeričkom mrežom. R³ OPEN.
