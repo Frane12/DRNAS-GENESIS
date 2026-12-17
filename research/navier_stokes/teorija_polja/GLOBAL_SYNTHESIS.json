@@ -4173,6 +4173,35 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MIXED-HELICITY-RADIAL-SPAN-ARCHIVE.md",
       "claim": "Targeted three correlated T3 TG growing-rep replays and one independent diagnostic replay; omitted low donor cross term 64.66–65.39% of full signed Gaussian work; span 2–4 dominates only mid; exact identities to 5.56e-17, max integral balance residual 2.14e-5. Three finite-K sampled RAW08 maxima .2022–.2043 exceed conditional .11633; no R3 certification."
+    },
+    {
+      "id": "P0_YOYO_ADVECTIVE_MEDIATOR_STRAIN",
+      "level": "EGZAKTNO",
+      "depends": [
+        "NS",
+        "ENERGY"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MIXED-HELICITY-RADIAL-SPAN-ARCHIVE.md",
+      "claim": "Section 8: pure low advection has zero total work on high c; exact signed Gaussian increment identity; |M|<=min(5 A F_c, 2.5 A Y_c/K², 2.5 A Q_c/Q²), A=low strain op norm."
+    },
+    {
+      "id": "P0_YOYO_DONOR_ONLY_OBSTRUCTION",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_YOYO_ADVECTIVE_MEDIATOR_STRAIN"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MIXED-HELICITY-RADIAL-SPAN-ARCHIVE.md",
+      "claim": "Exact smooth periodic 2D3C shear can produce either sign of Gaussian cross flux with zero net low-to-high donation. Localized solenoidal wave packets disprove data-uniform |Pi_cross|<=C|D| at fixed initial energy on R3, not fixed-data blowup."
+    },
+    {
+      "id": "P0_YOYO_ADVECTIVE_MEDIATOR_ARCHIVE",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_YOYO_ADVECTIVE_MEDIATOR_STRAIN",
+        "P0_YOYO_DONOR_ONLY_OBSTRUCTION"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MIXED-HELICITY-RADIAL-SPAN-ARCHIVE.md",
+      "claim": "54 correlated static shear checks, 24 correlated old N40 checkpoint split panels, exact identities to 5.3e-15 / 3.5e-18. Time replay reintegrated, not new DNS. T3 diagnostics only."
     }
   ],
   "priority": [
@@ -6468,6 +6497,21 @@
       "older_18_windows": "not verified",
       "core": "NOT_RUN: no native dispatch exposed",
       "next": "joint signed donor/mid work at higher K on genuine late records; prioritize reuse of 64/96/128 full fields and their run linkage"
+    }
+  },
+  "mediator_followup_2026_12_17": {
+    "source_commit": "622bc99f73aceb7442d0c563a10417331702cceb",
+    "synthesis": "Donor stock balance controls net energy transfer, but skew low advection can move high energy in frequency with zero donation. Separate signed mediator (strain correlation), true intercomponent donation, and internal flux; conditional viscous absorption only once.",
+    "validation": "54 static exact-shear checks and 24 old N40 panels; no new DNS; parallel adverse replay used without recounting.",
+    "missing": "Time-integrated mediator on genuinely adverse late records and fixed-path scale-uniform signed bound. R3 OPEN.",
+    "checkpoint": {
+      "base_head": "503c3e3ac4b480998bb93e01ef23aa28ccd9015c",
+      "old_18_windows": "not verified",
+      "code_sha256": [
+        "f9fe09d45a24816c40f2750b44cf93c2e85eb605ef1f2e9426eeb8ead6ac5749",
+        "35d7244c3c50b4b0c585e6f88a3bb08ae92e3c6d41d9157fb3bbe64baf95e9da"
+      ],
+      "next": "time-resolved signed mediator on available adverse fields; no duplicate trajectory replay without need"
     }
   }
 }
