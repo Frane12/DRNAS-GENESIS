@@ -3880,6 +3880,70 @@
       "depends": [],
       "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-SIGNED-NEAR-REDUCTION17.md",
       "claim": "Parallel main 5c7dbbf: direct W memory pays parent endpoint by rho=.0625 and remote contribution o(1) for one fixed trajectory on critical windows; sufficient remaining signed near-band normalized memory limsup <.0538330272156707. No universal near bound; fixed-donor exact shear passes asymptotic test. Independent proof route from material compression."
+    },
+    {
+      "id": "P0_YOYO_RAW08_DIRECT_RESTART18",
+      "level": "UVJETNO",
+      "depends": [
+        "P0_YOYO_RAW08_SIGNED_NEAR_REDUCTION17"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-DIRECT-RESTART18.md",
+      "claim": "Direct F restart contraction replaces prior conservative near margin .053833 by sufficient limsup N_K<3/16; does not imply old S_K condition. Conditional tail-pool continuation only."
+    },
+    {
+      "id": "P0_YOYO_RAW08_SIGNED_RESERVE19",
+      "level": "UVJETNO",
+      "depends": [
+        "P0_YOYO_RAW08_DIRECT_RESTART18"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-SIGNED-STRESS-RESERVE19.md",
+      "claim": "Exact effective work J_near-nu R=H/(4nu)-nu G. limsup C_K<3/16 suffices through direct restart; same viscous reserve, no duplicate loss."
+    },
+    {
+      "id": "P0_YOYO_RAW08_PHASE_RESIDUAL20",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_YOYO_RAW08_SIGNED_RESERVE19"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-G-DYNAMICAL-RESIDUAL20.md",
+      "claim": "Mode angular terms cancel in effective work; endpoint mismatch lower action retains vector far forcing. No phase-only dissipation."
+    },
+    {
+      "id": "P0_YOYO_RAW08_TORQUE21",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_YOYO_RAW08_PHASE_RESIDUAL20"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-ALIGNMENT-TORQUE21.md",
+      "claim": "Actual normalized Fourier alignment and radial log gain equations; self-alignment nonnegative, torque signed, no angular decay law."
+    },
+    {
+      "id": "P0_YOYO_RAW08_PHASE_CONTROL22",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_YOYO_RAW08_TORQUE21"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-RICCATI-PHASE-CONTROL22.md",
+      "claim": "Completed radial p>gamma excursion requires integrated q_perp^2+R_t >= gamma^2 duration. Exact periodic phase fixture refutes pointwise monotone p; no fixed-data lifetime bound."
+    },
+    {
+      "id": "P0_REV3_YOYO_RELATIVE_ABSOLUTE_RENEWAL",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_YOYO_RAW08_DIRECT_RESTART18"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-ADAPTIVE-SPECTRAL-SHIFT.md",
+      "claim": "F=qB endpoint identity. If q(s)<=rho, q(t)>=r and F(t)<=F(s), parent net deficit >=(1-rho/r)B(s); parent deficit can be signed transfer not physical dissipation. Absolute growth is distinct."
+    },
+    {
+      "id": "P0_REV3_YOYO_NEAR_RESERVE_REPLAY",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_YOYO_RAW08_SIGNED_RESERVE19",
+        "P0_REV3_YOYO_RELATIVE_ABSOLUTE_RENEWAL"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-ADAPTIVE-SPECTRAL-SHIFT.md",
+      "claim": "8 local T3 Fourier-Galerkin related runs, 758 rows, 46337 overlapping eligible sampled pairs. N56 strong K=2 q crosses .25 while F declines; preloaded q, not complete rho->r. N40 near-only proxy exceeds .1875 at both dt, N48/56 below; effective C all below at finite K. No continuous or R3 certificate."
     }
   ],
   "priority": [
@@ -5209,6 +5273,43 @@
       "local_script_sha256": "d3d89938d25ea3540b2ac8680545267314c43fd4522767943047dd399e570fca",
       "local_json_sha256": "526d64599d40fad39eca4666f0fa50839235caa9f75256b80c961761f19d169b",
       "global_R3": "OPEN"
+    },
+    "rev3_yoyo_near_replay_20261217": {
+      "source_main": "6c8b775c93941b0d8810cb3aeceb5ec81d54fa4b",
+      "source_commit": "6c8b775c93941b0d8810cb3aeceb5ec81d54fa4b",
+      "runs": 8,
+      "samples": 758,
+      "overlapping_sampled_pairs": 46337,
+      "grids": [
+        32,
+        40,
+        48,
+        56
+      ],
+      "dt": [
+        0.01,
+        0.02
+      ],
+      "nu": [
+        0.02,
+        0.04
+      ],
+      "max_square_defect": 2.6645352591003757e-15,
+      "max_split_defect": 9.020562075079397e-17,
+      "max_energy_time_defect": 0.00000241383445083454,
+      "max_sampled_S": 0.09665699534106015,
+      "N56_strong": {
+        "qmax": 0.252765259819772,
+        "N_K": 0.1831132694464404,
+        "C_K": 0.08875845302707754,
+        "global_energy_loss": 0.12171988922707233
+      },
+      "source_archive_sha256": "5d687b896e78e74bf3e070567d80acad999e0d87580762c772968b1c9f5e725e",
+      "local_script_sha256": "6be19ed317b2abff42be064f9692c5f92b71c907eb70d0b2452cccdd694aa184",
+      "local_N56_json_sha256": "306f9e2b764c8b4c57f5342861333d06e18fb22e13df0436451e9b6ce447cbf5",
+      "unverified_RAW08_interior_windows": 18,
+      "scope": "sampled T3 Galerkin replay, no full rho->r transition, no certified spatial limit",
+      "global_R3": "OPEN"
     }
   },
   "minimal_core_637R": {
@@ -5792,5 +5893,12 @@
     "new_exact": "int C² da <= dt DeltaE/(3nu)",
     "spectral": "signed near-band RAW08 margin conditional; no material implication",
     "open": "Scale-uniform temporal relation linking true record renewal to non-summable compression or directly to signed near-band memory."
+  },
+  "minimal_core_rev3_27": {
+    "single_energy": "E'=-nu Y once; material K'=Jp+V-D and spectral signed transfer distinct",
+    "spectral": "Direct restart18 + effective signed reserve19; threshold C_K<3/16 conditional, old S_K unchanged",
+    "kinematic": "q rise may result from B drain instead of F growth; normal compression action separate",
+    "new_numerical": "N56 strong finite-scale q crossing while F decreases; near-only threshold classification sensitive to spatial refinement",
+    "missing": "Full late critical windows, uniform fixed-data signed effective source or non-summable cost, same-trajectory material bridge; R3 OPEN"
   }
 }
