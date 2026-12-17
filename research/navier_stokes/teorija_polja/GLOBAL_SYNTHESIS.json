@@ -3963,6 +3963,25 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-REV3-28-BAND-COMPRESSION.md",
       "claim": "3 related full nonlinear T3 Galerkin restarts 2.4->2.8 from verified archived checkpoints; 43 rows, N32 dt .02/.01 and N40 .02, A6 nu.02. Q2 high-compression action/cap .2167–.2239, 93–100/4096 labels double gradient while material K and cut4 F decrease. Max time energy defect 1.14e-6, log defect .00538 -> .00134 at N32 dt/2. Spatial gradient maxima unresolved, no full RAW08 upcrossing, no R3 certificate."
+    },
+    {
+      "id": "P0_REV3_YOYO_FULL_LOG_DEFORMATION_ACTION",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_REV3_YOYO_HIGH_BAND_COMPRESSION_ACTION"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-REV3-29-FULL-DEFORMATION-ACTION.md",
+      "claim": "Relative flow derivative A starts at Id, det A=1. Ordered log singular values l satisfy l_i'=e_i^T S e_i a.e. in a full-flow left singular frame; integral sum l_i² <= |I| (E(s)-E(t))/(2nu). Signed low-frame-subtracted vector obeys same high-band budget; condition number and disjoint-window bounds follow. Critical label volume K^-3 still permits summable cost. No spectral-to-volume implication."
+    },
+    {
+      "id": "P0_REV3_YOYO_FULL_LOG_DEFORMATION_RESTART",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_REV3_YOYO_FULL_LOG_DEFORMATION_ACTION",
+        "P0_REV3_YOYO_HIGH_BAND_COMPRESSION_RESTART"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-REV3-29-FULL-DEFORMATION-ACTION.md",
+      "claim": "4 related T3 full nonlinear Galerkin restarts 2.8->3.2 from REV3.28 checkpoints, N32/N40 dt .02/.01, N40 same starting field; 64 sampled rows, 4096 labels. Endpoint mean sum log² / global cap .8889–.9022; N40 dt half delta 5.92e-8, max energy residual 9.38e-7. Sampled max log threshold ln2 on 266/4096 N40 labels; cut4 F and q decline. Not a continuum certificate, no new complete RAW08 upcrossing, no frame-split numerical evaluation."
     }
   ],
   "priority": [
@@ -5360,6 +5379,40 @@
       "unverified_RAW08_interior_windows": 18,
       "scope": "sampled T3 Galerkin; no complete transition",
       "global_R3": "OPEN"
+    },
+    "rev3_yoyo_full_deformation_20261217": {
+      "source_commit": "c654ef5079b0047f9c13f01fa5d5c9d080593fc1",
+      "source_main": "df7316192ae0f96e5df1e5ce3108ac40d4491927",
+      "prior_zip_sha256": "bacd086e16fbbb1b09a39bc2e1a603b2e428b72b2ea897b471db983de76acede",
+      "runs": [
+        [
+          32,
+          0.02
+        ],
+        [
+          32,
+          0.01
+        ],
+        [
+          40,
+          0.02
+        ],
+        [
+          40,
+          0.01
+        ]
+      ],
+      "start": 2.8,
+      "end": 3.2,
+      "rows": 64,
+      "nu": 0.02,
+      "A": 6,
+      "labels": 4096,
+      "action_ratio_max": 0.9021267437075002,
+      "max_energy_res": 9.371233083803332e-7,
+      "unverified_RAW08_interior_windows": 18,
+      "scope": "sampled periodic Galerkin, no full transition or spatial certificate",
+      "global_R3": "OPEN"
     }
   },
   "minimal_core_637R": {
@@ -5958,5 +6011,11 @@
     "parallel": "RAW08 double-memory commutators and high acceleration action from main 52043e9 remain conditional",
     "missing": "actual full-record critical windows, scale-uniform relation to signed near memory; shrinking volume can be summable",
     "global_R3": "OPEN"
+  },
+  "minimal_core_rev3_29": {
+    "source_commit": "c654ef5079b0047f9c13f01fa5d5c9d080593fc1",
+    "kinematic": "Marker-independent log singular values and same-frame high-band dissipation action; disjoint-window price is not an extra sink.",
+    "new_numerical": "N40 refined same-checkpoint deformation action near 89% of cap; continued marker growth while F declines.",
+    "missing": "Necessary spectral-to-volume lower bound or uniform signed effective intermediate-band work. No nonsummable price proved; R3 OPEN."
   }
 }
