@@ -1,0 +1,23 @@
+# DRNAS YO-YO — full NS dynamical residual G / phase-amplitude split 20
+17 Dec 2026. Targeted continuation of SIGNED-STRESS-RESERVE19 (cfd9818b3ab4da0ff729edfade493fa9a66b00e5), DIRECT-RESTART18 and SIGNED-NEAR-REDUCTION17. Same frozen W, K, Q, rho, B*, alpha=2nu K² and eligible windows. No new DNS or proof admission.
+
+## Exact on smooth R3 prefix
+Write U=uhat(xi,t), r=|xi|, m=W/(r²-K²) on r>K, zero otherwise; near acceleration n=-P div(b tensor b), b=P_{>=Q}u, and far acceleration f=N(u)-n. All hats are Fourier coefficients, with unitary transform. Full NS gives U'= -nu r² U + nhat + fhat. From 19:
+    4nu² G = integral m |U' - beta U - fhat|² dxi, beta=nu(r²-2K²).
+This is an exact dynamical mismatch, not an independent sink. On U!=0 write a=|U|, e=U/a, real inner product (complex C³ viewed as real R⁶). Then (e,e')=0, f_parallel=(e,fhat), f_perp=fhat-f_parallel e.
+    4nu² G = integral m [(a'-beta a-f_parallel)²+|a e'-f_perp|²] dxi.
+At U=0 use the original unsplit expression m|nhat|² (no division); include its contribution separately if the zero set has positive measure. Modewise a e'-f_perp = n_perp exactly. The angular term contains complex phase and polarization change, not the physical-space vorticity coherence observable. Also, the identical angular term integral m|n_perp|²/(4nu) in H/(4nu) cancels it in nu G. Thus phase rotation cannot by itself create extra physical dissipation; it only changes amplitude transfer via the coupled nonlinear dynamics. At U=0 the H and G contributions cancel as well. Radial effective work on U!=0 equals W a n_parallel -nu(r²-K²)W a². Galilean phases and far advection must not be interpreted as intrinsic decorrelation.
+
+## Exact lower action by endpoint mismatch
+For I=[s,t], Delta=t-s>0, write d=U(t)-exp(beta Delta)U(s)-integral_s^t exp(beta(t-v)) fhat(v)dv. Variation of constants for U'-beta U-fhat and weighted Cauchy with heat kernel w(v)=exp(-alpha(t-v)) imply
+    integral_s^t w(v) nu G(v)dv >= (1/(4nu)) integral_{r>K} m |d|² / L_r dxi,
+    L_r=integral_0^Delta exp((2beta+alpha)y)dy
+       = (exp(2nu(r²-K²)Delta)-1)/(2nu(r²-K²)).
+Apply modewise first, then Tonelli; sufficient smoothness ensures left side defined. For high r use backward form dividing numerator and denominator by exp(2beta Delta) to avoid numerical overflow. Units: beta,alpha 1/time; L_r time; d units of U; weighted action and RHS energy. For a finite Fourier Galerkin replay this is a directly computable lower bound given endpoints plus full time history of fhat, not a DNS result. The estimate can be inserted once into 19's signed effective source cap, keeping same eligible windows; it does not prove a uniform positive lower fraction of H. In particular far-work o(1) from 17 is only scalar radial work control, not a norm estimate for fhat_perp. Dropping far forcing from this lower bound without a norm estimate is invalid. No link to material signed pressure or B_hi asserted.
+
+## Executed independent finite checks and exact T3 adverse control
+Local Python Fraction seed171220: 10000 real-six-component vectors, rational U,U',f,nu,r²,K². 10000 exact decompositions and angular cancellation checks, zero failures. Reproduce by drawing components randint(-9,9)/7, /11, /13 for U,U',f respectively, nu=randint(1,9)/5, K²=randint(1,7), r²=K²+randint(1,40)/4. W=min(1,(r²-K²)/(3K²)); n=U'+nu r²U-f, g=U'-beta U-f. Check g²-(U.g)²/U²>=0, W U.n-nu(r²-K²)W U² = m[n²-g²]/(4nu), and g²-(U.g)²/U²=n²-(U.n)²/U². This tests algebra only.
+Exact full NS on normalized (2pi)^3: u=(c,a(t)cos(k(x-ct)),a(t)sin(k(x-ct))), a(t)=a0 exp(-nu k²t), pressure constant. All nonlinear acceleration is far uniform advection for Q<=K/2, k>K: near self-advection zero. Full nonlinear acceleration -c partial_x u purely angular; J_W=0. At t=0 choose k=3,K=2,a0=2,nu=1/5,c=7/3. Exact Fraction values W=5/12, R=25/3, H_full=49/3, G_full=1325/12, G_near=25/3, H_full/(4nu)-nu G_full=-5/3=-nu R. Thus full angular mismatch can be arbitrarily inflated by a constant mean drift with no change in intrinsic decay. This is a periodic Galilean control, not finite-energy R3 or a new numerical trajectory. It justifies preserving near/far split and angular cancellation; does not disprove material decoherence effects.
+
+## Remaining obligation
+No new full-state time series, DNS, N/dt convergence or CORE dispatch (NOT_RUN). HEAD checked against 19; not a new archive audit or exhaustive novelty search. No ledger/index changes. Next: use actual near radial source n_parallel, which alone changes F, and bound its signed weighted action on late-record windows, or estimate endpoint mismatch with far forcing retained. Angular mismatch alone cannot close P0. R3 OPEN.
