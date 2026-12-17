@@ -4019,6 +4019,33 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-REV3-30-FRAME-ACTION-GAP.md",
       "claim": "Overlapping time-window E losses telescope with intersection subtracted. N40 sample union .04342913, individual sum .04719303, intersection .00376390. Not additional dissipation or nonsummable price."
+    },
+    {
+      "id": "P0_REV3_YOYO_CRITICAL_HEADROOM",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_REV3_YOYO_ADVERSE_TG_UPCROSSINGS"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-REV3-30-FRAME-ACTION-GAP.md",
+      "claim": "At fixed sharp r a new prefix record requires and is equivalent (existential r) to signed net work exceeding nonnegative initial headroom. Finite Galerkin active-radius right derivative is maximum active signed net work times r/nu²; no general continuum derivative asserted."
+    },
+    {
+      "id": "P0_REV3_YOYO_PHASE_REVERSAL",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_REV3_YOYO_CRITICAL_HEADROOM"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-REV3-30-FRAME-ACTION-GAP.md",
+      "claim": "T3 normalized explicit solenoidal z-dependent u=(sin y,.1 cos z,cos x+3 cos(x-y)). Active radius sqrt2, J=3/4,D=9; M increases locally when nu<1/12 despite global energy loss. Reversal leaves all spectral energies unchanged but flips J. Refutes universal M monotonicity on T3 only."
+    },
+    {
+      "id": "P0_REV3_YOYO_PHASE_REVERSAL_RUNS",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_REV3_YOYO_PHASE_REVERSAL"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-REV3-30-FRAME-ACTION-GAP.md",
+      "claim": "Five full nonlinear T3 Galerkin runs to .5, N24/32 dt .02/.01: low nu positive peak M/M0=1.10083452313; reversed final .86117098, high nu final .90317047. Fine positive energy residual 5.12e-8. No eightfold record, R3 proof or universal lifetime."
     }
   ],
   "priority": [
@@ -5532,6 +5559,48 @@
       "scope": "T3 normalized; not independent trials or continuum certificate; no label convergence",
       "global_R3": "OPEN",
       "next": "Actual factor-eight first-record histories: annular action/residence and signed disjoint cost."
+    },
+    "rev3_yoyo_phase_reversal_20261217": {
+      "source_commit": "46c0a795341308fbe6c681b647f8bb3135585380",
+      "runs": [
+        [
+          24,
+          0.02,
+          0.0025,
+          1
+        ],
+        [
+          32,
+          0.02,
+          0.0025,
+          1
+        ],
+        [
+          32,
+          0.01,
+          0.0025,
+          1
+        ],
+        [
+          32,
+          0.01,
+          0.0025,
+          -1
+        ],
+        [
+          32,
+          0.01,
+          0.1,
+          1
+        ]
+      ],
+      "T": 0.5,
+      "peak_positive": 1.1008345231307444,
+      "final_reverse": 0.86117098,
+      "final_high_nu": 0.90317047,
+      "energy_res_positive_fine": 5.1155120851104074e-8,
+      "scope": "T3 normalized; not interval certified",
+      "global_R3": "OPEN"
     }
   },
   "minimal_core_637R": {
