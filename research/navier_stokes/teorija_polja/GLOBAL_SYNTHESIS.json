@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_main": "caef79d3b6e30e1036340f7515726f23dddbd515",
+  "source_main": "1bea50093f6350553938cb79ba2fa55f3cf056ba",
   "scope": "Dependency inventory, not proof admission; distinct proof routes are not a proof by conjunction",
   "nodes": [
     {
@@ -3982,6 +3982,25 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-REV3-29-FULL-DEFORMATION-ACTION.md",
       "claim": "4 related T3 full nonlinear Galerkin restarts 2.8->3.2 from REV3.28 checkpoints, N32/N40 dt .02/.01, N40 same starting field; 64 sampled rows, 4096 labels. Endpoint mean sum log² / global cap .8889–.9022; N40 dt half delta 5.92e-8, max energy residual 9.38e-7. Sampled max log threshold ln2 on 266/4096 N40 labels; cut4 F and q decline. Not a continuum certificate, no new complete RAW08 upcrossing, no frame-split numerical evaluation."
+    },
+    {
+      "id": "P0_REV3_YOYO_FRAME_ACTION_GAP",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_REV3_YOYO_FULL_LOG_DEFORMATION_ACTION"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-REV3-30-FRAME-ACTION-GAP.md",
+      "claim": "Exact nonnegative gap of high-band log deformation action: delta D_b/(2nu) - integral |H|² = delta integral offdiag(M_b)² + delta integral |diag(M_b)-H/delta|², same actual singular frame and measure-preserving flow. Both terms are subdivisions of the same high-band budget; critical NS scaling remains summable-compatible."
+    },
+    {
+      "id": "P0_REV3_YOYO_FRAME_ACTION_RESTART",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_REV3_YOYO_FRAME_ACTION_GAP",
+        "P0_REV3_YOYO_FULL_LOG_DEFORMATION_RESTART"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-REV3-30-FRAME-ACTION-GAP.md",
+      "claim": "3 related T3 N40 same checkpoint restarts 3.2->3.4, dt=.02,.01,.005. Fine sampled action 90.3528% of label cap, offdiag 9.1773%, temporal variance .46994%; independent log endpoint RMS 3.61e-6, energy residual 5.42e-9; disjoint signed shell ledger and near reserve measured, no complete upcrossing, no spatial/continuum certificate."
     }
   ],
   "priority": [
@@ -5413,6 +5432,48 @@
       "unverified_RAW08_interior_windows": 18,
       "scope": "sampled periodic Galerkin, no full transition or spatial certificate",
       "global_R3": "OPEN"
+    },
+    "rev3_yoyo_frame_action_20261217": {
+      "source_commit": "1bea50093f6350553938cb79ba2fa55f3cf056ba",
+      "source_main": "3d0af08d24c8f37a0e90f62d694314303a74fb1a",
+      "prior_zip_sha256": "8fc2dc4e38fb9daae11ef2ecfb757e81a3449f825ae474572d09ba4a879ba0f9",
+      "runs": [
+        [
+          40,
+          0.02
+        ],
+        [
+          40,
+          0.01
+        ],
+        [
+          40,
+          0.005
+        ]
+      ],
+      "start": 3.2,
+      "end": 3.4,
+      "rows": 73,
+      "labels": 4096,
+      "nu": 0.02,
+      "Q": 2,
+      "K": 4,
+      "finest_log_rms_defect": 0.000003613025643617131,
+      "finest_energy_res": 5.422346124189792e-9,
+      "finest_shell_res": 5.397320436070774e-9,
+      "finest_label_cap": 0.04524006360483351,
+      "finest_global_cap": 0.045212287255220356,
+      "finest_action": 0.0408756553844526,
+      "finest_offdiag": 0.004151805330390741,
+      "finest_variance": 0.00021260288999019953,
+      "sampled_pairs": 1085,
+      "complete_upcrossings": 0,
+      "unverified_RAW08_interior_windows": 18,
+      "scope": "sampled T3 normalized, late decay control; no new spatial convergence or R3 proof",
+      "parallel_record_commit": "3d0af08d24c8f37a0e90f62d694314303a74fb1a",
+      "new_CI_run": 50025092487,
+      "new_CI_status": "2 success, 1 active at audit",
+      "global_R3": "OPEN"
     }
   },
   "minimal_core_637R": {
@@ -6017,5 +6078,11 @@
     "kinematic": "Marker-independent log singular values and same-frame high-band dissipation action; disjoint-window price is not an extra sink.",
     "new_numerical": "N40 refined same-checkpoint deformation action near 89% of cap; continued marker growth while F declines.",
     "missing": "Necessary spectral-to-volume lower bound or uniform signed effective intermediate-band work. No nonsummable price proved; R3 OPEN."
+  },
+  "minimal_core_rev3_30": {
+    "source_commit": "1bea50093f6350553938cb79ba2fa55f3cf056ba",
+    "kinematic": "Exact partition of high-band action cap into integrated signed diagonal stretch squared, frame offdiagonal action and temporal variance; no extra physical sink.",
+    "parallel": "Record31 localizes positive signed renewal and minimum physical price on disjoint first-hit intervals; summability obstruction persists.",
+    "missing": "Necessary lower volume or nonsummable price on one trajectory, or uniform signed effective intermediate-band work. Prioritize actual adverse late first-hit fields, not another decay-only test."
   }
 }
