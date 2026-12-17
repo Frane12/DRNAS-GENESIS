@@ -4114,6 +4114,35 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CRITICAL-DISSIPATION41.md",
       "claim": "Archived T3 mean diagnostics: 4 TG paths, 8 matching sampled RAW08 brackets, 9823 discrete K4 pairs, one pairwise ledger; convergence limits and no R3 certification."
+    },
+    {
+      "id": "P0_YOYO_MIXED_HELICITY_RESERVE",
+      "level": "UVJETNO",
+      "depends": [
+        "NS",
+        "ENERGY"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MIXED-HELICITY-RADIAL-SPAN-ARCHIVE.md",
+      "claim": "Exact R3 bound on mixed-helicity internal Gaussian flux; simultaneous same/mixed absorption only if sum of ratios fits one band reserve. Universal small signed remainder OPEN."
+    },
+    {
+      "id": "P0_YOYO_RADIAL_SPAN_DECOMPOSITION",
+      "level": "EGZAKTNO",
+      "depends": [
+        "NS"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MIXED-HELICITY-RADIAL-SPAN-ARCHIVE.md",
+      "claim": "Inclusion-exclusion of Gaussian cubic flux over fixed consecutive bands isolates triads by their minimum and maximum band index, without double counting."
+    },
+    {
+      "id": "P0_YOYO_RADIAL_SPAN_ARCHIVE",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_YOYO_RADIAL_SPAN_DECOMPOSITION",
+        "P0_YOYO_MIXED_HELICITY_RESERVE"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MIXED-HELICITY-RADIAL-SPAN-ARCHIVE.md",
+      "claim": "Four correlated archived N40 T3 snapshots, 24 filter panels/172 internal band checks and 8 span panels; cross-band signed share 97.6589–99.8726%, spans 2–4 dominant for K4,d=.25. No new DNS or R3 transfer."
     }
   ],
   "priority": [
@@ -6364,6 +6393,25 @@
       "older_18_windows": "not verified in this cycle",
       "core": "NOT_RUN: no dispatch action",
       "next": "signed dose high-only uniform bound, reuse compatible histories"
+    }
+  },
+  "minimal_core_rev3_34": {
+    "source_commit": "cc612f8d05754312af564a495d51bd7f579cf522",
+    "synthesis": "Fixed-cut Gaussian flux: same/mixed internal reserves use disjoint actual dissipation once; remaining cross-band signed work partitions exactly by radial span. Retain material clock and sharp-tail dose as separate diagnostics.",
+    "validation": "4 archived T3 fields of one path, 24 panels and 172 internal bands, 8 exact span panels; max identity 8.674e-19; 48/172 conditional reserve checks <=.5, 124 above; no new evolution.",
+    "missing": "Time-resolved signed intermediate-span work on adverse late records; no uniform small terminal dose or nonsummable physical cost.",
+    "checkpoint": {
+      "base_head": "7156f1d4a89639168213c80fb8c76cc9fae06157",
+      "source_commit": "cc612f8d05754312af564a495d51bd7f579cf522",
+      "archive_sha256": "11d5e32da64cea48190ae32bf0a37e40d1442be4bd41d153cfc880229ff34f30",
+      "run": 49502512752,
+      "jobs": [
+        152396287753,
+        152396288236
+      ],
+      "older_18_windows": "not verified",
+      "core": "NOT_RUN: native dispatch not exposed",
+      "next": "signed span 2–4 work and returns over actual adverse growing records"
     }
   }
 }
