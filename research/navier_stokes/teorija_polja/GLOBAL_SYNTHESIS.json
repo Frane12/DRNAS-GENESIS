@@ -4667,6 +4667,35 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MIXED-HELICITY-RADIAL-SPAN-ARCHIVE.md",
       "claim": "4 stored N40 fields / 24 static cuts; max signed split defect 8.33e-17, pair skew 5.38e-18; 1085 sampled RAW08 windows in three related old logs, no new complete crossing; no continuum certificate or new DNS."
+    },
+    {
+      "id": "P0_YOYO_HOM_HELIX_CUT",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_YOYO_CRITICAL_ALL_TRIAD_LOW",
+        "HELICAL_CROSS_50"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MIXED-HELICITY-RADIAL-SPAN-ARCHIVE.md",
+      "claim": "§20.1–2: internal ramp self-work above R is mixed-helical only; homochiral radial hinge determinant has dyadic sum <=3ab, no logarithmic cut-multiplicity factor. Not pure-helicity invariance."
+    },
+    {
+      "id": "P0_YOYO_HOM_ALL_CUT_LOW",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_YOYO_HOM_HELIX_CUT",
+        "P0_YOYO_CRITICAL_ALL_TRIAD_LOW"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MIXED-HELICITY-RADIAL-SPAN-ARCHIVE.md",
+      "claim": "Homochiral all-cut low work with M_j=k0(2^j)^(2/5) bounded by A U k0^(3/2)D_(L-1)/nu ->0. Mixed retains old log-adjusted split. Combined estimate uses 2A, one physical budget."
+    },
+    {
+      "id": "P0_YOYO_HOM_CUT_ARCHIVE",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_YOYO_HOM_HELIX_CUT"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MIXED-HELICITY-RADIAL-SPAN-ARCHIVE.md",
+      "claim": "4 stored N40 snapshots, 24 static panels, 20,000 rational controls, max static defect 2.43e-17. No new evolution or R3 continuum certificate."
     }
   ],
   "priority": [
@@ -7146,6 +7175,30 @@
       ],
       "older_18_windows": "not verified",
       "next": "signed high-triad record work and links to W source/harmonic price; no repeated decay-only DNS"
+    }
+  },
+  "minimal_core_rev3_48": {
+    "base_main": "14c9284195b88093bf29a4d2623e48284b6e857e",
+    "verified_exact": "Critical ramp internal/interface and homogeneous radial hinge sum; extends rev3.47 without log factor only for homogeneous low groups",
+    "numeric": "24 archived periodic static panels, 20000 exact rational checks",
+    "open": "Same fixed-data late record mixed/internal and interface signed surplus after actual viscosity; harmonic price remains open",
+    "scope": "No new DNS, 18 older RAW08 windows unverified, no new native audit; preserve all priorities",
+    "source_checkpoint": {
+      "runs": [
+        50104077928,
+        50103014750,
+        50065099119,
+        49502512752
+      ],
+      "artifacts": [
+        16861630328,
+        16861370897
+      ],
+      "archive_sha256": "d4930724ddcb0b4e21e88ae49555b0bf7fa30de574d2e40010e49f5092248066",
+      "parent_pdf_sha256": "a27954aac293f6445568608b47e0c3378fefcb31bb2c3cefd590fc49b8ad7188",
+      "local_pdf_sha256": "de8f9f6858437fafa6a4398bf2291d1e7c7dc2f84100233b44a3513b3755956b",
+      "local_zip_sha256": "a1258bf8d4548a0b68b4a43c8c5e5ffd7b82f354dcc34af530b75a0d4a80463b",
+      "bibliography": "https://arxiv.org/abs/1102.1944"
     }
   }
 }
