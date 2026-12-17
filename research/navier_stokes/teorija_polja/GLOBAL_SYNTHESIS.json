@@ -4323,6 +4323,58 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MIXED-HELICITY-RADIAL-SPAN-ARCHIVE.md",
       "claim": "12 static correlated N40 T3 panels, 4 disjoint-band ledgers. Max split and mixture defect 6.94e-18; actual-entry filtered work accounts for 89.82–100.0012% of signed R. Not integrated on adverse trajectory."
+    },
+    {
+      "id": "P0_YOYO_RAMP_FULL_IR_GUARD",
+      "level": "EGZAKTNO",
+      "depends": [
+        "NS",
+        "ENERGY",
+        "P0_YOYO_RADIAL_MEASURE_EQUIVALENCE"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MIXED-HELICITY-RADIAL-SPAN-ARCHIVE.md",
+      "claim": "Section 12.1: RAW08 ramp full remote M+S (low-low zero), |J_m(u)-J_m(b)| <= (14/3) A_Q B_(K-Q), Q=(K0 K²)^(1/3)<=K/2. Includes real donor work and boundary transfer, not only mediator."
+    },
+    {
+      "id": "P0_YOYO_RAMP_RELATIVE_IR_CLOCK",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_YOYO_RAMP_FULL_IR_GUARD",
+        "ENERGY"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MIXED-HELICITY-RADIAL-SPAN-ARCHIVE.md",
+      "claim": "Section 12.2: e_K²=(nu K²)^-1 int A_Q²->0; prefix normalized absolute IR work <=epsilon_K P(t), epsilon_K->0, P(t) finite on regular compact prefixes only. No assumed P(T)."
+    },
+    {
+      "id": "P0_YOYO_RAMP_UV_RESERVE",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_YOYO_RAMP_FULL_IR_GUARD",
+        "ENERGY"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MIXED-HELICITY-RADIAL-SPAN-ARCHIVE.md",
+      "claim": "Section 12.3: full UV difference absorbed by eta nu Y_(L/2) for L=max(8K,sqrt(8G0/(eta nu)))=O(K^1.25), only its own ramp viscous reserve; target annulus disjoint."
+    },
+    {
+      "id": "P0_YOYO_MID_SIGNED_PREFIX_BOOTSTRAP",
+      "level": "UVJETNO",
+      "depends": [
+        "P0_YOYO_RAMP_RELATIVE_IR_CLOCK",
+        "P0_YOYO_RAMP_UV_RESERVE",
+        "P0_YOYO_ANNULAR_CRITICAL_DISSIPATION41"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MIXED-HELICITY-RADIAL-SPAN-ARCHIVE.md",
+      "claim": "Section 12.4: finite uniform upper signed mid-prefix dose yields bounded corrected-tail pool via absorption of epsilon_K P; additional all-real terminal limsup <delta_*=.0031391606197838963 yields H1 continuation. A single strict prefix limsup below delta_* suffices; prefix vanishing equivalent to continuation. Universal smallness OPEN."
+    },
+    {
+      "id": "P0_YOYO_RAMP_IR_UV_STATIC_AUDIT",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_YOYO_RAMP_FULL_IR_GUARD",
+        "P0_YOYO_RAMP_UV_RESERVE"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MIXED-HELICITY-RADIAL-SPAN-ARCHIVE.md",
+      "claim": "24 related archived T3 quadratures (4 saved N40 states, K2/4/8, same coefficients N24/32) and 16 related polynomial controls, both signs. Max identity residual 8.86e-18; K4 IR share 21.76–22.09%, K8 41.72–44.19%. No evolved DNS or R3 threshold validation."
     }
   ],
   "priority": [
@@ -6676,6 +6728,19 @@
       "prewrite_head": "06f1f51aa76b40d2c9555ec75d52d522e605ec4b",
       "archive_sha256": "b30b3d9f116d2c6d4fe5dae119a58527f5dc12a96f9350329cf6bcb819fb5175",
       "next": "signed true boundary J_ll,J_cl on matched late RAW08 record windows; no duplicate DNS"
+    }
+  },
+  "minimal_core_rev3_40": {
+    "source_commit": "461defb4fd433fc8f5c9c5619e8dfed48c936cce",
+    "synthesis": "Full RAW08 ramp remote interactions (mediator + stretching) controlled relative to actual guard-tail stock and prefix pool. UV paid by its own disjoint reserve. Conditional noncircular bootstrap from bounded signed mid-prefix dose, with a small terminal dose criterion. No universal smallness.",
+    "validation": "24 related archive quadratures +16 finite-polynomial controls; max identity residual 8.86446e-18; no new DNS; first diagnostic timed out, optimized static check completed.",
+    "missing": "Bound the signed cumulative mid-band prefix dose on one actual full R3 trajectory at all fine K; terminal cancellation alone insufficient. Global regularity OPEN.",
+    "checkpoint": {
+      "base_head": "a7256dbeb9d1877466a0a1eb72403c5fdc36298e",
+      "source_commit": "461defb4fd433fc8f5c9c5619e8dfed48c936cce",
+      "archive_sha256": "cfce3f7a941727ee317fa1c47bddbad7103cb957857f9c5f20f2be67bcc05e2e",
+      "older_18_windows": "not verified",
+      "next": "signed positive prefix maxima and terminal balances on compatible high-K histories"
     }
   }
 }
