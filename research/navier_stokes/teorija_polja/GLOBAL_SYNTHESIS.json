@@ -4375,6 +4375,45 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MIXED-HELICITY-RADIAL-SPAN-ARCHIVE.md",
       "claim": "24 related archived T3 quadratures (4 saved N40 states, K2/4/8, same coefficients N24/32) and 16 related polynomial controls, both signs. Max identity residual 8.86e-18; K4 IR share 21.76–22.09%, K8 41.72–44.19%. No evolved DNS or R3 threshold validation."
+    },
+    {
+      "id": "P0_YOYO_CORRECTED_POOL_ADAPTIVE_BAND",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_YOYO_RAMP_FULL_IR_GUARD",
+        "P0_YOYO_RAMP_UV_RESERVE"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MIXED-HELICITY-RADIAL-SPAN-ARCHIVE.md",
+      "claim": "Section 13.1: on finite prefix corrected pool <=H, normalized absolute IR work <=(7c/3)H^(3/2)a²/(1-a)^3, UV <=32c sqrt(H)/beta² nu Y_(L/2); Q=aK,L=beta K, c=sqrt(31/5)/(3pi). No assumed terminal cap."
+    },
+    {
+      "id": "P0_YOYO_CORRECTED_FIRST_RECORD_WORK",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_YOYO_CORRECTED_POOL_ADAPTIVE_BAND",
+        "P0_YOYO_MID_SIGNED_PREFIX_BOOTSTRAP"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MIXED-HELICITY-RADIAL-SPAN-ARCHIVE.md",
+      "claim": "Section 13.2: if corrected pool unbounded, disjoint first eightfold records H_j have actual signed normalized projected-band work W_j>=9H_j/64. Adaptive a_H~H^-1/4,beta_H~H^1/4, Q_j at least const K_j^(3/4), L_j at most O(K_j^(5/4)). Necessary, not exclusion of records or extra dissipation."
+    },
+    {
+      "id": "P0_YOYO_CORRECTED_POOL_DICHOTOMY",
+      "level": "UVJETNO",
+      "depends": [
+        "P0_YOYO_CORRECTED_FIRST_RECORD_WORK",
+        "P0_YOYO_ANNULAR_CRITICAL_DISSIPATION41"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MIXED-HELICITY-RADIAL-SPAN-ARCHIVE.md",
+      "claim": "Section 13.3: possible failure with bounded corrected pool must exhibit limsup normalized signed terminal mid-band work >=delta*/2 for suitable fixed ratios a,beta, any fixed regular start. Combined with unbounded-record case, two necessary alternatives; neither excluded."
+    },
+    {
+      "id": "P0_YOYO_CORRECTED_POOL_ARCHIVE_BRACKET",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_YOYO_CORRECTED_FIRST_RECORD_WORK"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MIXED-HELICITY-RADIAL-SPAN-ARCHIVE.md",
+      "claim": "Section 13.4: 4 related archived TG paths, 572 sampled nodes; corrected pool sampled bracket upper/M0=2.0135,2.1552,2.1552,2.5716; no eligible eightfold record, not proof of no violation. Max tail residual 2.15443e-5. 20k exact rational relaxed ledger checks, not PDE."
     }
   ],
   "priority": [
@@ -6741,6 +6780,19 @@
       "archive_sha256": "cfce3f7a941727ee317fa1c47bddbad7103cb957857f9c5f20f2be67bcc05e2e",
       "older_18_windows": "not verified",
       "next": "signed positive prefix maxima and terminal balances on compatible high-K histories"
+    }
+  },
+  "minimal_core_rev3_41": {
+    "source_commit": "06898a6f9d63ac27a6760c85b04c32a6171e2f17",
+    "synthesis": "One energy ledger, corrected tail pool and radial ramp/Gaussian/sharp identities. Localize by actual finite prefix pool cap, and reduce possible failure to either diverging signed work on disjoint first corrected-pool records (no terminal cap assumed), or residual fixed-relative-band terminal work with bounded pool. RECORD49 concurrent archive concerns enstrophy, not corrected-pool records.",
+    "missing": "Exclude both alternatives using actual signed NS dynamics on R3. Need matched complete high-resolution corrected-pool record fields; four existing TG paths have no eligible sampled eightfold record. Old 18 RAW08 windows unverified.",
+    "validation": "572 nodes of four related T3 paths; max tail residual 2.15443e-5, max global 2.62484e-6; 20000 relaxed Fraction ledger checks, not PDE. No new native runs.",
+    "checkpoint": {
+      "base_head": "63c60311aa363079dce981508e08109f477adfcb",
+      "source_commit": "06898a6f9d63ac27a6760c85b04c32a6171e2f17",
+      "source_archive_sha256": "11d5e32da64cea48190ae32bf0a37e40d1442be4bd41d153cfc880229ff34f30",
+      "concurrent_record49": "63c60311aa363079dce981508e08109f477adfcb",
+      "next": "locate genuine corrected-pool record trajectory full fields and measure actual W_j; no repeated TG DNS"
     }
   }
 }
