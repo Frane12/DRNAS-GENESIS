@@ -4001,6 +4001,24 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-REV3-30-FRAME-ACTION-GAP.md",
       "claim": "3 related T3 N40 same checkpoint restarts 3.2->3.4, dt=.02,.01,.005. Fine sampled action 90.3528% of label cap, offdiag 9.1773%, temporal variance .46994%; independent log endpoint RMS 3.61e-6, energy residual 5.42e-9; disjoint signed shell ledger and near reserve measured, no complete upcrossing, no spatial/continuum certificate."
+    },
+    {
+      "id": "P0_REV3_YOYO_ADVERSE_TG_UPCROSSINGS",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_REV3_YOYO_FULL_LOG_DEFORMATION_ACTION"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-REV3-30-FRAME-ACTION-GAP.md",
+      "claim": "Four related full T3 TG Galerkin runs N24/32/40, 1728 labels, two sampled q=1/16 to 1/4 upcrossings K2,K4 on each. N40 actual F gains .08996274/.06281972, mean log action/global cap .51428/.30039. N32/N40 max whole critical M equals initial M. No factor-eight first record; not RECORD31/32 verification, no R3 or continuum certificate."
+    },
+    {
+      "id": "P0_REV3_YOYO_OVERLAP_COST",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_REV3_YOYO_FRAME_ACTION_GAP"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-REV3-30-FRAME-ACTION-GAP.md",
+      "claim": "Overlapping time-window E losses telescope with intersection subtracted. N40 sample union .04342913, individual sum .04719303, intersection .00376390. Not additional dissipation or nonsummable price."
     }
   ],
   "priority": [
@@ -5474,6 +5492,46 @@
       "new_CI_run": 50025092487,
       "new_CI_status": "2 success, 1 active at audit",
       "global_R3": "OPEN"
+    },
+    "rev3_yoyo_adverse_TG_20261217": {
+      "source_commit": "dc8a85ffeb843ff949cf44f7ac49c14e821c75d8",
+      "source_main": "358f2427e18c4746217fe79c6051b7e213a02077",
+      "runs": [
+        [
+          24,
+          0.025,
+          3
+        ],
+        [
+          32,
+          0.025,
+          2.8
+        ],
+        [
+          32,
+          0.0125,
+          2.8
+        ],
+        [
+          40,
+          0.025,
+          2.8
+        ]
+      ],
+      "labels": 1728,
+      "nu": 0.0025,
+      "sampled_upcrossings": 8,
+      "N40_union": 0.04342913281789912,
+      "N40_overlap": 0.0037638966966425658,
+      "N40_energy_res": 0.00000206401208986684,
+      "max_sampled_energy_res": 0.0000026248415324198193,
+      "N40_max_tail": 0.029383505850138002,
+      "critical_first_records": 0,
+      "run_id_rechecked": 50025092487,
+      "unverified_RAW08_interior_windows": 18,
+      "scope": "T3 normalized; not independent trials or continuum certificate; no label convergence",
+      "global_R3": "OPEN",
+      "next": "Actual factor-eight first-record histories: annular action/residence and signed disjoint cost."
     }
   },
   "minimal_core_637R": {
