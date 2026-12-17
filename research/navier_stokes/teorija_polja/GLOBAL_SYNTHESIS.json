@@ -4639,6 +4639,34 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MIXED-HELICITY-RADIAL-SPAN-ARCHIVE.md",
       "claim": "Section 18.4: 4 old correlated N40 Fourier snapshots, 1000 algebraic controls, 5 exact heat shear states; max W split/cut defect 8.88e-16, central relative defect 5.57e-12. W'<0 while N_W>0, C'_nl<0 and C'_visc>0 in all 4 snapshots. No new DNS or R3 threshold verification."
+    },
+    {
+      "id": "P0_YOYO_CRITICAL_ALL_TRIAD_LOW",
+      "level": "EGZAKTNO",
+      "depends": [
+        "NS",
+        "ENERGY"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MIXED-HELICITY-RADIAL-SPAN-ARCHIVE.md",
+      "claim": "§19.1–2: Lipschitz critical radial multiplier and skew transport group all triads; low-leg work across all dyadic cuts with M_j*=k0[(k_j/k0)/(j+1)]^(2/5) is bounded by A U k0^(3/2) D_(L-1)/nu ->0. No assumed critical cap; high triples remain."
+    },
+    {
+      "id": "P0_YOYO_CRITICAL_HIGH_TRIAD_GATE",
+      "level": "UVJETNO",
+      "depends": [
+        "P0_YOYO_CRITICAL_ALL_TRIAD_LOW"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MIXED-HELICITY-RADIAL-SPAN-ARCHIVE.md",
+      "claim": "§19.3: uniform asymptotically nonpositive cumulative signed high-triad work minus actual weighted viscosity implies small critical tail and existing continuation gate. Premise OPEN."
+    },
+    {
+      "id": "P0_YOYO_CRITICAL_TRIAD_ARCHIVE",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_YOYO_CRITICAL_ALL_TRIAD_LOW"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MIXED-HELICITY-RADIAL-SPAN-ARCHIVE.md",
+      "claim": "4 stored N40 fields / 24 static cuts; max signed split defect 8.33e-17, pair skew 5.38e-18; 1085 sampled RAW08 windows in three related old logs, no new complete crossing; no continuum certificate or new DNS."
     }
   ],
   "priority": [
@@ -7101,6 +7129,23 @@
       "source_commit": "64b6160d086d8779a873e4c5a7ef064d0989a87c",
       "archive_sha256": "e808066e6df0aef8ae6e66812f209a07c4dde1bebc2494fca846e5e1d872bb3e",
       "next": "signed cumulative S_W on actual high-growth windows; seek bound from nonlinear geometry rather than assuming normalized C decreases"
+    }
+  },
+  "minimal_core_rev3_47": {
+    "synthesis": "One exact energy ledger; linear critical tail weight plus skew pairing pays all triads with a sufficiently low leg, across dyadic cuts with logarithmic multiplicity. The only remaining input to this gate is signed all-high-triad work minus weighted viscosity; not a new independent condition.",
+    "validation": "4 stored N40 states, 24 static panels, 1085 sampled RAW08 pairs; 1 archived disjoint pair trajectory. Max signed split residual 8.32667268e-17; physical pair ledger residual 5.39732044e-9. No new DNS or native audit.",
+    "missing": "A priori bound on high-triple signed cumulative work on the same late R3 record trajectory. 18 old adverse RAW08 windows unverified. Global R3 OPEN.",
+    "checkpoint": {
+      "base_head": "22f784b2c176779c095fdbd9a04ffeef82386630",
+      "archive_sha256": "d4930724ddcb0b4e21e88ae49555b0bf7fa30de574d2e40010e49f5092248066",
+      "run_ids": [
+        50104077928,
+        50103014750,
+        50065099119,
+        49502512752
+      ],
+      "older_18_windows": "not verified",
+      "next": "signed high-triad record work and links to W source/harmonic price; no repeated decay-only DNS"
     }
   }
 }

@@ -555,3 +555,56 @@ Reused four original N40 full Fourier checkpoints in rev3.40 ZIP SHA256 e808066e
 All W'<0 and viscous C' positive here; a_eff/mu 3.23224–3.25352. The nonlinear source N_W is positive, though C'_nl is negative. Thus normalized dispersion can accompany nonlinear growth of W. No extrapolation to a late growing record. Max absolute W' identity and tail integral defect 8.88178e-16; max central relative defect 5.56117e-12. 1000 synthetic signed radial energy ledgers (20 masses, seed4617, signed J adjusted to sum zero) check algebra; max relative defects 5.23e-16 (W split), 4.85e-14 (C split), 9.78e-14 (tail work). Five exact heat shear states p=.1,.25,.5,.75,.9 demonstrate both signs of C'_visc. These are arithmetic and static tests, not interval certificates or temporal/spatial convergence of a new evolution. No new RAW08 windows, old 18 remain unverified. No new eligible eightfold record. Source audit46.py SHA256 97f3154e1918c32bd55a7c91597170243dc9fcd19982541741eeec6e9c863f09, results.json SHA256 126f9a6fa8af6190b2821114f95fe1d8416b816083037d0f688b864383ce55fe. Repro files local; binary upload not claimed.
 
 Operations: read HEAD, canonical P0, §17, open PR subset (#433/#434 open); targeted duplicate search no matches, not exhaustive. No new DNS or native CORE/NEMESIS/NHC dispatch, no new schedule. Complete 6.52R and old interval certificates not independently reverified. Next P0: a priori signed source bound or direct measurement of signed S_W on genuinely late growing records with full radial histories; distinguish C from W and from angle diagnostics. General R3 regularity OPEN.
+
+
+## 19. Critical all-chain balance: summable low triads after exact transport cancellation (rev3.47, 17 Dec 2026)
+
+Start/prewrite HEAD 22f784b2c176779c095fdbd9a04ffeef82386630. Read P0 directive, §§17–18, CORE-CRITICAL-MOMENT46, CASCADE-RESIDENCE49, INTERNAL-CASCADE-DONOR-MOMENT, REV3-LATE-RECORD-TWO-CUTOFF-BUDGET, #416 7813443136 and RHYTHM28. Distinct from rev3.13 final-ascent normalized enstrophy and rev3.37 low-advector clock: here all three leg roles in the critical signed moment are grouped and the low-leg work is absolutely summable across all dyadic cuts, without a prior critical stock cap. No literature novelty or independent native certificate claimed.
+
+### 19.1 EGZAKTNO: weighted triad cancellation from full NS
+
+Smooth real finite-energy unforced solenoidal R3 NS regular compact prefixes of [s,T), nu>0, H1 at regular s, physical L2, unitary Fourier. E=||u||²/2, Y=||grad u||², U=sqrt(2E(s)), D=nu int_s^T Y<=E(s). All disjoint dyadic shells k_j=k0 2^j, j in Z, u_j=P_[k_j,2k_j)u, Y_j=||grad u_j||², D_m=nu int_s^T sum_(j>=m)Y_j. D_m->0 by dominated convergence even at a hypothetical finite first blowup endpoint. No assertion of regularity at T.
+
+Fix R>=k0 and w_R(r)=(r-R)_+, C_R=(1/2)int w_R(|xi|)|uhat|², V_R=int w_R(|xi|)|xi|²|uhat|². Exact C_R'=S_R-nu V_R, pressure pairs to zero. This linear radial critical weight is not the RAW08 quadratic clipped ramp or a material stock. Let k=p+q, c=(2pi)^(-3/2). Skew transport, obtained by changing p->-p and exchanging q,k in the real-field Fourier integral, gives
+ S_R=-(c/2) Re int int i (w_R(|k|)-w_R(|q|))(uhat(p) dot q)(uhat(q) dot conj(uhat(k))) dp dq.
+Lipschitz continuity bounds the weight difference by |p|. Solenoidality gives |uhat(p) dot q|=|uhat(p) dot k|<=|uhat(p)| min(|q|,|k|). Sort shell indices m<=n<=j of p,q,k; triangle geometry forces n=j or j-1 (if both smaller legs were strictly below k_j/2 their sum could not reach k_j). The coefficient including 1/2 is <=2 k_m k_j regardless of which leg is the smallest: if it is p use the Lipschitz difference, if q or k use solenoidality. Group at most six distinct permutations as G_R(m,n,j). Fourier convolution/Young on the smallest leg in L1 and the other two in L2, with c||uhat_m||_1<=c0 k_m^(3/2)||u_m||2, c0=sqrt(7/6)/pi, gives
+ |G_R(m,n,j)|<=12 c0 k_m^(5/2) k_j ||u_m||2||u_n||2||u_j||2
+                  <=24 c0 U (k_m^(5/2)/k_j) sqrt(Y_n Y_j).
+This is a bound after exact skew pairing, not absolute microscopic traffic before cancellation. It is valid for both signs; G_R=0 when 2k_j<=R. Smooth compact-prefix sums justified by Sobolev regularity, weighted low bounds extended by Tonelli.
+
+### 19.2 EGZAKTNO: one energy budget pays the low legs on all critical cuts
+
+For a single cut set M_j=k0 (k_j/k0)^(2/5), j>=0, S_R^low=sum_{k_m<=M_j}G_R, S_R^high=S_R-S_R^low. Let j_R=min{j:2k_j>R}. Since sum_{k_m<=M_j}k_m^(5/2)<=M_j^(5/2)/(1-2^(-5/2)), k_m lowest shell amplitude bounded by U, and sum_(j>=j_R)(Y_j+sqrt(Y_j Y_(j-1)))<=2 sum_(j>=j_R-1)Y_j, obtain
+ int_s^T |S_R^low| dt <= A U k0^(3/2) D_(j_R-1)/nu ->0, A=48 c0/(1-2^(-5/2)).
+No bounded critical pool, future maximum, phase assumption, or extra sink.
+
+For simultaneous dyadic cuts R_l=k_l, l>=0, use instead M_j*=k0 [(k_j/k0)/(j+1)]^(2/5), j>=0. A group with largest shell j can affect only cuts l<=j, at most j+1. The factor (M_j*)^(5/2)/k_j=k0^(3/2)/(j+1) pays this exact cut multiplicity. For any L>=0,
+ sum_(l>=L) int_s^T |S_(R_l)^low| dt <= A U k0^(3/2) D_(L-1)/nu ->0.
+The sum uses the log-adjusted split throughout. Bounds also apply to sum of absolute grouped contributions, hence both signs and repeated renewal are covered after skew symmetrization. Units: weighted work kE and right hand side L^4/time². Only the original physical D is used. This is stronger than the subcritical K^(-1/2) absolute pair ledger for this selected signed part, not an upgrade of that entire ledger to critical norm. All remaining triads have all three radii > M_j*, a growing cutoff (not fixed-relative band). Can be comparable, adjacent or remotely coupled; no assumed preferential direction. No guarantee that the high part is small.
+
+### 19.3 UVJETNO: existing critical-tail continuation gate, now only high triples
+
+C_R>=R F_(2R), F_r=||P_>=r u||²/2; C_R(s)->0 from H1. On the dyadic log-adjusted split, sufficient condition
+ limsup_(l->infty) sup_(s<=t<T) int_s^t (S_(R_l)^high - nu V_(R_l)) dr <=0
+gives uniform C_(R_l)(t)->0 by exact balance and §19.2. Dyadic comparison gives sup_t rF_r(t)/nu²->0; apply existing RAW08-CRITICAL-DISSIPATION41 §4 small-tail continuation proof. This does not assume that the endpoint stock is already bounded. V_R is the one nonnegative weighted physical dissipation, not a second payment. The high signed bound is OPEN. Not an exclusion of infinitely many critical crossings, nor a derivation of the harmonic price. Same P0, no new independent route; exact all-cut localization narrows the signed premise.
+
+### 19.4 EXECUTED archived audit and correction of provenance
+
+Recovered nested original rev3.30 ZIP SHA256 d4930724ddcb0b4e21e88ae49555b0bf7fa30de574d2e40010e49f5092248066 through rev3.44 -> rev3.33. CRC verified. Four original N40 full Fourier checkpoints, max retained |k_i|=7 (3*7<40), nu=.02, same related TG history, t=3.2 and t=3.4 at dt=.005/.01/.02. Direct advection FFT and independent recipient/advector/donor decomposition, six cuts R=0,1,2,4,8,16. Compare unweighted pair antisymmetry, sharp cuts, linear weighted source and both versions of low/high split; use actual discrete low-shell Fourier L1 bound, not continuum constant. Max relative full RHS defect 4.7781821e-16; pair skew 5.3767431e-18, direct cut 5.2041704e-18, total transfer 3.46944695e-18, signed split and log split 8.32667268e-17, unsupported triads 8.14385167e-19; all 24 static panels pass 1e-10 absolute identity tolerance, max grouped envelope ratio .00295574. These are stored periodic Galerkin tangents, no new evolution, no spatial refinement or R3 constant transfer.
+
+Single-cut split R=4 (no log factor):
+| t, dt | S_low | S_high | nu V_R |
+|---|---:|---:|---:|
+|3.2|.01524459579|.02371676138|.06161757017|
+|3.4,.005|.01249133079|.01998329133|.05292442625|
+|3.4,.01|.01249133096|.01998329155|.05292442755|
+|3.4,.02|.01249133363|.01998329512|.05292444722|
+All nonempty sampled cuts have negative net weighted stock derivative; not a universal sign or late-record result.
+
+Reintegrated 41-node stored dt=.005 pair ledger [3.2,3.4], physical loss .0103606668104, maximum disjoint band residual 5.39732044e-9. Coarser dt=.01/.02 logs have no pair matrices (do not claim a pair quadrature convergence test). RAW08 K4 endpoint vs signed quadrature, sampled positive interiors and endpoints, 820/210/55 old windows; maximum positive clipped sampled endpoint dose 0 in each, maximum quadrature defect 2.10367e-8/8.30871e-8/3.16344e-7. q=.08245480782->.07702504245 on finest; zero complete sampled rho->1/4 crossings on these three decaying related logs, so no tested critical renewal. 18 older adverse RAW08 interior windows remain unverified. No continuous certificate and no transfer to R3. Correction: numerical claims for three synthetic N16/24/32 polynomials and their stated residuals in #416 comment 7813443136 lack a reproducible execution record here and are withdrawn from the evidence ledger; retain its actual 10,000 sequence arithmetic checks and separately audited analytic claim. Use the actual archive numbers above instead.
+
+Audit47.py SHA256 2f8a614528d9061eae61b02a08399b732780712d455cdf89e98d1fe6a865df0e; results47.json 35ffa25fe662556b4aeaa2f0799f3b942b35d18b5902daf4d38b4df783037503. Local reproducibility ZIP includes exact input ZIP, source, results and hashes. No binary upload claimed.
+
+### 19.5 Operations and global checkpoint
+
+Both original 2.6 PDFs retrieved (71/57 pages), SHA256 e4d81b59e6fc30619ed45079b87ad003a18ceb1d024c0ea2c2300df3e904e9dd / 93f4976c75989d86343ed90d949d3a14351ff4c4da2f53e165f057145383335b; cover comparison preserves single-continuum premise. Verified local parent rev3.46 111 pages hash 6d7bd929bd05746491058e3d9cfce7a39ee7af70bebd105dac905f9890badbdd. 30 latest run records completed, scoped PRs #433/#434 open. Rechecked actual RECHARGE-CLOSURE10 run49502512752 logs and artifact IDs 16861630328/16861370897; B' identity max 1.11e-16 both, X' defect 2.84e-14/5.68e-14, pressure projection defects .0054727/.0165396 (72/60). Signed second interval B' integral -0.06923524/-0.06923836 with positive viscous-X recovery .00151785/.00147602, not a uniformly negative component. No new run counted. Latest 50104077928 and 50103014750 successful. Prior failures 49959347987 orchestrator and 49950224804 FEM retained; no redundant retry. Workflow directory inventory available but actions/workflows endpoint rejected. No native dispatch action exposed; no new native CORE/NEMESIS/NHC run. Scope is not exhaustive; old interval chain original certificates, 18 RAW08 windows and full 6.52R successor not independently reverified. Next P0: measure and bound signed high-triple work on genuinely late growing records, compare with §18 W source and existing harmonic record condition without double counting; do not repeat decay-only runs. Global R3 OPEN.
