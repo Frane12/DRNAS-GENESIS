@@ -84,3 +84,48 @@ EXECUTED independent checks in this follow-up, no new DNS evolution:
 * Local code check.py SHA256 f9fe09d45a24816c40f2750b44cf93c2e85eb605ef1f2e9426eeb8ead6ac5749, results.json 255e5c1f6ef8f7cb37b049614350b1cc6457c33d2889fae2d80607fa459df548, archived_split.py 35d7244c3c50b4b0c585e6f88a3bb08ae92e3c6d41d9157fb3bbe64baf95e9da, archived_split.json 30b31d664b0818887247173aabdb2f485124553e454bb1b6d90cf1bf210b736b. Input NPZ hashes in section 3 and per result row. Local supplement/reproduction, not binary upload. Prior 18 RAW08 windows remain unverified. No global workflow enumeration or fresh native dispatch exposed; no new native module execution. PR #433/#434 open in inspected subset. No schedule modification.
 
 Next P0: measure the time-integrated signed mediator separately from actual donor on the adverse RAW08 trajectory and late higher-K records when full fields are accessible. Seek a scale-uniform bound on the signed strain/increment correlation or a separately budgeted viscous reserve; net low-energy depletion alone cannot deliver it. Global regularity OPEN.
+
+
+## 9. Summable remote deformation clock: the 2/3 separation and integrating factor (rev3.37, 17 Dec 2026)
+
+Prewrite HEAD 7817ca17ac5707c0a38c5a852cc0183d96a6a670. Targeted continuation of section 8 and annular criterion 41, not a new independent campaign. Preserve parallel normalized-vorticity shape work 7817ca17. No claim of literature novelty. Smooth unforced incompressible R3 NS regular prefixes [0,t), t<T<infinity, H1 initial datum, nu>0, physical L2 and unitary Fourier with radian wavevector. Let E=||u||2^2/2, Y=||grad u||2^2, E'=-nu Y, E0=E(0). All time integrals to T are limits from regular prefixes.
+
+### 9.1 EGZAKTNO: a sharp directional Fourier majorant and a summable dyadic bound
+Set A_Q=||sym grad P_<Q u||_(Linf,op). For any unit real e, e^T S_l e=partial_e(e.l). Solenoidality permits replacing e in the velocity pairing by (I-kk^T/|k|^2)e. Cauchy with the gradient energy gives
+ A_Q^2 <= Q^3 Y_<Q/(45 pi^2).
+Indeed the Fourier angular integral of mu^2(1-mu^2) is 8pi/15, the radial integral is Q^3/3, and unitary normalization squares to (2pi)^(-3). This holds uniformly in e and position, hence the op norm. More generally the same bound on an annulus [a,b) has b^3-a^3 in place of Q^3 and its own Y_[a,b). Norm includes both signs of a symmetric quadratic form.
+
+Fix K0>0 (inverse length); K_n=2^n K0 and Q_n=K0^(1/3)K_n^(2/3) for all integer n. For n>=0, Q_n<=K_n, and Q_n^3=K0 K_n^2. The disjoint shell j is [Q_(j-1),Q_j), Y_j=||grad P_shell_j u||2^2. From the annular bound and triangle,
+ A_(Q_n)/Q_n^(3/2) <= sqrt(3/4)/(pi sqrt(45)) sum_(j<=n) 2^(-(n-j)) sqrt(Y_j).
+The one-sided geometric kernel has l1 norm 2. Young's l2 convolution inequality over all integers and Parseval give
+ sum_(n>=0) A_(Q_n)^2/Q_n^3 <= (1/(15 pi^2)) Y.
+No independent charge to the same physical shell: the geometric kernel controls the overlap. Tonelli and the exact global energy identity imply
+ sum_(n>=0) (1/(nu K_n^2)) int_0^T A_(Q_n)^2 dt <= K0 E0/(15 pi^2 nu^2).
+This is a fixed-trajectory unconditional bound on regular prefixes; dimensionless. It implies a summable sequence and hence decay of normalized deformation exposure on the remote cutoff Q_n, not on all near-scale interactions. Arbitrary continuous K->infinity also obeys int A_Q^2/(nu K^2)->0 at Q=K0^(1/3)K^(2/3): split the low projection at any fixed M, bound the two pieces separately by the annular estimate, divide by Q^(3/2), take time L2, first Q->infinity then M->infinity using int Y finite. No rate beyond this fixed-path limit is asserted.
+
+### 9.2 EGZAKTNO: cumulative excess over the viscous threshold
+For fixed K>=K0 let l=P_<Q u and c=P_>=K u. These are NOT complementary when Q<K: intermediate modes are retained in the remainder of the full equation. H=exp(Delta/K^2), m=I-H, F_c=<c,mc>/2, D_c=<grad c,m grad c>. Then D_c>=2K^2 F_c. The pure low-advection mediator M=-<mc,(l.grad)c> from section 8 has zero unfiltered work on c. Its increment bound for frequencies |k|>=K improves to
+ |M|<= alpha A_Q F_c, alpha=3+2/(e-1)=4.163953413738653,
+because x/(exp(x)-1) is decreasing for x>=1, x=|k|^2/K^2. This is a fixed-scale consequence of the exact Gaussian formula, independent of complementarity.
+
+Fix 0<eta<1 and define h_K(t)=(alpha A_Q(t)-2 eta nu K^2)_+, H_K(t)=int_0^t h_K, B_K={t<T: alpha A_Q>2 eta nu K^2}. The positive part is an excess of a sufficient upper bound, not an observed positive work event. Pointwise
+ |M|<=eta nu D_c+h_K F_c.
+Use (x-b)_+<=x^2/(4b) for x>=0,b>0 and 1_{x>b}<=x^2/b^2. Section 9.1 yields
+ sum_n H_(K_n)(T) <= alpha^2 K0 E0/(120 eta pi^2 nu^2),
+ sum_n nu K_n^2 |B_(K_n)| <= alpha^2 K0 E0/(60 eta^2 pi^2 nu^2).
+Both are dimensionless; the second measures time in each band's own viscous units, not an unweighted physical-time sum. Both vanish termwise at fine scales; H_K(T)->0 for arbitrary K by the continuous estimate above. No monotone pointwise A, universal sign, periods or finite lifetime for all vortices is assumed. The estimates do not require a bound on the critical high-band stock K F_c/nu^2.
+
+### 9.3 Exact weighted bridge to the remaining signed high-frequency work
+Let N(u)=-P_Leray[(u.grad)u]. F_c'=M+R_K-nu D_c with R_K=<mc,N(u)>-M, i.e. every other term of the full projected equation, including boundary transfers across K and intermediate/comparable-scale couplings. Pressure cancels only for this solenoidal pairing. Multiplication by exp(-H_K(t)) gives
+ (exp(-H_K) F_c)' + (1-eta) nu exp(-H_K) D_c <= exp(-H_K) R_K.
+Equivalently on any window [s,t], using D_c>=2K^2 F_c, 
+ F_c(t) <= exp(-2(1-eta)nu K^2(t-s)+H_K(t)-H_K(s)) F_c(s)
+   + int_s^t exp(-2(1-eta)nu K^2(t-v)+H_K(t)-H_K(v)) R_K(v) dv.
+In particular if R_K<=0 on the window, the mediator cannot sustain high-band growth against this damping except for the multiplicative factor exp(H_K(T))=1+o(1). No division by an empty high-band stock. For each fixed K, the flux is integrable up to T: mc=u-P_<K u-H P_>=K u; total nonlinear work vanishes, and the gradients of the two remaining smooth/low tests are bounded by finite-K Fourier Cauchy and E0. M integrable by the fixed-Q energy bound for A_Q. D_c<=Y. Thus F_c(T-) exists and is nonnegative.
+
+The annulus [2K,4K) is in c, with m>=1-exp(-4). Writing D_K=(K/nu) int ||grad P_[2K,4K) u||2^2 as in 41,
+ (1-eta)(1-exp(-4)) exp(-H_K(T)) D_K <= (K/nu^2) [F_c(0)+int_0^T exp(-H_K(t)) R_K(t) dt].
+K F_c(0)/nu^2<=Y(0)/(2nu^2 K)->0. Using 41's conditional continuation criterion, a sufficient strict limsup of the weighted signed dose over all K->infinity is (1-eta)(1-exp(-4)) delta_* (delta_*=.0031391606197838963; eta=.5 gives .00154083244372910). This is NOT a proof of that smallness. The weight close to one cannot be dropped from a signed integral if the scaled total variation is uncontrolled. Same viscous reserve must not be used again for other absorptions. The remaining near-scale/boundary contribution R_K is not bounded by the donor-only budget or the summable remote clock. This is a quantitative removal of one adverse component, not a proof of global regularity. At Q comparable to K, the Q^3/K^2 factor prevents the same energy-only bound; no transfer of the result to all interactions.
+
+### 9.4 EXECUTED checks (no new DNS)
+Reused 4 N40 full Fourier checkpoints in section 3, input NPZ hashes unchanged, parent reproduction ZIP SHA256 340a0cf8d2fb966aacf90e3dad6ee5ffe7bed8f6e5c6babbcf565f104db1b4e8. 16 correlated static panels: K=2,4,6,8; Q=K^(2/3), K0=1, nu=.02, eta=.5, period 2pi, normalized T3 means. Archived fields, not independent trajectories; no temporal integral of M on the adverse RAW08 replay. Used exact lattice directional Cauchy majorant for the cubic-symmetric low sphere: if Mlat is the nonzero lattice count, a=sum (k_x/|k|)^4, b=sum (k_x k_y/|k|^2)^2, then C_lat^2=Mlat/3-min(a,a/3+2b). Proof from cubic symmetry: sum mu^2=Mlat/3, sum mu^4=3b+(a-3b)sum e_i^4, sum e_i^4 in [1/3,1]. Together with Fourier Frobenius triangle, this supplies an upper bound on the continuous periodic strain (sampled eigennorm only a lower bound). No R3 continuum constants transplanted into T3. Max abs unfiltered mediator work 1.5543122344752192e-18; max |M|/(alpha A_upper F_c)=.005869578530487891; no sampled upper-bound or absorption defect. 0/16 panels satisfy conservative pointwise strain threshold, all 16 sampled strain values exceed it; actual |M|/(nu D_c) lies .0244546539–.0501291253, all below eta=.5. Thus failure of sufficient strain test is NOT actual failure of absorption; it illustrates looseness. Static rates only. Independently 64-point Gauss-Legendre angular quadrature gives 1.6755160819145511 vs 8pi/15=1.6755160819145563. 80 finite synthetic nonnegative shell arrays check Young convolution factor 3 (max ratio 2.966666666666667); arithmetic, not PDE proof. Local verify_clock.py SHA256 de2fbd25746e924b79daac53ca2b8c0f9201b706a5278776624180e2b8c06f02; results.json SHA256 60d5d8f9b564657d586e1d47e2a2e95e2f19aa30b2cc51384fd79ad03f67bf7d. Older 18 RAW08 windows remain unverified. No new native CORE/NEMESIS/NHC dispatch, no global workflow enumeration, no new schedule. PR #433/#434 open in inspected subset. Next: isolate the remaining near-scale signed work on the same actual record trajectory; remote deformation clock is closed analytically in the stated 2/3 separation, not the whole nonlinear feedback. Global R3 regularity OPEN.
