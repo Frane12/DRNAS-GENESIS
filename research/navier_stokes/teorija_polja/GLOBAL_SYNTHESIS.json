@@ -3846,6 +3846,40 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-ADAPTIVE-SPECTRAL-SHIFT.md",
       "claim": "8 periodic exact-velocity Lagrangian quadratures, 2408 time rows, nu=.07,.2, labels 32²–256², dt .02/.01. At nu=.07 N256 dt=.01 K .21303714->.12546632; square defect 2.911e-12, endpoint 8.003e-8; gradient max 4.16808, positive sampled variation 0. No sampled source-bound excess; discrete max is not continuum sup. Not DNS or R3."
+    },
+    {
+      "id": "P0_REV3_YOYO_COMPRESSION_ACTION",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_REV3_YOYO_NORMAL_COMPRESSION_BUDGET"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-ADAPTIVE-SPECTRAL-SHIFT.md",
+      "claim": "Positive log normal compression C over [s,t] obeys int C² da <= (t-s) DeltaE/(3nu) by trace-free strain factor 2/3 and int|S|²=Y/2. For labels of volume v with C>=h, actual loss >=3nu h² v/(t-s). Same bound for total absolute log variation."
+    },
+    {
+      "id": "P0_REV3_YOYO_COMPRESSION_BANKRUPTCY",
+      "level": "UVJETNO",
+      "depends": [
+        "P0_REV3_YOYO_COMPRESSION_ACTION"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-ADAPTIVE-SPECTRAL-SHIFT.md",
+      "claim": "Disjoint windows sum 3nu h_n² v_n/dt_n <= E0 and sum h_n sqrt(v_n)<=sqrt(T E0/(3nu)). Almost every material label has finite log variation through finite T. A harmonic lower bound on h_n² v_n/dt_n would exclude infinite records, but shrinking diffusive packets can have summable lower prices. No spectral implication or g L4 bound."
+    },
+    {
+      "id": "P0_REV3_YOYO_COMPRESSION_SHEAR_AUDIT",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_REV3_YOYO_COMPRESSION_ACTION"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-ADAPTIVE-SPECTRAL-SHIFT.md",
+      "claim": "48 exact T3 shear label-quadrature panels; A=1,2, nu=.07,.2, N64/128/256, three disjoint windows and separate aggregate. Max action defect 2.22e-16, no sampled excess >1e-12. Cumulative compression despite zero nonlinear spectral transfer. No DNS or certified R3 volume."
+    },
+    {
+      "id": "P0_YOYO_RAW08_SIGNED_NEAR_REDUCTION17",
+      "level": "UVJETNO",
+      "depends": [],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-SIGNED-NEAR-REDUCTION17.md",
+      "claim": "Parallel main 5c7dbbf: direct W memory pays parent endpoint by rho=.0625 and remote contribution o(1) for one fixed trajectory on critical windows; sufficient remaining signed near-band normalized memory limsup <.0538330272156707. No universal near bound; fixed-donor exact shear passes asymptotic test. Independent proof route from material compression."
     }
   ],
   "priority": [
@@ -5150,6 +5184,31 @@
       "json_sha256": "b5b2aa61a192bbcb2f774d507602d80a20a1f75017e3b12a417a7b8f48d4a6c5",
       "next": "Scale-uniform normal compression vs signed spectral deficit on same trajectory; positive markers and full-field archives.",
       "global_R3": "OPEN"
+    },
+    "rev3_yoyo_compression_action_20261217": {
+      "source_main": "5c7dbbf45a13f0f60e74ed68e11247b0a105154b",
+      "source_commit": "6c373078052c28edb3fa9fc596dac4e6618a6cc5",
+      "panels": 48,
+      "label_grid": [
+        64,
+        128,
+        256
+      ],
+      "amplitudes": [
+        1,
+        2
+      ],
+      "nu": [
+        0.07,
+        0.2
+      ],
+      "max_action_defect": 2.220446049250313e-16,
+      "max_point_excess": 8.464520777261673e-32,
+      "unverified_RAW08_interior_windows": 18,
+      "scope": "Exact T3 shear, label quadrature only",
+      "local_script_sha256": "d3d89938d25ea3540b2ac8680545267314c43fd4522767943047dd399e570fca",
+      "local_json_sha256": "526d64599d40fad39eca4666f0fa50839235caa9f75256b80c961761f19d169b",
+      "global_R3": "OPEN"
     }
   },
   "minimal_core_637R": {
@@ -5726,5 +5785,12 @@
     "core": "Global E'=-nuY once; material K'=Jp+V-D, actual normal compression determines marker gradients; conditional M pays finite-amplitude local renewal, not spectral price.",
     "parallel": "2b45c0d sharp RAW08 finite-K donor shear obstruction S_K sup 15/16 across amplitudes; not fixed initial data high-K theorem.",
     "missing": "Scale-uniform actual deformation and signed spectral bridge; no conflation of K and h."
+  },
+  "minimal_core_rev3_26": {
+    "single_energy": "E'=-nu Y",
+    "material": "K'=Jp+V-D, normal compression clock C",
+    "new_exact": "int C² da <= dt DeltaE/(3nu)",
+    "spectral": "signed near-band RAW08 margin conditional; no material implication",
+    "open": "Scale-uniform temporal relation linking true record renewal to non-summable compression or directly to signed near-band memory."
   }
 }
