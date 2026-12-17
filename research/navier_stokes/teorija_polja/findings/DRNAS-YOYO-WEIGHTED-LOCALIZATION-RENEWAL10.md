@@ -1,0 +1,29 @@
+# DRNAS YO-YO — weighted localization and renewal 10
+17 Dec 2026. Prewrite HEAD cdfe3bae4160ea74e3bd8899109b1cb9c9c677ce. Additive to damping/redistribution 09. Exact smooth-prefix statements plus new postprocessing of existing periodic traces. No bibliographic novelty claim, no new DNS.
+
+## 1. Exact localization and geometric damping
+Let u be smooth solenoidal unforced NS, and chi=phi² a nonnegative transported weight, D_t phi=0. Assume enough integrability/decay (or periodic smoothness), and use physical integrals on R3. E_chi=1/2 int phi²|u|², D=nu int phi²|grad u|², J_p=int p u.grad chi, J_nu=-nu int grad e.grad chi, e=|u|²/2. Then E_chi'=J_p+J_nu-D. These are absolute weighted energy and gradient-form flux, not relative internal energy or a hard material volume. Pressure gauge invariance follows from int u.grad chi=0.
+Completing the localized gradient exactly,
+    E_chi'=J_p -nu int |grad(phi u)|² +nu int |u|²|grad phi|².
+This follows by expanding the square; no extra dissipation budget. Let V_chi=(int |phi u|²)^2/int |phi u|^4 and g_chi=int |u|²|grad phi|²/int phi²|u|², for positive energy. On R3 Sobolev on |phi u| and interpolation imply
+    int |grad(phi u)|² >= S (2 E_chi)/V_chi^(2/3), S=3(pi/2)^(4/3).
+Therefore
+    (log E_chi)' <= J_p/E_chi +2nu g_chi -2nu S/V_chi^(2/3).
+If the integrated signed deficit int [2nu S/V_chi^(2/3)-2nu g_chi-J_p/E_chi] diverges positively on a smooth lifespan, E_chi tends to zero; uniform positive deficit yields exponential bound. No claim that V_chi is a material volume; only the weight is transported. No identical constant for periodic means without further hypotheses. Gradient of the weight obeys D_t grad phi=-(grad u)^T grad phi, so geometry of the marker matters and g_chi is not controlled by preserved marker mass. For strictly positive chi, g_chi=(1/4) weighted mean |grad log chi|²; phi formulation also handles zeros. The rate terms all have inverse time units.
+Also |J_nu|/D <= 2 sqrt(g_chi/lambda_chi), lambda_chi=int phi²|grad u|²/int phi²|u|², D>0, by Cauchy. Pressure term |J_p|<=2||phi u||2 ||(p-p0)grad phi||2 for any spatially constant p0. These are conditional upper bounds, not universal q<1. The square identity retains viscous boundary transfer without treating it as irreversible local dissipation.
+
+## 2. Exact obstruction to universal pointwise J/D<1, including R3 initial data
+On periodic (2pi T)^3, u=(f(t,y),0,0), f=exp(-nu t) cos y - (1/2)exp(-4nu t) cos(2y), constant pressure, exact heat-shear NS solution with zero convection. Choose transported stationary smooth nonnegative chi_r(y)=exp[-1/(1-(y/r)^2)] on |y|<r, zero elsewhere, 0<r<.4. At t=0 f(0)=1/2, f''(0)=1, f'(0)=0. Thus for small r E_chi'=nu int chi f f''>0 and
+    J/D=1+int chi f f'' / int chi (f')² ~ [int_-1^1 chi_1/(2 int_-1^1 chi_1 z²)] r^-2.
+In particular arbitrarily large positive q is possible without nonlinearity or singularity. Numerical 1D quadrature of the exact analytic initial state gave q=21.91968,81.26404,318.44695,1267.13458 at r=.4,.2,.1,.05; asymptotic r²q tends to a finite positive constant. These are quadrature evaluations, not DNS. This illustrates actual viscous energy inflow from neighboring faster fluid, not a phase-oscillation proof. The entire periodic flow energy decreases.
+For a finite-energy R3 analogue at the initial instant take smooth compact solenoidal v equal to (cos y-.5 cos2y,0,0) on a neighborhood of the origin: v=curl[(0,0,psi(x) F(y))], with smooth compact cutoff psi=1 near origin and F'=cos y-.5 cos2y. Let u0=a v and transport a smooth nonnegative bump weight chi supported in a sufficiently small ball there (chi=phi² can be chosen). Initial pressure p=a² p_v, grad p_v bounded on this ball, J_p=O(a³), D and J_nu scale a². At fixed small radius the heat-shear positive derivative dominates for sufficiently small a>0; standard local smooth existence gives actual unforced NS initial data. At fixed nu choose radius then amplitude to make q arbitrarily large (pressure/D contribution can be made arbitrarily small at that radius). No uniform lower bound on energy imposed. This refutes a pointwise universal q<1 over arbitrary weighted regions, not the possibility of a cumulative bound on one physically selected core.
+
+## 3. New replay of signed pressure and viscosity contributions
+Read actual lagrange-strong64.zip (artifact 17068466956) and existing 48, 64dt, 64particles, scaled64 archives with Python. At strong64 (N64, A=2, nu=.07, 32768 particles), trapezoid integrals normalized to initial weighted E:
+interval | Jp | Jnu | D | int(Jp+Jnu)/int D
+0-1 | -.04813082949 | -.00725918770 | .49384978157 | -.11215964704
+1-2 | -.02020026505 | .02538668504 | .20614674771 | .02515887371
+2-4 | .00971757071 | .03915483460 | .17917637620 | .27276143396
+4-8 | .01126435936 | .02602232738 | .10885964939 | .34252073148
+On all 321 samples max q=.3620635351; max Jp/D=.1135276994; max Jnu/D=.2491060064 (not simultaneous maxima). Minimum sampled effective decay (D-J)/E=.1788117804. Through t=4 max q for N48 .3339019368, N64 .3338599524, N64 half-step .3338599564, 131072 particles different seed .3271041864. Observed ratio rises on successive coarse intervals even while absolute flux declines (09). Therefore no inference that efficiency itself must monotonically decline. No raw fields in these archives, so V_chi, g_chi, pressure gauge estimate cannot be numerically evaluated; no continuum bound on q inferred from samples.
+Run 49947618894 was 5/7 completed at inspection, both 96³ jobs in progress; no duplicate dispatch. Next priority: use existing jobs when completed and recover weighted fourth moments and marker gradient cost for the exact localization identity; if unavailable record missing diagnostic. Seek a cumulative signed deficit for scale-consistent actual cores, rather than universal instantaneous q bound. Global R3 OPEN.
