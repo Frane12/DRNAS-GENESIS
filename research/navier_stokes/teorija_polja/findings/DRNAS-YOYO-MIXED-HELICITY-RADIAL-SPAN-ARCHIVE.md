@@ -351,3 +351,62 @@ Reused four original N40 full Fourier checkpoints from rev3.40 ZIP SHA256 e80806
 
 ### 14.5 Operations / next
 Read current HEAD, canonical P0, §13, concurrent spectral-width 46, latest PR subset (#433/#434 open). Known run49502512752 both jobs success, run49777187164 four jobs success, historical results not newly executed. Targeted duplicate search returned no matches, not exhaustive. No native dispatch or global workflow enumeration exposed; no new native CORE/NEMESIS/NHC, no new schedule. Complete 6.52R, original certificates, comprehensive high-K time fields not available in this follow-up. Next P0: test actual work/guard-loss ratio across higher matched cuts on genuinely later adverse records; seek a sharper dynamical estimate for its signed scale-block product, not another absolute-energy identity. Global R3 regularity OPEN.
+
+
+## 15. Quadratic residence and noncircular corrected-pool bound (rev3.43, 17 Dec 2026)
+
+Prewrite HEAD e6fb3270fcac6dc686b0aaeb0a76edf09dce708e. Targeted continuation of §§13–14, criterion 41 and the canonical P0. Parallel spectral-width/alignment/transport results 46–49 preserved; the new bound concerns a different, actual tail-stock time exposure. No claim of literature novelty. Smooth unforced solenoidal R3 NS regular prefixes, H1 initial datum, fixed nu>0, unitary Fourier in radian frequencies and physical L2. Fix a regular s<T<infinity. Let B_r, Y_r, m_K, J_m, F_m, D_m be as in §14. Define p_r(v;s)=r[B_r(v)+nu int_s^v Y_r]/nu², P_s(t)=sup_(s<=v<=t,r>0)p_r(v;s). P_s(t) is finite on each compact regular prefix, not assumed finite at T.
+
+### 15.1 EGZAKTNO: a full-work bound by quadratic residence and shell dissipation
+
+Define R_K(s,t)=K^4/nu³ int_s^t B_(K/2)^2 dt = int (K B_(K/2)/nu²)^2 dtheta on that interval, theta=nu K² t. Dimensionless and NS-scaling invariant (K scales with inverse length). This measures the time exposure of the actual stock, not an additional physical energy sink. For disjoint shells [h,2h), define y_h=||grad P_[h,2h)u||², d_h(s,t)=(h/nu) int_s^t y_h. Cauchy in Fourier gives A_[h,2h)<=(sqrt(7/6)/pi) h^(3/2) sqrt(y_h), using unitary normalization and shell volume (28pi/3)h³. Put c_A=sqrt(7/6)/pi.
+
+Apply §14.1 |J_m(u)|<=B_(K/2)[(14/3)A_<K/2+2 A_[K/2,2K)] to h_j=K 2^-j, j>=0. Cauchy in time for each shell, then sum with positive weights:
+ (K/nu²) int_s^t |J_m| <= c_A sqrt(R_K(s,t)) [2 sqrt(d_K)+sqrt(d_(K/2))+(14/3) sum_(j>=2) 2^-j sqrt(d_(K2^-j))].
+All integrals finite on compact regular prefixes; the series converges using d_h<=P_s(t). Thus
+ (K/nu²) int_s^t |J_m| <= C0 sqrt(R_K(s,t) P_s(t)), C0=16 sqrt(7/6)/(3pi)=1.8336745191972146.
+The disjoint shells and geometric weights avoid double charging nested tails. Cauchy discards sign, so this is not an assumed dephasing or return law. It controls full nonlinear ramp work, not only the advection of high modes by low modes.
+
+### 15.2 EGZAKTNO bootstrap; UVJETNO continuation
+
+By the exact ramp balance, for v<=t,
+ p_(2K)(v;s)<=2I_K(s)+2 C0 sqrt(R_K(s,t) P_s(t)), I_K=K F_m(s)/nu²<=Y(s)/(2nu² K).
+If R_*=sup_(K>=K*) R_K(s,T)<infinity, take the supremum only over finite regular prefixes. Since corrected C_r<=E(s),
+ P_s(t)<=max(2K* E(s)/nu², Y(s)/(nu² K*)+2 C0 sqrt(R_* P_s(t))).
+The scalar quadratic inequality in sqrt(P_s(t)) yields a bound uniform in t<T. Conversely if P_s(T-)<=H, B_(K/2)<=2nu² H/K and int_s^T B_(K/2)<=4nu H/K³ (Y_(K/2)>=K² B_(K/2)/2), hence R_K<=8H². Bounded quadratic residence at large K is equivalent to bounded corrected-prefix pool. Neither alone is asserted sufficient for continuation.
+
+Write R_inf=limsup_(K->infty)R_K(s,T). If finite, the bootstrap above bounds P_s(T-). Set P_inf=lim_(r0->infty) sup_(r>=r0,s<=v<T) p_r(v;s). Given eps>0 choose r0 so that high shell d_h<=P_inf+eps; on shells h<r0 the weights in §15.1 sum to O(r0/K), and d_h<=P_s(T-) uniformly. Therefore P_inf<=2 C0 sqrt(R_inf P_inf), by first taking large K and then eps down to zero. If P_inf=0 no division is needed; otherwise divide by sqrt(P_inf). Thus
+ P_inf<=4 C0² R_inf,
+ limsup_(K->infty) (K/nu) int_s^T ||grad P_[2K,4K)u||² <= P_inf/2 <=2 C0² R_inf.
+Here the nonnegative terminal stock exists at every fixed cut by the integrated balance, and the bound uses prefix supremum rather than assuming terminal continuity. Early regular interval [0,s] contributes O(1/K) to annular dissipation (criterion 41). A sufficient strict all-real-cut condition for H1 continuation is
+ R_inf < delta_*/(2 C0²) approximately .0004668088078438222,
+ with delta_* the analytic threshold in criterion 41. In particular R_K(s,T)->0 is sufficient. Conversely H1 continuation implies R_K<=4 nu^-3 int_s^T Y_(K/2)^2 dt ->0 by dominated convergence (bounded Y and pointwise vanishing high-tail Y). Thus residence vanishing is equivalent to H1 continuation in this setting, not a proof of universal vanishing. Constants quoted in decimals are approximations to the analytic expressions, not interval-rounded certificates. This new formulation does not require the prior signed-prefix hypothesis of §12.
+
+### 15.3 EGZAKTNO necessary first-record residence; obstruction to an energy-only proof
+
+On disjoint first eightfold corrected-pool record intervals I_j=[t_(j-1),t_j] with H_j and K_j of §§13–14, the full signed normalized ramp work is at least 5H_j/16 and P_(t_(j-1))(t_j)<=H_j. §15.1 thus yields
+ R_(K_j)(I_j)>=(5/(16 C0))² H_j approximately .029043940825262078 H_j.
+Consequently unbounded corrected records require unbounded quadratic residence in their own viscous clock. This is a new necessary time-stock cost, not a new loss of kinetic energy and not yet a nonsummable physical cost.
+
+A formal scalar spectral ledger demonstrates the gap in using only E'=-nu Y. Set nu=K0=1, K_j=2^j (j>=1), disjoint consecutive intervals of lengths K_j^-2 and active shell stocks e_j=K_j^-1 sin²(pi theta), theta from 0 to 1 in each interval. Total time is 1/3, total active-shell viscous loss sum_j 2 K_j² int e_j is 1. Yet R_(K_j)(I_j)>=3/8 for every j. Make an exact positive two-stock scalar energy balance by placing all other stock at frequency 1, total E satisfying E'=-2[E+(K_j²-1)e_j] on I_j, E(0)=10; E-e_j>0 follows from the integrating-factor solution E>=exp(-2/3)(10-exp(2/3))>max e_j. Thus the finite energy ledger permits persistent residence across shrinking scales. This is explicitly NOT a construction of an NS solution or a realizability claim for its transfer. The full nonlinear operator must supply the missing estimate.
+
+### 15.4 Remove a redundant block condition from §14.2
+
+It suffices to have the eventual uniform fixed-length block contraction on ONE dyadic parity chain: p tends to zero on that chain, whose consecutive radii have ratio 4, and monotonic corrected C_r gives p_r<=4 p_previous for intermediate radii. No need for the other parity chain. Conversely H1 continuation implies beta_K(s,T-)->0 at all real large K: §14.1 and A_<2K<=sqrt((2K)^3/(6pi²))*sqrt(Y) give Gamma_K<=C sqrt(Y)/(nu sqrt(K)), uniformly if Y bounded, and beta<=2 sup Gamma. Thus the former conditional test can be strengthened in this sense. No universal product bound proved.
+
+### 15.5 EXECUTED archive audit, no new DNS
+
+Reused rev3.33 ZIP SHA256 11d5e32da64cea48190ae32bf0a37e40d1442be4bd41d153cfc880229ff34f30, nested rev3.31 ZIP c87ec398163da0410f6da6cf1f91bcd9c15700830932a2e203d31f090877a2d4, CRC verified; four old related TG Galerkin scalar histories, 572 existing sampled nodes, nu=.0025, period 2pi, normalized T3 spatial means. No new physical sample. Common [1.5,2.65] and full archived horizons, K2/4/8, 24 related window panels. Computed sampled B² integrals, signed and absolute work, guard/ramp physical loss, stock changes. Common-window residence ratios R_K/R_2 in same periodic convention:
+|N|dt|K2|K4|K8|
+|---:|---:|---:|---:|---:|
+|24|.025|1|4.7012317|11.9325476|
+|32|.0125|1|4.6370897|10.1089003|
+|32|.025|1|4.6370177|10.1097134|
+|40|.025|1|4.6242246|10.4428050|
+High-tail stock is nonincreasing with spectral cutoff, but critical-clock squared residence increases in these panels. Not an asymptotic result. Common K8 N40/N32 at same dt differ about 3.02% in absolute residence; half-dt N32 difference about .0076%; no evolved spatial convergence claim. Max relative Simpson/trapezoid residence difference .0001254616518 across panels.
+
+For an independent sampled work cap in T3 use lattice count A_U<=sqrt(number of retained nonzero carriers in U) sqrt(Y_U) with mean convention; band enstrophy is replaced by a larger archived set where needed. Then time Cauchy on the two disjoint low/band groups gives valid sampled positive-quadrature bounds. Max |J|/rate cap .00464261935, absolute integrated sampled work / Cauchy cap .00438065160; all 24 sampled panel bounds pass (very loose), not a test of the R3 threshold. Max absolute ramp balance residual 9.66067209e-6 in those windows. No new eightfold corrected record or universal violation count. Old 18 RAW08 windows remain unverified. N40 K8 common window retained: signed .02106487283, physical guard loss .02485543685, ramp loss .00596403466, ramp stock gain .01510213137, residual +1.2932e-6, total actual global loss .03738680455. No added nested loss. Code audit43.py SHA256 39c7c7b49bbe8ba22bb5cb2aad37aa08d05db5113b3e6fce35fbadc51d95000d, results.json SHA256 9094827d9cc2a55d8d8a6e2c11eb8d0463f36e2532ee154da33a3b7d1aee0204; local archive, no binary upload claimed.
+
+### 15.6 Operations and next
+
+Read current main, canonical P0, §§13–14, criterion 41 and parallel 46/49 (joint transport cancellation retains signed deformation, no universal damping). Targeted duplicate search returned no matches, not exhaustive. PR #433/#434 open in inspected subset. Rechecked known run49502512752 both jobs success, run49777187164 four jobs success, old executions not recounted. No new native CORE/NEMESIS/NHC dispatch exposed, no global workflow enumeration, no new DNS or schedule. Full original 2.6/6.52R, raw certificates and comprehensive late high-K full fields not reverified in this manual follow-up. Next P0: attack R_K(s,T)->0 on the actual same solution through late renewal windows; distinguish momentary peaks from residence in viscous time and try to extract a dynamical budget beyond the scalar energy balance. Preserve signed alignment tests and negative controls. General R3 regularity OPEN.
