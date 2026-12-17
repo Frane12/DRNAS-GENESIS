@@ -4075,6 +4075,45 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/RECHARGE-ANGLE08.md",
       "claim": "Four related T3 phase-control Galerkin replays N24/32 dt=.02/.01, nu=.0025, t=0..0.4, fixed 2<=|k|²<16. Fine + action .11462775411, floor .11024492483, excess 3.82353%; fine - action .18964335549 yet signed work -.34781068467 (positive sign work .21563700538). Four subinterval floor .11435385340/.18941827499. Max partition defect 1.91e-17, split 7.64e-10, Duhamel 1.29e-8, energy residual 3.90e-11. No new RAW08 crossing or R3 continuum certificate."
+    },
+    {
+      "id": "P0_YOYO_ANNULAR_CRITICAL_DISSIPATION41",
+      "level": "UVJETNO",
+      "depends": [
+        "NS",
+        "ENERGY"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CRITICAL-DISSIPATION41.md",
+      "claim": "Sections 1–4: conditional R3 continuation if limsup D_K<.0031391606197838963; actual weighted annular loss, not an extra sink."
+    },
+    {
+      "id": "P0_YOYO_TERMINAL_SIGNED_DOSE",
+      "level": "EGZAKTNO",
+      "depends": [
+        "NS",
+        "ENERGY"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CRITICAL-DISSIPATION41.md",
+      "claim": "Terminal signed tail flux L_r plus initial tail stock equals terminal stock plus weighted tail dissipation. Fixed-r terminal limit exists, no full strong limit assumed."
+    },
+    {
+      "id": "P0_YOYO_TERMINAL_CONTINUATION",
+      "level": "UVJETNO",
+      "depends": [
+        "P0_YOYO_ANNULAR_CRITICAL_DISSIPATION41",
+        "P0_YOYO_TERMINAL_SIGNED_DOSE"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CRITICAL-DISSIPATION41.md",
+      "claim": "Bounded-ratio frequency sequence (ratio <= gamma): strict limsup L_r<2 delta*/gamma suffices for H1 continuation; L_r->0 equivalent to continuation. Uniform smallness not proved."
+    },
+    {
+      "id": "P0_YOYO_TERMINAL_ARCHIVE_REPLAY",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_YOYO_TERMINAL_SIGNED_DOSE"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CRITICAL-DISSIPATION41.md",
+      "claim": "Archived T3 mean diagnostics: 4 TG paths, 8 matching sampled RAW08 brackets, 9823 discrete K4 pairs, one pairwise ledger; convergence limits and no R3 certification."
     }
   ],
   "priority": [
@@ -6301,5 +6340,30 @@
     "prior_parallel": "phase reversal, signed stress efficiency/projection/dynamics 35–37; similarity radial work and material residence 8b2e7bf8, pressure split d3b34790 remain separate conditional profile diagnostics.",
     "missing": "Fixed-data nonsummable physical price or independent uniform signed renewal estimate; critical bounded-pool scenarios are not excluded by first-record tests. No general R3 proof.",
     "next": "Reuse growing-record checkpoints and add partition floors plus signed efficiency on same disjoint windows; no repeat decay-only runs."
+  },
+  "minimal_core_rev3_33": {
+    "source_commit": "7811e40f48fcbd4cc8ed30be871a3ef2052c8bb4",
+    "single_energy": "E'=-nu Y; tail transfer signed; terminal dose includes actual loss and final stock minus initial stock, not an extra sink.",
+    "synthesis": "Combine annular scale-normalized loss continuation 41 with terminal signed high-pass dose: bounded-ratio sequence suffices. No need for transient record maxima in this diagnostic.",
+    "validation": "Archived 4 TG paths and 1 pairwise ledger; 8 matched sampled brackets; no new DNS; R3 threshold not transferred.",
+    "missing": "Derive uniform small terminal signed dose from full nonlinear dynamics; existing finite-energy bound alone does not imply it. R3 OPEN.",
+    "checkpoint": {
+      "base_head": "89543cd2168b13f6898d0fd6310bb05fd24db976",
+      "source_commit": "7811e40f48fcbd4cc8ed30be871a3ef2052c8bb4",
+      "archive_sha256": [
+        "c87ec398163da0410f6da6cf1f91bcd9c15700830932a2e203d31f090877a2d4",
+        "d4930724ddcb0b4e21e88ae49555b0bf7fa30de574d2e40010e49f5092248066"
+      ],
+      "runs": [
+        50028211545,
+        50025092487,
+        49953385565,
+        49953378033,
+        49502512752
+      ],
+      "older_18_windows": "not verified in this cycle",
+      "core": "NOT_RUN: no dispatch action",
+      "next": "signed dose high-only uniform bound, reuse compatible histories"
+    }
   }
 }
