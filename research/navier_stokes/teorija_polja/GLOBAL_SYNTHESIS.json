@@ -3818,6 +3818,34 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MATERIAL-SPECTRAL-COMMUTATOR15.md",
       "claim": "Parallel main finding 01854a0e: advected heat filter A_t'= [A_t,u.grad], averaged material Kbar'=<A_t u,nu Delta u-grad p>; fixed scalar filter Q' has convective term. Exact signed difference must be retained. 2D3C T3 example has opposite material/fixed variance and RAW08 source signs initially; not a threshold violation or proof."
+    },
+    {
+      "id": "P0_REV3_YOYO_MATERIAL_SOURCE_BOUND",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_REV3_YOYO_MATERIAL_VISCOUS_SQUARE",
+        "P0_REV3_YOYO_VOLUME_DAMPING"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-ADAPTIVE-SPECTRAL-SHIFT.md",
+      "claim": "Compact material marker psi, chi=psi², invariant shape a_j=1+V0^(1/j)||chi||_(j/(j-1))/m. Actual pressure |Jp|<=C_p C_S^(3/2) a_3 g_chi (2E)^(3/4)Y^(3/4); viscous boundary source V<=2nu E a_2² g². From original energy and Holder in time derive M(s,t) bounding positive variation and positive damped rate; no second global sink."
+    },
+    {
+      "id": "P0_REV3_YOYO_NORMAL_COMPRESSION_BUDGET",
+      "level": "UVJETNO",
+      "depends": [
+        "P0_REV3_YOYO_MATERIAL_SOURCE_BOUND"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-ADAPTIVE-SPECTRAL-SHIFT.md",
+      "claim": "Exact transported gradient log rate -n.S n. If g=||grad psi||inf in L4_t on finite prefix, M finite, K has finite total variation, terminal limit, and at most M/delta disjoint gains >=delta. No scale-uniform bound, no spectral h implication or universal deformation estimate."
+    },
+    {
+      "id": "P0_REV3_YOYO_POSITIVE_LABEL_CLOCK_AUDIT",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_REV3_YOYO_MATERIAL_SOURCE_BOUND"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-ADAPTIVE-SPECTRAL-SHIFT.md",
+      "claim": "8 periodic exact-velocity Lagrangian quadratures, 2408 time rows, nu=.07,.2, labels 32²–256², dt .02/.01. At nu=.07 N256 dt=.01 K .21303714->.12546632; square defect 2.911e-12, endpoint 8.003e-8; gradient max 4.16808, positive sampled variation 0. No sampled source-bound excess; discrete max is not continuum sup. Not DNS or R3."
     }
   ],
   "priority": [
@@ -5092,6 +5120,36 @@
       "results_sha256": "0bdcf3ce345d896454a7ca88369d3c7439a6f0f0a6020b10d4b06c9c3f88547b",
       "new_DNS": false,
       "global_R3": "OPEN"
+    },
+    "rev3_yoyo_material_deformation_20261217": {
+      "source_main": "2b45c0d2732cd8f3c6628bf822f3fdf106dd3634",
+      "source_commit": "18cbc84d26e9897d8a8138994d51414b691f231a",
+      "time_rows": 2408,
+      "related_runs": 8,
+      "labels": [
+        32,
+        64,
+        128,
+        256
+      ],
+      "viscosities": [
+        0.07,
+        0.2
+      ],
+      "dt": [
+        0.02,
+        0.01
+      ],
+      "finest_square_defect": 2.9108382371134667e-12,
+      "finest_endpoint_defect": 8.003336574025077e-8,
+      "finest_sampled_gradient_max": 4.168080995873957,
+      "sampled_discrete_bound_excess_count": 0,
+      "continuous_RAW08_violations": "unknown",
+      "unverified_RAW08_interior_windows": 18,
+      "script_sha256": "70b95df20921c6940a05e3dfc4f65d847fd921bd558d043f0e2f41dc93014b49",
+      "json_sha256": "b5b2aa61a192bbcb2f774d507602d80a20a1f75017e3b12a417a7b8f48d4a6c5",
+      "next": "Scale-uniform normal compression vs signed spectral deficit on same trajectory; positive markers and full-field archives.",
+      "global_R3": "OPEN"
     }
   },
   "minimal_core_637R": {
@@ -5662,5 +5720,11 @@
     "chain": "Full NS -> one global E ledger; true material K'=signed pressure + viscous marker source - actual algebraic square; compact support damping conditional on source; parallel advected/fixed commutator; separate spectral P0 clipped stock -> paid errors -> signed block continuation.",
     "correction": "Even genuine K renewal can be purely diffusive (exact T3), and finite-time nonmonotone K is possible in real R3. Thus no universal monotone local K envelope or inference of nonlinear spectral recharge from local K rise. Same-path signed spectral transfers are indispensable.",
     "next": "Measure actual recurrent full-state positive-weight K, pressure, marker source and square, and distinct signed high-output h/RAW08 on matched evolved N/dt, with nonlinear adverse controls. Need uniform time-integrated signed source bound; no new proxy or duplicated campaign."
+  },
+  "minimal_core_rev3_25": {
+    "status": "R3 OPEN",
+    "core": "Global E'=-nuY once; material K'=Jp+V-D, actual normal compression determines marker gradients; conditional M pays finite-amplitude local renewal, not spectral price.",
+    "parallel": "2b45c0d sharp RAW08 finite-K donor shear obstruction S_K sup 15/16 across amplitudes; not fixed initial data high-K theorem.",
+    "missing": "Scale-uniform actual deformation and signed spectral bridge; no conflation of K and h."
   }
 }
