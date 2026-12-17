@@ -1,0 +1,35 @@
+# DRNAS YO-YO — critical-pool first-record cutoff 30
+17 December 2026. Targeted continuation of UV-RESERVE-CUTOFF29 (6dad261cf6e4d4b48beebaddba7d8930e240afb6), DIRECT-RESTART18, SIGNED-NEAR-REDUCTION17. Same frozen W,Q,rho=1/16, alpha=2nu K², original eligible windows and actual global-prefix B*. New conditional localization and a necessary first-hit test; no claim of general regularity, bibliographic novelty, or independent proof admission.
+
+## 1. Exact record-adapted cutoff on R3
+Smooth real solenoidal finite-energy unforced NS prefix [0,T0], nu>0, unitary Fourier with radian wavevector and physical L2. F_r(t)=||P_{>=r}u(t)||²/2. Define H=sup_{0<=t<=T0,r>0} r F_r(t)/nu², or any finite upper bound thereof. For a smooth compact prefix H is finite (use E0 for low r and bounded H1 norm for high r). This is a dimensionless critical tail pool, NOT total energy or the material K. Let v=(1-W)b, b=P_{>=Q}u. By Fourier Cauchy over a shell [s,2s] with s=2^(-j)K, j=0,1,..., the weighted gradient envelope is bounded by
+    (2pi)^(-3/2) sqrt(2nu² H/s) sqrt(4pi int_s^(2s) r^4 phi(r/K)^2 dr),
+where phi=1-W and |vhat|<=phi |uhat|. For j>=1 phi=1 and integral=31s^5/5. For j=0 use int_1^2 x^4 ((4-x²)/3)^2 dx=3413/2835. Sum the geometric series sum_(j>=1) s²=K²/3. Hence
+    G=||grad v||_infty <= C_G nu K² sqrt(H),
+    C_G=(sqrt(3413/2835)+sqrt(31/5)/3)/pi = .6134493572447541.
+The actual lower cutoff Q can only decrease this estimate. No assumption of monotone energies in time or across independent shells; only the sharp-tail definition and stated cap. G has inverse-time units. It is not a universal bound independent of H.
+
+For fixed eta in (0,1), keep L,R fixed within the prefix and select
+    L/K=max(3,sqrt(1+5 C_G sqrt(H)/(3eta))), R=L+2K.
+By the exact reserve inequality in 29, |J(b)-J(c)|<=eta nu D_hi, c=P_{<=R}b, with D_hi the existing reserve above L, D_lo its complement. Consequently J(b)-nu D_extra<=J(c)-nu D_lo-(1-eta)nu D_hi. For bounded H the upper cutoff is proportional to K; if H grows, the ratio may grow as H^(1/4). One may take the smaller valid cutoff of this and 29's E0 bound (both established before evaluating work on the prefix). This is NOT a uniform finite-width band theorem for arbitrary possibly singular solutions. No second dissipation payment.
+
+## 2. Necessary first-hit condition on the SAME fixed trajectory
+Suppose u is smooth on [0,T), finite T, and the critical tail pool M(t)=sup_{r>0} r F_r(t)/nu² is unbounded on this prefix. M(t) is continuous on each compact smooth interval by H1 continuity, uniform small/large r bounds and continuity of F_r; when M>0 its supremum in r is attained. For a level H_j>M(0) tending to infinity choose the first time T_j with M(T_j)=H_j and an attaining radius r_j=2K_j. Then all times in [0,T_j] obey the SAME cap H_j. Also K_j>=nu² H_j/(2E0)->infinity (E0>0). Choose the cutoff of section 1 for that prefix (or min with 29). This is a retrospective necessary test at a rigorously defined first-hit, not a prospective dispatch or independent prediction.
+
+At K=K_j define B*=sup_[0,T_j] F_(K/2), F*=sup_[0,T_j] F_W. Since F_W>=F_(2K) and the pool cap holds,
+    F*>=nu² H_j/(2K), B*<=2nu² H_j/K,
+    x=F*/B*>=1/4,
+    x0=F_W(0)/B*<=Y(0)/(nu² H_j K)->0.
+From exact F'+alpha F=J_far+J(b)-nu D_extra define A as supremum of positive signed total-source memory /B* on original eligible intervals in this prefix. The same scalar restart proof as 18 gives
+    x<=max(rho+A,x0+A,exp(-2)x+A).
+Thus A>=min(x-rho,x-x0,(1-exp(-2))x). For x>=1/4 and x0<=rho, this is >=3/16 (since exp(-2)<1/4). For the selected first-hit prefixes the latter initial condition holds for all sufficiently large j. By 29, with the new valid cutoff,
+    A <= C_band(K_j;[0,T_j]) + e_(K_j).
+Here C_band is exactly the signed near band source J(c)-nu D_lo (positive part after integration), not sum of positive integrands; retaining the unused high reserve gives the analogous stronger diagnostic. e_K is reduction17's normalized far-work bound, uniformly o(1) over short windows on the SAME fixed solution, and valid also when the denominator B* is the prefix supremum. Therefore
+    liminf_j C_band(K_j;[0,T_j]) >= 3/16.
+This necessary condition for unbounded critical tail pool needs no dyadic assumption at the first-hit radii. A uniform gap below 3/16 at all such sufficiently large first-hit levels excludes unbounded pool; it DOES NOT alone prove the pool tends to zero at high frequencies or is below a continuation threshold. In particular do not assume that merely bounded critical weak-tail pool is a known regularity criterion. The existing all-scale sufficient criterion from 18/29 remains unchanged. The new first-hit cutoff removes the need to examine the entire O(K^1.25) band when the actual pool cap is smaller. It is not an independent closure of RAW08 or equivalence to material pressure/B_hi. R3 OPEN.
+
+## 3. Executed finite diagnostic, not PDE simulations
+Local Python/NumPy seed171230: 512 synthetic nonnegative piecewise-constant radial energy densities on 120 logarithmic intervals [1e-4,1e3], random density shape, nu and K. For density e(r), E=integral e, F_r=integral_r^infty e. Maximized r F_r/nu² on each interval exactly in the piecewise-quadratic form using endpoints and clipped vertex (floating point arithmetic), evaluated the radial gradient envelope (1/pi) integral r² phi(r/K) sqrt(e(r))dr by exact polynomial antiderivatives, and checked the analytic inequality. Exact Fraction arithmetic verified top-shell integral 3413/2835. Maximum observed ratio envelope/(C_G nu K² sqrt(H))=.4081122563968343, zero failures. These are synthetic Fourier energy-envelope checks, not full solenoidal NS time evolutions, no R3 interval certificate or grid/dt convergence. Reproduce with local check.py (SHA256 5b6448864c7a995b6501ac6d4d6859331869cb1cf0e30a40730aba3e122cdd7d); results.json SHA256 5b4d9b0e43f9e0de536056476a488da09f5d2c390fe538bb208d209839d26e01. Files local, not separately uploaded to repo. Recipe: edges=geomspace(1e-4,1e3,121); each iteration dens=exp(rng.uniform(-15,8,120))*edges[:-1]**rng.uniform(-3,2), nu=10**rng.uniform(-3,1), K=10**rng.uniform(-3,2). For each interval [l,r] density d, tail at l T_l, maximize x*(T_l+d*l-d*x) over interval. For gradient integral split at K,2K and use r^3/3 below K and (4r^3/3-r^5/(5K²))/3 on the ramp, times sqrt(d)/pi.
+
+## Operations and limitation
+Read actual HEAD 6dad261c, complete previous finding29 including operations/ledger, RAW-REVISION08, RAW-MID-BAND11, reduction17. Latest five Actions runs 49960039050/49959347987/49953385565/49953378033/49953348826 and artifacts 17072824842/17072604286/17072559249/17071405764/17071150446 unchanged in this scoped check. No new historical inventory or log replay, no fresh DNS/native CORE dispatch (NOT_RUN), no edits to schedules/index/proof ledger or thresholds. Next: identify whether an actual first-hit band can repeatedly supply >=3/16 on a single trajectory, using full signed work and remaining reserve, or establish a distinct a priori bound. Do not equate finite measured spectra or bounded H with regularity.
