@@ -4241,6 +4241,47 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MIXED-HELICITY-RADIAL-SPAN-ARCHIVE.md",
       "claim": "16 static panels from four correlated N40 T3 snapshots; actual |M|/(nu D_c) .02445–.05013, conservative sufficient norm threshold fails all 16; max unfiltered work defect 1.55e-18. Discrete lattice bound, no R3 numerical transfer or temporal convergence."
+    },
+    {
+      "id": "P0_YOYO_OPTIMAL_SHELL_DUAL",
+      "level": "EGZAKTNO",
+      "depends": [
+        "NS",
+        "ENERGY",
+        "P0_YOYO_ADVECTIVE_MEDIATOR_STRAIN"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MIXED-HELICITY-RADIAL-SPAN-ARCHIVE.md",
+      "claim": "Section 10.1: exact shell mediator factorization F sqrt(Y_j) G cos(phi); G optimal H^-1 dual norm from high field alone, universal G<=alpha sqrt(7/(360pi²)) K_j^(3/2), equal-radius cancellation in Fourier."
+    },
+    {
+      "id": "P0_YOYO_NEAR_CLOCK_CONDITIONAL",
+      "level": "UVJETNO",
+      "depends": [
+        "P0_YOYO_OPTIMAL_SHELL_DUAL",
+        "P0_YOYO_REMOTE_EXCESS_LIFETIME",
+        "P0_YOYO_ANNULAR_CRITICAL_DISSIPATION41"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MIXED-HELICITY-RADIAL-SPAN-ARCHIVE.md",
+      "claim": "Section 10.2: sum of excess clocks <=C_T/(2eta), normalized bad duration <=C_T/eta², C_T=nu^-1 int sum_j g_j²Y_j. If finite plus vanishing weighted signed R dose, H1 continuation via dyadic annular loss. Neither hypothesis universal."
+    },
+    {
+      "id": "P0_YOYO_NEAR_GEOMETRY_SCALING_OBSTRUCTION",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_YOYO_OPTIMAL_SHELL_DUAL",
+        "P0_YOYO_DONOR_ONLY_OBSTRUCTION"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MIXED-HELICITY-RADIAL-SPAN-ARCHIVE.md",
+      "claim": "Fixed-energy dilation of nonzero localized R3 shear interaction scales G/K as lambda^1/2, rules out data-uniform pointwise g_j²<=C(E0,nu,K0)K0, not time-integrated fixed-data geometry."
+    },
+    {
+      "id": "P0_YOYO_NEAR_DUAL_ADVERSE_REPLAY",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_YOYO_OPTIMAL_SHELL_DUAL"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MIXED-HELICITY-RADIAL-SPAN-ARCHIVE.md",
+      "claim": "Three correlated TG replays, 190 time/filter panels plus 12 static archive panels and 499 lattice shell checks; nearest share of M 50–62%, M only 6.85–11.84% full high-test work; spatial change up to 40.47%, not converged R3."
     }
   ],
   "priority": [
@@ -6565,6 +6606,22 @@
       "older_18_windows": "not verified",
       "core": "NOT_RUN: no native dispatch exposed",
       "next": "signed near-scale remainder with boundary transfer, no duplicate replay without need"
+    }
+  },
+  "minimal_core_rev3_38": {
+    "source_commit": "2d80bf49ed6f4edef68320ca5acc707bc5f33c17",
+    "synthesis": "Exact optimal high-field coupling G and real Hilbert alignment separate geometry from donor enstrophy. Disjoint shell convolution yields conditional summable all-low mediator clock, not all nonlinear work. A pointwise bound based on E0 alone is false by dilation.",
+    "validation": "Three correlated TG targeted replays, 47/24/24 states K=4/8 and 4 archived N40 states K=2/4/8. 202 panels, 499 shell checks, max full pairing residual 6.94e-18, integrated balance residual 3.24e-5. Native dispatch NOT_RUN.",
+    "missing": "C_T finiteness not universal; actual R_n dominates adverse bracket. Need full signed intercomponent/boundary/stretching renewal on actual late records, not another equivalent mediator estimate. R3 OPEN.",
+    "checkpoint": {
+      "base_head": "42b1c718b710ebb260ce27274032f122d82d701d",
+      "source_commit": "2d80bf49ed6f4edef68320ca5acc707bc5f33c17",
+      "archive_sha256": [
+        "0a62ceacf680b1e7e6abccee00f04bfd7d827034e08592226f26480ad6921156",
+        "3cc4eb26685bf62fdc2698c560c3973405d098b2cdd46071dcef66687d4a96f3"
+      ],
+      "older_18_windows": "not verified",
+      "next": "signed full remainder decomposition and actual record renewal"
     }
   }
 }
