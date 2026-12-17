@@ -4414,6 +4414,46 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MIXED-HELICITY-RADIAL-SPAN-ARCHIVE.md",
       "claim": "Section 13.4: 4 related archived TG paths, 572 sampled nodes; corrected pool sampled bracket upper/M0=2.0135,2.1552,2.1552,2.5716; no eligible eightfold record, not proof of no violation. Max tail residual 2.15443e-5. 20k exact rational relaxed ledger checks, not PDE."
+    },
+    {
+      "id": "P0_YOYO_GUARD_LOCAL_FULL_WORK",
+      "level": "EGZAKTNO",
+      "depends": [
+        "NS",
+        "ENERGY",
+        "P0_YOYO_RAMP_FULL_IR_GUARD"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MIXED-HELICITY-RADIAL-SPAN-ARCHIVE.md",
+      "claim": "Section 14.1: |J_m|<=nu K² Gamma_K B_(K/2)<=2nu Gamma_K Y_(K/2), Gamma from two disjoint Fourier L1 gradient ranges, <=(26/3)c sqrt(M) for instantaneous critical tail M."
+    },
+    {
+      "id": "P0_YOYO_SIGNED_GUARD_BLOCK_CONTRACTION",
+      "level": "UVJETNO",
+      "depends": [
+        "P0_YOYO_GUARD_LOCAL_FULL_WORK",
+        "P0_YOYO_ANNULAR_CRITICAL_DISSIPATION41"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MIXED-HELICITY-RADIAL-SPAN-ARCHIVE.md",
+      "claim": "Section 14.2: corrected p_(2K)<=2 I_K+4 min(1,beta_K) p_(K/2), beta positive net ramp work / guard viscous loss. Terminal contraction of fixed-length blocks on both dyadic parity chains gives H1 continuation, no assumed bounded pool. Universal product bound OPEN."
+    },
+    {
+      "id": "P0_YOYO_CORRECTED_RECORD_PHYSICAL_PRICE",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_YOYO_GUARD_LOCAL_FULL_WORK",
+        "ENERGY"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MIXED-HELICITY-RADIAL-SPAN-ARCHIVE.md",
+      "claim": "Section 14.3: on disjoint first eightfold corrected-pool records, full ramp work >=5H/16, beta>=5/32; actual Delta E>=15/(832c) nu² H/(K sqrt(M_j)), normalized lifetime >=15/(832c) H/M_j^(3/2). Physical floors may be summable, no blowup exclusion."
+    },
+    {
+      "id": "P0_YOYO_GUARD_RATIO_ARCHIVE",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_YOYO_SIGNED_GUARD_BLOCK_CONTRACTION"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MIXED-HELICITY-RADIAL-SPAN-ARCHIVE.md",
+      "claim": "Four old TG histories / 572 sampled nodes, 12 common-window ratio panels and 12 old static panels. At K8 beta .150737 N24 vs .610049 N32 vs .847496 N40 common dt; coarse false contraction classification. No new DNS or R3 transfer."
     }
   ],
   "priority": [
@@ -6793,6 +6833,23 @@
       "source_archive_sha256": "11d5e32da64cea48190ae32bf0a37e40d1442be4bd41d153cfc880229ff34f30",
       "concurrent_record49": "63c60311aa363079dce981508e08109f477adfcb",
       "next": "locate genuine corrected-pool record trajectory full fields and measure actual W_j; no repeated TG DNS"
+    }
+  },
+  "minimal_core_rev3_42": {
+    "source_commit": "37d877a8cf05855f242e0cb4439f72a144262a94",
+    "synthesis": "One ramp/guard ledger gives a signed frequency-block contraction criterion independent of uniform prefix pool bounds, and a necessary physical energy/time price at corrected first hits. No double-counting. Floor summability obstruction remains.",
+    "validation": "Reintegrated 4 correlated archived TG paths, 572 old nodes; 12 ratio panels and 12 static guard checks. K8 spatial ratio discrepancy .23745 at N32/40; max prefix ramp balance residual 1.04887e-5. No new DNS.",
+    "missing": "A priori bound on actual signed scale-block products or a nonsummable physical record price from full R3 NS. R3 OPEN.",
+    "checkpoint": {
+      "base_head": "ad5bbcd6ffb2e14684d98115f662081d625110e0",
+      "prewrite_head": "a33320e76f89fa2d0147bc58d2622b08d542e57e",
+      "source_commit": "37d877a8cf05855f242e0cb4439f72a144262a94",
+      "archive_sha256": [
+        "11d5e32da64cea48190ae32bf0a37e40d1442be4bd41d153cfc880229ff34f30",
+        "e808066e6df0aef8ae6e66812f209a07c4dde1bebc2494fca846e5e1d872bb3e"
+      ],
+      "older_18_windows": "not verified",
+      "next": "signed scale-block product on genuinely late matched records; do not infer convergence from coarse cutoff"
     }
   }
 }
