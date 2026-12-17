@@ -4282,6 +4282,47 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MIXED-HELICITY-RADIAL-SPAN-ARCHIVE.md",
       "claim": "Three correlated TG replays, 190 time/filter panels plus 12 static archive panels and 499 lattice shell checks; nearest share of M 50–62%, M only 6.85–11.84% full high-test work; spatial change up to 40.47%, not converged R3."
+    },
+    {
+      "id": "P0_YOYO_SHARP_TRUE_ENTRY",
+      "level": "EGZAKTNO",
+      "depends": [
+        "NS",
+        "ENERGY",
+        "P0_YOYO_OPTIMAL_SHELL_DUAL"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MIXED-HELICITY-RADIAL-SPAN-ARCHIVE.md",
+      "claim": "Section 11.1: J_lc=J_cc=0 for sharp high-tail test. True entry J_K=J_ll+J_cl. Gaussian internal redistribution W_lc+W_cc need not vanish."
+    },
+    {
+      "id": "P0_YOYO_RADIAL_MEASURE_EQUIVALENCE",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_YOYO_SHARP_TRUE_ENTRY",
+        "P0_YOYO_ANNULAR_CRITICAL_DISSIPATION41"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MIXED-HELICITY-RADIAL-SPAN-ARCHIVE.md",
+      "claim": "Section 11.2–3: positive Gaussian Stieltjes measure, corrected terminal signed dose between (1-e^-1) and 1 times corrected sharp dose. RAW08 clip also a positive mixture but subtracts rho atom in P_rho."
+    },
+    {
+      "id": "P0_YOYO_GAUSSIAN_DOSE_THRESHOLD",
+      "level": "UVJETNO",
+      "depends": [
+        "P0_YOYO_RADIAL_MEASURE_EQUIVALENCE",
+        "P0_YOYO_ANNULAR_CRITICAL_DISSIPATION41"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MIXED-HELICITY-RADIAL-SPAN-ARCHIVE.md",
+      "claim": "All-real Gaussian normalized signed dose limsup <.004006653131153874 suffices for H1 continuation via optimized a=1.784270265. No universal smallness. No need to bound all mediator norms separately for this diagnostic."
+    },
+    {
+      "id": "P0_YOYO_CUT_LEDGER_ARCHIVE",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_YOYO_SHARP_TRUE_ENTRY",
+        "P0_YOYO_RADIAL_MEASURE_EQUIVALENCE"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MIXED-HELICITY-RADIAL-SPAN-ARCHIVE.md",
+      "claim": "12 static correlated N40 T3 panels, 4 disjoint-band ledgers. Max split and mixture defect 6.94e-18; actual-entry filtered work accounts for 89.82–100.0012% of signed R. Not integrated on adverse trajectory."
     }
   ],
   "priority": [
@@ -6622,6 +6663,19 @@
       ],
       "older_18_windows": "not verified",
       "next": "signed full remainder decomposition and actual record renewal"
+    }
+  },
+  "minimal_core_rev3_39": {
+    "source_commit": "06f1f51aa76b40d2c9555ec75d52d522e605ec4b",
+    "synthesis": "Use one signed sharp radial ledger. Gaussian and RAW08 filters are exact measure transforms. Corrected terminal Gaussian and sharp doses equivalent, internal redistribution not separate physical input; previous remote/near component clocks remain useful sufficient estimates, not necessary hypotheses for total signed diagnostic.",
+    "validation": "12 static panels, 4 disjoint-band matrices; max 6.94e-18; no new time integral or DNS. N40 t=3.2 K8 J=.003154314, nu D=.004177610, saldo=-.001023296; reverse pair from >=8 to <2=.0000267836847625.",
+    "missing": "A priori small critical signed dose on R3. Matched late adverse full fields, 18 older windows unverified. Native dispatch NOT_RUN.",
+    "checkpoint": {
+      "base_head": "a93db759d0637cb80d842902a69bdb18538d76a3",
+      "source_commit": "06f1f51aa76b40d2c9555ec75d52d522e605ec4b",
+      "prewrite_head": "06f1f51aa76b40d2c9555ec75d52d522e605ec4b",
+      "archive_sha256": "b30b3d9f116d2c6d4fe5dae119a58527f5dc12a96f9350329cf6bcb819fb5175",
+      "next": "signed true boundary J_ll,J_cl on matched late RAW08 record windows; no duplicate DNS"
     }
   }
 }
