@@ -4046,6 +4046,35 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-REV3-30-FRAME-ACTION-GAP.md",
       "claim": "Five full nonlinear T3 Galerkin runs to .5, N24/32 dt .02/.01: low nu positive peak M/M0=1.10083452313; reversed final .86117098, high nu final .90317047. Fine positive energy residual 5.12e-8. No eightfold record, R3 proof or universal lifetime."
+    },
+    {
+      "id": "P0_REV3_YOYO_THERMAL_BRIDGE_ACTION",
+      "level": "EGZAKTNO",
+      "depends": [
+        "RECHARGE_ANGLE08_ENDPOINT"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/RECHARGE-ANGLE08.md",
+      "claim": "Fixed nonzero bounded annulus, exact Duhamel stress action = minimal endpoint action plus squared L2 time residual orthogonal to the heat kernel. For any internal checkpoint m, the two subinterval endpoint floors exceed the single floor by integral G/(G1 G2)|U(m)-U_*(m)|²; refinement monotone, converges on smooth fixed annulus. Same stress budget, not extra physical dissipation."
+    },
+    {
+      "id": "P0_REV3_YOYO_THERMAL_BRIDGE_RECORD",
+      "level": "UVJETNO",
+      "depends": [
+        "P0_REV3_YOYO_THERMAL_BRIDGE_ACTION",
+        "P0_REV3_YOYO_CRITICAL_HEADROOM"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/RECHARGE-ANGLE08.md",
+      "claim": "On the same first-hit interval and annulus with assumptions of stress cap35 and projection36, D_z>=2 sum checkpoint floors/(C_T nu H_eff); combine with signed eta lower bound by max, not sum. Critical scaling allows summability; uniform signed renewal and R3 regularity remain open."
+    },
+    {
+      "id": "P0_REV3_YOYO_THERMAL_BRIDGE_REPLAY",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_REV3_YOYO_THERMAL_BRIDGE_ACTION",
+        "P0_REV3_YOYO_PHASE_REVERSAL"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/RECHARGE-ANGLE08.md",
+      "claim": "Four related T3 phase-control Galerkin replays N24/32 dt=.02/.01, nu=.0025, t=0..0.4, fixed 2<=|k|²<16. Fine + action .11462775411, floor .11024492483, excess 3.82353%; fine - action .18964335549 yet signed work -.34781068467 (positive sign work .21563700538). Four subinterval floor .11435385340/.18941827499. Max partition defect 1.91e-17, split 7.64e-10, Duhamel 1.29e-8, energy residual 3.90e-11. No new RAW08 crossing or R3 continuum certificate."
     }
   ],
   "priority": [
@@ -5601,6 +5630,60 @@
       "energy_res_positive_fine": 5.1155120851104074e-8,
       "scope": "T3 normalized; not interval certified",
       "global_R3": "OPEN"
+    },
+    "rev3_yoyo_thermal_bridge_20261217": {
+      "source_commit": "13ab7457759e15d0da997225bf99ad547a6b3abf",
+      "source": "research/navier_stokes/teorija_polja/findings/RECHARGE-ANGLE08.md",
+      "scope": "T3 normalized Galerkin replay; original scalar archives lacked modal histories; no continuum certificate",
+      "runs": [
+        [
+          24,
+          0.02,
+          1
+        ],
+        [
+          32,
+          0.02,
+          1
+        ],
+        [
+          32,
+          0.01,
+          1
+        ],
+        [
+          32,
+          0.01,
+          -1
+        ]
+      ],
+      "nu": 0.0025,
+      "T": 0.4,
+      "band": "2<=|k|²<16",
+      "fine_positive": {
+        "action": 0.1146277541104777,
+        "endpoint": 0.11024492483068785,
+        "partition4": 0.11435385339692485,
+        "net": 0.2156370053757549,
+        "loss": 0.010418656422583883
+      },
+      "fine_negative": {
+        "action": 0.1896433554886914,
+        "endpoint": 0.1860571291220951,
+        "partition4": 0.1894182749855695,
+        "net": -0.34781068466883547,
+        "loss": 0.009820848755722533
+      },
+      "max_defects": {
+        "partition": 1.91e-17,
+        "action": 7.64e-10,
+        "duhamel": 1.29e-8,
+        "energy": 3.9e-11
+      },
+      "sampled_hierarchy_excesses": 0,
+      "continuous_RAW08_certificates": 0,
+      "previous_unverified_windows": 18,
+      "global_R3": "OPEN"
     }
   },
   "minimal_core_637R": {
@@ -6211,5 +6294,12 @@
     "kinematic": "Exact partition of high-band action cap into integrated signed diagonal stretch squared, frame offdiagonal action and temporal variance; no extra physical sink.",
     "parallel": "Record31 localizes positive signed renewal and minimum physical price on disjoint first-hit intervals; summability obstruction persists.",
     "missing": "Necessary lower volume or nonsummable price on one trajectory, or uniform signed effective intermediate-band work. Prioritize actual adverse late first-hit fields, not another decay-only test."
+  },
+  "minimal_core_rev3_32": {
+    "source_commit": "13ab7457759e15d0da997225bf99ad547a6b3abf",
+    "synthesis": "One fixed-band endpoint/action ledger: signed energy gain determines net work; exact heat-kernel projection determines minimum stress and wasted endpoint action. Interior checkpoints recover the latter monotonically, with no double counting or norm-sign inference.",
+    "prior_parallel": "phase reversal, signed stress efficiency/projection/dynamics 35–37; similarity radial work and material residence 8b2e7bf8, pressure split d3b34790 remain separate conditional profile diagnostics.",
+    "missing": "Fixed-data nonsummable physical price or independent uniform signed renewal estimate; critical bounded-pool scenarios are not excluded by first-record tests. No general R3 proof.",
+    "next": "Reuse growing-record checkpoints and add partition floors plus signed efficiency on same disjoint windows; no repeat decay-only runs."
   }
 }
