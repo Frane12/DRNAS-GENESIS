@@ -4202,6 +4202,45 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MIXED-HELICITY-RADIAL-SPAN-ARCHIVE.md",
       "claim": "54 correlated static shear checks, 24 correlated old N40 checkpoint split panels, exact identities to 5.3e-15 / 3.5e-18. Time replay reintegrated, not new DNS. T3 diagnostics only."
+    },
+    {
+      "id": "P0_YOYO_REMOTE_STRAIN_DYADIC_CLOCK",
+      "level": "EGZAKTNO",
+      "depends": [
+        "NS",
+        "ENERGY",
+        "P0_YOYO_ADVECTIVE_MEDIATOR_STRAIN"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MIXED-HELICITY-RADIAL-SPAN-ARCHIVE.md",
+      "claim": "Section 9.1: on R3 physical L2, Q_n^3=K0 K_n², directional solenoidal Fourier Cauchy and discrete Young convolution yield sum_n int A_Qn²/(nu K_n²) <= K0 E0/(15 pi² nu²). No double counting of shell enstrophy."
+    },
+    {
+      "id": "P0_YOYO_REMOTE_EXCESS_LIFETIME",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_YOYO_REMOTE_STRAIN_DYADIC_CLOCK"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MIXED-HELICITY-RADIAL-SPAN-ARCHIVE.md",
+      "claim": "Section 9.2: sum_n H_Kn(T) and sum_n nu K_n²|B_Kn| finite for h=(alpha A_Q-2eta nu K²)_+, alpha=3+2/(e-1). Excess of sufficient strain threshold only, not a universal bound on all nonlinear renewal."
+    },
+    {
+      "id": "P0_YOYO_WEIGHTED_REMAINDER_CONTINUATION",
+      "level": "UVJETNO",
+      "depends": [
+        "P0_YOYO_REMOTE_EXCESS_LIFETIME",
+        "P0_YOYO_ANNULAR_CRITICAL_DISSIPATION41"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MIXED-HELICITY-RADIAL-SPAN-ARCHIVE.md",
+      "claim": "Section 9.3: retain the exact signed weighted remainder of the full high-tail equation after spending eta of its Gaussian viscous reserve; strict small weighted dose suffices for continuation via 41. No universal smallness established."
+    },
+    {
+      "id": "P0_YOYO_REMOTE_CLOCK_ARCHIVE",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_YOYO_REMOTE_EXCESS_LIFETIME"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MIXED-HELICITY-RADIAL-SPAN-ARCHIVE.md",
+      "claim": "16 static panels from four correlated N40 T3 snapshots; actual |M|/(nu D_c) .02445–.05013, conservative sufficient norm threshold fails all 16; max unfiltered work defect 1.55e-18. Discrete lattice bound, no R3 numerical transfer or temporal convergence."
     }
   ],
   "priority": [
@@ -6512,6 +6551,20 @@
         "35d7244c3c50b4b0c585e6f88a3bb08ae92e3c6d41d9157fb3bbe64baf95e9da"
       ],
       "next": "time-resolved signed mediator on available adverse fields; no duplicate trajectory replay without need"
+    }
+  },
+  "minimal_core_rev3_37": {
+    "source_commit": "f513699ac6bd8083a64d959658e141046e3e0475",
+    "synthesis": "One global energy budget plus dyadic convolution of disjoint enstrophy shells proves a summable remote strain clock for Q=K0^(1/3)K^(2/3). Integrating factor absorbs remote high advection without needing a bounded critical stock. All intermediate, boundary and comparable-scale signed work remains in R_K.",
+    "validation": "16 static T3 panels on four existing checkpoints; 80 synthetic shell arrays and angular quadrature checks; no new DNS.",
+    "missing": "Uniform smallness of weighted signed R_K on actual same trajectory, especially near scales. Full R3 regularity OPEN.",
+    "checkpoint": {
+      "base_head": "7817ca17ac5707c0a38c5a852cc0183d96a6a670",
+      "source_commit": "f513699ac6bd8083a64d959658e141046e3e0475",
+      "archive_sha256": "340a0cf8d2fb966aacf90e3dad6ee5ffe7bed8f6e5c6babbcf565f104db1b4e8",
+      "older_18_windows": "not verified",
+      "core": "NOT_RUN: no native dispatch exposed",
+      "next": "signed near-scale remainder with boundary transfer, no duplicate replay without need"
     }
   }
 }
