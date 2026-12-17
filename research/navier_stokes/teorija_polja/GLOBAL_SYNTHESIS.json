@@ -7282,4 +7282,30 @@
       "archive_sha256": "d4930724ddcb0b4e21e88ae49555b0bf7fa30de574d2e40010e49f5092248066"
     }
   }
+,
+  "p0_radial_strain_adverse_2026_12_17": {
+    "source_main": "4cd93d6a0d64d80dd28d43804d8ac463f8bcde85",
+    "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MATERIAL-TIDAL-PRESSURE02.md",
+    "level": "EGZAKTNO INITIAL TANGENT / NUMERICKI STATIC / NHC PENDING",
+    "synthesis": "Radial localization does not change central pressure Hessian for the explicit affine strain/swirl core, but local viscosity may have either sign. Identical core, E,Y and nu with rotated disjoint remote swirl pairs yield opposite initial axial strain derivatives. Reject autonomous local monotone strain laws; full-field time history needed. Ball and compensated full-radius stocks coincide, no double accounting.",
+    "validation": "Symbolic angular integration; direct R3 quadrature max core 6.6611e-12, remote 7.8e-15; Gaussian periodic FFT max fine discrepancy .000157086; compact FFT underresolved, rejected. No time evolution or new RAW08 windows.",
+    "minimal_core": [
+      "E'=-nu Y (one physical loss)",
+      "D_t A=-A^2-Hess p+nu Delta A, whole-space pressure",
+      "Material relative K'=signed traction-D, explicit geometry/transport",
+      "Antisymmetric disjoint spectral transfers; same physical loss"
+    ],
+    "open": "Persistent same-trajectory signed pressure-strain/high-triad renewal and continuation bridge; old 18 RAW08 windows unverified; R3 OPEN.",
+    "checkpoint": {
+      "base_head": "4cd93d6a0d64d80dd28d43804d8ac463f8bcde85",
+      "runs": [
+        50160211630,
+        50159215125,
+        49502512752
+      ],
+      "archive_reuse": "56 verified main report, no new raw replay",
+      "local_zip_sha256": "60050880ec4659ff3e8d48585ef2fb9c08bb3a744c0f5fb3e4810e26233f28c6",
+      "next": "Resolved adverse time evolution, no further equivalent kernels"
+    }
+  }
 }
