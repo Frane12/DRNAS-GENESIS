@@ -1,0 +1,38 @@
+name: CORE NOSLIP-YOYO03 signed nonlinear gain
+on:
+  push:
+    branches: ['research/three-clocks-spatial-yoyo-20261217']
+    paths: ['.github/workflows/core-noslip-yoyo03.yml', 'research/noslip_yoyo03_signed_gain.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  signed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {geom: sphere, h: 0.32, sign: 1, dt: 0.005, t: 2, tag: sphere-plus}
+          - {geom: sphere, h: 0.32, sign: -1, dt: 0.005, t: 2, tag: sphere-minus}
+          - {geom: torus, h: 0.32, sign: 1, dt: 0.005, t: 2, tag: torus-plus}
+          - {geom: torus, h: 0.32, sign: -1, dt: 0.005, t: 2, tag: torus-minus}
+          - {geom: torus, h: 0.24, sign: 1, dt: 0.005, t: 2, tag: torus-fine-plus}
+          - {geom: torus, h: 0.24, sign: -1, dt: 0.005, t: 2, tag: torus-fine-minus}
+    env:
+      OMP_NUM_THREADS: 1
+      OPENBLAS_NUM_THREADS: 1
+      MKL_NUM_THREADS: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq libglu1-mesa
+      - run: python -m pip install numpy==1.26.4 scipy==1.13.1 scikit-fem==11.0.0 gmsh==4.13.1
+      - run: python research/noslip_yoyo03_signed_gain.py --geometry ${{ matrix.geom }} --h ${{ matrix.h }} --A 0.4 --nu 0.07 --sign ${{ matrix.sign }} --dt ${{ matrix.dt }} --T ${{ matrix.t }} --out result.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: signed-gain-${{ matrix.tag }}
+          path: result.json
