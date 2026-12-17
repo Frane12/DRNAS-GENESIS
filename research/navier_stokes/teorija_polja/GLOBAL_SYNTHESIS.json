@@ -4454,6 +4454,54 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MIXED-HELICITY-RADIAL-SPAN-ARCHIVE.md",
       "claim": "Four old TG histories / 572 sampled nodes, 12 common-window ratio panels and 12 old static panels. At K8 beta .150737 N24 vs .610049 N32 vs .847496 N40 common dt; coarse false contraction classification. No new DNS or R3 transfer."
+    },
+    {
+      "id": "P0_YOYO_QUADRATIC_RESIDENCE_FULL_WORK",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_YOYO_GUARD_LOCAL_FULL_WORK",
+        "ENERGY"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MIXED-HELICITY-RADIAL-SPAN-ARCHIVE.md",
+      "claim": "Section 15.1: R_K=K^4/nu^3 int B_(K/2)^2; time Cauchy with disjoint Fourier shells gives normalized absolute full ramp work <=C0 sqrt(R_K P_s(t)), C0=16 sqrt(7/6)/(3pi)."
+    },
+    {
+      "id": "P0_YOYO_RESIDENCE_BOOTSTRAP_CONTINUATION",
+      "level": "UVJETNO",
+      "depends": [
+        "P0_YOYO_QUADRATIC_RESIDENCE_FULL_WORK",
+        "P0_YOYO_ANNULAR_CRITICAL_DISSIPATION41"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MIXED-HELICITY-RADIAL-SPAN-ARCHIVE.md",
+      "claim": "Section 15.2: bounded R equivalent to bounded corrected-prefix pool, noncircular quadratic bootstrap. P_inf<=4 C0² R_inf. Strict R_inf<delta_*/(2 C0²) suffices for H1 continuation. Vanishing R equivalent to continuation; universal premise OPEN."
+    },
+    {
+      "id": "P0_YOYO_RECORD_RESIDENCE_COST",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_YOYO_QUADRATIC_RESIDENCE_FULL_WORK",
+        "P0_YOYO_CORRECTED_RECORD_PHYSICAL_PRICE"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MIXED-HELICITY-RADIAL-SPAN-ARCHIVE.md",
+      "claim": "Section 15.3: on disjoint first eightfold corrected-record intervals, R_K(I)>= (5/(16 C0))² H. Scalar positive ledger with finite energy permits nonvanishing R; not an NS solution."
+    },
+    {
+      "id": "P0_YOYO_SINGLE_CHAIN_BLOCK_REDUCTION",
+      "level": "UVJETNO",
+      "depends": [
+        "P0_YOYO_SIGNED_GUARD_BLOCK_CONTRACTION"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MIXED-HELICITY-RADIAL-SPAN-ARCHIVE.md",
+      "claim": "Section 15.4: sufficient fixed-length block contraction on one dyadic parity chain covers all radii by monotonic corrected stock; H1 continuation also implies beta_K->0. No universal product bound."
+    },
+    {
+      "id": "P0_YOYO_RESIDENCE_ARCHIVE",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_YOYO_QUADRATIC_RESIDENCE_FULL_WORK"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MIXED-HELICITY-RADIAL-SPAN-ARCHIVE.md",
+      "claim": "Four old related TG trajectories, 572 archived nodes, 24 related window panels. R8/R2 10.11–11.93; independent lattice work cap sampled pass, not R3 certificate or new DNS."
     }
   ],
   "priority": [
@@ -6850,6 +6898,20 @@
       ],
       "older_18_windows": "not verified",
       "next": "signed scale-block product on genuinely late matched records; do not infer convergence from coarse cutoff"
+    }
+  },
+  "minimal_core_rev3_43": {
+    "source_commit": "a5a15dca2d15445d54197c720a1dff207a7d0e64",
+    "synthesis": "Temporal squared critical stock in viscous time controls all nonlinear ramp work together with one corrected-prefix pool. Noncircular quadratic bootstrap, explicit sufficient small-residence criterion, necessary first-record exposure. One parity chain suffices; no universal decay or NS singularity construction.",
+    "validation": "Four archived related TG histories, 572 old nodes, 24 related common/full window panels. Max ramp residual 9.66067209e-6, max relative Simpson/trapezoid residence difference .0001254616518. Sampled lattice cap only, no DNS or R3 transfer.",
+    "missing": "Dynamical bound R_K->0 or sufficiently small limsup on one full R3 solution; finite-energy-only scalar ledger cannot imply it.",
+    "checkpoint": {
+      "base_head": "8578c896c6614b2b3e7b4b5c23a6c4427800d36f",
+      "prewrite_head": "e6fb3270fcac6dc686b0aaeb0a76edf09dce708e",
+      "source_commit": "a5a15dca2d15445d54197c720a1dff207a7d0e64",
+      "archive_sha256": "11d5e32da64cea48190ae32bf0a37e40d1442be4bd41d153cfc880229ff34f30",
+      "old_18_windows": "not verified",
+      "next": "actual late-record quadratic residence and a priori time-stock depletion beyond scalar energy"
     }
   }
 }
