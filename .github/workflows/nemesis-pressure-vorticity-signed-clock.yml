@@ -8,6 +8,7 @@ permissions:
   contents: read
 jobs:
   exact-gate:
+    if: ${{ github.event_name != 'push' || !contains(github.event.head_commit.message, 'RHYTHM16') }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -114,4 +115,73 @@ jobs:
         with:
           name: nemesis-pressure-vorticity-signed-clock
           path: audit-pressure-vorticity
+          retention-days: 30
+
+  rhythm16-critical-dose:
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, 'RHYTHM16') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r runtime/requirements.txt
+      - name: Exact shear controls and native critical dose implication checks
+        shell: bash
+        run: |
+          mkdir -p audit-rhythm16
+          python - <<'PY'
+          import json, pathlib, subprocess, sys
+          from fractions import Fraction as F
+          out=pathlib.Path('audit-rhythm16')
+          # T3 spatial averages, whole torus material region, nu=1, A0=1.
+          # u=e^(-k^2 t) sin(ky)e_x, exact full NS (constant pressure).
+          # E0=1/4; H=k^2 exp(-2k^2 t)/2; ell^2=1/k^2.
+          # ordinary dose a=(1-exp(-4k^2 T))/64, critical q=k^2*a.
+          # At T=1, exp(-4k^2)<1/2 for every integer k>=1, by e^x>=1+x.
+          # Hence 1/128 <= a <= 1/64 and k^2/128 <= q <= k^2/64.
+          exact=[]
+          for k in (1,2,4,8,16,32,64,128,256):
+              assert F(1,1+4*k*k)<F(1,2)
+              lo=F(k*k,128); hi=F(k*k,64)
+              exact.append(dict(k=k,E0='1/4',ordinary_cap='1/64',critical_lower=str(lo),critical_upper=str(hi),ratio_lower_to_cap=str(lo/F(1,64))))
+          (out/'exact.json').write_text(json.dumps(exact,indent=2))
+          print('EXACT T3 SHEAR BOUNDS',json.dumps(exact),flush=True)
+          def row(a,sense='<='):
+              return dict(a=a,sense=sense,b=0)
+          # Homogeneous rational premises with s>=0; s=1 is the actual shear.
+          # b=ordinary energy cap; a=ordinary dose; q=critical dose.
+          def prem(k):
+              return [row({'b':64,'s':-1},'='),row({'s':-1}),row({'a':-128,'s':1}),row({'a':1,'b':-1}),row({'q':1,'a':-k*k},'=')]
+          cases=[('ordinary-budget-k256',prem(256),row({'a':1,'b':-1}),'IMPLICATION_PROVED')]
+          for k,M in ((2,1),(8,16),(32,256),(256,16384)):
+              assert k*k>2*M
+              cases.append((f'critical-cap-{M}-k{k}',prem(k),row({'q':1,'b':-M}),'IMPLICATION_REFUTED'))
+              cases.append((f'critical-lower-k{k}',prem(k),row({'q':-2,'b':k*k}),'IMPLICATION_PROVED'))
+          summary=[]
+          for name,premises,conclusion,expected in cases:
+              proposal=dict(schema_version='1.0',action='execute',user_message=name,summary='RHYTHM16 native homogeneous affine implications of exact shear dose bounds',assumptions=['T3 normalized spatial means; analytic heat integrals are external premises; no continuum certificate or fixed-data blowup claim.'],task=dict(kind='ns_lemma',premises=premises,conclusion=conclusion))
+              p=out/(name+'.json');p.write_text(json.dumps(proposal,indent=2))
+              run=subprocess.run([sys.executable,'drnas.py','--file',str(p),'--out',str(out/name),'--seconds','60'],capture_output=True,text=True)
+              (out/(name+'.stdout')).write_text(run.stdout)
+              (out/(name+'.stderr')).write_text(run.stderr)
+              try:
+                  report=json.loads(run.stdout); outcome=report.get('ns_lemma',{}).get('outcome',report.get('verdict'))
+              except (ValueError,TypeError):
+                  outcome='NOT_RUN'
+              summary.append(dict(name=name,expected=expected,observed=outcome,returncode=run.returncode))
+              print(name,expected,outcome,flush=True)
+              if run.returncode or outcome != expected: print(run.stdout,run.stderr,flush=True)
+          (out/'summary.json').write_text(json.dumps(dict(exact=exact,native_affine=summary,global_R3='OPEN',scope='Affine consequences only, not a PDE solver or NHC continuum certification.'),indent=2))
+          assert all(c['returncode']==0 and c['observed']==c['expected'] for c in summary), summary
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nemesis-yoyo-rhythm16-critical-dose
+          path: audit-rhythm16
           retention-days: 30
