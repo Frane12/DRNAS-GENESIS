@@ -566,3 +566,7 @@ HARMONIC-COST07 49549386677 automatski pokrenut wildcard okidačem nakon integra
 
 ### 6.49R — 16.12.2026. — puna arhiva hold72
 [Izvod](findings/HARMONIC-COST07.md), [kontrolna točka](evidence/HARMONIC-COST07/closure10_checkpoint.json). Artefakt 16858375545 SHA potvrđen, 41/161 stanja i 6 parnih T_ij provjera. 93 uzorkovana RAW08 prozora, 13 near-empty; 0/93 iznad uvjetnog praga, kontinuumska kršenja nepoznata. ΔE=.0236003869217, energetski rezidual 4.275e−10. P0 nepromijenjen, R³ OPEN. Novi alias bound −47.56% na istom 192³ stanju, nije certifikat predznaka. SLOW-HIGH32 završeno, PR433 otvoren/konfliktan; bez dispatcha ili nove DNS. Paralelni CORE zapisi očuvani.
+
+
+### 17.12.2026. — P0 dualni trošak obnove (istraživački audit)
+[RECHARGE-ANGLE08, dopuna](findings/RECHARGE-ANGLE08.md) · [globalna mapa](GLOBAL_SYNTHESIS.json). Egzaktno kvadratno dovršenje s toplinskim faktorom i terminalnim spektrom; dualna ograda 15.79–17.78x jača od osnovne kutne na dvije povezane T3 kontrole, nije kinetička disipacija. 6 uzorkovanih prijelaza, 0/6 kršenja stres-hijerarhije pri 1e-6, K1 prelazi uvjetni RAW08 prag; 41 arhivski N40 čvor, max band rezidual 5.40e-9. NHC pending, bez novog DNS/native dispatcha, 18 RAW08 prozora neprovjereno. PR433 otvoren; R3 OPEN. Novi kumulativni PDF nije proizveden bez potpunog roditelja.
