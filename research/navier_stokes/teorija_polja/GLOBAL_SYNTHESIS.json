@@ -4600,6 +4600,45 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MIXED-HELICITY-RADIAL-SPAN-ARCHIVE.md",
       "claim": "Four old N40 states exact discrete kernel check max relative defect 9.19e-16; 1000 algebraic measures; four related TG histories 572 nodes yield only broad coarse-band bounds (N40 common .035842–.919796), no late decoherence conclusion or new DNS."
+    },
+    {
+      "id": "P0_YOYO_LOG_CONCENTRATION_DYNAMICS",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_YOYO_LOG_ENSTROPHY_CLOCK",
+        "ENERGY"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MIXED-HELICITY-RADIAL-SPAN-ARCHIVE.md",
+      "claim": "Section 18.1: exact W'=N_W-4nu a_eff W, W=Y² C, N_W=8 int psi dJ=16 int a B_sqrt(a) J_sqrt(a) da; C' separates nonlinear work and viscous covariance."
+    },
+    {
+      "id": "P0_YOYO_LOG_CONCENTRATION_VISCOSITY",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_YOYO_LOG_CONCENTRATION_DYNAMICS"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MIXED-HELICITY-RADIAL-SPAN-ARCHIVE.md",
+      "claim": "Section 18.2: a_eff>=Y/(2E)>=sqrt(W)/(2E), viscous log(W/E²) contribution nonpositive. Both signs of C'_visc are possible by exact two-mode shear and localized smooth R3 initial data; no universal C damping."
+    },
+    {
+      "id": "P0_YOYO_LOG_SIGNED_SOURCE_CRITERION",
+      "level": "UVJETNO",
+      "depends": [
+        "P0_YOYO_LOG_CONCENTRATION_DYNAMICS",
+        "P0_YOYO_LOG_CONCENTRATION_VISCOSITY",
+        "P0_YOYO_LOG_ENSTROPHY_CLOCK"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MIXED-HELICITY-RADIAL-SPAN-ARCHIVE.md",
+      "claim": "Section 18.3: U=sqrt(W), S_W=N_W/(2U), (nu/E(s)) int W<=U(s)+int S_W. Upper-bounded signed cumulative input along times approaching T suffices for continuation, conversely regularity gives int |S_W| finite. Universal bound OPEN."
+    },
+    {
+      "id": "P0_YOYO_LOG_DYNAMICS_STATIC_AUDIT",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_YOYO_LOG_CONCENTRATION_DYNAMICS"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MIXED-HELICITY-RADIAL-SPAN-ARCHIVE.md",
+      "claim": "Section 18.4: 4 old correlated N40 Fourier snapshots, 1000 algebraic controls, 5 exact heat shear states; max W split/cut defect 8.88e-16, central relative defect 5.57e-12. W'<0 while N_W>0, C'_nl<0 and C'_visc>0 in all 4 snapshots. No new DNS or R3 threshold verification."
     }
   ],
   "priority": [
@@ -7050,6 +7089,18 @@
         "e808066e6df0aef8ae6e66812f209a07c4dde1bebc2494fca846e5e1d872bb3e"
       ],
       "next": "local signed shell production/decay on actual late records; prove independent shell exposure budget"
+    }
+  },
+  "minimal_core_rev3_46": {
+    "source_commit": "64b6160d086d8779a873e4c5a7ef064d0989a87c",
+    "synthesis": "Exact radial signed evolution W=Y²C. Positive viscous rate a_eff≥Y/(2E), but normalized C has indefinite viscous sign. Signed source of sqrt(W) yields continuation criterion without assumed bounded pool; missing a priori cumulative bound.",
+    "validation": "4 archived N40 snapshots; 1000 synthetic radial transfer ledgers; 5 exact heat shear states. Max absolute W split and cumulative-cut residual 8.88e-16, max relative central directional derivative defect 5.57e-12. No new DNS.",
+    "missing": "A priori signed bound for int S_W on a fixed R3 trajectory, especially genuinely late growing records. Old 18 RAW08 windows unverified. R3 OPEN.",
+    "checkpoint": {
+      "base_head": "3c2d30376b27d4270dcb79aa00a5853367708845",
+      "source_commit": "64b6160d086d8779a873e4c5a7ef064d0989a87c",
+      "archive_sha256": "e808066e6df0aef8ae6e66812f209a07c4dde1bebc2494fca846e5e1d872bb3e",
+      "next": "signed cumulative S_W on actual high-growth windows; seek bound from nonlinear geometry rather than assuming normalized C decreases"
     }
   }
 }
