@@ -3729,6 +3729,41 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-ADAPTIVE-SPECTRAL-SHIFT.md",
       "claim": "Four reused T3 scalar histories, 12 sampled first-hit intervals, two floors, 1086 eligible labelled samples. Max clipped log defect 3.05566e-5, full energy quadrature 1.14556e-6, split 2.0383e-17, zero sampled complement excess. One visit in every evaluation; no PDE test of repeated visits. Abstract recrossing verifies cancellation only. No spatial convergence."
+    },
+    {
+      "id": "P0_REV3_YOYO_MATERIAL_STRESS_CONVENTION",
+      "level": "EGZAKTNO",
+      "depends": [],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-ADAPTIVE-SPECTRAL-SHIFT.md",
+      "claim": "For smooth passive chi in [0,1], symmetric stress and Laplacian energy conventions have J_S-J_L=D_S-D_L=nu int chi partial_i u_j partial_j u_i. Invariant net B'=Jp+J-D; boundary work sign alone is not invariant. B/E has separate differential dissipation; relative internal K uses u-mean. No identification with spectral h."
+    },
+    {
+      "id": "P0_REV3_YOYO_TRACTION_SIGN_COUNTEREXAMPLE",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_REV3_YOYO_MATERIAL_STRESS_CONVENTION"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-ADAPTIVE-SPECTRAL-SHIFT.md",
+      "claim": "Exact T3 decaying NS u=exp(-nu t)(sin y,sin x,0), passive chi0=1/2+cos x cos y/4-cos(2x)/8 yields Jp=0, J_L=-nu/16,J_S=nu/16,B'=-17nu/32 at t=0. Physical positive traction need not renew B. Four static quadratures max defect 6.94e-18; no R3 blowup claim."
+    },
+    {
+      "id": "P0_REV3_YOYO_FIXED_GEOMETRY_CLOCK",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_REV3_YOYO_MATERIAL_STRESS_CONVENTION"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-ADAPTIVE-SPECTRAL-SHIFT.md",
+      "claim": "At fixed geometry, u_a(x,t)=a u(x,at),p_a=a²p(x,at),chi_a=chi(x,at),nu_a=a nu. E,B,K scale a²; rates a³; normalized event duration divided by a and frequency multiplied by a if events exist. Same A/nu cases are redundant controls, no universal oscillation."
+    },
+    {
+      "id": "P0_REV3_YOYO_MATERIAL_ARCHIVE_10",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_REV3_YOYO_MATERIAL_STRESS_CONVENTION",
+        "P0_REV3_YOYO_FIXED_GEOMETRY_CLOCK"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-ADAPTIVE-SPECTRAL-SHIFT.md",
+      "claim": "Ten CRC-checked scalar archives run 49953385565, 3210 rows. 15 interpolated positive Laplacian-flux phases (5 completed, 10 censored); no sampled positive B' or B/E' in these controls. N48 strong first phase J/B0=.01408963,D_L/B0=.19321201,Delta B/B0=-.17921019. Marker min -.5115995 invalidates certified material-weight interpretation. Dynamic similarity 161 matched samples max B/B0 error 1.44e-7. No new evolution, no continuous roots or physical traction certified."
     }
   ],
   "priority": [
@@ -4921,6 +4956,40 @@
       "result_sha256": "a3818fd70aa9697e8f1abce2ccd7fe71c6baed1b6b4c4ab8f622c2ed58d94c5a",
       "unverified_RAW08_interior_windows": 18,
       "global_R3": "OPEN"
+    },
+    "rev3_yoyo_material_20261217": {
+      "source_main": "3f79b9d7d618f6d7c13585a74465853229cfbb9a",
+      "source_commit": "098880b1bbaa57288a34ec355718b5c738d289fd",
+      "run_id": 49953385565,
+      "artifact_ids": [
+        17071150446,
+        17071126436,
+        17070902019,
+        17070901901,
+        17070757506,
+        17070546784,
+        17070042198,
+        17069883072,
+        17069423650,
+        17069119899
+      ],
+      "source_solver_blob": "dce5029f453d117ab877ed929f44623caa19d390",
+      "samples": 3210,
+      "completed_positive_flux_intervals": 5,
+      "censored_positive_flux_intervals": 10,
+      "sampled_positive_Bprime": 0,
+      "sampled_positive_share_rate": 0,
+      "marker_min": -0.5115994959766823,
+      "max_local_balance_defect": 0.006289106557316452,
+      "max_global_balance_defect": 0.00013187682950299706,
+      "max_tangent_split_defect": 1.1102230246251565e-16,
+      "similarity_samples": 161,
+      "similarity_B_defect": 1.4436910666937308e-7,
+      "exact_control_defect": 6.938893903907228e-18,
+      "script_sha256": "a21cf33488978b309017ac7673ad93bfdceec5322a13c172d8b67bf98575cc9e",
+      "result_sha256": "12e8d31fb7e660bc1ceb770681fd9d3553b9788d53c7b5a40cb7d4f4971a4da7",
+      "unverified_RAW08_interior_windows": 18,
+      "global_R3": "OPEN"
     }
   },
   "minimal_core_637R": {
@@ -5481,5 +5550,10 @@
     "correction": "3.21 only retained phases on J_n, not the whole first-hit interval. Alpha=.5 includes J_n late, no universal ordering of signed criteria.",
     "old_source": "2.6 U2/FT26-01 and S3 recovered; sharpen current material corridor13 without conflating pressure work and spectral h",
     "next": "Resolved full-state recurrence and independent a priori control of signed h; no further proxy chain."
+  },
+  "minimal_core_rev3_23": {
+    "chain": "Full NS -> true material stress net -> internal energy / absolute and relative renewal -> signed time history; separate spectral P0 clipped stock -> paid errors -> conditional block continuation.",
+    "correction": "Archive J is Laplacian flux and B is lab-frame weighted energy, not Newtonian traction or internal core energy. Identical A/nu with proportionally scaled time is one similarity class.",
+    "next": "Obtain full-field recurrent material internal-energy histories with positive weights, true stress, momentum and matched grid/dt; establish actual link to P0 signed h without extra energy account."
   }
 }
