@@ -144,5 +144,5 @@ if __name__=='__main__':
     for k,d in [('h',.45),('A',.15),('nu',.07),('T',4.),('dt',.02)]:p.add_argument('--'+k,type=float,default=d)
     p.add_argument('--out',default='result.json')
     a=p.parse_args(); r=run(a.geometry,a.h,a.A,a.nu,a.T,a.dt)
-    with open(a.out,'w') as f:json.dump(r,f,indent=2,allow_nan=False)
-    print(json.dumps({k:v for k,v in r.items() if k!='trace'},indent=2,allow_nan=False))
+    with open(a.out,'w') as f:json.dump(r,f,indent=2,allow_nan=False,default=lambda x:x.item() if isinstance(x,np.generic) else (_ for _ in ()).throw(TypeError(type(x).__name__)))
+    print(json.dumps({k:v for k,v in r.items() if k!='trace'},indent=2,allow_nan=False,default=lambda x:x.item() if isinstance(x,np.generic) else (_ for _ in ()).throw(TypeError(type(x).__name__))))
