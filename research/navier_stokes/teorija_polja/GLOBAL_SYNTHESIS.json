@@ -3672,7 +3672,7 @@
         "P0_REV3_SIGNED_LOCAL_EXCESS"
       ],
       "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-ADAPTIVE-SPECTRAL-SHIFT.md",
-      "claim": "h=(P_A-nu X_b/2)/[(n+1)Y_b], j=(P_C-nu X_b/2)/[(n+1)Y_b]; s_*/[2(n+1)]=h+j, j<=cY/nu. Exact signed log-Y_b history includes h+j and mixed/shifted-low work, with no reset of negative phases."
+      "claim": "h=(P_A-nu X_b/2)/[(n+1)Y_b], j=(P_C-nu X_b/2)/[(n+1)Y_b]; s_*/[2(n+1)]=h+j, j<=cY/nu. Exact signed log-Y_b history includes h+j and mixed/shifted-low work, retaining negative phases within each selected final ascent J_n; it omits earlier visits, see 3.22."
     },
     {
       "id": "P0_REV3_YOYO_NET_BLOCK_CONTINUATION",
@@ -3693,6 +3693,42 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-ADAPTIVE-SPECTRAL-SHIFT.md",
       "claim": "Four reused T3 scalar histories, 12 early sampled windows, 579 labelled sample rows. N48 third int h+=.02182744, h-=.00320339, net=.01862404, complement=-.02104126; total weighted high net=-.00241722. Max split 1.11e-15, endpoint defect 2.156e-5, energy quadrature 1.146e-6; zero sampled complementary-bound excess. Spatial convergence not established."
+    },
+    {
+      "id": "P0_REV3_YOYO_CLIPPED_STOCK",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_REV3_YOYO_SIGNED_RENEWAL"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-ADAPTIVE-SPECTRAL-SHIFT.md",
+      "claim": "On each first-hit interval I_n freeze cutoffs, q_n=alpha Y_n, Phi=log(max(Y_b,q_n)/q_n)/(2(n+1)). Chain rule retains all active visits D_n={Y_b>q_n}, including negative phases; no division below floor. Endpoint one per record."
+    },
+    {
+      "id": "P0_REV3_YOYO_CLIPPED_CONTINUATION",
+      "level": "UVJETNO",
+      "depends": [
+        "P0_REV3_YOYO_CLIPPED_STOCK",
+        "P0_REV3_YOYO_NET_BLOCK_CONTINUATION"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-ADAPTIVE-SPECTRAL-SHIFT.md",
+      "claim": "On D_n same paid mixed/low/complement terms summable for every fixed alpha>0 <=1. At hypothetical finite H1 breakdown liminf over every late dyadic block of sum int_D h >= (log2)^2/2. alpha=.5 includes prior final ascent for sufficiently late records; signed criterion not uniformly stronger. Universal upper bound OPEN."
+    },
+    {
+      "id": "P0_REV3_FT26_CORRIDOR_RECOVERY",
+      "level": "EGZAKTNO",
+      "depends": [],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-ADAPTIVE-SPECTRAL-SHIFT.md",
+      "claim": "Recovered original 2.6 U2 FT26-01: separated stress Hessian operator constant 12/pi instead of conservative 102/pi. Material corridor13 uses radius excess factor (12/102)^(1/5)=.651803; optional local-energy constant 480/pi. Event hypotheses remain conditional."
+    },
+    {
+      "id": "P0_REV3_YOYO_CLIPPED_ARCHIVE",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_REV3_YOYO_CLIPPED_STOCK",
+        "P0_REV3_YOYO_SIGNED_ARCHIVE_REPLAY"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-ADAPTIVE-SPECTRAL-SHIFT.md",
+      "claim": "Four reused T3 scalar histories, 12 sampled first-hit intervals, two floors, 1086 eligible labelled samples. Max clipped log defect 3.05566e-5, full energy quadrature 1.14556e-6, split 2.0383e-17, zero sampled complement excess. One visit in every evaluation; no PDE test of repeated visits. Abstract recrossing verifies cancellation only. No spatial convergence."
     }
   ],
   "priority": [
@@ -4862,6 +4898,30 @@
       },
       "new_DNS": false,
       "global_R3": "OPEN"
+    },
+    "rev3_yoyo_clipped_20261217": {
+      "source_main": "4fa64ffc267585a51c9910200dab9a5c3860bfc0",
+      "source_commit": "a9c7688581069b252002065778023358367efa65",
+      "runs_rechecked": 16,
+      "success": 106,
+      "skipped": 1,
+      "archived_histories": 4,
+      "windows": 12,
+      "floors": [
+        0.5,
+        1
+      ],
+      "eligible_labelled_samples": 1086,
+      "sampled_complement_violations": 0,
+      "max_clipped_log_defect": 0.00003055659521286613,
+      "max_energy_quadrature_defect": 0.0000011455599680555706,
+      "max_split_defect": 2.0383000842727483e-17,
+      "all_sampled_visits": 1,
+      "source_archive_sha256": "1bb524818dcda0987caffdf3d6b930d8c0261dcc3499182949989343d5b684a5",
+      "script_sha256": "64a66ca8d57b0baf8b3bd32543d088e6efde17cca8bcee257bea79d089261309",
+      "result_sha256": "a3818fd70aa9697e8f1abce2ccd7fe71c6baed1b6b4c4ab8f622c2ed58d94c5a",
+      "unverified_RAW08_interior_windows": 18,
+      "global_R3": "OPEN"
     }
   },
   "minimal_core_637R": {
@@ -5416,5 +5476,11 @@
     "independent_open_obligation": "Bound net signed local excess on actual late blocks, or prove an appropriate local-to-spectral bridge; no asserted universal oscillation, lifetime, or pressure sign.",
     "next": "Reuse compatible raw full fields; matched grid/dt and signed time histories before any further proxy chain.",
     "global_R3": "OPEN"
+  },
+  "minimal_core_rev3_22": {
+    "chain": "NS energy -> frozen first-hit intervals -> clipped log stock -> all filtered above-floor visits -> paid mixed/shifted-low and complement -> signed h history -> conditional block continuation",
+    "correction": "3.21 only retained phases on J_n, not the whole first-hit interval. Alpha=.5 includes J_n late, no universal ordering of signed criteria.",
+    "old_source": "2.6 U2/FT26-01 and S3 recovered; sharpen current material corridor13 without conflating pressure work and spectral h",
+    "next": "Resolved full-state recurrence and independent a priori control of signed h; no further proxy chain."
   }
 }
