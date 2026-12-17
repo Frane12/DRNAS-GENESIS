@@ -1,0 +1,38 @@
+name: CORE MATERIAL-YOYO02 Lagrange
+on:
+  push:
+    branches: ['research/three-clocks-spatial-yoyo-20261217']
+    paths: ['.github/workflows/core-material-yoyo02.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lagrange:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {n: 48, a: 2, nu: 0.07, fac: 1, t: 4, power: 15, seed: 19, tag: strong48}
+          - {n: 64, a: 2, nu: 0.07, fac: 1, t: 8, power: 15, seed: 19, tag: strong64}
+          - {n: 64, a: 2, nu: 0.07, fac: 0.5, t: 4, power: 15, seed: 19, tag: strong64dt}
+          - {n: 64, a: 2, nu: 0.07, fac: 1, t: 4, power: 17, seed: 43, tag: strong64particles}
+          - {n: 96, a: 2, nu: 0.07, fac: 1, t: 4, power: 15, seed: 19, tag: strong96}
+          - {n: 96, a: 1, nu: 0.07, fac: 1, t: 4, power: 15, seed: 19, tag: ref96}
+          - {n: 64, a: 1, nu: 0.035, fac: 1, t: 8, power: 15, seed: 19, tag: scaled64}
+    env:
+      OMP_NUM_THREADS: 1
+      OPENBLAS_NUM_THREADS: 1
+      MKL_NUM_THREADS: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy==1.26.4 scipy==1.13.1
+      - run: python research/material_yoyo02_lagrange.py --N ${{ matrix.n }} --A ${{ matrix.a }} --nu ${{ matrix.nu }} --fac ${{ matrix.fac }} --T ${{ matrix.t }} --power ${{ matrix.power }} --seed ${{ matrix.seed }} --out result.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: material-yoyo02-${{ matrix.tag }}
+          path: result.json
