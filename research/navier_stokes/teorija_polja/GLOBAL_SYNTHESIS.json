@@ -3764,6 +3764,60 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-ADAPTIVE-SPECTRAL-SHIFT.md",
       "claim": "Ten CRC-checked scalar archives run 49953385565, 3210 rows. 15 interpolated positive Laplacian-flux phases (5 completed, 10 censored); no sampled positive B' or B/E' in these controls. N48 strong first phase J/B0=.01408963,D_L/B0=.19321201,Delta B/B0=-.17921019. Marker min -.5115995 invalidates certified material-weight interpretation. Dynamic similarity 161 matched samples max B/B0 error 1.44e-7. No new evolution, no continuous roots or physical traction certified."
+    },
+    {
+      "id": "P0_REV3_YOYO_MATERIAL_VISCOUS_SQUARE",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_REV3_YOYO_MATERIAL_STRESS_CONVENTION"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-ADAPTIVE-SPECTRAL-SHIFT.md",
+      "claim": "For chi=psi² passive, w=u-U, K=int chi|w|²/2, exact K'=J_p+nu||w tensor grad psi||²-nu||grad(psi w)||². The positive boundary-gradient term and nonnegative square are algebraic, not new global energy accounts."
+    },
+    {
+      "id": "P0_REV3_YOYO_VOLUME_DAMPING",
+      "level": "UVJETNO",
+      "depends": [
+        "P0_REV3_YOYO_MATERIAL_VISCOUS_SQUARE"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-ADAPTIVE-SPECTRAL-SHIFT.md",
+      "claim": "Compact material support volume V0 on R3 gives K'+gamma K<=J_p+nu||w tensor grad psi||², gamma=2nu/(C_S² V0^(2/3)), by Holder/Sobolev. Exponential signed-source memory follows. Source not bounded by global energy; deformation and pressure remain open."
+    },
+    {
+      "id": "P0_REV3_YOYO_MATERIAL_SHEAR_RENEWAL",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_REV3_YOYO_MATERIAL_VISCOUS_SQUARE"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-ADAPTIVE-SPECTRAL-SHIFT.md",
+      "claim": "Exact T3 shear u=(e^-tau cos y-e^-4tau cos2y,0,0), chi=((1+cos y)/2)² passive, k=K/m=(5a²+17b²-16ab)/72. k' changes -,+,- between tau0=.29880574 and tau1=.57121752; +18.8893% renewal despite zero pressure/convective transfer, falling E,Y,q and negative RAW08 P_rho on rise. Strictly positive perturbed marker also has these signs (rational check). No R3 spectral inference."
+    },
+    {
+      "id": "P0_REV3_YOYO_MATERIAL_R3_NONMONOTONE",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_REV3_YOYO_MATERIAL_SHEAR_RENEWAL"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-ADAPTIVE-SPECTRAL-SHIFT.md",
+      "claim": "For each nu>0, approximate periodic marker by compact smooth marker, localize shear via curl cutoff, fix finite R large enough for heat convergence on marker support, then small amplitude eps for local smooth NS H^s stability. K'/(m eps²) converges at three fixed times to -,+,- heat rates with advected marker; real compact smooth R3 initial data exhibit finite-time material K renewal. No quantitative R,eps, zero R3 nonlinear force, infinite recurrence, or blowup claim."
+    },
+    {
+      "id": "P0_REV3_YOYO_SHEAR_RENEWAL_QUADRATURE",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_REV3_YOYO_MATERIAL_SHEAR_RENEWAL"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-ADAPTIVE-SPECTRAL-SHIFT.md",
+      "claim": "2412 exact T3 trajectory evaluations (4 N,3 nu,201 tau), max formula defect 8.882e-16; square defect 4.857e-17. Analytic rise k .00994675->.01182562, int J=.02580198,D=.02392310 per marker mass; global loss .07807776, q .14272556->.03145292, int P_rho=-.01487074. Time quadrature 16->256 defect 8.78661e-6->3.43480e-8. Not DNS or R3 numerics."
+    },
+    {
+      "id": "P0_YOYO_MATERIAL_SPECTRAL_COMMUTATOR15",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_REV3_YOYO_MATERIAL_STRESS_CONVENTION"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MATERIAL-SPECTRAL-COMMUTATOR15.md",
+      "claim": "Parallel main finding 01854a0e: advected heat filter A_t'= [A_t,u.grad], averaged material Kbar'=<A_t u,nu Delta u-grad p>; fixed scalar filter Q' has convective term. Exact signed difference must be retained. 2D3C T3 example has opposite material/fixed variance and RAW08 source signs initially; not a threshold violation or proof."
     }
   ],
   "priority": [
@@ -4990,6 +5044,54 @@
       "result_sha256": "12e8d31fb7e660bc1ceb770681fd9d3553b9788d53c7b5a40cb7d4f4971a4da7",
       "unverified_RAW08_interior_windows": 18,
       "global_R3": "OPEN"
+    },
+    "rev3_yoyo_shear_renewal_20261217": {
+      "source_main": "01854a0e22b9a54021465c216d81abb50229037d",
+      "source_commit": "2286e5810dd0b1dcad9430e1b698f01d119d7b01",
+      "archived_zip_sha256": "0666acc5725ef85ccbe55bf4cfcfb705e4fd92b5c6b2336dbab1d6e2d00860bd",
+      "archive_manifest_entries_verified": 16,
+      "exact_periodic_rows": 2412,
+      "grids": [
+        16,
+        24,
+        32,
+        48
+      ],
+      "viscosities": [
+        0.01,
+        0.07,
+        0.2
+      ],
+      "max_formula_defect": 8.881784197001252e-16,
+      "max_square_defect": 4.85722573273506e-17,
+      "local_integral_defect": 6.938893903907228e-18,
+      "global_energy_loss": 0.0780777595965982,
+      "material_k_gain_fraction": 0.1888931932011293,
+      "raw08_q_start": 0.14272556431973302,
+      "raw08_q_end": 0.03145292373916441,
+      "raw08_int_Prho": -0.014870738431898803,
+      "raw08_upward_crossings": 0,
+      "run_ids_rechecked": [
+        49502512752,
+        49953385565,
+        49959347987,
+        49960039050,
+        49648202110,
+        49648784770,
+        49649696068,
+        49654108754,
+        49660793690
+      ],
+      "scoped_CI": {
+        "success": 68,
+        "failure": 1,
+        "skipped": 2
+      },
+      "unverified_RAW08_interior_windows": 18,
+      "script_sha256": "40cecacc3663babb2b28f08f28595d22d70e8ced3f7926e470e3d5f0c24baef7",
+      "results_sha256": "0bdcf3ce345d896454a7ca88369d3c7439a6f0f0a6020b10d4b06c9c3f88547b",
+      "new_DNS": false,
+      "global_R3": "OPEN"
     }
   },
   "minimal_core_637R": {
@@ -5555,5 +5657,10 @@
     "chain": "Full NS -> true material stress net -> internal energy / absolute and relative renewal -> signed time history; separate spectral P0 clipped stock -> paid errors -> conditional block continuation.",
     "correction": "Archive J is Laplacian flux and B is lab-frame weighted energy, not Newtonian traction or internal core energy. Identical A/nu with proportionally scaled time is one similarity class.",
     "next": "Obtain full-field recurrent material internal-energy histories with positive weights, true stress, momentum and matched grid/dt; establish actual link to P0 signed h without extra energy account."
+  },
+  "minimal_core_rev3_24": {
+    "chain": "Full NS -> one global E ledger; true material K'=signed pressure + viscous marker source - actual algebraic square; compact support damping conditional on source; parallel advected/fixed commutator; separate spectral P0 clipped stock -> paid errors -> signed block continuation.",
+    "correction": "Even genuine K renewal can be purely diffusive (exact T3), and finite-time nonmonotone K is possible in real R3. Thus no universal monotone local K envelope or inference of nonlinear spectral recharge from local K rise. Same-path signed spectral transfers are indispensable.",
+    "next": "Measure actual recurrent full-state positive-weight K, pressure, marker source and square, and distinct signed high-output h/RAW08 on matched evolved N/dt, with nonlinear adverse controls. Need uniform time-integrated signed source bound; no new proxy or duplicated campaign."
   }
 }
