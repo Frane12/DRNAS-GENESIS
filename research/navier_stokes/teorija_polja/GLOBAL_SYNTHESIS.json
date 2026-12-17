@@ -7281,8 +7281,7 @@
       ],
       "archive_sha256": "d4930724ddcb0b4e21e88ae49555b0bf7fa30de574d2e40010e49f5092248066"
     }
-  }
-,
+  },
   "p0_radial_strain_adverse_2026_12_17": {
     "source_main": "4cd93d6a0d64d80dd28d43804d8ac463f8bcde85",
     "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MATERIAL-TIDAL-PRESSURE02.md",
@@ -7307,5 +7306,51 @@
       "local_zip_sha256": "60050880ec4659ff3e8d48585ef2fb9c08bb3a744c0f5fb3e4810e26233f28c6",
       "next": "Resolved adverse time evolution, no further equivalent kernels"
     }
+  },
+  "p0_pressure_strain_persistence_2026_12_18": {
+    "source_main": "09437b32ea7c589a16fbf747b670e0294b39d92f",
+    "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MATERIAL-TIDAL-PRESSURE02.md",
+    "level": "NUMERIČKI T3, research only; independent NHC pending",
+    "synthesis": "Persistent opposite central strain acceleration and pressure signs on short evolved matched-orientation Gaussian controls. Both central vorticities grow; axial low/mid net flux reverses after .04 while central pressure remains positive. No automatic equivalence between spectral flux and pressure/strain. 57 preserved: direct far dose summable, near total remains open.",
+    "validation": {
+      "completed_runs": 13,
+      "distinct_initial_families": 2,
+      "nodes": 413,
+      "grids": [
+        48,
+        64,
+        80
+      ],
+      "T": [
+        0.04,
+        0.12
+      ],
+      "nu": 0.02,
+      "raw_sampled_windows": 22800,
+      "raw_observed_full_crossings": 0,
+      "raw_continuum_certificates": 0,
+      "old_raw_unverified": 18,
+      "max_sampled_S": 0.004706756127695812,
+      "energy_residual_max": 9.875026485417493e-8,
+      "band_residual_max": 6.200282021140424e-7,
+      "axis_z_gain": 0.09178504294189027,
+      "axis_x_gain": -0.20376395766276834,
+      "axis_z_pressure": 0.2392467518940499,
+      "axis_x_pressure": -0.09249577430452686,
+      "axis_z_physical_loss": 11.99902556152148,
+      "axis_x_physical_loss": 12.017952459428775
+    },
+    "checkpoint": {
+      "runs": [
+        50160211630,
+        50159215125,
+        49502512752
+      ],
+      "parallel_finding": "DRNAS-YOYO-SPATIAL-RECORD-CORRIDOR57.md",
+      "local_zip_sha256": "484035f829d0c2119fd43c8c8c8fdcc3cc4894a3ad278b78d7a9871267914373",
+      "binary_uploaded": false,
+      "next": "Resolve first actual turning event on same path; compare near strain and full viscosity on genuine late records. No repeated equivalent kernels; R3 OPEN."
+    },
+    "limitations": "Gaussian tails overlap, E/Y not exactly matched, finite T3 box, no simultaneous fine dt refinement, K8 sensitivity, no R3 certification or independent NHC, no full archived velocity output."
   }
 }
