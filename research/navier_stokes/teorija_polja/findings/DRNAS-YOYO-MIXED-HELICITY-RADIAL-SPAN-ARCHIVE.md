@@ -511,3 +511,47 @@ Four old related adverse TG histories, 572 archived nodes, nu=.0025, period 2pi 
 These broad intervals prevent a claim of actual log-frequency decoherence on the adverse path. N40 common integrated square fractions of the three archived bands in int Y² are .00949936/.04886041/.51386962; the last is a merged tail, not a single dyadic shell. Max relative Simpson/trapezoid difference of shell [2,4) integral across eight common/full panels 7.75129e-5, max absolute sampled band balance residual 1.76938e-5 and global 2.62485e-6. N40 common [4,infty) signed net input .13289031197, physical loss .02485543685, gain .10804428088, ordinary balance defect 9.40576e-6. Actual global loss .03738680455. No added nested loss. No eligible eightfold record in these known histories; cannot count 17.2 as tested on actual records, universal violation count unknown; old 18 RAW08 windows remain unverified. No new DNS or spatial convergence of a trajectory. Local audit45shell.py SHA256 b477d49c0634de8b6b1fa253010e63fdd05db957c98fb2700da5ef24ad8227d6, results.json SHA256 7115c3c6ebabb8e2cbafc25d7d7ccc2d9cf616ffd70d46db783f00e0c1e97431. Repro files local; binary transfer not claimed.
 
 Operations: read HEAD, canonical P0, §§15–16, spectral-width46, parallel51; target duplicate searches returned no matches, not exhaustive. Scoped PR #433/#434 open in latest inspected subset. Rechecked runs49502512752 (two successes),49777187164 (four successes), not newly run. No verified native dispatch or new CORE/NEMESIS/NHC execution, no new schedule. Complete 6.52R and old interval certificates not independently reverified. Next P0: examine actual late-record local S_h and its signed production on the same trajectory, or derive an a priori dynamical bound for int Y² C dt; coarse archived bands do not resolve this, avoid repeating simulations unless finer shell histories genuinely missing. General R3 regularity OPEN.
+
+
+## 18. Logarithmic concentration dynamics and signed cumulative source (rev3.46, 17 Dec 2026)
+
+Prewrite HEAD 3c2d30376b27d4270dcb79aa00a5853367708845. Targeted continuation of §17, distinct from spectral-width finding46 and angular curvature51. Smooth real solenoidal unforced R3 NS regular compact subintervals of [s,T), T finite, H1 datum at regular s, nu>0, sufficient Sobolev regularity on smooth subintervals, physical L2 and unitary Fourier. Preserve existing P0 and negative controls. No universal regularity claim.
+
+### 18.1 EGZAKTNO: evolution from the full signed spectral balance
+Let a=|xi|², dE(a) radial pushforward of |uhat|²/2, dY=2a dE, and dJ(a) radial pushforward of Re(conj(uhat) dot Nhat), N=-P_Leray[(u.grad)u]. Then partial_t dE=dJ-2nu a dE, int dJ=0, E'=-nu Y. On E,Y>0 let p=dY/Y, k(a,b)=min(a,b)/max(a,b), phi(a)=int k(a,b) p(db), C=int phi dp, W=Y² C=4 int int min(a,b)² dE(a)dE(b), psi(a)=int min(a,b)² dE(b). Symmetric differentiation gives
+ W'=N_W-4nu a_eff W,
+ N_W=8 int psi dJ,
+ a_eff=(int a psi dE)/(int psi dE),
+ C'= (4/Y) int a(phi-C) dJ -4nu Cov_p(a,phi).
+The full nonlinear signed source also has exact cumulative-cut representation:
+ psi(a)=int_0^a 2x B_(sqrt(x)) dx,
+ N_W=16 int_0^infty a B_(sqrt(a)) J_(sqrt(a)) da.
+Fubini is justified on smooth compact subintervals, not an assumed terminal bound. J_r=int_(a>=r²) dJ, B_r=int_(a>=r²) dE. No extra physical sink, no removal of local material pressure work. W has units Y², a_eff inverse length squared, N_W units W/time; no division through zero.
+
+### 18.2 EGZAKTNO: viscous lower bound and sign obstruction
+Under dE/E, a and nondecreasing psi(a) have nonnegative covariance, via the symmetric two-copy covariance formula. Thus
+ a_eff >= mu=Y/(2E) >= sqrt(W)/(2E).
+The pure viscous contribution to (log(W/E²))' is -4nu(a_eff-mu)<=0. But C's viscous covariance need not have either fixed sign.
+Exact full unforced T3 shear u=(0,A cos x+B cos 4x,0) evolves by heat, N=0. For the enstrophy fraction p on a2=16 with a1=1, C=1-2(1-a1/a2)p(1-p), p'=-2nu(a2-a1)p(1-p). Hence C'>0 for p<1/2, C'<0 for p>1/2, although W decreases. R3 strict initial signs follow by replacing the two spectral masses with narrow real even radial Fourier bumps multiplied by P_xi e and normalized to the specified enstrophy masses. The real even initial field has odd quadratic projected nonlinearity, hence dJ=0 instantaneously. Continuity of the kernel/moments gives both strict signs for sufficiently narrow bumps. This disproves universal instantaneous viscous damping of C, not a fixed-trajectory blowup or asymptotic claim. Distinguish C, W and the angular alignment diagnostics.
+
+### 18.3 UVJETNO: signed cumulative source criterion, no assumed bounded pool
+Let U=sqrt(W), S_W=N_W/(2U). On nonzero regular subintervals,
+ U'=S_W-2nu a_eff U <= S_W-(nu/E(s))U².
+Thus by integration and U(t)>=0,
+ (nu/E(s)) int_s^t W <= U(s)+int_s^t S_W.
+An upper bound for the signed cumulative source even along a sequence t->T suffices for int_s^T W<infinity and H1 continuation via §17.3. No hypothesis that U or the corrected pool is already bounded. Zero field at a regular time has zero later evolution by smooth uniqueness.
+Conversely Cauchy applied to psi(a)=int_0^a 2x B dx and W=4 int_0^infty 2x B² dx gives psi(a)<=a sqrt(W)/2. Therefore
+ |S_W|<=2 int a |dJ| <=2 ||Delta u||_2 ||N||_2.
+On a regular H1 continuation, sup Y and int ||u||_H2² are finite, so Sobolev embedding, ||N||_2<=||u||_infty sqrt(Y), and Cauchy imply int |S_W|<infinity. The signed integral criterion is equivalent to continuation, not a universal bound on its own. For a merely H1 initial datum the identities can be applied starting at positive smooth time, with the early regular H1 interval contributing finite int W and absolute source by the same estimate. The missing step is a priori signed cumulative control of the actual nonlinear source (not another energy-only identity).
+
+### 18.4 EXECUTED static archive and exact controls
+Reused four original N40 full Fourier checkpoints in rev3.40 ZIP SHA256 e808066e6df0aef8ae6e66812f209a07c4dde1bebc2494fca846e5e1d872bb3e, CRC checked, same saved inputs as §17, not new evolved trajectories. nu=.02, normalized spatial means on T3. Compute projected full instantaneous advection and radial signed transfers. Independently evaluate W' by the kernel on the full RHS, N_W by cumulative-cut integral, and central directional derivative of W along the instantaneous spectral RHS (not DNS evolution). Values:
+|t, saved dt|N_W|4nu a_eff W|C'_nl|C'_visc|
+|---|---:|---:|---:|---:|
+|3.2|2.86508627|5.82235568|-.01051467|.00157515|
+|3.4,.005|2.17062810|4.55942113|-.01263982|.00751578|
+|3.4,.01|2.17062813|4.55942124|-.01263982|.00751578|
+|3.4,.02|2.17062870|4.55942298|-.01263981|.00751577|
+All W'<0 and viscous C' positive here; a_eff/mu 3.23224–3.25352. The nonlinear source N_W is positive, though C'_nl is negative. Thus normalized dispersion can accompany nonlinear growth of W. No extrapolation to a late growing record. Max absolute W' identity and tail integral defect 8.88178e-16; max central relative defect 5.56117e-12. 1000 synthetic signed radial energy ledgers (20 masses, seed4617, signed J adjusted to sum zero) check algebra; max relative defects 5.23e-16 (W split), 4.85e-14 (C split), 9.78e-14 (tail work). Five exact heat shear states p=.1,.25,.5,.75,.9 demonstrate both signs of C'_visc. These are arithmetic and static tests, not interval certificates or temporal/spatial convergence of a new evolution. No new RAW08 windows, old 18 remain unverified. No new eligible eightfold record. Source audit46.py SHA256 97f3154e1918c32bd55a7c91597170243dc9fcd19982541741eeec6e9c863f09, results.json SHA256 126f9a6fa8af6190b2821114f95fe1d8416b816083037d0f688b864383ce55fe. Repro files local; binary upload not claimed.
+
+Operations: read HEAD, canonical P0, §17, open PR subset (#433/#434 open); targeted duplicate search no matches, not exhaustive. No new DNS or native CORE/NEMESIS/NHC dispatch, no new schedule. Complete 6.52R and old interval certificates not independently reverified. Next P0: a priori signed source bound or direct measurement of signed S_W on genuinely late growing records with full radial histories; distinguish C from W and from angle diagnostics. General R3 regularity OPEN.
