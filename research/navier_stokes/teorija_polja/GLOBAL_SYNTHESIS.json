@@ -4143,6 +4143,36 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MIXED-HELICITY-RADIAL-SPAN-ARCHIVE.md",
       "claim": "Four correlated archived N40 T3 snapshots, 24 filter panels/172 internal band checks and 8 span panels; cross-band signed share 97.6589–99.8726%, spans 2–4 dominant for K4,d=.25. No new DNS or R3 transfer."
+    },
+    {
+      "id": "P0_YOYO_DONOR_SIGNED_MEASURE",
+      "level": "EGZAKTNO",
+      "depends": [
+        "NS",
+        "ENERGY",
+        "P0_YOYO_RADIAL_SPAN_DECOMPOSITION"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MIXED-HELICITY-RADIAL-SPAN-ARCHIVE.md",
+      "claim": "Fixed orthogonal low/high split: cross Gaussian work equals integral (alpha-w)(dJ_l+dJ_c), with unweighted cross work summing to zero and low donor balance exact. Signed variation remains unbounded by net donor stock alone. Monochromatic special case T3, not nonzero L2 R3."
+    },
+    {
+      "id": "P0_YOYO_CUMULATIVE_SPAN",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_YOYO_RADIAL_SPAN_DECOMPOSITION"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MIXED-HELICITY-RADIAL-SPAN-ARCHIVE.md",
+      "claim": "Cumulative radial span <=m obtained by telescoping over upper band limit; 0,1,2–4,>=5 are disjoint groups, preserve signed work."
+    },
+    {
+      "id": "P0_YOYO_DONOR_ADVERSE_REPLAY",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_YOYO_DONOR_SIGNED_MEASURE",
+        "P0_YOYO_CUMULATIVE_SPAN"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MIXED-HELICITY-RADIAL-SPAN-ARCHIVE.md",
+      "claim": "Targeted three correlated T3 TG growing-rep replays and one independent diagnostic replay; omitted low donor cross term 64.66–65.39% of full signed Gaussian work; span 2–4 dominates only mid; exact identities to 5.56e-17, max integral balance residual 2.14e-5. Three finite-K sampled RAW08 maxima .2022–.2043 exceed conditional .11633; no R3 certification."
     }
   ],
   "priority": [
@@ -6412,6 +6442,32 @@
       "older_18_windows": "not verified",
       "core": "NOT_RUN: native dispatch not exposed",
       "next": "signed span 2–4 work and returns over actual adverse growing records"
+    }
+  },
+  "minimal_core_rev3_35": {
+    "source_commit": "503c3e3ac4b480998bb93e01ef23aa28ccd9015c",
+    "parallel": "5a4f97cb91fde42f3a1c51806bf41fbd352902f3 normalized vorticity shape action on backward similarity R3, separate from donor spectral ledger; no cycle source upper bound",
+    "synthesis": "E'=-nuY once. Fixed split cross Gaussian work is a signed weighted measure with low stock telescope; remaining mid work splits by span. Actual E_i'=sum T_ij-nuY_i; diagnostics do not create extra sinks. Cannot infer finite-K low donor smallness from fixed-trajectory asymptotic IR elimination.",
+    "validation": "Adverse rev3.31 TG common window [1.5,2.65], N32 dt=.025/.0125, N40 dt=.025. 24/47/24 sampled span states and 47 independent donor states. q .060742->.264335; global loss .03506493, ramp input .08275957 and dissipation .01511582. Three related sampled RAW08 threshold exceedances, no continuum certification.",
+    "missing": "Scale-uniform signed low-donor/cross remainder and cumulative record price on actual late growing records; no universal asymptotic smallness.",
+    "checkpoint": {
+      "base_head": "5a4f97cb91fde42f3a1c51806bf41fbd352902f3",
+      "archive_sha256": "c87ec398163da0410f6da6cf1f91bcd9c15700830932a2e203d31f090877a2d4",
+      "original_26": "both 71 and 57 page documents located, pages1–3 reviewed; full 6.52R not obtained",
+      "run_ids": [
+        49502512752,
+        50025092487,
+        50028211545,
+        49953385565,
+        49953378033
+      ],
+      "job_ids": [
+        152396287753,
+        152396288236
+      ],
+      "older_18_windows": "not verified",
+      "core": "NOT_RUN: no native dispatch exposed",
+      "next": "joint signed donor/mid work at higher K on genuine late records; prioritize reuse of 64/96/128 full fields and their run linkage"
     }
   }
 }
