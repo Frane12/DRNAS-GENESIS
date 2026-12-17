@@ -3635,6 +3635,35 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-ADAPTIVE-SPECTRAL-SHIFT.md",
       "claim": "48 T3 static sampled panels, 5 viscosity values, 240 scalar tests; max pairing split defect 7.772e-15, physical vs Fourier defect 7.105e-15, zero sampled bound excess; 166 good, 12 active, zero observed good-active overlap (not a universal law). No DNS or continuum certification."
+    },
+    {
+      "id": "P0_REV3_SIGNED_LOCAL_EXCESS",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_REV3_FULL_VISCOSITY_MASK_OVERLAP"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-ADAPTIVE-SPECTRAL-SHIFT.md",
+      "claim": "H_A=(P_A-nu X_b/2)_+/[(n+1)Y_b] is bounded by the unsigned Holder excess and V_* /(n+1)<=4nu H_A/Y+4c by Young. Exact signed local pairing, no new energy account."
+    },
+    {
+      "id": "P0_REV3_SIGNED_LOCAL_BLOCK_CONTINUATION",
+      "level": "UVJETNO",
+      "depends": [
+        "P0_REV3_SIGNED_LOCAL_EXCESS",
+        "P0_REV3_EVERY_BLOCK_SIGNED_PRICE",
+        "P0_REV3_CRITICAL_OVERLAP_BLOCK_CONTINUATION"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-ADAPTIVE-SPECTRAL-SHIFT.md",
+      "claim": "At hypothetical finite H1 breakdown, every late dyadic record block must have liminf sum int H_A dt >= (log2)^2/2; strictly smaller liminf on an unbounded subsequence suffices. No universal history estimate established."
+    },
+    {
+      "id": "P0_REV3_TEMPORAL_ARCHIVE_AUDIT",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_REV3_SIGNED_LOCAL_EXCESS"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/CORE-P0-REV3-ADAPTIVE-SPECTRAL-SHIFT.md",
+      "claim": "Four actual archived T3 Taylor-Green Galerkin histories, 12 early sampled windows, 579 labelled sample rows. N48 third window H_A=.02182744 vs Holder=.52483646 (4.159%); exact normalized signed price=.00753980. Matched interval [2.225,2.7] signed log work changes from +.0235159 at N36 to -.0187207 at N48; spatial convergence rejected. No completed new DNS, no continuum certification."
     }
   ],
   "priority": [
@@ -4754,6 +4783,35 @@
       "json_sha256": "d9b43c22294b0b8ab7941a7ba16669c7fb617e9a306e2eb7bd8036662771e22a",
       "global_R3": "OPEN",
       "next": "Full-state time replay of K_A and actual P_A,P_C, X_b on matched resolved true final ascents; bound weighted excess, no new proxy absent temporal evidence."
+    },
+    "rev3_signed_local_temporal_20261217": {
+      "source_main": "959519b8497066116130878591b3fa147f93e7d6",
+      "source_commit": "b54b2e3ceda5b8cdd51ae4e77f70617ce13b17dc",
+      "archive_sha256": "09d3d0579f1ee340927e962a47b096cecff2ad8531e2bad97d53d59a39be5ca9",
+      "audit_script_sha256": "267d65aa76ccb8ebe8c86e059f50b2b06b8cf5070a1c53274dc6be6140ef9399",
+      "audit_results_sha256": "0e8a6844300c25c0d9f868021d80b4f7b6349cc157b1335972c4064be2965cbd",
+      "archived_histories": 4,
+      "windows": 12,
+      "labelled_samples": 579,
+      "sampled_violations": 0,
+      "tolerance": 1e-10,
+      "max_log_endpoint_defect": 0.00006872221541662227,
+      "max_window_energy_defect": 0.0000011455599680555706,
+      "N48_n2": {
+        "holder": 0.524836462761315,
+        "signed_local": 0.021827437617879808,
+        "normalized_actual": 0.007539797061224523,
+        "deltaE": 0.032145648532153626
+      },
+      "spatial_convergence": false,
+      "attempt_N72": "TIMEOUT, at least step80, t=2.0, Y=11.5458085752; no final output/checkpoint",
+      "new_completed_DNS": 0,
+      "run_counts": {
+        "success": 72,
+        "skipped": 1
+      },
+      "unverified_RAW08_interior_windows": 18,
+      "global_R3": "OPEN"
     }
   },
   "minimal_core_637R": {
@@ -5258,5 +5316,31 @@
       "RECHARGE_CLOSURE10_FIXED_SLOW_FLUX"
     ],
     "next_p0": "RECHARGE_CLOSURE10_DETERMINANT_RECORD_BOUND"
+  },
+  "minimal_core_rev3_20": {
+    "source_main": "959519b8497066116130878591b3fa147f93e7d6",
+    "source_commit": "b54b2e3ceda5b8cdd51ae4e77f70617ce13b17dc",
+    "single_budget_chain": [
+      "NS",
+      "ENERGY",
+      "disjoint final record ascents",
+      "paid endpoint/mixed/low errors",
+      "P0_REV3_DIRECT_SIGNED_ENERGY_PRICE",
+      "P0_REV3_FULL_VISCOSITY_MASK_OVERLAP",
+      "P0_REV3_SIGNED_LOCAL_EXCESS",
+      "P0_REV3_SIGNED_LOCAL_BLOCK_CONTINUATION"
+    ],
+    "redundant_as_independent_premises": [
+      "W and K_A are sufficient upper proxies of the same unpaid price; not additive or separate necessary conditions"
+    ],
+    "parallel_conditional_routes": [
+      "moving maximum vortex clock",
+      "fixed Gaussian width renewal",
+      "DSS profile checks"
+    ],
+    "independent_open_obligation": "A priori bound on actual signed local positive-work history on a single trajectory, or equivalent late-block continuation criterion; full continuum error budget and domain distinctions retained.",
+    "validation": "P0_REV3_TEMPORAL_ARCHIVE_AUDIT; N36 dt refinement agrees but N48 changes sign on same time window. Not a global regularity result.",
+    "next": "Reuse compatible 96/128 full fields if available; independently validate Parseval and checkpointed temporal refinement, measure signed history not additional scalar proxies.",
+    "global_R3": "OPEN"
   }
 }
