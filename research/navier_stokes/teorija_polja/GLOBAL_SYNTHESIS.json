@@ -4953,6 +4953,48 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
       "claim": "10000 finite measure checks max normalized excess 3.92e-16; three related BN archives 3203 nodes, positive stored endpoint bounds in all 63 cut/corridor checks. R4/8/12 floors grow, global decreases; N64→96 max floor diff 64.9%, third REFINE. Not interval/PDE certification."
+    },
+    {
+      "id": "P0_RAW08_SIGNED_OVERLAP82_EXACT",
+      "level": "EGZAKTNO",
+      "depends": [
+        "HELICAL_CROSS_50",
+        "HELICAL_CONTINUATION_50"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "Local positive helical triple j; effective speed e=j_+/(|omega+||omega-|), a=j_+/(|u|max|omega±|), D_U<=Z_m. Fixed and viscosity-adaptive low/high masks, signed negative credit and Holder/Young critical inequality; adaptive mask contained in total-speed mask."
+    },
+    {
+      "id": "P0_RAW08_SIGNED_OVERLAP82_CONTINUATION",
+      "level": "UVJETNO",
+      "depends": [
+        "P0_RAW08_SIGNED_OVERLAP82_EXACT",
+        "SIGNED_CRITICAL_50",
+        "ENERGY"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "Fixed U: finite integral D_U² or F_U² suffices, low work paid by E. Adaptive Uθ=θνB/(2L_+) reduces to critical positive-overlap norm F_Uθ. Only integral D_U unconditional; critical integrability OPEN."
+    },
+    {
+      "id": "P0_RAW08_SIGNED_OVERLAP82_DEEP",
+      "level": "UVJETNO",
+      "depends": [
+        "P0_RAW08_SIGNED_OVERLAP82_EXACT",
+        "P0_RAW08_JOINT_CRITICAL80",
+        "P0_YOYO_CRITICAL_HIGH_TRIAD_GATE"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "Deep h=P>=2R u: same critical all-cut gate using min of signed overlap majorant and K_joint, exact signed interface and residual viscosity; fixed-U low part tends to zero by tail physical dissipation. Uniform high-tail upper control remains OPEN."
+    },
+    {
+      "id": "P0_RAW08_SIGNED_OVERLAP82_AUDIT",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_RAW08_SIGNED_OVERLAP82_EXACT",
+        "P0_RAW08_SIGNED_OVERLAP82_DEEP"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "48 initial panels, 24 deep cuts, 53 nodes on three related T3 paths; triple defect 1.53e-16, no sampled inequality excess. Coupled D_0/Z_m=.004496, reverse sign changes D_0; final F relative N discrepancy 1.59e-5, dt 2.84e-13. Not continuum or NHC certificate."
     }
   ],
   "priority": [
@@ -8113,5 +8155,19 @@
     "local_code_sha256": "7d4c8771010ba6af356945d6fe860dd6e11db1b7bfe403f2b54b7298e5170637",
     "local_json_sha256": "f3dd706d3052dbefbcff7d1ff99e447d925954a140c8f22bf4915fb4046e3c2c",
     "next": "resolve full field late-record signed interface and joint critical upper integral"
+  },
+  "p0_raw08_signed_overlap82_2026_12_18": {
+    "main": "fc667144e83929248b097cab2d236460fb7c7a07",
+    "parent": "cac8eb951a4ec929cc1fc63f2dbb95eb212a8cbc",
+    "run": 50313963840,
+    "orchestrator_run": 50399449492,
+    "main_orchestrator_run": 50404857006,
+    "lemma_run": 50405743525,
+    "archived_fields_download_404": 16858375545,
+    "scope": "existing P0 critical route; local active-speed analytic split and T3 audit",
+    "status": "RESEARCH_ONLY / R3 OPEN",
+    "local_code_sha256": "f640129bfdd7910763f5bc045e1c28d2ed67186df559c6b2d1695e9b0840a065",
+    "local_json_sha256": "24acfca7ac1628ac0599d72dc72802de20888251d3ea638c89a46339c4e7f0dc",
+    "next": "measure same-path active overlap and signed interface on spatially resolved late records; prove uniform joint high-tail integral"
   }
 }
