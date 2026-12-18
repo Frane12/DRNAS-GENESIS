@@ -4924,6 +4924,35 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
       "claim": "2000 Fraction, 48 initial panels, 23 nodes of three related short T3 paths, 22 deep-cut panels. Max normalized Gram defect 1.34e-15; operator 4.82e-16; interface 1.65e-17; fine energy residual 2.49e-9. Not full R3 certificate or independent NHC."
+    },
+    {
+      "id": "P0_RAW08_MOMENT_CRITICAL81",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_YOYO_CRITICAL_ALL_TRIAD_LOW",
+        "P0_RAW08_JOINT_CRITICAL80"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "Sharp Radau moment envelopes for critical stock c and viscous moment d from E,Z,DZ of disjoint bands. Signed C_R change plus actual viscosity encloses integrated total cut work; cannot identify phase/deep interface from moments."
+    },
+    {
+      "id": "P0_RAW08_MOMENT_ACTION81",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_RAW08_MOMENT_CRITICAL81",
+        "P0_RAW08_JOINT_CRITICAL80"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "Positive integrated cut work L and upper integral A_R=||Lambda^.5 w_R u||² give critical action lower L²/U_A on same interval; at R=0 also K_joint floor. No double-counting or upper bound."
+    },
+    {
+      "id": "P0_RAW08_MOMENT_REPLAY81",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_RAW08_MOMENT_ACTION81"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "10000 finite measure checks max normalized excess 3.92e-16; three related BN archives 3203 nodes, positive stored endpoint bounds in all 63 cut/corridor checks. R4/8/12 floors grow, global decreases; N64→96 max floor diff 64.9%, third REFINE. Not interval/PDE certification."
     }
   ],
   "priority": [
@@ -8068,5 +8097,21 @@
     "local_code_sha256": "f1ae8f160d42b169fba7d39ffd61da314217d0c51795afbaced6b112ec8e4972",
     "local_json_sha256": "ed2a33568e1e709bf5b82b57da7483c4a088d6f5eff2d49263c80bde2618d0be",
     "next": "measure joint deep self work and remaining signed interface on same resolved late record; uniform integral OPEN"
+  },
+  "p0_raw08_moment_critical81_2026_12_18": {
+    "main": "fc667144e83929248b097cab2d236460fb7c7a07",
+    "parent": "e349e9d9233aa4994b857774e1778a6caf595b22",
+    "run": 50313963840,
+    "orchestrator_run": 50391671654,
+    "scope": "existing P0 critical action; exact moment adapter and sampled archive",
+    "artifacts": [
+      17245856625,
+      17240231392,
+      17237035205
+    ],
+    "status": "RESEARCH_ONLY / R3 OPEN",
+    "local_code_sha256": "7d4c8771010ba6af356945d6fe860dd6e11db1b7bfe403f2b54b7298e5170637",
+    "local_json_sha256": "f3dd706d3052dbefbcff7d1ff99e447d925954a140c8f22bf4915fb4046e3c2c",
+    "next": "resolve full field late-record signed interface and joint critical upper integral"
   }
 }
