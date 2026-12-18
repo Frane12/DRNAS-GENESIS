@@ -46,7 +46,7 @@ def record_cost(rows, factor):
                 partial_next=dict(Z_target=target,**ledger),
                 status='SAMPLED_WINDOWS_NOT_CERTIFIED')
 
-def run(n,nu,case,dt,T,out,seed=17,amplitude=1.):
+def run(n,nu,case,dt,T,out,seed=17,amplitude=1.,observer=None):
     k=np.array(np.meshgrid(*[np.fft.fftfreq(n,1/n)]*3,indexing='ij')); q=(k*k).sum(0); safe=np.where(q,q,1); mask=np.max(abs(k),axis=0)<n/3
     fft=lambda a: np.fft.fftn(a,axes=(-3,-2,-1),norm='forward')
     inv=lambda a: np.fft.ifftn(a,axes=(-3,-2,-1),norm='forward').real
@@ -160,6 +160,8 @@ def run(n,nu,case,dt,T,out,seed=17,amplitude=1.):
             m=(q>=lo**2)&(q<hi**2); row.update({f'E{lo}':float(mass[m].sum()/2),f'J{lo}':float(work[m].sum()),f'D{lo}':float(nu*(q*mass)[m].sum())})
             row[f'Ddot{lo}']=float(2*nu*np.real(np.sum((q*np.conj(wh)*wR)[:,m])))
         row['Ddot_shell_error']=abs(Dd-sum(row[f'Ddot{lo}'] for lo in (0,2,4,8)))
+        if observer is not None:
+            observer(row, a, u, w, sw, inv(-q*wh), k, mask, q, dt, nu)
         rows.append(row)
         if i<steps:
             b=rhs(a+dt*R/2); c=rhs(a+dt*b/2); d=rhs(a+dt*c); a=proj(a+dt*(R+2*b+2*c+d)/6)
