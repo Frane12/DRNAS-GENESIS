@@ -7352,5 +7352,48 @@
       "next": "Resolve first actual turning event on same path; compare near strain and full viscosity on genuine late records. No repeated equivalent kernels; R3 OPEN."
     },
     "limitations": "Gaussian tails overlap, E/Y not exactly matched, finite T3 box, no simultaneous fine dt refinement, K8 sensitivity, no R3 certification or independent NHC, no full archived velocity output."
+  },
+  "p0_turn_resolution_2026_12_18": {
+    "source_main": "8a4768a788e8d0adf6fba96bba006b8b870dfd71",
+    "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MATERIAL-TIDAL-PRESSURE02.md",
+    "level": "NUMERIČKI T3 NEGATIVAN REZULTAT; NHC pending",
+    "synthesis": "Energetski rezidual nije certifikat lokalnog predznaka; apparent central strain turn fails N refinement and projection-margin check. Earlier low/mid flux reversal does not imply immediate central strain turn.",
+    "validation": {
+      "completed_runs": 3,
+      "partial_runs": 1,
+      "nodes": 174,
+      "grids": [
+        48,
+        64,
+        80
+      ],
+      "T": 0.24,
+      "dt": 0.006,
+      "partial_end": 0.15,
+      "turn_N80": [
+        0.186,
+        0.192
+      ],
+      "turn_N64": null,
+      "a_prime_N80_t192": -0.015987467704281933,
+      "continuum_form_t192": 0.049177392985804175,
+      "projection_t192": -0.06516486069008609,
+      "energy_residual_max": 0.0000013990629810223254,
+      "band_residual_max": 0.0000021563999510476606,
+      "raw_sampled_windows": 11205,
+      "raw_observed_full_crossings": 0,
+      "raw_continuum_certificates": 0,
+      "old_raw_unverified": 18
+    },
+    "checkpoint": {
+      "runs": [
+        50160211630,
+        50159215125,
+        49502512752
+      ],
+      "local_zip_sha256": "32babf547a83a5829128c096c7cfc5cb392252096dae818b8062f7c1d214ca8d",
+      "binary_uploaded": false,
+      "next": "Resolve sign with matched N and dt and projection-margin checks; save full checkpoints. R3 OPEN."
+    }
   }
 }
