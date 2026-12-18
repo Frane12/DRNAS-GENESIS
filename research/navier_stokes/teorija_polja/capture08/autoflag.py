@@ -92,7 +92,9 @@ class Capture:
                     score=abs(d-center)/scale
                     if score>=8 and abs(d-center)>1e-9: scores[key]=score
             self.changes.append(delta)
-        if scores: flags.add('UNEXPECTED_CHANGE')
+        if scores:
+            flags.add('UNEXPECTED_CHANGE')
+            flags.update('ANOMALY:'+key for key in scores)
         # A critical candidate is a sampled conjunction, not a mathematical implication.
         if len(self.history)>=7:
             block=list(self.history)[-7:]+[r]
