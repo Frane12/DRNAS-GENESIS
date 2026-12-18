@@ -4825,6 +4825,36 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
       "claim": "Fixed-data R3 bound K_net^3<=C Y(1+m) on late active record set, or weaker divergent integral Y/K_net³ dm if infinite records, sufficient for continuation. Not established; same P0, no new proof premise."
+    },
+    {
+      "id": "P0_RAW08_HEAT_ACTION78",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_RAW08_WORK_PAID76",
+        "P0_RAW08_ANNULAR_VARIATION77"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "Duhamel weighted minimum on a finite annulus; Jensen/chord on free-heat stock using initial moment ratio; lower action from distance to heat interval, even for zero net stock increment. Same action."
+    },
+    {
+      "id": "P0_RAW08_HEAT_ACTION_FUSION78",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_RAW08_HEAT_ACTION78",
+        "P0_RAW08_WORK_PAID76",
+        "P0_RAW08_ANNULAR_VARIATION77"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "Max per disjoint time-frequency cell of heat, signed-work and positive variation floors, sum cells only; no extra dissipation or general nonsummability."
+    },
+    {
+      "id": "P0_RAW08_HEAT_REPLAY78",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_RAW08_HEAT_ACTION_FUSION78"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "3000 finite linear controls and 6 exact unforced shear checks; matched N96 dt replay, heat floor 33.64–46.53x variation77 but weaker than work76; fusion adds only 0.003958% in third warned corridor. No continuum certification."
     }
   ],
   "priority": [
@@ -7928,5 +7958,23 @@
     ],
     "scope": "R3 exact scoped inequality; T3 initial rational and sampled replay; no proof admission",
     "next": "full modal archived record corridors, signed high output bound; no new DNS"
+  },
+  "p0_raw08_heat_action78_2026_12_18": {
+    "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+    "observed_main": "fc667144e83929248b097cab2d236460fb7c7a07",
+    "base": "8088702efe8883e4fb84c3cab73e47bf3bdcad9c",
+    "runs": [
+      50313963840,
+      49502512752,
+      50356620359
+    ],
+    "artifacts": [
+      17240231392,
+      17245856625,
+      16861370897,
+      16861630328
+    ],
+    "scope": "exact smooth-prefix R3, numerical T3 archive and linear controls; draft only",
+    "next": "fixed-data signed high output/renewal control; no new independent proof premise"
   }
 }
