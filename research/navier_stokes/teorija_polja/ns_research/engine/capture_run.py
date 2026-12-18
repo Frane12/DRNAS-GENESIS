@@ -109,13 +109,17 @@ def analyse(path):
     if scales['warning_samples']:
         warn.add('SCALE_WARNING')
     rho=max(r['Z']/s['Z0'] for r in rows)
+    record_screen=dict(scope='SAMPLED_ONLY', count=len(records),
+        max_normalized_B=max((r['B']/(r['n']**2*math.log1p(r['n'])) for r in records),default=None),
+        sum_n_over_B=sum(r['weight'] for r in records) if all(r['weight'] is not None for r in records) else None,
+        universal_bound='UNKNOWN')
     return dict(case=spec['case'],n=spec['n'],steps=spec['steps'],T=spec['T'],nu=spec['nu'],
         E0=s['E0'],Z0=s['Z0'],Z_end=s['Z_end'],Z_max_factor=rho,
         omega_max=scales['omega_max'],integral_omega_sample=s['BKM_sample_integral'],
         first_t_positive_acceleration=next((r['t'] for r in rows if r['H']>1e-10 and r['Htau']>1e-10),None),
         last_H=rows[-1]['H'],signed_B_end=charge,clock_used=rows[-1]['tau'],
         clock_limit=s['tau_budget'],B_identity_error=err,records=records,
-        max_tail=scales['max_tail'],max_energy_error=s['E_error'],max_Z_error=s['Z_error'],
+        record_screen=record_screen,max_tail=scales['max_tail'],max_energy_error=s['E_error'],max_Z_error=s['Z_error'],
         independent_fft_error=info['max_field_error'],events=events[-1]['events'],
         warning=sorted(warn),status='REFINE' if warn else 'SAMPLED_ONLY')
 
