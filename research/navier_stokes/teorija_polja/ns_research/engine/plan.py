@@ -91,6 +91,25 @@ def refine(todo,reports):
     _,_,key,spec=max(options,key=lambda x:x[:3])
     return {key:spec}
 
+def feedback(todo,reports):
+    """Deterministic evidence ledger; no promotion to proof memory."""
+    history=[]
+    for name in sorted(reports):
+        if not name.endswith(('_space','_time')):
+            continue
+        parent,axis=name.rsplit('_',1)
+        if parent not in reports:
+            continue
+        field='max_tail' if axis=='space' else 'B_identity_error'
+        before=reports[parent][field]
+        after=reports[name][field]
+        history.append(dict(task=name,axis=axis,metric=field,before=before,after=after,
+                            outcome='IMPROVED' if after<0.8*before else 'NO_GAIN'))
+    next_task=refine(todo,reports)
+    return dict(scope='RESEARCH_ONLY',attempts=history,
+                next_task=next_task,
+                decision='REFINE_UNTRIED_AXIS' if next_task else 'STOP_NO_UNTRIED_AXIS')
+
 def read_stream(p):
     rows=[nhc.strict_json(x) for x in (p/'scale_stream.jsonl').read_text().splitlines()]
     return rows
@@ -117,6 +136,7 @@ def stages(cfg,folder,replay=False):
     queries,jet=select(checks,t,cfg,replay)
     todo=make_plan(cfg,jet,queries,t)
     reports={}
+    decisions=[]
     for i in range(cfg['refinements']+1):
         for key,spec in todo.items():
             if key in reports: continue
@@ -129,7 +149,9 @@ def stages(cfg,folder,replay=False):
                 reports[key]=compute(path,spec)
                 print('Zmax/Z0',reports[key]['Z_max_factor'],reports[key]['warning'],flush=True)
                 save(folder/'progress.json',reports)
-        if i<cfg['refinements']: todo.update(refine(todo,reports))
+        decision=feedback(todo,reports)
+        decisions.append(decision)
+        if i<cfg['refinements']: todo.update(decision['next_task'])
     pairs={'time':compare(folder/'coarse',folder/'half_dt'),
            'space':compare(folder/'half_dt',folder/'fine')}
     for key in todo:
@@ -141,4 +163,4 @@ def stages(cfg,folder,replay=False):
     events=[rows[ids[i]]['t'] for i in obs['indices']]
     return dict(regularity_all_data='OPEN',scope='unforced incompressible periodic T3',
                 jet=jet,queries=queries,observed=obs,observed_times=events,
-                sample_indices=ids,comparisons=pairs,reports=reports)
+                sample_indices=ids,comparisons=pairs,reports=reports,adaptive_history=decisions)
