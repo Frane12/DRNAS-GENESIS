@@ -4855,6 +4855,35 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
       "claim": "3000 finite linear controls and 6 exact unforced shear checks; matched N96 dt replay, heat floor 33.64–46.53x variation77 but weaker than work76; fusion adds only 0.003958% in third warned corridor. No continuum certification."
+    },
+    {
+      "id": "P0_RAW08_SHELL_RELAXATION79",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_RAW08_HEAT_ACTION_FUSION78",
+        "P0_RAW08_NET_RECORD77"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "Explicit abstract conservative two-band skew transfer with heat, doubling k and Y, halving E, finite total time, pointwise M<=C_*EY and all 76–78 floors, yet summable record cost. Not NS convolution or a PDE counterexample."
+    },
+    {
+      "id": "P0_RAW08_CRITICAL_GAP79",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_RAW08_SHELL_RELAXATION79",
+        "RECHARGE_ANGLE08_CRITICAL"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "In the same relaxation critical action sum int |N|²/k pays fixed positive cost each stage, while subcritical sum int |N|²/k³ finite. Refocus existing actual NS high-triad/strain closure, not another subcritical refinement."
+    },
+    {
+      "id": "P0_RAW08_SHELL_REPLAY79",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_RAW08_SHELL_RELAXATION79"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "216 synthetic ODE control rows, 12 scaled stages ×3 nu ×3 caps ×2 quadrature grids; fine energy relative defect 1.37e-14, no lower-floor excess. Not DNS or independent NHC."
     }
   ],
   "priority": [
@@ -7976,5 +8005,17 @@
     ],
     "scope": "exact smooth-prefix R3, numerical T3 archive and linear controls; draft only",
     "next": "fixed-data signed high output/renewal control; no new independent proof premise"
+  },
+  "p0_raw08_shell_obstruction79_2026_12_18": {
+    "main": "fc667144e83929248b097cab2d236460fb7c7a07",
+    "prior_draft": "06aadc387029b82bed3d4ea76e658cd700fed285",
+    "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+    "run_review": [
+      50366885364,
+      49502512752
+    ],
+    "status": "RELAXATION_ONLY",
+    "next": "Actual critical weighted high-high transfer / high strain surplus; uniform R3 bound OPEN",
+    "script_sha256": "1596582bf76da0764bc722a6996e8f070a869df916ebc22a474a6af8412b3a9e"
   }
 }
