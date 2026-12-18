@@ -1,0 +1,23 @@
+name: DRNAS CAPTURE21
+on:
+  push:
+    branches: ['drnas/capture01']
+    paths:
+      - 'research/navier_stokes/teorija_polja/capture21/**'
+      - '.github/workflows/drnas-capture21.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python research/navier_stokes/teorija_polja/capture21/obstruction.py --out capture-out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: capture21-exact-obstruction
+          path: capture-out/
