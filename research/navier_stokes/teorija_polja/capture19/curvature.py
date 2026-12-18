@@ -102,7 +102,7 @@ def invariant(rho,n,dt,T):
             f=-a['logrho_dot']/(b['logrho_dot']-a['logrho_dot'])
             turns.append({k:a[k]+f*(b[k]-a[k]) for k in ('t','rho','Z','logrho_ddot','logD_ddot','logP_ddot')})
     return dict(rho0=rho,n=n,dt=dt,T=T,Z0=rows[0]['Z'],Zmax=max(x['Z'] for x in rows),
-                growth_nodes=len(active),depletion_nodes=len(pre),depletion_negative_curvature=sum(x['logrho_ddot']<0 for x in pre),
+                growth_nodes=len(active),depletion_nodes=len(pre),depletion_negative_curvature=int(sum(x['logrho_ddot']<0 for x in pre)),
                 min_depletion_curvature=min([x['logrho_ddot'] for x in pre],default=None),turns=turns,rows=rows)
 def main():
     p=argparse.ArgumentParser();p.add_argument('--mode',choices=['exact','jets','invariant'],required=True);p.add_argument('--seed-start',type=int,default=0);p.add_argument('--out',type=Path,required=True);a=p.parse_args()
@@ -127,7 +127,7 @@ def main():
         for rho in (.125,.25,.5,2/3):
             for n,dt in ((64,.0025),(128,.00125)):
                 o=invariant(rho,n,dt,4.);out.append(o)
-                print('INVARIANT '+json.dumps({k:v for k,v in o.items() if k!='rows'}),flush=True)
+                print('INVARIANT '+json.dumps({k:v for k,v in o.items() if k!='rows'},default=lambda x:x.item(),allow_nan=False),flush=True)
     a.out.mkdir(parents=True,exist_ok=True)
-    (a.out/'summary.json').write_text(json.dumps(out,indent=2,allow_nan=False))
+    (a.out/'summary.json').write_text(json.dumps(out,indent=2,default=lambda x:x.item(),allow_nan=False))
 if __name__=='__main__':main()
