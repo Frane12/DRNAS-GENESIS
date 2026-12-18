@@ -7447,5 +7447,65 @@
       "binary_uploaded": false,
       "next": "Use saved states, distinguish lifted basis vs independent full spatial convergence, no duplicate run for static diagnostics. R3 OPEN."
     }
+  },
+  "p0_full_pressure_N112_2026_12_18": {
+    "source_main": "a25b93b9ee6bd0b2f45f0049bb464c976611e068",
+    "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MATERIAL-TIDAL-PRESSURE02.md",
+    "level": "NUMERIČKI T3; exact polynomial diagnostic, NHC pending",
+    "synthesis": "N112 extends N96 comparison independently from initial time: same full-tangent endpoint signs, not a spatial error enclosure. Pressure weakening has trace and deviatoric components and cancellation across disjoint pressure-source bands. Pressure remains positive; omega and actual a can still grow while instantaneous full tangent is negative. One physical energy budget; RECORD60 preserved and untested.",
+    "validation": {
+      "completed_full_runs": 1,
+      "local_half_runs": 1,
+      "distinct_new_initial_families": 0,
+      "grid": 112,
+      "pad": 152,
+      "dt": 0.006,
+      "T": 0.24,
+      "nodes_full": 41,
+      "nodes_half": 13,
+      "local_half_interval": [
+        0.18,
+        0.216
+      ],
+      "full_tangent_bracket": [
+        0.198,
+        0.204
+      ],
+      "galerkin_bracket": [
+        0.204,
+        0.21
+      ],
+      "full_tangent_t192": 0.04459302501566154,
+      "full_tangent_t204": -0.013688772484535138,
+      "N96_N112_diff_t204": 0.01945141197647,
+      "max_pressure_discrepancy": 6.850076061937216e-13,
+      "max_tangent_identity_residual": 6.830092047493963e-13,
+      "max_local_dt_tangent_difference": 2.616890101836411e-8,
+      "pressure_delta": -0.05961832159809455,
+      "trace_delta": -0.01958076416214416,
+      "deviatoric_delta": -0.04003755743595039,
+      "energy_loss": 24.43018142171718,
+      "energy_residual": 0.000001399543698710204,
+      "band_residual_max": 0.0000021562737266833665,
+      "high_net": 5.005829186942553,
+      "high_D": 0.28060677619529656,
+      "raw_sampled_windows": 2460,
+      "raw_observed_full_crossings": 0,
+      "raw_continuum_certificates": 0,
+      "raw_continuum_violations": "UNKNOWN",
+      "old_raw_unverified": 18
+    },
+    "checkpoint": {
+      "runs": [
+        50194620391,
+        50195476214,
+        49502512752
+      ],
+      "parallel_finding": "DRNAS-YOYO-LOG-CRITICAL-ANGULAR-RECORD60.md",
+      "local_zip_sha256": "fc06823c36879bf4198af5270e491f6a2559e973883e775bbd342f30459f8150",
+      "full_modal_checkpoints": 16,
+      "binary_uploaded": false,
+      "next": "Resolve sign with N128 or higher independent spatial continuation only if needed; reuse existing N112 for other diagnostics; no equivalent energy bounds. R3 OPEN."
+    }
   }
 }
