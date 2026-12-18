@@ -4761,6 +4761,34 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-GS-B-ACTIVE-WEIGHTED75.md",
       "claim": "Uniform same-path temporal bound for positive compatible high-strain square surplus through all record renewals; independent R3 proof required."
+    },
+    {
+      "id": "P0_RAW08_WORK_PAID76",
+      "level": "EGZAKTNO",
+      "depends": [
+        "ENERGY",
+        "RAW08_ENERGY_PAID_BAND_LIFETIME"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "Disjoint fixed spectral weights: nu integral sum J_j²/sqrt(D_j V_j) <= integral ||Lambda^(-1/2)A||² <= C(E(s)²-E(t)²)/nu on physical R3; endpoint signed-work lower bound via integrated D,V. Same stress budget, not extra dissipation."
+    },
+    {
+      "id": "P0_RAW08_SPLIT_WORK76",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_RAW08_WORK_PAID76"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "For ramp F and parent B, unweighted stress action >=nu(I_F²/d_F+(I_B-I_F)²/(d_B-d_F)); may be positive even with zero net parent work. Take max, not sum, with Duhamel lower."
+    },
+    {
+      "id": "P0_RAW08_WORK_PAID_REPLAY76",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_RAW08_SPLIT_WORK76"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "Matched N96 dt .0025/.00125 T3 BN archives; 36 initial-mode checks, 5.08e-14 operator discrepancy; K2 split floor 21.29662 times geometry; K4 7.10493 times but spatial warning. Not continuous certification."
     }
   ],
   "priority": [
@@ -7837,5 +7865,16 @@
     "artifact": 17245856625,
     "status": "research only, draft PR #441; no proof admission",
     "priority": "resolve full-field recurrent records; bound signed weighted surplus; independent review"
+  },
+  "p0_raw08_work_paid76_2026_12_18": {
+    "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+    "observed_main": "fc667144e83929248b097cab2d236460fb7c7a07",
+    "run": 50313963840,
+    "artifacts": [
+      17240231392,
+      17245856625
+    ],
+    "orchestrator": 50342523436,
+    "scope": "T3 sampled replay; R3 exact inequality; no universal recurrence bound; draft PR #441"
   }
 }
