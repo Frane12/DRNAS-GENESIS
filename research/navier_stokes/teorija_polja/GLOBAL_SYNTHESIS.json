@@ -7395,5 +7395,57 @@
       "binary_uploaded": false,
       "next": "Resolve sign with matched N and dt and projection-margin checks; save full checkpoints. R3 OPEN."
     }
+  },
+  "p0_full_pressure_tangent_2026_12_18": {
+    "source_main": "75b2f34943c241228b8a2e1792ec40a6380d3950",
+    "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MATERIAL-TIDAL-PRESSURE02.md",
+    "level": "NUMERIČKI T3; exact polynomial diagnostic, independent pressure formula only; NHC pending",
+    "synthesis": "Full pressure vs retained pressure and exact full-minus-Galerkin tangent separated. Positive pressure weakens enough to turn instantaneous full tangent on N96 polynomial while central vorticity and high net band feed still rise. Not continuum sign certification. 59 vanishing-volume high-high record dose remains open.",
+    "validation": {
+      "completed_runs": 1,
+      "partial_runs": 2,
+      "distinct_new_initial_families": 0,
+      "nodes": 63,
+      "grid": 96,
+      "dt": 0.006,
+      "T": 0.24,
+      "local_dt_half_interval": [
+        0.18,
+        0.21
+      ],
+      "partial_N112_end": 0.06,
+      "full_tangent_t192": 0.03203220426649189,
+      "full_tangent_t204": -0.033140184461005265,
+      "pressure_t192": 1.3462248661243623,
+      "pressure_t204": 1.2760193254751078,
+      "padded_grids": [
+        126,
+        144
+      ],
+      "independent_pressure_checks": 4,
+      "max_pressure_discrepancy": 3.5638159090467525e-13,
+      "max_local_dt_tangent_difference": 2.2274e-8,
+      "energy_loss": 24.430180726686785,
+      "energy_residual": 0.0000013993585490368332,
+      "band_residual_max": 0.000002156414888432323,
+      "high_net": 5.005844290117732,
+      "raw_sampled_windows": 2790,
+      "raw_observed_full_crossings": 0,
+      "raw_continuum_certificates": 0,
+      "old_raw_unverified": 18
+    },
+    "checkpoint": {
+      "runs": [
+        50194620391,
+        50195476214,
+        49502512752
+      ],
+      "parallel_finding": "DRNAS-YOYO-VANISHING-VOLUME-RECORD59.md",
+      "local_zip_sha256": "bd5702ce5a0e49f25f32dc802efc0b5845a891ac5d9915356f418242e5adb114",
+      "audit_sha256": "76f134c6a667082b480ecf58613c08937fbc024d870cb19e5607ac200584c29d",
+      "full_modal_checkpoints": 9,
+      "binary_uploaded": false,
+      "next": "Use saved states, distinguish lifted basis vs independent full spatial convergence, no duplicate run for static diagnostics. R3 OPEN."
+    }
   }
 }
