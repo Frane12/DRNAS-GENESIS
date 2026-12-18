@@ -53,13 +53,43 @@ def make_plan(cfg,jet,queries,t):
     return todo
 
 def refine(todo,reports):
-    options=[(bool(r['warning']),r['Z_max_factor'],r['max_tail'],name)
-             for name,r in reports.items() if name.startswith('stress_')
-             and todo[name]['n']<=84 and todo[name]['steps']<=5000 and name+'_r' not in todo]
+    """Choose one unresolved axis; never change N and dt together.
+    Ranking is a deterministic research heuristic, not a proof score.
+    """
+    options=[]
+    for name,r in reports.items():
+        if not name.startswith('stress_'):
+            continue
+        j=todo[name]
+        # Only original cases; paired refinements share the original input.
+        if name.endswith(('_space','_time')):
+            continue
+        warning=set(r['warning'])
+        axes=[]
+        if 'SCALE_WARNING' in warning or r['max_tail']>0.01:
+            axes.append(('space',3))
+        if 'QUADRATURE_WARNING' in warning or r['B_identity_error']>1e-3:
+            axes.append(('time',3))
+        if not axes:
+            axes=[('time',1),('space',1)]
+        for axis,priority in axes:
+            key=name+'_'+axis
+            if key in todo:
+                continue
+            if axis=='space':
+                if j['n']>88: continue
+                spec=dict(j,n=j['n']+8)
+            else:
+                if j['steps']>5000: continue
+                spec=dict(j,steps=2*j['steps'])
+            if any(spec==old for old in todo.values()):
+                continue
+            # FFT work proxy, not measured runtime.
+            cost=spec['steps']*spec['n']**3*math.log2(spec['n'])
+            options.append((priority, math.log1p(r['Z_max_factor'])/cost,key,spec))
     if not options: return {}
-    *_,name=max(options)
-    j=todo[name]
-    return {name+'_r':dict(j,n=j['n']+8,steps=2*j['steps'])}
+    _,_,key,spec=max(options,key=lambda x:x[:3])
+    return {key:spec}
 
 def read_stream(p):
     rows=[nhc.strict_json(x) for x in (p/'scale_stream.jsonl').read_text().splitlines()]
@@ -103,8 +133,8 @@ def stages(cfg,folder,replay=False):
     pairs={'time':compare(folder/'coarse',folder/'half_dt'),
            'space':compare(folder/'half_dt',folder/'fine')}
     for key in todo:
-        if key.endswith('_r'):
-            pairs[key]=compare(folder/key[:-2],folder/key)
+        if key.endswith(('_space','_time')):
+            pairs[key]=compare(folder/key.rsplit('_',1)[0],folder/key)
     rows=read_stream(folder/'fine')
     ids=list(range(0,len(rows),math.ceil(len(rows)/256)))
     obs=samples(checks,[rows[k] for k in ids],cfg['K'],replay)
