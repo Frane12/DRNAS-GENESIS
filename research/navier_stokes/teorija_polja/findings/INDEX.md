@@ -455,3 +455,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 15.12.2026. · [RECHARGE-ANGLE08](RECHARGE-ANGLE08.md) — kutna donja ograda, pojačani toplinski trošak, jedinstveni kritični dyadički ledger; 7 lokalnih T³ integracija i 6 uparenih izvještaja prijelaza. [Sažetak](../evidence/RECHARGE-ANGLE08/local_summary.json). R³ OPEN.
 
 - 15.12.2026. · [RECHARGE-CLOSURE10 / 6.31R](HARMONIC-COST07.md#15122026--631r--harmonijska-tlačna-obnova-i-kontrola-punog-impulsa) — harmonijski ponderirani potpisani tlak, egzaktna dvobilančna negativna kontrola i puni momentum rezidual; 27 B′ i 51 kubično zamrznuto stanje. R³ OPEN.
+
+- 18.12.2026. · [P0 — potpisani rad materijalne jezgre nakon maksimuma](P0-MATERIAL-ENERGY-POSTPEAK-AUDIT.md) — ponovna obrada tri N256 T³ stanja, dva izračuna tlaka na završnom uzorku; relativni rubni rad i disipacija odvojeno. Uzorkovano, NHC i R³ OPEN.
