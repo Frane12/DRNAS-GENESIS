@@ -1,0 +1,32 @@
+name: DRNAS CAPTURE15
+on:
+  push:
+    branches: ['drnas/capture01']
+    paths:
+      - 'research/navier_stokes/teorija_polja/capture15/**'
+      - '.github/workflows/drnas-capture15.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  rho:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Replay CAPTURE14 histories
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 50283809853 --pattern 'capture14-*' --dir replay
+          python research/navier_stokes/teorija_polja/capture15/rho.py replay
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capture15-rho-optimum
+          path: |
+            replay/**/rho_optimum.json
+            replay/rho_summary.json
