@@ -7507,5 +7507,44 @@
       "binary_uploaded": false,
       "next": "Resolve sign with N128 or higher independent spatial continuation only if needed; reuse existing N112 for other diagnostics; no equivalent energy bounds. R3 OPEN."
     }
+  },
+  "p0_pressure_input_pairs_2026_12_18": {
+    "source_main": "353c61bd59b4f0a7ca383f7a70e9f7d235ecc3c8",
+    "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MATERIAL-TIDAL-PRESSURE02.md",
+    "level": "NUMERIČKI T3; exact polynomial identity; NHC pending",
+    "synthesis": "Pressure output-band and input velocity-pair attributions are different exact partitions of the same Hessian. L,M pair supplies largest pressure decrease on sampled turn window; L,H partly compensates. Signed high-band energy increases despite weaker pressure. No universal lifetime conclusion or spatial certificate. No new energetic events.",
+    "validation": {
+      "new_evolutions": 0,
+      "completed_static_evaluations": 7,
+      "coarse_states": 6,
+      "linked_half_states": 1,
+      "grid": 112,
+      "pad": 152,
+      "pressure_delta": -0.059618321599044455,
+      "pair_LM_delta": -0.0485455820290518,
+      "pair_LH_delta": 0.02679748183619774,
+      "interval": [
+        0.192,
+        0.204
+      ],
+      "energy_loss": 1.2540587241141727,
+      "high_energy_gain": 0.4005692038097105,
+      "pressure_residual_max": 1.2720935416155044e-12,
+      "antisymmetry_max": 2.174302202489216e-13,
+      "band_residual_max": 3.38495063e-7,
+      "new_raw_windows": 0,
+      "old_raw_unverified": 18,
+      "raw_continuum_violations": "UNKNOWN",
+      "incomplete_checks": [
+        "local half .204",
+        "pad160"
+      ]
+    },
+    "checkpoint": {
+      "input_zip_sha256": "fc06823c36879bf4198af5270e491f6a2559e973883e775bbd342f30459f8150",
+      "audit_zip_sha256": "7007d1e117b6632bc825fbc7f0364b72a004430c1e78f73629b593f31c7bc12a",
+      "binary_uploaded": false,
+      "next": "Independent full-history spatial sign refinement N128 or higher if resources permit; no more repeated static partitions. R3 OPEN."
+    }
   }
 }
