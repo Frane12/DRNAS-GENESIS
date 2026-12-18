@@ -33,17 +33,65 @@ def run(n,nu,case,dt,T,out,seed=17):
         visc=2*nu*dot(inv(-q*wh),sw)+nu*dot(w,np.einsum('ij...,j...->i...',inv(-q*fft(S)),w))
         wg=grad(wh); r=np.sqrt((w*w).sum(0)); dr=np.einsum('i...,ij...->j...',w,wg)/np.maximum(r,1e-14)
         geom=nu*float(np.mean(np.maximum(0,(wg*wg).sum((0,1))-(dr*dr).sum(0))))
+        # CAPTURE02: directional derivatives along the very same Galerkin RHS.
+        wN=curl(N); wR=curl(R)
+        Dd_nl=float(2*nu*np.real(np.sum(q*np.conj(wh)*wN)))
+        Dd_visc=float(-2*nu**2*np.sum(q*q*abs(wh)**2))
+        Dd=float(2*nu*np.real(np.sum(q*np.conj(wh)*wR)))
+        Dd_stretch=-2*nu*dot(inv(-q*wh),sw)
+        Dd_transport=-2*nu*float(np.mean(np.einsum('ij...,lj...,il...->...',wg,g,wg,optimize=True)))
+        B=Dd-Pd
+        A=-B/(2*Z)-2*C*C
+        ratio=P/D
+        ratio_dot=(Pd-ratio*Dd)/D
         om=float(r.max()); mass=(abs(a)**2).sum(0); work=np.real((np.conj(a)*N).sum(0))
         if rows:
             prev=rows[-1]; F+=dt*(prev['C']+C)/2; positive+=dt*(max(prev['C'],0)+max(C,0))/2; bkm+=dt*(prev['omega_max']+om)/2
         row=dict(t=i*dt,E=E,Z=Z,P=P,D=D,C=C,Pdot=Pd,pressure=pressure,stretch2=stretch2,visc_Pdot=visc,geom_D=geom,omega_max=om,F=F,F_positive=positive,BKM_sample_integral=bkm,F_log=float(.5*np.log(Z/(rows[0]['Z'] if rows else Z))),div=float(np.max(abs((k*a).sum(0)))),E_error=float(abs(np.real(np.conj(a)*R).sum()+2*nu*Z)),Z_error=float(abs(np.real(np.conj(wh)*curl(R)).sum()-(P-D))),Pdot_residual=Pd-stretch2-pressure-visc)
+        row.update(Ddot=Dd,Ddot_nl=Dd_nl,Ddot_visc=Dd_visc,Ddot_stretch=Dd_stretch,Ddot_transport=Dd_transport,
+                   B=B,A=A,P_over_D=ratio,ratio_dot=ratio_dot,k_eff2=D/(2*nu*Z),
+                   Ddot_split_error=abs(Dd-Dd_nl-Dd_visc),
+                   Ddot_physical_error=abs(Dd_nl-Dd_stretch-Dd_transport))
         for lo,hi in [(0,2),(2,4),(4,8),(8,np.inf)]:
             m=(q>=lo**2)&(q<hi**2); row.update({f'E{lo}':float(mass[m].sum()/2),f'J{lo}':float(work[m].sum()),f'D{lo}':float(nu*(q*mass)[m].sum())})
+            row[f'Ddot{lo}']=float(2*nu*np.real(np.sum((q*np.conj(wh)*wR)[:,m])))
+        row['Ddot_shell_error']=abs(Dd-sum(row[f'Ddot{lo}'] for lo in (0,2,4,8)))
         rows.append(row)
         if i<steps:
             b=rhs(a+dt*R/2); c=rhs(a+dt*b/2); d=rhs(a+dt*c); a=proj(a+dt*(R+2*b+2*c+d)/6)
     s=dict(case=case,n=n,nu=nu,dt=dt,T=T,seed=seed,E0=rows[0]['E'],E_end=rows[-1]['E'],Z0=rows[0]['Z'],Z_end=rows[-1]['Z'],Z_max=max(r['Z'] for r in rows),C_min=min(r['C'] for r in rows),C_max=max(r['C'] for r in rows),F=F,F_positive=positive,BKM_sample_integral=bkm,F_error=max(abs(r['F']-r['F_log']) for r in rows),C_turns=[r['t'] for p,r in zip(rows,rows[1:]) if p['C']>0>=r['C']],Pdot_turns=[r['t'] for p,r in zip(rows,rows[1:]) if p['Pdot']>0>=r['Pdot']],status='RESEARCH_ONLY')
     for key in ['div','E_error','Z_error','Pdot_residual']: s[key]=max(abs(r[key]) for r in rows)
+    # Linear interpolation of crossings; report observed precedence, not forecasts.
+    events=[]
+    for j,(p,r) in enumerate(zip(rows,rows[1:]),1):
+        if p['C']>0>=r['C']:
+            alpha=p['C']/(p['C']-r['C'])
+            ev={key:float(p[key]+alpha*(r[key]-p[key])) for key in ('t','Z','P','D','Pdot','Ddot','B','A','ratio_dot','Ddot_stretch','Ddot_transport','Ddot_visc')}
+            # Start of final continuous negative-A interval inside this positive-C episode.
+            k0=j-1
+            while k0>0 and rows[k0-1]['C']>0 and rows[k0-1]['A']<0:
+                k0-=1
+            ev['negative_A_lead_sampled']=ev['t']-rows[k0]['t'] if rows[k0]['A']<0 else 0.
+            events.append(ev)
+    s['capture_version']=2
+    s['C_reversal_events']=events
+    s['A_min']=min(r['A'] for r in rows); s['A_max']=max(r['A'] for r in rows)
+    s['B_min']=min(r['B'] for r in rows); s['B_max']=max(r['B'] for r in rows)
+    s['A_negative_positive_C_samples']=sum(r['A']<0 and r['C']>0 for r in rows)
+    for key in ('Ddot_split_error','Ddot_physical_error','Ddot_shell_error'):
+        s[key]=max(r[key] for r in rows)
+    # Independent temporal check via quadrature on the recorded trajectory.
+    for state,deriv in [('D','Ddot'),('C','A'),('P','Pdot')]:
+        ledger=0.; error=0.
+        for p,r in zip(rows,rows[1:]):
+            ledger+=dt*(p[deriv]+r[deriv])/2
+            error=max(error,abs(r[state]-rows[0][state]-ledger))
+        s[state+'_time_ledger_error']=error
+    assert s['Ddot_split_error']<1e-8 and s['Ddot_physical_error']<1e-8 and s['Ddot_shell_error']<1e-8
+    if case=='beltrami':
+        s['analytic_A_error']=max(abs(r['A']) for r in rows)
+        s['analytic_Ddot_error']=max(abs(r['Ddot']+2*nu*r['D']) for r in rows)
+        assert s['analytic_A_error']<1e-10 and s['analytic_Ddot_error']<1e-10
     if case=='beltrami': s['analytic_Z_error']=max(abs(r['Z']/rows[0]['Z']-np.exp(-2*nu*r['t'])) for r in rows)
     out.mkdir(parents=True,exist_ok=True)
     with (out/'history.csv').open('w') as f: wr=csv.DictWriter(f,fieldnames=rows[0]); wr.writeheader(); wr.writerows(rows)
