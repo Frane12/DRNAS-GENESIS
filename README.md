@@ -1,5 +1,7 @@
 # DRNAS-GENESIS
 
+[**DRNAS NS 1.0**](research/navier_stokes/teorija_polja/ns_research/README.md) povezuje CORE, SAT, GENESIS, NEMESIS i CAPTURE. Pokreni `python3 drnas.py --ns-research autonomous` za periodičku 3D kampanju s provjerom rezultata i odvojenom istraživačkom memorijom. Opća regularnost ostaje otvorena.
+
 **Autonomni istraživački automat za računalnu matematiku i teorijsku fiziku.**
 
 Projekt Frane Drnas · DRNAS Scientific Library
