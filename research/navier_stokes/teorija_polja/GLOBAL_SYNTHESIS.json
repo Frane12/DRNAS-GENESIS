@@ -4696,6 +4696,22 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MIXED-HELICITY-RADIAL-SPAN-ARCHIVE.md",
       "claim": "4 stored N40 snapshots, 24 static panels, 20,000 rational controls, max static defect 2.43e-17. No new evolution or R3 continuum certificate."
+    },
+    {
+      "id": "P0_YOYO_FIXED_WEIGHT_ENSTROPHY_LEDGER",
+      "level": "EGZAKTNO",
+      "depends": [],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MATERIAL-TIDAL-PRESSURE02.md",
+      "claim": "Smooth unforced NS: Z_chi'=P_chi-D_chi+J_chi for fixed smooth weight; complement cancels J; Galerkin R explicit. Not a new supply or continuation theorem."
+    },
+    {
+      "id": "P0_YOYO_N112_SPATIAL_ENSTROPHY_REPLAY",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_YOYO_FIXED_WEIGHT_ENSTROPHY_LEDGER"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MATERIAL-TIDAL-PRESSURE02.md",
+      "claim": "N112 T3 same archive: 16 entries/15 hashes; central and complement Z grow during weakening pressure support; 89.4144% complementary gain; identity max 9.095e-13, pad difference 2.502e-12. No full recurrence, R3 transfer or proof."
     }
   ],
   "priority": [
@@ -7673,6 +7689,43 @@
         49502512752
       ],
       "next": "Compare genuinely different archived trajectory with signed weighted production and physical HH; no repeat of same axial family. R3 OPEN."
+    }
+  },
+  "p0_spatial_enstrophy_N112_replay_2026_12_18": {
+    "source_main": "c4c82cb6b8c586d0c09e13242e13f459e93400f1",
+    "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MATERIAL-TIDAL-PRESSURE02.md",
+    "level": "NUMERIČKI POTVRĐENO / EGZAKTNI IDENTITET",
+    "synthesis": "Local weighted enstrophy, kinetic energy, pressure support and high-only signed records are distinct diagnostics of one flow; partition flux cancels; no double counting or monotone envelope.",
+    "validation": {
+      "entries": 16,
+      "unique": 15,
+      "pad_checks": 2,
+      "central_Z_gain": 2.2965483298,
+      "complement_Z_gain": 19.3985392789,
+      "complement_gain_fraction": 0.8941443164,
+      "integrated_J": [
+        -3.2779849804,
+        3.2779849804
+      ],
+      "max_identity_residual": 9.095e-13,
+      "max_padding_difference": 2.502e-12,
+      "kinetic_loss_same_window": 1.2540587241,
+      "stock_residual_max": 0.00000198414
+    },
+    "checkpoint": {
+      "source_zip_sha256": "fc06823c36879bf4198af5270e491f6a2559e973883e775bbd342f30459f8150",
+      "parallel_record64": "c4c82cb6b8c586d0c09e13242e13f459e93400f1",
+      "latest_runs": [
+        50194620391,
+        50195476214
+      ],
+      "pr433_run": 49502512752,
+      "raw08_new_windows": 0,
+      "raw08_old_unverified": 18,
+      "continuum_violations": "UNKNOWN",
+      "native": "NOT_RUN",
+      "NHC": "PENDING",
+      "next": "Complete same-diagnostic decline/recharge event using existing long archive; separate production and incoming flux; seek critical relevance."
     }
   }
 }
