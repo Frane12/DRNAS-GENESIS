@@ -1,0 +1,36 @@
+name: DRNAS CAPTURE08 autoflag
+on:
+  push:
+    branches: [drnas/capture08-autoflag]
+    paths: ['research/navier_stokes/teorija_polja/capture08/**', 'research/navier_stokes/teorija_polja/capture06/**', '.github/workflows/drnas-capture08.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {case: tg, n: 16, dt: 0.01}
+          - {case: tg, n: 24, dt: 0.005}
+          - {case: mixed, n: 16, dt: 0.01}
+          - {case: mixed, n: 24, dt: 0.005}
+          - {case: shear, n: 16, dt: 0.01}
+          - {case: beltrami, n: 16, dt: 0.01}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy
+      - run: python research/navier_stokes/teorija_polja/capture08/autoflag.py --selftest --out selftest
+      - run: python research/navier_stokes/teorija_polja/capture08/autoflag.py --case ${{ matrix.case }} --n ${{ matrix.n }} --dt ${{ matrix.dt }} --T 0.5 --out capture08-out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capture08-${{ matrix.case }}-${{ matrix.n }}
+          path: |
+            capture08-out/
+            selftest/
