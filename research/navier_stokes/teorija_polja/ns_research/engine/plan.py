@@ -53,13 +53,62 @@ def make_plan(cfg,jet,queries,t):
     return todo
 
 def refine(todo,reports):
-    options=[(bool(r['warning']),r['Z_max_factor'],r['max_tail'],name)
-             for name,r in reports.items() if name.startswith('stress_')
-             and todo[name]['n']<=84 and todo[name]['steps']<=5000 and name+'_r' not in todo]
+    """Choose one unresolved axis; never change N and dt together.
+    Ranking is a deterministic research heuristic, not a proof score.
+    """
+    options=[]
+    for name,r in reports.items():
+        if not name.startswith('stress_'):
+            continue
+        j=todo[name]
+        # Only original cases; paired refinements share the original input.
+        if name.endswith(('_space','_time')):
+            continue
+        warning=set(r['warning'])
+        axes=[]
+        if 'SCALE_WARNING' in warning or r['max_tail']>0.01:
+            axes.append(('space',3))
+        if 'QUADRATURE_WARNING' in warning or r['B_identity_error']>1e-3:
+            axes.append(('time',3))
+        if not axes:
+            axes=[('time',1),('space',1)]
+        for axis,priority in axes:
+            key=name+'_'+axis
+            if key in todo:
+                continue
+            if axis=='space':
+                if j['n']>88: continue
+                spec=dict(j,n=j['n']+8)
+            else:
+                if j['steps']>5000: continue
+                spec=dict(j,steps=2*j['steps'])
+            if any(spec==old for old in todo.values()):
+                continue
+            # FFT work proxy, not measured runtime.
+            cost=spec['steps']*spec['n']**3*math.log2(spec['n'])
+            options.append((priority, math.log1p(r['Z_max_factor'])/cost,key,spec))
     if not options: return {}
-    *_,name=max(options)
-    j=todo[name]
-    return {name+'_r':dict(j,n=j['n']+8,steps=2*j['steps'])}
+    _,_,key,spec=max(options,key=lambda x:x[:3])
+    return {key:spec}
+
+def feedback(todo,reports):
+    """Deterministic evidence ledger; no promotion to proof memory."""
+    history=[]
+    for name in sorted(reports):
+        if not name.endswith(('_space','_time')):
+            continue
+        parent,axis=name.rsplit('_',1)
+        if parent not in reports:
+            continue
+        field='max_tail' if axis=='space' else 'B_identity_error'
+        before=reports[parent][field]
+        after=reports[name][field]
+        history.append(dict(task=name,axis=axis,metric=field,before=before,after=after,
+                            outcome='IMPROVED' if after<0.8*before else 'NO_GAIN'))
+    next_task=refine(todo,reports)
+    return dict(scope='RESEARCH_ONLY',attempts=history,
+                next_task=next_task,
+                decision='REFINE_UNTRIED_AXIS' if next_task else 'STOP_NO_UNTRIED_AXIS')
 
 def read_stream(p):
     rows=[nhc.strict_json(x) for x in (p/'scale_stream.jsonl').read_text().splitlines()]
@@ -87,6 +136,7 @@ def stages(cfg,folder,replay=False):
     queries,jet=select(checks,t,cfg,replay)
     todo=make_plan(cfg,jet,queries,t)
     reports={}
+    decisions=[]
     for i in range(cfg['refinements']+1):
         for key,spec in todo.items():
             if key in reports: continue
@@ -99,16 +149,18 @@ def stages(cfg,folder,replay=False):
                 reports[key]=compute(path,spec)
                 print('Zmax/Z0',reports[key]['Z_max_factor'],reports[key]['warning'],flush=True)
                 save(folder/'progress.json',reports)
-        if i<cfg['refinements']: todo.update(refine(todo,reports))
+        decision=feedback(todo,reports)
+        decisions.append(decision)
+        if i<cfg['refinements']: todo.update(decision['next_task'])
     pairs={'time':compare(folder/'coarse',folder/'half_dt'),
            'space':compare(folder/'half_dt',folder/'fine')}
     for key in todo:
-        if key.endswith('_r'):
-            pairs[key]=compare(folder/key[:-2],folder/key)
+        if key.endswith(('_space','_time')):
+            pairs[key]=compare(folder/key.rsplit('_',1)[0],folder/key)
     rows=read_stream(folder/'fine')
     ids=list(range(0,len(rows),math.ceil(len(rows)/256)))
     obs=samples(checks,[rows[k] for k in ids],cfg['K'],replay)
     events=[rows[ids[i]]['t'] for i in obs['indices']]
     return dict(regularity_all_data='OPEN',scope='unforced incompressible periodic T3',
                 jet=jet,queries=queries,observed=obs,observed_times=events,
-                sample_indices=ids,comparisons=pairs,reports=reports)
+                sample_indices=ids,comparisons=pairs,reports=reports,adaptive_history=decisions)
