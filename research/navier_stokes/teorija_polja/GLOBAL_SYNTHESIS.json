@@ -4884,6 +4884,46 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
       "claim": "216 synthetic ODE control rows, 12 scaled stages ×3 nu ×3 caps ×2 quadrature grids; fine energy relative defect 1.37e-14, no lower-floor excess. Not DNS or independent NHC."
+    },
+    {
+      "id": "P0_RAW08_JOINT_CRITICAL80",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_RAW08_CRITICAL_GAP79",
+        "HELICAL_CROSS_50"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "Joint energy/helicity-null regression v=Lambda^1.5 u minus span(Lambda^.5 u,Lambda^.5 curl u); V=2[B−Z²/C−(B_H−HZ/C)²/(B−H²/C)], gamma=V/(2B). Full signed-radius helical projection preserves invariants; P_C,+²<=V M_hr. C'+nu B<=gamma M_hr/(2nu)."
+    },
+    {
+      "id": "P0_RAW08_JOINT_CRITICAL_GATE80",
+      "level": "UVJETNO",
+      "depends": [
+        "P0_RAW08_JOINT_CRITICAL80",
+        "HELICAL_CONTINUATION_50",
+        "P0_YOYO_CRITICAL_HIGH_TRIAD_GATE"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "Finite int min(gamma M_hr,K_rad,K_h) suffices for continuation. For deep h=P_>=2R u, C_R'<=K_joint(h)/(2nu)+I_R−nu V_R(l); actual signed interface remains. No universal integral or tail control."
+    },
+    {
+      "id": "P0_RAW08_JOINT_BIRTH80",
+      "level": "ODBAČENO",
+      "depends": [
+        "P0_RAW08_JOINT_CRITICAL80"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "Automatic monotone gamma protection is false: smooth periodic mixed monochromatic u0=(sin y,sin z,sin x) gives gamma(t)=(3sqrt(2)/2−2)t²+O(t³), gamma(0)=0. No singularity or late-record counterexample."
+    },
+    {
+      "id": "P0_RAW08_JOINT_REPLAY80",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_RAW08_JOINT_CRITICAL80",
+        "P0_RAW08_JOINT_BIRTH80"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "2000 Fraction, 48 initial panels, 23 nodes of three related short T3 paths, 22 deep-cut panels. Max normalized Gram defect 1.34e-15; operator 4.82e-16; interface 1.65e-17; fine energy residual 2.49e-9. Not full R3 certificate or independent NHC."
     }
   ],
   "priority": [
@@ -8017,5 +8057,16 @@
     "status": "RELAXATION_ONLY",
     "next": "Actual critical weighted high-high transfer / high strain surplus; uniform R3 bound OPEN",
     "script_sha256": "1596582bf76da0764bc722a6996e8f070a869df916ebc22a474a6af8412b3a9e"
+  },
+  "p0_raw08_joint_critical80_2026_12_18": {
+    "main": "fc667144e83929248b097cab2d236460fb7c7a07",
+    "parent": "3fbdcbc3e436db6c816974b51ad66f9c557bfa93",
+    "scope": "existing P0 critical action; no new proof admission",
+    "run": 50378094294,
+    "status": "16/16 success; universal UNKNOWN",
+    "proof_level": "EGZAKTNO conditional continuation, negative control, sampled T3",
+    "local_code_sha256": "f1ae8f160d42b169fba7d39ffd61da314217d0c51795afbaced6b112ec8e4972",
+    "local_json_sha256": "ed2a33568e1e709bf5b82b57da7483c4a088d6f5eff2d49263c80bde2618d0be",
+    "next": "measure joint deep self work and remaining signed interface on same resolved late record; uniform integral OPEN"
   }
 }
