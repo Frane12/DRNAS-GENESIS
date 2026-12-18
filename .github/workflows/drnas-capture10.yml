@@ -1,0 +1,40 @@
+name: DRNAS CAPTURE10 scale budget
+on:
+  push:
+    branches: [drnas/capture10-scale-budget]
+    paths: ['research/navier_stokes/teorija_polja/capture10/**', '.github/workflows/drnas-capture10.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  scale:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {case: tg, n: 32, dt: 0.008, nu: 0.02, amplitude: 1, T: 4, tag: baseline}
+          - {case: tg, n: 48, dt: 0.008, nu: 0.02, amplitude: 1, T: 4, tag: baseline}
+          - {case: tg, n: 64, dt: 0.004, nu: 0.02, amplitude: 1, T: 4, tag: baseline}
+          - {case: tg, n: 48, dt: 0.004, nu: 0.01, amplitude: 2, T: 2, tag: stress}
+          - {case: tg, n: 64, dt: 0.002, nu: 0.01, amplitude: 2, T: 2, tag: stress}
+          - {case: mixed, n: 48, dt: 0.004, nu: 0.01, amplitude: 2, T: 2, tag: mixed}
+          - {case: mixed, n: 64, dt: 0.002, nu: 0.01, amplitude: 2, T: 2, tag: mixed}
+          - {case: tg, n: 48, dt: 0.002, nu: 0.005, amplitude: 3, T: 1.5, tag: extreme}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy
+      - run: >-
+          python research/navier_stokes/teorija_polja/capture10/scale_budget.py
+          --case ${{ matrix.case }} --n ${{ matrix.n }} --dt ${{ matrix.dt }}
+          --nu ${{ matrix.nu }} --amplitude ${{ matrix.amplitude }} --T ${{ matrix.T }}
+          --out capture10-out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capture10-${{ matrix.tag }}-${{ matrix.n }}
+          path: capture10-out/
