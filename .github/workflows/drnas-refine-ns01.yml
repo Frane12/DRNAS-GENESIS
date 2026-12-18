@@ -1,0 +1,46 @@
+name: DRNAS REFINE-NS01
+on:
+  workflow_dispatch:
+    inputs:
+      phase:
+        description: "Spatial 48/64/96, optional 128, or matched half-dt"
+        required: true
+        default: spatial
+        type: choice
+        options: [spatial, fine128, halfdt96, halfdt128]
+  pull_request:
+    paths:
+      - '.github/workflows/drnas-refine-ns01.yml'
+permissions:
+  contents: read
+jobs:
+  refine:
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include: ${{ fromJSON(github.event_name == 'pull_request' && '[{"n":48,"steps":220}]' || inputs.phase == 'fine128' && '[{"n":128,"steps":220}]' || inputs.phase == 'halfdt96' && '[{"n":96,"steps":440}]' || inputs.phase == 'halfdt128' && '[{"n":128,"steps":440}]' || '[{"n":48,"steps":220},{"n":64,"steps":220},{"n":96,"steps":220}]') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0 sympy==1.14.0
+      - run: |
+          git rev-parse HEAD
+          python research/navier_stokes/teorija_polja/ns_research/engine/refine_ns01.py --n ${{ matrix.n }} --steps ${{ matrix.steps }} --out refine-out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: refine-ns01-N${{ matrix.n }}-steps${{ matrix.steps }}
+          path: refine-out/
+          if-no-files-found: warn
