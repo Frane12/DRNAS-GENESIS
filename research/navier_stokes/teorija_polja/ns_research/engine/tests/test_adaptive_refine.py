@@ -1,5 +1,5 @@
 import unittest
-from plan import refine
+from plan import refine, feedback
 
 class AdaptiveRefinement(unittest.TestCase):
     def setUp(self):
@@ -29,6 +29,19 @@ class AdaptiveRefinement(unittest.TestCase):
     def test_limits(self):
         self.todo['stress_0']=dict(self.spec,n=96,steps=10000)
         self.assertEqual(refine(self.todo,{'stress_0':self.report(['SCALE_WARNING','QUADRATURE_WARNING'])}),{})
+
+    def test_feedback_no_gain_switch(self):
+        self.todo['stress_0_space']=dict(self.spec,n=32)
+        reports={'stress_0':self.report(['SCALE_WARNING','QUADRATURE_WARNING'],.2,.01),
+                 'stress_0_space':self.report(['SCALE_WARNING'],.21,.01)}
+        result=feedback(self.todo,reports)
+        self.assertEqual(result['attempts'][0]['outcome'],'NO_GAIN')
+        self.assertEqual(result['next_task'],{'stress_0_time':dict(self.spec,steps=80)})
+    def test_feedback_improvement(self):
+        self.todo['stress_0_space']=dict(self.spec,n=32)
+        reports={'stress_0':self.report(['SCALE_WARNING'],.2),
+                 'stress_0_space':self.report([], .05)}
+        self.assertEqual(feedback(self.todo,reports)['attempts'][0]['outcome'],'IMPROVED')
 
 if __name__=='__main__':
     unittest.main()
