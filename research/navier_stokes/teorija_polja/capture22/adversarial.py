@@ -37,8 +37,10 @@ def shape(n,K,kind,seed):
     a=b.project(a,k,safe)*mask;a[:,0,0,0]=0
     return a/math.sqrt(b.inner(a,a))
 def transfer(a,n):
-    old=a.shape[-1];k=np.fft.fftfreq(old,1/old).astype(int);idx=np.ix_(*[k%n]*3)
-    v=np.zeros((3,n,n,n),complex);v[(slice(None),)+idx]=a;return v
+    old=a.shape[-1];k=np.fft.fftfreq(old,1/old).astype(int)
+    use=np.flatnonzero(abs(k)<n/2)
+    src=np.ix_(use,use,use);dst=np.ix_(*[k[use]%n]*3)
+    v=np.zeros((3,n,n,n),complex);v[(slice(None),)+dst]=a[(slice(None),)+src];return v
 def metric(a,nu,rho=None):
     n=a.shape[-1];k,q,safe=b.grid(n)
     if rho is not None:
