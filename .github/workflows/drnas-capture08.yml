@@ -1,0 +1,44 @@
+name: DRNAS CAPTURE08
+on:
+  push:
+    branches: ['drnas/capture01']
+    paths:
+      - 'research/navier_stokes/teorija_polja/capture08/**'
+      - '.github/workflows/drnas-capture08.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  renewal:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {run: 50274641609, id: capture06, glob: 'capture06-*'}
+          - {run: 50275594513, id: capture07, glob: 'capture07-*'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Replay available histories
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download ${{ matrix.run }} --pattern '${{ matrix.glob }}' --dir replay
+          count=0
+          for d in replay/*; do
+            if [ -f "$d/history.csv" ] && [ -f "$d/summary.json" ]; then
+              python research/navier_stokes/teorija_polja/capture08/renewal.py "$d"
+              count=$((count+1))
+            fi
+          done
+          echo "Replayed $count histories; snapshot of available artifacts, not necessarily whole run"
+          test "$count" -gt 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capture08-${{ matrix.id }}
+          path: replay/**/renewal.json
