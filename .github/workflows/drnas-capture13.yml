@@ -1,0 +1,32 @@
+name: DRNAS CAPTURE13
+on:
+  push:
+    branches: ['drnas/capture01']
+    paths:
+      - 'research/navier_stokes/teorija_polja/capture13/**'
+      - '.github/workflows/drnas-capture13.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  barrier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Replay CAPTURE12 geometry histories
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 50280224687 --pattern 'capture12-*' --dir replay
+          python research/navier_stokes/teorija_polja/capture13/barrier.py replay
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capture13-geometric-barrier
+          path: |
+            replay/**/geometric_barrier.json
+            replay/barrier_summary.json

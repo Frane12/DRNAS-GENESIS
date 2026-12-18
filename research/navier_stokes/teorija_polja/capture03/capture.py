@@ -1,0 +1,133 @@
+import argparse, csv, json
+from pathlib import Path
+import numpy as np
+
+def run(n,nu,case,dt,T,out,seed=17):
+    k=np.array(np.meshgrid(*[np.fft.fftfreq(n,1/n)]*3,indexing='ij')); q=(k*k).sum(0); safe=np.where(q,q,1); mask=np.max(abs(k),axis=0)<n/3
+    fft=lambda a: np.fft.fftn(a,axes=(-3,-2,-1),norm='forward')
+    inv=lambda a: np.fft.ifftn(a,axes=(-3,-2,-1),norm='forward').real
+    cross=lambda a,b: np.cross(a,b,axisa=0,axisb=0,axisc=0)
+    curl=lambda a: 1j*cross(k,a)
+    proj=lambda a: (a-k*(k*a).sum(0)/safe)*mask
+    grad=lambda a: inv(1j*a[:,None]*k[None])
+    dot=lambda a,b: float(np.mean((a*b).sum(0)))
+    def nl(a): return proj(fft(cross(inv(a),inv(curl(a)))))
+    def rhs(a): return nl(a)-nu*q*a
+    x,y,z=np.meshgrid(*[2*np.pi*np.arange(n)/n]*3,indexing='ij')
+    if case=='tg': v=np.array([np.sin(x)*np.cos(y)*np.cos(z),-np.cos(x)*np.sin(y)*np.cos(z),0*z])
+    elif case=='shear': v=np.array([np.sin(y)+.5*np.sin(3*y),0*y,0*y])
+    elif case=='mixed': v=np.array([np.sin(z)+np.cos(y)+.8*np.sin(3*y)*np.cos(2*z),np.sin(x)+np.cos(z)+.8*np.sin(3*z)*np.cos(2*x),np.sin(y)+np.cos(x)+.8*np.sin(3*x)*np.cos(2*y)])
+    elif case=='beltrami': v=np.array([np.sin(z)+np.cos(y),np.sin(x)+np.cos(z),np.sin(y)+np.cos(x)])
+    else:
+        rng=np.random.default_rng(seed); v=np.zeros((3,n,n,n))
+        for _ in range(32):
+            m=rng.integers(-3,4,3); phase=rng.uniform(0,2*np.pi); amp=rng.normal(size=3)
+            if np.any(m): v+=amp[:,None,None,None]*np.cos(m[0]*x+m[1]*y+m[2]*z+phase)
+    a=proj(fft(v)); a[:,0,0,0]=0; a/=np.sqrt(np.sum(abs(a)**2))
+    rows=[]; F=positive=bkm=0.; steps=round(T/dt); dt=T/steps
+    for i in range(steps+1):
+        wh=curl(a); w=inv(wh); g=grad(a); S=(g+g.swapaxes(0,1))/2; sw=np.einsum('ij...,j...->i...',S,w)
+        E=float(np.sum(abs(a)**2)/2); Z=float(np.sum(abs(wh)**2)/2); P=dot(w,sw); D=float(nu*np.sum(q*abs(wh)**2)); C=(P-D)/(2*Z)
+        N=nl(a); R=N-nu*q*a; wd=inv(curl(R)); gd=grad(R); sd=(gd+gd.swapaxes(0,1))/2
+        Pd=2*dot(wd,sw)+dot(w,np.einsum('ij...,j...->i...',sd,w))
+        ph=fft(np.einsum('ij...,ji...->...',g,g))/safe; ph[0,0,0]=0; hp=inv(-k[:,None]*k[None]*ph)
+        pressure=-dot(w,np.einsum('ij...,j...->i...',hp,w)); stretch2=dot(sw,sw)
+        visc=2*nu*dot(inv(-q*wh),sw)+nu*dot(w,np.einsum('ij...,j...->i...',inv(-q*fft(S)),w))
+        wg=grad(wh); r=np.sqrt((w*w).sum(0)); dr=np.einsum('i...,ij...->j...',w,wg)/np.maximum(r,1e-14)
+        geom=nu*float(np.mean(np.maximum(0,(wg*wg).sum((0,1))-(dr*dr).sum(0))))
+        # CAPTURE02: directional derivatives along the very same Galerkin RHS.
+        wN=curl(N); wR=curl(R)
+        Dd_nl=float(2*nu*np.real(np.sum(q*np.conj(wh)*wN)))
+        Dd_visc=float(-2*nu**2*np.sum(q*q*abs(wh)**2))
+        Dd=float(2*nu*np.real(np.sum(q*np.conj(wh)*wR)))
+        Dd_stretch=-2*nu*dot(inv(-q*wh),sw)
+        Dd_transport=-2*nu*float(np.mean(np.einsum('ij...,lj...,il...->...',wg,g,wg,optimize=True)))
+        Q=D/(2*nu*Z)
+        variance=float(np.sum((q-Q)**2*abs(wh)**2)/(2*Z))
+        Q_nl=(Dd_nl-2*nu*Q*P)/(2*nu*Z)
+        Q_visc=-2*nu*variance
+        Qdot=Dd/(2*nu*Z)-2*C*Q
+        L=P/(2*Z)
+        Ldot=Pd/(2*Z)-2*C*L
+        B=Dd-Pd
+        A=-B/(2*Z)-2*C*C
+        ratio=P/D
+        ratio_dot=(Pd-ratio*Dd)/D
+        om=float(r.max()); mass=(abs(a)**2).sum(0); work=np.real((np.conj(a)*N).sum(0))
+        if rows:
+            prev=rows[-1]; F+=dt*(prev['C']+C)/2; positive+=dt*(max(prev['C'],0)+max(C,0))/2; bkm+=dt*(prev['omega_max']+om)/2
+        row=dict(t=i*dt,E=E,Z=Z,P=P,D=D,C=C,Pdot=Pd,pressure=pressure,stretch2=stretch2,visc_Pdot=visc,geom_D=geom,omega_max=om,F=F,F_positive=positive,BKM_sample_integral=bkm,F_log=float(.5*np.log(Z/(rows[0]['Z'] if rows else Z))),div=float(np.max(abs((k*a).sum(0)))),E_error=float(abs(np.real(np.conj(a)*R).sum()+2*nu*Z)),Z_error=float(abs(np.real(np.conj(wh)*curl(R)).sum()-(P-D))),Pdot_residual=Pd-stretch2-pressure-visc)
+        row.update(Ddot=Dd,Ddot_nl=Dd_nl,Ddot_visc=Dd_visc,Ddot_stretch=Dd_stretch,Ddot_transport=Dd_transport,
+                   B=B,A=A,P_over_D=ratio,ratio_dot=ratio_dot,k_eff2=D/(2*nu*Z),
+                   Ddot_split_error=abs(Dd-Dd_nl-Dd_visc),
+                   Ddot_physical_error=abs(Dd_nl-Dd_stretch-Dd_transport))
+        row.update(Q=Q,Qdot=Qdot,Q_nl=Q_nl,Q_visc=Q_visc,Q_variance=variance,L=L,Ldot=Ldot,
+                   Q_split_error=abs(Qdot-Q_nl-Q_visc),A_split_error=abs(A-Ldot+nu*Qdot),
+                   B_normalized=B/(2*Z),B_over_Z2=B/(2*Z)**2)
+        for lo,hi in [(0,2),(2,4),(4,8),(8,np.inf)]:
+            m=(q>=lo**2)&(q<hi**2); row.update({f'E{lo}':float(mass[m].sum()/2),f'J{lo}':float(work[m].sum()),f'D{lo}':float(nu*(q*mass)[m].sum())})
+            row[f'Ddot{lo}']=float(2*nu*np.real(np.sum((q*np.conj(wh)*wR)[:,m])))
+        row['Ddot_shell_error']=abs(Dd-sum(row[f'Ddot{lo}'] for lo in (0,2,4,8)))
+        rows.append(row)
+        if i<steps:
+            b=rhs(a+dt*R/2); c=rhs(a+dt*b/2); d=rhs(a+dt*c); a=proj(a+dt*(R+2*b+2*c+d)/6)
+    s=dict(case=case,n=n,nu=nu,dt=dt,T=T,seed=seed,E0=rows[0]['E'],E_end=rows[-1]['E'],Z0=rows[0]['Z'],Z_end=rows[-1]['Z'],Z_max=max(r['Z'] for r in rows),C_min=min(r['C'] for r in rows),C_max=max(r['C'] for r in rows),F=F,F_positive=positive,BKM_sample_integral=bkm,F_error=max(abs(r['F']-r['F_log']) for r in rows),C_turns=[r['t'] for p,r in zip(rows,rows[1:]) if p['C']>0>=r['C']],Pdot_turns=[r['t'] for p,r in zip(rows,rows[1:]) if p['Pdot']>0>=r['Pdot']],status='RESEARCH_ONLY')
+    for key in ['div','E_error','Z_error','Pdot_residual']: s[key]=max(abs(r[key]) for r in rows)
+    # Linear interpolation of crossings; report observed precedence, not forecasts.
+    events=[]
+    for j,(p,r) in enumerate(zip(rows,rows[1:]),1):
+        if p['C']>0>=r['C']:
+            alpha=p['C']/(p['C']-r['C'])
+            ev={key:float(p[key]+alpha*(r[key]-p[key])) for key in ('t','Z','P','D','Pdot','Ddot','B','A','ratio_dot','Ddot_stretch','Ddot_transport','Ddot_visc','Q','Qdot','Q_nl','Q_visc','Ldot','B_normalized')}
+            # Start of final continuous negative-A interval inside this positive-C episode.
+            k0=j-1
+            while k0>0 and rows[k0-1]['C']>0 and rows[k0-1]['A']<0:
+                k0-=1
+            ev['negative_A_lead_sampled']=ev['t']-rows[k0]['t'] if rows[k0]['A']<0 else 0.
+            events.append(ev)
+    s['capture_version']=3
+    s['Q_split_error']=max(r['Q_split_error'] for r in rows)
+    s['A_split_error']=max(r['A_split_error'] for r in rows)
+    s['Q_min']=min(r['Q'] for r in rows); s['Q_max']=max(r['Q'] for r in rows)
+    s['Qdot_min']=min(r['Qdot'] for r in rows); s['Qdot_max']=max(r['Qdot'] for r in rows)
+    s['B_positive_C_positive_samples']=sum(r['B']>0 and r['C']>0 for r in rows)
+    s['B_nonpositive_C_positive_samples']=sum(r['B']<=0 and r['C']>0 for r in rows)
+    s['C_end']=rows[-1]['C']; s['B_end']=rows[-1]['B']; s['Z_peak_t']=max(rows,key=lambda r:r['Z'])['t']
+    s['C_peak_t']=max(rows,key=lambda r:r['C'])['t']
+    s['B_nonpositive_at_crossings']=sum(e['B']<=0 for e in events)
+    s['Qdot_nonpositive_at_crossings']=sum(e['Qdot']<=0 for e in events)
+    s['Pdot_nonpositive_at_crossings']=sum(e['Pdot']<=0 for e in events)
+    assert s['Q_split_error']<1e-8 and s['A_split_error']<1e-8
+    s['C_reversal_events']=events
+    s['A_min']=min(r['A'] for r in rows); s['A_max']=max(r['A'] for r in rows)
+    s['B_min']=min(r['B'] for r in rows); s['B_max']=max(r['B'] for r in rows)
+    s['A_negative_positive_C_samples']=sum(r['A']<0 and r['C']>0 for r in rows)
+    for key in ('Ddot_split_error','Ddot_physical_error','Ddot_shell_error'):
+        s[key]=max(r[key] for r in rows)
+    # Independent temporal check via quadrature on the recorded trajectory.
+    for state,deriv in [('D','Ddot'),('C','A'),('P','Pdot'),('Q','Qdot'),('L','Ldot')]:
+        ledger=0.; error=0.
+        for p,r in zip(rows,rows[1:]):
+            ledger+=dt*(p[deriv]+r[deriv])/2
+            error=max(error,abs(r[state]-rows[0][state]-ledger))
+        s[state+'_time_ledger_error']=error
+    assert s['Ddot_split_error']<1e-8 and s['Ddot_physical_error']<1e-8 and s['Ddot_shell_error']<1e-8
+    if case=='beltrami':
+        s['analytic_A_error']=max(abs(r['A']) for r in rows)
+        s['analytic_Ddot_error']=max(abs(r['Ddot']+2*nu*r['D']) for r in rows)
+        assert s['analytic_A_error']<1e-10 and s['analytic_Ddot_error']<1e-10
+    if case=='shear':
+        s['analytic_shear_Z_error']=max(abs(r['Z']-((4/5)*np.exp(-2*nu*r['t'])+(9/5)*np.exp(-18*nu*r['t']))/2) for r in rows)
+        # Exact two-mode shear: initial E=.5, weights .8 and .2.
+        assert s['analytic_shear_Z_error']<1e-7
+        assert s['Qdot_max']<1e-10
+    if case=='beltrami': s['analytic_Z_error']=max(abs(r['Z']/rows[0]['Z']-np.exp(-2*nu*r['t'])) for r in rows)
+    out.mkdir(parents=True,exist_ok=True)
+    with (out/'history.csv').open('w') as f: wr=csv.DictWriter(f,fieldnames=rows[0]); wr.writeheader(); wr.writerows(rows)
+    (out/'summary.json').write_text(json.dumps(s,indent=2)); print(json.dumps(s),flush=True)
+    assert s['E_error']<1e-9 and s['Z_error']<1e-8 and s['div']<1e-10
+    if case=='beltrami': assert s['analytic_Z_error']<1e-8
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser(); p.add_argument('--n',type=int,default=24); p.add_argument('--nu',type=float,default=.02); p.add_argument('--case',choices=['tg','random','beltrami','shear','mixed'],default='tg'); p.add_argument('--seed',type=int,default=17); p.add_argument('--dt',type=float,default=.01); p.add_argument('--T',type=float,default=.5); p.add_argument('--out',type=Path,default=Path('capture-out')); a=p.parse_args(); assert a.n>=12 and a.nu>0 and a.dt>0 and a.T>=a.dt
+    run(a.n,a.nu,a.case,a.dt,a.T,a.out,a.seed)

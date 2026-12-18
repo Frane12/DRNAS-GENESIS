@@ -1,0 +1,33 @@
+name: DRNAS CAPTURE16
+on:
+  push:
+    branches: ['drnas/capture01']
+    paths:
+      - 'research/navier_stokes/teorija_polja/capture16/**'
+      - '.github/workflows/drnas-capture16.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Replay CAPTURE12 and verify exact counterexamples
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 50280224687 --pattern 'capture12-*' --dir replay
+          python research/navier_stokes/teorija_polja/capture16/drift.py replay
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capture16-rho-drift
+          path: |
+            replay/**/rho_drift.json
+            replay/drift_summary.json
+            replay/exact_counterexamples.json

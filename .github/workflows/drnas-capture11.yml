@@ -1,0 +1,32 @@
+name: DRNAS CAPTURE11
+on:
+  push:
+    branches: ['drnas/capture01']
+    paths:
+      - 'research/navier_stokes/teorija_polja/capture11/**'
+      - '.github/workflows/drnas-capture11.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Replay available CAPTURE10 data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 50277999370 --pattern 'capture10-*' --dir replay
+          python research/navier_stokes/teorija_polja/capture11/gate.py replay --gate 0.05
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capture11-resolution-gate
+          path: |
+            replay/**/resolution_gate.json
+            replay/gate_summary.json
