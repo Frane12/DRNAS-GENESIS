@@ -1,0 +1,37 @@
+name: DRNAS CAPTURE23
+on:
+  push:
+    branches: ['drnas/capture01']
+    paths:
+      - 'research/navier_stokes/teorija_polja/capture23/**'
+      - '.github/workflows/drnas-capture23.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  recovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [32,48,64]
+        T: [0.05,0.2]
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5
+      - run: gh run download 50296718185 --name capture22-passive-search --dir replay
+      - run: python research/navier_stokes/teorija_polja/capture23/recovery.py --src replay/best.npz --n ${{ matrix.n }} --T ${{ matrix.T }} --out capture-out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capture23-${{ matrix.n }}-${{ matrix.T }}
+          path: capture-out/
