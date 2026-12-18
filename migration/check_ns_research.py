@@ -1,0 +1,90 @@
+"""Public route regression and optional CI invariant checks."""
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from research.navier_stokes.teorija_polja.ns_research import runner
+
+
+class TestNS(unittest.TestCase):
+    def call(self, *args, expected):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = subprocess.run([sys.executable, ROOT / "drnas.py", "--out", tmp, *args],
+                               cwd=tmp, text=True, capture_output=True, timeout=30)
+            self.assertEqual(p.returncode, expected, p.stdout + p.stderr)
+            return p.stdout
+
+    def test_isolation(self):
+        for opts in (["--ns-research", "quick", "--memory", "bad"],
+                     ["--ns-research", "quick", "--fluid-transfer", "all"],
+                     ["--ns-research", "quick", "--capabilities"],
+                     ["--ns-prior", "x", "--capabilities"]):
+            self.call(*opts, expected=2)
+
+    def test_budget(self):
+        for secs, state in [("0", "REJECTED"), ("nan", "REJECTED"), ("1e-8", "TIMED_OUT")]:
+            result = json.loads(self.call("--ns-research", "quick", "--seconds", secs, expected=1))
+            self.assertEqual(result["job_state"], state)
+            self.assertEqual(result["claims"], [])
+            self.assertNotIn("summary", result)
+            self.assertIs(result["proof_memory"], False)
+
+    def test_prior_is_provenance_only(self):
+        with tempfile.TemporaryDirectory() as t:
+            path = Path(t) / "memory.json"
+            path.write_text('{"schema":"foreign"}')
+            self.assertRaises(ValueError, runner.prior_metadata, path)
+            path.write_text(json.dumps(dict(schema="DRNAS_NS_AUTONOMOUS_MEMORY25_V1",
+                            operator_sha256="b"*64, history=[{"admitted": True}])))
+            digest = runner.sha(path)
+            lineage = runner.prior_metadata(path)
+            self.assertEqual(lineage["sha256"], digest)
+            self.assertEqual(lineage["verified_claims"], [])
+            self.assertEqual(lineage["entries"], 1)
+            self.assertEqual(runner.sha(path), digest)
+
+    def test_wrong_checkpoint(self):
+        with tempfile.TemporaryDirectory() as t:
+            root = Path(t) / "ns-research"
+            root.mkdir()
+            fingerprint = runner.source_key()
+            runner.write(root / "memory.json", dict(run="../outside", engine_sha256=fingerprint,
+                         config_sha256=runner.sha(runner.ENGINE / "configs/research.json")))
+            # This guard is exercised after the shared build in integration CI.
+            if not (runner.ENGINE / "vendor/core/bin/.source").exists():
+                self.skipTest("Build required")
+            state = runner.run("autonomous", Path(t), 5)
+            self.assertEqual(state["job_state"], "FAILED")
+            self.assertIn("Invalid research run ID", state["error"])
+
+
+def check_run(directory):
+    root = Path(directory)
+    a, b = [json.loads((root / name).read_bytes()) for name in ("new.json", "replay.json")]
+    if a["operation"] != "NEW" or b["operation"] != "REPLAY" or a["campaign"] != b["campaign"]:
+        raise ValueError("Missing new execution or verified reuse")
+    for result in (a, b):
+        if (result["job_state"] != "COMPLETED" or result["verdict"] != "RESEARCH_ONLY"
+                or result["proof_memory"] or result["claims"] or result["regularity_R3"] != "UNKNOWN"
+                or result["regularity_all_data"] != "OPEN"):
+            raise ValueError("research firewall")
+    s = a["summary"]
+    if s != b["summary"] or s["trajectories"] != 9 or s["capture_samples"] != 81:
+        raise ValueError("replay or coverage mismatch")
+    if [v["status"] for v in s["arcs"]] != ["RESIDUAL_ENTRY","UNKNOWN","RESIDUAL_ENTRY","RESIDUAL_ENTRY"]:
+        raise ValueError("arc controls")
+    if not any(q["status"]=="UNSAT" and q["name"]=="lambda_ceiling" for q in s["finite"]):
+        raise ValueError("negative control missing")
+    print("NS_RESEARCH_RECEIPT", json.dumps(json.loads(Path(a["memory"]).read_text()), sort_keys=True))
+
+
+if __name__ == "__main__":
+    if len(sys.argv) == 3 and sys.argv[1] == "--check":
+        check_run(sys.argv[2])
+    else:
+        unittest.main()

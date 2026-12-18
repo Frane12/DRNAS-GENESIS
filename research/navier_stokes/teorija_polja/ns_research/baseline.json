@@ -1,0 +1,100 @@
+{
+  "schema": "DRNAS_NS_RESEARCH_1",
+  "engine_sha256": "8ac228e736a95d6d0c465c560ff330e07c004c6dda10be4187ba5cae3a42513e",
+  "config_sha256": "5f5eaa4147b3b121f0cbfeab243b88809ae71c10de2ed67d1fbb827b0183bc38",
+  "summary": {
+    "results_sha256": "c1cdaa9998111d64f9fda39ef2e4f0885e554d3b6f41e65def7389b278f92b77",
+    "manifest_sha256": "5bdf1aab3a8274e04da2d1a13319ccc9c8242a2f7d4dcc4497a76ed6c337ba9c",
+    "finite": [
+      {
+        "name": "lambda_4",
+        "status": "SAT",
+        "certificate": "MODEL"
+      },
+      {
+        "name": "lambda_64",
+        "status": "SAT",
+        "certificate": "MODEL"
+      },
+      {
+        "name": "lambda_1024",
+        "status": "SAT",
+        "certificate": "MODEL"
+      },
+      {
+        "name": "lambda_ceiling",
+        "status": "UNSAT",
+        "certificate": "DRUP"
+      },
+      {
+        "name": "balance",
+        "status": "SAT",
+        "certificate": "MODEL"
+      },
+      {
+        "name": "sampled",
+        "status": "SAT",
+        "certificate": "MODEL"
+      }
+    ],
+    "trajectories": 9,
+    "refine": [
+      "stress_0",
+      "stress_0_r"
+    ],
+    "capture_samples": 81,
+    "capture_hits": 45,
+    "arcs": [
+      {
+        "spec": {
+          "amp": "1/32",
+          "nu": "1/10",
+          "d": "1",
+          "h": "3/2",
+          "order": 3
+        },
+        "status": "RESIDUAL_ENTRY"
+      },
+      {
+        "spec": {
+          "amp": "1",
+          "nu": "1/10",
+          "d": "1",
+          "h": "1/100",
+          "order": 1
+        },
+        "status": "UNKNOWN"
+      },
+      {
+        "spec": {
+          "amp": "9/256",
+          "nu": "1/10",
+          "d": "1",
+          "h": "3",
+          "order": 3,
+          "weighted": true
+        },
+        "status": "RESIDUAL_ENTRY"
+      },
+      {
+        "spec": {
+          "amp": "37/1024",
+          "nu": "1/10",
+          "d": "1",
+          "h": "15/4",
+          "order": 3,
+          "weighted": true
+        },
+        "status": "RESIDUAL_ENTRY"
+      }
+    ]
+  },
+  "orch25": null,
+  "proof_memory": false,
+  "regularity_all_data": "OPEN",
+  "regularity_R3": "UNKNOWN",
+  "origin": "local isolated command, fresh campaign and verified replay, 2026-12-18",
+  "base": "081949dd6be125285278a02eb17361e3816ca9c1",
+  "scope": "unforced T3, finite catalog and scoped polynomials, recorded trajectories",
+  "engine_tree": "39769091ee5813c19675d9bf3f1bc9a99709a0e9"
+}

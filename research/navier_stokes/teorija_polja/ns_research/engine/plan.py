@@ -1,0 +1,114 @@
+"""Finite, feedback-driven experiment plan."""
+from fractions import Fraction as Q
+import math
+from common import require, read, save, nhc
+from capture_run import compute, analyse
+from finite import select,samples
+import theory
+
+def valid(cfg):
+    def iv(x,a,b):
+        return type(x)==int and a<=x<=b
+    def pos(t,a,b):
+        return type(t) in (float,int) and math.isfinite(t) and a<=t<=b
+    def rat(x):
+        return type(x)==str and len(x)<=24 and 0<Q(x)<=4
+    require(set(cfg)==set('shapes barriers grid steps T K snapshots bridge stress refinements'.split()),'config keys')
+    require(1<=len(cfg['shapes'])<=16 and all(rat(x) for x in cfg['shapes']),'shapes')
+    ls=cfg['barriers']
+    require(1<=len(ls)<=12 and all(iv(x,0,10**9) for x in ls) and ls==sorted(set(ls)),'barriers')
+    g=cfg['grid']
+    require(len(g)==2 and g[0]<g[1] and all(iv(n,12,96) and n%2==0 for n in g),'grid')
+    require(iv(cfg['steps'],2,10000) and pos(cfg['T'],1e-5,30) and
+            cfg['K'] in (2,4,6,8,10,12) and iv(cfg['snapshots'],0,12) and
+            iv(cfg['refinements'],0,3),'budget')
+    require(1<=len(cfg['bridge'])<=16 and len(cfg['stress'])<=16,'tasks')
+    for s in cfg['bridge']:
+        require(set(s)-{'weighted'}=={'d','amp','h','nu','order'} and type(s.get('weighted',False))==bool and iv(s['order'],1,4)
+                and all(rat(s[k]) for k in ('d','amp','nu','h')),'bridge')
+    for s in cfg['stress']:
+        require(set(s)<={'case','n','nu','T','steps','seed','amplitude'} and
+                s['case'] in ('tg','mixed','random','recovery') and iv(s['n'],12,96)
+                and s['n']%2==0 and iv(s['steps'],2,10000) and rat(s['nu']) and
+                pos(s['T'],1e-5,30) and pos(s.get('amplitude',1),1e-4,10)
+                and iv(s.get('seed',17),0,2**32-1),'stress')
+        if s['case']=='recovery':
+            require(2<=s.get('seed',17)<s['n']/3 and s.get('amplitude',1)==1,'recovery parameters')
+
+def make_plan(cfg,jet,queries,t):
+    n,n2=cfg['grid']
+    k=cfg['steps']
+    spec=dict(case='jet',d=jet['d'],nu=jet['nu'],T=cfg['T'],n=n,steps=k)
+    todo={'coarse':spec,'half_dt':dict(spec,steps=2*k),
+          'fine':dict(spec,n=n2,steps=2*k,snapshots=cfg['snapshots'])}
+    for control in ('beltrami','shear'):
+        todo[control]=dict(case=control,n=n,nu='1/10',steps=k,T=cfg['T'])
+    for query in reversed(queries[:-2]):
+        if query['selected'] is not None:
+            row=t['catalog'][query['selected']]
+            todo['interior']=dict(spec,n=n2,steps=2*k,nu=row['nu'],d=row['d'])
+            break
+    for i,job in enumerate(cfg['stress']):
+        todo['stress_'+str(i)]=job
+    return todo
+
+def refine(todo,reports):
+    options=[(bool(r['warning']),r['Z_max_factor'],r['max_tail'],name)
+             for name,r in reports.items() if name.startswith('stress_')
+             and todo[name]['n']<=84 and todo[name]['steps']<=5000 and name+'_r' not in todo]
+    if not options: return {}
+    *_,name=max(options)
+    j=todo[name]
+    return {name+'_r':dict(j,n=j['n']+8,steps=2*j['steps'])}
+
+def read_stream(p):
+    rows=[nhc.strict_json(x) for x in (p/'scale_stream.jsonl').read_text().splitlines()]
+    return rows
+
+def compare(p,q):
+    a=read_stream(p)
+    b=read_stream(q)
+    stride,rest=divmod(len(b)-1,len(a)-1)
+    require(not rest and stride>=1,'unaligned grids')
+    pairs=list(zip(a,b[::stride]))
+    require(all(abs(x['t']-y['t'])<1e-10 for x,y in pairs),'time mismatch')
+    return {k:max(abs(x[k]-y[k]) for x,y in pairs) for k in ['Z','omega_max','H','G','P','D']}
+
+def stages(cfg,folder,replay=False):
+    valid(cfg)
+    checks=folder/'logic'
+    if not replay: checks.mkdir()
+    t=theory.run(cfg)
+    if not replay: save(folder/'theory.json',t)
+    else:
+        stored=read(folder/'theory.json')
+        theory.audit(stored)
+        require(nhc.digest(stored)==nhc.digest(t),'theory changed')
+    queries,jet=select(checks,t,cfg,replay)
+    todo=make_plan(cfg,jet,queries,t)
+    reports={}
+    for i in range(cfg['refinements']+1):
+        for key,spec in todo.items():
+            if key in reports: continue
+            path=folder/key
+            if replay:
+                require(read(path/'spec.json')==spec,'plan changed')
+                reports[key]=analyse(path)
+            else:
+                print('CAPTURE',key,spec,flush=True)
+                reports[key]=compute(path,spec)
+                print('Zmax/Z0',reports[key]['Z_max_factor'],reports[key]['warning'],flush=True)
+                save(folder/'progress.json',reports)
+        if i<cfg['refinements']: todo.update(refine(todo,reports))
+    pairs={'time':compare(folder/'coarse',folder/'half_dt'),
+           'space':compare(folder/'half_dt',folder/'fine')}
+    for key in todo:
+        if key.endswith('_r'):
+            pairs[key]=compare(folder/key[:-2],folder/key)
+    rows=read_stream(folder/'fine')
+    ids=list(range(0,len(rows),math.ceil(len(rows)/256)))
+    obs=samples(checks,[rows[k] for k in ids],cfg['K'],replay)
+    events=[rows[ids[i]]['t'] for i in obs['indices']]
+    return dict(regularity_all_data='OPEN',scope='unforced incompressible periodic T3',
+                jet=jet,queries=queries,observed=obs,observed_times=events,
+                sample_indices=ids,comparisons=pairs,reports=reports)

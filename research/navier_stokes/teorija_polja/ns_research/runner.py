@@ -1,0 +1,178 @@
+"""Public DRNAS NS route. Research receipts never enter the proof store."""
+import fcntl
+import hashlib
+import json
+import math
+import os
+from pathlib import Path
+import re
+import signal
+import subprocess
+import sys
+import time
+from uuid import uuid4
+
+HERE = Path(__file__).resolve().parent
+ENGINE = HERE / "engine"
+CAPABILITY = dict(command="--ns-research", version="1.0", profiles=["autonomous", "quick", "full"],
+                  scope="unforced incompressible periodic T3", proof_memory=False,
+                  verdict="RESEARCH_ONLY", seconds_default=900, seconds_max=3600,
+                  capture=[6, 8, 10], prior="--ns-prior (ORCH25 metadata only)")
+BOOT = ("import runpy,sys; from pathlib import Path; "
+        "sys.path.insert(0,str(Path(sys.argv[1]).parent)); "
+        "sys.argv=sys.argv[1:]; runpy.run_path(sys.argv[0],run_name='__main__')")
+
+
+def sha(p):
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+def write(path, obj):
+    tmp = path.with_name(uuid4().hex + ".tmp")
+    tmp.write_text(json.dumps(obj, ensure_ascii=False, allow_nan=False, indent=2) + "\n",
+                   encoding="utf-8")
+    tmp.replace(path)
+
+
+def source_key():
+    files = sorted(p for p in ENGINE.rglob("*")
+                   if p.is_file() and not {"__pycache__", "bin"}.intersection(p.parts))
+    return hashlib.sha256(json.dumps({str(p.relative_to(ENGINE)): sha(p) for p in files},
+                                     sort_keys=True).encode()).hexdigest()
+
+
+def prior_metadata(path):
+    if path is None:
+        return None
+    if not path.is_file() or path.stat().st_size > 16_000_000:
+        raise ValueError("Invalid ORCH25 input size")
+    raw = path.read_bytes()
+    obj = json.loads(raw)
+    if (not isinstance(obj, dict) or obj.get("schema") != "DRNAS_NS_AUTONOMOUS_MEMORY25_V1"
+            or not isinstance(obj.get("history"), list)
+            or not re.fullmatch("[0-9a-f]{64}", str(obj.get("operator_sha256")))):
+        raise ValueError("Expected an ORCH25 scheduling checkpoint")
+    return dict(schema=obj["schema"], sha256=hashlib.sha256(raw).hexdigest(),
+                entries=len(obj["history"]), operator_sha256=obj["operator_sha256"],
+                scope="lineage_only", verified_claims=[])
+
+
+def launch(args, work, deadline):
+    env = os.environ.copy()
+    for name in ("PYTHONPATH", "PYTHONHOME", "PYTHONOPTIMIZE"):
+        env.pop(name, None)
+    env["PYTHONDONTWRITEBYTECODE"] = "1"
+    command = [sys.executable, "-I", "-B", "-c", BOOT, str(ENGINE / "stroj.py"), *args]
+    if time.monotonic() >= deadline:
+        raise TimeoutError
+    with (work / "worker.log").open("ab") as log:
+        proc = subprocess.Popen(command, cwd=ENGINE, env=env, stdout=log,
+                                stderr=subprocess.STDOUT, start_new_session=True)
+        try:
+            code = proc.wait(timeout=max(0, deadline - time.monotonic()))
+        except BaseException as e:
+            try:
+                os.killpg(proc.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            proc.wait()
+            if isinstance(e, subprocess.TimeoutExpired):
+                raise TimeoutError from e
+            raise
+        if code:
+            raise RuntimeError(f"{args[0]} exited {code}, see worker.log")
+
+
+def summary(campaign):
+    data = json.loads((campaign / "results.json").read_bytes())
+    if data["regularity_all_data"] != "OPEN" or data["scope"] != CAPABILITY["scope"]:
+        raise ValueError("Unexpected scope")
+    queries = data["queries"] + [data["observed"]]
+    if any(q["scope"] != "FINITE_CATALOG_ONLY" or q["core"]["status"] not in
+           ("SAT", "UNSAT") for q in queries):
+        raise ValueError("Unverified finite search")
+    return dict(results_sha256=sha(campaign / "results.json"),
+                manifest_sha256=sha(campaign / "manifest.json"),
+                finite=[dict(name=q["name"], status=q["core"]["status"],
+                             certificate=q["core"]["certificate"]) for q in queries],
+                trajectories=len(data["reports"]),
+                refine=[k for k, v in data["reports"].items() if v["warning"]],
+                capture_samples=data["observed"]["rows"],
+                capture_hits=len(data["observed_times"]),
+                arcs=[dict(spec=a["spec"], status=a["status"]) for a in data["arcs"]])
+
+
+def run(profile, out, seconds, prior=None):
+    info = dict(job_state="REJECTED", verdict="NOT_RUN", claims=[], proof_memory=False,
+                regularity_R3="UNKNOWN", regularity_all_data="OPEN", scope=CAPABILITY["scope"],
+                profile=profile, native_core="NOT_RUN", nhc="NOT_RUN")
+    work = None
+    start = time.monotonic()
+    try:
+        if profile not in CAPABILITY["profiles"] or not math.isfinite(seconds) or not 0 < seconds <= 3600:
+            raise ValueError("Invalid profile or budget, expected 0 < seconds <= 3600")
+        deadline = start + seconds
+        info["orch25"] = prior_metadata(prior)
+        config = ENGINE / "configs" / ("quick.json" if profile == "quick" else "research.json")
+        key = source_key()
+        root = Path(out).resolve() / "ns-research"
+        work = root / uuid4().hex
+        work.mkdir(parents=True)
+        info.update(job_state="FAILED", directory=str(work), engine_sha256=key,
+                    config_sha256=sha(config), operation="NEW")
+        # A common lock also serializes building the in-tree CNF tools.
+        bindir = ENGINE / "vendor/core/bin"
+        bindir.mkdir(exist_ok=True)
+        with (bindir / ".lock").open("a") as lock:
+            try:
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                raise RuntimeError("DRNAS NS is already active in this checkout") from None
+            stamp = bindir / ".source"
+            if not stamp.exists() or stamp.read_text() != key:
+                launch(["build"], work, deadline)
+                stamp.write_text(key)
+            memory = root / ("quick.json" if profile == "quick" else "memory.json")
+            prior_run = None
+            if profile == "autonomous" and memory.is_file():
+                record = json.loads(memory.read_bytes())
+                if (record.get("engine_sha256") == key and
+                        record.get("config_sha256") == info["config_sha256"]):
+                    prior_run = record["run"]
+                    if not re.fullmatch("[a-f0-9]{32}", prior_run):
+                        raise ValueError("Invalid research run ID")
+            campaign = (root / prior_run if prior_run else work) / "campaign"
+            info["campaign"] = str(campaign)
+            if prior_run:
+                info.update(operation="REPLAY", native_core="NOT_RUN")
+                if (campaign.resolve() != campaign or sha(campaign / "manifest.json")
+                        != record["summary"]["manifest_sha256"] or
+                        json.loads((campaign / "config.json").read_bytes()) != json.loads(config.read_bytes())):
+                    raise ValueError("Research checkpoint mismatch")
+            else:
+                info.update(native_core="UNCONFIRMED", nhc="UNCONFIRMED")
+                launch(["run", "--config", str(config), "--out", str(campaign)], work, deadline)
+            info["nhc"] = "UNCONFIRMED"
+            launch(["verify", str(campaign)], work, deadline)
+            current = summary(campaign)
+            if prior_run and current != record["summary"]:
+                raise ValueError("Research receipt mismatch")
+            if time.monotonic() >= deadline:
+                raise TimeoutError
+            receipt = dict(schema="DRNAS_NS_RESEARCH_1", run=prior_run or work.name,
+                           engine_sha256=key, config_sha256=info["config_sha256"],
+                           summary=current, orch25=info["orch25"], proof_memory=False,
+                           regularity_all_data="OPEN", regularity_R3="UNKNOWN")
+            if not prior_run:
+                write(memory, receipt)
+            info.update(job_state="COMPLETED", verdict="RESEARCH_ONLY", summary=current,
+                        memory=str(memory), native_core="CERTIFICATES_REPLAYED" if prior_run
+                        else "FINITE_CNF_VERIFIED", nhc="POLYNOMIAL_ONLY")
+    except TimeoutError:
+        info.update(job_state="TIMED_OUT", error="Shared deadline exhausted")
+    except (OSError, ValueError, RuntimeError, TypeError, KeyError, AttributeError, RecursionError) as e:
+        info["error"] = str(e)
+    info["elapsed_seconds"] = time.monotonic() - start
+    if work is not None and work.is_dir():
+        write(work / "result.json", info)
+    return info

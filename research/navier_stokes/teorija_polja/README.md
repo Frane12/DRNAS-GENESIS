@@ -1,5 +1,7 @@
 # DRNAS — središte teorije polja fluida
 
+[**DRNAS NS 1.0**](ns_research/README.md) povezuje CORE, SAT, GENESIS, NEMESIS i CAPTURE. Pokreni `python3 drnas.py --ns-research autonomous` za periodičku 3D kampanju s provjerom rezultata i odvojenom istraživačkom memorijom. Opća regularnost ostaje otvorena.
+
 **[RAW-ANGULAR-MID12](findings/RAW-ANGULAR-MID12.md) · [CORE-ACTIONS-CUMULATIVE-AUDIT12](findings/CORE-ACTIONS-CUMULATIVE-AUDIT12.md)** — novi ciljani presjek 13.12.2026.; kutni koeficijent 10/3, egzaktni replay i konzervativni prostorni status. R³ OPEN. [CI](https://github.com/Frane12/DRNAS-GENESIS/actions/runs/49175873682) · [registar lokalnih PDF-ova](DOCUMENTS.md).
 
 
