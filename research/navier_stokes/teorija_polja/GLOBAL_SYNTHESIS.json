@@ -4789,6 +4789,42 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
       "claim": "Matched N96 dt .0025/.00125 T3 BN archives; 36 initial-mode checks, 5.08e-14 operator discrepancy; K2 split floor 21.29662 times geometry; K4 7.10493 times but spatial warning. Not continuous certification."
+    },
+    {
+      "id": "P0_RAW08_NET_RECORD77",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_RAW08_WORK_PAID76"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "Net-output quantile K_net collects theta F of g+, F=Z'>0. Q_net=Y int |xi|^-3 g+/F >= gross Q_act on records; exact Q_net dm=2W dt there; same weighted action budget."
+    },
+    {
+      "id": "P0_RAW08_ANNULAR_VARIATION77",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_RAW08_NET_RECORD77"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "Disjoint finite annular stocks Z_j and arbitrary disjoint time partition: int M >=4nu sum b_j^-3 sum positive stock increments; refinement monotone. Finite annuli also give an upper proxy for K_net when cumulative positive net reaches theta F."
+    },
+    {
+      "id": "P0_RAW08_NET_RECORD_REPLAY77",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_RAW08_ANNULAR_VARIATION77"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "15 exact rational T3 initial controls: gross K50=512sqrt2 while net K50=sqrt2 in cancelling high group. Existing matched BN N96 two dt, 3 first records; fine annular Z residual 6.15e-6, third 237/300 warned, 76 unresolved quantile brackets. Not continuum."
+    },
+    {
+      "id": "P0_RAW08_NET_QUANTILE_CLOSURE77",
+      "level": "OTVORENO",
+      "depends": [
+        "P0_RAW08_NET_RECORD77"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "Fixed-data R3 bound K_net^3<=C Y(1+m) on late active record set, or weaker divergent integral Y/K_net³ dm if infinite records, sufficient for continuation. Not established; same P0, no new proof premise."
     }
   ],
   "priority": [
@@ -7876,5 +7912,21 @@
     ],
     "orchestrator": 50342523436,
     "scope": "T3 sampled replay; R3 exact inequality; no universal recurrence bound; draft PR #441"
+  },
+  "p0_raw08_net_record77_2026_12_18": {
+    "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+    "observed_main": "fc667144e83929248b097cab2d236460fb7c7a07",
+    "base": "eabfcae2352faf153d5f50c9c64570c4a5c6b3f1",
+    "run": 50313963840,
+    "artifacts": [
+      17240231392,
+      17245856625
+    ],
+    "orchestrators": [
+      50344926967,
+      50344972587
+    ],
+    "scope": "R3 exact scoped inequality; T3 initial rational and sampled replay; no proof admission",
+    "next": "full modal archived record corridors, signed high output bound; no new DNS"
   }
 }
