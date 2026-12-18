@@ -204,3 +204,21 @@ Traženje s različitim duljinama intervala u mapi adaptive pronašlo je još dv
 | $37/1024$ | $15/4$ | $>0.13394$ | $<0.004620$ | $<0.097211$ |
 
 Oba primjera zadovoljavaju strogi kriterij. Uključeni su u ponovljivi profil research kao example/arc2.json i example/arc3.json. Veće ispitane amplitude s ishodom UNKNOWN ne određuju granicu područja regularnosti.
+
+
+## 6. P0 — potpisani rekordni budžet (SIGNED-REPLAY72)
+
+Izvor: [#416, SIGNED-REPLAY72](https://github.com/Frane12/DRNAS-GENESIS/issues/416#issuecomment-7840475013).
+Za glatko neforsirano rješenje, uz $Z=\|\omega\|_2^2/2>0$, $P=\int\omega^TS\omega$, $D=\nu\|\nabla\omega\|_2^2$, $H=(P-D)/(2Z^2)$ i $d\tau=Z\,dt$, vrijedi
+$$
+P'=\int (|S\omega|^2-\omega^T(\nabla^2p)\omega+
+\nu[2(\Delta\omega)^TS\omega+\omega^T(\Delta S)\omega]).
+$$
+Stoga
+$$
+B(t)=H(0)+\int_0^t\frac{P'-D'}{2Z^2}\,dr
+=H(t)+4\int_0^t H^2Z\,dr.
+$$
+Svi doprinosi ostaju potpisani prije zbrajanja. Na periodičkom jednodimenzijskom smičnom toku $Z=Z_0e^{-2\nu k^2t}$ vrijedi $B=\nu k^2(1/Z-2/Z_0)$, pa pozitivan B ne znači rast. Primjenjivati §4 samo na stvarne prve rekordne prijelaze. Prostorna i vremenska konvergencija moraju biti odvojene; fizički rezidual rastava P' ne smije se odbaciti. Otvorena meta je uniformna gornja ograda $B_n\le C(u_0,\nu,T)n^2\log(n+1)$ na istoj putanji. Nije dokazana. Ovaj zapis je istraživački, ne proof memory.
+
+GENESIS: prioritet §4 i ova lema. CORE: potpisana kumulativna ograda. NEMESIS: protuprimjeri i smični kontrolni tok. CAPTURE: prvi rekord, tlak, istezanje, viskoznost i rezidual. NHC: neovisna provjera znakova, normiranja, repova i pretpostavki. Bez univerzalnog zaključka iz konačne kampanje.
