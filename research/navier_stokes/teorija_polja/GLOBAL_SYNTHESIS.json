@@ -4712,6 +4712,55 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MATERIAL-TIDAL-PRESSURE02.md",
       "claim": "N112 T3 same archive: 16 entries/15 hashes; central and complement Z grow during weakening pressure support; 89.4144% complementary gain; identity max 9.095e-13, pad difference 2.502e-12. No full recurrence, R3 transfer or proof."
+    },
+    {
+      "id": "P0_GS_B_WEIGHTED_COMPATIBLE75",
+      "level": "EGZAKTNO",
+      "depends": [
+        "NS",
+        "ENERGY",
+        "GEOMETRY"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-GS-B-ACTIVE-WEIGHTED75.md",
+      "claim": "Exact weighted compatible strain projection and square P_h−νX_h=(||W_h||²−||W_h+4νV_h||²)/(8ν) on smooth prefixes; input-advector split; not extra dissipation."
+    },
+    {
+      "id": "P0_GS_B_WEIGHTED_CLOCK75",
+      "level": "UVJETNO",
+      "depends": [
+        "P0_GS_B_WEIGHTED_COMPATIBLE75",
+        "RECHARGE_CLOSURE10_RECORD_LOG_BOUND"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-GS-B-ACTIVE-WEIGHTED75.md",
+      "claim": "Conditional continuation if positive weighted square surplus is integrable on first-record set with weight 1/[8νZ(1+r)]; low R3 input budget unconditional; high integral OPEN."
+    },
+    {
+      "id": "P0_GS_B_WEIGHTED_AUDIT75",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_GS_B_WEIGHTED_COMPATIBLE75"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-GS-B-ACTIVE-WEIGHTED75.md",
+      "claim": "126 periodic finite initial-state fixtures; square discrepancy 1.31e−13; six positive-surplus fixtures. No evolved continuum certificate."
+    },
+    {
+      "id": "P0_GS_B_HALFDT_REPLAY75",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "ENERGY",
+        "RECHARGE_CLOSURE10_RECORD_LOG_BOUND"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-GS-B-ACTIVE-WEIGHTED75.md",
+      "claim": "BN 50313963840 3/3; N96 half-dt artifact17245856625 CRC/SHA passed; 1601 nodes; L* .10495325,.08416325,.04449085; kernel closure 1.76e−7. Third still REFINE, unresolved physical cancellation."
+    },
+    {
+      "id": "P0_GS_B_UNIFORM_WEIGHTED_SURPLUS75",
+      "level": "OTVORENO",
+      "depends": [
+        "P0_GS_B_WEIGHTED_CLOCK75"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-GS-B-ACTIVE-WEIGHTED75.md",
+      "claim": "Uniform same-path temporal bound for positive compatible high-strain square surplus through all record renewals; independent R3 proof required."
     }
   ],
   "priority": [
@@ -7727,8 +7776,7 @@
       "NHC": "PENDING",
       "next": "Complete same-diagnostic decline/recharge event using existing long archive; separate production and incoming flux; seek critical relevance."
     }
-  }
-,
+  },
   "p0_mask_order_strain66_2026_12_18": {
     "source_main": "773cf4a6fe63f993b635f8a73337427a983a87f5",
     "source": "findings/DRNAS-YOYO-MASK-ORDER-STRAIN66.md",
@@ -7781,5 +7829,13 @@
       "EXIT63_binary": "UNVERIFIED",
       "next": "Longer same-trajectory original-band and signed high-only temporal record audit; no duplicate short N112 evolution. R3 OPEN."
     }
+  },
+  "p0_gs_weighted75_2026_12_18": {
+    "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-GS-B-ACTIVE-WEIGHTED75.md",
+    "observed_main": "fc667144e83929248b097cab2d236460fb7c7a07",
+    "run": 50313963840,
+    "artifact": 17245856625,
+    "status": "research only, draft PR #441; no proof admission",
+    "priority": "resolve full-field recurrent records; bound signed weighted surplus; independent review"
   }
 }
