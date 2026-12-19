@@ -1,0 +1,46 @@
+name: DRNAS CAPTURE-PRESSURE-CLOCK02
+on:
+  pull_request:
+    paths:
+      - 'research/navier_stokes/teorija_polja/pressure_clock02/**'
+      - '.github/workflows/drnas-capture-pressure-clock02.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+  CODE_DIR: research/navier_stokes/teorija_polja/pressure_clock02
+jobs:
+  clock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {case: tg, n: 48, steps: 440, T: 1.1, nu: '1/100', amplitude: 2}
+          - {case: tg, n: 64, steps: 440, T: 1.1, nu: '1/100', amplitude: 2}
+          - {case: random, n: 48, steps: 800, T: 2.0, nu: '1/200', amplitude: 2}
+          - {case: random, n: 64, steps: 800, T: 2.0, nu: '1/200', amplitude: 2}
+          - {case: random, n: 64, steps: 1600, T: 2.0, nu: '1/200', amplitude: 2}
+          - {case: shear, n: 24, steps: 100, T: 0.5, nu: '1/100', amplitude: 1}
+          - {case: beltrami, n: 24, steps: 100, T: 0.5, nu: '1/100', amplitude: 1}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0 sympy==1.14.0
+      - name: Analytic controls and matched weighted pressure clock
+        run: |
+          python -u "$CODE_DIR/pressure_clock02.py" --case ${{ matrix.case }} --n ${{ matrix.n }} --steps ${{ matrix.steps }} --T ${{ matrix.T }} --nu ${{ matrix.nu }} --amplitude ${{ matrix.amplitude }} --out clock-out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pressure-clock02-${{ matrix.case }}-N${{ matrix.n }}-S${{ matrix.steps }}
+          path: clock-out/
+          if-no-files-found: warn
