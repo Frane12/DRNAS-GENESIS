@@ -4712,6 +4712,438 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-MATERIAL-TIDAL-PRESSURE02.md",
       "claim": "N112 T3 same archive: 16 entries/15 hashes; central and complement Z grow during weakening pressure support; 89.4144% complementary gain; identity max 9.095e-13, pad difference 2.502e-12. No full recurrence, R3 transfer or proof."
+    },
+    {
+      "id": "P0_GS_B_WEIGHTED_COMPATIBLE75",
+      "level": "EGZAKTNO",
+      "depends": [
+        "NS",
+        "ENERGY",
+        "GEOMETRY"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-GS-B-ACTIVE-WEIGHTED75.md",
+      "claim": "Exact weighted compatible strain projection and square P_h−νX_h=(||W_h||²−||W_h+4νV_h||²)/(8ν) on smooth prefixes; input-advector split; not extra dissipation."
+    },
+    {
+      "id": "P0_GS_B_WEIGHTED_CLOCK75",
+      "level": "UVJETNO",
+      "depends": [
+        "P0_GS_B_WEIGHTED_COMPATIBLE75",
+        "RECHARGE_CLOSURE10_RECORD_LOG_BOUND"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-GS-B-ACTIVE-WEIGHTED75.md",
+      "claim": "Conditional continuation if positive weighted square surplus is integrable on first-record set with weight 1/[8νZ(1+r)]; low R3 input budget unconditional; high integral OPEN."
+    },
+    {
+      "id": "P0_GS_B_WEIGHTED_AUDIT75",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_GS_B_WEIGHTED_COMPATIBLE75"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-GS-B-ACTIVE-WEIGHTED75.md",
+      "claim": "126 periodic finite initial-state fixtures; square discrepancy 1.31e−13; six positive-surplus fixtures. No evolved continuum certificate."
+    },
+    {
+      "id": "P0_GS_B_HALFDT_REPLAY75",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "ENERGY",
+        "RECHARGE_CLOSURE10_RECORD_LOG_BOUND"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-GS-B-ACTIVE-WEIGHTED75.md",
+      "claim": "BN 50313963840 3/3; N96 half-dt artifact17245856625 CRC/SHA passed; 1601 nodes; L* .10495325,.08416325,.04449085; kernel closure 1.76e−7. Third still REFINE, unresolved physical cancellation."
+    },
+    {
+      "id": "P0_GS_B_UNIFORM_WEIGHTED_SURPLUS75",
+      "level": "OTVORENO",
+      "depends": [
+        "P0_GS_B_WEIGHTED_CLOCK75"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-GS-B-ACTIVE-WEIGHTED75.md",
+      "claim": "Uniform same-path temporal bound for positive compatible high-strain square surplus through all record renewals; independent R3 proof required."
+    },
+    {
+      "id": "P0_RAW08_WORK_PAID76",
+      "level": "EGZAKTNO",
+      "depends": [
+        "ENERGY",
+        "RAW08_ENERGY_PAID_BAND_LIFETIME"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "Disjoint fixed spectral weights: nu integral sum J_j²/sqrt(D_j V_j) <= integral ||Lambda^(-1/2)A||² <= C(E(s)²-E(t)²)/nu on physical R3; endpoint signed-work lower bound via integrated D,V. Same stress budget, not extra dissipation."
+    },
+    {
+      "id": "P0_RAW08_SPLIT_WORK76",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_RAW08_WORK_PAID76"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "For ramp F and parent B, unweighted stress action >=nu(I_F²/d_F+(I_B-I_F)²/(d_B-d_F)); may be positive even with zero net parent work. Take max, not sum, with Duhamel lower."
+    },
+    {
+      "id": "P0_RAW08_WORK_PAID_REPLAY76",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_RAW08_SPLIT_WORK76"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "Matched N96 dt .0025/.00125 T3 BN archives; 36 initial-mode checks, 5.08e-14 operator discrepancy; K2 split floor 21.29662 times geometry; K4 7.10493 times but spatial warning. Not continuous certification."
+    },
+    {
+      "id": "P0_RAW08_NET_RECORD77",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_RAW08_WORK_PAID76"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "Net-output quantile K_net collects theta F of g+, F=Z'>0. Q_net=Y int |xi|^-3 g+/F >= gross Q_act on records; exact Q_net dm=2W dt there; same weighted action budget."
+    },
+    {
+      "id": "P0_RAW08_ANNULAR_VARIATION77",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_RAW08_NET_RECORD77"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "Disjoint finite annular stocks Z_j and arbitrary disjoint time partition: int M >=4nu sum b_j^-3 sum positive stock increments; refinement monotone. Finite annuli also give an upper proxy for K_net when cumulative positive net reaches theta F."
+    },
+    {
+      "id": "P0_RAW08_NET_RECORD_REPLAY77",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_RAW08_ANNULAR_VARIATION77"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "15 exact rational T3 initial controls: gross K50=512sqrt2 while net K50=sqrt2 in cancelling high group. Existing matched BN N96 two dt, 3 first records; fine annular Z residual 6.15e-6, third 237/300 warned, 76 unresolved quantile brackets. Not continuum."
+    },
+    {
+      "id": "P0_RAW08_NET_QUANTILE_CLOSURE77",
+      "level": "OTVORENO",
+      "depends": [
+        "P0_RAW08_NET_RECORD77"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "Fixed-data R3 bound K_net^3<=C Y(1+m) on late active record set, or weaker divergent integral Y/K_net³ dm if infinite records, sufficient for continuation. Not established; same P0, no new proof premise."
+    },
+    {
+      "id": "P0_RAW08_HEAT_ACTION78",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_RAW08_WORK_PAID76",
+        "P0_RAW08_ANNULAR_VARIATION77"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "Duhamel weighted minimum on a finite annulus; Jensen/chord on free-heat stock using initial moment ratio; lower action from distance to heat interval, even for zero net stock increment. Same action."
+    },
+    {
+      "id": "P0_RAW08_HEAT_ACTION_FUSION78",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_RAW08_HEAT_ACTION78",
+        "P0_RAW08_WORK_PAID76",
+        "P0_RAW08_ANNULAR_VARIATION77"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "Max per disjoint time-frequency cell of heat, signed-work and positive variation floors, sum cells only; no extra dissipation or general nonsummability."
+    },
+    {
+      "id": "P0_RAW08_HEAT_REPLAY78",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_RAW08_HEAT_ACTION_FUSION78"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "3000 finite linear controls and 6 exact unforced shear checks; matched N96 dt replay, heat floor 33.64–46.53x variation77 but weaker than work76; fusion adds only 0.003958% in third warned corridor. No continuum certification."
+    },
+    {
+      "id": "P0_RAW08_SHELL_RELAXATION79",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_RAW08_HEAT_ACTION_FUSION78",
+        "P0_RAW08_NET_RECORD77"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "Explicit abstract conservative two-band skew transfer with heat, doubling k and Y, halving E, finite total time, pointwise M<=C_*EY and all 76–78 floors, yet summable record cost. Not NS convolution or a PDE counterexample."
+    },
+    {
+      "id": "P0_RAW08_CRITICAL_GAP79",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_RAW08_SHELL_RELAXATION79",
+        "RECHARGE_ANGLE08_CRITICAL"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "In the same relaxation critical action sum int |N|²/k pays fixed positive cost each stage, while subcritical sum int |N|²/k³ finite. Refocus existing actual NS high-triad/strain closure, not another subcritical refinement."
+    },
+    {
+      "id": "P0_RAW08_SHELL_REPLAY79",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_RAW08_SHELL_RELAXATION79"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "216 synthetic ODE control rows, 12 scaled stages ×3 nu ×3 caps ×2 quadrature grids; fine energy relative defect 1.37e-14, no lower-floor excess. Not DNS or independent NHC."
+    },
+    {
+      "id": "P0_RAW08_JOINT_CRITICAL80",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_RAW08_CRITICAL_GAP79",
+        "HELICAL_CROSS_50"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "Joint energy/helicity-null regression v=Lambda^1.5 u minus span(Lambda^.5 u,Lambda^.5 curl u); V=2[B−Z²/C−(B_H−HZ/C)²/(B−H²/C)], gamma=V/(2B). Full signed-radius helical projection preserves invariants; P_C,+²<=V M_hr. C'+nu B<=gamma M_hr/(2nu)."
+    },
+    {
+      "id": "P0_RAW08_JOINT_CRITICAL_GATE80",
+      "level": "UVJETNO",
+      "depends": [
+        "P0_RAW08_JOINT_CRITICAL80",
+        "HELICAL_CONTINUATION_50",
+        "P0_YOYO_CRITICAL_HIGH_TRIAD_GATE"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "Finite int min(gamma M_hr,K_rad,K_h) suffices for continuation. For deep h=P_>=2R u, C_R'<=K_joint(h)/(2nu)+I_R−nu V_R(l); actual signed interface remains. No universal integral or tail control."
+    },
+    {
+      "id": "P0_RAW08_JOINT_BIRTH80",
+      "level": "ODBAČENO",
+      "depends": [
+        "P0_RAW08_JOINT_CRITICAL80"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "Automatic monotone gamma protection is false: smooth periodic mixed monochromatic u0=(sin y,sin z,sin x) gives gamma(t)=(3sqrt(2)/2−2)t²+O(t³), gamma(0)=0. No singularity or late-record counterexample."
+    },
+    {
+      "id": "P0_RAW08_JOINT_REPLAY80",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_RAW08_JOINT_CRITICAL80",
+        "P0_RAW08_JOINT_BIRTH80"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "2000 Fraction, 48 initial panels, 23 nodes of three related short T3 paths, 22 deep-cut panels. Max normalized Gram defect 1.34e-15; operator 4.82e-16; interface 1.65e-17; fine energy residual 2.49e-9. Not full R3 certificate or independent NHC."
+    },
+    {
+      "id": "P0_RAW08_MOMENT_CRITICAL81",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_YOYO_CRITICAL_ALL_TRIAD_LOW",
+        "P0_RAW08_JOINT_CRITICAL80"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "Sharp Radau moment envelopes for critical stock c and viscous moment d from E,Z,DZ of disjoint bands. Signed C_R change plus actual viscosity encloses integrated total cut work; cannot identify phase/deep interface from moments."
+    },
+    {
+      "id": "P0_RAW08_MOMENT_ACTION81",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_RAW08_MOMENT_CRITICAL81",
+        "P0_RAW08_JOINT_CRITICAL80"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "Positive integrated cut work L and upper integral A_R=||Lambda^.5 w_R u||² give critical action lower L²/U_A on same interval; at R=0 also K_joint floor. No double-counting or upper bound."
+    },
+    {
+      "id": "P0_RAW08_MOMENT_REPLAY81",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_RAW08_MOMENT_ACTION81"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "10000 finite measure checks max normalized excess 3.92e-16; three related BN archives 3203 nodes, positive stored endpoint bounds in all 63 cut/corridor checks. R4/8/12 floors grow, global decreases; N64→96 max floor diff 64.9%, third REFINE. Not interval/PDE certification."
+    },
+    {
+      "id": "P0_RAW08_SIGNED_OVERLAP82_EXACT",
+      "level": "EGZAKTNO",
+      "depends": [
+        "HELICAL_CROSS_50",
+        "HELICAL_CONTINUATION_50"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "Local positive helical triple j; effective speed e=j_+/(|omega+||omega-|), a=j_+/(|u|max|omega±|), D_U<=Z_m. Fixed and viscosity-adaptive low/high masks, signed negative credit and Holder/Young critical inequality; adaptive mask contained in total-speed mask."
+    },
+    {
+      "id": "P0_RAW08_SIGNED_OVERLAP82_CONTINUATION",
+      "level": "UVJETNO",
+      "depends": [
+        "P0_RAW08_SIGNED_OVERLAP82_EXACT",
+        "SIGNED_CRITICAL_50",
+        "ENERGY"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "Fixed U: finite integral D_U² or F_U² suffices, low work paid by E. Adaptive Uθ=θνB/(2L_+) reduces to critical positive-overlap norm F_Uθ. Only integral D_U unconditional; critical integrability OPEN."
+    },
+    {
+      "id": "P0_RAW08_SIGNED_OVERLAP82_DEEP",
+      "level": "UVJETNO",
+      "depends": [
+        "P0_RAW08_SIGNED_OVERLAP82_EXACT",
+        "P0_RAW08_JOINT_CRITICAL80",
+        "P0_YOYO_CRITICAL_HIGH_TRIAD_GATE"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "Deep h=P>=2R u: same critical all-cut gate using min of signed overlap majorant and K_joint, exact signed interface and residual viscosity; fixed-U low part tends to zero by tail physical dissipation. Uniform high-tail upper control remains OPEN."
+    },
+    {
+      "id": "P0_RAW08_SIGNED_OVERLAP82_AUDIT",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_RAW08_SIGNED_OVERLAP82_EXACT",
+        "P0_RAW08_SIGNED_OVERLAP82_DEEP"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "48 initial panels, 24 deep cuts, 53 nodes on three related T3 paths; triple defect 1.53e-16, no sampled inequality excess. Coupled D_0/Z_m=.004496, reverse sign changes D_0; final F relative N discrepancy 1.59e-5, dt 2.84e-13. Not continuum or NHC certificate."
+    },
+    {
+      "id": "P0_RAW08_HELICAL_MEDIATOR83_EXACT",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_RAW08_SIGNED_OVERLAP82_EXACT",
+        "HELICAL_CROSS_50"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "Opposite helicity null P+(n)[a×]P−(n)=0; angular gain |k−q|/sqrt(|k||q|). |J(v)|≤2 L(v) sqrt(C+ C−)≤L(v) C for signed low mediator of full u. Constant shifts cancel only integrated, not positive local part."
+    },
+    {
+      "id": "P0_RAW08_HELICAL_MEDIATOR83_GATE",
+      "level": "UVJETNO",
+      "depends": [
+        "P0_RAW08_HELICAL_MEDIATOR83_EXACT",
+        "ENERGY",
+        "P0_RAW08_SIGNED_OVERLAP82_CONTINUATION"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "Adaptive K=K0(1+Z/Zref)^(2/5) ensures ∫L(v) finite by energy. Uniform upper bound signed ∫J(h) or ∫F_h,theta² finite suffices via Gronwall and H1; all receiver modes retained. Universal high action/primitive remains OPEN."
+    },
+    {
+      "id": "P0_RAW08_HELICAL_MEDIATOR83_AUDIT",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_RAW08_HELICAL_MEDIATOR83_EXACT"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "192 related T3 initial panels, 12000 complex polarization controls, 16 constant shifts. Split defect 6.94e-17; N24 coupled J+ .05848→2.04943 with same signed J. No sampled excess, no new DNS or NHC continuum certification."
+    },
+    {
+      "id": "P0_RAW08_HIGH_MEDIATOR84_STATEWISE_OBSTRUCTION",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_RAW08_HELICAL_MEDIATOR83_EXACT",
+        "P0_RAW08_HELICAL_MEDIATOR83_GATE"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "Schwartz packet triad plus fixed low-band filler, E and C exactly fixed, adaptive high J−νB grows Θ(λ²) while energy-clock (1+Z/Zref)C grows Θ(λ). Refutes finite instantaneous coefficient depending only on E,C,ν,K0,Zref, not same-data temporal primitive or regularity."
+    },
+    {
+      "id": "P0_RAW08_HIGH_MEDIATOR84_PACKET_AUDIT",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_RAW08_HIGH_MEDIATOR84_STATEWISE_OBSTRUCTION"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "9 initial R³ Fourier Riemann sums, 162–1506 receiver nodes, helical/rotational defects ≤8.61e−16; 8 algebraic fixed-E,C illustrations, not certified quadrature or new DNS."
+    },
+    {
+      "id": "P0_RAW08_HIGH_MEDIATOR84_LEDGER_REPLAY",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "ENERGY",
+        "P0_RAW08_HELICAL_MEDIATOR83_GATE"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "3 BN archive scalar replays, disjoint signed annuli; fine96 third physical loss .1378635735, dissipation .1378635730, high >=12 net .0710109768, max fine annular residual 6.27e−7, 236/299 warned, no vector helical work available."
+    },
+    {
+      "id": "P0_RAW08_SHIFTED_SIGNED_CLOCK85_GATE",
+      "level": "UVJETNO",
+      "depends": [
+        "P0_RAW08_HELICAL_MEDIATOR83_GATE"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "Exact shifted log identity with viscosity reserve: sup signed ∫(J(h)−γνB)/(C+a) finite for a>0, 0≤γ<1 implies bounded C and ∫B, hence continuation. No bound proved; no new sink."
+    },
+    {
+      "id": "P0_RAW08_SHIFTED_SIGNED_CLOCK85_TEMPORAL_OBSTRUCTION",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_RAW08_HIGH_MEDIATOR84_STATEWISE_OBSTRUCTION",
+        "P0_RAW08_SHIFTED_SIGNED_CLOCK85_GATE"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "Analytic local-solution perturbation construction at exactly fixed initial E,C: energy loss and interval length tend to zero but signed shifted high primitive has positive limit. Refutes uniform vanishing modulus based on those scalars, not fixed-data bound. Independent NHC review pending."
+    },
+    {
+      "id": "P0_RAW08_SHIFTED_SIGNED_CLOCK85_REPLAY",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_RAW08_SHIFTED_SIGNED_CLOCK85_GATE"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "53 stored T³ nodes, 3 related short paths, γ=0,.5,.9, a=C0. Total J only, trapezoid residual 1.32e−8→3.31e−9. No high-mediator measurement or new DNS."
+    },
+    {
+      "id": "P0_RAW08_MIXED_DISSIPATION86_ID",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_RAW08_SHIFTED_SIGNED_CLOCK85_GATE"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "Both critical helical sectors share J; b=min(B+,B−)=(B−|H′|/(2ν))/2, exact square majorant and partition variation envelope."
+    },
+    {
+      "id": "P0_RAW08_MIXED_DISSIPATION86_GATE",
+      "level": "UVJETNO",
+      "depends": [
+        "P0_RAW08_MIXED_DISSIPATION86_ID"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "Weighted mixed dissipation integral finite uniformly on prefixes implies shifted signed gate; universal bound OPEN."
+    },
+    {
+      "id": "P0_RAW08_SIGNED_CELL87",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_RAW08_MIXED_DISSIPATION86_ID"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "Signed normalized high work on cell ≤ sqrt(F PM/(P+M))−γν(P+M); refinement decreases signed majorant. Uniform prefix upper bound still OPEN."
+    },
+    {
+      "id": "P0_RAW08_RADIAL_HELICITY87_OBSTRUCTION",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_RAW08_MIXED_DISSIPATION86_ID"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "Exact T³ heat-wave family with identical all radial histories and arbitrary b/B in [0,1/2]; R³ initial snapshot ambiguity. No blowup claim."
+    },
+    {
+      "id": "P0_RAW08_SIGNED_CELL87_REPLAY",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_RAW08_SIGNED_CELL87",
+        "P0_RAW08_RADIAL_HELICITY87_OBSTRUCTION"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "2000 rational refinement controls, 405 exact heat samples, 43 old short path nodes. Fine24 signed −.0015907111 vs 16-cell upper −.0015136134. No certified time or R³ envelope."
+    },
+    {
+      "id": "P0_RECORD_CLOCK88_ACTION_SPLIT",
+      "level": "EGZAKTNO",
+      "depends": [],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-GS-B-ACTIVE-WEIGHTED75.md",
+      "claim": "On consecutive first doublings, action 4∫H² dτ decomposes exactly into log(2)²/active clock + variance on record set + off-record action. Smooth prefixes only."
+    },
+    {
+      "id": "P0_RECORD_CLOCK88_SPARSE_GATE",
+      "level": "UVJETNO",
+      "depends": [
+        "P0_RECORD_CLOCK88_ACTION_SPLIT"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-GS-B-ACTIVE-WEIGHTED75.md",
+      "claim": "Infinite records in finite clock force B_n/n²→∞. Bounded quadratic ratio along even a sparse unbounded subsequence excludes blowup; obtaining it from NS remains OPEN."
     }
   ],
   "priority": [
@@ -7727,8 +8159,7 @@
       "NHC": "PENDING",
       "next": "Complete same-diagnostic decline/recharge event using existing long archive; separate production and incoming flux; seek critical relevance."
     }
-  }
-,
+  },
   "p0_mask_order_strain66_2026_12_18": {
     "source_main": "773cf4a6fe63f993b635f8a73337427a983a87f5",
     "source": "findings/DRNAS-YOYO-MASK-ORDER-STRAIN66.md",
@@ -7781,5 +8212,177 @@
       "EXIT63_binary": "UNVERIFIED",
       "next": "Longer same-trajectory original-band and signed high-only temporal record audit; no duplicate short N112 evolution. R3 OPEN."
     }
+  },
+  "p0_gs_weighted75_2026_12_18": {
+    "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-GS-B-ACTIVE-WEIGHTED75.md",
+    "observed_main": "fc667144e83929248b097cab2d236460fb7c7a07",
+    "run": 50313963840,
+    "artifact": 17245856625,
+    "status": "research only, draft PR #441; no proof admission",
+    "priority": "resolve full-field recurrent records; bound signed weighted surplus; independent review"
+  },
+  "p0_raw08_work_paid76_2026_12_18": {
+    "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+    "observed_main": "fc667144e83929248b097cab2d236460fb7c7a07",
+    "run": 50313963840,
+    "artifacts": [
+      17240231392,
+      17245856625
+    ],
+    "orchestrator": 50342523436,
+    "scope": "T3 sampled replay; R3 exact inequality; no universal recurrence bound; draft PR #441"
+  },
+  "p0_raw08_net_record77_2026_12_18": {
+    "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+    "observed_main": "fc667144e83929248b097cab2d236460fb7c7a07",
+    "base": "eabfcae2352faf153d5f50c9c64570c4a5c6b3f1",
+    "run": 50313963840,
+    "artifacts": [
+      17240231392,
+      17245856625
+    ],
+    "orchestrators": [
+      50344926967,
+      50344972587
+    ],
+    "scope": "R3 exact scoped inequality; T3 initial rational and sampled replay; no proof admission",
+    "next": "full modal archived record corridors, signed high output bound; no new DNS"
+  },
+  "p0_raw08_heat_action78_2026_12_18": {
+    "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+    "observed_main": "fc667144e83929248b097cab2d236460fb7c7a07",
+    "base": "8088702efe8883e4fb84c3cab73e47bf3bdcad9c",
+    "runs": [
+      50313963840,
+      49502512752,
+      50356620359
+    ],
+    "artifacts": [
+      17240231392,
+      17245856625,
+      16861370897,
+      16861630328
+    ],
+    "scope": "exact smooth-prefix R3, numerical T3 archive and linear controls; draft only",
+    "next": "fixed-data signed high output/renewal control; no new independent proof premise"
+  },
+  "p0_raw08_shell_obstruction79_2026_12_18": {
+    "main": "fc667144e83929248b097cab2d236460fb7c7a07",
+    "prior_draft": "06aadc387029b82bed3d4ea76e658cd700fed285",
+    "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+    "run_review": [
+      50366885364,
+      49502512752
+    ],
+    "status": "RELAXATION_ONLY",
+    "next": "Actual critical weighted high-high transfer / high strain surplus; uniform R3 bound OPEN",
+    "script_sha256": "1596582bf76da0764bc722a6996e8f070a869df916ebc22a474a6af8412b3a9e"
+  },
+  "p0_raw08_joint_critical80_2026_12_18": {
+    "main": "fc667144e83929248b097cab2d236460fb7c7a07",
+    "parent": "3fbdcbc3e436db6c816974b51ad66f9c557bfa93",
+    "scope": "existing P0 critical action; no new proof admission",
+    "run": 50378094294,
+    "status": "16/16 success; universal UNKNOWN",
+    "proof_level": "EGZAKTNO conditional continuation, negative control, sampled T3",
+    "local_code_sha256": "f1ae8f160d42b169fba7d39ffd61da314217d0c51795afbaced6b112ec8e4972",
+    "local_json_sha256": "ed2a33568e1e709bf5b82b57da7483c4a088d6f5eff2d49263c80bde2618d0be",
+    "next": "measure joint deep self work and remaining signed interface on same resolved late record; uniform integral OPEN"
+  },
+  "p0_raw08_moment_critical81_2026_12_18": {
+    "main": "fc667144e83929248b097cab2d236460fb7c7a07",
+    "parent": "e349e9d9233aa4994b857774e1778a6caf595b22",
+    "run": 50313963840,
+    "orchestrator_run": 50391671654,
+    "scope": "existing P0 critical action; exact moment adapter and sampled archive",
+    "artifacts": [
+      17245856625,
+      17240231392,
+      17237035205
+    ],
+    "status": "RESEARCH_ONLY / R3 OPEN",
+    "local_code_sha256": "7d4c8771010ba6af356945d6fe860dd6e11db1b7bfe403f2b54b7298e5170637",
+    "local_json_sha256": "f3dd706d3052dbefbcff7d1ff99e447d925954a140c8f22bf4915fb4046e3c2c",
+    "next": "resolve full field late-record signed interface and joint critical upper integral"
+  },
+  "p0_raw08_signed_overlap82_2026_12_18": {
+    "main": "fc667144e83929248b097cab2d236460fb7c7a07",
+    "parent": "cac8eb951a4ec929cc1fc63f2dbb95eb212a8cbc",
+    "run": 50313963840,
+    "orchestrator_run": 50399449492,
+    "main_orchestrator_run": 50404857006,
+    "lemma_run": 50405743525,
+    "archived_fields_download_404": 16858375545,
+    "scope": "existing P0 critical route; local active-speed analytic split and T3 audit",
+    "status": "RESEARCH_ONLY / R3 OPEN",
+    "local_code_sha256": "f640129bfdd7910763f5bc045e1c28d2ed67186df559c6b2d1695e9b0840a065",
+    "local_json_sha256": "24acfca7ac1628ac0599d72dc72802de20888251d3ea638c89a46339c4e7f0dc",
+    "next": "measure same-path active overlap and signed interface on spatially resolved late records; prove uniform joint high-tail integral"
+  },
+  "p0_raw08_helical_mediator83_2026_12_19": {
+    "main": "fc667144e83929248b097cab2d236460fb7c7a07",
+    "parent": "84e52b46c8a995b293f00d908a35149029f4accc",
+    "run": 50407577483,
+    "job": 155526129780,
+    "scope": "existing critical P0 signed mediator, static T3 tests; no new native dispatch",
+    "status": "RESEARCH_ONLY / R3 OPEN",
+    "local_code_sha256": "5d45023322910dda755ace063ecfe76472ea69d9470d8fd230ecb95d99674eaa",
+    "local_json_sha256": "90de9b2b777a4d7ae95e6645cb1c24f149bb6852e6b994abe677c0d24a93fb2c",
+    "next": "signed high mediator primitive on same spatially resolved late records; independent NHC"
+  },
+  "p0_raw08_high_mediator84_2026_12_19": {
+    "main": "fc667144e83929248b097cab2d236460fb7c7a07",
+    "parent": "8293aa2fccfc9aa30d13ef1547d51bb10eff8513",
+    "run": 50414939748,
+    "job": 155551077933,
+    "scope": "same P0 high mediator: R3 analytic negative control and scalar T3 archive replay",
+    "status": "RESEARCH_ONLY / R3 OPEN",
+    "code_sha256": "dcd477f8a3affc2336a2d4ed50b4a74ac0730faf99d749ffb21aa95996f22ba5",
+    "json_sha256": "3b83d85ff117b7d2d1d53ae8101fd958a8538ceaa48ca62af2581f6b8bbce86d",
+    "ledger_code_sha256": "9c79f8e947fc3e5327c7254f8ebb3400b464d7eda6e0fcc681d60726dcde6d43",
+    "ledger_json_sha256": "fc57bec2f034127a0bed8ee1862d25d9c3d364c764bdbd4d1b22e638c5e10d0d",
+    "next": "signed high-mediator temporal cancellation on same resolved trajectory; do not pursue pointwise E,C clock closure"
+  },
+  "p0_raw08_shifted_signed_clock85_2026_12_19": {
+    "main": "fc667144e83929248b097cab2d236460fb7c7a07",
+    "parent": "ce0d2c85aa96b625e105d93d2d7a011434b42c3f",
+    "run": 50422795649,
+    "job": 155577357191,
+    "scope": "same P0 signed shifted clock; R3 analytic local-solution obstruction; scalar T3 archive replay",
+    "status": "RESEARCH_ONLY / R3 OPEN / independent NHC pending",
+    "code_sha256": "b884e9386933112c665a866ff33d17f206fe2fe8d9d2c7d83f5aa4f5b59bc942",
+    "json_sha256": "cb0877505acddbd7919a422e09281d43a3bd99f5b667d0a5dd0ee828992217fc",
+    "next": "same-data temporal signed high mediator bound or resolved late full-field replay; no uniform energy-loss modulus"
+  },
+  "p0_raw08_signed_cell87_2026_12_19": {
+    "main": "fc667144e83929248b097cab2d236460fb7c7a07",
+    "parent": "d3ffb9a29125a2a86dd98fbc01006c7d1aba0608",
+    "run": 50429110354,
+    "main_run": 50430096928,
+    "job": 155601734560,
+    "scope": "same P0 signed gate; exact cell and archive obstruction; archived T3 quadrature",
+    "status": "RESEARCH_ONLY / R3 OPEN / NHC pending",
+    "code_sha256": "5b0569084b4298dd2e3304a9f352c3b8c9cddafe6b07316e6d6bbfaece8b46da",
+    "json_sha256": "810b8ed515c75122203e7c12cb5765dbaad0888842995f4297e3bddf3bb4cf9c",
+    "next": "find actual physical signed H,B± and high C on resolved archived late records; independent NHC audit"
+  },
+  "p0_record_clock88_2026_12_19": {
+    "main": "fc667144e83929248b097cab2d236460fb7c7a07",
+    "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-GS-B-ACTIVE-WEIGHTED75.md",
+    "proof_commit": "a92739c8242bdc5d2687ba3bd6a2e5928736a1dd",
+    "run": 50313963840,
+    "orchestrator_run": 50435559545,
+    "parallel_pr": 445,
+    "parallel_head": "e9f391c6ee3b1aa8378213ce74eaa887d2c936a0",
+    "scope": "exact smooth-prefix identity and conditional sparse criterion; sampled T3 archive replay",
+    "status": "RESEARCH_ONLY / R3 OPEN / NHC pending",
+    "replayed_nodes": 3203,
+    "record_windows": 9,
+    "archive_sha256": [
+      "8ba5faba6bbd113a12c7da46cbce7159886e0fc175530d92ad1fcc395e529fd2",
+      "8c7d59ea2886fbbeb986b829912681afdcfa6b4284cde35f7a05c664ee7df82e",
+      "24c2e05c279ee360412f3ff6202ded159d7dcb3baf161506a7b4932470815e77"
+    ],
+    "next": "same-data temporal bound; await actual matched modal output from existing PR445; no duplicate DNS"
   }
 }
