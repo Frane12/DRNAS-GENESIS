@@ -2,14 +2,14 @@ name: DRNAS CAPTURE-GEOMETRY02 refinement and archive replay
 on:
   pull_request:
     paths:
-      - 'research/navier_stokes/teorija_polja/evidence/ADVERSARIAL-REFINEMENT/geometry02.py'
+      - 'research/navier_stokes/teorija_polja/geometry02/geometry02.py'
       - '.github/workflows/drnas-capture-geometry02.yml'
   workflow_dispatch:
 permissions:
   contents: read
   actions: read
 env:
-  CODE_DIR: research/navier_stokes/teorija_polja/evidence/ADVERSARIAL-REFINEMENT
+  CODE_DIR: research/navier_stokes/teorija_polja/geometry02
   OPENBLAS_NUM_THREADS: '1'
   OMP_NUM_THREADS: '2'
   MKL_NUM_THREADS: '1'
