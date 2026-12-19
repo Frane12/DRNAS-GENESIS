@@ -5128,6 +5128,22 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
       "claim": "2000 rational refinement controls, 405 exact heat samples, 43 old short path nodes. Fine24 signed −.0015907111 vs 16-cell upper −.0015136134. No certified time or R³ envelope."
+    },
+    {
+      "id": "P0_RECORD_CLOCK88_ACTION_SPLIT",
+      "level": "EGZAKTNO",
+      "depends": [],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-GS-B-ACTIVE-WEIGHTED75.md",
+      "claim": "On consecutive first doublings, action 4∫H² dτ decomposes exactly into log(2)²/active clock + variance on record set + off-record action. Smooth prefixes only."
+    },
+    {
+      "id": "P0_RECORD_CLOCK88_SPARSE_GATE",
+      "level": "UVJETNO",
+      "depends": [
+        "P0_RECORD_CLOCK88_ACTION_SPLIT"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-GS-B-ACTIVE-WEIGHTED75.md",
+      "claim": "Infinite records in finite clock force B_n/n²→∞. Bounded quadratic ratio along even a sparse unbounded subsequence excludes blowup; obtaining it from NS remains OPEN."
     }
   ],
   "priority": [
@@ -8349,5 +8365,24 @@
     "code_sha256": "5b0569084b4298dd2e3304a9f352c3b8c9cddafe6b07316e6d6bbfaece8b46da",
     "json_sha256": "810b8ed515c75122203e7c12cb5765dbaad0888842995f4297e3bddf3bb4cf9c",
     "next": "find actual physical signed H,B± and high C on resolved archived late records; independent NHC audit"
+  },
+  "p0_record_clock88_2026_12_19": {
+    "main": "fc667144e83929248b097cab2d236460fb7c7a07",
+    "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-GS-B-ACTIVE-WEIGHTED75.md",
+    "proof_commit": "a92739c8242bdc5d2687ba3bd6a2e5928736a1dd",
+    "run": 50313963840,
+    "orchestrator_run": 50435559545,
+    "parallel_pr": 445,
+    "parallel_head": "e9f391c6ee3b1aa8378213ce74eaa887d2c936a0",
+    "scope": "exact smooth-prefix identity and conditional sparse criterion; sampled T3 archive replay",
+    "status": "RESEARCH_ONLY / R3 OPEN / NHC pending",
+    "replayed_nodes": 3203,
+    "record_windows": 9,
+    "archive_sha256": [
+      "8ba5faba6bbd113a12c7da46cbce7159886e0fc175530d92ad1fcc395e529fd2",
+      "8c7d59ea2886fbbeb986b829912681afdcfa6b4284cde35f7a05c664ee7df82e",
+      "24c2e05c279ee360412f3ff6202ded159d7dcb3baf161506a7b4932470815e77"
+    ],
+    "next": "same-data temporal bound; await actual matched modal output from existing PR445; no duplicate DNS"
   }
 }
