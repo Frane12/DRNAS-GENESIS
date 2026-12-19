@@ -1,0 +1,85 @@
+name: CORE CROSS-DUAL38 native and second Picard full NS
+on:
+  pull_request:
+    paths:
+      - 'research/navier_stokes/teorija_polja/evidence/CORE-CROSS-DUAL38/**'
+      - 'research/navier_stokes/teorija_polja/findings/CORE-CROSS-DUAL38.md'
+      - '.github/workflows/core-cross-dual38.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python research/navier_stokes/teorija_polja/evidence/CORE-CROSS-DUAL38/audit38.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cross-dual38-exact
+          path: cross_dual38_exact.json
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 130
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y libssl-dev libboost-dev
+      - run: python -m pip install -r runtime/requirements.txt
+      - run: bash runtime/core/build.sh
+      - name: Native affine implication audit
+        env:
+          PYTHONPATH: runtime/core
+        run: python research/navier_stokes/teorija_polja/evidence/CORE-CROSS-DUAL38/audit38.py --native
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cross-dual38-native
+          path: |
+            cross_dual38_native.json
+            cross_dual38_state/
+  dns:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {seed: 381, n: 32, steps: 80, nu: 0.03, amp: 1.5}
+          - {seed: 381, n: 32, steps: 160, nu: 0.03, amp: 1.5}
+          - {seed: 381, n: 48, steps: 160, nu: 0.03, amp: 1.5}
+          - {seed: 382, n: 32, steps: 80, nu: 0.01, amp: 2.5}
+          - {seed: 382, n: 32, steps: 160, nu: 0.01, amp: 2.5}
+          - {seed: 382, n: 48, steps: 160, nu: 0.01, amp: 2.5}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5
+      - name: Full periodic NS and two references
+        env:
+          OMP_NUM_THREADS: '1'
+          OPENBLAS_NUM_THREADS: '1'
+        run: python research/navier_stokes/teorija_polja/evidence/CORE-CROSS-DUAL38/dns38.py --seed ${{ matrix.seed }} --n ${{ matrix.n }} --steps ${{ matrix.steps }} --nu ${{ matrix.nu }} --amp ${{ matrix.amp }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cross-dual38-dns-${{ matrix.seed }}-${{ matrix.n }}-${{ matrix.steps }}
+          path: |
+            cross_dual38_dns.json
+            cross_dual38_fields.npz
