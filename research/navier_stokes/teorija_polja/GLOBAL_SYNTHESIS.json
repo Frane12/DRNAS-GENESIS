@@ -4995,6 +4995,36 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
       "claim": "48 initial panels, 24 deep cuts, 53 nodes on three related T3 paths; triple defect 1.53e-16, no sampled inequality excess. Coupled D_0/Z_m=.004496, reverse sign changes D_0; final F relative N discrepancy 1.59e-5, dt 2.84e-13. Not continuum or NHC certificate."
+    },
+    {
+      "id": "P0_RAW08_HELICAL_MEDIATOR83_EXACT",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_RAW08_SIGNED_OVERLAP82_EXACT",
+        "HELICAL_CROSS_50"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "Opposite helicity null P+(n)[a×]P−(n)=0; angular gain |k−q|/sqrt(|k||q|). |J(v)|≤2 L(v) sqrt(C+ C−)≤L(v) C for signed low mediator of full u. Constant shifts cancel only integrated, not positive local part."
+    },
+    {
+      "id": "P0_RAW08_HELICAL_MEDIATOR83_GATE",
+      "level": "UVJETNO",
+      "depends": [
+        "P0_RAW08_HELICAL_MEDIATOR83_EXACT",
+        "ENERGY",
+        "P0_RAW08_SIGNED_OVERLAP82_CONTINUATION"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "Adaptive K=K0(1+Z/Zref)^(2/5) ensures ∫L(v) finite by energy. Uniform upper bound signed ∫J(h) or ∫F_h,theta² finite suffices via Gronwall and H1; all receiver modes retained. Universal high action/primitive remains OPEN."
+    },
+    {
+      "id": "P0_RAW08_HELICAL_MEDIATOR83_AUDIT",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_RAW08_HELICAL_MEDIATOR83_EXACT"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "192 related T3 initial panels, 12000 complex polarization controls, 16 constant shifts. Split defect 6.94e-17; N24 coupled J+ .05848→2.04943 with same signed J. No sampled excess, no new DNS or NHC continuum certification."
     }
   ],
   "priority": [
@@ -8169,5 +8199,16 @@
     "local_code_sha256": "f640129bfdd7910763f5bc045e1c28d2ed67186df559c6b2d1695e9b0840a065",
     "local_json_sha256": "24acfca7ac1628ac0599d72dc72802de20888251d3ea638c89a46339c4e7f0dc",
     "next": "measure same-path active overlap and signed interface on spatially resolved late records; prove uniform joint high-tail integral"
+  },
+  "p0_raw08_helical_mediator83_2026_12_19": {
+    "main": "fc667144e83929248b097cab2d236460fb7c7a07",
+    "parent": "84e52b46c8a995b293f00d908a35149029f4accc",
+    "run": 50407577483,
+    "job": 155526129780,
+    "scope": "existing critical P0 signed mediator, static T3 tests; no new native dispatch",
+    "status": "RESEARCH_ONLY / R3 OPEN",
+    "local_code_sha256": "5d45023322910dda755ace063ecfe76472ea69d9470d8fd230ecb95d99674eaa",
+    "local_json_sha256": "90de9b2b777a4d7ae95e6645cb1c24f149bb6852e6b994abe677c0d24a93fb2c",
+    "next": "signed high mediator primitive on same spatially resolved late records; independent NHC"
   }
 }
