@@ -1,0 +1,80 @@
+name: DRNAS CAPTURE-LOCAL-BUDGET02 signed archive replay
+on:
+  pull_request:
+    paths:
+      - 'research/navier_stokes/teorija_polja/local_budget02/**'
+      - '.github/workflows/drnas-capture-local-budget02.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+env:
+  SOURCE_RUN: '50497574918'
+  CODE_DIR: research/navier_stokes/teorija_polja/local_budget02
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+jobs:
+  signed-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5
+      - run: python "$CODE_DIR/local_budget02.py" --selftest
+      - name: Replay completed LOCAL-BUDGET01 archives without DNS
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results input
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN/artifacts?per_page=100" > manifest.json
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN/jobs?per_page=100" > jobs.json
+          jq -n --arg run "$SOURCE_RUN" '{source_run: $run, completed: [], missing: []}' > results/replay-status.json
+          for tag in beltrami-N24-S100 tg-N64-S440 random-N64-S800 random-N64-S1600 random-N96-S1600; do
+            name="local-budget01-$tag"
+            artifact=$(jq -c --arg name "$name" '.artifacts | map(select(.name==$name and (.expired|not))) | first // empty' manifest.json)
+            if [[ -z "$artifact" ]]; then
+              echo "NOT_AVAILABLE: $tag"
+              jq --arg tag "$tag" '.missing += [$tag]' results/replay-status.json > status.tmp
+              mv status.tmp results/replay-status.json
+              continue
+            fi
+            id=$(jq -er '.id' <<< "$artifact")
+            digest=$(jq -er '.digest | sub("^sha256:";"")' <<< "$artifact")
+            [[ "$digest" =~ ^[0-9a-f]{64}$ ]]
+            case "$tag" in
+              beltrami-N24-S100) job=155813532664 ;;
+              tg-N64-S440) job=155813532640 ;;
+              random-N64-S800) job=155813532690 ;;
+              random-N64-S1600) job=155813532723 ;;
+              random-N96-S1600) job=155813532397 ;;
+            esac
+            if ! jq -e --argjson job "$job" '.jobs | any(.id==$job and .conclusion=="success")' jobs.json > /dev/null; then
+              echo "NOT_COMPLETED_SUCCESSFULLY: $tag"
+              jq --arg tag "$tag" '.missing += [$tag]' results/replay-status.json > status.tmp
+              mv status.tmp results/replay-status.json
+              continue
+            fi
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > archive.zip
+            echo "$digest  archive.zip" | sha256sum --check
+            mkdir -p "input/$tag"
+            unzip -q archive.zip spec.json local_budget01_report.json local_budget01_stream.jsonl -d "input/$tag"
+            python -u "$CODE_DIR/local_budget02.py" --input "input/$tag" --out "results/$tag.json"
+            jq --arg tag "$tag" --arg id "$id" --arg digest "$digest" '.completed += [{tag:$tag, artifact:$id, sha256:$digest}]' results/replay-status.json > status.tmp
+            mv status.tmp results/replay-status.json
+            rm archive.zip
+          done
+          jq -e '.completed | length > 0' results/replay-status.json
+          cat results/replay-status.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: local-budget02-signed-replay
+          path: results/
+          if-no-files-found: warn
