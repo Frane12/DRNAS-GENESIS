@@ -5054,6 +5054,34 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
       "claim": "3 BN archive scalar replays, disjoint signed annuli; fine96 third physical loss .1378635735, dissipation .1378635730, high >=12 net .0710109768, max fine annular residual 6.27e−7, 236/299 warned, no vector helical work available."
+    },
+    {
+      "id": "P0_RAW08_SHIFTED_SIGNED_CLOCK85_GATE",
+      "level": "UVJETNO",
+      "depends": [
+        "P0_RAW08_HELICAL_MEDIATOR83_GATE"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "Exact shifted log identity with viscosity reserve: sup signed ∫(J(h)−γνB)/(C+a) finite for a>0, 0≤γ<1 implies bounded C and ∫B, hence continuation. No bound proved; no new sink."
+    },
+    {
+      "id": "P0_RAW08_SHIFTED_SIGNED_CLOCK85_TEMPORAL_OBSTRUCTION",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_RAW08_HIGH_MEDIATOR84_STATEWISE_OBSTRUCTION",
+        "P0_RAW08_SHIFTED_SIGNED_CLOCK85_GATE"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "Analytic local-solution perturbation construction at exactly fixed initial E,C: energy loss and interval length tend to zero but signed shifted high primitive has positive limit. Refutes uniform vanishing modulus based on those scalars, not fixed-data bound. Independent NHC review pending."
+    },
+    {
+      "id": "P0_RAW08_SHIFTED_SIGNED_CLOCK85_REPLAY",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_RAW08_SHIFTED_SIGNED_CLOCK85_GATE"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "53 stored T³ nodes, 3 related short paths, γ=0,.5,.9, a=C0. Total J only, trapezoid residual 1.32e−8→3.31e−9. No high-mediator measurement or new DNS."
     }
   ],
   "priority": [
@@ -8252,5 +8280,16 @@
     "ledger_code_sha256": "9c79f8e947fc3e5327c7254f8ebb3400b464d7eda6e0fcc681d60726dcde6d43",
     "ledger_json_sha256": "fc57bec2f034127a0bed8ee1862d25d9c3d364c764bdbd4d1b22e638c5e10d0d",
     "next": "signed high-mediator temporal cancellation on same resolved trajectory; do not pursue pointwise E,C clock closure"
+  },
+  "p0_raw08_shifted_signed_clock85_2026_12_19": {
+    "main": "fc667144e83929248b097cab2d236460fb7c7a07",
+    "parent": "ce0d2c85aa96b625e105d93d2d7a011434b42c3f",
+    "run": 50422795649,
+    "job": 155577357191,
+    "scope": "same P0 signed shifted clock; R3 analytic local-solution obstruction; scalar T3 archive replay",
+    "status": "RESEARCH_ONLY / R3 OPEN / independent NHC pending",
+    "code_sha256": "b884e9386933112c665a866ff33d17f206fe2fe8d9d2c7d83f5aa4f5b59bc942",
+    "json_sha256": "cb0877505acddbd7919a422e09281d43a3bd99f5b667d0a5dd0ee828992217fc",
+    "next": "same-data temporal signed high mediator bound or resolved late full-field replay; no uniform energy-loss modulus"
   }
 }
