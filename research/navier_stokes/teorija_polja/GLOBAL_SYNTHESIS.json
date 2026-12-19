@@ -5082,6 +5082,52 @@
       ],
       "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
       "claim": "53 stored T³ nodes, 3 related short paths, γ=0,.5,.9, a=C0. Total J only, trapezoid residual 1.32e−8→3.31e−9. No high-mediator measurement or new DNS."
+    },
+    {
+      "id": "P0_RAW08_MIXED_DISSIPATION86_ID",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_RAW08_SHIFTED_SIGNED_CLOCK85_GATE"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "Both critical helical sectors share J; b=min(B+,B−)=(B−|H′|/(2ν))/2, exact square majorant and partition variation envelope."
+    },
+    {
+      "id": "P0_RAW08_MIXED_DISSIPATION86_GATE",
+      "level": "UVJETNO",
+      "depends": [
+        "P0_RAW08_MIXED_DISSIPATION86_ID"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "Weighted mixed dissipation integral finite uniformly on prefixes implies shifted signed gate; universal bound OPEN."
+    },
+    {
+      "id": "P0_RAW08_SIGNED_CELL87",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_RAW08_MIXED_DISSIPATION86_ID"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "Signed normalized high work on cell ≤ sqrt(F PM/(P+M))−γν(P+M); refinement decreases signed majorant. Uniform prefix upper bound still OPEN."
+    },
+    {
+      "id": "P0_RAW08_RADIAL_HELICITY87_OBSTRUCTION",
+      "level": "EGZAKTNO",
+      "depends": [
+        "P0_RAW08_MIXED_DISSIPATION86_ID"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "Exact T³ heat-wave family with identical all radial histories and arbitrary b/B in [0,1/2]; R³ initial snapshot ambiguity. No blowup claim."
+    },
+    {
+      "id": "P0_RAW08_SIGNED_CELL87_REPLAY",
+      "level": "NUMERIČKI POTVRĐENO",
+      "depends": [
+        "P0_RAW08_SIGNED_CELL87",
+        "P0_RAW08_RADIAL_HELICITY87_OBSTRUCTION"
+      ],
+      "source": "research/navier_stokes/teorija_polja/findings/DRNAS-YOYO-RAW08-CAPTURE-TAIL-REPLAY74.md",
+      "claim": "2000 rational refinement controls, 405 exact heat samples, 43 old short path nodes. Fine24 signed −.0015907111 vs 16-cell upper −.0015136134. No certified time or R³ envelope."
     }
   ],
   "priority": [
@@ -8291,5 +8337,17 @@
     "code_sha256": "b884e9386933112c665a866ff33d17f206fe2fe8d9d2c7d83f5aa4f5b59bc942",
     "json_sha256": "cb0877505acddbd7919a422e09281d43a3bd99f5b667d0a5dd0ee828992217fc",
     "next": "same-data temporal signed high mediator bound or resolved late full-field replay; no uniform energy-loss modulus"
+  },
+  "p0_raw08_signed_cell87_2026_12_19": {
+    "main": "fc667144e83929248b097cab2d236460fb7c7a07",
+    "parent": "d3ffb9a29125a2a86dd98fbc01006c7d1aba0608",
+    "run": 50429110354,
+    "main_run": 50430096928,
+    "job": 155601734560,
+    "scope": "same P0 signed gate; exact cell and archive obstruction; archived T3 quadrature",
+    "status": "RESEARCH_ONLY / R3 OPEN / NHC pending",
+    "code_sha256": "5b0569084b4298dd2e3304a9f352c3b8c9cddafe6b07316e6d6bbfaece8b46da",
+    "json_sha256": "810b8ed515c75122203e7c12cb5765dbaad0888842995f4297e3bddf3bb4cf9c",
+    "next": "find actual physical signed H,B± and high C on resolved archived late records; independent NHC audit"
   }
 }
