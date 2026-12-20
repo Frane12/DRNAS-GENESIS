@@ -14,6 +14,11 @@ import sys
 
 U_KEYS = ("U_stretch", "U_transport", "U_deform", "U_pressure", "U_visc")
 D_KEYS = ("Ddot_stretch", "Ddot_transport", "Ddot_visc")
+ALIGN_KEYS = ("U_alignment", "U_alignment_variance", "U_alignment_residual", "U_deform_projection")
+PRESS_KEYS = ("U_pressure_iso_strain", "U_pressure_iso_vorticity", "U_pressure_iso_projection",
+              "U_pressure_aniso", "U_pressure_split_residual")
+VISC_KEYS = ("U_visc_w", "U_visc_S")
+DETAILED_U_KEYS = (*ALIGN_KEYS, "U_transport", *PRESS_KEYS, *VISC_KEYS)
 
 def need(ok, msg):
     if not ok:
@@ -21,7 +26,9 @@ def need(ok, msg):
 
 def audit(rows, nu):
     need(len(rows) >= 2 and nu > 0, "missing trajectory or viscosity")
-    parts = (*U_KEYS, "P_projection_residual", *D_KEYS, "D_split_residual")
+    detailed = "U_alignment" in rows[0]
+    u_keys = DETAILED_U_KEYS if detailed else U_KEYS
+    parts = (*u_keys, "P_projection_residual", *D_KEYS, "D_split_residual")
     totals = dict.fromkeys(parts, 0.)
     positive = dict.fromkeys(parts, 0.)
     negative = dict.fromkeys(parts, 0.)
@@ -29,7 +36,23 @@ def audit(rows, nu):
         z = r["Z"]
         need(z > 0, "nonpositive Z")
         den = 2*z**3
-        out = {k:r[k] for k in U_KEYS}
+        if detailed:
+            scale = 1 + sum(abs(r[k]) for k in (*U_KEYS, *DETAILED_U_KEYS))
+            need(abs(sum(r[k] for k in ALIGN_KEYS)-r["U_stretch"]-r["U_deform"]) < 1e-10*scale,
+                 "stretch-deformation decomposition mismatch")
+            need(abs(sum(r[k] for k in PRESS_KEYS)-r["U_pressure"]) < 1e-10*scale,
+                 "pressure decomposition mismatch")
+            need(abs(sum(r[k] for k in PRESS_KEYS[:3])-r["U_pressure_iso"]) < 1e-10*scale,
+                 "pressure trace mismatch")
+            need(abs(sum(r[k] for k in VISC_KEYS)-r["U_visc"]) < 1e-10*scale,
+                 "viscosity decomposition mismatch")
+            need(abs(r["U_alignment"]-(r["P"]/(2*z*z))**2) < 1e-10*scale,
+                 "alignment normalization mismatch")
+            need(r["U_alignment_variance"] >= -1e-12 and r["U_pressure_iso_vorticity"] <= 1e-12,
+                 "variance or quartic term sign")
+            need(abs(r["U_visc_w"] + r["Ddot_stretch"]/den) < 1e-10*scale,
+                 "coupled viscosity sign mismatch")
+        out = {k:r[k] for k in u_keys}
         out["P_projection_residual"] = r["Pdot"]/den - sum(out.values())
         for k in D_KEYS:
             out[k] = -r[k]/den
@@ -113,7 +136,31 @@ def audit(rows, nu):
         max_active_identity_quadrature_error=maxerr,relative_identity_error=maxrel,
         max_clock_step_quadrature_error=energy_error,episodes=episodes,
         reactivations=max(0,len(episodes)-1),
-        note="Active intervals are linearly interpolated in tau; all source integrals and prefix screens are sampled. G components retain their signs and projection residuals. Pressure is the full projected pressure term, not a trace/deviatoric split.")
+        note="Active intervals are linearly interpolated in tau; all source integrals and prefix screens are sampled. G components retain their signs and projection residuals. Pressure is evaluated on the retained Galerkin band.")
+    if detailed:
+        aligned_net=totals["U_alignment"]-j
+        others=signed-totals["U_alignment"]
+        active_rows=[r for r in rows if r["H"]>0]
+        strong=[r for r in active_rows if r["P"]>2*r["D"]]
+        result["pressure_viscosity_alignment"] = dict(
+            scope="SAMPLED_DECOMPOSITION",
+            alignment_minus_4H2=aligned_net,
+            remaining_signed_source=others,
+            active_K_change=result["K_end"]-k0,
+            signed_K_budget_residual=abs(aligned_net+others-(result["K_end"]-k0)),
+            active_samples=len(active_rows),P_gt_2D_samples=len(strong),
+            max_alignment_brake_on_strong_growth=max(
+                (r["U_alignment"]-4*r["H"]**2 for r in strong),default=None),
+            max_abs_alignment_residual=max(abs(r["U_alignment_residual"]) for r in rows),
+            max_abs_pressure_split_residual=max(abs(r["U_pressure_split_residual"]) for r in rows),
+            signed_deformation_projection=totals["U_deform_projection"],
+            signed_trace_projection=totals["U_pressure_iso_projection"],
+            quartic_vorticity_brake=totals["U_pressure_iso_vorticity"],
+            pressure_anisotropy=totals["U_pressure_aniso"],
+            viscosity_coupled_stretch=totals["U_visc_w"]+totals["Ddot_stretch"],
+            viscosity_strain=totals["U_visc_S"],
+            viscosity_recovery=totals["Ddot_visc"])
+        result["note"] += " Detailed budget uses the projected pressure trace/deviatoric split, with the full-to-projected trace gap retained. All integrals remain sampled."
     return result,trajectory
 
 def one(folder):
@@ -148,6 +195,16 @@ def selftest():
     need(r["J_plus"]==0 and r["signed_G_active"]==0,"negative control")
     r,_=audit([row(0,1,0),row(1,-1,0),row(2,1,0)],.1)
     need(abs(r["J_plus"]-4/3)<1e-12 and r["reactivations"]==1,"zero crossing")
+    def detailed_row(t):
+        r=row(t,1,4)
+        r.update(dict.fromkeys((*ALIGN_KEYS,*PRESS_KEYS,*VISC_KEYS),0.))
+        r["U_alignment"]=1.
+        r["U_alignment_variance"]=3.
+        r["U_pressure_iso"]=0.
+        return r
+    r,_=audit([detailed_row(0),detailed_row(1)],.1)
+    need(abs(r["pressure_viscosity_alignment"]["alignment_minus_4H2"]+3)<1e-12,
+         "detailed aligned-brake budget")
     print("ACTIVE_G_SELFTEST PASS")
 
 def main():
@@ -180,6 +237,11 @@ def main():
             writer=csv.DictWriter(f,fieldnames=list(trace[0]))
             writer.writeheader(); writer.writerows(trace)
         print("ACTIVE_G_RESULT",tag,json.dumps({k:report[k] for k in ("K_max","J_plus","signed_G_active","reactivations","relative_identity_error","max_tail","status")}),flush=True)
+        if "pressure_viscosity_alignment" in report:
+            print("PRESSURE_VISC_RESULT",tag,json.dumps(dict(
+                signed_components=report["signed_components"],
+                K_end=report["K_end"], episodes=report["episodes"],
+                **report["pressure_viscosity_alignment"]),allow_nan=False),flush=True)
     (a.out/"summary.json").write_text(json.dumps(dict(scope="RESEARCH_ONLY",universal_bound="UNKNOWN",proof_memory=False,trajectories=results),indent=2,allow_nan=False)+"\n")
 
 if __name__=="__main__":
