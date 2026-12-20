@@ -47,26 +47,26 @@ jobs:
           name: drnas-ns-research-${{ github.event.pull_request.head.sha || github.sha }}
           path: ns-ci/
           if-no-files-found: warn
-  active-g-stress:
-    name: Active G - ${{ matrix.tag }}
+  pressure-visc-stress:
+    name: Pressure Visc - ${{ matrix.tag }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
         include:
-          - tag: tg-24
-            spec: '{"case":"tg","n":24,"steps":160,"T":1.6,"nu":"1/100","amplitude":2}'
-          - tag: tg-24-time
-            spec: '{"case":"tg","n":24,"steps":320,"T":1.6,"nu":"1/100","amplitude":2}'
-          - tag: tg-32-space
-            spec: '{"case":"tg","n":32,"steps":320,"T":1.6,"nu":"1/100","amplitude":2}'
-          - tag: random-17
-            spec: '{"case":"random","n":32,"steps":320,"T":1.6,"nu":"1/100","seed":17,"amplitude":2}'
-          - tag: random-2008
-            spec: '{"case":"random","n":32,"steps":320,"T":1.6,"nu":"1/100","seed":2008,"amplitude":2}'
-          - tag: recovery-24
-            spec: '{"case":"recovery","n":24,"steps":240,"T":1.2,"nu":"1/100","seed":4,"amplitude":1}'
+          - tag: tg-48
+            spec: '{"case":"tg","n":48,"steps":640,"T":1.6,"nu":"1/100","amplitude":2}'
+          - tag: tg-64
+            spec: '{"case":"tg","n":64,"steps":640,"T":1.6,"nu":"1/100","amplitude":2}'
+          - tag: random-17-48
+            spec: '{"case":"random","n":48,"steps":640,"T":1.6,"nu":"1/100","seed":17,"amplitude":2}'
+          - tag: random-17-64
+            spec: '{"case":"random","n":64,"steps":640,"T":1.6,"nu":"1/100","seed":17,"amplitude":2}'
+          - tag: random-2008-64
+            spec: '{"case":"random","n":64,"steps":640,"T":1.6,"nu":"1/100","seed":2008,"amplitude":2}'
+          - tag: recovery-long-32
+            spec: '{"case":"recovery","n":32,"steps":960,"T":4.8,"nu":"1/100","seed":4,"amplitude":1}'
     env:
       OPENBLAS_NUM_THREADS: '1'
       OMP_NUM_THREADS: '1'
@@ -91,6 +91,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: active-g-${{ matrix.tag }}-${{ github.event.pull_request.head.sha || github.sha }}
+          name: pressure-visc-${{ matrix.tag }}-${{ github.event.pull_request.head.sha || github.sha }}
           path: active-g/
           if-no-files-found: warn
