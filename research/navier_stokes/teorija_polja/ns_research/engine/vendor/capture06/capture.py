@@ -83,7 +83,11 @@ def run(n,nu,case,dt,T,out,seed=17,amplitude=1.,observer=None,witness_d=1.):
         Pd=2*dot(wd,sw)+dot(w,np.einsum('ij...,j...->i...',sd,w))
         ph=fft(np.einsum('ij...,ji...->...',g,g))/safe; ph[0,0,0]=0; hp=inv(-k[:,None]*k[None]*ph)
         pressure=-dot(w,np.einsum('ij...,j...->i...',hp,w)); stretch2=dot(sw,sw)
-        visc=2*nu*dot(inv(-q*wh),sw)+nu*dot(w,np.einsum('ij...,j...->i...',inv(-q*fft(S)),w))
+        # Reuse the same Laplacian and signed viscosity terms in both budgets.
+        lapw=inv(-q*wh)
+        visc_w=2*nu*dot(lapw,sw)
+        visc_S=nu*dot(w,np.einsum('ij...,j...->i...',inv(-q*fft(S)),w))
+        visc=visc_w+visc_S
         wg=grad(wh); r=np.sqrt((w*w).sum(0)); dr=np.einsum('i...,ij...->j...',w,wg)/np.maximum(r,1e-14)
         geom=nu*float(np.mean(np.maximum(0,(wg*wg).sum((0,1))-(dr*dr).sum(0))))
         # Galerkin Pdot split: retain the same 2/3 mask in every quadratic product.
@@ -105,14 +109,30 @@ def run(n,nu,case,dt,T,out,seed=17,amplitude=1.,observer=None,witness_d=1.):
         p_str=2*dot(wstr,sw)
         p_tr=2*dot(wtr,sw)+dot(w,np.einsum('ij...,j...->i...',sd_tr,w))
         p_def=dot(w,np.einsum('ij...,j...->i...',sd_def,w))
-        p_pr=dot(w,np.einsum('ij...,j...->i...',sd_pr,w))
+        # sd_pr = - Hess(p) on the retained Galerkin band.
+        # Keep trace/deviatoric contributions and the full-vs-projected trace gap.
+        prw=np.einsum('ij...,j...->i...',sd_pr,w)
+        p_pr=dot(w,prw)
+        w2=(w*w).sum(0)
+        trace_pr=sd_pr[0,0]+sd_pr[1,1]+sd_pr[2,2]
+        p_iso=float(np.mean(w2*trace_pr))/3
+        p_aniso=dot(w,prw-w*(trace_pr/3))
+        p_iso_strain=float(np.mean(w2*(S*S).sum((0,1))))/3
+        p_iso_vort=-float(np.mean(w2*w2))/6
+        p_iso_projection=p_iso-p_iso_strain-p_iso_vort
+        # Exact continuum alignment identity (sampled quadrature here).
+        alignment=P*P/(2*Z)
+        fluct=sw-(P/(2*Z))*w
+        alignment_var=dot(fluct,fluct)
+        alignment_res=stretch2-alignment-alignment_var
+        deform_projection=p_str+p_def-stretch2
         p_proj_res=Pd-p_str-p_tr-p_def-p_pr-visc
         # CAPTURE02: directional derivatives along the very same Galerkin RHS.
         wN=curl(N); wR=curl(R)
         Dd_nl=float(2*nu*np.real(np.sum(q*np.conj(wh)*wN)))
         Dd_visc=float(-2*nu**2*np.sum(q*q*abs(wh)**2))
         Dd=float(2*nu*np.real(np.sum(q*np.conj(wh)*wR)))
-        Dd_stretch=-2*nu*dot(inv(-q*wh),sw)
+        Dd_stretch=-visc_w
         Dd_transport=-2*nu*float(np.mean(np.einsum('ij...,lj...,il...->...',wg,g,wg,optimize=True)))
         Q=D/(2*nu*Z)
         variance=float(np.sum((q-Q)**2*abs(wh)**2)/(2*Z))
@@ -157,12 +177,19 @@ def run(n,nu,case,dt,T,out,seed=17,amplitude=1.,observer=None,witness_d=1.):
         row.update(U_stretch=p_str/(2*Z**3),U_transport=p_tr/(2*Z**3),U_deform=p_def/(2*Z**3),
                    U_pressure=p_pr/(2*Z**3),U_visc=visc/(2*Z**3),
                    projected_Pdot_residual=p_proj_res,projected_adv_residual=adv_res,projected_vorticity_residual=w_res)
+        den=2*Z**3
+        row.update(U_alignment=alignment/den,U_alignment_variance=alignment_var/den,
+                   U_alignment_residual=alignment_res/den,U_deform_projection=deform_projection/den,
+                   U_pressure_iso_strain=p_iso_strain/den,U_pressure_iso_vorticity=p_iso_vort/den,
+                   U_pressure_iso_projection=p_iso_projection/den,U_pressure_aniso=p_aniso/den,
+                   U_pressure_split_residual=(p_pr-p_iso-p_aniso)/den,
+                   U_pressure_iso=p_iso/den,U_visc_w=visc_w/den,U_visc_S=visc_S/den)
         for lo,hi in [(0,2),(2,4),(4,8),(8,np.inf)]:
             m=(q>=lo**2)&(q<hi**2); row.update({f'E{lo}':float(mass[m].sum()/2),f'J{lo}':float(work[m].sum()),f'D{lo}':float(nu*(q*mass)[m].sum())})
             row[f'Ddot{lo}']=float(2*nu*np.real(np.sum((q*np.conj(wh)*wR)[:,m])))
         row['Ddot_shell_error']=abs(Dd-sum(row[f'Ddot{lo}'] for lo in (0,2,4,8)))
         if observer is not None:
-            observer(row, a, u, w, sw, inv(-q*wh), k, mask, q, dt, nu)
+            observer(row, a, u, w, sw, lapw, k, mask, q, dt, nu)
         rows.append(row)
         if i<steps:
             b=rhs(a+dt*R/2); c=rhs(a+dt*b/2); d=rhs(a+dt*c); a=proj(a+dt*(R+2*b+2*c+d)/6)
