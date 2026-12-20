@@ -136,7 +136,7 @@ def audit(rows, nu):
         max_active_identity_quadrature_error=maxerr,relative_identity_error=maxrel,
         max_clock_step_quadrature_error=energy_error,episodes=episodes,
         reactivations=max(0,len(episodes)-1),
-        note="Active intervals are linearly interpolated in tau; all source integrals and prefix screens are sampled. G components retain their signs and projection residuals. Pressure is the full projected pressure term, not a trace/deviatoric split.")
+        note="Active intervals are linearly interpolated in tau; all source integrals and prefix screens are sampled. G components retain their signs and projection residuals. Pressure is evaluated on the retained Galerkin band.")
     if detailed:
         aligned_net=totals["U_alignment"]-j
         others=signed-totals["U_alignment"]
