@@ -1,0 +1,30 @@
+name: DRNAS ALPOGE-DYNAMICS02
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'research/challenges/alpoge_dynamics02.py'
+      - 'research/challenges/ALPOGE_DYNAMICS02.md'
+      - '.github/workflows/alpoge-dynamics02.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install sympy==1.14.0
+      - name: Replay exact DSS dynamics, signed ledger and NHC certificate
+        run: |
+          set -o pipefail
+          python research/challenges/alpoge_dynamics02.py | tee dynamics02.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: alpoge-dynamics02-exact-conditional
+          path: dynamics02.json
