@@ -1,4 +1,4 @@
-"""Spatial refinement only. Same TG case, unit amplitude, nu, T, dt and masks."""
+"""Time refinement only. Same TG case, grid, unit amplitude, nu, T and masks."""
 import csv
 import json
 from pathlib import Path
@@ -18,7 +18,7 @@ def summary(path):
     with (path/'history.csv').open() as f:
         rows = [{k:float(v) for k,v in row.items()} for row in csv.DictReader(f)]
     samples=[json.loads(line) for line in (path/'scale_stream.jsonl').read_text().splitlines()]
-    require(len(rows)==len(samples)==281 and abs(rows[0]['Z']-1.5)<1e-12, 'TG mismatch')
+    require(len(rows)==len(samples)==561 and abs(rows[0]['Z']-1.5)<1e-12, 'TG mismatch')
     print('RN_SUMMARY',json.dumps(dict(spec=read(path/'spec.json'),dual=read(path/'second_solver.json'),
           warning_t=sc['first_warning_t'],peak=rr['Z_max_factor'],flags=rn['flags'],count=len(rn['records']))))
     for record in rn['records']:
@@ -41,7 +41,7 @@ if __name__=='__main__':
     grid=int(sys.argv[1])
     require(grid in (48,64,96),'grid')
     out=Path(sys.argv[2])
-    spec=dict(case='tg',n=grid,T=7,nu='0.015',steps=280)
+    spec=dict(case='tg',n=grid,T=7,nu='0.015',steps=560)
     data=capture_run.compute(out/'dns',spec)
     check=summary(out/'dns')
     require(data == check,'replay mismatch')
