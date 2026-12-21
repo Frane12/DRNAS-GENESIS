@@ -1,0 +1,31 @@
+name: DRNAS BRIDGE-CAPTURE01
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'research/challenges/irs22_bridge_capture01.py'
+      - '.github/workflows/irs22-bridge-capture01.yml'
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        scale: ['1/64', '1/16', '1/4', '3/4', '1', '2']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r runtime/requirements.txt numpy scipy
+      - run: |
+          set -o pipefail
+          python research/challenges/irs22_bridge_capture01.py "${{ matrix.scale }}" | tee capture-result.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capture-${{ strategy.job-index }}
+          path: capture-result.jsonl
