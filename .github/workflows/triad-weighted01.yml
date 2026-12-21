@@ -1,0 +1,27 @@
+name: DRNAS TRIAD-WEIGHTED01
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'research/challenges/triad_weighted01.py'
+      - '.github/workflows/triad-weighted01.yml'
+permissions:
+  contents: read
+jobs:
+  weighted:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        N: [8,16,32]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          set -o pipefail
+          python research/challenges/triad_weighted01.py "${{ matrix.N }}" | tee weighted.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: weighted-${{ matrix.N }}
+          path: weighted.json
