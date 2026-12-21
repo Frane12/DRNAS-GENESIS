@@ -1,0 +1,21 @@
+name: DRNAS TRIAD-JOINT-OPT01
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'research/challenges/triad_joint_opt01.py'
+      - '.github/workflows/triad-joint-opt01.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -o pipefail
+          python3 research/challenges/triad_joint_opt01.py | tee joint.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: joint-bound
+          path: joint.json
