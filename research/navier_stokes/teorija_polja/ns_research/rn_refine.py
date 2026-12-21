@@ -39,7 +39,7 @@ def summary(path):
 
 if __name__=='__main__':
     grid=int(sys.argv[1])
-    require(grid in (48,64),'grid')
+    require(grid in (48,64,96),'grid')
     out=Path(sys.argv[2])
     spec=dict(case='tg',n=grid,T=7,nu='0.015',steps=280)
     data=capture_run.compute(out/'dns',spec)
