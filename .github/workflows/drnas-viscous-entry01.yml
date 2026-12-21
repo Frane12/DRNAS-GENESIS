@@ -27,17 +27,15 @@ jobs:
       - name: Run existing GENESIS, NEMESIS and CAPTURE pipeline and replay
         run: |
           set -euo pipefail
-          python drnas.py --ns-research autonomous --out ns-existing --seconds 750 | tee integrated.json
-          python drnas.py --ns-research autonomous --out ns-existing --seconds 750 | tee replay.json
+          mkdir -p ns-existing
+          python drnas.py --ns-research autonomous --out ns-existing --seconds 750 | tee ns-existing/new.json
+          python drnas.py --ns-research autonomous --out ns-existing --seconds 750 | tee ns-existing/replay.json
           python migration/check_ns_research.py --check ns-existing
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: viscous-entry-integration
-          path: |
-            integrated.json
-            replay.json
-            ns-existing/
+          path: ns-existing/
   dns:
     name: DNS - ${{ matrix.tag }}
     runs-on: ubuntu-24.04
