@@ -1,7 +1,7 @@
-name: CAPTURE RN-CORE01 spatial refinement
+name: CAPTURE RN-CORE01 96³ half-step control
 on:
   push:
-    branches: [capture-rn-core01-refine-96]
+    branches: [capture-rn-core01-refine-96-dt2]
     paths: ['.github/workflows/drnas-rn-core-refine01.yml']
   workflow_dispatch:
 permissions:
@@ -30,7 +30,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install numpy==2.3.5 scipy==1.17.0 sympy==1.14.0
-      - name: Run RN-CORE01 with the original TG time step
+      - name: Run RN-CORE01 with the halved TG time step
         shell: bash
         run: |
           set -euo pipefail
@@ -41,6 +41,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: rn-core-tg-${{ matrix.grid }}-${{ github.event.pull_request.head.sha || github.sha }}
+          name: rn-core-tg-dt2-${{ matrix.grid }}-${{ github.event.pull_request.head.sha || github.sha }}
           path: results/
           if-no-files-found: error
