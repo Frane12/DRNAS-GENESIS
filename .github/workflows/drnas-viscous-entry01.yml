@@ -1,0 +1,106 @@
+name: DRNAS VISCOUS-ENTRY01
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/drnas-viscous-entry01.yml'
+      - 'research/navier_stokes/teorija_polja/ns_research/viscous_entry01.py'
+      - 'research/navier_stokes/teorija_polja/ns_research/VISCOUS_ENTRY01.md'
+permissions:
+  contents: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+jobs:
+  integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0 sympy==1.14.0
+      - name: Run existing GENESIS, NEMESIS and CAPTURE pipeline and replay
+        run: |
+          set -euo pipefail
+          python drnas.py --ns-research autonomous --out ns-existing --seconds 750 | tee integrated.json
+          python drnas.py --ns-research autonomous --out ns-existing --seconds 750 | tee replay.json
+          python migration/check_ns_research.py --check ns-existing
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: viscous-entry-integration
+          path: |
+            integrated.json
+            replay.json
+            ns-existing/
+  dns:
+    name: DNS - ${{ matrix.tag }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - tag: tg-32-dt
+            spec: '{"case":"tg","n":32,"steps":600,"T":1.2,"nu":"1/50","amplitude":4}'
+          - tag: tg-32-dt2
+            spec: '{"case":"tg","n":32,"steps":1200,"T":1.2,"nu":"1/50","amplitude":4}'
+          - tag: tg-48-dt
+            spec: '{"case":"tg","n":48,"steps":600,"T":1.2,"nu":"1/50","amplitude":4}'
+          - tag: mixed-32
+            spec: '{"case":"mixed","n":32,"steps":600,"T":1.2,"nu":"1/60","amplitude":4}'
+          - tag: random-17-48
+            spec: '{"case":"random","n":48,"steps":600,"T":1.2,"nu":"1/50","seed":17,"amplitude":4}'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0 sympy==1.14.0
+      - name: Run paired CAPTURE and full signed entry audit
+        env:
+          SPEC: ${{ matrix.spec }}
+        run: python research/navier_stokes/teorija_polja/ns_research/viscous_entry01.py --out result --spec "$SPEC"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: viscous-entry-dns-${{ matrix.tag }}
+          path: result/
+  exact:
+    name: Exact - ${{ matrix.tag }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {tag: 'irs22-control', case: 2, scale: '1'}
+          - {tag: 'irs22-amplified', case: 2, scale: '2'}
+          - {tag: 'stress-supercritical', case: 0, scale: '9/10'}
+          - {tag: 'stress-full', case: 0, scale: '1'}
+          - {tag: 'stress-amplified', case: 0, scale: '5/4'}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0 sympy==1.14.0
+      - name: Search and replay existing exact bridge and renewal
+        env:
+          CASE: ${{ matrix.case }}
+          SCALE: ${{ matrix.scale }}
+        run: python research/navier_stokes/teorija_polja/ns_research/viscous_entry01.py --out result --exact-case "$CASE" --scale "$SCALE"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: viscous-entry-exact-${{ matrix.tag }}
+          path: result/
