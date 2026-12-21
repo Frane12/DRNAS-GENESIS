@@ -11,6 +11,7 @@ from exact import coefficients, evaluate
 import autoflag
 import scale_budget
 import ns3d
+import rn_core
 
 def compute(path, spec):
     path.mkdir(parents=True,exist_ok=False)
@@ -46,7 +47,7 @@ def compute(path, spec):
     with (path/'native.log').open('w') as f, redirect_stdout(f):
         try:
             autoflag.load_base().run(n,nu,case,h,spec['T'],path,seed=spec.get('seed',17),
-                        amplitude=a,observer=observe,witness_d=float(d))
+                        amplitude=a,observer=observe,witness_d=float(d),rn_observer=rn_core.Observer())
         except BaseException as ex:
             error=ex
             raise
@@ -65,7 +66,9 @@ def compute(path, spec):
         out['jet_errors']={k:abs(float(a)-b) for k,(a,b) in check.items()}
         require(max(out['jet_errors'].values())<1.e-9, 't=0 jet mismatch')
     save(path/'second_solver.json',out)
-    return analyse(path)
+    result = analyse(path)
+    save(path/'rn_core.json',result['rn_core'])
+    return result
 
 def analyse(path):
     spec=read(path/'spec.json')
@@ -113,7 +116,10 @@ def analyse(path):
         max_normalized_B=max((r['B']/(r['n']**2*math.log1p(r['n'])) for r in records),default=None),
         sum_n_over_B=sum(r['weight'] for r in records) if all(r['weight'] is not None for r in records) else None,
         universal_bound='UNKNOWN')
-    return dict(case=spec['case'],n=spec['n'],steps=spec['steps'],T=spec['T'],nu=spec['nu'],
+    rn = rn_core.replay(path, rows, float(Q(str(spec['nu']))))
+    if rn and rn['status']=='REFINE':
+        warn.add('RN_WARNING')
+    return dict(rn_core=rn,case=spec['case'],n=spec['n'],steps=spec['steps'],T=spec['T'],nu=spec['nu'],
         E0=s['E0'],Z0=s['Z0'],Z_end=s['Z_end'],Z_max_factor=rho,
         omega_max=scales['omega_max'],integral_omega_sample=s['BKM_sample_integral'],
         first_t_positive_acceleration=next((r['t'] for r in rows if r['H']>1e-10 and r['Htau']>1e-10),None),
@@ -125,3 +131,4 @@ def analyse(path):
 
 if __name__=='__main__':
     print(compute(Path(sys.argv[1]),read(sys.argv[2])))
+

@@ -46,7 +46,7 @@ def record_cost(rows, factor):
                 partial_next=dict(Z_target=target,**ledger),
                 status='SAMPLED_WINDOWS_NOT_CERTIFIED')
 
-def run(n,nu,case,dt,T,out,seed=17,amplitude=1.,observer=None,witness_d=1.):
+def run(n,nu,case,dt,T,out,seed=17,amplitude=1.,observer=None,witness_d=1.,rn_observer=None):
     k=np.array(np.meshgrid(*[np.rint(np.fft.fftfreq(n,1/n))]*3,indexing='ij')); q=(k*k).sum(0); safe=np.where(q,q,1); mask=np.max(abs(k),axis=0)<n/3
     fft=lambda a: np.fft.fftn(a,axes=(-3,-2,-1),norm='forward')
     inv=lambda a: np.fft.ifftn(a,axes=(-3,-2,-1),norm='forward').real
@@ -86,7 +86,9 @@ def run(n,nu,case,dt,T,out,seed=17,amplitude=1.,observer=None,witness_d=1.):
         # Reuse the same Laplacian and signed viscosity terms in both budgets.
         lapw=inv(-q*wh)
         visc_w=2*nu*dot(lapw,sw)
-        visc_S=nu*dot(w,np.einsum('ij...,j...->i...',inv(-q*fft(S)),w))
+        lapS=inv(-q*fft(S))
+        visc_S=nu*dot(w,np.einsum('ij...,j...->i...',lapS,w))
+        if rn_observer is None: del lapS
         visc=visc_w+visc_S
         wg=grad(wh); r=np.sqrt((w*w).sum(0)); dr=np.einsum('i...,ij...->j...',w,wg)/np.maximum(r,1e-14)
         geom=nu*float(np.mean(np.maximum(0,(wg*wg).sum((0,1))-(dr*dr).sum(0))))
@@ -190,6 +192,9 @@ def run(n,nu,case,dt,T,out,seed=17,amplitude=1.,observer=None,witness_d=1.):
         row['Ddot_shell_error']=abs(Dd-sum(row[f'Ddot{lo}'] for lo in (0,2,4,8)))
         if observer is not None:
             observer(row, a, u, w, sw, lapw, k, mask, q, dt, nu)
+        if rn_observer is not None:
+            rn_observer(row, S, sd_pr, lapS, w, sw, lapw, fluct, nu, u, wd, sd, k)
+            del lapS
         rows.append(row)
         if i<steps:
             b=rhs(a+dt*R/2); c=rhs(a+dt*b/2); d=rhs(a+dt*c); a=proj(a+dt*(R+2*b+2*c+d)/6)
@@ -339,3 +344,4 @@ def run(n,nu,case,dt,T,out,seed=17,amplitude=1.,observer=None,witness_d=1.):
 if __name__=='__main__':
     p=argparse.ArgumentParser(); p.add_argument('--n',type=int,default=24); p.add_argument('--nu',type=float,default=.02); p.add_argument('--case',choices=['tg','random','beltrami','shear','mixed','recovery'],default='tg'); p.add_argument('--seed',type=int,default=17); p.add_argument('--dt',type=float,default=.01); p.add_argument('--T',type=float,default=.5); p.add_argument('--out',type=Path,default=Path('capture-out')); p.add_argument('--amplitude',type=float,default=1.); a=p.parse_args(); assert a.n>=12 and a.nu>0 and a.dt>0 and a.T>=a.dt
     run(a.n,a.nu,a.case,a.dt,a.T,a.out,a.seed,a.amplitude)
+

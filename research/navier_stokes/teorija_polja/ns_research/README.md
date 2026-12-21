@@ -2,6 +2,8 @@
 
 Ovaj istraživački modul povezuje DRNAS CORE, DRNAS SAT, GENESIS, NEMESIS i CAPTURE na periodičkom torusu T³ bez vanjske sile. Domena je [0, 2π)³, integrali su prostorni srednjaci. Opći rezultat ostaje OPEN. Za ℝ³ ostaje UNKNOWN. Nema prijenosa u dokaznu memoriju.
 
+[CAPTURE RN-CORE01](RN_CORE.md) prati potpisani izvor u jezgrama vrtloga, izmjenu kroz njihovu pomičnu granicu i cijenu svakog prvog udvostručenja enstrofije.
+
 ## Pokretanje iz korijena
 
 Na Linuxu s Pythonom 3.12, g++ s C++20, Bashom i razvojnim datotekama za OpenSSL koristi NumPy, SciPy i SymPy iz runtime/requirements.txt. Naredbe su samostalne. Pri prvom pozivu CORE se kompilira u zasebnoj mapi. Stroj ne mijenja runtime.
@@ -36,3 +38,4 @@ python3 research/navier_stokes/teorija_polja/ns_research/engine/stroj.py search 
 Testovi i search koriste vlastiti CLI izdvojene jezgre. Primjeri s putanjama example/ u matematičkim bilješkama odnose se na sadržaj mape campaign. Adaptivna pretraga iz prethodne naredbe reproducira dopunske pokušaje. Mape s izvršnim datotekama i svim putanjama ne prate se u Gitu. Ugrađene su samo potrebne istraživačke jezgre, uz CNF_ONLY=1. Izvorni CORE i manifesti središnje instalacije ostaju nepromijenjeni.
 
 Sljedeća otvorena obveza je gornja ograda potpisanog kumulativnog doprinosa G na prvim udvostručenjima jedne putanje. Upozorenje o repu spektra ima prednost nad tumačenjem slabo razlučenog pokusa.
+

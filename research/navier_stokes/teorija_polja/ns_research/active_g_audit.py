@@ -181,6 +181,12 @@ def one(folder):
     report["native_enstrophy_error"]=native["Z_error"]
     report["native_projected_Pdot_relative"]=native["projected_Pdot_relative"]
     report["status"]="REFINE" if (scales["warning_samples"] or report["relative_identity_error"]>1e-3) else "SAMPLED_ONLY"
+    if any(k.startswith("rn") for row in rows for k in row):
+        sys.path.insert(0,str(Path(__file__).resolve().parent/"engine"))
+        import rn_core
+        report["rn_core"]=rn_core.replay(folder,rows,float(Fraction(str(spec["nu"]))))
+        if report["rn_core"]["status"]=="REFINE":
+            report["status"]="REFINE"
     return report,trace
 
 def selftest():
@@ -237,6 +243,10 @@ def main():
             writer=csv.DictWriter(f,fieldnames=list(trace[0]))
             writer.writeheader(); writer.writerows(trace)
         print("ACTIVE_G_RESULT",tag,json.dumps({k:report[k] for k in ("K_max","J_plus","signed_G_active","reactivations","relative_identity_error","max_tail","status")}),flush=True)
+        if "rn_core" in report:
+            rn = report["rn_core"]
+            print("RN_CORE_RESULT",tag,rn["status"],"flags",rn["flags"],
+                  "rho",[r["rho"] for r in rn["records"]],flush=True)
         if "pressure_viscosity_alignment" in report:
             print("PRESSURE_VISC_RESULT",tag,json.dumps(dict(
                 signed_components=report["signed_components"],
@@ -246,3 +256,4 @@ def main():
 
 if __name__=="__main__":
     main()
+
