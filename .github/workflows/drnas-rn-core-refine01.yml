@@ -1,9 +1,7 @@
 name: CAPTURE RN-CORE01 spatial refinement
 on:
   push:
-    branches: [capture-rn-core01-refine-48-64]
-  pull_request:
-    branches: [capture-rn-core01]
+    branches: [capture-rn-core01-refine-96]
     paths: ['.github/workflows/drnas-rn-core-refine01.yml']
   workflow_dispatch:
 permissions:
@@ -12,11 +10,11 @@ jobs:
   refine:
     name: Taylor-Green ${{ matrix.grid }}^3
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
-        grid: [48, 64]
+        grid: [96]
     env:
       OPENBLAS_NUM_THREADS: '1'
       OMP_NUM_THREADS: '1'
