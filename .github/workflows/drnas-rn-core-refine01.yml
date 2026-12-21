@@ -1,0 +1,48 @@
+name: CAPTURE RN-CORE01 spatial refinement
+on:
+  push:
+    branches: [capture-rn-core01-refine-48-64]
+  pull_request:
+    branches: [capture-rn-core01]
+    paths: ['.github/workflows/drnas-rn-core-refine01.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  refine:
+    name: Taylor-Green ${{ matrix.grid }}^3
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        grid: [48, 64]
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      GRID: ${{ matrix.grid }}
+      NS: research/navier_stokes/teorija_polja/ns_research
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0 sympy==1.14.0
+      - name: Run RN-CORE01 with the original TG time step
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir results
+          git rev-parse HEAD | tee results/head.txt
+          python "$NS/test_rn_core.py" -v
+          python -u "$NS/rn_refine.py" "$GRID" results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rn-core-tg-${{ matrix.grid }}-${{ github.event.pull_request.head.sha || github.sha }}
+          path: results/
+          if-no-files-found: error

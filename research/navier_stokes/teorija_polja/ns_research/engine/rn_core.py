@@ -69,7 +69,8 @@ def fields(row, S, Hminus, lapS, w, sw, lapw, fluct, nu, u, wd, sd, k, last):
     grid_residual = storage_rate - material + flux_out
     parts.update(signed=signed, positive=np.maximum(signed, 0.),
                  negative=np.maximum(-signed, 0.), omega_form=omega,
-                 material=material, flux_out=flux_out,
+                 material=material, material_abs=np.abs(material),
+                 balance_abs=np.abs(material+0.5*a*a*w2), flux_out=flux_out,
                  grid_residual=grid_residual, storage_rate=storage_rate)
     labels = np.zeros_like(w2, dtype=np.uint8)
     motion = {}
