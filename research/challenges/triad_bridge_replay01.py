@@ -40,4 +40,4 @@ try:
 finally:
     h.triad_constants=original
     h.triad_parameters.cache_clear()
-print(json.dumps(dict(status="CONDITIONAL_COMPARISON_ONLY",scale=str(scale),baseline=baseline,trial=trial,scope="candidate mixed inequality and normalization not independently verified; trial is not a certificate; no main core changes"),flush=True))
+print(json.dumps(dict(status="CONDITIONAL_COMPARISON_ONLY",scale=str(scale),baseline=baseline,trial=trial,scope="candidate mixed inequality and normalization not independently verified; trial is not a certificate; no main core changes")),flush=True)
