@@ -1,0 +1,72 @@
+name: DRNAS MUTUAL-BRAKE21
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/drnas-mutual-brake21.yml'
+      - 'research/navier_stokes/teorija_polja/evidence/MUTUAL-BRAKE21/replay.py'
+permissions:
+  contents: read
+jobs:
+  common-initial:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      ROOT: research/navier_stokes/teorija_polja
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0 sympy==1.14.0
+      - run: python "$ROOT/evidence/MUTUAL-BRAKE21/replay.py" --engine "$ROOT/ns_research/engine/vendor/capture08" --out preflight
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mutual21-initial
+          path: preflight/
+  trajectory:
+    needs: common-initial
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {n: 32, tag: rnd32, steps: 1200, stride: 1}
+          - {n: 48, tag: rnd48, steps: 1200, stride: 1}
+          - {n: 64, tag: rnd64, steps: 1200, stride: 1}
+          - {n: 64, tag: rnd64-dt2, steps: 2400, stride: 2}
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      ROOT: research/navier_stokes/teorija_polja
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0 sympy==1.14.0
+      - name: Evolve matched seed42 and retain partial native streams
+        run: |
+          mkdir -p result
+          set +e
+          timeout --signal=INT --kill-after=90s 315m python "$ROOT/ns_research/active_g_audit.py" --selftest --spec '{"case":"random","n":${{ matrix.n }},"steps":${{ matrix.steps }},"T":3,"nu":"1/40","amplitude":1,"seed":42}' --root result/dns --out result/active
+          status=$?
+          echo "$status" > result/solver-status.txt
+          exit "$status"
+      - name: Replay same-sign intervals on full or surviving prefix
+        if: always()
+        run: |
+          if [ -s result/dns/stream.jsonl ]; then
+            python "$ROOT/evidence/MUTUAL-BRAKE21/replay.py" --dns result/dns --stride "${{ matrix.stride }}" --out result/mutual
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mutual21-${{ matrix.tag }}
+          path: result/
