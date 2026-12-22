@@ -1,0 +1,60 @@
+name: DRNAS BRAKE-HANDOVER29
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/drnas-brake-handover29.yml'
+      - 'research/navier_stokes/teorija_polja/evidence/BRAKE-HANDOVER29/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0 sympy==1.14.0
+      - run: python research/navier_stokes/teorija_polja/evidence/BRAKE-HANDOVER29/check_handover29.py && python research/navier_stokes/teorija_polja/evidence/BRAKE-HANDOVER29/run.py --lane smoke --out smoke
+  handover:
+    needs: exact
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [mix64, mix64dt2, mix96]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0 sympy==1.14.0
+      - run: python research/navier_stokes/teorija_polja/evidence/BRAKE-HANDOVER29/run.py --lane ${{ matrix.lane }} --out result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: handover-${{ matrix.lane }}
+          path: result/
+  matched:
+    needs: handover
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: handover-*
+          path: lanes
+      - run: python research/navier_stokes/teorija_polja/evidence/BRAKE-HANDOVER29/compare.py lanes > matched.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: matched-summary
+          path: matched.json
