@@ -1,0 +1,26 @@
+name: DRNAS SHELL-DYNAMICS01
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'research/challenges/shell_dynamics01.py'
+      - '.github/workflows/shell-dynamics01.yml'
+permissions:
+  contents: read
+jobs:
+  shell:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        scale: ['3/4','1','2']
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -o pipefail
+          python3 research/challenges/shell_dynamics01.py "${{ matrix.scale }}" | tee shells.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shells-${{ strategy.job-index }}
+          path: shells.json
