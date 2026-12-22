@@ -1,0 +1,80 @@
+name: DRNAS TRANSIENT-CAPTURE20
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/drnas-transient-capture20.yml'
+      - 'research/navier_stokes/teorija_polja/evidence/TRANSIENT-CAPTURE20/replay.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  continuation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {tag: tg64, steps: 1200, stride: 1}
+          - {tag: tg64-dt2, steps: 2400, stride: 2}
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      GH_TOKEN: ${{ github.token }}
+      ROOT: research/navier_stokes/teorija_polja
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0 sympy==1.14.0
+      - run: |
+          mkdir -p result
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17551815994/zip" > old-tg64.zip
+          echo "2ee19acaf35cbdc6e41d0901a19bb4c3e98a0c7e139629c67634c4e3512a0a79  old-tg64.zip" | sha256sum -c
+      - name: Extend canonical TG64, preserve streams even on timeout
+        run: |
+          set +e
+          timeout --signal=INT --kill-after=90s 315m python "$ROOT/ns_research/active_g_audit.py" --selftest --spec '{"case":"tg","n":64,"steps":${{ matrix.steps }},"T":3,"nu":"1/100","amplitude":2}' --root result/dns --out result/active
+          status=$?
+          echo "$status" > result/solver-status.txt
+          exit "$status"
+      - name: Replay full or surviving prefix at matched cadence
+        if: always()
+        run: |
+          if [ -s result/dns/stream.jsonl ] && [ -s old-tg64.zip ]; then
+            python "$ROOT/evidence/TRANSIENT-CAPTURE20/replay.py" --dns result/dns --reference old-tg64.zip --stride "${{ matrix.stride }}" --out result/transient
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: transient20-${{ matrix.tag }}
+          path: result/
+  archaeology:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ROOT: research/navier_stokes/teorija_polja
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: SHA-pinned archived random and recovery replays (no DNS)
+        run: |
+          for ref in random17_64:17550953270 random2008:17550876930 recovery:17549139889; do
+            name="${ref%:*}"; id="${ref#*:}"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$name.zip"
+          done
+          python "$ROOT/evidence/TRANSIENT-CAPTURE20/replay.py" --out result --archive random17_64=random17_64.zip --archive random2008=random2008.zip --archive recovery=recovery.zip
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: transient20-archives
+          path: result/
