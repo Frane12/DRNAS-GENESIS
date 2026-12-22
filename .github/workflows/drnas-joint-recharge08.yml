@@ -1,0 +1,61 @@
+name: DRNAS JOINT-RECHARGE08
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/drnas-joint-recharge08.yml'
+      - 'research/navier_stokes/teorija_polja/ns_research/joint_recharge08.py'
+      - 'research/navier_stokes/teorija_polja/ns_research/JOINT_RECHARGE08.md'
+permissions:
+  contents: read
+  actions: read
+env:
+  SCRIPT: research/navier_stokes/teorija_polja/ns_research/joint_recharge08.py
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python "$SCRIPT" --selftest
+      - uses: actions/download-artifact@v4
+        with:
+          name: storage-exact
+          run-id: 51009549360
+          github-token: ${{ github.token }}
+          path: catalog
+      - run: python "$SCRIPT" --catalog catalog/exact-storage.json --out result
+      - uses: actions/upload-artifact@v4
+        with:
+          name: joint-exact
+          path: result
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        tag: [mix-48, mix-48-dt2, mix-64]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: moment-${{ matrix.tag }}
+          run-id: 51012972864
+          github-token: ${{ github.token }}
+          path: moment
+      - uses: actions/download-artifact@v4
+        with:
+          name: coupled-${{ matrix.tag }}
+          run-id: 51018131496
+          github-token: ${{ github.token }}
+          path: coupled
+      - run: python "$SCRIPT" --moment moment --coupled coupled --out result
+      - uses: actions/upload-artifact@v4
+        with:
+          name: joint-${{ matrix.tag }}
+          path: result
