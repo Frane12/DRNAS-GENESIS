@@ -1,0 +1,64 @@
+name: DRNAS COMPOSITE-COUPLED05
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Existing MOMENT04 artifact to replay
+        default: all
+        type: choice
+        options: [all, mix-48, mix-48-dt2, mix-64]
+  pull_request:
+    paths:
+      - '.github/workflows/drnas-composite-coupled05.yml'
+      - 'research/navier_stokes/teorija_polja/ns_research/composite_coupled05.py'
+      - 'research/navier_stokes/teorija_polja/ns_research/COMPOSITE_COUPLED05.md'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    strategy:
+      fail-fast: false
+      matrix:
+        target: ${{ fromJSON(inputs.target == 'mix-48' && '["mix-48"]' || inputs.target == 'mix-48-dt2' && '["mix-48-dt2"]' || inputs.target == 'mix-64' && '["mix-64"]' || '["mix-48","mix-48-dt2","mix-64"]') }}
+    env:
+      TARGET: ${{ matrix.target }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python research/navier_stokes/teorija_polja/ns_research/composite_coupled05.py --selftest
+      - name: Wait only for pinned existing MOMENT04 artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 60); do
+            if gh api "repos/$GITHUB_REPOSITORY/actions/runs/51012972864/artifacts?per_page=100" --jq '.artifacts[] | select(.expired==false) | .name' | grep -Fxq "moment-$TARGET"; then
+              exit 0
+            fi
+            state=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/51012972864" --jq '.status')
+            if [ "$state" = completed ]; then
+              echo "Required MOMENT04 archive missing after upstream completion: $TARGET" >&2
+              exit 1
+            fi
+            sleep 60
+          done
+          echo "Timeout waiting for existing archive: $TARGET" >&2
+          exit 1
+      - uses: actions/download-artifact@v4
+        with:
+          name: moment-${{ env.TARGET }}
+          run-id: 51012972864
+          github-token: ${{ github.token }}
+          path: moment
+      - run: python research/navier_stokes/teorija_polja/ns_research/composite_coupled05.py --previous moment --out result
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coupled-${{ env.TARGET }}
+          path: result
