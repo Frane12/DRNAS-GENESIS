@@ -1,0 +1,134 @@
+name: DRNAS COMPOSITE-STORAGE02
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/drnas-composite-storage02.yml'
+      - 'research/navier_stokes/teorija_polja/ns_research/composite_storage02.py'
+      - 'research/navier_stokes/teorija_polja/ns_research/COMPOSITE_STORAGE02.md'
+permissions:
+  contents: read
+  actions: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+  MPLBACKEND: Agg
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0 sympy==1.14.0 matplotlib==3.10.8
+      - run: python research/navier_stokes/teorija_polja/ns_research/composite_storage02.py --out result --exact
+      - uses: actions/download-artifact@v4
+        with:
+          name: composite-exact
+          run-id: 51007672151
+          github-token: ${{ github.token }}
+          path: result/composite-exact
+      - uses: actions/download-artifact@v4
+        with:
+          name: riccati-integration
+          run-id: 50997707401
+          github-token: ${{ github.token }}
+          path: ns-existing
+      - run: python migration/check_ns_research.py --check ns-existing
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: storage-exact
+          path: result/
+  mobile:
+    name: Mobile pair (no variance reconstruction)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0 sympy==1.14.0 matplotlib==3.10.8
+      - uses: actions/download-artifact@v4
+        with:
+          name: composite-mobile-pair
+          run-id: 51007672151
+          github-token: ${{ github.token }}
+          path: previous
+      - run: python research/navier_stokes/teorija_polja/ns_research/composite_storage02.py --out result --mobile previous
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: storage-mobile-pair
+          path: result/
+  replay:
+    name: Storage - ${{ matrix.tag }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - tag: TG-32-dt2
+            run: 50997707401
+            artifact: riccati-dns-tg-32-dt2
+            directory: previous/capture
+          - tag: TG-48
+            run: 50997707401
+            artifact: riccati-dns-tg-48-dt
+            directory: previous/capture
+          - tag: TG-64
+            run: 50997707401
+            artifact: riccati-dns-tg-64-dt
+            directory: previous/capture
+          - tag: MIX-48
+            run: 51000971393
+            artifact: wave-dns-mix-48
+            directory: previous
+          - tag: MIX-48-dt2
+            run: 51000971393
+            artifact: wave-dns-mix-48-dt2
+            directory: previous
+          - tag: EXTREME-MIX-48
+            run: 51000971393
+            artifact: wave-dns-extreme-48
+            directory: previous
+          - tag: RANDOM-19
+            run: 51000971393
+            artifact: wave-dns-stress-random-19
+            directory: previous
+          - tag: RANDOM-51
+            run: 51000971393
+            artifact: wave-dns-stress-random-51
+            directory: previous
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0 sympy==1.14.0 matplotlib==3.10.8
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          run-id: ${{ matrix.run }}
+          github-token: ${{ github.token }}
+          path: previous
+      - env:
+          DIRECTORY: ${{ matrix.directory }}
+          SOURCE: ${{ matrix.artifact }}
+        run: python research/navier_stokes/teorija_polja/ns_research/composite_storage02.py --out result --previous "$DIRECTORY" --source "$SOURCE"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: storage-${{ matrix.tag }}
+          path: result/
