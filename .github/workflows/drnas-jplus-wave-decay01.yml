@@ -1,0 +1,117 @@
+name: DRNAS JPLUS-WAVE-DECAY01
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/drnas-jplus-wave-decay01.yml'
+      - 'research/navier_stokes/teorija_polja/ns_research/jplus_wave_decay01.py'
+      - 'research/navier_stokes/teorija_polja/ns_research/JPLUS_WAVE_DECAY01.md'
+permissions:
+  contents: read
+  actions: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+  MPLBACKEND: Agg
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0 sympy==1.14.0 matplotlib==3.10.8
+      - uses: actions/checkout@v4
+        with:
+          ref: 883ac3bdcf4e027b2fa5c9a58c80fcffb4df9e98
+          path: shell-source
+          persist-credentials: false
+      - run: python research/navier_stokes/teorija_polja/ns_research/jplus_wave_decay01.py --out result --exact --shell-source shell-source/research/challenges/shell_invariant03.py
+      - uses: actions/download-artifact@v4
+        with:
+          name: riccati-integration
+          run-id: 50997707401
+          github-token: ${{ github.token }}
+          path: ns-existing
+      - run: python migration/check_ns_research.py --check ns-existing
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wave-exact
+          path: result/
+  replay:
+    name: Replay - ${{ matrix.tag }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        tag: [mixed-32,mixed-extreme-48]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0 sympy==1.14.0 matplotlib==3.10.8
+      - uses: actions/download-artifact@v4
+        with:
+          name: riccati-dns-${{ matrix.tag }}
+          run-id: 50997707401
+          github-token: ${{ github.token }}
+          path: previous
+      - run: python research/navier_stokes/teorija_polja/ns_research/jplus_wave_decay01.py --out result --replay-capture previous/capture
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wave-replay-${{ matrix.tag }}
+          path: result/
+  dns:
+    name: DNS - ${{ matrix.tag }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - tag: mix-48
+            spec: '{"case":"mixed","n":48,"steps":1500,"T":3,"nu":"1/60","amplitude":4}'
+          - tag: mix-64
+            spec: '{"case":"mixed","n":64,"steps":1500,"T":3,"nu":"1/60","amplitude":4}'
+          - tag: mix-96
+            spec: '{"case":"mixed","n":96,"steps":1500,"T":3,"nu":"1/60","amplitude":4}'
+          - tag: mix-48-dt2
+            spec: '{"case":"mixed","n":48,"steps":3000,"T":3,"nu":"1/60","amplitude":4}'
+          - tag: extreme-48
+            spec: '{"case":"mixed","n":48,"steps":3750,"T":3,"nu":"1/80","amplitude":8}'
+          - tag: extreme-64
+            spec: '{"case":"mixed","n":64,"steps":3750,"T":3,"nu":"1/80","amplitude":8}'
+          - tag: extreme-96
+            spec: '{"case":"mixed","n":96,"steps":3750,"T":3,"nu":"1/80","amplitude":8}'
+          - tag: extreme-48-dt2
+            spec: '{"case":"mixed","n":48,"steps":7500,"T":3,"nu":"1/80","amplitude":8}'
+          - tag: stress-random-19
+            spec: '{"case":"random","n":48,"steps":2000,"T":2,"nu":"1/80","amplitude":8,"seed":19}'
+          - tag: stress-random-51
+            spec: '{"case":"random","n":48,"steps":2000,"T":2,"nu":"1/80","amplitude":8,"seed":51}'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0 sympy==1.14.0 matplotlib==3.10.8
+      - env:
+          SPEC: ${{ matrix.spec }}
+        run: python research/navier_stokes/teorija_polja/ns_research/jplus_wave_decay01.py --out result --spec "$SPEC"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wave-dns-${{ matrix.tag }}
+          path: result/
