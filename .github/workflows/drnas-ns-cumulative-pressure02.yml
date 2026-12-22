@@ -1,0 +1,29 @@
+name: DRNAS NS CUMULATIVE-PRESSURE02
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/drnas-ns-cumulative-pressure02.yml'
+      - 'research/navier_stokes/teorija_polja/evidence/NS-CUMULATIVE-PRESSURE02/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 sympy==1.14.0
+      - run: CNF_ONLY=1 bash research/navier_stokes/teorija_polja/ns_research/engine/vendor/core/build.sh
+      - name: Exact reflected pressure–viscosity and signed adverse controls
+        run: python research/navier_stokes/teorija_polja/evidence/NS-CUMULATIVE-PRESSURE02/run.py --engine research/navier_stokes/teorija_polja/ns_research/engine --out result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cumulative-pressure02-exact
+          path: result/
