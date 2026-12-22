@@ -1,0 +1,49 @@
+name: DRNAS BRAKE-REFINE15
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/drnas-brake-refine15.yml'
+      - 'research/navier_stokes/teorija_polja/ns_research/brake_refine15.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  trajectory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {tag: tg96, n: 96, dt: 0.0004, factor: 1, samples: 432, padding: 0, stride: 2}
+          - {tag: tg96-dt2, n: 96, dt: 0.0004, factor: 0.5, samples: 432, padding: 0, stride: 2}
+          - {tag: tg128, n: 128, dt: 0.0004, factor: 1, samples: 432, padding: 4, stride: 2}
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      N: ${{ matrix.n }}
+      RE: '960'
+      FAMILY: taylor-green
+      SEED: '17'
+      PROTOCOL: direct
+      TAU_END: '18'
+      DT_SCALE: '1'
+      SAMPLES: '288'
+      ROOT: research/navier_stokes/teorija_polja
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - run: python "$ROOT/ns_research/test_viscous_response12.py"
+      - run: python "$ROOT/ns_research/physical_brake13_report.py"
+      - run: python "$ROOT/ns_research/brake_refine15.py" --engine "$ROOT/evidence/CORE-CHECKPOINT37/fixed_checkpoint_audit.py" --out temporal12 --samples "${{ matrix.samples }}" --max-dt "${{ matrix.dt }}" --dt-factor "${{ matrix.factor }}" --output-stride "${{ matrix.stride }}" --extra-pad "${{ matrix.padding }}"
+      - run: python "$ROOT/ns_research/physical_brake13_report.py" --csv temporal12/local-temporal.csv --out temporal12/physical-brake-response.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: brake-refine15-${{ matrix.tag }}
+          path: temporal12/
