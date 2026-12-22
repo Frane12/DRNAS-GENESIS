@@ -1,0 +1,35 @@
+name: DRNAS NS CONTINUUM CERTIFICATE01
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/drnas-ns-continuum-certificate01.yml'
+      - 'research/navier_stokes/teorija_polja/evidence/NS-CONTINUUM-CERTIFICATE01/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.5.5 scipy==1.18.1 sympy==1.14.0 cvxpy==1.7.5 clarabel==0.11.1
+      - run: CNF_ONLY=1 bash research/navier_stokes/teorija_polja/ns_research/engine/vendor/core/build.sh
+      - name: Exploratory SDP and exact rational, shell, CORE, NEMESIS replay
+        run: python research/navier_stokes/teorija_polja/evidence/NS-CONTINUUM-CERTIFICATE01/run.py --engine research/navier_stokes/teorija_polja/ns_research/engine --capture-fixture research/navier_stokes/teorija_polja/evidence/NS-CONTINUUM-CERTIFICATE01/capture-fixture.json --out result
+      - name: Reuse signed CAPTURE B-decomposition audit selftest
+        run: |
+          set -o pipefail
+          python research/navier_stokes/teorija_polja/ns_research/active_g_audit.py --selftest | tee result/active-B-decomposition.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: continuum-certificate01-exact
+          path: result/

@@ -1,0 +1,144 @@
+{
+  "scope": "FINITE THEOREMS AND EXACT PDE IDENTITIES; NO UNIFORM FULL-PDE BOUND",
+  "arbitrary_data_continuum": "UNKNOWN",
+  "phase_sdp": {
+    "solver": "CLARABEL",
+    "cvxpy": "1.7.5",
+    "status": "optimal",
+    "floated_gamma": 0.10546874996535643,
+    "floated_gram": [
+      [
+        0.10546874996575165,
+        3.1084737346074424e-13,
+        -0.1875015731686049
+      ],
+      [
+        3.1084737346074424e-13,
+        0.37500314633757004,
+        -0.4999999999998534
+      ],
+      [
+        -0.1875015731686049,
+        -0.4999999999998534,
+        1.0000000000001186
+      ]
+    ],
+    "floated_eigenvalues": [
+      -2.96407861072728e-11,
+      0.18069766576410817,
+      1.2997742305689726
+    ],
+    "exact_rational": {
+      "gamma": "27/256",
+      "matrix": [
+        [
+          "27/256",
+          "0",
+          "-3/16"
+        ],
+        [
+          "0",
+          "3/8",
+          "-1/2"
+        ],
+        [
+          "-3/16",
+          "-1/2",
+          "1"
+        ]
+      ],
+      "rank": 2
+    }
+  },
+  "shell": {
+    "adjacent_abstract_ledger_symbolic_identity": "PASS",
+    "finite_prefix": "-221",
+    "finite_interior": "-92",
+    "omit_out_boundary": "227",
+    "capped_minus_sharp_sample": "4/3",
+    "nonlocal_periodic_seed_formula_replay": [
+      {
+        "K": 1,
+        "low": "-105/4",
+        "high": "105/4",
+        "P": "105/4"
+      },
+      {
+        "K": 2,
+        "low": "-105/4",
+        "high": "105/4",
+        "P": "105"
+      },
+      {
+        "K": 8,
+        "low": "-105/4",
+        "high": "105/4",
+        "P": "1680"
+      },
+      {
+        "K": 64,
+        "low": "-105/4",
+        "high": "105/4",
+        "P": "107520"
+      },
+      {
+        "K": 65536,
+        "low": "-105/4",
+        "high": "105/4",
+        "P": "112742891520"
+      }
+    ]
+  },
+  "capture": {
+    "scope": "archived CAPTURE10 finite cutoff field diagnostics, no uniform tail estimate",
+    "source_sha256": "43acb1501f8072570340a5d2e8e1def91f7c83a18ac635219ca06c7454c62b8b",
+    "rows": [
+      {
+        "t": 0,
+        "signed_transfer": "-12991854273550513/2500000000000000000000000000000000000000000000000",
+        "terminal_outflux": "-2598803505985407/10000000000000000000000000000000000000000000000000"
+      },
+      {
+        "t": 1.98,
+        "signed_transfer": "493219606605768281/25000000000000000",
+        "terminal_outflux": "8855493051728977/50000000000000000"
+      },
+      {
+        "t": 2.18,
+        "signed_transfer": "675551448126579/78125000000000",
+        "terminal_outflux": "1455097912327833/5000000000000000"
+      },
+      {
+        "t": 3,
+        "signed_transfer": "2621698055562247/6250000000000000",
+        "terminal_outflux": "4694523053235701/50000000000000000"
+      }
+    ]
+  },
+  "orchestra": {
+    "genesis": "exact source-replayed finite shell elimination including both boundaries",
+    "nemesis": {
+      "task_sha256": "9a42a7cdd94f1eb2361a3147cabbc2568604c25d6ef13bf4191bd5f9fb67f6e1",
+      "status": "CERTIFIED_COUNTEREXAMPLE",
+      "proof": {
+        "op": "witness",
+        "point": [
+          "3/4"
+        ]
+      }
+    },
+    "nhc": "PASS",
+    "CORE_NS_SAT": [
+      {
+        "case": "phase_wrong_cap",
+        "core": "SAT",
+        "ns_sat": "SAT_VERIFIED"
+      },
+      {
+        "case": "phase_exact_cap_violation",
+        "core": "UNSAT",
+        "ns_sat": "EXHAUSTED_NO_MODEL"
+      }
+    ]
+  }
+}
