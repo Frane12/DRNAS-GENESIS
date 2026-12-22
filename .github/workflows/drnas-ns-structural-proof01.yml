@@ -1,0 +1,37 @@
+name: DRNAS NS STRUCTURAL PROOF01
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/drnas-ns-structural-proof01.yml'
+      - 'research/navier_stokes/teorija_polja/evidence/NS-STRUCTURAL-PROOF01/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install sympy==1.14.0
+      - name: Build existing vendored CORE and thin weighted reconstructor entry point
+        run: |
+          CNF_ONLY=1 bash research/navier_stokes/teorija_polja/ns_research/engine/vendor/core/build.sh
+          g++ -std=c++20 -O2 -I research/navier_stokes/teorija_polja/ns_research/engine/vendor/core/vendor/structural/src research/navier_stokes/teorija_polja/evidence/NS-STRUCTURAL-PROOF01/native.cpp -o reconstruct
+      - name: Run exact structural outer-relaxation gates
+        run: python research/navier_stokes/teorija_polja/evidence/NS-STRUCTURAL-PROOF01/run.py --engine research/navier_stokes/teorija_polja/ns_research/engine --reconstructor ./reconstruct --out result
+      - name: Reuse existing CAPTURE and signed B-decomposition tests (no DNS)
+        run: |
+          set -o pipefail
+          python research/navier_stokes/teorija_polja/ns_research/active_g_audit.py --selftest | tee result/active-B-decomposition.log
+          python research/navier_stokes/teorija_polja/ns_research/engine/vendor/capture08/autoflag.py --selftest --out result/capture08 | tee result/capture08.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: structural-proof01-exact
+          path: result/
