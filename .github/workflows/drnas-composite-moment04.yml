@@ -1,0 +1,67 @@
+name: DRNAS COMPOSITE-MOMENT04
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/drnas-composite-moment04.yml'
+      - 'research/navier_stokes/teorija_polja/ns_research/composite_moment04.py'
+      - 'research/navier_stokes/teorija_polja/ns_research/COMPOSITE_MOMENT04.md'
+permissions:
+  contents: read
+  actions: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: storage-exact
+          run-id: 51009549360
+          github-token: ${{ github.token }}
+          path: previous
+      - run: python research/navier_stokes/teorija_polja/ns_research/composite_moment04.py --out result --catalog previous/exact-storage.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: moment-exact
+          path: result
+  matched:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - tag: mix-48
+            spec: '{"case":"mixed","n":48,"steps":1500,"T":3,"nu":"1/60","amplitude":4}'
+          - tag: mix-48-dt2
+            spec: '{"case":"mixed","n":48,"steps":3000,"T":3,"nu":"1/60","amplitude":4}'
+          - tag: mix-64
+            spec: '{"case":"mixed","n":64,"steps":1500,"T":3,"nu":"1/60","amplitude":4}'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - env:
+          SPEC: ${{ matrix.spec }}
+        run: python research/navier_stokes/teorija_polja/ns_research/composite_moment04.py --out result --spec "$SPEC"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: moment-${{ matrix.tag }}
+          path: result/
