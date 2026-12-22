@@ -1,0 +1,60 @@
+name: DRNAS LOCAL-NONLOCAL FEEDBACK10
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/drnas-local-nonlocal-feedback10.yml'
+      - 'research/navier_stokes/teorija_polja/ns_research/local_nonlocal_feedback10.py'
+      - 'research/navier_stokes/teorija_polja/ns_research/LOCAL_NONLOCAL_FEEDBACK10.md'
+permissions:
+  contents: read
+  actions: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  SCRIPT: research/navier_stokes/teorija_polja/ns_research/local_nonlocal_feedback10.py
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python -m pip install numpy==2.3.5
+      - run: python "$SCRIPT" --selftest
+      - uses: actions/download-artifact@v4
+        with:
+          name: storage-exact
+          run-id: 51009549360
+          github-token: ${{ github.token }}
+          path: catalog
+      - run: python "$SCRIPT" --catalog catalog/exact-storage.json --out result
+      - uses: actions/upload-artifact@v4
+        with:
+          name: feedback-exact
+          path: result
+  checkpoints:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python -m pip install numpy==2.3.5
+      - uses: actions/download-artifact@v4
+        with:
+          name: checkpoint37-recover96-fields
+          run-id: 49753901034
+          github-token: ${{ github.token }}
+          path: states
+      - uses: actions/download-artifact@v4
+        with:
+          name: checkpoint37-recover96-audit
+          run-id: 49753901034
+          github-token: ${{ github.token }}
+          path: meta
+      - run: python "$SCRIPT" --fields states/fourier-checkpoints.npz --meta meta/checkpoint-audit.json --out result
+      - uses: actions/upload-artifact@v4
+        with:
+          name: feedback-tg96-checkpoints
+          path: result
