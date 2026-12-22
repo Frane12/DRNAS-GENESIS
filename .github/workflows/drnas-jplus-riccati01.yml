@@ -1,0 +1,103 @@
+name: DRNAS JPLUS-RICCATI01
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/drnas-jplus-riccati01.yml'
+      - 'research/navier_stokes/teorija_polja/ns_research/jplus_riccati01.py'
+      - 'research/navier_stokes/teorija_polja/ns_research/JPLUS_RICCATI01.md'
+permissions:
+  contents: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0 sympy==1.14.0
+      - uses: actions/checkout@v4
+        with:
+          ref: 00390c72f1f399bdfe318107892175ded0382cea
+          path: alpoge-source
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          python research/navier_stokes/teorija_polja/ns_research/jplus_riccati01.py --out result --exact
+          python alpoge-source/research/challenges/alpoge_audit01.py > result/alpoge-audit01.json
+          python -c "import json; a=json.load(open('result/alpoge-audit01.json')); assert all(c['status']=='SCALING_COMPATIBLE' for c in a['cases']); print(a['conclusion'])"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: riccati-exact
+          path: result/
+  integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0 sympy==1.14.0
+      - run: |
+          set -euo pipefail
+          mkdir ns-existing
+          python drnas.py --ns-research autonomous --out ns-existing --seconds 750 | tee ns-existing/new.json
+          python drnas.py --ns-research autonomous --out ns-existing --seconds 750 | tee ns-existing/replay.json
+          python migration/check_ns_research.py --check ns-existing
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: riccati-integration
+          path: ns-existing/
+  dns:
+    name: DNS - ${{ matrix.tag }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - tag: tg-32-dt
+            spec: '{"case":"tg","n":32,"steps":600,"T":1.2,"nu":"1/50","amplitude":4}'
+          - tag: tg-32-dt2
+            spec: '{"case":"tg","n":32,"steps":1200,"T":1.2,"nu":"1/50","amplitude":4}'
+          - tag: tg-48-dt
+            spec: '{"case":"tg","n":48,"steps":600,"T":1.2,"nu":"1/50","amplitude":4}'
+          - tag: tg-64-dt
+            spec: '{"case":"tg","n":64,"steps":600,"T":1.2,"nu":"1/50","amplitude":4}'
+          - tag: mixed-32
+            spec: '{"case":"mixed","n":32,"steps":600,"T":1.2,"nu":"1/60","amplitude":4}'
+          - tag: random-17-48
+            spec: '{"case":"random","n":48,"steps":600,"T":1.2,"nu":"1/50","seed":17,"amplitude":4}'
+          - tag: mixed-extreme-48
+            spec: '{"case":"mixed","n":48,"steps":1000,"T":0.8,"nu":"1/80","amplitude":8}'
+          - tag: tg-small-Z
+            spec: '{"case":"tg","n":24,"steps":400,"T":0.8,"nu":"1/50","amplitude":0.01}'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0 sympy==1.14.0
+      - env:
+          SPEC: ${{ matrix.spec }}
+        run: python research/navier_stokes/teorija_polja/ns_research/jplus_riccati01.py --out result --spec "$SPEC"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: riccati-dns-${{ matrix.tag }}
+          path: result/
