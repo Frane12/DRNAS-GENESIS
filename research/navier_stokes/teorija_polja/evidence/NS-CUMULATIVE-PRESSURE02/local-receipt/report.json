@@ -1,0 +1,60 @@
+{
+  "scope": "FINITE ALGEBRAIC SQUARE-GUARDS; WEIGHTED D-CLOCK CONTINUUM ESTIMATE UNKNOWN",
+  "local": {
+    "reflection_residual": "3 p^2/(8 nu)",
+    "exact": true,
+    "too_small_residual_counterexample": {
+      "nu": 1,
+      "p": 1,
+      "x": "1/4",
+      "required": "3/8",
+      "wrong_candidate": "1/3"
+    }
+  },
+  "orchestra": {
+    "genesis": "reflected pair monomial coefficients reconstructed and verified",
+    "nemesis": {
+      "task_sha256": "97703304a486577c2a50041af22f514854b9b5b436d614234518deacefc2c532",
+      "status": "CERTIFIED_COUNTEREXAMPLE",
+      "proof": {
+        "op": "witness",
+        "point": [
+          "1/4"
+        ]
+      }
+    },
+    "nhc": "PASS",
+    "core_ns_sat": [
+      {
+        "name": "bad_pressure_slack",
+        "core": "SAT",
+        "NS_SAT": "SAT_VERIFIED"
+      },
+      {
+        "name": "correct_pressure_slack_violation",
+        "core": "UNSAT",
+        "NS_SAT": "EXHAUSTED_NO_MODEL"
+      }
+    ]
+  },
+  "pressure_bearing_seed": {
+    "alpha": "5/6",
+    "omega2": "3/2",
+    "pressure_density": "2/3",
+    "joint_hessian_density": "-85/32",
+    "pressure_common_base": "1/3",
+    "visc_tensor_density": "7/2",
+    "raw_visc_production_density": "-19/4",
+    "scope": "Exact periodic same-state local control, not an integral or continuum sign verdict"
+  },
+  "weighted_flux": {
+    "mixed_hess_flux": "weighted symbolic identity PASS",
+    "pressure_hess_flux": "weighted symbolic identity PASS",
+    "coupled_vector_square": "exact polynomial PASS"
+  },
+  "remote": {
+    "local_jet": "omega cross Delta u=e_y",
+    "Newtonian_third_derivative": "leading +/-3 trace(T)/(4 pi R^4)",
+    "scope": "exact kernel sign; analytic compact localization is in README, not a local sign verdict for an integral"
+  }
+}
