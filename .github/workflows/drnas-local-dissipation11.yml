@@ -1,0 +1,75 @@
+name: DRNAS LOCAL-DISSIPATION11
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/drnas-local-dissipation11.yml'
+      - 'research/navier_stokes/teorija_polja/ns_research/local_dissipation11.py'
+      - 'research/navier_stokes/teorija_polja/ns_research/local_dissipation11_full_tangent.py'
+      - 'research/navier_stokes/teorija_polja/ns_research/LOCAL_DISSIPATION11.md'
+permissions:
+  contents: read
+  actions: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  SCRIPT: research/navier_stokes/teorija_polja/ns_research/local_dissipation11.py
+jobs:
+  projected-and-exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python -m pip install numpy==2.3.5
+      - run: python "$SCRIPT" --exact --out exact
+      - uses: actions/download-artifact@v4
+        with:
+          name: checkpoint37-recover96-fields
+          run-id: 49753901034
+          github-token: ${{ github.token }}
+          path: states
+      - uses: actions/download-artifact@v4
+        with:
+          name: checkpoint37-recover96-audit
+          run-id: 49753901034
+          github-token: ${{ github.token }}
+          path: meta
+      - name: Verify pinned uncompressed files
+        run: |
+          echo 'a44e16547e3a86e34878cc180cf9fc264c1d11c910420dbfe36642a8f06aa6ab  states/fourier-checkpoints.npz' | sha256sum -c
+          echo 'a71f6b11fc5a23eadbb791ffd93096b6b9e2232b876201012aa50757b9acaa0a  meta/checkpoint-audit.json' | sha256sum -c
+      - run: python "$SCRIPT" --fields states/fourier-checkpoints.npz --meta meta/checkpoint-audit.json --out result
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dissipation11-checkpoint-audit
+          path: |
+            exact/
+            result/
+  full-tangent:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: checkpoint37-recover96-fields
+          run-id: 49753901034
+          github-token: ${{ github.token }}
+          path: states
+      - uses: actions/download-artifact@v4
+        with:
+          name: checkpoint37-recover96-audit
+          run-id: 49753901034
+          github-token: ${{ github.token }}
+          path: meta
+      - run: python research/navier_stokes/teorija_polja/ns_research/local_dissipation11_full_tangent.py --fields states/fourier-checkpoints.npz --meta meta/checkpoint-audit.json --out full-tangent.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dissipation11-full-tangent
+          path: |
+            full-tangent.json
+            full-tangent.csv
