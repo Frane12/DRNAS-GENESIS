@@ -1,0 +1,59 @@
+name: DRNAS COUPLED-CAUSAL06
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/drnas-coupled-causal06.yml'
+      - 'research/navier_stokes/teorija_polja/ns_research/coupled_causal06.py'
+      - 'research/navier_stokes/teorija_polja/ns_research/COUPLED_CAUSAL06.md'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python research/navier_stokes/teorija_polja/ns_research/coupled_causal06.py --selftest
+      - uses: actions/download-artifact@v4
+        with:
+          name: storage-exact
+          run-id: 51009549360
+          github-token: ${{ github.token }}
+          path: catalog
+      - run: python research/navier_stokes/teorija_polja/ns_research/coupled_causal06.py --catalog catalog/exact-storage.json --out result
+      - uses: actions/upload-artifact@v4
+        with:
+          name: causal-exact
+          path: result
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        tag: [mix-48, mix-48-dt2, mix-64]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: moment-${{ matrix.tag }}
+          run-id: 51012972864
+          github-token: ${{ github.token }}
+          path: moment
+      - uses: actions/download-artifact@v4
+        with:
+          name: coupled-${{ matrix.tag }}
+          run-id: 51018131496
+          github-token: ${{ github.token }}
+          path: coupled
+      - run: python research/navier_stokes/teorija_polja/ns_research/coupled_causal06.py --previous coupled --moment moment --out result
+      - uses: actions/upload-artifact@v4
+        with:
+          name: causal-${{ matrix.tag }}
+          path: result
