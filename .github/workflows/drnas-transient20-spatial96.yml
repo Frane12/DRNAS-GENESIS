@@ -1,0 +1,50 @@
+name: DRNAS TRANSIENT20 spatial TG96
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/drnas-transient20-spatial96.yml'
+      - 'research/navier_stokes/teorija_polja/evidence/TRANSIENT20-SPATIAL96/spatial.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  spatial:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      GH_TOKEN: ${{ github.token }}
+      ROOT: research/navier_stokes/teorija_polja
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0 sympy==1.14.0
+      - name: Gate the common TG64/96 Fourier initial field
+        run: |
+          python "$ROOT/evidence/TRANSIENT20-SPATIAL96/spatial.py" --engine "$ROOT/ns_research/engine/vendor/capture08" --out result/preflight
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17568569592/zip" > base64.zip
+          echo "91ca188af03359f711ac794c003314f9d87c5c25bcf5008db17dab89eefe9e83  base64.zip" | sha256sum -c
+      - name: Evolve only TG96 at original timestep and preserve partial stream
+        run: |
+          set +e
+          timeout --signal=INT --kill-after=90s 315m python "$ROOT/ns_research/active_g_audit.py" --selftest --spec '{"case":"tg","n":96,"steps":1200,"T":3,"nu":"1/100","amplitude":2}' --root result/dns --out result/active
+          status=$?
+          echo "$status" > result/solver-status.txt
+          exit "$status"
+      - name: Same-time spatial comparison against authentic TG64
+        if: always()
+        run: |
+          if [ -s result/dns/stream.jsonl ] && [ -s base64.zip ]; then
+            python "$ROOT/evidence/TRANSIENT20-SPATIAL96/spatial.py" --dns result/dns --base base64.zip --out result/compared
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: transient20-spatial96
+          path: result/
