@@ -1,0 +1,154 @@
+name: DRNAS COMPOSITE-FEEDBACK01
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/drnas-composite-feedback01.yml'
+      - 'research/navier_stokes/teorija_polja/ns_research/composite_feedback01.py'
+      - 'research/navier_stokes/teorija_polja/ns_research/COMPOSITE_FEEDBACK01.md'
+permissions:
+  contents: read
+  actions: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+  MPLBACKEND: Agg
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0 sympy==1.14.0 matplotlib==3.10.8
+      - run: python research/navier_stokes/teorija_polja/ns_research/composite_feedback01.py --out result --exact
+      - uses: actions/download-artifact@v4
+        with:
+          name: riccati-exact
+          run-id: 50997707401
+          github-token: ${{ github.token }}
+          path: result/riccati-exact
+      - uses: actions/download-artifact@v4
+        with:
+          name: riccati-integration
+          run-id: 50997707401
+          github-token: ${{ github.token }}
+          path: ns-existing
+      - uses: actions/download-artifact@v4
+        with:
+          name: wave-exact
+          run-id: 51000971393
+          github-token: ${{ github.token }}
+          path: result/wave-exact
+      - run: |
+          set -euo pipefail
+          python migration/check_ns_research.py --check ns-existing
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          r=Path('result')
+          assert json.loads((r/'riccati-exact/alpoge-audit01.json').read_text())['profile_certificate']=='NOT_AVAILABLE_IN_AUDIT'
+          assert json.loads((r/'wave-exact/shell-riccati-compat.json').read_text())['scope']=='EXACT_REFERENCE_SNAPSHOT_IDENTITIES_NOT_TRAJECTORY'
+          assert json.loads((r/'wave-exact/exact-wave-obligations.json').read_text())['scope']=='SCALAR_IDENTITY_COUNTERMODEL_NOT_NS'
+          print('ALPOGE, SHELL, WAVE and integrated receipts verified; their scope is unchanged.')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: composite-exact
+          path: result/
+  replay:
+    name: Replay - ${{ matrix.tag }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - tag: TG-32-dt2
+            run: 50997707401
+            artifact: riccati-dns-tg-32-dt2
+            directory: previous/capture
+          - tag: TG-48
+            run: 50997707401
+            artifact: riccati-dns-tg-48-dt
+            directory: previous/capture
+          - tag: TG-64
+            run: 50997707401
+            artifact: riccati-dns-tg-64-dt
+            directory: previous/capture
+          - tag: MIX-48
+            run: 51000971393
+            artifact: wave-dns-mix-48
+            directory: previous
+          - tag: MIX-48-dt2
+            run: 51000971393
+            artifact: wave-dns-mix-48-dt2
+            directory: previous
+          - tag: EXTREME-MIX-48
+            run: 51000971393
+            artifact: wave-dns-extreme-48
+            directory: previous
+          - tag: RANDOM-19
+            run: 51000971393
+            artifact: wave-dns-stress-random-19
+            directory: previous
+          - tag: RANDOM-51
+            run: 51000971393
+            artifact: wave-dns-stress-random-51
+            directory: previous
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0 sympy==1.14.0 matplotlib==3.10.8
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          run-id: ${{ matrix.run }}
+          github-token: ${{ github.token }}
+          path: previous
+      - env:
+          DIRECTORY: ${{ matrix.directory }}
+        run: python research/navier_stokes/teorija_polja/ns_research/composite_feedback01.py --out result --previous "$DIRECTORY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: composite-${{ matrix.tag }}
+          path: result/
+  mobile:
+    name: Mobile TG48/96 matched pair
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0 sympy==1.14.0 matplotlib==3.10.8
+      - run: |
+          set -euo pipefail
+          curl -fL --retry 3 'https://github.com/Frane12/DRNAS-GENESIS/releases/download/zadom/DRNAS-1797926141601-48x3.csv' -o tg48.csv
+          curl -fL --retry 3 'https://github.com/Frane12/DRNAS-GENESIS/releases/download/zadom/DRNAS-1797926289648-96x3.csv' -o tg96.csv
+          echo '008aee2a798812d5bacaf3cb19aedca4fc6b93ab01065eef616c02add8092f22  tg48.csv' | sha256sum -c
+          echo 'c93e847c32d0047a147e128e12d8e89eba967c5ce96fda4a6197b21f08aec65d  tg96.csv' | sha256sum -c
+          script=research/navier_stokes/teorija_polja/ns_research/composite_feedback01.py
+          for n in 48 96; do
+            python "$script" --out "result/$n" --mobile "tg$n.csv" --nu .01 --columns-json '{"t":"t","Z":"enstrophy_mean","B":"P_mac","D":"D","omega":"omega_max","E":"energy_mean"}'
+          done
+          python "$script" --out result/pair --pair result/48 result/96
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: composite-mobile-pair
+          path: result/
