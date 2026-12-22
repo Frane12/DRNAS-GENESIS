@@ -18,7 +18,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install sympy==1.14.0
+      - run: python -m pip install numpy==2.3.5 sympy==1.14.0
       - name: Build existing vendored CORE and thin weighted reconstructor entry point
         run: |
           CNF_ONLY=1 bash research/navier_stokes/teorija_polja/ns_research/engine/vendor/core/build.sh
