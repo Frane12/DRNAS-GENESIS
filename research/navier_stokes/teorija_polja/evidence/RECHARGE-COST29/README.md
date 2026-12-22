@@ -1,0 +1,7 @@
+# RECHARGE-COST29
+
+Exact moving-threshold positive alignment budget, a proved bound on the fixed-radius far pressure/turn source, and a smooth-data inactive recharge obstruction. See the analytical note and run `python check_recharge29.py`. The near source remains open; a cost in the signed alignment budget is not a debit in kinetic energy.
+
+**Archive compatibility.** GEOMETRY02 contains initial and terminal Fourier fields per grid ([prior replay #510](https://github.com/Frane12/DRNAS-GENESIS/pull/510)), not a resolved time history of the high-alignment set. Dense TG64 and RANDOM42 logs provide signed global derivatives, not the thresholded cubic stock or its pressure/turning/gradient terms. Neither archive determines the signed regeneration cost across a completed gap.
+
+A nonredundant test needs actual running enstrophy record M (without resetting between gaps), synchronized Z, thresholded W2/W3/W4, the fixed-physical-radius separated pressure Hessian and turning terms (including the turning cross term or the stated upper envelope), the thresholded joint viscous Hessian with its signed components, and the high-set gradient coercive term. Stream signed source and loss terms with their normalization before and through a whole gap; retain active-set quadrature, field support and time-cadence checks, and flag right-censoring. If using spectral Galerkin snapshots, separate the projected tangent from the frozen full-field terms. No new DNS or numerical claims.
