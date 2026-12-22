@@ -1,0 +1,74 @@
+name: DRNAS COMPOSITE-DYNAMIC03
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/drnas-composite-dynamic03.yml'
+      - 'research/navier_stokes/teorija_polja/ns_research/composite_dynamic03.py'
+      - 'research/navier_stokes/teorija_polja/ns_research/COMPOSITE_DYNAMIC03.md'
+permissions:
+  contents: read
+  actions: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: storage-exact
+          run-id: 51009549360
+          github-token: ${{ github.token }}
+          path: previous
+      - run: python research/navier_stokes/teorija_polja/ns_research/composite_dynamic03.py --exact --catalog previous/exact-storage.json --out result
+      - run: |
+          python - <<'PY'
+          import json
+          r=json.load(open('result/dynamic-exact.json'))
+          assert len(r['rows'])==24 and len(r['DSS'])==36
+          assert len(r['prior_adverse_indices'])==13
+          assert all(v==r['prior_adverse_indices'] for v in r['prior_adverse_still_positive'].values())
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dynamic-exact
+          path: result
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        tag: [TG-32-dt2, TG-48, TG-64, MIX-48, MIX-48-dt2, EXTREME-MIX-48, RANDOM-19, RANDOM-51]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: storage-${{ matrix.tag }}
+          run-id: 51009549360
+          github-token: ${{ github.token }}
+          path: previous
+      - env:
+          SOURCE: ${{ matrix.tag }}
+        run: python research/navier_stokes/teorija_polja/ns_research/composite_dynamic03.py --previous previous --source "$SOURCE" --out result
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dynamic-${{ matrix.tag }}
+          path: result
