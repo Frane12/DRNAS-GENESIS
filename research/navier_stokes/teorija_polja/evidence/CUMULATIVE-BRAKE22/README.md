@@ -1,0 +1,9 @@
+# CUMULATIVE-BRAKE22 (archive-only)
+
+Run replay.py with the included manifest and downloaded ZIPs. Example: python3 replay.py --manifest manifest.json --out result --zip tg64=/path/to/tg64.zip. No new DNS or workflow. The four complete artifacts pass pinned SHA-256 and CRC; native and matched cadence summaries are separate. The independent analytic script checks a scalar relaxation and one active full-NS initial jet, not a trajectory singularity.
+
+Conventions: Z=〈|ω|²〉/2, B=P_csv, D=D_csv=νP_pal. F=(B−D)/Z²=2H_native, A=(B′−D′)/Z³=2G_native, dτ=Zdt, Fτ=A−2F². Keep native U pressure/deformation/transport and D′ distinct; residual is not reclassified. G_geo=B_+⁴/(Z²P_pal³) and y=D/B: F_+=G_geo y³(1−y)_+/ν³ pointwise when B>0, zero otherwise. G_geo is not native G. Sample interpolants and sign-clipped Simpson budgets are not interval bounds.
+
+Full active vs advancing running enstrophy record are computed separately. For TG64 almost all sampled J+ lies on the advancing front, but this excludes the second active wave and misses meaningful cumulative positive F excursions. Endpoint A≈2J+ on closed episodes is the Riccati identity, not a dynamical bound. The inactive recharge and below-record active gaps are retained. The companion RANDOM seed42 32³/48³ contain no positive F or advancing front, but do have positive instantaneous Fτ and G_geo′ intervals while F≤0. Empty active bounds carry no positive evidence and 64³ was not included.
+
+Suprema and positive integrals for A−1.5F² and Fτ−F use fixed illustrative test coefficients in recorded units, not fitted or universal constants. The note gives a conditional Osgood first-passage criterion only with independent advancing-front and completed-gap recharge controls; its scalar counterexample demonstrates why a frontier-only bound is insufficient. No new regularity claim or LAW14.
