@@ -1,0 +1,59 @@
+{
+  "scope": "FINITE_EXACT_INITIAL_DATA_CHECK_NO_DNS",
+  "catalogue": [
+    {
+      "c": "1/2",
+      "Z": "5/8",
+      "P": "1/8",
+      "D": "3/2",
+      "L": "2",
+      "H": "5/64",
+      "n": "81/10",
+      "v": "-1/10",
+      "G": "1/5400"
+    },
+    {
+      "c": "1",
+      "Z": "1",
+      "P": "1/4",
+      "D": "3",
+      "L": "5",
+      "H": "5/32",
+      "n": "6",
+      "v": "0",
+      "G": "1/6912"
+    },
+    {
+      "c": "2",
+      "Z": "5/2",
+      "P": "1/2",
+      "D": "9",
+      "L": "17",
+      "H": "7/32",
+      "n": "43/5",
+      "v": "19/240",
+      "G": "1/72900"
+    }
+  ],
+  "orchestra": {
+    "nemesis": "WITNESS_CANDIDATE",
+    "NHC": "PASS",
+    "witness": [
+      "4"
+    ],
+    "checks": [
+      {
+        "scope": "FINITE_CATALOG_ONLY",
+        "core": "SAT",
+        "NS_SAT": "SAT_VERIFIED",
+        "selected": 2
+      },
+      {
+        "scope": "FINITE_CATALOG_ONLY",
+        "core": "UNSAT",
+        "NS_SAT": "EXHAUSTED_NO_MODEL",
+        "selected": null
+      }
+    ]
+  }
+}
