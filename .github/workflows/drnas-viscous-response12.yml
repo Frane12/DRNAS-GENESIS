@@ -1,0 +1,82 @@
+name: DRNAS VISCOUS-RESPONSE12 + PHYSICAL-BRAKE13
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/drnas-viscous-response12.yml'
+      - 'research/navier_stokes/teorija_polja/ns_research/viscous_response12.py'
+      - 'research/navier_stokes/teorija_polja/ns_research/test_viscous_response12.py'
+      - 'research/navier_stokes/teorija_polja/ns_research/viscous_response12_physics.py'
+      - 'research/navier_stokes/teorija_polja/ns_research/local_temporal12.py'
+      - 'research/navier_stokes/teorija_polja/ns_research/VISCOUS_RESPONSE12_PHYSICS.md'
+      - 'research/navier_stokes/teorija_polja/ns_research/physical_brake13_report.py'
+      - 'research/navier_stokes/teorija_polja/ns_research/PHYSICAL_BRAKE13.md'
+      - 'research/navier_stokes/teorija_polja/ns_research/physical_brake13.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-core-sat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      ROOT: research/navier_stokes/teorija_polja/ns_research
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python "$ROOT/local_temporal12.py" --out exact-leakage
+      - run: python "$ROOT/physical_brake13.py" --out exact-brake
+      - name: Build existing CORE in CNF-only mode
+        run: |
+          cd "$ROOT/engine/vendor/core"
+          CNF_ONLY=1 bash build.sh
+      - run: python "$ROOT/viscous_response12_physics.py" --sat --out physics
+      - uses: actions/upload-artifact@v4
+        with:
+          name: viscous-responses-exact-and-core
+          path: |
+            physics/
+            exact-leakage/
+            exact-brake/
+  trajectory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {tag: tg48, n: 48, dt: 0.0004, factor: 1, samples: 288, padding: 0, stride: 1}
+          - {tag: tg48-dt2, n: 48, dt: 0.0004, factor: 0.5, samples: 288, padding: 0, stride: 1}
+          - {tag: tg64, n: 64, dt: 0.0004, factor: 1, samples: 288, padding: 0, stride: 1}
+          - {tag: tg96, n: 96, dt: 0.0004, factor: 1, samples: 288, padding: 0, stride: 2}
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      N: ${{ matrix.n }}
+      RE: '960'
+      FAMILY: taylor-green
+      SEED: '17'
+      PROTOCOL: direct
+      TAU_END: '12'
+      DT_SCALE: '1'
+      SAMPLES: '288'
+      ROOT: research/navier_stokes/teorija_polja
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - run: python "$ROOT/ns_research/test_viscous_response12.py"
+      - run: python "$ROOT/ns_research/physical_brake13_report.py"
+      - run: python "$ROOT/ns_research/viscous_response12.py" --engine "$ROOT/evidence/CORE-CHECKPOINT37/fixed_checkpoint_audit.py" --out temporal12 --samples "${{ matrix.samples }}" --max-dt "${{ matrix.dt }}" --dt-factor "${{ matrix.factor }}" --output-stride "${{ matrix.stride }}" --extra-pad "${{ matrix.padding }}"
+      - run: python "$ROOT/ns_research/physical_brake13_report.py" --csv temporal12/local-temporal.csv --out temporal12/physical-brake-response.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: viscous12-${{ matrix.tag }}
+          path: temporal12/
