@@ -1,0 +1,95 @@
+name: DRNAS N192 checkpoint segment
+on:
+  workflow_call:
+    inputs:
+      source_run:
+        type: string
+        required: true
+      source_artifact:
+        type: string
+        required: true
+      segment:
+        type: string
+        required: true
+      target:
+        type: string
+        required: true
+    outputs:
+      continue:
+        value: ${{ jobs.integrate.outputs.continue }}
+permissions:
+  contents: read
+  actions: read
+jobs:
+  integrate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    outputs:
+      continue: ${{ steps.audit.outputs.continue }}
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      SEGMENT: ${{ inputs.segment }}
+      TARGET: ${{ inputs.target }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: research/navier_stokes/n192_continuation
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.source_artifact }}
+          run-id: ${{ inputs.source_run }}
+          github-token: ${{ github.token }}
+          path: research/navier_stokes/n192_continuation/source
+      - name: Verify source hashes and stage identical integrator
+        run: |
+          mkdir -p run-artifact
+          (cd source && sha256sum -c SHA256SUMS) | tee run-artifact/source-verify.log
+          test "$(awk '/MemAvailable/ {print $2}' /proc/meminfo)" -ge 8000000
+          { free -h; nproc; python --version; git rev-parse HEAD; } > run-artifact/environment.txt
+          (cd ../geometric_transition192 && bash stage.sh)
+          cp -r ../geometric_transition192/staged .
+          python -m pip install numpy==2.3.5 scipy==1.17.0
+          python continuation.py patch staged
+          python staged/test_stream.py | tee run-artifact/equivalence.log
+          python continuation.py prepare source resume.npz --segment "$SEGMENT" --target "$TARGET" | tee run-artifact/parent.json
+          sha256sum staged/*.py >> run-artifact/environment.txt
+      - name: Continue same half-step trajectory, 150 minute segment
+        run: |
+          set +e
+          timeout --signal=INT --kill-after=60s 150m /usr/bin/time -v python -u staged/run192.py \
+            --n 192 --m 1 --T "$TARGET" --factor .5 --workers 2 --sample-stride .08 \
+            --signed-anchors 1.68,1.76,1.84,1.92,2.0,2.08,2.16,2.24,2.32,2.4,2.48,2.56,2.64,2.72,2.8,2.88,2.96,3.04,3.12,3.2 \
+            --checkpoint-every 20 --stop-on-tail --resume-state resume.npz --out run-artifact/lane \
+            > run-artifact/solver.stdout.log 2> run-artifact/solver.stderr.log
+          rc=$?
+          echo "$rc" > run-artifact/solver.exit
+          test "$rc" = 0 || test "$rc" = 124
+      - name: Verify segment, compute G/J+ and check next checkpoint
+        id: audit
+        if: always()
+        run: |
+          test -f run-artifact/lane/run.json
+          arg=()
+          if test "$(cat run-artifact/solver.exit)" = 0; then arg+=(--complete); fi
+          python staged/geometric_gate.py run-artifact/lane "${arg[@]}" > run-artifact/geometric-check.json
+          python continuation.py audit run-artifact --target "$TARGET" --segment "$SEGMENT"
+      - name: Hash all complete evidence
+        if: always()
+        run: |
+          cd run-artifact
+          find . -type f ! -name SHA256SUMS ! -name '*.tmp' -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: drnas-n192-segment-${{ inputs.segment }}
+          path: |
+            research/navier_stokes/n192_continuation/run-artifact/**
+            !research/navier_stokes/n192_continuation/run-artifact/**/*.tmp
+          if-no-files-found: warn
+          retention-days: 30
