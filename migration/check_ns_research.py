@@ -5,6 +5,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -53,7 +54,7 @@ class TestNS(unittest.TestCase):
             root = Path(t) / "ns-research"
             root.mkdir()
             fingerprint = runner.source_key()
-            runner.write(root / "memory.json", dict(run="../outside", engine_sha256=fingerprint,
+            runner.write(root / "memory-physics-first.json", dict(run="../outside", engine_sha256=fingerprint,
                          config_sha256=runner.sha(runner.ENGINE / "configs/research.json")))
             # This guard is exercised after the shared build in integration CI.
             if not (runner.ENGINE / "vendor/core/bin/.source").exists():
@@ -61,6 +62,35 @@ class TestNS(unittest.TestCase):
             state = runner.run("autonomous", Path(t), 5)
             self.assertEqual(state["job_state"], "FAILED")
             self.assertIn("Invalid research run ID", state["error"])
+
+    def test_legacy_checkpoint_is_inert(self):
+        with tempfile.TemporaryDirectory() as t:
+            root = Path(t) / "ns-research"
+            root.mkdir()
+            legacy = root / "memory.json"
+            runner.write(legacy, dict(run="../outside", engine_sha256=runner.source_key(),
+                         config_sha256=runner.sha(runner.ENGINE / "configs/research.json")))
+            original = legacy.read_bytes()
+            # Stop at the actual NEW worker dispatch, without running a duplicate campaign.
+            # The integration check_run separately exercises real NEW and REPLAY.
+            if not (runner.ENGINE / "vendor/core/bin/.source").exists():
+                self.skipTest("Build required")
+            seen = []
+
+            def stop_at_new(args, work, deadline):
+                self.assertEqual(args[0], "run", args)
+                self.assertEqual(Path(args[4]), work / "campaign")
+                seen.append(work)
+                raise TimeoutError
+
+            with patch.object(runner, "launch", side_effect=stop_at_new):
+                state = runner.run("autonomous", Path(t), 5)
+            self.assertEqual(len(seen), 1)
+            self.assertEqual(state["job_state"], "TIMED_OUT")
+            self.assertEqual(state["operation"], "NEW")
+            self.assertEqual(Path(state["campaign"]), seen[0] / "campaign")
+            self.assertEqual(legacy.read_bytes(), original)
+            self.assertFalse((root / "memory-physics-first.json").exists())
 
 
 def check_run(directory):
