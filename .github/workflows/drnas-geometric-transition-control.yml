@@ -1,0 +1,78 @@
+name: DRNAS Geometric Transition Control
+on:
+  workflow_dispatch:
+  push:
+    branches: ['research/ns-low-band-debit01']
+    paths:
+      - '.github/workflows/drnas-geometric-transition-control.yml'
+      - 'research/navier_stokes/geometric_transition_control/**'
+permissions:
+  contents: read
+jobs:
+  n128:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: primary
+            factor: "1"
+          - label: half
+            factor: ".5"
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      HALF_FACTOR: ${{ matrix.factor }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: research/navier_stokes/geometric_transition_control
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pin environment and check available memory
+        run: |
+          mkdir -p geometric-artifact
+          test "$(git hash-object ../transition_bridge/adaptive.py)" = 4b94411495dc70bd12fd18aa4a446bf8712f3286
+          mkdir -p staged
+          cp ../transition_bridge/{adaptive.py,lifecycle.py,fourier.py} staged/
+          patch --batch --fuzz=0 staged/adaptive.py < adaptive128.patch
+          { free -h; nproc; python --version; git rev-parse HEAD; sha256sum staged/*.py geometric_gate.py adaptive128.patch; } > geometric-artifact/environment.txt
+          test "$(awk '/MemAvailable/ {print $2}' /proc/meminfo)" -ge 6000000
+          python -m pip install numpy==2.3.5 scipy==1.17.0 2>&1 | tee geometric-artifact/install.log
+      - name: Run matched N128 packet, stop at first ineligible sample
+        run: |
+          set +e
+          timeout --signal=INT --kill-after=60s 165m /usr/bin/time -v python -u staged/adaptive.py \
+            --n 128 --m 1 --T 1.6 --factor "$HALF_FACTOR" --workers 2 \
+            --sample-stride .08 --signed-anchors 0,.32,.64,.8,.96,1.04,1.12,1.20,1.28,1.36,1.44,1.52,1.60 \
+            --checkpoint-every 20 --stop-on-tail --out geometric-artifact/lane \
+            > geometric-artifact/solver.stdout.log 2> geometric-artifact/solver.stderr.log
+          status=$?
+          echo "$status" > geometric-artifact/solver.exit
+          test "$status" -eq 0
+      - name: Verify completed or partial evidence
+        if: always()
+        run: |
+          test -d geometric-artifact/lane || exit 0
+          arg=()
+          if test "$(cat geometric-artifact/solver.exit 2>/dev/null || echo missing)" = 0; then arg+=(--complete); fi
+          python geometric_gate.py geometric-artifact/lane "${arg[@]}" | tee geometric-artifact/geometric-check.json
+      - name: Hash all complete files
+        if: always()
+        run: |
+          test -d geometric-artifact || exit 0
+          cd geometric-artifact
+          find . -type f ! -name SHA256SUMS ! -name '*.tmp' -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: drnas-geometric-transition-n128-${{ matrix.label }}
+          path: |
+            research/navier_stokes/geometric_transition_control/geometric-artifact/**
+            !research/navier_stokes/geometric_transition_control/geometric-artifact/**/*.tmp
+          if-no-files-found: warn
+          retention-days: 30
