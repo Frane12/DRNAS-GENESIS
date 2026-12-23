@@ -5,6 +5,7 @@ from common import require, read, save, nhc
 from capture_run import compute, analyse
 from finite import select,samples
 import theory
+import physics_first
 
 def valid(cfg):
     def iv(x,a,b):
@@ -13,7 +14,8 @@ def valid(cfg):
         return type(t) in (float,int) and math.isfinite(t) and a<=t<=b
     def rat(x):
         return type(x)==str and len(x)<=24 and 0<Q(x)<=4
-    require(set(cfg)==set('shapes barriers grid steps T K snapshots bridge stress refinements'.split()),'config keys')
+    require(set(cfg)-{'nemesis_policy'}==set('shapes barriers grid steps T K snapshots bridge stress refinements'.split()),'config keys')
+    require(cfg.get('nemesis_policy',physics_first.POLICY['schema'])==physics_first.POLICY['schema'],'unsupported NEMESIS policy')
     require(1<=len(cfg['shapes'])<=16 and all(rat(x) for x in cfg['shapes']),'shapes')
     ls=cfg['barriers']
     require(1<=len(ls)<=12 and all(iv(x,0,10**9) for x in ls) and ls==sorted(set(ls)),'barriers')
@@ -143,7 +145,7 @@ def stages(cfg,folder,replay=False):
             path=folder/key
             if replay:
                 require(read(path/'spec.json')==spec,'plan changed')
-                reports[key]=analyse(path)
+                reports[key]=analyse(path,replay=True)
             else:
                 print('CAPTURE',key,spec,flush=True)
                 reports[key]=compute(path,spec)
@@ -161,6 +163,7 @@ def stages(cfg,folder,replay=False):
     ids=list(range(0,len(rows),math.ceil(len(rows)/256)))
     obs=samples(checks,[rows[k] for k in ids],cfg['K'],replay)
     events=[rows[ids[i]]['t'] for i in obs['indices']]
-    return dict(regularity_all_data='OPEN',scope='unforced incompressible periodic T3',
+    classification=physics_first.candidates(folder,todo,reports,pairs,queries,t)
+    return dict(nemesis_physics_first=classification,regularity_all_data='OPEN',scope='unforced incompressible periodic T3',
                 jet=jet,queries=queries,observed=obs,observed_times=events,
                 sample_indices=ids,comparisons=pairs,reports=reports,adaptive_history=decisions)
