@@ -39,7 +39,7 @@ Strongest case, finite panel id 14: δ=402453349282914623043689271971428224431/2
 
 Five binary variables select one of 32 exact rational fields. For each threshold the CNF blocks each index for which no ν satisfying both conditions exists (rational algebra above). SAT models are checked against each clause and physical scalar identity. UNSAT cases contain all 32 blocking clauses and 31 RUP derivations to the empty clause, checked by ordinary unit propagation. This is a table encoding and deliberately keeps the arithmetic verifier independent from the Boolean proof. It must not be interpreted as a complete polynomial encoding of nonlinear PDEs.
 
-No CDCL fallback or external SAT solver is used in this audit. The CNFs are ready for a separate DRNAS CORE replay (`python3 core/run.py formula.cnf proof.cert --seconds 5` from DRNAS-SAT after `bash core/build.sh`). No native CORE replay is claimed unless its log is supplied separately. The independent enumeration/RUP proof remains reproducible without CORE.
+The initial exact enumeration and RUP proof use no CDCL or external solver. Native DRNAS CORE replay was subsequently completed for both panels, as detailed below. The independent enumeration/RUP proof remains reproducible without CORE.
 
 ## Open
 
@@ -50,3 +50,36 @@ A continuum box proof for amplitude/phase parameters, exact δ=0 exclusion outsi
 `check_id14.py` is separate from the generator (SymPy literal raw vectors, direct projected advection, exact triple Fourier vorticity stretching). It confirms the strict H>0 and δ<1/4 using direct residual norms, independently of the primary Fraction implementation. `id14-check.json` records output.
 
 `tangent_id14.py` evaluates exact full NS tangent w=b−νa; differentiated Lamb b_t=P(w×ω+u×curl w) agrees exactly with differentiated projected advection. No output clipping. w has 62 nonzero signed modes, b_t has 190 nonzero signed modes (191 output frequencies including zero). δ′(0)=−4.663396524176299, H′(0)=−427988.3915471627, B′/B=−13.897684671582791. At this witness alignment improves while absolute enstrophy production excess starts decreasing. This is a true instantaneous NS tangent, not an integration or cumulative bound. Exact fractions are in `id14-tangent.json`.
+
+## Adversarial support expansion and native CORE 0.1.2 replay
+
+Four optimized rational candidates with 8/12/16/32 positive representatives were obtained by adding dominant nonlinear output modes to the previous 8-mode witness, then optimizing amplitudes and complex phases via an analytic gradient and exact viscosity optimization. Floating exploratory code is `adversarial_search.py`; exact replay is `expanded_exact.py`, which uses the original exact dual-convolution verifier. The initial gradient is compared with a directional finite difference. No floating-point result is the certificate.
+
+```sh
+python3 expanded_exact.py > expansion-replay.json
+cmp expansion-replay.json expansion.json
+```
+
+| Signed mode count | δ at strict H>0 | H/P | all generated outputs | outside-input nonlinear B fraction |
+|---:|---:|---:|---:|---:|
+| 16 | 4.1145345317e-2 | 0.00100000 | 75 | 3.80119223e-2 |
+| 24 | 2.4937903042e-3 | 0.02120192 | 131 | 2.36516644e-3 |
+| 32 | 4.8562839957e-5 | 0.02293988 | 189 | 3.73329478e-5 |
+| 64 | 2.8694441911e-5 | 0.02295443 | 411 | 4.11707321e-6 |
+
+All input coefficients are specified in `expanded_exact.py` as Gaussian-rational coefficients in the original integer transverse bases, x/1000. Supports are triad-connected modulo conjugacy, all modes are nonzero and both projected advection and Lamb calculations agree identically. Some modes are very small compared with the dominant wave, so this is not evidence that all modes have substantial energy. The exact minimized δ for the fixed 32-representative field is strictly positive and below 0.00003 with H/P≈2.30%. This refutes any blanket instantaneous loss floor of 0.01 in the stated periodic setting. It does NOT prove that losses can approach zero arbitrarily or remain small dynamically.
+
+Expanded table (all real ν, four fixed exact fields):
+| threshold | qualifying fields | table status |
+|---|---:|---|
+| 17/20 | 4 | SAT |
+| 3/4 | 4 | SAT |
+| 1/2 | 4 | SAT |
+| 1/4 | 4 | SAT |
+| 1/10 | 4 | SAT |
+| 1/100 | 3 | SAT |
+| 0 | 0 | UNSAT |
+
+The original 7 and expanded 7 CNFs were replayed on native DRNAS CORE version 0.1.2 from source commit `012315d0a62443667aad69fe0dd42c72dd375630` of Frane12/DRNAS-SAT, with its documented `bash core/build.sh`, `python3 core/run.py CNF CERT --seconds 5 --audit-seconds 5`. All 14/14 returned the expected status. 10 SAT models (constant_model or fusion_elimination) and 4 UNSAT certificates (structural_GF2) were independently accepted by CORE's `verify.py` (second separate replay). Native evidence and SHA-256 manifests are under `native_core/`. The standalone table proof/RUP remains included as a separate independent route. No CDCL fallback was invoked. These are tiny table formulas, so this is validation of exact arithmetic + Boolean evidence, not solver performance evidence.
+
+The earlier separate 108-witness report was found in the prior conversation: it claimed 4096 three-mode complex-coefficient configurations, 1240 H>0 and δ′<0, and 108 also δ″<0; it used numerical evaluation and SymPy DPLL2, linked sandbox-only ns_signed_dynamic.py and ns_dynamic_test.py. The exact mode/basis parameters and source files were not retrieved by repository/Library searches, so those results are not independently reproduced. New exact temporal tests should not be called a reproduction of those 108.
