@@ -1,0 +1,96 @@
+name: DRNAS archived MAC helical symmetric-scale audit
+on:
+  push:
+    branches: [research/ns-low-band-debit01]
+    paths: ['.github/workflows/drnas-mac-helical-robust.yml']
+permissions:
+  contents: read
+  actions: read
+env:
+  FFT_WORKERS: '2'
+  OMP_NUM_THREADS: '1'
+  OPENBLAS_NUM_THREADS: '1'
+  PYTHONUNBUFFERED: '1'
+  DIR: research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/tg_causal_verification
+jobs:
+  audit:
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - {lane: mac64-base, artifact: 17790855905, name: TG-MAC-N64-base, digest: 'sha256:77a178853a82c43c32fb25d6b134a542811900d82b5b43d56f686b8c025271cf'}
+          - {lane: mac64-half, artifact: 17788799435, name: TG-MAC-N64-half, digest: 'sha256:28abfd8a000d3920829c558ce55cbf5db0ca4a91a8a2e5a19f110d62c4943652'}
+          - {lane: mac96-base, artifact: 17789918481, name: TG-MAC-N96-base, digest: 'sha256:d36469b1578946db69419f1e4e4df930804ecce97d625301e0c946229238ffca'}
+          - {lane: mac96-half, artifact: 17794719193, name: TG-MAC-N96-half, digest: 'sha256:ddea6ab2a638d23564f9f08fd7473fb5bccfea83c54704b12e78d2be229ccacb'}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy scipy
+      - name: Fourier regression and MAC archive entry smoke
+        run: |
+          set -eu
+          python "$DIR/archive_helical_transfer_robust.py" --smoke --out smoke
+          python "$DIR/tg_mac.py" --n 8 --dt .04 --T 8 --diag-dt .2 --field-dt .5 --out smoke_native > smoke.log
+          python "$DIR/archive_helical_transfer_robust.py" --lane mac64-base --input smoke_native --out smoke_helical --workdir /tmp
+      - name: Verify pinned existing archive identity
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ART: ${{ matrix.artifact }}
+          ART_NAME: ${{ matrix.name }}
+          DIGEST: ${{ matrix.digest }}
+        run: |
+          set -eu
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ART" > meta.json
+          python - <<'PY'
+          import json,os
+          d=json.load(open("meta.json"))
+          assert d["id"]==int(os.environ["ART"]) and d["name"]==os.environ["ART_NAME"]
+          assert d["digest"]==os.environ["DIGEST"] and d["workflow_run"]["id"]==51639090874
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ matrix.name }}
+          run-id: 51639090874
+          github-token: ${{ github.token }}
+          path: inputs
+      - name: Read exact archive result root (same verified path as signed MAC audit)
+        run: |
+          set -eu
+          test -f inputs/result/summary.json
+          test -f inputs/result/SHA256.json
+          python -u "$DIR/archive_helical_transfer_robust.py" --lane ${{ matrix.lane }} --input inputs/result --out result --workdir /tmp 2>&1 | tee result.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: robust-helical-${{ matrix.lane }}
+          path: |
+            result/
+            result.log
+          if-no-files-found: warn
+          retention-days: 30
+  combine:
+    needs: audit
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy scipy
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: robust-helical-*
+          path: incoming
+      - run: python "$DIR/archive_helical_transfer_robust.py" aggregate incoming combined
+      - uses: actions/upload-artifact@v4
+        with:
+          name: robust-helical-combined
+          path: combined/
+          if-no-files-found: warn
