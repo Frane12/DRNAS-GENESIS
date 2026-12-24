@@ -20,7 +20,7 @@ def source(path,N):
  for x in U:x[:,:,N//2]=0;x[:,N//2,:]=0;x[N//2,:,:]=0
  return N,U,True
 
-def evaluate(path,N,nu,cut,n,eps,delta):
+def evaluate(path,N,nu,cut,n,eps,delta,pressure_source_audit=False):
  assert n>6*cut;srcN,U,mac=source(path,N);K=ks(srcN);q=sum(x*x for x in K);V=proj(U,K,q);fullD=nu*eng(V,V,srcN,q*q);fullZ=eng(V,V,srcN,q);del U;gc.collect()
  k=ks(n);q=sum(x*x for x in k);mask=q<=cut*cut;idx=fft.fftfreq(n,1/n).astype(int)%srcN
  U=[x[np.ix_(idx,idx,np.minimum(np.arange(n//2+1),srcN//2))]*mask for x in V];del V;gc.collect();iv=lambda x:fft.irfftn(x,s=(n,n,n),norm='forward',workers=2);fw=lambda x:fft.rfftn(x,norm='forward',workers=2)
@@ -36,6 +36,27 @@ def evaluate(path,N,nu,cut,n,eps,delta):
  for i in range(3):
   for j in range(3):Qt+=2*A[i,j]*iv(1j*k[i]*w[j])
  pth=fw(Qt)/den;pth[0,0,0]=0
+ pressure_qnorm2=float(np.mean((Q-np.mean(Q))**2));pressure_qhalf_dot=float(2/3*np.mean((Q-np.mean(Q))*(Qt-np.mean(Qt))))
+ pressure_gradient_norm2=2/3*eng([fw(Q)],[fw(Q)],n,q)
+ pressure_sources=None
+ if pressure_source_audit:
+  q0=Q-np.mean(Q)
+  trA3=np.einsum('ijxyz,jkxyz,kixyz->xyz',A,A,A)
+  nlcubic=-4/3*float(np.mean(q0*trA3,dtype='d'));del trA3
+  nlpress=-4/3*float(np.mean(q0*np.einsum('ijxyz,ijxyz->xyz',S,HP),dtype='d'))
+  mixed=0.;pressure_grad=0.
+  for l in range(3):
+   DA=np.stack([np.stack([iv(-k[l]*k[j]*U[i]) for j in range(3)]) for i in range(3)])
+   mixed+=float(np.mean(q0*np.einsum('ijxyz,jixyz->xyz',DA,DA),dtype='d'))
+   pressure_grad+=float(np.mean(iv(1j*k[l]*ph)*np.einsum('ijxyz,ijxyz->xyz',DA,HP),dtype='d'));del DA
+  mixed*=(-4/3*nu)
+  diff=-nu*pressure_gradient_norm2
+  pressure_tensor=float(np.mean(np.einsum('ijxyz,ikxyz,jkxyz->xyz',S,HP,HP),dtype='d'))
+  pressure_sources=dict(cubic=nlcubic,pressure_strain=nlpress,pressure_strain_gradient=-4/3*pressure_grad,pressure_strain_tensor=4/3*pressure_tensor,pressure_strain_split_residual=nlpress-(-4/3*pressure_grad+4/3*pressure_tensor),mixed_viscosity=mixed,pressure_gradient_diffusion=diff,signed_sum=nlcubic+nlpress+mixed+diff,residual=pressure_qhalf_dot-(nlcubic+nlpress+mixed+diff))
+  assert abs(pressure_sources['residual'])<1e-8*max(1,abs(pressure_qhalf_dot),abs(nlcubic),abs(nlpress))
+  assert abs(pressure_sources['pressure_strain_split_residual'])<1e-8*max(1,abs(nlpress),abs(pressure_grad),abs(pressure_tensor))
+  del q0
+
  # D_t pressure Hessian, accumulate contractions and trace; no full D_t matrix needed
  traceDP=np.zeros_like(g); dp_xi=np.zeros_like(g);dp_norm=np.zeros_like(g)
  for i in range(3):
@@ -44,6 +65,7 @@ def evaluate(path,N,nu,cut,n,eps,delta):
    for l in range(3):d+=v[l]*iv(-1j*k[i]*k[j]*k[l]*ph)
    dp_xi+=xi[i]*xi[j]*d;dp_norm+=P0[i,j]*d
    if i==j:traceDP+=d
+ pressure_material_half_dot=float(np.mean(dp_norm,dtype='d'));pressure_Knorm2=float(np.mean(pnorm**2-delta**2,dtype='d'))
  dp_xi-=traceDP/3;dp_norm/=pnorm
  del Qt,pth,A;gc.collect()
  # viscous material terms in orientation and strain
@@ -71,8 +93,9 @@ def evaluate(path,N,nu,cut,n,eps,delta):
  'transverse':dict(to_axial=-exchange_AS,to_pressure=-exchange_SP,viscosity=5/6*mean(chi*svis),cutoff=cuts['transverse']),
  'vorticity':dict(from_axial=exchange_AG,viscosity=mean(chi*gnu/12),cutoff=cuts['vorticity']),
  'pressure':dict(material_pressure=mean(chi*p_transport),from_transverse=exchange_SP,visc_pressure_orientation=mean(chi*vis_p),cutoff=cuts['pressure'])}
+ pressure_split=dict(parallel_stock=mean(chi*5/12*pp),norm_stock=mean(chi*5/12*pnorm),parallel_material=mean(chi*5/12*dp_xi),norm_material=mean(chi*5/12*dp_norm),orientation=5/6*mean(chi*pressure_rot),parallel_cutoff=mean(chip*gdot*pp*5/12),norm_cutoff=mean(chip*gdot*pnorm*5/12))
  component_residuals={k:derivatives[k]-sum(component_sources[k].values()) for k in derivatives}
  assert max(abs(x) for x in component_residuals.values())<1e-8*max(1.,abs(Rdot))
- out=dict(path=str(path),sourceN=srcN,grid=n,cut=cut,eps=eps,delta=delta,nu=nu,E=E,Z_full=Z,H=H,D=D,Dretained=D/fullD,Zretained=Z/fullZ,positive_stock=raw,stock_min=float(np.min(r1[g>eps])),Rdot=Rdot,normalized_stock=normStock,normalized_Rdot=normdot,Jprime=max(H,0)**2/Z**3,raw_terms={name:mean(chi*x) for name,x in [('axial_cubic',cubic),('plane_strain',plane),('axial_anisotropic_pressure',ax),('material_pressure',p_transport),('viscosity',vis),('visc_pressure_orientation',vis_p)]},component_stocks=stocks,component_derivatives=derivatives,component_sources=component_sources,component_residuals=component_residuals,component_sum_residual=sum(derivatives.values())-Rdot,cutoff= cutoff,exact_local_residual_weighted_max=float(np.max(abs((r1dot-reduced)*chi))),joint_integral_residual=float(Rdot-(mean(chi*reduced)+cutoff)),pressure_t_source_mean=mean(traceDP),active_fraction=mean(chi));return out
+ out=dict(path=str(path),sourceN=srcN,grid=n,cut=cut,eps=eps,delta=delta,nu=nu,E=E,Z_full=Z,H=H,D=D,Dretained=D/fullD,Zretained=Z/fullZ,positive_stock=raw,stock_min=float(np.min(r1[g>eps])),Rdot=Rdot,normalized_stock=normStock,normalized_Rdot=normdot,Jprime=max(H,0)**2/Z**3,raw_terms={name:mean(chi*x) for name,x in [('axial_cubic',cubic),('plane_strain',plane),('axial_anisotropic_pressure',ax),('material_pressure',p_transport),('viscosity',vis),('visc_pressure_orientation',vis_p)]},pressure_l2=dict(qnorm2=pressure_qnorm2,Knorm2=pressure_Knorm2,norm_identity_residual=pressure_Knorm2-2/3*pressure_qnorm2,material_half_dot=pressure_material_half_dot,direct_half_dot=pressure_qhalf_dot,transport_commutator_residual=pressure_material_half_dot-pressure_qhalf_dot,gradient_norm2=pressure_gradient_norm2),pressure_source_audit=pressure_sources,pressure_split=pressure_split,component_stocks=stocks,component_derivatives=derivatives,component_sources=component_sources,component_residuals=component_residuals,component_sum_residual=sum(derivatives.values())-Rdot,cutoff= cutoff,exact_local_residual_weighted_max=float(np.max(abs((r1dot-reduced)*chi))),joint_integral_residual=float(Rdot-(mean(chi*reduced)+cutoff)),pressure_t_source_mean=mean(traceDP),active_fraction=mean(chi));return out
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('path');p.add_argument('--N',type=int,default=192);p.add_argument('--nu',type=float,default=.001);p.add_argument('--cut',type=int,default=20);p.add_argument('--grid',type=int,default=128);p.add_argument('--eps',type=float,default=1e-4);p.add_argument('--delta',type=float,default=1e-4);a=p.parse_args();print(json.dumps(evaluate(a.path,a.N,a.nu,a.cut,a.grid,a.eps,a.delta),indent=2))
+ p=argparse.ArgumentParser();p.add_argument('path');p.add_argument('--N',type=int,default=192);p.add_argument('--nu',type=float,default=.001);p.add_argument('--cut',type=int,default=20);p.add_argument('--grid',type=int,default=128);p.add_argument('--eps',type=float,default=1e-4);p.add_argument('--delta',type=float,default=1e-4);p.add_argument('--pressure-source-audit',action='store_true');a=p.parse_args();print(json.dumps(evaluate(a.path,a.N,a.nu,a.cut,a.grid,a.eps,a.delta,a.pressure_source_audit),indent=2))
