@@ -76,7 +76,19 @@ def run(a):
     p0=solver.dot(h.k2*odd,b0);pb0=solver.dot(h.k2*b0,h.nonlinear(b0))
     assert abs(p0)<1e-8 and abs(pb0-float(F(391664828,4095)))<1e-7*float(F(391664828,4095))
     certificate.update(padded_P_seed=p0,padded_P_generated=pb0)
-    u=u0.copy();E0,Z0,D0=solver.energy(u,g);lastZ=Z0;M=Z0;J=Jr=loss=0.;last_rate=0.;reason='target';rows=[];accepted=[]
+    u=u0.copy();E0,Z0,D0=solver.energy(u,g);lastZ=Z0;M=Z0;J=Jr=loss=0.;last_rate=0.;reason='target';rows=[];accepted=[];t0=0.
+    if a.resume:
+        src=np.load(a.resume);old=solver.Grid(int(src['n']),workers=2)
+        assert a.n>=old.n and abs(float(src['nu'])-a.nu)<1e-15
+        t0=float(src['t']);assert a.prior
+        prior=json.loads(Path(a.prior).read_text());prev=prior['rows'][-1]
+        assert prior['case']==a.case and abs(prior['accepted']-t0)<1e-14 and abs(prev['t']-t0)<1e-14
+        assert np.max(abs(solver.embed(src['u0'],old,g)-u0))<1e-13
+        u=solver.embed(src['u'],old,g)
+        assert np.max(abs(u*(~mask)))<1e-13
+        M=Z0*np.exp(prev['L']);lastZ=solver.energy(u,g)[1];J=prev['J'];Jr=prev['Jr'];loss=prev['E_budget']-prev['E']+E0
+        assert abs(lastZ-prev['Z'])<1e-8*max(1.,lastZ)
+        certificate.update(resume_time=t0,prior_J=J,prior_Jr=Jr)
     def heat(t):return np.exp(-a.nu*g.k2*t)*u0
     def tailratio(x):
         z=np.sum(abs(x)**2,axis=0)*g.k2**2
@@ -96,10 +108,10 @@ def run(a):
                  P_w_native=solver.dot(g.k2*w,g.nonlinear(w)),
                  E_budget=d['E']-E0+loss,J=J,Jr=Jr,L=float(np.log(M/Z0)))
         rows.append(d);print('MEMORY_SIGNED',json.dumps({k:d[k] for k in ('t','H','Hprime','P','Pw','Ew','Zw','tail_u','tail_w','E_budget')}),flush=True)
-    t=0.;row(0.,0);last_rate=rate(u)[0];steps=int(round(a.T/a.dt));every=int(round(.001/a.dt))
-    assert abs(steps*a.dt-a.T)<1e-12 and every>=1
+    t=t0;row(t0,0);last_rate=rate(u)[0];steps=int(round((a.T-t0)/a.dt));every=int(round(.001/a.dt))
+    assert abs(t0+steps*a.dt-a.T)<1e-12 and every>=1
     for step in range(1,steps+1):
-        dt=a.dt;newt=step*dt
+        dt=a.dt;newt=t0+step*dt
         if dt*cut*float(np.sum(np.sqrt(np.sum(abs(u)**2,axis=0))))>.2:reason='CFL guard';break
         k1=rhs(u);v2=u+.5*dt*k1
         if not accept(v2,t+.5*dt):reason='stage2 joint tail';break
@@ -120,12 +132,12 @@ def run(a):
     with (out/'ledger.csv').open('w') as f:
         writer=csv.DictWriter(f,fieldnames=rows[0]);writer.writeheader();writer.writerows(rows)
     np.savez_compressed(out/'accepted.npz',u=u,u0=u0,t=t,nu=a.nu,n=g.n,cut=cut)
-    (out/'terminal.json').write_text(json.dumps(dict(case=a.case,n=g.n,cut=cut,dt=a.dt,nu=a.nu,target=a.T,accepted=t,reason=reason,
+    (out/'terminal.json').write_text(json.dumps(dict(case=a.case,n=g.n,cut=cut,dt=a.dt,nu=a.nu,target=a.T,accepted=t,reason=reason,resume_time=t0,
                     accepted_steps=len(accepted),gate=a.gate,certificate=certificate,rows=rows),indent=2))
     print('TERMINAL',a.case,g.n,a.dt,t,reason,flush=True)
 if __name__=='__main__':
     p=argparse.ArgumentParser()
     p.add_argument('--case',choices=['parity','perturbed'],required=True);p.add_argument('--n',type=int,required=True)
     p.add_argument('--dt',type=float,required=True);p.add_argument('--T',type=float,default=.08)
-    p.add_argument('--nu',type=float,default=.001);p.add_argument('--gate',type=float,default=1e-4);p.add_argument('--out',required=True)
+    p.add_argument('--resume');p.add_argument('--prior');p.add_argument('--nu',type=float,default=.001);p.add_argument('--gate',type=float,default=1e-4);p.add_argument('--out',required=True)
     run(p.parse_args())
