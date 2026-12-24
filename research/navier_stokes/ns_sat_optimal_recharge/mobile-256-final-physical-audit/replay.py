@@ -1,7 +1,8 @@
 import csv,math,json,sys
 def compute(path):
     with open(path,newline='') as f:
-        rows=[{k:float(v) for k,v in x.items() if k and v not in (None,'')} for x in csv.DictReader(f)]
+        required=('N','nu','k','t','energy_mean','enstrophy_mean','Y','Ydot','Pdot_mac','Ddot','stretch2','pressure_signed','visc_omega','visc_strain','R_mac')
+        rows=[{k:float(x[k]) for k in required if x.get(k) not in (None,'')} for x in csv.DictReader(f)]
     rows=[r for r in rows if r.get('N')==256 and r.get('nu')==.001 and r.get('k',1e9)<=1710]
     z0=rows[0]['enstrophy_mean'];e0=rows[0]['energy_mean'];M=z0;J=J_full=J_time=J_fd=energy=0.;out=[]
     prev=rows[0]
