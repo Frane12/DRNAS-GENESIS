@@ -22,7 +22,7 @@ def eng(U,V,n,fac=1):
  return float(sum(np.sum(w[None,None,:]*fac*(x.conj()*y).real,dtype='d') for x,y in zip(U,V)))
 def run(path,cut,n):
  assert n>6*cut
- a=np.load(path);m=int(a['n']);t=float(a['t']);nu=float(a['nu']);old=a['half'];k0=ks(m);q0=sum(x*x for x in k0)
+ a=np.load(path);m=int(a['n']);t=float(a['t']);nu=float(a['nu']);old=a['half'] if 'half' in a else a['u'][:,:,:,:m//2+1];k0=ks(m);q0=sum(x*x for x in k0)
  idx=fft.fftfreq(n,1/n).round().astype(int)%m; k=ks(n);q=sum(x*x for x in k);mask=q<=cut*cut
  U=np.stack([x[np.ix_(idx,idx,np.minimum(np.arange(n//2+1),m//2))]*mask for x in old])
  zfull=eng(old,old,m,q0);dfull=nu*eng(old,old,m,q0*q0)
@@ -50,19 +50,21 @@ def run(path,cut,n):
   for j in range(3):Qt+=2*A[i,j]*iv(1j*k[i]*w[j])
  pth=fw(Qt)*invq
  qdot=2/3*mean(qsrc*Qt)
- dp_S2=dp_B0=dp_SK=advB0=0.
- Tstar_hat=np.zeros_like(ph);gradB0=0.
+ dp_S2=dp_B0=dp_SK=advB0=dp_GB=advGB=0.
+ Tstar_hat=np.zeros_like(ph);gradB0=0.;gradA0=0.;gradCross=0.;grad_adv_direct=0.;grad_adv_strain=0.;Test=np.empty_like(B0)
  for i in range(3):
   for j in range(3):
-   b0h=fw(B0[i,j]);gradB0+=eng([b0h],[b0h],n,q)
+   b0h=fw(B0[i,j]);gradB0+=eng([b0h],[b0h],n,q);Test[i,j]=iv(q*b0h)
+   a0h=fw(S2[i,j]-(ss/3 if i==j else 0));k0h=b0h-a0h;gradA0+=eng([a0h],[a0h],n,q);gradCross+=eng([k0h],[a0h],n,q)
+   dB=np.stack([iv(1j*kl*b0h) for kl in k]);grad_adv_direct-=mean(Test[i,j]*np.sum(v*dB,axis=0));grad_adv_strain-=mean(vecquad(dB,S,dB));del dB
    Tstar_hat+=(-k[i]*k[j]*invq)*b0h
- Tstar=iv(Tstar_hat)
+ Tstar=iv(Tstar_hat);TstarTest=iv(q*Tstar_hat);TstarA=Tstar-2/3*qsrc
  advq=sum(v[l]*iv(1j*k[l]*fw(qsrc)) for l in range(3))
  for i in range(3):
   for j in range(3):
    d=iv(-k[i]*k[j]*pth)
-   adv=sum(v[l]*iv(-1j*k[i]*k[j]*k[l]*ph) for l in range(3));advB0+=mean(B0[i,j]*adv);d+=adv
-   dp_S2+=mean(S2[i,j]*d);dp_B0+=mean(B0[i,j]*d);dp_SK+=mean(sum(S[i,l]*K[l,j]+K[i,l]*S[l,j] for l in range(3))*d)
+   adv=sum(v[l]*iv(-1j*k[i]*k[j]*k[l]*ph) for l in range(3));advB0+=mean(B0[i,j]*adv);advGB+=mean(Test[i,j]*adv);d+=adv
+   dp_S2+=mean(S2[i,j]*d);dp_B0+=mean(B0[i,j]*d);dp_GB+=mean(Test[i,j]*d);dp_SK+=mean(sum(S[i,l]*K[l,j]+K[i,l]*S[l,j] for l in range(3))*d)
  # Full material strain tangent and separately retained individual mixed source terms
  O2=om[:,None]*om[None,:]/4
  for j in range(3):O2[j,j]-=g/4
@@ -71,13 +73,16 @@ def run(path,cut,n):
  direct_F0=dp_B0+2*tri(B0,S,DS)
  # D_t pressure variance exact source
  cubicA=np.einsum('ijxyz,jkxyz,kixyz->xyz',A,A,A);qcubic=mean(qsrc*cubicA)
- B_pressure_nl=mean(Tstar*(-2*cubicA-2*np.einsum('ijxyz,ijxyz->xyz',S,K)));del cubicA,A
- mix=mix_B_G=mix_B_S=0.
+ SKpair=np.einsum('ijxyz,ijxyz->xyz',S,K)
+ B_pressure_cubic=-2*mean(Tstar*cubicA);B_pressure_K=-2*mean(Tstar*SKpair)
+ B_pressure_nl=B_pressure_cubic+B_pressure_K
+ Test_pressure_nl=-2*mean(TstarTest*(cubicA+SKpair));del cubicA,A
+ mix=mix_B_G=mix_B_S=mix_Test_G=mix_Test_S=0.
  for l in range(3):
   DA=np.stack([np.stack([iv(-k[l]*k[j]*U[i]) for j in range(3)]) for i in range(3)])
   gradtrace=np.einsum('ijxyz,jixyz->xyz',DA,DA)
-  mix+=mean(qsrc*gradtrace);mix_B_G+=mean(Tstar*gradtrace)
-  dS=.5*(DA+DA.swapaxes(0,1));mix_B_S+=tri(B0,dS,dS);del DA,dS,gradtrace
+  mix+=mean(qsrc*gradtrace);mix_B_G+=mean(Tstar*gradtrace);mix_Test_G+=mean(TstarTest*gradtrace)
+  dS=.5*(DA+DA.swapaxes(0,1));mix_B_S+=tri(B0,dS,dS);mix_Test_S+=tri(Test,dS,dS);del DA,dS,gradtrace
  gradK0=2/3*eng([fw(qsrc)],[fw(qsrc)],n,q)
  lapom=iv(-q*1j*cross(k,U))
  gd=2*vecquad(om,S,om)+2*nu*np.sum(om*lapom,axis=0)
@@ -95,12 +100,22 @@ def run(path,cut,n):
  reduced_F0=sum(terms.values())
  Bterms=dict(pressure_nl=B_pressure_nl,transport_comm=advB0-mean(Tstar*advq),strain_rotation_pressure_nl=-2*tri(B0,S,S2+O2+K),mixed_visc_pressure=-2*nu*mix_B_G,mixed_visc_strain=-2*nu*mix_B_S,joint_diffusion=-nu*gradB0)
  B_F0prime=sum(Bterms.values());assert abs(B_F0prime-direct_F0)<1e-8*max(1,sum(abs(v) for v in Bterms.values()))
+ # K0 pressure pairing cancels exactly against its own anticommutator. Keep A0 pressure pairing.
+ pA=-2*mean(TstarA*SKpair)-2*(inner(K,S3)-mean(ss*SKpair)/3)
+ B_nonlin_split=dict(cubic_pressure=B_pressure_cubic,self_deformation=-2*inner(B0,S3),rotation=-2*tri(B0,S,O2),joint_pressure_A0=pA,transport_comm=Bterms['transport_comm'])
+ B_nonlin_residual=sum(B_nonlin_split.values())-(Bterms['pressure_nl']+Bterms['transport_comm']+Bterms['strain_rotation_pressure_nl'])
+ assert abs(B_nonlin_residual)<1e-8*max(1,sum(abs(v) for v in B_nonlin_split.values()))
+ Testterms=dict(gradient_pressure_nl=Test_pressure_nl,gradient_transport_comm=advGB-mean(TstarTest*advq),gradient_strain_rotation_pressure=-2*tri(Test,S,S2+O2+K),gradient_mixedvisc_pressure=-2*nu*mix_Test_G,gradient_mixedvisc_strain=-2*nu*mix_Test_S,gradient_joint_diffusion=-nu*inner(Test,Test),gradient_strain_transport=grad_adv_strain)
+ grad_half_dot=dp_GB+2*tri(Test,S,DS)+grad_adv_direct
+ assert abs(grad_adv_direct-grad_adv_strain)<1e-8*max(1,abs(grad_adv_direct),abs(grad_adv_strain))
+ assert abs(grad_half_dot-sum(Testterms.values()))<1e-8*max(1,sum(abs(v) for v in Testterms.values()))
+
  S4terms=dict(self_deformation=-2*inner(S3,S2),vorticity_rotation=-2*inner(S3,O2),pressure=-2*inner(S3,K),viscosity=2*nu*inner(S3,lapS))
  assert abs(sum(S4terms.values())-terms['strain_fourth_derivative'])<1e-8*max(1,sum(abs(v) for v in S4terms.values()))
  direct_C_coupled=Cprime+1.5*qdot+2*inner(S3,DS)-V4dot/24
  # independently evaluate Betchov-type matrix pairing
  A2_integral=C+inner(K,O2)
- data=dict(path=path,native_n=m,t=t,grid=n,cut=cut,Dretained=D/dfull,Zretained=Z/zfull,Z=Z,H=H,P=P,D=D,pressure_Pprime=Pp,F0=F0,q2=q2,g2=g2,pressure_reconstructed=4*F0-q2-g2/12,pressure_identity_residual=Pp-(4*F0-q2-g2/12),A2_identity_residual=A2_integral+q2/2,trace_identity_max=float(np.max(abs(trB0-g/2))),pressure_variance=Qp,pressure_variance_dot=qdot,pressure_variance_dot_reconstructed=Qpprime_reduced,pressure_variance_residual=qdot-Qpprime_reduced,pressure_tensor=pressure_tensor,pressure_tensor_prime=Tprime_direct,pressure_tensor_prime_terms=Tterms,pressure_tensor_prime_residual=Tprime_direct-Tprime_reduced,pressure_tensor_Cprime=-2*pressure_tensor,pressure_tensor_Qpprime_3over2=2*pressure_tensor,Cprime=Cprime,F0prime_direct=direct_F0,F0prime_joint_heat=B_F0prime,F0prime_joint_heat_residual=direct_F0-B_F0prime,gradient_B0_norm2=gradB0,joint_heat_terms=Bterms,strain_fourth_sources=S4terms,F0prime_reduced=reduced_F0,F0prime_coupled=direct_C_coupled,F0prime_residual=direct_F0-reduced_F0,F0prime_coupling_residual=direct_F0-direct_C_coupled,terms=terms)
+ data=dict(path=path,native_n=m,t=t,grid=n,cut=cut,Dretained=D/dfull,Zretained=Z/zfull,Z=Z,H=H,P=P,D=D,pressure_Pprime=Pp,F0=F0,q2=q2,g2=g2,pressure_reconstructed=4*F0-q2-g2/12,pressure_identity_residual=Pp-(4*F0-q2-g2/12),A2_identity_residual=A2_integral+q2/2,trace_identity_max=float(np.max(abs(trB0-g/2))),pressure_variance=Qp,pressure_variance_dot=qdot,pressure_variance_dot_reconstructed=Qpprime_reduced,pressure_variance_residual=qdot-Qpprime_reduced,pressure_tensor=pressure_tensor,pressure_tensor_prime=Tprime_direct,pressure_tensor_prime_terms=Tterms,pressure_tensor_prime_residual=Tprime_direct-Tprime_reduced,pressure_tensor_Cprime=-2*pressure_tensor,pressure_tensor_Qpprime_3over2=2*pressure_tensor,Cprime=Cprime,F0prime_direct=direct_F0,F0prime_joint_heat=B_F0prime,F0prime_joint_heat_residual=direct_F0-B_F0prime,gradient_B0_norm2=gradB0,joint_heat_terms=Bterms,nonlinear_split=B_nonlin_split,nonlinear_split_residual=B_nonlin_residual,gradient_K0_norm2=gradK0,gradient_A0_norm2=gradA0,gradient_K0_A0_cross=gradCross,gradient_square_identity_residual=gradB0-gradK0-gradA0-2*gradCross,gradient_half_dot=grad_half_dot,gradient_half_dot_terms=Testterms,gradient_half_dot_residual=grad_half_dot-sum(Testterms.values()),gradient_transport_identity_residual=grad_adv_direct-grad_adv_strain,strain_fourth_sources=S4terms,F0prime_reduced=reduced_F0,F0prime_coupled=direct_C_coupled,F0prime_residual=direct_F0-reduced_F0,F0prime_coupling_residual=direct_F0-direct_C_coupled,terms=terms)
  for r,scale in [('pressure_identity_residual',max(abs(Pp),4*F0)),('A2_identity_residual',q2),('pressure_variance_residual',max(abs(qdot),abs(pressure_tensor))),('F0prime_residual',sum(abs(v) for v in terms.values())),('F0prime_coupling_residual',sum(abs(v) for v in terms.values()))]:
   assert abs(data[r])<1e-8*max(1,scale),(r,data[r],scale)
  return data
