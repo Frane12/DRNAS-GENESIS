@@ -53,3 +53,29 @@ Define a hysteresis positive episode by Q>1.01, negative by Q<.99; ignore neutra
 Twelve additional rank3 integer coefficient phase/amplitude variants (six random perturbations of original field and six independent grid draws) were screened prospectively at N20 for target t=.2. Viscosities scale with rms initial velocity. Every trajectory hit gate before t=.067; none exhibited a genuine +→−→+ sequence before gate. These are **incomplete bounded screens** not exhaustive testing or UNSAT claims. Even the refined initial activation does not imply a second pulse.
 
 The exact initial critical jet and dealiased full-flow data are archived. No Boolean SAT solver was used to decide a numerical trajectory, and no CDCL is involved. Prior exact Q-jet CNF certification remains separate.
+
+## Further bounded continuation and different physically admissible rank3 family
+
+Original field at ν=.45 and .5, N48, dt=.001, target t=.2, same .002 tail gate. Both completed; no further threshold reactivation.
+
+| ν | max Q | Q at t=.2 | state sequence | maximum tail |
+|---:|---:|---:|---|---:|
+| 0.45 | 1.503698227858352 | -1.0229705391979196 | −→+→− | 0.0006006596038863356 |
+| 0.5 | 1.1765651694219608 | -1.058271681000574 | −→+→− | 0.00030969349115050416 |
+
+Numerical initial decline event times closely agree with N32 on their common time interval, but these extended runs did not undergo independent time-step halving. We do not certify longer-time dynamics based solely on one N48 grid; full output data retain budget and tail diagnostics.
+
+A further distinct physically admissible rank3 family starts from exact ABC Beltrami equilibrium with A=B=C=1 on axis fundamental modes, perturbed by three small rational oblique wavevectors; all six positive representatives are active. Eight fixed seeded phase/amplitude variants, N20 dt=.01, viscosities .0005–.008 were screened to target t=3 with .002 tail gate.
+
+| ID | ν | last t | max Q | state sequence |
+|---:|---:|---:|---:|---|
+| 0 | 0.0005 | 0.96 | 115.773 | −→+ GATE_STOP |
+| 1 | 0.001 | 0.99 | 52.2685 | −→+ GATE_STOP |
+| 2 | 0.002 | 1.1 | 22.5309 | −→+ GATE_STOP |
+| 3 | 0.004 | 1.1400000000000001 | 7.02043 | −→+ GATE_STOP |
+| 4 | 0.001 | 0.77 | 128.499 | + GATE_STOP |
+| 5 | 0.002 | 0.87 | 53.0332 | + GATE_STOP |
+| 6 | 0.004 | 1.03 | 11.9027 | −→+ GATE_STOP |
+| 7 | 0.008 | 1.21 | 4.34088 | −→+ GATE_STOP |
+
+All eight hit gate before t=1.22 and no observed +→−→+ occurred; this is incomplete screening of a new near-equilibrium family, not evidence that refeeding is impossible. The full bounded adversarial search now contains original-field viscosity extensions, twelve amplitude/phase variants and eight ABC perturbations, with **no second critical-product activation yet verified**. The strong matched initial activation and exact near-threshold one-crossing result are retained separately.
