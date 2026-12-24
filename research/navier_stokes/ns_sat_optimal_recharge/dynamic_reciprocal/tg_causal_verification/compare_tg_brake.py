@@ -24,13 +24,15 @@ def discover(root):
         m=re.fullmatch(r'TG-MAC-N(\d+)-(base|half)',artifact.name)
         if not (p or m):continue
         solver='pseudo'if p else'mac';n=int((p or m).group(1));dt=float(p.group(2))if p else(.004 if m.group(2)=='base' else .002)
-        csvpath=list(artifact.rglob('trajectory.csv' if p else 'diagnostics.csv'))
-        natpath=list(artifact.rglob('native_steps.csv')) if m else csvpath
+        data_root=artifact if p else artifact/'result'
+        if m and not data_root.is_dir(): data_root=artifact
+        csvpath=list(data_root.rglob('trajectory.csv' if p else 'diagnostics.csv'))
+        natpath=list(data_root.rglob('native_steps.csv')) if m else csvpath
         if not csvpath or not natpath:continue
         assert len(csvpath)==len(natpath)==1
         rows=readcsv(csvpath[0]);native=readcsv(natpath[0])
         if not rows or not native:continue
-        summarypath=list(artifact.rglob('summary.json'));summary=json.loads(summarypath[0].read_text())if len(summarypath)==1 else {}
+        summarypath=list(data_root.rglob('summary.json'));summary=json.loads(summarypath[0].read_text())if len(summarypath)==1 else {}
         native=[r for r in native if r.get('t') is not None and r.get('H') is not None]
         rows=[r for r in rows if r.get('t') is not None and r.get('H') is not None]
         assert all(a['t']<b['t'] for a,b in zip(rows,rows[1:]))

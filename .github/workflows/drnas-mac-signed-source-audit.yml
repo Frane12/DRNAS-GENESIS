@@ -68,7 +68,7 @@ jobs:
           MKL_NUM_THREADS: '1'
         run: |
           set -eu
-          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/tg_causal_verification/archive_mac_signed_runner.py inputs audit --artifact-id "$ARTIFACT_ID" --workdir "$RUNNER_TEMP"
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/tg_causal_verification/archive_mac_signed_runner.py inputs/result audit --artifact-id "$ARTIFACT_ID" --workdir "$RUNNER_TEMP"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
