@@ -41,7 +41,7 @@ The proof is the exact integration by parts of the preceding raw-stock theorem, 
 |⟦F_W + F_A − Y + e_W+e_U+e_A⟧_n|      ≤ C(n+1)2^(-n)
 |⟦Y + e_V⟧_n|                          ≤ C(n+1)2^(-n).
 ```
-Each equality before estimating is respectively (W)', (W+U)', (W+U+A)', V'. This identifies the signed pressure-to-vorticity path and its exact boundary/cutoff/diffusion ledger; it does not posit causal monotonicity or make separately positive quantities disappear. Arbitrary unions of complete record blocks obey the corresponding bound by summing these absolute *block totals*. Arbitrarily selecting only positive subintervals does not.
+Exactly the same cut estimates hold with the actual causal record kernel w_t(s)=(M(s)^(-2)−M(t)^(-2))/4 in place of M^(-2), on each complete block (or last truncated block): integrate [w_t R_i]_a^b + ∫ R_i dμ, with dw_t=−dμ=−dL/(2M²). The boundary terms and measure terms are O((n+1)2^(-n)), uniformly in observation time t. Each equality before estimating is respectively (W)', (W+U)', (W+U+A)', V'. This identifies the signed pressure-to-vorticity path and its exact boundary/cutoff/diffusion ledger; it does not posit causal monotonicity or make separately positive quantities disappear. Arbitrary unions of complete record blocks obey the corresponding bound by summing these absolute *block totals*. Arbitrarily selecting only positive subintervals does not.
 
 ## Remove the redundant enstrophy component before interpreting a physical brake
 V=Z/12−V_low with V_low=(1/12)∫(1−χ)g≥0. Exact:
