@@ -1,0 +1,9 @@
+# Active growth with improved alignment and longer witness16 control
+
+Same solver conventions as README.md. 
+
+The exact 3-positive-mode triad witness is embedded in triad.py, ν=7983/74726, U=824, Z=7378, H=7983, δ=.94520548084, with exact temporal jets reported by the rational static archive H'=420759.304, δ'=-2.15827887, δ''=-7.29758881325. Evolve full unforced 3D periodic NS Galerkin to t=.01 for n=24,32,40 at dt=.0001 and n32 dt=.00005. n24 terminal tail exceeds 1e-4; n40 tail D=2.09e−7, B_out=1.05e−9. At n40 endpoint H=11787.09191 (+47.65%), δ=.9232843742 (decreased), J+=2.3925107253e−6 and E loss=7.9814806143. No H crossing or recharge on this short active episode. The n32 vs n40 endpoint absolute H difference=.009315, δ difference=1.05e−7; n32 vs n32 half-step H difference=3.76e−9, δ=1.92e−14. Three-point tangent on n32 dt=.00005 reproduces H'≈420759.243, δ'≈−2.158278977 and δ''≈−7.291136. This is a dynamically consistent finite interval of improved alignment and positive growing H, confirming that instantaneous positive loss or convexity cannot be assumed.
+
+16-positive-mode long coarse control: n32 dt=.02 until first diagnostic tail_D or B_out >1e−4. Stop sample t_scaled=11.4, because B_out=.000104855, H=3.683575e−5, δ=.002694528, E loss=.0103385, J_scaled=6.7689e−11. This is a **coarse guard termination**, not a physically observed H crossing. Only samples through t=11.2 pass guard on this run. Minimum sampled δ at t=.4 equals 4.7986225e−5 (further improvement over witness), later loss grows while H decreases. Longer higher-resolution control is required; no reactivation claim.
+
+Reproduce: `python triad.py 40 .0001 .01` (other n/dt above); `python witness16_long_guard.py 32 .02 30`. Both scripts use full zero-forcing 3D projected convolution; finite numerical checks only.
