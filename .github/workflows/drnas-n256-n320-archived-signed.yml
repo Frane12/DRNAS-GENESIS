@@ -1,0 +1,191 @@
+name: DRNAS N256 N320 archived extreme signed sources
+on:
+  push:
+    branches: [research/ns-low-band-debit01]
+    paths:
+      - '.github/workflows/drnas-n256-n320-archived-signed.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  plan:
+    name: Select actual common saved fields from existing trajectory artifacts
+    timeout-minutes: 190
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.select.outputs.matrix }}
+      has_audits: ${{ steps.select.outputs.has_audits }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/tg_causal_verification/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Bounded wait for already-running parent artifacts only
+        id: existing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          for i in $(seq 1 120); do
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/51639966885/artifacts?per_page=100" > existing.json
+            count=$(jq '[.artifacts[]|select(.expired==false and (.name|test("^extreme-N(256|320)-(primary|half)$")))]|length' existing.json)
+            if [ "$count" = 4 ]; then break; fi
+            status=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/51639966885" --jq .status)
+            if [ "$status" = completed ]; then break; fi
+            sleep 60
+          done
+          python - <<'PY'
+          import json,os,subprocess
+          a=json.load(open('existing.json'))['artifacts']
+          head='9eaf4470e7a0eec66019ca7fae4255862760b381'
+          repo=os.environ['GITHUB_REPOSITORY']
+          inventory={'parent_run':51639966885,'parent_head_sha':head,'artifacts':{}}
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              for label,name in [('anchor','n224-verified-common-anchor')]+[(f'{n}-{lane}',f'extreme-N{n}-{lane}') for n in (256,320) for lane in ('primary','half')]:
+                  matches=[x for x in a if x['name']==name and not x['expired']]
+                  assert len(matches)<=1
+                  if not matches:
+                      assert label!='anchor'
+                      print('has_'+label.replace('-','_')+'=false',file=f);continue
+                  x=json.loads(subprocess.check_output(['gh','api',f'repos/{repo}/actions/artifacts/{matches[0]["id"]}']))
+                  assert x['name']==name and not x['expired'] and x['workflow_run']['id']==51639966885 and x['workflow_run']['head_sha']==head
+                  if label=='256-primary':assert x['id']==17791862270
+                  if label=='anchor':assert x['id']==17788828947
+                  inventory['artifacts'][label]={k:x.get(k) for k in ('id','name','digest','size_in_bytes','created_at','expired')}
+                  print('has_'+label.replace('-','_')+'=true',file=f)
+          open('inventory.json','w').write(json.dumps(inventory,indent=2))
+          print(inventory)
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          name: n224-verified-common-anchor
+          run-id: 51639966885
+          github-token: ${{ github.token }}
+          path: inputs/anchor
+      - uses: actions/download-artifact@v4
+        if: steps.existing.outputs.has_256_primary == 'true'
+        with:
+          name: extreme-N256-primary
+          run-id: 51639966885
+          github-token: ${{ github.token }}
+          path: inputs/256-primary
+      - uses: actions/download-artifact@v4
+        if: steps.existing.outputs.has_256_half == 'true'
+        with:
+          name: extreme-N256-half
+          run-id: 51639966885
+          github-token: ${{ github.token }}
+          path: inputs/256-half
+      - uses: actions/download-artifact@v4
+        if: steps.existing.outputs.has_320_primary == 'true'
+        with:
+          name: extreme-N320-primary
+          run-id: 51639966885
+          github-token: ${{ github.token }}
+          path: inputs/320-primary
+      - uses: actions/download-artifact@v4
+        if: steps.existing.outputs.has_320_half == 'true'
+        with:
+          name: extreme-N320-half
+          run-id: 51639966885
+          github-token: ${{ github.token }}
+          path: inputs/320-half
+      - name: Check paired saved SHA and coefficient equality; select actual overlapping samples
+        id: select
+        run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/tg_causal_verification/archive_extreme_select.py --inputs inputs --out selected --inventory inventory.json --github-output "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: extreme-signed-selection-plan
+          path: |
+            selected/selection.json
+            inventory.json
+          if-no-files-found: warn
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: steps.select.outputs.has_256_primary == 'true'
+        with:
+          name: extreme-signed-selected-256-primary
+          path: selected/256-primary/
+          if-no-files-found: error
+          compression-level: 1
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: steps.select.outputs.has_256_half == 'true'
+        with:
+          name: extreme-signed-selected-256-half
+          path: selected/256-half/
+          if-no-files-found: error
+          compression-level: 1
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: steps.select.outputs.has_320_primary == 'true'
+        with:
+          name: extreme-signed-selected-320-primary
+          path: selected/320-primary/
+          if-no-files-found: error
+          compression-level: 1
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: steps.select.outputs.has_320_half == 'true'
+        with:
+          name: extreme-signed-selected-320-half
+          path: selected/320-half/
+          if-no-files-found: error
+          compression-level: 1
+          retention-days: 14
+  audit:
+    name: Existing N${{ matrix.n }} ${{ matrix.lane }} full signed sources
+    needs: plan
+    if: needs.plan.outputs.has_audits == 'true'
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    timeout-minutes: 210
+    runs-on: ubuntu-latest
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      MALLOC_ARENA_MAX: '2'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/tg_causal_verification/
+            /research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/pressure_square_audit.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Verify unchanged signed source and mapped large-field equivalence
+        run: |
+          set -eu
+          base=research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/tg_causal_verification
+          python "$base/archive_signed_test.py"
+          python "$base/archive_signed_large_test.py"
+      - uses: actions/download-artifact@v4
+        with:
+          name: extreme-signed-selected-${{ matrix.label }}
+          path: fields
+      - name: Full spherical modes; bounded actual source reconstruction
+        run: |
+          set -eu
+          free -h
+          df -h "$RUNNER_TEMP"
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/tg_causal_verification/archive_extreme_signed_runner.py fields audit --workdir "$RUNNER_TEMP" --max-minutes 170 --state-minutes 55
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: extreme-archived-signed-${{ matrix.label }}
+          path: audit/
+          if-no-files-found: warn
+          retention-days: 30
