@@ -44,3 +44,9 @@ No CDCL fallback or external SAT solver is used in this audit. The CNFs are read
 ## Open
 
 A continuum box proof for amplitude/phase parameters, exact δ=0 exclusion outside the panel, and the time-integrated feedback/regularity problem remain open. No static ε lower bound alone gives the required cumulative estimate.
+
+## Independent ID14 recheck and exact temporal derivative
+
+`check_id14.py` is separate from the generator (SymPy literal raw vectors, direct projected advection, exact triple Fourier vorticity stretching). It confirms the strict H>0 and δ<1/4 using direct residual norms, independently of the primary Fraction implementation. `id14-check.json` records output.
+
+`tangent_id14.py` evaluates exact full NS tangent w=b−νa; differentiated Lamb b_t=P(w×ω+u×curl w) agrees exactly with differentiated projected advection. No output clipping. w has 62 nonzero signed modes, b_t has 190 nonzero signed modes (191 output frequencies including zero). δ′(0)=−4.663396524176299, H′(0)=−427988.3915471627, B′/B=−13.897684671582791. At this witness alignment improves while absolute enstrophy production excess starts decreasing. This is a true instantaneous NS tangent, not an integration or cumulative bound. Exact fractions are in `id14-tangent.json`.
