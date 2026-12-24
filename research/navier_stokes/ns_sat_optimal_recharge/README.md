@@ -83,3 +83,43 @@ Expanded table (all real ν, four fixed exact fields):
 The original 7 and expanded 7 CNFs were replayed on native DRNAS CORE version 0.1.2 from source commit `012315d0a62443667aad69fe0dd42c72dd375630` of Frane12/DRNAS-SAT, with its documented `bash core/build.sh`, `python3 core/run.py CNF CERT --seconds 5 --audit-seconds 5`. All 14/14 returned the expected status. 10 SAT models (constant_model or fusion_elimination) and 4 UNSAT certificates (structural_GF2) were independently accepted by CORE's `verify.py` (second separate replay). Native evidence and SHA-256 manifests are under `native_core/`. The standalone table proof/RUP remains included as a separate independent route. No CDCL fallback was invoked. These are tiny table formulas, so this is validation of exact arithmetic + Boolean evidence, not solver performance evidence.
 
 The earlier separate 108-witness report was found in the prior conversation: it claimed 4096 three-mode complex-coefficient configurations, 1240 H>0 and δ′<0, and 108 also δ″<0; it used numerical evaluation and SymPy DPLL2, linked sandbox-only ns_signed_dynamic.py and ns_dynamic_test.py. The exact mode/basis parameters and source files were not retrieved by repository/Library searches, so those results are not independently reproduced. New exact temporal tests should not be called a reproduction of those 108.
+
+## Exact second NS jets and strict relative-improvement counterexamples
+
+`second_jet.py` evaluates all frequencies of u_t=w, u_tt=w_t, b_t, b_tt by rational arithmetic with denominator clearing and two independent identities (projected Lamb and projected advection). There is no truncation at initial wavevectors. Writing d=b−2νc, N=||d||² and δ=N/B, the exact quotient identity is δ″=(N″−δ B″−2δ′ B′)/B. Full w_t=b_t−ν(−Δw) and b_tt=P(w_t×ω+2w×curl w+u×curl w_t) are evaluated. Exact checks include Z′=2H, E′=−νZ and Z″=2H′.
+
+At the five earlier best static witnesses:
+
+| case | positive reps | δ | δ′ | δ″ | H′ | nonzero b_tt signed modes |
+|---|---:|---:|---:|---:|---:|---:|
+| ID14 | 8 | 1.451034e-1 | -4.663397e+0 | 4.857913e+2 | -4.279884e+5 | 416 |
+| expanded 8 | 8 | 4.114535e-2 | -2.046910e+0 | 4.502191e+3 | 6.577748e+10 | 398 |
+| expanded 12 | 12 | 2.493790e-3 | -4.326411e-1 | 7.517559e+2 | -4.016762e+10 | 818 |
+| expanded 16 | 16 | 4.856284e-5 | -2.461189e-2 | 5.176628e+2 | -2.924640e+10 | 1260 |
+| expanded 32 | 32 | 2.869444e-5 | -1.664467e-2 | 4.901854e+2 | -2.755571e+10 | 2612 |
+
+Thus all five initially improve relative alignment, but all five have positive relative curvature at these initial instants. This does not imply a universal sign. The 8-mode least-loss witness starts with positive H′ as well. Absolute derivative sizes depend on the velocity amplitude/time scaling; signs and δ are unchanged by simultaneous positive scaling of u and ν with inverse time scaling.
+
+Two new exact strict witnesses, discovered after an exploratory floating search (not a reproduction of the older 108 cases):
+
+| positive reps | H | δ | δ′ | δ″ | H′ |
+|---:|---:|---:|---:|---:|---:|
+| 3 | 7983 | 0.9452054808406348 | -2.158278869756408 | -7.297588813251293 | 420759.3042702947 |
+| 8 | 28346.806287873 | 0.8712727582719846 | -1.8369004412145153 | -2.442117147696211 | 369285.91120967455 |
+
+Both satisfy H>0, δ′<0, δ″<0, H′>0 strictly on genuine periodic finite Fourier initial data. Their absolute loss L decreases initially but L″>0. The first 3-mode case is separately checked by `check_dynamic_triad.py`, using literal raw vectors, direct projected advection only, exact degree-four Taylor interpolation and independent scalar Taylor series division. The two exact methods agree on all four rational numbers. The 8-mode case additionally gives δ<0.9 alongside accelerating relative improvement, outside the prior restricted panel. These are local-in-time properties and by continuity persist on some positive interval, but neither establishes repeated refeeding or any global claim.
+
+The two strict records contain the literal wavevectors, coefficient grids, exact ν and all derivatives. The five earlier second jets and two new ones can be recomputed by `python3 second_jet.py`; exact outputs (up to JSON formatting) are archived. `python3 check_dynamic_triad.py` independently reproduces the first strict witness. The 32-mode second jet was computed twice using different rational convolution arithmetic.
+
+## Planar degeneracy audit
+
+For the adversarial 8–32 fields, a posteriori exact energy projections show:
+
+| positive reps | off-plane energy fraction (ky≠kz) | in-plane velocity fraction (ky=kz, polarization tangent to plane) | normal-polarization energy fraction within total |
+|---:|---:|---:|---:|
+| 8 | 1.62647228e-14 | 4.98906298e-7 | 0.99999950109369 |
+| 12 | 1.62560537e-14 | 1.33576208e-7 | 0.99999986642378 |
+| 16 | 1.62554733e-14 | 9.94201285e-8 | 0.99999990057986 |
+| 32 | 1.62553060e-14 | 9.38542637e-8 | 0.99999990614572 |
+
+Thus the least-loss fields are almost exactly 2.5D, dominated by out-of-plane polarization on wavevectors in the y=z plane. Their tiny 3D components are legally nonzero, but they are not generic strongly 3D fields. This supplies a physical interpretation/qualification for the very small δ: do not infer generic low-loss vortex concentration or divergence of J₊. Exact fractions are in `plane_fractions.json`, with `plane_fractions.py` for direct replay.
