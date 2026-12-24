@@ -54,7 +54,7 @@ Four distinct connected fields (three triads including a previous witness used a
 
 Best Q in this finite panel is 912358755/69169≈13190.28 at ν=83/26070000. For Q≥100000, the finite table is UNSAT. This is **not** an UNSAT over arbitrary parameters and is not a universal bound: the exact continuum family above can exceed any fixed threshold by reducing ν.
 
-The CNFs use four bits selecting one of the 16 field-viscosity pairs, one blocking clause per invalid index. The exact rational verifier independently audits each Boolean assignment and constructs a checked RUP refutation when all indices are blocked. SAT models are checked directly. No CDCL is used in this logic or arithmetic. Native DRNAS CORE replay tracked separately.
+The CNFs use four bits selecting one of the 16 field-viscosity pairs, one blocking clause per invalid index. The exact rational verifier independently audits each Boolean assignment and constructs a checked RUP refutation when all indices are blocked. SAT models are checked directly. No CDCL is used in this logic or arithmetic. Native DRNAS CORE 0.1.2 replay also completed, verified independently below.
 
 ## Reproduction
 
@@ -65,3 +65,7 @@ python3 check_quadratic_jet.py
 python3 quadratic_panel.py
 ```
 `quadratic_interval.json`, `quadratic_independent.json`, `quadratic_panel.json` contain exact outputs. `quadratic_jet.py` is the complete full-frequency rational derivative verifier.
+
+## Native DRNAS CORE replay
+
+Native `Frane12/DRNAS-SAT` CORE 0.1.2 compiled from commit `012315d0a62443667aad69fe0dd42c72dd375630` using its canonical `core/build.sh`, then all seven exact table CNFs replayed through `core/run.py` with 5 s solve and audit budgets. `core/verify.py` was subsequently rerun as an independent audit on all seven native certificates. All **7/7** conformed to expected statuses, with six SAT models from `constant_model` and one UNSAT certificate from `structural_GF2`. No CDCL fallback. Native certificates, SHA-256 digests, solver telemetry and audit status stored under `quadratic_native/`. This verifies the table encoding and native evidence (not a solver performance or general PDE certificate).
