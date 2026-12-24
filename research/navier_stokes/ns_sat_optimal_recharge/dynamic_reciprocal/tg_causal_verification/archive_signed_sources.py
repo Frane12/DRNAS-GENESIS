@@ -10,6 +10,8 @@ from scipy import fft
 PAIRS=[(i,j) for i in range(3) for j in range(i,3)]
 # Fixed raw units, not an asserted universal threshold. Clipping is non-polynomial.
 TAIL_LEVELS=(100.,1000.,10000.,100000.)
+MAC_TAIL_LEVELS=(.1,.5,1.,2.,4.,8.)+TAIL_LEVELS
+def tail_tag(threshold):return 'gram_excess_'+format(threshold,'g').replace('.','p')+'_'
 AX=(-3,-2,-1)
 def ks(n):
     f=fft.fftfreq(n,1/n).round();r=fft.rfftfreq(n,1/n).round()
@@ -60,13 +62,13 @@ def field(path,rectangular=False):
     for i in range(3):U[i]-=k[i]*div
     del div
     return U,k,q,iq,n,m,cut,nu,t,divmax,projection_rel,axis
-def phase(U,k,q,iq,n,nu,shift,work):
+def phase(U,k,q,iq,n,nu,shift,work,strain_centroid=False):
     # All spectra are physical phase-shifted samples. Quadratic generated modes retained.
     U=U*np.exp(1j*shift*sum(k)) if shift else U
     iv=lambda x:fft.irfftn(x,s=(n,n,n),axes=AX,norm='forward',workers=2)
     fw=lambda x:fft.rfftn(x,axes=AX,norm='forward',workers=2)
     def mmap(name,shape):return np.memmap(Path(work)/name,mode='w+',dtype='d',shape=shape)
-    G=mmap('G',(3,3,n,n,n)); V=mmap('V',(3,3,n,n,n)); B=mmap('B',(6,n,n,n)); Test=mmap('Test',(6,n,n,n)); vel=mmap('u',(3,n,n,n))
+    G=mmap('G',(3,3,n,n,n)); V=mmap('V',(3,3,n,n,n)); B=mmap('B',(6,n,n,n)); Test=mmap('Test',(6,n,n,n));TestA=mmap('TestA',(6,n,n,n)) if strain_centroid else None; vel=mmap('u',(3,n,n,n))
     for i in range(3):
         vel[i]=iv(U[i])
         for j in range(3):G[i,j]=iv(1j*k[j]*U[i])
@@ -103,7 +105,7 @@ def phase(U,k,q,iq,n,nu,shift,work):
         for j in range(3):V[i,j]=iv(1j*k[j]*W[i])
     V.flush();del W,NL;gc.collect()
     # B0 = K0+(S^2)^0, Tstar=mathcal T^*B; all full quadratic modes.
-    Ts=np.zeros_like(ph);F0=gradB=gradCrossK=lapB2=lapCrossK=gradient_transport=0.
+    Ts=np.zeros_like(ph);F0=gradB=gradCrossK=lapB2=lapCrossK=gradient_transport=F_A=G_A=lapA2=gradient_transport_A=0.
     for l,(i,j) in enumerate(PAIRS):
         kh=-k[i]*k[j]*ph+(Qh/3 if i==j else 0)
         real=iv(kh);mult=1 if i==j else 2
@@ -121,9 +123,19 @@ def phase(U,k,q,iq,n,nu,shift,work):
             db=np.stack([x[sl] for x in dB],axis=-1)
             gradient_transport-=mult*float(np.sum(dot(db,(ss@db[...,None])[...,0]),dtype='d'))/n**3
         del dB
+        if strain_centroid:
+            ah=bh-kh;TestA[l]=iv(q*ah);F_A+=.5*mult*spec_inner(ah,ah,n);G_A+=mult*spec_inner(ah,ah,n,q);lapA2+=mult*spec_inner(ah,ah,n,q*q)
+            dA=[iv(1j*kl*ah) for kl in k]
+            for sl in slabs:
+                gg=get(G,sl);ss=(gg+tp(gg))/2
+                da=np.stack([x[sl] for x in dA],axis=-1)
+                gradient_transport_A-=mult*float(np.sum(dot(da,(ss@da[...,None])[...,0]),dtype='d'))/n**3
+            del dA,ah
         Ts+=mult*(-k[i]*k[j]*iq+(1/3 if i==j else 0))*bh
         del real,bh,kh
-    B.flush();Test.flush();Ts[0,0,0]=0;ts=iv(Ts);ts_test=iv(q*Ts);del Ts
+    B.flush();Test.flush()
+    if strain_centroid:TestA.flush()
+    Ts[0,0,0]=0;ts=iv(Ts);ts_test=iv(q*Ts);del Ts
     # All Eulerian tangent components are already on disk; reused for Laplacian.
     out={}; N=float(n**3)
     def add(key,x):out[key]=out.get(key,0.)+float(np.sum(x,dtype='d'))/N
@@ -145,8 +157,8 @@ def phase(U,k,q,iq,n,nu,shift,work):
         add('gram_normprime_half_direct',gt)
         rn=np.sqrt(inner(R,R))
         out['gram_raw_max']=max(out.get('gram_raw_max',0.),float(np.max(rn)))
-        for threshold in TAIL_LEVELS:
-            tag='gram_excess_'+str(int(threshold))+'_'
+        for threshold in (MAC_TAIL_LEVELS if strain_centroid else TAIL_LEVELS):
+            tag=tail_tag(threshold)
             scale=np.divide(threshold,rn,out=np.ones_like(rn),where=rn>0)
             scale=np.maximum(0.,1-scale)
             add(tag+'volume',rn>threshold)
@@ -160,6 +172,13 @@ def phase(U,k,q,iq,n,nu,shift,work):
         add('grad_nl_pressure_joint',-2*tt*inner(s,K)-inner(tb,anti(s,K)))
         add('grad_nl_deformation',-inner(tb,anti(s,ss)))
         add('grad_nl_rotation',-inner(tb,anti(s,o@o)))
+        if strain_centroid:
+            aa=tf(ss);ta=getB(sl,TestA)
+            for tag,test in [('A_',aa),('A_grad_',ta)]:
+                add(tag+'direct',inner(test,anti(s,sv)))
+                add(tag+'deformation',-inner(test,anti(s,ss)))
+                add(tag+'rotation',-inner(test,anti(s,o@o)))
+                add(tag+'pressure',-inner(test,anti(s,K)))
         add('nl_pressure_cubic',-2*ts[sl]*tr(g@g@g))
         add('nl_pressure_joint',-2*ts[sl]*inner(s,K)-inner(b,anti(s,K)))
         add('nl_deformation',-inner(b,anti(s,ss)))
@@ -175,12 +194,16 @@ def phase(U,k,q,iq,n,nu,shift,work):
         gv=nu*inner(Rtest,v)
         add('gram_normprime_half_viscosity',gv)
         rn=np.sqrt(inner(R,R))
-        for threshold in TAIL_LEVELS:
+        for threshold in (MAC_TAIL_LEVELS if strain_centroid else TAIL_LEVELS):
             scale=np.divide(threshold,rn,out=np.ones_like(rn),where=rn>0)
-            add('gram_excess_'+str(int(threshold))+'_viscosity',np.maximum(0.,1-scale)*gv)
+            add(tail_tag(threshold)+'viscosity',np.maximum(0.,1-scale)*gv)
         add('F0prime_visc_pressure_tangent',2*nu*ts[sl]*tr(g@v));add('F0prime_visc_strain_tangent',nu*inner(b,anti(s,sv)))
         tb=getB(sl,Test);tt=ts_test[sl]
         add('grad_visc_pressure_tangent',2*nu*tt*tr(g@v));add('grad_visc_strain_tangent',nu*inner(tb,anti(s,sv)))
+        if strain_centroid:
+            aa=tf(ss);ta=getB(sl,TestA)
+            add('A_heat_tangent',nu*inner(aa,anti(s,sv)))
+            add('A_grad_heat_tangent',nu*inner(ta,anti(s,sv)))
     # independent direct transport commutator from actual pressure and q derivatives
     for l in range(3):
         der=iv(1j*k[l]*Qh)
@@ -201,14 +224,17 @@ def phase(U,k,q,iq,n,nu,shift,work):
         grad_joint_heat=-nu*lapB2,grad_transport_strain=gradient_transport,
         grad_mixed_visc_pressure=out['grad_visc_pressure_tangent']+nu*lapCrossK,
         grad_mixed_visc_strain=out['grad_visc_strain_tangent']+nu*(lapB2-lapCrossK))
-    del G,V,B,Test,vel,Qh,ph,ts,ts_test,vwork;gc.collect()
+    if strain_centroid:
+        out.update(A_F=F_A,A_G=G_A,A_heat=-nu*G_A,A_grad_heat=-nu*lapA2,
+          A_mixed=out['A_heat_tangent']+nu*G_A,A_grad_mixed=out['A_grad_heat_tangent']+nu*lapA2,A_grad_transport_strain=gradient_transport_A)
+    del G,V,B,Test,TestA,vel,Qh,ph,ts,ts_test,vwork;gc.collect()
     return out
-def run(path,workdir=None,rectangular=False,phase_control=False):
+def run(path,workdir=None,rectangular=False,phase_control=False,strain_centroid=False):
     U,k,q,iq,n,m,cut,nu,t,div,projection_rel,axis=field(path,rectangular)
     with tempfile.TemporaryDirectory(dir=workdir) as wd:
-        a=phase(U,k,q,iq,n,nu,0.,wd)
+        a=phase(U,k,q,iq,n,nu,0.,wd,strain_centroid)
         two_phase=(not rectangular) or phase_control
-        b=phase(U,k,q,iq,n,nu,np.pi/n,wd) if two_phase else a
+        b=phase(U,k,q,iq,n,nu,np.pi/n,wd,strain_centroid) if two_phase else a
     d={k:(x+b[k])/2 for k,x in a.items()}
     d['Pprime_reconstructed']=sum(d[k] for k in ('Pprime_stretch','Pprime_pressure','Pprime_visc_curl','Pprime_visc_strain'))
     d['H']=d['P']-d['D'];d['Hprime']=d['Pprime_reconstructed']-d['Dprime']
@@ -229,10 +255,23 @@ def run(path,workdir=None,rectangular=False,phase_control=False):
             d['centroid_'+bkey]=(d[key]-kap*d.get(bkey,0.))/d['F0']
         d['centroid_kappa_prime_reconstructed']=sum(d['centroid_'+key[5:]] for key in gradkeys)
         d['centroid_residual']=d['centroid_kappa_prime_direct']-d['centroid_kappa_prime_reconstructed']
+    if strain_centroid:
+        names=('deformation','rotation','pressure','heat','mixed')
+        for tag,terms in [('A_',names),('A_grad_',(*names,'transport_strain'))]:
+            d[tag+'reconstructed']=sum(d[tag+k] for k in terms)
+            d[tag+'residual']=d[tag+'direct']-d[tag+'reconstructed']
+            assert abs(d[tag+'residual'])<1e-8*max(1.,sum(abs(d[tag+k]) for k in terms)),(tag,d[tag+'residual'])
+        if d['A_F']>0:
+            ak=d['A_G']/(2*d['A_F']);d['A_centroid']=ak
+            d['A_centroid_prime_direct']=(d['A_grad_direct']-ak*d['A_direct'])/d['A_F']
+            for name in (*names,'transport_strain'):
+                d['A_centroid_'+name]=(d['A_grad_'+name]-ak*d.get('A_'+name,0.))/d['A_F']
+            d['A_centroid_prime_reconstructed']=sum(d['A_centroid_'+name] for name in (*names,'transport_strain'))
+            d['A_centroid_residual']=d['A_centroid_prime_direct']-d['A_centroid_prime_reconstructed']
     d['gram_orientation_residual']=d['gram_anisotropic_norm2']-(d['gram_left_deviatoric']/4-d['gram_misalignment']/16)
     d['nonlinear_source']=sum(d[k] for k in ('nl_pressure_cubic','nl_pressure_joint','nl_deformation','nl_rotation','transport_comm'))
-    for threshold in TAIL_LEVELS:
-        tag='gram_excess_'+str(int(threshold))+'_'
+    for threshold in (MAC_TAIL_LEVELS if strain_centroid else TAIL_LEVELS):
+        tag=tail_tag(threshold)
         d[tag+'material_sum']=sum(d[tag+k] for k in ('deformation','rotation','pressure','viscosity'))
         d[tag+'direct_minus_material']=d[tag+'direct']-d[tag+'material_sum']
         d[tag+'phase_delta_storage']=(a[tag+'storage']-b[tag+'storage']) if two_phase else None
@@ -251,7 +290,7 @@ def run(path,workdir=None,rectangular=False,phase_control=False):
       integration=('n>5*max-axis rectangular input; one phase exact polynomial quadrature' if rectangular else 'two diagonal phase average; full spherical input')+'; continuum instantaneous tangent',projection_relative_L2=projection_rel,axis_support_bound=axis,phase_count=2 if two_phase else 1,phase_delta_F0prime=(a['F0prime_direct']-b['F0prime_direct']) if two_phase else None)
     return d
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('path');p.add_argument('--out');p.add_argument('--workdir');p.add_argument('--rectangular',action='store_true');p.add_argument('--clip-phase-control',action='store_true');a=p.parse_args()
-    d=run(a.path,a.workdir,a.rectangular,a.clip_phase_control)
+    p=argparse.ArgumentParser();p.add_argument('path');p.add_argument('--out');p.add_argument('--workdir');p.add_argument('--rectangular',action='store_true');p.add_argument('--clip-phase-control',action='store_true');p.add_argument('--strain-centroid',action='store_true');a=p.parse_args()
+    d=run(a.path,a.workdir,a.rectangular,a.clip_phase_control,a.strain_centroid)
     if a.out:Path(a.out).write_text(json.dumps(d,indent=2))
     print(json.dumps(d),flush=True)

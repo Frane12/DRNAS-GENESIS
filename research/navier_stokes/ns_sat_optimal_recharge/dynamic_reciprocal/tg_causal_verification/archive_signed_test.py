@@ -40,8 +40,8 @@ def main():
         f=fft.fftn(np.random.default_rng(515).standard_normal((3,n,n,n)),axes=(-3,-2,-1),norm='forward')*(np.max(np.abs(kk),axis=0)<=5)
         f-=kk*np.sum(kk*f,axis=0)*np.divide(1,q,out=np.zeros_like(q),where=q>0)
         p=d/'rect.npz';np.savez(p,u=f,n=n,cut=9,nu=.01,t=0.)
-        a=run(p,d,rectangular=True);b=run(p,d)
-        for key in ('Pprime_direct','F0prime_direct','gram_normprime_half_direct','gradient_half_dot_direct','centroid_kappa_prime_direct'):
+        a=run(p,d,rectangular=True,strain_centroid=True);b=run(p,d,strain_centroid=True)
+        for key in ('Pprime_direct','F0prime_direct','gram_normprime_half_direct','gradient_half_dot_direct','centroid_kappa_prime_direct','A_direct','A_grad_direct','A_centroid_prime_direct'):
             assert abs(a[key]-b[key])<1e-8*max(1.,abs(b[key]))
     print('PASS independent full signed source test; rectangular versus bounding spherical')
 if __name__=='__main__':main()

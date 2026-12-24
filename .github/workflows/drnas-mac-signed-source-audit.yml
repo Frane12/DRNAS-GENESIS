@@ -1,0 +1,78 @@
+name: DRNAS archived MAC signed mechanism audit
+on:
+  push:
+    branches: [research/ns-low-band-debit01]
+    paths:
+      - '.github/workflows/drnas-mac-signed-source-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    strategy:
+      fail-fast: false
+      matrix:
+        res: [64,96]
+        lane: [base,half]
+    timeout-minutes: 180
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/tg_causal_verification/
+            /research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/pressure_square_audit.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0 matplotlib
+      - name: Tiny manufactured end-to-end entry smoke (not production inference)
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: |
+          set -eu
+          base=research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/tg_causal_verification
+          python "$base/archive_signed_test.py"
+          python "$base/tg_mac.py" --n 8 --dt .04 --T 8 --diag-dt .2 --field-dt .5 --out smoke_native > smoke_native.log
+          python "$base/archive_mac_signed_runner.py" smoke_native smoke_audit --workdir "$RUNNER_TEMP" --artifact-id 0
+      - name: Wait only for matching existing MAC artifact
+        id: existing
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ART: TG-MAC-N${{ matrix.res }}-${{ matrix.lane }}
+        run: |
+          set -eu
+          for i in $(seq 1 100); do
+            id=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/51639090874/artifacts" --jq ".artifacts[] | select(.name == \"$ART\") | .id")
+            if [ -n "$id" ]; then
+              echo "artifact_id=$id" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            sleep 30
+          done
+          echo "Matching archived artifact not available"; exit 1
+      - uses: actions/download-artifact@v4
+        with:
+          name: TG-MAC-N${{ matrix.res }}-${{ matrix.lane }}
+          run-id: 51639090874
+          github-token: ${{ github.token }}
+          path: inputs
+      - name: Actual selected saved fields, full signed pressure/strain/Gram/gradient sources
+        env:
+          ARTIFACT_ID: ${{ steps.existing.outputs.artifact_id }}
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+          MKL_NUM_THREADS: '1'
+        run: |
+          set -eu
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/tg_causal_verification/archive_mac_signed_runner.py inputs audit --artifact-id "$ARTIFACT_ID" --workdir "$RUNNER_TEMP"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: archive-MAC-signed-N${{ matrix.res }}-${{ matrix.lane }}
+          path: audit/
+          if-no-files-found: warn
+          retention-days: 14
