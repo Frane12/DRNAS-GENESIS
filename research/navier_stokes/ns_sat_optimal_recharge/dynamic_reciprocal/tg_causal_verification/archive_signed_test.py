@@ -35,5 +35,13 @@ def main():
         assert abs(a['centroid_residual'])<1e-8*max(1.,abs(a['centroid_kappa_prime_direct']))
         for key,ref in [('mixed_visc_pressure',b['joint_heat_terms']['mixed_visc_pressure']),('transport_comm',b['nonlinear_split']['transport_comm'])]:
             assert abs(a[key]-ref)<1e-8*max(1.,abs(ref))
-    print('PASS independent full signed source test')
+        # A true rectangular corner-support field, beyond an inscribed spherical radius.
+        n=12;k=fft.fftfreq(n,1/n).round();kk=np.array(np.broadcast_arrays(k[:,None,None],k[None,:,None],k[None,None,:]));q=np.sum(kk*kk,axis=0)
+        f=fft.fftn(np.random.default_rng(515).standard_normal((3,n,n,n)),axes=(-3,-2,-1),norm='forward')*(np.max(np.abs(kk),axis=0)<=5)
+        f-=kk*np.sum(kk*f,axis=0)*np.divide(1,q,out=np.zeros_like(q),where=q>0)
+        p=d/'rect.npz';np.savez(p,u=f,n=n,cut=9,nu=.01,t=0.)
+        a=run(p,d,rectangular=True);b=run(p,d)
+        for key in ('Pprime_direct','F0prime_direct','gram_normprime_half_direct','gradient_half_dot_direct','centroid_kappa_prime_direct'):
+            assert abs(a[key]-b[key])<1e-8*max(1.,abs(b[key]))
+    print('PASS independent full signed source test; rectangular versus bounding spherical')
 if __name__=='__main__':main()

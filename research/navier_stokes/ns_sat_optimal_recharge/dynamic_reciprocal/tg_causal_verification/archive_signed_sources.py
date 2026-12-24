@@ -30,12 +30,19 @@ def comm(a,b):return a@b-b@a
 def tf(x):return x-tr(x)[...,None,None]*np.eye(3)/3
 def omega(g):return np.stack([g[...,2,1]-g[...,1,2],g[...,0,2]-g[...,2,0],g[...,1,0]-g[...,0,1]],axis=-1)
 def dot(a,b):return np.sum(a*b,axis=-1)
-def field(path):
+def field(path,rectangular=False):
     with np.load(path) as a:
         m=int(a['n']);cut=int(a['cut']);nu=float(a['nu']);t=float(a['t']);old=(a['half'] if 'half' in a else a['u'][:,:,:,:m//2+1])
-    q0=sum(x*x for x in ks(m));mask=q0<=cut*cut
-    assert np.max(np.abs(old[:,~mask]))<1e-14, 'nonzero outside declared spherical support'
-    n=fft.next_fast_len(4*cut+2);n+=n%2;assert n>4*cut and 5*cut<2**.5*n
+    k0=ks(m);q0=sum(x*x for x in k0)
+    if rectangular:
+        axis=m//2-1 if m%2==0 else m//2
+        mask=np.broadcast_to((np.abs(k0[0])<=axis)&(np.abs(k0[1])<=axis)&(np.abs(k0[2])<=axis),q0.shape)
+        assert not np.any(~mask) or np.max(np.abs(old[:,~mask]))<1e-14, 'nonzero native Nyquist; cannot use rectangular guard'
+        n=fft.next_fast_len(5*axis+1);n+=n%2;assert n>5*axis
+    else:
+        axis=cut;mask=q0<=cut*cut
+        assert np.max(np.abs(old[:,~mask]))<1e-14, 'nonzero outside declared spherical support'
+        n=fft.next_fast_len(4*cut+2);n+=n%2;assert n>4*cut and 5*cut<2**.5*n
     k=ks(n);q=sum(x*x for x in k);iq=np.divide(1,q,out=np.zeros_like(q),where=q>0)
     U=np.zeros((3,n,n,n//2+1),complex)
     if n>=m:
@@ -44,13 +51,15 @@ def field(path):
     else:
         ix=fft.fftfreq(n,1/n).round().astype(int)%m;z=np.minimum(np.arange(n//2+1),m//2)
         U=np.stack([u[np.ix_(ix,ix,z)] for u in old])
-        U*=q<=cut**2
+        U*=q<=cut**2 if not rectangular else np.broadcast_to((np.abs(k[0])<=axis)&(np.abs(k[1])<=axis)&(np.abs(k[2])<=axis),q.shape)
     del old
     div=sum(kj*uj for kj,uj in zip(k,U))
-    divmax=float(np.max(abs(div)));div*=iq
+    divmax=float(np.max(abs(div)))
+    removed=spec_inner(div,div,n,iq);orig=sum(spec_inner(u,u,n) for u in U)
+    projection_rel=(max(0.,removed)/max(1e-300,orig))**.5;div*=iq
     for i in range(3):U[i]-=k[i]*div
     del div
-    return U,k,q,iq,n,m,cut,nu,t,divmax
+    return U,k,q,iq,n,m,cut,nu,t,divmax,projection_rel,axis
 def phase(U,k,q,iq,n,nu,shift,work):
     # All spectra are physical phase-shifted samples. Quadratic generated modes retained.
     U=U*np.exp(1j*shift*sum(k)) if shift else U
@@ -73,7 +82,7 @@ def phase(U,k,q,iq,n,nu,shift,work):
     vwork=np.empty_like(Q)
     for sl in slabs:
         g=get(G,sl);Q[sl]=tr(g@g)
-    Qh=fw(Q);Qh[0,0,0]=0
+    Qh=fw(Q);Qh[0,0,0]=0;del Q
     ph=Qh*iq
     # actual full quadratic velocity tangent, no native Galerkin cutoff
     for i in range(3):
@@ -89,6 +98,10 @@ def phase(U,k,q,iq,n,nu,shift,work):
     Z=sum(spec_inner(x,x,n,q) for x in U)
     E=.5*sum(spec_inner(x,x,n) for x in U)
     Dprime=2*nu*sum(spec_inner(x,y,n,q*q) for x,y in zip(U,W))
+    # Store direct tangent before allocating other large working fields.
+    for i in range(3):
+        for j in range(3):V[i,j]=iv(1j*k[j]*W[i])
+    V.flush();del W,NL;gc.collect()
     # B0 = K0+(S^2)^0, Tstar=mathcal T^*B; all full quadratic modes.
     Ts=np.zeros_like(ph);F0=gradB=gradCrossK=lapB2=lapCrossK=gradient_transport=0.
     for l,(i,j) in enumerate(PAIRS):
@@ -111,10 +124,7 @@ def phase(U,k,q,iq,n,nu,shift,work):
         Ts+=mult*(-k[i]*k[j]*iq+(1/3 if i==j else 0))*bh
         del real,bh,kh
     B.flush();Test.flush();Ts[0,0,0]=0;ts=iv(Ts);ts_test=iv(q*Ts);del Ts
-    # All Eulerian tangent components on disk; reused for Laplacian.
-    for i in range(3):
-        for j in range(3): V[i,j]=iv(1j*k[j]*W[i])
-    V.flush()
+    # All Eulerian tangent components are already on disk; reused for Laplacian.
     out={}; N=float(n**3)
     def add(key,x):out[key]=out.get(key,0.)+float(np.sum(x,dtype='d'))/N
     def fields(sl):
@@ -155,7 +165,6 @@ def phase(U,k,q,iq,n,nu,shift,work):
         add('nl_deformation',-inner(b,anti(s,ss)))
         add('nl_rotation',-inner(b,anti(s,o@o)))
         add('gram_misalignment',inner(A-C,A-C));add('gram_left_deviatoric',inner(tf(A),tf(A)))
-    del W
     for i in range(3):
         for j in range(3):V[i,j]=iv(-1j*q*k[j]*U[i])
     V.flush()
@@ -192,13 +201,14 @@ def phase(U,k,q,iq,n,nu,shift,work):
         grad_joint_heat=-nu*lapB2,grad_transport_strain=gradient_transport,
         grad_mixed_visc_pressure=out['grad_visc_pressure_tangent']+nu*lapCrossK,
         grad_mixed_visc_strain=out['grad_visc_strain_tangent']+nu*(lapB2-lapCrossK))
-    del G,V,B,Test,vel,Q,Qh,ph,NL,ts,ts_test,vwork;gc.collect()
+    del G,V,B,Test,vel,Qh,ph,ts,ts_test,vwork;gc.collect()
     return out
-def run(path,workdir=None):
-    U,k,q,iq,n,m,cut,nu,t,div=field(path)
+def run(path,workdir=None,rectangular=False,phase_control=False):
+    U,k,q,iq,n,m,cut,nu,t,div,projection_rel,axis=field(path,rectangular)
     with tempfile.TemporaryDirectory(dir=workdir) as wd:
         a=phase(U,k,q,iq,n,nu,0.,wd)
-        b=phase(U,k,q,iq,n,nu,np.pi/n,wd)
+        two_phase=(not rectangular) or phase_control
+        b=phase(U,k,q,iq,n,nu,np.pi/n,wd) if two_phase else a
     d={k:(x+b[k])/2 for k,x in a.items()}
     d['Pprime_reconstructed']=sum(d[k] for k in ('Pprime_stretch','Pprime_pressure','Pprime_visc_curl','Pprime_visc_strain'))
     d['H']=d['P']-d['D'];d['Hprime']=d['Pprime_reconstructed']-d['Dprime']
@@ -225,9 +235,9 @@ def run(path,workdir=None):
         tag='gram_excess_'+str(int(threshold))+'_'
         d[tag+'material_sum']=sum(d[tag+k] for k in ('deformation','rotation','pressure','viscosity'))
         d[tag+'direct_minus_material']=d[tag+'direct']-d[tag+'material_sum']
-        d[tag+'phase_delta_storage']=a[tag+'storage']-b[tag+'storage']
-        d[tag+'phase_delta_direct']=a[tag+'direct']-b[tag+'direct']
-    d['gram_raw_max_phase_delta']=a['gram_raw_max']-b['gram_raw_max']
+        d[tag+'phase_delta_storage']=(a[tag+'storage']-b[tag+'storage']) if two_phase else None
+        d[tag+'phase_delta_direct']=(a[tag+'direct']-b[tag+'direct']) if two_phase else None
+    d['gram_raw_max_phase_delta']=a['gram_raw_max']-b['gram_raw_max'] if two_phase else None
     d['gram_raw_sample_max']=max(a['gram_raw_max'],b['gram_raw_max'])
     for key,terms in {
       'Pprime_residual':['Pprime_direct','Pprime_stretch','Pprime_pressure','Pprime_visc_curl','Pprime_visc_strain'],
@@ -238,10 +248,10 @@ def run(path,workdir=None):
     }.items():
         scale=max(1.,sum(abs(d[x]) for x in terms));assert abs(d[key])/scale<1e-8,(key,d[key],scale)
     d.update(t=t,nu=nu,native_n=m,native_cut=cut,padded_n=n,divmax_preprojection=div,sha256=sha(path),path=str(path),
-      integration='two diagonal phase average; full spherical input; continuum instantaneous tangent',phase_delta_F0prime=a['F0prime_direct']-b['F0prime_direct'])
+      integration=('n>5*max-axis rectangular input; one phase exact polynomial quadrature' if rectangular else 'two diagonal phase average; full spherical input')+'; continuum instantaneous tangent',projection_relative_L2=projection_rel,axis_support_bound=axis,phase_count=2 if two_phase else 1,phase_delta_F0prime=(a['F0prime_direct']-b['F0prime_direct']) if two_phase else None)
     return d
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('path');p.add_argument('--out');p.add_argument('--workdir');a=p.parse_args()
-    d=run(a.path,a.workdir)
+    p=argparse.ArgumentParser();p.add_argument('path');p.add_argument('--out');p.add_argument('--workdir');p.add_argument('--rectangular',action='store_true');p.add_argument('--clip-phase-control',action='store_true');a=p.parse_args()
+    d=run(a.path,a.workdir,a.rectangular,a.clip_phase_control)
     if a.out:Path(a.out).write_text(json.dumps(d,indent=2))
     print(json.dumps(d),flush=True)
