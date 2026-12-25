@@ -50,7 +50,7 @@ def rank(rr,key):
  return sorted(rr,key=lambda r:F(r[key]['exact'][0]),reverse=True)
 pos=[r for r in out if r['C']['sign']==1 and r['Cprime']['sign']==1 and r['Xiprime']['sign']==1 and r['bprime']['sign']==1]
 for r in out:
- if r['a_positive_aPrime_positive'] or r in pos:print('WEIGHT_ROW',json.dumps(r),flush=True)
+ if r['a_positive_aPrime_positive'] or r in pos or r['C']['sign']==1 and r['Cprime']['sign']==1:print('WEIGHT_ROW',json.dumps(r),flush=True)
 for k in ['weighted_C','C_over_b3','C_over_bQneg','C_over_b_abs_visc']:
  for label,rr in [('all59',out),('joint_positive',pos)]:
   rr=[x for x in rr if x[k] is not None];print('RANK',json.dumps(dict(group=label,key=k,top=rank(rr,k)[:3])),flush=True)
