@@ -1,0 +1,23 @@
+name: Exact whole time-Fourier integer packing benchmark
+on:
+  push:
+    branches: ['research/ns-highorder-h1-exact-20261225']
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/original_axial_whole_time_packed.py','.github/workflows/ns-axial-whole-time-packing.yml']
+  workflow_dispatch:
+jobs:
+  exact:
+    strategy:
+      fail-fast: false
+      matrix:
+        degree: [3,5]
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -u research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/original_axial_whole_time_packed.py --degree ${{ matrix.degree }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: whole-time-degree-${{ matrix.degree }}-exact
+          path: 'whole_time_degree*_exact.json'
+          if-no-files-found: warn
