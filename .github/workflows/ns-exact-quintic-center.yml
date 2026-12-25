@@ -1,0 +1,38 @@
+name: Exact quintic center residual and signed polynomial
+on:
+  push:
+    branches: [research/ns-exact-quintic-center-20261225]
+    paths: [.github/workflows/ns-exact-quintic-center.yml]
+jobs:
+  degree5:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          set -o pipefail
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/event_exact_center_high_order.py --order 5 --out degree5.json | tee degree5.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exact-degree5-center
+          path: |
+            degree5.json
+            degree5.log
+  degree6:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          set -o pipefail
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/event_exact_center_high_order.py --order 6 --out degree6.json | tee degree6.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exact-degree6-center
+          path: |
+            degree6.json
+            degree6.log
