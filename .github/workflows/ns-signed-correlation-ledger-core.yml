@@ -1,0 +1,23 @@
+name: Signed correlation scalar ledger CORE regression
+on:
+  push:
+    branches: [research/ns-pressure-history-witness01]
+    paths: ['.github/workflows/ns-signed-correlation-ledger-core.yml','**/signed_correlation_ledger_core.py']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: test -f /usr/include/openssl/evp.h && test -f /usr/include/boost/multiprecision/cpp_int.hpp || (sudo apt-get update && sudo apt-get install -y libssl-dev libboost-dev)
+      - run: bash runtime/core/build.sh
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/signed_correlation_ledger_core.py --out core-results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: signed-correlation-ledger-core
+          path: core-results/
