@@ -3,7 +3,7 @@ The half-grid >4K accounts for ALL modes of quadratic products; no truncation of
 Hprime = <w, AN + omega x Au + curl(Au x u) - 2 nu A^2 u>, w=N-nu Au.
 No imposed turnover, no extra dissipation. Cubic pressure-tangent diagnostic unavailable.
 """
-import argparse, tempfile, hashlib, json, math, sys, os, gc
+import argparse, tempfile, hashlib, json, math, sys, os, gc, time
 from pathlib import Path
 import numpy as np
 from scipy import fft

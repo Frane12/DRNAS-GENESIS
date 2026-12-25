@@ -56,7 +56,7 @@ jobs:
           assert abs(float(z['t'])-.5615)<1e-12
           print('VERIFIED_NATIVE_AND_MATERIAL_PAIR')
           PY
-      - name: Replay narrow frozen experimental window with all-stage gates
+      - name: Replay repaired narrow frozen experimental window with all-stage gates
         run: OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/nemesis_axial_prospective_replay.py --n ${{ matrix.n }} --dt ${{ matrix.dt }} --T 0.592 --seconds 6600 --workers 2 --out results --resume parent/t0.56150000_N192.npz --expected-sha a0756d47aa5f33c8440782ed551ab8257059083b34782c81431637f4a5de941e
       - uses: actions/upload-artifact@v4
         if: always()
