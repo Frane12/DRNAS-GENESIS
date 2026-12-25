@@ -1,0 +1,23 @@
+name: Exact retained spectral heat tail recenter comparisons
+on:
+  push:
+    branches: ['research/ns-highorder-h1-exact-20261225']
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/original_axial_retained_tail_h1.py','.github/workflows/ns-axial-retained-tail-h1.yml']
+  workflow_dispatch:
+jobs:
+  exact:
+    strategy:
+      fail-fast: false
+      matrix:
+        threshold: ['0','1e-7','1e-9','1e-11']
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -u research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/original_axial_retained_tail_h1.py --threshold '${{ matrix.threshold }}' --max-segments 3
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: retained-tail-${{ matrix.threshold }}-exact-h1
+          path: 'retained_tail_exact_h1.json'
+          if-no-files-found: warn
