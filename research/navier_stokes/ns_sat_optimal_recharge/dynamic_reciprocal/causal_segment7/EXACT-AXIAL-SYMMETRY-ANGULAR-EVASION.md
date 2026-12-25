@@ -1,0 +1,27 @@
+# Exact reflection-invariant axial NS witness: angular response can stay identically absent
+Full unforced NS, fixed ν=1/1000, periodic then finite-energy R³ localization. No infinite-time existence or singularity assumed.
+
+## Actual rational positive-H initial field
+Take f(x1)=2−cos x1−sin x1 and
+u_1=f(x1)(cos x2+cos x3)−sin x1 cos x2 cos x3,
+u_2=−f'(x1)sin x2+(1/2)cos x1 sin x2 cos x3,
+u_3=−f'(x1)sin x3+(1/2)cos x1 cos x2 sin x3.
+Divergence vanishes by exact cancellation. This is native CORE pressure-feeding compression witness abc=(-1,-1,-1,-1),h=-1 in b46e983e1229c0513edbf6c410d114ccf1ace1db, outer_pressure_hessian_native_verified.json. Independent rational Fourier replay using 20 velocity modes and all 116 pressure convolution entries reproduces:
+- At x=(π/2,0,0), y=0, U=e1, V=2e1, ∇p_U=(2/3)e1, ∇p_V=0, ΔU=3e1, ΔV=0.
+- Global periodic P=1/2,D=219/16000,H=7781/16000>0 (normalized torus convention).
+- ρ=π/2, n=e1, q=−1, q'=-2/3+3/1000=-1991/3000<0, b=2/π>0. Pressure physically supports compression.
+- K_n=I/4+3nnᵀ. With full h=|u|u, B=δh·K_n d=39/4, B_p=65/6, B_ν=−39/800, B'=25883/2400>0. For soft fixed W=1, B=169/24, B_p=533/72, B_ν=−533/16000, B'=1061203/144000>0. All pressure gradients from actual Poisson convolution; no chosen pressure forcing.
+
+## Exact persistence of vanished angular mechanism on whole existing smooth history
+Let R₂=diag(1,-1,1), R₃=diag(1,1,-1). u(R_i x,0)=R_i u(x,0). Full incompressible NS equivariant under each orthogonal reflection: if u,p solve, then R_i u(R_i x,t), p(R_i x,t) solve the same equations with same viscosity, periodic boundary and gauge. Divergence and Laplacian covariant, pressure gradient transforms, Leray projection commutes; uniqueness of local smooth NS extends equality throughout any existing smooth history. Pressure mean-zero Poisson solution even under both reflections. On intersection x₂=x₃=0, transverse velocity and pressure gradient exactly zero; same parity for viscosity and material acceleration.
+
+Axial initial material points remain axial by unique material ODE; no collision on smooth prefixes (Lipschitz flow). In periodic case choose continuous lift; the initial ordered points preserve separation 0<ρ<2π, because collision modulo the period would contradict uniqueness. Thus n=e1 throughout, d_perp=(I−nnᵀ)d=0, Dn=0, DK_n=3(Dn nᵀ+n Dnᵀ)=0, and B_ang=δh·DK_n d identically zero. This applies also at a moment of zero relative velocity and needs no nonzero direction of d. On any interval where endpoint velocities remain nonzero along same direction, their unit-speed alignment is identically fixed too.
+
+By continuity of full smooth NS and material flow, all strict initial signs (global H>0, q<0, pressure supports compression, B_p>0, B'>0) persist for a nonzero time interval. The local physical critical S=B/ρ³ has S'=ρ^-3(B'+3bB)>0, no angular term to overtake it. Finite weighted geometry exposure on any compact smooth prefix follows from smooth velocities and positive separation lower bound; no infinite-time bound asserted. This refutes universal mandatory angular return/rotation for every configuration, but not a cumulative joint pressure/viscosity brake. It does NOT prove indefinite positive critical production or failure of global regularity. Axis pairs have zero six-dimensional Lebesgue measure, so not an automatic counterexample to integrated residual bound. By continuity in material labels, on sufficiently short finite intervals nearby positive-measure pair sets retain strict pressure/compression signs and arbitrarily small angular effect, but it need not be identically zero off the axis.
+
+## Finite-energy R³ variant, preserving symmetry and even initially positive global H
+Choose bounded periodic smooth vector potential A=curl(-Δ)^-1 u (mean-zero datum). For smooth radial 0≤χ≤1, χ=1 on B1, supported B2, form u_R=curl(χ(x/R)A(x)) and, if necessary, average over the two reflection group actions on polar vector fields. Divergence-free, compact smooth, equals original u in B_R, reflection equivariant, uniformly bounded. Actual pressure-gradient difference on fixed core O(1/R) by far ∂³ Newton kernel as in prior localization (far tensor difference uniformly bounded, kernel |x-y|^-4 integrable outside R), so strict local axial pressure and viscous signs survive for sufficiently large finite R. Actual R³ smooth solution uniqueness preserves reflections and axial material pair as above.
+
+Global H_R at t=0 is positive for large R too: write u_R=χ(x/R)u+O(R^-1), likewise derivatives up to second order equal χ times corresponding periodic jets plus O(R^-1); error supported B_2R, uniform. Hence for raw convective enstrophy production P_R=⟨−Δu_R,−u_R·∇u_R⟩ (Leray drops in pairing with solenoidal −Δu_R), and D_R=ν||Δu_R||², division by R³ gives limits P∫χ³ and D∫χ², respectively by periodic averaging (slow smooth cutoff). Error tends zero. Since χ=1 on B1 and supported B2, P∫χ³−D∫χ²≥(P−8D)|B1|=(1/2−8·219/16000)|B1|>0. Thus H_R>0 at t=0 and on some genuine local interval, while axial angular contribution remains identically absent on its entire existing smooth history. This does not control the sign after that interval or assume global smoothness. No repeated fluid resets. No pressure projection or other residual allocation inferred.
+
+The exact finite calculation supports actual strict initial signs; reflection invariance and localization are analytical, not SAT inference.
