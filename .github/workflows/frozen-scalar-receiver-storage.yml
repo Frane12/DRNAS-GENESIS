@@ -1,0 +1,78 @@
+name: Frozen scalar receiver native storage-production audit
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/frozen_scalar_receiver_storage.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lane: 'axial-pre'
+            run: 51829975199
+            artifact: axial-native-transition-spatial-N192
+            file: t0.56150000_N192.npz
+            parameters: --M 10.813750505907407 --field a0756d47aa5f33c8440782ed551ab8257059083b34782c81431637f4a5de941e
+          - lane: 'axial-.57'
+            run: 51829975199
+            artifact: axial-native-transition-spatial-N192
+            file: t0.57000000_N192.npz
+            parameters: --M 10.863975869936956 --field 572aac2fd5f7fd51a7f8b2ef90bac32824cc90d871da4bb703652749e07a9e7d
+          - lane: 'axial-.58'
+            run: 51829975199
+            artifact: axial-native-transition-spatial-N192
+            file: t0.58000000_N192.npz
+            parameters: --M 10.923345905004226 --field a2cdc293c20438c6f7503ce095f37f24434314d2224c61311dcb066a2a9a182c
+          - lane: 'axial-.59'
+            run: 51829975199
+            artifact: axial-native-transition-spatial-N192
+            file: t0.59000000_N192.npz
+            parameters: --M 10.983011574753963 --field 3d6340329080c7ef93f72d6d5260484a61031b51b5705af1f4d8e01fb23d167b
+          - lane: 'axial-post'
+            run: 51829975199
+            artifact: axial-native-transition-spatial-N192
+            file: t0.60000000_N192.npz
+            parameters: --M 11.042965291624704 --field 1d05271334cf09c47dbcc360aa0f71b7c8a60899cd6abeadca3186cdd65f89b7
+          - lane: 'expansion'
+            run: 51823706410
+            artifact: pressure-positive-native-spatial-N192
+            file: t0.72625000_N192.npz
+            parameters: --M 10.162736094459527 --field 31435e091446154feb427241120a649ff724a2d30347deb3444266eee405d20d
+          - lane: 'extreme'
+            run: 51639966885
+            artifact: n224-verified-common-anchor
+            file: anchor.npz
+            parameters: --M 3451.5094279374757 --filesha d48de882b6b9314f84926e04cf2ab414e0c3c76ce0942861d8cf1a30ea0c76d0
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ matrix.run }}
+          name: ${{ matrix.artifact }}
+          github-token: ${{ github.token }}
+          path: parent
+      - name: Reconstruct full pressure and storage on archived field
+        run: |
+          FILE=$(find parent -name '${{ matrix.file }}')
+          if test -z "$FILE"; then
+            echo "SOURCE_FIELD_ABSENT ${{ matrix.file }}"
+            printf '{"scope":"source field absent; no invented reconstruction"}\n' > scalar_result.json
+          else
+            OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/frozen_scalar_receiver_storage.py --input "$FILE" ${{ matrix.parameters }}
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: scalar-receiver-${{ matrix.lane }}
+          path: scalar_result.json
