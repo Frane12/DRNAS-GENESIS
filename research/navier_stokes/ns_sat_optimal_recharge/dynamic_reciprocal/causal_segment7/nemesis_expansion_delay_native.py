@@ -228,8 +228,10 @@ def run(a):
   rows.append(row)
   with (out/'trace.jsonl').open('a') as f:f.write(json.dumps(row)+'\n')
   slim={k:row[k] for k in ('t','n','dt','H','Gamma','pressure','self','grad_loss','grad_rate','crit_rate','Scrit','rho','b','tail','energy_error','grad_balance_error','grad_rate_native','hash')}
-  slim.update({k:row[k] for k in ('Hprime','crit_pressure','crit_visc','crit_ang','crit_geom','E','Z','P','D','energy_loss','material_accel_error','material_grad_error','chord_pressure','chord_visc','Db','transverse','pressure_norm','strain_norm')})
- if 'pressure_prime' in row:slim.update({k:row[k] for k in ('pressure_prime','pressure_prime_strain','pressure_prime_eulerian_Hessian','pressure_prime_transport','Gamma_second')})
+  slim.update({k:row[k] for k in ('Hprime','B','A','q','crit_pressure','crit_visc','crit_ang','crit_geom','E','Z','P','D','energy_loss','material_accel_error','material_grad_error','chord_pressure','chord_visc','Db','transverse','pressure_norm','strain_norm')})
+  slim['crit_radial']=3*row['b']*row['Scrit']
+  slim['radial_weight']=row['rho']**-3
+  if 'pressure_prime' in row:slim.update({k:row[k] for k in ('pressure_prime','pressure_prime_strain','pressure_prime_eulerian_Hessian','pressure_prime_transport','Gamma_second')})
   print('TRACE',json.dumps(slim),flush=True)
   return row
  row=observe(True)
