@@ -1,0 +1,61 @@
+name: NEMESIS original-seed viscosity tangent event prediction
+on:
+  push:
+    branches:
+      - research/ns-pressure-history-witness01
+    paths:
+      - '.github/workflows/nemesis-pressure-event-tangent.yml'
+      - 'research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/nemesis_pressure_event_tangent.py'
+permissions:
+  contents: read
+jobs:
+  pilot:
+    name: ${{ matrix.lane }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lane: tangent-N64
+            n: 64
+            dt: '0.0005'
+            extra: '--tangent'
+          - lane: tangent-N64-half
+            n: 64
+            dt: '0.00025'
+            extra: '--tangent'
+          - lane: tangent-N80
+            n: 80
+            dt: '0.0005'
+            extra: '--tangent'
+          - lane: independent-lognu-plus
+            n: 64
+            dt: '0.0005'
+            extra: '--lognu 0.02'
+          - lane: independent-lognu-minus
+            n: 64
+            dt: '0.0005'
+            extra: '--lognu -0.02'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install 'numpy==2.2.6' 'scipy==1.15.3'
+      - name: Test entry point and independent finite difference tangent RHS
+        run: OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/nemesis_pressure_event_tangent.py --n 24 --dt .0005 --T .002 --tangent --smoke --workers 2 --out smoke
+      - name: Evolve actual original CORE seed and event sensitivity
+        run: OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/nemesis_pressure_event_tangent.py --n ${{ matrix.n }} --dt ${{ matrix.dt }} --T .39 ${{ matrix.extra }} --workers 2 --out results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pressure-event-${{ matrix.lane }}
+          path: |
+            results/
+            smoke/
+          retention-days: 30
