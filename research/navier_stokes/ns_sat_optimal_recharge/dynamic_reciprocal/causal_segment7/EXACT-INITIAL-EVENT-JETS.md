@@ -4,3 +4,28 @@ Target same strongest compressing pressure-supported seed as NEMESIS: abc=(0,-1,
 a_n Fourier time-coefficient (no factorial omitted), exact recurrence (n+1)a_{n+1}=P N_n+νΔa_n, N_n=−∑_{j=0}^n a_j·∇a_{n−j}, all generated modes retained, rational complex integer-denominator accumulation. p_n from exact Poisson i k·N_n=−|k|² p_n, projection preserves incompressibility. Independently n=0 pressure and conv compared to earlier direct rational Fourier routines.
 Actual material trajectories x(t)=x0+∑_{m≥1}x_m t^m, x_{n+1}=[t^n]u(t,x(t))/(n+1). For each Fourier wave k, e^{i k·x(t)}=e^{ik·x0}exp(i∑k·x_m t^m); exponential coefficients recur using derivative and multiplication of formal series. No imposed axial path or fixed separation (new seed nonaxial).
 Reconstruct G_U,G_V,K_U,K_V,∆G_U,∆G_V along formal paths. Γ=|δG|²/2 and derivative coefficients computed from series. Verify every available coefficient against actual material source decomposition Γ′=−T:δ(G²)−T:δK+ν T:δ∆G. Independently first two Γ′ coefficients and decomposed source jets compared to previous full rational projected pressure tangent/material Hessian exact calculation. No finite spectral cutoff or CDCL.
+
+
+## Exact order5 verified, order7 local extension and event forecast failure
+
+Native GitHub arithmetic replay completed (not SAT problem), independent local and runner exact matches. Full rational complex a_n, raw N_n, p_n, first arrival order by wavevector and actual pair trajectories artifact:
+https://github.com/Frane12/DRNAS-GENESIS/actions/runs/51814330705/artifacts/17860190637 (SHA256 b9d4c13a083cc53381ebe6bacbdaedc137f9336932881a116e66b72f99a2895d).
+Mode counts a0..a5: 20,92,308,682,1276,2130; raw nonlinear counts106,314,692,1286,2144; newly arrived actual nonzero modes72,216,374,594,854. Exact phase and projection retained, raw modes can cancel under projection and signs. Every Fourier coefficient follows from original finite initial support and exact recursion, no cutoff. Formal energy e_n=(1/2)∑_{j=0}^n⟨a_j,a_{n−j}⟩, Z_n=∑⟨∇a_j,∇a_{n−j}⟩. Independent exact coefficient check (n+1)e_{n+1}=−νZ_n, and ∑_{j=0}^n⟨a_j,N_{n−j}⟩=0 each computed order. Pressure projection orthogonal by all a_j solenoidal. All five runner and seven local energy/source identities verified. This is signed aggregate triad cancellation through exact nonlinear orders, not unsigned amplitude-only skeleton.
+
+Γ′ formal coefficients through degree4 approximately [7.94566756,9.42020222,−156.03766420,372.03935237,238.99447207]; exact large rationals in verified JSON. Pressure coefficients [7.69583333,6.75703550,−156.33281725,495.24195369,203.84359691], self [0.25,2.66353097,0.29619458,−123.20253042,35.14581669], direct visc [−0.0001657754,−0.0003642497,−0.0010415321,−0.0000709029,0.0050584745]. All source sums equal Γ′ at exact rational coefficients.
+At degrees0,1 no root (0,1); degree2 exact Sturm first positive root 0.257853510602–0.257853510603; degrees3,4 no root(0,1). At observed numerical ~.381, polynomial values [7.94567,11.53476,−11.11582,+9.46032,+14.49634]. Local exact order7 extended support to3300,4826, new modes1170,1526, raw counts3314,4844. Additional Γ′ coefficients degree5≈−8170.39323880, degree6≈21647.31484336; degree5 first positive root .24505642426356–.24505642426448, degree6 no root (0,1), values at .381 respectively −51.09822,+15.11640. Exact order7 reproducible via --order 7; only order5 runner artifact published. These nonconvergent-looking finite sequence predictions do NOT prove divergence of the full series. They do show no justified event-time inference from these truncations.
+Exploratory rational Padé using order5 jets and exact linear systems/Sturm: [2/1] numerator first positive root .372176023261–.372176023262, no pole on(0,1), value≈−.33403 at .381. This is closer to observed crossing but [2/2] root .7064025848385–.7064025848395, no positive pole; [1/1],[1/2],[3/1],[1/3] no positive root(0,1). Thus cherry-picking [2/1] after event observation is not predictive validation/certificate, and higher orders disagree. Archive all outcomes, not only favorable prediction.
+
+## Initial support norm and actual polynomial PDE residual bounds
+
+Initial K0=max |k|=√3 (<2), max wave ℓ1 radius3; safe A1=∑_{k,i}(|Re a0_i(k)|+|Im a0_i(k)|)=12 exactly. Therefore the proposed nonlinear order majorant Cat_n A1^{n+1}(2K0 t)^n has simple sufficient radius 8K0 A1 T<1, with K0≤2 safe T<1/192≈.0052083 (exact √3 gives1/(96√3)≈.006014), far below observed .381. This is a conservative guaranteed short interval, not actual analytic radius or event bracket. Formal time jets do not inherit nonlinear-order Duhamel convergence automatically.
+For polynomial U_N(t)=∑_{n=0}^N a_n t^n, residual R=∂t U_N+P(U_N·∇U_N)−ν∆U_N. Coefficients vanish for n<N; leading R_N=−(N+1)a_{N+1} exactly. Remaining n=N..2N coefficients are explicit full convolution/projected modes (no cutoff; a_j=0 for j>N). Exact coefficient norms safe ceil of componentwise real+imag ℓ1 and H³ norm (square exact rational weighted sum):
+| order N | residual coefficient time power n | nonzero modes | ℓ1 bound | H³ norm bound |
+| 2 | 2 |682|866|1044|
+| 2 | 3 |1132|799|1413|
+| 2 | 4 |1954|1627|2798|
+| 3 | 3 |1276|4004|6362|
+| 3 | 4 |1954|3723|9320|
+| 3 | 5 |3092|10130|24167|
+| 3 | 6 |4586|16562|47304|
+Reproducible exact residual arithmetic and Padé in companion event_residual_pade.py. These actual conservative coefficient upper bounds are not small at .381; they can be used as inputs to a validated H^s residual theorem on shorter intervals, but no certified useful finite-horizon root bracket follows directly. No CORE solve needed; exact rational recurrence and Sturm are appropriate here.
