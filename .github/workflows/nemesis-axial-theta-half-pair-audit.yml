@@ -1,0 +1,60 @@
+name: NEMESIS original Theta half temporal retry with immutable pair audit
+on:
+  push:
+    branches:
+      - research/ns-nemesis-prospective-axial-20261225
+    paths:
+      - '.github/workflows/nemesis-axial-theta-half-pair-audit.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit-and-evolve:
+    name: half-N224-pair-audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 130
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install 'numpy==2.3.5' 'scipy==1.17.0'
+      - uses: actions/download-artifact@v4
+        with:
+          name: axial-native-transition-half-N160
+          run-id: 51829975199
+          github-token: ${{ github.token }}
+          path: parent
+      - name: Audit immutable native archive against original exact stored coordinates
+        id: audit
+        run: |
+          echo 'd50735cadc316cda850393d6c5a7b3fce68eb718c8629e4fe6c835c6da0a679e  parent/t0.64181250_N192.npz' | sha256sum -c -
+          python - <<'PY'
+          import hashlib,json,numpy as np,os
+          z=np.load('parent/t0.64181250_N192.npz')
+          hf=lambda a:hashlib.sha256(a.tobytes()).hexdigest()
+          assert hf(z['u'])=='180cc73a91b10519ec317eb3c0c55d77d24f1b23d23af518b8dd2231fa2349e7'
+          assert abs(float(z['t'])-.6418125)<1e-12
+          rows=[json.loads(line) for line in open('parent/trace.jsonl') if line.strip()]
+          hits=[r for r in rows if abs(r['t']-float(z['t']))<1e-12 and r['hash']==hf(z['u'])]
+          assert hits,"No matching exact native field and timestamp in original archived trace"
+          r=hits[-1]; y=np.asarray(r['x'],dtype=z['x'].dtype)
+          report=dict(t=float(z['t']),field=hf(z['u']),source_trace_pair=r.get('pairSha'),native_pair=hf(z['x']),trace_coordinate_sha=hf(y),native_coordinates=z['x'].tolist(),source_coordinates=y.tolist(),trace_coordinate_maxdiff=float(np.max(abs(y-z['x']))))
+          print('PAIR_AUDIT',json.dumps(report),flush=True)
+          assert y.shape==z['x'].shape and y.tobytes()==z['x'].tobytes(),"Native pair coordinates not bitwise identical to original archived trace; stop."
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('actual_pair='+hf(z['x'])+'\n')
+          with open('pair_audit.json','w') as f:json.dump(report,f,indent=2)
+          PY
+      - name: Continue only if immutable trace coordinates coincide exactly
+        run: OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/nemesis_two_frozen_threshold_continuation.py --kind original --n 224 --dt 0.0000625 --max-n 256 --seconds 6600 --workers 2 --out results --resume parent/t0.64181250_N192.npz --parent-t 0.6418125 --expected-sha 180cc73a91b10519ec317eb3c0c55d77d24f1b23d23af518b8dd2231fa2349e7 --expected-pair ${{ steps.audit.outputs.actual_pair }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: axial-theta-half-audited-temporal
+          path: |
+            pair_audit.json
+            results/
+          retention-days: 30
