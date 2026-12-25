@@ -1,0 +1,19 @@
+name: Outer pressure Hessian CORE exact
+on:
+  push:
+    branches: [research/ns-outer-pressure-hessian-core-20261225]
+    paths: ['.github/workflows/ns-outer-pressure-hessian-core.yml']
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash runtime/core/build.sh
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/outer_pressure_hessian_core.py --out core-output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exact-outer-pressure-hessian-core
+          path: core-output

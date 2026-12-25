@@ -1,0 +1,8 @@
+# Full NS obstruction of independently recharged compact cohorts
+
+For any smooth unforced incompressible actual NS flow, let e=|u|²/2. Then
+∂t e + div((e+p)u-ν∇e) = -ν|∇u|².
+If u vanishes in a collar of a fixed ball B containing an individual cohort for the entire ramp, both advective/pressure work and diffusive energy boundary flux vanish. Hence E_B′+ν∫_B|∇u|²=0. A dormant zero-energy block cannot activate while the collar stays zero. A global scalar donor compensating E′ does not repair this local identity: during the kinematic activation its local residual integrated over the ramp is at least E_B(end)>0, ∼V b²=1/b. The prescribed positive local residual summed over cohorts can be finite, so this is not yet a full NS cumulative upper bound; it forces genuine transport/pressure work across any enclosure of a recharging physical subregion.
+In an affine core with A=diag(a,-a/2,-a/2), a=-b/ρ on constant speed plateau ρ′=-b, D_t a=-a²; viscosity of A is zero. Required K=∇²p=-D_t A-A²=diag(0,-3a²/4,-3a²/4) is trace-consistent with ∆p=-tr A² exactly. Local Poisson trace does not reject the affine plateau, hence a local Hessian trace-only argument cannot close it. The full Hessian is nonlocal; the local energy flux law rejects the disconnected prescribed activation independently of possible local agreement of K.
+
+The companion CORE panel evaluates actual dealiased full periodic pressure, material ∇u derivative and pressure gradient, with extra axial cos y cos z mode to permit nonzero enstrophy production. No inference from finite SAT/UNSAT to continuum. No assertion independent snapshots form one recurrent trajectory.
