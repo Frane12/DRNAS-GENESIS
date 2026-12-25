@@ -1,0 +1,45 @@
+name: NEMESIS exact axial angular-evasion witness
+on:
+  push:
+    branches:
+      - research/ns-nemesis-pair-joint-audit
+    paths:
+      - '.github/workflows/nemesis-exact-axial-angular-evasion.yml'
+      - 'research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/nemesis_exact_axial_angular_evasion.py'
+permissions:
+  contents: read
+jobs:
+  evolve:
+    name: ${{ matrix.lane }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 130
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lane: primary-N32
+            n: 32
+            dt: '0.0005'
+          - lane: half-N32
+            n: 32
+            dt: '0.00025'
+          - lane: spatial-N48
+            n: 48
+            dt: '0.0005'
+          - lane: spatial-half-N48
+            n: 48
+            dt: '0.00025'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 scipy==1.17.0
+      - name: Exact initial field and full projected NS evolution
+        run: OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/nemesis_exact_axial_angular_evasion.py --n ${{ matrix.n }} --dt ${{ matrix.dt }} --max-n 128 --T 1 --obs-step 0.01 --seconds 6600 --workers 2 --out results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: axial-angular-evasion-${{ matrix.lane }}
+          path: results/
+          retention-days: 30
