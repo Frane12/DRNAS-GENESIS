@@ -1,0 +1,21 @@
+name: Exact initial Fourier event jets
+on:
+  push:
+    branches: [research/ns-exact-initial-event-jets-20261225]
+    paths: ['.github/workflows/ns-exact-initial-event-jets.yml','**/exact_initial_event_jets.py']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/exact_initial_event_jets.py --order 5 --out core-results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exact-initial-event-jets
+          path: core-results/
