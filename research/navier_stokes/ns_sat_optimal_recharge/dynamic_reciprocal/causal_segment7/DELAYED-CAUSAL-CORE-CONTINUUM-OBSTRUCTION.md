@@ -1,0 +1,30 @@
+# Delayed causal response: fixed-energy long weak-amplitude continuum obstruction, and exact Fourier CORE selectors
+
+**No claim of singularity or regularity.** The following theorem does not impose a mandatory pre-turn time. It demonstrates why a time bound solely in terms of the dimensional E₀ and ν, absent amplitude restrictions, is not available even when both the initial physical velocity and pressure are governed by full unforced NS. The main R_rem uniform critical prefix estimate remains open; ¾D₃ is untouched.
+
+## Exact fixed-E₀, fixed-ν family on ℝ³
+
+For every E₀>0, ν>0 and T<∞ there is smooth compactly supported solenoidal initial data of energy E₀ and a material axial pair for which b>0, Ξ=a−Q<0, and the raw soft critical pair stock S′>0 throughout [0,T]. **These are weak-amplitude distinct initial data, not a recurrent extreme H>0 trajectory**. This only rules out a guaranteed bound on the waiting time from E₀ and ν alone for these sign conditions.
+
+Construction: take smooth compact f with f(0)=2, f(1)=1, f″(0)=1 and f″(1)=0. Near those points one can choose f(x)=2+x²/2 and f(x)=1 in disjoint neighborhoods (smooth bump functions). Let ζ(x₂²+x₃²) be compact and equal to one near axis. The curl of A=(0,−x₃f(x₁)ζ/2,x₂f(x₁)ζ/2) is axisymmetric, solenoidal and equals (f,−x₂f′/2,−x₃f′/2) near the axis. Choose material endpoints U at x₁=1 and V at x₁=0, so q=U−V=−1, ρ=1. At t=0 their longitudinal Laplacians are 0 and 1, respectively.
+
+Add a disjoint compact axisymmetric swirl v=(0,−x₃ψ,x₂ψ) centered at Le₁ with smooth radial nonzero bump ψ(x−Le₁). It is divergence-free; the sum remains axisymmetric. For the unforced Poisson pressure P=∂ᵢ∂ⱼ(4π|·|)⁻¹*(uᵢuⱼ), the disjoint-support parts add exactly. For x on the chord [0,1]e₁ and large L, the swirl's longitudinal Hessian is
+∂₁₁P_v(x)=−12(M₂₂+M₃₃)/(4πL⁵)+O(L⁻⁶),
+where Mᵢⱼ=∫ vᵢvⱼ and M₂₂+M₃₃>0. This follows by the Taylor kernel estimate, since ∂₁₁∂₂₂G(Le₁)=∂₁₁∂₃₃G(Le₁)=−12/(4πL⁵), mixed entries vanish and v₁=0. The sign is strict uniformly on the chord for L large enough. Multiply swirl by a fixed constant large enough to make its negative longitudinal pressure Hessian dominate the finite local component plus b²/2. Then Ξ=avg K₁₁+b²/2<0 for the actual Poisson pressure: on the axis the gradient has longitudinal s and trace-free transverse symmetric block, and at initial time no swirl near chord. For later symmetry use Ξ as the exact effective radial pressure/deformation remainder avg K₁₁+b²/2; if the full diagonal-Q expression is required, the local transverse swirl can be excluded by imposing both reflection symmetries with the alternative remote construction below. No required pressure is independently prescribed.
+
+**Reflection-compatible remote construction, for literal Q:** instead use v= curl (φ(x−Le₁),0,0)=(0,∂₃φ,−∂₂φ), with φ=x₂x₃ ψ(x−Le₁). φ is odd in x₂ and x₃, hence the axial pseudo-vector potential yields a velocity equivariant under each coordinate reflection separately. v₁=0, the far kernel argument unchanged, M₂₂+M₃₃>0. Thus the local curl field plus this remote field preserves both reflections, no rotation on the axis, and Q=Var(s)/2+avg((G₂₂−G₃₃)²)/6 exactly for all smooth times. Reflection uniqueness keeps the particles and the chord axial. This is the chosen datum u_*.
+
+Let A_R=(E₀/E[u_*])^{1/2}R^{−3/2}, u_R(x,0)=A_R u_*(x/R). Thus E[u_R]=E₀. Write ξ=x/R, τ=νt/R², u_R=A_R w(ξ,τ). Then w solves ∂τw+ε(w·∇)w=−ε∇P_w+Δw, ε=A_R R/ν→0. For a common τ₀ uniform for 0≤ε≤1, standard local smooth Sobolev estimates for fixed C_c∞ data (take sufficiently high m) give continuous dependence in C³ on w_* and ε. Smooth particle paths in ξ satisfy ξ′=εw; pressure Hessians are likewise continuous in a sufficiently high H^m norm via the bounded Riesz projection. Hence strict sign of normalized a−Q persists for all small ε and a common short τ₀. The actual Ξ is (A_R/R)² times normalized Ξ, retaining sign.
+
+The unnormalised critical stock is S=κρ^{-3}[h(U)−h(V)](U−V), h(v)=v³/(v+1) for positive speeds, κ=13/4. It has no assumed speed ceiling. In dimensionless variables divide S by the positive A_R⁴/R³. The rescaled h becomes g_A(v)=v³/(1+A_R v), extending smoothly at A=0. The derivative in τ of this rescaled stock at ε=0, A=0, τ=0 is strictly positive: ρhat=1, Uhat=1,Vhat=2, Uhat′=0,Vhat′=1 by the heat equation and the fixed endpoints. Thus g(1)−g(2)=−7, qhat=−1, derivative Δg=−12, qhat′=−1. The derivative of the product is 12+7=19, times κ; the radial derivative is zero at ε=0. Since endpoint velocities remain positive and separation nonzero by uniform local continuity, it remains positive on some common τ₀>0, all sufficiently small A_R and ε. Also b>0 by initial strict q<0. Choosing R so large that νT/R²≤τ₀ gives claimed arbitrary physical interval; no blowup or extension hypothesis beyond the rescaled short smooth existence was needed.
+
+The energy dissipation remains physical, with no second accounting. This family has vanishing amplitude A_R and very slow rates. It is not a counterexample to a data-dependent critical cumulative bound or the desired extreme-sector R_rem estimate. The theorem specifically rejects using dimensional duration alone as an unconditional brake.
+
+## Finite exact CORE panel
+
+The companion program reads the immutable 59-field exact catalog from workflow 51832580323. It reconstructs all full Fourier convective and Leray tangent modes, pressure tangent, actual endpoint acceleration derivative, H′ and raw S′,S″, and independently recomputes selected witnesses. The signs of a−Q, its derivative and covariance are retained from the exact central-moment audit. For fixed endpoints at t=0 with ρ=π/2, S=B/ρ³ and actual `ρ′=−ρ b`, so
+ρ³ S′=B′+3b B,
+ρ³ S″=B″+6bB′+(9b²+3b′)B.
+No separate geometry expenditure is added. A strict finite jet is not converted into a long trajectory duration; native SAT or UNSAT pertains only to the 59-field panel. All time derivatives are full NS derivatives at t=0, not finite differences. Actual long trajectory resolution is separate.
+
+No new dissipation used. No R_rem closure claimed.
