@@ -1,0 +1,41 @@
+name: Durable exact rational H1 checkpoint validation and one p4 replay
+on:
+  push:
+    branches: [research/ns-highorder-h1-exact-20261225]
+    paths:
+      - 'research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/original_axial_gmp_durable_checkpoint_h1.py'
+      - '.github/workflows/ns-gmp-durable-checkpoint.yml'
+jobs:
+  exact-resume-fixture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: 'python -m pip install --only-binary=:all: gmpy2==2.2.1'
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/original_axial_gmp_durable_checkpoint_h1.py --fixture
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exact-resume-fixture-proof
+          path: resume_fixture_verified.json
+  p4-replay:
+    needs: exact-resume-fixture
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: 'python -m pip install --only-binary=:all: gmpy2==2.2.1'
+      - run: /usr/bin/time -v python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/original_axial_gmp_durable_checkpoint_h1.py --degree 4 --threshold 1e-9 --enrich 256 --force-tail 0 --budget 1e-6 --max-segments 20 --prefix durable_p4 --deadline-seconds 1400
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: durable-p4-rational-center-and-ledger
+          path: |
+            durable_p4.checkpoint.json
+            durable_p4.ledger.json
