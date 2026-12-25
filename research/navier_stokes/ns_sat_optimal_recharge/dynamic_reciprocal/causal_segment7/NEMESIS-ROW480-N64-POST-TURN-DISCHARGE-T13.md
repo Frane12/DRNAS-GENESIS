@@ -1,0 +1,3 @@
+# ROW480 N64 paired actual discharge t=1.3
+
+Both same-history N64 lanes accepted t=1.3; no reset. dt=.0005 and .00025. Tail≈1.84463e-7. S=233.98569456688696, half=233.985694569146, drop from observed turn checkpoint=40.874530067513064, local rate=-304.22182077568016. q=-0.11869552357096547, rho=0.09773594583345524, b=1.214451065662432; still compressing. P=-691.992514745958, V=-464.721834379283, geometry=852.4925283495608. H=-1.5302787217624534, E=2.068779061014387, Z=5.4997798254554455. No global H production in this observed discharge. Native full arrays not exported; no gradient/Hessian claims from these scalars. Continuation ongoing.
