@@ -21,7 +21,11 @@ def residual(a,nu,order,n):
   assert all(getv(R,k)==tuple(scl(v,-(order+1)) for v in getv(a[order+1],k)) for k in set(R)|set(a[order+1]))
  l1=sum(abs(z) for v in R.values() for w in v for z in w)
  H3sq=sum((1+sum(j*j for j in k))**3*sum(z*z for w in v for z in w) for k,v in R.items())
- return dict(order=order,n=n,modes=len(R),l1=l1,H3sq=H3sq)
+ w=[sum((sum(abs(i) for i in k))**m*sum(abs(z) for w in v for z in w) for k,v in R.items()) for m in range(4)]
+ w1=[sum((1+sum(abs(i) for i in k))**m*sum(abs(z) for w in v for z in w) for k,v in R.items()) for m in range(4)]
+ ceil=lambda x:(x.numerator+x.denominator-1)//x.denominator
+ H6sq=sum((1+sum(j*j for j in k))**6*sum(z*z for w in v for z in w) for k,v in R.items())
+ return dict(order=order,n=n,modes=len(R),l1=l1,H3sq=H3sq,weighted_m=w,ceil_pure=[ceil(x) for x in w],weighted_1plus=w1,ceil_1plus=[ceil(x) for x in w1],H6sq=H6sq,H6ceil=math.isqrt(H6sq.numerator//H6sq.denominator)+1)
 def main():
  u,N0,P,A2=shape((0,-1,1,-1),1);nu=F(1,46750)
  print('INITIAL',max(sum(j*j for j in k) for k in u),sum(abs(z) for v in u.values() for w in v for z in w))
