@@ -1,0 +1,38 @@
+name: Exact seventh and eighth center full residual
+on:
+  push:
+    branches: [research/ns-exact-seventh-eighth-center-20261225]
+    paths: [.github/workflows/ns-exact-seventh-eighth-center.yml]
+jobs:
+  degree7:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          set -o pipefail
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/event_exact_center_high_order.py --order 7 --out degree7.json | tee degree7.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exact-degree7-center
+          path: |
+            degree7.json
+            degree7.log
+  degree8:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          set -o pipefail
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/event_exact_center_high_order.py --order 8 --out degree8.json | tee degree8.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exact-degree8-center
+          path: |
+            degree8.json
+            degree8.log
