@@ -1,0 +1,43 @@
+name: NEMESIS native N160 continuation
+on:
+  push:
+    branches:
+      - research/ns-nemesis-pair-joint-audit
+    paths:
+      - '.github/workflows/nemesis-pair-native-n160.yml'
+      - 'research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/audit_positive_H_native_N160_continuation.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 scipy==1.17.0
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51808283399
+          github-token: ${{ github.token }}
+          name: NEMESIS-native-spatial-continuation
+          path: prior
+      - name: Exact source native checkpoint and N160 refinement
+        shell: bash
+        run: |
+          set -o pipefail
+          python -u research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/audit_positive_H_native_N160_continuation.py | tee native_N160_continuation.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: NEMESIS-native-N160-continuation
+          path: |
+            native_N160_continuation.log
+            native_N160_continuation/
+          retention-days: 30
