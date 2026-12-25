@@ -43,7 +43,7 @@ for r in rows:
  bb=P('b');bb2=mul(bb,bb);bb3=mul(bb2,bb);Q=P('Qneg');Vb=P('b_visc');C=P('C')
  negabs=scale(Vb,-1) if sign(Vb)==-1 else Vb
  weighted=mul(lam,C);bQ=mul(bb,Q);bnu=mul(bb,negabs)
- out.append(dict(abc=r['abc'],h=h,nu=r['nu'],H=r['H'],family=r['family'],U=str(U),V=str(V),Ce=str(Ce),Lambda=pack(lam),C=pack(C),Cprime=pack(P('Cprime')),Xiprime=pack(P('netprime')),bprime=pack(P('bprime')),weighted_C=pack(weighted),b2=pack(bb2),Qneg=pack(Q),axial_visc=pack(Vb),weighted_b3=pack(mul(lam,bb3)),weighted_bQneg=pack(mul(lam,bQ)),weighted_b_abs_visc=pack(mul(lam,bnu)),
+ out.append(dict(abc=r['abc'],h=h,nu=r['nu'],H=r['H'],family=r['family'],U=str(U),V=str(V),Ce=str(Ce),Lambda=pack(lam),C=pack(C),Cprime=pack(P('Cprime')),signed_Cprime={k:r[k] for k in ['bC','minus_Vark','half_mu21','Cov_kB','Cov_sDtk','Cov_sKt_inviscid','Cov_sKt_visc','Cov_sAdvk']},Xiprime=pack(P('netprime')),bprime=pack(P('bprime')),weighted_C=pack(weighted),b2=pack(bb2),Qneg=pack(Q),axial_visc=pack(Vb),weighted_b3=pack(mul(lam,bb3)),weighted_bQneg=pack(mul(lam,bQ)),weighted_b_abs_visc=pack(mul(lam,bnu)),
      C_over_b3=ratio(C,bb3),C_over_bQneg=ratio(C,bQ),C_over_b_abs_visc=ratio(C,bnu),a_positive_aPrime_positive=r['a']['sign']==1 and r['a_prime']['sign']==1))
 assert len(rows)==59
 def rank(rr,key):
