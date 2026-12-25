@@ -30,7 +30,7 @@ def evaluate(U,V,GU,GV,n,nu,order):
             Wi[i]+=C*z*v1;Wii[i]+=C*z*v2
     q=float(n@(U-V));qi=n@(GU-GV);E=max(W-W0,0.)
     if abs(W-W0)<1e-12:return dict(order=order,W=W,q=q,scope="threshold boundary; classical Hessian not evaluated")
-    active=W>W0;terms=[]
+    active=bool(W>W0);terms=[]
     for i in range(3):
         convex=q*q*Wii[i] if active else 0.;positive=2*E*qi[i]**2 if active else 0.;mixed=4*q*qi[i]*Wi[i] if active else 0.
         terms.append(dict(direction=i,q_i=float(qi[i]),W_i=float(Wi[i]),W_ii=float(Wii[i]),q2_D2W=float(convex),twoE_dq2=float(positive),cross=float(mixed),Hess_total=float(convex+positive+mixed),visc_convex=float(-nu*convex),visc_dq=float(-nu*positive),visc_cross=float(-nu*mixed),visc_total=float(-nu*(convex+positive+mixed))))
@@ -66,6 +66,6 @@ def main(a):
         checks=[evaluate(U,V,GU,GV,nn,nu,order) for order in [32,64,128]]
         out=dict(t=t,n_grid=n_grid,nu=nu,K=K,field_sha=a.field,pair_sha=a.pair,x=x.tolist(),rho=float(rho),n=nn.tolist(),U=U.tolist(),V=V.tolist(),GU=GU.tolist(),GV=GV.tolist(),divU=float(np.trace(GU)),divV=float(np.trace(GV)),quadrature=checks,scope="fixed-n common endpoint Hessian chain-rule along actual gradients, W0=1 illustrative; quadrature numerical, not master R_rem")
         if "directions" in checks[-1]:out["finite_difference_validation_only"]=fd_check(U,V,GU,GV,nn,nu,checks[-1])
-        Path(a.output).write_text(json.dumps(out,indent=2));print("CONVEX_VISC_RESULT",json.dumps(out),flush=True)
+        Path(a.output).write_text(json.dumps(out,indent=2,default=lambda v:v.item() if isinstance(v,np.generic) else v));print("CONVEX_VISC_RESULT",json.dumps(out,default=lambda v:v.item() if isinstance(v,np.generic) else v),flush=True)
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--input",required=True);p.add_argument("--field",required=True);p.add_argument("--pair",required=True);p.add_argument("--t",type=float,required=True);p.add_argument("--output",default="convex_visc.json");a=p.parse_args();main(a)
