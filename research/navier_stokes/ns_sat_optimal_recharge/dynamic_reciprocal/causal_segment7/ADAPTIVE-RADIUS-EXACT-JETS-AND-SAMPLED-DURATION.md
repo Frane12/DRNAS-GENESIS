@@ -1,0 +1,10 @@
+# Adaptive receiving radius derivative jet and sampled adverse duration
+
+For strict enstrophy record H>0 at the initial datum, Q=Z/Z0 locally and a=A2/Z². Put X=χ²=Q³d², d²=(Z+a)/(ZA2). Then
+(d'/d) = (X'/X −3Z'/Z)/2,
+(d''/d) = 1/2[(X''/X−(X'/X)²)−3(Z''/Z−(Z'/Z)²)] +(d'/d)².
+Independently, let T=Z+a, ℓa=A2'/A2−2Z'/Z, ℓa'=A2''/A2−(A2'/A2)²−2[Z''/Z−(Z'/Z)²]. Then T'=Z'+aℓa, T''=Z''+a(ℓa²+ℓa'). Direct log differentiation of d²=T/(ZA2) gives 2 d'/d=T'/T−Z'/Z−A2'/A2 and 2 (log d)''=T''/T−(T'/T)²−[Z''/Z−(Z'/Z)²]−[A2''/A2−(A2'/A2)²]. Both rational formulas exactly agree for all 236 native panel rows if evaluated on prospective record algebra; only H>0 rows have that actual running-record interpretation, H≤0 must not be used. Native full Fourier derivatives from original run 51846065565, no CDCL fallback.
+
+All 196 rows with H>0 and raw Bp>0 have d'/d<0 and d''/d<0 at t=0. Fastest rate is −68216040499837093/16678556558755000≈−4.090045, abc=(2,0,2,0),h3,A=8. Most negative curvature is −129920916298671878172725969948203/93540663837235213874352000000≈−1388.92446, abc=(3,−1,3,−2),h4,A=8. These are local exact initial signs, not universal or sustained. χ can increase while d decreases because record growth enters d³ scale. No reserve spent.
+
+Two earlier same-history actual periodic traces (no resets), with Q calculated from sampled increasing record Z/Z0 and illustrative equal cutoffs. All accepted adjacent samples with H and raw Bp positive and d decreasing were grouped. Original N192 .5615–.58: d=.1458904→.1407201, log loss .03608285, trapezoid raw Bp action .03732596. Strongest covariance N48→128 t=0–.17: d=.1399984→.1073565, log loss .26547572, raw Bp trapezoid action 571.50210. Sampled sign persistence only, not certified interval signs or quadrature errors. Actual scalar high-receiving matched masks still not reconstructed; raw axial pressure proxy cannot be called R_rem. The strongest native high-amplitude witness is not evolved here. No claim of cumulative failure or closure for one flow to singular time.
