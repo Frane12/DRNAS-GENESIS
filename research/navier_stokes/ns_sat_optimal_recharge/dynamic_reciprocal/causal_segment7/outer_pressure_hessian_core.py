@@ -32,7 +32,8 @@ def matrixprod(A,B):return [[sum(A[i][l]*B[l][j] for l in range(3)) for j in ran
 def make(abc,h):
  b,c,e,f=abc; u=field(coeff(2,b,c),coeff(2,e,f))
  if h:
-  for i,s in it.product((-1,1),repeat=2):u[(0,i,s)]=((F(h,4),F(0)),Z,Z)
+  for m,i,s in it.product((-1,1),repeat=3):
+   C=(F(0),F(-m*h,2));u[(m,i,s)]=(scl(C,F(1,4)),scl(C,F(-m*i,8)),scl(C,F(-m*s,8)))
  return u
 pointcache={}
 def metrics2(abc,h,nu,W=F(1)):
