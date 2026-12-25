@@ -63,3 +63,14 @@ The full G−Q/2=B^T S B+B·l+Gamma−l^T S^-1 l/4 a-diagonal difference is ther
 Cross: Gamma contains no cross a_i,b_i exactly. Each of B^T S B and B·l contributes cross ≤(13/2)(r+s)|a_i||b_i|. Writing l=D_i(a_i+b_i), D_i=K(Dh_U−Dh_V)/2, ||D_i||≤(13/4)(r+s); inverse part contributes ≤(1/2)||D_i||²||S^-1|| |a_i||b_i|≤(169/2)(r+s)|a_i||b_i|. Total ≤100(r+s)|a_i||b_i|. Young with own share 1/40 on each r|a_i|² and s|b_i|² gives cross partner loss ≤100000(s|a_i|²+r|b_i|²). Reference own coefficient 1/20 now becomes 1/40; partner total ≤103000. A safe explicit universal result is therefore
 **G_i−Q_i/2≥(1/40)O_i−110000 P_i.**
 The local partner mask P≤O/4400000 is sufficient to retain matching half Q with no RHS charge. Conservative constants, not sharp measured geometry. Uses no D3.
+
+
+## 8. Exact adverse instantaneous witness: large relative gradient alone does NOT impose a brake
+Take n=e1, K=diag(13/4,1/4,1/4), U=(1,0,0), V=(12,16,0), B=(-1/5,1,0). Along each endpoint assign only z derivative a_z=B/2,b_z=−B/2, other derivatives zero. Thus m_z=0, gradient traces zero and Q_z=2B^T S B. Exact rational calculation:
+Dh_U B=(-2/5,1,0), Dh_V B=(104/25,772/25,0), P_h B=(47/25,797/50,0),
+B^T S B=2763/1000.
+D²h_U[B,B]=(27/25,−2/5,0), D²h_V[B,B]=(233/3125,5694/3125,0), difference=(3142/3125,−6944/3125,0).
+Kd=(-143/4,−4,0), Gamma=(1/4)(D²h_U−D²h_V)[B,B]·Kd=−169101/25000.
+L=0, Q=2763/500, and **G=Q+Gamma=−30951/25000<0**. Thus even entire exact full Hessian is negative in this common relative-gradient direction, not merely its half-square remainder. Relative-gradient dominance m=0 cannot by itself replace small-beta condition; no universal local sign assumption.
+
+These jets are realizable by actual smooth finite-energy solenoidal R³ initial field: take two points separated along e1 and disjoint balls, each local affine profile v(x)=v0+A x with assigned value and trace-free derivative A (only z column with x,y entries). Vector potential P(x)=−x×v0/2−x×(A x)/3 has curl v, using divergence-free constant/homogeneous-linear identities. Multiply P by compact smooth cutoff equal1 near respective point and take curl; sum patches. This retains both exact local jets, compact support, smoothness and divergence-free condition. Standard local smooth unforced NS solution exists from this datum for fixed nu>0; pressure is that solution's full Poisson pressure. Instantaneous viscous Hessian statement independent of pressure, not a singularity or cumulative counterexample. No assertion unfavorable geometry persists. This verifies why actual outer complement cannot be dropped merely because local relative gradients dominate mean gradients.
