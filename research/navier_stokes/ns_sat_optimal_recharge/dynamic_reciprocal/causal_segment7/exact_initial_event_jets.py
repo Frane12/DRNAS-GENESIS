@@ -118,8 +118,23 @@ def first_positive_root(a,upper=F(1)):
   if variation(seq,lo)-variation(seq,mid)>0:hi=mid
   else:lo=mid
  return dict(count_0_1=count,bracket=(lo,hi),decimal=(float(lo),float(hi)))
+def energy_coeff(a,n,power=0):
+ return sum(sum(sum(k0*k0 for k0 in k)**power*normdot(v,getv(a[n-j],k)) for k,v in a[j].items()) for j in range(n+1))
+def spectral_audit(a,ps,ns,nu):
+ N=len(a)-1;E=[energy_coeff(a,n)/2 for n in range(N+1)];Zs=[energy_coeff(a,n,1) for n in range(N)];non=[]
+ for n in range(N):
+  nonlinear=sum(sum(normdot(v,getv(ns[n-j],k)) for k,v in a[j].items()) for j in range(n+1))
+  assert nonlinear==0 and (n+1)*E[n+1]==-nu*Zs[n]
+  non.append(nonlinear)
+ # signed complex mode coefficients (exact), first actual arrival order, raw nonlinear/projection supports
+ support=sorted(set(k for u0 in a for k in u0))
+ return dict(E=E,Z=Zs,nonlinear_energy=non,first_mode_order=[(k,next(n for n,v in enumerate(a) if k in v)) for k in support],
+             raw_nonlinear_counts=[len(v) for v in ns],generated_new_counts=[len(set(a[n+1])-set().union(*(set(v) for v in a[:n+1]))) for n in range(N)],
+             modes=[[(k,v) for k,v in sorted(u0.items())] for u0 in a],
+             nonlinear=[[(k,v) for k,v in sorted(u0.items())] for u0 in ns],
+             pressure=[[(k,v) for k,v in sorted(u0.items())] for u0 in ps])
 def analyze(abc,h,nu,x,y,N):
- u,N0,P,A2=shape(abc,h);a,ps,ns=jets(u,nu,N)
+ u,N0,P,A2=shape(abc,h);a,ps,ns=jets(u,nu,N);audit=spectral_audit(a,ps,ns,nu)
  paths=[path_jet(a,init,N) for init in (x,y)]
  G0,K0,L0=eval_matrix_series(a,ps,paths[0],x,N);G1,K1,L1=eval_matrix_series(a,ps,paths[1],y,N)
  T=[ms(A,B) for A,B in zip(G0,G1)];K=[ms(A,B) for A,B in zip(K0,K1)];L=[ms(A,B) for A,B in zip(L0,L1)]
@@ -132,12 +147,13 @@ def analyze(abc,h,nu,x,y,N):
  assert Gamma[0]==r0['Gamma'] and gp[0]==r0['Gamma_prime'] and gp[1]==r0['Gamma_second'] and prod[0]==r0['self_prod'] and press[0]==r0['pressure'] and visc[0]==r0['visc_direct']
  assert prod[1]==r0['self_prime'] and press[1]==r0['pressure_prime'] and visc[1]==r0['visc_prime']
  roots=[first_positive_root(gp[:n+1]) for n in range(N)]
- return dict(abc=abc,h=h,nu=nu,x=x,y=y,N=N,mode_counts=[len(u0) for u0 in a],pressure_mode_counts=[len(p) for p in ps],trajectory_offsets=paths,Gamma=Gamma,Gamma_prime=gp,nonlinear=prod,pressure=press,viscosity=visc,polynomial_roots=roots,eval_0381=[polyval(gp[:n+1],F(381,1000)) for n in range(N)])
+ return dict(spectral_audit=audit,abc=abc,h=h,nu=nu,x=x,y=y,N=N,mode_counts=[len(u0) for u0 in a],pressure_mode_counts=[len(p) for p in ps],trajectory_offsets=paths,Gamma=Gamma,Gamma_prime=gp,nonlinear=prod,pressure=press,viscosity=visc,polynomial_roots=roots,eval_0381=[polyval(gp[:n+1],F(381,1000)) for n in range(N)])
 def main():
  ap=argparse.ArgumentParser();ap.add_argument('--order',type=int,default=5);ap.add_argument('--old',action='store_true');ap.add_argument('--out');x=ap.parse_args()
  args=((0,-1,1,-1),1,F(1,46750),(1,0,1),(0,0,0)) if not x.old else ((-1,-1,0,-1),-1,F(1,1000),(1,0,0),(0,0,0))
  r=analyze(*args,x.order)
- print('JET_RESULT',json.dumps(portable(r)),flush=True)
+ print('JET_RESULT',json.dumps(portable({k:v for k,v in r.items() if k!='spectral_audit'})),flush=True)
+ print('SPECTRAL_AUDIT',json.dumps(portable({k:v for k,v in r['spectral_audit'].items() if k not in ('modes','nonlinear','pressure','first_mode_order')})),flush=True)
  if x.out:
   path=pathlib.Path(x.out);path.mkdir(parents=True,exist_ok=True);(path/'exact_formal_jets.json').write_text(json.dumps(portable(r),indent=2))
 if __name__=='__main__':main()
