@@ -1,0 +1,7 @@
+# Independent adaptive radius continuation audit
+
+Computed directly from archived global Z and D=ν A2, not pair gradient proxies. For each numerical lane the observed record is M=max(Z0, samples up to t). Uncapped ratio is sqrt((M^3/A2+M/Z)/Z0^3). For fixed shell parameters actual capped ratio is max(1,min(c Q^(3/2),max(1,R*))) where c=Rc/(L*s^δ), Q=M/Z0. Numeric c unavailable; R* is not a measured physical radius. Discrete sampled record is always a lower bound for continuous record; missing prefixes marked explicitly. All samples periodic numerical, no continuum certification.
+
+94 native continuation samples (51833841986, 51829975199, 51831962692), ν=.001. Strongest uses complete sampled prefix from spatial-half N48 51831667450; original and second prefixes currently incomplete. Initial Z values for original 8.5625 and second 7.5625 from initial Fourier configurations. Pair pressure and S′ fields are diagnostics only, not the projected compact middle-pressure source.
+
+89 extreme archived snapshots ν=1e−8 with true initial Z0=1348.250064 (four ± Fourier modes), .045–.074175, from causal_segment5/6/7 CSVs; initial interval missing, lower-record only. R* maxima .007234, H positive. No claim that source is controlled by empirical ratio alone. No projected compact middle source evaluated: abstract ψ, cutoff radii, thresholds and full receiver multipliers require explicit numerical specifications. No debit of ¾D3.
