@@ -19,7 +19,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install --only-binary=:all: gmpy2==2.2.1
+      - run: 'python -m pip install --only-binary=:all: gmpy2==2.2.1'
       - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/original_axial_gmp_whole_time_packed.py --degree ${{ matrix.degree }}
       - uses: actions/upload-artifact@v4
         if: always()
