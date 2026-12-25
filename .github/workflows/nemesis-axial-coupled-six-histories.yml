@@ -1,0 +1,108 @@
+name: NEMESIS six additional axial CORE coupled histories
+on:
+  push:
+    branches:
+      - research/ns-nemesis-pair-joint-audit
+    paths:
+      - '.github/workflows/nemesis-axial-coupled-six-histories.yml'
+permissions:
+  contents: read
+jobs:
+  evolve:
+    name: seed${{ matrix.seed }}-${{ matrix.lane }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 130
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        include:
+          - seed: 1
+            lane: primary-N32
+            dt: '0.00025'
+            n: 32
+          - seed: 1
+            lane: half-N32
+            dt: '0.000125'
+            n: 32
+          - seed: 1
+            lane: spatial-N48
+            dt: '0.00025'
+            n: 48
+          - seed: 2
+            lane: primary-N32
+            dt: '0.00025'
+            n: 32
+          - seed: 2
+            lane: half-N32
+            dt: '0.000125'
+            n: 32
+          - seed: 2
+            lane: spatial-N48
+            dt: '0.00025'
+            n: 48
+          - seed: 3
+            lane: primary-N32
+            dt: '0.00025'
+            n: 32
+          - seed: 3
+            lane: half-N32
+            dt: '0.000125'
+            n: 32
+          - seed: 3
+            lane: spatial-N48
+            dt: '0.00025'
+            n: 48
+          - seed: 4
+            lane: primary-N32
+            dt: '0.00025'
+            n: 32
+          - seed: 4
+            lane: half-N32
+            dt: '0.000125'
+            n: 32
+          - seed: 4
+            lane: spatial-N48
+            dt: '0.00025'
+            n: 48
+          - seed: 5
+            lane: primary-N32
+            dt: '0.00025'
+            n: 32
+          - seed: 5
+            lane: half-N32
+            dt: '0.000125'
+            n: 32
+          - seed: 5
+            lane: spatial-N48
+            dt: '0.00025'
+            n: 48
+          - seed: 6
+            lane: primary-N32
+            dt: '0.00025'
+            n: 32
+          - seed: 6
+            lane: half-N32
+            dt: '0.000125'
+            n: 32
+          - seed: 6
+            lane: spatial-N48
+            dt: '0.00025'
+            n: 48
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install 'numpy==2.3.5' 'scipy==1.17.0'
+      - name: Exact selected field and full signed coupled history
+        run: OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/nemesis_axial_coupled_seven_histories.py --seed ${{ matrix.seed }} --n ${{ matrix.n }} --dt ${{ matrix.dt }} --max-n 128 --T 1 --obs-step 0.01 --seconds 6600 --workers 2 --out results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: axial-coupled-seed${{ matrix.seed }}-${{ matrix.lane }}
+          path: results/
+          retention-days: 30
