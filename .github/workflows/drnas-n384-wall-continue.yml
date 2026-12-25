@@ -34,11 +34,11 @@ jobs:
           import json,subprocess,os,shutil
           sizes=[]
           p=json.load(open("research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/n384_resume_manifest.json"))
-          assert p["run_id"]==51668315974 and p["head_sha"]=="47799f9d0a1cf2ef26d31800ba4db1c392579c13"
+          assert p["run_id"]==51692440803 and p["head_sha"]=="4e26e497cf375702b8f1ae5af6fdcf7014b4ed67"
           for label in ("primary","half"):
               v=p[label]
               a=json.loads(subprocess.check_output(["gh","api",f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/artifacts/{v['id']}"]))
-              assert a["id"]==v["id"] and a["name"]==v["name"]==f"extreme-N384-{label}"
+              assert a["id"]==v["id"] and a["name"]==v["name"]==f"extreme-N384-resume-{label}"
               assert a["workflow_run"]["id"]==p["run_id"] and a["workflow_run"]["head_sha"]==p["head_sha"]
               assert a["digest"]==v["digest"] and not a["expired"]
               sizes.append(a["size_in_bytes"]);print(label,"pinned",a["id"],a["digest"])
