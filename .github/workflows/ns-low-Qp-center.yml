@@ -1,0 +1,22 @@
+name: Exact low pressure-amplitude Qp center polynomial
+on:
+  push:
+    branches: [research/ns-exact-seventh-eighth-center-20261225]
+    paths: [.github/workflows/ns-low-Qp-center.yml]
+jobs:
+  Qp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          set -o pipefail
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/event_pressure_amplitude_center.py --out Qp.json | tee Qp.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exact-Qp-center
+          path: |
+            Qp.json
+            Qp.log
