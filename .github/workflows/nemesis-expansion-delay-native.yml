@@ -40,6 +40,13 @@ jobs:
         with:
           sparse-checkout: |
             research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/
+      - name: Fetch frozen exact witness dependency tree
+        uses: actions/checkout@v4
+        with:
+          ref: e7c49ebe1087140413c0be3f928c13cfa5be01fb
+          path: legacy
+          sparse-checkout: |
+            research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -47,7 +54,7 @@ jobs:
       - name: Compile and replay exact low-grid signed Hprime before continuation
         run: |
           python -m py_compile research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/nemesis_expansion_delay_native.py
-          OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/nemesis_expansion_delay_native.py --n 24 --dt 0.000125 --T 0 --max-n 24 --seconds 60 --workers 2 --out preflight
+          PYTHONPATH="$PWD/legacy/research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/nemesis_expansion_delay_native.py --n 24 --dt 0.000125 --T 0 --max-n 24 --seconds 60 --workers 2 --out preflight
       - uses: actions/download-artifact@v4
         with:
           name: ${{ matrix.source }}
@@ -70,7 +77,7 @@ jobs:
           print('VERIFIED_NATIVE_AND_MATERIAL_PAIR',hashlib.sha256(z['x'].tobytes()).hexdigest())
           PY
       - name: Continue same trajectory with all-stage resolution gates
-        run: OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/nemesis_expansion_delay_native.py --n ${{ matrix.n }} --dt ${{ matrix.dt }} --start-n ${{ matrix.n }} --max-n 256 --T 0.8 --obs-step 0.002 --seconds 6600 --workers 2 --out results --resume parent/t0.72625000_N192.npz --expected-sha ${{ matrix.field }}
+        run: PYTHONPATH="$PWD/legacy/research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/nemesis_expansion_delay_native.py --n ${{ matrix.n }} --dt ${{ matrix.dt }} --start-n ${{ matrix.n }} --max-n 256 --T 0.8 --obs-step 0.002 --seconds 6600 --workers 2 --out results --resume parent/t0.72625000_N192.npz --expected-sha ${{ matrix.field }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
