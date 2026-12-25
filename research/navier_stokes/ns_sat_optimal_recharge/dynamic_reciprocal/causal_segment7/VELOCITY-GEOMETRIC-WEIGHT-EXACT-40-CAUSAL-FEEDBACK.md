@@ -1,0 +1,15 @@
+# Exact causal feedback of axial velocity coefficient and geometric critical weight
+Same actual 40 initial full 3D periodic NS fields (H>0 and pressure/viscosity feeds both full/soft B), independently exact material jerks in b4803c0...; no new run or time reset. Keep fixed cap parameter 1 distinct from critical weight W. Along invariant axis U,V>0, q=U−V≠0, F=q′=aU−aV, J=q″=jU−jV, m=(U+V)/2. h(s)=s² full or s³/(s+1) soft. Ce=(h(U)−h(V))/q, κ=13/4. Critical storage S=κ Ce q²/ρ³=W Zc, Zc=q²/(2ρ), W=2κ Ce/ρ². No division by angle; q→0 can be handled via smooth divided difference ∫₀¹h′(V+θq)dθ. 
+Let A=(h′U−h′V)/q, R=(mean(h′)−Ce)/q, so Ce′=A m′+R F. A′=[h″U aU−h″V aV−A F]/q, R′=[mean(h″ a)−Ce′−R F]/q. Ce″=A′m′+A m″+R′F+R J. Direct quotient derivative independently checked exactly:
+Ce′=[δ(h′a)−Ce F]/q,
+Ce″=[δ(h″a²+h′j)−2Ce′F−Ce J]/q.
+At actual initial ρ=π/2,
+W′=26 Ce′/π²−104 qCe/π³,
+W″=26 Ce″/π²−208qCe′/π³−104FCe/π³+624q²Ce/π⁴.
+Decompose exactly common/relative pressure and viscosity W′_g common=2κ A m′_g/ρ², W′_g relative=2κ R F_g/ρ². W″_g separately derivative of each:
+2κ[(A′m′_g+A m″_g)/ρ²−2q A m′_g/ρ³], similarly R,F_g,J_g. Geometry W′_geom=−4κ qCe/ρ³, derivative −4κ(FCe+qCe′)/ρ³+12κq²Ce/ρ⁴. All terms sum exactly; no duplicated geometric transfer. Pressure/viscosity a,j from true full Fourier/Poisson initial fields; no chosen forces. Rational termwise intervals using Machin-proved 333/106<π<355/113 from earlier archive.
+
+Result for both full and soft: all 40 Ce>0, Ce′<0, W>0, W′>0, W″>0, prior S′>0 and b′>0 all40. 32 b″<0, 8 b″>0. Ce″ negative38, positive2. Thus distance-weighted storage accelerates despite actual intrinsic velocity coefficient decay; no normalization artifact attributed to physical loss. Common pressure and viscosity contributions to W′ negative all40, geometric positive all40; relative terms zero full h (Ce=U+V), positive all40 soft. Second derivatives W″: geometry positive40, common pressure negative38 positive2, common visc negative40; relative full zero, relative soft pressure positive27 negative13, visc positive36 negative4. Largest soft W″ among panel abc=(2,0,2,0),h3: W′≈35.374, W″≈868.786, geometry W″≈1146.766, common pressure≈−278.021, common viscosity≈−.083467, other terms small positive. All exact intervals/coefficients in JSON. Strict signs imply a local smooth interval but not duration/cumulative upper bound. Weight alone cannot imply brake; actual terminal storage and full history still needed. No R_rem closure, no D3 debit.
+
+## Native second-order panel closure audit
+Run 51855436817 success, native no-CDCL. Artifact17875543777 SHA256 2b15a5806b84a0b2bdcf4e5ec0c59118c1acb23908deb3edbb64f03e23bcd9e0. Native 32 negative-curvature +positive S′/b′ SAT, 8 positive-curvature +positive S′/b′ SAT; 0 nonpositive-S′ under negative curvature UNSAT, 0 indeterminate UNSAT (finite panel only). Both selected witnesses match independently, including precise interval endpoints (40 field checks). No new native weight classification, independent exact rational replay suffices for weight counts.
