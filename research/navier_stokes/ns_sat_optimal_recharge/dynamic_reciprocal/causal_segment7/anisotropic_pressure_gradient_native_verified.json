@@ -1,0 +1,4994 @@
+{
+  "scope": "1260 exact rational actual periodic pressure gradient jets; separate continuous ν endpoint proof, no continuum completeness",
+  "run_id": 51806466316,
+  "artifact": {
+    "id": 17856677144,
+    "digest": "sha256:f573d52411007fa61c2ffe7e526950543253b26b0deb9d3eb1b9b700abf13d00"
+  },
+  "native": [
+    {
+      "query": "positive_H_nonnegative_pressure_self_gradient_growth",
+      "qualifying": 276,
+      "status": "SAT",
+      "native": {
+        "status": "SAT",
+        "mode": "default",
+        "budget_s": 15,
+        "solve_s": 0.23936544900001877,
+        "returncode": 10,
+        "telemetry": {
+          "version": "0.1.2",
+          "method": "fusion_constructive_repair",
+          "certificate": "MODEL",
+          "shared_clauses": 481,
+          "share_budget_stops": 0,
+          "relation_pairs": 960,
+          "feedback_messages": 0,
+          "proof_helpers": 481,
+          "active_clauses": 15326,
+          "unified_projected": 0,
+          "unified_repair_flips": 0,
+          "factor_messages": 0,
+          "factor_projections": 0,
+          "memory_saved": 0,
+          "memory_activated": 0,
+          "components": 0,
+          "split_nodes": 0,
+          "gf3_domains": 0,
+          "affine_gates": 0,
+          "word_recovered": 0,
+          "word_candidates": 0,
+          "freedom_profile": "narrow",
+          "boundary_banks": 0,
+          "boundary_models": 0,
+          "boundary_alternatives": 0,
+          "boundary_joined": 0,
+          "boundary_merges": 0,
+          "boundary_tables": 0,
+          "community_groups": 0,
+          "community_cut": 0,
+          "community_local_solved": 0,
+          "community_passes": 0,
+          "community_best_unsatisfied": -1,
+          "community_max_group": 0,
+          "affine_factors": 0,
+          "affine_trivial": 0,
+          "affine_block_trials": 0,
+          "affine_block_moves": 0,
+          "affine_block_states": 0,
+          "affine_max_block": 0,
+          "affine_equations": 0,
+          "affine_rank": 0,
+          "affine_free": 0,
+          "affine_best_unsatisfied": -1,
+          "affine_restarts": 0,
+          "affine_moves": 0,
+          "affine_work": 0,
+          "affine_direction_entries": 0,
+          "affine_basis_entries": 0,
+          "regional_eliminated": 0,
+          "regional_generated": 0,
+          "regional_blocked": 0,
+          "regional_components": 0,
+          "regional_boundary": 0,
+          "regional_residual": 0,
+          "freedom_rounds": 0,
+          "freedom_pairs": 0,
+          "freedom_novel": 0,
+          "freedom_width": 2,
+          "freedom_revisits": 0,
+          "elapsed_s": 0.233803
+        },
+        "certificate": "MODEL",
+        "audit_s": 0.04328208800001221
+      },
+      "cnf_sha256": "3ef168638bac5eca2b244334c8bb8450cad05f1dd272d46a1cc8461339192b71",
+      "certificate_sha256": "2760db4f4ce00beea739bf6b152bf863b2954c44def21a6dacd6e6a7d16c02e4",
+      "witness": {
+        "abc": [
+          -1,
+          -1,
+          0,
+          -1
+        ],
+        "h": -1,
+        "nu": "2/187",
+        "x": [
+          1,
+          1,
+          1
+        ],
+        "y": [
+          0,
+          0,
+          0
+        ],
+        "P": "1/4",
+        "D": "1/8",
+        "H": "1/8",
+        "Gamma": "35/4",
+        "Gamma_prime": "15914/935",
+        "self_prod": "69/4",
+        "pressure": "3/20",
+        "contract": "-3/20",
+        "visc_direct": "-71/187",
+        "true_loss": "30/187",
+        "diffusion": "-41/187",
+        "U": {
+          "G": [
+            [
+              "0",
+              "-1",
+              "-1"
+            ],
+            [
+              "-1",
+              "0",
+              "0"
+            ],
+            [
+              "-1",
+              "0",
+              "0"
+            ]
+          ],
+          "K": [
+            [
+              "-137/40",
+              "0",
+              "-3/5"
+            ],
+            [
+              "0",
+              "17/80",
+              "1/3"
+            ],
+            [
+              "-3/5",
+              "1/3",
+              "-63/80"
+            ]
+          ],
+          "lap": [
+            [
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "2",
+              "0",
+              "0"
+            ],
+            [
+              "2",
+              "0",
+              "0"
+            ]
+          ],
+          "DG": [
+            [
+              "57/40",
+              "0",
+              "3/5"
+            ],
+            [
+              "4/187",
+              "-97/80",
+              "-4/3"
+            ],
+            [
+              "581/935",
+              "-4/3",
+              "-17/80"
+            ]
+          ],
+          "ggrad": [
+            [
+              [
+                "0",
+                "-1",
+                "0"
+              ],
+              [
+                "1",
+                "0",
+                "1/2"
+              ],
+              [
+                "0",
+                "1/2",
+                "0"
+              ]
+            ],
+            [
+              [
+                "-1",
+                "0",
+                "-1"
+              ],
+              [
+                "0",
+                "1",
+                "0"
+              ],
+              [
+                "1/2",
+                "0",
+                "0"
+              ]
+            ],
+            [
+              [
+                "0",
+                "-1",
+                "0"
+              ],
+              [
+                "1/2",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0"
+              ]
+            ]
+          ],
+          "u": [
+            "0",
+            "-1",
+            "0"
+          ]
+        },
+        "V": {
+          "G": [
+            [
+              "-3",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "3/2",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "3/2"
+            ]
+          ],
+          "K": [
+            [
+              "-151/24",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "-793/240",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "-937/240"
+            ]
+          ],
+          "lap": [
+            [
+              "7",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "-7/2",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "-7/2"
+            ]
+          ],
+          "DG": [
+            [
+              "-11819/4488",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "45631/44880",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "72559/44880"
+            ]
+          ],
+          "ggrad": [
+            [
+              [
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "-1",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            [
+              [
+                "0",
+                "-1",
+                "0"
+              ],
+              [
+                "-1",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            [
+              [
+                "0",
+                "0",
+                "-2"
+              ],
+              [
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0"
+              ]
+            ]
+          ],
+          "u": [
+            "3",
+            "0",
+            "0"
+          ]
+        },
+        "T": [
+          [
+            "3",
+            "-1",
+            "-1"
+          ],
+          [
+            "-1",
+            "-3/2",
+            "0"
+          ],
+          [
+            "-1",
+            "0",
+            "-3/2"
+          ]
+        ],
+        "DT": [
+          [
+            "11384/2805",
+            "0",
+            "3/5"
+          ],
+          [
+            "4/187",
+            "-6253/2805",
+            "-4/3"
+          ],
+          [
+            "581/935",
+            "-4/3",
+            "-5131/2805"
+          ]
+        ],
+        "dK": [
+          [
+            "43/15",
+            "0",
+            "-3/5"
+          ],
+          [
+            "0",
+            "211/60",
+            "1/3"
+          ],
+          [
+            "-3/5",
+            "1/3",
+            "187/60"
+          ]
+        ],
+        "dQQ": [
+          [
+            "-7",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "-5/4",
+            "1"
+          ],
+          [
+            "0",
+            "1",
+            "-5/4"
+          ]
+        ],
+        "pressure_prime": "-1272208631/26254800",
+        "self_prime": "2957689/44880",
+        "visc_prime": "-283244/174845",
+        "Gamma_second": "38849941319/2454823800",
+        "Hprime": "2571681863/537123840",
+        "DKU": [
+          [
+            "578273/182325",
+            "-1653571/1285200",
+            "-168171677/183783600"
+          ],
+          [
+            "-1653571/1285200",
+            "-185563/729300",
+            "-33139/98175"
+          ],
+          [
+            "-168171677/183783600",
+            "-33139/98175",
+            "-28619/66300"
+          ]
+        ],
+        "DKV": [
+          [
+            "-12352399/765765",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "-26155841/8751600",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "-280681343/61261200"
+          ]
+        ]
+      }
+    },
+    {
+      "query": "positive_H_strict_pressure_self_gradient_growth",
+      "qualifying": 276,
+      "status": "SAT",
+      "native": {
+        "status": "SAT",
+        "mode": "default",
+        "budget_s": 15,
+        "solve_s": 0.2404703349999977,
+        "returncode": 10,
+        "telemetry": {
+          "version": "0.1.2",
+          "method": "fusion_constructive_repair",
+          "certificate": "MODEL",
+          "shared_clauses": 481,
+          "share_budget_stops": 0,
+          "relation_pairs": 960,
+          "feedback_messages": 0,
+          "proof_helpers": 481,
+          "active_clauses": 15326,
+          "unified_projected": 0,
+          "unified_repair_flips": 0,
+          "factor_messages": 0,
+          "factor_projections": 0,
+          "memory_saved": 0,
+          "memory_activated": 0,
+          "components": 0,
+          "split_nodes": 0,
+          "gf3_domains": 0,
+          "affine_gates": 0,
+          "word_recovered": 0,
+          "word_candidates": 0,
+          "freedom_profile": "narrow",
+          "boundary_banks": 0,
+          "boundary_models": 0,
+          "boundary_alternatives": 0,
+          "boundary_joined": 0,
+          "boundary_merges": 0,
+          "boundary_tables": 0,
+          "community_groups": 0,
+          "community_cut": 0,
+          "community_local_solved": 0,
+          "community_passes": 0,
+          "community_best_unsatisfied": -1,
+          "community_max_group": 0,
+          "affine_factors": 0,
+          "affine_trivial": 0,
+          "affine_block_trials": 0,
+          "affine_block_moves": 0,
+          "affine_block_states": 0,
+          "affine_max_block": 0,
+          "affine_equations": 0,
+          "affine_rank": 0,
+          "affine_free": 0,
+          "affine_best_unsatisfied": -1,
+          "affine_restarts": 0,
+          "affine_moves": 0,
+          "affine_work": 0,
+          "affine_direction_entries": 0,
+          "affine_basis_entries": 0,
+          "regional_eliminated": 0,
+          "regional_generated": 0,
+          "regional_blocked": 0,
+          "regional_components": 0,
+          "regional_boundary": 0,
+          "regional_residual": 0,
+          "freedom_rounds": 0,
+          "freedom_pairs": 0,
+          "freedom_novel": 0,
+          "freedom_width": 2,
+          "freedom_revisits": 0,
+          "elapsed_s": 0.234995
+        },
+        "certificate": "MODEL",
+        "audit_s": 0.043349539999979925
+      },
+      "cnf_sha256": "3ef168638bac5eca2b244334c8bb8450cad05f1dd272d46a1cc8461339192b71",
+      "certificate_sha256": "2760db4f4ce00beea739bf6b152bf863b2954c44def21a6dacd6e6a7d16c02e4",
+      "witness": {
+        "abc": [
+          -1,
+          -1,
+          0,
+          -1
+        ],
+        "h": -1,
+        "nu": "2/187",
+        "x": [
+          1,
+          1,
+          1
+        ],
+        "y": [
+          0,
+          0,
+          0
+        ],
+        "P": "1/4",
+        "D": "1/8",
+        "H": "1/8",
+        "Gamma": "35/4",
+        "Gamma_prime": "15914/935",
+        "self_prod": "69/4",
+        "pressure": "3/20",
+        "contract": "-3/20",
+        "visc_direct": "-71/187",
+        "true_loss": "30/187",
+        "diffusion": "-41/187",
+        "U": {
+          "G": [
+            [
+              "0",
+              "-1",
+              "-1"
+            ],
+            [
+              "-1",
+              "0",
+              "0"
+            ],
+            [
+              "-1",
+              "0",
+              "0"
+            ]
+          ],
+          "K": [
+            [
+              "-137/40",
+              "0",
+              "-3/5"
+            ],
+            [
+              "0",
+              "17/80",
+              "1/3"
+            ],
+            [
+              "-3/5",
+              "1/3",
+              "-63/80"
+            ]
+          ],
+          "lap": [
+            [
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "2",
+              "0",
+              "0"
+            ],
+            [
+              "2",
+              "0",
+              "0"
+            ]
+          ],
+          "DG": [
+            [
+              "57/40",
+              "0",
+              "3/5"
+            ],
+            [
+              "4/187",
+              "-97/80",
+              "-4/3"
+            ],
+            [
+              "581/935",
+              "-4/3",
+              "-17/80"
+            ]
+          ],
+          "ggrad": [
+            [
+              [
+                "0",
+                "-1",
+                "0"
+              ],
+              [
+                "1",
+                "0",
+                "1/2"
+              ],
+              [
+                "0",
+                "1/2",
+                "0"
+              ]
+            ],
+            [
+              [
+                "-1",
+                "0",
+                "-1"
+              ],
+              [
+                "0",
+                "1",
+                "0"
+              ],
+              [
+                "1/2",
+                "0",
+                "0"
+              ]
+            ],
+            [
+              [
+                "0",
+                "-1",
+                "0"
+              ],
+              [
+                "1/2",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0"
+              ]
+            ]
+          ],
+          "u": [
+            "0",
+            "-1",
+            "0"
+          ]
+        },
+        "V": {
+          "G": [
+            [
+              "-3",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "3/2",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "3/2"
+            ]
+          ],
+          "K": [
+            [
+              "-151/24",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "-793/240",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "-937/240"
+            ]
+          ],
+          "lap": [
+            [
+              "7",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "-7/2",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "-7/2"
+            ]
+          ],
+          "DG": [
+            [
+              "-11819/4488",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "45631/44880",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "72559/44880"
+            ]
+          ],
+          "ggrad": [
+            [
+              [
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "-1",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            [
+              [
+                "0",
+                "-1",
+                "0"
+              ],
+              [
+                "-1",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            [
+              [
+                "0",
+                "0",
+                "-2"
+              ],
+              [
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0"
+              ]
+            ]
+          ],
+          "u": [
+            "3",
+            "0",
+            "0"
+          ]
+        },
+        "T": [
+          [
+            "3",
+            "-1",
+            "-1"
+          ],
+          [
+            "-1",
+            "-3/2",
+            "0"
+          ],
+          [
+            "-1",
+            "0",
+            "-3/2"
+          ]
+        ],
+        "DT": [
+          [
+            "11384/2805",
+            "0",
+            "3/5"
+          ],
+          [
+            "4/187",
+            "-6253/2805",
+            "-4/3"
+          ],
+          [
+            "581/935",
+            "-4/3",
+            "-5131/2805"
+          ]
+        ],
+        "dK": [
+          [
+            "43/15",
+            "0",
+            "-3/5"
+          ],
+          [
+            "0",
+            "211/60",
+            "1/3"
+          ],
+          [
+            "-3/5",
+            "1/3",
+            "187/60"
+          ]
+        ],
+        "dQQ": [
+          [
+            "-7",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "-5/4",
+            "1"
+          ],
+          [
+            "0",
+            "1",
+            "-5/4"
+          ]
+        ],
+        "pressure_prime": "-1272208631/26254800",
+        "self_prime": "2957689/44880",
+        "visc_prime": "-283244/174845",
+        "Gamma_second": "38849941319/2454823800",
+        "Hprime": "2571681863/537123840",
+        "DKU": [
+          [
+            "578273/182325",
+            "-1653571/1285200",
+            "-168171677/183783600"
+          ],
+          [
+            "-1653571/1285200",
+            "-185563/729300",
+            "-33139/98175"
+          ],
+          [
+            "-168171677/183783600",
+            "-33139/98175",
+            "-28619/66300"
+          ]
+        ],
+        "DKV": [
+          [
+            "-12352399/765765",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "-26155841/8751600",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "-280681343/61261200"
+          ]
+        ]
+      }
+    },
+    {
+      "query": "positive_H_pressure_gradient_growth_true_loss_positive",
+      "qualifying": 276,
+      "status": "SAT",
+      "native": {
+        "status": "SAT",
+        "mode": "default",
+        "budget_s": 15,
+        "solve_s": 0.2519619850000083,
+        "returncode": 10,
+        "telemetry": {
+          "version": "0.1.2",
+          "method": "fusion_constructive_repair",
+          "certificate": "MODEL",
+          "shared_clauses": 481,
+          "share_budget_stops": 0,
+          "relation_pairs": 960,
+          "feedback_messages": 0,
+          "proof_helpers": 481,
+          "active_clauses": 15326,
+          "unified_projected": 0,
+          "unified_repair_flips": 0,
+          "factor_messages": 0,
+          "factor_projections": 0,
+          "memory_saved": 0,
+          "memory_activated": 0,
+          "components": 0,
+          "split_nodes": 0,
+          "gf3_domains": 0,
+          "affine_gates": 0,
+          "word_recovered": 0,
+          "word_candidates": 0,
+          "freedom_profile": "narrow",
+          "boundary_banks": 0,
+          "boundary_models": 0,
+          "boundary_alternatives": 0,
+          "boundary_joined": 0,
+          "boundary_merges": 0,
+          "boundary_tables": 0,
+          "community_groups": 0,
+          "community_cut": 0,
+          "community_local_solved": 0,
+          "community_passes": 0,
+          "community_best_unsatisfied": -1,
+          "community_max_group": 0,
+          "affine_factors": 0,
+          "affine_trivial": 0,
+          "affine_block_trials": 0,
+          "affine_block_moves": 0,
+          "affine_block_states": 0,
+          "affine_max_block": 0,
+          "affine_equations": 0,
+          "affine_rank": 0,
+          "affine_free": 0,
+          "affine_best_unsatisfied": -1,
+          "affine_restarts": 0,
+          "affine_moves": 0,
+          "affine_work": 0,
+          "affine_direction_entries": 0,
+          "affine_basis_entries": 0,
+          "regional_eliminated": 0,
+          "regional_generated": 0,
+          "regional_blocked": 0,
+          "regional_components": 0,
+          "regional_boundary": 0,
+          "regional_residual": 0,
+          "freedom_rounds": 0,
+          "freedom_pairs": 0,
+          "freedom_novel": 0,
+          "freedom_width": 2,
+          "freedom_revisits": 0,
+          "elapsed_s": 0.245925
+        },
+        "certificate": "MODEL",
+        "audit_s": 0.043390272000010555
+      },
+      "cnf_sha256": "3ef168638bac5eca2b244334c8bb8450cad05f1dd272d46a1cc8461339192b71",
+      "certificate_sha256": "2760db4f4ce00beea739bf6b152bf863b2954c44def21a6dacd6e6a7d16c02e4",
+      "witness": {
+        "abc": [
+          -1,
+          -1,
+          0,
+          -1
+        ],
+        "h": -1,
+        "nu": "2/187",
+        "x": [
+          1,
+          1,
+          1
+        ],
+        "y": [
+          0,
+          0,
+          0
+        ],
+        "P": "1/4",
+        "D": "1/8",
+        "H": "1/8",
+        "Gamma": "35/4",
+        "Gamma_prime": "15914/935",
+        "self_prod": "69/4",
+        "pressure": "3/20",
+        "contract": "-3/20",
+        "visc_direct": "-71/187",
+        "true_loss": "30/187",
+        "diffusion": "-41/187",
+        "U": {
+          "G": [
+            [
+              "0",
+              "-1",
+              "-1"
+            ],
+            [
+              "-1",
+              "0",
+              "0"
+            ],
+            [
+              "-1",
+              "0",
+              "0"
+            ]
+          ],
+          "K": [
+            [
+              "-137/40",
+              "0",
+              "-3/5"
+            ],
+            [
+              "0",
+              "17/80",
+              "1/3"
+            ],
+            [
+              "-3/5",
+              "1/3",
+              "-63/80"
+            ]
+          ],
+          "lap": [
+            [
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "2",
+              "0",
+              "0"
+            ],
+            [
+              "2",
+              "0",
+              "0"
+            ]
+          ],
+          "DG": [
+            [
+              "57/40",
+              "0",
+              "3/5"
+            ],
+            [
+              "4/187",
+              "-97/80",
+              "-4/3"
+            ],
+            [
+              "581/935",
+              "-4/3",
+              "-17/80"
+            ]
+          ],
+          "ggrad": [
+            [
+              [
+                "0",
+                "-1",
+                "0"
+              ],
+              [
+                "1",
+                "0",
+                "1/2"
+              ],
+              [
+                "0",
+                "1/2",
+                "0"
+              ]
+            ],
+            [
+              [
+                "-1",
+                "0",
+                "-1"
+              ],
+              [
+                "0",
+                "1",
+                "0"
+              ],
+              [
+                "1/2",
+                "0",
+                "0"
+              ]
+            ],
+            [
+              [
+                "0",
+                "-1",
+                "0"
+              ],
+              [
+                "1/2",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0"
+              ]
+            ]
+          ],
+          "u": [
+            "0",
+            "-1",
+            "0"
+          ]
+        },
+        "V": {
+          "G": [
+            [
+              "-3",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "3/2",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "3/2"
+            ]
+          ],
+          "K": [
+            [
+              "-151/24",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "-793/240",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "-937/240"
+            ]
+          ],
+          "lap": [
+            [
+              "7",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "-7/2",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "-7/2"
+            ]
+          ],
+          "DG": [
+            [
+              "-11819/4488",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "45631/44880",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "72559/44880"
+            ]
+          ],
+          "ggrad": [
+            [
+              [
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "-1",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            [
+              [
+                "0",
+                "-1",
+                "0"
+              ],
+              [
+                "-1",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            [
+              [
+                "0",
+                "0",
+                "-2"
+              ],
+              [
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0"
+              ]
+            ]
+          ],
+          "u": [
+            "3",
+            "0",
+            "0"
+          ]
+        },
+        "T": [
+          [
+            "3",
+            "-1",
+            "-1"
+          ],
+          [
+            "-1",
+            "-3/2",
+            "0"
+          ],
+          [
+            "-1",
+            "0",
+            "-3/2"
+          ]
+        ],
+        "DT": [
+          [
+            "11384/2805",
+            "0",
+            "3/5"
+          ],
+          [
+            "4/187",
+            "-6253/2805",
+            "-4/3"
+          ],
+          [
+            "581/935",
+            "-4/3",
+            "-5131/2805"
+          ]
+        ],
+        "dK": [
+          [
+            "43/15",
+            "0",
+            "-3/5"
+          ],
+          [
+            "0",
+            "211/60",
+            "1/3"
+          ],
+          [
+            "-3/5",
+            "1/3",
+            "187/60"
+          ]
+        ],
+        "dQQ": [
+          [
+            "-7",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "-5/4",
+            "1"
+          ],
+          [
+            "0",
+            "1",
+            "-5/4"
+          ]
+        ],
+        "pressure_prime": "-1272208631/26254800",
+        "self_prime": "2957689/44880",
+        "visc_prime": "-283244/174845",
+        "Gamma_second": "38849941319/2454823800",
+        "Hprime": "2571681863/537123840",
+        "DKU": [
+          [
+            "578273/182325",
+            "-1653571/1285200",
+            "-168171677/183783600"
+          ],
+          [
+            "-1653571/1285200",
+            "-185563/729300",
+            "-33139/98175"
+          ],
+          [
+            "-168171677/183783600",
+            "-33139/98175",
+            "-28619/66300"
+          ]
+        ],
+        "DKV": [
+          [
+            "-12352399/765765",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "-26155841/8751600",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "-280681343/61261200"
+          ]
+        ]
+      }
+    },
+    {
+      "query": "positive_H_pressure_gradient_growth_direct_visc_negative",
+      "qualifying": 276,
+      "status": "SAT",
+      "native": {
+        "status": "SAT",
+        "mode": "default",
+        "budget_s": 15,
+        "solve_s": 0.24337990600000126,
+        "returncode": 10,
+        "telemetry": {
+          "version": "0.1.2",
+          "method": "fusion_constructive_repair",
+          "certificate": "MODEL",
+          "shared_clauses": 481,
+          "share_budget_stops": 0,
+          "relation_pairs": 960,
+          "feedback_messages": 0,
+          "proof_helpers": 481,
+          "active_clauses": 15326,
+          "unified_projected": 0,
+          "unified_repair_flips": 0,
+          "factor_messages": 0,
+          "factor_projections": 0,
+          "memory_saved": 0,
+          "memory_activated": 0,
+          "components": 0,
+          "split_nodes": 0,
+          "gf3_domains": 0,
+          "affine_gates": 0,
+          "word_recovered": 0,
+          "word_candidates": 0,
+          "freedom_profile": "narrow",
+          "boundary_banks": 0,
+          "boundary_models": 0,
+          "boundary_alternatives": 0,
+          "boundary_joined": 0,
+          "boundary_merges": 0,
+          "boundary_tables": 0,
+          "community_groups": 0,
+          "community_cut": 0,
+          "community_local_solved": 0,
+          "community_passes": 0,
+          "community_best_unsatisfied": -1,
+          "community_max_group": 0,
+          "affine_factors": 0,
+          "affine_trivial": 0,
+          "affine_block_trials": 0,
+          "affine_block_moves": 0,
+          "affine_block_states": 0,
+          "affine_max_block": 0,
+          "affine_equations": 0,
+          "affine_rank": 0,
+          "affine_free": 0,
+          "affine_best_unsatisfied": -1,
+          "affine_restarts": 0,
+          "affine_moves": 0,
+          "affine_work": 0,
+          "affine_direction_entries": 0,
+          "affine_basis_entries": 0,
+          "regional_eliminated": 0,
+          "regional_generated": 0,
+          "regional_blocked": 0,
+          "regional_components": 0,
+          "regional_boundary": 0,
+          "regional_residual": 0,
+          "freedom_rounds": 0,
+          "freedom_pairs": 0,
+          "freedom_novel": 0,
+          "freedom_width": 2,
+          "freedom_revisits": 0,
+          "elapsed_s": 0.237538
+        },
+        "certificate": "MODEL",
+        "audit_s": 0.04255705400001375
+      },
+      "cnf_sha256": "3ef168638bac5eca2b244334c8bb8450cad05f1dd272d46a1cc8461339192b71",
+      "certificate_sha256": "2760db4f4ce00beea739bf6b152bf863b2954c44def21a6dacd6e6a7d16c02e4",
+      "witness": {
+        "abc": [
+          -1,
+          -1,
+          0,
+          -1
+        ],
+        "h": -1,
+        "nu": "2/187",
+        "x": [
+          1,
+          1,
+          1
+        ],
+        "y": [
+          0,
+          0,
+          0
+        ],
+        "P": "1/4",
+        "D": "1/8",
+        "H": "1/8",
+        "Gamma": "35/4",
+        "Gamma_prime": "15914/935",
+        "self_prod": "69/4",
+        "pressure": "3/20",
+        "contract": "-3/20",
+        "visc_direct": "-71/187",
+        "true_loss": "30/187",
+        "diffusion": "-41/187",
+        "U": {
+          "G": [
+            [
+              "0",
+              "-1",
+              "-1"
+            ],
+            [
+              "-1",
+              "0",
+              "0"
+            ],
+            [
+              "-1",
+              "0",
+              "0"
+            ]
+          ],
+          "K": [
+            [
+              "-137/40",
+              "0",
+              "-3/5"
+            ],
+            [
+              "0",
+              "17/80",
+              "1/3"
+            ],
+            [
+              "-3/5",
+              "1/3",
+              "-63/80"
+            ]
+          ],
+          "lap": [
+            [
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "2",
+              "0",
+              "0"
+            ],
+            [
+              "2",
+              "0",
+              "0"
+            ]
+          ],
+          "DG": [
+            [
+              "57/40",
+              "0",
+              "3/5"
+            ],
+            [
+              "4/187",
+              "-97/80",
+              "-4/3"
+            ],
+            [
+              "581/935",
+              "-4/3",
+              "-17/80"
+            ]
+          ],
+          "ggrad": [
+            [
+              [
+                "0",
+                "-1",
+                "0"
+              ],
+              [
+                "1",
+                "0",
+                "1/2"
+              ],
+              [
+                "0",
+                "1/2",
+                "0"
+              ]
+            ],
+            [
+              [
+                "-1",
+                "0",
+                "-1"
+              ],
+              [
+                "0",
+                "1",
+                "0"
+              ],
+              [
+                "1/2",
+                "0",
+                "0"
+              ]
+            ],
+            [
+              [
+                "0",
+                "-1",
+                "0"
+              ],
+              [
+                "1/2",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0"
+              ]
+            ]
+          ],
+          "u": [
+            "0",
+            "-1",
+            "0"
+          ]
+        },
+        "V": {
+          "G": [
+            [
+              "-3",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "3/2",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "3/2"
+            ]
+          ],
+          "K": [
+            [
+              "-151/24",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "-793/240",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "-937/240"
+            ]
+          ],
+          "lap": [
+            [
+              "7",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "-7/2",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "-7/2"
+            ]
+          ],
+          "DG": [
+            [
+              "-11819/4488",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "45631/44880",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "72559/44880"
+            ]
+          ],
+          "ggrad": [
+            [
+              [
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "-1",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            [
+              [
+                "0",
+                "-1",
+                "0"
+              ],
+              [
+                "-1",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            [
+              [
+                "0",
+                "0",
+                "-2"
+              ],
+              [
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0"
+              ]
+            ]
+          ],
+          "u": [
+            "3",
+            "0",
+            "0"
+          ]
+        },
+        "T": [
+          [
+            "3",
+            "-1",
+            "-1"
+          ],
+          [
+            "-1",
+            "-3/2",
+            "0"
+          ],
+          [
+            "-1",
+            "0",
+            "-3/2"
+          ]
+        ],
+        "DT": [
+          [
+            "11384/2805",
+            "0",
+            "3/5"
+          ],
+          [
+            "4/187",
+            "-6253/2805",
+            "-4/3"
+          ],
+          [
+            "581/935",
+            "-4/3",
+            "-5131/2805"
+          ]
+        ],
+        "dK": [
+          [
+            "43/15",
+            "0",
+            "-3/5"
+          ],
+          [
+            "0",
+            "211/60",
+            "1/3"
+          ],
+          [
+            "-3/5",
+            "1/3",
+            "187/60"
+          ]
+        ],
+        "dQQ": [
+          [
+            "-7",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "-5/4",
+            "1"
+          ],
+          [
+            "0",
+            "1",
+            "-5/4"
+          ]
+        ],
+        "pressure_prime": "-1272208631/26254800",
+        "self_prime": "2957689/44880",
+        "visc_prime": "-283244/174845",
+        "Gamma_second": "38849941319/2454823800",
+        "Hprime": "2571681863/537123840",
+        "DKU": [
+          [
+            "578273/182325",
+            "-1653571/1285200",
+            "-168171677/183783600"
+          ],
+          [
+            "-1653571/1285200",
+            "-185563/729300",
+            "-33139/98175"
+          ],
+          [
+            "-168171677/183783600",
+            "-33139/98175",
+            "-28619/66300"
+          ]
+        ],
+        "DKV": [
+          [
+            "-12352399/765765",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "-26155841/8751600",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "-280681343/61261200"
+          ]
+        ]
+      }
+    },
+    {
+      "query": "positive_H_pressure_self_and_gradient_accelerating",
+      "qualifying": 126,
+      "status": "SAT",
+      "native": {
+        "status": "SAT",
+        "mode": "default",
+        "budget_s": 15,
+        "solve_s": 0.16526959600000168,
+        "returncode": 10,
+        "telemetry": {
+          "version": "0.1.2",
+          "method": "fusion_constructive_repair",
+          "certificate": "MODEL",
+          "shared_clauses": 481,
+          "share_budget_stops": 0,
+          "relation_pairs": 960,
+          "feedback_messages": 0,
+          "proof_helpers": 481,
+          "active_clauses": 15476,
+          "unified_projected": 0,
+          "unified_repair_flips": 0,
+          "factor_messages": 0,
+          "factor_projections": 0,
+          "memory_saved": 0,
+          "memory_activated": 0,
+          "components": 0,
+          "split_nodes": 0,
+          "gf3_domains": 0,
+          "affine_gates": 0,
+          "word_recovered": 0,
+          "word_candidates": 0,
+          "freedom_profile": "narrow",
+          "boundary_banks": 0,
+          "boundary_models": 0,
+          "boundary_alternatives": 0,
+          "boundary_joined": 0,
+          "boundary_merges": 0,
+          "boundary_tables": 0,
+          "community_groups": 0,
+          "community_cut": 0,
+          "community_local_solved": 0,
+          "community_passes": 0,
+          "community_best_unsatisfied": -1,
+          "community_max_group": 0,
+          "affine_factors": 0,
+          "affine_trivial": 0,
+          "affine_block_trials": 0,
+          "affine_block_moves": 0,
+          "affine_block_states": 0,
+          "affine_max_block": 0,
+          "affine_equations": 0,
+          "affine_rank": 0,
+          "affine_free": 0,
+          "affine_best_unsatisfied": -1,
+          "affine_restarts": 0,
+          "affine_moves": 0,
+          "affine_work": 0,
+          "affine_direction_entries": 0,
+          "affine_basis_entries": 0,
+          "regional_eliminated": 0,
+          "regional_generated": 0,
+          "regional_blocked": 0,
+          "regional_components": 0,
+          "regional_boundary": 0,
+          "regional_residual": 0,
+          "freedom_rounds": 0,
+          "freedom_pairs": 0,
+          "freedom_novel": 0,
+          "freedom_width": 2,
+          "freedom_revisits": 0,
+          "elapsed_s": 0.159798
+        },
+        "certificate": "MODEL",
+        "audit_s": 0.04342513400001735
+      },
+      "cnf_sha256": "9601ba489d2703431478f512f5d6715d4699a28e3a30b097e707f2d4b1018276",
+      "certificate_sha256": "6dce818011e68b0f0956a9117701c1d0c873b71eeb21ab68fdf97091f6bc1176",
+      "witness": {
+        "abc": [
+          0,
+          -1,
+          1,
+          -1
+        ],
+        "h": 1,
+        "nu": "1/46750",
+        "x": [
+          0,
+          1,
+          0
+        ],
+        "y": [
+          1,
+          0,
+          0
+        ],
+        "P": "1/4",
+        "D": "1/4000",
+        "H": "999/4000",
+        "Gamma": "2",
+        "Gamma_prime": "121548/23375",
+        "self_prod": "4",
+        "pressure": "6/5",
+        "contract": "-6/5",
+        "visc_direct": "-2/23375",
+        "true_loss": "61/187000",
+        "diffusion": "9/37400",
+        "U": {
+          "G": [
+            [
+              "-1",
+              "-2",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "1"
+            ]
+          ],
+          "K": [
+            [
+              "13/10",
+              "3/5",
+              "0"
+            ],
+            [
+              "3/5",
+              "19/80",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "-283/80"
+            ]
+          ],
+          "lap": [
+            [
+              "2",
+              "2",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "-2"
+            ]
+          ],
+          "DG": [
+            [
+              "-107523/46750",
+              "-60774/23375",
+              "0"
+            ],
+            [
+              "-3/5",
+              "-19/80",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "949009/374000"
+            ]
+          ],
+          "ggrad": [
+            [
+              [
+                "-1",
+                "0",
+                "0"
+              ],
+              [
+                "-1/2",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "1"
+              ]
+            ],
+            [
+              [
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "-1/2",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "1/2"
+              ]
+            ],
+            [
+              [
+                "0",
+                "0",
+                "-3"
+              ],
+              [
+                "0",
+                "0",
+                "1/2"
+              ],
+              [
+                "1",
+                "1/2",
+                "0"
+              ]
+            ]
+          ],
+          "u": [
+            "3",
+            "1/2",
+            "0"
+          ]
+        },
+        "V": {
+          "G": [
+            [
+              "-1",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "1"
+            ]
+          ],
+          "K": [
+            [
+              "-317/120",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "197/240",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "-43/240"
+            ]
+          ],
+          "lap": [
+            [
+              "2",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "-2"
+            ]
+          ],
+          "DG": [
+            [
+              "920999/561000",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "-197/240",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "-921023/1122000"
+            ]
+          ],
+          "ggrad": [
+            [
+              [
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "-1/2",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "-1/2"
+              ]
+            ],
+            [
+              [
+                "0",
+                "-2",
+                "0"
+              ],
+              [
+                "-1/2",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            [
+              [
+                "0",
+                "0",
+                "-2"
+              ],
+              [
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "-1/2",
+                "0",
+                "0"
+              ]
+            ]
+          ],
+          "u": [
+            "3",
+            "0",
+            "0"
+          ]
+        },
+        "T": [
+          [
+            "0",
+            "-2",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0"
+          ]
+        ],
+        "DT": [
+          [
+            "-473/120",
+            "-60774/23375",
+            "0"
+          ],
+          [
+            "-3/5",
+            "7/12",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "403/120"
+          ]
+        ],
+        "dK": [
+          [
+            "473/120",
+            "3/5",
+            "0"
+          ],
+          [
+            "3/5",
+            "-7/12",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "-403/120"
+          ]
+        ],
+        "dQQ": [
+          [
+            "0",
+            "2",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0"
+          ]
+        ],
+        "pressure_prime": "233023548493/9189180000",
+        "self_prime": "1921393/93500",
+        "visc_prime": "-294523/546390625",
+        "Gamma_second": "1972163239015423/42959416500000",
+        "Hprime": "8109040286227/1678512000000",
+        "DKU": [
+          [
+            "-105741681389/4594590000",
+            "-213471581/114864750",
+            "0"
+          ],
+          [
+            "-213471581/114864750",
+            "-316838933/183783600",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "30558701/2413125"
+          ]
+        ],
+        "DKV": [
+          [
+            "3880739593/4594590000",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "478855393/656370000",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "7698207323/2297295000"
+          ]
+        ]
+      }
+    },
+    {
+      "query": "positive_H_pressure_weakening_gradient_convex",
+      "qualifying": 67,
+      "status": "SAT",
+      "native": {
+        "status": "SAT",
+        "mode": "default",
+        "budget_s": 15,
+        "solve_s": 0.15614718099999436,
+        "returncode": 10,
+        "telemetry": {
+          "version": "0.1.2",
+          "method": "fusion_case_decomposition",
+          "certificate": "MODEL",
+          "shared_clauses": 496,
+          "share_budget_stops": 0,
+          "relation_pairs": 960,
+          "feedback_messages": 0,
+          "proof_helpers": 526,
+          "active_clauses": 15550,
+          "unified_projected": 0,
+          "unified_repair_flips": 0,
+          "factor_messages": 0,
+          "factor_projections": 0,
+          "memory_saved": 0,
+          "memory_activated": 0,
+          "components": 0,
+          "split_nodes": 6,
+          "gf3_domains": 0,
+          "affine_gates": 0,
+          "word_recovered": 0,
+          "word_candidates": 0,
+          "freedom_profile": "narrow",
+          "boundary_banks": 0,
+          "boundary_models": 0,
+          "boundary_alternatives": 0,
+          "boundary_joined": 0,
+          "boundary_merges": 0,
+          "boundary_tables": 0,
+          "community_groups": 0,
+          "community_cut": 0,
+          "community_local_solved": 0,
+          "community_passes": 0,
+          "community_best_unsatisfied": -1,
+          "community_max_group": 0,
+          "affine_factors": 0,
+          "affine_trivial": 0,
+          "affine_block_trials": 0,
+          "affine_block_moves": 0,
+          "affine_block_states": 0,
+          "affine_max_block": 0,
+          "affine_equations": 0,
+          "affine_rank": 0,
+          "affine_free": 0,
+          "affine_best_unsatisfied": -1,
+          "affine_restarts": 0,
+          "affine_moves": 0,
+          "affine_work": 0,
+          "affine_direction_entries": 0,
+          "affine_basis_entries": 0,
+          "regional_eliminated": 0,
+          "regional_generated": 0,
+          "regional_blocked": 0,
+          "regional_components": 0,
+          "regional_boundary": 0,
+          "regional_residual": 0,
+          "freedom_rounds": 0,
+          "freedom_pairs": 0,
+          "freedom_novel": 0,
+          "freedom_width": 2,
+          "freedom_revisits": 0,
+          "elapsed_s": 0.150645
+        },
+        "certificate": "MODEL",
+        "audit_s": 0.04400153400001727
+      },
+      "cnf_sha256": "28742cf7aca08a864417e61cd442dcedb90f447a29cb75baf9250b63f7f780db",
+      "certificate_sha256": "578763be844399fd58c72c9c33770542cabae531f7056a20700582b9d9666ebd",
+      "witness": {
+        "abc": [
+          -1,
+          1,
+          0,
+          -1
+        ],
+        "h": -2,
+        "nu": "1/33500",
+        "x": [
+          0,
+          1,
+          0
+        ],
+        "y": [
+          0,
+          0,
+          0
+        ],
+        "P": "1/2",
+        "D": "1/2000",
+        "H": "999/2000",
+        "Gamma": "2",
+        "Gamma_prime": "144023/100500",
+        "self_prod": "1",
+        "pressure": "13/30",
+        "contract": "-13/30",
+        "visc_direct": "-9/33500",
+        "true_loss": "9/33500",
+        "diffusion": "0",
+        "U": {
+          "G": [
+            [
+              "-1",
+              "-1",
+              "0"
+            ],
+            [
+              "-1",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "1"
+            ]
+          ],
+          "K": [
+            [
+              "-3",
+              "-1/3",
+              "0"
+            ],
+            [
+              "-1/3",
+              "-1/4",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "-3/4"
+            ]
+          ],
+          "lap": [
+            [
+              "2",
+              "0",
+              "0"
+            ],
+            [
+              "2",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "-2"
+            ]
+          ],
+          "DG": [
+            [
+              "16751/16750",
+              "-2/3",
+              "0"
+            ],
+            [
+              "-33497/50250",
+              "-3/4",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "-8377/33500"
+            ]
+          ],
+          "ggrad": [
+            [
+              [
+                "0",
+                "1",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            [
+              [
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "-1"
+              ]
+            ],
+            [
+              [
+                "0",
+                "0",
+                "-2"
+              ],
+              [
+                "0",
+                "0",
+                "-1"
+              ],
+              [
+                "0",
+                "-1",
+                "0"
+              ]
+            ]
+          ],
+          "u": [
+            "2",
+            "0",
+            "0"
+          ]
+        },
+        "V": {
+          "G": [
+            [
+              "-2",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "2"
+            ]
+          ],
+          "K": [
+            [
+              "-133/30",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "-17/60",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "-197/60"
+            ]
+          ],
+          "lap": [
+            [
+              "6",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "-1",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "-5"
+            ]
+          ],
+          "DG": [
+            [
+              "10892/25125",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "7118/25125",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "-3602/5025"
+            ]
+          ],
+          "ggrad": [
+            [
+              [
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "-1",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            [
+              [
+                "0",
+                "-1",
+                "0"
+              ],
+              [
+                "-1",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            [
+              [
+                "0",
+                "0",
+                "-2"
+              ],
+              [
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0"
+              ]
+            ]
+          ],
+          "u": [
+            "3",
+            "0",
+            "0"
+          ]
+        },
+        "T": [
+          [
+            "1",
+            "-1",
+            "0"
+          ],
+          [
+            "-1",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "-1"
+          ]
+        ],
+        "DT": [
+          [
+            "28469/50250",
+            "-2/3",
+            "0"
+          ],
+          [
+            "-33497/50250",
+            "-103847/100500",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "46909/100500"
+          ]
+        ],
+        "dK": [
+          [
+            "43/30",
+            "-1/3",
+            "0"
+          ],
+          [
+            "-1/3",
+            "1/30",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "38/15"
+          ]
+        ],
+        "dQQ": [
+          [
+            "-2",
+            "1",
+            "0"
+          ],
+          [
+            "1",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "-3"
+          ]
+        ],
+        "pressure_prime": "-29278576189/11839905000",
+        "self_prime": "35341/5025",
+        "visc_prime": "-386557/673350000",
+        "Gamma_second": "36170010939353/7932736350000",
+        "Hprime": "288354341/42084375",
+        "DKU": [
+          [
+            "-79976333/59797500",
+            "1101928789/1183990500",
+            "0"
+          ],
+          [
+            "1101928789/1183990500",
+            "-2202499891/4664205000",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "8759951/5330520"
+          ]
+        ],
+        "DKV": [
+          [
+            "-1124987623/5919952500",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "10896981553/153918765000",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "145316235521/30783753000"
+          ]
+        ]
+      }
+    },
+    {
+      "query": "positive_H_pressure_and_Hprime_positive_gradient_convex",
+      "qualifying": 126,
+      "status": "SAT",
+      "native": {
+        "status": "SAT",
+        "mode": "default",
+        "budget_s": 15,
+        "solve_s": 0.16621173199999362,
+        "returncode": 10,
+        "telemetry": {
+          "version": "0.1.2",
+          "method": "fusion_constructive_repair",
+          "certificate": "MODEL",
+          "shared_clauses": 481,
+          "share_budget_stops": 0,
+          "relation_pairs": 960,
+          "feedback_messages": 0,
+          "proof_helpers": 481,
+          "active_clauses": 15476,
+          "unified_projected": 0,
+          "unified_repair_flips": 0,
+          "factor_messages": 0,
+          "factor_projections": 0,
+          "memory_saved": 0,
+          "memory_activated": 0,
+          "components": 0,
+          "split_nodes": 0,
+          "gf3_domains": 0,
+          "affine_gates": 0,
+          "word_recovered": 0,
+          "word_candidates": 0,
+          "freedom_profile": "narrow",
+          "boundary_banks": 0,
+          "boundary_models": 0,
+          "boundary_alternatives": 0,
+          "boundary_joined": 0,
+          "boundary_merges": 0,
+          "boundary_tables": 0,
+          "community_groups": 0,
+          "community_cut": 0,
+          "community_local_solved": 0,
+          "community_passes": 0,
+          "community_best_unsatisfied": -1,
+          "community_max_group": 0,
+          "affine_factors": 0,
+          "affine_trivial": 0,
+          "affine_block_trials": 0,
+          "affine_block_moves": 0,
+          "affine_block_states": 0,
+          "affine_max_block": 0,
+          "affine_equations": 0,
+          "affine_rank": 0,
+          "affine_free": 0,
+          "affine_best_unsatisfied": -1,
+          "affine_restarts": 0,
+          "affine_moves": 0,
+          "affine_work": 0,
+          "affine_direction_entries": 0,
+          "affine_basis_entries": 0,
+          "regional_eliminated": 0,
+          "regional_generated": 0,
+          "regional_blocked": 0,
+          "regional_components": 0,
+          "regional_boundary": 0,
+          "regional_residual": 0,
+          "freedom_rounds": 0,
+          "freedom_pairs": 0,
+          "freedom_novel": 0,
+          "freedom_width": 2,
+          "freedom_revisits": 0,
+          "elapsed_s": 0.160569
+        },
+        "certificate": "MODEL",
+        "audit_s": 0.04251846500000056
+      },
+      "cnf_sha256": "9601ba489d2703431478f512f5d6715d4699a28e3a30b097e707f2d4b1018276",
+      "certificate_sha256": "6dce818011e68b0f0956a9117701c1d0c873b71eeb21ab68fdf97091f6bc1176",
+      "witness": {
+        "abc": [
+          0,
+          -1,
+          1,
+          -1
+        ],
+        "h": 1,
+        "nu": "1/46750",
+        "x": [
+          0,
+          1,
+          0
+        ],
+        "y": [
+          1,
+          0,
+          0
+        ],
+        "P": "1/4",
+        "D": "1/4000",
+        "H": "999/4000",
+        "Gamma": "2",
+        "Gamma_prime": "121548/23375",
+        "self_prod": "4",
+        "pressure": "6/5",
+        "contract": "-6/5",
+        "visc_direct": "-2/23375",
+        "true_loss": "61/187000",
+        "diffusion": "9/37400",
+        "U": {
+          "G": [
+            [
+              "-1",
+              "-2",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "1"
+            ]
+          ],
+          "K": [
+            [
+              "13/10",
+              "3/5",
+              "0"
+            ],
+            [
+              "3/5",
+              "19/80",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "-283/80"
+            ]
+          ],
+          "lap": [
+            [
+              "2",
+              "2",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "-2"
+            ]
+          ],
+          "DG": [
+            [
+              "-107523/46750",
+              "-60774/23375",
+              "0"
+            ],
+            [
+              "-3/5",
+              "-19/80",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "949009/374000"
+            ]
+          ],
+          "ggrad": [
+            [
+              [
+                "-1",
+                "0",
+                "0"
+              ],
+              [
+                "-1/2",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "1"
+              ]
+            ],
+            [
+              [
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "-1/2",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "1/2"
+              ]
+            ],
+            [
+              [
+                "0",
+                "0",
+                "-3"
+              ],
+              [
+                "0",
+                "0",
+                "1/2"
+              ],
+              [
+                "1",
+                "1/2",
+                "0"
+              ]
+            ]
+          ],
+          "u": [
+            "3",
+            "1/2",
+            "0"
+          ]
+        },
+        "V": {
+          "G": [
+            [
+              "-1",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "1"
+            ]
+          ],
+          "K": [
+            [
+              "-317/120",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "197/240",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "-43/240"
+            ]
+          ],
+          "lap": [
+            [
+              "2",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "-2"
+            ]
+          ],
+          "DG": [
+            [
+              "920999/561000",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "-197/240",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "-921023/1122000"
+            ]
+          ],
+          "ggrad": [
+            [
+              [
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "-1/2",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "-1/2"
+              ]
+            ],
+            [
+              [
+                "0",
+                "-2",
+                "0"
+              ],
+              [
+                "-1/2",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            [
+              [
+                "0",
+                "0",
+                "-2"
+              ],
+              [
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "-1/2",
+                "0",
+                "0"
+              ]
+            ]
+          ],
+          "u": [
+            "3",
+            "0",
+            "0"
+          ]
+        },
+        "T": [
+          [
+            "0",
+            "-2",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0"
+          ]
+        ],
+        "DT": [
+          [
+            "-473/120",
+            "-60774/23375",
+            "0"
+          ],
+          [
+            "-3/5",
+            "7/12",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "403/120"
+          ]
+        ],
+        "dK": [
+          [
+            "473/120",
+            "3/5",
+            "0"
+          ],
+          [
+            "3/5",
+            "-7/12",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "-403/120"
+          ]
+        ],
+        "dQQ": [
+          [
+            "0",
+            "2",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0"
+          ]
+        ],
+        "pressure_prime": "233023548493/9189180000",
+        "self_prime": "1921393/93500",
+        "visc_prime": "-294523/546390625",
+        "Gamma_second": "1972163239015423/42959416500000",
+        "Hprime": "8109040286227/1678512000000",
+        "DKU": [
+          [
+            "-105741681389/4594590000",
+            "-213471581/114864750",
+            "0"
+          ],
+          [
+            "-213471581/114864750",
+            "-316838933/183783600",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "30558701/2413125"
+          ]
+        ],
+        "DKV": [
+          [
+            "3880739593/4594590000",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "478855393/656370000",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "7698207323/2297295000"
+          ]
+        ]
+      }
+    },
+    {
+      "query": "positive_H_pressure_gradient_concave",
+      "qualifying": 83,
+      "status": "SAT",
+      "native": {
+        "status": "SAT",
+        "mode": "default",
+        "budget_s": 15,
+        "solve_s": 0.1570015549999937,
+        "returncode": 10,
+        "telemetry": {
+          "version": "0.1.2",
+          "method": "fusion_constructive_repair",
+          "certificate": "MODEL",
+          "shared_clauses": 496,
+          "share_budget_stops": 0,
+          "relation_pairs": 960,
+          "feedback_messages": 0,
+          "proof_helpers": 526,
+          "active_clauses": 15534,
+          "unified_projected": 0,
+          "unified_repair_flips": 0,
+          "factor_messages": 0,
+          "factor_projections": 0,
+          "memory_saved": 0,
+          "memory_activated": 0,
+          "components": 0,
+          "split_nodes": 0,
+          "gf3_domains": 0,
+          "affine_gates": 0,
+          "word_recovered": 0,
+          "word_candidates": 0,
+          "freedom_profile": "narrow",
+          "boundary_banks": 0,
+          "boundary_models": 0,
+          "boundary_alternatives": 0,
+          "boundary_joined": 0,
+          "boundary_merges": 0,
+          "boundary_tables": 0,
+          "community_groups": 0,
+          "community_cut": 0,
+          "community_local_solved": 0,
+          "community_passes": 0,
+          "community_best_unsatisfied": -1,
+          "community_max_group": 0,
+          "affine_factors": 0,
+          "affine_trivial": 0,
+          "affine_block_trials": 0,
+          "affine_block_moves": 0,
+          "affine_block_states": 0,
+          "affine_max_block": 0,
+          "affine_equations": 0,
+          "affine_rank": 0,
+          "affine_free": 0,
+          "affine_best_unsatisfied": -1,
+          "affine_restarts": 0,
+          "affine_moves": 0,
+          "affine_work": 0,
+          "affine_direction_entries": 0,
+          "affine_basis_entries": 0,
+          "regional_eliminated": 0,
+          "regional_generated": 0,
+          "regional_blocked": 0,
+          "regional_components": 0,
+          "regional_boundary": 0,
+          "regional_residual": 0,
+          "freedom_rounds": 0,
+          "freedom_pairs": 0,
+          "freedom_novel": 0,
+          "freedom_width": 2,
+          "freedom_revisits": 0,
+          "elapsed_s": 0.151546
+        },
+        "certificate": "MODEL",
+        "audit_s": 0.042963076000006595
+      },
+      "cnf_sha256": "e08540533c24da1e703a2a427e3c4653c886c0052ce36c6edfa203bef06beacb",
+      "certificate_sha256": "5b49e594c1fcb59d635347f197cd68e4e63fb7525d6228a3f1c2cf99630cfe46",
+      "witness": {
+        "abc": [
+          0,
+          -1,
+          1,
+          -1
+        ],
+        "h": 2,
+        "nu": "1/67",
+        "x": [
+          1,
+          0,
+          1
+        ],
+        "y": [
+          0,
+          1,
+          0
+        ],
+        "P": "1/2",
+        "D": "1/4",
+        "H": "1/4",
+        "Gamma": "15/2",
+        "Gamma_prime": "14752/1005",
+        "self_prod": "4",
+        "pressure": "166/15",
+        "contract": "-166/15",
+        "visc_direct": "-26/67",
+        "true_loss": "27/67",
+        "diffusion": "1/67",
+        "U": {
+          "G": [
+            [
+              "0",
+              "0",
+              "-3"
+            ],
+            [
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "K": [
+            [
+              "-31/15",
+              "0",
+              "1/3"
+            ],
+            [
+              "0",
+              "89/60",
+              "0"
+            ],
+            [
+              "1/3",
+              "0",
+              "7/12"
+            ]
+          ],
+          "lap": [
+            [
+              "0",
+              "0",
+              "6"
+            ],
+            [
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "-1",
+              "0",
+              "0"
+            ]
+          ],
+          "DG": [
+            [
+              "31/15",
+              "0",
+              "-49/201"
+            ],
+            [
+              "0",
+              "-89/60",
+              "0"
+            ],
+            [
+              "-70/201",
+              "0",
+              "-7/12"
+            ]
+          ],
+          "ggrad": [
+            [
+              [
+                "1",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "-1",
+                "0"
+              ],
+              [
+                "-1",
+                "0",
+                "0"
+              ]
+            ],
+            [
+              [
+                "0",
+                "-1",
+                "0"
+              ],
+              [
+                "-1",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            [
+              [
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "-1"
+              ]
+            ]
+          ],
+          "u": [
+            "1",
+            "0",
+            "1"
+          ]
+        },
+        "V": {
+          "G": [
+            [
+              "-1",
+              "-2",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "1"
+            ]
+          ],
+          "K": [
+            [
+              "1",
+              "23/15",
+              "0"
+            ],
+            [
+              "23/15",
+              "7/20",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "-67/20"
+            ]
+          ],
+          "lap": [
+            [
+              "2",
+              "2",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "-2"
+            ]
+          ],
+          "DG": [
+            [
+              "-132/67",
+              "-3521/1005",
+              "0"
+            ],
+            [
+              "-23/15",
+              "-7/20",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "3109/1340"
+            ]
+          ],
+          "ggrad": [
+            [
+              [
+                "-1",
+                "-1",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "1"
+              ]
+            ],
+            [
+              [
+                "-1",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "1"
+              ]
+            ],
+            [
+              [
+                "0",
+                "0",
+                "-3"
+              ],
+              [
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "1",
+                "1",
+                "0"
+              ]
+            ]
+          ],
+          "u": [
+            "3",
+            "0",
+            "0"
+          ]
+        },
+        "T": [
+          [
+            "1",
+            "2",
+            "-3"
+          ],
+          [
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "-1"
+          ]
+        ],
+        "DT": [
+          [
+            "4057/1005",
+            "3521/1005",
+            "-49/201"
+          ],
+          [
+            "23/15",
+            "-17/15",
+            "0"
+          ],
+          [
+            "-70/201",
+            "0",
+            "-2918/1005"
+          ]
+        ],
+        "dK": [
+          [
+            "-46/15",
+            "-23/15",
+            "1/3"
+          ],
+          [
+            "-23/15",
+            "17/15",
+            "0"
+          ],
+          [
+            "1/3",
+            "0",
+            "59/15"
+          ]
+        ],
+        "dQQ": [
+          [
+            "-1",
+            "-2",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "-1"
+          ]
+        ],
+        "pressure_prime": "-69513080503/3078375300",
+        "self_prime": "54047/4020",
+        "visc_prime": "-47342/67335",
+        "Gamma_second": "-507359654059/51562786275",
+        "Hprime": "14509681/2154720",
+        "DKU": [
+          [
+            "-2077153/768825",
+            "0",
+            "16123097/33828300"
+          ],
+          [
+            "0",
+            "11397091/19989450",
+            "0"
+          ],
+          [
+            "16123097/33828300",
+            "0",
+            "839887/19989450"
+          ]
+        ],
+        "DKV": [
+          [
+            "-2911929443/93284100",
+            "-4377835082/769593825",
+            "0"
+          ],
+          [
+            "-4377835082/769593825",
+            "-3446493/5182450",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "228770081/13326300"
+          ]
+        ]
+      }
+    }
+  ],
+  "best": [
+    {
+      "key": "pressure",
+      "row": {
+        "abc": [
+          -1,
+          -1,
+          -1,
+          0
+        ],
+        "h": -2,
+        "nu": "1/16750",
+        "x": [
+          0,
+          1,
+          0
+        ],
+        "y": [
+          0,
+          0,
+          0
+        ],
+        "P": "1",
+        "D": "1/1000",
+        "H": "999/1000",
+        "Gamma": "8",
+        "Gamma_prime": "1106279/25125",
+        "self_prod": "17",
+        "pressure": "811/30",
+        "contract": "-811/30",
+        "visc_direct": "-39/16750",
+        "true_loss": "33/16750",
+        "diffusion": "-3/8375",
+        "U": {
+          "G": [
+            [
+              "0",
+              "-1",
+              "0"
+            ],
+            [
+              "-1",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "K": [
+            [
+              "-37/5",
+              "13/15",
+              "0"
+            ],
+            [
+              "13/15",
+              "91/20",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "17/20"
+            ]
+          ],
+          "lap": [
+            [
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "2",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "DG": [
+            [
+              "32/5",
+              "-13/15",
+              "0"
+            ],
+            [
+              "-21772/25125",
+              "-111/20",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "-17/20"
+            ]
+          ],
+          "ggrad": [
+            [
+              [
+                "1",
+                "3",
+                "0"
+              ],
+              [
+                "-2",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "-1"
+              ]
+            ],
+            [
+              [
+                "3",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "-2",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "-1"
+              ]
+            ],
+            [
+              [
+                "0",
+                "0",
+                "-1"
+              ],
+              [
+                "0",
+                "0",
+                "-1"
+              ],
+              [
+                "-1",
+                "-1",
+                "0"
+              ]
+            ]
+          ],
+          "u": [
+            "1",
+            "2",
+            "0"
+          ]
+        },
+        "V": {
+          "G": [
+            [
+              "-3",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "2",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "1"
+            ]
+          ],
+          "K": [
+            [
+              "-193/30",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "-293/60",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "-161/60"
+            ]
+          ],
+          "lap": [
+            [
+              "8",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "-5",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "-3"
+            ]
+          ],
+          "DG": [
+            [
+              "-128951/50250",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "17749/20100",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "169157/100500"
+            ]
+          ],
+          "ggrad": [
+            [
+              [
+                "2",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "-1",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "-1"
+              ]
+            ],
+            [
+              [
+                "0",
+                "-1",
+                "0"
+              ],
+              [
+                "-1",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            [
+              [
+                "0",
+                "0",
+                "-1"
+              ],
+              [
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "-1",
+                "0",
+                "0"
+              ]
+            ]
+          ],
+          "u": [
+            "2",
+            "0",
+            "0"
+          ]
+        },
+        "T": [
+          [
+            "3",
+            "-1",
+            "0"
+          ],
+          [
+            "-1",
+            "-2",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "-1"
+          ]
+        ],
+        "DT": [
+          [
+            "450551/50250",
+            "-13/15",
+            "0"
+          ],
+          [
+            "-21772/25125",
+            "-32326/5025",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "-127291/50250"
+          ]
+        ],
+        "dK": [
+          [
+            "-29/30",
+            "13/15",
+            "0"
+          ],
+          [
+            "13/15",
+            "283/30",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "53/15"
+          ]
+        ],
+        "dQQ": [
+          [
+            "-8",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "-3",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "-1"
+          ]
+        ],
+        "pressure_prime": "3474276021647/38479691250",
+        "self_prime": "4131799/50250",
+        "visc_prime": "-781943/42084375",
+        "Gamma_second": "1111789309466456/6445348284375",
+        "Hprime": "4625752199/673350000",
+        "DKU": [
+          [
+            "-12975452/1281375",
+            "-10953624203/1183990500",
+            "0"
+          ],
+          [
+            "-10953624203/1183990500",
+            "145929503/37017500",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "905385553/333157500"
+          ]
+        ],
+        "DKV": [
+          [
+            "-788162852731/76959382500",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "-256875297821/38479691250",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "-413940781717/76959382500"
+          ]
+        ]
+      }
+    },
+    {
+      "key": "pressure_prime",
+      "row": {
+        "abc": [
+          1,
+          -1,
+          1,
+          -1
+        ],
+        "h": 1,
+        "nu": "66/1825",
+        "x": [
+          1,
+          1,
+          0
+        ],
+        "y": [
+          0,
+          0,
+          0
+        ],
+        "P": "1/2",
+        "D": "99/200",
+        "H": "1/200",
+        "Gamma": "19/8",
+        "Gamma_prime": "378167/87600",
+        "self_prod": "17/4",
+        "pressure": "79/240",
+        "contract": "-79/240",
+        "visc_direct": "-957/3650",
+        "true_loss": "2376/1825",
+        "diffusion": "759/730",
+        "U": {
+          "G": [
+            [
+              "-1",
+              "-2",
+              "0"
+            ],
+            [
+              "-1/2",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "1"
+            ]
+          ],
+          "K": [
+            [
+              "-121/30",
+              "1/15",
+              "0"
+            ],
+            [
+              "1/15",
+              "43/240",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "-7/48"
+            ]
+          ],
+          "lap": [
+            [
+              "2",
+              "3",
+              "0"
+            ],
+            [
+              "1/2",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "-2"
+            ]
+          ],
+          "DG": [
+            [
+              "23057/10950",
+              "-10721/5475",
+              "0"
+            ],
+            [
+              "-6007/10950",
+              "-283/240",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "-81161/87600"
+            ]
+          ],
+          "ggrad": [
+            [
+              [
+                "1",
+                "1",
+                "0"
+              ],
+              [
+                "-1",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "-1"
+              ]
+            ],
+            [
+              [
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "-1",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            [
+              [
+                "0",
+                "0",
+                "-1"
+              ],
+              [
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "-1",
+                "0",
+                "0"
+              ]
+            ]
+          ],
+          "u": [
+            "1",
+            "1",
+            "0"
+          ]
+        },
+        "V": {
+          "G": [
+            [
+              "-1",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "1/2",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "1/2"
+            ]
+          ],
+          "K": [
+            [
+              "199/40",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "-259/80",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "-259/80"
+            ]
+          ],
+          "lap": [
+            [
+              "1",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "-1/2",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "-1/2"
+            ]
+          ],
+          "DG": [
+            [
+              "-86707/14600",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "86707/29200",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "86707/29200"
+            ]
+          ],
+          "ggrad": [
+            [
+              [
+                "-2",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "1",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "1"
+              ]
+            ],
+            [
+              [
+                "0",
+                "-3",
+                "0"
+              ],
+              [
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            [
+              [
+                "0",
+                "0",
+                "-3"
+              ],
+              [
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "0",
+                "0"
+              ]
+            ]
+          ],
+          "u": [
+            "6",
+            "0",
+            "0"
+          ]
+        },
+        "T": [
+          [
+            "0",
+            "-2",
+            "0"
+          ],
+          [
+            "-1/2",
+            "-1/2",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1/2"
+          ]
+        ],
+        "DT": [
+          [
+            "352349/43800",
+            "-10721/5475",
+            "0"
+          ],
+          [
+            "-6007/10950",
+            "-45427/10950",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "-170641/43800"
+          ]
+        ],
+        "dK": [
+          [
+            "-1081/120",
+            "1/15",
+            "0"
+          ],
+          [
+            "1/15",
+            "41/12",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "371/120"
+          ]
+        ],
+        "dQQ": [
+          [
+            "1",
+            "2",
+            "0"
+          ],
+          [
+            "1/2",
+            "3/4",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "3/4"
+          ]
+        ],
+        "pressure_prime": "7240698751/78183000",
+        "self_prime": "1540769/350400",
+        "visc_prime": "-7000697/26645000",
+        "Gamma_second": "22086707903749/228294360000",
+        "Hprime": "73291459079/10231680000",
+        "DKU": [
+          [
+            "-2556698393/1219654800",
+            "-68269799/31273200",
+            "0"
+          ],
+          [
+            "-68269799/31273200",
+            "464961776/381142125",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "17002806059/6098274000"
+          ]
+        ],
+        "DKV": [
+          [
+            "-36357334789/986485500",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "37563218243/3945942000",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "37563218243/3945942000"
+          ]
+        ]
+      }
+    },
+    {
+      "key": "Gamma_second",
+      "row": {
+        "abc": [
+          -1,
+          -1,
+          -1,
+          0
+        ],
+        "h": -2,
+        "nu": "1/16750",
+        "x": [
+          0,
+          1,
+          0
+        ],
+        "y": [
+          0,
+          0,
+          0
+        ],
+        "P": "1",
+        "D": "1/1000",
+        "H": "999/1000",
+        "Gamma": "8",
+        "Gamma_prime": "1106279/25125",
+        "self_prod": "17",
+        "pressure": "811/30",
+        "contract": "-811/30",
+        "visc_direct": "-39/16750",
+        "true_loss": "33/16750",
+        "diffusion": "-3/8375",
+        "U": {
+          "G": [
+            [
+              "0",
+              "-1",
+              "0"
+            ],
+            [
+              "-1",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "K": [
+            [
+              "-37/5",
+              "13/15",
+              "0"
+            ],
+            [
+              "13/15",
+              "91/20",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "17/20"
+            ]
+          ],
+          "lap": [
+            [
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "2",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "DG": [
+            [
+              "32/5",
+              "-13/15",
+              "0"
+            ],
+            [
+              "-21772/25125",
+              "-111/20",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "-17/20"
+            ]
+          ],
+          "ggrad": [
+            [
+              [
+                "1",
+                "3",
+                "0"
+              ],
+              [
+                "-2",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "-1"
+              ]
+            ],
+            [
+              [
+                "3",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "-2",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "-1"
+              ]
+            ],
+            [
+              [
+                "0",
+                "0",
+                "-1"
+              ],
+              [
+                "0",
+                "0",
+                "-1"
+              ],
+              [
+                "-1",
+                "-1",
+                "0"
+              ]
+            ]
+          ],
+          "u": [
+            "1",
+            "2",
+            "0"
+          ]
+        },
+        "V": {
+          "G": [
+            [
+              "-3",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "2",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "1"
+            ]
+          ],
+          "K": [
+            [
+              "-193/30",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "-293/60",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "-161/60"
+            ]
+          ],
+          "lap": [
+            [
+              "8",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "-5",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "-3"
+            ]
+          ],
+          "DG": [
+            [
+              "-128951/50250",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "17749/20100",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "169157/100500"
+            ]
+          ],
+          "ggrad": [
+            [
+              [
+                "2",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "-1",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "-1"
+              ]
+            ],
+            [
+              [
+                "0",
+                "-1",
+                "0"
+              ],
+              [
+                "-1",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            [
+              [
+                "0",
+                "0",
+                "-1"
+              ],
+              [
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "-1",
+                "0",
+                "0"
+              ]
+            ]
+          ],
+          "u": [
+            "2",
+            "0",
+            "0"
+          ]
+        },
+        "T": [
+          [
+            "3",
+            "-1",
+            "0"
+          ],
+          [
+            "-1",
+            "-2",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "-1"
+          ]
+        ],
+        "DT": [
+          [
+            "450551/50250",
+            "-13/15",
+            "0"
+          ],
+          [
+            "-21772/25125",
+            "-32326/5025",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "-127291/50250"
+          ]
+        ],
+        "dK": [
+          [
+            "-29/30",
+            "13/15",
+            "0"
+          ],
+          [
+            "13/15",
+            "283/30",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "53/15"
+          ]
+        ],
+        "dQQ": [
+          [
+            "-8",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "-3",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "-1"
+          ]
+        ],
+        "pressure_prime": "3474276021647/38479691250",
+        "self_prime": "4131799/50250",
+        "visc_prime": "-781943/42084375",
+        "Gamma_second": "1111789309466456/6445348284375",
+        "Hprime": "4625752199/673350000",
+        "DKU": [
+          [
+            "-12975452/1281375",
+            "-10953624203/1183990500",
+            "0"
+          ],
+          [
+            "-10953624203/1183990500",
+            "145929503/37017500",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "905385553/333157500"
+          ]
+        ],
+        "DKV": [
+          [
+            "-788162852731/76959382500",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "-256875297821/38479691250",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "-413940781717/76959382500"
+          ]
+        ]
+      }
+    }
+  ],
+  "pressure_class": {
+    "self_gradient_positive": 511,
+    "pressure_positive": 276,
+    "pressure_negative": 235,
+    "zero": 0
+  },
+  "continuous_viscosity_ranges": 92
+}
