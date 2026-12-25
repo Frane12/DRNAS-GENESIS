@@ -44,6 +44,10 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install 'numpy==2.2.6' 'scipy==1.15.3'
+      - name: Syntax and exact low-grid replay prior to expensive continuation
+        run: |
+          python -m py_compile research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/nemesis_expansion_delay_native.py
+          OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/nemesis_expansion_delay_native.py --n 24 --dt 0.000125 --T 0 --max-n 24 --seconds 60 --workers 2 --out preflight
       - uses: actions/download-artifact@v4
         with:
           name: ${{ matrix.source }}
