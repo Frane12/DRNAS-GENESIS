@@ -1,0 +1,31 @@
+name: Actual axial critical amplitude correlation screening
+on:
+  push:
+    branches: [research/ns-axial-pressure-covariance-core-20261225]
+    paths: [.github/workflows/ns-axial-critical-amplitude.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  screening:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: axial-pressure-covariance-core
+          run-id: 51832580323
+          github-token: ${{ github.token }}
+          path: covariance-source
+      - run: |
+          set -o pipefail
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/axial_critical_amplitude_covariance_audit.py covariance-source/rational_catalog.json ranking.json | tee ranking.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: axial-critical-amplitude-ranking
+          path: |
+            ranking.json
+            ranking.log
