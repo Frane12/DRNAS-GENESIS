@@ -1,0 +1,51 @@
+name: Nonaxial exact material pressure curvature CORE
+on:
+  push:
+    branches: [research/ns-nonaxial-curvature-core-20261225]
+    paths: [.github/workflows/ns-nonaxial-curvature-core.yml]
+jobs:
+  panel:
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        direction: [odd-y-cos-x, odd-z-sin-x, odd-y-sin-y, mixed-xy, mixed-yz, mixed-xz, mixed-2xy, pair-only, odd-y-with-pair, mixed-xy-with-pair]
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          set -o pipefail
+          mkdir -p result
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/nonaxial_pressure_curvature_core.py --direction ${{ matrix.direction }} --panel-only --out result | tee result/run.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nonaxial-panel-${{ matrix.direction }}
+          path: result/
+  selector:
+    needs: panel
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: nonaxial-panel-*
+          path: panels
+      - run: test -f /usr/include/openssl/evp.h && test -f /usr/include/boost/multiprecision/cpp_int.hpp || (sudo apt-get update && sudo apt-get install -y libssl-dev libboost-dev)
+      - run: bash runtime/core/build.sh
+      - run: |
+          set -o pipefail
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/nonaxial_pressure_curvature_core.py --aggregate panels --out selected | tee selector.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nonaxial-curvature-core
+          path: |
+            selected/
+            selector.log
