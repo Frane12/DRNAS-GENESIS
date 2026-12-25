@@ -1,0 +1,5 @@
+# All 78 reconstructed axial field kinetic work identity
+
+Extends 42863c72b8b5d1d4353af95f24b3ac80d81f85a6 from late traces to every full-field/native or replay row, 19+20+20+19=78. The stored endpoint accelerations from the complete pressure Poisson solve suffice; no further simulation/replay or field modification. All 78 satisfy 0<U<V, M>0, Δh′≥0, G≥Ce. Max absolute Bp reconstruction difference 8.89e−15. All 28 full-field rows with pressure opposing compression Fp>0 also have DA_k^p>0 and Bp>0. At t=0 on each lane DA_k^p<0 and Fp<0 (different pressure regime). No universal positivity assumption.
+
+For h(u)=u³/(|u|+1), g=V−U, M=V+U, Ce=δh/g, Δh′=h′(V)−h′(U), Ph=(h′(U)+h′(V))/2. G=Ce+Ph−gΔh′/(2M)≥Ce. Exact Bp=(13/4)g[(Δh′/2M)DA_k^p−G Fp]. Weighted terms obtained by dividing both signed terms by ρ³, not altering actual energy flux. Complementary three-field full pressure time-tangent audit cbf43aa76502cf861396ef61f092df00e17f1eef; full tangent not evaluated at other 75 fields. All results are periodic numerical field evidence, not proof of continuum integrated pressure bound.
