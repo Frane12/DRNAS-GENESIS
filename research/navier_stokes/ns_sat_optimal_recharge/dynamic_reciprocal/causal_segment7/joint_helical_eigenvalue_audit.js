@@ -1,0 +1,4 @@
+// algebraic regression of same-eigenvalue cancellation and dyadic receiver summation
+let checks=0; const add=(a,b)=>a.map((x,i)=>x+b[i]),mul=(a,c)=>a.map(x=>x*c),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],eq=(a,b)=>a.every((x,i)=>x===b[i]);
+for(let n=1;n<=256;n++){let a=[BigInt(n%11-5),BigInt(n%7),BigInt(n%13-6)],b=[BigInt(n%17-8),BigInt(n%3-1),BigInt(n%5+1)],p=BigInt(n%23-11),q=BigInt(n%19-9);if(!eq(add(cross(a,mul(b,q)),cross(b,mul(a,p))),mul(cross(a,b),q-p)))throw Error('helical sym');checks++;if(!eq(cross(a,mul(a,p)),[0n,0n,0n]))throw Error('self');checks++;let K=1n<<BigInt(n%60),N=96,D=1n<<BigInt(2*N),v=0n;for(let j=0;j<N;j++){let w=K*K*(1n<<BigInt(2*(N-j)));v+=w<D?w:D;}if(v>BigInt(n%60+2)*D)throw Error('dyadic');checks++;}
+console.log(checks+' exact regressions');
