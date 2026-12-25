@@ -1,0 +1,29 @@
+name: DRNAS CORE all-41 soft excess kinetic bridge audit
+on:
+  push:
+    branches: [research/ns-soft-speed-excess-all41-20261225]
+    paths: ['.github/workflows/drnas-soft-speed-all41-core.yml']
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: test -f /usr/include/openssl/evp.h && test -f /usr/include/boost/multiprecision/cpp_int.hpp || (sudo apt-get update && sudo apt-get install -y libssl-dev libboost-dev)
+      - name: Build native DRNAS CORE and checker
+        run: |
+          bash runtime/core/build.sh
+          sha256sum runtime/core/core.cpp runtime/core/run.py runtime/core/verify.py runtime/core/bin/drnas-core
+      - name: Exact rational all-41 kinetic bridge and native CORE
+        run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/soft_speed_all41_core.py --out soft_speed_all41_results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: drnas-core-soft-speed-all41
+          path: soft_speed_all41_results/
+          if-no-files-found: warn
+          retention-days: 30
