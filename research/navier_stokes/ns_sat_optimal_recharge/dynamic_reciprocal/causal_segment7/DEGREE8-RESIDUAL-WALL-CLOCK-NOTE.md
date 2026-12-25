@@ -1,0 +1,3 @@
+# Degree8 full residual moments complete despite job wall-clock cancellation
+
+Action 51821591409 degree8 step cancelled at 30 min AFTER exact all-mode raw N0..16, exact a0..8 and residual norms R8..16 were printed. Assertions residual coefficients n<8 zero and R8=−9a9 already executed before R8 output, so all exact rational moment data valid, no P,D polynomial output yet. Actual a8 m0..4 ceilings [206052,1691757,14653960,133224788,1265721000], radius26; largest R16 contains49906 generated nonzero modes radius52. This is a wall-clock computational stop, not physical or spectral failure. Full P,D rerun uses exact pairing support identity Au zero outside center, not truncation of physical residual. Signed polynomial data not fabricated.
