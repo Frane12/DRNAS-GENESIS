@@ -1,0 +1,41 @@
+# Comparable scalar storage–production: exact net pairing and coercivity obstruction
+This is a full signed balance audit, not a new unconditional comparable-pressure bound. The previously proved adaptive moving receiver boundary is now inserted, leaving a precise endpoint/transport/diffusion problem. No reuse of ¾D3.
+
+## 1. Reconstruct the genuine full pressure pairing before differentiating any stock
+The actual surviving homogeneous scalar pressure source has old input/receiver masks, pair radius complement, anchored strong source, and the two-sided dyadic input/receiver complements. Use a scalar receiver T_j(t) on the comparable middle with fixed low receiver complement and smooth adaptive upper cutoff K_new as in ANCHORED-RELATIVE-ADAPTIVE-VARIATION-SCALAR-BOUNDARY.md. Keep original full scalar increment M_j (mean minus cosine), and for high output reconstruct any already bounded cosine subshare algebraically rather than differentiating the old output split. A smooth fixed lower cutoff with support up to a fixed multiple of Λ_j is covered by the same uniform critical low-receiver proof (with fixed constants); its exact complement is used. A smooth upper transition can overlap the previously bounded high receiving band; that absolute overlap is subtracted once. No new bound for a raw sharp moving cutoff.
+
+Use true full pressure g=∇p in the receiver pairing P_j=−⟨Dh(u)g,T_j u⟩−⟨h,T_j g⟩, h=|u|u. The actual surviving pressure is isolated AFTER the identity by subtracting the original low pressure input, old high output cosine if reconstructed, old low/high receiver allocations on matched overlap, pair-radius closure, old far and seven anchored source allocations, expanded low/ultrahigh input and disjoint off-diagonal input/receiver refinements. These are exact pressure-source subdivisions of the same original full pairing; each already-controlled overlap uses its actual absolute bound, or fixed receiver complement for prior signed low output. Do not separately differentiate nonmonotone pair/source cutoff or dyad-dependent pressure-input masks: their covered parts are subtracted by linearity from the complete smooth receiver identity. This identity concerns the full homogeneous current scalar pressure, not other variable-center/nonhomogeneous maps.
+
+Define F_j=⟨h,T_j u⟩ (real part if Fourier notation), ζ_j actual exterior shell selector, T=Σ ζ_j T_j. For full NS and Q_h=Σ D²h(u)[∂_i u,∂_i u], exact product and chain rules give
+d/dt Σ ζ_j F_j = Σ ζ_j P_j + C(T)+V(T)+ B_move,
+C(T)=⟨h,u·∇Tu⟩+⟨∇Th,u⊗u⟩,
+V(T)=ν[2⟨h,ΔTu⟩−⟨Q_h,Tu⟩],
+B_move=Σ ζ_j ⟨h,dot T_j u⟩+Σ ζ_j' F_j.
+All signs retained. This is obtained first with finite shell sums on smooth strips; the existing exterior selector has only finitely many active physical shells at each finite smooth record. The previously proved uniform moving-boundary theorem covers the adaptive smooth upper cutoff and old ζ_j derivative with C_T independent of number of records/reactivations. The fixed lower cutoff derivative is zero. Any other explicitly differentiated cutoff would require its own term; reconstruct first as above.
+
+Thus the exact remaining signed comparable pressure integral, after the above known subtractions denoted C_old, is
+∫₀ᵗ P_comp = F(t)−F(0) −∫₀ᵗ [C(T)+V(T)] −∫₀ᵗ B_move −∫₀ᵗ C_old,
+F=Σ ζ_j F_j.
+The last two integrals and initial stock are controlled. It is the joint combination F(t)−∫(C+V), not merely the moving cutoff, that remains unpaid.
+
+## 2. Exact scalar transport and local viscosity relation
+For an even scalar convolution receiver written T=mI−C_K, where C_K is convolution by real even kernel K, constant local transport cancels by div u. For smooth integrable kernels (or justified approximations of the projected operator), integrate in x and swap endpoints to obtain
+C(T)=−(1/2)∫∫ ∇K(y)·d [h(U)·V+h(V)·U] dXdy
+=(1/2)∫∫ ∇K(y)·d J dXdy,
+where d=U−V, J=(h(U)−h(V))·d. The last identity uses that pure endpoint contributions integrate to zero by div-free and the derivative of an even kernel; no sign assumption. For unfiltered original radial kernel this is the exact scalar radial separation/cutoff flux. For comparable receiver, K is its actual FILTERED radial operator kernel (time dependence in B_move); it is not automatically the original qJ mask or a positive kernel. This is why a previously bounded geometrical compression sector cannot be paid again for this transport without an exact matching projection identity. It is an alternative signed representation, not a bound.
+
+For h=∇_u(|u|³/3), D²h fully symmetric and Dh(u)u=2h. Differentiating gives D²h(u)[v,u]=Dh(u)v, hence u·D²h(u)[v,v]=v·Dh(u)v (by regularized chain rule at zero). Therefore for constant scalar receiver T=mI,
+C(mI)=0,
+V(mI)=−3m D3, with D3=ν∫ Σ_i ∂_i u·Dh(u)∂_i u (the usual local cubic viscosity),
+P(mI)=−3m⟨h,g⟩=3m(Y'+D3), Y=∫|u|³/3.
+Thus P+V=3mY' exactly. This is the actual local diagonal pressure/viscosity cancellation, not a uniform pressure bound with ¾D3 retained. The previous R³ scalar diagonal witness proves this pressure alone need not vanish. To apply the cancellation in the current master one would need use the precise corresponding NEGATIVE pair-viscosity part and subtract the matching scalar stock; current retained pair-square allocations cannot silently be spent again.
+
+## 3. Coercivity and endpoint limitation
+The earlier exact global Hessian audit states S_net=Y+F0+Fhist,ψ = F_scalar+C_R+Fhist,ψ, with C_R bounded and original scalar/traceless split F_tf=−Y+C_R. Thus subtracting the entire scalar stock may leave no Y-controlled quantity, even though F_scalar itself is nonnegative. Subtracting a projected part similarly requires a new exact coercivity calculation; spectral positive multipliers do not by themselves imply positivity of ⟨|u|u,T u⟩ or of the remaining pair kernel. No such subtraction is made here. Likewise a new negative square cannot be added if its constituents already occur in the prior ¾D3 ledger.
+
+There is no uniform pointwise energy-only upper bound for the full receiver stock in the active comparable frequency band from static energy/record relations. For illustration choose a fixed smooth nonzero compact solenoidal u_* and scale an algebraic profile u_λ(x)=λ^(3/2) u_*(λx), λ→∞. E constant, Z∼λ², A2∼λ⁴. If the record parameter at that profile is M=Z with fixed reference Z0, Q∼λ² and d²=1/A+1/(ZM²)∼λ^-4, so d_eff∼λ^-2, K_new∼λ² on a fixed exterior shell, pair cap and source radius ∼λ^-2. The receiver band Λ_j<|k|<K_new contains its characteristic λ frequencies. On that fixed shell the full scalar increment multiplier M_j(λξ) tends to its positive annular mean m_j for each ξ≠0, by Riemann–Lebesgue. Fixed low cutoff leaves these frequencies and adaptive upper smooth cutoff includes them. By dominated convergence on the scaled L² pairing,
+λ^(-3/2)⟨h(u_λ),T_j u_λ⟩→m_j∫|u_*|³>0.
+Thus this reconstructed comparable stock can be large despite fixed E and the radius relationships. This is ONLY a static algebraic profile with chosen record parameter; it does not assert that a single actual solution with fixed initial data reaches those profiles, nor satisfy its time-history constraints. It proves no divergence of actual signed comparable pressure (transport/diffusion can cancel stock increase), and no contradiction to constants depending on full initial datum. It explains why one cannot close merely by a moving-boundary estimate or static energy stock bound.
+
+## 4. Final precise status
+The moving boundary is already finite, homogeneous traceless entire pressure closed, many scalar off-diagonal/input/receiver/source partitions bounded. The remaining comparable scalar diagonal −3⟨h,Tg⟩ and commutator −⟨g,[Dh,T]u⟩ have exact joint representation above. Neither a uniform bound of F endpoint, its filtered radial transport plus viscosity, nor a coercive net stock retaining all previous allocations follows from this audit. Actual comparable source may exhibit cancellation; no proof of it is asserted. Unmatched variable-center/nonhomogeneous pressure, geometry and mixed viscosity remain separate. No further scalar comparable closure claimed; exactly one reserved ¾D3 whole.
