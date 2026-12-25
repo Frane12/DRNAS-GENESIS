@@ -1,0 +1,62 @@
+name: NEMESIS expanding independent memory-bounded N256 continuation
+on:
+  push:
+    branches:
+      - research/ns-nemesis-expansion-delay-20261225
+    paths:
+      - '.github/workflows/nemesis-expansion-memorysafe-N256.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  evolve:
+    name: spatial-N256-memorysafe
+    runs-on: ubuntu-latest
+    timeout-minutes: 130
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/
+      - name: Fetch frozen exact witness dependency tree
+        uses: actions/checkout@v4
+        with:
+          ref: e7c49ebe1087140413c0be3f928c13cfa5be01fb
+          path: legacy
+          sparse-checkout: |
+            research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install 'numpy==2.2.6' 'scipy==1.15.3'
+      - name: Verify equivalent full-grid and streamed half-grid Hprime and RK4
+        run: |
+          python -m py_compile research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/nemesis_expansion_memorysafe.py
+          PYTHONPATH="$PWD/legacy/research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/nemesis_expansion_memorysafe.py --preflight
+          free -h
+          df -h "$RUNNER_TEMP"
+      - uses: actions/download-artifact@v4
+        with:
+          name: pressure-positive-native-spatial-N192
+          run-id: 51823706410
+          github-token: ${{ github.token }}
+          path: parent
+      - name: Validate exact immutable parent
+        run: |
+          echo '3cd1a633c8084e550fff63c8d4b262e283bc7f2d754e4907afade46f72d8f2f7  parent/t0.72625000_N192.npz' | sha256sum -c -
+          python - <<'PY'
+          import hashlib,numpy as np
+          z=np.load('parent/t0.72625000_N192.npz')
+          assert hashlib.sha256(z['u'].tobytes()).hexdigest()=='31435e091446154feb427241120a649ff724a2d30347deb3444266eee405d20d'
+          assert hashlib.sha256(z['x'].tobytes()).hexdigest()=='c10abea86c8ae0a77e59b8897248a6be5b01d3835681805b29ea9d905c42e037'
+          assert abs(float(z['t'])-.72625)<1e-12
+          print('VERIFIED_NATIVE_AND_MATERIAL_PAIR')
+          PY
+      - name: Independent N256 same-history integration and streamed diagnostics
+        run: PYTHONPATH="$PWD/legacy/research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/nemesis_expansion_memorysafe.py --n 256 --dt 0.000125 --start-n 256 --max-n 256 --T 0.8 --obs-step 0.002 --seconds 6600 --workers 2 --out results --resume parent/t0.72625000_N192.npz --expected-sha 31435e091446154feb427241120a649ff724a2d30347deb3444266eee405d20d
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: expansion-delay-spatial-N256-memorysafe
+          path: results/
+          retention-days: 30
