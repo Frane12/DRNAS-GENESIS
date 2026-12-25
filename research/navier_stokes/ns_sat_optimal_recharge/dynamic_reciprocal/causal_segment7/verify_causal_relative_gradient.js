@@ -50,6 +50,11 @@ for(let i=0;i<512;i++){
  eq(frob(D,msub(matmul(U,U),matmul(V,V))),frob(D,madd(matmul(M,D),matmul(D,M))));
  eq(frob(D,madd(matmul(O,D),matmul(D,O))),R(0));
  eq(frob(D,madd(matmul(M,D),matmul(D,M))),frob(S,madd(matmul(D,mt(D)),matmul(mt(D),D))));
+ const X=sym(D),Y=skew(D),cross=madd(matmul(O,Y),matmul(Y,O)),rotCross=madd(matmul(X,O),matmul(O,X));
+ eq(frob(X,cross).neg().sub(frob(Y,rotCross)),R(0));
+ const sProd=frob(X,madd(matmul(S,X),matmul(X,S))).neg().sub(frob(X,cross));
+ const oProd=frob(Y,madd(matmul(S,Y),matmul(Y,S))).neg().sub(frob(Y,rotCross));
+ eq(sProd.add(oProd),frob(D,madd(matmul(M,D),matmul(D,M))).neg());
  // Derivative of Frobenius gradient stock; split actual pressure, deformation, diffusion.
  const nu=pos(),dD=madd(mscale(madd(msub(matmul(U,U),matmul(V,V)),P),R(-1)),mscale(G,nu));
  eq(frob(D,dD),frob(D,msub(matmul(U,U),matmul(V,V))).neg().sub(frob(D,P)).add(nu.mul(frob(D,G))));
