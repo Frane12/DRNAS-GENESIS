@@ -1,0 +1,49 @@
+name: Full native explicit near far pressure jerk split
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/native_near_far_pressure_jerk.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lane: axial-pre
+            file: t0.56150000_N192.npz
+            t: .5615
+            field: a0756d47aa5f33c8440782ed551ab8257059083b34782c81431637f4a5de941e
+            pair: 0f9c6dcee8e3759fe6f2433a9399ae318a93439ead0063ea601e6a12b31e71ec
+          - lane: axial-post
+            file: t0.60000000_N192.npz
+            t: .600
+            field: 1d05271334cf09c47dbcc360aa0f71b7c8a60899cd6abeadca3186cdd65f89b7
+            pair: 72551fabd4091b99bd49da05f43a4aa53bf5b7c9c1a7c491d70fd67a96f8bbfc
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51829975199
+          name: axial-native-transition-spatial-N192
+          github-token: ${{ github.token }}
+          path: parent
+      - name: Complete pressure source material jerk on immutable field
+        run: |
+          FILE=$(find parent -name '${{ matrix.file }}')
+          test -f "$FILE"
+          OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/native_near_far_pressure_jerk.py --input "$FILE" --t ${{ matrix.t }} --field ${{ matrix.field }} --pair ${{ matrix.pair }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: near-far-pressure-jerk-${{ matrix.lane }}
+          path: common_pressure_jerk.json
