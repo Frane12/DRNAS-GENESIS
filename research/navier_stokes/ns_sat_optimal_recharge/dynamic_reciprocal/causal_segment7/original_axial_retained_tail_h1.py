@@ -122,7 +122,7 @@ def runpilot(threshold,max_segments,max_bytes):
             combined0=info['J0']+expJ0;combined1=info['J1']+expJ1
             attempts.append(dict(h=h,rounding=info,expJ0=expJ0,expJ1=expJ1,combinedJ0=combined0,combinedJ1=combined1))
             if combined0<=jump_rate*h and combined1<=jump_rate*h and Xn+combined1<=guard:
-                accepted=(h,n,En,Xn,new,info,ledger,expJ0,expJ1,combined0,combined1);break
+                accepted=(h,actual,En,Xn,new,info,ledger,expJ0,expJ1,combined0,combined1);break
             candidate//=2
         if not accepted:
             h=step*maxstep;state['segments'].append(dict(segment=si,start=time_global,end=time_global+h,initialE=E,initialX=X,prejumpE=Etemp,prejumpX=Xtemp,status='terminal_no_recenter',data=data,attempts=attempts))
