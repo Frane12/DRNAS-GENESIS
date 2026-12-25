@@ -1,0 +1,66 @@
+name: NEMESIS pressure-positive native N160 continuation
+on:
+  push:
+    branches:
+      - research/ns-nemesis-pair-joint-audit
+    paths:
+      - '.github/workflows/nemesis-pressure-positive-N160-native-continuation.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  evolve:
+    name: ${{ matrix.lane }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 130
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lane: primary-N160
+            dt: '0.000125'
+            n: 160
+            target: '0.8'
+          - lane: half-N160
+            dt: '0.0000625'
+            n: 160
+            target: '0.8'
+          - lane: spatial-N192
+            dt: '0.000125'
+            n: 192
+            target: '0.75'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: e7c49ebe1087140413c0be3f928c13cfa5be01fb
+          sparse-checkout: |
+            research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install 'numpy==2.2.6' 'scipy==1.15.3'
+      - uses: actions/download-artifact@v4
+        with:
+          name: pressure-history-independent-spatial-N160
+          run-id: 51808697984
+          github-token: ${{ github.token }}
+          path: parent
+      - run: echo '8a48224dac1e458cd3efb34195dcc5bc54ea129bf3db8f8a4f06396476732958  parent/t0.67325000_N160.npz' | sha256sum -c -
+      - name: Verify native field and material pair hashes
+        run: |
+          python - <<'PY'
+          import hashlib,numpy as np
+          z=np.load('parent/t0.67325000_N160.npz')
+          assert hashlib.sha256(z['u'].tobytes()).hexdigest()=='1141d453225451603b63367cb66a7131f08a176843f9dfc4453d8e49e4b5bed9'
+          assert hashlib.sha256(z['x'].tobytes()).hexdigest()=='f5933c910686c92bb5edac0fec9cc3f59d3165fec11f5f4881c7f919eedb4e71'
+          assert abs(float(z['t'])-.67325)<1e-12
+          print('VERIFIED_NATIVE_AND_MATERIAL_PAIR')
+          PY
+      - name: Continue same accepted flow and pair
+        run: OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/nemesis_pressure_history_overlap.py --n ${{ matrix.n }} --dt ${{ matrix.dt }} --start-n ${{ matrix.n }} --max-n 192 --T ${{ matrix.target }} --obs-step 0.01 --seconds 6600 --workers 2 --out results --resume parent/t0.67325000_N160.npz --expected-sha 1141d453225451603b63367cb66a7131f08a176843f9dfc4453d8e49e4b5bed9
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pressure-positive-native-${{ matrix.lane }}
+          path: results/
+          retention-days: 30
