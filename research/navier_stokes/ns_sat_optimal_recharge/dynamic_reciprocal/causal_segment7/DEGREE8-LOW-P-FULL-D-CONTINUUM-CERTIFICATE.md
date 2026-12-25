@@ -1,0 +1,9 @@
+# Degree8 rigorous same-history continuation with exact low P and full D
+
+The full degree8 residual computation completed all exact moments and low residual coefficient assertions before 30min cap; data archived 9f32c9aaa3508b3ca2ca5646d927db7d41869f96. Final full P polynomial not yet available. Exact supported pairings low shard N0..8 succeeded and gives all P coefficients n≤8, full D degree16 (the other P_partial coefficients in its output are merely partial, NOT used). Pairing Au support is exact because Au coefficients vanish outside support; full residual all modes already computed independently. 
+
+For degree8 center v(t), coefficientwise P bound |P_n|≤[A2 A0 A1]_n where A_m are positive exact moment ceiling polynomials and P=<Av,N(v,v)>. Therefore omitted P time powers n≥9 are bounded by finite positive tail Σ_{n≥9} [A2 A0 A1]_n t^n. Add first and second differentiated tails to corresponding direct P′ and P″ errors, with coefficients n and n(n−1). D polynomial exact. This is a finite time polynomial tail, not a spatial or PDE mode omission.
+
+Full inherited analytic adaptive direct P,D,H verifier from 3127d68... applied to actual degree8 center, residual and true derivative corrections; no reset. Increase geometric exp cap to N60 for σ0=.8 and support≤52. All exact assertions. Result, .0005 slabs: entire initial periodic continuum H>0 through .0295; H′>0 through .0265; direct H″<0 through .012. Analytic radius guard at .03, not physical failure. H at .025 enclosure preview [.3639697096,.3729362882]. No assumed high coefficient zero, no general regularity or later turn claim.
+
+Replay node verify_degree8_lowP_adaptive.js root_signed.js degree8_center_and_full_residual_moments_verified.json degree8_low_P_full_D_verified.json. root_signed.js is previous source from root 3127d68... . The center's high-order explicit polynomial trajectory is not asserted equal to actual solution, all generated residuals included. 
