@@ -1,0 +1,30 @@
+name: Degree8 exact signed center pairings sharded
+on:
+  push:
+    branches: [research/ns-exact-seventh-eighth-center-20261225]
+    paths: [.github/workflows/ns-degree8-signed-pairings.yml]
+jobs:
+  pairings:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { lo: 0, hi: 8 }
+          - { lo: 9, hi: 12 }
+          - { lo: 13, hi: 14 }
+          - { lo: 15, hi: 16 }
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          set -o pipefail
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/event_degree8_signed_pairings.py --lo ${{ matrix.lo }} --hi ${{ matrix.hi }} --out pairings.json | tee pairings.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: degree8-exact-pairings-${{ matrix.lo }}-${{ matrix.hi }}
+          path: |
+            pairings.json
+            pairings.log
