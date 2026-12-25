@@ -48,3 +48,18 @@ Alternative velocity Huber H_L=r²/2 below L, Lr−L²/2 above. Its weighted sto
 
 ## 6. Updated scope
 Surviving original full-h mixed residual lies outside all previous shares AND outside the new log selector, actual relative-gradient sector, local own/partner condition and adaptive far radius. In particular its shell r_j>R_nu and r_j<R_far, w<Wcrit_j and |d|²>w max(T_j,Tlog), and fails new gradient/speed conditions. No proof this region is always empty or receives uniformly finite cost. All remaining pressure, geometry and unmatched components preserved with actual signs. No repeated D3 or Q. Global regularity remains open.
+
+
+## 7. Conservative explicit universal norm constants for own/partner inequality
+||K||=13/4, ||Dh(U)||≤2r, ||Dh(V)||≤2s, ||D²h(U)[a,a]||≤3|a|² (similarly V). S norm ≤(13/4)(r+s), S^-1 norm ≤16/(r+s). For b_i=0 and s≤r, comparing S and l to U-only reference,
+||ΔS||≤13s/4, ||ΔS^-1||≤(16/r)^2(13s/4)=832s/r²,
+||l||≤(13/2)r|a_i|, ||l0||≤(13/4)r|a_i|, ||Δl||≤(13/4)s|a_i|.
+Quadratic inverse difference satisfies
+|l^T S^-1l−l0^T S0^-1l0|
+≤||l+l0||·||S^-1||·||Δl||+||l0||²||ΔS^-1||
+≤(507+8788)s|a_i|².
+The full G−Q/2=B^T S B+B·l+Gamma−l^T S^-1 l/4 a-diagonal difference is therefore bounded by [13/4+13/4+39/4+(507+8788)/4]s|a_i|²<2500s|a_i|². Here Gamma a-diagonal perturb is ≤3||K||s|a_i|². If s≥r use crude |G−Q/2|≤(13/4+13/4+39/4+169/4)(r+s)|a_i|²≤117s|a_i|²; choose enlarged 3000s|a_i|² covering lost positive reference and all cases. Same for opposite diagonal.
+
+Cross: Gamma contains no cross a_i,b_i exactly. Each of B^T S B and B·l contributes cross ≤(13/2)(r+s)|a_i||b_i|. Writing l=D_i(a_i+b_i), D_i=K(Dh_U−Dh_V)/2, ||D_i||≤(13/4)(r+s); inverse part contributes ≤(1/2)||D_i||²||S^-1|| |a_i||b_i|≤(169/2)(r+s)|a_i||b_i|. Total ≤100(r+s)|a_i||b_i|. Young with own share 1/40 on each r|a_i|² and s|b_i|² gives cross partner loss ≤100000(s|a_i|²+r|b_i|²). Reference own coefficient 1/20 now becomes 1/40; partner total ≤103000. A safe explicit universal result is therefore
+**G_i−Q_i/2≥(1/40)O_i−110000 P_i.**
+The local partner mask P≤O/4400000 is sufficient to retain matching half Q with no RHS charge. Conservative constants, not sharp measured geometry. Uses no D3.
