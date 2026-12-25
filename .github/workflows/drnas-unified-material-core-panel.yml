@@ -19,7 +19,9 @@ jobs:
           bash runtime/core/build.sh
           sha256sum runtime/core/core.cpp runtime/core/run.py runtime/core/verify.py runtime/core/bin/drnas-core
       - name: Exact rational pressure, full joint source and native CORE
-        run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/unified_material_core_panel.py --out unified_material_results
+        run: |
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/unified_material_core_panel.py --out unified_material_results/raw
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/unified_material_residual_panel.py --out unified_material_results/master_pre_allocation
       - uses: actions/upload-artifact@v4
         if: always()
         with:
