@@ -1,0 +1,72 @@
+name: Dense axial causal response continuation
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/dense_axial_causal_response.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  continuation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 135
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lane: temporal-N192-half
+            artifact: axial-prospective-temporal-N192-half
+            file: t0.59200000_N192.npz
+            n: 192
+            dt: 0.0000625
+            t: 0.592
+            field: 47e936b509f7ca711980f144e65f11db77439c99fc15d4acd330ff32e460e548
+            pair: fc09a33d04d0a165839285d5730309ff4c357ba1ee3b82a8cf2330c3a81a311b
+            archive: c66d8d865a8c953f18b309eeba738094371481bb9e318b0f209ba6e657698203
+          - lane: temporal-N192-quarter
+            artifact: axial-prospective-temporal-N192-quarter
+            file: t0.59200000_N192.npz
+            n: 192
+            dt: 0.00003125
+            t: 0.592
+            field: f0e2961c955e54e1a58efbd34e20454a70d4ab0d8dad611fb47b95d0b7872b9f
+            pair: 74b091db97bc3845de7e7c7b72ddc83e3fe44a24658f6c5a396906390914f745
+            archive: 7e2c12a487c4c3cb6daac6432913d1a2d9d69a723be8dd3bec2f635d9e6d8323
+          - lane: spatial-N224-half
+            artifact: axial-prospective-spatial-N224-half
+            file: t0.58925000_N224.npz
+            n: 224
+            dt: 0.0000625
+            t: 0.58925
+            field: 8a7b1dd33cf3818cde486dd59d54224bddcaad1a8598e136970c67848c59f2ac
+            pair: da356dbd942c56a0a18d9d5b1ef37318af2be6a1755e4c12e378374e74f0e81b
+            archive: 7192f3398a2961f6b7b7a2f164402b9351a96d5f964d3af30459eb8fcbd74818
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51840558588
+          name: ${{ matrix.artifact }}
+          github-token: ${{ github.token }}
+          path: parent
+      - name: Verify own earlier accepted checkpoint
+        run: |
+          FILE=$(find parent -name '${{ matrix.file }}')
+          test -f "$FILE"
+          echo "${{ matrix.archive }}  $FILE" | sha256sum -c -
+          echo "PARENT_FILE=$FILE" >> "$GITHUB_ENV"
+      - name: Existing solver independent low-memory preflight
+        run: OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/nemesis_axial_prospective_replay.py --preflight
+      - name: Same numerical history causal continuation
+        run: |
+          OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/dense_axial_causal_response.py --n ${{ matrix.n }} --max-n 256 --dt ${{ matrix.dt }} --T .64 --seconds 6500 --workers 2 --out results --resume "$PARENT_FILE" --start-t ${{ matrix.t }} --expected-sha ${{ matrix.field }} --expected-pair ${{ matrix.pair }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dense-axial-causal-${{ matrix.lane }}
+          path: results/
