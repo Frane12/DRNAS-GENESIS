@@ -1,0 +1,81 @@
+name: Blind GSH N64 independent replay and native continuation
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/nemesis_blind_gsh_n64_followup.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - id: blind-GSH-01
+            lane: replay
+            dt: 0.001
+          - id: blind-GSH-01
+            lane: replay-half
+            dt: 0.0005
+          - id: blind-GSH-01
+            lane: continuation
+            dt: 0.0005
+          - id: blind-GSH-02
+            lane: replay
+            dt: 0.001
+          - id: blind-GSH-02
+            lane: replay-half
+            dt: 0.0005
+          - id: blind-GSH-02
+            lane: continuation
+            dt: 0.0005
+          - id: blind-GSH-03
+            lane: replay
+            dt: 0.001
+          - id: blind-GSH-03
+            lane: replay-half
+            dt: 0.0005
+          - id: blind-GSH-03
+            lane: continuation
+            dt: 0.0005
+          - id: blind-GSH-04
+            lane: replay
+            dt: 0.001
+          - id: blind-GSH-04
+            lane: replay-half
+            dt: 0.0005
+          - id: blind-GSH-04
+            lane: continuation
+            dt: 0.0005
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6 scipy==1.15.3
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51931893056
+          name: frozen-blind-gsh-forecasts
+          github-token: ${{ github.token }}
+          path: frozen
+      - uses: actions/download-artifact@v4
+        if: matrix.lane == 'continuation'
+        with:
+          run-id: 51931893056
+          name: blind-gsh-${{ matrix.id }}-spatial
+          github-token: ${{ github.token }}
+          path: previous
+      - name: N64 independently replay or continue same accepted native history
+        run: |
+          EXTRA=""
+          if [ "${{ matrix.lane }}" = "continuation" ]; then EXTRA="--previous previous"; fi
+          OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/nemesis_blind_gsh_n64_followup.py --forecast frozen/forecast.json --id ${{ matrix.id }} --lane ${{ matrix.lane }} --dt ${{ matrix.dt }} --out result $EXTRA
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: blind-gsh-n64-${{ matrix.id }}-${{ matrix.lane }}
+          path: result
