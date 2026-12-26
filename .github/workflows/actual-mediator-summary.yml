@@ -1,0 +1,46 @@
+name: Actual complete mediator tensor signed leading term reducer
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/MEDIATOR-SUMMARY-ADMISSION.md']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5
+      - name: Pin actual full tensors
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json,subprocess,os
+          xs=[[17933841001,"actual-mediator-quartic-t8","sha256:eb2dc4023bcd4f7443a00d26d52bc5bf0a32b97b19d59ed198f07e8285dc6d05",52002939602],[17932952478,"actual-mediator-quartic-t6","sha256:89d597886af19cb101741c7e45d708e69690d76632c26e5c2cbb2a6638bb11ab",52002939602]]
+          for i,n,d,r in xs:
+              a=json.loads(subprocess.check_output(["gh","api",f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/artifacts/{i}"]))
+              assert a["id"]==i and a["name"]==n and a["digest"]==d and a["workflow_run"]["id"]==r and not a["expired"]
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 52002939602
+          name: actual-mediator-quartic-t8
+          github-token: ${{ github.token }}
+          path: t8
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 52002939602
+          name: actual-mediator-quartic-t6
+          github-token: ${{ github.token }}
+          path: t6
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/actual_mediator_summary.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: actual-mediator-summary
+          path: actual_mediator_summary.json
