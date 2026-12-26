@@ -1,0 +1,1 @@
+Verified prior matched terminal audit 51990129366, exact own fields pinned, independent 5/10/5 steps to .08695, same ν, CFL, spectral and resource gates. New H_ratio and logarithmic D diagnostics only; no solver change or physical reset.
