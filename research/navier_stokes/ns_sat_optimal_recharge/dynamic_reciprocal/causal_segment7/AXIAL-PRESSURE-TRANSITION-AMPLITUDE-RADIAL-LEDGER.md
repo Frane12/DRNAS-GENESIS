@@ -1,0 +1,23 @@
+# AXIAL PRESSURE TRANSITION — exact amplitude/relative pressure split and intrinsic stock closure audit
+25 Dec 2026 19:32 CET. The actual original axial full 3D witness native archive 88d9b1e4430ed46b453001261a36d167d3d37703 supplies 4 independently resolved axial trajectory traces and 10 perturbation controls. No topology changes, no reinitialized material particles, no assumed turn.
+
+## Exact decomposition: relative pressure brake and critical pressure production differ
+At an axial pair n=e1, signed q=U−V<0, g=−q=ρb>0, B=k_A δh_s q=k_A C_e g², k_A=13/4, h_s(s)=s³/(|s|+W) for soft map, C_e=(h_s(V)−h_s(U))/g. For a force allocation p or ν with a_U,a_V, relative acceleration F=a_U−a_V and common acceleration a_m=(a_U+a_V)/2, exact:
+DB_force=k_A[q a_m δh_s′ + F(q (h_s′(U)+h_s′(V))/2+δh_s)].
+For signed g, fixed-W chord derivative
+DC_e|force = a_m[h_s′(V)−h_s′(U)]/g + F[C_e−(h_s′(U)+h_s′(V))/2]/g,
+B_force=k_A[g² DC_e|force−2C_e g F].
+Expressions without g division are the original δ-product, valid through q=0. For axial compression with positive F, relative pressure contribution Db_p=−F_p/ρ<0 and quadratic relative-stock contribution −2B F_p/g<0. But positive force-driven C_e change can more than offset that negative contribution; total B_p>0 is fully compatible with pressure braking b. This is exact kinematic/material bookkeeping with actual forces, not a pressure sign theorem. On non-axial pairs extra direction terms remain, never removed by assumption.
+
+Critical rate S=B/ρ³:
+S′=B_p/ρ³+B_ν/ρ³+B_ang/ρ³+3bS; here axial B_ang≈roundoff only. Radial kernel derivative is real separation reweighting, not additional energy production. Physical intrinsic compression Z_c=ρ b_+²/2, in actual all compression interval,
+D Z_c=ρb(Db−b²/2)=ρb³/2−b F_p−b F_ν
+=ρb[−Q_c+P_c] in exact chord form. Q_c and P_c separated with actual Poisson data in independent full chord audit, without splitting existing primary D₃. Pressure sign flip affects each differently. The current trace computation reconstructs total axial intrinsic stock; individual physical chord terms are being retrieved, not inferred from scalar logs.
+
+## Actual accepted N48-half data
+At .43 F_p=−.01733926 feeds relative compression; at .44 F_p=.01784439 brakes it. At .44 critical pressure =12.93574700 = amplitude +13.28221425 + relative −.34646724. At .5615 F_p=.4174828232, pressure =3.82106585 = +17.68035827 −13.85929242, true radial +74.0120634, total S′77.7472250. b still increases although its growth falls, Db=1.14501374 at terminal. Intrinsic Z_c still increases: .6734916115 at .44 to .7431539851 at .5615; actual terminal D Z_c=.40766669, pressure −.52755552, direct ν−.00387028, remaining .5ρb³=.93909249. At .44→.5615 trapezoid signed integrals: pressure amplitude +1.89838733, relative −.75765589, hence net pressure +1.14073144; ν−.00790309; radial +6.70409075; total +7.83691910 vs actual ΔS +7.83656896 (defect +.00035013). Intrinsic compression stock: radial +.103178524, pressure −.033080938, ν−.000439896, total +.069657691 vs actual ΔZ_c=.069662374 (defect −.00000468). Sign crossing near .44 is true sampled relative pressure turn, not local pressure source sign turn. At common .44→.55 for all four independent baseline lanes, pressure relative ≈−.60833 to −.6083433, amplitude +1.696974 to +1.6971993, critical pressure +1.08863 to +1.08887, radial 5.87642 to 5.87765, net S increment ≈6.95777 to 6.95925. All agree on qualitative separation.
+
+These are analytic source identities evaluated on genuinely accepted numerical fields/particle trajectories. Numerical trapezoidal time sums explicitly compared with actual endpoint changes; not exact continuum time integrals. Native spectral prethreshold N128 .5615/.567; no underresolved continuation, no proved critical turnover. Full individual intrinsic chord variance/smear/pressure trace decomposition needs native field reconstruction. ¾D₃ unchanged; actual signed unweighted R_rem still open.
+
+## Why this does not charge a new universal brake
+For any compression episode D(ρ b_+²/2) exactly telescopes all intrinsic terms. The half b² cancellation in Db is not a free negative debit in the master's linear critical bS source. Critical radial growth is a product of chord amplitude, actual velocity difference and shrinking separation. Relative pressure can damp b or Z_c while increasing B through common amplitude; thus cannot substitute residual pressure work by compression response alone. Need a matched cumulative critical correlation including amplitude work, true pressure projections and radial boundary, through arbitrary episo des. No rotation declared dissipative.

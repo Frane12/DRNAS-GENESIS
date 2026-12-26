@@ -1,0 +1,46 @@
+name: DRNAS TG cross-solver comparison
+on:
+  push:
+    branches: [research/ns-low-band-debit01]
+    paths:
+      - '.github/workflows/drnas-tg-cross-comparison.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 matplotlib==3.10.8
+      - name: Fetch already-terminal solver artifacts, keep only diagnostics locally
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          mkdir -p inputs
+          for run in 51638993965 51639090874; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts?per_page=100" --jq '.artifacts[].name' | while IFS= read -r name; do
+              case "$name" in
+                pseudo-TG-N*-dt*|TG-MAC-N*-base|TG-MAC-N*-half)
+                  mkdir -p "inputs/$name"
+                  gh run download "$run" -R "$GITHUB_REPOSITORY" -n "$name" -D "inputs/$name"
+                  find "inputs/$name" -type f -name '*.npz' -delete
+                  ;;
+              esac
+            done
+          done
+      - name: Compare exact shared accepted sample times, never extrapolate
+        run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/tg_causal_verification/compare_tg_brake.py inputs comparison
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: TG-cross-solver-brake-comparison
+          path: comparison/
+          if-no-files-found: warn
+          retention-days: 30

@@ -1,0 +1,231 @@
+name: DRNAS N384 N512 adaptive extreme same-trajectory
+on:
+  push:
+    branches: [research/ns-low-band-debit01]
+    paths:
+      - 'research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/n320_parent_manifest.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: drnas-adaptive-384-512-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  anchor384:
+    name: Verify completed N320 artifact pair and choose earlier common field
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    outputs:
+      ready: ${{ steps.choose.outputs.ready }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Pin both exact N320 artifacts against repository manifest
+        id: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          python - <<'PY'
+          import json,subprocess,os,shutil
+          sizes=[]
+          p=json.load(open("research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/n320_parent_manifest.json"))
+          assert p["run_id"]==51639966885 and p["head_sha"]=="9eaf4470e7a0eec66019ca7fae4255862760b381"
+          for label in ("primary","half"):
+              v=p[label]
+              a=json.loads(subprocess.check_output(["gh","api",f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/artifacts/{v['id']}"]))
+              assert a["id"]==v["id"] and a["name"]==v["name"]==f"extreme-N320-{label}"
+              assert a["workflow_run"]["id"]==p["run_id"] and a["workflow_run"]["head_sha"]==p["head_sha"]
+              assert a["digest"]==v["digest"] and not a["expired"]
+              sizes.append(a["size_in_bytes"]);print(label,"pinned",a["id"],a["digest"])
+          assert shutil.disk_usage(".").free >= 2*sum(sizes)+2*1024**3, "resource guard: insufficient space to restore both parent artifacts"
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:
+              f.write(f"run={p['run_id']}\nprimary={p['primary']['name']}\nhalf={p['half']['name']}\n")
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ steps.source.outputs.primary }}
+          run-id: ${{ steps.source.outputs.run }}
+          github-token: ${{ github.token }}
+          path: primary
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ steps.source.outputs.half }}
+          run-id: ${{ steps.source.outputs.run }}
+          github-token: ${{ github.token }}
+          path: half
+      - name: Validate actual matching fields, SHA and overlap (no rerun)
+        id: choose
+        run: |
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/choose_anchor.py --primary primary --half half --n 320 --out shared \
+            --tail 0.00005 --overlap .0003
+          cp research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/n320_parent_manifest.json shared/source_artifacts.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: n384-handoff
+          path: shared
+          if-no-files-found: warn
+          compression-level: 1
+          retention-days: 30
+  continuation384:
+    name: Extreme N384 ${{ matrix.lane }}
+    needs: anchor384
+    if: needs.anchor384.outputs.ready == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 225
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - lane: primary
+            dt: '0.00002'
+            every: '15'
+            diag: '5'
+          - lane: half
+            dt: '0.00001'
+            every: '30'
+            diag: '10'
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Verify compact mapped full precision solver against predecessor
+        run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/verify_compact.py
+      - uses: actions/download-artifact@v4
+        with:
+          name: n384-handoff
+          path: input
+      - name: Continue same verified physical field with true paired steps
+        run: |
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/compact_evolve.py --anchor input/anchor.npz --out result --work mapped \
+            --n 384 --dt ${{ matrix.dt }} --duration .006 --every ${{ matrix.every }} --diag-every ${{ matrix.diag }} \
+            --gate .0001 --cfl .2 --workers 1 --wall-minutes 165
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: extreme-N384-${{ matrix.lane }}
+          path: |
+            result/
+            !result/*.tmp
+            !result/*.tmp.npz
+          if-no-files-found: warn
+          compression-level: 1
+          retention-days: 30
+  anchor512:
+    name: Conditional N512 handoff (actual verified N384 terminal evidence only)
+    needs: [anchor384,continuation384]
+    if: always() && needs.anchor384.outputs.ready == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    outputs:
+      ready: ${{ steps.choose.outputs.ready }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Preflight actual N384 artifact pair and disposable restore disk
+        id: disk
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json,os,subprocess,shutil
+          r=json.loads(subprocess.check_output(["gh","api",f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}/artifacts"]))
+          aa=[a for a in r["artifacts"] if a["name"] in ("extreme-N384-primary","extreme-N384-half") and not a["expired"]]
+          ready=len(aa)==2 and len({a["name"] for a in aa})==2 and shutil.disk_usage(".").free>=2*sum(a["size_in_bytes"] for a in aa)+2*1024**3
+          os.makedirs("shared512",exist_ok=True)
+          json.dump(dict(ready=ready,artifacts=aa,free_disk=shutil.disk_usage(".").free),open("shared512/actual_N384_artifacts.json","w"),indent=2)
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write(f"ready={'true' if ready else 'false'}\n")
+          PY
+      - uses: actions/download-artifact@v4
+        if: steps.disk.outputs.ready == 'true'
+        continue-on-error: true
+        with:
+          name: extreme-N384-primary
+          path: primary384
+      - uses: actions/download-artifact@v4
+        if: steps.disk.outputs.ready == 'true'
+        continue-on-error: true
+        with:
+          name: extreme-N384-half
+          path: half384
+      - name: Advance only after both N384 lanes reach target or actual tail gate
+        id: choose
+        run: |
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/choose_anchor.py --primary primary384 --half half384 --n 384 --out shared512 \
+            --tail .00005 --overlap .0001 --require-tail-or-target
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: n512-handoff
+          path: shared512
+          if-no-files-found: warn
+          compression-level: 1
+          retention-days: 30
+  continuation512:
+    name: Extreme N512 ${{ matrix.lane }}
+    needs: anchor512
+    if: needs.anchor512.outputs.ready == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 235
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - lane: primary
+            dt: '0.000015'
+            every: '20'
+            diag: '5'
+          - lane: half
+            dt: '0.0000075'
+            every: '40'
+            diag: '10'
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Verify compact mapped full precision solver against predecessor
+        run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/verify_compact.py
+      - uses: actions/download-artifact@v4
+        with:
+          name: n512-handoff
+          path: input
+      - name: Continue exact N384 accepted field under resource and physics guards
+        run: |
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/compact_evolve.py --anchor input/anchor.npz --out result --work mapped \
+            --n 512 --dt ${{ matrix.dt }} --duration .0045 --every ${{ matrix.every }} --diag-every ${{ matrix.diag }} \
+            --gate .0001 --cfl .2 --workers 1 --wall-minutes 170
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: extreme-N512-${{ matrix.lane }}
+          path: |
+            result/
+            !result/*.tmp
+            !result/*.tmp.npz
+          if-no-files-found: warn
+          compression-level: 1
+          retention-days: 30

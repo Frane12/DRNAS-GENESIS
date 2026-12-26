@@ -1,0 +1,56 @@
+name: DRNAS forced TG signed full-state audit
+on:
+  push:
+    branches: [research/ns-low-band-debit01]
+    paths: ['.github/workflows/drnas-forced-tg-full-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+env:
+  FFT_WORKERS: '2'
+  OMP_NUM_THREADS: '1'
+  OPENBLAS_NUM_THREADS: '1'
+  PYTHONUNBUFFERED: '1'
+jobs:
+  audit:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - n: 64
+            dt: '0.002'
+            id: 17814050488
+            sha: 32f0e375f4cb01af3f0661cd19eb2095d33ffca569d645a0cf2ebecbed780756
+          - n: 64
+            dt: '0.004'
+            id: 17814011351
+            sha: add24c604d3f2dcb2b03256de97944203aacb273d4831cb4c9aa09f805ec2c90
+          - n: 96
+            dt: '0.004'
+            id: 17813358880
+            sha: bd13d638d4942672a204dcfa24a2000bf83bc39299f54e00c38e191db0a7ec43
+    name: Audit true N${{ matrix.n }} dt${{ matrix.dt }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy scipy
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p input result
+          curl -fsSL --retry 4 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/${{ matrix.id }}/zip" -o source.zip
+          echo '${{ matrix.sha }}  source.zip' | sha256sum -c
+          unzip -q source.zip -d input
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/forced_tg_full_audit.py --smoke
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/forced_tg_full_audit.py --root input --out result
+      - uses: actions/upload-artifact@v4
+        with:
+          name: forced-full-audit-N${{ matrix.n }}-dt${{ matrix.dt }}
+          path: result
+          if-no-files-found: error

@@ -1,0 +1,73 @@
+name: DRNAS NEMESIS memory N96 half and N128 convergence
+on:
+  push:
+    branches: [research/ns-low-band-debit01]
+    paths:
+      - '.github/workflows/drnas-nemesis-memory-parity-N128-control.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  continuation:
+    name: NEMESIS verified parity N${{ matrix.n }} dt ${{ matrix.dt }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - {n: 96, dt: '0.00000625'}
+          - {n: 128, dt: '0.00000625'}
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Confirm exact prior verified handoff (no DNS rerun)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17806137452" > handoff-meta.json
+          python - <<'PY'
+          import json
+          x=json.load(open('handoff-meta.json'))
+          assert x['name']=='verified-parity-N48-handoff'
+          assert x['digest']=='sha256:367afe87823acd0f6100204f520b0fbf2e0ff8c05144f2caadee76d64bd94b70' and not x['expired']
+          assert x['workflow_run']['id']==51680223775 and x['workflow_run']['head_sha']=='9c626a089ba9f2aff7f6ac025d24b91801e179b5'
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-parity-N48-handoff
+          run-id: 51680223775
+          github-token: ${{ github.token }}
+          path: handoff
+      - name: Verify native checkpoint digest and continue at smaller step
+        run: |
+          set -eu
+          python - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          d=json.loads(Path('handoff/handoff.json').read_text())
+          assert d['t']==.0381 and d['field_H2_relative']<1e-6 and d['memory_H2_relative']<1e-6
+          assert hashlib.sha256(Path('handoff/accepted.npz').read_bytes()).hexdigest()==d['primary_sha256']
+          PY
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/nemesis_memory_stress.py --case parity --n ${{ matrix.n }} --dt ${{ matrix.dt }} --T .08 --nu .001 --gate .0001 --resume handoff/accepted.npz --prior handoff/terminal.json --out output
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nemesis-memory-parity-convergence-N${{ matrix.n }}-dt${{ matrix.dt }}
+          path: output/
+          if-no-files-found: warn
+          retention-days: 30

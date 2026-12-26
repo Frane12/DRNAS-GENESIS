@@ -1,0 +1,107 @@
+name: DRNAS N224 all remaining signed field audits
+on:
+  push:
+    branches: [research/ns-low-band-debit01]
+    paths:
+      - '.github/workflows/drnas-n224-all-remaining-signed.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lane: primary
+            batch: 0
+            native_id: 17788715475
+            prior_id: 17791083338
+            stock_id: 17788198789
+          - lane: primary
+            batch: 1
+            native_id: 17788715475
+            prior_id: 17791083338
+            stock_id: 17788198789
+          - lane: half
+            batch: 0
+            native_id: 17789431338
+            prior_id: 17789818596
+            stock_id: 17790255885
+          - lane: half
+            batch: 1
+            native_id: 17789431338
+            prior_id: 17789818596
+            stock_id: 17790255885
+    timeout-minutes: 100
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/tg_causal_verification/
+            /research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/pressure_square_audit.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Independent manufactured and dense tangent tests
+        run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/tg_causal_verification/archive_signed_test.py
+      - name: Check existing artifact identities
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LANE: ${{ matrix.lane }}
+          NATIVE_ID: ${{ matrix.native_id }}
+          PRIOR_ID: ${{ matrix.prior_id }}
+          STOCK_ID: ${{ matrix.stock_id }}
+        run: |
+          set -eu
+          check() {
+            local id=$1 name=$2 run=$3
+            local actual
+            actual=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id" --jq '[.name, (.workflow_run.id|tostring), (.expired|tostring)]|join(" ")')
+            test "$actual" = "$name $run false"
+          }
+          check "$NATIVE_ID" "n224-causal-$LANE" 51632873032
+          check "$PRIOR_ID" "archive-signed-source-$LANE" 51639775981
+          check "$STOCK_ID" "n224-accepted-audit-$LANE" 51637285352
+      - uses: actions/download-artifact@v4
+        with:
+          name: n224-causal-${{ matrix.lane }}
+          run-id: 51632873032
+          github-token: ${{ github.token }}
+          path: native
+      - uses: actions/download-artifact@v4
+        with:
+          name: archive-signed-source-${{ matrix.lane }}
+          run-id: 51639775981
+          github-token: ${{ github.token }}
+          path: prior
+      - uses: actions/download-artifact@v4
+        with:
+          name: n224-accepted-audit-${{ matrix.lane }}
+          run-id: 51637285352
+          github-token: ${{ github.token }}
+          path: stock
+      - name: Verify native and completed audit hashes, reconstruct only remaining selected fields
+        env:
+          LANE: ${{ matrix.lane }}
+          BATCH: ${{ matrix.batch }}
+          NATIVE_ID: ${{ matrix.native_id }}
+          PRIOR_ID: ${{ matrix.prior_id }}
+          STOCK_ID: ${{ matrix.stock_id }}
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+          MKL_NUM_THREADS: '1'
+        run: |
+          set -eu
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/tg_causal_verification/archive_n224_remaining_signed.py --native native --prior prior --stock stock --lane "$LANE" --batch "$BATCH" --native-artifact-id "$NATIVE_ID" --prior-artifact-id "$PRIOR_ID" --stock-artifact-id "$STOCK_ID" --out audit --workdir "$RUNNER_TEMP"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: n224-remaining-signed-${{ matrix.lane }}-${{ matrix.batch }}
+          path: audit/
+          if-no-files-found: warn
+          retention-days: 14

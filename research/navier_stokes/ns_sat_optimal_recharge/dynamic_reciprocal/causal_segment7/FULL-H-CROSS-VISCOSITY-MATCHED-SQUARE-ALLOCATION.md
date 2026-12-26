@@ -1,0 +1,27 @@
+# FULL-h CROSS VISCOSITY — exact matching exterior square allocation
+25 Dec 2026. **Actual full-h mixed-viscosity cross term closed on relative-amplitude high-M exterior sub-sector, preserving the original ¾D3 critical reserve.** Pressure and relative-cap complement remain open. No global proof.
+
+## Ownership first
+The original master (COUPLED-RESIDUAL-HISTORY… and CRITICAL-LOGARITHMIC-BRIDGE-ONE-GRADIENT-ALLOCATION) retains Q_exterior from the common-translation full h(u)=|u|u Hessian on the remaining exterior, excluding exactly already removed near/ring allocations. The soft cap/excess h_e decomposition has Q_cap+Q_ex−Q_full = L_cap+L_ex−L_full≥0, not extra usable reserve. Thus NEVER insert h_e Q_i as if it were the available full Q_i; the earlier candidate with h_e alone is not a valid debit. This amendment operates directly on the original full h, full L_i, full Γ_i and exactly matching full Q_i on the exclusive adverse exterior mask. Previous original inequalities remain available; the stronger alternative uses a replacement, not addition, of one physical square share.
+
+## Direct full-h bounds, relative cap chosen independently
+Keep w = f_B(B_e,C_j), B_e uses soft excess h_e and C_j=c_j(|U|²+|V|²), as in 15c40e04d7053d7a26dcd010c6fd1c62cb8b82a5. For high M=|U|+|V|≥8W, M>0, that proof gives w|d|²/M≤32 c_j/c_*, c_*=2−7/√13>0. This bound depends only on the actual pair; it applies also to the original full-h Hessian. K_n=(1/4)I+3nnᵀ. Use the actual full-h P=(Dh(U)+Dh(V))/2, C=Dh(U)−Dh(V), S=sym(K_n P), l=K_n C m_i, z=B_i+(1/2)S^-1 l. Full Dh eigenvalues at a point r,2r, so P eigenvalues [M/2,M]; Kantorovich yields S≥c_* M/8, S^-1 norm≤8/(c_* M). Full h has globally Lipschitz Dh with bound 3 (use 5 safely); D³h≤6/r on r>0 (use 32/r). All pure Γ and L estimates from the earlier proof hold with these stronger full-h bounds, for the matching actual full-h adverse sources; do not identify their soft component values.
+
+For |d|≥M/4, full Γ and L already bounded by the previous c_j endpoint gradient squares. For |d|≤M/4 expand full Γ into pure and true cross; pure terms and L bounded by the same conservative constants. Let c_i = (D²h_U+D²h_V)[m_i,·]^T K_n d, so Γ_cross=c_i·B_i=c_i·z−(1/2)c_i^T S^-1l. Q_i=2 z^T S z. Exact identity:
+(1/2)Q_i+Γ_cross = (z+(1/2)S^-1 c_i)^T S(z+(1/2)S^-1 c_i) − (1/4)c_i^T S^-1 c_i − (1/2)c_i^T S^-1 l.
+Set new nonnegative square Q_i^* to the first term. Bounds ||c_i||≤(65/2)|d||m_i||, ||l||≤(65/4)|d||m_i|| and inverse above give
+w |(1/4)c_i^T S^-1 c_i + (1/2)c_i^T S^-1 l| ≤ **135200 c_j/c_*² |m_i|²**.
+By integration of ∑|m_i|² at fixed y ≤Z, radial ∫χρ^-3≤4π log4, actual ν∫Z≤E0 and ∑c_j<∞, this is a uniform finite unweighted cumulative debit of known ordinary kinetic gradient action. Negative term not counted as lost energy; signed full cross is retained inside exact square. At degenerate endpoints use regularized maps or a.e.; M>0 ensures S inverse is defined on high sector. No assumption of gradients or speed bounded.
+
+## Actual master update with exact square bookkeeping
+Let θ be the exclusive old adverse full-h exterior mask where this source remains in R_mix and the matching Q_i is in Q_ext; also restrict high M, small chord. Set λ=θ w, 0≤λ≤1. Including the same original prefactor (ν c/3)χ_jρ^-3 and actual selectors in both Q and Γ, define
+Q_selected = ∑∫ prefactor λ Q_i,
+Q_star = ∑∫ prefactor λ Q_i^*,
+Q_ext,new=Q_ext−(1/2)Q_selected+Q_star ≥ (1/2) Q_ext.
+Equality for the substituted signed source is the exact identity above; one half of **that selected share** is relocated into Q_star and its explicit finite charge. Q_ext,new is not Q_ext+Q_star. On the other selectors (incl previously controlled weak/favorable sectors) the old Q remains untouched. For the new large-chord relative share no square is used at all. The use of ν∫Z to bound the explicit finite remainder does not create any new negative term: only its known integral appears on right.
+
+Consequently the alternative net inequality on each smooth R³ prefix is
+Ψ′ + (3/4)D3 + Q_ext,new + I_transfer ≤ C0 S_net + C_known + C_geom + C_rel,new + C_cross,new + R_final.
+All newly bounded RHS terms have uniform cumulative absolute upper cost from E0,ν and summable c_j / sqrt(R_j), c_j. R_final retains: (i) all previously unbounded scalar/aniso pressure projections and their signed correlations; (ii) old strong compression outside the proved relative-cap/excess share, including any original full-h components not already covered; (iii) adverse original full-h mixed-viscosity outside the high-M relative w share, including low-M if not already covered; (iv) original unresolved boundary correlations. The previously isolated Γ_cross on the high-M w small-chord share is completely closed by the new square. Earlier raw relative cap telescope pressure correction (f_C DC full pressure and curvature) was not used here; this is direct full-h completed-square insertion only. The original ¾D3 untouched; no finite D3 hypothesis. The uniform prefix of remaining R_final still required for actual R³ continuation, not a renaming or claimed solution.
+
+Independent Q ownership verified by pressure witness; exact rational regression 512 checks on arbitrary diagonal SPD S, l,c,z and exclusive masks verifies completion, positivity, and at least half matching Q retained. Algebra for general SPD identical by expansion. Separate original energy and error bilances unchanged.

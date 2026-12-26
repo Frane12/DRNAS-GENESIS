@@ -1,0 +1,50 @@
+name: TG causal verification MAC independent
+on:
+  push:
+    branches:
+      - research/ns-low-band-debit01
+    paths:
+      - '.github/workflows/tg-causal-mac-verification.yml'
+      - 'research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/tg_causal_verification/tg_mac.py'
+jobs:
+  mac:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        n: [32, 48, 64, 96]
+        step:
+          - {name: base, dt: '0.004'}
+          - {name: half, dt: '0.002'}
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install numerics
+        run: python -m pip install numpy scipy
+      - name: Independent MAC smoke
+        run: |
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/tg_causal_verification/tg_mac.py --n 8 --dt .004 --T .02 --out smoke --diag-dt .008 --field-dt .02
+      - name: Run full TG
+        shell: bash
+        run: |
+          mkdir -p result
+          python -u research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/tg_causal_verification/tg_mac.py --n ${{ matrix.n }} --dt ${{ matrix.step.dt }} --T 8 --out result --workers 2 --diag-dt .02 --field-dt .5 2>&1 | tee result.log
+      - name: Upload all accepted fields and diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: TG-MAC-N${{ matrix.n }}-${{ matrix.step.name }}
+          path: |
+            result/
+            result.log
+            smoke/
+          if-no-files-found: warn
+          retention-days: 30

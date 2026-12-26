@@ -1,0 +1,11 @@
+# Degree7 adaptive carry and full signed sextic constituent interval extension
+25 Dec 2026. Independent exact coefficient and all-mode residual inputs at 099a82b6858b521d728dacbedd54dbc6f3b355ca. Use same analytic norm, actual moment exponential bounds, adaptive radius and inherited errors as prior verified 740ee7e... and 3127d68... . No new physical initial datum. Degree7 direct verifier includes exact (r,r_t) and true H″ correction through derivative norms 6, same proof independent replay da90bbf4edac1c50e208008733299997fa88ffd1. All numbers are signed interval tests, not merely numerical trajectories.
+
+Degree7 independent whole-prefix radius choices:
+σ0=.7: 57 accepted slabs to .0285, H>0 through .0275, H′>0 through .0235, direct H″<0 through .0095.
+σ0=.8: 60 slabs to .030, H>0 through .0285, H′>0 through .023, direct H″<0 through .007.
+σ0=.9: 62 slabs to .031, H>0 through .029, H′>0 through .0215, direct H″<0 through .0045.
+Independent tighter early direct replay σ0=.4/.5 gives H″<0 through .0125. Combine only by uniqueness of the same actual initial solution, no resetting error. Larger radius trades residual weighting vs radius lifetime; cannot extrapolate to later events .35772,.38119. Decimal preview of interval bound is not a physical event.
+
+Full exact signed degree6 H′ polynomials all n0..24 now available (previous low tails were bounded, not dropped). Using σ0=.5 and 46 half-millisecond slabs to .023 with inherited error and full polynomials, certified net H′>0 through .023, H″<0 and strict aniso contribution dominance over all positive contributors through .0125. Signs of individual derivatives are certified separately (stretch′ >0 through .014, iso′>0 through .0185, aniso′<0 through .0175; lack of certificate later is NOT a sign change). σ0=.6 comparison and exact derivative residual all recorded. No assumption of later reversal or global regularity. Physical remainder unchanged.
+Independent actual pressure norm W=||K^0||₂² and tensor norm V=||(ω⊗ω)^0||₂² certificates cf0525f375599cba1cf4477eaf1bccb3301a767a and 22017d82226dc07be5ee9d46813a42269fe1bfff. Through .012 W decreases and bounded Hilbert geometry correlation c=−Π/√(WV)∈[−1,1] has c′>0.11 even after removing both amplitudes. This is normalized tensor alignment, not pure pointwise eigenangle. Earlier strict unnormalized pressure Π′<0 still valid.

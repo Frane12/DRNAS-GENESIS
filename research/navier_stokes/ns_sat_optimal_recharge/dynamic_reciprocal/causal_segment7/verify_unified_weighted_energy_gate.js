@@ -1,0 +1,7 @@
+// Exact rational identity for joint mask, source and cost slack.
+const gcd=(a,b)=>{a=a<0n?-a:a;b=b<0n?-b:b;while(b)[a,b]=[b,a%b];return a||1n};
+const q=(a,b=1n)=>{a=BigInt(a);b=BigInt(b);if(b<0n){a=-a;b=-b;}let d=gcd(a,b);return[a/d,b/d]};
+const plus=(...v)=>v.reduce((x,y)=>q(x[0]*y[1]+y[0]*x[1],x[1]*y[1]),q(0)),neg=x=>q(-x[0],x[1]),sub=(a,b)=>plus(a,neg(b)),mul=(...v)=>v.reduce((x,y)=>q(x[0]*y[0],x[1]*y[1]),q(1)),div=(a,b)=>q(a[0]*b[1],a[1]*b[0]),sq=a=>mul(a,a),eq=(a,b)=>a[0]===b[0]&&a[1]===b[1];
+let seed=2626n;const R=()=>{seed=seed*48271n%2147483647n;return 1n+seed%100n};let count=0;for(let i=0;i<4096;i++){let E=q(R()),Z=q(R()),c=div(Z,mul(q(2),E)),d=q(R(),R()),m=plus(c,d),A=mul(m,Z),V=q(R(),R()),B=mul(A,plus(m,V)),P=q(R()-50n),GA=q(R()-50n),nu=q(R(),R()),M=q(R()+100n),Mp=q(R()),Ep=neg(mul(nu,Z)),Ap=mul(q(2),sub(GA,mul(nu,B))),CN=sub(div(GA,A),div(P,Z)),JE=plus(mul(A,V),mul(Z,sq(d))),gap=sub(sub(div(B,A),c),div(JE,A));if(!eq(gap,div(mul(c,d),m))||gap[0]<0n)throw Error("cost slack");let lhs=plus(div(Ap,A),neg(div(Ep,E)),neg(div(Mp,M))),rhs=plus(mul(q(2),plus(CN,div(P,Z))),neg(mul(q(2),nu,plus(V,d))),neg(div(Mp,M)));if(!eq(lhs,rhs))throw Error("joint log");count++;}
+if(!eq(mul(q(27,4),q(64,27)),q(16)))throw Error("constant");
+console.log(JSON.stringify({count,passed:true,scope:"Exact finite algebra only; no global NS proof"},null,2));

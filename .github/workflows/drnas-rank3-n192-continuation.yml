@@ -1,0 +1,81 @@
+name: DRNAS NS rank3 N192 exact artifact continuation
+on:
+  push:
+    branches: [research/ns-low-band-debit01]
+    paths:
+      - '.github/workflows/drnas-rank3-n192-continuation.yml'
+  workflow_dispatch:
+    inputs:
+      lanes:
+        description: Both viscosities, primary and matched half-step control
+        type: choice
+        options: [all, primary, half]
+        default: all
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: drnas-rank3-n192-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  continuation:
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - lane: low-primary
+            artifact: 17755858329
+            tier: primary
+          - lane: visc-primary
+            artifact: 17755538869
+            tier: primary
+          - lane: low-half
+            artifact: 17755867749
+            tier: half
+          - lane: visc-half
+            artifact: 17756418944
+            tier: half
+    timeout-minutes: 145
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout exact branch
+        if: github.event_name == 'push' || inputs.lanes == 'all' || inputs.lanes == matrix.tier
+        uses: actions/checkout@v4
+      - name: Python
+        if: github.event_name == 'push' || inputs.lanes == 'all' || inputs.lanes == matrix.tier
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Numerical dependencies
+        if: github.event_name == 'push' || inputs.lanes == 'all' || inputs.lanes == matrix.tier
+        run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Download exact prior-run artifact ZIP
+        if: github.event_name == 'push' || inputs.lanes == 'all' || inputs.lanes == matrix.tier
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ matrix.artifact }}
+        run: |
+          set -eu
+          curl --fail --location --retry 2 --silent --show-error \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H 'Accept: application/vnd.github+json' \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID/zip" \
+            --output source.zip
+      - name: Verify entire archive and gated refinement of accepted checkpoint
+        if: github.event_name == 'push' || inputs.lanes == 'all' || inputs.lanes == matrix.tier
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          LANE: ${{ matrix.lane }}
+        run: |
+          python research/navier_stokes/ns_long_brake_capture/continue_rank3_n192.py --lane "$LANE" --zip source.zip --budget-minutes 125
+      - name: Archive verified prefix, stop and checkpoint
+        if: always() && (github.event_name == 'push' || inputs.lanes == 'all' || inputs.lanes == matrix.tier)
+        uses: actions/upload-artifact@v4
+        with:
+          name: rank3-N192-${{ matrix.lane }}
+          path: |
+            n192_artifacts/
+            !n192_artifacts/**/*_tmp.npz
+          if-no-files-found: warn
+          retention-days: 30

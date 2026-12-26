@@ -1,0 +1,50 @@
+name: DRNAS NEMESIS exact nonlinear-memory stress
+on:
+  push:
+    branches: [research/ns-low-band-debit01]
+    paths:
+      - '.github/workflows/drnas-nemesis-nonlinear-memory-stress.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  nemesis:
+    name: NEMESIS ${{ matrix.case }} N${{ matrix.n }} dt ${{ matrix.dt }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - {case: parity, n: 32, dt: '0.0001'}
+          - {case: parity, n: 48, dt: '0.0001'}
+          - {case: parity, n: 48, dt: '0.00005'}
+          - {case: perturbed, n: 32, dt: '0.0001'}
+          - {case: perturbed, n: 48, dt: '0.0001'}
+          - {case: perturbed, n: 48, dt: '0.00005'}
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Exact rational seed verification and full projected NS
+        run: |
+          set -eu
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/nemesis_memory_stress.py --case ${{ matrix.case }} --n ${{ matrix.n }} --dt ${{ matrix.dt }} --T .08 --nu .001 --gate .0001 --out output
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nemesis-memory-${{ matrix.case }}-N${{ matrix.n }}-dt${{ matrix.dt }}
+          path: output/
+          if-no-files-found: warn
+          retention-days: 30

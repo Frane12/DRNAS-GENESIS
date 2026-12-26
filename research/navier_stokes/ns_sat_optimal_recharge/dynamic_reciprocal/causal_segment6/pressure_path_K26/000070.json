@@ -1,0 +1,100 @@
+{
+  "path": "reciprocal_dynamic/causal_segment6/N160/state_000070.npz",
+  "sourceN": 160,
+  "grid": 160,
+  "cut": 26,
+  "eps": 0.1348250064,
+  "delta": 0.1348250064,
+  "nu": 1e-08,
+  "E": 50.0042803228736,
+  "Z_full": 2499.9535538258897,
+  "H": 22877.751157480947,
+  "D": 0.001266378137226216,
+  "Dretained": 0.9925795065326407,
+  "Zretained": 0.9995374428915826,
+  "positive_stock": 460.2341893893915,
+  "stock_min": 168.912074600525,
+  "Rdot": 4940.464023934642,
+  "normalized_stock": 7.364020652156792e-05,
+  "normalized_Rdot": -0.0019051021759563126,
+  "Jprime": 0.03349892291499199,
+  "raw_terms": {
+    "axial_cubic": -735.7665088731521,
+    "plane_strain": 4162.771377586615,
+    "axial_anisotropic_pressure": 179.96504102202073,
+    "material_pressure": 1333.494353597762,
+    "viscosity": -0.00023810711851965672,
+    "visc_pressure_orientation": -1.291486862001279e-06
+  },
+  "pressure_l2": {
+    "qnorm2": 346178.92384290276,
+    "Knorm2": 230785.94922860182,
+    "norm_identity_residual": 0.0,
+    "material_half_dot": -11566.75507842101,
+    "direct_half_dot": -11566.755078421033,
+    "transport_commutator_residual": 2.1827872842550278e-11,
+    "gradient_norm2": 6253387.967249864
+  },
+  "pressure_source_audit": null,
+  "pressure_split": {
+    "parallel_stock": -0.4963277948222594,
+    "norm_stock": 189.23952656251524,
+    "parallel_material": 1339.6295306133502,
+    "norm_material": -6.1351770155883045,
+    "orientation": -501.9237209253037,
+    "parallel_cutoff": 0.0,
+    "norm_cutoff": 0.0
+  },
+  "component_stocks": {
+    "axial": 44.94549513876931,
+    "transverse": 18.216032664105047,
+    "vorticity": 208.3294628188241,
+    "pressure": 188.743198767693
+  },
+  "component_derivatives": {
+    "axial": 136.07156745607364,
+    "transverse": 159.86329755928477,
+    "vorticity": 3812.958526246824,
+    "pressure": 831.5706326724584
+  },
+  "component_sources": {
+    "axial": {
+      "cubic": -735.7665088731521,
+      "plane": 4162.771377586615,
+      "axial_pressure": 179.96504102202073,
+      "from_transverse": 342.06041241860544,
+      "to_vorticity": -3812.958737309847,
+      "viscosity": -1.7388169106568098e-05,
+      "cutoff": 0.0
+    },
+    "transverse": {
+      "to_axial": -342.06041241860544,
+      "to_pressure": 501.92371963381675,
+      "viscosity": -9.655926542052649e-06,
+      "cutoff": 0.0
+    },
+    "vorticity": {
+      "from_axial": 3812.958737309847,
+      "viscosity": -0.00021106302287103595,
+      "cutoff": 0.0
+    },
+    "pressure": {
+      "material_pressure": 1333.494353597762,
+      "from_transverse": -501.92371963381675,
+      "visc_pressure_orientation": -1.291486862001279e-06,
+      "cutoff": 0.0
+    }
+  },
+  "component_residuals": {
+    "axial": 7.389644451905042e-13,
+    "transverse": 0.0,
+    "vorticity": 0.0,
+    "pressure": 0.0
+  },
+  "component_sum_residual": -9.094947017729282e-13,
+  "cutoff": 0.0,
+  "exact_local_residual_weighted_max": 2.9103830456733704e-11,
+  "joint_integral_residual": 0.0,
+  "pressure_t_source_mean": 3.2173375075217333e-14,
+  "active_fraction": 1.0
+}

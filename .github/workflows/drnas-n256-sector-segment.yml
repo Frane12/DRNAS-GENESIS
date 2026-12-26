@@ -1,0 +1,98 @@
+name: DRNAS N256 eligible checkpoint and sector readout
+on:
+  workflow_call:
+    inputs:
+      source_run:
+        type: string
+        required: true
+      source_artifact:
+        type: string
+        required: true
+      segment:
+        type: string
+        required: true
+      target:
+        type: string
+        required: true
+    outputs:
+      continue:
+        value: ${{ jobs.integrate.outputs.continue }}
+permissions:
+  contents: read
+  actions: read
+jobs:
+  integrate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    outputs:
+      continue: ${{ steps.audit.outputs.continue }}
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      SEGMENT: ${{ inputs.segment }}
+      TARGET: ${{ inputs.target }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: research/navier_stokes/n256_sector_continuation
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.source_artifact }}
+          run-id: ${{ inputs.source_run }}
+          github-token: ${{ github.token }}
+          path: research/navier_stokes/n256_sector_continuation/source
+      - name: Verify source hashes, memory and identical RK4 RHS
+        run: |
+          set -euo pipefail
+          mkdir -p run-artifact
+          (cd source && sha256sum -c SHA256SUMS) | tee run-artifact/source-verify.log
+          { free -h; nproc; cat /sys/fs/cgroup/memory.max 2>/dev/null || true; python --version; git rev-parse HEAD; } > run-artifact/environment.txt
+          test "$(awk '/MemAvailable/ {print $2}' /proc/meminfo)" -ge 12500000
+          if test -f /sys/fs/cgroup/memory.max; then
+            lim="$(cat /sys/fs/cgroup/memory.max)"
+            test "$lim" = max || test "$lim" -ge 13958643712
+          fi
+          (cd ../geometric_transition192 && bash stage.sh)
+          cp -r ../geometric_transition192/staged .
+          cp run256.py sector.py test_sector.py staged/
+          python -m pip install numpy==2.3.5 scipy==1.17.0
+          python ../n192_continuation/continuation.py patch staged
+          python staged/test_stream.py | tee run-artifact/equivalence.log
+          python staged/test_sector.py | tee run-artifact/sector-regression.log
+          python checkpoint.py prepare source resume.npz --segment "$SEGMENT" --target "$TARGET" | tee run-artifact/parent.json
+          sha256sum staged/*.py >> run-artifact/environment.txt
+      - name: Same trajectory, strict per-step tail gate, 150 minute segment
+        run: |
+          set +e
+          timeout --signal=INT --kill-after=60s 150m /usr/bin/time -v python -u staged/run256.py \
+            --n 256 --K 84 --T "$TARGET" --factor .5 --workers 2 --checkpoint-every 20 \
+            --resume-state resume.npz --parent run-artifact/parent.json --out run-artifact/lane \
+            > run-artifact/solver.stdout.log 2> run-artifact/solver.stderr.log
+          rc=$?
+          echo "$rc" > run-artifact/solver.exit
+          test "$rc" = 0 || test "$rc" = 124
+      - name: Verify eligible signed sector evidence and next anchor
+        id: audit
+        if: always()
+        run: |
+          mkdir -p run-artifact
+          python checkpoint.py audit run-artifact --target "$TARGET" --segment "$SEGMENT"
+      - name: Hash all complete evidence
+        if: always()
+        run: |
+          cd run-artifact
+          find . -type f ! -name SHA256SUMS ! -name '*.tmp' -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: drnas-n256-sector-segment-${{ inputs.segment }}
+          path: |
+            research/navier_stokes/n256_sector_continuation/run-artifact/**
+            !research/navier_stokes/n256_sector_continuation/run-artifact/**/*.tmp
+          if-no-files-found: warn
+          retention-days: 30

@@ -1,0 +1,49 @@
+name: DRNAS TG causal verification (pseudospectral)
+on:
+  push:
+    branches:
+      - research/ns-low-band-debit01
+    paths:
+      - '.github/workflows/drnas-tg-causal-pseudo.yml'
+      - 'research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/tg_causal_verification/pseudo_tg.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pseudospectral:
+    name: TG N${{ matrix.n }} dt${{ matrix.dt }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        n: [32,48,64,96]
+        dt: ['0.004','0.002']
+    env:
+      FFT_WORKERS: '2'
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Dependencies
+        run: python -m pip install numpy scipy
+      - name: Verify initial invariants and exact tangent algebra
+        run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/tg_causal_verification/pseudo_tg.py --n 16 --dt .004 --T .04 --out unused --smoke
+      - name: Evolve unforced Taylor-Green field
+        run: |
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/tg_causal_verification/pseudo_tg.py \
+            --n ${{ matrix.n }} --dt ${{ matrix.dt }} --nu .01 --T 8 --diag .02 --snap .5 \
+            --tail 1e-4 --cfl .45 --out result
+      - name: Upload accepted state / ledger
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pseudo-TG-N${{ matrix.n }}-dt${{ matrix.dt }}
+          path: result
+          if-no-files-found: warn
+          retention-days: 30

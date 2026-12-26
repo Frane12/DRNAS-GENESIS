@@ -1,0 +1,3 @@
+// Rational gate regression: L=(p²+q²)/(pq), roots for sqrt(h) p/q,q/p.
+let seed=1123n;const R=()=>{seed=seed*48271n%2147483647n;return 1n+seed%100n};let count=0,inside=0,outside=0,equal=0;for(let i=0;i<4096;i++){let p=R(),q=R(),a=R(),b=R();if(i%7===0){a=p;b=q;}if(p>q)[p,q]=[q,p];let test=(p*q)*(a*a+b*b)-(p*p+q*q)*a*b;let root=(a*q-p*b)*(a*p-q*b);if(test!==root)throw Error("factorization");let gate=(test>=0n), interval=(a*q<=p*b||a*p>=q*b);if(gate!==interval)throw Error("roots");if(test===0n)equal++;else if(gate)outside++;else inside++;count++;}
+console.log(JSON.stringify({count,inside,outside,equal,passed:true,scope:"Exact rational algebra regression only"},null,2));
