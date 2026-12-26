@@ -1,0 +1,1 @@
+Read-only actual accepted dense histories .08595 to .08685 with all independent time/space controls and earlier sparse complete moment samples. Exact native H=A/Z³ and log D, split four signed terms; native D′ eight signed terms on four verified saved tangent anchors including new .08685 terminal, two-scale quadratic identity. Dense D′ secants distinct. No new evolution.
