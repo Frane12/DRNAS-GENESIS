@@ -1,0 +1,57 @@
+name: DRNAS DRAGON-EYE01 - reproducibility smoke
+on:
+  pull_request:
+    paths:
+      - 'research/dragon-eye01/**'
+      - '.github/workflows/drnas-dragon-eye01.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0 matplotlib==3.10.8
+      - name: Verify fixed evidence archive hashes and unpack
+        run: |
+          cd research/dragon-eye01
+          sha256sum -c SHA256SUMS
+          unzip -q DRAGON-EYE01-data-and-model.zip -d replay
+          cd replay
+          python - <<'PY'
+          import hashlib,json,pathlib
+          p=pathlib.Path('.')
+          m=json.loads((p/'MANIFEST.sha256.json').read_text())
+          for name,digest in m.items():
+              assert hashlib.sha256((p/name).read_bytes()).hexdigest()==digest,name
+          print('verified',len(m),'manifest entries')
+          PY
+      - name: Check conservation, pressure projection, bounded transport and profile interpolation
+        run: |
+          cd research/dragon-eye01/replay/model
+          python -m unittest -v test_model.py test_model_v3.py test_model_v4.py test_pjevac2015.py
+          python boussinesq_v4.py --n 8 --nz 16 --dt .15 --end 2 --sample .5 --J-window 1 --out smoke
+          python - <<'PY'
+          import json,math
+          x=json.load(open('smoke/summary.json'))
+          assert x['max_div_s']<1e-10
+          assert x['T_maximum_defect']<1e-9
+          for name in ('S','O2','sulfur'):
+              assert x[name+'_minimum_defect']<1e-9
+          print('smoke: divergence and scalar bounds checked; not physical event validation')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dragon-eye01-smoke
+          path: research/dragon-eye01/replay/model/smoke/
