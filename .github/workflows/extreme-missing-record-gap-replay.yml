@@ -1,0 +1,26 @@
+name: Replay actual missing extreme record gap .0384 to .045
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/replay_missing_record_gap.py']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy
+      - run: |
+          cd research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/
+          test "$(git hash-object segment3/N96_dt0.0001.npz)" = fa1e9d5868fe752d427432ca2199c1395175e5e0
+          OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u replay_missing_record_gap.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: extreme-missing-record-gap-replay
+          path: research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/missing_record_gap_replay.json
