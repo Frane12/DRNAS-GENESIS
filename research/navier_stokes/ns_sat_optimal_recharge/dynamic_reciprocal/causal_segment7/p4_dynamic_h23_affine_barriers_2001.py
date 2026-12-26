@@ -98,7 +98,7 @@ for k,row in enumerate(chain['rows']):
     out.append(result)
 assert len(out)==2001
 prior=json.load(open(sys.argv[4]));assert len(prior['rows'])==1975 and enc(out[:1975])==prior['rows']
-assert enc([out[1974]['postY'],out[1916]['postW']])==prior['terminal']
+assert enc([out[1974]['postY'],out[1974]['postW']])==prior['terminal']
 print('DYNAMIC_AFFINE_PREFIX_EXACT_PASS',1975,len(out),flush=True)
 print('DYNAMIC_H23_FINAL',len(out),float(Yprev),float(Wprev),'finite steps',sum(r['methodY']=='finite_time' for r in out),sum(r['methodW']=='finite_time' for r in out),flush=True)
 json.dump(enc(dict(scope='same periodic P4 error tube; exact affine supersolutions; no R3 claim',checkpoint_payload=payload,chain_terminal=chain['terminal_hash'],rows=out,terminal=[Yprev,Wprev])),
