@@ -1,0 +1,86 @@
+name: DRNAS CAPTURE-GEOMETRY02 refinement and archive replay
+on:
+  pull_request:
+    paths:
+      - 'research/navier_stokes/teorija_polja/geometry02/geometry02.py'
+      - '.github/workflows/drnas-capture-geometry02.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+env:
+  CODE_DIR: research/navier_stokes/teorija_polja/geometry02
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '2'
+  MKL_NUM_THREADS: '1'
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - tag: 192-double
+            id: '16605199894'
+            digest: '05a310b69f19c8d535ebc8d1625de9fc2a11a33e6b499879b067ae406ada1b83'
+          - tag: 256-single
+            id: '16608080453'
+            digest: 'a29c0221a3d158539ca4e740e29289798a803fa9c5816996c6c40c1221544cf0'
+          - tag: 256-double
+            id: '16609827408'
+            digest: '28a6a48b54d8f469d9f2267354001e434e97949cee5907145ee17b087667c8c6'
+          - tag: 256-double-extended
+            id: '16616916162'
+            digest: 'cfac5578754baa1f01799294f9fc3263f65b04b3221b79b88c9a6690c48fa9b6'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - run: python "$CODE_DIR/geometry02.py" --selftest
+      - name: Fetch and verify archived checkpoint (no DNS)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ matrix.id }}
+          DIGEST: ${{ matrix.digest }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID/zip" > archive.zip
+          echo "$DIGEST  archive.zip" | sha256sum --check
+          unzip -q archive.zip checkpoint.npz initial.npz trace.json -d archive
+      - name: Evaluate geometry of the saved field only
+        run: python -u "$CODE_DIR/geometry02.py" --snapshot archive --out replay/geometry02_report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: geometry02-replay-${{ matrix.tag }}
+          path: replay/
+          if-no-files-found: warn
+  refine:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [128, 192]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - run: free -h && nproc && df -h .
+      - name: Matched initial field, unforced NS, geometry time series
+        run: python -u "$CODE_DIR/geometry02.py" --n ${{ matrix.n }} --minutes 310 --out geometry-out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: geometry02-random-N${{ matrix.n }}
+          path: geometry-out/
+          if-no-files-found: warn
+          compression-level: 0

@@ -1,0 +1,50 @@
+from fractions import Fraction as Q
+from copy import deepcopy
+from collections import defaultdict
+import json,sys
+import irs22_continuous_bridge as b
+h=b.h;ns=b.ns
+scale=Q(sys.argv[1])
+tasks=json.loads((b.ROOT/"research/challenges/DRNAS_IRS_18_ADAPTIVE_SPECTRUM.json").read_text())["task"]["tasks"]
+task=deepcopy(tasks[0])
+for mode in task["modes"]:
+    mode["amplitude"]=[str(Q(v)*scale) for v in mode["amplitude"]]
+_,_,w=ns.parse(task)
+state=ns.initial(w)
+def budget(state):
+    field={(k,ns.dot(k,k),0,p):v for (k,p),v in state.items()}
+    rhs=ns.initial(ns.nonlinear(field,field))
+    shells=defaultdict(lambda:[Q(0)]*5)
+    for (k,p),v in state.items():
+        k2=ns.dot(k,k)
+        j=max(abs(x) for x in k).bit_length()-1
+        e=ns.dot(v,v)/2
+        tr=ns.dot(v,rhs.get((k,p),ns.ZERO))
+        d=2*k2*e
+        for i,x in enumerate((e,tr,d,k2*tr,k2*d)):
+            shells[j][i]+=x
+    assert sum(v[1] for v in shells.values())==0
+    flux=Q(0);rows=[]
+    for j,v in sorted(shells.items()):
+        flux-=v[1]
+        rows.append(dict(shell=j,E=str(v[0]),T=str(v[1]),D=str(v[2]),Z_rate=str(v[3]-v[4]),flux_out=str(flux)))
+    assert flux==0
+    P=sum(v[3] for v in shells.values());D=sum(v[4] for v in shells.values())
+    return dict(shells=rows,P=str(P),D=str(D),Z_rate=str(P-D),instantaneous_viscous_dominance=P<=D)
+rows=[]
+for i in range(129):
+    rows.append(dict(t=str(Q(i,256)),**budget(state)))
+    if i<128:
+        ref,defect=h.renewal_recipe(state,4,32)
+        state,jump=h.renewal_endpoint(ref,Q(1,256),32)
+crossings=[dict(t_left=rows[i-1]["t"],t_right=rows[i]["t"],direction="capture" if rows[i]["instantaneous_viscous_dominance"] else "escape") for i in range(1,len(rows)) if rows[i]["instantaneous_viscous_dominance"]!=rows[i-1]["instantaneous_viscous_dominance"]]
+# Trapezoidal signed integrals are diagnostics, not validated quadrature.
+net=Q(0);pos=Q(0);neg=Q(0)
+for a,c in zip(rows,rows[1:]):
+    x,y=Q(a["Z_rate"]),Q(c["Z_rate"])
+    dt=Q(c["t"])-Q(a["t"])
+    net+=dt*(x+y)/2
+    pos+=dt*(max(x,0)+max(y,0))/2
+    neg+=dt*(max(-x,0)+max(-y,0))/2
+assert net==pos-neg
+print(json.dumps(dict(status="REFERENCE_CAPTURE_DIAGNOSTIC",scale=str(scale),crossings=crossings,net=float(net),positive=float(pos),negative=float(neg),rows=rows,scope="Rounded reference snapshots; crossing brackets are sample sign changes only; trapezoid diagnostics not certified; no permanent capture claim")),flush=True)

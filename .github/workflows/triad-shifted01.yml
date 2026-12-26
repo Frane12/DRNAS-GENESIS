@@ -1,0 +1,24 @@
+name: DRNAS TRIAD-SHIFTED01
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'research/challenges/triad_shifted01.py'
+      - '.github/workflows/triad-shifted01.yml'
+permissions:
+  contents: read
+jobs:
+  shifted:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        N: [8,16,32]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -o pipefail
+          python3 research/challenges/triad_shifted01.py "${{ matrix.N }}" | tee shifted.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shifted-${{ matrix.N }}
+          path: shifted.json

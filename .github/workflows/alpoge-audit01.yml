@@ -1,0 +1,24 @@
+name: DRNAS ALPOGE-AUDIT01
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'research/challenges/alpoge_audit01.py'
+      - '.github/workflows/alpoge-audit01.yml'
+permissions:
+  contents: read
+jobs:
+  scaling-audit:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          set -o pipefail
+          python research/challenges/alpoge_audit01.py | tee audit.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: alpoge-scaling-audit
+          path: audit.json

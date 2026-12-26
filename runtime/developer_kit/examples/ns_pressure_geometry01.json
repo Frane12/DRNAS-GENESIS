@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0",
+  "action": "execute",
+  "user_message": "PRESSURE-GEOMETRY01: provjeri potpisani budžet i otvorenu R3 obvezu.",
+  "summary": "Odvoji egzaktne identitete od nedokazane vremenske ograde.",
+  "assumptions": [
+    "Glatko neforsirano R3 rješenje, Z>0. J=integral (Z'_+)^2/Z^3, h=Z'_+/Z^2, A=integral preko Z'>0 od Z''/Z^2. Egzaktno 2J=A+h0-hT. J,h0,hT nenegativni. C je hipotetska ograda A, ne dokazana činjenica."
+  ],
+  "task": {
+    "kind": "research_campaign",
+    "objective": "Provjeriti uvjetnu ogradu J i identificirati nedostajući potpisani tlak-geometrija-viskoznost budžet.",
+    "premises": [
+      {
+        "a": {
+          "J": 2,
+          "A": -1,
+          "h0": -1,
+          "hT": 1
+        },
+        "sense": "=",
+        "b": 0
+      },
+      {
+        "a": {
+          "J": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "h0": -1
+        },
+        "sense": "<=",
+        "b": 0
+      },
+      {
+        "a": {
+          "hT": -1
+        },
+        "sense": "<=",
+        "b": 0
+      }
+    ],
+    "obligations": [
+      {
+        "id": "unconditional_budget",
+        "after": {},
+        "conclusion": {
+          "a": {
+            "J": 2,
+            "h0": -1
+          },
+          "sense": "<=",
+          "b": 0
+        }
+      },
+      {
+        "id": "exact_upper_relation",
+        "after": {},
+        "conclusion": {
+          "a": {
+            "J": 2,
+            "A": -1,
+            "h0": -1
+          },
+          "sense": "<=",
+          "b": 0
+        }
+      },
+      {
+        "id": "pressure_geometry_R3",
+        "after": {
+          "exact_upper_relation": "IMPLICATION_PROVED"
+        },
+        "question": "Iz pune dinamike dokaži uniformnu gornju ogradu A=integral_{Z'>0} Z''/Z^2. Razdvoji izotropni tlak -M4/6, anizotropni Hessijan, evoluciju L=S-3alpha/2(xi tensor xi-I/3), viskozne članove i -D'. Lokalni afini primjer nije konačnoenergetski. Ne pretpostavljaj predznak Q_perp niti ogradu J. Provjeri postojeće CORE/NEMESIS/GENESIS/CAPTURE/YOYO rezultate prije novih simulacija; numerika nije dokaz."
+      }
+    ]
+  }
+}

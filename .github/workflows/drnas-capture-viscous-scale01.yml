@@ -1,0 +1,43 @@
+name: DRNAS CAPTURE-VISCOUS-SCALE01
+on:
+  pull_request:
+    paths:
+      - 'research/navier_stokes/teorija_polja/viscous_scale01/**'
+      - '.github/workflows/drnas-capture-viscous-scale01.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+  CODE_DIR: research/navier_stokes/teorija_polja/viscous_scale01
+jobs:
+  viscous-scale:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {case: tg, n: 64, steps: 220, T: 1.1, nu: '1/5', amplitude: 1}
+          - {case: tg, n: 64, steps: 440, T: 1.1, nu: '1/100', amplitude: 2}
+          - {case: tg, n: 96, steps: 440, T: 1.1, nu: '1/100', amplitude: 2}
+          - {case: random, n: 96, steps: 1600, T: 2.0, nu: '1/200', amplitude: 2}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0 sympy==1.14.0
+      - name: Moving viscous scale and record magnitude ledger
+        run: |
+          python -u "$CODE_DIR/viscous_scale01.py" --case ${{ matrix.case }} --n ${{ matrix.n }} --steps ${{ matrix.steps }} --T ${{ matrix.T }} --nu ${{ matrix.nu }} --amplitude ${{ matrix.amplitude }} --out viscous-out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: viscous-scale01-${{ matrix.case }}-N${{ matrix.n }}-S${{ matrix.steps }}
+          path: viscous-out/
+          if-no-files-found: warn
