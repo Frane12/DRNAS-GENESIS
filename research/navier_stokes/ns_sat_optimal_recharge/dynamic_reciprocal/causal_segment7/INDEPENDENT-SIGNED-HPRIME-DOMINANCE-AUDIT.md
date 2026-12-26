@@ -1,0 +1,11 @@
+# Seventh-degree center and full signed pressure/deformation H′ diagnostic polynomial
+
+Both verified workflows succeeded:
+- exact seventh degree v(t), all modes, P degree21,D degree14; residual R_n n7..14, lower residual zero exactly, R7=−8a8; H_n=(n+1)Z_(n+1)/2 for n<7.
+- full signed degree6 diagnostic H′(v(t)) across all time powers n0..24. Actual state functional derivative along full NS vector field; not merely dH(center)/dt. It includes pressure isotropic/anisotropic, exact whole-domain mixed viscosity cancellation at every coefficient, deformation and viscous omega, D′ nonlinear and diffusion. Independent low-order job n0..7 matches every full coefficient exactly. Coefficients were generated from integer all spatial Fourier convolutions, no cutoff. Derivative of these diagnostics along polynomial center is NOT automatically actual H″ at F(v), correction DG(v)r must be accounted, and true u−v error separately. Prior independent certificate and root audit did so.
+
+Independent audit of 3127d68d2e2140a727c7f44e24fa55704ddaa18a: 326 exact rational source-input consistency checks (norms/residual radii and signed P,D,H and diagnostic coefficient/derivative arrays). Replayed 1099 root verifier assertions for all 24 slabs of σ0=.4; all signs correct. Independently exact signed lower margin >13/25 through .0115, Π≥14 and Π′≤−10 through .012. Preview min margin .5207346390333524, Π≥14.311167188266056, Π′≤−10.00157480139662. Isotropic pressure multiplier op 1/3, aniso ≤1 safe (sharp 2/3). D′ diffusion error exact two-product telescope with ν² and D3. Residual included in fe=F(u)−v_t; previously inherited radius/errors used, no reset. M+1 shrinking radius guard R≤1. Exact signed sum after enclosing all coefficients, signs are correct. Z bound 378497/50000, normalized correlation derivative lower 29525500000/20465711287>1.44 independently recomputed. It is amplitude+geometry correlation, not eigenframe-angle alone. Local periodic actual certificate only; no global or R³ conclusion.
+
+Provenance:
+https://github.com/Frane12/DRNAS-GENESIS/actions/runs/51821591409 degree7 and8 jobs
+https://github.com/Frane12/DRNAS-GENESIS/actions/runs/51821749698 signed degree6 low/full jobs.

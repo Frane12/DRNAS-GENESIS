@@ -1,0 +1,38 @@
+name: Full signed Hprime polynomial on actual same-seed center
+on:
+  push:
+    branches: [research/ns-exact-seventh-eighth-center-20261225]
+    paths: [.github/workflows/ns-signed-Hprime-center.yml]
+jobs:
+  signed-low:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          set -o pipefail
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/event_signed_Hprime_center.py --degree 6 --max-order 7 --out Hprime_low.json | tee Hprime_low.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: signed-Hprime-degree6-low-coefficients
+          path: |
+            Hprime_low.json
+            Hprime_low.log
+  signed-full:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          set -o pipefail
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/event_signed_Hprime_center.py --degree 6 --out Hprime_full.json | tee Hprime_full.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: signed-Hprime-degree6-full-polynomial
+          path: |
+            Hprime_full.json
+            Hprime_full.log
