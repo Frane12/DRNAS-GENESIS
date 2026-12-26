@@ -1,0 +1,2 @@
+# Actual matched t7 local-refined gate passed; own t8 target
+51999819147 H² time4.43198683e−14, space1.70767759e−7. Native W_s−→+ [6.108,6.112], J/(AZ)_s−→+ [6.340,6.344], WJ_s−→+ [6.604,6.608], J−→+ [6.785,6.786] dt/2; DB two sampled turns. W negative, WJ positive, both actual physical stock rates negative all t6→7. Preserve full record M, actual variation and each own exact t7 accepted field. No assumed t8 physical outcome. Guard unchanged.
