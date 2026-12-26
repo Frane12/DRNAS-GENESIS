@@ -2,7 +2,47 @@
 import json,math,hashlib,sys
 from fractions import Fraction as F
 from pathlib import Path
-from original_axial_highorder_h1_exact import initial,verify,l2square
+from itertools import product
+Q=F
+ZERO=(0,)*6
+def k2(k): return sum(x*x for x in k)
+def add(a,b): return tuple(x+y for x,y in zip(a,b))
+def addmode(m,k,v):
+    if k in m: v=add(m[k],v)
+    if any(v):m[k]=v
+    else:m.pop(k,None)
+def reduce_map(d,m):
+    g=d
+    for v in m.values():
+        for x in v:g=math.gcd(g,x)
+        if g==1:break
+    if g>1:d//=g;m={k:tuple(x//g for x in v) for k,v in m.items()}
+    return d,m
+
+def initial():
+    o={}
+    for ax in [1,2]:
+        for m,s in product([-1,0,1],[-1,1]):
+            k=[m,0,0];k[ax]=s
+            v=[16,0,0,0,0,0] if not m else [-4,4*m,0,0,0,0]
+            v[2*ax]=-m*s*v[0];v[2*ax+1]=-m*s*v[1];addmode(o,tuple(k),tuple(v))
+    for m,i,j in product([-1,1],repeat=3):
+        addmode(o,(m,i,j),(0,2*m,0,-i,0,-j))
+    return reduce_map(16,o)
+
+def verify(A):
+    d,m=A
+    assert d>0
+    for k,v in m.items():
+        assert sum(k[i]*v[2*i] for i in range(3))==0
+        assert sum(k[i]*v[2*i+1] for i in range(3))==0
+        w=m[tuple(-x for x in k)]
+        assert all(v[j]==((-1 if j%2 else 1)*w[j]) for j in range(6))
+
+def l2square(A,j):
+    d,m=A
+    return Q(sum((k2(k)**j)*sum(x*x for x in v) for k,v in m.items()),d*d)
+
 sys.set_int_max_str_digits(0)
 S=10**14
 NU=F(1,1000);KAPPA=F(1,2)
