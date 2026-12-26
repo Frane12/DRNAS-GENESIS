@@ -46,9 +46,12 @@ for p in sorted(Path("certs").rglob("*.json")):
   P=(F(r["center_P"][0])-F(r["delta_P"]),F(r["center_P"][1])+F(r["delta_P"]))
   GA=(F(r["center_GA"][0])-F(r["delta_GA"]),F(r["center_GA"][1])+F(r["delta_GA"]))
   Gamma=tuple(F(x) for x in r["true_Gamma"])
+  optional={k:tuple(F(x) for x in r[k]) for k in ("true_G","true_F","V","ell","ellP","S_o_over_A") if r.get(k) is not None}
+  if r.get("true_moments") is not None:actual=[inter(a,tuple(F(x) for x in b)) for a,b in zip(actual,r["true_moments"])]
   if t in certs:
    cc=certs[t];actual=[inter(a,b) for a,b in zip(actual,cc["moments"])];P=inter(P,cc["P"]);GA=inter(GA,cc["GA"]);Gamma=inter(Gamma,cc["Gamma"])
-  certs[t]=dict(moments=actual,P=P,GA=GA,Gamma=Gamma,dependency=r["dependency"]);n+=1
+   for k,x in cc.get("optional",{}).items():optional[k]=inter(optional[k],x) if k in optional else x
+  certs[t]=dict(moments=actual,P=P,GA=GA,Gamma=Gamma,dependency=r["dependency"],optional=optional);n+=1
  chunk_sources.append(dict(path=str(p),accepted_matching_rows=n,checkpoint_payload=z.get("checkpoint_payload")))
 assert certs
 metrics=("Gamma","J_over_A","J_over_AX")
@@ -74,14 +77,20 @@ for q,r,v,ch in zip(gate["slabs"],gr["slabs"],vp["slabs"],chain["rows"]):
  X=(Mlo/gate["Z0"],Mhi/gate["Z0"])
  Glo=max(r["Gram_lower"],U[0]*A[0]-Z[1]**2);Ghi=U[1]*A[1]-Z[0]**2
  G=(Glo,Ghi);assert Glo>0
+ if C and "true_G" in C["optional"]:G=inter(G,C["optional"]["true_G"]);Glo,Ghi=G
  # Weighted spectral pair variance for V: ZB−A² = positive pair sum
  # w_i w_j lambda_i lambda_j (lambda_i-lambda_j)^2.
  mass={int(k):x for k,x in r["mass"].items()}
  RV=sum(mass[l]*mass[m]*l*m*(l-m)**2 for l,m in ((1,2),(1,3),(2,3)))
  Vl=max(F(0),RV/(A[1]*Z[1]),B[0]/A[1]-A[1]/Z[0]);Vh=B[1]/A[0]-A[0]/Z[1]
  V=(Vl,Vh);assert 0<Vl<=Vh
+ if C and "V" in C["optional"]:V=inter(V,C["optional"]["V"])
  Fpair=(max(F(0),U[0]*B[0]-Z[1]*A[1],Glo*A[0]/Z[1]),U[1]*B[1]-Z[0]*A[0])
- ell=div(Fpair,G);ellP=mul(ell,P)
+ if C and "true_F" in C["optional"]:Fpair=inter(Fpair,C["optional"]["true_F"])
+ ell=div(Fpair,G)
+ if C and "ell" in C["optional"]:ell=inter(ell,C["optional"]["ell"])
+ ellP=mul(ell,P)
+ if C and "ellP" in C["optional"]:ellP=inter(ellP,C["optional"]["ellP"])
  # K exact positive owner gate; use same actual moments and M bracket.
  K=(max(U[0]*A[0],Z[0]**2+Glo)/Mhi**2,U[1]*A[1]/Mlo**2)
  QJ=(2*gate["E0"]**2*A[0]/(Mhi*(U[1]/2)*gate["Z0"]),2*gate["E0"]**2*A[1]/(Mlo*(U[0]/2)*gate["Z0"]))
@@ -99,6 +108,7 @@ for q,r,v,ch in zip(gate["slabs"],gr["slabs"],vp["slabs"],chain["rows"]):
    if Gamma is not None:
     GammaK=inter(GammaK,Gamma)
     J=inter(J,div(GammaK,mul((F(2),F(2)),mul(G,A))))
+    if C and "S_o_over_A" in C["optional"]:J=inter(J,C["optional"]["S_o_over_A"])
    # Joint Q normalizes on same actual G and A; preserve sign.
    J=inter(J,div(GammaK,mul((F(2),F(2)),mul(G,A))))
   W=div(J,X);row["gates"][key]=dict(Omega=omega,J_over_A=J,J_over_AX=W,Gamma=GammaK,conditional_sign=status(GammaK))
