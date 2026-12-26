@@ -1,0 +1,71 @@
+name: Actual triple-root center own-history t2 to t3
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/TRIPLE-CENTER-NEXT-T3-ADMISSION.md']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  continuation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - {tag: N32-primary, n: 32, dt: 0.002, sha: ef89043c9c0e343e7c5808482f55cfeb547bf0c2eb45d54aac5a40a73c5d4ace, id: 17929543976, digest: 'sha256:ac1c9d876fd31bb56da44769a73997a1062c1f5d5909ffc02c689137a1679c8c'}
+          - {tag: N32-half, n: 32, dt: 0.001, sha: 820cc4f4c0a99c9fc554c3874be011c76c71fa21c83e9adc7888449049779e12, id: 17929029125, digest: 'sha256:8eeca0804004c0b69d2c0b352393f0cd7d025ecae60afe01bfc8407c805a8385'}
+          - {tag: N48-spatial, n: 48, dt: 0.002, sha: 78b99f7910f8d53b5d7689e45b5ea4f093fad0eb9b7d9dce808c06694ee5e348, id: 17930028780, digest: 'sha256:da451304c9b3d3603558e22b1ce8caac2d058d754aa73c9bb614a064be238435'}
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 scipy==1.17.0
+      - name: Pin prior actual own field and matched gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json,subprocess,os
+          xs=[(${{ matrix.id }},"triple-root-center-next-t2-${{ matrix.tag }}","${{ matrix.digest }}",51994366549),(17930605539,"triple-center-matched-t2-post","sha256:5de493c071b8e6435382a1fa13e7a0c7595fabd19750bf8655e4bdbf4744424d",51995087086)]
+          for i,n,d,r in xs:
+              a=json.loads(subprocess.check_output(["gh","api",f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/artifacts/{i}"]))
+              assert a["id"]==i and a["name"]==n and a["digest"]==d and a["workflow_run"]["id"]==r and not a["expired"]
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51995087086
+          name: triple-center-matched-t2-post
+          github-token: ${{ github.token }}
+          path: gate
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51994366549
+          name: triple-root-center-next-t2-${{ matrix.tag }}
+          github-token: ${{ github.token }}
+          path: parent
+      - name: Validate matched own anchor
+        run: |
+          python - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          g=json.loads(next(Path("gate").rglob("triple_center_matched_t2_post.json")).read_text())
+          assert g["summary"]["${{ matrix.tag }}"]["terminal_sha"]=="${{ matrix.sha }}"
+          f=Path("parent/triple_center_next_terminal.npz")
+          with open(f,"rb") as h:assert hashlib.file_digest(h,"sha256").hexdigest()=="${{ matrix.sha }}"
+          PY
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/triple_root_center_continue_t3.py --n ${{ matrix.n }} --dt ${{ matrix.dt }} --T 3 --anchor parent/triple_center_next_terminal.npz --anchor-sha ${{ matrix.sha }} --prior parent/triple_center_next_history.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: triple-root-center-next-t3-${{ matrix.tag }}
+          path: |
+            triple_center_t3_history.json
+            triple_center_t3_terminal.npz

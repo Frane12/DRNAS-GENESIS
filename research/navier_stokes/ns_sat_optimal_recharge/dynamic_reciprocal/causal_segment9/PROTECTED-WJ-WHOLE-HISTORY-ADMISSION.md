@@ -1,0 +1,1 @@
+Actual full available joined native extreme .08595→.08695 and triple t0→2 own histories; W_J exact protected convention independent identity, signed ∫W_J ds minus cost vs log UQ, discrete positive/negative variations, actual native four extreme anchors and triple native tangent rows only, sampled event brackets. No PDE rerun.
