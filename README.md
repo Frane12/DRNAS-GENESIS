@@ -1,16 +1,43 @@
 # DRNAS-GENESIS
 
-[**DRNAS NS 1.0**](research/navier_stokes/teorija_polja/ns_research/README.md) povezuje CORE, SAT, GENESIS, NEMESIS i CAPTURE. Pokreni `python3 drnas.py --ns-research autonomous` za periodičku 3D kampanju s provjerom rezultata i odvojenom istraživačkom memorijom. Opća regularnost ostaje otvorena.
+**Frane Drnas · DRNAS Scientific Library · 26. prosinca 2026.**
 
-**Autonomni istraživački automat za računalnu matematiku i teorijsku fiziku.**
+Kako tlak, deformacija i viskoznost utječu na rast vrtložnosti? DRNAS povezuje matematičke izvode, računalne certifikate i simulacije trodimenzijskih Navier–Stokesovih jednadžbi. CORE i NEMESIS traže i polja na kojima predloženi mehanizam kočenja zakaže.
 
-Projekt Frane Drnas · DRNAS Scientific Library
+[**Rezultati i izvori**](docs/2026-12-26/README.md) · [Registar istraživanja](docs/2026-12-26/INDEX.md) · [Certifikati i provjere](docs/2026-12-26/index-01.md) · [Teorija polja (PDF)](DRNAS_Teorija_polja_2026-12-26.pdf) · [Pokretanje NS](research/navier_stokes/teorija_polja/ns_research/README.md) · [GitHub Actions](https://github.com/Frane12/DRNAS-GENESIS/actions)
 
-> Maksimalna sloboda istraživanja, maksimalna strogost prihvaćanja rezultata.
+## Što smo utvrdili
 
-## Prioritet istraživanja fluida
+**Na periodičkoj putanji P4 ortogonalni doprinos pojačava izvor. Na drugoj, ekstremnoj numeričkoj putanji djelomično ga smanjuje.** Na kraju promatranog ekstremnog segmenta reakcija poništava oko 15,06 % člana ℓP. Neto stopa ostaje pozitivna. Ta razlika objašnjava zašto pratimo predznak i ukupni učinak kroz vrijeme.
 
-DRNAS istražuje kako deformacija, tlak i viskoznost određuju rast vrtložnosti i razmjenu energije između materijalnih područja. Svaku novu predikciju uspoređujemo s vremenskom evolucijom pune nelinearne 3D Navier–Stokesove jednadžbe na unaprijed određenim početnim poljima. Bilježimo i promašaje, horizont prognoze te osjetljivost na mrežu, vremenski korak i domenu.
+| Pitanje | Rezultat | Doseg provjere |
+|---|---|---|
+| Dokle je potvrđen nastavak P4? | **t = 0,1975** · 38 segmenata · 1.975 mikrointervala | [Periodički kontinuum](https://github.com/Frane12/DRNAS-GENESIS/actions/runs/51966957270) |
+| Gdje znamo predznak Γ? | **Γ > 0 na 1.884 od 1.884** mikrointervala do t = 0,1884 | [Profinjena racionalna provjera](research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/P4-FULL1884-NOC4-POSITIVE-OUTCOME.md) |
+| Koliko brzo raste relativna reakcija? | **r′ ≈ +1,216545** pri t = 0,08635 | [Galerkinov tangent na pohranjenom polju](research/DRNAS_EXTREME_RELATIVE_SECOND_TANGENT_2026-12-26.md) |
+| Ostaje li predznak isti pri promjeni koraka i mreže? | J i Γ su negativni na 21, 41 i 21 uzorku triju kontrola | [N384, N384 s pola koraka i N448](research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/EXTREME-ALL-SPACE-TIME-POST-AUDIT-OUTCOME.md) |
+
+![Izvorna provjera dala je 557 pozitivnih i 1327 neodlučenih intervala. Nakon profinjenja svih 1884 je pozitivno.](docs/2026-12-26/gamma.svg)
+
+Profinjenje je suzilo ograde na istim intervalima. [Izvorna rekonstrukcija](research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/P4-FULL1884-SIGNED-FINAL-OUTCOME.md) i [profinjeni izračun](https://github.com/Frane12/DRNAS-GENESIS/actions/runs/51963971461) ostaju dostupni za usporedbu. Za posljednjih 91 mikrointerval duljeg nastavka ovdje ne tvrdimo predznak.
+
+## Nelinearno samokočenje fluida
+
+Na sektorima gdje je ℓP > 0 pratimo omjer **r = −⟨N,R⟩/(ℓP)**. Pozitivan r označava reakciju koja smanjuje proizvodnju. Kad je 0 < r < 1, dio proizvodnje ostaje. Negativan r označava dodatno napajanje. Lokalna bilanca uključuje i prijenos tlakom pa sam predznak jedne veličine u točki ne određuje razvoj cijelog polja.
+
+![Tri doprinosa derivaciji relativne reakcije daju malen pozitivan zbroj.](docs/2026-12-26/tangent.svg)
+
+[Lokalna bilanca i tok tlaka](research/DRNAS_LOCAL_INTRINSIC_FEEDBACK_2026-12-26.md) · [Izvod za r i r′](research/DRNAS_RELATIVE_ORTHOGONAL_RESPONSE_DYNAMICS_2026-12-26.md) · [Podaci triju kontrola](research/DRNAS_EXTREME_RELATIVE_HISTORY_2026-12-26.json) · [Računska provjera](docs/2026-12-26/verify.py)
+
+## Što ostaje otvoreno
+
+**Globalna regularnost na ℝ³ ostaje otvorena.** Za jednu proizvoljnu glatku početnu konfiguraciju i pozitivnu viskoznost treba uniformno ograničiti kumulativni potpisani ostatak kroz sve epizode rasta. Rezultati za konačno vrijeme na torusu i diskretne simulacije imaju zaseban doseg. U zajedničkoj bilanci isti viskozni doprinos smije se upotrijebiti samo jednom.
+
+[Radni rukopis](research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/DRNAS-COMPLETE-PHYSICAL-REGULARITY-WORKING-MANUSCRIPT.md) · [Ovisnosti dokaza](research/DRNAS_PROOF_DEPENDENCY_GRAPH_2026-12-26.md) · [Strojno čitljiv popis tvrdnji](research/DRNAS_PROOF_DEPENDENCY_GRAPH_2026-12-26.json) · [Potpisana dinamika (PDF)](research/navier_stokes/reports/DRNAS-SIGNED-DYNAMICS-2026-12-25.pdf)
+
+## Publikacije i istraživački moduli
+
+[DRNAS NS 1.0](research/navier_stokes/teorija_polja/ns_research/README.md) povezuje CORE, SAT, GENESIS, NEMESIS i CAPTURE. Za periodičku kampanju koristi `python3 drnas.py --ns-research autonomous`. [DRAGON-EYE01](research/dragon-eye01/README.md) zasebno istražuje stratifikaciju u Boussinesqovu modelu.
 
 **[Spectral Energy Transfer at Enstrophy Doublings — preprint na engleskom (PDF, 12 str.)](research/navier_stokes/spectral-records/DRNAS_Spectral_Transfer.pdf)** · [LaTeX, dokazi, podaci i ponovljive provjere](research/navier_stokes/spectral-records)
 
@@ -28,7 +55,7 @@ Za jedan glatki periodički početni uvjet izvodimo kada se rast energije u poja
 
 [Prateći registar dopune 2.7 — provjerene relacije, ACTIVE17/18 i ograničenja](research/navier_stokes/teorija_polja/DOPUNA_2_7_REGISTAR.md)
 
-## Uvod
+## Kako DRNAS provjerava rezultate
 
 Istraživačko pitanje postaje računalni zadatak tek kada su jasno određeni matematički objekt, domena, pretpostavke i kriterij provjere. DRNAS povezuje strukturne metode razvijene u SAT istraživanju s operatorskom matematikom, simboličkim izvodima i fizikalnim modelima. Sustav nastoji generirati kandidate, tražiti njihove slabe točke, provjeravati certifikate i sačuvati provjereno znanje za ponovnu uporabu.
 
@@ -90,5 +117,7 @@ python3 drnas.py --file runtime/developer_kit/examples/autonomous_portfolio.json
 Povezani projekti: [DRNAS-SAT](https://github.com/Frane12/DRNAS-SAT) · [AndroidGameTest](https://github.com/Frane12/AndroidGameTest).
 
 ## English summary
+
+The periodic P4 continuation reaches t = 0.1975 across 1,975 microintervals. A separate signed refinement proves positive Γ on the first 1,884. On a different Galerkin trajectory, the relative reaction increases while net production remains positive. Global regularity on ℝ³ remains open.
 
 DRNAS-GENESIS combines structural reasoning, candidate generation, counterexample search, certificate checking and reusable proof memory. The local task controller runs bounded portfolios of supported SAT, mathematics and physics modules with scoped NHC certificates.
