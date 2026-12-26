@@ -1,0 +1,52 @@
+name: Missing extreme record gap independent dt2 and dt4
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/replay_missing_record_gap_refined.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {tag: half, dt: .000075}
+          - {tag: quarter, dt: .0000375}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51947862891
+          name: extreme-missing-record-gap-replay
+          github-token: ${{ github.token }}
+          path: original_replay
+      - run: |
+          cd research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/
+          test "$(git hash-object segment3/N96_dt0.0001.npz)" = fa1e9d5868fe752d427432ca2199c1395175e5e0
+          OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u replay_missing_record_gap_refined.py --dt ${{ matrix.dt }}
+      - name: Compare original accepted-step numerical record (common times only)
+        run: |
+          python - <<'PY'
+          import json,pathlib
+          a=json.loads(next(pathlib.Path("original_replay").rglob("missing_record_gap_replay.json")).read_text())
+          p=pathlib.Path("research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/missing_record_gap_refined.json");b=json.loads(p.read_text())
+          c=[]
+          for x in a["rows"]:
+            y=next((v for v in b["rows"] if abs(v["t"]-x["t"])<1e-12),None)
+            if y:c.append(dict(t=x["t"],E_difference=y["E"]-x["E"],Z_difference=y["Z"]-x["Z"],M_difference=y["M_discrete_replay"]-x["M_discrete_replay"]))
+          b["original_replay_control"]=dict(original_h_min=min(x["h"] for x in a["rows"][1:]),original_h_max=max(x["h"] for x in a["rows"][1:]),original_steps=len(a["rows"])-1,original_M=a["M_replay"],M_difference=b["M_replay"]-a["M_replay"],common_times=c,original_max_time=max(a["rows"],key=lambda x:x["Z"])["t"])
+          p.write_text(json.dumps(b,indent=2));print("MISSING_RECORD_GAP_INDEPENDENCE",json.dumps(b["original_replay_control"]))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: extreme-gap-refined-${{ matrix.tag }}
+          path: research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/missing_record_gap_refined.json

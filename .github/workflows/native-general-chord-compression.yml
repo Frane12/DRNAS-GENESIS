@@ -1,0 +1,63 @@
+name: Full native general chord compression identity
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/native_general_chord_compression.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lane: 'axial-before'
+            run: 51840558588
+            artifact: axial-prospective-temporal-N192-half
+            file: t0.58600000_N192.npz
+            parameters: --t .586 --field a11a86a5152fef9bd529f3571f9b26a276e714db5caf7745fbf9100abd8f5247 --pair 60a4009cf59ff7a7afbabfb9eb04b036d265b82d8b560b7bb9c9f23468826bb4 --filesha b27bc66723bae170d600b42302490d23f60bec127a7b44570d586ca0b1089067
+          - lane: 'axial-after'
+            run: 51840558588
+            artifact: axial-prospective-temporal-N192-half
+            file: t0.59150000_N192.npz
+            parameters: --t .5915 --field cef6914bbd437fec8ac53500595abd46b705ef5cbce5c62821b643e6610cdb91 --pair e16593f07e34c4149cbd11b5106dfd83c1ddc2493432c089a2b1aaa13c3d89b4 --filesha 8a513316cc51667b3fe55927ba56f0f8b52e8f129faaf7cad52875a65332d756
+          - lane: 'expansion-before'
+            run: 51823706410
+            artifact: pressure-positive-native-spatial-N192
+            file: t0.72625000_N192.npz
+            parameters: --t .72625 --field 31435e091446154feb427241120a649ff724a2d30347deb3444266eee405d20d --pair c10abea86c8ae0a77e59b8897248a6be5b01d3835681805b29ea9d905c42e037
+          - lane: 'expansion-after'
+            run: 51839254610
+            artifact: expansion-delay-spatial-N256-memorysafe
+            file: t0.75350000_N256.npz
+            parameters: --t .7535 --field fd29c51d25d5e4651fddafa7fdf3af64e24111cc317e4d2ec2be2dc313d24d3e --pair c0c9075c5f10d1c34cf5360f6cfbf7edd69b08e757f9cccd405bde6d544dfe8b --filesha 620e615ff19028b6bd02737b04bcc83eba822f28d24557999f314bb5dadff1cd
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ matrix.run }}
+          name: ${{ matrix.artifact }}
+          github-token: ${{ github.token }}
+          path: parent
+      - name: Full true pressure Hessian and modal chord reconstruction
+        run: |
+          FILE=$(find parent -name '${{ matrix.file }}')
+          if test -z "$FILE"; then
+            echo "SOURCE_FIELD_ABSENT ${{ matrix.file }}"
+            printf '{"scope":"source native field absent; no invented reconstruction"}\n' > chord.json
+          else
+            OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/native_general_chord_compression.py --input "$FILE" ${{ matrix.parameters }}
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: general-chord-${{ matrix.lane }}
+          path: chord.json

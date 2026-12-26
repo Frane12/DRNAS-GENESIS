@@ -1,0 +1,155 @@
+{
+  "initial_n": 32,
+  "spatial": true,
+  "adapt": true,
+  "target": 2,
+  "t": 0.496,
+  "reason": "gate ('CFL', None)",
+  "anchor": [
+    {
+      "n": 64,
+      "dt": 0.0005,
+      "sha": "5630f471729693c250361b5136d806c363c575009577e2e28aae0ea3af7422da",
+      "rho": 1.036481099645813,
+      "verified_anchor": false
+    },
+    {
+      "n": 64,
+      "dt": 0.00025,
+      "sha": "efcd4cc067851e1df160f020740e088832f4a67697d9cb9f8c02c662145fe8e3",
+      "rho": 1.0364810996461875,
+      "verified_anchor": false
+    }
+  ],
+  "transitions": [
+    {
+      "t": 0.2465,
+      "from_n": 32,
+      "to_n": 48,
+      "reason": "accepted-stage prethreshold 4e-5",
+      "old_tails": [
+        0.00004033682771822064,
+        0.00004033682773000064
+      ],
+      "new_tails": [
+        0,
+        0
+      ]
+    },
+    {
+      "t": 0.3,
+      "from_n": 48,
+      "to_n": 64,
+      "reason": "independent N64 same-state spatial control at .3",
+      "old_tails": [
+        2.0715152729626087e-7,
+        2.0715152618059894e-7
+      ],
+      "new_tails": [
+        0,
+        0
+      ]
+    },
+    {
+      "t": 0.4445,
+      "from_n": 64,
+      "to_n": 80,
+      "reason": "accepted-stage prethreshold 4e-5",
+      "old_tails": [
+        0.000040255748567313774,
+        0.000040255749888356956
+      ],
+      "new_tails": [
+        4.2497611355418035e-9,
+        4.2497612498000365e-9
+      ]
+    }
+  ],
+  "tail_levels": [
+    {
+      "n": 32,
+      "t0": 0,
+      "maxTail": 0.00004033682773000064
+    },
+    {
+      "n": 48,
+      "t0": 0.2465,
+      "maxTail": 2.0715152729626087e-7
+    },
+    {
+      "n": 64,
+      "t0": 0.3,
+      "maxTail": 0.000040255749888356956
+    },
+    {
+      "n": 80,
+      "t0": 0.4445,
+      "maxTail": 0.00003676372296791225
+    }
+  ],
+  "max_stock": [
+    [
+      0.496,
+      47.13572079902438
+    ],
+    [
+      0.496,
+      47.13572080001822
+    ]
+  ],
+  "turns": [
+    [],
+    []
+  ],
+  "field_sha": [
+    "7d62c80e43536c4f918dd4ea0448d45b0524cd4da50ab22f17a155b89a746aad",
+    "2380b356606bf2f48dce67f29b465a76d3be021e01cfe1795151b67344ee5eaa"
+  ],
+  "trace_cols": [
+    "t",
+    "rho",
+    "q",
+    "speed",
+    "dspeed",
+    "H",
+    "E",
+    "Z",
+    "tail",
+    "tailmax",
+    "energy_error",
+    "material_accel_err",
+    "axial_symmetry_residual",
+    "n",
+    "cut",
+    "gp",
+    "lap",
+    "pressure_chord",
+    "visc_chord",
+    "b",
+    "Db",
+    "Theta",
+    "ThetaCrit",
+    "Ce",
+    "DlogCe",
+    "A",
+    "angular",
+    "hessChord",
+    "pressureChordError",
+    "signedIdentity",
+    "stock",
+    "J",
+    "P",
+    "Vforce",
+    "Gkern",
+    "mat_rate",
+    "mat_rate_galerkin",
+    "C",
+    "Mvis",
+    "Qvis",
+    "loss",
+    "R",
+    "net",
+    "unweighted_rate",
+    "square_error"
+  ]
+}

@@ -1,0 +1,97 @@
+name: Blind new linear quadratic cubic material jet predictions
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/nemesis_blind_material_poly_new.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  freeze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6 scipy==1.15.3
+      - name: Evaluate initial jets only and freeze predictions
+        run: OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/nemesis_blind_material_poly_new.py --prepare --out forecast
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frozen-blind-mj-forecasts
+          path: forecast
+  integrate:
+    needs: freeze
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - id: blind-MJ-01
+            lane: primary
+            n: 64
+            dt: 0.001
+          - id: blind-MJ-01
+            lane: half
+            n: 64
+            dt: 0.0005
+          - id: blind-MJ-01
+            lane: spatial
+            n: 48
+            dt: 0.0005
+          - id: blind-MJ-02
+            lane: primary
+            n: 64
+            dt: 0.001
+          - id: blind-MJ-02
+            lane: half
+            n: 64
+            dt: 0.0005
+          - id: blind-MJ-02
+            lane: spatial
+            n: 48
+            dt: 0.0005
+          - id: blind-MJ-03
+            lane: primary
+            n: 64
+            dt: 0.001
+          - id: blind-MJ-03
+            lane: half
+            n: 64
+            dt: 0.0005
+          - id: blind-MJ-03
+            lane: spatial
+            n: 48
+            dt: 0.0005
+          - id: blind-MJ-04
+            lane: primary
+            n: 64
+            dt: 0.001
+          - id: blind-MJ-04
+            lane: half
+            n: 64
+            dt: 0.0005
+          - id: blind-MJ-04
+            lane: spatial
+            n: 48
+            dt: 0.0005
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6 scipy==1.15.3
+      - uses: actions/download-artifact@v4
+        with:
+          name: frozen-blind-mj-forecasts
+          path: frozen
+      - name: Integrate independent new trajectory with frozen initial forecast
+        run: OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/nemesis_blind_material_poly_new.py --forecast frozen/forecast.json --id ${{ matrix.id }} --lane ${{ matrix.lane }} --n ${{ matrix.n }} --dt ${{ matrix.dt }} --out result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: blind-mj-${{ matrix.id }}-${{ matrix.lane }}
+          path: result

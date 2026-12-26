@@ -1,0 +1,55 @@
+name: Full signed W curvature around early event
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/native_W_event_curvature.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {dt: .00025, tag: original-step}
+          - {dt: .000125, tag: half-step}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51937231316
+          name: dense-original-prefix-${{ matrix.tag }}
+          github-token: ${{ github.token }}
+          path: dense
+      - run: OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/native_W_event_replay.py --n 48 --dt ${{ matrix.dt }} --max-n 128 --T .034 --obs-step .01 --seconds 600 --workers 2 --out results
+      - run: OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/native_W_event_curvature.py results/t0.033*_N48.npz
+      - name: Compare event jets to prior dense actual replay values and event brackets
+        run: |
+          python - <<'PY'
+          import json,pathlib
+          rows=[json.loads(l) for l in next(pathlib.Path("dense").rglob("dense_native_signed_steps.jsonl")).read_text().splitlines()]
+          jets=json.loads(pathlib.Path("dense_w_event_jets.json").read_text())
+          matches=[]
+          for j in jets:
+            r=next(r for r in rows if abs(r["t"]-j["t"])<1e-10)
+            matches.append(dict(t=j["t"],field=r["hash"]==j["field"],pair=r["pairSha"]==j["pair"],Wprime_error=j["derivatives"]["Wprime"][0]-r["D2W"]))
+          roots=[]
+          for a,b in zip(rows,rows[1:]):
+            if a["D2W"]*b["D2W"]<0:
+              roots.append(dict(bracket=[a["t"],b["t"]],values=[a["D2W"],b["D2W"]],linear=a["t"]-a["D2W"]*(b["t"]-a["t"])/(b["D2W"]-a["D2W"])))
+          print("DENSE_W_EVENT_OUTCOME",json.dumps(dict(matches=matches,roots=roots,jets=jets)))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-W-event-jets-${{ matrix.tag }}
+          path: |
+            results/
+            dense_w_event_jets.json

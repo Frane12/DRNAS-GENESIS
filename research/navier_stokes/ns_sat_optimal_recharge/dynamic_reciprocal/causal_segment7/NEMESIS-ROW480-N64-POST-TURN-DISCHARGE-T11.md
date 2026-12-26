@@ -1,0 +1,12 @@
+# Row480 N64 true post-turn material stock discharge at T=1.1
+
+25 December 2026. **Same uninterrupted actual periodic material pair, no state or history reset.** After actual paired local weighted stock maximum near 1.0205 (turn archive ee016557e27a5c862a262243207077146332e5af), both N64 temporal lanes now actually reach accepted t=1.1 during discharge. Current tail2.6377378e−7 (<1e−4). Still no full long-time cycle or reactivation claim; process running.
+
+At t=1.1:
+- dt=.0005 S=272.06767955798, dt=.00025 S=272.06767955980, versus observed previous stock ~274.8602246344 at t=1.021. Actual decrease 2.7925450764 and material derivative −74.20337336779 / −74.20337338059 independent paired lanes.
+- unweighted J_ex=.1757276397520, rho=.1280409324233, q=−.1892664886486 (pair still compressing), endpoint speeds2.82561618418,3.01488267283. No requirement of relative expansion in order to discharge.
+- Pressure−758.14282357486, true viscous endpoint force−522.54882061746, moving-kernel geometry +1206.48827082453; actual joint negative material force overtakes geometric source by 6.15036%. H=−1.82341273768, E=2.18537646896,Z=6.18000055886.
+- b=−q/rho=1.47817174607, Gkern/S=3b=4.43451523821, P/S=−2.78659642633,V/S=−1.92065746827, S′/S=−.27273865638. This is measured true discharge, not merely decline of a renormalized ratio. Global enstrophy still descending; no global regularity claim. 
+- From turn t1.021→1.1 signed changes kernel−89.97418659, pressure+14.26030483, viscous+2.01334309; after the turn the signed material rate becomes more negative mainly because positive compression-kernel source weakens faster than the *negative* pressure and ν contributions soften. This is explicitly not a monotone "viscosity always strengthens" assertion.
+
+No individual pgrad, viscosity acceleration or pressure-Hessian and full shell budgets logged at this checkpoint, so they are not inferred from scalar P/Vforce. Only turn row actually logs axial acceleration; current normalized b values are exact reconstruction from accepted rho,q. Full angular annulus and R_new integral not computed; retain original reserve ¾D3 undebited. No later result assumed. Native arrays not saved in read-only environment; exact replay from original native .2 anchor to 1.1 via audit_row480_full_cycle.py prints terminal array SHA and traces if target set to1.1. Current original run continues toward1.5 under actual gates.

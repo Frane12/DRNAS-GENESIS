@@ -1,0 +1,33 @@
+name: Reconcile dense stage2 full and projected rates
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/NEMESIS-DENSE-STAGE2-PRIMARY-OUTCOME.json']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51938490327
+          name: dense-stage2-original-step
+          github-token: ${{ github.token }}
+          path: replay
+      - run: |
+          python - <<'PY'
+          import json,pathlib
+          r=[json.loads(l) for l in next(pathlib.Path("replay").rglob("dense_native_signed_steps.jsonl")).read_text().splitlines()]
+          keys=["grad_rate","grad_rate_native","crit_rate","crit_rate_native"]
+          I={k:sum((b["t"]-a["t"])*(a[k]+b[k])/2 for a,b in zip(r,r[1:])) for k in keys}
+          out={"n":len(r),"T0":r[0]["t"],"T":r[-1]["t"],"integrals":I,"deltaGamma":r[-1]["Gamma"]-r[0]["Gamma"],"deltaCritical":r[-1]["Scrit"]-r[0]["Scrit"],"maxGradientDiscrepancy":max(abs(a["grad_rate"]-a["grad_rate_native"]) for a in r),"maxCriticalDiscrepancy":max(abs(a["crit_rate"]-a["crit_rate_native"]) for a in r)}
+          print("DENSE_STAGE2_FULL_PROJECTED",json.dumps(out))
+          pathlib.Path("stage2_full_projected.json").write_text(json.dumps(out,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dense-stage2-full-projected
+          path: stage2_full_projected.json

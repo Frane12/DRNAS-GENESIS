@@ -1,0 +1,65 @@
+name: NEMESIS exact axial native pressure transition
+on:
+  push:
+    branches:
+      - research/ns-nemesis-pair-joint-audit
+    paths:
+      - '.github/workflows/nemesis-exact-axial-native-pressure-transition.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  evolve:
+    name: ${{ matrix.lane }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 130
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lane: primary-N160
+            dt: '0.000125'
+            n: 160
+            target: '0.8'
+          - lane: half-N160
+            dt: '0.0000625'
+            n: 160
+            target: '0.8'
+          - lane: spatial-N192
+            dt: '0.000125'
+            n: 192
+            target: '0.8'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install 'numpy==2.3.5' 'scipy==1.17.0'
+      - uses: actions/download-artifact@v4
+        with:
+          name: axial-angular-evasion-spatial-half-N48
+          run-id: 51824714784
+          github-token: ${{ github.token }}
+          path: parent
+      - run: echo 'f450d08991d8750c63ca748ba1cfdf22803f136c56506e9fc12c2a61985c3638  parent/t0.56150000_N128.npz' | sha256sum -c -
+      - name: Verify native field and material pair hashes
+        run: |
+          python - <<'PY'
+          import hashlib,numpy as np
+          z=np.load('parent/t0.56150000_N128.npz')
+          assert hashlib.sha256(z['u'].tobytes()).hexdigest()=='a5ffd18774df24e165639a0fc09d8ee6b00df718087b91d7b43d49366312b378'
+          assert hashlib.sha256(z['x'].tobytes()).hexdigest()=='0f9c6dcee8e3759fe6f2433a9399ae318a93439ead0063ea601e6a12b31e71ec'
+          assert abs(float(z['t'])-.5615)<1e-12
+          print('VERIFIED_NATIVE_AND_MATERIAL_PAIR')
+          PY
+      - name: Full NS same-history pressure transition
+        run: OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/nemesis_axial_native_pressure_transition.py --n ${{ matrix.n }} --dt ${{ matrix.dt }} --start-n ${{ matrix.n }} --max-n 192 --T ${{ matrix.target }} --obs-step 0.01 --seconds 6600 --workers 2 --out results --resume parent/t0.56150000_N128.npz --expected-sha a5ffd18774df24e165639a0fc09d8ee6b00df718087b91d7b43d49366312b378
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: axial-native-transition-${{ matrix.lane }}
+          path: results/
+          retention-days: 30

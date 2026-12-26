@@ -1,0 +1,65 @@
+name: Independent half-stage3b replay .45 to .5615
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/NEMESIS-DENSE-STAGE3B-HALF-PROTOCOL.md']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51939710600
+          name: dense-stage3-half
+          github-token: ${{ github.token }}
+          path: replay_parent
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51824714784
+          name: axial-angular-evasion-spatial-half-N48
+          github-token: ${{ github.token }}
+          path: original
+      - name: Verify native projected and full derivatives on input
+        run: OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/native_stream_projected.py $(find replay_parent -name 't0.45000000_N96.npz')
+      - name: Continue own verified replay without replacing state
+        run: |
+          FILE=$(find replay_parent -name 't0.45000000_N96.npz')
+          SHA=$(python -c 'import numpy as np,hashlib,sys; print(hashlib.sha256(np.load(sys.argv[1])["u"].tobytes()).hexdigest())' "$FILE")
+          test "$SHA" = 01a622e17015de11de63d283d33948aca8328021c39bd1fea7dc52a80dc6ba5a
+          OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/native_dense_stage3_replay.py --n 96 --dt .000125 --max-n 128 --T .5615 --obs-step .01 --seconds 6800 --workers 2 --out results --resume "$FILE" --expected-sha "$SHA"
+      - name: Compare original checkpoints and separate full and projected derivative time integrals
+        if: always()
+        run: |
+          python - <<'PY'
+          import json,pathlib,numpy as np,hashlib
+          p=pathlib.Path("results")
+          f=p/"dense_native_signed_steps.jsonl"
+          if not f.exists():raise RuntimeError("no actual dense steps")
+          r=[json.loads(l) for l in f.read_text().splitlines()]
+          keys=["pressure","self","visc_direct","grad_rate","grad_rate_native","grad_full_minus_native","D2W","D2W_native","W_full_minus_native","Wdeformation","Wpressure","Wcommutator","Wdissipation","Wdiffusion","crit_rate","crit_rate_native","crit_full_minus_native"]
+          I={k:sum((b["t"]-a["t"])*(a[k]+b[k])/2 for a,b in zip(r,r[1:])) for k in keys}
+          c=[]
+          for b in sorted(p.glob("*.npz")):
+            a=next(pathlib.Path("original").rglob(b.name),None)
+            if a is None:continue
+            u0=np.load(a);u1=np.load(b)
+            d=u1["u"]-u0["u"];x=u1["x"]-u0["x"];n=int(u0["n"]);k=np.rint(np.fft.fftfreq(n)*n);k2=k[:,None,None]**2+k[None,:,None]**2+k[None,None,:]**2
+            c.append({"t":float(u1["t"]),"n":n,"field_bitwise":np.array_equal(u0["u"],u1["u"]),"pair_bitwise":np.array_equal(u0["x"],u1["x"]),"H1_coeff":float(np.sqrt(np.sum((1+k2)*abs(d)**2))),"pair_L2":float(np.linalg.norm(x)),"field_sha":hashlib.sha256(u1["u"].tobytes()).hexdigest(),"pair_sha":hashlib.sha256(u1["x"].tobytes()).hexdigest()})
+          out={"n":len(r),"T0":r[0]["t"],"T":r[-1]["t"],"steps0":r[0]["steps"],"steps":r[-1]["steps"],"checkpoint_matches":c,"integrals":I,"deltaGamma":r[-1]["Gamma"]-r[0]["Gamma"],"deltaW":r[-1]["W"]-r[0]["W"],"deltaCritical":r[-1]["Scrit"]-r[0]["Scrit"],"dtMin":min(b["t"]-a["t"] for a,b in zip(r,r[1:]))}
+          print("DENSE_STAGE3_LEDGER",json.dumps(out))
+          (p/"dense_summary.json").write_text(json.dumps(out,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dense-stage3b-half
+          path: results/

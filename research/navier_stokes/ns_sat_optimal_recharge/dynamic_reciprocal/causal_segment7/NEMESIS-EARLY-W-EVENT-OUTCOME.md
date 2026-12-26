@@ -1,0 +1,8 @@
+# Early W′ minimum event: full signed curvature
+Run 51938625546 both lanes SUCCESS; all five actual selected fields/pair byte hashes match corresponding prior dense replay samples exactly. Independent full retained-poly W′ agrees to <=2.92e-14; derivative budget coefficient residual <=1.26e-11. Full u0..u3,p0..p2 pad128 with original K15, generated modes retained.
+
+Original-dt linear root .03316312551912217; half-dt .03316312325973059, difference 2.25939158e-9. With local quadratic Taylor from actual left endpoint W′,W″,W‴: .033163122595361125 and .03316312257361909, difference 2.1742e-11 (local numerical approximations only; no Taylor remainder bound). This is minimum of W, not fluid shutdown or global regularity. At half-step left endpoint .033125:
+- W′ −.0000137847015328.
+- W″ +.361591822384 = deformation +.277860889308, pressure −.061432189570, commutator +.145149378891, higher-gradient dissipation −.000441495164, diffusion +.000455238919.
+- W‴ −.150462817547 = deformation +.408468115372, pressure −.474689060904, commutator −.079928749092, diss −.003870520266, diffusion −.000442602632.
+Thus rate turns positive chiefly due to deformation and transport commutator derivatives while pressure production itself is positive but declines, not because pressure dominates W″. The second derivative of that rate is negative chiefly due to pressure curvature overcoming deformation. No sign assumed beyond sampled points; not uniform or continuum event certificate.

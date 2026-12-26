@@ -1,0 +1,31 @@
+name: NEMESIS reported pressure tangent checkpoint audit
+on:
+  push:
+    branches:
+      - research/ns-nemesis-pair-joint-audit
+    paths:
+      - '.github/workflows/nemesis-pair-pressure-tangent.yml'
+      - 'research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/audit_positive_H_pressure_tangent_checkpoints.py'
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 scipy==1.17.0
+      - name: Replay accepted trajectory with actual tangent diagnostics
+        run: python -u research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/audit_positive_H_pressure_tangent_checkpoints.py > pressure_tangent.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: NEMESIS-pair-pressure-tangent
+          path: |
+            pressure_tangent.log
+            pressure_tangent_results/
+          retention-days: 30

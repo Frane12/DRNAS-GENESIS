@@ -1,0 +1,97 @@
+name: Blind new signed pressure deformation viscosity trajectories
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/nemesis_blind_global_signed_new.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  freeze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6 scipy==1.15.3
+      - name: Evaluate initial jets only and freeze predictions
+        run: OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/nemesis_blind_global_signed_new.py --prepare --out forecast
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frozen-blind-gsh-forecasts
+          path: forecast
+  integrate:
+    needs: freeze
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - id: blind-GSH-01
+            lane: primary
+            n: 32
+            dt: 0.004
+          - id: blind-GSH-01
+            lane: half
+            n: 32
+            dt: 0.002
+          - id: blind-GSH-01
+            lane: spatial
+            n: 48
+            dt: 0.002
+          - id: blind-GSH-02
+            lane: primary
+            n: 32
+            dt: 0.004
+          - id: blind-GSH-02
+            lane: half
+            n: 32
+            dt: 0.002
+          - id: blind-GSH-02
+            lane: spatial
+            n: 48
+            dt: 0.002
+          - id: blind-GSH-03
+            lane: primary
+            n: 32
+            dt: 0.004
+          - id: blind-GSH-03
+            lane: half
+            n: 32
+            dt: 0.002
+          - id: blind-GSH-03
+            lane: spatial
+            n: 48
+            dt: 0.002
+          - id: blind-GSH-04
+            lane: primary
+            n: 32
+            dt: 0.004
+          - id: blind-GSH-04
+            lane: half
+            n: 32
+            dt: 0.002
+          - id: blind-GSH-04
+            lane: spatial
+            n: 48
+            dt: 0.002
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6 scipy==1.15.3
+      - uses: actions/download-artifact@v4
+        with:
+          name: frozen-blind-gsh-forecasts
+          path: frozen
+      - name: Integrate independent new trajectory with frozen initial forecast
+        run: OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/nemesis_blind_global_signed_new.py --forecast frozen/forecast.json --id ${{ matrix.id }} --lane ${{ matrix.lane }} --n ${{ matrix.n }} --dt ${{ matrix.dt }} --out result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: blind-gsh-${{ matrix.id }}-${{ matrix.lane }}
+          path: result

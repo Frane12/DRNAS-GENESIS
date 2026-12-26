@@ -1,0 +1,66 @@
+name: NEMESIS frozen axial pressure prospective dense replay
+on:
+  push:
+    branches:
+      - research/ns-nemesis-prospective-axial-20261225
+    paths:
+      - '.github/workflows/nemesis-axial-prospective-replay.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  evolve:
+    name: ${{ matrix.lane }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 130
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lane: temporal-N192-half
+            n: 192
+            dt: '0.0000625'
+          - lane: temporal-N192-quarter
+            n: 192
+            dt: '0.00003125'
+          - lane: spatial-N224-half
+            n: 224
+            dt: '0.0000625'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install 'numpy==2.3.5' 'scipy==1.17.0'
+      - name: Validate full versus streamed pressure Hprime and RK4
+        run: |
+          python -m py_compile research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/nemesis_axial_prospective_replay.py
+          OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/nemesis_axial_prospective_replay.py --preflight
+      - uses: actions/download-artifact@v4
+        with:
+          name: axial-native-transition-spatial-N192
+          run-id: 51829975199
+          github-token: ${{ github.token }}
+          path: parent
+      - name: Verify native pre-event checkpoint and material pair hashes
+        run: |
+          echo 'afd436838a449218a2e1704d656e90a2f70b6f6a4fb307ae345e4a7a375df210  parent/t0.56150000_N192.npz' | sha256sum -c -
+          python - <<'PY'
+          import hashlib,numpy as np
+          z=np.load('parent/t0.56150000_N192.npz')
+          assert hashlib.sha256(z['u'].tobytes()).hexdigest()=='a0756d47aa5f33c8440782ed551ab8257059083b34782c81431637f4a5de941e'
+          assert hashlib.sha256(z['x'].tobytes()).hexdigest()=='0f9c6dcee8e3759fe6f2433a9399ae318a93439ead0063ea601e6a12b31e71ec'
+          assert abs(float(z['t'])-.5615)<1e-12
+          print('VERIFIED_NATIVE_AND_MATERIAL_PAIR')
+          PY
+      - name: Replay repaired narrow frozen experimental window with all-stage gates
+        run: OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/nemesis_axial_prospective_replay.py --n ${{ matrix.n }} --dt ${{ matrix.dt }} --T 0.592 --seconds 6600 --workers 2 --out results --resume parent/t0.56150000_N192.npz --expected-sha a0756d47aa5f33c8440782ed551ab8257059083b34782c81431637f4a5de941e
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: axial-prospective-${{ matrix.lane }}
+          path: results/
+          retention-days: 30

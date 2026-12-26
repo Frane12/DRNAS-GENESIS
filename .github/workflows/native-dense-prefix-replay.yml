@@ -1,0 +1,56 @@
+name: Dense native-prefix signed replay with original step grid
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/native_dense_prefix_replay.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {dt: .00025, tag: original-step}
+          - {dt: .000125, tag: half-step}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51824714784
+          name: axial-angular-evasion-spatial-half-N48
+          github-token: ${{ github.token }}
+          path: parent
+      - run: OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/native_dense_prefix_replay.py --n 48 --dt ${{ matrix.dt }} --max-n 128 --T .05 --obs-step .01 --seconds 1800 --workers 2 --out results
+      - name: Compare original archived trace hashes and dense ledger integrals
+        if: always()
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          p=pathlib.Path("results")
+          f=p/"dense_native_signed_steps.jsonl"
+          if not f.exists():raise RuntimeError("no actual dense steps")
+          r=[json.loads(l) for l in f.read_text().splitlines()]
+          q=[json.loads(l) for l in next(pathlib.Path("parent").rglob("trace.jsonl")).read_text().splitlines()]
+          m=[]
+          for b in q:
+            a=next((x for x in r if abs(x["t"]-b["t"])<1e-11),None)
+            if a:m.append({"t":b["t"],"field_bitwise":a["hash"]==b["hash"],"pair_bitwise":a["pairSha"]==b["pairSha"],"GammaDifference":a["Gamma"]-b["Gamma"],"criticalDifference":a["Scrit"]-b["Scrit"]})
+          keys=["GammaPressure","GammaDeformation","GammaViscosity","grad_rate","D2W","Wdeformation","Wpressure","Wcommutator","Wdissipation","Wdiffusion","crit_rate"]
+          I={k:sum((b["t"]-a["t"])*(a[k]+b[k])/2 for a,b in zip(r,r[1:])) for k in keys}
+          out={"n":len(r),"T":r[-1]["t"],"matches":m,"integrals":I,"deltaGamma":r[-1]["Gamma"]-r[0]["Gamma"],"deltaW":r[-1]["W"]-r[0]["W"],"deltaCritical":r[-1]["Scrit"]-r[0]["Scrit"],"dtMin":min(b["t"]-a["t"] for a,b in zip(r,r[1:]))}
+          print("DENSE_PREFIX_LEDGER",json.dumps(out))
+          (p/"dense_summary.json").write_text(json.dumps(out,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dense-original-prefix-${{ matrix.tag }}
+          path: results/

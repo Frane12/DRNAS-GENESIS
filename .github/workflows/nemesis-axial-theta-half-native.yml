@@ -1,0 +1,75 @@
+name: NEMESIS original frozen Theta half and kinetic sign continuation
+on:
+  push:
+    branches:
+      - research/ns-nemesis-prospective-axial-20261225
+    paths:
+      - '.github/workflows/nemesis-axial-theta-half-native.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  evolve:
+    name: ${{ matrix.lane }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 130
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lane: primary-N224
+            n: 224
+            dt: '0.000125'
+            source: axial-native-transition-primary-N160
+            file: t0.66825000_N192.npz
+            t: '0.66825'
+            archive: a9f1316746b72ba507ef8264bc801faec7252eaf8ea16638024d353afea0b338
+            field: 44cfa8785ddd8fc546167ff7ba0de6acb6b62cce80c5184b9e765d65732a8106
+            pair: b2131d39d78a511a3df3f5b939775fc4918300ddc91e1fd67633672d3d00741b
+          - lane: half-N224
+            n: 224
+            dt: '0.0000625'
+            source: axial-native-transition-half-N160
+            file: t0.64181250_N192.npz
+            t: '0.6418125'
+            archive: d50735cadc316cda850393d6c5a7b3fce68eb718c8629e4fe6c835c6da0a679e
+            field: 180cc73a91b10519ec317eb3c0c55d77d24f1b23d23af518b8dd2231fa2349e7
+            pair: 830c1fbeae824bc1ad81b62294a769fbae422c1899f3cacc49ec6739d8089
+          - lane: spatial-N256
+            n: 256
+            dt: '0.000125'
+            source: axial-native-transition-spatial-N192
+            file: t0.66825000_N192.npz
+            t: '0.66825'
+            archive: 7174e15ba0269ed03ad9b20738265c8f4edb00a54ebc9a5fb7f4cc38d7d8ef94
+            field: deb23845597536af18f3864ad72f197f4b3675358e3ae6f9ca10c308741b2417
+            pair: c8efe0fffda09620d2e42b53cb839b75a8b49261d46ebb9ec8daa217f3418d07
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install 'numpy==2.3.5' 'scipy==1.17.0'
+      - name: Validate full versus streamed pressure Hprime and RK4
+        run: |
+          python -m py_compile research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/nemesis_two_frozen_threshold_continuation.py
+          OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/nemesis_axial_prospective_replay.py --preflight
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ matrix.source }}
+          run-id: 51829975199
+          github-token: ${{ github.token }}
+          path: parent
+      - name: Validate immutable own-lane archive
+        run: echo '${{ matrix.archive }}  parent/${{ matrix.file }}' | sha256sum -c -
+      - name: Continue toward frozen Theta half kinetic sign
+        run: OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/nemesis_two_frozen_threshold_continuation.py --kind original --n ${{ matrix.n }} --dt ${{ matrix.dt }} --max-n 256 --seconds 6600 --workers 2 --out results --resume parent/${{ matrix.file }} --parent-t ${{ matrix.t }} --expected-sha ${{ matrix.field }} --expected-pair ${{ matrix.pair }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: axial-theta-half-${{ matrix.lane }}
+          path: results/
+          retention-days: 30

@@ -1,0 +1,39 @@
+name: Full generated covariance norm on verified compact extreme anchor
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/compact_full_covariance.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {tag: N224-reference, run: 51639966885, artifact: n224-verified-common-anchor, sha: d48de882b6b9314f84926e04cf2ab414e0c3c76ce0942861d8cf1a30ea0c76d0}
+          - {tag: N384-latest-anchor, run: 51944809417, artifact: extreme-new-common-anchor}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 scipy==1.17.0
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ matrix.run }}
+          name: ${{ matrix.artifact }}
+          github-token: ${{ github.token }}
+          path: parent
+      - run: |
+          ARGS=()
+          if test -n '${{ matrix.sha }}'; then ARGS+=(--sha '${{ matrix.sha }}'); fi
+          OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/compact_full_covariance.py --anchor $(find parent -name anchor.npz) "${ARGS[@]}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: full-compact-covariance-${{ matrix.tag }}
+          path: full_compact_covariance.json

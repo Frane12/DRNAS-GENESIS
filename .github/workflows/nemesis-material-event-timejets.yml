@@ -1,0 +1,75 @@
+name: NEMESIS artifact-only full Fourier material event jets
+on:
+  push:
+    branches:
+      - research/ns-nemesis-prospective-axial-20261225
+    paths:
+      - '.github/workflows/nemesis-material-event-timejets.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    name: ${{ matrix.lane }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 130
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lane: axial-pre-N192
+            run: 51829975199
+            source: axial-native-transition-spatial-N192
+            file: t0.56150000_N192.npz
+            t: '0.5615'
+            archive: afd436838a449218a2e1704d656e90a2f70b6f6a4fb307ae345e4a7a375df210
+            field: a0756d47aa5f33c8440782ed551ab8257059083b34782c81431637f4a5de941e
+            pair: 0f9c6dcee8e3759fe6f2433a9399ae318a93439ead0063ea601e6a12b31e71ec
+            event: rawPressure
+          - lane: axial-post-N192
+            run: 51829975199
+            source: axial-native-transition-spatial-N192
+            file: t0.60000000_N192.npz
+            t: '0.6'
+            archive: de69960c489da4a04d4dfc5f19d87d621d164f8ea43facb07a8d6a816b025658
+            field: 1d05271334cf09c47dbcc360aa0f71b7c8a60899cd6abeadca3186cdd65f89b7
+            pair: 72551fabd4091b99bd49da05f43a4aa53bf5b7c9c1a7c491d70fd67a96f8bbfc
+            event: rawPressure
+          - lane: expansion-pre-N192
+            run: 51823706410
+            source: pressure-positive-native-spatial-N192
+            file: t0.72625000_N192.npz
+            t: '0.72625'
+            archive: 3cd1a633c8084e550fff63c8d4b262e283bc7f2d754e4907afade46f72d8f2f7
+            field: 31435e091446154feb427241120a649ff724a2d30347deb3444266eee405d20d
+            pair: c10abea86c8ae0a77e59b8897248a6be5b01d3835681805b29ea9d905c42e037
+            event: Sprime
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install 'numpy==2.3.5' 'scipy==1.17.0'
+      - name: Validate full dense and streamed analytic time jets on N24
+        run: |
+          python -m py_compile research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/nemesis_material_event_timejets.py
+          OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/nemesis_material_event_timejets.py --preflight
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ matrix.source }}
+          run-id: ${{ matrix.run }}
+          github-token: ${{ github.token }}
+          path: parent
+      - name: Validate exact native archive
+        run: echo '${{ matrix.archive }}  parent/${{ matrix.file }}' | sha256sum -c -
+      - name: Full Fourier Poisson time jets from saved field only
+        run: OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/nemesis_material_event_timejets.py --input parent/${{ matrix.file }} --field ${{ matrix.field }} --pair ${{ matrix.pair }} --t ${{ matrix.t }} --event ${{ matrix.event }} --order 2 --workers 2 --output eventjet.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: material-event-jet-${{ matrix.lane }}
+          path: eventjet.json
+          retention-days: 30

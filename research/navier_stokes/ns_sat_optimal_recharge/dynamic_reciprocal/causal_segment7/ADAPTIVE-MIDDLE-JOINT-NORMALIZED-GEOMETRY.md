@@ -1,0 +1,8 @@
+# Joint middle band normalized geometry (periodic numerical diagnostics)
+All rows computed from actual archived global Z, D/ν=A2, and sampled-record M (missing prefixes flagged). Definitions a=A2/M², Q=M/Z0, d=√[(Z+a)/(ZA2)], χ=d Q^1.5. logχ, log Q, log₊χ, log(1/d), log₊(1/d) recorded *before* any caps. d depends on M; sample record not rigorous continuum sup. M lower-bound implies χ lower-bound, not upper. All rows χ<1 (1491 from sampled t0 prefix, 186 either initial or incomplete-prefix), but this is not a universal bound or physical no-middle claim.
+
+Actual pair threshold R_pair=max(B_p,min(R0,c_p' d)), B_p=c_p Q^-1.5. Source Lad=min(Rc,max(Lnext,L_* s^δ d)); receiver K_ad=max(2Λ'_j,min(K_base,K_* s^-δ/d)), Λ'_j=Λ0' s^-0.5. Actual middle active only r_j>R_pair and Lad<Rc with original masks. Actual raw receiver width log(K_ad/Λ') only if active. Values cannot be evaluated without shell-specific constants, cutoff kernels, masks and receiver parameters. Illustrative columns use explicitly arbitrary normalized constants cp=cp'=R0=Rc=L_*s^δ=Λ'=K_*s^-δ=1, Kbase=256; not physical measurements. These constants are for numerical presentation, not fitted to outcomes.
+
+No compact middle-pressure production reconstructed. Pair pressure and S′ are diagnostic correlations only. Source mask must remain inside increment-integral, original high inputs and receiving projection required. No substitution by point-pair pressure.
+
+Numerical actual maximum χ .20982, max log₊(1/d)=6.42395 (extreme). Source expansion lane had runner shutdown after actual TRACE t=.764; no full field archive beyond previously accepted native checkpoint. This is measured output, not a certified trajectory. No debit of ¾D3.

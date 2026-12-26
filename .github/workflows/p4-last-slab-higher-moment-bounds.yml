@@ -1,0 +1,31 @@
+name: P4 certified last-slab higher moment intervals from independent smoothing
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/p4_last_slab_higher_moment_bounds.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51943598643
+          name: resumed-p4-1767-segmented-rational-center-and-ledger
+          github-token: ${{ github.token }}
+          path: parent
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51949348314
+          name: P4-certified-H1-gate-29-segment-audit
+          github-token: ${{ github.token }}
+          path: gate
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/p4_last_slab_higher_moment_bounds.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: P4-last-slab-higher-moment-bounds
+          path: p4_last_slab_higher_moment_bounds.json

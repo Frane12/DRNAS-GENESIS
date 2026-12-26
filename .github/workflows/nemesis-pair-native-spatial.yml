@@ -1,0 +1,40 @@
+name: NEMESIS native N96 spatial continuation
+on:
+  push:
+    branches:
+      - research/ns-nemesis-pair-joint-audit
+    paths:
+      - '.github/workflows/nemesis-pair-native-spatial.yml'
+      - 'research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/audit_positive_H_native_spatial_continuation.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 scipy==1.17.0
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51807110148
+          github-token: ${{ github.token }}
+          name: NEMESIS-pair-pressure-tangent
+          path: prior
+      - name: Exact source native checkpoint and independent refined continuation
+        run: python -u research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/audit_positive_H_native_spatial_continuation.py | tee spatial_continuation.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: NEMESIS-native-spatial-continuation
+          path: |
+            spatial_continuation.log
+            spatial_continuation/
+          retention-days: 30

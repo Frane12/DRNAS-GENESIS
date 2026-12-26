@@ -1,0 +1,28 @@
+name: P4 certified gate margins and signed quadrature
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/p4_gate_margin_blockers.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51951466987
+          name: P4-tight-record-gate-29-segment-audit
+          github-token: ${{ github.token }}
+          path: parent
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/p4_gate_margin_blockers.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: P4-gate-margin-blockers-1830
+          path: p4_gate_margin_blockers.json

@@ -1,0 +1,74 @@
+name: NEMESIS exact axial perturb feedback
+on:
+  push:
+    branches:
+      - research/ns-nemesis-pair-joint-audit
+    paths:
+      - '.github/workflows/nemesis-exact-axial-perturb-feedback.yml'
+      - 'research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/nemesis_exact_axial_perturb_feedback.py'
+permissions:
+  contents: read
+jobs:
+  evolve:
+    name: ${{ matrix.lane }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      max-parallel: 3
+      fail-fast: false
+      matrix:
+        include:
+          - lane: e0.01-N32-primary
+            epsilon: '0.01'
+            n: 32
+            dt: '.0005'
+          - lane: e0.01-N32-half
+            epsilon: '0.01'
+            n: 32
+            dt: '.00025'
+          - lane: e0.01-N48-spatial
+            epsilon: '0.01'
+            n: 48
+            dt: '.0005'
+          - lane: e0.0001-N32-primary
+            epsilon: '0.0001'
+            n: 32
+            dt: '.0005'
+          - lane: e0.0001-N32-half
+            epsilon: '0.0001'
+            n: 32
+            dt: '.00025'
+          - lane: e0.0001-N48-spatial
+            epsilon: '0.0001'
+            n: 48
+            dt: '.0005'
+          - lane: e0.000001-N32-primary
+            epsilon: '0.000001'
+            n: 32
+            dt: '.0005'
+          - lane: e0.000001-N32-half
+            epsilon: '0.000001'
+            n: 32
+            dt: '.00025'
+          - lane: e0.000001-N48-spatial
+            epsilon: '0.000001'
+            n: 48
+            dt: '.0005'
+          - lane: e0.01-N64-spatial
+            epsilon: '0.01'
+            n: 64
+            dt: '.0005'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 scipy==1.17.0
+      - name: Full NS perturbation and material jerk audit
+        run: OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/nemesis_exact_axial_perturb_feedback.py --epsilon ${{ matrix.epsilon }} --n ${{ matrix.n }} --dt ${{ matrix.dt }} --max-n 64 --T .3 --obs-step .01 --seconds 2700 --workers 2 --out results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: axial-perturb-${{ matrix.lane }}
+          path: results/
+          retention-days: 30

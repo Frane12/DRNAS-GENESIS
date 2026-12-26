@@ -1,0 +1,60 @@
+name: Full native adaptive scale moment jets
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/adaptive_scale_full_moment_jets.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  jet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lane: axial-pre-N192
+            run: 51829975199
+            artifact: axial-native-transition-spatial-N192
+            file: t0.56150000_N192.npz
+            parameters: --t 0.5615 --field a0756d47aa5f33c8440782ed551ab8257059083b34782c81431637f4a5de941e --Z0 8.5625 --M 10.813750505907407
+          - lane: axial-post-N192
+            run: 51829975199
+            artifact: axial-native-transition-spatial-N192
+            file: t0.60000000_N192.npz
+            parameters: --t 0.6 --field 1d05271334cf09c47dbcc360aa0f71b7c8a60899cd6abeadca3186cdd65f89b7 --Z0 8.5625 --M 11.042965291624704
+          - lane: expansion-N192
+            run: 51823706410
+            artifact: pressure-positive-native-spatial-N192
+            file: t0.72625000_N192.npz
+            parameters: --t 0.72625 --field 31435e091446154feb427241120a649ff724a2d30347deb3444266eee405d20d --Z0 7.5625 --M 10.162736092721776
+          - lane: extreme-N224
+            run: 51639966885
+            artifact: n224-verified-common-anchor
+            file: anchor.npz
+            parameters: --t 0.07305 --filesha d48de882b6b9314f84926e04cf2ab414e0c3c76ce0942861d8cf1a30ea0c76d0 --Z0 1348.250064 --M 3451.5094279374757
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ matrix.run }}
+          name: ${{ matrix.artifact }}
+          github-token: ${{ github.token }}
+          path: parent
+      - name: Independent full-support dense preflight and native moment jets
+        run: |
+          FILE=$(find parent -name '${{ matrix.file }}')
+          test -f "$FILE"
+          OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/adaptive_scale_full_moment_jets.py --preflight
+          OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/adaptive_scale_full_moment_jets.py --input "$FILE" ${{ matrix.parameters }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: adaptive-global-jets-${{ matrix.lane }}
+          path: global_jet.json

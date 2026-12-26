@@ -1,0 +1,7 @@
+# Row480 N64 paired actual accepted T=.9 checkpoint
+
+25 December 2026. **Same uninterrupted in-memory run** after exact native .2 anchors and accepted .316/.7055 N48/N64 embeddings. Both N64 lanes dt=.0005 and .00025 have actually reached t=.9 with tail3.68536e−7 (<1e−4). Last accepted output t=.9; still running, no full physical cycle or turn yet.
+
+Base dt=.0005: rho=.176267722545095, q−.303631010036383, speeds (2.79020764697,3.09383865701), H−1.651822224898, Z=6.89467540282,E=2.31623724552. J_ex unweighted=.456210505577, weighted polarized stock270.72618484917. Pressure−835.16817518571, true viscous endpoint force−506.90644635587, moving-kernel+1399.02298212346, material rate+56.94836058188. Half-step stock270.72618485027 (difference1.10e−9) and material rate56.94836056952. Local critical stock still growing under simultaneous compression and declining unweighted difference and global enstrophy. From .8→.9 signed changes kernel−86.19187853, pressure+111.99085962, viscosity−30.24941857, total−4.45043748. Joint negative offset 95.9294%, still not necessarily monotone; no conclusion of eventual turn.
+
+Raw checkpoint progress in JSON. No native binary written for .9; reproducible deterministic replay with TARGET=.9 and unchanged other settings in audit_row480_full_cycle.py prints terminal field SHA and tests .2 exact anchors, as documented at T=.8. This is actual accepted output, not fake terminal hash. Current process continues toward 1.5 as numerical resolution permits. No new energy reserve or claim of global proof.

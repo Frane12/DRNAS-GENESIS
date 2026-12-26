@@ -1,0 +1,41 @@
+name: Actual extreme saved Fourier mixed-gradient comparison
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/extreme_mixed_saved_audit.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {tag: N384-primary, parent: extreme-common-next-N384-primary, ortho_run: 51950147114, ortho_artifact: extreme-primary-orthogonal-remainder}
+          - {tag: N448-spatial, parent: extreme-common-next-N448-spatial, ortho_run: 51955053373, ortho_artifact: extreme-N448-spatial-all-post-audit}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 scipy==1.17.0
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51944809417
+          name: ${{ matrix.parent }}
+          github-token: ${{ github.token }}
+          path: parent
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ matrix.ortho_run }}
+          name: ${{ matrix.ortho_artifact }}
+          github-token: ${{ github.token }}
+          path: ortho
+      - run: OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/extreme_mixed_saved_audit.py --root parent --ortho ortho
+      - uses: actions/upload-artifact@v4
+        with:
+          name: extreme-mixed-saved-${{ matrix.tag }}
+          path: extreme_mixed_saved_audit.json
