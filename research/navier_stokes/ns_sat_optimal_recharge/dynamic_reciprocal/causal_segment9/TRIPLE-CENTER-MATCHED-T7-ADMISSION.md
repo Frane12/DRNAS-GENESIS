@@ -1,0 +1,1 @@
+# Actual t7 matched audit on refined own histories; W_s and WJ_s positive again at t7 while W remains negative. N64 actual accepted target confirms, no presumed crossing. Preserve record M and signs, independent local dt/2 and spatial history. No PDE rerun.
