@@ -1,0 +1,1 @@
+Continue independent half own .45 state, hash pinned. Original .000125 step, adaptive N96→128 gates, target .5615, bounded wall. Different native refinement times already imply numerical spatial/temporal differences; compare common times but not pure temporal once paths diverge. Separate full projected derivatives, no replacement of state.
