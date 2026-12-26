@@ -104,7 +104,7 @@ log Bcrit(t)−log(M0U0)
  = ∫₀^{L(t)} [1−η_ν/(K ε)]_rec dℓ
    −2ν∫_{nonrecord≤t} c ds.
 ```
-No division off growing record. At actual record endpoints, or a.e. upcrossing level, Bcrit≥B_min by instantaneous threshold. For ℓ>0 in growing record range, this yields
+No division off growing record. At every attained first upcrossing level ℓ>0, Bcrit(t(ℓ))≥B_min: even if L′(t(ℓ))=0 or a plateau begins there, L(s)<ℓ for all earlier s sufficiently close to that first upcrossing, so local AC and nonnegative L′ give actual growing-record times s_j↑t(ℓ) with L(s_j)→ℓ. At each s_j the strict instantaneous critical product holds; continuity of M,U gives the nonstrict endpoint lower. This applies also to the last attained positive level of a finite prefix. For ℓ>0 in growing record range, this yields
 ```
 ∫₀^ℓ [η_ν/(K ε)−1]_rec dℓ′ +2ν∫_{off≤t(ℓ)} c ds
  ≤ C0=log(M0U0/B_min).
