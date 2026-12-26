@@ -1,0 +1,1 @@
+Actual full three finished center own t1→2 trajectories, SHA pin prior matched field and current terminal, verify H², actual Q/W, native W_s sign brackets, discrete W regeneration, orthogonal J/(AZ) contribution and derivative, terminal true N/R phase by direct native actual field, signed pressure sample/viscosity. No physical evolution.

@@ -1,0 +1,58 @@
+name: Triple-root center matched t2 signed feedback and event audit
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/TRIPLE-CENTER-MATCHED-T2-ADMISSION.md']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 scipy==1.17.0
+      - name: Pin prior and current matched archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json,subprocess,os
+          xs=[[17930028780,"triple-root-center-next-t2-N48-spatial","sha256:da451304c9b3d3603558e22b1ce8caac2d058d754aa73c9bb614a064be238435",51994366549],[17929543976,"triple-root-center-next-t2-N32-primary","sha256:ac1c9d876fd31bb56da44769a73997a1062c1f5d5909ffc02c689137a1679c8c",51994366549],[17929029125,"triple-root-center-next-t2-N32-half","sha256:8eeca0804004c0b69d2c0b352393f0cd7d025ecae60afe01bfc8407c805a8385",51994366549],[17929189337,"triple-center-matched-post","sha256:b480e969f04dfb0ffc2cff3f0b4e73d52dbddd6507081d993dc3296c144791ae",51993823102]]
+          for i,n,d,r in xs:
+              a=json.loads(subprocess.check_output(["gh","api",f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/artifacts/{i}"]))
+              assert a["id"]==i and a["name"]==n and a["digest"]==d and a["workflow_run"]["id"]==r and not a["expired"]
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51993823102
+          name: triple-center-matched-post
+          github-token: ${{ github.token }}
+          path: gate
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51994366549
+          name: triple-root-center-next-t2-N32-primary
+          github-token: ${{ github.token }}
+          path: parents/N32-primary
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51994366549
+          name: triple-root-center-next-t2-N32-half
+          github-token: ${{ github.token }}
+          path: parents/N32-half
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51994366549
+          name: triple-root-center-next-t2-N48-spatial
+          github-token: ${{ github.token }}
+          path: parents/N48-spatial
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/triple_center_matched_t2_post.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: triple-center-matched-t2-post
+          path: triple_center_matched_t2_post.json
