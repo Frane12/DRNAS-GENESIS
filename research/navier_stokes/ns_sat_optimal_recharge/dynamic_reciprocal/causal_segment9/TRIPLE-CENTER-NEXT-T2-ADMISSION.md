@@ -1,0 +1,1 @@
+Authorized sole continuation from actual matched verified own t1 arrays, same N32 dt/dt2 and N48, t2 target existing CFL spectral/wall gates. Q,W and energy-clock sample ledger, native W_s when actual derivative available. No reset.
