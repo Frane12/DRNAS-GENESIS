@@ -61,7 +61,7 @@ jobs:
           f=Path("parent/triple_center_t4_terminal.npz")
           with open(f,"rb") as h:assert hashlib.file_digest(h,"sha256").hexdigest()=="${{ matrix.sha }}"
           PY
-      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/triple_root_center_continue_t4.py --n ${{ matrix.n }} --dt ${{ matrix.dt }} --T 5 --anchor parent/triple_center_t4_terminal.npz --anchor-sha ${{ matrix.sha }} --prior parent/triple_center_t4_history.json
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/triple_root_center_continue_t5.py --n ${{ matrix.n }} --dt ${{ matrix.dt }} --T 5 --anchor parent/triple_center_t4_terminal.npz --anchor-sha ${{ matrix.sha }} --prior parent/triple_center_t4_history.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
