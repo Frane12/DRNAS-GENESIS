@@ -1,0 +1,1 @@
+Actual full three finished center trajectories to1; SHA pin history and terminal arrays, compare field H² and same-time moments, Q signed and sampled record gates, full pressure sample cumulative and signed shell transfer. No evolution.

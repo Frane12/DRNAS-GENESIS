@@ -1,0 +1,1 @@
+Actual three matched own history .08685→.08695 terminal audit, source SHA and direct moments, H², signed D/H ratio and Q thresholds plus cumulative n,JE and prior lineage. No evolution.

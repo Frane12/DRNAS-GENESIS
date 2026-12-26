@@ -1,0 +1,52 @@
+name: Triple-root center matched full signed Q and pressure audit
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/TRIPLE-CENTER-MATCHED-AUDIT-ADMISSION.md']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5
+      - name: Pin actual matched archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json,subprocess,os
+          xs=[[17929837137,"triple-root-center-N32-half","sha256:85fba518077796d11f8f1a93a32c5a9d90c268e076b0374cc29997458443e253"],[17929827627,"triple-root-center-N48-spatial","sha256:31250182aed77aaaf28326d6ab53428a6000fcba175eceac62bb9afcace18413"],[17928964538,"triple-root-center-N32-primary","sha256:b497f53eb1046f01638c4c58801181b42ddf92694537e262ea136b5b478b488f"]]
+          for i,n,d in xs:
+              a=json.loads(subprocess.check_output(["gh","api",f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/artifacts/{i}"]))
+              assert a["id"]==i and a["name"]==n and a["digest"]==d and a["workflow_run"]["id"]==51993156349 and not a["expired"]
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51993156349
+          name: triple-root-center-N32-primary
+          github-token: ${{ github.token }}
+          path: parents/N32-primary
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51993156349
+          name: triple-root-center-N32-half
+          github-token: ${{ github.token }}
+          path: parents/N32-half
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51993156349
+          name: triple-root-center-N48-spatial
+          github-token: ${{ github.token }}
+          path: parents/N48-spatial
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/triple_center_matched_post.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: triple-center-matched-post
+          path: triple_center_matched_post.json

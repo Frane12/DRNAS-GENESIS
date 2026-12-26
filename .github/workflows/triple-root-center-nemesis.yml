@@ -1,0 +1,37 @@
+name: Independent full 3D periodic triple-root center response
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/TRIPLE-ROOT-CENTER-ADMISSION.md']
+permissions:
+  contents: read
+jobs:
+  trajectory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - {tag: N32-primary, n: 32, dt: .002}
+          - {tag: N32-half, n: 32, dt: .001}
+          - {tag: N48-spatial, n: 48, dt: .002}
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 scipy==1.17.0
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/triple_root_center_nemesis.py --n ${{ matrix.n }} --dt ${{ matrix.dt }} --T 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: triple-root-center-${{ matrix.tag }}
+          path: |
+            triple_center_history.json
+            triple_center_terminal.npz
