@@ -73,7 +73,7 @@ The common orthogonal source is also positive and growing eventually. Define ell
           ~ β²W2 q⁵ [g*−(b*/m*)p*]
           = β²W2 q⁵ (κ/2)(3−b*/m*).
 
-By strict Cauchy and W2=7W0/8, W3=9W1/8, one has b*/m*=W3W1/W2² < W3W0/(W2 W0)=9/7 (equivalently W1²<W0W2). Thus the bracket is strictly positive and the differentiated leading coefficient has positive order q⁷. Without the added heat part, positivity at every time follows immediately from F_h=(-4κq²+νL+4κq^-2 L²)u_h and <F_h,R_h>=4κq^-2||R_h||²>0. The heat variant keeps positive limiting energy and preserves this adverse regime near the endpoint.
+By strict Cauchy and W2=7W0/8, W3=9W1/8, one has b*/m*=W3W1/W2²=(9/8)W1²/W2² <(9/8)W0/W2=9/7, since W1²<W0W2. Thus the bracket is strictly positive and the differentiated leading coefficient has positive order q⁷. Without the added heat part, positivity at every time follows immediately from F_h=(-4κq²+νL+4κq^-2 L²)u_h and <F_h,R_h>=4κq^-2||R_h||²>0. The heat variant keeps positive limiting energy and preserves this adverse regime near the endpoint.
 
 ## 5. The exact full NS incompatibility: parity, not a scalar assumption
 
