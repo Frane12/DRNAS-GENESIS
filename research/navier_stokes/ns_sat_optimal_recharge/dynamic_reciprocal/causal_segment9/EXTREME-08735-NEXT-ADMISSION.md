@@ -1,0 +1,3 @@
+# Actual .08735 matched admission and sole continuation
+
+Native three-lane run 52012279087 success and full signed matching gate 52021609086 success; pinned archive 17940203767 SHA256 0ea6f9d748acb8f0bac81c85e34bcc51f21fae9d67a9258db259d37bb1511d89. H2-relative primary vs half 3.2066e-14 and spatial 2.02821e-7. Alpha log-secant 1.2064246927951536, Jprime .02814515046575986, raw Y 54758.561676431935, Ggeom .1836303639144819, C_B epsilon .0037221932344553917. Values are numerical native accepted-step diagnostics, sampled M only, not continuum proof or transfer to R3. See archived summary. Continue each lane from own exact hash, no reset, to .08745 only, with existing tail/CFL gates. Full J_E/A retained; no additional debit.
