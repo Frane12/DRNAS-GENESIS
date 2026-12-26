@@ -1,0 +1,83 @@
+name: Actual extreme next own-history .08715 to .08725
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/EXTREME-08715-NEXT-ADMISSION.md']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  continuation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - {tag: N384-primary, n: 384, step: 5, dt: 0.00002, every: 5, sha: 194e4e7955704e1a41c0b84d69094b32231a1ffff44a5ae1353666aef2375134, id: 17932970077, digest: 'sha256:ffa5e9418b0e83d4a722d1420c24416c3190e2ec3b72e6f23d2c19694cdeb621'}
+          - {tag: N384-half, n: 384, step: 10, dt: 0.00001, every: 10, sha: c2da0af9ccb55c16fbb3f7e94c9703f4543f3280a08d134caabdfcba89015949, id: 17934685195, digest: 'sha256:2a464da256992bf7cce0d09655f1d7c3ddec3b6ac45c327d5ebb2e7bb0523933'}
+          - {tag: N448-spatial, n: 448, step: 5, dt: 0.00002, every: 5, sha: 56bc0c55db5c615fcd62ec656d1db6517cb2ec647ae10d972ff4df9dce9356b6, id: 17932901004, digest: 'sha256:ea6777c134896a15e8628b028aa50b5975719f77f0d0004bac744cc059d58f6a'}
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 scipy==1.17.0
+      - name: Pin prior accepted actual archive and verified matched gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json,subprocess,os
+          xs=[(${{ matrix.id }},"extreme-08705-next-${{ matrix.tag }}","${{ matrix.digest }}",51998367496),(17933627676,"extreme-matched-signed-08715","sha256:f226a8bc6ee0b46bf587e9b1a0d47ae5590773771761d4b0fc3f1ad5ba863b83",52004961649)]
+          for i,n,d,r in xs:
+              a=json.loads(subprocess.check_output(["gh","api",f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/artifacts/{i}"]))
+              assert a["id"]==i and a["name"]==n and a["digest"]==d and a["workflow_run"]["id"]==r and not a["expired"]
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 52004961649
+          name: extreme-matched-signed-08715
+          github-token: ${{ github.token }}
+          path: gate
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51998367496
+          name: extreme-08705-next-${{ matrix.tag }}
+          github-token: ${{ github.token }}
+          path: parent
+      - name: Extract own exact terminal anchor only
+        run: |
+          python - <<'PY'
+          import hashlib,json,shutil
+          from pathlib import Path
+          gate=json.loads(next(Path("gate").rglob("matched_signed_08715.json")).read_text())
+          assert gate["ready"] and abs(gate["anchor_time"]-.08715)<1e-13
+          assert gate["summary"]["${{ matrix.tag }}"]["terminal_sha"]=="${{ matrix.sha }}"
+          f=next(Path("parent").rglob("state_${{ matrix.step }}.npz"),None)
+          if f is None:f=next(Path("parent").rglob(f"state_{${{ matrix.step }}:06d}.npz"))
+          j=f.with_suffix(".json");m=json.loads(j.read_text())
+          with open(f,"rb") as h:d=hashlib.file_digest(h,"sha256").hexdigest()
+          assert d==m["checkpoint_sha256"]=="${{ matrix.sha }}" and abs(m["row"]["t"]-.08715)<1e-13 and m["row"]["tail"]<=.00005
+          dest=Path("input");dest.mkdir();shutil.copyfile(f,dest/"anchor.npz");shutil.copyfile(j,dest/"anchor.json")
+          shutil.rmtree("parent")
+          print("OWN_ANCHOR_VERIFIED",d,flush=True)
+          PY
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/verify_compact.py
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/compact_continue_band_sidecar.py --anchor input/anchor.npz --anchor-sha ${{ matrix.sha }} --out result --work mapped --n ${{ matrix.n }} --dt ${{ matrix.dt }} --duration .0001 --every ${{ matrix.every }} --diag-every 1 --gate .00005 --cfl .2 --workers 1 --wall-minutes 80
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: extreme-08715-next-${{ matrix.tag }}
+          path: |
+            result/
+            !result/*.tmp
+            !result/*.tmp.npz
+          compression-level: 1
+          retention-days: 30
