@@ -1,0 +1,31 @@
+name: P4 signed strain spectral moment barriers
+on:
+  push:
+    branches: [research/ns-highorder-h1-exact-20261225]
+    paths: ['.github/workflows/ns-p4-correlated-moment-barriers-signed.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and verify exact accepted 29-segment checkpoint
+        run: |
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17911344344/zip" -o carry.zip
+          echo "542e6ee4cc83d7025b42fa5c5a5429b4b2bf4e75ffc164c56dc84d92dc47be12  carry.zip" | sha256sum -c
+          unzip -q carry.zip -d carry
+          find carry -type f
+      - name: Exact rational moment barrier replay
+        run: |
+          p=$(find carry -name '*.checkpoint.json' -print -quit)
+          test -n "$p"
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/p4_correlated_moment_barriers_signed.py "$p" p4_moment_barriers_signed.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p4-signed-correlated-moment-barriers
+          path: p4_moment_barriers_signed.json
