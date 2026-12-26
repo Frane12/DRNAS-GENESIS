@@ -1,0 +1,2 @@
+# Actual fixed cross-band transfer audit
+Fixed λ≥R with R=c_b/2 on all actual N48 t0→5 endpoint pairs and actual extreme .08695→.08705 verified checkpoints. Exact differential identity F'=2<N,u_H>/U−2ν(Z_H/U−cF); high covariance nonnegative. At endpoint lower flux=(F_b−F_a)/2. Use native full shell sum only when exact union; no fabricated intermediate fields, no actual C ownership, no continuum claim. Strong 32K criterion only when physically attained on sampled record, not imposed.
