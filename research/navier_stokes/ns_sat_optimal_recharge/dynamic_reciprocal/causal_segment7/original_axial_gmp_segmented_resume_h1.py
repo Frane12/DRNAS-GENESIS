@@ -104,12 +104,13 @@ def preflight():
     for U,V,pair,diag in [(u,u,False,True),(u,a,False,False),(u,a,True,False),(a,a,False,True)]:
         expected=raw(U,V)
         if pair:expected=coeffsum([(*expected,Q(1)),(*raw(V,U),Q(1))])
-        plain=original_pack(U,V,paired=pair,diagonal=diag)
+        plain_stats=[]
+        plain=original_pack(U,V,paired=pair,diagonal=diag,stats=plain_stats)
         assert packed.equal(expected,plain)
         stats=[]
-        # Deliberately tiny scalar limit and small direct leaf threshold force
+        # Deliberately 3/4 of its exact packed size and small direct leaf threshold force
         # genuine partition, then recombine every ordered coefficient exactly.
-        actual=segmented(U,V,paired=pair,diagonal=diag,max_bytes=64,stats=stats,sparse_limit=4)
+        actual=segmented(U,V,paired=pair,diagonal=diag,max_bytes=plain_stats[-1]['scalar_bytes']*3//4,stats=stats,sparse_limit=4)
         assert stats[-1]['splits']>0 and packed.equal(actual,expected)
         log('SEGMENTED_PREFLIGHT',stats[-1])
     print('SEGMENTED_PREFLIGHT_EXACT_PASS ordered, symmetric unequal and diagonal',flush=True)
