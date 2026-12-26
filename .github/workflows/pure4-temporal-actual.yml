@@ -1,0 +1,59 @@
+name: Actual complete temporal pure fourth degree and higher source separation
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/PURE4-TEMPORAL-ADMISSION.md']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy:
+      max-parallel: 2
+      fail-fast: false
+      matrix:
+        include:
+          - {t: 6, ta: 5, tag: N48-primary, cb: 1.6278036882182494, bid: 17931381573, bname: 'triple-root-center-next-t6-N48-primary', bdigest: 'sha256:a247fa6c496a3b5df3d91f91fe5eeed2e1f46f9707436e0b2cb425bd5c46925d', brun: 51997858606, bsha: 73c3f4380d0aa2f59dca6f2d2269bb84b495efb2977f4d59e1481b4e5efa7e20, aid: 17930833328, aname: 'triple-root-center-next-t5-N48-spatial', adigest: 'sha256:5d1b5e2e368d2ada408b7f29af70a62ab52a10aea46385e6144acfe2b449e577', arun: 51997188345, asha: d37bdf1d96fe59d5cd0876d06d0db5627160d4814ac7afb839b7ca90f99a6615}
+          - {t: 6, ta: 5, tag: N48-half, cb: 1.6278036882182494, bid: 17931378532, bname: 'triple-root-center-next-t6-N48-half', bdigest: 'sha256:706b96fa2eac9c61503590aba903b4382996432553f3624ebd0aefddcc4507e3', brun: 51997858606, bsha: 4857a8aecb426e4fc98c9c059432749ffc42308ae1b8c7d05e6297e8ef352e8f, aid: 17930833328, aname: 'triple-root-center-next-t5-N48-spatial', adigest: 'sha256:5d1b5e2e368d2ada408b7f29af70a62ab52a10aea46385e6144acfe2b449e577', arun: 51997188345, asha: d37bdf1d96fe59d5cd0876d06d0db5627160d4814ac7afb839b7ca90f99a6615}
+          - {t: 8, ta: 7, tag: N48-primary, cb: 1.375762051903079, bid: 17932282208, bname: 'triple-root-center-next-t8-N48-primary', bdigest: 'sha256:b75f6e404f9f340af4004153fde425e4e5f3533e6fad7ed47e8965c7cc69fd94', brun: 51999997580, bsha: 274a66360ff4b3156f0856b8beffdc0ebbfc0dd8adf92f775d3771c3f3a4c9d2, aid: 17931747356, aname: 'triple-root-center-next-t7-N48-primary', adigest: 'sha256:061208bfa991826f26e9495c8bb12f88ab6c0b1325d83d2cee04445b839e2026', arun: 51999026142, asha: c80a5cfd3ae13d167a3ec56faf6f445502f8cf3347eede7184d94901bef6cf99}
+          - {t: 8, ta: 7, tag: N48-half, cb: 1.375762051903079, bid: 17932034173, bname: 'triple-root-center-next-t8-N48-half', bdigest: 'sha256:992864c54d3e0b11b02bf2eafce9fed000900825db3cc0a4ce66ad4f8b9dfb0e', brun: 51999997580, bsha: e1bbd30e84b98a1fc3190a1e0893327bc94efe6d3a8ece3f9e71b66be9da2aa9, aid: 17931843289, aname: 'triple-root-center-next-t7-N48-half', adigest: 'sha256:0c698647600dfd5aaf35505687b14c3af12f29b8cff5c6671fa5765ab817f682', arun: 51999026142, asha: 8222bf85ebcf298d59b3e39953c9b2d482b2159f1330b21dc2ae8923bf8efb65}
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 scipy==1.17.0
+      - name: Pin actual native anchors and dense accepted sources
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json,subprocess,os
+          xs=[(${{ matrix.aid }},"${{ matrix.aname }}","${{ matrix.adigest }}",${{ matrix.arun }}),(${{ matrix.bid }},"${{ matrix.bname }}","${{ matrix.bdigest }}",${{ matrix.brun }})]
+          for i,n,d,r in xs:
+              a=json.loads(subprocess.check_output(["gh","api",f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/artifacts/{i}"]))
+              assert a["id"]==i and a["name"]==n and a["digest"]==d and a["workflow_run"]["id"]==r and not a["expired"]
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ matrix.arun }}
+          name: ${{ matrix.aname }}
+          github-token: ${{ github.token }}
+          path: left
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ matrix.brun }}
+          name: ${{ matrix.bname }}
+          github-token: ${{ github.token }}
+          path: right
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/pure4_temporal_actual.py --ta ${{ matrix.ta }} --t ${{ matrix.t }} --tag ${{ matrix.tag }} --cb ${{ matrix.cb }} --asha ${{ matrix.asha }} --bsha ${{ matrix.bsha }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: actual-pure4-temporal-t${{ matrix.t }}-${{ matrix.tag }}
+          path: pure4_temporal.json
