@@ -1,0 +1,1 @@
+Append new164 actual signed center interval proof; verify all old1884 row hashes against full2048 chain, preserve previous totals and record bracket, independently classify both K gates by actual new slab continuous record, exact rational sums. No old PDE or center rerun.

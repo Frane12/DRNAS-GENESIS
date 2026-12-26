@@ -1,0 +1,39 @@
+name: P4 exact signed append 164 to verified 1884 prefix
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/P4-SIGNED-APPEND2048-ADMISSION.md']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch exact pinned source proof and chain artifacts
+        run: |
+          set -euo pipefail
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17918287735/zip" -o old.zip
+          echo "020e9249c96ffc8bb143e815bc75b6493f42130cab16290106ce2c9ef6e1ad18  old.zip" | sha256sum -c
+          unzip -q old.zip -d old
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17925777274/zip" -o new.zip
+          echo "8e7502345f3c76265965548ed3c33c96013a8f4f6c5874def3a17ea0910ec056  new.zip" | sha256sum -c
+          unzip -q new.zip -d new
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17925480001/zip" -o chain.zip
+          echo "27e4c5427bc2df25f65aed010f79f302f7124a9bcdb962ae296501bf3a936c7a  chain.zip" | sha256sum -c
+          unzip -q chain.zip -d chain
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17913806932/zip" -o gate.zip
+          echo "17bef3a8b06a9f2af0e7fe47f1da6774f347a4005a0c6bd3fa67e3f0bdffe26d  gate.zip" | sha256sum -c
+          unzip -q gate.zip -d gate
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/p4_signed_append2048.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: P4-signed-append2048-exact
+          path: p4_signed_append2048.json
