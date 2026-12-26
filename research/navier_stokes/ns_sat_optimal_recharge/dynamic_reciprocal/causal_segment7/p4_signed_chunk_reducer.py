@@ -53,7 +53,8 @@ for p in sorted(Path("certs").rglob("*.json")):
    for k,x in cc.get("optional",{}).items():optional[k]=inter(optional[k],x) if k in optional else x
   certs[t]=dict(moments=actual,P=P,GA=GA,Gamma=Gamma,dependency=r["dependency"],optional=optional);n+=1
  chunk_sources.append(dict(path=str(p),accepted_matching_rows=n,checkpoint_payload=z.get("checkpoint_payload")))
-assert certs
+assert len(certs)==N and set(certs)==set(chain_by)
+assert sum(c['accepted_matching_rows'] for c in chunk_sources)==N # disjoint exact certificate coverage, no overlap/double owner
 physical_metrics=("GA_over_A","ellP_over_A","S_over_A","nu_B_over_A_plus_c","nu_B_over_A_minus_c","JE_over_A","nu_JE_over_A","nu_slack")
 metrics=("Gamma","J_over_A","J_over_AX")+physical_metrics+tuple(x+"_over_X" for x in physical_metrics)
 def sqroot(x):
@@ -197,3 +198,5 @@ Path("p4_signed_chunk_reducer.json").write_text(json.dumps(enc(out),indent=2));s
 # Admission: actual accepted lane22--26 .1665-.1767, 102 verified rows only.
 
 # Admission: actual partial accepted segments26,27 and29,30; missing28,31 not claimed.
+
+# Final full1884 admission: actual gap28 and31 accepted exact.

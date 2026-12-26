@@ -75,8 +75,20 @@ jobs:
           name: p4-signed-gram-chunk-29
           github-token: ${{ github.token }}
           path: certs/late29
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51961695971
+          name: p4-signed-gram-chunk-28
+          github-token: ${{ github.token }}
+          path: certs/gap28
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51961695971
+          name: p4-signed-gram-chunk-31
+          github-token: ${{ github.token }}
+          path: certs/gap31
       - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/p4_signed_chunk_reducer.py
       - uses: actions/upload-artifact@v4
         with:
-          name: P4-signed-ranked-reducer-1847-of-1884
+          name: P4-signed-ranked-reducer-full1884
           path: p4_signed_chunk_reducer.json
