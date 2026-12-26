@@ -195,3 +195,5 @@ Path("p4_signed_chunk_reducer.json").write_text(json.dumps(enc(out),indent=2));s
 # Admission: actual accepted gap21 .1635-.1665, 30 verified rows only.
 
 # Admission: actual accepted lane22--26 .1665-.1767, 102 verified rows only.
+
+# Admission: actual partial accepted segments26,27 and29,30; missing28,31 not claimed.
