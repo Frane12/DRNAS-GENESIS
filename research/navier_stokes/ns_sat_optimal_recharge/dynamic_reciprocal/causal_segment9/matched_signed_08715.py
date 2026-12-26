@@ -1,0 +1,85 @@
+"""Matched read-only ledger for actual .08705 -> .08715 own histories."""
+import json,math,os
+from pathlib import Path
+import numpy as np
+import compact_evolve as C
+from choose_anchor import field_compare
+from verify_matched_terminal_08635 import map_compare
+from ortho_compact_remainder_audit import ortho
+NU=1e-8;E0=50.005008;Z0=1348.250064
+T0=.08705;T1=.08715
+EXPECTED={"N384-primary":[384,5,0.00002,"7e83687f2421f7784c44b17cf18e2975d532be46d70c8d361dc0de7ab7d85d33"],"N384-half":[384,10,0.00001,"d5b8630dc80c439d84eb95dc1b67d91bc6ebd3094cc08cd916b7a3511fb8de28"],"N448-spatial":[448,5,0.00002,"6b03a095208f9b8ee388e91b7e39de593594b8f818ff07bcdbdaa1a4c865521a"]}
+def rel(a,b):return abs(a-b)/max(1e-30,abs(a),abs(b))
+def close(a,b,tol=2e-8):assert rel(a,b)<=tol,(a,b,rel(a,b))
+def trap(rows,k):return sum((z["t"]-a["t"])*(a[k]+z[k])/2 for a,z in zip(rows,rows[1:]))
+def direct(file,row,tag):
+ with np.load(file) as z: n=int(z["n"])
+ g=C.Compact(n,"moment_"+tag,1);u=g.vector("u");g.load(file,u)
+ moms=[0.]*5
+ for sl in g.chunks():
+  k=g.q[sl];w=g.weight[sl]*np.sum(abs(u[:,sl])**2,axis=0)
+  for j in range(5):moms[j]+=float(np.sum(w*k**j))
+ for a,b in zip(moms,[2*row["E"],row["Z"],row["A"],row["B"],row["C4_algebraic"]]):close(a,b)
+ C.drop(u,flush=True);del u
+ for f in Path("moment_"+tag).glob("*.bin"):f.unlink()
+ return dict(U=moms[0],Z=moms[1],A=moms[2],B=moms[3],C4=moms[4],max_relative=max(rel(a,b) for a,b in zip(moms,[2*row["E"],row["Z"],row["A"],row["B"],row["C4_algebraic"]])))
+def main():
+ data={};rows_by={};summary={}
+ for tag,(n,steps,h,source) in EXPECTED.items():
+  root=Path("parents")/tag;term=json.loads(next(root.rglob("terminal.json")).read_text());raw=term["rows"]
+  assert term["reason"]=="target" and term["anchor_sha256"]==source and term["accepted_steps"]==steps and term["n"]==n and abs(term["time"]-T1)<1e-13 and abs(term["anchor_time"]-T0)<1e-13
+  assert len(term["accepted_h"])==steps and all(abs(x-h)<1e-14 for x in term["accepted_h"])
+  assert len(raw)==steps+1 and [x["step"] for x in raw]==list(range(steps+1))
+  assert all(abs(x["t"]-(T0+i*h))<1e-13 for i,x in enumerate(raw))
+  snapshots=[]
+  for file in sorted(root.rglob("state_*.npz")):
+   meta=json.loads(file.with_suffix(".json").read_text());assert C.sha(file)==meta["checkpoint_sha256"] and meta["anchor_sha256"]==source
+   step=meta["step"];assert abs(meta["row"]["t"]-raw[step]["t"])<1e-13
+   snapshots.append(dict(step=step,t=raw[step]["t"],sha=meta["checkpoint_sha256"]))
+  assert [x["step"] for x in snapshots]==term["snapshots"] and snapshots[-1]["step"]==steps
+  file=next(root.rglob(f"state_{steps:06d}.npz"));data[tag]=file
+  rows=[]
+  for x in raw:
+   o=ortho(x);assert o["status"]=="regular Delta";J=o["inner"];GA=o["GA"];ellP=o["ellP"];A=x["A"];X=o["X_sampled"]
+   close(J,x["orthogonal_J"]);close(ellP,x["ellP"]);close(x["Gamma"],2*x["Gram"]*J)
+   assert x["relative_r_defined"]==1 and x["relative_r_undefined_sentinel"]==0 and ellP>0
+   close(x["relative_r"],-J/ellP);close(x["net"],x["C_N"]-x["nuV"]);close(x["mprime"],2*x["m"]*x["net"])
+   close(x["JE"],x["AV"]+x["ZDelta2"]);close(x["JE_prime"],x["AV_prime"]+x["ZDelta2_prime"])
+   K=2*x["E"]*A/x["M_history_sampled_lower"]**2
+   gamma=x["c"]/x["m"];nsource=GA/A-NU*x["c"]*(3-gamma);jea=x["JE"]/A;cost=NU*jea
+   close(nsource-cost,GA/A-x["nu_B_over_A_plus_c"]);close(jea,x["V"]+x["Delta"]**2/x["m"])
+   Hratio=A/x["Z"]**3;Dlog=2*GA/A-6*x["P"]/x["Z"]-2*NU*(x["B"]/A-3*x["m"]);close(Hratio,x["H_ratio"]);close(Dlog,x["D_log_H"])
+   pp=x["P"]/x["Z"];bb=x["B"]/A;lam=o["ell"]/x["m"];Q=A/x["Z"]**(5/3);lq=Dlog+4*x["Z_prime"]/(3*x["Z"]);rs=1-(5/3+NU*(bb-5*x["m"]/3)/pp)/lam if pp>0 else None
+   assert rs is not None and abs(lq-2*lam*pp*(rs+x["orthogonal_J"]/ellP))<1e-8
+   rows.append(dict(x,W=lq/x["Z"],W_J=lq/x["Z"]+2*NU*(jea-x["c"])/x["Z"],record_L_sampled=math.log(x["M_history_sampled_lower"]/Z0),record_Phi_sampled=max(0.,math.log(K)),record_n_full_gate=nsource*(K>1),record_j_full_gate=jea*(K>1),Q=Q,Qdot=Q*lq,log_Qprime=lq,rstar=rs,r_minus_rstar=-J/ellP-rs,n_source=nsource,gamma=gamma,JE_over_A=jea,AV_over_A=x["AV"]/A,ZDelta2_over_A=x["ZDelta2"]/A,nu_JE_over_A=cost,n_over_X=nsource/X,nu_JE_over_AX=cost/X,n_minus_cost=nsource-cost,C4_algebraic=o["C4_algebraic"],Rnorm2_algebraic=o["Rnorm2_algebraic"],J=J,GA=GA,ellP=ellP,r=-J/ellP,J_over_A=J/A,ellP_over_A=ellP/A,GA_over_A=GA/A,J_over_AX=J/(A*X),ellP_over_AX=ellP/(A*X),GA_over_AX=GA/(A*X),net_common_over_AX=(GA/A-x["nu_B_over_A_plus_c"])/X,K_sampled_upper=K,QJ_sampled_upper=o["QJ_sampled"],X_sampled=X))
+  for i,x in enumerate(rows):
+   a=rows[max(0,i-1)];b=rows[min(len(rows)-1,i+1)];x["r_secant"]=(b["r"]-a["r"])/(b["t"]-a["t"]);x["r_secant_span"]=[a["t"],b["t"]]
+   j=min(max(i,1),len(rows)-2);aa,bb,cc=rows[j-1:j+2];h1=bb["t"]-aa["t"];h2=cc["t"]-bb["t"]
+   x["rsecond_finite_difference"]=2*((cc["r"]-bb["r"])/h2-(bb["r"]-aa["r"])/h1)/(h1+h2)
+  keys=["J","Gamma","J_over_A","J_over_AX","ellP_over_AX","GA_over_AX","net","net_common_over_AX","AV_prime","ZDelta2_prime","JE_prime","nuV","n_source","n_over_X","JE_over_A","nu_JE_over_A","nu_JE_over_AX","n_minus_cost","D_log_H","log_Qprime","Qdot","record_n_full_gate","record_j_full_gate"]
+  I={k:trap(rows,k) for k in keys}
+  I["log_H_endpoint"]=math.log(rows[-1]["H_ratio"]/rows[0]["H_ratio"]);I["log_Q_endpoint"]=math.log(rows[-1]["Q"]/rows[0]["Q"]);I["log_H_quadrature_gap"]=I["D_log_H"]-I["log_H_endpoint"];I["log_Q_quadrature_gap"]=I["log_Qprime"]-I["log_Q_endpoint"]
+  I["record_full_gate_margin_proxy"]=rows[-1]["record_L_sampled"]-rows[0]["record_L_sampled"]-I["record_n_full_gate"];I["record_identity_rhs_proxy"]=(rows[0]["record_Phi_sampled"]-rows[-1]["record_Phi_sampled"])/2-NU*I["record_j_full_gate"];I["record_identity_quadrature_defect"]=I["record_full_gate_margin_proxy"]-I["record_identity_rhs_proxy"]
+  I["signed_split_error"]=I["GA_over_AX"]-I["ellP_over_AX"]-I["J_over_AX"]
+  I["net_log_m_error"]=I["net"]-.5*math.log(rows[-1]["m"]/rows[0]["m"])
+  for key in ["AV","ZDelta2","JE"]:I[key+"_endpoint_change"]=rows[-1][key]-rows[0][key];I[key+"_quadrature_gap"]=I[key+"_prime"]-I[key+"_endpoint_change"]
+  final_moments=direct(file,rows[-1],tag)
+  sign={k:dict(positive=sum(x[k]>0 for x in rows),negative=sum(x[k]<0 for x in rows),zero=sum(x[k]==0 for x in rows)) for k in ["r_secant","rsecond_finite_difference","P","Gamma","J","ellP","GA","net","n_source","n_minus_cost","D_log_H","log_Qprime","Qdot","r_minus_rstar","AV_prime","ZDelta2_prime","JE_prime","net_common_over_AX"]}
+  rows_by[tag]=rows
+  summary[tag]=dict(n=n,steps=steps,dt=h,source_sha=source,terminal_sha=snapshots[-1]["sha"],snapshots=snapshots,first=rows[0],last=rows[-1],sign=sign,P_nonpositive=sum(x["P"]<=0 for x in rows),rsecond_numerical_range=[min(x["rsecond_finite_difference"] for x in rows),max(x["rsecond_finite_difference"] for x in rows)],integrals=I,direct_terminal_moments=final_moments,resource=term["resource"])
+ a=data["N384-primary"];b=data["N384-half"];c=data["N448-spatial"];cmp1=field_compare(a,b,384);cmp2=map_compare(a,c)
+ assert max(cmp1["homogeneous_H2_field_relative"],cmp2["homogeneous_H2_field_relative"])<1e-6
+ common={}
+ for tag,idx in [("N384-half",2),("N448-spatial",1)]:
+  primary=rows_by["N384-primary"];other=rows_by[tag][::idx];assert len(primary)==len(other)
+  assert all(abs(a["t"]-b["t"])<1e-13 for a,b in zip(primary,other))
+  ks=["E","Z","D","H","r","Gamma","J","ellP","GA","AV","ZDelta2","AV_prime","ZDelta2_prime","net","nuV","n_source","JE_over_A","nu_JE_over_A","n_minus_cost"]
+  common[tag]=dict(maximum_relative={k:max(rel(a[k],b[k]) for a,b in zip(primary,other)) for k in ks},integral_difference={k:summary[tag]["integrals"][k]-summary["N384-primary"]["integrals"][k] for k in summary[tag]["integrals"]})
+ assert max(common[k]["maximum_relative"][j] for k in common for j in ["E","Z","D","H"])<5e-7
+ prior=json.loads(next(Path("gate").rglob("matched_signed_08705.json")).read_text());assert prior["ready"] and abs(prior["anchor_time"]-T0)<1e-13
+ for tag,x in summary.items():
+  assert prior["summary"][tag]["terminal_sha"]==x["source_sha"]
+  for k in ("E","Z","A","B","P","P2","r","AV","ZDelta2","JE"):close(prior["summary"][tag]["last"][k],x["first"][k])
+ out=dict(scope="Matched native Galerkin accepted-step diagnostics, exact algebraic signed identities evaluated floating, sampled M lower only, quadrature numerical, no full continuum certification; no physical reset or duplicated evolution",ready=True,anchor_time=T1,summary=summary,common=common,primary_half=cmp1,primary_spatial=cmp2,rows=rows_by)
+ Path("matched_signed_08715.json").write_text(json.dumps(out,indent=2));print("MATCHED_SIGNED_08715_SUMMARY",json.dumps({k:v for k,v in out.items() if k!="rows"}),flush=True)
+if __name__=="__main__":main()
