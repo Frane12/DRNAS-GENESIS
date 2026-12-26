@@ -1,0 +1,40 @@
+name: Exact P4 energy orthogonality and shared pair F numerator
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/p4_energy_orthogonal_numerator.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51952682151
+          name: P4-tight-record-and-K-32-segment-audit
+          github-token: ${{ github.token }}
+          path: gate
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51952989331
+          name: P4-joint-Gram-ratio-sharpen-1884
+          github-token: ${{ github.token }}
+          path: ratio
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51953610095
+          name: P4-common-Gram-numerator-1884
+          github-token: ${{ github.token }}
+          path: common
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/p4_energy_orthogonal_numerator.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: P4-energy-orthogonal-numerator-1884
+          path: p4_energy_orthogonal_numerator.json
