@@ -1,0 +1,124 @@
+name: Actual native common spatial gradient W dynamics
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/native_signed_W_dynamics.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lane: blind-GSH-04-initial
+            run: 51931893056
+            artifact: blind-gsh-blind-GSH-04-spatial
+            file: t0.00000000_N48.npz
+            t: 0
+            field: f6c05fe75bcd0853cf9578e7687432e4078f51611c6f1422895a5877638d8486
+            pair: f60f2aaca6f1b150262605605bb4a1e8d4420c62a5cb36cbdca0414ebda699a0
+          - lane: blind-GSH-04-terminal
+            run: 51931893056
+            artifact: blind-gsh-blind-GSH-04-spatial
+            file: t0.38200000_N48.npz
+            t: 0.3820000000000002
+            field: 6c505fd9d42d0075639a5749332084d4e875d24182537c1ae2227335d37ffb80
+            pair: 12d88dddf4fba93e914152df9dc03c52259319121204c8e3808f9133e20ea10c
+          - lane: blind-GSH-02-initial
+            run: 51931893056
+            artifact: blind-gsh-blind-GSH-02-spatial
+            file: t0.00000000_N48.npz
+            t: 0
+            field: b6817a4a689da1e595105b7f63b40f35382232144f94d87159a0209da5692395
+            pair: b48f9b750b69381b12fab891df53de353dcf2802d8e102c39cdc936e2eadffda
+          - lane: blind-GSH-02-terminal
+            run: 51931893056
+            artifact: blind-gsh-blind-GSH-02-spatial
+            file: t0.38600000_N48.npz
+            t: 0.3860000000000002
+            field: 516bf82b3b0532f9ab18facbd337a99bacf958ac9c3f113e3356dd4648adfe18
+            pair: b2584819a5d2df901f9907377daba9150937b1acfaf5b1f7306847c1ef9637a9
+          - lane: blind-GSH-04-N64-cont-terminal
+            run: 51932506077
+            artifact: blind-gsh-n64-blind-GSH-04-continuation
+            file: t0.54950000_N64.npz
+            t: 0.5494999999999991
+            field: 8014c6a99b867071d4d4eda276d7d64d352759071ac400e846ee4fdc3ed7bd11
+            pair: 2157694de990ad10a17bfa0d9be823a7fe01bb48523edeeef78d39271b3650bc
+          - lane: blind-GSH-02-N64-cont-terminal
+            run: 51932506077
+            artifact: blind-gsh-n64-blind-GSH-02-continuation
+            file: t0.53250000_N64.npz
+            t: 0.5324999999999999
+            field: c634dde88ff7dad1eb9e290e0018c37c34ce2ea29d2fb5fe5e7a1625b6d48a7d
+            pair: 0cd855c8cb2ddcb6c2ad6dec188e30ad888cef3702d6d47b4d43e48ae7253eb5
+          - lane: axial-0.5615
+            run: 51829975199
+            artifact: axial-native-transition-spatial-N192
+            file: t0.56150000_N192.npz
+            t: 0.5615
+            field: a0756d47aa5f33c8440782ed551ab8257059083b34782c81431637f4a5de941e
+            pair: 0f9c6dcee8e3759fe6f2433a9399ae318a93439ead0063ea601e6a12b31e71ec
+          - lane: axial-0.6
+            run: 51829975199
+            artifact: axial-native-transition-spatial-N192
+            file: t0.60000000_N192.npz
+            t: 0.6
+            field: 1d05271334cf09c47dbcc360aa0f71b7c8a60899cd6abeadca3186cdd65f89b7
+            pair: 72551fabd4091b99bd49da05f43a4aa53bf5b7c9c1a7c491d70fd67a96f8bbfc
+          - lane: axial-0.65
+            run: 51829975199
+            artifact: axial-native-transition-spatial-N192
+            file: t0.65000000_N192.npz
+            t: 0.65
+            field: 828be8714ba348df077c56df29e394bb66c53f5a1ccebbcd201d3aa53ae8c2cb
+            pair: 527376de581077392f46527de10458c553a3bb63b1c11ba24028866a309f03b3
+          - lane: axial-0.66825
+            run: 51829975199
+            artifact: axial-native-transition-spatial-N192
+            file: t0.66825000_N192.npz
+            t: 0.66825
+            field: deb23845597536af18f3864ad72f197f4b3675358e3ae6f9ca10c308741b2417
+            pair: c8efe0fffda09620d2e42b53cb839b75a8b49261d46ebb9ec8daa217f3418d07
+          - lane: expansion-before
+            run: 51823706410
+            artifact: pressure-positive-native-spatial-N192
+            file: t0.72625000_N192.npz
+            t: 0.72625
+            field: 31435e091446154feb427241120a649ff724a2d30347deb3444266eee405d20d
+            pair: c10abea86c8ae0a77e59b8897248a6be5b01d3835681805b29ea9d905c42e037
+          - lane: expansion-after
+            run: 51839254610
+            artifact: expansion-delay-spatial-N256-memorysafe
+            file: t0.75350000_N256.npz
+            t: 0.7535
+            field: fd29c51d25d5e4651fddafa7fdf3af64e24111cc317e4d2ec2be2dc313d24d3e
+            pair: c0c9075c5f10d1c34cf5360f6cfbf7edd69b08e757f9cccd405bde6d544dfe8b
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6 scipy==1.15.3
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ matrix.run }}
+          name: ${{ matrix.artifact }}
+          github-token: ${{ github.token }}
+          path: parent
+      - name: Native actual W and separate material diffusion response
+        run: |
+          FILE=$(find parent -name '${{ matrix.file }}')
+          test -f "$FILE"
+          EXTRA=""
+          case "${{ matrix.lane }}" in blind-*) TRACE=$(dirname "$FILE")/trace.jsonl; test -f "$TRACE"; EXTRA="--trace $TRACE";; esac
+          OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/native_signed_W_dynamics.py --input "$FILE" --t ${{ matrix.t }} --field ${{ matrix.field }} --pair ${{ matrix.pair }} $EXTRA
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: W-native-${{ matrix.lane }}
+          path: w_native.json
