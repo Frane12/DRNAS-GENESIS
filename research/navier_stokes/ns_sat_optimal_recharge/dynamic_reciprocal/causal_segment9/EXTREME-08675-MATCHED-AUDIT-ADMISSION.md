@@ -1,0 +1,1 @@
+Read-only same true accepted own fields and rows, verify prior exact SHA terminal/time, all snapshot hashes, direct terminal U,Z,A,B,C4 moments, full matched H2 field errors, actual n and JE/A decomposition with both channels, signed integrated comparison and finite-difference curvature. No repeated integration.

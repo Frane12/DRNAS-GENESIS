@@ -1,0 +1,50 @@
+name: Actual extreme .08665 native relative third jet (read-only)
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/EXTREME-08665-THIRD-TANGENT-ADMISSION.md']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 scipy==1.17.0
+      - name: Pin actual archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json,subprocess,os
+          xs=[(17919034970,"extreme-08635-next-N384-primary","sha256:064a8c669833b7a21edad7746fc1dc57bd77660870789e7bff27cb044a399134",51964428161),(17925465765,"extreme-matched-signed-08665","sha256:f6ae813b85625acda91a974a0b519df98aa34e8baa79f28a2e8a0673c1b404b0",51981298144)]
+          for i,n,d,r in xs:
+            a=json.loads(subprocess.check_output(["gh","api",f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/artifacts/{i}"]))
+            assert a["id"]==i and a["name"]==n and a["digest"]==d and a["workflow_run"]["id"]==r and not a["expired"]
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51964428161
+          name: extreme-08635-next-N384-primary
+          github-token: ${{ github.token }}
+          path: parent
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51981298144
+          name: extreme-matched-signed-08665
+          github-token: ${{ github.token }}
+          path: gate
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/extreme_relative_third_tangent_08665.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: extreme-relative-third-native-08665
+          path: extreme_relative_third_tangent.json

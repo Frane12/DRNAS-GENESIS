@@ -1,0 +1,37 @@
+name: P4 new164 actual stored-center signed source certificate
+on:
+  push:
+    branches: [research/ns-highorder-h1-exact-20261225]
+    paths: ['.github/workflows/ns-p4-new164-stored-moment-signed-certificate.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch SHA-pinned actual checkpoint and combined exact chain
+        run: |
+          set -euo pipefail
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17923762260/zip" -o carry.zip
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17925480001/zip" -o chain.zip
+          echo "676bf17207368ddbddde046e5af89165658780a13e5bb2f2016076b06a6ba8a5  carry.zip" | sha256sum -c
+          echo "27e4c5427bc2df25f65aed010f79f302f7124a9bcdb962ae296501bf3a936c7a  chain.zip" | sha256sum -c
+          unzip -q carry.zip -d carry
+          unzip -q chain.zip -d chain
+      - name: Actual stored-center common residual contraction, signed intervals
+        run: |
+          p=$(find carry -name '*.checkpoint.json' -print -quit)
+          c=$(find chain -name 'p4_interval_chain_2048.json' -print -quit)
+          d=$(find chain -name 'p4_dynamic_h23_affine_2048.json' -print -quit)
+          /usr/bin/time -v python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/p4_new164_stored_moment_signed_certificate.py "$p" "$c" "$d" p4_new164_stored_signed.json p4_new164_stored_signed_compact.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p4-new164-stored-signed-certificate
+          path: |
+            p4_new164_stored_signed.json
+            p4_new164_stored_signed_compact.json

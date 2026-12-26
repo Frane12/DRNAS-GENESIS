@@ -1,0 +1,42 @@
+name: Actual extreme .08675 native relative second jet (read-only)
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/EXTREME-08675-SECOND-TANGENT-ADMISSION.md']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 scipy==1.17.0
+      - name: Pin actual terminal archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json,subprocess,os
+          a=json.loads(subprocess.check_output(["gh","api",f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/artifacts/17926226350"]))
+          assert a["id"]==17926226350 and a["name"]=="extreme-08665-next-N384-primary" and a["digest"]=="sha256:0f65b0e0b32f07d19d9b7e487c03b47233e938ad444e106ed84ba82d1ef33126" and a["workflow_run"]["id"]==51982621325 and not a["expired"]
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51982621325
+          name: extreme-08665-next-N384-primary
+          github-token: ${{ github.token }}
+          path: parent
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/extreme_relative_second_tangent_08675.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: extreme-relative-second-native-08675
+          path: extreme_relative_second_tangent_08675.json

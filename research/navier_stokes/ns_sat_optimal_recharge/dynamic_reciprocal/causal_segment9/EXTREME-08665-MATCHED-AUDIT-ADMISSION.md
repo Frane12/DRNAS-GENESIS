@@ -1,0 +1,1 @@
+Read-only same true accepted histories and native tangent rows. SHA-pin 3 archives and each saved field, verify direct terminal moments, same-time matching and H2 zero-padded field comparator. No new physical integration.

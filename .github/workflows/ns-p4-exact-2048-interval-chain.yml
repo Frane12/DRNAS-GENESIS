@@ -1,0 +1,47 @@
+name: P4 44-segment 2048-interval exact signed and affine chain
+on:
+  push:
+    branches: [research/ns-highorder-h1-exact-20261225]
+    paths: ['.github/workflows/ns-p4-exact-2048-interval-chain.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch SHA-pinned latest checkpoint and prior exact proof ledgers
+        run: |
+          set -euo pipefail
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17923762260/zip" -o carry.zip
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17922418842/zip" -o prior.zip
+          echo "676bf17207368ddbddde046e5af89165658780a13e5bb2f2016076b06a6ba8a5  carry.zip" | sha256sum -c
+          echo "1cc295baba2a2e3809d6961ed3f9edc31c8143f8855b70ca6bfbc17fe2670ce1  prior.zip" | sha256sum -c
+          unzip -q carry.zip -d carry
+          unzip -q prior.zip -d prior
+      - name: Exact signed H2 H3 extension and previous 42 proof equality
+        run: |
+          p=$(find carry -name '*.checkpoint.json' -print -quit)
+          b=$(find prior -name 'p4_moment_barriers_42.json' -print -quit)
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/p4_correlated_moment_barriers_signed_44.py "$p" p4_moment_barriers_44.json "$b"
+      - name: Independent rational H1 H2 H3 chain and previous 2025 exact prefix
+        run: |
+          p=$(find carry -name '*.checkpoint.json' -print -quit)
+          c=$(find prior -name 'p4_interval_chain_2025.json' -print -quit)
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/p4_interval_dependency_chain_2048.py "$p" p4_moment_barriers_44.json p4_interval_chain_2048.json "$c"
+      - name: Finite-time affine H2 H3 replay with exact prior 2025 prefix
+        run: |
+          p=$(find carry -name '*.checkpoint.json' -print -quit)
+          a=$(find prior -name 'p4_dynamic_h23_affine_2025.json' -print -quit)
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/p4_dynamic_h23_affine_barriers_2048.py "$p" p4_interval_chain_2048.json p4_dynamic_h23_affine_2048.json "$a"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p4-44segment-2048interval-exact-chain
+          path: |
+            p4_moment_barriers_44.json
+            p4_interval_chain_2048.json
+            p4_dynamic_h23_affine_2048.json

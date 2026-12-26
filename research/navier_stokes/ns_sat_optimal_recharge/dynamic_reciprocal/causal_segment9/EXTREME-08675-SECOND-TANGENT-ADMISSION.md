@@ -1,0 +1,1 @@
+Read-only exact native quadratic tangent identity at actual own primary terminal .08675, two dyadic scales, signed rprime terms. No physical evolution.

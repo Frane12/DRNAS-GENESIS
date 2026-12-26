@@ -1,0 +1,1 @@
+Read-only actual primary own .08665 terminal, quadratic native projected RHS differential identity at two dyadic scales, second source derivatives and r'', dense signed finite differences all accepted actual rows. No physical evolution.
