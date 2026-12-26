@@ -1,0 +1,1 @@
+Original run stage2 used --dt .00025 for both tags because resume currently obtains dt from CLI, not saved file. Therefore original-step lane valid, half-tag not independent after .05. Correct only half lane with --dt .000125, same own accepted half prefix bytes, no original lane replay. Do not combine old invalid half tag as dt/2 evidence.
