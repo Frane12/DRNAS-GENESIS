@@ -1,0 +1,27 @@
+name: Second-order axial critical production exact CORE
+on:
+  push:
+    branches: [research/ns-adaptive-pressure-radius-core-20261225]
+    paths: [.github/workflows/ns-axial-second-order-core.yml]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: test -f /usr/include/openssl/evp.h && test -f /usr/include/boost/multiprecision/cpp_int.hpp || (sudo apt-get update && sudo apt-get install -y libssl-dev libboost-dev)
+      - run: bash runtime/core/build.sh
+      - run: |
+          set -o pipefail
+          mkdir -p results
+          node research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/verify_second_order_axial_40_material_jerks.js > results/rows.json
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/second_order_axial_core.py results/rows.json results | tee results/run.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: axial-second-order-core
+          path: results/

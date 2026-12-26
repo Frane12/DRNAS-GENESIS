@@ -1,0 +1,245 @@
+{
+  "version": "DRNAS-R3-ownership-audit-1",
+  "scope": "one admissible frozen analytic original full-h mixed-viscosity representation; not user's unspecified master and not a periodic numerical mask",
+  "data": {
+    "domain": "R3",
+    "initial": "curl(zeta0(|x|/L) curl((-Delta)^-1 u_per)); reflection-average if needed",
+    "u_per": {
+      "abc": [
+        3,
+        -3,
+        3,
+        -3
+      ],
+      "h": 4,
+      "nu": "1/1000",
+      "mean_zero": true
+    },
+    "L": "integer sufficiently large by proved asymptotic, no numerical L threshold",
+    "record_reset": false
+  },
+  "notation": {
+    "E": "0.5*int|u|^2",
+    "Z": "int|grad u|^2",
+    "A2": "int|Delta u|^2",
+    "M": "max_{s<=t} Z(s)",
+    "Qrecord": "M/Z(0)",
+    "a": "A2/M^2",
+    "rho": "|x-y|",
+    "n": "(x-y)/rho",
+    "r": "|U|",
+    "s": "|V|",
+    "w": "(r+s)/2",
+    "d": "U-V",
+    "q": "dot(n,d)",
+    "M_speed": "r+s",
+    "c": "3/(8*pi)",
+    "K_n": "I/4+3*n*n^T",
+    "rho_kernel": "chi_j(rho)/rho^3",
+    "source_prefactor": "nu*c/3"
+  },
+  "profiles": {
+    "smooth_step": "S(z)=0 for z>=1; 1 for z<=0; exp(-1/(1-z))/(exp(-1/z)+exp(-1/(1-z))) for 0<z<1",
+    "zeta0": "S(|x|/L-1)",
+    "chi0": "S(2*x-1)",
+    "chi_j": "chi0(rho/R_j)-chi0(2*rho/R_j)",
+    "theta_micro": "smooth nonincreasing 1 up to ratio8, 0 at >=16; for explicit smooth admissible derivative<=1/4 use linear ramp over [9,15] convolved with nonnegative unit-mass Cinf mollifier supported [-1,1]",
+    "psi_micro": "S(ell_j^2*R_j/Rstar-1)",
+    "ell_j": "smooth positive monotone extension matching 1+log(R_j/s_min) on actual shell",
+    "relative_cap": "wcap=C_j^2/(B_e+C_j)^2"
+  },
+  "freeze": {
+    "R0": 4,
+    "R_j": "4*2^(-j)",
+    "r0": "min(1/1024,R0/128,r0_allowed_if_required_by_actual_prior_proof)",
+    "Rstar": "r0*Qrecord^(-7/2)",
+    "r_c": "min(1/1024,nu^2/(2*sqrt(11232)*C_S^3*Z0),nu^2/(16384*C_T^2*Z0),R0/64)",
+    "ring_alternative": "Q^-1 one-quarter allocation, not stacked with integrated-tail logarithmic alternative",
+    "Rprev": "min(1/16,c_prev_allowed)*Qrecord^(-3/2)",
+    "R_a": "sqrt((Z+a)/(Z*A2))",
+    "R_pair": "max(Rprev,min(R0,R_a))",
+    "e_v": "eps_v*(rho/R0)^2",
+    "eps_v": "min(1/100,1/(32*pi*C_weak*c))",
+    "eta_s": "admissible Dg/8 profile from chosen Q^-1 alternative only (geometric, not mixed debit)",
+    "W_soft": 1,
+    "c_rel": 1,
+    "alpha": "3/4",
+    "c_j": "(R_j/R0)^(3/4)",
+    "delta": "1/3",
+    "delta0": "1/3",
+    "delta1": "1/3",
+    "w_star": 1,
+    "C_partner": 110000,
+    "c_own": "1/40",
+    "beta0": "positive <= actual proof's admissible beta0<1/2",
+    "K_star": "positive >= actual proof's admissible K_star",
+    "C_S": "admissible Sobolev constant for R3",
+    "C_T": "72*(2*C_S)^(3/2)",
+    "C_weak": "actual bound constant from original weak mixed proof"
+  },
+  "quantities": {
+    "Rnu": "(Z+a)/(Z*A2)^(3/4)",
+    "Rfar": "min((sqrt(E)*Z/(Z+a))^(2/3),(Z^(3/2)/(Z+a))^2)",
+    "rg": "sqrt(Z/A2)",
+    "x": "R_j/Rnu",
+    "Wcrit": "x^delta*min(R_j^2*A2,Z)*sqrt(Z*A2)/(Z+a)",
+    "T_j": "x^(-delta0)*(1+a/Z)",
+    "Nnu": "count j>=0 with R_j>Rnu",
+    "Tlog": "(1+a/Z)/(1+Nnu)",
+    "L1": "(Z*A2)^(1/4)*x^(-2)",
+    "L2": "(Z+a)^(1/3)*(A2/Z)^(1/6)*x^(-1)",
+    "C_j_partner": "min(R_j^(-1/2)*sqrt(E),E^(1/4)*Z^(1/4))",
+    "L_partner": "((Z+a)*(R_j/Rfar)^(1/3)/(C_j_partner*(Z*A2)^(1/3)))^(3/2)",
+    "reciprocal_radius": "rg*x^(-3*(1+delta1)/2)/(1+log(x))",
+    "B_e": "dot(delta(h_soft),K_n*d)",
+    "h_soft": "|u|^2*u/(|u|+W_soft)",
+    "C_j": "c_j*(r^2+s^2)",
+    "beta": "|d|/w",
+    "O": "r*|GU|_F^2+s*|GV|_F^2",
+    "P": "s*|GU|_F^2+r*|GV|_F^2",
+    "tau_j": "x^(-delta)*(1+a/Z)"
+  },
+  "ownership_rule": {
+    "state": "owner_j in [0,1] representing untouched ORIGINAL Gamma-L and its matching original Q; separate from retained_Q and already allocated replacement Qstar/P_H shares",
+    "update": "lambda=owner_j*mask (indicator or explicit fraction); owner_j <- owner_j-lambda; store exact lambda and source component. On mismatched preallocated components do not claim a matching untouched full block.",
+    "warning": "No derivative for algebraic source selections; if differentiating stocks, derivatives of actual moving weights and interfaces retained and cancel only with matching complement."
+  },
+  "ordered_allocations": [
+    {
+      "id": "outer_support",
+      "mask": "chi_j(rho)>0",
+      "owner": "if false, source absent; chi_j factor not itself an allocation",
+      "ref": "b9126f9"
+    },
+    {
+      "id": "history_current_micro",
+      "mask": "psi_j for history; theta_micro(R_j/Rstar) in current complement",
+      "effect": "whole-force on these selected shares paid pre-square; no Q credit there",
+      "ref": "b9126f9"
+    },
+    {
+      "id": "joint_near_ring",
+      "mask": "theta_ring(R_j/(r_c/Qrecord)) with original prior current ring complement",
+      "effect": "pre-square exact joint force/raw-modified/moving boundary; same Dg quarter, no exterior Q there",
+      "ref": "CRITICAL-LOGARITHMIC-BRIDGE-ONE-GRADIENT-ALLOCATION"
+    },
+    {
+      "id": "weak_velocity",
+      "mask": "(|d|^2/w+|d|)/min(r,s)<=e_v where old gamma=1; zero speeds undivided",
+      "effect": "Dc/4 mixed upper bound once, Q retained",
+      "ref": "b9126f9"
+    },
+    {
+      "id": "strong_favorable_cone",
+      "mask": "mu_U,mu_V>0 AND 0.5*lambda_max(C_h^T*K_n*S_h^-1*K_n*C_h)<=4*mu_U*mu_V/(mu_U+mu_V)",
+      "effect": "Gamma-L>=0, full original Q retained",
+      "ref": "COUPLED-CRITICAL-SPEED-FACTOR-VISCOUS-CONE"
+    },
+    {
+      "id": "relative_cap_full_h",
+      "mask": "1_{M_speed>=8*W_soft}*wcap",
+      "effect": "large chord |d|>=M_speed/4 direct full-h Gamma-L finite; small-chord matching half Q relocation only, track separate Qstar; exact unallocated complement",
+      "ref": "15c40e04,FULL-H-CROSS-VISCOSITY-MATCHED-SQUARE-ALLOCATION"
+    },
+    {
+      "id": "adaptive_high_speed",
+      "mask": "R_j<=R_pair AND w>=w_star*sqrt(A2/Z)",
+      "effect": "large chord >=w/2 direct, small chord matching original half Q only",
+      "ref": "26963f0e"
+    },
+    {
+      "id": "adaptive_full_radius",
+      "mask": "R_j<=min(R0,Rnu)",
+      "effect": "direct Gamma-L estimate with full Q retained",
+      "ref": "cef42ea9"
+    },
+    {
+      "id": "outer_adaptive_speed",
+      "mask": "R_j>Rnu AND w>=Wcrit",
+      "effect": "large chord direct, small chord fresh half Q replacement",
+      "ref": "cef42ea9"
+    },
+    {
+      "id": "outer_low_chord",
+      "mask": "R_j>Rnu AND |d|^2<=w*T_j",
+      "effect": "direct/half Q according to actual large or small chord",
+      "ref": "8fe62d9c"
+    },
+    {
+      "id": "log_relative",
+      "mask": "R_j>Rnu AND |d|^2<=w*Tlog",
+      "effect": "direct/half Q according to actual chord",
+      "ref": "c82badcf"
+    },
+    {
+      "id": "relative_gradient",
+      "mask": "beta<=beta0 AND |B_grad|>=K_star*beta*|m_grad|",
+      "effect": "G>=Q/2, half matching Q retained",
+      "ref": "c82badcf"
+    },
+    {
+      "id": "own_partner_sign",
+      "mask": "P<=(c_own/C_partner)*O",
+      "effect": "G>=Q/2, half matching Q retained",
+      "ref": "c82badcf"
+    },
+    {
+      "id": "far_partner",
+      "mask": "R_j>=Rfar",
+      "effect": "half matching Q + own positive, partner cost finite; no reuse",
+      "ref": "c82badcf"
+    },
+    {
+      "id": "direct_low_speed",
+      "mask": "w<=min(Wcrit,max(L1,L2))",
+      "effect": "direct Gamma-L upper, entire matching Q retained",
+      "ref": "24d11f73"
+    },
+    {
+      "id": "partner_low_speed",
+      "mask": "R_j<Rfar AND w<=min(Wcrit,L_partner)",
+      "effect": "half original Q only, finite positive partner upper; same as c545fdda not second credit",
+      "ref": "24d11f73,c545fdda"
+    },
+    {
+      "id": "reciprocal_window",
+      "mask": "R_j>Rnu AND R_j<=reciprocal_radius AND T_j/4<w<Wcrit",
+      "effect": "original explicit residual bound; direct/fresh half square according to chord",
+      "ref": "c545fdda"
+    },
+    {
+      "id": "exact_favorable_oriented",
+      "mask": "N_H<=P_H/2+tau_j*(|GU|^2+|GV|^2)",
+      "effect": "keep Q/2 and P_H/2 on selected lambda; never reuse allocated P_H/2; operator smallness is sufficient subset",
+      "ref": "768a517a"
+    },
+    {
+      "id": "whole_shell_group",
+      "mask": "sum_j N_j<=sum_j P_j/2+sum_j B_j on actual remaining owner for selected group",
+      "effect": "allocate only entire actually selected fresh group; cannot conclude from local sample, no future credit",
+      "ref": "edd3f06e"
+    }
+  ],
+  "spectral": {
+    "entry_formula": "E_U=uhat outer v+v outer uhat+(uhat dot v)*(I-uhat outer uhat), v=K_n*d; E_V similarly; S=sym(K_n*(Dh_U+Dh_V)/2); D=K_n*(Dh_U-Dh_V); A=S+(E_U-E_V)/4; X=D+E_U+E_V; Mmat=E_U-E_V-D^T*S^-1*D/4; T=[[A,X/2],[X^T/2,Mmat]]",
+    "gradients": "z_i=(a_i-b_i,(a_i+b_i)/2); R=sum z_i*z_i^T; Hnet=tr(T R); P_H=tr(T_+ R); N_H=tr(T_- R); T_± spectral PSD parts; no eigenvector derivative needed; zero speeds use undivided original expression/a.e. limit",
+    "group": "dmu_j=owner_j*chi_j*rho^-3 dxdy; P_j=int P_H dmu_j,N_j=int N_H dmu_j,B_j=tau_j*int(|GU|^2+|GV|^2)dmu_j; M_j=P_j/2-N_j. Keep actual prefactor once. Hnet=sum P-N, not same as M. No local clipping before global permitted sum."
+  },
+  "ambiguities": [
+    "Actual original R0, physical unit scaling and chi_j shape/profile (and shell partition support) not uniquely frozen for current user's periodic NEMESIS trajectories.",
+    "Actual r0/r_c and choice of mutually exclusive alternative inner weak-compression quarter envelope; exact previous floor c_prev_allowed and earlier credited ring margins.",
+    "Numerical values of admissible C_S,C_weak,C_T and small beta0/K_star derived as inequalities, not a unique pointwise mask profile.",
+    "e_v radial/time envelope only integral smallness prescribed; may have narrow spikes; no documented unique function for current master.",
+    "Relative cap W_soft(t), actual c_j, alpha, fixed old g'_old and any original fractional ownership coefficients; W_soft=1 in specific diagnostic, not necessarily every master share.",
+    "Exact earlier component-specific partially allocated Gamma,L,Q, Qstar/retained P_H, history/current transfers and all actual owner weights; cannot recover merely from latest scalar inequality.",
+    "Source-radius vs pair-radius vs receiving-frequency masks, and alternate scalar joint telescope returning D3: not interchangeable with original full-h mixed owner.",
+    "Whole-shell grouping policy (which fresh disjoint groups/time intervals selected) not unique; actual P/N/B integrals and prefix boundaries must be measured, no future compensation allowed.",
+    "Periodic numerical fields do not have finite R3 energy; their moments and cutoffs cannot silently instantiate the R3 master."
+  ],
+  "assessment": {
+    "at_reference": "for large L, all listed pointwise mixed selectors after proper fractional relative cap fail (or no overlap) as proved c43f7ec; 768a517 also fails because N_H-P_H/2>=D_actual=7724/3 while tau_j*(GU²+GV²)=60tau_j→0",
+    "stop": "pre whole-shell/group allocation: remaining owner strictly positive locally in one frozen instance; group may compensate so post-group owner unknown without actual global integral",
+    "not_claimed": "single-flow divergent cumulative excess, whole-shell sign, current master unique numerical mask, periodic-as-R3 identification"
+  },
+  "no_D3_debit": true
+}

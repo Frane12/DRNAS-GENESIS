@@ -1,0 +1,33 @@
+name: Actual adaptive pressure radius adversarial CORE
+on:
+  push:
+    branches: [research/ns-adaptive-pressure-radius-core-20261225]
+    paths: [.github/workflows/ns-adaptive-pressure-radius-core.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: test -f /usr/include/openssl/evp.h && test -f /usr/include/boost/multiprecision/cpp_int.hpp || (sudo apt-get update && sudo apt-get install -y libssl-dev libboost-dev)
+      - run: bash runtime/core/build.sh
+      - uses: actions/download-artifact@v4
+        with:
+          name: axial-pressure-covariance-core
+          run-id: 51832580323
+          github-token: ${{ github.token }}
+          path: covariance-source
+      - run: |
+          set -o pipefail
+          mkdir -p results
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/adaptive_pressure_radius_core.py covariance-source/rational_catalog.json --out results | tee results/run.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: adaptive-pressure-radius-core
+          path: results/

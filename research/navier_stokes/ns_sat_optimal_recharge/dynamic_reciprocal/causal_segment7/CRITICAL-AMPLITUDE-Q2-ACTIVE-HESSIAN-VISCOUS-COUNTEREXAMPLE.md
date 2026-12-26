@@ -1,0 +1,17 @@
+# CAP=1 critical amplitude times q² is not convex: exact local viscous counterexample
+Fix separation orientation unit n, κ=13/4, scalar q=n·(U−V), vector h(x)=|x|² x/(1+|x|), W_n=κ∫₀¹ nᵀDh(V+θ(U−V))n dθ. For fixed threshold T, E=(W_n−T)_+, F=q² E. No differentiation of moving n or threshold here; cannot identify this with full integrated master. On active strict region W_n>T:
+D²F[ξ,ξ]=q²D²W_n[ξ,ξ]+4q δq DW_n[ξ]+2E(δq)²
+=2E(δq+q DW_n[ξ]/E)²+q²[D²W_n[ξ,ξ]−2(DW_n[ξ])²/E].
+This is a nonnegative square plus exact indefinite correction, not a new physical dissipation. Completion can become large near E=0, safer keep polynomial formula. Distributional threshold Hessian also has nonnegative measure q² δ(W_n−T) DW_n⊗DW_n when regular; cannot repair an open strict active region of negative Hessian.
+
+For arbitrary vector x, r=|x|, s=n·x, φ(r)=r²/(1+r), ψ=φ′/r. g=nᵀDh(x)n=φ(r)+ψ(r)s². For variation z, α=x·z/r, β=n·z,
+D²g[z²]=(φ″+ψ″s²)α²+(φ′+ψ′s²)(|z|²−α²)/r+4ψ′ α s β+2ψ β².
+Then D²W_n[δU,δV]^2=κ∫ D²g[(1−θ)δV+θδU]^2. At r=0 the derivative extends continuously (h=x|x|²+O(|x|⁴), g=|x|²+2s²+O(|x|³)), no angular variation denominator. At positive axial x=sn, purely transverse z, formula reduces φ″(s)|z|²=2|z|²/(s+1)^3. Mixed axial-transverse derivatives vanish on axis by reflection. No blanket PSD assumption for general W_n needed.
+
+## Exact strict axial counterexample
+Take n=e1, U=e1,V=2 e1, m=3/2,q=−1. W_n=169/24. For all T=0,1,6,7 (strict active), exact Hessians calculated. At T=1 E=145/24>0, W_m=871/144,W_q=−13/288,W_mm=247/432,W_mq=65/864,W_qq=91/1728. W itself convex here (as known from scalar secant). Hessian of F in (m,q):
+[[247/432,−10387/864],[−10387/864,21283/1728]].
+Determinant −2850913/20736<0; direction δm=δq=1 gives −19277/1728<0. Even T=0 Hessian determinant negative. For any admissible T increasing from 0 to W_n, this test only becomes more negative. Actual amounts via one fixed threshold T=1, not empirical fit, strictly active.
+
+## Actual compactly supported solenoidal local viscous witness on R³
+Choose smooth compact f with f(1)=1,f(0)=2,f′(1)=3/2,f′(0)=1/2, local affine near both points. Smooth radial transverse cutoff ζ=1 near x2=x3=0, compact; vector potential A=ζ(0,−x3 f(x1)/2,x2 f(x1)/2), u=curl A. True smooth finite-energy divergence-free field; near axis u=(f,−x2 f′/2,−x3 f′/2). At material pair X=(1,0,0),Y=(0,0,0), actual common-coordinate gradient shifts ∂1U=(3/2)e1, ∂1V=(1/2)e1; i.e. (δm,δq)=(1,1) above. For common ∂2 or ∂3, variation purely transverse, magnitude along secant ≤3/4. Since s in [1,2], φ″≤1/4 and δq=0, each Hessian contribution ≤κ(3/4)²/4=117/256. Thus full sum of three common-coordinate Hessian terms ≤−19277/1728+117/128<0. Diffusion chain rule (D−νΔ_X)F includes −νΣD²F[∂iU,∂iV]^2, hence this local term is actually positive, not merely a missing positivity proof. Full NS pressure is determined by this actual initial field, not independently assigned; this viscous Hessian statement requires no pressure sign. Strict active and negative Hessian conditions are open in pair positions and smooth velocity jets. Thus positive-measure nearby nonaxial/asymmetric pairs (or small compact divergence-free perturbations) have the same strict adverse sign; continuity over some genuine smooth time interval, no universal duration. General integrated master still may involve additional coupled squares, no statement that this term alone exhausts physical viscosity or critical source. 3/4 D3 untouched.
