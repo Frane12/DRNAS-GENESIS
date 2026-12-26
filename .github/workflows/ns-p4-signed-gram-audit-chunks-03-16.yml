@@ -1,0 +1,67 @@
+name: P4 signed Gram durable audit chunks 03 and 16
+on:
+  push:
+    branches: [research/ns-highorder-h1-exact-20261225]
+    paths: ['.github/workflows/ns-p4-signed-gram-audit-chunks-03-16.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - start: 3
+            end: 16
+            kind: early
+            aid: 17914547895
+            sha: 6858e7df747dfd801f53a9e28263671019043a40968d780e6918183c4b66f8e8
+          - start: 16
+            end: 22
+            kind: anchor
+            aid: 17877701990
+            sha: 733da9f737aa699558362fd360282ca47ef58833d19435da8faa603ac00bfa01
+    runs-on: ubuntu-latest
+    timeout-minutes: 33
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: 'python -m pip install --only-binary=:all: gmpy2==2.2.1'
+      - name: Fetch SHA-pinned exact checkpoint, chain, and disjoint anchor
+        run: |
+          set -euo pipefail
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17913706985/zip" -o carry.zip
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17913821546/zip" -o chain.zip
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/${{ matrix.aid }}/zip" -o anchor.zip
+          echo "d7e3adae9ce3fb8ea39ea8280d1dda53ef2ec6b4556ea6e801d0b09091b7983d  carry.zip" | sha256sum -c
+          echo "0e2dca9d80379981c84f5be44b241069a31012ee2fe019d3393637ebc79b55e4  chain.zip" | sha256sum -c
+          echo "${{ matrix.sha }}  anchor.zip" | sha256sum -c
+          unzip -q carry.zip -d carry
+          unzip -q chain.zip -d chain
+          unzip -q anchor.zip -d anchor
+      - name: Read-only accepted-center signed reconstruction
+        run: |
+          set -euo pipefail
+          p=$(find carry -name '*.checkpoint.json' -print -quit)
+          c=$(find chain -name 'p4_interval_chain_1884.json' -print -quit)
+          if [ "${{ matrix.kind }}" = early ]; then
+            f=$(find anchor -name '*.json' -print -quit)
+            a=derive_first_three
+          else
+            a=$(find anchor -name '*.checkpoint.json' -print -quit)
+            f=''
+          fi
+          /usr/bin/time -v python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/p4_signed_gram_durable_chunk.py --checkpoint "$p" --chain "$c" --start ${{ matrix.start }} --end ${{ matrix.end }} --anchor "$a" --prior "$f" --prefix signed_chunk_${{ matrix.start }} --deadline 1500
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p4-signed-gram-chunk-${{ matrix.start }}
+          path: |
+            signed_chunk_${{ matrix.start }}.signed.json
+            signed_chunk_${{ matrix.start }}.anchor.json
+          if-no-files-found: warn
