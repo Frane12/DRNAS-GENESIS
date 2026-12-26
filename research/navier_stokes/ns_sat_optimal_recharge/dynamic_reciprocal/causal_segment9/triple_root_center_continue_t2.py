@@ -148,7 +148,7 @@ def qw(row):
  return d
 def main():
  a=argparse.ArgumentParser();a.add_argument("--n",type=int,required=True);a.add_argument("--dt",type=float,required=True);a.add_argument("--T",type=float,default=2);a.add_argument("--anchor",required=True);a.add_argument("--anchor-sha",required=True);a.add_argument("--prior",required=True);args=a.parse_args()
- g=Solver(args.n);prior=json.loads(Path(args.prior).read_text());assert prior["freeze"]==FREEZE and prior["reason"]=="target" and prior["n"]==args.n and prior["dt"]==args.dt
+ g=Solver(args.n);prior=json.loads(Path(args.prior).read_text());assert json.dumps(prior["freeze"],sort_keys=True)==json.dumps(FREEZE,sort_keys=True) and prior["reason"]=="target" and prior["n"]==args.n and prior["dt"]==args.dt
  with open(args.anchor,"rb") as f:assert hashlib.file_digest(f,"sha256").hexdigest()==args.anchor_sha
  with np.load(args.anchor) as z:
   u=z["u"].copy();t0=float(z["t"]);assert int(z["n"])==args.n and float(z["nu"])==NU and float(z["dt"])==args.dt
