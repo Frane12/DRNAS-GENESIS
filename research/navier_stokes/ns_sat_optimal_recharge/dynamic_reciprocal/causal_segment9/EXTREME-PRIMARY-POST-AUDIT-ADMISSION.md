@@ -1,0 +1,1 @@
+Actual completed primary N384 .08595→.08635 run51944809417, 20 accepted steps. Read-only all accepted scalar rows with direct native tangent checks on first/final saved full field, no numerical continuation/replay. Half and N448 remain running; audit them only after actual terminal artifacts.
