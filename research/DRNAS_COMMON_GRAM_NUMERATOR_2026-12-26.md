@@ -1,0 +1,33 @@
+# DRNAS — common Gram numerator, exact viscous row cancellation
+26 Dec 2026. **Exact signed identity, not a proof of global regularity.** Full unforced smooth incompressible NS, fixed ν>0 and fixed actual history on compact prefixes, R³ or periodic torus with the corresponding Plancherel convention. Define U=2E=||u||², Z=||∇u||² (NOT half), A=||Lu||², B=||∇Lu||², L=−Δ, N=−𝓟(u·∇u), P=<N,Lu>, G_A=<N,L²u>. Write G=UA−Z², F=UB−ZA, H=ZB−A², S_o=<N,R>, R=(L²−ell L+pi)u, ell=F/G,pi=H/G for G>0. Distinguish F,H here from physical stocks and normalized H_inv.
+
+## 1. Determinant before division
+From exact orthogonal projection:
+S_o=G_A−(F/G)P, since <N,u>=0.
+The requested numerator is
+  Γ = det [[U,Z,A],[Z,A,B],[U′,Z′,A′]]
+    = G A′−F Z′+H U′ =2G S_o.
+The last equality follows without any interval arithmetic. Indeed full moment laws preserve all signs:
+(U′,Z′,A′)=−2ν(Z,A,B)+2(0,P,G_A).
+The viscosity row is **exactly a scalar multiple of the second row**, so its entire determinant is zero, whether or not its summands are large. Equivalently GB−FA+HZ=0. Thus
+  Γ=2(G G_A−F P).
+No pressure approximation, no loss of physical viscosity: this is cancellation in a derived observable, not deletion of dissipative channels in the original energy/stock equations. No extra D3 credit. At G=0 determinant is still zero by dependent first two rows, no division claimed. On nonzero R³ field G>0 by Fourier Cauchy and measure-zero sphere; on periodic single-radius field R may be defined as zero without identifying unique ell,pi, P=GA=0. 
+For actual spectral weights w_i=|û_i|² and λ_i=|k_i|² (or half symmetric ordered integral on R³), exact nonnegative shared pair weights W_ij=w_i w_j(λ_i−λ_j)²:
+ G=Σ_{i<j} W_ij, F=Σ W_ij(λ_i+λ_j), H=Σ W_ij λ_iλ_j.
+For R³ use the product measure of spectral energy and symmetric half contribution. Therefore ell and pi are pair-weighted mean sum and product. For signed spectral feed j_k=Re(ûbar_k·Nhat_k), sum j_k=0, we obtain without any division
+ Γ/2=Σ_{i<j} W_ij Σ_k j_k(λ_k−λ_i)(λ_k−λ_j).
+This is a full signed Vandermonde triple representation, retains exact coefficients and shared pair measures. It proves no universal sign. Within full complete advective triads, the signed difference of the quadratic receiver weights is (λ_k−λ_q)(λ_k+λ_q−λ_i−λ_j), allowing exact cancellation when λ_k=λ_q or λ_k+λ_q=λ_i+λ_j; all actual polarization/phase factors stay in the j's. No independent absolute values of originally cancelling viscous terms.
+
+## 2. Realizable opposite signs with identical periodic scalar moments
+CORE independently derived from actual broad 2D3C solenoidal periodic initial fields U=(0,sin x,sin y−ε sin x cos y+η cos 2x sin y), ε=2, η=±1/10, ν=.01. In normalized volume convention E=801/800,Z=241/80,A=81/16,B=149/16, G=17/16, ell=1359/425 for BOTH; all moments E,Z,A,B,C4 equal by orthogonal Fourier supports and η². Actual P=23/40,G_A=81/40 for η+, P=17/40,G_A=39/40 for η−. Therefore S_o=396/2125 and −816/2125, and Γ=99/250 and −102/125 respectively. Both are growing-record fields at t=0 since P−νA>0, K_rec=UA/Z²>1. Each is a genuine smooth unforced NS initial configuration with exact derivatives, not a scalar moment countermodel. Actual signs persist for sufficiently short smooth histories by continuity. Previous rigorous compact localization gives R³ finite-energy actual fields preserving strict sign and record inequality, but equality of all four moments after localization is not claimed. Neither gives a same-data divergent cumulative example. It disproves universal pointwise sign or determination from just four scalar moment values.
+
+## 3. Correlated interval protocol without premature division
+Given actual exact center v and inherited error bounds, evaluate the joint scalar polynomial Γ(v)=2(G_v G_A(v)−F_v P(v)) preserving shared moments and exact signed P,GA via full projected NS or common center residual; exact pressure-free trilinear transport cancellation described in 38fb72c... . For U=2E carry the same normalization on all terms. For true u and center v, entirely exact difference:
+ Γ(u)/2−Γ(v)/2=G(u)[G_A(u)−G_A(v)]−F(u)[P(u)−P(v)]
+              +[G(u)−G(v)]G_A(v)−[F(u)−F(v)]P(v).
+This telescoping product is a valid start for correlated interval arithmetic; common G,F,U,Z,A,B act once; use actual center coefficients plus correlated shared error enclosures, not fabricated derivatives from endpoint moments. The best common Γ enclosure can be intersected with prior bound for the actual source 2G S_o. If G lower>0, then only after numerator evaluation compute S_o/A=Γ/(2AG). Where G lower unavailable, retain determinant or use existing nondegenerate source bound as appropriate; no fake finite quotient. For actual Ω_K membership unknown, integrate the hull of the signed interval with zero, using full within-slab enclosures and interval length; rigorous quadrature with no assumed sign. Signed source interval needs not determine sign on every slab to bound its integral. Previously actual 1884 Gram positive and phase-independent ratio cap ±2.064538562e6 on ∫Ω_K S_o/(AX), both κ=.5,1. New actual anchors/low Fourier exact cubics and certified displacement/error evaluation underway; no new numerical answer presumed.
+Source identity also yields 2S_o/A=(log m)′−(V/Δ)(log c)′, m=A/Z,c=Z/U,Δ=m−c,V=B/A−m. This is the SAME earlier signed relation, not a new independent estimate. In particular S_o/A=C_N−(V/Δ) P/Z, and GA/A=ell P/A+S_o/A. The all-record criterion K_rec applies to entire GA/A on actual Ω_K: controlling numerator alone is insufficient if ell P dominates, as actual N384 traces already show. Uniform upper on true fresh complement remains OPEN. Retain all original physical owners, J_E/A and ¾D3.
+
+## 4. Independent algebra and final H1 audit
+Companion JavaScript executes 4096 exact rational choices of positive spectral weights, distinct λ, zero-sum signed modal transfers, independent ν. Verifies all three shared cofactor identities, Vandermonde expansion, exact viscosity row cancellation and normalized covariance. Both signs occur in this abstract algebra panel (actual physical sign counterexample separate, §2). No finite panel establishes a continuum statement.
+Independent CORE H¹ endpoint audit confirms note a3051f6...: enstrophy convention Z=||∇u||²; optimize 2CP Z^.75 A^.75−2νA -> 27CP⁴/(128ν³)Z³≤Z³/(18ν³); 1/Z²≥1/Z0²−t/(9ν³); τ=9ν³/(2K²) when Z0≤K so Z≤√2K. Young remaining ∫A, Galerkin compactness/uniqueness, exact Fourier split and cubic-storage→H¹ constants checked. Actual H¹ uniform bound remains conditional on closing one of the explicit upstream open nodes. Nothing here changes the physical ¾D3.
