@@ -128,18 +128,18 @@ for i,(r,ch) in enumerate(zip(rows0,chain["rows"])):
   assert delta_b[0]>0 and Krec[0]>1
   Kminus=sub(Krec,(F(1),F(1)))
   Ggeom=inter(div(mul(mul(m,(delta_b[0]**2,delta_b[1]**2)),(Krec[0]**2,Krec[1]**2)),(U[0]**2,U[1]**2)),div(mul(mul(Z,Krec),(Kminus[0]**2,Kminus[1]**2)),(U[0]**3,U[1]**3)))
-  B0=rootiv(mul(mul((Z[0]**2,Z[1]**2),(m[0]**3,m[1]**3)),(delta_b[0]**2,delta_b[1]**2)),4)
-  gquarter=rootiv(Ggeom,4);B0=inter(B0,mul(Z,gquarter))
-  CB_eta=div(p,B0);CB_eta_nu=div(scale(m,nu),B0)
+  Bd0=rootiv(mul(mul((Z[0]**2,Z[1]**2),(m[0]**3,m[1]**3)),(delta_b[0]**2,delta_b[1]**2)),4)
+  gquarter=rootiv(Ggeom,4);Bd0=inter(Bd0,mul(Z,gquarter))
+  CB_eta=div(p,Bd0);CB_eta_nu=div(scale(m,nu),Bd0)
   hs=div(sub(P,scale(A,nu)),(Z[0]**2,Z[1]**2))
-  CB_eps=inter(div(sub(p,scale(m,nu)),B0),div(hs,gquarter))
+  CB_eps=inter(div(sub(p,scale(m,nu)),Bd0),div(hs,gquarter))
   CB_eps=inter(CB_eps,sub(CB_eta,CB_eta_nu));hs=inter(hs,mul(gquarter,CB_eps))
   ratio=inter(div(CB_eps,hs),div((F(1),F(1)),gquarter)) if hs[0]>0 else None
   mu=zlog
   fast0=sub(mu,scale(c,2*nu));fast_equiv=scale(sub(CB_eps,div(CB_eta_nu,Krec)),2)
   # sigma=0 is hardest; positivity implies adaptive sigma≥0 threshold.
-  fast0=inter(fast0,mul(B0,fast_equiv))
-  bessel=dict(Krec=Krec,delta=delta_b,Ggeom=Ggeom,Bd_over_CB=B0,CB_eta=CB_eta,CB_eta_nu=CB_eta_nu,CB_epsilon=CB_eps,h=hs,CB_epsilon_over_h=ratio,mu=mu,fast0_margin=fast0,fast0_sign=sign(fast0))
+  fast0=inter(fast0,mul(Bd0,fast_equiv))
+  bessel=dict(Krec=Krec,delta=delta_b,Ggeom=Ggeom,Bd_over_CB=Bd0,CB_eta=CB_eta,CB_eta_nu=CB_eta_nu,CB_epsilon=CB_eps,h=hs,CB_epsilon_over_h=ratio,mu=mu,fast0_margin=fast0,fast0_sign=sign(fast0))
  rows.append(dict(index=i,start=t0,end=t1,segment=r["segment"],dependency=ch["row_hash"],Q3=Q3,Q=Q,logQprime=qlog,logQsign=sign(qlog),Zprime=zprime,Zprime_sign=sign(zprime),record=record,M=Miv,D=D,r=rr,rstar=rrstar,rstar_minus_r=gap,gap_sign=sign(gap) if gap is not None else "undefined",prefix_integral_logQ=Qtotal,prefix_record_cost=record_total,energy_clock_start=clock_start,energy_clock_end=clock,W=W,Wsign=sign(W),W_s_status='not_certified',WJ=WJ,WJ_sign=sign(WJ),j=j,JE_t=JE_t,logUQ_t=logUQ_t,prefix_WJ_ds=WJtotal,prefix_JE_cost=JEtotal,prefix_logUQ=logUQtotal,bessel=bessel))
  if i<2100:assert enc({k:v for k,v in rows[-1].items() if k in oldq['rows'][i]})==enc(oldq['rows'][i])
 Ue,Ze,Ae,_=bar["moment_intervals"];clock_direct=clock;clock=inter(clock,((U0-Ue[1])/(2*nu),(U0-Ue[0])/(2*nu)));Q3end=inter(div((Ae[0]**3,Ae[1]**3),(Ze[0]**5,Ze[1]**5)),rows[-1]["Q3"])
