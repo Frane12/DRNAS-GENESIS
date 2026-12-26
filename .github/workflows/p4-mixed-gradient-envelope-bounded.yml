@@ -1,0 +1,81 @@
+name: Full P4 bounded mixed-gradient source selector (refined)
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/P4-MIXED-GRADIENT-BOUNDED-ADMISSION.md']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        part: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51858721020
+          name: durable-p4-rational-center-and-ledger
+          github-token: ${{ github.token }}
+          path: parents/initial
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51928685372
+          name: resumed-p4-rational-center-and-ledger
+          github-token: ${{ github.token }}
+          path: parents/resumed
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51933121978
+          name: resumed-p4-1665-rational-center-and-ledger
+          github-token: ${{ github.token }}
+          path: parents/1665
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51936784070
+          name: resumed-p4-1693-segmented-rational-center-and-ledger
+          github-token: ${{ github.token }}
+          path: parents/1693
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51943598643
+          name: resumed-p4-1767-segmented-rational-center-and-ledger
+          github-token: ${{ github.token }}
+          path: parents/1767
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51948687780
+          name: resumed-p4-183-streamed-rational-center-and-ledger
+          github-token: ${{ github.token }}
+          path: parents/1884
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51952433128
+          name: p4-32segment-1884interval-exact-chain
+          github-token: ${{ github.token }}
+          path: barrier
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51952682151
+          name: P4-tight-record-and-K-32-segment-audit
+          github-token: ${{ github.token }}
+          path: gate
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51963971461
+          name: P4-signed-ranked-reducer-noc4-full1884
+          github-token: ${{ github.token }}
+          path: rank
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/p4_mixed_gradient_envelope_bounded.py ${{ matrix.part }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: P4-full1884-mixed-gradient-bounded-${{ matrix.part }}
+          path: p4_mixed_gradient_envelope_part${{ matrix.part }}.json
