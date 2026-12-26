@@ -1,0 +1,34 @@
+name: Actual extreme lineage accepted record inventory
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/actual_record_segment_inventory.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {tag: N224, run: 51632873032, artifact: n224-causal-primary, end: .07305, start_sha: 64be688da15e7b5a0196d9a302a01e34a6c4062e2cd0efff77efd3de6b0c7580, end_sha: d48de882b6b9314f84926e04cf2ab414e0c3c76ce0942861d8cf1a30ea0c76d0}
+          - {tag: N320, run: 51639966885, artifact: extreme-N320-primary, end: .08385, start_sha: d48de882b6b9314f84926e04cf2ab414e0c3c76ce0942861d8cf1a30ea0c76d0, end_sha: c1a8fcec8cf4577678f52bafaa56add5fa8fa591225cab51b60b0a5121babdc3}
+          - {tag: N384-1, run: 51668315974, artifact: extreme-N384-primary, end: .08475, start_sha: c1a8fcec8cf4577678f52bafaa56add5fa8fa591225cab51b60b0a5121babdc3, end_sha: 0e4513fa7956c5b21248d48bc669143f0b9d7860de617bfd2c3b6b877d9fd401}
+          - {tag: N384-2, run: 51692440803, artifact: extreme-N384-resume-primary, end: .08535, start_sha: 0e4513fa7956c5b21248d48bc669143f0b9d7860de617bfd2c3b6b877d9fd401, end_sha: 591b1e32229cf4d2e89940a2a15238c3d3afb37360ed33ddaf31cc984dd4a691}
+          - {tag: N384-3, run: 51769591161, artifact: extreme-N384-resume-primary, end: .08595, start_sha: 591b1e32229cf4d2e89940a2a15238c3d3afb37360ed33ddaf31cc984dd4a691, end_sha: 546a31ee09ba6e4f8732d47ed3697d43d314fde6afb4f36f114146d38f6775df}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ matrix.run }}
+          name: ${{ matrix.artifact }}
+          github-token: ${{ github.token }}
+          path: parent
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/actual_record_segment_inventory.py --root parent --end ${{ matrix.end }} --start-sha ${{ matrix.start_sha }} --end-sha ${{ matrix.end_sha }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: actual-record-${{ matrix.tag }}
+          path: actual_record_segment.json
