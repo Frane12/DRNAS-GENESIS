@@ -1,0 +1,2 @@
+# Actual matched 0.08725 admission
+Read-only audit of all three successful lanes of run 52005497357. Original per-lane .08715 anchor hashes and prior accepted gate 52004961649 are required. No PDE step in audit. Full native terminal Fourier moments, common-time match, exact source chain, spectral integer sidecar including overflow, stage tails/CFL and signed scalar identities. Existing gates unchanged; only diagnostic reports, no new energy debit. Constant-free Bessel factors are measurements, not an R3 inequality on a periodic field. Alpha secants are not true derivatives.
