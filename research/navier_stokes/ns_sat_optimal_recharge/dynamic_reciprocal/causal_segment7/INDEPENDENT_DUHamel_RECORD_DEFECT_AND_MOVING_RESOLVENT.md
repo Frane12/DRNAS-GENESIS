@@ -76,6 +76,13 @@ w(λ)=λ/(R+c)−λ(λ−c)/(R+c)^2
 ```
 Thus T_w=(R+2c)P/[U(R+c)^2]−GA/[U(R+c)^2]+
 <N,L_op(L_op−c)^2(R+L_op)^−1 u>/[U(R+c)^2].
+For exact full-history normalization let ζ=Z/M (all times, not just records). Since U(R+c)^2=(M²/U)(1+ζ)^2, (R+2c)P=(M²/U)ζ(1+2ζ)p and GA=(M²/U)K_rec g, we have
+```
+T_w=[ζ(1+2ζ)p−K_rec g]/(1+ζ)^2 + E_res,
+E_res=<N,L_op(L_op−c)^2(R+L_op)^−1u>/[U(R+c)^2].
+```
+For R=ηM/U, any pointwise η>0, the algebra generalizes to [ζ(η+2ζ)p−K_rec g]/(η+ζ)^2+E_res with actual R in the remainder. For moving η(t), the dynamical ∂t w additionally carries −(η′/η)H; the previous lower primitive uses fixed η=1 (or fixed η with appropriately recomputed Jensen constant), not arbitrary adaptation without this term. Original n=g−νc(3−γ) can be substituted in the exact full-history expression while preserving the original Ω,C,R ownership masks and all signed terms. No absolute upper for E_res or neglect of the off-record portions follows from polynomial division.
+
 At records R=c this becomes
 ```
 T_w=3p/4−K_rec g/4+E_res,
