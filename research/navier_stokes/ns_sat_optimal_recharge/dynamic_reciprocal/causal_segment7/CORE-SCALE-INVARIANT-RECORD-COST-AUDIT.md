@@ -1,0 +1,27 @@
+# CORE independent scale-invariant cumulative record cost
+26 December 2026. Smooth finite-energy unforced incompressible R³ NS prefix, ν>0. No new D3 reserve or global regularity claim. Use E=||u||₂²/2, Z=||∇u||₂², A=||Δu||₂², B=||∇Δu||₂², M=max Z, a=A/M², h=a/Z. P and G_A signed nonlinear coefficients of Z′=2P−2νA and A′=2G_A−2νB.
+
+## 1. Exact scaling and dimensionless clocks
+Under uλ(t,x)=λu(λt,x), pλ=λ²p, νλ=λν, E,Z,A,B,M all scale λ², P,G_A λ³, h scales λ^-4. Under fixed-viscosity parabolic uλ=λu(λ²t,λx), E λ^-1,Z/M λ,A λ³,B λ⁵,P λ³,G_A λ⁵,h invariant. Thus H_inv=ν⁴A/(M²Z) invariant under both. The log H_inv law is the same log h law for fixed ν per history; its RHS scales λ or λ² respectively. Both transformations change fixed initial data; amplitude-time changes ν. No reset. They cannot turn periodic fields into finite-energy R³ ones.
+Two finite dimensionless energy and weighted palinstrophy clocks: C_E=(ν/E0)∫Z dt, C_a=ν M0 ∫a dt, invariant both transformations. Check amplitude-time ∫Z λ,∫a λ^-3; parabolic both integrals λ^-1. dlog(M/M0) invariant but not bounded solely by those clocks.
+
+## 2. Explicit record upper bound and invariant normalization
+Let C_S be R³ Sobolev constant for ∥f∥₆≤C_S∥∇f∥₂, same vector/tensor bound via |f| chain/Kato. Explicit sharp C_S=2^{2/3}/(√3 π^{2/3}) (standard sharp homogeneous Sobolev inequality; any valid larger constant also works). Hölder and interpolation:
+|P|≤∥u∥₆∥∇u∥₃∥Δu∥₂≤C_S^{3/2} Z^{3/4} A^{3/4}.
+Where M′>0 a.e. Z=M and Z′>0, νA≤P. Hence H_inv≤C_S⁶=16/(27π⁴). In this normalization H_inv≈1 is not an active record; define Hbar=H_inv/C_S⁶≤1 during record increase. For all times Z²≤2EA by Fourier Cauchy, so h≥Z/(2E M²), at record h≥1/(2E M). No uniform positive lower bound independent of M.
+
+## 3. One-sided clamp does produce record-prefix lower price
+Exact log evolution with C_N=G_A/A−P/Z, V=B/A−A/Z≥0:
+ℓ′=2C_N−2νV−2M′/M, ℓ=log Hbar.
+Take Ψ(ℓ)=min(0,ℓ). On each smooth compact prefix all quantities AC and chain rule (Ψ(ℓ))′=1_{ℓ≤0}ℓ′ a.e. (on ℓ=0 the derivative of ℓ vanishes a.e.). All dlog M lies in ℓ≤0 by §2. Integrate exactly, I(t)={s≤t:ℓ(s)≤0}:
+∫_I C_N=ν∫_I V+log(M/M0)+[Ψ(ℓ(t))−Ψ(ℓ(0))]/2.
+Endpoint lower estimate at any record-attaining t (Z(t)=M(t)): E(t)≤E0 and Cauchy imply Ψ(ℓ(t))≥min(0,log(ν⁴/(2E0 C_S⁶ M(t))))≥−log(M/M0)+min(0,log(ν⁴/(2E0 C_S⁶ M0))). Therefore
+∫_I C_N≥ν∫_I V+(1/2)log(M/M0)−C_data,
+with C_data fixed, independent of count or amplitude of prior reactivations. This uses one-sided clamp plus actual endpoint Cauchy, not an unjustified bounded one-sided logarithm. Any record level achieved on a compact prefix has a record-attaining endpoint. If M diverges approaching T*, these endpoints tend to T*. At nonrecord endpoint h can be smaller (Z/M factor); no uniform lower endpoint claimed there. The statement is a genuine necessary lower cost in physical contrast, not an upper bound or a proof that infinite record growth is impossible. In particular known finite clocks must not be used to charge normalized variance again. Moving clamp levels or Osgood gate edges need true derivative terms.
+
+## 4. Scalar countermodel respects both moment ODEs, strict spectral variance and standard Hölder bounds (not NS realization)
+Fix 1/2<α<1, δ>0, h0>0 sufficiently small. On final strip t<T set z=(T−t)^−α, Z=M=z,A=h0 z³,B=(1+δ)A²/Z. Set E by E′=−νZ with E bounded below by a positive constant (sufficient initial E), P=νA+Z′/2, G_A=νB+A′/2. Then energy and both scalar moment laws exactly hold, A≥Z²/(2E) near T and B>A²/Z. Finite ∫Z and ∫a=h0∫Z. H_inv=ν⁴h0 constant chosen below C_S⁶. Exact variance V=δh0 z²>0. Nonlinear contrast C_N=νV+M′/M (ℓ constant) grows and its integral diverges (both terms).
+Usual P bound holds eventually: Z′/Z³→0 when α>1/2 and νh0<C_S^{3/2}h0^{3/4}. Also usual G_A bound holds. Expand Δ(u·∇u)=u·∇Δu+2Σ_i∂_iu·∇∂_iu+Δu·∇u; first term cancels, other two bounded by 3||∇u||₃(essentially ||D²u||₃ and ||Δu||₃ norms product) ≤3 C_S^{3/2} Z^{1/4} A^{3/4} B^{1/2}, using exact L² equalities of derivatives on R³, interpolation and tensor Kato. In model G_A~ν(1+δ)h0² z⁵, RHS=3 C_S^{3/2} sqrt(1+δ)h0^{7/4} z⁵; take h0 sufficiently small and final strip. Thus even both exact scalar moment laws, strict spectral variance and these standard bounds do not supply a finite upper price for the necessary normalized record contrast. Actual full NS nonlocal correlations omitted; no finite-time singular NS solution, no fixed-data counterexample, no proof of compatibility with all original owner masks. Caution: this is a clock consistency obstruction only, not a purported full fluid.
+
+## 5. Relation to Osgood
+Existing gate J_bound/[G Φ(S)]=L_eff sqrt(h)/(1+h) is exact once Φ as in prior CORE Osgood audit. Replace h=ν^-4 H_inv, so ratio is L_eff ν² sqrt(H_inv)/(ν⁴+H_inv). Exact H_inv thresholds are ν⁴ h_±(L_eff), generally viscosity/stock/count dependent; invariant H_inv alone does not make original gate invariant (S, actual cutoff coefficients and n may rescale). One-sided fixed invariant clamp covers all record measure without a mandatory h exit. Need actual upper bound on C_N over I or direct critical R_rem, not simply record-cost lower bound or unbounded Osgood history coefficient. Previous abstract clock model with ∫G log M divergence persists after invariant normalization; arbitrary-data low-energy high-frequency packet demonstrates lack of universal instantaneous E,S control of log M. Full admissible data-dependent proof remains open.
