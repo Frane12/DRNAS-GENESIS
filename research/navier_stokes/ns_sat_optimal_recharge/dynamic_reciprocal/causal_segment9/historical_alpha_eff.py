@@ -17,6 +17,7 @@ def rec(x,src,nu=None):
  t=float(x["t"]);Z=float(x["Z"])
  def f(k):return float(x[k]) if x.get(k) is not None else None
  Y=f("H_old")
+ if Y is None and src.startswith("a") and src.endswith("actual replay"):Y=f("H")
  if Y is None and f("P") is not None:
   diss=f("D_old")
   if diss is None and nu is not None and f("A") is not None:diss=nu*f("A")
@@ -73,7 +74,7 @@ for pin in pins:
    all_paths["triple_"+key+"_"+tag]=[rec(x,key+" "+tag,.042404606796688844) for x in rr]
  else:
   rr=[rec(x,key+" actual replay",.001) for x in j if "Z" in x and "t" in x]
-  all_paths.setdefault("axial_replayed",[]).extend(rr)
+  all_paths["axial_replayed_"+key]=rr
 exp=json.loads((base.parent/"causal_segment7/native_prediction_events_expansion_axial.json").read_text())
 for k,v in exp.items():all_paths[k]=[rec(x,k,.001) for x in v]
 out={k:audit(v) for k,v in all_paths.items() if v}

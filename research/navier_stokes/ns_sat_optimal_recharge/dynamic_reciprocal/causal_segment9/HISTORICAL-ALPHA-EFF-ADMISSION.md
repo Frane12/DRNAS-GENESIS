@@ -1,3 +1,3 @@
 # Actual growth exponent audit
 
-Read-only: pin existing artifacts, compare native derivatives with positive-Y log secants only. No PDE rerun, no interpolation, no assumed reversal. Each triple segment lane and all expansion controls stay separate. Original older extreme sparse inventory and actual replay axial explicitly distinguished.
+Attempt 1 rejected inconsistent axial boundary Y at .30; no outputs accepted. Keep each axial accepted replay segment separate, use its explicitly logged raw H=Y, and do not silently merge nonmatching diagnostics. All other lanes unchanged.
