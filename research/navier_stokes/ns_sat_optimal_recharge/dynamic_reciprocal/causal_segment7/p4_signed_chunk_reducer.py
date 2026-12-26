@@ -193,3 +193,5 @@ out=dict(scope="Exact actual periodic dependency-chain reducer; no PDE replay or
 Path("p4_signed_chunk_reducer.json").write_text(json.dumps(enc(out),indent=2));summary={k:v for k,v in out.items() if k!="slabs"};summary["rankings"]={k:{**{j:x for j,x in v.items() if j!="rank_top100"},"rank_top10":v["rank_top100"][:10]} for k,v in rankings.items()};print("P4_SIGNED_CHUNK_REDUCER_SUMMARY",json.dumps(enc(summary)),flush=True)
 
 # Admission: actual accepted gap21 .1635-.1665, 30 verified rows only.
+
+# Admission: actual accepted lane22--26 .1665-.1767, 102 verified rows only.
