@@ -1,0 +1,53 @@
+name: Compare actual original and replay full prefix fields
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/NEMESIS-DENSE-PREFIX-OUTCOME.json']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51824714784
+          name: axial-angular-evasion-spatial-half-N48
+          github-token: ${{ github.token }}
+          path: original
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51937231316
+          name: dense-original-prefix-original-step
+          github-token: ${{ github.token }}
+          path: replay
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51937231316
+          name: dense-original-prefix-half-step
+          github-token: ${{ github.token }}
+          path: half
+      - run: |
+          python - <<'PY'
+          import numpy as np,json,hashlib
+          from pathlib import Path
+          orig=np.load(next(Path("original").rglob("t0.05000000_N48.npz")))
+          out={}
+          for tag in ["replay","half"]:
+            q=np.load(next(Path(tag).rglob("t0.05000000_N48.npz")))
+            u=q["u"]-orig["u"];x=q["x"]-orig["x"];n=int(q["n"]);k=np.rint(np.fft.fftfreq(n)*n)
+            k2=k[:,None,None]**2+k[None,:,None]**2+k[None,None,:]**2
+            out[tag]={"u_coeff_L2":float(np.linalg.norm(u)),"u_coeff_max":float(np.max(abs(u))),"u_H1_norm":float(np.sqrt(np.sum((1+k2)*abs(u)**2))),"pair_L2":float(np.linalg.norm(x)),"pair_max":float(np.max(abs(x))),"field_sha":hashlib.sha256(q["u"].tobytes()).hexdigest(),"pair_sha":hashlib.sha256(q["x"].tobytes()).hexdigest()}
+          print("DENSE_PREFIX_FIELD_COMPARE",json.dumps(out))
+          Path("dense_prefix_field_compare.json").write_text(json.dumps(out,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dense-prefix-full-field-comparison
+          path: dense_prefix_field_compare.json
