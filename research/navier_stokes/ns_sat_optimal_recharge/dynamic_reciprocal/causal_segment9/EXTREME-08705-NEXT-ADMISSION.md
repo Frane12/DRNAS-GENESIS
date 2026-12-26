@@ -1,0 +1,3 @@
+# Actual matched .08705 gate passed; sole next own-history .08715
+
+51997707459 matched artifact17931332587: H² time2.5272e−14, space1.43124e−7 (<1e−6). All native own accepted endpoints agree, tails N384 1.1672e−7, N448 8.3765e−13, below gate. Actual n=33.91513189, n−νj=33.91512726, W=.006241077111, WJ=.006241078878, D_logH−1.3761255, Γ<0, r=.15142836598, both gradient stocks growing. Half ∫Ωsample n=.003391232995988, margin −.001084909670699, identity numerical gap3.60e−12. Full Ω sampled proxy not uncovered R; C missing. Continue only exact own files at same dt and guard, no reset or forced reversal.
