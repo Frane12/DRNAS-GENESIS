@@ -37,9 +37,11 @@ def main(a):
         keys=["gated_signed_net_per_X","gated_abs_source_per_X","gated_nu_JE_per_AX","gated_nu_slack_per_X","gated_signed_source_per_X"]
         I={k:sum((b["t"]-a["t"])*(a[k]+b[k])/2 for a,b in zip(r,r[1:])) for k in keys}
         st=sum(((float(a["OmegaJ_sampled"])+a["PhiJ_sampled"]+float(b["OmegaJ_sampled"])+b["PhiJ_sampled"])/2)*(1/a["X_sampled"]-1/b["X_sampled"]) for a,b in zip(r,r[1:]))
+        rec_steps=[(a,b) for a,b in zip(r,r[1:]) if b['X_sampled']>a['X_sampled']]
+        record_gate_failures=sum(not b['OmegaJ_sampled'] or b['QJ_sampled']<1-1e-10 for a,b in rec_steps)
         initial=r[0]["PhiJ_sampled"]/r[0]["X_sampled"];end=r[-1]["PhiJ_sampled"]/r[-1]["X_sampled"]
         residual=end+st-initial-2*I["gated_signed_net_per_X"]
-        out=dict(status="success",reason=z["reason"],n=z["n"],dt=z["dt"],steps=z["accepted_steps"],E0=E0,Z0=Z0,kappa=KAPPA,first=r[0],last=r[-1],integrals=I,stieltjes_trapezoid=st,endpoint_initial=initial,endpoint_final=end,telescope_residual=residual,gate_transition_count=sum(a["OmegaJ_sampled"]!=b["OmegaJ_sampled"] for a,b in zip(r,r[1:])),rows=r,
+        out=dict(status="success",reason=z["reason"],n=z["n"],dt=z["dt"],steps=z["accepted_steps"],E0=E0,Z0=Z0,kappa=KAPPA,first=r[0],last=r[-1],integrals=I,stieltjes_trapezoid=st,endpoint_initial=initial,endpoint_final=end,telescope_residual=residual,gate_transition_count=sum(a["OmegaJ_sampled"]!=b["OmegaJ_sampled"] for a,b in zip(r,r[1:])),record_increment_steps=len(rec_steps),record_gate_failures=record_gate_failures,rows=r,
                  scope="historical record M is sampled lower estimate; complete segment accepted discrete record only, no continuum certification")
     Path("common_joint_gate.json").write_text(json.dumps(out,indent=2));print("COMMON_JOINT_GATE",json.dumps({k:v for k,v in out.items() if k!="rows"}),flush=True)
 if __name__=="__main__":
