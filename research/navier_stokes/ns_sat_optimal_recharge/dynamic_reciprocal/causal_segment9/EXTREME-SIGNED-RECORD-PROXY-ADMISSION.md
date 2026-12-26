@@ -1,0 +1,1 @@
+# Actual native dense .08595→.08695 and older sparse record proxy; no PDE. Original Z0=1348.250064, sample M lower. L segment differences only; absent earlier full source and C owner prohibit actual I_rem.
