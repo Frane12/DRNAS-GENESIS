@@ -1,0 +1,31 @@
+name: P4 append only fresh10 exact K and net source ledger
+on:
+  push:
+    branches: [research/ns-highorder-h1-exact-20261225]
+    paths: ['.github/workflows/ns-p4-signed-append2090.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch SHA-pinned prior2080 weighted ledger and new2090 chain
+        run: |
+          set -euo pipefail
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17930546104/zip" -o old.zip
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17930638815/zip" -o chain.zip
+          echo "7b9757d4d2f5d32ab2813770977e1af69e070881d40e70ade85684d398f380e3  old.zip" | sha256sum -c
+          echo "e621fcffbe0a506f14438b975d5120faa8048ff0ac6622b1d167a2e048cb4774  chain.zip" | sha256sum -c
+          unzip -q old.zip -d old
+          unzip -q chain.zip -d chain
+      - name: Append only actual fresh10 intervals, both K and net n/cost
+        run: /usr/bin/time -v python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/p4_signed_append2090.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p4-signed-append2090
+          path: p4_signed_append2090.json
