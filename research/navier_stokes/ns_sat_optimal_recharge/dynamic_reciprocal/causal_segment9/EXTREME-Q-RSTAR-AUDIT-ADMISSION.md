@@ -1,0 +1,1 @@
+Read-only actual accepted dense H ratio histories .08595→.08685, unique actual rows, earlier sparse kept separate. Q=A/Z^(5/3), log derivative and Qdot, r* on P>0 only, exact signed algebra, sampled record M lower and actual record unknown, signed trapezoidal sums. No physical evolution.

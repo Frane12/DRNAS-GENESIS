@@ -1,0 +1,63 @@
+name: Actual extreme Q and critical relative threshold signed audit
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/EXTREME-Q-RSTAR-AUDIT-ADMISSION.md']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Pin prior actual archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json,subprocess,os
+          xs=[[17928728372,"extreme-Hratio-D-signed-history","sha256:9248d8f2a9b7dde2a4d7204c6aaa23add3bc9b44d6f8c5fb4475352d46f751fc",51991401897],[17918506494,"extreme-relative-orthogonal-history","sha256:c5fe83b5075bc45a074d97558e1b558a0301d8cc77b4839883115000281e644c",51964605703],[17925465765,"extreme-matched-signed-08665","sha256:f6ae813b85625acda91a974a0b519df98aa34e8baa79f28a2e8a0673c1b404b0",51981298144],[17926228042,"extreme-matched-signed-08675","sha256:f64890476fab4548a521e25ca135b4a34355ea2a584c4b665e3454ccc49cf4ba",51985849608],[17928856118,"extreme-matched-signed-08685","sha256:a58d68f221dc90e116abf2981c3c63471709794fd793e5a864a1b73a0cf4592d",51990129366]]
+          for i,n,d,r in xs:
+              a=json.loads(subprocess.check_output(["gh","api",f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/artifacts/{i}"]))
+              assert a["id"]==i and a["name"]==n and a["digest"]==d and a["workflow_run"]["id"]==r and not a["expired"]
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51991401897
+          name: extreme-Hratio-D-signed-history
+          github-token: ${{ github.token }}
+          path: ratio
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51964605703
+          name: extreme-relative-orthogonal-history
+          github-token: ${{ github.token }}
+          path: older
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51981298144
+          name: extreme-matched-signed-08665
+          github-token: ${{ github.token }}
+          path: m65
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51985849608
+          name: extreme-matched-signed-08675
+          github-token: ${{ github.token }}
+          path: m75
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51990129366
+          name: extreme-matched-signed-08685
+          github-token: ${{ github.token }}
+          path: m85
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/extreme_Q_rstar_signed_history.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: extreme-Q-rstar-signed-history
+          path: extreme_Q_rstar_signed_history.json
