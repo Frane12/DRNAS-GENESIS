@@ -1,0 +1,1 @@
+# Actual t5 matched post-audit, no new evolution. Preserve corrected full-history sampled M from pinned t0→4 actual archive; all t5 fields originate own accepted t4 state. N32 tail near threshold; next refinement from actual N48 only after matched gate. W negative while protected WJ positive at endpoint; no general proof.

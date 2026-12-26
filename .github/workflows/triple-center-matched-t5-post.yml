@@ -1,0 +1,64 @@
+name: Triple-root center matched t5 signed feedback and event audit
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/TRIPLE-CENTER-MATCHED-T5-ADMISSION.md']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 scipy==1.17.0
+      - name: Pin prior and current matched archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json,subprocess,os
+          xs=[[17931650822,"triple-root-center-next-t5-N32-half","sha256:ef0ef250282920dfdda3adcc147dcd20439439daa6819d548601110e2a55ee9f",51997188345],[17931028759,"triple-root-center-next-t5-N32-primary","sha256:ceab1269051a70e3f63f54a8a7fb6fa342b739153bd70c24f417212de38527bb",51997188345],[17930833328,"triple-root-center-next-t5-N48-spatial","sha256:5d1b5e2e368d2ada408b7f29af70a62ab52a10aea46385e6144acfe2b449e577",51997188345],[17930803587,"triple-center-matched-t4-post","sha256:d7d9062c654b81feb29afc658c0ccd25785fa558df97ea1b13b33a483139e812",51996636128],[17931546307,"triple-coupled-gradient-memory-0-4-record","sha256:73fff21ff912d4c30b3937296576640df78ba17498c6a7d8fbafea705f508060",51997252262]]
+          for i,n,d,r in xs:
+              a=json.loads(subprocess.check_output(["gh","api",f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/artifacts/{i}"]))
+              assert a["id"]==i and a["name"]==n and a["digest"]==d and a["workflow_run"]["id"]==r and not a["expired"]
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51996636128
+          name: triple-center-matched-t4-post
+          github-token: ${{ github.token }}
+          path: gate
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51997188345
+          name: triple-root-center-next-t5-N32-primary
+          github-token: ${{ github.token }}
+          path: parents/N32-primary
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51997188345
+          name: triple-root-center-next-t5-N32-half
+          github-token: ${{ github.token }}
+          path: parents/N32-half
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51997188345
+          name: triple-root-center-next-t5-N48-spatial
+          github-token: ${{ github.token }}
+          path: parents/N48-spatial
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51997252262
+          name: triple-coupled-gradient-memory-0-4-record
+          github-token: ${{ github.token }}
+          path: whole
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/triple_center_matched_t5_post.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: triple-center-matched-t5-post
+          path: triple_center_matched_t5_post.json
