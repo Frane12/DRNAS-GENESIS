@@ -1,0 +1,10 @@
+# Material gradient causal prefix on moving record-based annuli
+26 Dec 2026. Refinement of 16ca1d9; no extra dissipative credit. Same relative gradient Γ=.5|δG|² and P,N,Vd. Full NS, existing Z,A,M,a clocks. Preserve unweighted R_rem as open.
+
+Let φ≥0 smooth fixed profile compactly supported in a radial annulus away from zero, μ_r(z)=r^-3 φ(z/r), r(t)>0. Then ∫μ bounded and relative derivative ∇μ scales r^-4. Exact material Γ_r′=P_r+N_r−ν L_r+B_r+C_r, with B_r=∫∫ δu·∇μ_r Γ and C_r=∫∫∂_t μ_r Γ. All terms exactly integrated; Δ_Xμ_r=0 since still separation-only. Earlier bounds Γ_r≤CZ,L_r≤CA, |B_r|≤C(ZA)^3/4 hold at every instantaneous radius with uniform constant because scale substitution. Explicit moving-radius derivative
+ ∂_t μ_r=−(r′/r) r^-3 [3φ(z/r)+(z/r)·∇φ(z/r)].
+Consequently |C_r|≤C |r′/r| Z.
+
+Choose any fixed radius c>0 and record-dependent scale r(t)=c (M(t)/Z0)^−β, β real fixed, optionally capped above/below by positive fixed radii. On smooth prefixes M max record is positive nondecreasing AC, cap is Lipschitz in log r, so |d log r|≤|β| dM/M in variation; exact a.e., no reset on crossings. Integrating normalized moving cost:
+ ∫₀ᵗ |C_r|/M² ≤ C|β| ∫₀ᵗ Z dM/M³ ≤ C|β|/Z0.
+Thus the exact signed P_r+N_r prefix divided by M² has the same two-sided uniform bound as 16ca1d9 plus C|β|/Z0, independently of c, finest radius, order or number of record/cap episodes. The other normalized production/loss and B_r terms same previous proof. On a collection r_j(t)=2^−j r(t), fixed summable η_j or varying exponents β_j with ∑η_j(1+|β_j|)<∞ permit summation once, constant proportional to that finite sum. Fixed geometric weights give constant C(1+|β|)/(1−2^−ε). No bound uniform in ε→0. This preserves actual radial transfers for these record profiles, not generic adaptive history/memory/velocity-based masks. In particular no claim of control of their D₂θ,Δ_Xθ or of true unweighted critical source. The estimate uses kinetic and normalized palinstrophy clocks as estimates only, not as further allocated viscosity. All 3/4 D3 and other reserves untouched.
