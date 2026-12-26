@@ -190,6 +190,38 @@ for loop in range(4):
   # Integral over each side of t, <= L h /2 for all t in interval.
   for q in slabs[a:b]:
    q["Zlo"],q["Zhi"]=intersect((q["Zlo"],q["Zhi"]),R(avglo-L*h/2,avgup+L*h/2))
+
+ # Stronger energy-clock bound: for any candidate height H in slab j,
+ # derivative cost bounds from j to every other slab force a lower tent.
+ # Integrate max(existing lower, H-cost) over the entire exact anchor interval.
+ # All integer scaling costs round up, lower values down; no floats in check.
+ S1=10**10
+ for aa,bb in zip(sorted(anchors_idx),sorted(anchors_idx)[1:]):
+  h0=slabs[aa]["end"]-slabs[aa]["start"]
+  assert all(q["end"]-q["start"]==h0 for q in slabs[aa:bb])
+  I=(anchors_idx[aa][1]-anchors_idx[bb][0])/(NU*h0)*S1
+  budget=I.numerator//I.denominator
+  plus=[0];minus=[0];baseline=[]
+  for q in slabs[aa:bb]:
+   l,h=slope(q);kp=max(0,h)*h0*S1;km=max(0,-l)*h0*S1
+   plus.append(plus[-1]-(-kp.numerator//kp.denominator))
+   minus.append(minus[-1]-(-km.numerator//km.denominator))
+   L=q["Zlo"]*S1;baseline.append(L.numerator//L.denominator)
+  assert sum(baseline)<=budget
+  for j,q in enumerate(slabs[aa:bb]):
+   # For any t in j and any s in k, full end slabs conservatively included.
+   costs=[plus[j+1]-plus[k] if k<j else minus[k+1]-minus[j] for k in range(bb-aa)]
+   U=q["Zhi"]*S1;Hhi=-(-U.numerator//U.denominator)
+   Hlo=0
+   def admissible(H):return sum(max(v,H-c) for v,c in zip(baseline,costs))<=budget
+   if not admissible(Hhi):
+    while Hhi-Hlo>1:
+     mid=(Hhi+Hlo)//2
+     if admissible(mid):Hlo=mid
+     else:Hhi=mid
+    q["Zhi"]=min(q["Zhi"],F(Hlo+1,S1))
+   assert q["Zlo"]<=q["Zhi"]
+
  # Cauchy and spectral moments improve local bounds without any added dissipation.
  Ec=E0; floor=E0
  for q in slabs:
@@ -213,10 +245,26 @@ for j,q in enumerate(slabs):
  gradN=up(q["Ginf"]*sqrtup(q["Zhi"])+q["Uinf"]*sqrtup(q["Ahi"]))
  GA=up(gradN*sqrtup(q["Bhi"]))
  J=None if dlo<=0 else up(GA+mhi*(1+vhi/dlo)*P)
+ Hlo=down(NU**4*q["Alo"]/(Mhi**2*q["Zhi"]));Hhi=up(NU**4*q["Ahi"]/(Mlo**2*q["Zlo"]))
+ zlo=down(q["Zlo"]/Mhi);zhi=min(1,up(q["Zhi"]/Mlo));Xlo=Mlo/Z0;Xhi=Mhi/Z0
+ vv_lo=down(vlo/mhi);vv_hi=up(vhi/mlo);dd_lo=down(dlo/mhi);dd_hi=min(1,up(dhi/mlo));gamma_lo=max(0,1-dd_hi)
+ sqlo=lambda x:sqbounds(x)[0]
+ quarter=lambda x:sqrtup(sqrtup(x))
+ Fhi=up(sqrtup(vv_hi)*(1+quarter(1+vv_hi))+sqrtup(dd_hi))
+ h34=up(sqrtup(Hhi)*quarter(Hhi))
+ gates=dict(near_energy=(zlo>=F(1,4) and Hhi<=1/Xhi and vv_hi<=sqlo(1/Xhi) and dd_hi<=sqlo(1/Xhi)),
+            direct=(h34*Fhi<=sqlo(zlo)*(1+Hlo)/Xhi),
+            low_z=(zhi<=1/Xhi and Hhi<=zlo/Xhi and vv_hi<=1),
+            high_H=(Hlo>=Xhi**4/zlo**2 and vv_hi<=1),
+            slack_only=(gamma_lo>=F(1,4) and vv_hi<=gamma_lo*dd_lo and Xhi*sqrtup(Hhi)<=1+Hlo))
+ # Direct gate sufficient inequality excludes K6 explicitly per fixed threshold;
+ # price gate needs certified exact K6 and therefore is not inferred.
+ chosen=next((k for k in ("near_energy","direct","low_z","high_H") if gates[k]),None) if lo>KAPPA else None
+ q.update(H_inv=[Hlo,Hhi],relative_z=[zlo,zhi],v=[vv_lo,vv_hi],gamma_lower=gamma_lo,gates=gates,owner=chosen or "undecided",price_gate="unknown until exact K6 supplied")
  q.update(QJ=[lo,hi],Omega="certified" if lo>KAPPA else ("excluded" if hi<=KAPPA else "undecided"),m=[mlo,mhi],c=[clo,chi],Delta=[dlo,dhi],V=[vlo,vhi],delta=[down(dlo/mhi),min(1,up(dhi/mlo))],P=[-P,P],GA=[-GA,GA],J=None if J is None else [-J,J],source_sign="undecided")
 byseg=[]
 for i in range(N):
  a=[q for q in slabs if q["segment"]==i]
- byseg.append(dict(segment=i,start=a[0]["start"],end=a[-1]["end"],M=[a[-1]["Mlo"],a[-1]["Mhi"]],Z=[min(q["Zlo"] for q in a),max(q["Zhi"] for q in a)],A=[min(q["Alo"] for q in a),max(q["Ahi"] for q in a)],B=[min(q["Blo"] for q in a),max(q["Bhi"] for q in a)],Omega_certified=sum(q["Omega"]=="certified" for q in a),Omega_excluded=sum(q["Omega"]=="excluded" for q in a),J_bounded=sum(q["J"] is not None for q in a)))
-out=dict(scope="Exact rational normalized periodic P4 path, no R3 continuation claim; direct pressure/source signs undecided without per-slab center maps",E0=E0,Z0=Z0,segments=byseg,slabs=slabs,M=[Mlo,Mhi],anchors=anchors_idx,Omega_certified=sum(q["Omega"]=="certified" for q in slabs),Omega_excluded=sum(q["Omega"]=="excluded" for q in slabs),J_bounded=sum(q["J"] is not None for q in slabs))
+ byseg.append(dict(segment=i,start=a[0]["start"],end=a[-1]["end"],M=[a[-1]["Mlo"],a[-1]["Mhi"]],Z=[min(q["Zlo"] for q in a),max(q["Zhi"] for q in a)],A=[min(q["Alo"] for q in a),max(q["Ahi"] for q in a)],B=[min(q["Blo"] for q in a),max(q["Bhi"] for q in a)],Omega_certified=sum(q["Omega"]=="certified" for q in a),Omega_excluded=sum(q["Omega"]=="excluded" for q in a),J_bounded=sum(q["J"] is not None for q in a),owners={k:sum(q["owner"]==k for q in a) for k in ("near_energy","direct","low_z","high_H","undecided")},slack_only=sum(q["gates"]["slack_only"] and q["Omega"]=="certified" for q in a)))
+out=dict(scope="Exact rational normalized periodic P4 path, no R3 continuation claim; direct pressure/source signs undecided without per-slab center maps",E0=E0,Z0=Z0,segments=byseg,slabs=slabs,M=[Mlo,Mhi],anchors=anchors_idx,Omega_certified=sum(q["Omega"]=="certified" for q in slabs),Omega_excluded=sum(q["Omega"]=="excluded" for q in slabs),J_bounded=sum(q["J"] is not None for q in slabs),owners={k:sum(q["owner"]==k for q in slabs) for k in ("near_energy","direct","low_z","high_H","undecided")},slack_only=sum(q["gates"]["slack_only"] and q["Omega"]=="certified" for q in slabs))
 Path("p4_tight_record_gate.json").write_text(json.dumps(enc(out),indent=2));print("P4_TIGHT_RECORD_SUMMARY",json.dumps(enc({k:v for k,v in out.items() if k!="slabs"})),flush=True)
