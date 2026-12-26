@@ -40,7 +40,7 @@ All additional exact strict signs:
 
 Here ell=(UB−ZA)/(UA−Z²)=11367/1889. Moment formulas show j>0. Distinguish the protected source W_J=0 from the derivative of stored log(UQ): (log(UQ))_s=−2νj/Z<0 at the boundary. Neither W>0 nor n−νj>0 implies growth of UQ there.
 
-Reproduce via Node: verify_independent_WJ_boundary_fourier.cjs (ad5caca057228f140851b7681ae2e1ce80d785f0); exact fractions and 17 equality/strict-sign assertions, full recurrences in the script.
+Reproduce via Node: verify_independent_WJ_boundary_fourier.cjs (ad5caca057228f140851b7681ae2e1ce80d785f0); exact fractions and 18 equality/strict-sign checks, full recurrences in the script.
 
 ## Local upward crossing, not irreversible runaway
 
