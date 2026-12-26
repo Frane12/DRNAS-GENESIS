@@ -1,0 +1,110 @@
+name: Actual extreme next own-history spatial and temporal control
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/compact_continue_relative.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    outputs:
+      ready: ${{ steps.verify.outputs.ready }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 scipy==1.17.0
+      - name: Pin actual terminal archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json,subprocess,os
+          xs=[(17911419518,"extreme-common-next-N384-primary","sha256:368a87339c2adc1cba77fec34c32096feb8b036a49162a714c0d9d9cdaa7e7a8"),(17917578377,"extreme-common-next-N384-half","sha256:c62af78370be7d556b97b6c06faab4a4deb6944a97d0f50dc26428e947f338b7"),(17913404891,"extreme-common-next-N448-spatial","sha256:200e4f38cffbe54206d8f726898510e1988ba25967ef74959aab2618fa33e0ec")]
+          for i,n,d in xs:
+              a=json.loads(subprocess.check_output(["gh","api",f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/artifacts/{i}"]))
+              assert a["id"]==i and a["name"]==n and a["digest"]==d and a["workflow_run"]["id"]==51944809417 and not a["expired"]
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51944809417
+          name: extreme-common-next-N384-primary
+          github-token: ${{ github.token }}
+          path: parents/N384-primary
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51944809417
+          name: extreme-common-next-N384-half
+          github-token: ${{ github.token }}
+          path: parents/N384-half
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51944809417
+          name: extreme-common-next-N448-spatial
+          github-token: ${{ github.token }}
+          path: parents/N448-spatial
+      - id: verify
+        run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/verify_matched_terminal_08635.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: extreme-matched-terminal-08635-report
+          path: verified/matched_terminal.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: extreme-own-anchor-N384-primary
+          path: verified/N384-primary
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: extreme-own-anchor-N384-half
+          path: verified/N384-half
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: extreme-own-anchor-N448-spatial
+          path: verified/N448-spatial
+          compression-level: 1
+  continuation:
+    needs: verify
+    if: needs.verify.outputs.ready == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 190
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - {tag: N384-primary, n: 384, dt: .00002, every: 5, sha: f5fd3a084407b3c1c29329d29c55ec344672859af6c5d0b488e66d4523291b28}
+          - {tag: N384-half, n: 384, dt: .00001, every: 10, sha: 62280ffde226607c2da0313bd0c9d30d347586728dd295d9cd301e209f23f764}
+          - {tag: N448-spatial, n: 448, dt: .00002, every: 5, sha: 46e8c7ad514645cbac671e34e7222a7acebdc30560759f352de1832d86015fd1}
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 scipy==1.17.0
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/verify_compact.py
+      - uses: actions/download-artifact@v4
+        with:
+          name: extreme-own-anchor-${{ matrix.tag }}
+          path: input
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/compact_continue_relative.py --anchor input/anchor.npz --anchor-sha ${{ matrix.sha }} --out result --work mapped --n ${{ matrix.n }} --dt ${{ matrix.dt }} --duration .0003 --every ${{ matrix.every }} --diag-every 1 --gate .00005 --cfl .2 --workers 1 --wall-minutes 165
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: extreme-08635-next-${{ matrix.tag }}
+          path: |
+            result/
+            !result/*.tmp
+            !result/*.tmp.npz
+          compression-level: 1
+          retention-days: 30
