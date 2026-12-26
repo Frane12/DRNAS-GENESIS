@@ -1,0 +1,7 @@
+# Actual initial-only higher-order blind polynomial forecast coverage
+Run 51932952991 freeze SUCCESS; canonical artifact SHA 205262e5a21470af8cef81e1383b1a96d313fdc583f4f6979a912df4eae882cb, maximum independent N32/N48 initial full-jet scaled disagreement 1.254e−14. Actual predictions frozen before integration, no outcome inspected when archiving. Four new seeds, 12 event types each degree. Linear predicts 6/12 (abstains 6), quadratic 5/12 (abstains 7), cubic 5/12 (abstains 7). All runs regardless of abstention. Store actual raw forecasts and all initial jets now, not tuning after trajectory.
+- blind-MJ-01: pressure abstain_no_approach/abstain_outside_horizon/abstain_outside_horizon; self 0.319586/0.247419/0.235280; visc_direct abstain_no_approach/abstain_no_polynomial_crossing/abstain_no_polynomial_crossing
+- blind-MJ-02: pressure 0.186466/0.183214/abstain_no_polynomial_crossing; self abstain_no_approach/0.342407/0.435562; visc_direct abstain_outside_horizon/abstain_no_polynomial_crossing/abstain_outside_horizon
+- blind-MJ-03: pressure 0.231416/0.241957/0.234697; self 0.160637/abstain_no_polynomial_crossing/abstain_no_polynomial_crossing; visc_direct 0.366649/abstain_no_polynomial_crossing/abstain_outside_horizon
+- blind-MJ-04: pressure abstain_no_approach/abstain_outside_horizon/0.398635; self 0.146571/0.142911/0.156379; visc_direct abstain_outside_horizon/abstain_outside_horizon/abstain_outside_horizon
+All values numerical heuristic and polynomial roots; not certified time remainder. 3/4 D3 untouched.
