@@ -54,7 +54,16 @@ for p in sorted(Path("certs").rglob("*.json")):
   certs[t]=dict(moments=actual,P=P,GA=GA,Gamma=Gamma,dependency=r["dependency"],optional=optional);n+=1
  chunk_sources.append(dict(path=str(p),accepted_matching_rows=n,checkpoint_payload=z.get("checkpoint_payload")))
 assert certs
-metrics=("Gamma","J_over_A","J_over_AX")
+physical_metrics=("GA_over_A","ellP_over_A","S_over_A","nu_B_over_A_plus_c","nu_B_over_A_minus_c","JE_over_A","nu_JE_over_A","nu_slack")
+metrics=("Gamma","J_over_A","J_over_AX")+physical_metrics+tuple(x+"_over_X" for x in physical_metrics)
+def sqroot(x):
+ assert x>=0
+ y=math.isqrt(x.numerator*S*S//x.denominator);lo=F(y,S);hi=lo if lo*lo==x else F(y+1,S);return lo,hi
+def width(a):return a[1]-a[0]
+def hullmask(a,omega):return (F(0),F(0)) if omega=="inactive" else (min(F(0),a[0]),max(F(0),a[1])) if omega=="undecided" else a
+def exdiv(a,b):
+ assert b[0]>0
+ v=[x/y for x in a for y in b];return min(v),max(v)
 def new_tot():return {m:{"signed":[F(0),F(0)],"positive":[F(0),F(0)],"negative_magnitude":[F(0),F(0)]} for m in metrics}
 totals={str(k):new_tot() for k in (F(1,2),F(1))};prefix_totals={str(k):new_tot() for k in (F(1,2),F(1))}
 def addmetric(T,metric,a,omega,h):
@@ -95,6 +104,18 @@ for q,r,v,ch in zip(gate["slabs"],gr["slabs"],vp["slabs"],chain["rows"]):
  K=(max(U[0]*A[0],Z[0]**2+Glo)/Mhi**2,U[1]*A[1]/Mlo**2)
  QJ=(2*gate["E0"]**2*A[0]/(Mhi*(U[1]/2)*gate["Z0"]),2*gate["E0"]**2*A[1]/(Mlo*(U[0]/2)*gate["Z0"]))
  OmegaJ="active" if QJ[0]>F(1,2) else ("inactive" if QJ[1]<=F(1,2) else "undecided")
+ c=div(Z,U);m=div(A,Z);Delta=div(G,mul(U,Z));nu=F(1,1000)
+ # Distinct physical costs, not additive reserve debits.
+ BoverA=div(B,A)
+ costplus=mul(add(BoverA,c),(nu,nu))
+ costminus=inter(mul(sub(BoverA,c),(nu,nu)),mul(add(V,Delta),(nu,nu)))
+ JE=add(V,div((Delta[0]**2,Delta[1]**2),m));nuJE=mul(JE,(nu,nu));slack=mul(div(mul(c,Delta),m),(nu,nu))
+ GA_A=inter(div(GA,A),(-3*q["Ginf"],3*q["Ginf"]))
+ Ncap=q["Uinf"]*sqroot(Z[1])[1]
+ paircap=Ncap*min(Fpair[1]/(A[0]*sqroot(G[0]*U[0])[0]),(U[1]**2*B[1]/(Z[0]**2+G[0])-Z[0])/sqroot(G[0]*U[1])[0])
+ assert paircap>=0
+ ellP_A=inter(div(ellP,A),(-up(paircap),up(paircap)))
+ physical0=dict(GA_over_A=GA_A,ellP_over_A=ellP_A,nu_B_over_A_plus_c=costplus,nu_B_over_A_minus_c=costminus,JE_over_A=JE,nu_JE_over_A=nuJE,nu_slack=slack)
  row=dict(start=t[0],end=t[1],segment=q["segment"],dependency=ch["row_hash"],certified_center=C is not None,actual_Gamma=Gamma,actual_Gamma_sign=status(Gamma) if Gamma else "undecided",U=U,Z=Z,A=A,B=B,M=[Mlo,Mhi],G=G,V=V,Fpair=Fpair,P=P,ell=ell,ellP=ellP,GA=GA,K=K,QJ=QJ,OmegaJ=OmegaJ,
  signs=dict(G=status(G),V=status(V),P=status(P),ellP=status(ellP),GA=status(GA)),gates={})
  for k in (F(1,2),F(1)):
@@ -111,8 +132,27 @@ for q,r,v,ch in zip(gate["slabs"],gr["slabs"],vp["slabs"],chain["rows"]):
     if C and "S_o_over_A" in C["optional"]:J=inter(J,C["optional"]["S_o_over_A"])
    # Joint Q normalizes on same actual G and A; preserve sign.
    J=inter(J,div(GammaK,mul((F(2),F(2)),mul(G,A))))
-  W=div(J,X);row["gates"][key]=dict(Omega=omega,J_over_A=J,J_over_AX=W,Gamma=GammaK,conditional_sign=status(GammaK))
-  for metric,value in (("Gamma",GammaK),("J_over_A",J),("J_over_AX",W)):
+  if omega!="inactive":
+   J=inter(J,sub(GA_A,ellP_A))
+  W=div(J,X)
+  phys=dict(physical0,S_over_A=J)
+  # Exact diagnostic width attribution: allow numerator then G,A,X denominator
+  # uncertainty in a fixed order; interval intersections save, not create, width.
+  # This is not a physical attribution or a counterfactual solution.
+  Q=tuple(x/2 for x in GammaK)
+  stages=[exdiv(Q,(G[1]*A[1]*X[1],G[1]*A[1]*X[1])),
+          exdiv(Q,(G[0]*A[1]*X[1],G[1]*A[1]*X[1])),
+          exdiv(Q,(G[0]*A[0]*X[1],G[1]*A[1]*X[1])),
+          exdiv(Q,(G[0]*A[0]*X[0],G[1]*A[1]*X[1]))]
+  maskedraw=hullmask(stages[-1],omega);actual=hullmask(W,omega)
+  components=dict(numerator=width(stages[0]),G=width(stages[1])-width(stages[0]),A=width(stages[2])-width(stages[1]),X=width(stages[3])-width(stages[2]),mask=width(maskedraw)-width(stages[3]))
+  if omega=="inactive":components={k:F(0) for k in components}
+  assert all(x>=0 for x in components.values())
+  shares={k:dt*x for k,x in components.items()}
+  actual_width=dt*width(actual);raw_width=dt*width(maskedraw)
+  row["gates"][key]=dict(Omega=omega,J_over_A=J,J_over_AX=W,Gamma=GammaK,conditional_sign=status(GammaK),physical=phys,
+    width_contributions=shares,actual_width=actual_width,raw_width=raw_width,intersection_saving=raw_width-actual_width,dominant_raw=max(shares,key=shares.get))
+  for metric,value in [("Gamma",GammaK),("J_over_A",J),("J_over_AX",W)]+list(phys.items())+[(m+"_over_X",div(x,X)) for m,x in phys.items()]:
    addmetric(totals[key],metric,value,omega,dt)
    if C:addmetric(prefix_totals[key],metric,value,omega,dt)
  assert not(row["gates"]["1"]["Omega"]=="active" and row["gates"]["1/2"]["Omega"]!="active"),"nested K owner mismatch"
@@ -124,8 +164,30 @@ for TT in (totals,prefix_totals):
   for metric,x in m.items():
    x["signed_from_variations"]=list(sub(x["positive"],x["negative_magnitude"]))
    x["signed_tight"]=list(inter(x["signed"],x["signed_from_variations"]))
+# Signed source direct integral intersects component difference on same mask.
+for TT in (totals,prefix_totals):
+ for key,m in TT.items():
+  for suffix in ("","_over_X"):
+   x=m["S_over_A"+suffix]
+   x["signed_component_difference"]=list(sub(m["GA_over_A"+suffix]["signed"],m["ellP_over_A"+suffix]["signed"]))
+   x["signed_tight"]=list(inter(x["signed_tight"],x["signed_component_difference"]))
+rankings={}
+for key in ("1/2","1"):
+ ranked=sorted(rows,key=lambda r:r["gates"][key]["actual_width"],reverse=True)
+ total_width=sum(r["gates"][key]["actual_width"] for r in ranked)
+ def top(n):
+  a=ranked[:n]
+  return dict(n=len(a),width=sum(r["gates"][key]["actual_width"] for r in a),fraction=sum(r["gates"][key]["actual_width"] for r in a)/total_width if total_width else 0,
+    certified_center=sum(r["certified_center"] for r in a),mask_unknown=sum(r["gates"][key]["Omega"]=="undecided" for r in a))
+ raw={x:sum(r["gates"][key]["width_contributions"][x] for r in ranked) for x in ("numerator","G","A","X","mask")}
+ rankings[key]=dict(total_width=total_width,top10=top(10),top50=top(50),top100=top(100),raw_components=raw,
+    known_center_width=sum(r["gates"][key]["actual_width"] for r in ranked if r["certified_center"]),
+    missing_center_width=sum(r["gates"][key]["actual_width"] for r in ranked if not r["certified_center"]),
+    unknown_mask_width=sum(r["gates"][key]["actual_width"] for r in ranked if r["gates"][key]["Omega"]=="undecided"),
+    rank_top100=[dict(segment=r["segment"],start=r["start"],end=r["end"],certified_center=r["certified_center"],Omega=r["gates"][key]["Omega"],actual_width=r["gates"][key]["actual_width"],raw_components=r["gates"][key]["width_contributions"],intersection_saving=r["gates"][key]["intersection_saving"],dominant_raw=r["gates"][key]["dominant_raw"]) for r in ranked[:100]],
+    by_segment={i:sum(r["gates"][key]["actual_width"] for r in ranked if r["segment"]==i) for i in sorted(set(r["segment"] for r in ranked))})
 byseg=[]
 for i in sorted(set(r["segment"] for r in rows)):
  a=[r for r in rows if r["segment"]==i];byseg.append(dict(segment=i,start=a[0]["start"],end=a[-1]["end"],certified_center=sum(r["certified_center"] for r in a),positive=sum(r["actual_Gamma_sign"]=="positive" for r in a),negative=sum(r["actual_Gamma_sign"]=="negative" for r in a),undecided=sum(r["actual_Gamma_sign"]=="undecided" for r in a),K_half_active=sum(r["gates"]["1/2"]["Omega"]=="active" for r in a),K_one_active=sum(r["gates"]["1"]["Omega"]=="active" for r in a)))
-out=dict(scope="Exact actual periodic dependency-chain reducer; no PDE replay or R3 closure. Separate K thresholds are alternative owners.",chunks=chunk_sources,M=[Mlo,Mhi],slabs=rows,segments=byseg,totals=totals,certified_center_totals=prefix_totals,actual_Gamma_signs={sg:sum(r["actual_Gamma_sign"]==sg for r in rows) for sg in ("positive","negative","undecided")},source_signs={k:{sg:sum(r["signs"][k]==sg for r in rows) for sg in ("positive","negative","zero","undecided")} for k in ("G","V","P","ellP","GA")},K_active={str(k):sum(r["gates"][str(k)]["Omega"]=="active" for r in rows) for k in (F(1,2),F(1))},K_inactive={str(k):sum(r["gates"][str(k)]["Omega"]=="inactive" for r in rows) for k in (F(1,2),F(1))})
+out=dict(scope="Exact actual periodic dependency-chain reducer; no PDE replay or R3 closure. Separate K thresholds are alternative owners.",chunks=chunk_sources,M=[Mlo,Mhi],slabs=rows,segments=byseg,totals=totals,rankings=rankings,certified_center_totals=prefix_totals,actual_Gamma_signs={sg:sum(r["actual_Gamma_sign"]==sg for r in rows) for sg in ("positive","negative","undecided")},source_signs={k:{sg:sum(r["signs"][k]==sg for r in rows) for sg in ("positive","negative","zero","undecided")} for k in ("G","V","P","ellP","GA")},K_active={str(k):sum(r["gates"][str(k)]["Omega"]=="active" for r in rows) for k in (F(1,2),F(1))},K_inactive={str(k):sum(r["gates"][str(k)]["Omega"]=="inactive" for r in rows) for k in (F(1,2),F(1))})
 Path("p4_signed_chunk_reducer.json").write_text(json.dumps(enc(out),indent=2));print("P4_SIGNED_CHUNK_REDUCER_SUMMARY",json.dumps(enc({k:v for k,v in out.items() if k!="slabs"})),flush=True)
