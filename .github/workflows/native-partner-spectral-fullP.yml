@@ -1,0 +1,104 @@
+name: Native additional full positive Hessian allocation audit
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/native_partner_spectral_fullP.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lane: 05615-128-14-3
+            grid: 128
+            angular: 14
+            radial: 3
+            file: t0.56150000_N192.npz
+            t: 0.5615
+            field: a0756d47aa5f33c8440782ed551ab8257059083b34782c81431637f4a5de941e
+            pair: 0f9c6dcee8e3759fe6f2433a9399ae318a93439ead0063ea601e6a12b31e71ec
+            Z: 10.813750505907413
+            A: 48.796667661487135
+            E: 3.088438891771408
+          - lane: 0600-128-14-3
+            grid: 128
+            angular: 14
+            radial: 3
+            file: t0.60000000_N192.npz
+            t: 0.6
+            field: 1d05271334cf09c47dbcc360aa0f71b7c8a60899cd6abeadca3186cdd65f89b7
+            pair: 72551fabd4091b99bd49da05f43a4aa53bf5b7c9c1a7c491d70fd67a96f8bbfc
+            Z: 11.04296529162471
+            A: 57.00695349240979
+            E: 3.08801816404195
+          - lane: 0650-128-14-3
+            grid: 128
+            angular: 14
+            radial: 3
+            file: t0.65000000_N192.npz
+            t: 0.65
+            field: 828be8714ba348df077c56df29e394bb66c53f5a1ccebbcd201d3aa53ae8c2cb
+            pair: 527376de581077392f46527de10458c553a3bb63b1c11ba24028866a309f03b3
+            Z: 11.346901826123947
+            A: 70.46288949588951
+            E: 3.087458446029306
+          - lane: 066825-128-14-3
+            grid: 128
+            angular: 14
+            radial: 3
+            file: t0.66825000_N192.npz
+            t: 0.66825
+            field: deb23845597536af18f3864ad72f197f4b3675358e3ae6f9ca10c308741b2417
+            pair: c8efe0fffda09620d2e42b53cb839b75a8b49261d46ebb9ec8daa217f3418d07
+            Z: 11.459561219192343
+            A: 76.309407053259
+            E: 3.0872503384824546
+          - lane: 066825-160-14-3
+            grid: 160
+            angular: 14
+            radial: 3
+            file: t0.66825000_N192.npz
+            t: 0.66825
+            field: deb23845597536af18f3864ad72f197f4b3675358e3ae6f9ca10c308741b2417
+            pair: c8efe0fffda09620d2e42b53cb839b75a8b49261d46ebb9ec8daa217f3418d07
+            Z: 11.459561219192343
+            A: 76.309407053259
+            E: 3.0872503384824546
+          - lane: 066825-128-14-5
+            grid: 128
+            angular: 14
+            radial: 5
+            file: t0.66825000_N192.npz
+            t: 0.66825
+            field: deb23845597536af18f3864ad72f197f4b3675358e3ae6f9ca10c308741b2417
+            pair: c8efe0fffda09620d2e42b53cb839b75a8b49261d46ebb9ec8daa217f3418d07
+            Z: 11.459561219192343
+            A: 76.309407053259
+            E: 3.0872503384824546
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51829975199
+          name: axial-native-transition-spatial-N192
+          github-token: ${{ github.token }}
+          path: parent
+      - name: Native annular spectral Hessian lifecycle
+        run: |
+          FILE=$(find parent -name '${{ matrix.file }}')
+          test -f "$FILE"
+          OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/native_partner_spectral_fullP.py --input "$FILE" --field ${{ matrix.field }} --pair ${{ matrix.pair }} --t ${{ matrix.t }} --Z ${{ matrix.Z }} --A ${{ matrix.A }} --E ${{ matrix.E }} --grid ${{ matrix.grid }} --angular ${{ matrix.angular }} --radial ${{ matrix.radial }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fullP-spectral-${{ matrix.lane }}
+          path: partner_shell_spectral_fullP.json
