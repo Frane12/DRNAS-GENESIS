@@ -1,0 +1,50 @@
+name: Actual extreme full Duhamel moving band signed ledger
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/EXTREME-BAND-DUHAMEL-ADMISSION.md']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 scipy==1.17.0
+      - name: Pin actual native checkpoint archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json,subprocess,os
+          xs=[[17930887327,"extreme-08695-next-N384-primary","sha256:6c68ff73dbc9ad75104cfc92278b74454f846358aaf67ab62215ad41a11b9751",51994307500],[17931332587,"extreme-matched-signed-08705","sha256:a5d1237c34ffd27b9e8d095683b3655a9a11964a27726553df4b9025b8ede49e",51997707459]]
+          for i,n,d,r in xs:
+              a=json.loads(subprocess.check_output(["gh","api",f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/artifacts/{i}"]))
+              assert a["id"]==i and a["name"]==n and a["digest"]==d and a["workflow_run"]["id"]==r and not a["expired"]
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51994307500
+          name: extreme-08695-next-N384-primary
+          github-token: ${{ github.token }}
+          path: parent
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51997707459
+          name: extreme-matched-signed-08705
+          github-token: ${{ github.token }}
+          path: gate
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/extreme_band_duhamel_actual.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: actual-extreme-band-duhamel
+          path: extreme_band_duhamel.json
