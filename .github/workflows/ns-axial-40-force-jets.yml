@@ -1,0 +1,40 @@
+name: Full exact axial 40-row force jerk snap panel
+on:
+  push:
+    branches: [research/ns-pressure-history-witness01]
+    paths: ['.github/workflows/ns-axial-40-force-jets.yml','**/verify_axial_40_force_jets.js']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  jet:
+    name: axial-jets-${{ matrix.shard }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: [0,1,2,3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: axial-reflection-recharge-core
+          run-id: 51824840273
+          github-token: ${{ github.token }}
+          path: parent
+      - run: node research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/verify_axial_40_force_jets.js parent/rational_catalog.json ${{ matrix.shard }} results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: axial-40-jets-${{ matrix.shard }}
+          path: results/
+          retention-days: 30

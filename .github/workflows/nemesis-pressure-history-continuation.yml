@@ -1,0 +1,57 @@
+name: NEMESIS pressure witness N128 same-trajectory continuation
+on:
+  push:
+    branches:
+      - research/ns-pressure-history-witness01
+    paths:
+      - '.github/workflows/nemesis-pressure-history-continuation.yml'
+      - 'research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/nemesis_pressure_history_continuation.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  evolve:
+    name: ${{ matrix.lane }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 130
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lane: primary
+            dt: '0.00025'
+            artifact: pressure-history-primary
+            archive_sha: cf814196858607492740021e53d0fa6d47626855aa03b7fe2cf3ce18661b0508
+            field_sha: eb08c7ff30e12e27d545914f5157ae686e1277e58e43aae6004d5185020926fa
+          - lane: temporal-half
+            dt: '0.000125'
+            artifact: pressure-history-temporal-half
+            archive_sha: 031596f483dbd3929ce60c4bb38b2ec78486eb4653b2f07fa1b3581bd6d59133
+            field_sha: 6121908dca42306ac91d2829244f3eb276b513c5f9bec6e75778446d6126219c
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install 'numpy==2.2.6' 'scipy==1.15.3'
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          run-id: 51807601452
+          github-token: ${{ github.token }}
+          path: parent
+      - name: Verify accepted checkpoint archive
+        run: |
+          echo '${{ matrix.archive_sha }}  parent/t0.55500000_N96.npz' | sha256sum -c -
+      - name: Resume verified material pair and flow
+        run: OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/nemesis_pressure_history_continuation.py --n 96 --dt ${{ matrix.dt }} --max-n 128 --T 2 --seconds 6600 --workers 2 --out results --resume parent/t0.55500000_N96.npz --expected-sha ${{ matrix.field_sha }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pressure-history-N128-${{ matrix.lane }}
+          path: results/
+          retention-days: 30

@@ -1,0 +1,23 @@
+name: Actual axial mean anisotropic pressure derivative CORE
+on:
+  push:
+    branches: [research/ns-axial-mean-pressure-derivative-core-20261225]
+    paths: [.github/workflows/ns-axial-mean-pressure-derivative.yml]
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: test -f /usr/include/openssl/evp.h && test -f /usr/include/boost/multiprecision/cpp_int.hpp || (sudo apt-get update && sudo apt-get install -y libssl-dev libboost-dev)
+      - run: bash runtime/core/build.sh
+      - run: |
+          set -o pipefail
+          mkdir -p axial-artifacts
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/axial_mean_pressure_derivative_core.py --out axial-artifacts | tee axial-artifacts/run.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: axial-mean-pressure-derivative-core
+          path: axial-artifacts/

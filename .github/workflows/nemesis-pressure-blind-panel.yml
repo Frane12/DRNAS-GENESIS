@@ -1,0 +1,38 @@
+name: NEMESIS frozen four-seed holdout predictive feedback
+on:
+  push:
+    branches:
+      - research/ns-pressure-history-witness01
+    paths:
+      - '.github/workflows/nemesis-pressure-blind-panel.yml'
+      - 'research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/nemesis_pressure_blind_panel.py'
+permissions:
+  contents: read
+jobs:
+  panel:
+    name: holdout-${{ matrix.seed }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        seed: [0,1,2,3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install 'numpy==2.2.6' 'scipy==1.15.3'
+      - name: Frozen initial jets, early secant, then untouched holdout
+        run: OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/nemesis_pressure_blind_panel.py --seed ${{ matrix.seed }} --workers 2 --out results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pressure-blind-${{ matrix.seed }}
+          path: results/
+          retention-days: 30

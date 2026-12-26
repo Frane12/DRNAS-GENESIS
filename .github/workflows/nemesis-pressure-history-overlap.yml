@@ -1,0 +1,85 @@
+name: NEMESIS exact common-field overlap and N160 spatial continuation
+on:
+  push:
+    branches:
+      - research/ns-pressure-history-witness01
+    paths:
+      - '.github/workflows/nemesis-pressure-history-overlap.yml'
+      - 'research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/nemesis_pressure_history_overlap.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  evolve:
+    name: ${{ matrix.lane }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 130
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lane: overlap-primary-N64
+            dt: '0.00025'
+            artifact: pressure-history-primary
+            file: t0.30000000_N48.npz
+            archive_sha: 05f49c0ebb7bab72357afdd1806f4a56c51e357cac8451f577db8731c32b9c96
+            field_sha: f31c8766deffa052c0cf5243da3d4da6aa6faed0f3dd34b0b9975feaff85b1b2
+            startn: 64
+            maxn: 64
+            target: '0.4'
+            obs: '0.002'
+          - lane: overlap-half-N64
+            dt: '0.000125'
+            artifact: pressure-history-primary
+            file: t0.30000000_N48.npz
+            archive_sha: 05f49c0ebb7bab72357afdd1806f4a56c51e357cac8451f577db8731c32b9c96
+            field_sha: f31c8766deffa052c0cf5243da3d4da6aa6faed0f3dd34b0b9975feaff85b1b2
+            startn: 64
+            maxn: 64
+            target: '0.4'
+            obs: '0.002'
+          - lane: overlap-spatial-N80
+            dt: '0.00025'
+            artifact: pressure-history-primary
+            file: t0.30000000_N48.npz
+            archive_sha: 05f49c0ebb7bab72357afdd1806f4a56c51e357cac8451f577db8731c32b9c96
+            field_sha: f31c8766deffa052c0cf5243da3d4da6aa6faed0f3dd34b0b9975feaff85b1b2
+            startn: 80
+            maxn: 80
+            target: '0.4'
+            obs: '0.002'
+          - lane: independent-spatial-N160
+            dt: '0.000125'
+            artifact: pressure-history-spatial
+            file: t0.54875000_N96.npz
+            archive_sha: 931381e7cc389ac61d220458011fa0825eb22281f33911b7a0b09d151c327f78
+            field_sha: d9727007193ebaea97bd9877c6a3ac7245047f86b4da3f17f9a78b07fb25cb5b
+            startn: 160
+            maxn: 160
+            target: '2'
+            obs: '0.01'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install 'numpy==2.2.6' 'scipy==1.15.3'
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          run-id: 51807601452
+          github-token: ${{ github.token }}
+          path: parent
+      - run: echo '${{ matrix.archive_sha }}  parent/${{ matrix.file }}' | sha256sum -c -
+      - name: Resume verified material pair and flow
+        run: OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/nemesis_pressure_history_overlap.py --n ${{ matrix.startn }} --dt ${{ matrix.dt }} --start-n ${{ matrix.startn }} --max-n ${{ matrix.maxn }} --T ${{ matrix.target }} --obs-step ${{ matrix.obs }} --seconds 6600 --workers 2 --out results --resume parent/${{ matrix.file }} --expected-sha ${{ matrix.field_sha }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pressure-history-${{ matrix.lane }}
+          path: results/
+          retention-days: 30

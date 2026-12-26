@@ -1,0 +1,45 @@
+name: NEMESIS exact blind panel continuation
+on:
+  push:
+    branches:
+      - research/ns-pressure-history-witness01
+    paths:
+      - '.github/workflows/nemesis-pressure-blind-continuation.yml'
+      - 'research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/nemesis_pressure_blind_continuation.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  continuation:
+    name: blind-continue-${{ matrix.seed }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        seed: [0,1,2,3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install 'numpy==2.2.6' 'scipy==1.15.3'
+      - uses: actions/download-artifact@v4
+        with:
+          name: pressure-blind-${{ matrix.seed }}
+          run-id: 51816942824
+          github-token: ${{ github.token }}
+          path: parent
+      - name: Resume all exact original fields and material pairs
+        run: OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/nemesis_pressure_blind_continuation.py --seed ${{ matrix.seed }} --root parent --lineage research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/nemesis_pressure_blind_lineage.json --out results --target .4 --maxn 80 --seconds 900 --workers 2
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pressure-blind-continuation-${{ matrix.seed }}
+          path: results/
+          retention-days: 30
