@@ -1,0 +1,35 @@
+name: P4 append only fresh9 exact K and net source ledger
+on:
+  push:
+    branches: [research/ns-highorder-h1-exact-20261225]
+    paths: ['.github/workflows/ns-p4-signed-append2109.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch SHA-pinned prior2100 weighted ledger and new2109 chain
+        run: |
+          set -euo pipefail
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17931884648/zip" -o old.zip
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17934448937/zip" -o chain.zip
+          echo "5c328fc91124594addc8f55eb639d8b458215d7da373e03cd0e8cdfa762a5b59  old.zip" | sha256sum -c
+          echo "cd5eab6884a5f18fa0e11e6670f2a8fcd51a9f3f4095ed2f0210b9e3c02a21a2  chain.zip" | sha256sum -c
+          unzip -q old.zip -d old
+          unzip -q chain.zip -d chain
+      - name: Append only actual fresh9 intervals, both K and net n/cost
+        run: /usr/bin/time -v python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/p4_signed_append2109.py
+      - name: Exact common residual full weighted triad transfer N5
+        run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/p4_full_weighted_triad_N5_2109.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p4-signed-append2109
+          path: |
+            p4_signed_append2109.json
+            p4_full_weighted_triad_N5_2109.json

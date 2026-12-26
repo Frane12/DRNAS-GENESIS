@@ -1,0 +1,26 @@
+name: P4 2109 metadata-only initial B0 correction
+on:
+  push:
+    branches: [research/ns-highorder-h1-exact-20261225]
+    paths: ['.github/workflows/ns-p4-Bessel-2109-metadata-correction.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17934529025/zip" -o old.zip
+          echo "cd1a9223fe8aa4bcd714d529ae0c3b0bf5858d44188dbd02089e0a93c701412e  old.zip" | sha256sum -c
+          unzip -q old.zip -d old
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/p4_Bessel_2109_metadata_correction.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p4-Q-WJ-Bessel-2109-corrected-initial-metadata
+          path: p4_Q_A_over_Z5third_2109.json
