@@ -1,0 +1,1 @@
+Actual dense Q history .08595→.08695 and full triple center accepted histories t0→1, finite energy clock W=logQ′/Z, signed ∫W ds vs log endpoint, discrete positive/negative regeneration, exact native W_s where actual tangent diagnostics, no physical dissipation inference from normalization. No PDE.

@@ -1,0 +1,48 @@
+name: P4 certified Q and energy-clock W all 2080
+on:
+  push:
+    branches: [research/ns-highorder-h1-exact-20261225]
+    paths: ['.github/workflows/ns-p4-Q-W-2080.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch all original SHA-pinned rational proof rows and prior Q
+        run: |
+          set -euo pipefail
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17918287735/zip" -o old.zip
+          echo "020e9249c96ffc8bb143e815bc75b6493f42130cab16290106ce2c9ef6e1ad18  old.zip" | sha256sum -c
+          unzip -q old.zip -d old
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17925951413/zip" -o mid.zip
+          echo "31880710ad8c6a0ddcaed20fd25cc7ddc06755ae8537924aa1db2d6dc4f680ef  mid.zip" | sha256sum -c
+          unzip -q mid.zip -d mid
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17926034082/zip" -o prev.zip
+          echo "202494e9b4441d96fee7563cbd0f8542c32afdff11190ea92ff3ff78f1e3f867  prev.zip" | sha256sum -c
+          unzip -q prev.zip -d prev
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17928381723/zip" -o latest.zip
+          echo "81fe27c5804fa5f310593742e5d98a26a352656012ce66d80f94776a91d7fc4a  latest.zip" | sha256sum -c
+          unzip -q latest.zip -d latest
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17930546104/zip" -o fresh.zip
+          echo "7b9757d4d2f5d32ab2813770977e1af69e070881d40e70ade85684d398f380e3  fresh.zip" | sha256sum -c
+          unzip -q fresh.zip -d fresh
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17929374254/zip" -o chain.zip
+          echo "6fbbb746250d2bf9ac50ec1d77ae740161426f7905932928de658c816c44e2c9  chain.zip" | sha256sum -c
+          unzip -q chain.zip -d chain
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17929442733/zip" -o state.zip
+          echo "825e570f8383df7344c77b3b2b77f7f6baf73bb860898a072447a5236940fb3e  state.zip" | sha256sum -c
+          unzip -q state.zip -d state
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17929955446/zip" -o oldq.zip
+          echo "1b290ff580603d58f337f562971c73d34511ba0ec60716ac65d9604cde6692a9  oldq.zip" | sha256sum -c
+          unzip -q oldq.zip -d oldq
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/p4_Q_A_over_Z5third_2080.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p4-Q-W-2080
+          path: p4_Q_A_over_Z5third_2080.json
