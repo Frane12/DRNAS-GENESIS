@@ -148,8 +148,8 @@ for q,r,v,ch in zip(gate["slabs"],gr["slabs"],vp["slabs"],chain["rows"]):
   components=dict(numerator=width(stages[0]),G=width(stages[1])-width(stages[0]),A=width(stages[2])-width(stages[1]),X=width(stages[3])-width(stages[2]),mask=width(maskedraw)-width(stages[3]))
   if omega=="inactive":components={k:F(0) for k in components}
   assert all(x>=0 for x in components.values())
-  shares={k:dt*x for k,x in components.items()}
-  actual_width=dt*width(actual);raw_width=dt*width(maskedraw)
+  shares={k:up(dt*x) for k,x in components.items()} # outward diagnostic rounding only
+  actual_width=dt*width(actual);raw_width=up(dt*width(maskedraw))
   row["gates"][key]=dict(Omega=omega,J_over_A=J,J_over_AX=W,Gamma=GammaK,conditional_sign=status(GammaK),physical=phys,
     width_contributions=shares,actual_width=actual_width,raw_width=raw_width,intersection_saving=raw_width-actual_width,dominant_raw=max(shares,key=shares.get))
   for metric,value in [("Gamma",GammaK),("J_over_A",J),("J_over_AX",W)]+list(phys.items())+[(m+"_over_X",div(x,X)) for m,x in phys.items()]:
@@ -190,4 +190,4 @@ byseg=[]
 for i in sorted(set(r["segment"] for r in rows)):
  a=[r for r in rows if r["segment"]==i];byseg.append(dict(segment=i,start=a[0]["start"],end=a[-1]["end"],certified_center=sum(r["certified_center"] for r in a),positive=sum(r["actual_Gamma_sign"]=="positive" for r in a),negative=sum(r["actual_Gamma_sign"]=="negative" for r in a),undecided=sum(r["actual_Gamma_sign"]=="undecided" for r in a),K_half_active=sum(r["gates"]["1/2"]["Omega"]=="active" for r in a),K_one_active=sum(r["gates"]["1"]["Omega"]=="active" for r in a)))
 out=dict(scope="Exact actual periodic dependency-chain reducer; no PDE replay or R3 closure. Separate K thresholds are alternative owners.",chunks=chunk_sources,M=[Mlo,Mhi],slabs=rows,segments=byseg,totals=totals,rankings=rankings,certified_center_totals=prefix_totals,actual_Gamma_signs={sg:sum(r["actual_Gamma_sign"]==sg for r in rows) for sg in ("positive","negative","undecided")},source_signs={k:{sg:sum(r["signs"][k]==sg for r in rows) for sg in ("positive","negative","zero","undecided")} for k in ("G","V","P","ellP","GA")},K_active={str(k):sum(r["gates"][str(k)]["Omega"]=="active" for r in rows) for k in (F(1,2),F(1))},K_inactive={str(k):sum(r["gates"][str(k)]["Omega"]=="inactive" for r in rows) for k in (F(1,2),F(1))})
-Path("p4_signed_chunk_reducer.json").write_text(json.dumps(enc(out),indent=2));print("P4_SIGNED_CHUNK_REDUCER_SUMMARY",json.dumps(enc({k:v for k,v in out.items() if k!="slabs"})),flush=True)
+Path("p4_signed_chunk_reducer.json").write_text(json.dumps(enc(out),indent=2));summary={k:v for k,v in out.items() if k!="slabs"};summary["rankings"]={k:{**{j:x for j,x in v.items() if j!="rank_top100"},"rank_top10":v["rank_top100"][:10]} for k,v in rankings.items()};print("P4_SIGNED_CHUNK_REDUCER_SUMMARY",json.dumps(enc(summary)),flush=True)
