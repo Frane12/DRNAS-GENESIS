@@ -1,0 +1,35 @@
+name: Full event certificate native exact dyadic moment audit
+on:
+  push:
+    branches: [research/ns-full-event-certificate-20261225]
+    paths: [.github/workflows/ns-full-event-certificate-moments.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install 'numpy==2.3.5'
+      - uses: actions/download-artifact@v4
+        with:
+          name: axial-native-transition-spatial-N192
+          run-id: 51829975199
+          github-token: ${{ github.token }}
+          path: native
+      - run: |
+          set -o pipefail
+          mkdir -p moments
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/native_event_certificate_moments.py native --out moments | tee moments/run.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-event-certificate-moments
+          path: moments/
