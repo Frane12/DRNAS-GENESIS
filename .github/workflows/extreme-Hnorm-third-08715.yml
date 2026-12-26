@@ -1,0 +1,50 @@
+name: Actual extreme .08715 native normalized H third jet read-only
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/EXTREME-08715-HNORM-THIRD-ADMISSION.md']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 scipy==1.17.0
+      - name: Pin actual matched native endpoint
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json,subprocess,os
+          xs=[(17932970077,"extreme-08705-next-N384-primary","sha256:ffa5e9418b0e83d4a722d1420c24416c3190e2ec3b72e6f23d2c19694cdeb621",51998367496),(17933627676,"extreme-matched-signed-08715","sha256:f226a8bc6ee0b46bf587e9b1a0d47ae5590773771761d4b0fc3f1ad5ba863b83",52004961649)]
+          for i,n,d,r in xs:
+              a=json.loads(subprocess.check_output(["gh","api",f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/artifacts/{i}"]))
+              assert a["id"]==i and a["name"]==n and a["digest"]==d and a["workflow_run"]["id"]==r and not a["expired"]
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51998367496
+          name: extreme-08705-next-N384-primary
+          github-token: ${{ github.token }}
+          path: parent
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 52004961649
+          name: extreme-matched-signed-08715
+          github-token: ${{ github.token }}
+          path: gate
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/extreme_Hnorm_third_08715.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: extreme-Hnorm-third-native-08715
+          path: extreme_Hnorm_third_08715.json
