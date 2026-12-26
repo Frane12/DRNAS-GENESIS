@@ -1,0 +1,89 @@
+name: Actual extreme normalized H and signed log derivative native audit
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/EXTREME-HRATIO-D-AUDIT-ADMISSION.md']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 scipy==1.17.0
+      - name: Pin actual source and native tangent archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json,subprocess,os
+          xs=[[17918506494,"extreme-relative-orthogonal-history","sha256:c5fe83b5075bc45a074d97558e1b558a0301d8cc77b4839883115000281e644c",51964605703],[17925465765,"extreme-matched-signed-08665","sha256:f6ae813b85625acda91a974a0b519df98aa34e8baa79f28a2e8a0673c1b404b0",51981298144],[17926228042,"extreme-matched-signed-08675","sha256:f64890476fab4548a521e25ca135b4a34355ea2a584c4b665e3454ccc49cf4ba",51985849608],[17928856118,"extreme-matched-signed-08685","sha256:a58d68f221dc90e116abf2981c3c63471709794fd793e5a864a1b73a0cf4592d",51990129366],[17918538393,"extreme-relative-second-native-tangent","sha256:9449e148a21d68522416d37a666cf104b1d730633d22871bf127cfed857f8bff",51964777703],[17925626946,"extreme-relative-third-native-08665","sha256:09e1a6778e71094e4bc191fc3dc8b4a45bc0407836b10981d49b3831d3fd535f",51982721837],[17926179072,"extreme-relative-second-native-08675","sha256:9aefa80cbf1b5b1d15c1dce101e2f03e129ec8bb799f793ebe7601b1f0575b5c",51986211190],[17926558795,"extreme-08675-next-N384-primary","sha256:fd70a710dc61129ecd971f65bc7050a4238051510d09083fabf98e0aabf33d49",51986142511]]
+          for i,n,d,r in xs:
+              a=json.loads(subprocess.check_output(["gh","api",f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/artifacts/{i}"]))
+              assert a["id"]==i and a["name"]==n and a["digest"]==d and a["workflow_run"]["id"]==r and not a["expired"]
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51964605703
+          name: extreme-relative-orthogonal-history
+          github-token: ${{ github.token }}
+          path: older
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51981298144
+          name: extreme-matched-signed-08665
+          github-token: ${{ github.token }}
+          path: matched65
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51985849608
+          name: extreme-matched-signed-08675
+          github-token: ${{ github.token }}
+          path: matched75
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51990129366
+          name: extreme-matched-signed-08685
+          github-token: ${{ github.token }}
+          path: matched85
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51964777703
+          name: extreme-relative-second-native-tangent
+          github-token: ${{ github.token }}
+          path: native35
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51982721837
+          name: extreme-relative-third-native-08665
+          github-token: ${{ github.token }}
+          path: native65
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51986211190
+          name: extreme-relative-second-native-08675
+          github-token: ${{ github.token }}
+          path: native75
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51986142511
+          name: extreme-08675-next-N384-primary
+          github-token: ${{ github.token }}
+          path: parent
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/extreme_relative_second_tangent_08685.py
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/extreme_Hratio_D_signed_history.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: extreme-Hratio-D-signed-history
+          path: |
+            extreme_relative_second_tangent_08685.json
+            extreme_Hratio_D_signed_history.json
