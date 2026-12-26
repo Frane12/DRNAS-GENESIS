@@ -1,0 +1,78 @@
+name: Durable exact p4 rational continuation from t 0.1884 streamed segmented with moments
+on:
+  push:
+    branches: [research/ns-highorder-h1-exact-20261225]
+    paths:
+      - '.github/workflows/ns-gmp-durable-resume-01884-streamed-moments.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  resume-p4:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: 'python -m pip install --only-binary=:all: gmpy2==2.2.1'
+      - name: Fetch and verify exact saved state
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          curl --retry 3 --fail --silent --show-error --location -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17913706985/zip -o durable-parent.zip
+          echo "d7e3adae9ce3fb8ea39ea8280d1dda53ef2ec6b4556ea6e801d0b09091b7983d  durable-parent.zip" | sha256sum -c -
+          mkdir -p durable-parent
+          unzip -q durable-parent.zip -d durable-parent
+          python - <<'PY'
+          import json,hashlib
+          from fractions import Fraction
+          p=json.load(open('durable-parent/resumed_p4_183.checkpoint.json'))
+          digest=p.pop('payload_sha256')
+          assert hashlib.sha256(json.dumps(p,sort_keys=True,separators=(',',':')).encode()).hexdigest()==digest
+          assert Fraction(p['t'])==Fraction(471,2500)
+          assert Fraction(p['E'])==Fraction(271882899,250000000000000)
+          assert Fraction(p['X'])==Fraction(6021816369,250000000000000)
+          assert p['center_hash']=='15bf9d48c1a6201eaee958751d382bc760dc6ffc451522399078cc0111faba7a'
+          assert p['accepted_count']==32 and len(p['coefficients'])==8636
+          print('PARENT_ARTIFACT_VERIFIED',digest,p['center_hash'],p['t'],p['E'],p['X'])
+          PY
+      - name: Resume exact rational p4 without resetting errors
+        run: /usr/bin/time -v python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/original_axial_gmp_streamed_moment_resume_h1.py --degree 4 --threshold 1e-9 --enrich 256 --force-tail 0 --budget 1e-6 --max-segments 20 --prefix resumed_p4_1884 --resume durable-parent/resumed_p4_183.checkpoint.json --deadline-seconds 1800
+      - name: Check inherited ledger history and endpoint link
+        run: |
+          python - <<'PY'
+          import json,hashlib
+          from fractions import Fraction
+          a=json.load(open('durable-parent/resumed_p4_183.checkpoint.json'))
+          b=json.load(open('resumed_p4_1884.checkpoint.json'))
+          digest=b.pop('payload_sha256')
+          assert hashlib.sha256(json.dumps(b,sort_keys=True,separators=(',',':')).encode()).hexdigest()==digest
+          n=a['accepted_count']
+          assert a['params']==b['params'] and a['initial_hash']==b['initial_hash']
+          assert b['accepted_state']['segments'][:n]==a['accepted_state']['segments']
+          assert b['accepted_count']>=n and Fraction(b['t'])>=Fraction(a['t'])
+          if b['accepted_count']>n:
+              z=b['accepted_state']['segments'][n]
+              assert z['center_input_hash']==a['center_hash']
+              for k,j in [('initialE','E'),('initialX','X'),('start','t')]:
+                  assert Fraction(z[k]['exact'])==Fraction(a[j])
+          for z in b['accepted_state']['segments'][n:]:
+              d=z['data']
+              assert len(d['center_moment_polynomials'])==4 and all(len(row)==9 for row in d['center_moment_polynomials'])
+              assert len(d['center_coefficient_supports'])==5
+              assert len(d['center_moment_tail_remainder_coeff'])==4
+              assert len(d['center_tail_top_derivative_l1mom'])==4
+          print('CENTER_MOMENT_HISTORY_VERIFIED',b['accepted_count']-n)
+          print('RESUMED_HISTORY_VERIFIED',a['accepted_count'],b['accepted_count'],b['t'],b['E'],b['X'],b['center_hash'],digest)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: resumed-p4-1884-streamed-moment-center-and-ledger
+          path: |
+            resumed_p4_1884.checkpoint.json
+            resumed_p4_1884.ledger.json
+          if-no-files-found: warn
