@@ -1,0 +1,37 @@
+name: Actual triple center signed causal lag stock audit t2
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/TRIPLE-CENTER-LAG-STOCK-ADMISSION.md']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Pin prior actual matched archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json,subprocess,os
+          a=json.loads(subprocess.check_output(["gh","api",f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/artifacts/17930605539"]))
+          assert a["id"]==17930605539 and a["name"]=="triple-center-matched-t2-post" and a["digest"]=="sha256:5de493c071b8e6435382a1fa13e7a0c7595fabd19750bf8655e4bdbf4744424d" and a["workflow_run"]["id"]==51995087086 and not a["expired"]
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51995087086
+          name: triple-center-matched-t2-post
+          github-token: ${{ github.token }}
+          path: gate
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/triple_center_lag_stock_t2.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: triple-center-lag-stock-t2
+          path: triple_center_lag_stock_t2.json
