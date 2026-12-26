@@ -1,0 +1,1 @@
+Authorized sole continuation from actual matched verified own t2 arrays; same N32 dt/dt2, N48, t3 target existing CFL spectral/wall gates. Q,W,protected W_J, energy-clock carry, native W_s/W_J_s and orthogonal phase, native tangent .004 still pressure .02. No reset or repeated integration.
