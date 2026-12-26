@@ -1,0 +1,5 @@
+# Exact 32-segment P4 record, Gram and narrower K source masks
+Run51952682151 SUCCESS, actual .1884 exact center hash15bf9d48... payload024e44d8..., signed 32-segment H2/H3 barriers run51952433128, verified old29 prefix. Fresh 54 microintervals used new error barriers only; historic exact old slab bounds intersected. No PDE rerun.
+Historical M∈[8.95737433429807,25.3822949119]. Gram positive, Δ and J/A finite all 1884, including new three segments with minima Gram 14.8534871579,14.5050644511,15.1095469630. No signed source sign.
+K=2EA/M² with fixed κ=.5: 72 certified active, none inactive,1812 undecided. With κ=1: 14 certified active, none inactive,1870 undecided. Ω_J>.5 now88 certified active. Ω_J difference exclusions72 and14, respectively; no certified difference membership. New54 narrower gate unresolved, not extrapolated. Whole signed Ω_K J/(AX) enclosure ±2.07936835021e9 under either threshold (no inactive certified; no unknown mask set to zero). Physical source estimates and R³ constant transfer not claimed; no global closure. 
+Full exact artifact 17913806932.
