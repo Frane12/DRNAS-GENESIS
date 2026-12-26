@@ -1,0 +1,131 @@
+name: Actual fixed cross-band signed high-tail migration
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/HIGH-TAIL-MIGRATION-ADMISSION.md']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  triple:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 scipy==1.17.0
+      - name: Pin source artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import os,json,subprocess
+          xs=[[17929827627,"triple-root-center-N48-spatial","sha256:31250182aed77aaaf28326d6ab53428a6000fcba175eceac62bb9afcace18413",51993156349],[17930028780,"triple-root-center-next-t2-N48-spatial","sha256:da451304c9b3d3603558e22b1ce8caac2d058d754aa73c9bb614a064be238435",51994366549],[17930202079,"triple-root-center-next-t3-N48-spatial","sha256:9730670797b7dfaa80acdf6035822abe1ba4df60cfadb1404ad1241b75c24b2b",51995331138],[17931435365,"triple-root-center-next-t4-N48-spatial","sha256:d1c885a510b31aac225b396810c44df7f93105e3342b84751e31757449fca162",51996235719],[17930833328,"triple-root-center-next-t5-N48-spatial","sha256:5d1b5e2e368d2ada408b7f29af70a62ab52a10aea46385e6144acfe2b449e577",51997188345],[17929189337,"triple-center-matched-post","sha256:b480e969f04dfb0ffc2cff3f0b4e73d52dbddd6507081d993dc3296c144791ae",51993823102],[17930605539,"triple-center-matched-t2-post","sha256:5de493c071b8e6435382a1fa13e7a0c7595fabd19750bf8655e4bdbf4744424d",51995087086],[17930945556,"triple-center-matched-t3-post","sha256:df4d1827f88730737ee6f8e45da870b439a1a2a2481693d737a24eaa26a69f08",51995826176],[17930803587,"triple-center-matched-t4-post","sha256:d7d9062c654b81feb29afc658c0ccd25785fa558df97ea1b13b33a483139e812",51996636128],[17931805581,"triple-center-matched-t5-post","sha256:0bb0ca4976821f77c4d7aac6608a5cde9e38cc31ef37fda4fd032bd54d9fac3f",51997707572]]
+          for i,n,d,r in xs:
+              a=json.loads(subprocess.check_output(["gh","api",f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/artifacts/{i}"]))
+              assert a["id"]==i and a["name"]==n and a["digest"]==d and a["workflow_run"]["id"]==r and not a["expired"]
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51993156349
+          name: triple-root-center-N48-spatial
+          github-token: ${{ github.token }}
+          path: field1
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51994366549
+          name: triple-root-center-next-t2-N48-spatial
+          github-token: ${{ github.token }}
+          path: field2
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51995331138
+          name: triple-root-center-next-t3-N48-spatial
+          github-token: ${{ github.token }}
+          path: field3
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51996235719
+          name: triple-root-center-next-t4-N48-spatial
+          github-token: ${{ github.token }}
+          path: field4
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51997188345
+          name: triple-root-center-next-t5-N48-spatial
+          github-token: ${{ github.token }}
+          path: field5
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51993823102
+          name: triple-center-matched-post
+          github-token: ${{ github.token }}
+          path: gate1
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51995087086
+          name: triple-center-matched-t2-post
+          github-token: ${{ github.token }}
+          path: gate2
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51995826176
+          name: triple-center-matched-t3-post
+          github-token: ${{ github.token }}
+          path: gate3
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51996636128
+          name: triple-center-matched-t4-post
+          github-token: ${{ github.token }}
+          path: gate4
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51997707572
+          name: triple-center-matched-t5-post
+          github-token: ${{ github.token }}
+          path: gate5
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/high_tail_migration_actual.py --task triple
+      - uses: actions/upload-artifact@v4
+        with:
+          name: actual-high-tail-triple
+          path: high_tail_triple.json
+  extreme:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 scipy==1.17.0
+      - name: Pin source artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import os,json,subprocess
+          xs=[[17930887327,"extreme-08695-next-N384-primary","sha256:6c68ff73dbc9ad75104cfc92278b74454f846358aaf67ab62215ad41a11b9751",51994307500],[17931332587,"extreme-matched-signed-08705","sha256:a5d1237c34ffd27b9e8d095683b3655a9a11964a27726553df4b9025b8ede49e",51997707459]]
+          for i,n,d,r in xs:
+              a=json.loads(subprocess.check_output(["gh","api",f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/artifacts/{i}"]))
+              assert a["id"]==i and a["name"]==n and a["digest"]==d and a["workflow_run"]["id"]==r and not a["expired"]
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51994307500
+          name: extreme-08695-next-N384-primary
+          github-token: ${{ github.token }}
+          path: extreme
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51997707459
+          name: extreme-matched-signed-08705
+          github-token: ${{ github.token }}
+          path: extgate
+      - run: OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/high_tail_migration_actual.py --task extreme
+      - uses: actions/upload-artifact@v4
+        with:
+          name: actual-high-tail-extreme
+          path: high_tail_extreme.json

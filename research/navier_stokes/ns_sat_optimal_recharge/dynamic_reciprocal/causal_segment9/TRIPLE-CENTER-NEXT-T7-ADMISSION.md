@@ -1,0 +1,2 @@
+# Actual t6 matched local gate passed, own t7 continuation
+Run51998804259 H2 time2.46972419e−14, space3.40815209e−7. Native WJ_s +→− [5.308,5.312], Jortho +→− [5.824,5.825] dt/2, K_s +→− [5.950,5.951] dt/2. All W<0 and WJ>0, both physical gradient stock rates negative throughout t5→6. Tail N48~1.22e−10, N64~3.45e−14. Accepted t6 time/space controls share actual N48 prior t0→5 as declared; each now continues own exact field, no reset, guard unchanged. No continuum/preordained future sign. Preserve full-history M and variation.
