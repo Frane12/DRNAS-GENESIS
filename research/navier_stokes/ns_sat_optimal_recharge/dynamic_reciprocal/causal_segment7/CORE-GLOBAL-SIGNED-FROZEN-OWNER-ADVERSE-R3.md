@@ -32,7 +32,7 @@ Use j=1, R_j=2. Fix a positive-measure compact set of displacements z in a small
 For μ small, G≤−c₁ a² uniformly in the chosen displacements. Since Q≥0, Hnet=G−Q/2≤−c₁ a². Hence the signed negative integrated contribution of this subset, if untouched, is ≥c₂ (R−4)² ε_N²N² in magnitude for all large N, by cos² averaging over I′ and the strictly positive annular measure. Constants c₁,c₂ can be chosen independent of sufficiently small μ and R,N.
 
 Verify every listed pointwise prior allocation on this actual subset:
-* χ_j>0. Initial memory is zero, Qrecord=1; all history/micro/ring radii tiny by the frozen rules, R_j=2 outside. Earlier floor Rprev≤1/16; R_a≈N^-2 gives R_pair≤1/16 for large N. High-speed pair condition fails both radius and speed threshold w>=√(A2/Z)≈N.
+* χ_j>0. Initial memory is zero, Qrecord=1; all history/micro/ring radii tiny by the frozen rules, R_j=2 outside. Earlier floor Rprev≤1/16; R_a≈N^-7/4 gives R_pair≤1/16 for large N. High-speed pair condition fails both radius and speed threshold w>=√(A2/Z)≈N.
 * d=r−1 along e₁, w=(r+1)/2≈1/2; relative speed is large, weak ratio ≫ e_v. Strong favorable cone would imply Γ−L≥0 and hence nonnegative Hnet, contradicted by strict negative on a≠0; no allocation there. Likewise all-gradient favorable sectors fail there.
 * Relative cap inactive because r+s<8 W_soft. No previous fractional copy of Qstar selected on this subset.
 * Fixed R_j>Rν; Wcrit→∞, so outer adaptive high-speed fails. x=R_j/Rν→∞; T_j and Tlog→0, d²/w≥constant; both chord selectors fail. β=|d|/w>1>β0, relative-gradient selector fails. Own/partner P=s a², O=r a², so P>c_own O/C_partner if a≠0. Rfar>R0, far partner fails.
