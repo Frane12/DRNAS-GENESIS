@@ -1,0 +1,7 @@
+# Dormant exact p4→p5 checkpoint order transition
+
+Prepared, not run; no new workflow admitted while exact p4 segmented lane 51936784070 is live.
+
+Only after an accepted parent exact checkpoint is downloaded and its immutable artifact SHA checked by a workflow, use the existing loader with the parent's original exact params. The adapter verifies its full exact historical prefix. Then it changes only degree metadata from old to higher p; retains t, E, X, denominator, all rational coefficients, classification, initial/center hash and every accepted segment. A transition record retains old payload hash. It saves and immediately re-loads promoted metadata checkpoint with new params, asserts exact inherited fields and prior segments. New Taylor degree is applicable only to future residual/error estimates; no retroactive loss or claimed improvement of past error. Step, local error increment, jump, 32MiB scalar cap, guard and other parameters unchanged. Future continuation uses the same complete segmented convolution adapter, no truncation. No renormalized or reset problem.
+
+Prior to experimental order switch, metadata-only check can validate promotion on the actual latest accepted artifact; then a single bounded lane can continue if parent X remains below guard and resources permit. A p5 lane may be more expensive than p4; this adapter is not yet a tested workflow or a claim that future acceptance is possible. If it hits resource/guard, previous p4 checkpoint remains valid. User's periodic continuum certificate not an R³ global proof, R_rem open.

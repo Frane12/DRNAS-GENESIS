@@ -1,0 +1,44 @@
+name: P4 32-segment 1884-interval exact signed chain
+on:
+  push:
+    branches: [research/ns-highorder-h1-exact-20261225]
+    paths: ['.github/workflows/ns-p4-exact-1884-interval-chain.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch SHA-pinned latest checkpoint and prior exact proof ledgers
+        run: |
+          set -euxo pipefail
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17913706985/zip" -o carry.zip
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17912419598/zip" -o barrier.zip
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17913796715/zip" -o chain.zip
+          echo "d7e3adae9ce3fb8ea39ea8280d1dda53ef2ec6b4556ea6e801d0b09091b7983d  carry.zip" | sha256sum -c
+          echo "2a1bf821eb0f05529f4a0efbf45eaa3e08d0bd5c4416596aae137395d6fcf019  barrier.zip" | sha256sum -c
+          echo "d01e47f20afaa51e91d53b7ef39137084f2cbe71cf3cb605224746e7dc9e196f  chain.zip" | sha256sum -c
+          unzip -q carry.zip -d carry
+          unzip -q barrier.zip -d barrier
+          unzip -q chain.zip -d chain
+      - name: Exact signed H2 H3 extension and previous 29 proof equality
+        run: |
+          p=$(find carry -name '*.checkpoint.json' -print -quit)
+          b=$(find barrier -name '*.json' -print -quit)
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/p4_correlated_moment_barriers_signed_32.py "$p" p4_moment_barriers_32.json "$b"
+      - name: Independent rational H1 H2 H3 chain and previous 1830 exact prefix
+        run: |
+          p=$(find carry -name '*.checkpoint.json' -print -quit)
+          c=$(find chain -name '*.json' -print -quit)
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/p4_interval_dependency_chain_1884.py "$p" p4_moment_barriers_32.json p4_interval_chain_1884.json "$c"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p4-32segment-1884interval-exact-chain
+          path: |
+            p4_moment_barriers_32.json
+            p4_interval_chain_1884.json

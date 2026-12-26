@@ -1,0 +1,41 @@
+name: P4 34-segment 1917-interval exact signed chain
+on:
+  push:
+    branches: [research/ns-highorder-h1-exact-20261225]
+    paths: ['.github/workflows/ns-p4-exact-1917-interval-chain.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch SHA-pinned latest checkpoint and prior exact proof ledgers
+        run: |
+          set -euo pipefail
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17914059259/zip" -o carry.zip
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17913821546/zip" -o prior.zip
+          echo "ef61025156e32fa4a694d1e57db83a3af458efafc0036d0e9ac93ca0702af14d  carry.zip" | sha256sum -c
+          echo "0e2dca9d80379981c84f5be44b241069a31012ee2fe019d3393637ebc79b55e4  prior.zip" | sha256sum -c
+          unzip -q carry.zip -d carry
+          unzip -q prior.zip -d prior
+      - name: Exact signed H2 H3 extension and previous 32 proof equality
+        run: |
+          p=$(find carry -name '*.checkpoint.json' -print -quit)
+          b=$(find prior -name 'p4_moment_barriers_32.json' -print -quit)
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/p4_correlated_moment_barriers_signed_34.py "$p" p4_moment_barriers_34.json "$b"
+      - name: Independent rational H1 H2 H3 chain and previous 1884 exact prefix
+        run: |
+          p=$(find carry -name '*.checkpoint.json' -print -quit)
+          c=$(find prior -name 'p4_interval_chain_1884.json' -print -quit)
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/p4_interval_dependency_chain_1917.py "$p" p4_moment_barriers_34.json p4_interval_chain_1917.json "$c"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p4-34segment-1917interval-exact-chain
+          path: |
+            p4_moment_barriers_34.json
+            p4_interval_chain_1917.json

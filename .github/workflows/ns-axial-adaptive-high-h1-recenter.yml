@@ -1,0 +1,23 @@
+name: Exact adaptive Fourier fourth-fifth center pilot
+on:
+  push:
+    branches: ['research/ns-highorder-h1-exact-20261225']
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/original_axial_adaptive_high_h1_recenter.py','.github/workflows/ns-axial-adaptive-high-h1-recenter.yml']
+  workflow_dispatch:
+jobs:
+  exact:
+    strategy:
+      fail-fast: false
+      matrix:
+        degree: [4,5]
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -u research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/original_axial_adaptive_high_h1_recenter.py --degree ${{ matrix.degree }} --max-segments 3 --pair-cap 12000000
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: adaptive-high-degree-${{ matrix.degree }}-exact-h1
+          path: 'adaptive_high_degree*_exact_h1.json'
+          if-no-files-found: warn

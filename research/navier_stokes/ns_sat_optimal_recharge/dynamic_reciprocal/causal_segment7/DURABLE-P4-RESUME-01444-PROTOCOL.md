@@ -1,0 +1,5 @@
+# Durable exact p4 resume from accepted t=0.1444
+
+Prior immutable run 51858721020 artifact 17877701990 (unexpired, archive SHA256 733da9f737aa699558362fd360282ca47ef58833d19435da8faa603ac00bfa01). Accepted rational center 17079b4b168f0f2464837d8466327f6f5e58862d71089aa425297561ad9c0edb, 4564 modes, 16 accepted segments. Exact t=361/2500, E=631519451/10^15, X=8444801217/10^15. Restore uses the saved coefficient bytes and accepted carry history, NOT a reconstruction from a floating N192 field, NOT the earlier nonexported 0.1489 state. The unchanged script validates all accepted segment links, exact E/X, center/initial hashes and partition identities before new computation. Workflow checks downloaded archive digest, expected parent values and prefix equality after continuation; all new accepted rational state is written atomically.
+
+Budget 2200s (45 minute workflow wall), degree=4, unchanged guard and local budgets; no fresh t=0 replay. This only certifies the accepted finite time prefix up to the actual stop. Do not equate this with the conditional .5884 event certificate, never reset errors and do not claim global regularity. R_rem open; no dissipation debit.

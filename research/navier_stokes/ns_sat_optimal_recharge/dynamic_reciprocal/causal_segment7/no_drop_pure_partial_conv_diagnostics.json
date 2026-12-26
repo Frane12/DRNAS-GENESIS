@@ -1,0 +1,485 @@
+[
+  {
+    "type": "conv",
+    "backend": "sparse",
+    "i": 0,
+    "input_pairs": 400,
+    "j": 0,
+    "output_modes": 108,
+    "packing": null,
+    "seconds": 0.00037951600000241115
+  },
+  {
+    "type": "coeff",
+    "K": 2,
+    "modes": 92,
+    "n": 1
+  },
+  {
+    "type": "conv",
+    "backend": "sparse",
+    "i": 0,
+    "input_pairs": 1840,
+    "j": 1,
+    "output_modes": 314,
+    "packing": null,
+    "seconds": 0.0038925319999947305
+  },
+  {
+    "type": "coeff",
+    "K": 3,
+    "modes": 308,
+    "n": 2
+  },
+  {
+    "type": "conv",
+    "backend": "sparse",
+    "i": 0,
+    "input_pairs": 6160,
+    "j": 2,
+    "output_modes": 692,
+    "packing": null,
+    "seconds": 0.01587797500000221
+  },
+  {
+    "type": "conv",
+    "backend": "sparse",
+    "i": 1,
+    "input_pairs": 8464,
+    "j": 1,
+    "output_modes": 580,
+    "packing": null,
+    "seconds": 0.007114252000000931
+  },
+  {
+    "type": "coeff",
+    "K": 4,
+    "modes": 684,
+    "n": 3
+  },
+  {
+    "type": "residual",
+    "K": 0,
+    "modes": 0,
+    "n": 0
+  },
+  {
+    "type": "residual",
+    "K": 0,
+    "modes": 0,
+    "n": 1
+  },
+  {
+    "type": "residual",
+    "K": 0,
+    "modes": 0,
+    "n": 2
+  },
+  {
+    "type": "conv",
+    "backend": "sparse",
+    "i": 0,
+    "input_pairs": 13680,
+    "j": 3,
+    "output_modes": 1286,
+    "packing": null,
+    "seconds": 0.03663446600000242
+  },
+  {
+    "type": "conv",
+    "backend": "packed",
+    "i": 1,
+    "input_pairs": 28336,
+    "j": 2,
+    "output_modes": 1142,
+    "packing": {
+      "diagonal": false,
+      "digit_bits": 72,
+      "input_modes": [
+        92,
+        308
+      ],
+      "output_modes": 1142,
+      "paired": true,
+      "scalar_bytes": 11988,
+      "shape": [
+        11,
+        11,
+        11
+      ]
+    },
+    "seconds": 0.0232609210000021
+  },
+  {
+    "type": "residual",
+    "K": 5,
+    "modes": 1276,
+    "n": 3
+  },
+  {
+    "type": "conv",
+    "backend": "packed",
+    "i": 1,
+    "input_pairs": 62928,
+    "j": 3,
+    "output_modes": 1968,
+    "packing": {
+      "diagonal": false,
+      "digit_bits": 104,
+      "input_modes": [
+        92,
+        684
+      ],
+      "output_modes": 1968,
+      "paired": true,
+      "scalar_bytes": 28574,
+      "shape": [
+        13,
+        13,
+        13
+      ]
+    },
+    "seconds": 0.06633742599999692
+  },
+  {
+    "type": "conv",
+    "backend": "packed",
+    "i": 2,
+    "input_pairs": 94864,
+    "j": 2,
+    "output_modes": 1968,
+    "packing": {
+      "diagonal": true,
+      "digit_bits": 104,
+      "input_modes": [
+        308,
+        308
+      ],
+      "output_modes": 1968,
+      "paired": false,
+      "scalar_bytes": 28574,
+      "shape": [
+        13,
+        13,
+        13
+      ]
+    },
+    "seconds": 0.04957726300000331
+  },
+  {
+    "type": "residual",
+    "K": 6,
+    "modes": 1956,
+    "n": 4
+  },
+  {
+    "type": "conv",
+    "backend": "packed",
+    "i": 2,
+    "input_pairs": 210672,
+    "j": 3,
+    "output_modes": 3106,
+    "packing": {
+      "diagonal": false,
+      "digit_bits": 136,
+      "input_modes": [
+        308,
+        684
+      ],
+      "output_modes": 3106,
+      "paired": true,
+      "scalar_bytes": 57392,
+      "shape": [
+        15,
+        15,
+        15
+      ]
+    },
+    "seconds": 0.19374994000000356
+  },
+  {
+    "type": "residual",
+    "K": 7,
+    "modes": 3092,
+    "n": 5
+  },
+  {
+    "type": "conv",
+    "backend": "packed",
+    "i": 3,
+    "input_pairs": 467856,
+    "j": 3,
+    "output_modes": 4604,
+    "packing": {
+      "diagonal": true,
+      "digit_bits": 176,
+      "input_modes": [
+        684,
+        684
+      ],
+      "output_modes": 4604,
+      "paired": false,
+      "scalar_bytes": 108108,
+      "shape": [
+        17,
+        17,
+        17
+      ]
+    },
+    "seconds": 0.29792572000000206
+  },
+  {
+    "type": "residual",
+    "K": 8,
+    "modes": 4588,
+    "n": 6
+  },
+  {
+    "type": "conv",
+    "backend": "packed",
+    "i": 0,
+    "input_pairs": 467856,
+    "j": 0,
+    "output_modes": 4604,
+    "packing": {
+      "diagonal": true,
+      "digit_bits": 168,
+      "input_modes": [
+        684,
+        684
+      ],
+      "output_modes": 4604,
+      "paired": false,
+      "scalar_bytes": 103194,
+      "shape": [
+        17,
+        17,
+        17
+      ]
+    },
+    "seconds": 0.2706774139999979
+  },
+  {
+    "type": "coeff",
+    "K": 8,
+    "modes": 4588,
+    "n": 1
+  },
+  {
+    "type": "conv",
+    "backend": "packed",
+    "i": 0,
+    "input_pairs": 3138192,
+    "j": 1,
+    "output_modes": 14872,
+    "packing": {
+      "diagonal": false,
+      "digit_bits": 368,
+      "input_modes": [
+        684,
+        4588
+      ],
+      "output_modes": 14872,
+      "paired": true,
+      "scalar_bytes": 718796,
+      "shape": [
+        25,
+        25,
+        25
+      ]
+    },
+    "seconds": 8.349169998
+  },
+  {
+    "type": "coeff",
+    "K": 12,
+    "modes": 14848,
+    "n": 2
+  },
+  {
+    "type": "conv",
+    "backend": "packed",
+    "i": 0,
+    "input_pairs": 10156032,
+    "j": 2,
+    "output_modes": 34416,
+    "packing": {
+      "diagonal": false,
+      "digit_bits": 768,
+      "input_modes": [
+        684,
+        14848
+      ],
+      "output_modes": 34416,
+      "paired": true,
+      "scalar_bytes": 3450048,
+      "shape": [
+        33,
+        33,
+        33
+      ]
+    },
+    "seconds": 82.29948982100001
+  },
+  {
+    "type": "conv",
+    "backend": "packed",
+    "i": 1,
+    "input_pairs": 21049744,
+    "j": 1,
+    "output_modes": 33976,
+    "packing": {
+      "diagonal": true,
+      "digit_bits": 568,
+      "input_modes": [
+        4588,
+        4588
+      ],
+      "output_modes": 33976,
+      "paired": false,
+      "scalar_bytes": 2551598,
+      "shape": [
+        33,
+        33,
+        33
+      ]
+    },
+    "seconds": 38.959478055000005
+  },
+  {
+    "type": "coeff",
+    "K": 16,
+    "modes": 34384,
+    "n": 3
+  },
+  {
+    "type": "residual",
+    "K": 0,
+    "modes": 0,
+    "n": 0
+  },
+  {
+    "type": "residual",
+    "K": 0,
+    "modes": 0,
+    "n": 1
+  },
+  {
+    "type": "residual",
+    "K": 0,
+    "modes": 0,
+    "n": 2
+  },
+  {
+    "type": "conv",
+    "backend": "packed",
+    "i": 0,
+    "input_pairs": 23518656,
+    "j": 3,
+    "output_modes": 66212,
+    "packing": {
+      "diagonal": false,
+      "digit_bits": 1464,
+      "input_modes": [
+        684,
+        34384
+      ],
+      "output_modes": 66212,
+      "paired": true,
+      "scalar_bytes": 12612726,
+      "shape": [
+        41,
+        41,
+        41
+      ]
+    },
+    "seconds": 566.5508965470001
+  },
+  {
+    "type": "conv",
+    "backend": "packed",
+    "i": 1,
+    "input_pairs": 68122624,
+    "j": 2,
+    "output_modes": 65684,
+    "packing": {
+      "diagonal": false,
+      "digit_bits": 968,
+      "input_modes": [
+        4588,
+        14848
+      ],
+      "output_modes": 65684,
+      "paired": true,
+      "scalar_bytes": 8339562,
+      "shape": [
+        41,
+        41,
+        41
+      ]
+    },
+    "seconds": 479.5761703730001
+  },
+  {
+    "type": "residual",
+    "K": 20,
+    "modes": 66172,
+    "n": 3
+  },
+  {
+    "type": "conv",
+    "backend": "packed",
+    "i": 1,
+    "input_pairs": 157753792,
+    "j": 3,
+    "output_modes": 112604,
+    "packing": {
+      "diagonal": false,
+      "digit_bits": 1664,
+      "input_modes": [
+        4588,
+        34384
+      ],
+      "output_modes": 112604,
+      "paired": true,
+      "scalar_bytes": 24471200,
+      "shape": [
+        49,
+        49,
+        49
+      ]
+    },
+    "seconds": 2323.0734625570003
+  },
+  {
+    "type": "conv",
+    "backend": "packed",
+    "i": 2,
+    "input_pairs": 220463104,
+    "j": 2,
+    "output_modes": 112588,
+    "packing": {
+      "diagonal": true,
+      "digit_bits": 1368,
+      "input_modes": [
+        14848,
+        14848
+      ],
+      "output_modes": 112588,
+      "paired": false,
+      "scalar_bytes": 20118150,
+      "shape": [
+        49,
+        49,
+        49
+      ]
+    },
+    "seconds": 1061.7690508799997
+  },
+  {
+    "type": "residual",
+    "K": 24,
+    "modes": 112556,
+    "n": 4
+  }
+]

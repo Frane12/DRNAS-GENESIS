@@ -1,0 +1,34 @@
+name: P4 exact 1830-interval dependency chain
+on:
+  push:
+    branches: [research/ns-highorder-h1-exact-20261225]
+    paths: ['.github/workflows/ns-p4-exact-interval-dependency-chain.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch SHA-pinned exact checkpoint and barrier ledger
+        run: |
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17911344344/zip" -o carry.zip
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17912419598/zip" -o barrier.zip
+          echo "542e6ee4cc83d7025b42fa5c5a5429b4b2bf4e75ffc164c56dc84d92dc47be12  carry.zip" | sha256sum -c
+          echo "2a1bf821eb0f05529f4a0efbf45eaa3e08d0bd5c4416596aae137395d6fcf019  barrier.zip" | sha256sum -c
+          unzip -q carry.zip -d carry
+          unzip -q barrier.zip -d barrier
+      - name: Independent rational H1 H2 H3 prefix audit
+        run: |
+          p=$(find carry -name '*.checkpoint.json' -print -quit)
+          b=$(find barrier -name '*.json' -print -quit)
+          test -n "$p" && test -n "$b"
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/p4_interval_dependency_chain.py "$p" "$b" p4_interval_chain.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p4-1830-interval-dependency-chain
+          path: p4_interval_chain.json

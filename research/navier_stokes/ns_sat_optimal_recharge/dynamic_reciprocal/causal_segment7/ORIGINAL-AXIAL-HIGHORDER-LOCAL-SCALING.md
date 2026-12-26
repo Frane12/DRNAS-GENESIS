@@ -1,0 +1,5 @@
+# Exact high-order local Fourier center pilot and residual scaling
+
+The original exact global polynomial results are unchanged. Trial h=.02,.01,.005. Integrated bound I_j(h)=Σ ||∇^j r_n||₂ h^(n+1)/(n+1). Square roots are outward rational. Halving ratios approach 2^-(p+1) because r_n=0 for n<p. Exact fractions in companion JSON. This is diagnostic temporal approximation error, not physical dissipation.
+
+The local pilot starts from the original datum, with p=4 or 5. Adaptive segment horizon uses actual carried E,X and fixed 1e-4 microsteps, local increase budget 3e-6 and cap (12 million raw mode-pairs). When replacing the center, exact combined Fourier jump from its predecessor is computed including omitted modes, dyadic approximation, and projection. The full jump is charged only once; no replacement occurs if jump or guard fails. Each local polynomial includes all generated residual modes; computational cap causes explicit stop, not spectral truncation. Pilot requests up to three recentered segments; no promise of reaching target .5884. Fixed forecasts and 3/4 physical D3 unchanged.

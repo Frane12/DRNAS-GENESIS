@@ -1,0 +1,2 @@
+# Signed audit 16→21 actual result
+Run 51954976494 job160635138669 SUCCESS, wall guard before segment21; 5 centers, 191 intervals .1444→.1635 all undecided. End hash13cc0e4cb4a2a947564383c82799d0689ef4efa8dcea5897e22ec72c4801ff0e, elapsed25:13.90 max RSS871932KiB. Artifact17915573059 SHA256 aae2ae962fa2759ebacddfe87241679721ca4a2e019b063e55cf48cfb82f6981. No partial signed segment admitted. Missing segment21 is disjoint from already running [22,32); exact custom anchor and prior signed proof checked against chain dependency and carried Y/W before resume.
