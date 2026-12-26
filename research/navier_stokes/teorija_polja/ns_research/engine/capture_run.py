@@ -11,6 +11,7 @@ from exact import coefficients, evaluate
 import autoflag
 import scale_budget
 import ns3d
+import physics_first
 
 def compute(path, spec):
     path.mkdir(parents=True,exist_ok=False)
@@ -28,6 +29,7 @@ def compute(path, spec):
     flags = autoflag.Capture(path,window=12,post=4,max_snapshots=spec.get('snapshots',0))
     scales = scale_budget.ScaleCapture(path)
     errors = []
+    physics = physics_first.Audit(spec)
     initial = []
     b = None
     def observe(row,ah,u,w,sw,lap,k,mask,q,dt,visc):
@@ -40,6 +42,7 @@ def compute(path, spec):
         # Compare trajectories, not just conservation of two scalar averages.
         errors.append(float(np.max(abs(dual.inverse(b)-u))))
         require(errors[-1]<1e-6 * max(1.,np.max(abs(u))), 'inconsistent independent FFT')
+        physics.add(ah,k,q,mask,visc,row,(u,w,sw,lap))
         flags.observe(row,ah,u,w,sw,lap,k,mask,q,dt,visc)
         scales.observe(row,ah,u,w,sw,lap,k,mask,q,dt,visc)
     error = None
@@ -65,15 +68,25 @@ def compute(path, spec):
         out['jet_errors']={k:abs(float(a)-b) for k,(a,b) in check.items()}
         require(max(out['jet_errors'].values())<1.e-9, 't=0 jet mismatch')
     save(path/'second_solver.json',out)
+    receipt=physics.receipt()
+    receipt.update(spec_sha256=physics_first.sha(path/'spec.json'),history_sha256=physics_first.sha(path/'history.csv'),second_solver_sha256=physics_first.sha(path/'second_solver.json'))
+    save(path/'physics_first.json',receipt)
     return analyse(path)
 
-def analyse(path):
+def analyse(path,replay=False):
     spec=read(path/'spec.json')
     s=read(path/'summary.json')
     info=read(path/'second_solver.json')
     scales=read(path/'scale_audit.json')
     with (path/'history.csv').open() as f:
         rows=[{k:float(x) for k,x in row.items()} for row in csv.DictReader(f)]
+    receipt=read(path/'physics_first.json') if (path/'physics_first.json').is_file() else None
+    if receipt is not None:
+        scales_rows=[json.loads(line) for line in (path/'scale_stream.jsonl').read_text().splitlines()]
+        require(len(receipt['rows'])==len(scales_rows),'physics scale provenance length')
+        for x,y in zip(receipt['rows'],scales_rows):
+            require(abs(x['t']-y['t'])<1e-10 and all(physics_first.err(v['netZ'],y['bands'][k]['netZ'])<=1e-8 and v['active']==y['bands'][k]['active'] for k,v in x['bands'].items()),'same-field scale ledger mismatch')
+        if replay: physics_first.replay(path,spec,rows,receipt)
     events=[json.loads(l) for l in (path/'events.jsonl').read_text().splitlines()]
     warn={k for e in events for k in e.get('flags',[]) if k.endswith('WARNING')}
     require(len(rows)==spec['steps']+1==scales['samples'] and
@@ -121,7 +134,10 @@ def analyse(path):
         clock_limit=s['tau_budget'],B_identity_error=err,records=records,
         record_screen=record_screen,max_tail=scales['max_tail'],max_energy_error=s['E_error'],max_Z_error=s['Z_error'],
         independent_fft_error=info['max_field_error'],events=events[-1]['events'],
-        warning=sorted(warn),status='REFINE' if warn else 'SAMPLED_ONLY')
+        warning=sorted(warn),status='REFINE' if warn else 'SAMPLED_ONLY',
+        physics_first=dict(status='SAME_FIELD_CHECKED' if receipt else 'LEGACY_UNCLASSIFIED',
+            receipt_sha256=physics_first.sha(path/'physics_first.json') if receipt else None,
+            regularity='UNKNOWN'))
 
 if __name__=='__main__':
     print(compute(Path(sys.argv[1]),read(sys.argv[2])))

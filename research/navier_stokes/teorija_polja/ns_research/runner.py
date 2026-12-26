@@ -17,7 +17,7 @@ ENGINE = HERE / "engine"
 CAPABILITY = dict(command="--ns-research", version="1.0", profiles=["autonomous", "quick", "full"],
                   scope="unforced incompressible periodic T3", proof_memory=False,
                   verdict="RESEARCH_ONLY", seconds_default=900, seconds_max=3600,
-                  capture=[6, 8, 10], prior="--ns-prior (ORCH25 metadata only)")
+                  capture=[6, 8, 10], nemesis_policy="DRNAS_NEMESIS_PHYSICS_FIRST_V1", prior="--ns-prior (ORCH25 metadata only)")
 BOOT = ("import runpy,sys; from pathlib import Path; "
         "sys.path.insert(0,str(Path(sys.argv[1]).parent)); "
         "sys.argv=sys.argv[1:]; runpy.run_path(sys.argv[0],run_name='__main__')")
@@ -99,6 +99,7 @@ def summary(campaign):
                 refine=[k for k, v in data["reports"].items() if v["warning"]],
                 capture_samples=data["observed"]["rows"],
                 capture_hits=len(data["observed_times"]),
+                nemesis_physics_first=data.get("nemesis_physics_first", {"status":"LEGACY_UNCLASSIFIED","proof":False}),
                 arcs=[dict(spec=a["spec"], status=a["status"]) for a in data["arcs"]])
 
 
@@ -132,7 +133,7 @@ def run(profile, out, seconds, prior=None):
             if not stamp.exists() or stamp.read_text() != key:
                 launch(["build"], work, deadline)
                 stamp.write_text(key)
-            memory = root / ("quick.json" if profile == "quick" else "memory.json")
+            memory = root / ("quick-physics-first.json" if profile == "quick" else "memory-physics-first.json")
             prior_run = None
             if profile == "autonomous" and memory.is_file():
                 record = json.loads(memory.read_bytes())
