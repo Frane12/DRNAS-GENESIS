@@ -1,0 +1,7 @@
+# Initial-only forecast stage actual results
+Run 51931893056, freeze job 160562557874 SUCCESS; actual canonical forecast artifact SHA256 0762e9a8ca51462eb04347cb49268b7a835d8edf6710e8a981da89d04816f44d. This archive copies forecast output lines, not future trajectories. First integration jobs released only after frozen artifact was stored. Six of twelve event types forecast, six abstained. Grid32/48 max scaled initial derivative disagreement 8.157e−13. No dynamics evaluated in forecast job, no outcome known when committing this archive.
+- blind-GSH-01: pressure abstain_no_approach; self abstain_no_approach; visc_direct abstain_no_approach
+- blind-GSH-02: pressure 0.1541682 [0.1156262, 0.1927103] minus_to_plus; self 0.1838735 [0.1379051, 0.2298419] minus_to_plus; visc_direct 0.2958042 [0.2218532, 0.3697553] minus_to_plus
+- blind-GSH-03: pressure abstain_no_approach; self 0.4867466 [0.3650600, 0.6000000] minus_to_plus; visc_direct abstain_outside_horizon
+- blind-GSH-04: pressure 0.0771206 [0.0571206, 0.0971206] plus_to_minus; self 0.1370605 [0.1027954, 0.1713257] minus_to_plus; visc_direct abstain_outside_horizon
+Prediction targets are actual signed contributions to relative gradient storage Gamma', not global H sign or R³ singularity. Numerical tangent extrapolation is deliberately falsifiable; abstention is not success. No D3 debit.
