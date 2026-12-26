@@ -1,0 +1,74 @@
+name: Exact P4 32-segment K and Gram gate audit
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/p4_tight_record_gate_32.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51858721020
+          name: durable-p4-rational-center-and-ledger
+          github-token: ${{ github.token }}
+          path: parents/initial
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51928685372
+          name: resumed-p4-rational-center-and-ledger
+          github-token: ${{ github.token }}
+          path: parents/resumed
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51933121978
+          name: resumed-p4-1665-rational-center-and-ledger
+          github-token: ${{ github.token }}
+          path: parents/1665
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51936784070
+          name: resumed-p4-1693-segmented-rational-center-and-ledger
+          github-token: ${{ github.token }}
+          path: parents/1693
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51943598643
+          name: resumed-p4-1767-segmented-rational-center-and-ledger
+          github-token: ${{ github.token }}
+          path: parents/1767
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51952433128
+          name: p4-32segment-1884interval-exact-chain
+          github-token: ${{ github.token }}
+          path: barrier
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51948687780
+          name: resumed-p4-183-streamed-rational-center-and-ledger
+          github-token: ${{ github.token }}
+          path: parents/1884
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51951466987
+          name: P4-tight-record-gate-29-segment-audit
+          github-token: ${{ github.token }}
+          path: oldgate
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/p4_tight_record_gate_32.py
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/p4_gram_delta_K_audit_32.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: P4-tight-record-and-K-32-segment-audit
+          path: |
+            p4_tight_record_gate.json
+            p4_gram_delta_K_audit.json
