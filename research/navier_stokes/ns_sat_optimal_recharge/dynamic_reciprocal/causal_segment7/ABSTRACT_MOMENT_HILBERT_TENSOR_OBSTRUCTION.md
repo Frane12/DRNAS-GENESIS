@@ -59,14 +59,32 @@ These are strictly smaller than the bounds K6²H^(3/2) and K6²H^(3/2)[1+(1+v)^(
 
 No claim is made that every previous physical selector or trilinear cancellation holds for this model; in particular the three eigenvalues here are time-dependent, and the constructed N is NOT shown to equal −𝓟(u·∇u) or to generate u_t with any fixed spatial L. Thus the exact missing condition is the dynamical coupling between nonlinear transfers and a fixed spatial Fourier operator across time, not an additional arbitrary scalar moment inequality. There is no counterexample to regularity or to the actual NS cumulative conjecture.
 
-## 4. Implication for the new source cap
+## 4. Exact first failure of this construction under fixed-L evolution
+
+The model is deliberately only three abstract spectral nodes, yet its incompatibility with the next moment equation can be located **without any uniform higher-moment estimate**. At each instant, the cubic annihilator on its instantaneous spectral support is
+
+    L³u=(x+3)m L²u−(3x+2)m² Lu+2x m³ u.
+
+If this were a differentiable history governed by a single fixed self-adjoint spatial operator L, the exact relation B'=2<u_t,L³u> would give
+
+    B'_fixed=(x+3)m A'−(3x+2)m² Z'+2x m³ U'
+            =H²Z⁷(7κ−4xH).
+
+The dependence of x and m on time is **not frozen** in a differentiated polynomial identity: this is direct evaluation of the fixed-L moment derivative at the given instant, using the pointwise annihilator only in its pairing with u_t. The model instead prescribes B'_model=5(1+v)κH²Z⁷. Their difference is
+
+    B'_model−B'_fixed = κH² Z⁷(−3/4+32x)
+                       ≤ −(77/124) κH² Z⁷ <0,
+
+because x≤1/248 and H/κ=8. Thus the abstract history already violates the *next exact spectral-moment evolution*, even with a compatible instantaneous abstract N and all three previous moment equations. This is a genuine algebraic obstruction to **this particular three-node construction** under fixed-L history. No additional moment has been bounded or used as a new dissipative resource; the identity only evaluates B′ via the exact finite support polynomial. It cannot be generalized to arbitrary broad Fourier spectra without further dynamics. In particular it does not exclude other scalar histories, higher-support histories, or genuine continuum NS solutions. It pinpoints why the missing fixed-operator nonlinear evolution is essential.
+
+## 5. Implication for the new source cap
 
 Write z=Z/M, τ'=M²/ν³ and use the exact n upper cap
     n/τ' ≤ C_T H^(3/4)√z(1+v)^(1/4)−Hγ(3−γ).
 On a fresh sector this closes n≤0 when the RHS≤0, or pays the original signed source against the existing integrable clock or cost threshold without duplicate physical debit. The clock-cost gate C_T H^(3/4)√z(1+v)^(1/4)≤L H(1+v+γ)/X has the sufficient condition H(1+v)^3≥(C_T/L)^4 X⁴ z². These are valid uniform sufficient subregions, not automatic coverage. The model has X→∞, fixed H,v,z=1, so it remains outside these size gates eventually; γ→0 makes the net correction too small. Thus the strengthened cap is a real improvement, not a global closure. Existing owners must remain disjoint and all J_E/A and ¾D3 protected.
 
-## 5. Reproduction
+## 6. Reproduction
 
-Run node verify_abstract_moment_hilbert_tensor.cjs in this folder: 4356 rational assertions on 256 exact sample states and global constants. The samples regress the analytical formulas, not the proof of continuous-time identities and not an NS simulation.
+Run node verify_abstract_moment_hilbert_tensor.cjs in this folder: 4612 rational assertions on 256 exact sample states and global constants. The samples regress the analytical formulas, not the proof of continuous-time identities and not an NS simulation.
 
 **DOKAZANO:** the abstract obstruction and exact finite-clock algebra above. **OTVORENO:** actual R³ existence of any same-fluid adverse divergent evolution, and the cumulative actual uncovered net source. **No global regularity claim.**
