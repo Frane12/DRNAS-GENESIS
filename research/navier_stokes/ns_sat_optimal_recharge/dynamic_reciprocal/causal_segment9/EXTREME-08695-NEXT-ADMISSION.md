@@ -1,0 +1,1 @@
+Verified prior matched terminal audit 51993823220, exact own fields pinned, independent 5/10/5 steps to .08705, same ν, CFL, spectral and resource gates. New Q,W and energy-clock diagnostics only; no solver change or physical reset.
