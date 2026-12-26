@@ -1,0 +1,38 @@
+name: P4 initial exact signed Gram numerator certificate
+on:
+  push:
+    branches: [research/ns-highorder-h1-exact-20261225]
+    paths: ['.github/workflows/ns-p4-initial-gram-signed-certificate.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --only-binary=:all: gmpy2==2.2.1
+      - name: Fetch SHA-pinned latest exact checkpoint and interval chain
+        run: |
+          set -euo pipefail
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17913706985/zip" -o carry.zip
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17913821546/zip" -o chain.zip
+          echo "d7e3adae9ce3fb8ea39ea8280d1dda53ef2ec6b4556ea6e801d0b09091b7983d  carry.zip" | sha256sum -c
+          echo "0e2dca9d80379981c84f5be44b241069a31012ee2fe019d3393637ebc79b55e4  chain.zip" | sha256sum -c
+          unzip -q carry.zip -d carry
+          unzip -q chain.zip -d chain
+      - name: Original P4 first center reconstruction and signed numerator
+        run: |
+          p=$(find carry -name '*.checkpoint.json' -print -quit)
+          c=$(find chain -name 'p4_interval_chain_1884.json' -print -quit)
+          /usr/bin/time -v python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/p4_initial_gram_signed_certificate.py "$p" "$c" p4_initial_gram_certificate.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p4-initial-gram-signed-certificate
+          path: p4_initial_gram_certificate.json
