@@ -28,8 +28,10 @@ jobs:
           p=$(find carry -name '*.checkpoint.json' -print -quit)
           c=$(find chain -name 'p4_interval_chain_2048.json' -print -quit)
           d=$(find chain -name 'p4_dynamic_h23_affine_2048.json' -print -quit)
-          /usr/bin/time -v python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/p4_new164_stored_moment_signed_certificate.py "$p" "$c" "$d" p4_new164_stored_signed.json
+          /usr/bin/time -v python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/p4_new164_stored_moment_signed_certificate.py "$p" "$c" "$d" p4_new164_stored_signed.json p4_new164_stored_signed_compact.json
       - uses: actions/upload-artifact@v4
         with:
           name: p4-new164-stored-signed-certificate
-          path: p4_new164_stored_signed.json
+          path: |
+            p4_new164_stored_signed.json
+            p4_new164_stored_signed_compact.json

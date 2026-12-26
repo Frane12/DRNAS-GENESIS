@@ -16,6 +16,7 @@ Periodic original trajectory only; no R3 claim; physical D3 untouched.
 """
 import json,sys,hashlib,math
 from fractions import Fraction as Q
+if hasattr(sys,'set_int_max_str_digits'):sys.set_int_max_str_digits(0)
 def decode(x):
     if isinstance(x,dict):
         if set(x)=={'exact','preview'}:return Q(x['exact'])
@@ -146,3 +147,29 @@ json.dump(enc(dict(scope='same actual periodic P4 stored polynomial centers, rig
     checkpoint_payload=payload,chain_terminal=chain['terminal_hash'],prior1884_chain_hash=chain['rows'][1883]['row_hash'],
     proofs=proofs,intervals=rows,counts=counts)),
     open(sys.argv[4],'w'),sort_keys=True,separators=(',',':'))
+
+# Compact directed rational hull (still exact, no float rounding) for the
+# appended integration reducer; keep full exact proof separately.
+D=10**24
+def floor(x):return Q(x.numerator*D//x.denominator,D)
+def ceil(x):return Q(-(-x.numerator*D//x.denominator),D)
+def hull(iv):return None if iv is None else [floor(iv[0]),ceil(iv[1])]
+compact=[]
+for r in rows:
+    a={k:r[k] for k in ('index','segment','start','end','dependency','center_hash','sign','signs')}
+    for k in ('true_P','true_GA','true_G','true_F','true_Gamma','m','c','Delta','V','ell','ellP','C_N','S_o_over_A','center_P','center_GA','center_Gamma'):
+        a[k]=hull(r[k])
+    for k in ('true_moments','center_moments'):
+        a[k]=[hull(x) for x in r[k]]
+    for k in ('delta_moments','actual_center_error_radii','error_radii'):
+        a[k]=[ceil(x) for x in r[k]]
+    for k in ('delta_P','delta_GA','delta_Gram1','delta_Gram2','Gamma_defect'):
+        a[k]=ceil(r[k])
+    assert sign(a['true_Gamma'])==r['sign']
+    for k,v in [('Gamma','true_Gamma'),('P','true_P'),('GA','true_GA'),('ellP','ellP')]:assert sign(a[v])==r['signs'][k]
+    compact.append(a)
+json.dump(enc(dict(scope='same certified directed rational hull of exact source proof; no R3 claim',checkpoint_payload=payload,
+    chain_terminal=chain['terminal_hash'],prior1884_chain_hash=chain['rows'][1883]['row_hash'],
+    proofs=[dict(segment=p['segment'],start=p['start'],end=p['end'],center_hash=p['center_hash'],recentered_hash=p['recentered_hash'],residual_hashes=p['residual_hashes'],support=p['support'],interval_count=p['interval_count'],Gamma_range=hull(p['Gamma_range'])) for p in proofs],
+    intervals=compact,counts=counts,directed_denominator=D)),open(sys.argv[5],'w'),sort_keys=True,separators=(',',':'))
+print('COMPACT_DIRECTED_HULL_PASS',len(compact),D,flush=True)
