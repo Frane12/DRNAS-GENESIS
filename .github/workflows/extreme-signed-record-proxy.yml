@@ -1,0 +1,45 @@
+name: Actual extreme signed full record proxy read-only
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/EXTREME-SIGNED-RECORD-PROXY-ADMISSION.md']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Pin actual archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json,subprocess,os
+          xs=[[17930300083,"extreme-Q-rstar-signed-history","sha256:e86f819be8c0b5574de7e7cfd7ddc98603aa61bdf6f82a8cda9c356449904600",51993328905],[17929796555,"extreme-matched-signed-08695","sha256:2868646553b103c5cd6ed127e69d53eabef2e8bb9fe535256a659034a2a8e112",51993823220]]
+          for i,n,d,r in xs:
+              a=json.loads(subprocess.check_output(["gh","api",f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/artifacts/{i}"]))
+              assert a["id"]==i and a["name"]==n and a["digest"]==d and a["workflow_run"]["id"]==r and not a["expired"]
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51993328905
+          name: extreme-Q-rstar-signed-history
+          github-token: ${{ github.token }}
+          path: Q
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51993823220
+          name: extreme-matched-signed-08695
+          github-token: ${{ github.token }}
+          path: ex
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/extreme_signed_record_proxy.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: extreme-signed-record-proxy
+          path: extreme_signed_record_proxy.json

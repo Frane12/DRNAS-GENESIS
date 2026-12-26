@@ -1,0 +1,67 @@
+name: Actual triple-center t5 to t6 locally refined own history
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/TRIPLE-CENTER-NEXT-T6-ADMISSION.md']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  continuation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - {tag: N48-primary, n: 48, dt: 0.002}
+          - {tag: N48-half, n: 48, dt: 0.001}
+          - {tag: N64-spatial, n: 64, dt: 0.002}
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 scipy==1.17.0
+      - name: Pin exact own N48 anchor and both prior ledgers
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json,subprocess,os
+          xs=[[17930833328,"triple-root-center-next-t5-N48-spatial","sha256:5d1b5e2e368d2ada408b7f29af70a62ab52a10aea46385e6144acfe2b449e577",51997188345],[17931805581,"triple-center-matched-t5-post","sha256:0bb0ca4976821f77c4d7aac6608a5cde9e38cc31ef37fda4fd032bd54d9fac3f",51997707572],[17931546307,"triple-coupled-gradient-memory-0-4-record","sha256:73fff21ff912d4c30b3937296576640df78ba17498c6a7d8fbafea705f508060",51997252262]]
+          for i,n,d,r in xs:
+              a=json.loads(subprocess.check_output(["gh","api",f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/artifacts/{i}"]))
+              assert a["id"]==i and a["name"]==n and a["digest"]==d and a["workflow_run"]["id"]==r and not a["expired"]
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51997188345
+          name: triple-root-center-next-t5-N48-spatial
+          github-token: ${{ github.token }}
+          path: parent
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51997707572
+          name: triple-center-matched-t5-post
+          github-token: ${{ github.token }}
+          path: gate
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51997252262
+          name: triple-coupled-gradient-memory-0-4-record
+          github-token: ${{ github.token }}
+          path: whole
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/triple_root_center_continue_t6.py --n ${{ matrix.n }} --dt ${{ matrix.dt }} --T 6 --anchor parent/triple_center_t5_terminal.npz --anchor-sha d37bdf1d96fe59d5cd0876d06d0db5627160d4814ac7afb839b7ca90f99a6615 --prior parent/triple_center_t5_history.json --gate gate/triple_center_matched_t5_post.json --whole whole/triple_coupled_gradient_memory_0_4_record.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: triple-root-center-next-t6-${{ matrix.tag }}
+          path: |
+            triple_center_t6_history.json
+            triple_center_t6_terminal.npz

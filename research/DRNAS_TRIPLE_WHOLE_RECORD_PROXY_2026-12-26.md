@@ -1,0 +1,7 @@
+# Whole native t0→4 actual matched signed record proxy
+
+Run 51997252262, artifact 17931546307 SHA256 73fff21ff912d4c30b3937296576640df78ba17498c6a7d8fbafea705f508060. All 2001/4001/2001 accepted rows, 601 true native second jets each. Original M0=Z0=1.8854242004458297. Reconstruct max over whole actual sampled history: 2.860896830897665 at t=1.852 (half). Legacy carried metadata 2.85192061216 was a lower underestimate; fluid fields themselves unaffected. Future continuation metadata must carry corrected matched history record. No physical resets.
+
+Half gate K_sample>1 3888 samples; 113 excluded at sample times. Sampled K gate exit [3.887,3.888]; endpoint K=.92429059654014. Since actual continuous M≥accepted M, K_sample≤1 excludes gate at that numerical sample (assuming exact moments; numerical here). K_sample>1 cannot prove actual gate. C actual prior owners absent, so I_rem remains unknown. Full-Ω sampled proxy ∫n=.95638142130009, ∫j=15.82045955019, L=.41698231730706, L−∫n=−.53939910399303 vs Φ0−Φ over2 minus ν∫j=−.53931278761907. Numerical quadrature defect8.6316e−5; coarse2.5725e−4. All sampled prefix margins ≤0. Neither gate proxy nor signed runs prove continuum accumulation control.
+
+Physical J2′ turns [3.733,3.734], J1′ [3.861,3.862], W_s [3.896,3.900] +→− following earlier −→+; WJ_s remains sampled positive after initial [1.46,1.48] turn. Whole sampled W positive/negative variations .072325227918/.101750352119, WJ .389321595380/.062629778241, K .356116941339/0. Keep normalization terms distinct from physical viscosity. No K_ss inferred.

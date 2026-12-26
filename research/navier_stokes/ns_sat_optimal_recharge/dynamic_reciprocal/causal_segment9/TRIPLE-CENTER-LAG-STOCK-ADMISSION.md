@@ -1,0 +1,1 @@
+Actual t1→2 accepted same-fluid rows only, exact signed K_V,K_Delta,K_c stock and derivative decomposition, event bracket endpoints and exact available centers only, sampled differences/discrete variation, orthogonal/base ellprime transfer cancellation and actual native derivative terms. No PDE rerun.

@@ -1,0 +1,1 @@
+Actual full three finished center own t3→4 trajectories, prior matched t3 and current terminal SHA, field H², actual Q/W/W_J, dense native tangent events, full protected/orthogonal/pressure/cost signed ledger and physical A′/Z′, J1′/J2′/K_s signs. No physical evolution.

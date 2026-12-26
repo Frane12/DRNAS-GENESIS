@@ -1,0 +1,1 @@
+Authorized sole continuation from actual matched verified own t3 arrays; same N32 dt/dt2, N48, t4 target existing CFL spectral/wall gates. Q,W,W_J,W_A, K1/K2 and physical A′/Z′, true protected F_A′ no-B′ split at native .004 tangent. No reset or repeated integration.
