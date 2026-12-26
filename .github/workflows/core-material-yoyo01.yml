@@ -1,0 +1,45 @@
+name: CORE MATERIAL-YOYO01
+on:
+  pull_request:
+    paths:
+      - 'research/material_yoyo01.py'
+      - '.github/workflows/core-material-yoyo01.yml'
+  push:
+    branches: ['research/three-clocks-spatial-yoyo-20261217']
+    paths: ['.github/workflows/core-material-yoyo01.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  material:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {n: 24, a: 0.5, nu: 0.07, fac: 1, t: 8, tag: weak24}
+          - {n: 24, a: 1, nu: 0.07, fac: 1, t: 8, tag: ref24}
+          - {n: 24, a: 2, nu: 0.07, fac: 1, t: 8, tag: strong24}
+          - {n: 32, a: 1, nu: 0.07, fac: 1, t: 8, tag: ref32}
+          - {n: 32, a: 2, nu: 0.07, fac: 1, t: 8, tag: strong32}
+          - {n: 48, a: 1, nu: 0.07, fac: 1, t: 8, tag: ref48}
+          - {n: 48, a: 2, nu: 0.07, fac: 1, t: 8, tag: strong48}
+          - {n: 32, a: 2, nu: 0.07, fac: 0.5, t: 8, tag: strong32dt}
+          - {n: 32, a: 1, nu: 0.035, fac: 1, t: 8, tag: lowvisc32}
+          - {n: 32, a: 1, nu: 0.14, fac: 1, t: 8, tag: highvisc32}
+    env:
+      OMP_NUM_THREADS: 1
+      OPENBLAS_NUM_THREADS: 1
+      MKL_NUM_THREADS: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy==1.26.4 scipy==1.13.1
+      - run: python research/material_yoyo01.py --N ${{ matrix.n }} --A ${{ matrix.a }} --nu ${{ matrix.nu }} --fac ${{ matrix.fac }} --T ${{ matrix.t }} --out result.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: material-yoyo-${{ matrix.tag }}
+          path: result.json

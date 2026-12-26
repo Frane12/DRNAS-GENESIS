@@ -1,0 +1,38 @@
+name: CORE NOSLIP-YOYO04 pair exchange
+on:
+  push:
+    branches: ['research/three-clocks-spatial-yoyo-20261217']
+    paths: ['.github/workflows/core-noslip-yoyo04.yml', 'research/noslip_yoyo04_pair_exchange.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {geom: sphere, h: 0.32, a: 0.4, dt: 0.005, t: 2, tag: sphere}
+          - {geom: torus, h: 0.32, a: 0.4, dt: 0.005, t: 2, tag: torus}
+          - {geom: sphere, h: 0.24, a: 0.4, dt: 0.005, t: 2, tag: sphere-fine}
+          - {geom: torus, h: 0.24, a: 0.4, dt: 0.005, t: 2, tag: torus-fine}
+          - {geom: torus, h: 0.32, a: 0.4, dt: 0.00025, t: 0.01, tag: initial-refine}
+          - {geom: torus, h: 0.32, a: 0.15, dt: 0.005, t: 2, tag: torus-weak}
+    env:
+      OMP_NUM_THREADS: 1
+      OPENBLAS_NUM_THREADS: 1
+      MKL_NUM_THREADS: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq libglu1-mesa
+      - run: python -m pip install numpy==1.26.4 scipy==1.13.1 scikit-fem==11.0.0 gmsh==4.13.1
+      - run: python research/noslip_yoyo04_pair_exchange.py --geometry ${{ matrix.geom }} --h ${{ matrix.h }} --A ${{ matrix.a }} --nu 0.07 --dt ${{ matrix.dt }} --T ${{ matrix.t }} --out result.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pair-exchange-${{ matrix.tag }}
+          path: result.json
