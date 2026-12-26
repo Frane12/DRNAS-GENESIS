@@ -1,0 +1,2 @@
+# Actual full-field replay comparison
+Run 51937439382 success, same archived original .05 N48 field vs actual replay saved .05 arrays. Original-dt Fourier coefficient L2 difference 3.04e-17, H1 weighted coefficient 8.55e-17, pair L2 7.98e-19 (not bitwise). Half-dt coefficient L2 1.63e-14, H1 6.09e-14, pair L2 1.04e-15. All are numerical retained-field differences, not continuum error bound. This verifies initial prefix replay agrees to roundoff with actual source field; no inference for untested later trajectory.
