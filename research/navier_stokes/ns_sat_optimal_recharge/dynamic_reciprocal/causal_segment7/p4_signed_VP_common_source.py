@@ -137,6 +137,7 @@ def inter(a,b):
  c=(max(a[0],b[0]),min(a[1],b[1]));assert c[0]<=c[1],(a,b);return c
 def load(name,path):return dec(json.loads(next(Path(path).rglob(name)).read_text()))
 gate=load("p4_tight_record_gate.json","gate");gr=load("p4_gram_delta_K_audit.json","gate");rat=load("p4_orthogonal_ratio_sharpen.json","ratio");com=load("p4_common_gram_numerator.json","common");orth=load("p4_energy_orthogonal_numerator.json","orth");chain=load("p4_interval_chain_1884.json","barrier")
+initial_cert=load("p4_initial_gram_certificate.json","initialcert");assert len(initial_cert["intervals"])==100
 checkpoint=json.loads(next(Path("checkpoint").rglob("*.checkpoint.json")).read_text());data=dec(checkpoint["accepted_state"]["segments"][0]["data"])
 assert len(gate["slabs"])==len(gr["slabs"])==len(rat["slabs"])==len(com["slabs"])==len(orth["slabs"])==len(chain["rows"])==1884
 assert data["mode"]=="full_no_spatial_truncation" and data["degree"]==4 and not any(data["tail_remainder_coeff"])
@@ -185,9 +186,9 @@ def psub(a,b):
 Gp=psub(pprod(mom[0],mom[2]),pprod(mom[1],mom[1]));Fp=psub(pprod(mom[0],mom[3]),pprod(mom[1],mom[2]));Qp=psub(pprod(Gp,GA),pprod(Fp,P));assert Qp[0]==F(243,16)
 # Bound u-v2(t) using actual whole-slab carried radii and exact known P4 higher coefficient remainder.
 totals={str(k):{"lo":F(0),"hi":F(0),"weighted_lo":F(0),"weighted_hi":F(0),"prior_weighted_lo":F(0),"prior_weighted_hi":F(0),"VP_only_weighted_cap":F(0)} for k in (F(1,2),F(1))}
-rows=[]
+rows=[];local_Mlo=local_Mhi=gate["Z0"]
 for q,r,rt,c,o,ch in zip(gate["slabs"],gr["slabs"],rat["slabs"],com["slabs"],orth["slabs"],chain["rows"]):
- assert (q["start"],q["end"])==(r["start"],r["end"])==(rt["start"],rt["end"])==(c["start"],c["end"])==(o["start"],o["end"])==(ch["start"],ch["end"])
+ assert (q["start"],q["end"])==(r["start"],r["end"])==(rt["start"],rt["end"])==(c["start"],c["end"])==(o["start"],o["end"])==(F(ch["start"]),F(ch["end"]))
  Ulo,Uhi=2*q["Elo"],2*q["Ehi"];Zl,Zh=q["Zlo"],q["Zhi"];Blo,Bhi=q["Blo"],q["Bhi"];Ml,Mh=q["Mlo"],q["Mhi"];Xl,Xh=Ml/gate["Z0"],Mh/gate["Z0"];dt=q["end"]-q["start"]
  # Signed P and GA from true field intervals, not a sampled trend.
  Pi=tuple(q["P"]);Gi=tuple(q["GA"])
@@ -197,7 +198,7 @@ for q,r,rt,c,o,ch in zip(gate["slabs"],gr["slabs"],rat["slabs"],com["slabs"],ort
  if q["segment"]==0:
   aa,bb=q["start"],q["end"]
   # Use actual within radii, not uniform full-segment H1 radius.
-  E,X,Y,W=ch["within_bounds"]
+  E,X,Y,W=map(F,ch["within_bounds"])
   K=2*chain["segment_proofs"][0]["Kv"]
   tail=[sum(data["M0l1"][j][n]*bb**n for n in (3,4)) for j in range(3)]
   tail.append(K*tail[2])
@@ -217,9 +218,22 @@ for q,r,rt,c,o,ch in zip(gate["slabs"],gr["slabs"],rat["slabs"],com["slabs"],ort
   Pi=inter(Pi,addiv(Pv,(-EP,EP)));Gi=inter(Gi,addiv(GAv,(-EGA,EGA)))
   local=dict(center_UZAB=Vm,center_P=Pv,center_GA=GAv,center_common_numerator=polyiv(Qp,aa,bb),radius=e,P_error=EP,GA_error=EGA,true_A=[Alo,Ahi])
  else:Alo,Ahi=r["A"]
- row=dict(start=q["start"],end=q["end"],segment=q["segment"],P=Pi,GA=Gi,local_polynomial=local,gates={})
+ # Stronger independent exact P4 degree4 signed numerator certificate on first100.
+ exactQ=None
+ if q["segment"]==0:
+  cert=initial_cert["intervals"][len(rows)];assert (F(cert["start"]),F(cert["end"]))==(q["start"],q["end"]) and cert["sign"]=="positive"
+  true=[(F(x[0])-F(d),F(x[1])+F(d)) for x,d in zip(cert["center_moments"],cert["delta_moments"])]
+  Ulo,Uhi=inter((Ulo,Uhi),true[0]);Zl,Zh=inter((Zl,Zh),true[1]);Alo,Ahi=inter((Alo,Ahi),true[2]);Blo,Bhi=inter((Blo,Bhi),true[3])
+  Pi=inter(Pi,(F(cert["center_P"][0])-F(cert["delta_P"]),F(cert["center_P"][1])+F(cert["delta_P"])))
+  Gi=inter(Gi,(F(cert["center_GA"][0])-F(cert["delta_GA"]),F(cert["center_GA"][1])+F(cert["delta_GA"])))
+  exactQ=tuple(F(x)/2 for x in cert["true_Gamma"]);assert exactQ[0]>0
+  local_Mlo=max(local_Mlo,Zl);local_Mhi=max(local_Mhi,Zh)
+  Ml=max(Ml,local_Mlo);Mh=min(Mh,local_Mhi);Xl,Xh=Ml/gate["Z0"],Mh/gate["Z0"]
+ row=dict(start=q["start"],end=q["end"],segment=q["segment"],P=Pi,GA=Gi,local_polynomial=local,actual_Gamma_Q=exactQ,actual_M=[Ml,Mh],gates={})
  for k in (F(1,2),F(1)):
   key=str(k);kr=rt["gates"][key];oo=o["gates"][key];omega=kr["Omega"];prior=tuple(oo["J_over_A"])
+  if Ulo*Alo/Mh**2>k:omega="active"
+  if Uhi*Ahi/Ml**2<=k:omega="inactive"
   if omega=="inactive":row["gates"][key]=dict(Omega=omega,J_over_A=(0,0));continue
   Al=max(Alo,(Zl**2+kr["Gram_conditional"])/Uhi,k*Ml**2/Uhi);Ah=Ahi
   Glo=max(kr["Gram_conditional"],Ulo*Al-Zh**2);Ghi=Uhi*Ah-Zl**2
@@ -243,6 +257,8 @@ for q,r,rt,c,o,ch in zip(gate["slabs"],gr["slabs"],rat["slabs"],com["slabs"],ort
   Sfull=div(subiv(Gi,mul(ell,Pi)),(Al,Ah))
   J=inter(inter(inter(prior,Svp),Sshared),Sfull)
   QI=inter(tuple(oo["Gram_numerator"]),mul(mul((Glo,Ghi),(Al,Ah)),J))
+  if exactQ is not None:
+   QI=inter(QI,exactQ);J=inter(J,div(QI,mul((Glo,Ghi),(Al,Ah))))
   row["gates"][key]=dict(Omega=omega,prior_J_over_A=prior,J_over_A=J,Gram_numerator=QI,VP_signed=VP,VP_cap=VPCap,C_N=CNA,VP_split=Svp,VP_shared=Sshared,F_full=Sfull,UV_over_G=C,sign="positive" if J[0]>0 else "negative" if J[1]<0 else "undecided")
   lo,hi=J;plo,phi=prior
   if omega!="active":lo=min(lo,F(0));hi=max(hi,F(0));plo=min(plo,F(0));phi=max(phi,F(0))
@@ -250,5 +266,5 @@ for q,r,rt,c,o,ch in zip(gate["slabs"],gr["slabs"],rat["slabs"],com["slabs"],ort
   T["lo"]+=dt*lo;T["hi"]+=dt*hi;T["weighted_lo"]+=dt*wt[0];T["weighted_hi"]+=dt*wt[1];T["prior_weighted_lo"]+=dt*pwt[0];T["prior_weighted_hi"]+=dt*pwt[1]
   T["VP_only_weighted_cap"]+=dt*VPCap/Xl
  rows.append(row)
-out=dict(scope="Exact signed separate VP, shared P and full F alternatives; degree2 initial center subpolynomial recovered from exact original data and certified higher coefficient remainder, no PDE evolution replay; periodic only",totals=totals,slabs=rows,initial_polynomial=dict(coeff_modes=[len(x[1]) for x in a],mom=mom,P=P,GA=GA,Gram_numerator=Qp),improved={str(k):sum(r["gates"][str(k)].get("prior_J_over_A")!=r["gates"][str(k)]["J_over_A"] for r in rows) for k in (F(1,2),F(1))},signs={str(k):{sg:sum(r["gates"][str(k)].get("sign")==sg for r in rows) for sg in ("negative","positive","undecided")} for k in (F(1,2),F(1))},sign_intervals={str(k):[[r["start"],r["end"],r["gates"][str(k)]["sign"]] for r in rows if r["gates"][str(k)].get("sign") in ("positive","negative")] for k in (F(1,2),F(1))})
+out=dict(scope="Exact signed separate VP, shared P and full F alternatives; degree2 initial center subpolynomial recovered from exact original data and certified higher coefficient remainder, no PDE evolution replay; periodic only",totals=totals,slabs=rows,initial_polynomial=dict(coeff_modes=[len(x[1]) for x in a],mom=mom,P=P,GA=GA,Gram_numerator=Qp),improved={str(k):sum(r["gates"][str(k)].get("prior_J_over_A")!=r["gates"][str(k)]["J_over_A"] for r in rows) for k in (F(1,2),F(1))},signs={str(k):{sg:sum(r["gates"][str(k)].get("sign")==sg for r in rows) for sg in ("negative","positive","undecided")} for k in (F(1,2),F(1))},K_active={str(k):sum(r["gates"][str(k)].get("Omega")=="active" for r in rows) for k in (F(1,2),F(1))},K_inactive={str(k):sum(r["gates"][str(k)].get("Omega")=="inactive" for r in rows) for k in (F(1,2),F(1))},positive_prefix_integral={str(k):{"unweighted_lo":sum((r["end"]-r["start"])*r["gates"][str(k)]["J_over_A"][0] for r in rows if r["segment"]==0 and r["gates"][str(k)]["Omega"]=="active"),"weighted_lo":sum((r["end"]-r["start"])*r["gates"][str(k)]["J_over_A"][0]*gate["Z0"]/r["actual_M"][1] for r in rows if r["segment"]==0 and r["gates"][str(k)]["Omega"]=="active"),"unweighted_hi":sum((r["end"]-r["start"])*r["gates"][str(k)]["J_over_A"][1] for r in rows if r["segment"]==0 and r["gates"][str(k)]["Omega"]!="inactive"),"weighted_hi":sum((r["end"]-r["start"])*r["gates"][str(k)]["J_over_A"][1]*gate["Z0"]/r["actual_M"][0] for r in rows if r["segment"]==0 and r["gates"][str(k)]["Omega"]!="inactive")} for k in (F(1,2),F(1))},sign_intervals={str(k):[[r["start"],r["end"],r["gates"][str(k)]["sign"]] for r in rows if r["gates"][str(k)].get("sign") in ("positive","negative")] for k in (F(1,2),F(1))})
 Path("p4_signed_VP_common_source.json").write_text(json.dumps(encode(out),indent=2));print("P4_SIGNED_VP_COMMON_SOURCE_SUMMARY",json.dumps(encode({k:v for k,v in out.items() if k not in ("slabs","initial_polynomial")})),flush=True)

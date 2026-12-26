@@ -51,6 +51,12 @@ jobs:
           name: resumed-p4-183-streamed-rational-center-and-ledger
           github-token: ${{ github.token }}
           path: checkpoint
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51954091053
+          name: p4-initial-gram-signed-certificate
+          github-token: ${{ github.token }}
+          path: initialcert
       - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/p4_signed_VP_common_source.py
       - uses: actions/upload-artifact@v4
         with:
