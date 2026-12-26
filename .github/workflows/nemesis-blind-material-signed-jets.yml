@@ -1,0 +1,43 @@
+name: Full signed material second and third jets on native blind fields
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/nemesis_blind_material_signed_jets.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - id: blind-GSH-02
+            state: initial
+          - id: blind-GSH-02
+            state: terminal
+          - id: blind-GSH-04
+            state: initial
+          - id: blind-GSH-04
+            state: terminal
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6 scipy==1.15.3
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51931893056
+          name: blind-gsh-${{ matrix.id }}-spatial
+          github-token: ${{ github.token }}
+          path: previous
+      - name: Material Fourier time polynomial and actual signed jets
+        run: OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/nemesis_blind_material_signed_jets.py --previous previous --id ${{ matrix.id }} --state ${{ matrix.state }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: material-jets-${{ matrix.id }}-${{ matrix.state }}
+          path: signed_material_jets.json
