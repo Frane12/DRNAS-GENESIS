@@ -1,0 +1,1 @@
+# Matched local t6 audit, original N48 history to t5 and local same-anchor N48 dt/2/N64 controls. No PDE rerun. W negative, WJ remains positive but its derivative changes sign during interval; full signed exact event brackets from actual native samples. Correct full-history M carries from t5 gate.
