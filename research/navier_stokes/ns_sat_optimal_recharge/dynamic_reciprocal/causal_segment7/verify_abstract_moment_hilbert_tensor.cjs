@@ -35,5 +35,7 @@ for(let k=1;k<=256;k++){
  ck(!lt(n,mul(Q(20,65536),pow(Z,2))));
  ck(!lt(sub(n,j),mul(kap,pow(Z,2))));
  ck(lt(zero,sub(GA,mul(add(m,div(mul(v,m),del)),P))));
+ let b_model=mul(Q(5),mul(add(one,v),kap)),b_fixed=sub(mul(Q(7),kap),mul(Q(4),mul(x,H)));
+ ck(!lt(neg(mul(Q(77,124),kap)),sub(b_model,b_fixed)));
 }
 console.log("ABSTRACT_MOMENT_HILBERT_TENSOR_EXACT",checks,"PASS (finite regressions; proof is analytic; not NS)");
