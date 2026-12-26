@@ -34,6 +34,18 @@ def ortho_diag(x,nu):
   ds=(Jp/(A*Z)-val*(Ap/A+Zp/Z))/Z
   d.update(Jprime_native=Jp,J_over_AZ_s_native=ds,orthogonal_logQ_clock_contribution_s_native=2*ds)
  return d
+def protected_diag(x,nu):
+ U,Z,A,B,P,GA=x["U"],x["Z"],x["A"],x["B"],x["P"],x["GA"];m=A/Z;c=Z/U;Delta=m-c;V=B/A-m;gamma=c/m;n=x["n"];j=x["j"];Zp=x["Zprime"];Ap=x["Aprime"];mu=Zp/Z
+ WJ=x["W"]+2*nu*(j-c)/Z;alt=2*n/Z-(5/3)*mu/Z;assert abs(WJ-alt)<1e-10
+ d=dict(W_J=WJ,W_J_from_net=alt,W_J_protected_adjustment=2*nu*(j-c)/Z)
+ if "Dprime_native" in x:
+  Up=-2*nu*Z;Bp=x["Bprime"];Pp=x["Pprime"];GAp=x["GAprime"];mp=(Ap-m*Zp)/Z;cp=(Zp-c*Up)/U;gp=gamma*(cp/c-mp/m)
+  np=GAp/A-GA*Ap/A**2-nu*(cp*(3-gamma)-c*gp);Vp=Bp/A-B*Ap/A**2-mp;dp=mp-cp;jp=Vp+2*Delta*dp/m-Delta**2*mp/m**2
+  terms=[2*np/Z**2,-(10/3)*(Pp-nu*Ap)/Z**3,-mu/Z*WJ,(5/3)*(mu/Z)**2];WJs=sum(terms)
+  alternate=x["W_s_native"]+2*nu*(jp-cp-mu*(j-c))/Z**2
+  assert abs(WJs-alternate)<1e-9*max(1.,abs(WJs))
+  d.update(W_J_s_native=WJs,W_J_s_signed_terms=terms,W_J_s_alternate=alternate,nprime_native=np,jprime_native=jp,cprime_native=cp)
+ return d
 prior=json.loads(next(Path("gate").rglob("triple_center_matched_post.json")).read_text());data={};summary={};fields={};frozen=None
 for tag in tags:
  root=Path("parents")/tag;d=json.loads(next(root.rglob("triple_center_next_history.json")).read_text());rr=d["rows"];pp=d["pressure"];nu=float(Fraction(d["freeze"]["nu"]))
@@ -44,13 +56,17 @@ for tag in tags:
  for k in ("E","Z","A","B","P","GA","Q","W"):
   if k!="W":assert rel(rr[0][k],prior["summary"][tag]["last"][k])<1e-9
   else:assert rel(rr[0][k],prior["summary"][tag]["last"]["log_Qprime"]/prior["summary"][tag]["last"]["Z"])<1e-9
- assert all(abs(x["t"]-1+i*d["dt"])<1e-13 for i,x in enumerate(rr))
+ assert all(abs(x["t"]-(1+i*d["dt"]))<1e-13 for i,x in enumerate(rr))
  M=max(v["Z"] for v in prior["data"][tag]["rows"])
  for x in rr:
   M=max(M,x["Z"]);x.update(qdiag(x,nu,M))
-  x.update(ortho_diag(x,nu))
+  x.update(ortho_diag(x,nu));x.update(protected_diag(x,nu))
   x["Q_positive"]=max(0.,x["log_Qprime"]);x["Q_negative"]=max(0.,-x["log_Qprime"])
  I={k:trap(rr,k) for k in ("Qdot","log_Qprime","Q_positive","Q_negative","D","DB","n","nu_j","n_minus_nuj","J_over_A","W","J_over_AZ","orthogonal_logQ_clock_contribution")}
+ I["W_J_ds"]=sum((b["s_energy_clock_sampled"]-a["s_energy_clock_sampled"])*(a["W_J"]+b["W_J"])/2 for a,b in zip(rr,rr[1:]))
+ I["protected_2nuJ_overZ_ds"]=sum((b["s_energy_clock_sampled"]-a["s_energy_clock_sampled"])*nu*(a["j"]/a["Z"]+b["j"]/b["Z"]) for a,b in zip(rr,rr[1:]))
+ I["log_UQ_endpoint"]=math.log(rr[-1]["U"]*rr[-1]["Q"]/(rr[0]["U"]*rr[0]["Q"]));I["W_J_identity_quadrature_gap"]=I["W_J_ds"]-I["protected_2nuJ_overZ_ds"]-I["log_UQ_endpoint"]
+ I["W_J_regeneration_positive_discrete"]=sum(max(0.,b["W_J"]-a["W_J"]) for a,b in zip(rr,rr[1:]));I["W_J_regeneration_negative_discrete"]=sum(max(0.,a["W_J"]-b["W_J"]) for a,b in zip(rr,rr[1:]))
  I["W_ds"]=sum((b["s_energy_clock_sampled"]-a["s_energy_clock_sampled"])*(a["W"]+b["W"])/2 for a,b in zip(rr,rr[1:]))
  I["W_J_over_AZ_ds"]=sum((b["s_energy_clock_sampled"]-a["s_energy_clock_sampled"])*(a["J_over_AZ"]+b["J_over_AZ"])/2 for a,b in zip(rr,rr[1:]))
  I["W_regeneration_positive_discrete"]=sum(max(0.,b["W"]-a["W"]) for a,b in zip(rr,rr[1:]));I["W_regeneration_negative_discrete"]=sum(max(0.,a["W"]-b["W"]) for a,b in zip(rr,rr[1:]))
@@ -68,8 +84,8 @@ for tag in tags:
   fields[tag]=z["u"].copy()
  g=Solver(d["n"]);N,_=g.nonlin(fields[tag]);N2=float(np.sum(abs(N)**2));x=rr[-1];phase=x["J"]/(math.sqrt(N2*x["Rnorm2"])) if N2*x["Rnorm2"]>0 else None
  pol=g.q**2-x["ell"]*g.q+x["pi"];Rf=pol*fields[tag];j_direct=float(np.sum((N.conj()*Rf).real));R2direct=float(np.sum(abs(Rf)**2));assert rel(j_direct,x["J"])<1e-8 and rel(R2direct,x["Rnorm2"])<1e-8
- native=[x for x in rr if "W_s_native" in x];event={k:changes(rr,k) for k in ("J_over_A","H_old","n_minus_nuj","D","DB","W","log_Qprime","r_minus_rstar")};event["W_s_true_native_samples"]=changes(native,"W_s_native");event["J_over_AZ_s_native_samples"]=changes(native,"J_over_AZ_s_native")
- summary[tag]=dict(n=d["n"],dt=d["dt"],steps=d["accepted_steps"],t=d["t"],terminal_sha=sha,source_sha=d["source_anchor_sha"],terminal_phase=dict(Nnorm2=N2,Rnorm2=R2direct,J_direct=j_direct,phase=phase),event_brackets=event,W_min_sample=min(rr,key=lambda v:v["W"])["t"],native_W_s_range=[min(x["W_s_native"] for x in native),max(x["W_s_native"] for x in native)],first=rr[0],last=rr[-1],integrals=I,signs={k:sign(rr,k) for k in ("D","DB","n","n_minus_nuj","J_over_A","log_Qprime","Qdot","W","r_minus_rstar","P")},pressure_integrals_sampled=pv,pressure_first=pp[0],pressure_last=pp[-1],pressure_samples=len(pp),pressure_P_net_max_abs=max(abs(x["pressure_P"]["net"]) for x in pp),pressure_GA_net_max_abs=max(abs(x["pressure_GA"]["net"]) for x in pp),max_poisson_relative=max(x["Poisson_relative"] for x in pp),max_projection_relative=max(x["retained_projection_relative"] for x in pp),max_generated_nonlinear_outside_cut=max(x["generated_nonlinear_outside_cut_fraction"] for x in pp),record_sampled_count=sum(x["record_mask_sampled"] for x in rr),actual_record_membership_unknown=len(rr))
+ native=[x for x in rr if "W_s_native" in x];event={k:changes(rr,k) for k in ("J_over_A","H_old","n_minus_nuj","D","DB","W","log_Qprime","r_minus_rstar")};event["W_s_true_native_samples"]=changes(native,"W_s_native");event["W_J_s_true_native_samples"]=changes(native,"W_J_s_native");event["J_over_AZ_s_native_samples"]=changes(native,"J_over_AZ_s_native")
+ summary[tag]=dict(n=d["n"],dt=d["dt"],steps=d["accepted_steps"],t=d["t"],terminal_sha=sha,source_sha=d["source_anchor_sha"],terminal_phase=dict(Nnorm2=N2,Rnorm2=R2direct,J_direct=j_direct,phase=phase),event_brackets=event,W_min_sample=min(rr,key=lambda v:v["W"])["t"],native_W_J_s_range=[min(x["W_J_s_native"] for x in native),max(x["W_J_s_native"] for x in native)],native_W_s_range=[min(x["W_s_native"] for x in native),max(x["W_s_native"] for x in native)],first=rr[0],last=rr[-1],integrals=I,signs={k:sign(rr,k) for k in ("D","DB","n","n_minus_nuj","J_over_A","log_Qprime","Qdot","W","W_J","r_minus_rstar","P")},pressure_integrals_sampled=pv,pressure_first=pp[0],pressure_last=pp[-1],pressure_samples=len(pp),pressure_P_net_max_abs=max(abs(x["pressure_P"]["net"]) for x in pp),pressure_GA_net_max_abs=max(abs(x["pressure_GA"]["net"]) for x in pp),max_poisson_relative=max(x["Poisson_relative"] for x in pp),max_projection_relative=max(x["retained_projection_relative"] for x in pp),max_generated_nonlinear_outside_cut=max(x["generated_nonlinear_outside_cut_fraction"] for x in pp),record_sampled_count=sum(x["record_mask_sampled"] for x in rr),actual_record_membership_unknown=len(rr))
  data[tag]=dict(rows=rr,pressure=pp)
 comp={}
 for tag,stride in (("N32-half",2),("N48-spatial",1)):
