@@ -1,0 +1,62 @@
+name: NEMESIS strongest adversarial axial native continuation
+on:
+  push:
+    branches:
+      - research/ns-nemesis-pair-joint-audit
+    paths:
+      - '.github/workflows/nemesis-strongest-axial-native-N160.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  evolve:
+    name: ${{ matrix.lane }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 130
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lane: primary-N160
+            dt: '0.000125'
+            n: 160
+          - lane: half-N160
+            dt: '0.0000625'
+            n: 160
+          - lane: spatial-N192
+            dt: '0.000125'
+            n: 192
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install 'numpy==2.3.5' 'scipy==1.17.0'
+      - uses: actions/download-artifact@v4
+        with:
+          name: axial-adversarial-spatial-half-N48
+          run-id: 51831667450
+          github-token: ${{ github.token }}
+          path: parent
+      - run: echo '282ca968bb7d1182460552c8855550d84217160e6f9b16fd62f95a849318a6d4  parent/t0.23462500_N128.npz' | sha256sum -c -
+      - name: Verify native field and actual material pair
+        run: |
+          python - <<'PY'
+          import hashlib,numpy as np
+          z=np.load('parent/t0.23462500_N128.npz')
+          assert hashlib.sha256(z['u'].tobytes()).hexdigest()=='0de235f7918d26fb66ee09b8ebfcd00ee2f4027766820fbe203ee52e3575da36'
+          assert hashlib.sha256(z['x'].tobytes()).hexdigest()=='b17d268df74b12648fb047ad17705f57fbae38eaac3524846809c518db30e301'
+          assert abs(float(z['t'])-.234625)<1e-12
+          print('VERIFIED_NATIVE_AND_MATERIAL_PAIR')
+          PY
+      - name: Actual same-history continuation through pressure reversal
+        run: OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/nemesis_axial_covariance_19.py --seed 0 --n ${{ matrix.n }} --dt ${{ matrix.dt }} --start-n ${{ matrix.n }} --max-n 192 --T 0.5 --obs-step 0.005 --seconds 6600 --workers 2 --out results --resume parent/t0.23462500_N128.npz --expected-sha 0de235f7918d26fb66ee09b8ebfcd00ee2f4027766820fbe203ee52e3575da36
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: strongest-axial-native-${{ matrix.lane }}
+          path: results/
+          retention-days: 30

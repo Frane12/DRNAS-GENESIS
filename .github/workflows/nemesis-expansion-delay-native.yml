@@ -1,0 +1,86 @@
+name: NEMESIS expanding native N224 N256 delayed-feedback continuation
+on:
+  push:
+    branches:
+      - research/ns-nemesis-expansion-delay-20261225
+    paths:
+      - '.github/workflows/nemesis-expansion-delay-native.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  evolve:
+    name: ${{ matrix.lane }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 130
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lane: primary-N224
+            dt: '0.000125'
+            n: 224
+            source: pressure-positive-native-primary-N160
+            archive: 5f9a80bf26abbcc972e22ee1be6fcdd4e0ed6ed48d0504cde504cd23c980f5cd
+            field: f7eec4a7a66668bf2a3eb517143f966357da081e92bb6211fd7c6612758717c4
+          - lane: half-N224
+            dt: '0.0000625'
+            n: 224
+            source: pressure-positive-native-half-N160
+            archive: 77ff4e1baa3eb4a1be878c7b75da2ad34870bb1777a3f093545566692ba8859b
+            field: 4d8265a08c888905caf5021a0224333dc780378e257e1c2ed92d69f4aa8bc4e7
+          - lane: spatial-N256
+            dt: '0.000125'
+            n: 256
+            source: pressure-positive-native-spatial-N192
+            archive: 3cd1a633c8084e550fff63c8d4b262e283bc7f2d754e4907afade46f72d8f2f7
+            field: 31435e091446154feb427241120a649ff724a2d30347deb3444266eee405d20d
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/
+      - name: Fetch frozen exact witness dependency tree
+        uses: actions/checkout@v4
+        with:
+          ref: e7c49ebe1087140413c0be3f928c13cfa5be01fb
+          path: legacy
+          sparse-checkout: |
+            research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install 'numpy==2.2.6' 'scipy==1.15.3'
+      - name: Compile and replay exact low-grid signed Hprime before continuation
+        run: |
+          python -m py_compile research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/nemesis_expansion_delay_native.py
+          PYTHONPATH="$PWD/legacy/research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/nemesis_expansion_delay_native.py --n 24 --dt 0.000125 --T 0 --max-n 24 --seconds 60 --workers 2 --out preflight
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ matrix.source }}
+          run-id: 51823706410
+          github-token: ${{ github.token }}
+          path: parent
+      - name: Validate exact immutable parent
+        env:
+          ARCHIVE_SHA: ${{ matrix.archive }}
+          FIELD_SHA: ${{ matrix.field }}
+        run: |
+          echo "$ARCHIVE_SHA  parent/t0.72625000_N192.npz" | sha256sum -c -
+          python - <<'PY'
+          import hashlib, os, numpy as np
+          z=np.load('parent/t0.72625000_N192.npz')
+          assert hashlib.sha256(z['u'].tobytes()).hexdigest()==os.environ['FIELD_SHA']
+          assert abs(float(z['t'])-.72625)<1e-12
+          assert int(z['n'])==192 and float(z['nu'])==1/46750
+          assert z['x'].shape==(2,3) and np.isfinite(z['x']).all()
+          print('VERIFIED_NATIVE_AND_MATERIAL_PAIR',hashlib.sha256(z['x'].tobytes()).hexdigest())
+          PY
+      - name: Continue same trajectory with all-stage resolution gates
+        run: PYTHONPATH="$PWD/legacy/research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/nemesis_expansion_delay_native.py --n ${{ matrix.n }} --dt ${{ matrix.dt }} --start-n ${{ matrix.n }} --max-n 256 --T 0.8 --obs-step 0.002 --seconds 6600 --workers 2 --out results --resume parent/t0.72625000_N192.npz --expected-sha ${{ matrix.field }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: expansion-delay-${{ matrix.lane }}
+          path: results/
+          retention-days: 30

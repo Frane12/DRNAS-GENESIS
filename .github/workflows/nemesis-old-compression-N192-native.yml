@@ -1,0 +1,74 @@
+name: NEMESIS old compression native N192 continuation
+on:
+  push:
+    branches:
+      - research/ns-nemesis-pair-joint-audit
+    paths:
+      - '.github/workflows/nemesis-old-compression-N192-native.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  evolve:
+    name: ${{ matrix.lane }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 130
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lane: primary-N192
+            dt: '0.000125'
+            n: 192
+            lane_id: 0
+            archive: 31b3bfc4353ccd09c0c0f6517fcbb59157ac212f4988c487f831acda1c2cf3e8
+            field: bfb97c5658657a902ab83e40c25cac4589462cfc4f84cf8279cae44c43ecfc25
+            pair: 73a9ac2c5dd8693cb23eed44fe78baf228116fad4044bf556a1c051347580efe
+          - lane: half-N192
+            dt: '0.0000625'
+            n: 192
+            lane_id: 1
+            archive: 6544f44831cc8209f3a4094180a7899aae50394134ee86f4791b1c44dadc31de
+            field: 5fb78a85a26d9dd431a682f2c2dc9c4b5a7ba4175fd9335c5387e901e9ee383e
+            pair: 028a3a841b6fb64c4b7ca3452ea9d70a9320e4cc69728fa1bf0e95dc2cbdb9fe
+          - lane: independent-N224
+            dt: '0.000125'
+            n: 224
+            lane_id: 0
+            archive: 31b3bfc4353ccd09c0c0f6517fcbb59157ac212f4988c487f831acda1c2cf3e8
+            field: bfb97c5658657a902ab83e40c25cac4589462cfc4f84cf8279cae44c43ecfc25
+            pair: 73a9ac2c5dd8693cb23eed44fe78baf228116fad4044bf556a1c051347580efe
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install 'numpy==2.3.5' 'scipy==1.17.0'
+      - uses: actions/download-artifact@v4
+        with:
+          name: NEMESIS-native-N160-continuation
+          run-id: 51815338787
+          github-token: ${{ github.token }}
+          path: parent
+      - run: echo '${{ matrix.archive }}  parent/native_N160_continuation/t0.67500000_n160_lane${{ matrix.lane_id }}_checkpoint.npz' | sha256sum -c -
+      - name: Verify native field and tracked pair
+        run: |
+          python - <<'PY'
+          import hashlib,numpy as np
+          z=np.load('parent/native_N160_continuation/t0.67500000_n160_lane${{ matrix.lane_id }}_checkpoint.npz')
+          assert hashlib.sha256(z['u'].tobytes()).hexdigest()=='${{ matrix.field }}'
+          assert hashlib.sha256(z['x'].tobytes()).hexdigest()=='${{ matrix.pair }}'
+          assert abs(float(z['t'])-.675)<1e-12
+          print('VERIFIED_NATIVE_AND_MATERIAL_PAIR')
+          PY
+      - name: Actual same-history continuation
+        run: OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/nemesis_old_compression_native_N192.py --n ${{ matrix.n }} --dt ${{ matrix.dt }} --start-n ${{ matrix.n }} --max-n 224 --T 0.75 --obs-step 0.005 --seconds 6600 --workers 2 --out results --resume parent/native_N160_continuation/t0.67500000_n160_lane${{ matrix.lane_id }}_checkpoint.npz --expected-sha ${{ matrix.field }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: old-compression-native-${{ matrix.lane }}
+          path: results/
+          retention-days: 30

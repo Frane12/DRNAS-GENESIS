@@ -1,0 +1,46 @@
+name: NEMESIS existing trace Hprime and causal delayed-action audit
+on:
+  push:
+    branches:
+      - research/ns-nemesis-expansion-delay-20261225
+    paths:
+      - '.github/workflows/nemesis-delayed-artifact-audit.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    name: audit-${{ matrix.run }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - run: 51833725638
+            pattern: axial-covariance-*
+          - run: 51832109799
+            pattern: axial-coupled-*
+          - run: 51831667450
+            pattern: axial-adversarial-*
+          - run: 51823706410
+            pattern: pressure-positive-native-*
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ${{ matrix.pattern }}
+          run-id: ${{ matrix.run }}
+          github-token: ${{ github.token }}
+          path: existing
+      - name: Audit already computed signed diagnostics only
+        run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/hprime_causal_artifact_audit.py existing
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: causal-audit-${{ matrix.run }}
+          path: hprime_artifact_audit.json
+          retention-days: 30
