@@ -1,0 +1,2 @@
+# Actual full temporal signed triads and weighted commutator
+Same own N48 t5–8 native saved fields, N64 t8 spatial control. Full padded nonaliased advection, native Leray projection; N_t from actual v=N−νLu. Edge J_ij' carries receiver, advector, donor, and normalization separately, antisymmetry and row closure against native derivative. Fixed λ bins; weighted P/GA derivative via full N_t and independently signed [L^s,A] derivative; nonlinear v and viscous v kept separate. No solver rerun, finite differences, missing field interpolation, or continuum claim.

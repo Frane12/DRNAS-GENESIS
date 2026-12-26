@@ -1,0 +1,52 @@
+name: Actual full native temporal shell triad and commutator derivatives
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/TEMPORAL-SHELL-EDGES-ADMISSION.md']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      max-parallel: 3
+      fail-fast: false
+      matrix:
+        include:
+          - {t: 5, tag: N48-spatial, run: 51997188345, id: 17930833328, artifact: 'triple-root-center-next-t5-N48-spatial', digest: 'sha256:5d1b5e2e368d2ada408b7f29af70a62ab52a10aea46385e6144acfe2b449e577', sha: d37bdf1d96fe59d5cd0876d06d0db5627160d4814ac7afb839b7ca90f99a6615}
+          - {t: 6, tag: N48-primary, run: 51997858606, id: 17931381573, artifact: 'triple-root-center-next-t6-N48-primary', digest: 'sha256:a247fa6c496a3b5df3d91f91fe5eeed2e1f46f9707436e0b2cb425bd5c46925d', sha: 73c3f4380d0aa2f59dca6f2d2269bb84b495efb2977f4d59e1481b4e5efa7e20}
+          - {t: 7, tag: N48-primary, run: 51999026142, id: 17931747356, artifact: 'triple-root-center-next-t7-N48-primary', digest: 'sha256:061208bfa991826f26e9495c8bb12f88ab6c0b1325d83d2cee04445b839e2026', sha: c80a5cfd3ae13d167a3ec56faf6f445502f8cf3347eede7184d94901bef6cf99}
+          - {t: 8, tag: N48-primary, run: 51999997580, id: 17932282208, artifact: 'triple-root-center-next-t8-N48-primary', digest: 'sha256:b75f6e404f9f340af4004153fde425e4e5f3533e6fad7ed47e8965c7cc69fd94', sha: 274a66360ff4b3156f0856b8beffdc0ebbfc0dd8adf92f775d3771c3f3a4c9d2}
+          - {t: 8, tag: N64-spatial, run: 51999997580, id: 17932108252, artifact: 'triple-root-center-next-t8-N64-spatial', digest: 'sha256:21b5e0ce1935f058e0c495c415fd8c1f84fa0d4c0fbb9816a119c849ada8314a', sha: 07dfdaebf090b6af95e33561d8dc44eb93c7513b36d801c2c4e66045d699a6c7}
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 scipy==1.17.0
+      - name: Pin actual matched native state
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json,subprocess,os
+          a=json.loads(subprocess.check_output(["gh","api",f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/artifacts/${{ matrix.id }}"]))
+          assert a["id"]==${{ matrix.id }} and a["name"]=="${{ matrix.artifact }}" and a["digest"]=="${{ matrix.digest }}" and a["workflow_run"]["id"]==${{ matrix.run }} and not a["expired"]
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ matrix.run }}
+          name: ${{ matrix.artifact }}
+          github-token: ${{ github.token }}
+          path: parent
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/temporal_shell_edges_actual.py --t ${{ matrix.t }} --tag ${{ matrix.tag }} --sha ${{ matrix.sha }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: temporal-shell-edges-t${{ matrix.t }}-${{ matrix.tag }}
+          path: temporal_shell_edges.json
