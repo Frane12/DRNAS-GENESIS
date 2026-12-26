@@ -1,0 +1,20 @@
+name: Exact degree4 signed center polynomials
+on:
+  push:
+    branches: [research/ns-actual-tangent-alignment-core-20261225]
+    paths: [.github/workflows/ns-degree4-center.yml]
+jobs:
+  signed-center:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          set -o pipefail
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/event_center_degree4.py | tee center4.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exact-degree4-center-polynomials
+          path: center4.log

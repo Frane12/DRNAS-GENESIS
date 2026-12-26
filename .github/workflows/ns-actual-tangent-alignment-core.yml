@@ -1,0 +1,37 @@
+name: Actual tangent alignment CORE and degree4 residual
+on:
+  push:
+    branches: [research/ns-actual-tangent-alignment-core-20261225]
+    paths: [.github/workflows/ns-actual-tangent-alignment-core.yml]
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: test -f /usr/include/openssl/evp.h && test -f /usr/include/boost/multiprecision/cpp_int.hpp || (sudo apt-get update && sudo apt-get install -y libssl-dev libboost-dev)
+      - run: bash runtime/core/build.sh
+      - run: |
+          set -o pipefail
+          mkdir -p tangent-artifacts
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/actual_tangent_alignment_core.py tangent-artifacts | tee tangent-artifacts/run.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: actual-tangent-alignment-core
+          path: tangent-artifacts/
+  residual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          set -o pipefail
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/event_residual_degree4.py | tee degree4.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exact-degree4-residual
+          path: degree4.log
