@@ -1,0 +1,11 @@
+# Matched signed own-history .08665→.08675
+
+Physical [run 51982621325](https://github.com/Frane12/DRNAS-GENESIS/actions/runs/51982621325), read-only matched [run 51985849608](https://github.com/Frane12/DRNAS-GENESIS/actions/runs/51985849608) SUCCESS. Output artifact 17926228042 SHA256 sha256:f64890476fab4548a521e25ca135b4a34355ea2a584c4b665e3454ccc49cf4ba. Pin three actual input artifacts, verified source own field lineage to prior matched .08665 and each stored checkpoint SHA. Full H² relative time 1.8441329698576736e-14, spatial 9.363593750456915e-8 (common 1.544906002604909e-8, extra 9.235266827044638e-8). Actual same-time scalar E/Z/D/H <=2.17e-15. Direct terminal Fourier U/Z/A/B/C4 agree within 2.34e-16.
+
+| path | rows | r start | r end | r' end secant | n end | JE/A end | n−νJE/A end | J/(AX) integral |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| N384-primary | 6 | 0.15093356800773533 | 0.1510566701422184 | 1.2326367365738222 | 33.89816893117406 | 455.68882972335757 | 33.89816437428576 | -0.00017403652310591714 |
+| N384-half | 11 | 0.15093356800773566 | 0.1510566701422188 | 1.2328378691699788 | 33.898168931174055 | 455.68882972335797 | 33.898164374285756 | -0.00017403652247464794 |
+| N448-spatial | 6 | 0.1509335680077291 | 0.15105667014221935 | 1.2326367366640278 | 33.898168931177054 | 455.6888297234017 | 33.898164374288754 | -0.00017403652310592725 |
+
+All Γ,J<0 but P,ellP,GA,net,n,n−νJE/A,AV′,(ZΔ²)′ and JE′ >0. P<=0 mask empty. Actual common identity n−νJE/A=GA/A−ν(B/A+c), n=GA/A−νc(3−γ), γ=c/m. Both gradient channels positive, actual n much larger than true cost. Primary JE/A=349.25407392914514+106.43475579421246=455.68882972335757, νJE/A4.556888297233576e-6. Actual dense r'' finite difference ranges (not native exact derivative): N384-primary [40.27924552118142,40.59602595855193]; N384-half [40.226520063933904,40.64889768818779]; N448-spatial [40.27924503545885,40.596022558493914]. Prior native exact polynomial tangent at .08665 r′1.2289950641, r″40.7017903607. No physical mandatory reversal or uniform closure. All weighted integrals only sampled historical M lower, K sample upper; true continuous R3 proof not claimed. Physical next .08675→.08685 uses same own unchanged SHA, 5/10/5, ν/tail/CFL/RAM gates.

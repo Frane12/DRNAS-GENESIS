@@ -1,0 +1,1 @@
+Verified prior matched terminal audit 51985849608, exact own fields pinned, independent 5/10/5 steps to .08685, same ν, CFL, spectral and resource gates. No duplicate integration or reset.
