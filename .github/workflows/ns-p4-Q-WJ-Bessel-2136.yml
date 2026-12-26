@@ -1,0 +1,78 @@
+name: P4 certified Q W WJ and Bessel actual record source gate all 2136
+on:
+  push:
+    branches: [research/ns-highorder-h1-exact-20261225]
+    paths: ['.github/workflows/ns-p4-Q-WJ-Bessel-2136.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch all original SHA-pinned rational proof rows and prior Q/W/WJ
+        run: |
+          set -euo pipefail
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17918287735/zip" -o old.zip
+          echo "020e9249c96ffc8bb143e815bc75b6493f42130cab16290106ce2c9ef6e1ad18  old.zip" | sha256sum -c
+          unzip -q old.zip -d old
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17925951413/zip" -o mid.zip
+          echo "31880710ad8c6a0ddcaed20fd25cc7ddc06755ae8537924aa1db2d6dc4f680ef  mid.zip" | sha256sum -c
+          unzip -q mid.zip -d mid
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17926034082/zip" -o prev.zip
+          echo "202494e9b4441d96fee7563cbd0f8542c32afdff11190ea92ff3ff78f1e3f867  prev.zip" | sha256sum -c
+          unzip -q prev.zip -d prev
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17928381723/zip" -o latest.zip
+          echo "81fe27c5804fa5f310593742e5d98a26a352656012ce66d80f94776a91d7fc4a  latest.zip" | sha256sum -c
+          unzip -q latest.zip -d latest
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17930546104/zip" -o fresh.zip
+          echo "7b9757d4d2f5d32ab2813770977e1af69e070881d40e70ade85684d398f380e3  fresh.zip" | sha256sum -c
+          unzip -q fresh.zip -d fresh
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17931980750/zip" -o newest.zip
+          echo "6dfc7acb77859fe14099fafafb6f4fa4546635d166959a66dc5f1b5f1d1b46c8  newest.zip" | sha256sum -c
+          unzip -q newest.zip -d newest
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17931884648/zip" -o last.zip
+          echo "5c328fc91124594addc8f55eb639d8b458215d7da373e03cd0e8cdfa762a5b59  last.zip" | sha256sum -c
+          unzip -q last.zip -d last
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17935053073/zip" -o final9.zip
+          echo "f92a7aa40200f44de7ae5a78f7de3953f0172929be028d4844844fc28a96a888  final9.zip" | sha256sum -c
+          unzip -q final9.zip -d final9
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17939062037/zip" -o chain.zip
+          echo "67e176466dd25c2185122e8b6af32ed81990f574de43aabfb2d47ae72c483183  chain.zip" | sha256sum -c
+          unzip -q chain.zip -d oldappend
+          mkdir chain next9
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17942753235/zip" -o prior2127.zip
+          echo "5043ab3cc83122c274eb88e63f4449a7ccc120039f6c1b448a2273912347e0d8  prior2127.zip" | sha256sum -c
+          unzip -q prior2127.zip -d priorchain
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17942240712/zip" -o state.zip
+          echo "8adf0dfa8b489c5dc3e44c7b232bb79248bb6ada867b9ef6d25b2db68d940362  state.zip" | sha256sum -c
+          unzip -q state.zip -d state
+      - name: Extend exact entire inherited chain and nine fresh stored signed source intervals
+        run: |
+          set -euo pipefail
+          p=$(find state -name '*.checkpoint.json' -print -quit)
+          b=$(find priorchain -name 'p4_moment_barriers_52.json' -print -quit)
+          c=$(find priorchain -name 'p4_interval_chain_2127.json' -print -quit)
+          a=$(find priorchain -name 'p4_dynamic_h23_affine_2127.json' -print -quit)
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/p4_correlated_moment_barriers_signed_53.py "$p" chain/p4_moment_barriers_53.json "$b"
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/p4_interval_dependency_chain_2136.py "$p" chain/p4_moment_barriers_53.json chain/p4_interval_chain_2136.json "$c"
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/p4_dynamic_h23_affine_barriers_2136.py "$p" chain/p4_interval_chain_2136.json chain/p4_dynamic_h23_affine_2136.json "$a"
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/p4_new9_2136_stored_moment_signed_certificate.py "$p" chain/p4_interval_chain_2136.json chain/p4_dynamic_h23_affine_2136.json chain/p4_new9_2136_stored_signed.json chain/p4_new9_2136_stored_signed_compact.json
+      - name: Append exact signed source and common weighted N5 nine fresh intervals
+        run: |
+          set -euo pipefail
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/p4_signed_append2136.py
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/p4_full_weighted_triad_N5_2136.py
+          mv p4_signed_append2136.json p4_full_weighted_triad_N5_2136.json next9/
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/p4_Q_A_over_Z5third_2136.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p4-Q-WJ-Bessel-2136
+          path: |
+            chain/*.json
+            next9/*.json
+            p4_Q_A_over_Z5third_2136.json
