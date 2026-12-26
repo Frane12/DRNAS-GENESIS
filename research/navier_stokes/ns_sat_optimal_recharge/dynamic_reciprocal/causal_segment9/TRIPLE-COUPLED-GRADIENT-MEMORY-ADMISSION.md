@@ -1,0 +1,1 @@
+Actual full dense matched center t0→3 own histories, each row physical A′,Z′,J1′,J2′ and signed sampled variation W,W_J,K; exact Q/A growth decomposition; second derivatives only genuine native tangent, W_A and W_s split, protected F_A′ no B′ expression, K_s signed numerator/denominator/energy normalization. No K_ss secants, no PDE.
