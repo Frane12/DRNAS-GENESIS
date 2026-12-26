@@ -35,60 +35,12 @@ jobs:
           path: chain
       - uses: actions/download-artifact@v4
         with:
-          run-id: 51954461812
-          name: p4-three-center-gram-signed-certificate
+          run-id: 51963634702
+          name: p4-full1884-noc4-refined
           github-token: ${{ github.token }}
-          path: certs/three
-      - uses: actions/download-artifact@v4
-        with:
-          run-id: 51954976494
-          name: p4-signed-gram-chunk-3
-          github-token: ${{ github.token }}
-          path: certs/early
-      - uses: actions/download-artifact@v4
-        with:
-          run-id: 51954976494
-          name: p4-signed-gram-chunk-16
-          github-token: ${{ github.token }}
-          path: certs/middle
-      - uses: actions/download-artifact@v4
-        with:
-          run-id: 51959015233
-          name: p4-signed-gram-chunk-21
-          github-token: ${{ github.token }}
-          path: certs/gap21
-      - uses: actions/download-artifact@v4
-        with:
-          run-id: 51957611616
-          name: p4-signed-gram-chunk-22
-          github-token: ${{ github.token }}
-          path: certs/late22
-      - uses: actions/download-artifact@v4
-        with:
-          run-id: 51957611616
-          name: p4-signed-gram-chunk-26
-          github-token: ${{ github.token }}
-          path: certs/late26
-      - uses: actions/download-artifact@v4
-        with:
-          run-id: 51957611616
-          name: p4-signed-gram-chunk-29
-          github-token: ${{ github.token }}
-          path: certs/late29
-      - uses: actions/download-artifact@v4
-        with:
-          run-id: 51961695971
-          name: p4-signed-gram-chunk-28
-          github-token: ${{ github.token }}
-          path: certs/gap28
-      - uses: actions/download-artifact@v4
-        with:
-          run-id: 51961695971
-          name: p4-signed-gram-chunk-31
-          github-token: ${{ github.token }}
-          path: certs/gap31
+          path: certs/refined
       - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/p4_signed_chunk_reducer.py
       - uses: actions/upload-artifact@v4
         with:
-          name: P4-signed-ranked-reducer-full1884
+          name: P4-signed-ranked-reducer-noc4-full1884
           path: p4_signed_chunk_reducer.json

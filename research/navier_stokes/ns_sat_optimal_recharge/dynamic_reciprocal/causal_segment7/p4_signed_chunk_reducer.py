@@ -200,3 +200,5 @@ Path("p4_signed_chunk_reducer.json").write_text(json.dumps(enc(out),indent=2));s
 # Admission: actual partial accepted segments26,27 and29,30; missing28,31 not claimed.
 
 # Final full1884 admission: actual gap28 and31 accepted exact.
+
+# Reuse full disjoint 1884 no-C4/affine refined artifact, itself exact intersection with all nine original chunks.
