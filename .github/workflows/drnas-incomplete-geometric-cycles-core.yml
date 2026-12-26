@@ -1,0 +1,29 @@
+name: DRNAS CORE unfinished geometric compression endpoint audit
+on:
+  push:
+    branches: [research/ns-incomplete-geometric-cycles-core-20261225]
+    paths: ['.github/workflows/drnas-incomplete-geometric-cycles-core.yml']
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: test -f /usr/include/openssl/evp.h && test -f /usr/include/boost/multiprecision/cpp_int.hpp || (sudo apt-get update && sudo apt-get install -y libssl-dev libboost-dev)
+      - name: Build native DRNAS CORE and checker
+        run: |
+          bash runtime/core/build.sh
+          sha256sum runtime/core/core.cpp runtime/core/run.py runtime/core/verify.py runtime/core/bin/drnas-core
+      - name: Exact rational incomplete compression stopping prefixes
+        run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/incomplete_geometric_cycles_core.py --out incomplete_geometric_results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: drnas-core-incomplete-geometric-cycles
+          path: incomplete_geometric_results/
+          if-no-files-found: warn
+          retention-days: 30
