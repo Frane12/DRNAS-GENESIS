@@ -1,0 +1,33 @@
+name: DRNAS CAPTURE18
+on:
+  push:
+    branches: ['drnas/capture01']
+    paths:
+      - 'research/navier_stokes/teorija_polja/capture18/**'
+      - '.github/workflows/drnas-capture18.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  low_ratio:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5
+      - name: Exact low-ratio initial data and cumulative recovery
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 50280224687 --pattern 'capture12-*' --dir replay
+          python research/navier_stokes/teorija_polja/capture18/low_ratio.py replay
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capture18-low-ratio
+          path: |
+            replay/**/low_ratio.json
+            replay/low_ratio_summary.json

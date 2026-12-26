@@ -1,0 +1,44 @@
+name: DRNAS CAPTURE10
+on:
+  push:
+    branches: ['drnas/capture01']
+    paths:
+      - 'research/navier_stokes/teorija_polja/capture10/**'
+      - '.github/workflows/drnas-capture10.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {case: beltrami, n: 16, nu: 0.02, dt: 0.01, T: 0.2, sample: 0.02, seed: 17, id: beltrami}
+          - {case: recovery, n: 24, nu: 0.02, dt: 0.005, T: 1, sample: 0.01, seed: 4, id: recovery4}
+          - {case: tg, n: 32, nu: 0.005, dt: 0.005, T: 5, sample: 0.025, seed: 17, id: tg32-ref}
+          - {case: tg, n: 48, nu: 0.005, dt: 0.005, T: 5, sample: 0.025, seed: 17, id: tg48-ref}
+          - {case: tg, n: 32, nu: 0.00125, dt: 0.0025, T: 5, sample: 0.025, seed: 17, id: tg32-stress}
+          - {case: tg, n: 48, nu: 0.00125, dt: 0.0025, T: 5, sample: 0.025, seed: 17, id: tg48-stress}
+          - {case: tg, n: 64, nu: 0.0025, dt: 0.0025, T: 4, sample: 0.05, seed: 17, id: tg64}
+          - {case: tg, n: 48, nu: 0.0025, dt: 0.0025, T: 4, sample: 0.05, seed: 17, id: tg48-match64}
+          - {case: random, n: 32, nu: 0.005, dt: 0.005, T: 2, sample: 0.025, seed: 91, id: random32}
+          - {case: random, n: 48, nu: 0.005, dt: 0.0025, T: 2, sample: 0.025, seed: 91, id: random48}
+          - {case: mixed, n: 48, nu: 0.0025, dt: 0.0025, T: 4, sample: 0.025, seed: 17, id: mixed48}
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5
+      - run: python research/navier_stokes/teorija_polja/capture10/audit.py --case ${{ matrix.case }} --n ${{ matrix.n }} --nu ${{ matrix.nu }} --dt ${{ matrix.dt }} --T ${{ matrix.T }} --sample ${{ matrix.sample }} --seed ${{ matrix.seed }} --out capture-out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capture10-${{ matrix.id }}
+          path: capture-out/

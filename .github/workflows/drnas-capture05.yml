@@ -1,0 +1,72 @@
+name: DRNAS CAPTURE05
+on:
+  push:
+    branches: ['drnas/capture01']
+    paths:
+      - 'research/navier_stokes/teorija_polja/capture05/**'
+      - '.github/workflows/drnas-capture05.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {case: beltrami, n: 16, nu: 0.02, dt: 0.01, T: 0.2, seed: 17, id: beltrami}
+          - {case: shear, n: 16, nu: 0.02, dt: 0.01, T: 1, seed: 17, id: shear}
+          - {case: recovery, n: 24, nu: 0.02, dt: 0.005, T: 1, seed: 4, id: recovery4}
+          - {case: recovery, n: 32, nu: 0.02, dt: 0.0025, T: 1, seed: 8, id: recovery8}
+          - {case: recovery, n: 48, nu: 0.02, dt: 0.00125, T: 1, seed: 12, id: recovery12}
+          - {case: tg, n: 32, nu: 0.02, dt: 0.01, T: 4, seed: 17, id: tg32}
+          - {case: tg, n: 48, nu: 0.02, dt: 0.01, T: 4, seed: 17, id: tg48}
+          - {case: tg, n: 32, nu: 0.01, dt: 0.01, T: 5, seed: 17, id: tg32-lownu}
+          - {case: tg, n: 48, nu: 0.005, dt: 0.005, T: 5, seed: 17, id: tg48-adverse}
+          - {case: random, n: 32, nu: 0.01, dt: 0.005, T: 2, seed: 23, id: random23}
+          - {case: random, n: 48, nu: 0.005, dt: 0.0025, T: 2, seed: 91, id: random91}
+          - {case: mixed, n: 48, nu: 0.01, dt: 0.005, T: 3, seed: 17, id: mixed48}
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5
+      - run: python research/navier_stokes/teorija_polja/capture05/capture.py --case ${{ matrix.case }} --n ${{ matrix.n }} --nu ${{ matrix.nu }} --dt ${{ matrix.dt }} --T ${{ matrix.T }} --seed ${{ matrix.seed }} --out capture-out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capture05-${{ matrix.id }}
+          path: capture-out/
+  exact_recovery:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Rational initial invariants and recovery dose coefficient
+        run: |
+          python - <<'PY'
+          from fractions import Fraction as F
+          import json
+          nu=F(1,50)
+          old=None
+          for n in (16,256,4096,65536,1048576):
+              z=F(3,4)+F(1,4*n**3)
+              d=2*nu+nu/(2*n)
+              p=F(1,4); pd=F(5,16)-nu
+              dd=3*nu/2-6*nu**2-nu**2*n
+              h=(p-d)/(2*z*z)
+              g=(pd-dd)/(2*z**3)
+              u=pd/(2*z**3)
+              j=p/(2*z*z); w=d/(2*z*z)
+              assert h==j-w and h>0 and u<F(1,2)
+              if old is not None: assert g>old
+              old=g
+              print(json.dumps(dict(N=n,H=float(h),G=float(g),U=float(u),J=float(j),W=float(w),dose_coefficient=float(nu/(4*n)))))
+          PY

@@ -1,0 +1,45 @@
+name: DRNAS CAPTURE04
+on:
+  push:
+    branches: ['drnas/capture01']
+    paths:
+      - 'research/navier_stokes/teorija_polja/capture04/**'
+      - '.github/workflows/drnas-capture04.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {case: beltrami, n: 16, nu: 0.02, dt: 0.01, T: 0.2, seed: 17, id: beltrami}
+          - {case: shear, n: 16, nu: 0.02, dt: 0.01, T: 1, seed: 17, id: shear}
+          - {case: tg, n: 32, nu: 0.04, dt: 0.01, T: 5, seed: 17, id: tg32-highnu}
+          - {case: tg, n: 32, nu: 0.02, dt: 0.01, T: 4, seed: 17, id: tg32-ref}
+          - {case: tg, n: 48, nu: 0.02, dt: 0.01, T: 4, seed: 17, id: tg48-ref}
+          - {case: tg, n: 32, nu: 0.01, dt: 0.01, T: 5, seed: 17, id: tg32-lownu}
+          - {case: tg, n: 48, nu: 0.01, dt: 0.005, T: 5, seed: 17, id: tg48-lownu}
+          - {case: tg, n: 48, nu: 0.005, dt: 0.005, T: 5, seed: 17, id: tg48-adverse}
+          - {case: random, n: 32, nu: 0.01, dt: 0.005, T: 2, seed: 23, id: random23}
+          - {case: random, n: 32, nu: 0.005, dt: 0.005, T: 2, seed: 91, id: random91}
+          - {case: random, n: 48, nu: 0.005, dt: 0.0025, T: 2, seed: 91, id: random91-refine}
+          - {case: mixed, n: 48, nu: 0.01, dt: 0.005, T: 3, seed: 17, id: mixed48}
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5
+      - run: python research/navier_stokes/teorija_polja/capture04/capture.py --case ${{ matrix.case }} --n ${{ matrix.n }} --nu ${{ matrix.nu }} --dt ${{ matrix.dt }} --T ${{ matrix.T }} --seed ${{ matrix.seed }} --out capture-out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capture04-${{ matrix.id }}
+          path: capture-out/
