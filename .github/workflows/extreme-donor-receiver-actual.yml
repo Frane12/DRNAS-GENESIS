@@ -1,0 +1,50 @@
+name: Actual extreme donor receiver antisymmetric shell edges
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/EXTREME-DONOR-RECEIVER-ADMISSION.md']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 scipy==1.17.0
+      - name: Pin actual native checkpoint and full nonlinear band audit archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json,subprocess,os
+          xs=[[17930887327,"extreme-08695-next-N384-primary","sha256:6c68ff73dbc9ad75104cfc92278b74454f846358aaf67ab62215ad41a11b9751",51994307500],[17932665788,"actual-extreme-band-duhamel","sha256:bef452ef6dc87dd6753d58b446f183abcd5d544a778679e04add1ab7d9cc0e08",51999610073]]
+          for i,n,d,r in xs:
+              a=json.loads(subprocess.check_output(["gh","api",f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/artifacts/{i}"]))
+              assert a["id"]==i and a["name"]==n and a["digest"]==d and a["workflow_run"]["id"]==r and not a["expired"]
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51994307500
+          name: extreme-08695-next-N384-primary
+          github-token: ${{ github.token }}
+          path: parent
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51999610073
+          name: actual-extreme-band-duhamel
+          github-token: ${{ github.token }}
+          path: duhamel
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/extreme_donor_receiver_actual.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: actual-extreme-donor-receiver
+          path: extreme_donor_receiver.json
