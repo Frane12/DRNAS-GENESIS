@@ -1,0 +1,46 @@
+# Uniform full traceless receiving PRESSURE closure by exact rotational Hessian cancellation
+25 Dec 2026. **The entire remaining matched traceless pressure receiving component is uniformly bounded in signed time-prefix action, through all scales.** This is pressure alone in the original full homogeneous speed-map ledger. It does NOT remove the scalar pressure mean, other pressure masks, geometry or viscosity. No D3 debit.
+
+## 1. Exact full-radius pressure cancellation
+Use h(u)=|u|u, Dh(u) symmetric, Dh(u)u=2h(u), from the original full-h master. Let g=∇p be the actual full Poisson pressure gradient, div u=0. The traceless angular matrix K_T(y)=|y|^-3(3nnᵀ−I) is the ordinary Hessian of 1/|y| off zero. Its distributional PV extension satisfies
+PV K_T= Hess(1/|y|)+(4π/3)I δ_0.
+Indeed integrate over the complement of a ball and integrate by parts twice: the surviving spherical derivative boundary is −(4π/3)I φ(0) for Hess, since ∫ n_i n_j=(4π/3)δ_ij; all higher-order test-function remainders vanish. Thus with Fourier derivative i k and fundamental Newton kernel convention, its Fourier multiplier is 4π(I/3−P_L(k)), P_L=kkᵀ/|k|². The full increment multiplier is its negative, M_∞=4π(P_L−I/3), because the angular mean of K_T on every radius is zero. This last assertion is interpreted by radial truncation and the PV distribution, not an absolute integral at infinity. k=0 irrelevant on R³.
+
+On the exact original homogeneous pressure pairing (ignoring its fixed common outside coefficient only in notation)
+P(M,g)=−Re[⟨Dh(u)g,M u⟩+⟨h(u),M g⟩],
+solenoidality yields M_∞u=−(4π/3)u and gradient pressure M_∞g=(8π/3)g. Therefore
+P(M_∞,g)= (4π/3)⟨g,Dh(u)u⟩−(8π/3)⟨h,g⟩=0,
+exactly at each smooth time, before any estimates. This is a pressure-only cancellation; it uses g longitudinal and u transverse, and does NOT differentiate a solenoidality identity with only the pressure force. It does not claim that pressure vanishes in Y', or spend any portion of Y' or D3. A different nonhomogeneous speed map does not automatically satisfy this identity; no such remainder is claimed.
+
+## 2. Original radial cutoff and smooth outer receiving kernel
+The original current pair kernel has fixed radial χ=sum_j χ_j, smooth compact cutoff equal one near zero, on the full finite-annular partition in COUPLED-RESIDUAL-HISTORY-TELESCOPE-CURRENT-LEDGER.md and FULL-ENERGY-CHAIN-CRITICAL-ANGULAR-BRIDGE.md. No modification of these χ_j. The total χ-traceless multiplier M_χ is exactly the sum of original full traceless increment multipliers. On finite smooth strips interchange shell sum and pressure pairings using increments (two factors of small pair radius in the inner region and finite smooth-strip field norms), or take finite truncations and pass to the distributional limit. The resulting signed identity is
+M_χ=M_∞−T_tail, T_tail convolution with −(1−χ)K_T.
+For the tail, angular mean remains zero, so the increment multiplier is precisely this convolution (distributionally); no unbounded constant term. The tail kernel is smooth away from the deleted origin, real symmetric even, in L², L∞, with spatial derivatives of all nonnegative integer orders in both spaces; at infinity order m decays O(r^-3-m). It need NOT be L1. It is also L² bounded as a multiplier (M∞−Mχ); Mχ bounded by angular cancellation and radial smooth cutoff, or use M∞ plus a smooth far kernel Fourier bounded by radial oscillatory integration. For the argument only convolutions with h L1 and u,g L2 and the cited derivative norms are needed, not any Lp projector claim.
+
+By linearity and the exact full-radius cancellation,
+P(M_χ,g)=−P(T_tail,g).
+The remaining tail RECEIVING kernel is fixed in radius and time, unlike the pressure SOURCE far/near split. Its signed prefix action is uniformly bounded by actual NS transport and diffusion, as follows.
+
+Let F=⟨h,T_tail u⟩. The fixed smoothing tail kernel gives |F|≤C_χ E^(3/2), with no Y or amplitude assumption. Exact full NS evolution gives
+F'=P(T_tail,g)+⟨h,u·∇T_tail u⟩+⟨∇T_tail h,u⊗u⟩+ν[2⟨h,ΔT_tail u⟩−⟨Q_h,T_tail u⟩],
+Q_h=Σ D²h(u)[∂_i u,∂_i u].
+This follows from div u=0, self-adjoint fixed tail kernel, and Dh Δu=Δh−Q_h (bounded weak D²h, same regularization as original note). Fixed kernel derivative L² and L∞ estimates justify all integrations by parts on smooth finite-energy strips by approximation. In particular
+|C|≤C_χ(E^(5/4)Z^(3/4)+E²),
+|V|≤C_χ ν(E^(3/2)+√E Z).
+For transport use ||∇T_tail u||∞≤C√E, ||∇T_tail h||∞≤C E, ||u||₃³≤C E^(3/4)Z^(3/4). For diffusion use ||ΔT_tail u||∞≤C√E, ||Q_h||₁≤C Z. This compensating diffusion comes only from the actual tail stock and is bounded by the energy clock; no subtraction from critical D3. Therefore
+sup_{t<T}|∫₀ᵗ P(M_χ,g) ds|≤C_{χ,T,E0,ν}
+using ∫ Z≤E0/ν and ∫Z^(3/4)≤T^(1/4)(E0/ν)^(3/4).
+
+## 3. Exact current exterior allocation, including actual projections
+The original outside-current-micro selector is ζ_j=1−θ_j with θ_j=θ(R_j/(r0 Q^-2)), fixed smooth nonincreasing θ supported up to 16. The exact exterior traceless full-input sum is
+Σ_j ζ_j P(M_j,g)=P(M_χ,g)−Σ_j θ_j P(M_j,g).
+On the small selector support, R_j≤C Q^-2. The already proved full current pressure bound of PRESSURE-VISCOSITY-COMPRESSION-RADIAL-LEDGER.md §2 applies also to the traceless kernel alone by its norm, with integrand bound C r^-3[w|d||δg|+|d|²|g(V)|]. It is absolutely time-integrable: summing before time gives C G0G1 (CQ^-2)² Z≤C Z. This is the same previously bounded microscopic pressure, not a second allocation. No new time derivative of ζ_j or θ_j is taken; reconstruct the full original χ and subtract the actual complementary source term. This identity remains valid at all monotone or nonmonotone actual phases.
+
+Next subtract the actual already closed LOW PRESSURE INPUT pieces on exterior shells (k_j=k0 (R0/R_j)^(1/6)), retaining all signed high inputs. Their prior absolute bound uses the annular angular norm and hence applies to the traceless alone: C[E R_j ||∇g_lo||∞+Z R_j²||g_lo||∞], sums finite because R_j k_j^5 and R_j² k_j^4 have positive exponents. Subtract the actual already closed extreme HIGH TRACeless RECEIVING output (threshold r_j|k|≥Q^α; known absolute full-shell action). These are exact linear complementary projections of the same original exterior pressure pairing. What remains at this point is precisely the old full matched traceless receiving residual to which the old far SOURCE split and seven anchored compact source pieces apply. Subtract those already bounded traceless source subshares once, with their original masks and input/receiver projections, and the optional previously credited fixed finite traceless shells (or low-receiver shares if previously allocated). Each subtraction is algebra of the actual signed integral; all these previous absolute or signed prefix bounds apply. No masked source is assumed to be a gradient in applying the full-radius cancellation: the cancellation is only for the full Poisson gradient BEFORE all these decompositions; the masked strong source is isolated afterwards by linear subtraction.
+
+This proves a uniform two-sided SIGNED cumulative bound for the actual surviving strong traceless pressure source on all shells, with no reset, no imposed recovery and no need to divide the time history into episodes. This bound is NOT an absolute variation estimate or a bound on arbitrary disconnected positive epochs. It is exactly the prefix control needed to allocate this actual term once to known sources. The resulting constants involve only the fixed χ, finite upper horizon, initial energy, viscosity, and previously proved uniform constants.
+
+## 4. Prior audit and remaining obligations
+The older global Hessian audit §3 in COUPLED-RESIDUAL-HISTORY-TELESCOPE-CURRENT-LEDGER.md combines pressure, viscosity, transport and cutoff into C_R'+D3−W_far, and expressly forbids using it as a bounded source while retaining D3. The present pressure-only multiplier cancellation is different: we do not use that combined identity, nor infer that the full Hessian stock pressure alone equals −Y'_p. The earlier fixed macroscopic pair-radius control §4 covered separation qJ and cutoff drift; its local far pressure W_far refers to a different Y ledger. The old far SOURCE pressure split is also separate from the present fixed tail RECEIVER. No previous full traceless pressure allocation was claimed in FULL-ENERGY-CHAIN or FAR-POISSON notes; they explicitly left the low/intermediate receiving traceless component open. Fixed finite-shell and low-receiver traceless bounds are special subshares of the present complete one, not extra contributions to add.
+
+Retain the original scalar (mean plus cosine) pressure receiver, unmatched variable-center/nonhomogeneous speed-map pressure terms (if any), radial geometry, mixed viscosity and other open parts. The scalar homogeneous constant receiver does NOT have the traceless cancellation because the velocity and pressure eigenvalues are then equal. No claim for these remaining terms. Single reserved ¾D3 exactly preserved. No global regularity claim.
