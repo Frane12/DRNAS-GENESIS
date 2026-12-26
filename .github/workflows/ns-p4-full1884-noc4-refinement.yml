@@ -1,0 +1,55 @@
+name: P4 full1884 independent hash carry and no-C4 signed refinement
+on:
+  push:
+    branches: [research/ns-highorder-h1-exact-20261225]
+    paths: ['.github/workflows/ns-p4-full1884-noc4-refinement.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch all SHA-pinned exact artifacts in chronological order
+        run: |
+          set -euo pipefail
+          fetch() {
+            local dir="$1" aid="$2" sha="$3"
+            curl --retry 3 -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/$aid/zip" -o "$dir.zip"
+            echo "$sha  $dir.zip" | sha256sum -c
+            unzip -q "$dir.zip" -d "$dir"
+          }
+          fetch carry 17914059259 ef61025156e32fa4a694d1e57db83a3af458efafc0036d0b09091b7983d
+          fetch chain 17915333685 dead441b30bb7ea37a6fdf592f5f38a19fce4d875a101a43e3c6947a9bfe7f67
+          fetch dyn 17917075541 462329beac670798c3380f147593dd620dd774ef2a9f19349dee4e8c24b8fd19
+          fetch s00 17914547895 6858e7df747dfd801f53a9e28263671019043a40968d780e6918183c4b66f8e8
+          fetch s03 17915856098 a207ed8505b154b41d4da72afcdf689cae87181f393c50627c812f64ef7789da
+          fetch s16 17915573059 aae2ae962fa2759ebacddfe87241679721ca4a2e019b063e55cf48cfb82f6981
+          fetch s21 17916351826 91073e61e416d160845ba6043a23452b4df2c0366992eded5b50774dbf21c492
+          fetch s22 17917185509 62359f1f2e17b58544f4b5af24749b8289f1dbec97328b72f7393aa884a615c6
+          fetch s26 17917205688 e339d28985d8f124b831593ac44c33267c61a1db5391230c83fb5de3b428dd25
+          fetch s28 17917631566 118716252d8cb232b87c4e9367a8f53f338e8ec64ae6d534738a9b115b2d1ee4
+          fetch s29 17916642893 3d53d50b689fa9948f3d6d1cb3988788b0fc9689df1ed7398f93f153d1d68904
+          fetch s31 17917921978 8ceb8a87a9de8fd0bb8b688b51dbcfed56185842b0cd014019d71854ec1faf71
+      - name: Independent full1884 hash carry and no-C4 rational interval refinement
+        run: |
+          set -euo pipefail
+          p=$(find carry -name '*.checkpoint.json' -print -quit)
+          c=$(find chain -name 'p4_interval_chain_1917.json' -print -quit)
+          d=$(find dyn -name 'p4_dynamic_h23_affine_replay.json' -print -quit)
+          s0=$(find s00 -name '*.json' -print -quit)
+          sources=("$s0")
+          for dir in s03 s16 s21 s22 s26 s28 s29 s31; do
+            f=$(find "$dir" -name '*.signed.json' -print -quit)
+            test -n "$f"
+            sources+=("$f")
+          done
+          /usr/bin/time -v python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/p4_full1884_noc4_gram_refinement.py "$p" "$c" "$d" p4_full1884_noc4_refined.json "${sources[@]}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p4-full1884-noc4-refined
+          path: p4_full1884_noc4_refined.json

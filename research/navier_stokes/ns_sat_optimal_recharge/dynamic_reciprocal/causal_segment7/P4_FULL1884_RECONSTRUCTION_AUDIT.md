@@ -1,0 +1,5 @@
+# Full original signed P4 1884 reconstruction complete
+Final gap run 51961695971 both SUCCESS:
+- center28, .181→.183, 20 undecided, terminal hash766c488027e3cb5efbc82e1180b837bc5664d60582771885e09585f4fb50d8bb, prior carried proof exact; artifact17917631566 SHA256 118716252d8cb232b87c4e9367a8f53f338e8ec64ae6d534738a9b115b2d1ee4; wall9:14.42, RSS1108196KiB.
+- center31, .1867→.1884, 17 undecided, terminal hash15bf9d48c1a6201eaee958751d382bc760dc6ffc451522399078cc0111faba7a, prior carried proof exact; artifact17917921978 SHA256 8ceb8a87a9de8fd0bb8b688b51dbcfed56185842b0cd014019d71854ec1faf71; wall13:33.28, RSS1240564KiB.
+- Original signed reconstructed coverage 32 original centers, all 1884 microintervals, 557 positive, 0 negative, 1327 undecided, subject to independent final coverage/hash/carry audit. Undecided is not inactive. Now full artifact-only refinement uses affine finite-time H2/H3 error proof, exact center polynomial moments/Gram signed identities, no-C4 cubic perturbation expansion and strict intersections. No new convolution or trajectory; original signed artifacts retained separately. Periodic scope only.
