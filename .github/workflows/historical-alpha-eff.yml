@@ -1,0 +1,21 @@
+name: Actual historical effective growth exponent audit
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/HISTORICAL-ALPHA-EFF-ADMISSION.md']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/historical_alpha_eff.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: historical-alpha-eff-audit
+          path: historical_alpha_eff.json
