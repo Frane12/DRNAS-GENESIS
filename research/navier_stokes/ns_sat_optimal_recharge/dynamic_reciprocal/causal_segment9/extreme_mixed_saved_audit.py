@@ -32,7 +32,7 @@ for f in sorted(root.rglob("state_*.npz")):
  rg=math.sqrt(max(0.,V/A*ng));rm=math.sqrt(max(0.,R*nm))/A
  bg=P/Z+rg;bm=ell*P/A+rm;bgm=-P/Z+rg;bmm=-ell*P/A+rm
  assert GA/A<=min(bg,bm)+1e-8*max(1.,abs(GA/A)) and -GA/A<=min(bgm,bmm)+1e-8*max(1.,abs(GA/A))
- rowout=dict(t=t,n=n,source_sha=meta["checkpoint_sha256"],theta=theta,M=M.tolist(),D=D,F=F,R=R,ell=ell,premium=ell/m,P=P,GA_over_A=GA/A,N0_native_sq=N0sq,N1_native_sq=N1sq,gradient_residual=rg,mixed_residual=rm,gradient_upper=bg,mixed_upper=bm,minimum_upper=min(bg,bm),gradient_negative_upper=bgm,mixed_negative_upper=bmm,strict_mixed_improvement=bm<bg,crossover_gap=rg-rm-(ell/m-1)*P/Z,max_recurrence_relative_error=float(np.max(abs(err)/(1+raw))))
+ rowout=dict(t=t,n=n,source_sha=meta["checkpoint_sha256"],theta=theta,M=M.tolist(),D=D,F=F,R=R,ell=ell,premium=ell/m,P=P,GA_over_A=GA/A,N0_native_sq=N0sq,N1_native_sq=N1sq,gradient_residual=rg,mixed_residual=rm,gradient_upper=bg,mixed_upper=bm,minimum_upper=min(bg,bm),gradient_negative_upper=bgm,mixed_negative_upper=bmm,strict_mixed_improvement=bool(bm<bg),crossover_gap=rg-rm-(ell/m-1)*P/Z,max_recurrence_relative_error=float(np.max(abs(err)/(1+raw))))
  rows.append(rowout);print("EXTREME_MIXED_POINT",json.dumps(rowout),flush=True)
 out=dict(scope="Native Galerkin numerical actual saved Fourier states; native N norm, no full generated-mode norm or continuum certificate",n=terminal["n"],dt=terminal["dt"],rows=rows)
 Path("extreme_mixed_saved_audit.json").write_text(json.dumps(out,indent=2));print("EXTREME_MIXED_SAVED_SUMMARY",json.dumps(out),flush=True)
