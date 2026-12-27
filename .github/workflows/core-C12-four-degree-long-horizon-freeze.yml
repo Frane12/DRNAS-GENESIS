@@ -1,0 +1,36 @@
+name: C12 actual .60 four degree long horizon blind forecast freeze
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE-C12-FOUR-DEGREE-LONG-HORIZON-FREEZE-ADMISSION.md']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  freeze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          set -euo pipefail
+          python -m pip install numpy==2.3.5
+          fetch() { mkdir -p "$3"; curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/$1/zip" -o a.zip; echo "$2  a.zip"|sha256sum -c -; unzip -q a.zip -d "$3"; rm a.zip; }
+          fetch 18001476114 6b04e0c3b4441a9f1c0b99bbae1f25afe8bec887185ba8400a904e589b735fe1 native/N48-primary
+          fetch 18001370919 92ae459b996346a2cf23998f84ec370558738a95f2bdc6597dbe4cba1e9d2509 native/N48-half
+          fetch 18001028097 b7865ff5443aee663a16c0e804ba60ca32e7ba7d78e476633754ba56465cc849 native/N64-spatial
+          fetch 17999894838 25cced1ff7e751550c74b6003c85f3f0f6708a2c5b4a8aa21288885f101e51a0 full/N48-primary
+          fetch 17999683923 fa43db20b614664303a60fd5d270d8882ab9ed414f6eab14e51953293106e9ea full/N48-half
+          fetch 18000269282 68307baed3daa7664da3712dbeda8bd6aceb949db93b1bf9ad216523fc478d5f full/N64-spatial
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE_C12_four_degree_long_horizon_freeze.py native full frozen.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: C12-t060-four-degree-long-horizon-frozen
+          path: frozen.json
