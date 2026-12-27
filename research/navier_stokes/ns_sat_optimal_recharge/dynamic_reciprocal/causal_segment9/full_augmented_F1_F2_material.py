@@ -11,13 +11,13 @@ import compact_evolve as C
 NU=1e-8;EPS=1./16
 # Frozen once from accepted N384 primary .08835 Z (source SHA426784cd...a2df).
 ASTAR=4851.657477013172/16
-M0=1348.250064;PWEIGHT=3
+M0=1348.250064;PWEIGHT=3;DONOR_Q=16.
 def close(a,b,scale=0.):
     assert abs(a-b)<=1e-7*max(1.,abs(a),abs(b),abs(scale)),(a,b,scale)
 def grid(g,u,row,N,root):
     root.mkdir();shape=(N,)*3;rshape=(N,N,N//2+1);rb=8*N**3;sb=16*math.prod(rshape)
     assert N>4*g.cut and N%2==0
-    assert shutil.disk_usage(root).free>39*rb+3*sb+2*C.GB,("disk guard",shutil.disk_usage(root).free,39*rb+3*sb+2*C.GB)
+    assert shutil.disk_usage(root).free>48*rb+3*sb+2*C.GB,("disk guard",shutil.disk_usage(root).free,39*rb+3*sb+2*C.GB)
     K=g.cut;k=g.k;nz=N//2+1;flat=np.empty(g.size,np.int64)
     for sl in g.chunks():
         ks=k[:,sl].astype(np.int64);flat[sl]=((ks[0]%N)*N+(ks[1]%N))*nz+ks[2]
@@ -39,17 +39,20 @@ def grid(g,u,row,N,root):
     def om(i,sl):
         j,l=cyc[i];return 1j*(k[j,sl]*u[l,sl]-k[l,sl]*u[j,sl])
     def factor(ds,sl):
-        x=np.ones(k.shape[1] if sl==slice(None) else len(k[0,sl]),np.complex128)
+        x=np.ones(len(k[0,sl]),np.complex128)
         for d in ds:x*=1j*k[d,sl]
         return x
     def oinv(i,ds,dest):inv(lambda sl:factor(ds,sl)*om(i,sl),dest)
     def uinv(i,ds,dest):inv(lambda sl:factor(ds,sl)*u[i,sl],dest)
+    def lowuinv(i,ds,dest):inv(lambda sl:factor(ds,sl)*u[i,sl]*(g.q[sl]<=DONOR_Q),dest)
+    def lowsinv(i,j,ds,dest):inv(lambda sl:factor(ds,sl)*.5j*(k[j,sl]*u[i,sl]+k[i,sl]*u[j,sl])*(g.q[sl]<=DONOR_Q),dest)
     w=[real("omega"+str(i)) for i in range(3)]
     A=[[real(f"A{i}{j}") for j in range(3)] for i in range(3)]
+    AD=[[real(f"AD{i}{j}") for j in range(3)] for i in range(3)]
     dw=[[real(f"dw{l}{i}") for i in range(3)] for l in range(3)]
     for i in range(3):oinv(i,(),w[i])
     for i in range(3):
-        for j in range(3):uinv(i,(j,),A[i][j]);oinv(i,(j,),dw[j][i])
+        for j in range(3):uinv(i,(j,),A[i][j]);lowuinv(i,(j,),AD[i][j]);oinv(i,(j,),dw[j][i])
     # Full q=Sω in physical grid; exact quadratic support captured because N>4K.
     q=[real("q"+str(i)) for i in range(3)];qh=[]
     for i in range(3):
@@ -98,7 +101,7 @@ def grid(g,u,row,N,root):
     del wl;gc.collect();os.remove(root/"omega_lap_contraction.bin")
     h=[real("h"+str(i)) for i in range(3)];dh=[real("dh"+str(i)) for i in range(3)]
     u2=[real("u2"+str(i)) for i in range(3)];R=real("R")
-    channels=("F","L","Hnorm","R_transverse","R_full","projection_exchange","mixed_gradient","transverse_diffusion","full_diffusion","Wflow_F","Wflow_L")
+    channels=("D_same_stretch","D_same_advection","D_lower_strain","D_lower_advection","D_cancel_injection","D_cancel_projection","F","L","Hnorm","R_transverse","R_full","projection_exchange","mixed_gradient","transverse_diffusion","full_diffusion","Wflow_F","Wflow_L")
     def empty():return {s:{key:0. for key in channels} for s in ("raw","centered")}
     def add(acc,key,val,sl,count=1):
         acc["raw"][key]+=count*float(np.sum(val))
@@ -124,19 +127,48 @@ def grid(g,u,row,N,root):
                 gvec=[a[sl] for a in dw[l]];wg=sum(x*y for x,y in zip(ww,gvec));hg=sum(x*y for x,y in zip(hh,gvec));zNl=(hg-b*wg/aa)/sa
                 zLN+=2*NU*wg/aa*zNl
             add(acc,"projection_exchange",-2*alpha*zLN,sl,cnt)
+        # EXACT source split after same-order longitudinal→transverse low-strain cancellation.
+        for sl in slabs():
+            ww,hh,aa,sa,b,alpha=base(sl);zh=[hh[a]-b/aa*ww[a] for a in range(3)]
+            SD=lambda a,z:.5*(AD[a][z][sl]+AD[z][a][sl])
+            same=2*sum(zh[a]*SD(a,z)*zh[z] for a in range(3) for z in range(3))
+            injection=2*b/aa*sum(zh[a]*SD(a,z)*ww[z] for a in range(3) for z in range(3))
+            add(acc,"D_same_stretch",same,sl,cnt);add(acc,"D_cancel_injection",injection,sl,cnt);add(acc,"D_cancel_projection",-injection,sl,cnt)
+        # Low lower derivative stretching terms. Symmetry of S_D counted once with both off-diagonal contractions.
+        spec_terms=[((i,),w)] if order==1 else [((i,),dw[j]),((j,),dw[i]),((i,j),w)]
+        for deriv,Vin in spec_terms:
+            for a in range(3):
+                for z in range(a,3):
+                    lowsinv(a,z,deriv,temp)
+                    for sl in slabs():
+                        ww,hh,aa,sa,b,alpha=base(sl);p=(hh[a]-b/aa*ww[a])*Vin[z][sl]
+                        if a!=z:p=p+(hh[z]-b/aa*ww[z])*Vin[a][sl]
+                        add(acc,"D_lower_strain",2*temp[sl]*p,sl,cnt)
+        if order==2:
+            for l in range(3):
+                lowuinv(l,ds,temp)
+                for sl in slabs():
+                    ww,hh,aa,sa,b,alpha=base(sl);zh=[hh[a]-b/aa*ww[a] for a in range(3)]
+                    add(acc,"D_lower_advection",-2*temp[sl]*sum(zh[a]*dw[l][a][sl] for a in range(3)),sl,cnt)
         # Exact material H production R=partial^order q minus all commutators.
         for a in range(3):
             qinv(a,ds,R)
             if order==1:
                 for sl in slabs():
                     R[sl]-=sum(A[l][i][sl]*dw[l][a][sl] for l in range(3))
+                    ww,hh,aa,sa,b,alpha=base(sl);zh=hh[a]-b/aa*ww[a]
+                    add(acc,"D_same_advection",-2*zh*sum(AD[l][i][sl]*dw[l][a][sl] for l in range(3)),sl,cnt)
             else:
                 for l in range(3):
                     oinv(a,(l,j),temp)
-                    for sl in slabs():R[sl]-=(2 if i==j else 1)*A[l][i][sl]*temp[sl]
+                    for sl in slabs():
+                        fac=2 if i==j else 1;R[sl]-=fac*A[l][i][sl]*temp[sl]
+                        ww,hh,aa,sa,b,alpha=base(sl);add(acc,"D_same_advection",-2*fac*(hh[a]-b/aa*ww[a])*AD[l][i][sl]*temp[sl],sl,cnt)
                     if i!=j:
                         oinv(a,(i,l),temp)
-                        for sl in slabs():R[sl]-=A[l][j][sl]*temp[sl]
+                        for sl in slabs():
+                            R[sl]-=A[l][j][sl]*temp[sl]
+                            ww,hh,aa,sa,b,alpha=base(sl);add(acc,"D_same_advection",-2*(hh[a]-b/aa*ww[a])*AD[l][j][sl]*temp[sl],sl,cnt)
                     for sl in slabs():R[sl]-=u2[l][sl]*dw[l][a][sl]
             for sl in slabs():
                 ww,hh,aa,sa,b,alpha=base(sl)
@@ -162,7 +194,10 @@ def grid(g,u,row,N,root):
     for order,acc in accum.items():
         for m in acc.values():
             for key in m:m[key]/=V
+            m["D_low_production"]=math.fsum(m[x] for x in ("D_same_stretch","D_same_advection","D_lower_strain","D_lower_advection"))
+            close(m["D_cancel_injection"]+m["D_cancel_projection"],0.,abs(m["D_cancel_injection"]))
             m["LF"]=math.fsum([m[x] for x in ("R_transverse","projection_exchange","mixed_gradient","transverse_diffusion")])
+            m["other_production"]=m["R_transverse"]+m["projection_exchange"]-m["D_low_production"]
             m["L_full"]=m["R_full"]+m["full_diffusion"];m["LL"]=m["L_full"]-m["LF"]
             close(m["F"]+m["L"],m["Hnorm"])
         raw=acc["raw"];cen=acc["centered"]
@@ -180,7 +215,7 @@ def grid(g,u,row,N,root):
     out["1"]["R_perp"]=out["1"]["raw"]["LF"]+2*NU*out["2"]["raw"]["F"]
     out["1"]["centered_R_perp"]=out["1"]["centered"]["LF"]+2*NU*out["2"]["centered"]["F"]
     return dict(N=N,astar=ASTAR,eps=EPS,Z=Z,M_sampled=M,Mprime_sampled=Mp,weight_c=c,weight_log_deriv_sampled=cr,B=B,Bprime=Bp,mean_g=meanG,orders=out,
-      scope="Augmented exact orthogonal projection F1/F2, fixed physical a*, full instantaneous NS source on original periodic native polynomial. Regularized transverse includes longitudinal leak. Signed W and moving denominator included; numerical grid, not exact continuum time. Full/longitudinal complement reconstructed algebraically, no double debit.")
+      scope="Augmented exact orthogonal projection F1/F2, actual fixed |k|<=4 low strain/transport source with exact local cancellation separated from remaining production, fixed physical a*, full instantaneous NS source on original periodic native polynomial. Regularized transverse includes longitudinal leak. Signed W and moving denominator included; numerical grid, not exact continuum time. Full/longitudinal complement reconstructed algebraically, no double debit.")
 def run(args):
     p=Path(args.state);meta=json.loads(p.with_suffix(".json").read_text());row=meta["row"]
     assert C.sha(p)==meta["checkpoint_sha256"]==args.sha
