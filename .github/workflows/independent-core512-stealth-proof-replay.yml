@@ -1,0 +1,54 @@
+name: Independent near-helical exact proof replay
+on:
+  push:
+    branches: [research/ns-independent-spatial-blind-reference]
+    paths: ['.github/workflows/independent-core512-stealth-proof-replay.yml']
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git fetch --depth 1 origin 36f1eeaf2347c334c19e0a43479d3da0df5b222d
+          git show 36f1eeaf2347c334c19e0a43479d3da0df5b222d:research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment10/core512_f5.json >/tmp/stealth.json
+          python - <<'PY'
+          from fractions import Fraction as F
+          import json,hashlib,collections
+          fields=json.load(open('/tmp/stealth.json'))['fields'];assert len(fields)==64
+          ds=collections.Counter()
+          for f in fields:
+              exact=f['exact_modes'];sha=hashlib.sha256(json.dumps(exact,separators=(',',':'),sort_keys=True).encode()).hexdigest();assert sha==f['field_sha']
+              modes={tuple(k):[[F(a),F(b)] for a,b in v] for k,v in exact};assert len(modes)==6
+              delta=F(f['meta']['stealth_delta']);ds[delta]+=1
+              pos=[k for k in modes if next(x for x in k if x)!=abs(next(x for x in k if x))] # negative axis members
+              assert len(pos)==3
+              assert {next(i for i,x in enumerate(k) if x) for k in pos}=={0,1,2}
+              mains=[]
+              for k,v in modes.items():
+                  assert sum(x!=0 for x in k)==1 and sum(x*x for x in k) in [1,4]
+                  assert all(sum(k[i]*v[i][j] for i in range(3))==0 for j in [0,1])
+                  assert modes[tuple(-x for x in k)]==[[a,-b] for a,b in v]
+                  if max(abs(x) for a in v for x in a)==F(1,2):mains.append(k)
+                  else:assert all(abs(x)<=delta/8 for a in v for x in a)
+              assert len(mains)==2 and sum(x*x for x in mains[0])==1
+              a=modes[mains[0]]
+              assert sum(x[0]*x[0] for x in a)==F(1,4) and sum(x[1]*x[1] for x in a)==F(1,4) and sum(x[0]*x[1] for x in a)==0
+              assert all(tuple(x+y+z for x,y,z in zip(k,l,m))!=(0,0,0) for k in modes for l in modes for m in modes)
+          assert ds=={F(1,1000):11,F(1,10**5):11,F(1,10**7):11,F(1,10**9):11,F(1,10**12):10,F(1,10**15):10}
+          thresholds=[10**6,10**9,10**12]
+          counts=[[sum(n for d,n in ds.items() if F(1,10**(2*j))>=210*d*d*t) for t in thresholds] for j in [2,4,6,8]]
+          assert counts==[[42,31,20],[31,20,20],[20,20,10],[10,10,0]]
+          assert sum(n for d,n in ds.items() if 420*d*d<F(1,10**10))==42
+          # Exact worst-case bounds from proof, δ<=.001 and ν<=.01:
+          d=F(1,1000);nu=F(1,100);eps=F(1,16);r0=1+eps
+          assert 8*d+32*d*d<=9*d and 16*d+80*d*d<=17*d
+          assert 26*d+64*d*d+576*d**3<=27*d
+          assert 8*d+16*d*d<=9*d and (1+4*d)*9*d<=10*d
+          assert 1-9*d+eps>1
+          assert eps*9/r0<1
+          assert 27+18/r0<45
+          assert 4*10*(1+64*d*d)<41
+          assert 200+41*nu+2430*nu*nu<210
+          assert 2*(1-17*d)**2/(1+9*d+eps)>1
+          print("PASS 64 exact hashes, six modes, rank3, exact P=0 triad absence, coefficient bounds and all 4x3 counts",counts)
+          PY

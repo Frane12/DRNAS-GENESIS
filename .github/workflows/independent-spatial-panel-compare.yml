@@ -1,0 +1,35 @@
+name: Independent CORE512 reference compare after both panels
+on:
+  push:
+    branches: [research/ns-independent-spatial-blind-reference]
+    paths: ['.github/workflows/independent-spatial-panel-compare.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install numpy
+      - name: Wait for pinned independent and direct panels
+        run: |
+          gh run watch 52185289153 --interval 30 --exit-status || true
+          gh run watch 52185742871 --interval 30 --exit-status || true
+          gh run view 52185289153 --json status,conclusion
+          gh run view 52185742871 --json status,conclusion
+      - name: Download exact run artifacts only
+        run: |
+          mkdir -p /tmp/refpanel /tmp/directpanel
+          gh run download 52185289153 --dir /tmp/refpanel
+          gh run download 52185742871 --dir /tmp/directpanel
+      - name: Coordinatewise comparison, mutations and unresolved signs
+        working-directory: research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9
+        run: python INDEPENDENT_REFERENCE_COMPARE_FROZEN.py /tmp/refpanel /tmp/directpanel /tmp/independent_comparison.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: independent-core512-coordinate-comparison
+          path: /tmp/independent_comparison.json
