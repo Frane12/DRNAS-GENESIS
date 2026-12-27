@@ -1,0 +1,43 @@
+name: P4 actual retained second center signed pressure chronology
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/P4-SECOND-RETAINED-PRESSURE-CHRONOLOGY-ADMISSION.md']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONPATH: p4_source/research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7
+      PYTHONUNBUFFERED: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: a64b4de5ecf1564bc35e76e27209bd7cd79e2e3a
+          path: p4_source
+      - run: |
+          set -euo pipefail
+          python -m pip install numpy scipy
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17987849543/zip" -o second.zip
+          echo "29fbcfd843d113c0f8b2e03548f1488ebfe56ed4bee12fba3b4dc74adee61ab3  second.zip" | sha256sum -c -
+          unzip -q second.zip -d second
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17987695460/zip" -o alpha.zip
+          echo "0693ee4d8d6fd5f519d1d3a7fc56c3df983ffe040dbba53341d7127c0698b83a  alpha.zip" | sha256sum -c -
+          unzip -q alpha.zip -d alpha
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17987423220/zip" -o jet.zip
+          echo "8bc530375402f6fa55e7484354a69487b60c21f67e9da827299fb147a9cf1943  jet.zip" | sha256sum -c -
+          unzip -q jet.zip -d jet
+          python -m py_compile research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/P4_second_retained_center_pressure_history.py
+          python -c "import original_axial_highorder_h1_exact, original_axial_adaptive_h1_recenter; assert callable(original_axial_highorder_h1_exact.initial)"
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/P4_second_retained_center_pressure_history.py --second "$(find second -name 'p4_exact_second_retained_replay.json' -print -quit)" --previous-alpha "$(find alpha -name 'p4_center_alpha_bridge.json' -print -quit)" --previous-jet "$(find jet -name 'p4_center_pressure_jet.json' -print -quit)" --out p4_second_retained_pressure_history.json --grids 48 64 --stride 5
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p4-second-retained-pressure-history
+          path: p4_second_retained_pressure_history.json
