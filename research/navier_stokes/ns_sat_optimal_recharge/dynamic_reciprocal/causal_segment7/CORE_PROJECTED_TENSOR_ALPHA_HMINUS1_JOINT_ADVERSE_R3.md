@@ -102,6 +102,7 @@ At ν=0 the same initial tangent (used only to establish strict limiting signs) 
     V′=7590627878509/31038269440>0,
     T_α=15000879813/35655680>0,
     ⟨F,G⟩=1637377/12288>0,
+    ⟨G1,F_⊥⟩=C_p−c⟨F,G⟩=10371247/3928320>0,
     Z⟨F,G⟩/[U(Q+2P²/Z)]=709003187791/602481270204>1.
 
 At the positive viscosity root ν_v=P/A=38/1069, Y=0, but Y′=T_α=9826309754753/23403745280>0; γ=12692556531272/19606363011025>p, γ_uncentered=46965021492/57627037325>p and V′=3669790378621/19057960960>0. All strict signs are useful for the amplitude tuning below. No α ratio is evaluated at Y=0.
