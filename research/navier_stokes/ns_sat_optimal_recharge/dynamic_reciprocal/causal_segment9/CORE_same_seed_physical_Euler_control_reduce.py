@@ -30,6 +30,9 @@ for tag in tags[1:]:
 compare={}
 if len(sys.argv)>3:
  ns=json.load(open(sys.argv[3]));assert ns['field_sha']==a['field_sha'] and ns['nu']>0
+ for r in ns['rows']:
+  # Native audited moments from original stored row; pressure pb is exact reconstruction.
+  r['A']=r['native']['A'];r['P']=r['Y']+ns['nu']*r['A'];r['pb']=r['pw']+r['B']*r['p0']
  pairs=[(x,next(y for y in ns['rows'] if abs(y['t']-x['t'])<1e-12)) for x in a['rows']]
  for ke,kn in [('U','U'),('Z','Z'),('A','A'),('P','P'),('K','Cp'),('B','B'),('p0','p0'),('pw','pw'),('pb','pb')]:
   vals=[dict(t=x['t'],Euler=x[ke],NS=y[kn],difference=x[ke]-y[kn]) for x,y in pairs]
@@ -38,3 +41,5 @@ report=dict(scope='Independent full sampled physical Euler ν=0 numerical contro
  lanes={k:{z:v for z,v in r.items() if z not in ('dense','rows')} for k,(r,f) in d.items()},NS_physical_comparison=compare)
 json.dump(report,open(out,'w'),sort_keys=True)
 print('EULER_SAME_SEED_MATCHED',json.dumps({**report,'NS_physical_comparison':{k:{z:v for z,v in q.items() if z!='values'} for k,q in compare.items()}}),flush=True)
+
+assert all(report['strict_H2_numeric_gate'].values()), 'strict H2 gate failed'
