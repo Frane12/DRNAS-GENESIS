@@ -96,6 +96,10 @@ def sqrtiv(a):
  hi=math.isqrt(a[1].numerator*S*S//a[1].denominator)
  if F(hi*hi,S*S)<a[1]:hi+=1
  return F(lo,S),F(hi,S)
+def sq(a):
+ if a[0]>=0:return (a[0]**2,a[1]**2)
+ if a[1]<=0:return (a[1]**2,a[0]**2)
+ return (F(0),max(a[0]**2,a[1]**2))
 def powi(a,k):
  r=iv(1)
  for _ in range(k):r=mul(r,a)
