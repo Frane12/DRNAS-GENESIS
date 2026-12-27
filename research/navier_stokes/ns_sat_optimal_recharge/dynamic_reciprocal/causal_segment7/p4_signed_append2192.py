@@ -39,7 +39,7 @@ assert len(chain["rows"])==2192 and len(new["intervals"])==7 and len(new["proofs
 assert new["checkpoint_payload"]==chain["checkpoint_payload"] and new["chain_terminal"]==chain["terminal_hash"]
 assert chain["rows"][2184]["row_hash"]==new["prior2185_chain_hash"]==old["chain_terminal"]=="f1e0877ae0ea616e3fe3b3ae1a490380b7294447388856e71833e3be30f7166a"
 assert F(chain["rows"][2184]["end"])==F(2185,10000)
-for i,r in enumerate(old["appended_rows"],2169):
+for i,r in enumerate(old["appended_rows"],2177):
  ch=chain["rows"][i]
  assert r["dependency"]==ch["row_hash"] and F(r["start"]["exact"])==F(ch["start"]) and F(r["end"]["exact"])==F(ch["end"])
  assert r["signs"]["Gamma"]=="positive"
