@@ -60,7 +60,7 @@ def main():
  rev=(-np.arange(N))%N;u0=(u+np.conj(u[:,rev[:,None,None],rev[None,:,None],rev[None,None,:]]))*.5
  uf=np.moveaxis(u0,0,-1).reshape(-1,3)
  w=np.moveaxis(curl(u0,ks),0,-1).reshape(-1,3)
- spec=np.sum(q*np.sum(abs(u0)**2,axis=0));Z=float(spec);Zlo=Z*(1-1e-9);Zhi=Z*(1+1e-9);thrlo=Zlo/512;thrhi=Zhi/512
+ spec=np.sum(abs(w)**2);Z=float(spec);Zlo=Z*(1-1e-9);Zhi=Z*(1+1e-9);thrlo=Zlo/512;thrhi=Zhi/512
  assert abs(Z-row['norms']['Z'])<1e-9*max(1.,Z) and thrlo>.5
  S=up(np.sum(ab1(w),axis=0));Sd=np.array([up(np.sum(abs(kv[:,j,None])*ab1(w),axis=0)) for j in range(3)])
  Sdd=np.array([[up(np.sum(abs(kv[:,i,None]*kv[:,j,None])*ab1(w),axis=0)) for j in range(3)] for i in range(3)])
