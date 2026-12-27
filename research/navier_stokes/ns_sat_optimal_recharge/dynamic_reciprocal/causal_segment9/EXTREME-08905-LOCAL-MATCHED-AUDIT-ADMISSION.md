@@ -1,0 +1,1 @@
+Both actual new local lanes 52150245247 completed, same highest accepted N448 own .08895 anchor, N448 half and N512 zero lift, compare original N448 dt2e-5. Prior .08895 full gate verified. Strict H² 1e-6 and signed moment checks unchanged; old N384 matched .08905 rejection remains. Local comparison only, not N512 independent t0. Save actual rejection metrics if any.
