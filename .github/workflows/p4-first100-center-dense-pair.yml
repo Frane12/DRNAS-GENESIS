@@ -1,0 +1,40 @@
+name: P4 full101 center-only signed orientation and centering diagnostic
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/P4-FIRST100-CENTER-DENSE-PAIR-ADMISSION.md']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONPATH: p4_source/research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7
+      PYTHONUNBUFFERED: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: a64b4de5ecf1564bc35e76e27209bd7cd79e2e3a
+          path: p4_source
+      - run: |
+          set -euo pipefail
+          python -m pip install numpy scipy
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17981846686/zip" -o state.zip
+          echo "ecf92a4d76c8001ada8381ade8a1662e4e78b1a2ef88606baf49ca6ad46d6c82  state.zip" | sha256sum -c -
+          unzip -q state.zip -d state
+          python -m py_compile research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/P4_first100_center_orientation_pair_variation.py
+          python -c "import original_axial_highorder_h1_exact, original_axial_adaptive_h1_recenter; assert callable(original_axial_highorder_h1_exact.initial)"
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/P4_first100_center_orientation_pair_variation.py --checkpoint "$(find state -name '*.checkpoint.json' -print -quit)" --out p4_center_pair_variation.json --grids 32 48 --stride 1
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/P4_first100_center_dense_pair_reduce.py p4_center_pair_variation.json p4_center_dense_pair_reduce.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p4-center-dense-pair-variation-first100
+          path: |
+            p4_center_pair_variation.json
+            p4_center_dense_pair_reduce.json
