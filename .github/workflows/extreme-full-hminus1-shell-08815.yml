@@ -1,0 +1,75 @@
+name: Actual extreme .08815 full Hminus1 Fourier shell and Gram audit
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/EXTREME-08815-HMINUS1-SHELL-ADMISSION.md']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  spectral:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - {tag: N384-primary, n: 384, step: 5, pad: 512, sha: ddbfbf308b672bb541ab0be68a3024e13abe831ae4c23098b62bfff56c8aec45, id: 17973264923, digest: 'sha256:a5e88fe3013bb7632aa863ac496d34c1e839eed0183857eece34591f3cc7d0a9'}
+          - {tag: N384-half, n: 384, step: 10, pad: 512, sha: f19b5621f82700e20e700cdac1b9115e156d33db5b3f2a7bbb399287f884e5cb, id: 17974835937, digest: 'sha256:c8a09b2e611fc750b83f40f9bc5419082f2cdcb2be14429b4154fb2d199e05c5'}
+          - {tag: N448-spatial, n: 448, step: 5, pad: 600, sha: 97b3cd0eea40226e831df96bc3dc5a7cf23df834271a5b7f385fde7811540cdc, id: 17974678077, digest: 'sha256:3fa40bdf99e9f2722fb8ebd1a59d13226c725dd60813fda2744d84cd83207f1f'}
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 scipy==1.17.0
+      - name: Pin native snapshot and verified gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json,subprocess,os
+          xs=[(${{ matrix.id }},"extreme-08805-next-${{ matrix.tag }}","${{ matrix.digest }}",52103609064),(17974219915,"extreme-matched-signed-08815","sha256:251e28812381de00b24b7958ebf2483d8a4d2d491a31a77078eea8d90bb2da88",52107250298)]
+          for i,n,d,r in xs:
+              a=json.loads(subprocess.check_output(["gh","api",f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/artifacts/{i}"]))
+              assert a["id"]==i and a["name"]==n and a["digest"]==d and a["workflow_run"]["id"]==r and not a["expired"]
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 52107250298
+          name: extreme-matched-signed-08815
+          github-token: ${{ github.token }}
+          path: gate
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 52103609064
+          name: extreme-08805-next-${{ matrix.tag }}
+          github-token: ${{ github.token }}
+          path: parent
+      - name: Extract verified exact terminal only
+        run: |
+          python - <<'PY'
+          import hashlib,json,shutil
+          from pathlib import Path
+          gate=json.loads(next(Path("gate").rglob("matched_signed_08815.json")).read_text())
+          assert gate["ready"] and abs(gate["anchor_time"]-.08815)<1e-13
+          assert gate["summary"]["${{ matrix.tag }}"]["terminal_sha"]=="${{ matrix.sha }}"
+          f=next(Path("parent").rglob(f"state_{${{ matrix.step }}:06d}.npz"))
+          j=f.with_suffix(".json");m=json.loads(j.read_text())
+          with open(f,"rb") as h:d=hashlib.file_digest(h,"sha256").hexdigest()
+          assert d==m["checkpoint_sha256"]=="${{ matrix.sha }}" and abs(m["row"]["t"]-.08815)<1e-13
+          dest=Path("input");dest.mkdir();shutil.copyfile(f,dest/"anchor.npz");shutil.copyfile(j,dest/"anchor.json");shutil.rmtree("parent")
+          print("OWN_ANCHOR_VERIFIED",d,flush=True)
+          PY
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/full_hminus1_shell_08815.py --state input/anchor.npz --sha ${{ matrix.sha }} --time .08815 --pad ${{ matrix.pad }} --work mapped --out hminus1.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hminus1-08815-${{ matrix.tag }}
+          path: hminus1.json
