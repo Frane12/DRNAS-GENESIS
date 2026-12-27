@@ -1,0 +1,69 @@
+name: Seed20261693 independent N224 t0 spatial refinement of rejected .60
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/SEED20261693-N224-REFINE-T060-ADMISSION.md']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  evolve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/checkout@v4
+        with:
+          ref: 1bb70df9b80a289d141da5f049c547ab10048264
+          path: original_source
+      - run: |
+          set -euo pipefail
+          python -m pip install numpy==2.3.5 scipy==1.17.0
+          /usr/bin/time -v python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/chatgpt_seed20261693_independent_history.py --source original_source/research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/chatgpt_stress_seed20261693/sources.json --N 224 --dt .001 --T .6 --sample-step .05 --diag-scale 1.5 --out result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seed20261693-t060-N224-independent-spatial
+          path: result
+          compression-level: 1
+          retention-days: 30
+  matched:
+    needs: evolve
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 scipy==1.17.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: seed20261693-t060-N224-independent-spatial
+          path: parents/N224-spatial
+      - run: |
+          set -euo pipefail
+          for row in 'N192-primary 17995124693 281282d42d9bc4bfaa20c0c7eb46a17f812cfc073bf58a2734a40341adbf4f85' 'N192-half 17996573502 f7a232f32b2283dc54ccab5916d2965069b5e88eca5b0db32e1d21c269bf0d0f'; do
+            read -r tag id digest <<< "$row"
+            mkdir -p parents/$tag
+            curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/$id/zip" -o prior.zip
+            echo "$digest  prior.zip" | sha256sum -c -
+            unzip -q prior.zip -d parents/$tag
+            rm prior.zip
+          done
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/chatgpt_seed20261693_refined_N224_reduce.py parents matched.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seed20261693-t060-refined-N224-matched
+          path: matched.json
