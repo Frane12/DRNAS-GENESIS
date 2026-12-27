@@ -1,0 +1,47 @@
+{
+  "scope": "Resource feasibility only, no new field computed; exact locked analytic intervals unresolved and no sign prediction. Original L4/L8 failures preserved.",
+  "pinned_main": "8c6bab86badab499d42079003c91783c1825bb2a",
+  "alpha": "133/125",
+  "L": "16π",
+  "taper": "sqrt(L)",
+  "epsilon": "1/(16(2L)^3)",
+  "scale": 1,
+  "analytic": {
+    "R3_pprime_interval": [
+      -30528300,
+      30528300
+    ],
+    "per_plateau_volume_Pprime_error_upper": 941000000000,
+    "per_plateau_volume_rr_error_upper": 1.27e+22,
+    "sign_forecast": "ABSTAIN — zero in rigorous bounds; no monotonic radial extrapolation",
+    "sufficient_theoretical_pair": "L≥10^44, B≥L²; not finite mesh certificate"
+  },
+  "resolution": {
+    "finest_already_tested_dx": "π/15 (N240 box half 8π), 0.20943951023931953",
+    "min_box": "B>L+sqrt(L)",
+    "min_N_even": 548,
+    "lower_bound_formula": "N>30(L+sqrt(L))/π =480+120/sqrt(π); π<22/7 proves N>547",
+    "minimum_two_native_complex128_vectors_bytes": 15798392832,
+    "observed_previous_runner_available_RAM_bytes": 14900981760,
+    "pairs": [
+      {
+        "box_half": "20π",
+        "N": 600,
+        "dx": "π/15",
+        "one_complex128_vector_bytes": 10368000000,
+        "two_complex128_vectors_bytes": 20736000000,
+        "domain_gap_physical": 5.476555210737111
+      },
+      {
+        "box_half": "24π",
+        "N": 720,
+        "dx": "π/15",
+        "one_complex128_vector_bytes": 17915904000,
+        "two_complex128_vectors_bytes": 35831808000,
+        "domain_gap_physical": 18.042925825096283
+      }
+    ],
+    "reason": "Existing streamed full pressure/curl algorithm retains at least two native complex128 vector fields simultaneously (u and regenerated v1), plus physical ω, entropy, FFT workspace. Already the smallest possible even N548 lower-bound 2-vector memory exceeds previous confirmed runner RAM, before any other data. Practical predeclared two-gap pair N600/N720 impossible. Do not coarsen dx or imply a finite-box/domain sign cert. A new out-of-core streaming/distributed method with verified alias and interval errors would be needed."
+  },
+  "decision": "NO RUN at L16π+ on current resource method; preserve abstention. L4 refined and L8 frozen evidence untouched."
+}
