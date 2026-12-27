@@ -11,7 +11,7 @@ import P4_first100_center_pressure_oscillator as P
 EPS=1/16
 def physical(uh,N,K,t,nu,jet=True):
  # Padded full quadratic/cubic supports, sequential contractions avoid 27-component Hessian arrays.
- Nd=((6*K+1+15)//16)*16;ks,q=mesh(Nd);kh=fft.fftfreq(N,1/N).astype(int);idx=np.flatnonzero(abs(kh)<=K)
+ Nd=max(96,((6*K+1+15)//16)*16);ks,q=mesh(Nd);kh=fft.fftfreq(N,1/N).astype(int);idx=np.flatnonzero(abs(kh)<=K)
  Uhat=np.zeros((3,Nd,Nd,Nd),complex)
  Uhat[:,kh[idx,None,None]%Nd,kh[None,idx,None]%Nd,kh[None,None,idx]%Nd]=uh[:,idx[:,None,None],idx[None,:,None],idx[None,None,:]]
  u=real(Uhat);wh=curl(Uhat,ks);w=real(wh);raw=ft(cross(u,w));mask2=q>4*(3*K*K)+1e-9;mask3=q>9*(3*K*K)+1e-9
@@ -84,7 +84,7 @@ def physical(uh,N,K,t,nu,jet=True):
  D=Db+I/2;m=A/Z;de=nu*D/Be;x=Kphys/Be;xp=(Kt-x*Beprime)/Be;p_x=p+x;Qgeom=p_x*p_x+x*x;Qmin=p*p/2;ze=p0+pw/Be;zet=p0t+pwt/Be-pw*Beprime/(Be*Be);factor=2*k+2*x-4*de;Je=zet+factor*ze
  RK_viscous=Cpd+stockt+2*k*Kphys-2*p*Cp;Vp_nu=pd;geom_viscous=RK_viscous/Be+Vp_nu+(2*nu*m+4*de)*x
  geom_net=ze+Rgeom-Qgeom+geom_viscous;geom_error=pt+xp-geom_net;Beerror=Beprime-(2*Kphys-4*nu*D)
- assert abs(geom_error)<5e-8*max(1.,abs(geom_net)) and abs(Beerror)<5e-8*max(1.,abs(Beprime))
+ assert abs(geom_error)<5e-8*max(1.,abs(geom_net)) and abs(Beerror)<5e-8*max(1.,abs(Beprime)),dict(t=t,N=N,Nd=Nd,geom_error=geom_error,Beerror=Beerror,geom_direct=pt+xp,geom_net=geom_net,pprime=pt,xprime=xp,Rgeom=Rgeom,Qgeom=Qgeom,ze=ze,geom_viscous=geom_viscous,Cpprime_error=Cperr)
  geo=dict(C0=C0,Be=Be,Beprime=Beprime,Beprime_error=Beerror,p=p,pprime=pt,x=x,xprime=xp,p_plus_x=p_x,Qgeom=Qgeom,Qmin=Qmin,Rgeom=Rgeom,Rgeom_weighted=Rgeom_weight,Rgeom_covariance=Rgeom_cov,Vs_over_Z=Vs_over_Z,Rg=Rg,Rg_weighted=Rg_var,Rg_covariance=Rg_cov,de=de,z_e=ze,z_eprime=zet,J_e=Je,RK_viscous=RK_viscous,Vp_nu=Vp_nu,viscous_mean_return=(2*nu*m+4*de)*x,geom_viscous=geom_viscous,geom_net=geom_net,geom_direct=pt+xp,geom_identity_error=geom_error)
  d=dict(t=t,U=U,Uprime=Up,Z=Z,Zprime=Zp,A=A,A_prime=At,P=stretch,Pprime=stretch_t,k=k,B=B,Bprime=Bp,Bprime_error=Berr,K=Kphys,Kprime=Kt,Kprime_error=Cperr,Kprime_terms=None,Cp=Cp,Cpprime=Cpt,Cpprime_terms=parts,Cpprime_identity_error=Cperr,Db=Db,Dbprime=Dbt,I=I,Iprime=It,physical_viscous_stock=stock,physical_viscous_stock_prime=stockt,B_prod=U*Z,p0=p0,pw=pw,pb=pb,vorticity_q2=q2global,native_omitted_N_H2_relative=omitted,diag_grid=Nd,pressure_jerk={'p0_t':p0t,'pw_t':pwt,'p0_t_error':None,'pw_t_error':None},**signed_geo,**geo)
  return d
