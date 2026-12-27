@@ -1,0 +1,25 @@
+# Independent enlarged actual low jerk cutoff and late-anchor entropy audit
+ 
+Pinned 9e675a67bb3ca80b5e9090925483eea2599b4233. PASS, extends earlier independent25ae2c79... . Same admissible smooth CMI data with finite initial entropy, hypothetical finite maximal T* gives actual Z floor, original physical energy and A/Z² clocks. Broader initial H1 with insufficient initial entropy needs positive regular entry as previously clarified.
+ 
+Actual K⁵=C_K Z²/M, M=max Z monotone, K≤CZ^.2, not monotone off records. Full J_raw and exact adaptive derivatives unchanged. For q≥8 actual max log m, log Z and 8, density weight L² interpolation of ρ^(1+1/q) uses r=2(1+1/q)≤3 and exponent (3/2)(1+1/q−1/2)=3/4+3/(2q), absorbed by q≥log(1+m/m_ref). Thus ||ρ(b−C0)/Be||₂ and ||ρ(b−B)/Be||₂≤C(q/Be)(1+m^.75). Lower entropy Be≥cH, H=1+log(1+Z/Z_ref), r=A/(r_ref Z³) dimensionless; q≤C(H+log(1+r)), so q/Be≤C(1+log(1+r)/H). This is one log power only, because no inherited pressure CZ q factor in this jerk stretching estimate.
+ 
+Normalize H0*sqrt Z density factor /c² with H0*=CK⁵U: ≤C(q/Be) Z^-.5(1+m^.75), keep lower term. Main equals C(q/Be)r^.75 Z. On r≤1 bounded log coeff and original ∫Z (or Hölder actual h=A/Z² ^.75 Z^.25). On r>1 main ≤C h because log(1+r)r^-.25 bounded; lower Z^-.5(1+log(1+r))≤C(1+h) on Z floor. This pays critical weighted stretch and entropy covariance. No future log A integral.
+ 
+Stress derivative full T terms normalized by c^-2: K⁶ U^.75 Z^.75 gives Z^-1/20 (6/5+3/4−2), K⁵ U^.25 Z^1.25 gives Z^1/4, νK⁷U gives Z^-3/5, νK⁵Z gives Z^0. Moving term c^-2|K′|K⁴U=C_K w0 |(log K)′|, w0=U³/M nonincreasing, log K′=(2/5)Z′/Z−(1/5)M′/M. First via w0 Z≤U0³ and ∫|Z′|/Z², second monotone ∫M^-1 dlog M. No omission of material u·∇H_L.
+ 
+Noncritical fixed δ=1/36 density norms as prior: L6/5 exponent7/24, weighted probability square moment exponent1/24. Transport higher h^7/24 Z^-1/120 (6/5−3/2+7/24), lower Z^-3/10; mixed ∂ω∂Hω higher h^13/24 Z^-31/120 (6/5−2+13/24), lower simpler; H1√m h^.5 Z^-3/10. Density-pressure mixed terms H0 sqrt Z m^.75/c² gives critical h^.75 Z^.25, H0m/c² gives h, all integrable. Exact −νP0IF return retained; no dropping signs before deriving actual terms.
+ 
+Weighted gradient D_b still paid using one original entropy identity from actual same history: ν∫w0 Db/Be ≤∫w0|Cp|/Be+ν∫w0 mB/Be−[w0 log Be]/2+∫w0′ log Be/2. w0=U³/M monotone and Be uniform lower guarantee endpoint/derivative upper, no upper Be assumed. m term ≤C h; Cp critical log estimate above. Actual initial entropy finite (CMI). No new Fisher/viscosity credit from discarded nonnegative term in this upper bound. Thus ∫|J_e,L|ds uniformly finite on enlarged actual output K⁵=Z²/M. Alternative to old K=..., no summing coincident budgets. Only bounded linear coefficient κ ξ 1_{total z>0} paid directly; full high-output derivative/opposite K′, pressure clipping and unbounded Y remain.
+ 
+## Late-anchor critical entropy escape, independently derived
+Suppose hypothetical finite maximal strong T*, hence Z(t)→∞ by uniform H1 local restart argument. At any fixed actual t_a<T*, define auxiliary passive scalar a with initial f(t_a)=|ω(t_a)|, same actual drift/diffusion thereafter, and h=(f−a)+. This is diagnostic reanchoring at actual state, not resetting physical solution, actual error histories, or assuming repeated independent fluids. Previous Kato split gives ||a||²≤Za=Z(t_a), ||h(t)||1≤M_h(a)=(1/√2)∫_{t_a}^{T*}Z dt. This is finite and tends 0 as t_a→T* by original physical energy integral; nonzero actual solution has M_h(a)>0. It is an upper tail integral for each fixed anchor, not known future high norm or new spend.
+ 
+From E2 conditional Jensen, for fixed t_a and high Z>4Za:
+Be(t)≥m_Z gε(2Mh(a)/(m_Z√Z)), m_Z=1−4Za/Z. As Z→∞ at this fixed anchor, m_Z log Z=log Z+o(1), gε(x)=log(1/(εx²))−1+o(1) as x→0. Therefore for fixed reference Zref,
+liminf_{t→T*}[Be(t)−log(Z(t)/Zref)] ≥ log[Zref/(4ε Mh(a)²)]−1.
+Now send t_a→T* after the liminf (order crucial; no assuming Za uniform). RHS→+∞, proving actual Be−log(Z/Zref)→+∞ along full hypothetical late history. The same holds for B as B≥Be and B−Be=C0∈[0,1]. This strengthens merely log Z lower but does not force any specific divergence speed, nor contradict growth allowed up to C log Z on records.
+ 
+For any fixed dimensional a0>0, low mass estimate ∫_{ρ/Z≤a0}ρ≤4Za/Z+2Mh(a)√a0. Fixed anchor t-limit then later anchor implies this mass→0. Thus actual normalized vorticity probability escapes every fixed critical density threshold ρ/Z≤a0 as hypothetical singular time approached. In particular instantaneous critical Be,c with reference e=a0Z tends∞: for every R>0 mass with ρ/e≥R tends1; integrand gε analog = (1+1/t)log(1+t)−1 increasing unbounded in t. Jensen or lower bound at threshold R gives liminf≥g(R) arbitrary. Likewise C0,c→1 (integrand 1−log(1+t)/t→1). This is necessary actual high-density redevelopment, not sufficient bound of pressure or original signed remainder. For moving envelope e=a0 M, conclusions only on actual contacts (or fixed comparable M/Z), not arbitrary off-contact states where M/Z huge.
+ 
+GLOBAL REGULARITY OPEN. J_E/A,¾D3 untouched.
