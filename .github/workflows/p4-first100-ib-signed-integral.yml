@@ -1,0 +1,37 @@
+name: Exact P4 first100 actual active I_b signed integral from pinned artifact
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/P4-FIRST100-IB-INTEGRAL-ADMISSION.md']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Pin already certified P4 artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json,subprocess,os
+          a=json.loads(subprocess.check_output(["gh","api",f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/artifacts/17974741664"]))
+          assert a["id"]==17974741664 and a["workflow_run"]["id"]==52105258729 and a["name"]=="p4-scalar-projected-commutator-first-segment-2177" and a["digest"]=="sha256:0047e0a93f394c1203eb3048b22bd0a79dde472b47b3d63ae2e1214d4dd94d65" and not a["expired"]
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 52105258729
+          name: p4-scalar-projected-commutator-first-segment-2177
+          github-token: ${{ github.token }}
+          path: source
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/integrate_P4_first100_actual_Ib.py "$(find source -name p4_scalar_projected_commutator_first_segment_2177.json -print -quit)" p4_first100_ib_integrals.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p4-first100-ib-integrals
+          path: p4_first100_ib_integrals.json
