@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Actual 3D periodic NS stress test inspired by CORE shear/covariance family.
 Frozen finite-mode initial field, no outcome tuning. Distinct from proven R3 family."""
-import argparse,json,math,hashlib
+import argparse,json,math,hashlib,os
 import numpy as np
 from scipy import fft
 import P4_first100_center_dimensionless_alpha_bridge as A
@@ -24,7 +24,7 @@ def simple(uh,ks,q):
  zp=-np.einsum('i...,ij...,j...->...',w,Hp,w)/Z
  return dict(U=U,Z=Z,A=AA,P=P0,Cp=Cp,p0=mean(zp),pw=mean((b-B)*zp),pb=mean(b*zp),B=B)
 def canonical(rows):return hashlib.sha256(json.dumps(rows,sort_keys=True,separators=(',',':')).encode()).hexdigest()
-def initial(out):
+def initial(outpath):
  N=48;ks,q=mesh(N);a=2*np.pi*np.arange(N)/N;x,y,z=np.meshgrid(a,a,a,indexing='ij',sparse=True);shape=(N,N,N)
  X0=np.cos(x)**2;Y0=np.cos(y)**2;rho0=X0+Y0;r=rho0+EPS;b0=np.log1p(rho0/EPS);B0=mean(rho0*b0);H0=b0-B0+2*Y0/r
  f=-np.cos(x)*np.sin(y);Hbar=mean(f*f*H0)/mean(f*f);var=mean(f*f*(H0-Hbar)**2)/mean(f*f)
@@ -80,14 +80,14 @@ def diag(uh,N,K,t,nu):
  G=chi-1-math.log(chi) if chi>1 else 0.
  r.update(Splus=S,G=G,F=F,D_z=D_z,D_minus=D_minus,D_X=D_X,R_aug=rhs,net_shifted=net,shifted_identity_residual=rhs-net-D_z-D_minus-D_X,J_z=Jz,Cp=r['bh']-nu*r['A']*r['B']/r['Z'] if 'A' in r else r['K']-nu*(r['Db']+r['I']/2)-nu*float(np.sum(q*q*np.sum(abs(U)**2,axis=0)))*r['B']/r['Z'])
  return r
-def evolve(seed,N,dt,T,sample_step,out):
+def evolve(seed,N,dt,T,sample_step,out,fielddir):
  x=json.load(open(seed));assert canonical(x['modes'])==x['field_sha'];nu=x['chosen']['nu'];K=(N-1)//3;assert K>=K0
  ks,q=mesh(N);mask=np.logical_and.reduce(np.broadcast_arrays(*(abs(k)<=K for k in ks)));uh=embed(x['modes'],N)
  def rhs(v):
   w=curl(v,ks);n=project(ft(cross(real(v),real(w))),ks,q);n[:,~mask]=0.
   return n-nu*q*v
  nstep=round(T/dt);stride=round(sample_step/dt);assert abs(nstep*dt-T)<1e-12 and abs(stride*dt-sample_step)<1e-12 and nstep%stride==0
- rows=[];dense=[];M=0;U0=None
+ rows=[];dense=[];M=0;U0=None;os.makedirs(fielddir,exist_ok=True)
  # Every native accepted time, not only diagnostic endpoints. No reset.
  for i in range(nstep+1):
   t=i*dt;mom=np.sum(abs(uh)**2,axis=0);U=float(np.sum(mom));Z=float(np.sum(q*mom));AA=float(np.sum(q*q*mom))
@@ -98,7 +98,10 @@ def evolve(seed,N,dt,T,sample_step,out):
   tail=float(np.sum((q*q*mom)[np.logical_or.reduce(np.broadcast_arrays(*(abs(k)>=max(1,K-1) for k in ks)))]))/max(AA,1e-300)
   dense.append(dict(t=t,U=U,Z=Z,A=AA,Y=Y,chi=chi,product=C,record=M,L=L,s=s,cfl=cfl,H2_edge_fraction=tail))
   if i%stride==0:
-   d=diag(uh,N,K,t,nu);d['native']=dense[-1];rows.append(d)
+   d=diag(uh,N,K,t,nu);d['native']=dense[-1]
+   path=os.path.join(fielddir,f'state_{i:05d}.npz');np.savez_compressed(path,uh=uh,t=t,N=N,K=K,nu=nu)
+   with open(path,'rb') as hh:d['field_sha']=hashlib.file_digest(hh,'sha256').hexdigest()
+   d['field_file']=os.path.basename(path);rows.append(d)
    print('CORE_STRESS_ACTUAL_SAMPLE',N,i,t,d['chi'],d['X'],d['z'],d['Splus'],d['net_shifted'],d['native_omitted_N_H2_relative'],flush=True)
   if i==nstep:break
   k2=rhs(uh+dt*k1/2);k3=rhs(uh+dt*k2/2);k4=rhs(uh+dt*k3)
@@ -119,6 +122,6 @@ def evolve(seed,N,dt,T,sample_step,out):
  json.dump(report,open(out,'w'),sort_keys=True)
  print('CORE_STRESS_FINAL',json.dumps({k:v for k,v in report.items() if k not in ('dense','rows')}),flush=True)
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('mode',choices=['initial','evolve']);p.add_argument('--out',required=True);p.add_argument('--seed');p.add_argument('--N',type=int);p.add_argument('--dt',type=float);p.add_argument('--T',type=float,default=.15);p.add_argument('--sample-step',type=float,default=.005);a=p.parse_args()
- if a.mode=='initial':outpath=a.out;initial(a.out)
- else:evolve(a.seed,a.N,a.dt,a.T,a.sample_step,a.out)
+ p=argparse.ArgumentParser();p.add_argument('mode',choices=['initial','evolve']);p.add_argument('--out',required=True);p.add_argument('--seed');p.add_argument('--fields',default='fields');p.add_argument('--N',type=int);p.add_argument('--dt',type=float);p.add_argument('--T',type=float,default=.15);p.add_argument('--sample-step',type=float,default=.005);a=p.parse_args()
+ if a.mode=='initial':initial(a.out)
+ else:evolve(a.seed,a.N,a.dt,a.T,a.sample_step,a.out,a.fields)
