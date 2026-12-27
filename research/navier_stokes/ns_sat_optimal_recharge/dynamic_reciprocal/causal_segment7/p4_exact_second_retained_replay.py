@@ -41,8 +41,18 @@ S.seg.deadline=time.monotonic()+1200
 coeff,data=S.streamed_retained_build(4,U,d['threshold'],32<<20,int(d['enrichment_modes']),d['force_tail'],with_moments=True)
 # All generated mathematical fields, including residual hashes and moment metadata.
 keys=[k for k in data if k not in ('backend','packed_meta')]
+# Legacy second segment may predate storing the moment-polynomial metadata.
+# Do NOT discard an existing mismatch: compare every present field; absent
+# newly generated fields must be exactly the independently checked new moments.
+new_keys=[k for k in keys if k not in d]
+allowed_new={'center_moment_polynomials','center_coefficient_supports','center_moment_tail_remainder_coeff','center_moment_convention','center_tail_top_derivative_l1mom'}
+assert set(new_keys)<=allowed_new,('missing_original_math_field',new_keys)
 for key in keys:
- assert key in d and data[key]==d[key],('retained_replay_mismatch',key)
+ if key in d:assert data[key]==d[key],('retained_replay_mismatch',key)
+derived=S.verify_moment_metadata(coeff,data)
+assert all(derived[k]==data[k] for k in derived)
+S.log('SECOND_NEW_MOMENT_METADATA_EXACT_NOT_HISTORICALLY_STORED',new_keys)
+keys=[k for k in keys if k in d]
 S.log('SECOND_RETAINED_MATH_FIELDS_EXACT_PASS',keys)
 S.log('SECOND_RETAINED_RESIDUAL_HASHES_EXACT_PASS',d['residual_hashes'])
 # Recover actual tail after identical N0 ranking, export the non-polynomial heat part.
@@ -74,6 +84,6 @@ for i in range(100,200):
  assert a['row_hash']==b['dependency']==c['dependency'] and a['segment']==1
  assert F(a['start'])==F(i,10000) and F(a['end'])==F(i+1,10000)
  rows.append(dict(index=i,start=a['start'],end=a['end'],dependency=a['row_hash'],poly_radii=b['poly_radii'],dynamic=b,record=c))
-out=dict(scope='Original retained heat-tail center exact replay on same accepted second segment. Actual center = sum(core_j*tau^j)+exp(-nu|k|^2*tau)tail0. Full polynomial is diagnostic approximation only; historical poly_radii already include retained heat-tail remainder. No reset. Numerical pressure evaluation of this center is not true continuum integral without actual propagated errors.',checkpoint_payload=payload,chain_terminal=chain['terminal_hash'],original_center_hash=hash_map(U),start=seg['start'],end=seg['end'],initialE=seg['initialE'],initialX=seg['initialX'],matched_metadata_keys=keys,metadata=data,full_poly=[export(x) for x in coeff],core=[export(x) for x in core],tail0=export(T),rows=rows)
+out=dict(scope='Original retained heat-tail center exact replay on same accepted second segment. Actual center = sum(core_j*tau^j)+exp(-nu|k|^2*tau)tail0. Full polynomial is diagnostic approximation only; historical poly_radii already include retained heat-tail remainder. No reset. Numerical pressure evaluation of this center is not true continuum integral without actual propagated errors.',checkpoint_payload=payload,chain_terminal=chain['terminal_hash'],original_center_hash=hash_map(U),start=seg['start'],end=seg['end'],initialE=seg['initialE'],initialX=seg['initialX'],matched_metadata_keys=keys,newly_derived_metadata_keys=new_keys,metadata=data,full_poly=[export(x) for x in coeff],core=[export(x) for x in core],tail0=export(T),rows=rows)
 with open(sys.argv[6],'w') as f:json.dump(enc(out),f,sort_keys=True)
-S.log('P4_SECOND_RETAINED_REPLAY_EXACT_SUMMARY',dict(start=seg['start'],end=seg['end'],initialE=seg['initialE'],initialX=seg['initialX'],full=[{k:v for k,v in export(x).items() if k!='coefficients' and k!='denominator'} for x in coeff],core=[{k:v for k,v in export(x).items() if k!='coefficients' and k!='denominator'} for x in core],tail={k:v for k,v in export(T).items() if k!='coefficients' and k!='denominator'},matched=keys))
+S.log('P4_SECOND_RETAINED_REPLAY_EXACT_SUMMARY',dict(start=seg['start'],end=seg['end'],initialE=seg['initialE'],initialX=seg['initialX'],full=[{k:v for k,v in export(x).items() if k!='coefficients' and k!='denominator'} for x in coeff],core=[{k:v for k,v in export(x).items() if k!='coefficients' and k!='denominator'} for x in core],tail={k:v for k,v in export(T).items() if k!='coefficients' and k!='denominator'},matched=keys,newly_derived=new_keys))
