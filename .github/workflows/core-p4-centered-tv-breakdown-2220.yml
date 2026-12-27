@@ -1,0 +1,30 @@
+name: CORE P4 2220 exact centered TV envelope component audit
+on:
+  push:
+    branches: [research/core-signed-owner-global-20261226]
+    paths: ['.github/workflows/core-p4-centered-tv-breakdown-2220.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch SHA-pinned exact prior envelope
+        run: |
+          set -euo pipefail
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17986036137/zip" -o tight.zip
+          echo "fae68220a835f042dee8c40d9fe91ff02ae44604f2f1ca2aa3759c3ab9693aeb  tight.zip" | sha256sum -c
+          unzip -q tight.zip -d tight
+          f=$(find tight -name 'core_p4_unweighted_pair_tv_2220_tight.json' -print -quit)
+          test -n "$f"
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/core_p4_2220_centered_TV_envelope_breakdown.py "$f" core_p4_2220_centered_TV_envelope_breakdown.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: core-p4-centered-tv-envelope-breakdown-2220
+          path: core_p4_2220_centered_TV_envelope_breakdown.json
