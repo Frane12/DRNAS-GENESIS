@@ -137,4 +137,13 @@ using divu=0, as follows also by reversing the previously checked identity [L,u�
 
 The common tensor may be projected row-gradient-wise orthogonally to both G and G1 before this pairing. On adverse δ<0 the residual diffusion ν+d_e is positive. Nevertheless b_e has no fixed sign, and the shared driving tensor includes actual high ∇Lω and pressure; neither a uniform estimate of it nor a dynamic gap lower bound follows. Smooth prefix regularity suffices for the identities; no terminal C4 bound, no free use of an extra viscosity budget. Merely small H^-1 gap cannot justify replacing the higher terms by zero. The potential new response should be studied with its full coupled source, not claimed as a universal barrier.
 
+The high term in this paired law is exactly −d_e²⟨r_q,Lω⟩, so its estimation at this differential level needs only B3=||Lω||² (third spatial derivatives of velocity), not an L² bound on ∇Lω. For adverse d_e>0, ordinary Young against one half of the same positive residual diffusion gives the exact valid upper bound
+
+    |d_e²⟨r_q,Lω⟩| ≤ (ν+d_e)||r_q||²/2
+                     + d_e⁴ B3/[2(ν+d_e)].
+
+The cost d_e⁴ B3/[2(ν+d_e)] remains explicit and is not paid by the protected ¾D3; no uniform bound of this weighted cost proved. The common tensor formulation retains possible cancellation before such a Young estimate.
+
+At an exact equality state E_res=0, r_q and H_res vanish and E_res′=0. Differentiating twice on a genuinely smooth prefix yields E_res″=2||∇L^-1 r_q,t||² at that state. Moreover differentiating H_res⊥G,G1 shows H_res,t is orthogonal to both when H_res=0. The coefficient-derivative forcing terms along ω,Lω lie in this projected-away gradient span, while material transport of identically zero instantaneous r_q also vanishes. Thus if the full tangent forcing projected in H^-1 off G,G1 is nonzero at equality, then E_res″>0 and the equality is not locally persistent. This is conditional on the actual projected forcing; a uniform lower bound or guaranteed nonzero forcing has not been proved. A near-equality estimate cannot assume that conclusion or control the higher derivative terms by its H^-1 gap alone.
+
 **GLOBAL REGULARITY — OPEN.** Exact relaxed threshold and compact-support equality exclusion do not resolve near-equality dynamic compatibility or the remaining cumulative signed source. J_E/A and ¾D3 preserved.
