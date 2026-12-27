@@ -1,0 +1,62 @@
+name: Actual extreme .08755 signed matched terminal Q audit
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/EXTREME-08755-MATCHED-AUDIT-ADMISSION.md']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 scipy==1.17.0
+      - name: Pin prior and current actual archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json,subprocess,os
+          xs=[[17944730681,"extreme-08745-next-N384-half","sha256:5630385a41987559f24dec14a073084c4b8119c61fa9f9d6f7e78537413b5398",52028084829],[17944111608,"extreme-08745-next-N384-primary","sha256:aba6c824e070e6b3247fefd848f6c0fa64eac22e106f41de8e0edb2b453dc162",52028084829],[17944159654,"extreme-08745-next-N448-spatial","sha256:ffd194a2d11d74b59c23e9b84206b98c94787654fd39348d6c54df14008a9f6d",52028084829],[17942239948,"extreme-matched-signed-08745","sha256:e5001eb17a4548a9f81129e59feddee13d1fcb88c13b85c3b65e2e4c75bd1d66",52027898305]]
+          for i,n,d,r in xs:
+              a=json.loads(subprocess.check_output(["gh","api",f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/artifacts/{i}"]))
+              assert a["id"]==i and a["name"]==n and a["digest"]==d and a["workflow_run"]["id"]==r and not a["expired"]
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 52027898305
+          name: extreme-matched-signed-08745
+          github-token: ${{ github.token }}
+          path: gate
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 52028084829
+          name: extreme-08745-next-N384-primary
+          github-token: ${{ github.token }}
+          path: parents/N384-primary
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 52028084829
+          name: extreme-08745-next-N384-half
+          github-token: ${{ github.token }}
+          path: parents/N384-half
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 52028084829
+          name: extreme-08745-next-N448-spatial
+          github-token: ${{ github.token }}
+          path: parents/N448-spatial
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/matched_signed_08755.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: extreme-matched-signed-08755
+          path: matched_signed_08755.json
