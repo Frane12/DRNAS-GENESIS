@@ -1,0 +1,1 @@
+Actual fixed C12 .05 accepted strict H2 gate, same seed and actual own lane anchors to .15. z negative and net positive until last .05 sample, no imposed sign. Diagnostic sample .002 on new interval for quadrature refinement; original .005 prefix remains. No retune.

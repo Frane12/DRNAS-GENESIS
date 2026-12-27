@@ -1,0 +1,36 @@
+name: Immutable all viscosity levels same-field Euler H2 separation at .30
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE-VISCOSITY-LADDER-T030-SEPARATION-ADMISSION.md']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 scipy==1.17.0
+      - run: |
+          set -euo pipefail
+          for row in 'quadruple N48-half 17993760304 c886b72f26ce57be0deedb0d40e3257a972a4b84c0a644254f8e7a163c252efe' 'quarter N64-spatial 17993706003 ed6ede0b7b06bc50c7031a8f9a1016efa0541bf7ace65e6f3dbaf921e5cf2312' 'quadruple N48-primary 17993635854 78d21ae18381963dda5b0210d5b390ca81127d9d224ff9bd276c87d547dbd629' 'quadruple N64-spatial 17993319081 187d4e6b8081ae101f6ca987bfbe2ff932352eb77e21f93369788e397fa025c5' 'quarter N48-half 17992544965 b02dc9331ab7dcd5f071be471864b6bf5b87b9306ac9a94687d9df2e2b544dc2' 'quarter N48-primary 17991949962 a162c114442cce56056198348debbdf3a83448cb0e7bca878c333b7590dfa3a0' 'Euler N48-primary 17992657333 b20e18a895e24f4df4f4b00d66a8884d9ecf6127cb29b9fd2b5bbc260f2da1a7' 'Euler N48-half 17992978417 ca6a991ed15ff25da8719ddab2463bfdffd1f9421e58a528ccc4a9bb5674b859' 'Euler N64-spatial 17993392858 05d56453ee545b2eaafb3a6b3ee0e69d1d0549a491a95d122e35877baa6e27ac' 'nu0 N48-primary 17990959543 73cf7f9891997f0b6219d87ccba91a757ad97a97b515206be4f8635ab4cf17e9' 'nu0 N48-half 17991568765 4b92bced127e93bdb01d76cf59899def64a16092d86459ec672d3777b554530d' 'nu0 N64-spatial 17992865794 ce6378e75b3a5fd02d9b7559d4e9b42fa5ea41ffad39734a43a89530d42c81ba'; do
+            read -r level tag id digest <<< "$row"
+            mkdir -p parents/$level/$tag
+            curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/$id/zip" -o tmp.zip
+            echo "$digest  tmp.zip" | sha256sum -c -
+            unzip -q tmp.zip -d parents/$level/$tag
+            rm tmp.zip
+          done
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE_same_seed_Euler_NS_H2_separation.py parents separation.json quarter nu0 quadruple
+      - uses: actions/upload-artifact@v4
+        with:
+          name: viscosity-ladder-all-levels-t030-separation
+          path: separation.json

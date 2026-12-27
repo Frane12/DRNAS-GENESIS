@@ -1,0 +1,124 @@
+name: Physical Euler same-seed sole own-history continuation to .60 and NS separation
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE-PHYSICAL-EULER-T060-ADMISSION.md']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  evolve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - {tag: N48-primary, N: 48, dt: 0.001, id: 17992515944, digest: '54c481aec79a76498fc4727df3c213bf571a37b48d4719505cf3b53218858747'}
+          - {tag: N48-half, N: 48, dt: 0.0005, id: 17992228295, digest: '0a88f3b9a3fffd5cfe6d31fb630a1879d01d48d9f465982670922870fd3e784e'}
+          - {tag: N64-spatial, N: 64, dt: 0.001, id: 17992936264, digest: '380e39228e25e0d9dd065669a061615bdc58c568631559216b62acf9e9e64f2f'}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONPATH: p4_source/research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7
+      PYTHONUNBUFFERED: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/checkout@v4
+        with:
+          ref: a64b4de5ecf1564bc35e76e27209bd7cd79e2e3a
+          path: p4_source
+      - run: |
+          set -euo pipefail
+          python -m pip install numpy==2.3.5 scipy==1.17.0
+          mkdir -p result input gate
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17989863198/zip" -o seed.zip
+          echo "f6993399f3f736e092d8a77d324b6ee6c242968b44395a94fcecd1a89635f694  seed.zip" | sha256sum -c -
+          unzip -q seed.zip -d input
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17993235739/zip" -o gate.zip
+          echo "e0854a6f35e8f7dc9b6d0e6801fac99745f4ec044af424b2b1e3b5f6b2213caa  gate.zip" | sha256sum -c -
+          unzip -q gate.zip -d gate
+          python -c "import json; d=json.load(open('gate/matched.json')); assert all(d['strict_H2_numeric_gate'].values()) and d['field_sha']=='5becae9a51e833dbce76fad016b9268083172bfd773e873bdac9496a7d0f3972'"
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/${{ matrix.id }}/zip" -o prior.zip
+          echo "${{ matrix.digest }}  prior.zip" | sha256sum -c -
+          unzip -q prior.zip -d result
+          python -m py_compile research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE_same_seed_physical_Euler_control.py
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE_same_seed_physical_Euler_control.py --seed input/seed.json --prior result/report.json --out result --N ${{ matrix.N }} --dt ${{ matrix.dt }} --T .6 --sample-step .01
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: euler-same-seed-t060-${{ matrix.tag }}
+          path: result
+          compression-level: 1
+  matched:
+    needs: evolve
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 scipy==1.17.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: euler-same-seed-t060-N48-primary
+          path: parents/N48-primary
+      - uses: actions/download-artifact@v4
+        with:
+          name: euler-same-seed-t060-N48-half
+          path: parents/N48-half
+      - uses: actions/download-artifact@v4
+        with:
+          name: euler-same-seed-t060-N64-spatial
+          path: parents/N64-spatial
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE_same_seed_physical_Euler_control_reduce.py parents matched.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: euler-same-seed-t060-matched-full-signed
+          path: matched.json
+  separation:
+    needs: matched
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 scipy==1.17.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: euler-same-seed-t060-N48-primary
+          path: parents/Euler/N48-primary
+      - uses: actions/download-artifact@v4
+        with:
+          name: euler-same-seed-t060-N48-half
+          path: parents/Euler/N48-half
+      - uses: actions/download-artifact@v4
+        with:
+          name: euler-same-seed-t060-N64-spatial
+          path: parents/Euler/N64-spatial
+      - run: |
+          set -euo pipefail
+          mkdir -p parents/nu0/{N48-primary,N48-half,N64-spatial}
+          for row in 'N48-primary 17990959543 73cf7f9891997f0b6219d87ccba91a757ad97a97b515206be4f8635ab4cf17e9' 'N48-half 17991568765 4b92bced127e93bdb01d76cf59899def64a16092d86459ec672d3777b554530d' 'N64-spatial 17992865794 ce6378e75b3a5fd02d9b7559d4e9b42fa5ea41ffad39734a43a89530d42c81ba'; do
+            read -r tag id digest <<< "$row"
+            curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/$id/zip" -o ns.zip
+            echo "$digest  ns.zip" | sha256sum -c -
+            unzip -q ns.zip -d parents/nu0/$tag
+            rm ns.zip
+          done
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE_same_seed_Euler_NS_H2_separation.py parents separation.json nu0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: euler-NS-nu0-t060-separation
+          path: separation.json
