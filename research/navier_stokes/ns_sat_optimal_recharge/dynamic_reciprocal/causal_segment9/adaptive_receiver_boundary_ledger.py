@@ -6,6 +6,7 @@ import argparse,json,math
 from pathlib import Path
 import numpy as np
 NU=1e-8
+DONOR_Q=16. # fixed physical shell |k|<=4 across all snapshots and lanes
 # Deterministic adaptive squared-frequency cutoff lambda=Msampled/U.
 # Smooth high-frequency receiver transition lambda/2<|k|²<2lambda.
 def mult(q,lam):
@@ -35,7 +36,8 @@ def rows_from(root):
         pos=2*float(w@bins[3]);neg=2*float(w@bins[4]);close(f,pos-neg,pos)
         move=None if rate is None else rate*float(dwlog@bins[0])
         low_f=2*float((1-w)@bins[2]);close(f+low_f,0.,pos)
-        rows.append(dict(t=a["t"],step=a["step"],M_sampled=M,Z=Z,U=U,
+        donor=q<=DONOR_Q;donorU=float(donor@bins[0]);donorT=2*float(donor@bins[2]);donorPos=2*float(donor@bins[3]);donorNeg=2*float(donor@bins[4]);donorVis=-2*NU*float(donor@bins[1]);close(donorT,donorPos-donorNeg,donorPos)
+        rows.append(dict(fixed_donor_cut_q=DONOR_Q,U_donor=donorU,U_nondonor=U-donorU,N_donor=donorT,N_nondonor=-donorT,donor_positive_receiver_modes=donorPos,donor_negative_receiver_modes_magnitude=donorNeg,viscosity_donor=donorVis,viscosity_nondonor=-2*NU*Z-donorVis,rhs_donor=donorT+donorVis,donor_adaptive_high_overlap_energy=float((donor*w)@bins[0]),t=a["t"],step=a["step"],M_sampled=M,Z=Z,U=U,
                          Zprime=Zp,sampled_growing_record=active,Mprime_sampled=Mp,
                          lambda_q=lam,lambda_log_rate_sampled=rate,
                          U_high=s,U_low=U-s,N_high=f,N_low=low_f,
@@ -52,8 +54,10 @@ def trap(rows,k):
     if any(x[k] is None for x in rows):return None
     return math.fsum((b["t"]-a["t"])*(a[k]+b[k])/2 for a,b in zip(rows,rows[1:]))
 def totals(rows):
-    a=rows[0];b=rows[-1];ks=("N_high","N_low","positive_receiver_modes","negative_receiver_modes_magnitude","viscosity_high","viscosity_low","moving_boundary_high","moving_boundary_low","rhs_high","rhs_low")
+    a=rows[0];b=rows[-1];ks=("N_high","N_low","positive_receiver_modes","negative_receiver_modes_magnitude","viscosity_high","viscosity_low","moving_boundary_high","moving_boundary_low","rhs_high","rhs_low","N_donor","N_nondonor","donor_positive_receiver_modes","donor_negative_receiver_modes_magnitude","viscosity_donor","viscosity_nondonor","rhs_donor")
     out={k:trap(rows,k) for k in ks};d=b["U_high"]-a["U_high"];out.update(delta_U_high=d,delta_U_low=b["U_low"]-a["U_low"],high_quadrature_residual=None if out["rhs_high"] is None else d-out["rhs_high"],t0=a["t"],t1=b["t"],all_sampled_growing_records=all(x["sampled_growing_record"] for x in rows))
+    dU=b["U_donor"]-a["U_donor"]
+    out.update(delta_U_donor=dU,donor_quadrature_residual=dU-out["rhs_donor"],donor_actual_sampled_positive_variation=math.fsum(max(0.,b["U_donor"]-a["U_donor"]) for a,b in zip(rows,rows[1:])),donor_actual_sampled_negative_variation=math.fsum(max(0.,a["U_donor"]-b["U_donor"]) for a,b in zip(rows,rows[1:])),donor_net_positive_time_trap=math.fsum((b["t"]-a["t"])*(max(0.,a["N_donor"])+max(0.,b["N_donor"]))/2 for a,b in zip(rows,rows[1:])),donor_net_negative_time_trap=math.fsum((b["t"]-a["t"])*(max(0.,-a["N_donor"])+max(0.,-b["N_donor"]))/2 for a,b in zip(rows,rows[1:])))
     return out
 def main():
     p=argparse.ArgumentParser();p.add_argument("--root",required=True);p.add_argument("--out",required=True);args=p.parse_args()
@@ -63,6 +67,6 @@ def main():
     a=lanes["N384-primary"]["rows"];b=lanes["N384-half"]["rows"];c=lanes["N448-spatial"]["rows"]
     assert len(a)==len(b[::2])==len(c)
     assert all(abs(x["t"]-y["t"])<1e-13 and abs(x["t"]-z["t"])<1e-13 for x,y,z in zip(a,b[::2],c))
-    report=dict(scope="Exact native integer-shell unions with floating contractions; sampled record M and time quadrature numerical. 2N_u modal receiver net is full Leray nonlinearity but not donor/triad-resolved direction. Positive and negative receiver sums distinct from cross-band gross transfer; do not infer triad pair directions. Smooth high/low partition cancels moving and signed nonlinear boundary sums. No material trajectory or continuum proof.",lanes=lanes)
+    report=dict(scope="Exact native integer-shell unions with floating contractions; sampled record M and time quadrature numerical. 2N_u modal receiver net is full Leray nonlinearity but not donor/triad-resolved direction. Positive and negative receiver sums distinct from cross-band gross transfer; do not infer triad pair directions. Fixed donor |k|<=4 with complementary non-donor and separate adaptive high/low partition; overlaps shown and never added to one budget. Smooth high/low partition cancels moving and signed nonlinear boundary sums. No material trajectory or continuum proof.",lanes=lanes)
     Path(args.out).write_text(json.dumps(report,indent=2));print("ADAPTIVE_BOUNDARY_LEDGER",json.dumps({k:v["integrals"] for k,v in lanes.items()}),flush=True)
 if __name__=="__main__":main()
