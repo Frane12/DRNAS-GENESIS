@@ -1,0 +1,48 @@
+name: Actual random seed20261693 accepted .60 native projected source jet2
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/SEED20261693-T060-REFINED-SOURCE-JET-ADMISSION.md']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        include:
+          - {tag: N192-primary, grid: 256, id: 17995124693, digest: '281282d42d9bc4bfaa20c0c7eb46a17f812cfc073bf58a2734a40341adbf4f85'}
+          - {tag: N192-half, grid: 256, id: 17996573502, digest: 'f7a232f32b2283dc54ccab5916d2965069b5e88eca5b0db32e1d21c269bf0d0f'}
+          - {tag: N224-spatial, grid: 304, id: 18002447208, digest: '2d81851a15d51cc717917af085a2172eae76b5d863686c5190514de4d6cce92d'}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONPATH: p4_source/research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/checkout@v4
+        with:
+          ref: a64b4de5ecf1564bc35e76e27209bd7cd79e2e3a
+          path: p4_source
+      - run: |
+          set -euo pipefail
+          python -m pip install numpy==2.3.5 scipy==1.17.0
+          mkdir actual
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/${{ matrix.id }}/zip" -o a.zip
+          echo "${{ matrix.digest }}  a.zip"|sha256sum -c -
+          unzip -q a.zip -d actual
+          /usr/bin/time -v python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/chatgpt_seed20261693_native_source_jet2.py actual result.json --grid=${{ matrix.grid }} .50 .55 .60
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seed20261693-t060-native-jet2-${{ matrix.tag }}
+          path: result.json
