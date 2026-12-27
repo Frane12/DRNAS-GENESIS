@@ -51,7 +51,6 @@ def pressure(d,N,t,row):
   mh=np.divide(F,q,out=np.zeros_like(F),where=q>0)
   Hm=np.array([[real(-ks[i]*ks[j]*mh) for j in range(3)] for i in range(3)])
   material[name]=-np.einsum('i...,ij...,j...->...',w,Hm,w)/Z
- material['material_basis_gradient']=np.einsum('l...,i...,lij...,j...->...',pgrad,w,dG,w)/Z
  # dG[l,i,j] = partial_l partial_j u_i; desired Hess u_l index i,j = dG[j,l,i].
  material['material_basis_gradient']=np.einsum('l...,i...,jli...,j...->...',pgrad,w,dG,w)/Z
  material['viscous_omega']=2*NU*np.einsum('li...,ij...,lj...->...',dw,Hp,dw)/Z
@@ -81,13 +80,15 @@ def reduce(r,p):
  Yparts={'cross':-dp*V,'damping':-(2+3*chi)*yp,'jerk':B*JWs,'retained_F1':dp*B*Estar}
  dy=2+3*chi+B_s/B
  yparts={'jerk':JWs,'damping':-dy*y,'cross':-dp*X,'retained_F1':dp*Estar}
+ z=dp+y;zs=dp_s+y_s;H=max(z,0)+X*X/2;Hs=(zs if z>0 else 0)+X*Xs
+ aug=r['direct_bridge']+.2*(xis*H+xi*Hs)
  E=(yp*yp+max(dp,0)*V*V)/2
  E_s=yp*Yp_s+(dp_s if dp>0 else 0)*V*V/2+max(dp,0)*V*V_s
  Edamp=(2+3*chi)*yp*yp+(2+2.5*chi)*max(dp,0)*V*V
  Erhs={'jerk':yp*B*JWs,'other':max(dp,0)*V*B*RX,'F1':dp*B*Estar*yp,'negative_mean':max(-dp,0)*V*yp,'J0':(J0 if dp>0 else 0)*V*V/2}
  # Full signed history bracket: equality ∫ξ p̂ X = ∫ξ(p̂ E_*+JW−dy y)+∫ξ_s y−[ξy].
  resp={'signed_demand':xi*dp*X,'F1_demand':xi*dp*Estar,'jerk':xi*JWs,'normalization':-xi*dy*y,'activation':xis*y,'square_X':xi*X*X,'square_pressure':xi*dp*dp}
- return dict(t=r['t'],sprime=sp,p_hat=dp,p_hat_s=dp_s,y=y,y_s=y_s,Yp=yp,Yp_s=Yp_s,V=V,V_s=V_s,Estar=Estar,RX=RX,J0=J0,JW=JWs,pressure_JW_parts=JW,xi=xi,xi_y=xi*y,pressure_net=xi*(dp+y),E=E,E_s=E_s,Edamp=Edamp,
+ return dict(t=r['t'],sprime=sp,p_hat=dp,p_hat_s=dp_s,y=y,y_s=y_s,Yp=yp,Yp_s=Yp_s,V=V,V_s=V_s,Estar=Estar,RX=RX,J0=J0,JW=JWs,pressure_JW_parts=JW,xi=xi,xi_y=xi*y,pressure_net=xi*(dp+y),z=z,z_s=zs,H=H,H_s=Hs,xi_H=xi*H,augmented=aug,E=E,E_s=E_s,Edamp=Edamp,
  pressure_mean_identity_error=dp_s-(J0-(2+3*chi)*dp),y_identity_error=y_s-sum(yparts.values()),V_identity_error=V_s-sum(Vparts.values()),Yp_identity_error=Yp_s-sum(Yparts.values()),E_identity_error=E_s+Edamp-sum(Erhs.values()),V_parts=Vparts,Yp_parts=Yparts,y_parts=yparts,E_rhs=Erhs,cumulative_response=resp,**p)
 def main():
  a=argparse.ArgumentParser();a.add_argument('--checkpoint',required=True);a.add_argument('--alpha',required=True);a.add_argument('--out',required=True);a=a.parse_args()
@@ -103,7 +104,7 @@ def main():
   def summary(v):
    v=np.array(v);f=v*sp
    return dict(signed=float(np.sum(tr(f))),positive=float(np.sum(tr(np.maximum(f,0.)))),negative=float(np.sum(tr(np.minimum(f,0.)))),initial=float(v[0]),last=float(v[-1]),minmax=[float(np.min(v)),float(np.max(v))],max_abs=float(np.max(abs(v))),signed_per_cell=tr(f).tolist())
-  integ={k:summary([r[k] for r in rs]) for k in ('p_hat','p_hat_s','y','y_s','Yp','Yp_s','V','V_s','E','E_s','Edamp','pressure_net','p0_t_error','pw_t_error','pressure_mean_identity_error','y_identity_error','V_identity_error','Yp_identity_error','E_identity_error')}
+  integ={k:summary([r[k] for r in rs]) for k in ('p_hat','p_hat_s','y','y_s','z','z_s','H','H_s','xi_H','augmented','Yp','Yp_s','V','V_s','E','E_s','Edamp','pressure_net','p0_t_error','pw_t_error','pressure_mean_identity_error','y_identity_error','V_identity_error','Yp_identity_error','E_identity_error')}
   for grp in ('pressure_JW_parts','V_parts','Yp_parts','y_parts','E_rhs','cumulative_response'):
    for name in rs[0][grp]:integ[grp+'.'+name]=summary([r[grp][name] for r in rs])
   delta=rs[-1]['xi_y']-rs[0]['xi_y'];get=lambda key:integ['cumulative_response.'+key]['signed']
@@ -111,6 +112,8 @@ def main():
   integ['response_bracket']=bracket;integ['response_demand']=get('signed_demand');integ['xi_y_endpoint_change']=delta
   integ['response_bracket_error']=bracket-get('signed_demand');integ['cauchy_product']=get('square_X')*get('square_pressure')
   integ['response_bracket_sq']=bracket*bracket
+  integ['augmented_endpoint_change']=rs[-1]['xi_H']-rs[0]['xi_H']
+  integ['augmented_endpoint_check']=integ['augmented']['signed']-(gr['integrals']['Ibs']['signed']+gr['integrals']['endpoint_storage_change']+.2*integ['augmented_endpoint_change'])
   out[Nstr]=dict(rows=rs,integrals=integ)
   print('P4_PRESSURE_OSC_SUMMARY',N,json.dumps({k:{kk:vv for kk,vv in v.items() if kk!='signed_per_cell'} if isinstance(v,dict) else v for k,v in integ.items()}),flush=True)
  json.dump(dict(scope='Numerical exact original center same 101 endpoints and two grids; direct Eulerian time tangent and independent combined material Poisson source. Signed trapezoids not certified continuum integrals. No causal inference from temporal correlation or fixed uniform bound.',source_hashes=hashes,checkpoint_payload=payload,grids=out),open(a.out,'w'),sort_keys=True)
