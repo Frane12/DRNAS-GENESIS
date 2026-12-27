@@ -1,0 +1,63 @@
+name: Actual extreme .08925 strict matched signed own anchor continuation audit
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/EXTREME-08925-LOCAL-MATCHED-AUDIT-ADMISSION.md']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 scipy==1.17.0
+      - name: Pin prior and current actual archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json,subprocess,os
+          xs=[[18004689319,"extreme-local-08925-N512-local-spatial","sha256:35bca469541153aa07815c67af7dd3084e6b15fabf7f6ce0ffcf3ffa5e73fe0a",52173345484],[18003698795,"extreme-local-08925-N448-local-half","sha256:13ea9572840f3105598a50a6f0a5b0ac9b42b4a11cdf7fa09b7acc89fa5c68cc",52173345484],[18001678507,"extreme-local-08925-N448-primary","sha256:8911b4cfd1c5a83ecf93468c85825337dc059b9219f4048502b556450c001364",52173345484],[18001745246,"extreme-local-matched-signed-08915","sha256:8410426ec2662f79e3c0c2e713bccfc37188fc8bb66cce4dad4b62547bff7238",52173010264]]
+          for i,n,d,r in xs:
+              a=json.loads(subprocess.check_output(["gh","api",f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/artifacts/{i}"]))
+              assert a["id"]==i and a["name"]==n and a["digest"]==d and a["workflow_run"]["id"]==r and not a["expired"]
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 52173010264
+          name: extreme-local-matched-signed-08915
+          github-token: ${{ github.token }}
+          path: gate
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 52173345484
+          name: extreme-local-08925-N448-primary
+          github-token: ${{ github.token }}
+          path: parents/N448-primary
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 52173345484
+          name: extreme-local-08925-N448-local-half
+          github-token: ${{ github.token }}
+          path: parents/N448-local-half
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 52173345484
+          name: extreme-local-08925-N512-local-spatial
+          github-token: ${{ github.token }}
+          path: parents/N512-local-spatial
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/matched_local_signed_08925.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: extreme-local-matched-signed-08925
+          path: matched_local_signed_08925.json
