@@ -28,13 +28,13 @@ def main():
  def rhs(v,o):
   u=real(v);n=project(ft(cross(u,real(curl(v,ks)))),ks,q);p=-adv(u,o,ks);n[:,~mask]=0.;p[:,~mask]=0.;return n-nu*q*v,p-nu*q*o
  n=round((a.T-T0)/a.dt);stride=round(a.sample_step/a.dt);assert n%stride==0 and abs(n*a.dt-(a.T-T0))<1e-12
- dense=[]
+ dense=(old.get('dense',[]) if a.prior else [])
  def tail(x):
   x=np.sum(abs(x)**2,axis=0);edge=(abs(ks[0])>=K-1)|(abs(ks[1])>=K-1)|(abs(ks[2])>=K-1);return float(np.sum(q*q*x*edge)/max(np.sum(q*q*x),1e-300))
  for i in range(n+1):
   t=T0+i*a.dt
   cfl=a.dt*float(np.max(np.sqrt(np.sum(real(uv)**2,axis=0))))*N/(2*np.pi);tu,to=tail(uv),tail(ov);assert cfl<.2 and max(tu,to)<1e-6,(t,cfl,tu,to)
-  dense.append(dict(t=t,cfl=cfl,u_H2_edge=tu,omega_o_H2_edge=to))
+  if not dense or t>dense[-1]['t']+1e-13:dense.append(dict(t=t,cfl=cfl,u_H2_edge=tu,omega_o_H2_edge=to))
   if i%stride==0 and (i>0 or not a.prior):
    d=diagnostic(uv,ov,N,K,t,nu,grid);path=fields/f'state_{base+i:06d}.npz';np.savez_compressed(path,uh=uv,omega_o=ov,t=t,N=N,dt=a.dt)
    with open(path,'rb') as f:d['field_sha']=hashlib.file_digest(f,'sha256').hexdigest()
