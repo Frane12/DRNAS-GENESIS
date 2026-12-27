@@ -1,0 +1,26 @@
+name: P4 inspect full projected F2 total and mixed integrals
+on:
+  push:
+    branches: [research/ns-highorder-h1-exact-20261225]
+    paths: ['.github/workflows/ns-p4-project-stock-integral-inspect.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17984685689/zip" -o stocks.zip
+          echo "b9b980ab47dcfa76d8dddc63f1fe043dc7cecbe3a2721d5354013545ad3b8180  stocks.zip" | sha256sum -c -
+          unzip -q stocks.zip -d stocks
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/p4_project_stock_integral_inspect.py "$(find stocks -name '*.json' -print -quit)" p4_project_stock_integral_inspect.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p4-project-stock-integral-inspect
+          path: p4_project_stock_integral_inspect.json
