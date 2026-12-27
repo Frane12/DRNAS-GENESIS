@@ -1,0 +1,3 @@
+# Frozen rejection cubature preflight
+
+Original 16 independent vectors, fixed-energy panel, flat and radial families, negative sign, ν=1e−4 and 0, selected before new outcomes. All original 40 cases failed N32 and N64 guards with uninformative AssertionError; retain original artifact 17996964743. No mode or threshold changes. Use exact original coefficient lists, verify hashes and equality against frozen manifest and original report. Same N32 field, exact support K from coefficients, cubature 96/128/160/192; report original guard, values, traceback and surviving diagnostic agreement. No physical verdict for unresolved cases; no evolution from failed initial diagnostics. This is a separate numerical investigation, not a changed original campaign. No global proof.
