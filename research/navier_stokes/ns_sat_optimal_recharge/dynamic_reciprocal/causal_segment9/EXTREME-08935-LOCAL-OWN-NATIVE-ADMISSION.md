@@ -1,0 +1,1 @@
+Strict .08925 accepted native matched run52185599564 archive a60af4e0c04a9c840ddcd1796ab6499e74eedbe5. Sole advance .08935 on actual N448 primary, N448 own dt/2, N512 own local spatial anchors, unchanged tail/CFL/time criteria and full native bins. No reset, no independent t0 claim for local N512, no .08945 until strict gate.
