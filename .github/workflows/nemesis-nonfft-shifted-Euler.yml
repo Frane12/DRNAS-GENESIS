@@ -1,0 +1,40 @@
+name: NEMESIS exact-coefficient nonFFT shifted Euler quadrature stress
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/NEMESIS-NONFFT-SHIFTED-EULER-ADMISSION.md']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      max-parallel: 2
+      fail-fast: false
+      matrix:
+        N: [26,42,58,74]
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/checkout@v4
+        with:
+          ref: 36f1eeaf2347c334c19e0a43479d3da0df5b222d
+          path: frozen
+      - run: |
+          set -euo pipefail
+          python -m pip install numpy==2.3.5
+          python -m py_compile research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/NEMESIS_nonfft_shifted_Euler_interval.py
+          /usr/bin/time -v python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/NEMESIS_nonfft_shifted_Euler_interval.py frozen/research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment10/core512_f7.json result.json --N ${{ matrix.N }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: NEMESIS-nonFFT-shifted-Euler-${{ matrix.N }}
+          path: result.json
+          retention-days: 30
