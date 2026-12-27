@@ -1,0 +1,38 @@
+name: CORE actual pressure stress artifact-only matched gate
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE-ADVERSE-PRESSURE-ACTUAL-STRESS-MATCHED-ADMISSION.md']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          set -euo pipefail
+          python -m pip install numpy==2.3.5 scipy==1.17.0
+          mkdir -p parents/N32-primary parents/N32-half parents/N48-spatial
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17990500249/zip" -o 17990500249.zip
+          echo "8c4f84b711d29533b92415f22d0b5d2d5fbb8bf34c7a309b5332562fe55a733f  17990500249.zip" | sha256sum -c -
+          unzip -q 17990500249.zip -d parents/N32-half
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17990026225/zip" -o 17990026225.zip
+          echo "45fca3959e58c2685a9aab1891ae696332173085880edcf8a15281a6b8da4e15  17990026225.zip" | sha256sum -c -
+          unzip -q 17990026225.zip -d parents/N32-primary
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17989897821/zip" -o 17989897821.zip
+          echo "4bc7b65c57eef77c002d15ba7630862c46d0ad884f64681807f46a092bae68ca  17989897821.zip" | sha256sum -c -
+          unzip -q 17989897821.zip -d parents/N48-spatial
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE_adverse_pressure_actual_3D_stress_reduce.py parents matched.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: core-stress-matched-full-signed
+          path: matched.json
