@@ -1,0 +1,79 @@
+name: Actual extreme adaptive receiver and donor native sidecar history
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/EXTREME-ADAPTIVE-DONOR-SIDECAR-ADMISSION.md']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        include:
+          - {"stem":"08835","source":"08825","run":52110754731,"xs":"[[17978180142,\"extreme-08825-next-N448-spatial\",\"sha256:d6c2eb709d662e15ac875b8bea7b7042afa8408deafddcec43a0057c561394a8\",52110754731],[17977372321,\"extreme-08825-next-N384-primary\",\"sha256:8fff1c0287a479a8a782de77ab5319c0f44a09b20ded5d0457fa521e70a3d771\",52110754731],[17976424969,\"extreme-08825-next-N384-half\",\"sha256:5194877e7af1d675d12125779014925db6aeabcea3caaa04bb5f624eec056865\",52110754731]]"}
+          - {"stem":"08845","source":"08835","run":52114344778,"xs":"[[17979521324,\"extreme-08835-next-N448-spatial\",\"sha256:0763319bf6294815d9a9fecc6b3d78dcefaf3fbf411150c38bc84dce995a5e4b\",52114344778],[17978463841,\"extreme-08835-next-N384-half\",\"sha256:47382b0c93c8beb8ccf04ece322a66099e6a8e2ca5d310a51a7579e2b685da3b\",52114344778],[17978289770,\"extreme-08835-next-N384-primary\",\"sha256:f0f48d86b7472468e78937d04ef510bafa6d77286d19aa46dd6d821197175a43\",52114344778]]"}
+          - {"stem":"08855","source":"08845","run":52117926582,"xs":"[[17980976006,\"extreme-08845-next-N448-spatial\",\"sha256:e6f7665f0a0dd7ed7c0cd6bbf45586d849794ff3ed006fa2553e5fa141351130\",52117926582],[17980581650,\"extreme-08845-next-N384-half\",\"sha256:a959ba37262d97861d5a7d55f8d9c5555a3e6ffd43b46d4132a7503ba2cc76a8\",52117926582],[17979094533,\"extreme-08845-next-N384-primary\",\"sha256:f6df881ae26e2976ed0429c64236a4aa67c57c632c5e4dd750fb9ed1aa7db197\",52117926582]]"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5
+      - name: Pin native archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PINNED: ${{ matrix.xs }}
+        run: |
+          python - <<'PY'
+          import json,subprocess,os
+          for i,n,d,r in json.loads(os.environ["PINNED"]):
+              a=json.loads(subprocess.check_output(["gh","api",f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/artifacts/{i}"]))
+              assert a["id"]==i and a["name"]==n and a["digest"]==d and a["workflow_run"]["id"]==r and not a["expired"]
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ matrix.run }}
+          name: extreme-${{ matrix.source }}-next-N384-primary
+          github-token: ${{ github.token }}
+          path: parents/N384-primary
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ matrix.run }}
+          name: extreme-${{ matrix.source }}-next-N384-half
+          github-token: ${{ github.token }}
+          path: parents/N384-half
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ matrix.run }}
+          name: extreme-${{ matrix.source }}-next-N448-spatial
+          github-token: ${{ github.token }}
+          path: parents/N448-spatial
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/adaptive_receiver_boundary_ledger.py --root parents --out adaptive_boundary.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: adaptive-boundary-${{ matrix.stem }}
+          path: adaptive_boundary.json
+  merge:
+    needs: audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: adaptive-boundary-*
+          path: segments
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/adaptive_receiver_boundary_merge.py --root segments --out adaptive_boundary_cumulative.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: adaptive-boundary-cumulative
+          path: adaptive_boundary_cumulative.json
