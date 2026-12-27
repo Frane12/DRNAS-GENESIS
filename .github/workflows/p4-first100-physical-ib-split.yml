@@ -2,7 +2,7 @@ name: P4 independently signed physical first100 Talpha and I_b components
 on:
   push:
     branches: [research/ns-nemesis-prospective-axial-20261225]
-    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/P4-FIRST100-PHYSICAL-IB-SPLIT-SYNTAX-FIX.md']
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/P4-FIRST100-PHYSICAL-IB-SPLIT-MODULE-PIN.md']
 permissions:
   contents: read
   actions: read
@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
         with:
-          ref: 7d7bf347c6e3795fdec09c3b01945af4361b967d
+          ref: a64b4de5ecf1564bc35e76e27209bd7cd79e2e3a
           path: p4_source
       - run: |
           set -euo pipefail
