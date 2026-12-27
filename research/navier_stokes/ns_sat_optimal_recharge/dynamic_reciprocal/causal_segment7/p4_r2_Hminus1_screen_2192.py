@@ -128,7 +128,7 @@ for i,(r,ch,dr) in enumerate(zip(rows0,chain["rows"],dyn["rows"])):
  assert min(U[0],Z[0],A[0])>0
  # Fourier l1 radius of center polynomial plus valid full polynomial H3 error radius.
  # d.M0l1 bounds each coefficient's derivative moment sum.
- E3=dr["poly_radii"][3];Uinf=pol(d["M0l1"][0],h)+8*E3;Ginf=pol(d["M0l1"][1],h)+8*E3
+ E3=F(dr["poly_radii"][3]);Uinf=pol(d["M0l1"][0],h)+8*E3;Ginf=pol(d["M0l1"][1],h)+8*E3
  p=div(P,Z);c=div(Z,U);K=div(mul(U,A),sq(Z));chi=div(mul(U,sub(P,scale(A,nu))),scale(sq(Z),nu))
  pi=add(K,chi);d0=div(sq(U),scale(powi(Z,3),2*nu**2));dH=mul(c,d0)
  # q=S omega, div(omega tensor u). q has mean zero. ||L^-1/2 q|| <= min(||q||,||u tensor omega||).
