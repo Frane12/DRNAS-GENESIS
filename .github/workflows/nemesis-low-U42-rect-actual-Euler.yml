@@ -1,0 +1,47 @@
+name: NEMESIS one admitted low_U42 rectangular actual Euler gate
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/NEMESIS-LOW-U42-ACTUAL-RECT-ADMISSION.md']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 10918f848dd74fc5ef7bb41521cef1cec0776d04
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/checkout@v4
+        with:
+          ref: 36f1eeaf2347c334c19e0a43479d3da0df5b222d
+          path: frozen
+      - run: |
+          set -euo pipefail
+          python -m pip install numpy==2.3.5
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/18006548977/zip" -o join.zip
+          echo "7d106160f6f1c826e7bda4a1faa948ec3986b5252f795289be62a1ecd59084bc  join.zip"|sha256sum -c -
+          unzip -q join.zip -d join
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/18006909164/zip" -o proof.zip
+          echo "71d82b67b0d01c86299b26ab15c52fbfe559d11fb1b1d80dbe96af18bb97623a  proof.zip"|sha256sum -c -
+          unzip -q proof.zip -d proof
+          p=research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9
+          python -m py_compile "$p/NEMESIS_low_U42_rectangular_actual_Euler.py"
+          # Both original failure and exact analytic sufficient mesh checked before ANY field evaluation.
+          /usr/bin/time -v python "$p/NEMESIS_low_U42_rectangular_actual_Euler.py" frozen/research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment10/core512_f6.json join/core512_Euler_failure_join.json proof/result.json result.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: NEMESIS-low-U42-actual-rect-Euler
+          path: result.json
+          retention-days: 90
