@@ -1,0 +1,84 @@
+name: Actual same-origin passive regenerated pressure jerk C12 pilot with Euler
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE-PASSIVE-ORIGIN-PRESSURE-JERK-PILOT-ADMISSION.md']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  evolve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      max-parallel: 2
+      fail-fast: false
+      matrix:
+        level: [ns,euler]
+        lane:
+          - {tag: N48-primary, N: 48, dt: 0.001}
+          - {tag: N48-half, N: 48, dt: 0.0005}
+          - {tag: N64-spatial, N: 64, dt: 0.001}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONPATH: p4_source/research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/checkout@v4
+        with:
+          ref: a64b4de5ecf1564bc35e76e27209bd7cd79e2e3a
+          path: p4_source
+      - run: |
+          set -euo pipefail
+          python -m pip install numpy==2.3.5 scipy==1.17.0
+          mkdir input
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17993416637/zip" -o seed.zip
+          echo "1fa3fcba21a790bb96761c90e083447629d3440bc4563b9eec694d43a2137ca4  seed.zip"|sha256sum -c -
+          unzip -q seed.zip -d input
+          find input -type f
+          nu=.0002; if [ "${{ matrix.level }}" = euler ]; then nu=0; fi
+          seed=$(find input -name seed.json -print -quit); test -n "$seed"
+          /usr/bin/time -v python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE_actual_passive_origin_pressure_jerk_history.py --seed "$seed" --N ${{ matrix.lane.N }} --dt ${{ matrix.lane.dt }} --nu "$nu" --T .05 --sample-step .025 --out result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: passive-origin-${{ matrix.level }}-${{ matrix.lane.tag }}
+          path: result
+          retention-days: 30
+  matched:
+    needs: evolve
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: passive-origin-*
+          path: parents
+          merge-multiple: false
+      - run: |
+          set -euo pipefail
+          mkdir old
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17995950852/zip" -o old.zip
+          echo "5c04d236a1c9e04bb2de5d2735b63695baf6a7535182052932116bcb97222784  old.zip"|sha256sum -c -
+          unzip -q old.zip -d old
+          for d in parents/passive-origin-*; do mv "$d" "parents/${d#parents/passive-origin-}"; done
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE_actual_passive_origin_pressure_jerk_reduce.py parents old matched.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: passive-origin-matched
+          path: matched.json
