@@ -23,8 +23,12 @@ def calc(x):
 def interval(a,b):
     keys=("source_t","reaction_t","net_t","deficit_t","paired_F_t","strain_t","mean_t","dsdt")
     d={k:trap(a,b,k) for k in keys}
+    ds=math.log1p((a["U"]-b["U"])/b["U"])
+    assert ds>0
+    d["delta_s"]=ds
+    for k in ("source","reaction","net","deficit","paired_F","strain","mean"):d[k+"_clock"]=ds*(a[k+"_s"]+b[k+"_s"])/2
     d.update(t0=a["t"],t1=b["t"],delta_B2=b["B2"]-a["B2"],
-             balance_residual=(b["B2"]-a["B2"])-d["net_t"],
+             balance_residual=(b["B2"]-a["B2"])-d["net_clock"],
              x_sign_change_bracket=(a["x"]*b["x"]<0),both_negative_C=(a["x"]<0 and b["x"]<0),
              both_nonnegative_C=(a["x"]>=0 and b["x"]>=0))
     return d
@@ -32,14 +36,14 @@ def ledger(rows):
     a=sorted(map(calc,rows),key=lambda d:d["t"])
     assert len(a)==len(TIMES) and all(abs(x["t"]-t)<1e-13 for x,t in zip(a,TIMES))
     xs=[interval(x,y) for x,y in zip(a,a[1:])]
-    total={k:math.fsum(x[k] for x in xs) for k in ("source_t","reaction_t","net_t","deficit_t","paired_F_t","strain_t","mean_t","dsdt","delta_B2","balance_residual")}
-    fine2=math.fsum(i["net_t"] for i in xs[1:]);coarse=interval(a[1],a[-1])
+    total={k:math.fsum(x[k] for x in xs) for k in ("source_t","reaction_t","net_t","deficit_t","paired_F_t","strain_t","mean_t","dsdt","source_clock","reaction_clock","net_clock","deficit_clock","paired_F_clock","strain_clock","mean_clock","delta_s","delta_B2","balance_residual")}
+    fine2=math.fsum(i["net_clock"] for i in xs[1:]);coarse=interval(a[1],a[-1])
     total.update(B2_start=a[0]["B2"],B2_end=a[-1]["B2"],
                  sampled_all_C_nonnegative=all(x["x"]>=0 for x in a),
                  sampled_all_C_negative=all(x["x"]<0 for x in a),
-                 local_deficit_over_start_B2=total["deficit_t"]/a[0]["B2"] if a[0]["B2"] else None,
-                 narrow_window_quadrature_difference_net=fine2-coarse["net_t"],
-                 narrow_window_coarse_net=coarse["net_t"],narrow_window_fine_net=fine2)
+                 local_deficit_over_start_B2=total["deficit_clock"]/a[0]["B2"] if a[0]["B2"] else None,
+                 narrow_window_quadrature_difference_net=fine2-coarse["net_clock"],
+                 narrow_window_coarse_net=coarse["net_clock"],narrow_window_fine_net=fine2)
     return dict(rows=a,intervals=xs,total=total)
 def main():
     p=argparse.ArgumentParser();p.add_argument("--root",required=True);p.add_argument("--out",required=True);args=p.parse_args()
@@ -57,8 +61,8 @@ def main():
         c=by[lane]; controls[lane]={}
         for key in ("B2","x","y","eta","zeta","normalized_F_source","normalized_HSH","normalized_mean_commutator","source_s","reaction_s","net_s"):
             controls[lane][key]=max(abs(a[key]-b[key])/max(1.,abs(a[key]),abs(b[key])) for a,b in zip(base["rows"],c["rows"]))
-        for key in ("source_t","reaction_t","net_t","deficit_t","delta_B2","balance_residual"):
+        for key in ("source_t","reaction_t","net_t","deficit_t","source_clock","reaction_clock","net_clock","deficit_clock","delta_s","delta_B2","balance_residual"):
             a,b=base["total"][key],c["total"][key];controls[lane]["cumulative_"+key]=dict(difference=b-a,relative=abs(a-b)/max(1.,abs(a),abs(b)))
-    out=dict(scope="Sampled full periodic native fields on three matched own-history lanes. Sparse trapezoids in dt with exact clock Jacobian evaluated at endpoints, numerical. Last .0002 window has 1 versus 2 trapezoid comparison, not validated quadrature. Full spatial contractions, not necessarily native Galerkin derivative; time-balance residual may include projection and integration errors. No extrapolation, no global/product-record L-I_rem, no R3 claim. Deficit here means signed R2 reaction minus source in the sampled window only.",lanes=by,controls=controls)
+    out=dict(scope="Sampled full periodic native fields on three matched own-history lanes. Sparse trapezoids in Δs=log(U_i/U_j), from numerical endpoint energies, and cross-check in dt with clock Jacobian at endpoints. Last .0002 window has 1 versus 2 trapezoid comparison, not validated quadrature. Full spatial contractions, not necessarily native Galerkin derivative; time-balance residual may include projection and integration errors. No extrapolation, no global/product-record L-I_rem, no R3 claim. Deficit here means signed R2 reaction minus source in the sampled window only.",lanes=by,controls=controls)
     Path(args.out).write_text(json.dumps(out,indent=2));print(json.dumps({lane:v["total"] for lane,v in by.items()}))
 if __name__=="__main__":main()
