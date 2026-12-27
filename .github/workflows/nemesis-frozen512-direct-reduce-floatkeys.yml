@@ -1,0 +1,45 @@
+name: NEMESIS exact frozen512 direct results and provisional nominations reducer
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/NEMESIS-FROZEN512-DIRECT-REDUCER-FLOATKEYS-ADMISSION.md']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/checkout@v4
+        with:
+          ref: 36f1eeaf2347c334c19e0a43479d3da0df5b222d
+          path: frozen
+      - run: |
+          set -euo pipefail
+          for i in $(seq 1 180); do
+            status=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/52185742871" --jq .status)
+            if [ "$status" = "completed" ]; then break; fi
+            sleep 20
+          done
+          test "$status" = "completed"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/52185742871" --jq .conclusion
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 52185742871
+          github-token: ${{ github.token }}
+          pattern: NEMESIS-frozen512-direct-exact-*
+          path: direct
+          merge-multiple: false
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/NEMESIS_frozen512_direct_panel_reduce_floatkeys.py direct frozen/research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment10/core512_index.json reduced.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: NEMESIS-frozen512-direct-reduced-floatkeys
+          path: reduced.json
