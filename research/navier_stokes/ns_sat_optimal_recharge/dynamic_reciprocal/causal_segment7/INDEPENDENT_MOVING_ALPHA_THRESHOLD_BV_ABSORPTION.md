@@ -102,7 +102,10 @@ The measurable envelope payment in §1 remains valid without BV. The exact deriv
 
 where db^c denotes the continuous part of the signed Stieltjes measure, and
 
-    ΔG_j = G(χ(s_j),b(s_j+))−G(χ(s_j),b(s_j−)).
+    ΔG_j = G(χ(s_j),b(s_j+))−G(χ(s_j),b(s_j−))
+         = −∫_(b(s_j−))^(b(s_j+)) L(χ(s_j),v) dv,
+
+where L(χ,v)=log(χ/v) if χ>v and 0 otherwise (no logarithm for χ≤0).
 
 The continuous chain uses the continuous-value representative at nonjump points; the actual one-sided endpoints at jumps enter the displayed exact differences. There are no additional jumps from χ. Integrate (5) with these endpoints, including every jump in the interval convention. The positive variation of G due to a downward threshold jump is included, not lost by a.e. differentiation.
 
