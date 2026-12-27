@@ -1,0 +1,42 @@
+name: CORE512 frozen FAIL refinement
+on:
+  push:
+    branches: [research/core512-signed-adversarial-20261227]
+    paths:
+      - '.github/workflows/core512-signed-refine-20261227.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  refine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy
+      - name: Preserve original immutable failures and refine only predeclared IDs
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 120); do
+            st=$(gh run view 52185504635 --json status --jq .status)
+            if [ "$st" = completed ]; then break; fi
+            sleep 10
+          done
+          test "$(gh run view 52185504635 --json status --jq .status)" = completed
+          gh run download 52185504635 --dir artifacts --pattern 'CORE512-direct-mutation-f*'
+          P=research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment10
+          python "$P/core512_refine_failures.py" artifacts "$P"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: CORE512-refined-failures-control
+          path: core512_refined_failures.json
+          if-no-files-found: warn
