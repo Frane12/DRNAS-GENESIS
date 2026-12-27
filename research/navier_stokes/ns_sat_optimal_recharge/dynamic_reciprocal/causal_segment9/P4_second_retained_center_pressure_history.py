@@ -89,16 +89,21 @@ def summary(rows):
  out['augmented_endpoint_error']=out['augmented']['signed']-out['Ibs']['signed']-out['augmented_storage_change']
  return out
 def main():
- sys.set_int_max_str_digits(0);p=argparse.ArgumentParser();p.add_argument('--second',required=True);p.add_argument('--out',required=True);p.add_argument('--stride',type=int,default=5);p.add_argument('--grids',type=int,nargs='+');a=p.parse_args()
+ sys.set_int_max_str_digits(0);p=argparse.ArgumentParser();p.add_argument('--second',required=True);p.add_argument('--out',required=True);p.add_argument('--previous-alpha',required=True);p.add_argument('--previous-jet',required=True);p.add_argument('--stride',type=int,default=5);p.add_argument('--grids',type=int,nargs='+');a=p.parse_args()
  s,full,core,T=read(a.second);K=max(x['max_component'] for x in s['full_poly']);N0=((6*K+1+15)//16)*16;grids=a.grids or [N0,N0+16];assert all(n>6*K for n in grids)
- out={}
+ olda=json.load(open(a.previous_alpha));oldp=json.load(open(a.previous_jet));assert olda['checkpoint_payload']==oldp['checkpoint_payload']==s['checkpoint_payload']
+ out={};handoff={}
  for N in grids:
   pre=prepare(full,core,T,N);rows=[]
   for i in range(0,101,a.stride):
    tau=i/10000.;d=center(pre,tau);r=alpha_sample(d,N,0.);pp=pressure(d,N,0.,r);p=reduce(r,pp);r.update(p);r['t']=.01+tau;r['stocks']=stock(d,N,r);rows.append(r)
    print('P4_SECOND_PRESSURE_SAMPLE',N,i,r['X'],r['z'],r['z_s'],r['augmented'],r['pw_t_error'],flush=True)
   z=summary(rows);out[str(N)]=dict(rows=rows,summary=z)
+  if str(N) in olda['grids'] and str(N) in oldp['grids']:
+   last=olda['grids'][str(N)]['rows'][-1].copy();last.update(oldp['grids'][str(N)]['rows'][-1]);assert abs(last['t']-.01)<1e-14
+   handoff[str(N)]={key:dict(old_center=last[key],new_center=rows[0][key],difference=rows[0][key]-last[key]) for key in ('U','Z','Y','B','K','X','p0','pw','p_hat','y','z','H','E','chi','xi','z_s','augmented')}
+   print('P4_SECOND_RECENTER_DIAGNOSTIC',N,json.dumps(handoff[str(N)]),flush=True)
   print('P4_SECOND_PRESSURE_SUMMARY',N,json.dumps({k:{kk:vv for kk,vv in v.items() if kk!='signed_per_cell'} if isinstance(v,dict) and k not in ('F1','F2') else v for k,v in z.items() if k not in ('F1','F2')}),flush=True)
   for j in ('F1','F2'):print('P4_SECOND_STOCK_SUMMARY',N,j,json.dumps({k:{kk:vv for kk,vv in v.items() if kk!='signed_per_cell'} if isinstance(v,dict) else v for k,v in z[j].items()}),flush=True)
- json.dump(dict(scope='Numerical evaluation of same actual original retained-heat center on [.01,.02], exact original replay ownership and inherited error from artifact; full heat exponential retained, no PDE restart or cutoff. Numerical center observables not rigorous true continuum interval enclosures; separate postrecenter endpoint versus old center separately, no physical decay claim.',original_center_hash=s['original_center_hash'],checkpoint_payload=s['checkpoint_payload'],chain_terminal=s['chain_terminal'],source_hashes=[x['hash'] for x in s['full_poly']],tail_hash=s['tail0']['hash'],max_component=K,initialE=s['initialE'],initialX=s['initialX'],grids=out),open(a.out,'w'),sort_keys=True)
+ json.dump(dict(scope='Numerical evaluation of same actual original retained-heat center on [.01,.02], exact original replay ownership and inherited error from artifact; full heat exponential retained, no PDE restart or cutoff. Numerical center observables not rigorous true continuum interval enclosures; separate postrecenter endpoint versus old center separately, no physical decay claim.',original_center_hash=s['original_center_hash'],checkpoint_payload=s['checkpoint_payload'],chain_terminal=s['chain_terminal'],source_hashes=[x['hash'] for x in s['full_poly']],tail_hash=s['tail0']['hash'],max_component=K,initialE=s['initialE'],initialX=s['initialX'],handoff_scope='Same-grid old .01 center versus new .01 center, numerical difference due to actual accepted recenter, not physical evolution; propagated error kept in original exact history.',handoff=handoff,grids=out),open(a.out,'w'),sort_keys=True)
 if __name__=='__main__':main()
