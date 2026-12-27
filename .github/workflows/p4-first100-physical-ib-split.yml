@@ -2,7 +2,7 @@ name: P4 independently signed physical first100 Talpha and I_b components
 on:
   push:
     branches: [research/ns-nemesis-prospective-axial-20261225]
-    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/P4-FIRST100-PHYSICAL-IB-SPLIT-ADMISSION.md']
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/P4-FIRST100-PHYSICAL-IB-SPLIT-CORRECTION.md']
 permissions:
   contents: read
   actions: read
@@ -12,10 +12,14 @@ jobs:
     timeout-minutes: 45
     env:
       GH_TOKEN: ${{ github.token }}
-      PYTHONPATH: research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7
+      PYTHONPATH: p4_source/research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7
       PYTHONUNBUFFERED: '1'
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 7d7bf347c6e3795fdec09c3b01945af4361b967d
+          path: p4_source
       - run: |
           set -euo pipefail
           curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17981846686/zip" -o state.zip
