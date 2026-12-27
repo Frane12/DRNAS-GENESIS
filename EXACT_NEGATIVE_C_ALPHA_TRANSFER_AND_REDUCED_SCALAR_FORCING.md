@@ -36,7 +36,7 @@ This is strict reduction of one signed scalar forcing coefficient, not a bound f
 
 ## Why the scalar margin is not a proven record deficit
 
-Gram y²/2≤L≤C_H√(rK) gives 1−γ>c/[1+(rK)^(1/4)]. With bounded K this only ensures c/(1+r^(1/4)); along product record L_B=log(r_record/r0) it decays exponentially and its integral in L_B converges. Without bounded K, active η≥K/2 and Gram imply K≲r, hence y≲sqrt(r), even weaker. A divergent record deficit cannot be inferred. Nor can a signed coefficient reduction for J1 alone be multiplied by an unproven positive source clock. This is why the actual weighted forcing time law remains necessary.
+The direct mean estimate is stronger than using Gram alone: C=−<G,u⊗ω> and ||G||₆≤C√Z, ||u||₃≤C(UZ)^(1/4), ||ω||₂=√Z imply |x|≤C_x r^(1/4) globally, independent of K. Thus y≤C_x r^(1/4) and 1−γ>c/(1+r^(1/4)) even without bounded K. Along product record L_B=log(r_record/r0) this guaranteed margin decays exponentially and its integral in L_B converges. A divergent record deficit cannot be inferred. Nor can a signed coefficient reduction for J1 alone be multiplied by an unproven positive source clock. This is why the actual weighted forcing time law remains necessary.
 
 ## Delayed storage diagnostic and exact cumulative accounting
 
