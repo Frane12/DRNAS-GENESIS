@@ -50,7 +50,7 @@ for x in raw['rows']:
  print('NORMALIZED_J_ACTUAL_SAMPLE',raw['N'],row['t'],row['chi'],row['Y'],row['De'],row['Pjoint'],row['favorable'],row['record_sampled'],row['error_relative'],flush=True)
 ts=np.array([r['t'] for r in rows]);dt=np.diff(ts);sp=np.array([r['sprime'] for r in rows]);integ={}
 def summ(v):
- a=np.array(v);trap=lambda b:float(np.sum(dt*(b[:-1]+b[1:])/2))
+ a=np.array(v,dtype=float);trap=lambda b:float(np.sum(dt*(b[:-1]+b[1:])/2))
  return dict(signed=trap(a),positive=trap(np.maximum(a,0.)),negative=trap(np.minimum(a,0.)))
 for k in ('pressure_positive','pressure_negative','algebra','reaction','rhs','net','Is','Ss','err'):
  f=np.array([r[k] for r in rows])*sp;integ[k]=summ(f)
