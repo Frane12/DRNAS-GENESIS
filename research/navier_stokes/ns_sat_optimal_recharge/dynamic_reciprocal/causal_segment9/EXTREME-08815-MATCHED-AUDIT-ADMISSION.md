@@ -1,0 +1,1 @@
+All three native continuations 52103609064 reached t=0.08815; pinned prior gate 52103229496. Admit only read-only verification of all native fields, signed identities, historical provenance, independent spatial and temporal control. No continuum regularity claim. No new evolution until gate passes.
