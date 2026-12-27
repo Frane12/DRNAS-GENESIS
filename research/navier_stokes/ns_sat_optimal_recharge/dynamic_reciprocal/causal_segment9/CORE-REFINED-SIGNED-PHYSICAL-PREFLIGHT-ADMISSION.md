@@ -1,0 +1,1 @@
+Run only one initial N96 memory and old/new same actual field diagnostics preflight. Compare t0 and late accepted N48 .60; no new dynamics or resets. Before N80/N96 independent high Euler and viscosity histories; measure actual signed physical covariance decomposition and full differentiated pressure Poisson.
