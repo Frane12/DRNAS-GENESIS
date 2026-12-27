@@ -38,7 +38,7 @@ def physical(uh,N,K,t,nu,jet=True):
  g=h-nu*df;I0=mean(np.sum(gr*gr,axis=0)/(r*r));B_t_physical=2*Kphys-2*nu*I-4*nu*Db+2*mean(g*rho/r)-nu*EPS*I0
  native=(abs(ks[0])<=K)&(abs(ks[1])<=K)&(abs(ks[2])<=K)
  H2=q*q*np.sum(abs(Nfull)**2,axis=0);omitted=float(np.sqrt(np.sum(H2[~native])/max(np.sum(H2),1e-300)))
- d=dict(t=t,U=U,Uprime=Up,Z=Z,Zprime=Zp,A=A,P=stretch,Pprime=stretch_t,k=k,B=B,Bprime=Bp,Bprime_material=B_t_physical,Bprime_error=Bp-B_t_physical,K=Kphys,Kprime=Kt,Kprime_material=Kt_material,Kprime_error=(Kt-Kt_material if nu==0 else None),Kprime_terms=terms,Cp=Cp,Cpprime=Cpt,A_prime=At,Db=Db,Dbprime=Dbt,I=I,Iprime=It,physical_viscous_stock=Kphys-Cp,physical_viscous_stock_prime=Kt-Cpt,Be=U*Z,p0=p0,pw=pw,pb=pb,vorticity_q2=mean(np.sum(Qv*Qv,axis=0)),native_omitted_N_H2_relative=omitted,diag_grid=Nd)
+ d=dict(t=t,U=U,Uprime=Up,Z=Z,Zprime=Zp,A=A,P=stretch,Pprime=stretch_t,k=k,B=B,Bprime=Bp,Bprime_material=B_t_physical,Bprime_error=Bp-B_t_physical,K=Kphys,Kprime=Kt,Kprime_material=Kt_material,Kprime_error=(Kt-Kt_material if nu==0 else None),Kprime_terms=(terms if nu==0 else None),Cp=Cp,Cpprime=Cpt,A_prime=At,Db=Db,Dbprime=Dbt,I=I,Iprime=It,physical_viscous_stock=Kphys-Cp,physical_viscous_stock_prime=Kt-Cpt,B_prod=U*Z,p0=p0,pw=pw,pb=pb,vorticity_q2=mean(np.sum(Qv*Qv,axis=0)),native_omitted_N_H2_relative=omitted,diag_grid=Nd)
  del u,w,wh,raw,Nfull,wt,wtp,utp,G,Gt,S,St,Qv,Qt,pfield,pfieldt,rho,r,b,W,rhot,bt,j,jt,h,ht,tr,ph,Hp,zp,H2
  gc.collect()
  if jet:
@@ -74,11 +74,11 @@ def main():
  def summ(v):
   v=np.array(v);tr=lambda x:dtt*(x[:-1]+x[1:])/2
   return dict(initial=float(v[0]),last=float(v[-1]),minimum=float(np.min(v)),maximum=float(np.max(v)),signed=float(np.sum(tr(v))),positive=float(np.sum(tr(np.maximum(v,0.)))),negative=float(np.sum(tr(np.minimum(v,0.)))))
- integ={k:summ([r[k] for r in rows]) for k in ('U','Uprime','Z','Zprime','A','A_prime','P','Pprime','B','Bprime','Bprime_error','K','Kprime','Cp','Cpprime','physical_viscous_stock','physical_viscous_stock_prime','Be','Db','Dbprime','I','Iprime','p0','pw','pb','native_omitted_N_H2_relative')}
+ integ={k:summ([r[k] for r in rows]) for k in ('U','Uprime','Z','Zprime','A','A_prime','P','Pprime','B','Bprime','Bprime_error','K','Kprime','Cp','Cpprime','physical_viscous_stock','physical_viscous_stock_prime','B_prod','Db','Dbprime','I','Iprime','p0','pw','pb','native_omitted_N_H2_relative')}
  for k in (rows[0]['Kprime_terms'] if nu==0 else []):integ['Kprime.'+k]=summ([r['Kprime_terms'][k] for r in rows])
  for k in ('p0_t','pw_t','p0_t_error','pw_t_error'):integ['pressure_jerk.'+k]=summ([r['pressure_jerk'][k] for r in rows])
  integ['K_endpoint_error']=rows[-1]['K']-rows[0]['K']-integ['Kprime']['signed'];integ['B_endpoint_error']=rows[-1]['B']-rows[0]['B']-integ['Bprime']['signed']
- r=dict(scope='Actual periodic finite Galerkin physical NS/Euler at declared fixed ν, identical frozen initial field and RK4; all K, pressure, B, moments are physical units without any 1/ν or NS activation/energy-clock diagnostic. Full Euler pressure tangent on padded grids, native omitted modes measured. No continuum Euler/NS regularity claim.',field_sha=seed['field_sha'],nu=nu,N=N,K=K,dt=dt,T=T,T0=T0,rows=rows,dense=dense,integrals=integ,gates=dict(U_relative_max=max(abs(x['U']-dense[0]['U'])/dense[0]['U'] for x in dense),max_H2_edge=max(x['H2_edge'] for x in dense),max_cfl=max(x['cfl'] for x in dense)))
+ r=dict(scope='Actual periodic finite Galerkin physical NS/Euler at declared fixed ν, identical frozen initial field and RK4; all K, pressure, B, moments are physical units without any 1/ν or NS activation/energy-clock diagnostic. Full NS/Euler pressure tangent on padded grids, native omitted modes measured. No continuum Euler/NS regularity claim.',field_sha=seed['field_sha'],nu=nu,N=N,K=K,dt=dt,T=T,T0=T0,rows=rows,dense=dense,integrals=integ,gates=dict(U_relative_max=max(abs(x['U']-dense[0]['U'])/dense[0]['U'] for x in dense), energy_balance_residual=float(dense[-1]['U']-dense[0]['U']+2*nu*np.trapezoid([q['Z'] for q in dense],[q['t'] for q in dense])), periodic_small_Z_gate_sampled=(next((q['t'] for q in dense if q['Z']<=nu*nu/52),None) if nu>0 else None),max_H2_edge=max(x['H2_edge'] for x in dense),max_cfl=max(x['cfl'] for x in dense)))
  json.dump(r,open(out/'report.json','w'),sort_keys=True)
  print('VISCOSITY_LADDER_ACTUAL_FINAL',json.dumps({k:v for k,v in r.items() if k not in ('dense','rows')}),flush=True)
 if __name__=='__main__':main()
