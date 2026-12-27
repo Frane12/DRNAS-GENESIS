@@ -1,0 +1,1 @@
+Strict accepted .30 independent high histories run52149468923 gate true, spatial1.321e-11, temporal1.841e-11, own actual anchors and unshifted diagnostic definitions. No resets, sole .60 target, same dt/n, prior full rows/dense retained.
