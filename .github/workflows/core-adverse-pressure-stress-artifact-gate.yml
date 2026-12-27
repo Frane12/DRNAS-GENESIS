@@ -21,6 +21,7 @@ jobs:
       - run: |
           set -euo pipefail
           python -m pip install numpy==2.3.5 scipy==1.17.0
+          mkdir -p parents/N32-primary parents/N32-half parents/N48-spatial
           curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17990500249/zip" -o 17990500249.zip
           echo "8c4f84b711d29533b92415f22d0b5d2d5fbb8bf34c7a309b5332562fe55a733f  17990500249.zip" | sha256sum -c -
           unzip -q 17990500249.zip -d parents/N32-half
