@@ -1,0 +1,1 @@
+Actual C12 accepted .05 native N48 state only, complete full NS u_t,u_tt and pressure jet, check original physical net first derivative. No evolution reset, no root claim until actual matched .15 and full local derivative forecast freeze.

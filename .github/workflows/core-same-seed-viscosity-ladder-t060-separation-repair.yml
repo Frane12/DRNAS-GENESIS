@@ -1,0 +1,50 @@
+name: Immutable all viscosity levels same-field Euler H2 separation at .60 repair and heldout forecast verdict
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE-VISCOSITY-LADDER-T060-SEPARATION-REPAIR-ADMISSION.md']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 scipy==1.17.0
+      - run: |
+          set -euo pipefail
+          for row in 'quadruple N48-half 17994223534 27991beb722225e01d02b64da7b3c961103290168ae5d8e9254da4d37d0d4d36' 'quarter N64-spatial 17995040849 e8b7dc3ae59a4109af46f8e8c76ec60c98c99dd2abf2a3ef7d4e901e90bdb3a0' 'quadruple N48-primary 17995205271 b33674dc622ff3aaf62d3722855eb8bd0e9fe4cc3209125bc40a2a2773334e47' 'quadruple N64-spatial 17994693604 545ba141e7cdbfdcce98d492d09725964accbe972f4b7738c6bbe7a76e52cfa1' 'quarter N48-half 17993783041 a729a11b0471d171d0a5d3d86d0a4657f479cb881a817e4f3a0ee50b0fc48bf7' 'quarter N48-primary 17994595814 57b947f05518210f8b89e2fc87af2e9d68dd3221a7b9320b9eb415d981c03f11' 'Euler N48-primary 17992657333 b20e18a895e24f4df4f4b00d66a8884d9ecf6127cb29b9fd2b5bbc260f2da1a7' 'Euler N48-half 17992978417 ca6a991ed15ff25da8719ddab2463bfdffd1f9421e58a528ccc4a9bb5674b859' 'Euler N64-spatial 17993392858 05d56453ee545b2eaafb3a6b3ee0e69d1d0549a491a95d122e35877baa6e27ac' 'nu0 N48-primary 17990959543 73cf7f9891997f0b6219d87ccba91a757ad97a97b515206be4f8635ab4cf17e9' 'nu0 N48-half 17991568765 4b92bced127e93bdb01d76cf59899def64a16092d86459ec672d3777b554530d' 'nu0 N64-spatial 17992865794 ce6378e75b3a5fd02d9b7559d4e9b42fa5ea41ffad39734a43a89530d42c81ba'; do
+            read -r level tag id digest <<< "$row"
+            mkdir -p parents/$level/$tag
+            curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/$id/zip" -o tmp.zip
+            echo "$digest  tmp.zip" | sha256sum -c -
+            unzip -q tmp.zip -d parents/$level/$tag
+            rm tmp.zip
+          done
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE_same_seed_Euler_NS_H2_separation.py parents separation.json quarter nu0 quadruple
+          git show 6419a5bb22efc27c9028b29050d44de9e8c12b6a:research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE_SAME_FIELD_FINITE_TIME_VISCOSITY_SENSITIVITY_FORECAST_T060.json > frozen.json
+          python - <<'PY'
+          import json
+          f=json.load(open('frozen.json'));a=json.load(open('separation.json'));out={}
+          for k in ('quarter','quadruple'):
+           v=a['results'][k]['last']['H2_relative_high'];p=f['forecast'][k]['H2']
+           out[k]=dict(actual=v,predicted=p,relative_error=(p-v)/v)
+          print('VISCOSITY_HELDOUT_T060_VERDICT',json.dumps(out),flush=True)
+          json.dump(out,open('forecast_verdict.json','w'))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: viscosity-ladder-all-levels-t060-separation-repaired
+          path: |
+            separation.json
+            forecast_verdict.json

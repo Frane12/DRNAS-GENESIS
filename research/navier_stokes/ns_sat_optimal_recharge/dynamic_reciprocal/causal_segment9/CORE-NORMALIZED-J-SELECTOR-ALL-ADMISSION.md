@@ -1,0 +1,1 @@
+Actual raw all-six recoil audit completed run52157573382, archive46dff76c. Full signed J on ν>0 NS & C12, both N48/N64, masks and actual native dense sampled records, fixed numeric mask duration. Euler raw law separately. No actual continuum masks, no new PDE runs or dissipation.

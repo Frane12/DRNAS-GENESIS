@@ -1,0 +1,41 @@
+name: Original seed20261693 native Galerkin source jet2 memory and exact original scalar preflight
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/SEED20261693-NATIVE-SOURCE-JET2-PREFLIGHT-ADMISSION.md']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONPATH: p4_source/research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/checkout@v4
+        with:
+          ref: a64b4de5ecf1564bc35e76e27209bd7cd79e2e3a
+          path: p4_source
+      - run: |
+          set -euo pipefail
+          python -m pip install numpy==2.3.5 scipy==1.17.0
+          mkdir actual
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17992258955/zip" -o actual.zip
+          echo "afa91dd27e2ff55d95abfed7d080fe562af604c6f072c48d801a9e80137f8f43  actual.zip" | sha256sum -c -
+          unzip -q actual.zip -d actual
+          python -m py_compile research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/chatgpt_seed20261693_native_source_jet2.py
+          /usr/bin/time -v python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/chatgpt_seed20261693_native_source_jet2.py actual result.json .3
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seed20261693-native-source-jet2-preflight
+          path: result.json

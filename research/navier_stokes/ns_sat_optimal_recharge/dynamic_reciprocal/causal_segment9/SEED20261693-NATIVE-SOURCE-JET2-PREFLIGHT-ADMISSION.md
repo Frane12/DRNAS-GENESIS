@@ -1,0 +1,1 @@
+Actual accepted original N160 random seed state .30, read-only native projected Galerkin u_t,u_tt pressure temporal jet, same existing native cutoff. No extra cut, no call full unfiltered PDE derivative, independent N192/time check later. Old scalar diagnostic matching and measured memory guard, no new dynamics or reset.
