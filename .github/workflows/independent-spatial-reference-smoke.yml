@@ -1,0 +1,37 @@
+name: Independent spatial reference manufactured smoke
+on:
+  push:
+    branches: [research/ns-independent-spatial-blind-reference]
+    paths: ['.github/workflows/independent-spatial-reference-smoke.yml']
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install numpy
+      - name: Exact Beltrami smoke comparison
+        working-directory: research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9
+        run: |
+          python - <<'PY'
+          import math,json
+          from INDEPENDENT_REFERENCE_SPATIAL_QSP_7_5 import arr_modes,raw
+          modes=[dict(k=[0,0,1],re=[.5,0,0],im=[0,-.5,0]),dict(k=[0,0,-1],re=[.5,0,0],im=[0,.5,0])]
+          b=math.log(17);r=17/16
+          rows=[]
+          for n in [16,32,48]:
+              for nu in [1e-2,1e-4,1e-6,1e-8,0.]:
+                  out=raw(arr_modes(modes,n),nu)
+                  expect=[0,2*nu**2/r,0,0,0,0,nu**2*(-4*b-2/r)]
+                  for q in ["Qsp","QKsp"]:
+                      got=list(out[q]["raw_terms"].values())
+                      assert all(abs(a-e)<=1e-12*max(abs(e),nu**2,1e-25) for a,e in zip(got,expect)),(n,nu,q,got,expect)
+                      assert abs(out[q]["raw_total"]+4*nu**2*b)<=1e-12*max(nu**2,1e-25)
+                      assert (out[q]["normalized"] is None)==(nu==0)
+                  rows.append(dict(grid=n,nu=nu,output=out))
+          with open('/tmp/spatial_reference_smoke.json','w') as f:json.dump(rows,f,allow_nan=False)
+          print("PASS 15 manufactured cases; all seven coordinates and Euler raw; not a blind certificate")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: independent-spatial-reference-smoke
+          path: /tmp/spatial_reference_smoke.json
