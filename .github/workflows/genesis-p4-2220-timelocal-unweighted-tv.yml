@@ -1,0 +1,36 @@
+name: GENESIS actual P4 2220 time-local unweighted orientation TV
+on:
+  push:
+    branches: [research/ns-low-band-debit01]
+    paths: ['.github/workflows/genesis-p4-2220-timelocal-unweighted-tv.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch already verified actual histories, no PDE replay
+        run: |
+          set -euo pipefail
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17986036137/zip" -o old.zip
+          echo "fae68220a835f042dee8c40d9fe91ff02ae44604f2f1ca2aa3759c3ab9693aeb  old.zip" | sha256sum -c
+          unzip -q old.zip -d old
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17984321587/zip" -o signed.zip
+          echo "bd23746cbe6f130e91507d5002ceff72337ce6c07f7ea98e95acc699eb368ca6  signed.zip" | sha256sum -c
+          unzip -q signed.zip -d signed
+          a=$(find old -name 'core_p4_unweighted_pair_tv_2220_tight.json' -print -quit)
+          m=$(find old -name 'core_p4_actual_moments_2220.json' -print -quit)
+          c=$(find signed -name 'p4_interval_chain_2220.json' -print -quit)
+          d=$(find signed -name 'p4_dynamic_h23_affine_2220.json' -print -quit)
+          test -n "$a" && test -n "$m" && test -n "$c" && test -n "$d"
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/genesis_p4_2220_timelocal_unweighted_tv.py "$a" "$m" "$c" "$d" genesis_p4_2220_timelocal_unweighted_tv.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: genesis-p4-2220-timelocal-unweighted-tv
+          path: genesis_p4_2220_timelocal_unweighted_tv.json
