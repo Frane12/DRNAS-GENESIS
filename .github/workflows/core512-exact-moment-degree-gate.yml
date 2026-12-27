@@ -1,0 +1,25 @@
+name: CORE512 exact moment degree gate
+on:
+  push:
+    branches: [research/core512-signed-adversarial-20261227]
+    paths: [.github/workflows/core512-exact-moment-degree-gate.yml]
+  workflow_dispatch:
+jobs:
+  per-shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        idx: [0,1,2,3,4,5,6,7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment10/core512_exact_moment_degree_gate.py research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment10/core512_f${{ matrix.idx }}.json moment_gate_f${{ matrix.idx }}.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: CORE512-moment-gate-f${{ matrix.idx }}
+          path: moment_gate_f${{ matrix.idx }}.json
