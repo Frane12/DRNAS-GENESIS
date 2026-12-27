@@ -1,0 +1,21 @@
+name: CORE512 Euler interval mutation audit
+on:
+  push:
+    branches: [research/core512-signed-adversarial-20261227]
+    paths: [.github/workflows/core512-euler-interval-mutation-reducer.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reduce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment10/core512_Euler_interval_mutation_reducer.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: CORE512-Euler-interval-mutations
+          path: core512_Euler_interval_mutations.json
