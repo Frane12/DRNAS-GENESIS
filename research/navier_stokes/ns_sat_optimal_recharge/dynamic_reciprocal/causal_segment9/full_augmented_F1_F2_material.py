@@ -14,7 +14,7 @@ ASTAR=4851.657477013172/16
 M0=1348.250064;PWEIGHT=3;DONOR_Q=16.
 def close(a,b,scale=0.):
     assert abs(a-b)<=1e-7*max(1.,abs(a),abs(b),abs(scale)),(a,b,scale)
-def grid(g,u,row,N,root,full_material=True):
+def grid(g,u,row,N,root,full_material=True,low_coeff=False):
     root.mkdir();shape=(N,)*3;rshape=(N,N,N//2+1);rb=8*N**3;sb=16*math.prod(rshape)
     assert N>4*g.cut and N%2==0
     assert shutil.disk_usage(root).free>48*rb+3*sb+2*C.GB,("disk guard",shutil.disk_usage(root).free,39*rb+3*sb+2*C.GB)
@@ -109,6 +109,40 @@ def grid(g,u,row,N,root,full_material=True):
     del wl;gc.collect();os.remove(root/"omega_lap_contraction.bin")
     h=[real("h"+str(i)) for i in range(3)];dh=[real("dh"+str(i)) for i in range(3)] if full_material else None
     u2=[real("u2"+str(i)) for i in range(3)] if full_material else None;R=real("R") if full_material else None
+    phi=0.;phi_stretch=0.;phi_diss=0.;low_geometry={};coefficients={}
+    if low_coeff:
+        for sl in slabs():
+            ww=[a[sl] for a in w];aa=sum(v*v for v in ww)+ASTAR;sa=np.sqrt(aa);qq=[a[sl] for a in q]
+            # Stable subtraction from fixed baseline sqrt(a*) at empty vorticity.
+            phi+=float(np.sum((aa-ASTAR)/(sa+math.sqrt(ASTAR))))
+            phi_stretch+=float(np.sum(sum(x*y for x,y in zip(ww,qq))/sa))
+            for i in range(3):
+                di=[v[sl] for v in dw[i]];b=sum(x*y for x,y in zip(ww,di));F=sum(v*v for v in di)-b*b/aa
+                phi_diss-=NU*float(np.sum(F/sa))
+        phi/=V;phi_stretch/=V;phi_diss/=V
+        ld=[real("low_derivative"+str(i)) for i in range(3)]
+        for order,ders in ((1,[(i,) for i in range(3)]),(2,[(i,j) for i in range(3) for j in range(i,3)])):
+            vals=dict(raw_T_norm=0.,raw_F_low=0.,raw_L_low=0.,centered_F_low=0.,Wflow_F_low=0.)
+            for ds in ders:
+                count=2 if order==2 and ds[0]!=ds[1] else 1
+                for i in range(3):inv(lambda sl,i=i,ds=ds:factor(ds,sl)*om(i,sl)*(g.q[sl]<=DONOR_Q),ld[i])
+                for sl in slabs():
+                    ww=[a[sl] for a in w];hh=[a[sl] for a in ld];aa=sum(v*v for v in ww)+ASTAR;b=sum(x*y for x,y in zip(ww,hh));norm=sum(v*v for v in hh);ell=b*b/aa;F=norm-ell
+                    vals["raw_T_norm"]+=count*float(np.sum(norm));vals["raw_F_low"]+=count*float(np.sum(F));vals["raw_L_low"]+=count*float(np.sum(ell));vals["centered_F_low"]+=count*float(np.sum(W[sl]*F));vals["Wflow_F_low"]+=count*float(np.sum(Wflow[sl]*F))
+            for key in vals:vals[key]/=V
+            close(vals["raw_T_norm"],vals["raw_F_low"]+vals["raw_L_low"]);low_geometry[str(order)]=vals
+        del ld;gc.collect()
+        for i in range(3):os.remove(root/("low_derivative"+str(i)+".bin"))
+        # All ten independent augmented projector components; low Fourier observable only.
+        mx=g.q<=DONOR_Q;ki=k[:,mx].T.astype(int);fi=flat[mx];wt=g.weight[mx]
+        for i in range(4):
+            for j in range(i,4):
+                for sl in slabs():
+                    ww=[a[sl] for a in w];aa=sum(v*v for v in ww)+ASTAR;xi=ww[i] if i<3 else math.sqrt(ASTAR);xj=ww[j] if j<3 else math.sqrt(ASTAR)
+                    temp[sl]=float(i==j)-xi*xj/aa
+                C.drop(temp,flush=True);guard();z=fft.rfftn(temp,axes=(-3,-2,-1),norm="forward",workers=1,overwrite_x=False)
+                zz=z.reshape(-1)[fi];coefficients[f"{i}{j}"]=dict(modes=ki.tolist(),rfft_weights=wt.tolist(),values=np.stack((zz.real,zz.imag),axis=1).tolist(),matrix_weight=1 if i==j else 2)
+                del z,zz
     channels=("D_same_stretch","D_same_advection","D_lower_strain","D_lower_advection","D_cancel_injection","D_cancel_projection","F","L","Hnorm","R_transverse","R_full","projection_exchange","mixed_gradient","transverse_diffusion","full_diffusion","Wflow_F","Wflow_L")
     def empty():return {s:{key:0. for key in channels} for s in ("raw","centered")}
     def add(acc,key,val,sl,count=1):
@@ -235,6 +269,7 @@ def grid(g,u,row,N,root,full_material=True):
     out["1"]["R_perp"]=out["1"]["raw"]["LF"]+2*NU*out["2"]["raw"]["F"] if full_material else None
     out["1"]["centered_R_perp"]=out["1"]["centered"]["LF"]+2*NU*out["2"]["centered"]["F"] if full_material else None
     return dict(N=N,full_material_production_computed=full_material,astar=ASTAR,eps=EPS,Z=Z,M_sampled=M,Mprime_sampled=Mp,weight_c=c,weight_log_deriv_sampled=cr,B=B,Bprime=Bp,mean_g=meanG,q_forbidden_roundoff_relative=q_forbidden_relative,orders=out,
+      low_coefficient_diagnostics=None if not low_coeff else dict(Phi=phi,Phi_stretch=phi_stretch,Phi_diss=phi_diss,Phi_rhs=phi_stretch+phi_diss,low_derivative_storage=low_geometry,low_projector_coefficients=coefficients,scope="Full omega fixed regularizer; Eulerian low Fourier observable, nonlinear grid numerical. Not material variation or continuous TV."),
       scope="Augmented exact orthogonal projection F1/F2, actual fixed |k|<=4 low strain/transport source with exact local cancellation separated from remaining production, fixed physical a*, full instantaneous NS source on original periodic native polynomial. Regularized transverse includes longitudinal leak. Signed W and moving denominator included; numerical grid, not exact continuum time. Full/longitudinal complement reconstructed algebraically, no double debit.")
 def run(args):
     p=Path(args.state);meta=json.loads(p.with_suffix(".json").read_text());row=meta["row"]
@@ -242,7 +277,7 @@ def run(args):
     root=Path(args.work);root.mkdir();g=C.Compact(meta["n"],root/"native",1);u=g.vector("u");g.load(p,u)
     gs=[]
     for N in args.grids:
-        work=root/f"grid{N}";a=grid(g,u,row,N,work,not args.storage_low_only);gs.append(a);print("AUGMENTED_F1_F2_GRID",json.dumps(a),flush=True);gc.collect();shutil.rmtree(work)
+        work=root/f"grid{N}";a=grid(g,u,row,N,work,not args.storage_low_only,args.low_coefficient_diagnostics);gs.append(a);print("AUGMENTED_F1_F2_GRID",json.dumps(a),flush=True);gc.collect();shutil.rmtree(work)
     out=dict(sha=args.sha,t=row["t"],n=g.n,grids=gs);Path(args.out).write_text(json.dumps(out,indent=2));print("FULL_AUGMENTED_F1_F2",json.dumps(out),flush=True)
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("--state",required=True);p.add_argument("--sha",required=True);p.add_argument("--work",required=True);p.add_argument("--out",required=True);p.add_argument("--grids",type=int,nargs="+",required=True);p.add_argument("--storage-low-only",action="store_true");run(p.parse_args())
+    p=argparse.ArgumentParser();p.add_argument("--state",required=True);p.add_argument("--sha",required=True);p.add_argument("--work",required=True);p.add_argument("--out",required=True);p.add_argument("--grids",type=int,nargs="+",required=True);p.add_argument("--storage-low-only",action="store_true");p.add_argument("--low-coefficient-diagnostics",action="store_true");run(p.parse_args())
