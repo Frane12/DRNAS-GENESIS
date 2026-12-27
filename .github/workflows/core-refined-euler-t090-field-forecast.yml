@@ -1,0 +1,34 @@
+name: Refined actual Euler viscosity full field forecast freeze through .90
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE-REFINED-EULER-T090-FIELD-FORECAST-ADMISSION.md']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  freeze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          set -euo pipefail
+          python -m pip install numpy==2.3.5
+          mkdir -p parents/N80-primary parents/N80-half parents/N96-spatial input
+          fetch() { curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/$1/zip" -o a.zip; echo "$2  a.zip"|sha256sum -c -; unzip -q a.zip -d "$3"; rm a.zip; }
+          fetch 17989863198 f6993399f3f736e092d8a77d324b6ee6c242968b44395a94fcecd1a89635f694 input
+          fetch 17995978946 cc449b674b6952229860a63d159d40f2c5cc1b037a68ead99c6613d27e2f137c parents/N80-primary
+          fetch 17998106713 f0389796f410394dd66a73f3889f3438dd322f0115fbfd7927e3be3829d1c9a6 parents/N80-half
+          fetch 17997757476 48c5af4159bda2fb1907f6c4a49f5e9636d16259b494e4248e901db720cdd479 parents/N96-spatial
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE_refined_Euler_t090_frozen_field_forecast.py parents frozen_forecast.json input/seed.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: refined-euler-t090-frozen-full-field-viscosity-forecast
+          path: frozen_forecast.json
