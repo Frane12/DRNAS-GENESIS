@@ -1,0 +1,1 @@
+Actual local N448/N512 strict .08905 gate52159259313 ready=true, archive823b0efe. Sole .08915 target from each own actual terminal SHA, no resets, original old N384 matched .08905 remains rejected. N512 history only local lift from accepted .08895, not independent t0. Same native CFL/tail and strict matched gate required. Two active runners maximum.
