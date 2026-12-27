@@ -1,0 +1,513 @@
+{
+  "run": 52172476787,
+  "decision": "All three sharper same-packet grids retain negative initial net p′. Actual full plateau negative, taper positive with signed spatial compensation. No rigorous domain/spatial convergence or R3 equivalence. Mixed viscosity parity exactly zero. Projection only numerical, signed cross terms retained.",
+  "rows": [
+    {
+      "scope": "Same frozen L=4π compact analytic curl initial datum, sampled periodic Poisson, both analytic cutoff components linearly projected on numerical box before signed decomposition; not exact R3 or rigorous alias bound. Actual full plateau/taper/outside ownership. No evolution.",
+      "N": 192,
+      "box_half": 25.132741228718345,
+      "dx": 0.2617993877991494,
+      "L": 12.566370614359172,
+      "taper": 3.5449077018110318,
+      "epsilon": 0.000003936954886865173,
+      "U": 3009545.0056461697,
+      "Z": 7579529.293876171,
+      "A": 23883789.630787015,
+      "P": -4.1777843499908414e-10,
+      "Be": 2.054202061840528,
+      "C0": 0.7976562745483482,
+      "divergence": {
+        "bulk_div_L2": 287.56885713830155,
+        "curl_correction_div_L2": 287.5688623251811,
+        "total_div_L2": 1.2015515766848082,
+        "signed_div_cross": -165390.25444863646,
+        "relative_total_projection": 0.00006753728932298664
+      },
+      "projected_component_moments": {
+        "0": {
+          "bulk": 2858619.451510207,
+          "curl": 63538.26226693846,
+          "cross": 87387.29186902363,
+          "total": 3009545.0056461697
+        },
+        "1": {
+          "bulk": 6729488.331311575,
+          "curl": 230120.99887248524,
+          "cross": 619919.9636921094,
+          "total": 7579529.293876171
+        },
+        "2": {
+          "bulk": 18408636.48776407,
+          "curl": 1851510.2281581922,
+          "cross": 3623642.914864749,
+          "total": 23883789.630787015
+        }
+      },
+      "H2_edge": 0.005849972490030638,
+      "production": 5.770901523425297,
+      "production_components": {
+        "bulk_square": {
+          "total": 4.385708034702818,
+          "masks": {
+            "plateau": 3.0951581480026578,
+            "taper": 1.2905498848934718,
+            "outside": 1.8066876887435337e-9
+          }
+        },
+        "signed_cross": {
+          "total": 0.7822461187155123,
+          "masks": {
+            "plateau": -0.023437107686452283,
+            "taper": 0.8056832300157618,
+            "outside": -3.6137970661000945e-9
+          }
+        },
+        "curl_remainder_square": {
+          "total": 0.6029473700069683,
+          "masks": {
+            "plateau": 0.02587084586973254,
+            "taper": 0.5770765223299918,
+            "outside": 1.8072438421410065e-9
+          }
+        },
+        "full": {
+          "total": 5.770901523425297,
+          "masks": {
+            "plateau": 3.0975918861859384,
+            "taper": 2.6733096372392255,
+            "outside": 1.3446478444546045e-13
+          }
+        }
+      },
+      "production_split_error": 8.881784197001252e-16,
+      "pressure": {
+        "mean": -5.776683982688657,
+        "weighted": -10.541000387417773,
+        "masks": {
+          "plateau": -3.1351238587014745,
+          "taper": -2.641560348444145,
+          "outside": 2.2445696203333342e-7
+        },
+        "weighted_masks": {
+          "plateau": -5.179068138215483,
+          "taper": -5.36193216198251,
+          "outside": -8.721977949848317e-8
+        },
+        "poisson_mean": 4.040397474924795e-9
+      },
+      "pressure_source_components": {
+        "bulk": {
+          "mean": -5.147844261981439,
+          "weighted": -8.81963985932589,
+          "masks": {
+            "plateau": -3.6787531188117013,
+            "taper": -1.4690913776627381,
+            "outside": 2.3449299961829747e-7
+          },
+          "weighted_masks": {
+            "plateau": -5.824004298075666,
+            "taper": -2.9956354701559573,
+            "outside": -9.109426616240736e-8
+          },
+          "poisson_mean": 1.1202828161666067e-9
+        },
+        "signed_cross": {
+          "mean": -0.5807186253987879,
+          "weighted": -1.54370948841778,
+          "masks": {
+            "plateau": 0.49860633557382095,
+            "taper": -1.0793249457869047,
+            "outside": -1.5185704138910187e-8
+          },
+          "weighted_masks": {
+            "plateau": 0.5919431401792978,
+            "taper": -2.135652634486476,
+            "outside": 5.8893986111620524e-9
+          },
+          "poisson_mean": 6.598552558523263e-9
+        },
+        "curl_correction": {
+          "mean": -0.0481210953084293,
+          "weighted": -0.17765103967410495,
+          "masks": {
+            "plateau": 0.04502292453640555,
+            "taper": -0.0931440249945014,
+            "outside": 5.149666553945579e-9
+          },
+          "weighted_masks": {
+            "plateau": 0.0529930196808847,
+            "taper": -0.23064405734007767,
+            "outside": -2.014911947237628e-9
+          },
+          "poisson_mean": 9.518667074166764e-9
+        }
+      },
+      "pressure_split_error": 0,
+      "net_pprime": -0.0057824592633597405,
+      "net_pprime_regions": {
+        "plateau": -0.03753197251553608,
+        "taper": 0.031749288795080766,
+        "outside": 2.2445709649811788e-7
+      },
+      "viscous_Pprime_per_nu": {
+        "two_Deltaomega_q": 1.8683051613159046e-8,
+        "omega_DeltaA_omega": 8.292901934731779e-10,
+        "total": 1.9512341806632224e-8,
+        "analytic_exact_zero_by_parity": true
+      },
+      "Hrr_t2_coefficient": {
+        "mean": 7.352832947311077,
+        "weighted": 17.012302540340308,
+        "masks": {
+          "plateau": 3.3786120695332866,
+          "taper": 3.974223961194525,
+          "outside": -0.0000030834167360956145
+        },
+        "weighted_masks": {
+          "plateau": 7.497108604399683,
+          "taper": 9.515192739158923,
+          "outside": 0.000001196781705635668
+        },
+        "poisson_mean": 0.000009187634203683404
+      }
+    },
+    {
+      "scope": "Same frozen L=4π compact analytic curl initial datum, sampled periodic Poisson, both analytic cutoff components linearly projected on numerical box before signed decomposition; not exact R3 or rigorous alias bound. Actual full plateau/taper/outside ownership. No evolution.",
+      "N": 240,
+      "box_half": 31.41592653589793,
+      "dx": 0.2617993877991494,
+      "L": 12.566370614359172,
+      "taper": 3.5449077018110318,
+      "epsilon": 0.000003936954886865173,
+      "U": 3009545.0057316707,
+      "Z": 7579529.314784597,
+      "A": 23883793.906887542,
+      "P": -2.840893357993772e-10,
+      "Be": 2.0542024854681533,
+      "C0": 0.7976564139123578,
+      "divergence": {
+        "bulk_div_L2": 287.56885700804327,
+        "curl_correction_div_L2": 287.5688618076448,
+        "total_div_L2": 1.196356224945304,
+        "signed_div_cross": -165390.26653403975,
+        "relative_total_projection": 0.0000673267458890199
+      },
+      "projected_component_moments": {
+        "0": {
+          "bulk": 2858663.25292723,
+          "curl": 63582.06614850328,
+          "cross": 87299.6866559374,
+          "total": 3009545.0057316707
+        },
+        "1": {
+          "bulk": 6729488.331067752,
+          "curl": 230121.00787465725,
+          "cross": 619919.9758421882,
+          "total": 7579529.314784597
+        },
+        "2": {
+          "bulk": 18408636.41925761,
+          "curl": 1851512.7940158655,
+          "cross": 3623644.693614067,
+          "total": 23883793.906887542
+        }
+      },
+      "H2_edge": 0.005819180621791508,
+      "production": 5.770923330834374,
+      "production_components": {
+        "bulk_square": {
+          "total": 4.385708699443769,
+          "masks": {
+            "plateau": 3.095146370694455,
+            "taper": 1.2905623268323296,
+            "outside": 1.916984304725754e-9
+          }
+        },
+        "signed_cross": {
+          "total": 0.7822603097196489,
+          "masks": {
+            "plateau": -0.02339846174948218,
+            "taper": 0.8056587753033572,
+            "outside": -3.834226255174658e-9
+          }
+        },
+        "curl_remainder_square": {
+          "total": 0.6029543216709555,
+          "masks": {
+            "plateau": 0.025878616290610508,
+            "taper": 0.5770757034629712,
+            "outside": 1.9173737807208803e-9
+          }
+        },
+        "full": {
+          "total": 5.770923330834374,
+          "masks": {
+            "plateau": 3.0976265252355835,
+            "taper": 2.6732968055986586,
+            "outside": 1.3183027197655557e-13
+          }
+        }
+      },
+      "production_split_error": -8.881784197001252e-16,
+      "pressure": {
+        "mean": -5.775141960063478,
+        "weighted": -10.53926050170242,
+        "masks": {
+          "plateau": -3.134301393184349,
+          "taper": -2.640840708040031,
+          "outside": 1.4116090015874627e-7
+        },
+        "weighted_masks": {
+          "plateau": -5.178198591252721,
+          "taper": -5.361061855563775,
+          "outside": -5.4885927138656586e-8
+        },
+        "poisson_mean": 1.6549468843940485e-9
+      },
+      "pressure_source_components": {
+        "bulk": {
+          "mean": -5.14636249426027,
+          "weighted": -8.8179430498572,
+          "masks": {
+            "plateau": -3.6777389051748126,
+            "taper": -1.468623748693579,
+            "outside": 1.596081211033745e-7
+          },
+          "weighted_masks": {
+            "plateau": -5.822878278842997,
+            "taper": -2.9950647089889397,
+            "outside": -6.202526379308386e-8
+          },
+          "poisson_mean": 4.5886785603882485e-10
+        },
+        "signed_cross": {
+          "mean": -0.580677944604795,
+          "weighted": -1.5436926757572191,
+          "masks": {
+            "plateau": 0.4984234189574412,
+            "taper": -1.079101343459155,
+            "outside": -2.0103081367818592e-8
+          },
+          "weighted_masks": {
+            "plateau": 0.5916962102754691,
+            "taper": -2.1353888938307297,
+            "outside": 7.798041915102118e-9
+          },
+          "poisson_mean": 2.702767152445995e-9
+        },
+        "curl_correction": {
+          "mean": -0.048101521198414626,
+          "weighted": -0.17762477608800287,
+          "masks": {
+            "plateau": 0.04501409303302202,
+            "taper": -0.09311561588729707,
+            "outside": 1.6558604231900077e-9
+          },
+          "weighted_masks": {
+            "plateau": 0.05298347731480829,
+            "taper": -0.2306082527441059,
+            "outside": -6.587052606747187e-10
+          },
+          "poisson_mean": 3.898846029880276e-9
+        }
+      },
+      "pressure_split_error": -1.7763568394002505e-15,
+      "net_pprime": -0.004218629229104209,
+      "net_pprime_regions": {
+        "plateau": -0.0366748679487654,
+        "taper": 0.03245609755862766,
+        "outside": 1.4116103198901823e-7
+      },
+      "viscous_Pprime_per_nu": {
+        "two_Deltaomega_q": 5.3642751053882405e-9,
+        "omega_DeltaA_omega": 9.922237831228322e-10,
+        "total": 6.356498888511073e-9,
+        "analytic_exact_zero_by_parity": true
+      },
+      "Hrr_t2_coefficient": {
+        "mean": 7.319592434320377,
+        "weighted": 16.97207400742313,
+        "masks": {
+          "plateau": 3.3575355146735357,
+          "taper": 3.9620597584520625,
+          "outside": -0.0000028388052207614116
+        },
+        "weighted_masks": {
+          "plateau": 7.472624158234361,
+          "taper": 9.49944874734642,
+          "outside": 0.000001101842351173402
+        },
+        "poisson_mean": 0.000003994165925280679
+      }
+    },
+    {
+      "scope": "Same frozen L=4π compact analytic curl initial datum, sampled periodic Poisson, both analytic cutoff components linearly projected on numerical box before signed decomposition; not exact R3 or rigorous alias bound. Actual full plateau/taper/outside ownership. No evolution.",
+      "N": 240,
+      "box_half": 25.132741228718345,
+      "dx": 0.20943951023931953,
+      "L": 12.566370614359172,
+      "taper": 3.5449077018110318,
+      "epsilon": 0.000003936954886865173,
+      "U": 3009546.973398765,
+      "Z": 7579519.477419142,
+      "A": 23884624.957577653,
+      "P": -9.069468489708117e-10,
+      "Be": 2.0541921018903913,
+      "C0": 0.7976528377450358,
+      "divergence": {
+        "bulk_div_L2": 287.56917028182687,
+        "curl_correction_div_L2": 287.5703272867408,
+        "total_div_L2": 0.4518573851575522,
+        "signed_div_cross": -165392.516657285,
+        "relative_total_projection": 0.000019357803883633496
+      },
+      "projected_component_moments": {
+        "0": {
+          "bulk": 2858619.4721754645,
+          "curl": 63539.97154713538,
+          "cross": 87387.52967616542,
+          "total": 3009546.973398765
+        },
+        "1": {
+          "bulk": 6729488.697814652,
+          "curl": 230108.4494722201,
+          "cross": 619922.3301322695,
+          "total": 7579519.477419142
+        },
+        "2": {
+          "bulk": 18408755.867163613,
+          "curl": 1851561.342020837,
+          "cross": 3624307.748393204,
+          "total": 23884624.957577653
+        }
+      },
+      "H2_edge": 0.0018191536937596,
+      "production": 5.771312688909656,
+      "production_components": {
+        "bulk_square": {
+          "total": 4.385712850200175,
+          "masks": {
+            "plateau": 3.077759997088103,
+            "taper": 1.307952852821394,
+            "outside": 2.906776620629897e-10
+          }
+        },
+        "signed_cross": {
+          "total": 0.7823665709964412,
+          "masks": {
+            "plateau": -0.02124702289889733,
+            "taper": 0.80361359447741,
+            "outside": -5.820715260381737e-10
+          }
+        },
+        "curl_remainder_square": {
+          "total": 0.6032332677130402,
+          "masks": {
+            "plateau": 0.024219552603005103,
+            "taper": 0.5790137148186218,
+            "outside": 2.914132706403475e-10
+          }
+        },
+        "full": {
+          "total": 5.771312688909656,
+          "masks": {
+            "plateau": 3.080732526792211,
+            "taper": 2.6905801621174246,
+            "outside": 1.9406665163534416e-14
+          }
+        }
+      },
+      "production_split_error": 0,
+      "pressure": {
+        "mean": -5.776727595416636,
+        "weighted": -10.541758015343799,
+        "masks": {
+          "plateau": -3.10217913286707,
+          "taper": -2.674548134555523,
+          "outside": -3.2799404382832905e-7
+        },
+        "weighted_masks": {
+          "plateau": -5.134343534912328,
+          "taper": -5.407414607749014,
+          "outside": 1.2731754211380436e-7
+        },
+        "poisson_mean": 1.0895720348527704e-8
+      },
+      "pressure_source_components": {
+        "bulk": {
+          "mean": -5.1479111243635165,
+          "weighted": -8.819741778735679,
+          "masks": {
+            "plateau": -3.615412341630641,
+            "taper": -1.5324985162219997,
+            "outside": -2.665108762683377e-7
+          },
+          "weighted_masks": {
+            "plateau": -5.741740034316199,
+            "taper": -3.0780018478724394,
+            "outside": 1.0345295859736841e-7
+          },
+          "poisson_mean": 4.324484520479288e-11
+        },
+        "signed_cross": {
+          "mean": -0.5806909039815193,
+          "weighted": -1.5443243520191037,
+          "masks": {
+            "plateau": 0.4709654758211003,
+            "taper": -1.0516563515704827,
+            "outside": -2.823213716700983e-8
+          },
+          "weighted_masks": {
+            "plateau": 0.5577922461428945,
+            "taper": -2.1021166091221373,
+            "outside": 1.0960139579005345e-8
+          },
+          "poisson_mean": 1.1857869252479558e-9
+        },
+        "curl_correction": {
+          "mean": -0.04812556707159935,
+          "weighted": -0.17769188458901616,
+          "masks": {
+            "plateau": 0.04226773294247094,
+            "taper": -0.09039326676303987,
+            "outside": -3.3251030392981486e-8
+          },
+          "weighted_masks": {
+            "plateau": 0.049604253260976124,
+            "taper": -0.22729615075443627,
+            "outside": 1.2904443937430614e-8
+          },
+          "poisson_mean": 9.66668860496317e-9
+        }
+      },
+      "pressure_split_error": 8.881784197001252e-16,
+      "net_pprime": -0.005414906506979733,
+      "net_pprime_regions": {
+        "plateau": -0.02144660607485882,
+        "taper": 0.016032027561901696,
+        "outside": -3.279940244216639e-7
+      },
+      "viscous_Pprime_per_nu": {
+        "two_Deltaomega_q": 3.761262592524234e-8,
+        "omega_DeltaA_omega": 7.144345461232421e-10,
+        "total": 3.8327060471365585e-8,
+        "analytic_exact_zero_by_parity": true
+      },
+      "Hrr_t2_coefficient": {
+        "mean": 7.354196043727369,
+        "weighted": 17.02338423877993,
+        "masks": {
+          "plateau": 3.36602163416182,
+          "taper": 3.9881747520507935,
+          "outside": -3.424852444111698e-7
+        },
+        "weighted_masks": {
+          "plateau": 7.480423478685194,
+          "taper": 9.54296062716896,
+          "outside": 1.329257744309323e-7
+        },
+        "poisson_mean": 1.4007185360209728e-7
+      }
+    }
+  ]
+}
