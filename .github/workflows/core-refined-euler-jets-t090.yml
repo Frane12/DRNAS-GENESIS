@@ -1,0 +1,138 @@
+name: Refined Euler N80 N96 independent t0 and exact first second viscosity jets to .90
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE-REFINED-EULER-JETS-T090-ADMISSION.md']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  jet_preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONPATH: p4_source/research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/checkout@v4
+        with:
+          ref: a64b4de5ecf1564bc35e76e27209bd7cd79e2e3a
+          path: p4_source
+      - uses: actions/download-artifact@v4
+        with:
+          name: refined-signed-physical-n96-preflight
+          run-id: 52157113416
+          github-token: ${{ github.token }}
+          path: preflight
+      - run: |
+          set -euo pipefail
+          python -m pip install numpy==2.3.5 scipy==1.17.0
+          python -c "import json; d=json.load(open('preflight/preflight.json')); assert '96' in d and max(d['48']['old_comparison'].values())<1e-9 and max(d['actual_late_snapshot']['old_comparison'].values())<1e-9"
+          mkdir -p input
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17989863198/zip" -o seed.zip
+          echo "f6993399f3f736e092d8a77d324b6ee6c242968b44395a94fcecd1a89635f694  seed.zip" | sha256sum -c -
+          unzip -q seed.zip -d input
+          sol=research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE_same_seed_refined_signed_physical_history.py
+          python -m py_compile "$sol"
+          python "$sol" --nu 0 --viscosity-jets --seed input/seed.json --N 32 --dt .001 --T .01 --sample-step .01 --out ej
+          for nu in .001 .002; do python "$sol" --nu "$nu" --seed input/seed.json --N 32 --dt .001 --T .01 --sample-step .01 --out "nj$nu"; done
+          python - <<'PY'
+          import numpy as np,json
+          with np.load('ej/fields/state_000010.npz') as z:v,a,b=z['uh'],z['a_hat'],z['b_hat']
+          with np.load('nj.001/fields/state_000010.npz') as z:x=z['uh']
+          with np.load('nj.002/fields/state_000010.npz') as z:y=z['uh']
+          h=.001
+          ea=np.linalg.norm((-3*v+4*x-y)/(2*h)-a)/np.linalg.norm(a)
+          eb=np.linalg.norm((y-2*x+v)/h**2-b)/np.linalg.norm(b)
+          assert ea<1e-4 and eb<1e-3,(ea,eb)
+          print('VISCOSITY_JET_FINITE_DIMENSIONAL_PREFLIGHT',ea,eb)
+          json.dump(dict(relative_a=ea,relative_b=eb),open('jet_gate.json','w'))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: refined-euler-jet-preflight
+          path: jet_gate.json
+  evolve:
+    needs: jet_preflight
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - {tag: N80-primary, N: 80, dt: 0.001}
+          - {tag: N80-half, N: 80, dt: 0.0005}
+          - {tag: N96-spatial, N: 96, dt: 0.001}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONPATH: p4_source/research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7
+      PYTHONUNBUFFERED: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/checkout@v4
+        with:
+          ref: a64b4de5ecf1564bc35e76e27209bd7cd79e2e3a
+          path: p4_source
+      - run: |
+          set -euo pipefail
+          python -m pip install numpy==2.3.5 scipy==1.17.0
+          mkdir -p input
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17989863198/zip" -o seed.zip
+          echo "f6993399f3f736e092d8a77d324b6ee6c242968b44395a94fcecd1a89635f694  seed.zip" | sha256sum -c -
+          unzip -q seed.zip -d input
+          /usr/bin/time -v python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE_same_seed_refined_signed_physical_history.py --nu 0 --viscosity-jets --seed input/seed.json --N ${{ matrix.N }} --dt ${{ matrix.dt }} --T .9 --sample-step .05 --out result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: refined-euler-jets-t090-${{ matrix.tag }}
+          path: result
+          compression-level: 1
+          retention-days: 30
+  matched:
+    needs: evolve
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 scipy==1.17.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: refined-euler-jets-t090-N80-primary
+          path: parents/N80-primary
+      - uses: actions/download-artifact@v4
+        with:
+          name: refined-euler-jets-t090-N80-half
+          path: parents/N80-half
+      - uses: actions/download-artifact@v4
+        with:
+          name: refined-euler-jets-t090-N96-spatial
+          path: parents/N96-spatial
+      - run: |
+          set -euo pipefail
+          mkdir old
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17993392858/zip" -o old.zip
+          echo "05d56453ee545b2eaafb3a6b3ee0e69d1d0549a491a95d122e35877baa6e27ac  old.zip" | sha256sum -c -
+          unzip -q old.zip -d old
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE_refined_signed_physical_history_reduce.py parents matched.json old
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: refined-euler-jets-t090-matched
+          path: matched.json
