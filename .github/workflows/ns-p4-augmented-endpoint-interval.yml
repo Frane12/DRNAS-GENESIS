@@ -1,0 +1,32 @@
+name: P4 actual augmented pressure endpoint interval certificate
+on:
+  push:
+    branches: [research/ns-highorder-h1-exact-20261225]
+    paths: ['.github/workflows/ns-p4-augmented-endpoint-interval.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          python -m pip install numpy
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17981846686/zip" -o state.zip
+          echo "ecf92a4d76c8001ada8381ade8a1662e4e78b1a2ef88606baf49ca6ad46d6c82  state.zip" | sha256sum -c -
+          unzip -q state.zip -d state
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17985266531/zip" -o ib.zip
+          echo "adcd7024766448d02d0847d93cf65c6a3cefb0823e9b69565864f7d37ede0396  ib.zip" | sha256sum -c -
+          unzip -q ib.zip -d ib
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/p4_augmented_endpoint_interval.py "$(find state -name '*.checkpoint.json' -print -quit)" "$(find ib -name p4_Ib_correlated_first100.json -print -quit)" 128 p4_augmented_endpoint_interval.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p4-augmented-endpoint-interval
+          path: p4_augmented_endpoint_interval.json
