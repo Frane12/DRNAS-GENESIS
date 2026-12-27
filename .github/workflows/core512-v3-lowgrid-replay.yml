@@ -1,0 +1,49 @@
+name: CORE512 low-grid V3 discrepancy audit
+on:
+  push:
+    branches: [research/core512-signed-adversarial-20261227]
+    paths: [.github/workflows/core512-v3-lowgrid-replay.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment10/core512_V3_lowgrid_replay.py
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api /repos/${{ github.repository }}/actions/artifacts/18006995312/zip > old.zip
+          echo '202076636ac2211a513a7ca0b51380e9a96506f6d912932c34b5db2f5182c744  old.zip' | sha256sum -c
+          python - <<'PY'
+          import json,zipfile
+          with zipfile.ZipFile('old.zip') as z:
+              for n in z.namelist():
+                  if n.endswith('.json'):
+                      d=json.loads(z.read(n))
+                      if 'rows' in d: break
+          r=next(r for r in d['rows'] if r['id']=='near_laplacian_gram_00')
+          xs=json.load(open('core512_V3_lowgrid_replay.json'))
+          out=[]
+          for x,k in zip(xs[:2],['base','refine']):
+              t=r['terms']['Qsp:1e-02'][k]
+              a,b=t['leaf'][8],t['alternate'][8]
+              aa,bb=float(x['VA']),float(x['VB'])
+              out.append(dict(N=x['N'],old=[a,b],new=[aa,bb],old_delta=a-b,new_delta=aa-bb,max_abs_delta=max(abs(a-aa),abs(b-bb)),same_grid_reconstruction_pass=max(abs(a-aa),abs(b-bb))<1e-12))
+          print('CORE512_V3_LOWER_GRID_COMPARISON '+json.dumps(out))
+          open('core512_V3_lower_grid_comparison.json','w').write(json.dumps(out,indent=2))
+          assert all(x['same_grid_reconstruction_pass'] for x in out)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: CORE512-V3-lowgrid-replay
+          path: |
+            core512_V3_lowgrid_replay.json
+            core512_V3_lower_grid_comparison.json
