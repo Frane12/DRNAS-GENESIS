@@ -42,7 +42,7 @@ jobs:
           echo "f92a7aa40200f44de7ae5a78f7de3953f0172929be028d4844844fc28a96a888  final9.zip" | sha256sum -c
           unzip -q final9.zip -d final9
           curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17939062037/zip" -o chain.zip
-          echo "67e176466dd25c2192122e8b6af32ed81990f574de43aabfb2d47ae72c483183  chain.zip" | sha256sum -c
+          echo "67e176466dd25c2185122e8b6af32ed81990f574de43aabfb2d47ae72c483183  chain.zip" | sha256sum -c
           unzip -q chain.zip -d oldappend
           mkdir chain next9
           curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17942753235/zip" -o prior2127.zip
