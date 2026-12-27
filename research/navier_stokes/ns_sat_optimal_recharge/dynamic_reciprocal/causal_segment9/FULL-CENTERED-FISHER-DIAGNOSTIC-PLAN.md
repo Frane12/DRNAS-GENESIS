@@ -1,0 +1,11 @@
+# Prepared full centered Fisher covariance diagnostic
+
+No numerical result claimed yet; queued full R2 history and continuation have priority.
+
+Definitions match analytic archive: rho=|omega|²/Z (periodic spatial mean rho=1), k=Y/Z, f=(omega·q−nu|grad omega|²)/Z, g=f−k rho, q=S omega, v=log(rho+epsilon), epsilon=1/16 held fixed, B=mean(rho v), C=mean((v−B)g), I=mean((rho+epsilon)|grad v|²), J=C+nu I/2. Define D_Hess=mean((rho+epsilon)|Hess v|²), N=mean((rho+epsilon)|grad v|⁴).
+
+Full local T=(|q|²−4nu grad omega:grad q+2nu grad omega:(grad omega A)+2nu²|Hess omega|²−omega·div F)/Z. Pressure and mixed F terms tracked separately. Exact identity: dA=dS+dOmega, dOmega acting on dω is zero (cross product), so omega·(dA)dω=dω·(dS)omega. This is the same scalar in grad omega:grad q. Code retains original two signed coefficients separately (−4nu and −2nu), not a new positive/negative resource. gradomega A contraction uses symmetric S because the Gram tensor is symmetric. Hessian of v computed from Hess rho/(rho+eps)−grad v tensor grad v, retaining all off-diagonal factors.
+
+Compute signed J′=mean((v−B)T)−4k C+2mean(g²/(rho+eps))−nu mean((rho+eps)grad v·S grad v)−nu²D_Hess. Every high-T contribution recorded separately and sum independently checked. Spatial partition rho<1,1<=rho<4,4<=rho<16,rho>=16 disjoint and additive; overlapping observational masks positive stretch, positive stretch & g, positive stretch & g & net J′ density, and that mask with positive centered T measured but never independently added to the same budget. N/D_Hess recorded by partition. Local densities do not establish trajectory/particle identity and cannot prove cumulative simultaneous failure. No universal local sign imposed.
+
+Npad>4K for all exact quadratic Poisson source modes; no extra native cutoff. Suggested N384→512/640 and N448→600/750 for independent nonpolynomial quadrature, with native temporal/spatial comparison; memory mapped and conservative disk guard. This is only exact-in-form spatial evaluation on native periodic polynomials, with floating/grid errors distinct. Finite snapshots do not certify a continuum temporal derivative or cumulative bound. No claim about R3, no new dissipation charge. The computational cost includes approximately 70 sequential inverses per grid; defer workflow admission while prior R2 and continuation jobs occupy runners. 
