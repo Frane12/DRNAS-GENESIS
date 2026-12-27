@@ -1,0 +1,48 @@
+name: CORE exact rational four-mode passive regenerated full pressure IBP preflight
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE-FOUR-MODE-EXACT-PRECURSOR-ADMISSION.md']
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PYTHONPATH: p4_source/research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/checkout@v4
+        with:
+          ref: a64b4de5ecf1564bc35e76e27209bd7cd79e2e3a
+          path: p4_source
+      - run: |
+          set -euo pipefail
+          python -m pip install numpy==2.3.5 scipy==1.17.0
+          python -m py_compile research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE_four_mode_passive_pressure_full_IBP.py research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE_four_mode_frozen_rational_precursor.py
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE_four_mode_frozen_rational_precursor.py seed.json
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE_four_mode_passive_pressure_full_IBP.py --seed seed.json --N 32 --dt .00005 --T .0002 --sample-step .0001 --nu 0 --epsilon .0625 --moving-core-gate --out euler
+          python - <<'PY'
+          import json
+          from fractions import Fraction as F
+          s=json.load(open('seed.json'));a=json.load(open('euler/report.json'));r=a['rows'][0];n=r['norms']
+          for k,k0 in [('U','U_exact'),('Z','Z_exact'),('A','A_exact'),('P_prime','Pprime_Euler_exact')]:
+           v=float(F(s[k0]));assert abs(n[k]-v)<1e-8*max(1.,abs(v)),(k,n[k],v)
+          assert abs(r['pressure']['total']['source_mean']-float(F(s['P0_pressure_exact'])))<1e-10
+          assert abs(n['P'])<1e-10 and n['omega_r2']<1e-22 and abs(r['pressure']['rr']['Jraw_IBP'])<1e-20
+          print('FOUR_MODE_EXACT_ORIGIN_MATCHED',json.dumps(n),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: CORE-four-mode-exact-origin-IBP-preflight
+          path: |
+            seed.json
+            euler
