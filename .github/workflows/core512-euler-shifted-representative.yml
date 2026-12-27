@@ -1,0 +1,22 @@
+name: CORE512 Euler shifted certified representative
+on:
+  push:
+    branches: [research/core512-signed-adversarial-20261227]
+    paths: [.github/workflows/core512-euler-shifted-representative.yml]
+  workflow_dispatch:
+jobs:
+  euler:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment10/core512_Euler_shifted_representative.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: CORE512-Euler-shifted-representative
+          path: core512_Euler_shifted_representative.json
