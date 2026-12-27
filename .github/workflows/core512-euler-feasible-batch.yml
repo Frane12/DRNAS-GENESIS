@@ -1,0 +1,30 @@
+name: CORE512 feasible Euler certified replay
+on:
+  push:
+    branches: [research/core512-signed-adversarial-20261227]
+    paths: [.github/workflows/core512-euler-feasible-batch.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        idx: [0,1,2,3,4]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment10/core512_Euler_feasible_batch.py ${{ matrix.idx }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: CORE512-Euler-feasible-shard-${{ matrix.idx }}
+          path: euler_feasible_${{ matrix.idx }}
