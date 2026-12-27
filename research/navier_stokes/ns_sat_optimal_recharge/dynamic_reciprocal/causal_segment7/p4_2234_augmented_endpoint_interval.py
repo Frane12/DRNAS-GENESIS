@@ -208,22 +208,6 @@ def endpoint(t,N):
  Y=PP-nu*Ar;k=Y/Zr
  # Analytic strip quadrature one coordinate at a time; all other x real.
  gs={key:group(x) for key,x in [('w',w),('dw',dw),('G',G),('Hp',Hp)]}
- hmax=F(1,32);bounds=None
- for h in [F(i,32) for i in range(1,17)]:
-  if any(strip(gs['w'],j,h,'sinh')**2>Zr/2 for j in range(3)):break
-  hmax=h
- assert all(strip(gs['w'],j,hmax,'sinh')**2<=Zr/2 for j in range(3))
- W,Dw,Gm,Hm=[max(strip(gs[key],ax,hmax,'cosh') for ax in range(3)) for key in ('w','dw','G','Hp')]
- # Re(1+rho)>=1/2 from imaginary part; complex log principal,
- # |log|r||<=max(log2,log(1+W²/Z)), |arg r|<=pi/2.
- rh=W*W/Zr;bb=2+rh
- grad=2*W*Dw/Zr
- bounds=dict(B=rh*bb,Jb=bb*W*W*Gm/Zr,Db=bb*Dw*Dw/Zr,I=2*grad*grad,F=bb*W*W*Hm/Zr)
- # e^(-Nh) <= 1 / sum_{n=0}^64 (Nh)^n/n! ; exact positive rational.
- exlo=sum((N*hmax)**j/math.factorial(j) for j in range(65))
- assert exlo>1
- qerr={key:O.ceil(6*val/(exlo-1),10**14) for key,val in bounds.items()}
- print('P4_ENDPOINT_STRIP',float(t),N,float(hmax),{key:float(v) for key,v in qerr.items()},flush=True)
  tw=roots(N);idx=bitrev(N)
  node_errors=[]
  def evals(xs):
@@ -232,6 +216,82 @@ def endpoint(t,N):
    v,e=fourier(a,N,tw,idx);z.append(v);node_errors.append(e)
   return z
  Wg=evals(w);GG=evals(G);Dwg=evals(dw);HH=evals(Hp)
+ # Sup for real trigonometric vector polynomial from certified grid values:
+ # in 1D at scalar-projected maximum f'=0; classical trig Bernstein
+ # ||f''||∞≤K²||f||∞ gives nearest grid deficit ≤K²(π/N)²/2.
+ # Apply coordinatewise while all other coordinates are fixed. Vector norm
+ # via unit scalar projection at maximal point. No interpolation assumption.
+ def sample_sup(fields,maps):
+  z=0.
+  for a in fields:
+   m=np.maximum(np.abs(a[0]),np.abs(a[1]))
+   z=upper(z+upper(m*m))
+  g=up(F(float(np.max(z))))
+  K=[max(abs(k[j]) for x in maps for k in x) for j in range(3)]
+  c=F(1)
+  for k in K:
+   a=1-F(k*k,2)*(pi[1]/N)**2
+   assert a>0
+   c/=a
+  return c*g
+ real_sup={key:sample_sup(v,m) for key,v,m in [('w',Wg,w),('G',GG,G),('dw',Dwg,dw),('Hp',HH,Hp)]}
+ real_sup={key:min(real_sup[key],sum(gs[key].values())) for key in real_sup}
+ print('P4_LATE_REAL_SUP_CERT',{k:float(v) for k,v in real_sup.items()},flush=True)
+ # Sharper zero-free strip: Im w(x+i h e_j) has exact Fourier
+ # multiplier i*sinh(k_j h). Approximate only this transcendental
+ # scalar by rational series, explicitly retain modewise error.
+ def sh_approx(x):
+  if x==0:return F(0)
+  t=abs(x);term=t;v=t
+  for n in range(1,32):
+   term*=t*t/((2*n)*(2*n+1));v+=term
+  nextterm=term*t*t/(64*65)
+  assert t*t<66*67
+  tail=nextterm/(1-t*t/(66*67))
+  q=F(v.numerator*10**15//v.denominator,10**15)
+  assert v-q+tail<=F(1,10**14)
+  return q if x>0 else -q
+ def imag_bound(h,j):
+  # Absolute discrepancy <=1e-14 l1(w); the shifted imaginary map
+  # is real by conjugate symmetry and contains every original mode.
+  sh={k:sh_approx(k*h) for k in {p[j] for x in w for p in x}}
+  wm=[{k:(-sh[k[j]]*im,sh[k[j]]*re) for k,(re,im) in x.items() if sh[k[j]]}
+      for x in w]
+  if all(not x for x in wm):return F(0)
+  z=evals(wm)
+  return sample_sup(z,wm)+sum(gs['w'].values())/10**14
+ # For fixed other coordinates real, each scalar projection of Im w is
+ # harmonic in the strip variable and periodic, so its max occurs at
+ # boundary ±h, whose Euclidean norm equals by conjugate symmetry.
+ # This certifies Re(1+rho)>=1/2 for all |Im x_j|≤h.
+ hmax=F(1,16);imag=()
+ for h in [F(1,4),F(7,32),F(3,16),F(5,32),F(1,8),F(3,32),F(1,16)]:
+  vals=[]
+  for j in range(3):
+   v=min(strip(gs['w'],j,h,'sinh'),imag_bound(h,j));vals.append(v)
+   if v*v>Zr/2:break
+  print('P4_IMAG_STRIP_CANDIDATE',float(h),[float(x) for x in vals],flush=True)
+  if len(vals)==3 and all(x*x<=Zr/2 for x in vals):
+   hmax=h;imag=vals;break
+ assert len(imag)==3
+ def complex_sup(key):
+  # Fourier cosh bound, intersect with real sup plus exact paired
+  # Fourier shift difference ≤sum |a_k|sinh(|k_j|h).
+  return max(min(strip(gs[key],ax,hmax,'cosh'),
+                 real_sup[key]+strip(gs[key],ax,hmax,'sinh')) for ax in range(3))
+ W,Dw,Gm,Hm=[complex_sup(key) for key in ('w','dw','G','Hp')]
+ rh=W*W/Zr
+ # |log(1+rho)|≤max(log2,log(1+|rho|))+pi/2.
+ # Bound log(1+rh) by integer ceil(log_2(1+rh)), computed exactly.
+ lm=1
+ while F(2)**lm<1+rh:lm+=1
+ bb=2+lm
+ grad=2*W*Dw/Zr
+ bounds=dict(B=rh*bb,Jb=bb*W*W*Gm/Zr,Db=bb*Dw*Dw/Zr,I=2*grad*grad,F=bb*W*W*Hm/Zr)
+ exlo=sum((N*hmax)**j/math.factorial(j) for j in range(65))
+ assert exlo>1
+ qerr={key:O.ceil(6*val/(exlo-1),10**14) for key,val in bounds.items()}
+ print('P4_ENDPOINT_STRIP',float(t),N,float(hmax),{key:float(v) for key,v in qerr.items()},flush=True)
  rho=isum(qi(a) for a in Wg);rho=di(rho,fi(Zr));rho=(np.maximum(rho[0],0),rho[1])
  b=log1(rho);r=ai(fi(1),rho)
  J=di(isum(mi(mi(Wg[i],GG[3*i+j]),Wg[j]) for i in range(3) for j in range(3)),fi(Zr))
@@ -252,7 +312,7 @@ def endpoint(t,N):
  Ui,Zi,Ai=[intersect(x,y) for x,y in zip((Ui,Zi,Ai),bar['moment_intervals'][:3])]
  dU=ma(su(Ui,iv(Ur)));dZ=ma(su(Zi,iv(Zr)));dA=ma(su(Ai,iv(Ar)))
  assert Ui[0]>0 and Zi[0]>0
- Wv=sum(gs['w'].values());Gv=sum(gs['G'].values());H2=up(normmap(Hp))
+ Wv=real_sup['w'];Gv=real_sup['G'];H2=up(normmap(Hp))
  # ||e_omega||inf and ||grad e||inf <=8||e||H3, homogeneous torus.
  # Optional rigorous l1 frequency split before crude 8E3. Max norm shell n
  # contains 24n²+2 points, |k|≥n; tail sums by integral test.
@@ -277,7 +337,7 @@ def endpoint(t,N):
  eJb=bu*eJ+Jv*erho2
  eD=(2*A2+E2)*E2/Zi[0]+Ar*dZ/(Zi[0]*Zr)
  # Compare weighted d in L2, avoid expensive pointwise rho error.
- Dsup=sum(gs['dw'].values())
+ Dsup=real_sup['dw']
  eDb=bu*eD+Dsup*A2*erho2/Zr
  # I=4/Z ||T(w,Z) dot Dw||₂², T=w/sqrt(Z+|w|²).
  # ||T||∞≤1, w-Lipschitz ≤1/sqrt(Zlo), Z-Lipschitz ≤1/(2Zlo).
@@ -304,13 +364,13 @@ def endpoint(t,N):
  Yi=intersect(Yi,mu(hs,sq(Zi)));ki=dv(Yi,Zi)
  assert chi[0]>1
  xi=su(iv(1),dv(iv(1),chi))
- B=actual['B'];assert B[0]>0
+ B=intersect(actual['B'],(F(2,3),max(F(2,3),actual['B'][1])));assert B[0]>0
  K=su(ad(ad(actual['Jb'],sc(actual['Db'],nu)),sc(actual['I'],nu/2)),mu(ki,B))
  X=dv(K,sc(mu(ciu,B),nu))
  z=dv(actual['F'],sc(mu(sq(ciu),B),2*nu**2))
  H=ad((max(F(0),z[0]),max(F(0),z[1])),sc(sq(X),F(1,2)))
  S=mu(xi,ad(X,sc(H,F(1,5))))
- out=dict(t=t,N=N,strip=hmax,quadrature_errors=qerr,node_error_max=max(node_errors),center=cen,actual_error=ep,actual=actual,U=Ui,Z=Zi,Y=Yi,chi=chi,xi=xi,K=K,X=X,z=z,H=H,S=S,errors=[E0,E1,E2,E3],gradient_error_inf=ew,gradient_split_R=Rsplit)
+ out=dict(t=t,N=N,strip=hmax,quadrature_errors=qerr,node_error_max=max(node_errors),center=cen,actual_error=ep,actual=actual,U=Ui,Z=Zi,Y=Yi,chi=chi,xi=xi,K=K,X=X,z=z,H=H,S=S,errors=[E0,E1,E2,E3],gradient_error_inf=ew,gradient_split_R=Rsplit,real_sup_bounds=real_sup,imag_strip_bounds=imag,analytic_bound= bounds)
  print('P4_LATE_ENDPOINT_ACTUAL_PREVIEW',json.dumps(brief(out)),flush=True)
  return out
 # Exact threshold activation primitive: chi_s=d0*Talpha−chi,
