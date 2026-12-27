@@ -1,0 +1,6 @@
+# Historical full-field signed R2 audit: same physical history
+
+Reconstruct all nine original accepted terminal native snapshots at t=.08795,.08815,.08825, three separate own-history lanes (N384, N384 dt/2, N448). Matrix explicitly pins every artifact identity, digest, snapshot SHA, accepted gate and physical time. The .08835 audit runs separately, and no evolution is restarted or duplicated here. Exact same spatial contractions as the .08835 full audit (all retained original native modes, sufficient padding for quintic pairings). Computationally independent numerical controls; periodic finite-Galerkin snapshots, not R3 theorem/continuum-time proof.
+
+After all outcomes are available compare signed source, signed reaction, mean commutator and genuine storage endpoints, with same clock/normalization at each time. Form sparse trapezoidal integrals for each interval/lane; compare primary/half/spatial common-time samples and endpoint changes. Quadrature uncertainty remains distinct from evolution grid controls; additional full intermediate samples are needed for actual quadrature convergence. No exact cumulative assertion, fabricated I_rem or reconstruction of unknown t<.08795. No new dissipation charge; no local sign extrapolation. Report all adverse signs.
+
