@@ -43,10 +43,17 @@ def diagnostic(uh,oh,N,K,t,nu,L):
  norms=dict(U=U0,Z=Z,Zt=Zt,A=h2(U,q)**2,c=c,C0=C0,Be=Be,Bet=Bet,omega_o2=mean(np.sum(o*o,axis=0)),omega_r2=mean(np.sum(wr*wr,axis=0)),omega_or=2*mean(np.sum(o*wr,axis=0)),div_omega_o_L2=math.sqrt(ds2),velocity_o_H2=h2(Ao,q),velocity_r_H2=h2(Ar,q),velocity_split_relative_H2=rec_err,omega_mean_o=float(np.linalg.norm(O[:,0,0,0])))
  # pressure sources: full signed oo, or, rr; independent total Fourier field check
  channels={'oo':(trprod(G0,G0),2*trprod(G0,G0t)),'or':(2*trprod(G0,G1),2*(trprod(G0t,G1)+trprod(G0,G1t))),'rr':(trprod(G1,G1),2*trprod(G1,G1t)),'total':(trprod(G,G),2*trprod(G,G0t+G1t))}
+ # Fixed receiving-frequency split, not high-input classification. Fixed Kcut=1 and rho>1; no moving-boundary derivative.
+ Kcut=1.;a_density=1.;low=np.zeros_like(q);low[q<=.25*Kcut*Kcut]=1.
+ mid=(q>.25*Kcut*Kcut)&(q<Kcut*Kcut);z=(q[mid]/(Kcut*Kcut)-.25)/.75
+ low[mid]=np.exp(-1/(1-z))/(np.exp(-1/z)+np.exp(-1/(1-z)))
+ channels['rr_low_output']=channels['rr'];channels['rr_high_output']=channels['rr']
  rows={}
  for name,(f,ftt) in channels.items():
   ph=ft(f);pt=ft(ftt);assert abs(ph[0,0,0])<1e-10*max(1.,np.linalg.norm(ph));assert abs(pt[0,0,0])<1e-10*max(1.,np.linalg.norm(pt))
   ph=np.divide(ph,q,out=np.zeros_like(ph),where=q>0);pt=np.divide(pt,q,out=np.zeros_like(pt),where=q>0)
+  if name=='rr_low_output':ph*=low;pt*=low
+  elif name=='rr_high_output':ph*=1-low;pt*=1-low
   v=np.zeros_like(rho);vt=np.zeros_like(rho);vp=np.zeros_like(rho);vj=np.zeros_like(rho);vs=np.zeros_like(rho);j=np.zeros_like(u);trH2=0.;trDtH2=0.
   for i in range(3):
    j[i]-=real(1j*ks[i]*pt)
@@ -63,9 +70,12 @@ def diagnostic(uh,oh,N,K,t,nu,L):
   det=dict(stretch=mean(F*vp)/Be,vorticity_viscosity=mean(F*vs)/Be,Hessian_material_jerk=mean(F*vj)/Be,material_weight=mean(FD*v)/Be,normalization_Z=-raw*Zt/Z,normalization_Be=-raw*Bet/Be)
   rawt=mean(Ft*v+F*vt)/Be-raw*Bet/Be
   err=sum(det.values())-rawt;assert abs(err)<5e-8*max(1.,abs(rawt)),(name,err,rawt,det)
-  rows[name]=dict(source_mean=mean(v),source_centered=mean((b-B)*v),z_e_raw=raw,z_e_raw_prime=rawt,material_parts=det,identity_error=err,pressure_Hessian_L2=math.sqrt(trH2),material_Hessian_jerk_L2=math.sqrt(trDtH2),acceleration_jerk_L2=math.sqrt(mean(np.sum(j*j,axis=0))),normalized_z_e=(raw/(2*nu*nu*c*c) if nu else None),normalized_z_e_prime=((rawt-2*raw*ct/c)/(2*nu*nu*c*c) if nu else None))
+  rows[name]=dict(high_density_source_raw=mean((rho>a_density)*F*v)/Be,low_density_source_raw=mean((rho<=a_density)*F*v)/Be,source_mean=mean(v),source_centered=mean((b-B)*v),z_e_raw=raw,z_e_raw_prime=rawt,material_parts=det,identity_error=err,pressure_Hessian_L2=math.sqrt(trH2),material_Hessian_jerk_L2=math.sqrt(trDtH2),acceleration_jerk_L2=math.sqrt(mean(np.sum(j*j,axis=0))),normalized_z_e=(raw/(2*nu*nu*c*c) if nu else None),normalized_z_e_prime=((rawt-2*raw*ct/c)/(2*nu*nu*c*c) if nu else None))
  for k in ('source_mean','source_centered','z_e_raw','z_e_raw_prime'):
   err=sum(rows[n][k] for n in ('oo','or','rr'))-rows['total'][k];assert abs(err)<5e-8*max(1.,abs(rows['total'][k])),(k,err)
+ for k in ('source_mean','source_centered','z_e_raw','z_e_raw_prime'):
+  err=rows['rr_low_output'][k]+rows['rr_high_output'][k]-rows['rr'][k];assert abs(err)<5e-8*max(1.,abs(rows['rr'][k])),(k,err)
+ norms.update(high_output_fixed_K=Kcut,high_density_threshold_ratio=a_density,low_output_condition=(Kcut**3<=a_density*c),high_density_mass=mean(rho*(rho>a_density)),high_density_volume=mean(rho>a_density))
  # exact energy split uses nonorthogonal signed cross term; not a new energy budget
  assert abs(norms['omega_o2']+norms['omega_r2']+norms['omega_or']-Z)<1e-9*max(1.,Z)
  return dict(t=t,grid=L,nu=nu,norms=norms,pressure=rows)
