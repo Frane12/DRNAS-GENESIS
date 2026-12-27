@@ -54,6 +54,7 @@ def physical(uh,N,K,t,nu,jet=True):
  del ph,pth,hp,hpt
  zpat-=zpa*Zp/Z
  rho=np.sum(w*w,axis=0)/Z;r=rho+EPS;b=np.log1p(rho/EPS);B=mean(rho*b);W=b-B;C0=mean(rho-EPS*b);Be=mean(r*b-rho);assert Be>0
+ density=dict(rho_volume_quantiles={str(k):float(v) for k,v in zip((50,90,99,99.9),np.percentile(rho,(50,90,99,99.9)))},rho_grid_max=float(np.max(rho)),omega_grid_max=math.sqrt(float(np.max(rho))*Z),rho_mass_above={str(k):mean(rho*(rho>=k)) for k in (1,4,16,64)},rho_volume_above={str(k):mean(rho>=k) for k in (1,4,16,64)},scale_c=Z/U,scale_m=A/Z,scope='Actual padded-grid density/max proxies, not certified continuum L-infinity')
  rhot=2*np.sum(w*wtp,axis=0)/Z-rho*Zp/Z;bt=rhot/r;Bp=mean((b+rho/r)*rhot)
  j=pfield/Z;jt=pfieldt/Z-j*Zp/Z;p=stretch/Z;pt=stretch_t/Z-p*Zp/Z
  hp=j-p*rho;hpt=jt-pt*rho-p*rhot;Cp=mean(b*hp);Cpt=mean(bt*hp+b*hpt)
@@ -86,7 +87,7 @@ def physical(uh,N,K,t,nu,jet=True):
  geom_net=ze+Rgeom-Qgeom+geom_viscous;geom_error=pt+xp-geom_net;Beerror=Beprime-(2*Kphys-4*nu*D)
  assert abs(geom_error)<5e-8*max(1.,abs(geom_net)) and abs(Beerror)<5e-8*max(1.,abs(Beprime)),dict(t=t,N=N,Nd=Nd,geom_error=geom_error,Beerror=Beerror,geom_direct=pt+xp,geom_net=geom_net,pprime=pt,xprime=xp,Rgeom=Rgeom,Qgeom=Qgeom,ze=ze,geom_viscous=geom_viscous,Cpprime_error=Cperr)
  geo=dict(C0=C0,Be=Be,Beprime=Beprime,Beprime_error=Beerror,p=p,pprime=pt,x=x,xprime=xp,p_plus_x=p_x,Qgeom=Qgeom,Qmin=Qmin,Rgeom=Rgeom,Rgeom_weighted=Rgeom_weight,Rgeom_covariance=Rgeom_cov,Vs_over_Z=Vs_over_Z,Rg=Rg,Rg_weighted=Rg_var,Rg_covariance=Rg_cov,de=de,z_e=ze,z_eprime=zet,J_e=Je,RK_viscous=RK_viscous,Vp_nu=Vp_nu,viscous_mean_return=(2*nu*m+4*de)*x,geom_viscous=geom_viscous,geom_net=geom_net,geom_direct=pt+xp,geom_identity_error=geom_error)
- d=dict(t=t,U=U,Uprime=Up,Z=Z,Zprime=Zp,A=A,A_prime=At,P=stretch,Pprime=stretch_t,k=k,B=B,Bprime=Bp,Bprime_error=Berr,K=Kphys,Kprime=Kt,Kprime_error=Cperr,Kprime_terms=None,Cp=Cp,Cpprime=Cpt,Cpprime_terms=parts,Cpprime_identity_error=Cperr,Db=Db,Dbprime=Dbt,I=I,Iprime=It,physical_viscous_stock=stock,physical_viscous_stock_prime=stockt,B_prod=U*Z,p0=p0,pw=pw,pb=pb,vorticity_q2=q2global,native_omitted_N_H2_relative=omitted,diag_grid=Nd,pressure_jerk={'p0_t':p0t,'pw_t':pwt,'p0_t_error':None,'pw_t_error':None},**signed_geo,**geo)
+ d=dict(t=t,U=U,Uprime=Up,Z=Z,Zprime=Zp,A=A,A_prime=At,P=stretch,Pprime=stretch_t,k=k,B=B,Bprime=Bp,Bprime_error=Berr,K=Kphys,Kprime=Kt,Kprime_error=Cperr,Kprime_terms=None,Cp=Cp,Cpprime=Cpt,Cpprime_terms=parts,Cpprime_identity_error=Cperr,Db=Db,Dbprime=Dbt,I=I,Iprime=It,physical_viscous_stock=stock,physical_viscous_stock_prime=stockt,B_prod=U*Z,p0=p0,pw=pw,pb=pb,vorticity_q2=q2global,native_omitted_N_H2_relative=omitted,diag_grid=Nd,pressure_jerk={'p0_t':p0t,'pw_t':pwt,'p0_t_error':None,'pw_t_error':None},**signed_geo,**geo,density=density)
  return d
 def main():
  a=argparse.ArgumentParser();a.add_argument('--viscosity-jets',action='store_true');a.add_argument('--nu',type=float,required=True);a.add_argument('--seed',required=True);a.add_argument('--N',type=int,required=True);a.add_argument('--dt',type=float,required=True);a.add_argument('--T',type=float,required=True);a.add_argument('--out',required=True);a.add_argument('--prior');a.add_argument('--sample-step',type=float,default=.01);a=a.parse_args()
