@@ -178,7 +178,7 @@ assert ck['center_hash']==bar['center_hash']
 assert ck['initial_hash']=='ac7a3fd9f364460f14bd3f1d9ca1be90b91f0f6c1e477074462d990f8ce4264f'
 assert F(ck['t'])==bar['terminal_time']==F(2234,10000) and ck['accepted_count']==66
 assert len(qfull['rows'])==2234 and len(bar['segments'])==66
-V=(int(ck['denominator']),{tuple(k):tuple(v) for k,v in ck['coefficients']})
+V=(int(ck['denominator']),{tuple(map(int,k)):tuple(map(int,v)) for k,v in ck['coefficients']})
 O.verify(V);assert hash_map(V)==ck['center_hash'] and len(V[1])==12746
 assert F(ck['E'])==bar['radii'][0] and F(ck['X'])==bar['radii'][1]
 # Continuous actual mask fast0=Z'/Z−2nu c=2nu c(chi−1)>0 on every slab.
