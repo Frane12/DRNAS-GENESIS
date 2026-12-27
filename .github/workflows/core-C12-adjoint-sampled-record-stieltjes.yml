@@ -1,0 +1,40 @@
+name: C12 actual discrete sampled-record Stieltjes correction artifact only
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE-C12-ADJOINT-STIELTJES-ADMISSION.md']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        include:
+          - {tag: N48-primary, id: 18004379925, digest: '98ab2dd00cbbd63760d722ddfc08c46e60c4e702cd679d509cafdc616cc04c21'}
+          - {tag: N48-half, id: 18005535826, digest: '63dcec05c881c6c2870396e078945215bb6130655f3bd39f77a6feed82055ea7'}
+          - {tag: N48-quarter, id: 18004904559, digest: 'a1b137a41e95667befcf2da219bc0e2f00120ebe12c377e041f5901bfd4b9fda'}
+          - {tag: N64-spatial, id: 18008310647, digest: '9dde9f2c14c5c525b4d376aab0e814e5488dc5f304daa82dbde200e2ff77e796'}
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          set -euo pipefail
+          mkdir actual
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/${{ matrix.id }}/zip" -o a.zip
+          echo "${{ matrix.digest }}  a.zip"|sha256sum -c -
+          unzip -q a.zip -d actual
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE_C12_adjoint_sampled_record_stieltjes.py actual/result.json corrected.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: C12-adjoint-sampled-record-stieltjes-${{ matrix.tag }}
+          path: corrected.json
