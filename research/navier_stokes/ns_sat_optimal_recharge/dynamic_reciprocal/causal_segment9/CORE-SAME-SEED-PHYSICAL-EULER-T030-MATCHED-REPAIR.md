@@ -1,0 +1,1 @@
+All three original independent Euler evolutions succeeded in run 52150071042. Reducer failed only at NS row key A; A is in native audited moment row and P=Y+νA; pb=pw+B p0. Same original artifacts only; strict H² gate unchanged. No replay. No ν ladder until matched acceptance.

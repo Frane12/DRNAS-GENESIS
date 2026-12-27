@@ -1,0 +1,50 @@
+name: Euler t030 immutable matched comparison schema repair
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE-SAME-SEED-PHYSICAL-EULER-T030-MATCHED-REPAIR.md']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  matched:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          set -euo pipefail
+          python -m pip install numpy==2.3.5 scipy==1.17.0
+          mkdir -p ns
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17990453901/zip" -o ns.zip
+          echo "9628224610bd2502f696cdbb54036caa3a47a3203aec68aa87cc5f5aed17c7b8  ns.zip" | sha256sum -c -
+          unzip -q ns.zip -d ns
+      - uses: actions/download-artifact@v4
+        with:
+          name: euler-same-seed-t030-N48-primary
+          path: parents/N48-primary
+          github-token: ${{ github.token }}
+          run-id: 52150071042
+      - uses: actions/download-artifact@v4
+        with:
+          name: euler-same-seed-t030-N48-half
+          path: parents/N48-half
+          github-token: ${{ github.token }}
+          run-id: 52150071042
+      - uses: actions/download-artifact@v4
+        with:
+          name: euler-same-seed-t030-N64-spatial
+          path: parents/N64-spatial
+          github-token: ${{ github.token }}
+          run-id: 52150071042
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE_same_seed_physical_Euler_control_reduce.py parents matched.json ns/report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: euler-same-seed-t030-matched
+          path: matched.json
