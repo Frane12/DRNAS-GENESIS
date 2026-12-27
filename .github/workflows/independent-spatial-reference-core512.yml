@@ -1,0 +1,41 @@
+name: Independent CORE512 spatial reference
+on:
+  push:
+    branches: [research/ns-independent-spatial-blind-reference]
+    paths: ['.github/workflows/independent-spatial-reference-core512.yml']
+jobs:
+  ref:
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        chunk: [0,1,2,3,4,5,6,7]
+        part: [0,1,2,3]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      OMP_NUM_THREADS: 1
+      OPENBLAS_NUM_THREADS: 1
+      MKL_NUM_THREADS: 1
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install numpy
+      - name: Fetch exact frozen input only
+        run: |
+          git fetch --depth 1 origin 36f1eeaf2347c334c19e0a43479d3da0df5b222d
+          git show 36f1eeaf2347c334c19e0a43479d3da0df5b222d:research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment10/core512_index.json > /tmp/index.json
+          git show 36f1eeaf2347c334c19e0a43479d3da0df5b222d:research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment10/core512_f${{ matrix.chunk }}.json > /tmp/core512.json
+          python - <<'PY'
+          import json,hashlib
+          idx=json.load(open('/tmp/index.json'))
+          assert idx['panel_sha']=='862f3c9430e11e37340198fc42b417ce8900cc56dc0bd1cf02e8b3323bf3aa69'
+          print("exact frozen index",idx['panel_sha'])
+          print("chunk byte sha",hashlib.sha256(open('/tmp/core512.json','rb').read()).hexdigest())
+          PY
+      - name: Independently compute raw seven and five constituents
+        working-directory: research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9
+        run: python INDEPENDENT_REFERENCE_CORE512_CHUNK_ADAPTER.py /tmp/core512.json /tmp/independent_reference.json --chunk ${{ matrix.chunk }} --subshard ${{ matrix.part }} --subshards 4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: independent-spatial-ref-${{ matrix.chunk }}-${{ matrix.part }}
+          path: /tmp/independent_reference.json
