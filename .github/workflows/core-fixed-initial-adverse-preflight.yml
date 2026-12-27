@@ -1,0 +1,20 @@
+name: CORE frozen t0 fixed nu U genuine 3D adverse tangent
+on:
+  push:
+    branches: [research/core-signed-owner-global-20261226]
+    paths: ['.github/workflows/core-fixed-initial-adverse-preflight.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  screen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m pip install numpy
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/core_initial_adverse_preflight_fixed_nu.py core_fixed_initial_adverse_preflight.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: core-fixed-initial-adverse-preflight
+          path: core_fixed_initial_adverse_preflight.json
