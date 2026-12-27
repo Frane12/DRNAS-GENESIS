@@ -1,0 +1,38 @@
+name: P4 inspect exact second endpoint rational outward bounds
+on:
+  push:
+    branches: [research/ns-highorder-h1-exact-20261225]
+    paths: ['.github/workflows/ns-p4-second-augmented-endpoint-inspect.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17989436624/zip" -o proof.zip
+          echo "76f02a84d5ae43b25a36612cfa643e29101ed6a0b189e4c82b1c1c332aab0189  proof.zip" | sha256sum -c -
+          unzip -q proof.zip -d proof
+          python - <<'PY'
+          import json,sys
+          from fractions import Fraction as F
+          from pathlib import Path
+          sys.set_int_max_str_digits(0)
+          p=json.load(open(next(Path('proof').rglob('p4_second_augmented_endpoint_interval.json'))))
+          assert p['active_count']==200 and F(p['active_fast0_lower']['exact'])>0
+          caps={'I01_endpoint':(5964202,5972001),'I12':(5852824,5880972),'I02':(11824824,11845174),'augmented_12':(-397480862,-374192094),'augmented_02':(-748816323,-731517423)}
+          out={}
+          for k,v in caps.items():
+              lo,hi=map(lambda x:F(x['exact']),p[k])
+              a,b=(F(x,10**6) for x in v)
+              assert a<=lo<=hi<=b
+              if k.startswith('augmented'):assert b<0
+              out[k]=[str(a),str(b)]
+          print("EXACT_SECOND_ENDPOINT_OUTWARD_RATIONAL_PASS",json.dumps(out,sort_keys=True))
+          PY
