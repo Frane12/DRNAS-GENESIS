@@ -1,0 +1,388 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,amsthm,geometry,booktabs,hyperref,xcolor,array,graphicx}
+\setmainfont{DejaVu Serif}
+\setsansfont{DejaVu Sans}
+\geometry{left=23mm,right=23mm,top=23mm,bottom=24mm}
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!60!black,pdftitle={DRNAS-GENESIS: Intrinzična geometrijska koercivnost}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\rec}{\mathcal R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bb}{B_{\mathrm e}}
+\newcommand{\bs}{B_{\mathrm c}}
+\newcommand{\git}[2]{\href{https://github.com/Frane12/DRNAS-GENESIS/commit/#1}{#2}}
+\newcommand{\run}[2]{\href{https://github.com/Frane12/DRNAS-GENESIS/actions/runs/#1}{#2}}
+\newtheorem{theorem}{Teorem}
+\newtheorem{lemma}{Lema}
+\newtheorem{remark}{Napomena}
+\renewcommand{\proofname}{Dokaz}
+\renewcommand{\abstractname}{Sažetak}
+\renewcommand{\contentsname}{Sadržaj}
+\renewcommand{\refname}{Literatura}
+\renewcommand{\figurename}{Slika}
+\renewcommand{\tablename}{Tablica}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{15mm}
+{\sffamily\color{blue!60!black}\Large DRNAS-GENESIS \par}
+\vspace{12mm}
+{\huge\bfseries Intrinzična geometrijska koercivnost, kumulativna dinamika kritičnih koncentracija i vremenski kriteriji regularnosti trodimenzionalnih Navier--Stokesovih jednadžbi\par}
+\vspace{13mm}
+{\large Frane Drnas \par}
+{\normalsize Istraživački izvještaj projekta DRNAS-GENESIS\par}
+\vspace{9mm}
+{\large 27. prosinca 2026.\par}
+\vspace{12mm}
+\hrule\vspace{5mm}
+{\Large\bfseries STATUS: GLOBALNA REGULARNOST OTVORENA\par}
+\vspace{4mm}
+{\small Parcijalni egzaktni rezultati, uvjetni kriteriji, stvarni adversarijalni svjedoci i dokumentirane numeričke provjere. Nije tvrdnja o rješenju milenijskog problema niti vanjska recenzija. Računalno i AI-potpomognuti izvodi uključuju zasebne interne neovisne audite.}
+\vspace{5mm}\hrule
+\vfill
+{\sffamily FIZIKA FIRST \quad $\vert$ \quad jedan fluid, jedna povijest\par}
+\vspace{3mm}
+\url{https://github.com/Frane12/DRNAS-GENESIS}
+\end{titlepage}
+\begin{abstract}
+Istražuje se mogući gubitak glatkoće nekompresibilnog, neforsiranog trodimenzionalnog Navier--Stokesova toka na $\R^3$, pri fiksnoj $\nu>0$. Umjesto pretpostavljene monotonosti, zadržava se puna potpisana dinamika energije, vrtložnosti, tlaka, kovarijance i entropijski normalizirane geometrijske pohrane. Izlažu se dokazani egzaktni kvadratni identiteti, uvjetni kriteriji nastavka, donja entropijska ograda za jedno fiksno početno polje konačne $H^1$ norme, konačna ukupna varijacija korekcije gustoće na stvarnim rekordima i nova granica jednostavnih geometrijskih hipoteza: stvarni glatki tokovi mogu kroz proizvoljno duge unaprijed odabrane konačne intervale gotovo potpuno nadoknađivati negativnu geometrijsku reakciju. Pokazuje se zašto takve obitelji ne impliciraju divergentnu povijest jednog fiksnog fluida. Analitički je opisan i uvjetni inviscidni limes s prvim i drugim varijacijama po viskoznosti. Numerički rezultati i intervalni periodični certifikati strogo se odvajaju od univerzalnog dokaza na $\R^3$. Preostaje uniformna kumulativna kontrola zajedničkog visokokoncentriranog izvora i njegovih težinskih povrata do hipotetskog singularnog vremena.
+\end{abstract}
+\tableofcontents
+\clearpage
+\section{Postavka i konvencije}
+Neka $u:\R^3\times[0,T_*)\to\R^3$ bude stvarno glatko solenoidalno rješenje na svakom kompaktnom prefiksu, s fiksnim nenultim početnim poljem $u_0$ konačne $H^1$ norme, koje zadovoljava
+\[
+ \partial_tu+(u\cdot\nabla)u+\nabla \mathsf p=\nu\Delta u,\qquad
+ \nabla\cdot u=0,\quad \nu>0.
+\]
+Označimo $L=-\Delta$, $\omega=\nabla\times u$, $S=(\nabla u+\nabla u^T)/2$, $q=S\omega$ i $H_{\mathsf p}=\nabla^2\mathsf p$. Sve integracije na $\R^3$ podrazumijevaju puni prostor i granični prijelaz po odsječcima. Na periodičnom modelu konvencije su zasebne (normalizirani prostorni prosjek na torusu $2\pi$). Za glavne momente pišemo
+\[
+ U=\norm{u}_2^2=2E,\quad Z=\norm{\omega}_2^2,\quad A=\norm{Lu}_2^2,\quad B_3=\norm{\nabla Lu}_2^2,\quad P=\int\omega\cdot S\omega.
+\]
+Egzaktne bilance:
+\begin{equation}
+ U'=-2\nu Z,\qquad Z'=2(P-\nu A),\qquad A'=2G_A-2\nu B_3.
+ \label{eq:basic}
+\end{equation}
+Definiramo $k=(P-\nu A)/Z$, $p=P/Z$, $c=Z/U$, $m=A/Z$ i $K_c=m/c=UA/Z^2\ge1$. U nastavku se simbol $Y$ \emph{ne} upotrebljava za fizički $P-\nu A$, nego za normalizirani entropijski izvor definiran u odjeljku \ref{sec:geometry}. Time se uklanja kolizija starih oznaka.
+
+Fizički neto izvor rasta kritičnog produkta $\bs=UZ$ i prirodni sat glase
+\begin{equation}
+ G=p-\nu(m+c)=k-\nu c,\quad
+ (\log\bs)'=2G,\quad
+ s=\log(U_0/U),\quad \dd s=2\nu c\,\dd t,\quad
+ \chi=k/(\nu c).
+ \label{eq:product}
+\end{equation}
+Rastući rekord $M_c(t)=\max_{0\le \tau\le t}\bs(\tau)$ daje $L_c=\log(M_c/\bs(0))$. Na skupu $\rec_c$ stvarnog rasta rekorda, gotovo svagdje,
+\[
+ \dd L_c=2G\,\dd t=(\chi-1)\dd s.
+\]
+Izvan tog skupa rekordna derivacija je nula; trenutni produkt i rekordi ne smiju se poistovjećivati. Svi kvocijenti koriste se samo za nenulto polje i $\nu>0$. Eulerov slučaj obrađujemo u fizičkim jedinicama.
+
+\section{Izvorna potpisana memorijska bilanca}
+Uvedimo $\xi=(\chi-1)_+/\chi$ na $\chi>1$ i nulu inače, te
+\[
+ G_1(\chi)=\begin{cases}\chi-1-\log\chi &\chi>1,\\0&\chi\le1.\end{cases}
+\]
+Izvorni integral $I$ (u arhivima $I_b$ za prag $b_{\rm thr}=1$) zadovoljava $I_s=\xi(\chi_s+\chi)$. Stoga, primjenom AC lančanog pravila na cijeloj povijesti,
+\begin{equation}
+ I(t)=G_1(\chi(t))-G_1(\chi(0))+\int_0^{s(t)}(\chi-1)_+\dd s.
+ \label{eq:I}
+\end{equation}
+Ovo vrijedi i za proizvoljno mnogo prijelaza i tangencijalnih dodira praga. Na hipotetskom konačnom maksimalnom vremenu ne smije se unaprijed pretpostaviti ograničena $s$-duljina: ako $U\to0$, $s\to\infty$.
+
+S izvornim $X$ i izvornim $z_B$ (definicije niže) za $\kappa=1/5$:
+\[
+ H_B=(z_B)_++X^2/2,\qquad
+ S_B=\xi(X+H_B/5)\ge-5/2.
+\]
+Dovršavanjem kvadrata dobivamo nenegativnu pomaknutu pohranu
+\[
+ S_B^+=S_B+\tfrac52\xi
+       =\xi[(X+5)^2/10+(z_B)_+/5]\ge0.
+\]
+Stoga bi uniformna gornja ograda $\mathrm{aug}(t)=I(t)+S_B(t)-S_B(0)$ kontrolirala ukupnu pozitivnu varijaciju $\log(UZ)$, a time $UZ$. To je \emph{dovoljan kriterij}, ne dokazana uniformna ograda. Slabija meta zadržava stvarni potpis i odvaja izvanrekordni oporavak
+\[
+ O=\int_{\bs<M_c}(\chi-1)_+\dd s,\qquad
+ I+S_B^+-S_B^+(0)-O
+ =L_c+G_1(\chi)+S_B^+-G_1(\chi(0))-S_B^+(0).
+\]
+Ako bi lijeva strana bila $\le L_c-\Phi(L_c)+C(u_0,\nu,T_*)$ za bilo koju $\Phi\to\infty$, neograničen $L_c$ bio bi nemoguć. Ta strogo divergentna margina ostaje otvorena.
+
+\section{Intrinzična geometrijska reakcija}\label{sec:geometry}
+Za $\epsilon>0$ fiksiran uz stvarnu povijest definiramo
+\[
+ \rho=|\omega|^2/Z,\quad r=\rho+\epsilon,\quad b=\log(1+\rho/\epsilon),\quad
+ B=\int\rho b,\quad C_0=\int(\rho-\epsilon b),\quad \bb=B-C_0 .
+\]
+Tada $0\le C_0\le1$, $B/2\le\bb\le B$; zadnja nejednakost slijedi iz $\log(1+h)\ge2h/(2+h)$. Uvedimo $j=\omega\cdot S\omega/Z$, $d=|\nabla\omega|^2/Z$, $d_j=j-p\rho$ i kovarijance
+\[
+ C_p=\int(b-B)d_j,\quad C_d=\int(b-B)d,\quad D_b=\int bd,\quad I_F=\int|\nabla\rho|^2/r.
+\]
+Stvarna združena pohrana u fizičkim jedinicama je
+\[
+ K=C_p+\nu(mB+D_b+I_F/2),\qquad x=K/\bb.
+\]
+Nije dodatna fizička energija; funkcional je istog polja. Definiramo $\Pi_0=\int-\omega\cdot H_{\mathsf p}\omega/Z$ i $\Pi_W=\int(b-B)(-\omega\cdot H_{\mathsf p}\omega/Z)$. Entropijski usklađeni tlačni izvor u fizičkim jedinicama je $z_e^{\mathrm{raw}}=\Pi_0+\Pi_W/\bb$.
+
+Puna NS bilanca iz \git{0fd986535dde8bc4636614c00ba18617451b7629}{egzaktnog izvoda} daje
+\begin{align}
+ (p+x)'&=z_e^{\mathrm{raw}}+\mathcal G+\mathcal V_\nu-(p+x)^2-x^2, \label{eq:raw}\\
+ \mathcal G&=\frac{1}{\bb Z}\int(b-C_0)|q-p\omega|^2+
+             \frac{2}{\bb}\int\frac{d_j^2}{r}.
+\end{align}
+$\mathcal V_\nu$ je zajednički \emph{potpisani} viskozni i normalizacijski ostatak iz punog izvoda; ne pretpostavljamo da je negativan. Pri $\nu=0$ on nestaje, a intrinzični kvadrati ostaju. Srednja tlačna kontrakcija poništena je jednom, ne knjiži se ponovno.
+
+\begin{lemma}[Optimalna ponderirana reakcija]
+Za $a,b_*\ge0$, $a+b_*>0$ vrijedi egzaktno
+\[
+ a(p+x)^2+b_*x^2=(a+b_*)\left(x+\frac{ap}{a+b_*}\right)^2+
+               \frac{ab_*}{a+b_*}p^2 .
+\]
+Koeficijent uz $p^2$ je optimalan i iščezava kad jedna težina iščezne. Za $a=b_*=1$ iznosi $1/2$. Negativna težina ne daje istu koercivnost.
+\end{lemma}
+\begin{proof} Proširiti kvadrat; jednakost za $x=-ap/(a+b_*)$. Ako $a+b_*=0$, ne dijelimo, nego zadržavamo izvornu kvadratnu formu. \end{proof}
+Kod vremenskih težina u pohrani vrijedi $(w f)'=w f'+w'f$; oba člana ostaju.
+
+Za $\nu>0$ označimo $\lambda=B/\bb$, $X=K/(\nu cB)$, $Y=x/(\nu c)=\lambda X$, $D_e=(D_b+I_F/2)/(c\bb)$, $\pi=p/(\nu c)=\chi+K_c$, $z=z_e^{\rm raw}/(2\nu^2c^2)$, $z_B=(\Pi_0+\Pi_W/B)/(2\nu^2c^2)$, $\widehat p=\Pi_0/(2\nu^2c^2)$. Uz $a_e=1+\chi+Y-2D_e$, $b_z=2+3\chi-2D_e$, $H=z_++Y^2/2$ i $\kappa>0$:
+\[
+ S_{\rm joint}=\xi[K_c+Y+\kappa H+1/(2\kappa)]\ge0.
+\]
+Nakon egzaktnih poništavanja originalni $I$ ima alternativnu potpisanu bilancu
+\begin{align}
+ (I+S_{\rm joint})_s+\xi[(\kappa b_z-1)z_+
+ +(1+\kappa Y)z_-+\mathcal P_0+\kappa\mathcal P_1]
+ &=\xi[\mathcal Q_{\rm sp}+\kappa 1_{z>0}J_e
+ +\kappa Y(\mathcal Q_{K,\rm sp}-\widehat p)]\nonumber\\
+ &\quad+\xi_s[K_c+Y+\kappa H+1/(2\kappa)] . \label{eq:J}
+\end{align}
+Ovdje $z_-=\max(-z,0)$; $\mathcal Q_{\rm sp},\mathcal Q_{K,\rm sp}$ i $J_e$ jesu puni mješoviti prostorni i tlačni izvori iz \git{b1432cfc1a3032ef77abafc150cd69f182eff2d9}{izvornog J izvoda}, bez naknadnog brisanja. Skalarna polinomna preostala reakcija iznosi
+\begin{align*}
+ \mathcal P_0={}&\tfrac12(\pi+Y)^2+\tfrac12Y^2+(1+\chi)(\pi+Y)-\chi\\
+ &-2(K_c+D_e)Y+(\lambda-1)\pi K_c-(\chi-K_c)D_e,\\
+ \mathcal P_1={}&(a_e-K_c+\chi)Y^2+
+ [\lambda\pi K_c-(\chi-K_c)D_e]Y.
+\end{align*}
+Za $\chi>1$, $K_c\ge1$, $\lambda\ge1$, na eksplicitnoj maski
+\[
+ 0\le D_e\le\min(1+\chi,\tfrac32(\chi-1)),\quad Y\ge0,\quad
+ a_e\ge K_c-\chi,\quad \lambda\pi K_c\ge(\chi-K_c)D_e
+\]
+i $\kappa=1/5$, stvarna reakcija $\mathcal P_0+\kappa\mathcal P_1\ge
+\chi^2/2+K_c^2/4$, a oba tlačna koeficijenta su nenegativna. Na rastućim produktnim rekordima u toj maski $\xi\chi^2\dd s=\chi\dd L_c\ge\dd L_c$. Dokazano je minimumom polinoma u $Y$; preostali prostorni izvor nije time ograđen. Izvan maske ne smijemo taj minimum koristiti.
+
+Ako $\kappa$ ovisi o vremenu, desna strana \eqref{eq:J} sadrži i $\xi\kappa_s(H-1/(2\kappa^2))$. Za simultanu kontrolu tlačnih koeficijenata potrebno je $\kappa b_z\ge1$ i $1+\kappa Y\ge0$, a skalar može nametnuti dodatni gornji prag. Ne postoji univerzalno opravdanje da jedna oslabljena težina nužno aktivira drugu. Ni jedna alternativa \eqref{eq:raw}, \eqref{eq:J} ne koristi se kao dodatni neovisni disipacijski budžet. Rezerva $3D_3/4$ i puni $J_E/A$ ostaju netaknuti.
+
+\section{Entropijska prepreka za jedno fiksno početno polje}
+\begin{theorem}[Fiksni podatak, bez početne $L^1$ vrtložnosti]
+Za svako dopušteno nenulto glatko početno polje konačne $H^1$ norme i $\nu>0$, na cijeloj stvarnoj glatkoj povijesti prije mogućeg $T_*$ postoji podatkovno ovisna donja ograda
+\[
+ \bb(t)\ge m_Z g_\epsilon\left(\frac{2M_h}{m_Z\sqrt{Z(t)}}\right)
+ \quad\text{za } Z>4Z_a,
+\]
+gdje $Z_a\le Z_0$, $M_h$ je fiksan početni trošak, $m_Z=1-4Z_a/Z$ i
+$g_\epsilon(v)=(1+\epsilon v^2)\log(1+1/(\epsilon v^2))-1$. Posebno $\bb\to\infty$ ako $Z\to\infty$. Trajni režim $Y\le0$ ne može održati konačnovremenski gubitak glatkoće.
+\end{theorem}
+\begin{proof}
+Neka $f=|\omega|$, $\mathcal L=\partial_t+u\cdot\nabla-\nu\Delta$. Katoova nejednakost daje $\mathcal L f\le|S\omega|$. Regularizacija $\sqrt{|\omega|^2+\delta^2}-\delta$ je konveksna i ne zahtijeva dijeljenje u nuli. Integracijom uz odsječke i $\norm S_2^2=Z/2$ slijedi
+\[
+ \int_0^t\int |S\omega|\le \frac1{\sqrt2}\int_0^t Z
+ \le\frac{U_0}{2\sqrt2\nu}.
+\]
+Za početni $a_0\le f_0$ s $a_0\in L^2$ i $f_0-a_0\in L^1$ (može biti $a_0=f_0$) riješimo pomoćnu pasivnu jednadžbu $\mathcal L a=0$. Nenegativnost i $L^2$ kontrakcija daju $\norm a_2^2\le Z_a:=\norm{a_0}_2^2$. Za $h=(f-a)_+$, ista Katoova nejednakost daje
+\[
+ \norm h_1\le M_h:=\norm{f_0-a_0}_1+U_0/(2\sqrt2\nu),\qquad f\le a+h.
+\]
+Ovo slijedi uz odsječke iz slabe subjednadžbe, konveksne regularizacije pozitivnog dijela te graničnog prijelaza; ne koristi se uniformna buduća viša norma. Na stvarnom skupu $\mathcal H=\{f>2a\}$ imamo $\int_{\mathcal H}\rho\ge m_Z$ i $\int_{\mathcal H}\sqrt\rho\le2M_h/\sqrt Z$, jer $f\le 2h$ na $\mathcal H$. Na komplementu $f^2\le4a^2$. Posebno
+\begin{equation}
+ \int_{\rho\le R}\rho\le4Z_a/Z+2M_h\sqrt{R/Z}. \label{eq:tail}
+\end{equation}
+Pod mjerom vjerojatnosti $\rho\dd x$ integrand $\bb$ je $g_\epsilon(\rho^{-1/2})$. Funkcija je pozitivna, opadajuća, konveksna: za $u=\epsilon v^2$,
+\[
+ g_\epsilon''(v)=2\epsilon[\log(1+1/u)-1/u+2/(u(1+u))]>0.
+\]
+Kondicionalni Jensen na $\mathcal H$ dokazuje traženu ogradu. Nije potrebna početna $L^1$ vrtložnost. Za $Z\ge8Z_a$ ona implicira
+\[
+ \bb\ge\tfrac12[\log(1+Z/(16\epsilon M_h^2))-1].
+\]
+Egzaktni entropijski zakon je $(\log\bb)_s=Y-2D_e$ s $D_e\ge0$. Ako od stvarnog vremena $t_a$ vrijedi $Y\le0$, tada $\bb(t)\le\bb(t_a)$, pa
+\[
+ Z(t)\le \max\{8Z_a,\ 16\epsilon M_h^2[\exp(2\bb(t_a)+1)-1]\}.
+\]
+Uniformna $H^1$ kontrola daje jednoliko lokalno vrijeme nastavka, što proturječi konačnom maksimalnom vremenu. \end{proof}
+Detalji, uključujući pozitivnu $\bb$ donju ogradu na svakom fiksnom skupu $Z\ge Z_{\min}>0$, nalaze se u \git{9692055de0fbfd5da0caa29012587470a95800d4}{dokazu} i \git{2850cfe0c6c1f8ef827bb5f83c0cf788fecd1566}{neovisnom auditu}. Na stvarnim rastućim rekordima, Soboljevljeva ograda $P\le C_P Z^{3/4}A^{3/4}$ i $P>\nu A$ daju $A\le C_P^4\nu^{-4}Z^3$. Stoga Jensen i interpolacija daju $B\le\log(1+C\nu^{-6}Z^3/\epsilon)$. Zajedno s donjom ogradom:
+\[
+ \bb\asymp\log Z\quad\text{na velikim rastućim rekordima},\qquad
+ \lambda-1=C_0/\bb=O(1/\log Z).
+\]
+To nije uniformna ograda produkta $(\lambda-1)R_X$ za neograničen $R_X$.
+
+\section{Korekcija gustoće: konačna rekordna varijacija}
+\begin{theorem}
+Na konačnom fizičkom horizontu, od samog fiksnog početnog podatka, $\int_{\rec}|C_0'|\dd t<\infty$ na stvarnim kontaktima enstrofijskog ili produktnog rekorda, uključujući proizvoljno mnogo epizoda.
+\end{theorem}
+\begin{proof}
+Neka $D_0=\epsilon\int\rho/r$. Iz \eqref{eq:tail} i $\log(1+v)\le\sqrt v$ slijedi
+\[
+ 1-C_0,\ D_0\le 4Z_a/Z+2\sqrt\epsilon M_h/\sqrt Z .
+\]
+Egzaktno
+\[
+ C_0'=-2\epsilon\int j/r+2kD_0+V_C,\qquad
+ V_C=2\nu\epsilon\int d/r-\nu\epsilon\int|\nabla\rho|^2/r^2 .
+\]
+Stvarni rastezni dio po apsolutnoj vrijednosti je $\le2\sqrt{\epsilon Z/2}$; njegov integral je konačan zbog $\int Z\le U_0/(2\nu)$. Za $\delta^2=\epsilon Z$ stvarni viskozni par zadovoljava
+\[
+ |V_C|\le2\nu\epsilon\int\frac{|\nabla\omega|^2}{f^2+\delta^2}.
+\]
+Uvedimo konveksnu amplitudnu funkciju
+$\Phi_\delta(w)=|w|-\delta\log(1+|w|/\delta)$.
+Vrijedi $0\le\Phi_\delta\le |w|^2/(2\delta)$, $|D\Phi_\delta|\le1$,
+$\partial_\delta\Phi_\delta\le0$ i
+\[
+ D^2\Phi_\delta(w)[v,v]\ge \frac{\delta}{2(|w|^2+\delta^2)}|v|^2.
+\]
+Odaberemo jedan stvarni monotoni omotač $\bar Z=\max_{\tau\le t}Z(\tau)$ ili $\bar Z=M_c/U$, te $\delta(t)=\sqrt{\epsilon\bar Z(t)}$. Puna materijalna amplitudna bilanca, s realnim članom $\delta'\partial_\delta\Phi$ nepovoljno ne pridodanim nego zadržanim (nepozitivan), daje
+\[
+ \nu\int_0^t\int D^2\Phi_{\delta(\tau)}(\omega)[\nabla\omega,\nabla\omega]\dd\tau
+ \le Z_0/(2\delta(0))+U_0/(2\sqrt2\nu).
+\]
+Na kontaktu $Z=\bar Z$ omotač je identičan stvarnom $\delta$; zato se apsolutna vrijednost $V_C$ može platiti tom jednom ogradom. Normalizacijski dio na kontaktima ima $2k\dd t=\dd\log\bar Z$ a.e.; integriranje opadajućeg $D_0\le4Z_a/\bar Z+2\sqrt\epsilon M_h/\sqrt{\bar Z}$ daje konačnu povijesnu cijenu. \end{proof}
+Potpuni audit s eksplicitnim konstantama: \git{fd92e71eb57dd483b3f61e8f02d86da3fa337534}{izvod} i \git{252bb913cd809c3c782f6ebe3774adb67a1fbc00}{neovisna provjera}. Dodatno, za sve stvarne maske $Z\ge Z_{\min}>0$ fiksna $\delta_0=\sqrt{\epsilon Z_{\min}}$ daje apsolutnu integrabilnost fizičkih dijelova $C_0'$. Ako je $T_*$ konačan maksimalni horizont, $Z(t)\to\infty$ (ograničen podniz dao bi lokalni $H^1$ restart). Zato $C_0\to1$ i potpisani normalizacijski integral konvergira cijelom kasnom poviješću. Pri djelomičnoj integraciji vraćaju se stvarne promjenjive težine, npr. $\xi Y/B$. \emph{Ne} slijedi ograda $\int |C_0'Y/B|$. \git{f6d99e66b3085559a282ec95286b1b949ab5ebab}{Kasna bilanca}; \git{28454c92bdc2105c6763fdbe93cafe5c0c90c981}{audit}.
+
+\section{Adversarijalni rezultati i cijena početne konfiguracije}
+\subsection{Stvarno gotovo zasićenje kvadrata}
+Dvosedlasti i tro-paketni CORE svjedoci konstruirani su kao glatke konačne fizičke povijesti. Za proizvoljno zadani konačni horizont $T$ i rekordnu razinu, stvarno početno polje može se pripremiti tako da jedan snažan sirovi paket raste, a maleni logaritamski dominantni paket pada. U pripadnom geometrijskom limitu težine $w_i$ imaju potpisane stope $a_i$, $\mu=\sum w_i a_i$, a
+\[
+ z_e^{\rm raw}\to E_w a_i^2,\qquad
+ \mathcal G\to E_w(a_i-p)^2,\qquad
+ (p+x)^2+x^2\to\mu^2+(\mu-p)^2.
+\]
+Zato je višak zajedničkog izvora nad reakcijom $2\operatorname{Var}_w(a_i)$, pozitivan ako su obje težine nenulte i stope različite. Strogost se prenosi na stvarne konačne glatke $\R^3$ putanje nakon odabira parametara i pozitivne viskoznosti. Dokaz ne daje jedan fiksni beskonačni kontraprimjer; ovisan podatak može postajati sve skuplji. \git{35cf433a81863b54191d15a1f19937c64f8d5eb0}{Izvod}; \git{905bbadf9458223d0086002f94ce7a019356f711}{neovisni audit}. Prvi lokalni produktni rekord tako\hspace{0pt}đer nije nužno posljednji: \git{56f6ce4b1f797121280d25bea3ab965285d7e298}{stvarni kontraprimjer} i \git{7fec80d000373a6ea991dd706e5d8384d071a207}{provjera}.
+\subsection{Početna Soboljevljeva cijena}
+Za kompaktno poduprt transverzalni paket s gradijentnom masom $m_i$ i radijusom $r_i<1$, Poincaréova nejednakost na odsječku daje
+\[
+ A_i(0)\ge\frac{m_i}{2r_i^2}
+ =\frac{m_i}{2}\exp(W_i/m_i),\qquad W_i=2m_i\log(1/r_i).
+\]
+Za disjunktne pakete ukupna $H^{1+\sigma}$ norma, $\sigma>0$, kontrolira
+$\sum_i m_i r_i^{-2\sigma}$ putem lokalnog frakcijskog seminorma, pa i $\sum_i W_i$. Nije dopušteno neovisno knjižiti preklapajuće maske kao različite pakete. U konstrukciji snažno opadajućeg entropijskog donora održavanje logaritamske dominacije do $T$ zahtijeva početni logaritamski uteg reda $\exp(2\lambda_dT)$; povećanje ciljanog rekorda dodatno povećava početnu cijenu. Za fiksni početni $H^s$, $s>5/2$, i visoki Fourierov rep egzaktna Cauchyjeva procjena daje
+\[
+ \norm{P_{\ge\Lambda}\omega_0}_\infty
+ \le (2\pi)^{-3/2}\sqrt{4\pi/(2s-5)}\,\norm{u_0}_{\dot H^s}\,
+       \Lambda^{5/2-s}.
+\]
+Inicijalno beskonačno ugnježđivanje nezanemarivih predgotovljenih rezervoara stoga nije moguće. To ne zatvara naknadno dinamičko stvaranje koncentracija iz postojeće nelinearne povijesti. \git{4213ef9fc0f0b2cc5e4a578edc5d443eb0efeba0}{Trošak CORE konstrukcije}; \git{e01f52aaa626ca4817229e0448c8afa871f21d15}{audit}. \git{6e3fcdf7f113b7ca3a26afcce68ce526fa65216a}{CERBERUS protokol} dodatno odvaja egzaktni modalni certifikat od numeričkog neuspjeha pretrage.
+
+\section{Eulerov kontratest i inviscidni limes}
+Na normaliziranom torusu $2\pi$ egzaktno glatko Eulerovo polje
+\[
+ u_E(x,y,z,t)=(\sin y,0,\sin(x-t\sin y))
+\]
+ima konstantnu energiju $U=1$, $Z=1+t^2/4$, $P=t/4$ i $\norm{S\omega}_2^2=1/4$. Vrtložnost je
+$\omega=(-t\cos y\cos(x-t\sin y),-\cos(x-t\sin y),-\cos y)$.
+Poravnanje rastezanja približava se 1, varijanca $\norm{S\omega-(P/Z)\omega}_2^2=1/(4+t^2)$ pada, a sirovi $P$ raste neograničeno za $t\to\infty$. Ipak, $P/Z$ i kritična stopa $P/Z^2$ padaju kasno. U ovom primjeru $K=C_p>0$ za sve $t>0$ i opada prema nuli pri velikom $t$; integral potpisanog geometrijskog deficita od 0 do $\infty$ jednak je nuli, iako je reakcija kasno dominantna. Ovo je poseban glatki periodični 2D3C tok, ne $\R^3$ dokaz ni konačnovremenska singularnost. \git{d267d826bd463a02dd7cd604dc06f319196863a9}{Točan Eulerov primjer}; \git{f9365b5323266698ead2bf6d714301973ffac991}{kumulativni kontratest}.
+
+\subsection{Kvantitativna prva i druga varijacija}
+Neka $v$ bude \emph{stvarno} glatka Eulerova putanja na fiksnom $[0,T]$, s dovoljnim Soboljevljevim normama (npr. $H^{s+8}$, cijeli $s\ge4$). Označimo Lerayevu projekciju $\mathcal P$. Varijacije viskoznosti $a=\partial_\nu u|_0$, $b_2=\partial_\nu^2u|_0$ imaju nulte početne podatke i zadovoljavaju
+\begin{align*}
+ a_t+\mathcal P(v\cdot\nabla a+a\cdot\nabla v)&=\Delta v,\\
+ (b_2)_t+\mathcal P(v\cdot\nabla b_2+b_2\cdot\nabla v)&=2\Delta a-2\mathcal P(a\cdot\nabla a).
+\end{align*}
+Za $w_\nu=v+\nu a+\nu^2b_2/2$ egzaktni rezidual je
+\[
+ \mathcal E_\nu=\tfrac{\nu^3}{2}[\mathcal P(a\cdot\nabla b_2+b_2\cdot\nabla a)-\Delta b_2]
+                +\tfrac{\nu^4}{4}\mathcal P(b_2\cdot\nabla b_2).
+\]
+Standardne produktne i transportne $H^s$ procjene na tom glatkom intervalu i bootstrap uniformne male razlike daju $\norm{u_\nu-w_\nu}_{H^s}\le C_T\nu^3$, za dovoljno mali pozitivni $\nu$. Time su opravdane varijacije i konačno-vremenska prognoza, ali ne uniformna procjena pri nepoznatom Eulerovu gubitku glatkoće. Veličine $\nu\chi,\nu X,\nu^2 z_B$ imaju fizički konačne limite pod pretpostavkama; originalni kvocijenti ne računaju se na $\nu=0$. \git{b80825fe77bb1315c1fd366ce8f7a07f7818a8e2}{Izvod}; \git{ff2f959d7170d8d6b0f978dd54ba1da839647c88}{neovisni audit}. Razlikovati matematički Eulerov limit od realnog kvantnog superfluida.
+
+\section{Numeričke putanje i egzaktni periodični certifikati}
+Tablice u nastavku koriste samo reproducirane ili jasno označene privremene rezultate. Numeričke preciznosti ne predstavljaju intervalne ograde za kontinuum $\R^3$.
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{p{44mm}p{41mm}p{57mm}}
+\toprule
+Putanja & Prihvaćeni horizont & Stvarni rezultat i status\\\midrule
+P4, racionalni periodični kontinuum & $0{,}2252$, 2252 intervala & Povijesne pogreške i 27 ZIP provjera očuvane; na $0{,}2234$ egzaktni kumulativni certifikat niže.\\
+CORE nepovoljan, $\nu=1{,}5662\cdot10^{-6}$ & $0{,}60$, N48/N64/dt/2 & Pohrana najprije pada do $44162{,}85$, zatim raste do $1856385{,}48$; krajnji neto $+1381561{,}81$.\\
+C12, $\nu=2\cdot10^{-4}$ & $0{,}15$, N48/N64/dt/2 & $X:2{,}214\to15{,}452$; $z_B<0$; neto $+219{,}733$ (krajnja bilanca).\\
+Seed 20261693 & $0{,}30$ neovisno od $t=0$ & N160/N192 i dt/2 prošli; na $0{,}60$ primijećen pad, ali N160/N192 H$^2$ kriterij nije prošao.\\
+Ekstremni $\nu=10^{-8}$ & $0{,}08895$ izvorni; $0{,}08905$ lokalno & Izvorni N384 kriterij odbijen; nova lokalna N448/N512 kontrola prošla, nije neovisna N512 od nule.\\
+\bottomrule
+\end{tabular}
+\caption{Različite putanje nisu jedna te ista povijest. Precizni izvještaji: \run{52156549584}{P4}, \run{52149261441}{CORE 0,60}, \run{52155127255}{C12}, \run{52149468923}{seed}, \run{52159259313}{lokalni ekstrem}.}
+\end{table}
+
+P4 je certificirani periodični, ne cijeli $\R^3$, kontinuum. Na istoj povijesti od $0$ do $0{,}2234$, s punim prenesenim pogreškama, dokazano je
+\[
+ I+\Delta S_B\in\left[-\frac{3151405043}{10^6},-\frac{78191087}{25000}\right]<0 .
+\]
+U istom vremenskom intervalu $I\in[96.946578,99.229691]$ ima pozitivan predznak. Stvarni $z_B$ certificirano je pozitivan pri $0{,}02$, negativan pri $0{,}2234$; postoji najmanje jedna nultočka, ali ne navodimo točno vrijeme ni jedinstvenost. \git{3d710cf6e4f51018d2007e6b3beb4e65d87a56e0}{Egzaktni zapis}; \git{ca7ce19e3b155799b163137c7cd666f3d167ffb1}{audit}. Nasuprot tome CORE stvarne konačne putanje pokazuju znatnu pozitivnu obnovu. Ta razlika nije proturječje.
+
+\subsection{Ljestvica viskoznosti i slijepa prognoza}
+Za identično početno polje i $\nu_0=1{,}5662233298\cdot10^{-6}$, veličina $\Delta_\nu=\norm{u_\nu-u_E}_{\dot H^2}/\norm{u_E}_{\dot H^2}$ mjerena je na istom fizičkom vremenu:
+\begin{center}\small
+\begin{tabular}{lrrr}
+\toprule
+Viskoznost & $\Delta_\nu(0{,}30)$ & $\Delta_\nu(0{,}60)$ & Slijepa prognoza $0{,}60$\\\midrule
+$\nu_0/4$ & $9.3778358\,10^{-7}$ & $1.876087724\,10^{-6}$ & $1.876064582\,10^{-6}$\\
+$\nu_0$ & $3.7511140\,10^{-6}$ & $7.5042583\,10^{-6}$ & kalibracija\\
+$4\nu_0$ & $1.50041309\,10^{-5}$ & $3.001555226\,10^{-5}$ & $3.001703331\,10^{-5}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Empirijski model $\Delta_\nu\approx7.98335277\,\nu t$ u ovom konačnom prozoru iznimno je precizan. Slijepe relativne pogreške pri $0{,}60$ su približno $1.23\cdot10^{-5}$ i $4.93\cdot10^{-5}$. Niti prag od 0,1\% niti 1\% nije ostvaren; vremena značajnog razdvajanja zato su desno cenzurirana, a ne ekstrapolirana do $T_*$.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.90\linewidth]{viskoznost.pdf}
+\caption{Ljestvica na istom fizičkom vremenu; logaritamska skala razlikuje četiri puta promijenjenu viskoznost. Prikaz je numerički, ne univerzalna asimptota.}
+\end{figure}
+\git{3233316a0a3c86cdb816129ee5c04ccec9b1ba85}{Ljestvica}; \git{cb23586e4ba263492e4909f632d425223f088728}{slijepa provjera}.
+
+U Euleru do $0{,}60$, $K'>0$ ali pada s $0{,}05894$ na $0{,}04810$; integral geometrijskog kvadrata približno $0{,}004678$, a punog kovarijancijskog izvora $0{,}156910$. Dakle reakcija postoji, ali ne dominira. U stvarnom $C12$ od $0$ do $0{,}15$ negativan tlak je kompatibilan s pozitivnim neto izvorom. Stvarna puna vremenska derivacija na $0{,}15$ ne daje stabilnu lokalnu prognozu preokreta do $0{,}30$. Prethodno zamrznuta prognoza $K_E(0{,}60)$: linearna $0{,}02291453$, kvadratna $0{,}02229912$, stvarno $0{,}02198827$. Kvadratna je bliža ali pogreška ostaje. \git{4010665b5730de85fe4bd9191fd74739d56583e5}{Slijepi rezultat}.
+
+\section{Vremenski kriteriji i minimalni otvoreni problem}
+\begin{theorem}[Dovoljna rekordna kvadratna ograda]
+Neka $J_c(t)=\int_0^t1_{\rec_c}G^2/Z\,\dd\tau$ na jednom fiksnom fluidu $\nu>0$. Ako je $J_c=O((1+L_c)^2)$ sve do mogućeg konačnog $T_*$, produkt $UZ$ je uniformno ograničen i konačni maksimalni horizont isključen.
+\end{theorem}
+\begin{proof}
+Za proizvoljno $a<t<T_*$, Cauchy--Schwarz na stvarnom rekordnom skupu daje
+\[
+ (L_c(t)-L_c(a))^2 \le 4\int_a^t Z\dd\tau\int_a^t 1_{\rec_c}G^2/Z\dd\tau.
+\]
+Zbog energije $\int_0^{T_*}Z\,\dd t\le U_0/(2\nu)$. Ako $L_c(t)\to\infty$, najprije $t\uparrow T_*$ pa $a\uparrow T_*$ daje $J_c/L_c^2\to\infty$, kontradikcija. Ograničen $UZ$ kontrolira $\norm u_3\le C(UZ)^{1/4}$, a standardni endpoint kriterij Escauriaza--Seregin--Šverák \cite{ESS} omogućuje nastavak glatkog rješenja. \end{proof}
+Osgoodovo proširenje: za $\psi>0$, $\Phi(L)=\int_0^L\psi^{-1}\to\infty$, dovoljna je ograda
+\[\int 1_{\rec_c}G^2/[Z\psi(L_c)^2]=O((1+\Phi(L_c))^2).\] Izvorni neto kvadrat ima puni potpisani zakon. S $V_S=\norm{q-p\omega}_2^2$, $P_{\rm pr}=-\int\omega H_{\mathsf p}\omega$ i stvarnim $P_{\rm vis}$ iz $P'$:
+\[
+ (G/Z)'=-3G^2/Z+
+ \frac{V_S+P_{\rm pr}+P_{\rm vis}-\nu A'}{Z^2}
+ +\frac{2\nu(m-3c)G+\nu^2(m^2+2mc-5c^2)}{Z}.
+\]
+Pozitivni dio $(G/Z)_+$ daje nenegativni endpoint i reakciju $3\int1_{G>0}G^2/Z$. Ponderiranje monotono opadajućim $\psi(L_c)^{-2}$ ima povoljni stvarni rubni povrat. Uniformna gornja ograda \emph{zajedničkog potpisanog ostatka} nije dokazana. \git{fd15e8427e1b07cd7d163716fb6f7b1f6840cd1c}{Potpuni izvod}; \git{efa1e87dc8ff647c00ea101a6b309ecfd669487f}{audit}.
+
+\subsection{Precizno što je otvoreno}
+\begin{itemize}
+\item Početni podatkovni trošak CORE-a ograničava unaprijed pripremljene rezervoare; još nije dokazano da puna evolucija ne može naknadno ponovno generirati istu geometriju.
+\item Entropija mora rasti pri neograničenom $Z$; trajni negativni entropijski režim je isključen, ali pozitivni povrati i visoki gustoćinski rep ostaju.
+\item $\int_{\rec}|C_0'|<\infty$ je stvarna ograda, no produkt s neograničenim faktorom $Y/B$ nije zatvoren.
+\item Ponderirani kvadrati mogu biti potpuno kompenzirani kroz stvarnu konačnu povijest. Treba podatkovno ovisna kumulativna kontrola cijelog zajedničkog izvora do $T_*$, ne još jedan lokalni negativni član.
+\item Niti jedan konačni numerički preokret, niti beskonačno mnogo uzoraka različitih podataka, ne predstavlja bezuvjetni kontinuumski dokaz.
+\end{itemize}
+Za isti fiksni $\nu>0$ nije nužno dokazivati uniformnost regularnosne ograde prema $\nu=0$. CERBERUS nastavlja s višemodalnim početnim konfiguracijama, unaprijed zamrznutim prognozama, dt/2 i dt/4 te prostornim kontrolama. Nepovoljni svjedoci, neuspjeli pragovi i numerička neodlučenost ostaju dokumentirani. Nikakvo neovisno knjiženje stare disipacije nije dopušteno.
+
+\section*{Dostupnost, reproducibilnost i zaključak}
+\addcontentsline{toc}{section}{Dostupnost, reproducibilnost i zaključak}
+Primarni izvodi, auditni zapisi, kod i identifikatori reprodukcije javno su dostupni u \href{https://github.com/Frane12/DRNAS-GENESIS/tree/main}{DRNAS-GENESIS/main}. Glavne neovisne provjere: \git{905bbadf9458223d0086002f94ce7a019356f711}{dugi nepovoljni svjedok}, \git{2850cfe0c6c1f8ef827bb5f83c0cf788fecd1566}{fiksni entropijski podatak}, \git{252bb913cd809c3c782f6ebe3774adb67a1fbc00}{rekordni C0}, \git{28454c92bdc2105c6763fdbe93cafe5c0c90c981}{kasni normalizator}, \git{ff2f959d7170d8d6b0f978dd54ba1da839647c88}{inviscidne varijacije}, \git{efa1e87dc8ff647c00ea101a6b309ecfd669487f}{zajednička koercivnost}. Ovaj dokument sintetizira rezultate provjerene do navedenog datuma. Dodatni izračuni nastavljaju se zasebno; uspješni računalni posao nije dokaz globalne regularnosti.
+
+\textbf{Završna presuda: GLOBALNA REGULARNOST OTVORENA.} Najvažnija parcijalna karika jest fiksno-podatkovna entropijska prepreka trajnom negativnom režimu, uz konačnu rekordnu varijaciju korekcije gustoće. Zajednička kumulativna kontrola svih ponovnih visokokoncentriranih napajanja ostaje središnja matematička obveza.
+
+\begin{thebibliography}{9}
+\bibitem{ESS} L. Escauriaza, G. Seregin, V. Šverák, \emph{$L_{3,\infty}$-solutions of Navier--Stokes equations and backward uniqueness}, Russian Mathematical Surveys 58 (2003), 211--250. \href{https://doi.org/10.1070/RM2003v058n02ABEH000609}{doi:10.1070/RM2003v058n02ABEH000609}.
+\bibitem{CMI} C. L. Fefferman, \emph{Existence and Smoothness of the Navier--Stokes Equation}, Clay Mathematics Institute, službeni opis problema. \url{https://www.claymath.org/millennium/navier-stokes-equation/}.
+\bibitem{DRNAS} Frane Drnas, DRNAS-GENESIS, javni projektni arhiv, verzionirani matematički izvodi i numerički auditi, 27. prosinca 2026. \url{https://github.com/Frane12/DRNAS-GENESIS}.
+\end{thebibliography}
+\end{document}
