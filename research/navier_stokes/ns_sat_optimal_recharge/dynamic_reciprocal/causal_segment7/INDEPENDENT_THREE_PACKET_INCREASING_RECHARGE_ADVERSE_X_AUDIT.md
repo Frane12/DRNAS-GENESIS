@@ -1,0 +1,66 @@
+# Independent three-packet increasing pressure recharge and adverse X audit
+
+Audit CORE 202e74a3861c7bd11093d42d7671f4f2697e18f8 including raw pressure correction e5dd54a1c4916232882bc8c3be510d3135b0d7e4. Uses previous independent finite-N deep positive pressure construction e962cade640a4ff52fdfd1791af9968bd2579958 and genuine long finite-time compact ℝ³ transfer bc8c91666b89e63e971d51bc00cb5b19d1d22c16.
+
+**DOKAZANO, finite varying-data family:** any prescribed finite N admits one genuine fixed smooth compact solenoidal datum and fixed positive viscosity with N complete continuously-active positive-pressure decline/refill cycles of both Pst and Splus, successive refill amplitudes strictly increasing, X<−5 and actual gamma_X<0 and entire D_aug<0 on chosen interval. Raw physical pressure contraction is positive throughout. A single initial incomplete refill is part of actual selected history, and total exact A_rec−L_C and signed full RHS are positive. Importantly the complete cycles have decreasing low-low storage bias and for sufficiently small chosen ν actually negative signed full RHS individually. No assumption of later resetting or infinity. Distinct from large-record weak-square stress.
+
+## 1. Exact geometry, three packet masses and strict signs
+
+Horizontal steady periodic ψ=cos x cos2y+a cos2x cos y, a↓1/4 from above, Δψ=−5ψ, v=(∂yψ,−∂xψ), U_h=5(1+a²)/4, Z_h=25(1+a²)/4, c_h=5. Elliptic A_e and hyperbolic A_h as previously audited, actual pressure Hess at stationary points =−A², yielding +λ_e²I and −λ²I respectively. λ_e²→17/2, Q_e=a_e/b_e→17/8, weak λ=λ_h→0. Passive vertical scalar w, exact material g=∇w obeys D_t g=−A_horiz^Tg, full stretching ω·q=−g·A_horiz^Tg by horizontal J rotation and vertical g·Jg cancellation. This is actual Euler dynamics and only bounded horizontal gradient enters estimates; no false bound of full 3D strain uniformly across shrinking packets.
+
+Fix N and T=(N+1)π/λ_e; choose λ sufficiently weak, λT as small as desired. Ideal normalized mass factors for growing/decaying hyperbolic eigen-covectors and elliptic are E=e^(2λt), E^-1, R_e=cos²λ_e t+Q_e sin²λ_e t. Their stretches λE,−λE^-1,R'_e/2=P_e^unit. Choose raw masses η,ηβ_d,ηβ_e with β_d≤1/8, β_e C_e≤λ/8, β_e≤λ²/(8λ_e²Q_e). Then ideal raw P≥3λη/4, raw pressure contraction ≥ηλ²(E+β_d E^-1−1/8)≥7ηλ²/8. This verifies corrected raw positivity independently of log-weighted pressure. η chosen small enough later, ensuring p=P/Z=Oηλ, c≈c_h, with strict actual raw sign margins.
+
+Three smooth scalar carriers in one w: two near same stationary saddle at centers x_h±Q^-1 direction, and one near elliptic point. Fix covariance precision by choosing carrier frequencies large enough after geometry and fixed finite T. Growing/decaying eigenvectors need not be orthogonal: possible ill-conditioning as λ→0 is harmless for each fixed selected λ,T; require directional covariance errors small relative to actual growing and decaying target norms throughout this finite interval. Variational flow ODE continuous dependence gives this upon sufficiently large carrier n and shrinking neighborhoods. Choose exponential radii with L_j=2log(1/r_j) and actual log weights
+  m_d L_d=Q, m_e L_e=r0Q, m_g L_g=r_g Q,
+where r0=c0 λ²/(λ_e²Q_e) with a fixed sufficiently small c0>0, and later choose r_g>0 sufficiently tiny. Q→∞ makes logarithmic radii linear in Q, physical radii exponentially smaller than center separation Q^-1; disjoint supports stay disjoint by flow injectivity, and saddle centers/supports converge toward stationary point uniformly on finite T. All packets present from one time, no later injection. Mean subtraction for periodic vector potential leaves derivatives intact.
+
+On each support, scaled r_j²ρ bounded uniformly in Q for fixed masses/carrier/finite T; elementary x|log(r_j²+x/ε)| bound yields O(1) remainder for density log factor relative L_j, as previously proved. Cubic stretching and pressure use only horizontal matrix, vanish off all packets, bounded by Cρ. Thus actual log ratios approach to arbitrary finite tolerance
+  W=E^-1+r0 R_e+r_g E,
+  M_w=(−λ E^-1+r0 P_e^unit+λ r_g E)/W,
+  P_w=(λ² E^-1−λ_e² r0 R_e+λ²r_g E)/W.
+For E(T) close 1, fixed tiny c0 and small λ, r0 C_e E(T)≤λ/8, r_g E(T)^2≤1/8, model numerator M_w≤−(3/4)λE^-1; pressure numerator P_w≥λ²E^-1(1−c0 E(T))≥cλ²E^-1. Denominator comparable E^-1, so weighted stretching uniformly negative ∼−λ, weighted pressure uniformly positive ∼λ², independent of weak λ in model constants. Actual approximation chosen sufficiently fine relative margins. C_p/B=M_w−p<0, magnitude comparable λ, with p small positive. Exact density log derivative at Euler B'_E/(2B_E)=C_p/B+R/B where |R|=|∫ρ/(ρ+ε)(j−pρ)|≤∫|j|+|p| independent log radii by exact horizontal contraction. Actual B~Q with positive model denominator, so choose Q sufficiently large to make R/B small compared to λ. Therefore B'/B<−cλ and particularly p+B'/(2B)=M_w+R/B<−cλ. Same covariance geometry implies K negative for sufficiently small positive ν at fixed prepared datum, not a generic negative pressure assumption.
+
+## 2. Increasing refill amplitudes and uniform endpoint gap, avoiding circular weak-saddle choice
+
+To analyze strict finite gaps set r_g=0 in model only; actual choose small positive r_g afterwards, preserving all finite margins. At t_j=jπ/λ_e, t'_j=(j+1/2)π/λ_e, P_e^unit=0 and e_t=r0 R_e E. Weighted centered C_p/B≈−λ/(1+e_t), pressure ratio≈(λ²−λ_e²e_t)/(1+e_t). c≈5, p negligible after small η. Hence scaled pressure/full storage endpoint models
+  G(e)=(λ²−λ_e²e)/(2 c_h²(1+e)),
+  F(e)=κ/(2 c_h²)[λ²/(1+e)^2+(λ²−λ_e²e)/(1+e)].
+Both strictly decreasing for positive e. Choose λ weak enough Q_e>exp(λπ/λ_e), so e_high/e_low=Q_e exp(λπ/λ_e)>1 and e_nextlow/e_high=exp(λπ/λ_e)/Q_e<1. Strict decline then refill. At successive cycles both e_high and e_nextlow multiply by exp(2λπ/λ_e)>1. Refill amplitude Δ(c)=f(c a_l)−f(c a_h), a_h>a_l>0 fixed pair ratio, c increases each cycle. For pressure quotient term,
+  Δ(c)∝(λ²+λ_e²)c(a_h−a_l)/[(1+ca_l)(1+ca_h)]
+is strictly increasing when c²a_la_h<1, by exact derivative. For additional (1+e)^−2 difference, derivative equals 2a_h/(1+ca_h)^3−2a_l/(1+ca_l)^3>0 whenever ca_h<1/2, since a/(1+ca)^3 is then increasing in a. Thus choose r0 tiny (as fixed c0λ² scale) to ensure all e≤1/4, uniformly weak λ. This gives strict increasing refill amplitudes for both model functions; finite minimum positive differences may be very small but no uniform-in-N precision required. Actual r_g,η and covariance/log errors can be chosen smaller than these finitely many strict margins.
+
+For total signed endpoint choose initial reference at first high mass t'_0, terminal at low t_{N+1}; interval includes first incomplete high→low refill then N full low→high→low cycles j=1..N. Need uniform endpoint margin before λ choice: fix c0>0 sufficiently small, λ weak with Q_e∈[2,3], E(T)≤1.25, e≤1/4, λ_e² nondegenerate. Then e_initial−e_terminal≥r0(Q_e−1.25)≥.75r0. Also |F'(e)|≥κ λ_e²/(8c_h²) for e≤1. Thus model full stock endpoint gap ≥κ c0 λ²/(32 c_h²), and can retain at least half after arbitrarily fine finite errors. This supplies a fixed c_*>0 independent of λ weak limit, so later criterion λT≪c_*/C is consistent, not circular. Raw f_E=U P/Z² endpoint also increases: at both high and low extrema P_e^unit=0, raw ideal P=λη(E−β_d E^-1) strictly increasing with E. Euler U constant, denominator Z=Z_h+Oη; choose η sufficiently small for true normalized endpoint gap, then actual directional and radius precision relative its fixed finite margin. 
+
+At complete low→nextlow endpoints e grows, so both scaled G and F have strictly negative signed endpoint drift. Preserve these negative gaps in the same finite approximation. Do not equate N growing refill amplitudes with positive signed total of N complete cycles.
+
+## 3. Actual adverse normalization and full signed response
+
+On fixed prepared smooth Euler reference, then true ν↓0 and actual long finite-time ℝ³ transfer,
+  ν X→x*=C_p/(cB)<−cλ,
+  ν²z→z*=Π_b/(2c²B)∼λ²>0,
+  νχ→p/c>0, ν(log B)_s→B'_E/(2cB).
+All are uniform through selected finite interval with earlier strict margins, and exact B' NS uses 2∫(b+ρ/r)g−ν∫(1/r+ε/r²)|∇ρ|², converging via scaled finite positive denominator and true derivative moments (no dropped diffusion). Then for κ=1/5,
+  ν gamma_X=ν[1+κ(1+χ+(log B)_s)]→κ[p+B'_E/(2B)]/c<−cλ.
+Thus choose actual fixed small ν so X<−5 and gamma_X<0 strictly everywhere; these are distinct conditions. Raw P>0 ensures deep active χ>1, z>0 from actual weighted pressure, so z_-=0. Entire exact augmented response
+  D_aug=ξ[κ(2+3χ)−1]z+ξ gamma_X X²
+obeys the exact leading limit
+  ν³ D_aug→3κ(p/c)z*+κ[(p+B'_E/(2B))/c](x*)².
+Second negative term comparable −λ³ uniformly in weak ideal geometry, first ≤C p λ² with p=Oηλ. Choose η small enough that positive term is less than fixed share of negative; finite errors in geometry/normalized ratios and then positive ν choices preserve strict uniform negativity of actual D_aug. The original quadratic −ξX² is present once; combined coefficient including B motion can be adverse. No new dissipation claimed.
+
+Energy clock ds=2νc dt:
+  lim ν²∫D_aug ds = ∫[6κ p z*+κ(2p+B'_E/B)(x*)²]dt <0,
+absolute value ≤C λ³ T, since |p|≤Cλ, |B'/B|≤Cλ, |x*|≤Cλ, z*≤Cλ², c near5. Constants can be fixed uniformly in sufficiently weak λ in the ideal ratios; actual chosen errors made smaller than comparable margins. Choose λT≪c_*/C before finite data preparation; c_* fixed independently of weak λ as above.
+
+## 4. Exact signed net, retained first incomplete stroke
+
+Select once the periodic Euler snapshot at t'_0 as new initial datum, and shift reference time accordingly for all subsequent actual evolution. It is not a reset within a history, and not a sum of independent cycles. Physical product rises exactly throughout genuine chosen positive ν history because χ>1 implies (log UZ)_s=χ−1>0, O=0. Original threshold1 alpha integral I_b=ΔGχ+L_C, Gχ=χ−1−logχ, gives ν ΔI_b→f_E(terminal)−f_E(initial)>0 as above; ν²ΔI_b→0 on selected finite interval. Shifted storage S=ξ[κ/2(X+1/κ)^2+κ z_+] has ν²ΔS→ΔF_actual≥c_*λ²>0. Thus exact A_rec−L_C=ΔGχ+ΔS>0 on selected total interval (adverse sign of desired deficit).
+
+Full signed augmented law (I_b+S)_s+D_aug=R_aug gives
+  ν²∫R_aug ds = ν²[ΔI_b+ΔS+∫D_aug ds].
+Its limit ≥c_*λ²−C λ³ T>0 with chosen weak λ margin, so actual total signed RHS positive, not sum of positive parts and not result of discarding adverse D_aug. This total includes initial incomplete refill in full. Stronger separate complete-cycle verdict: on each of the N complete cycles j=1..N, ν²ΔS→strict negative low-low gap, ν²ΔI_b→0, ν²∫D_aug ds≤0. Thus after sufficiently small ν (finitely many complete-cycle margins), the signed full RHS is strictly negative on each complete cycle. This is consistent with increasing positive *refill amplitudes*. Positive total specifically uses actual first incomplete stroke; it is not N positive signed complete-cycle costs. Same initial and final endpoints used for all identities, no storage reset.
+
+## 5. Genuine compact ℝ³ history and scaling
+
+All parameters chosen finitely in order: N/weak λ and fixed c0, r0; tiny positive r_g and raw mass ratios/η resolving finite gaps; carrier precision; Q sufficiently large; one prepared smooth periodic Euler history and its t'_0 snapshot. For actual full ℝ³ solution use earlier independently audited finite-time modulated comparison from this shifted reference, ū_L=curl[c_L a_per(x,t'_0+c_Lt)], p̃_L=c_L² p_per(x,t'_0+c_Lt), smooth transition width √L. Physical residual O(L^-1/2+ν), Leray low log bound, support-independent Hölder pressure/transport stability, H^m continuation, normalized L²/H^k and actual pressure Hess convergence. Choose sufficiently large finite L first then sufficiently small fixed positive ν, or joint ν≤L^-1/2; no unsupported fixed ν then L→∞. Actual normalized moment and B' convergence, fixed ε_L=(1/16)/V_L each datum, controls all finite gaps, including successive refill-amplitude differences (finitely many strict margins, not just individual refill positivity), true actual raw pressure and weighted pressure and deep χ, adverse X,gamma_X,D_aug. Positive ν chosen after smooth preparation so all high derivative errors finite; no classwise terminal bounds assumed. Whole-space pressure pointwise need not share reference Hess signs everywhere; actual global contractions converge by legitimate Poisson Hess stability and normalized tails, sufficient for genuine raw/matched sign claims.
+
+Optional exact common U0,ν,upper time cap scaling and covariant per-history ε as previously audited. s,χ,X,z,S,gamma_X,D_aug dimensionless invariance and signed integrals preserve all claimed signs; raw pressure sign scales positively. Upper time cap only, no existence through cap guaranteed. Original I_b independent ε; density-dependent augmented statements require covariant ε, not uniform numerical diagnostic across varying data. N may require changing λ and full initial field/higher norms; never concatenate to one infinite fixed datum. No assertion simultaneous arbitrarily large L_C from separate large-record witness, no indefinite persistence or cumulative regularity obstruction. No new J_E/A,¾D3. GLOBAL REGULARITY — OPEN.

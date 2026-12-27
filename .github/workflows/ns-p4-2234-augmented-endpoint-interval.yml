@@ -1,0 +1,39 @@
+name: P4 actual 2234 whole history augmented endpoint pressure certificate
+on:
+  push:
+    branches: [research/ns-highorder-h1-exact-20261225]
+    paths: ['.github/workflows/ns-p4-2234-augmented-endpoint-interval.yml', 'research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/p4_2234_augmented_endpoint_interval.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          set -euo pipefail
+          python -m pip install numpy
+          python -m pip install --only-binary=:all: gmpy2==2.2.1
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17989436624/zip" -o prior.zip
+          echo "76f02a84d5ae43b25a36612cfa643e29101ed6a0b189e4c82b1c1c332aab0189  prior.zip" | sha256sum -c -
+          unzip -q prior.zip -d prior
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17988101151/zip" -o state.zip
+          echo "7f2625f08155f46cd7866781282590ffff1cb9beb252530a0894a60c793cb7fa  state.zip" | sha256sum -c -
+          unzip -q state.zip -d state
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17988527671/zip" -o audit.zip
+          echo "82d7601d9719bdc303222e1d784f1ca3f1a30a87b50b9bc2318544ca84ac4a09  audit.zip" | sha256sum -c -
+          unzip -q audit.zip -d audit
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/p4_2234_augmented_endpoint_interval.py "$(find prior -name p4_second_augmented_endpoint_interval.json -print -quit)" "$(find state -name '*.checkpoint.json' -print -quit)" "$(find audit -name p4_moment_barriers_66.json -print -quit)" "$(find audit -name p4_Q_A_over_Z5third_2234.json -print -quit)" 128 p4_2234_augmented_endpoint_interval.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p4-2234-augmented-endpoint-interval
+          path: p4_2234_augmented_endpoint_interval.json
