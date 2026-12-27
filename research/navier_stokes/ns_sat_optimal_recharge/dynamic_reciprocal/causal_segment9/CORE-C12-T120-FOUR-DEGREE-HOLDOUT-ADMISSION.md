@@ -1,0 +1,1 @@
+Actual full .90 strict gate archive58850adaac29db42934abb5fb058ff4eb8b5bb7d run52182107636. Original four-degree freeze766e43 unchanged, all seven own accepted .90 anchors, true passive dt/4 from t0 preserved. Sole 1.20; no1.50 until strict matched gate. Preserve every forecast miss, including roots and any activation branch movement; no refit/forced reversal.
