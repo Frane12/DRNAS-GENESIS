@@ -62,3 +62,15 @@ For constant ρ≥0 define D_ρ=η−ρy² on all history, continuous and AC. On
 On x≥0, D_ρ=η and obeys the prior full centered equation; no division by y at contact. Thus at D_ρ=0 the favorable ratio can be tested using the exact boundary derivative, not an assumed inward sign. For y>0, h=η/y² satisfies
  h_s=−h+2h² y−2hπ/y−[ζ+(π+y)²/2]/y²+S0/y²+2hJ/y.
 Both the χ factors and linear hy terms cancel exactly. Neither remaining signed forcing nor the boundary condition has a proven uniform sign. The quotient is not used near y=0. This temporal relation does not assume a return to the favorable ratio or replace the cumulative target.
+
+## Clean R2 adverse covariance mask
+
+Set a=2. Then
+ R2=(3+y)η+ζ+(π−y)²/2+2y²−y³.
+Thus for y>0, R2<0 requires y>2, η/y²<(y−2)/(y+3), and by actual covariance, 2(K−1)y²(y−2)>(π+y)²(y+3). The Gram cap also imposes L≥y²/2+(π+y)²/[2(K−1)]. These are necessary, not sufficient, for actual adverse dynamics. Without assuming π sign, covariance implies the sharpened bound (π−y)²/2≥(2y−sqrt(2(K−1)η))_+²/2.
+
+On active χ≥1, use π=K+χ and t=K−1>0:
+ η≥(t+1+χ+y)²/(2t)≥2(y+1+χ),
+by exact completion or AM–GM. Therefore
+ R2≥ζ+(π−y)²/2+(6−y)(y²+2y+2)+2(χ−1)(y+3).
+The factorization −y³+4y²+10y+12=(6−y)(y²+2y+2) is exact. Consequently all y≤6 on active mask are favorable; actual R2<0 implies y>6. Stronger still, use actual π,K,ζ in the exact lower bound R2≥(3+y)(π+y)²/[2(K−1)]+ζ+(π−y)²/2+2y²−y³. This is a genuine enlarged favorable scalar selector, but the paired pressure/strain source is still retained and requires cumulative control. No uniform bound on y, K, U or renewed history assumed.
