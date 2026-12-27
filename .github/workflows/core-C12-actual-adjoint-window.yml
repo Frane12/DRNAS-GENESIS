@@ -1,0 +1,51 @@
+name: Actual C12 middle donor weighted adjoint replay .725 to .75
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE-C12-ACTUAL-ADJOINT-WINDOW-ADMISSION.md']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        include:
+          - {tag: N48-primary, id: 18003611492, digest: '539dfff053b8c3f571c617c1688ed8ef4bca6e34f9b72df6248d797d88d2bda4'}
+          - {tag: N48-half, id: 18002887903, digest: '69c3fe55184daa119d902aab5946ccfffb427bb66c5886abe1e000cbeeadddb5'}
+          - {tag: N48-quarter, id: 18004082246, digest: '56129c4c41add2a74f32b7525f42c19c5474459c7335ac27d5fde5eb76b40e82'}
+          - {tag: N64-spatial, id: 18004965500, digest: '705faff610320d4a778118149186e1256cdadd76ce82a5371607884bdbcc0deb'}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONPATH: p4_source/research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/checkout@v4
+        with:
+          ref: a64b4de5ecf1564bc35e76e27209bd7cd79e2e3a
+          path: p4_source
+      - run: |
+          set -euo pipefail
+          python -m pip install numpy==2.3.5 scipy==1.17.0
+          mkdir actual
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/${{ matrix.id }}/zip" -o a.zip
+          echo "${{ matrix.digest }}  a.zip"|sha256sum -c -
+          unzip -q a.zip -d actual
+          python -m py_compile research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE_C12_actual_middle_donor_adjoint_window.py
+          /usr/bin/time -v python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE_C12_actual_middle_donor_adjoint_window.py actual result.json --start .725 --end .75
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: C12-middle-donor-adjoint-window-${{ matrix.tag }}
+          path: result.json
+          retention-days: 30

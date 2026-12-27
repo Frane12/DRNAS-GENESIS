@@ -1,0 +1,141 @@
+name: C12 frozen four-degree second heldout .90, original and true passive dt4 controls
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE-C12-T090-FOUR-DEGREE-HOLDOUT-ADMISSION.md']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  original:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        include:
+          - {tag: N48-primary, N: 48, dt: 0.001, id: 18003236875, digest: 'ffdcc7ad62cabf91334aff034e3825a10bf6ab76b86d70cb12f010cd5efbb9d1'}
+          - {tag: N48-half, N: 48, dt: 0.0005, id: 18003516723, digest: 'a562cfbbcceb2de52b4865cedab0856c00083789aa19b8fb9a789d7b2d0a33ef'}
+          - {tag: N64-spatial, N: 64, dt: 0.001, id: 18004847151, digest: 'de3c490588ce6bf46426642dad1e2663c4972b2eeb73a45056c6afb6d1e5fac7'}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONPATH: p4_source/research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/checkout@v4
+        with:
+          ref: a64b4de5ecf1564bc35e76e27209bd7cd79e2e3a
+          path: p4_source
+      - run: |
+          set -euo pipefail
+          python -m pip install numpy==2.3.5 scipy==1.17.0
+          fetch() { mkdir -p "$3"; curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/$1/zip" -o a.zip; echo "$2  a.zip"|sha256sum -c -; unzip -q a.zip -d "$3"; rm a.zip; }
+          fetch 17993416637 1fa3fcba21a790bb96761c90e083447629d3440bc4563b9eec694d43a2137ca4 input
+          fetch 18004877100 e9a1dcbdaa99923ae8769c7ae9195e8c366d4737167a16174f59448ca16dfd19 gate
+          python -c "import json; d=json.load(open('gate/original_matched.json')); assert all(d['strict_H2_numeric_gate'].values()); assert json.load(open('gate/passive_matched.json'))['gate']"
+          git show 766e43df6ae56889bd556cae59871ee232500b35:research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE_C12_T060_FOUR_DEGREE_LONG_HORIZON_FROZEN.json > frozen.json
+          python -c "import json; d=json.load(open('frozen.json')); assert d['t0']==.6 and d['targets']==[.75,.9,1.2,1.5]"
+          fetch ${{ matrix.id }} ${{ matrix.digest }} result
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE_adverse_pressure_actual_3D_stress.py evolve --seed input/seed.json --prior result/report.json --out result/report.json --fields result/fields --N ${{ matrix.N }} --dt ${{ matrix.dt }} --T .90 --sample-step .005
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: C12-t090-original-${{ matrix.tag }}
+          path: result
+          compression-level: 1
+  passive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        include:
+          - {tag: N48-primary, N: 48, dt: 0.001, id: 18003611492, digest: '539dfff053b8c3f571c617c1688ed8ef4bca6e34f9b72df6248d797d88d2bda4'}
+          - {tag: N48-half, N: 48, dt: 0.0005, id: 18002887903, digest: '69c3fe55184daa119d902aab5946ccfffb427bb66c5886abe1e000cbeeadddb5'}
+          - {tag: N48-quarter, N: 48, dt: 0.00025, id: 18004082246, digest: '56129c4c41add2a74f32b7525f42c19c5474459c7335ac27d5fde5eb76b40e82'}
+          - {tag: N64-spatial, N: 64, dt: 0.001, id: 18004965500, digest: '705faff610320d4a778118149186e1256cdadd76ce82a5371607884bdbcc0deb'}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONPATH: p4_source/research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/checkout@v4
+        with:
+          ref: a64b4de5ecf1564bc35e76e27209bd7cd79e2e3a
+          path: p4_source
+      - run: |
+          set -euo pipefail
+          python -m pip install numpy==2.3.5 scipy==1.17.0
+          fetch() { mkdir -p "$3"; curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/$1/zip" -o a.zip; echo "$2  a.zip"|sha256sum -c -; unzip -q a.zip -d "$3"; rm a.zip; }
+          fetch 17993416637 1fa3fcba21a790bb96761c90e083447629d3440bc4563b9eec694d43a2137ca4 input
+          fetch 18004877100 e9a1dcbdaa99923ae8769c7ae9195e8c366d4737167a16174f59448ca16dfd19 gate
+          fetch ${{ matrix.id }} ${{ matrix.digest }} result
+          python -c "import json; d=json.load(open('gate/passive_matched.json')); p=json.load(open('result/report.json')); assert d['gate'] and abs(p['T']-.75)<1e-13 and p['rows'][-1]['field_sha']==d['lanes']['${{ matrix.tag }}']['last']['field_sha']"
+          git show 766e43df6ae56889bd556cae59871ee232500b35:research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE_C12_T060_FOUR_DEGREE_LONG_HORIZON_FROZEN.json > frozen.json
+          python -c "import json; d=json.load(open('frozen.json')); assert d['t0']==.6 and d['targets']==[.75,.9,1.2,1.5]"
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE_C12_passive_full_IBP_own_history.py --seed input/seed.json --N ${{ matrix.N }} --dt ${{ matrix.dt }} --T .90 --sample-step .025 --out result --prior result/report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: C12-t090-passive-${{ matrix.tag }}
+          path: result
+          compression-level: 1
+  matched:
+    needs: [original,passive]
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: C12-t090-original-*
+          path: original
+          merge-multiple: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: C12-t090-passive-*
+          path: passive
+          merge-multiple: false
+      - run: |
+          set -euo pipefail
+          for d in original/C12-t090-original-*; do mv "$d" "original/${d#original/C12-t090-original-}"; done
+          for d in passive/C12-t090-passive-*; do mv "$d" "passive/${d#passive/C12-t090-passive-}"; done
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE_adverse_pressure_actual_3D_stress_refined_reduce.py original original_matched.json
+          python -c "import json; d=json.load(open('original_matched.json')); assert all(d['strict_H2_numeric_gate'].values())"
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE_C12_passive_history_t090_reduce.py passive original/N64-spatial passive_matched.json
+          git show 766e43df6ae56889bd556cae59871ee232500b35:research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE_C12_T060_FOUR_DEGREE_LONG_HORIZON_FROZEN.json > frozen.json
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE_C12_four_degree_staged_holdout_verdict.py frozen.json original/N64-spatial/report.json verdict.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: C12-t090-original-passive-dt4-strict-matched-and-verdict
+          path: |
+            original_matched.json
+            passive_matched.json
+            verdict.json
