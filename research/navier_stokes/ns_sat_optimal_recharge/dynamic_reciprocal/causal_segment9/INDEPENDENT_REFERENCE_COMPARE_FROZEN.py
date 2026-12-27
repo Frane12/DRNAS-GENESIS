@@ -119,5 +119,5 @@ if __name__=="__main__":
     report=dict(scope="NUMERICAL_ONLY; interval exclusion empirical, not outward certification",matched=len(rows),
                 reference_only=[list(k) for k in sorted(R.keys()-D.keys())],direct_only=[list(k) for k in sorted(D.keys()-R.keys())],
                 unresolved_reference=ru,unresolved_direct=du,rows=rows)
-    json.dump(report,open(a.output,"w"),indent=2,allow_nan=False)
+    json.dump(report,open(a.output,"w"),indent=2,allow_nan=False,default=lambda v: v.item() if isinstance(v,np.generic) else (_ for _ in ()).throw(TypeError(type(v).__name__)))
     print("MATCHED",len(rows),"MISMATCH_ROWS",sum(bool(x["mismatches"]) for x in rows),"MUTATION_REJECTED",sum(y["rejected"] for x in rows for y in x["mutations"]),"MUTATION_TOTAL",sum(len(x["mutations"]) for x in rows))
