@@ -1,0 +1,3 @@
+# Actual C12 all-four-degree forecast freeze
+
+Initial failed high-order quadrature precheck preserved28a1b3fe...; stronger same actual state quadrature run52172588050 produces spatial quartic coefficient difference≈9.04e-10 (threshold unchanged). Use actual hashed refined outputs and independently actual full unfiltered PDE .60 first-derivative jets from52170927221. Predeclared targets .75,.90,1.20,1.50; all four polynomial degrees and all roots kept, no Taylor remainder assumed, no future branch change applied to frozen coefficients. Actual later source may cross activation and all misses preserved. No C12 after-.60 evolution before actual freeze artifact succeeds and is archived in branch. No proof.
