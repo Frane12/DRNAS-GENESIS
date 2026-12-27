@@ -1,0 +1,3 @@
+# Sole original C12 continuation .30 to .60
+
+All three original numerical .30 anchors accepted strict run52163859826, archive d1ca1b64a30b96a73a88c31456087748d75b3ef6. True full-PDE temporal jets and pre-observation .30→.60 predictions frozen 74027f965769910b33f98406b26ed9e91ebf93bd. No reliable reversal root predicted in .30 horizon, all misses and abstentions retained. Continue each original native field with complete original report, no resets, same viscosity .0002, .01 new sampled rows. Independent dt/2/N64 strict H² unchanged. Separate passive-origin diagnostic does not alter original lanes.

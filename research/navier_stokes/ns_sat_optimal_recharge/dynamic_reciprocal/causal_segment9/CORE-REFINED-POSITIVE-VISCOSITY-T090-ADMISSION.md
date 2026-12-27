@@ -1,0 +1,3 @@
+# Independent high positive viscosity .90 holdout
+
+Original same field SHA5becae9a51e833dbce76fad016b9268083172bfd773e873bdac9496a7d0f3972, all three viscosities exactly as frozen previously (no retune), N80 primary/half and N96 spatial from genuine t0 same field, independent high histories complement old accepted .60 lower histories. Frozen full predicted first/second Fourier hashes 04c5cbeb5089eeb35076d88897eb4eed66ccd138 BEFORE launching any high positive-viscosity .90. Verify old .60 prefix, actual matched H²<1e-6 and full predicted field hash. Separate physical no-dimensional normalization, no event extrapolation. Max parallel1 resource guard. Preserve all failure or missed model results. No continuum regularity claim.
