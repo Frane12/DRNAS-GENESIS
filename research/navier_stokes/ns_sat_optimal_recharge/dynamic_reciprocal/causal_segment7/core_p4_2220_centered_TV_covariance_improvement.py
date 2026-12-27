@@ -24,16 +24,16 @@ for chk in data['checkpoints']:
  while F(2**ell)<1+rho:ell+=1
  ell=F(ell)
  b1=3*m*invsqrt; b2=18*m*m/z+m*invsqrt
- d0=ell/z;d1=(ell*A1+b1)/z
- d2=(ell*A2+2*b1*A1+b2)/z
+ d0=ell/z;d1=(ell*A1+2*b1)/z
+ d2=(ell*A2+2*b1*A1+2*b2)/z
  cp=5*d0+288*d2;cm=30*d1+288*d2
  # Exact B' covariance; standalone spatially constant coefficient term.
  bprime=om*(ell+1)*invsqrt
  # No B' term here: b_t direct and internal normalization, W A_t and external normalization.
  dt_orientation=ell*At/z
- dt_local_direct=om*invsqrt/z
- dt_local_Z=2*om*invsqrt/z
- dt_external_Z=2*ell*om*invsqrt/z
+ dt_local_direct=2*om*invsqrt/z
+ dt_local_Z=4*om*invsqrt/z
+ dt_external_Z=4*ell*om*invsqrt/z
  ca=5+288*A2
  components={
  'nonlinear_forcing':134*cp*m*m*up(T*I),
