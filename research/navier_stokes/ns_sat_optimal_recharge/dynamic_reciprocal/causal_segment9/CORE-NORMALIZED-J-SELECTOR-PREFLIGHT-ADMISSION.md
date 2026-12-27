@@ -1,0 +1,1 @@
+Artifact-only actual N48 raw .60 physical ledger, reconstruct b1432cfc signed J and all selector conditions with native dense sampled product record. Whole signed integral and each mask contributions retained, no physical dynamics reset. Qsp/QKsp recover from measured full signed tangent, not independent spatial decomposition. ν=0 not normalized.
