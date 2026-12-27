@@ -1,0 +1,1 @@
+Artifact-only actual N64 accepted .60 frozen forecast comparison. No PDE computation, no fit, no postselection.
