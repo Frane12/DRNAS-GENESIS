@@ -1,0 +1,43 @@
+name: Refined actual true4nu own t0 strict gate and frozen Euler verdict artifact only
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE-TRUE4NU-T090-ARTIFACT-GATE-ADMISSION.md']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          set -euo pipefail
+          python -m pip install numpy==2.3.5 scipy==1.17.0
+          fetch() { mkdir -p "$3"; curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/$1/zip" -o a.zip; echo "$2  a.zip"|sha256sum -c -; unzip -q a.zip -d "$3"; rm a.zip; }
+          fetch 18004918700 de530e6e77f5bbe1eb08560d681e9bbbc8fd79a95c3b7bc9f88bc66358d5892b parents/N80-primary
+          fetch 18006473616 fe6c70ab9ee894f898eb0c34737602925214d371b6be1469bec023adba5e352a parents/N80-half
+          fetch 18007518112 dba1ce2ebc6f6cac7fc50bd853bb6a5b615224c2ef72570dfaeebd4e61b937ac parents/N96-spatial
+          fetch 17994693604 545ba141e7cdbfdcce98d492d09725964accbe972f4b7738c6bbe7a76e52cfa1 old
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE_refined_signed_physical_history_reduce_true4nu.py parents matched.json old
+          fetch 17995978946 cc449b674b6952229860a63d159d40f2c5cc1b037a68ead99c6613d27e2f137c euler/N80-primary
+          fetch 17998106713 f0389796f410394dd66a73f3889f3438dd322f0115fbfd7927e3be3829d1c9a6 euler/N80-half
+          fetch 17997757476 48c5af4159bda2fb1907f6c4a49f5e9636d16259b494e4248e901db720cdd479 euler/N96-spatial
+          git show 04c5cbeb5089eeb35076d88897eb4eed66ccd138:research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/EULER_T090_FROZEN_FULL_VISCOSITY_FIELD_FORECAST.json > frozen.json
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE_refined_Euler_t090_frozen_field_verdict.py parents euler frozen.json verdict.json quadruple
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: refined-true4nu-t090-own-strict-matched
+          path: |
+            matched.json
+            verdict.json
