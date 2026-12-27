@@ -1,0 +1,1 @@
+Both quarter and quadruple .30 independent t0 matched gates pass, sole own-history .60 next, no reset, raw physical sign and exact sampled H2 separation. Held-out .60 ν-linear forecast commit6419a5bb22..., previously measured Euler/ν0 .60 true reference. No threshold time fit without uncensored events.
