@@ -1,0 +1,3 @@
+# True passive C12 prefix .05→already accepted .60
+
+Original actual passive NS pilot .05 run52168678338 matched archive948fe655569937d2669fa64205c84f558a4b6b2e. Continue each retained true omega_o and u own hashed state, re-audit old .0/.025/.05 full IBP from actual native files (no PDE restart), append through .60 ONLY; independent quarter-step control from original exact frozen t0. Original accepted C12 .60 actual u and shifted F overlap checked, strict H² and signed ledger 1e-6 gates, unchanged tail/CFL. Preserve all prior dense records where present; pilot only had sparse rows. No .75+ evolution before all long horizon forecasts frozen. Full signed pressure, jerk, actual joint activation and shifted vs unshifted separate. No continuum regularity claim.
