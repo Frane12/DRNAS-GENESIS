@@ -1,0 +1,36 @@
+name: CORE512 complete frozen reduction
+on:
+  push:
+    branches: [research/core512-signed-adversarial-20261227]
+    paths:
+      - '.github/workflows/core512-signed-reduce-20261227.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for original immutable audit and reduce all artifacts
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 120); do
+            st=$(gh run view 52185504635 --json status --jq .status)
+            if [ "$st" = completed ]; then break; fi
+            sleep 10
+          done
+          test "$(gh run view 52185504635 --json status --jq .status)" = completed
+          gh run download 52185504635 --dir artifacts --pattern 'CORE512-direct-mutation-f*'
+          P=research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment10
+          python "$P/core512_reduce.py" artifacts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: CORE512-complete-summary
+          path: core512_summary.json
+          if-no-files-found: warn
