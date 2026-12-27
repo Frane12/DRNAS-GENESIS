@@ -54,12 +54,18 @@ def grid(g,u,row,N,root):
     for i in range(3):
         for j in range(3):uinv(i,(j,),A[i][j]);lowuinv(i,(j,),AD[i][j]);oinv(i,(j,),dw[j][i])
     # Full q=Sω in physical grid; exact quadratic support captured because N>4K.
-    q=[real("q"+str(i)) for i in range(3)];qh=[]
+    q=[real("q"+str(i)) for i in range(3)];qh=[];q_forbidden_relative=[]
+    kf=fft.fftfreq(N,1/N);kr=fft.rfftfreq(N,1/N)
     for i in range(3):
         for sl in slabs():q[i][sl]=sum(.5*(A[i][j][sl]+A[j][i][sl])*w[j][sl] for j in range(3))
         C.drop(q[i],flush=True);guard();z=fft.rfftn(q[i],axes=(-3,-2,-1),norm="forward",workers=1,overwrite_x=False)
+        # Only analytically absent modes |k|>2K are set to zero after measuring numerical leakage.
+        norm=tail=0.
+        for sl in slabs():
+            den=kf[sl,None,None]**2+kf[None,:,None]**2+kr[None,None,:]**2;bad=den>(2*K)**2+1e-8
+            sq=np.abs(z[sl])**2;norm+=float(np.sum(sq));tail+=float(np.sum(sq,where=bad));z[sl][bad]=0.
+        rel=math.sqrt(tail/max(norm,1e-300));assert rel<1e-9;q_forbidden_relative.append(rel)
         b=spec("qhat"+str(i));b[:]=z;del z;C.drop(b,flush=True);qh.append(b)
-    kf=fft.fftfreq(N,1/N);kr=fft.rfftfreq(N,1/N)
     def qinv(i,ds,dest):
         guard();full=np.empty(rshape,np.complex128)
         for sl in slabs():
@@ -132,8 +138,12 @@ def grid(g,u,row,N,root):
             ww,hh,aa,sa,b,alpha=base(sl);zh=[hh[a]-b/aa*ww[a] for a in range(3)]
             SD=lambda a,z:.5*(AD[a][z][sl]+AD[z][a][sl])
             same=2*sum(zh[a]*SD(a,z)*zh[z] for a in range(3) for z in range(3))
-            injection=2*b/aa*sum(zh[a]*SD(a,z)*ww[z] for a in range(3) for z in range(3))
-            add(acc,"D_same_stretch",same,sl,cnt);add(acc,"D_cancel_injection",injection,sl,cnt);add(acc,"D_cancel_projection",-injection,sl,cnt)
+            qD=[sum(SD(a,z)*ww[z] for z in range(3)) for a in range(3)]
+            injection=2*b/aa*sum(zh[a]*qD[a] for a in range(3))
+            # Independently evaluate augmented low direction N_D=Q(q_D,0)/sqrt(a), including fourth component.
+            wq=sum(ww[a]*qD[a] for a in range(3));ND=[qD[a]/sa-wq*ww[a]/(aa*sa) for a in range(3)];ND4=-math.sqrt(ASTAR)*wq/(aa*sa)
+            z4=-math.sqrt(ASTAR)*b/aa;proj=-2*alpha*(sum(zh[a]*ND[a] for a in range(3))+z4*ND4)
+            add(acc,"D_same_stretch",same,sl,cnt);add(acc,"D_cancel_injection",injection,sl,cnt);add(acc,"D_cancel_projection",proj,sl,cnt)
         # Low lower derivative stretching terms. Symmetry of S_D counted once with both off-diagonal contractions.
         spec_terms=[((i,),w)] if order==1 else [((i,),dw[j]),((j,),dw[i]),((i,j),w)]
         for deriv,Vin in spec_terms:
@@ -214,7 +224,7 @@ def grid(g,u,row,N,root):
     # Equivalent targeted first-gradient curvature loss and exact remainder.
     out["1"]["R_perp"]=out["1"]["raw"]["LF"]+2*NU*out["2"]["raw"]["F"]
     out["1"]["centered_R_perp"]=out["1"]["centered"]["LF"]+2*NU*out["2"]["centered"]["F"]
-    return dict(N=N,astar=ASTAR,eps=EPS,Z=Z,M_sampled=M,Mprime_sampled=Mp,weight_c=c,weight_log_deriv_sampled=cr,B=B,Bprime=Bp,mean_g=meanG,orders=out,
+    return dict(N=N,astar=ASTAR,eps=EPS,Z=Z,M_sampled=M,Mprime_sampled=Mp,weight_c=c,weight_log_deriv_sampled=cr,B=B,Bprime=Bp,mean_g=meanG,q_forbidden_roundoff_relative=q_forbidden_relative,orders=out,
       scope="Augmented exact orthogonal projection F1/F2, actual fixed |k|<=4 low strain/transport source with exact local cancellation separated from remaining production, fixed physical a*, full instantaneous NS source on original periodic native polynomial. Regularized transverse includes longitudinal leak. Signed W and moving denominator included; numerical grid, not exact continuum time. Full/longitudinal complement reconstructed algebraically, no double debit.")
 def run(args):
     p=Path(args.state);meta=json.loads(p.with_suffix(".json").read_text());row=meta["row"]
