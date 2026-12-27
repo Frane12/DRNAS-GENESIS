@@ -1,0 +1,1 @@
+Actual native run52173345484 all 3 lanes success, exact own prior .08915 anchors (gate52173010264). Strict unchanged gate H2 <1e-6 and moment <5e-7, signed all accepted rows, all Fourier bins and hashes. Local N512 from actual highest .08895, not independent t0; original lower-resolution failure retained. No .08935 before strict gate.
