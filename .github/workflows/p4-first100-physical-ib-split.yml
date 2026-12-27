@@ -1,0 +1,32 @@
+name: P4 independently signed physical first100 Talpha and I_b components
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/P4-FIRST100-PHYSICAL-IB-SPLIT-ADMISSION.md']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONPATH: research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17981846686/zip" -o state.zip
+          echo "ecf92a4d76c8001ada8381ade8a1662e4e78b1a2ef88606baf49ca6ad46d6c82  state.zip" | sha256sum -c -
+          unzip -q state.zip -d state
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17982097646/zip" -o audit.zip
+          echo "119fa263db567aa7fb8faf576a14a55322095d26ed0c2e3d383aaea964fed8f2  audit.zip" | sha256sum -c -
+          unzip -q audit.zip -d audit
+          python -m py_compile research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/p4_first100_physical_Talpha_degree4.py
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/p4_first100_physical_Talpha_degree4.py "$(find state -name '*.checkpoint.json' -print -quit)" "$(find audit -name 'p4_interval_chain_2213.json' -print -quit)" p4_physical_Ib_first100.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p4-physical-Ib-first100
+          path: p4_physical_Ib_first100.json
