@@ -1,0 +1,1 @@
+Gate52117656822 accepted .08845: artifact17979761415 digest sha256:a07de13329852bff8931b4c825264583e8b374974782d5aa7b9ad00ab11f70f7; H² discrepancies temporal5.6654e-14 and spatial5.85013e-7, both <1e-6. Sole next .08855 with independent lane anchors, unchanged precision and cutoff; no reset. Numerical periodic native controls.
