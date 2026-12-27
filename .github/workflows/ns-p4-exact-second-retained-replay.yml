@@ -1,0 +1,33 @@
+name: P4 exact second retained heat tail full original coefficient replay
+on:
+  push:
+    branches: [research/ns-highorder-h1-exact-20261225]
+    paths: ['.github/workflows/ns-p4-exact-second-retained-replay.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          python -m pip install --only-binary=:all: gmpy2==2.2.1
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17981846686/zip" -o state.zip
+          echo "ecf92a4d76c8001ada8381ade8a1662e4e78b1a2ef88606baf49ca6ad46d6c82  state.zip" | sha256sum -c -
+          unzip -q state.zip -d state
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17982097646/zip" -o audit.zip
+          echo "119fa263db567aa7fb8faf576a14a55322095d26ed0c2e3d383aaea964fed8f2  audit.zip" | sha256sum -c -
+          unzip -q audit.zip -d audit
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17984358757/zip" -o gate.zip
+          echo "46b4ff8d28f5dbbbc49bf0eca259f776666467c071aed47d7c9cffd7a4859775  gate.zip" | sha256sum -c -
+          unzip -q gate.zip -d gate
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/p4_exact_second_retained_replay.py "$(find state -name '*.checkpoint.json' -print -quit)" "$(find audit -name 'p4_interval_chain_2213.json' -print -quit)" "$(find audit -name 'p4_dynamic_h23_affine_2213.json' -print -quit)" "$(find audit -name 'p4_Q_A_over_Z5third_2213.json' -print -quit)" "$(find gate -name 'p4_second_center_recovery_gate.json' -print -quit)" p4_exact_second_retained_replay.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p4-exact-second-retained-replay
+          path: p4_exact_second_retained_replay.json
