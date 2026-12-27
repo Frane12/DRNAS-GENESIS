@@ -1,0 +1,26 @@
+name: P4 sharp Hminus1 actual complement audit
+on:
+  push:
+    branches: [research/ns-highorder-h1-exact-20261225]
+    paths: ['.github/workflows/ns-p4-sharp-hminus1-actual-complement.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17974741664/zip" -o scalar.zip
+          echo "0047e0a93f394c1203eb3048b22bd0a79dde472b47b3d63ae2e1214d4dd94d65  scalar.zip" | sha256sum -c -
+          unzip -q scalar.zip -d scalar
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/p4_sharp_hminus1_complement_2177.py "$(find scalar -name '*.json' -print -quit)" p4_sharp_hminus1_complement_2177.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p4-sharp-hminus1-actual-complement-2177
+          path: p4_sharp_hminus1_complement_2177.json
