@@ -1,0 +1,1 @@
+All three actual native .08905 runs completed target from original own anchors; full matched gate not yet established. Unchanged H2 spatial/temporal tolerances, no extra cutoff, no reset, no next physical continuation before acceptance. Prior gate52141794299, native52142098238. If spatial gate exceeds 1e-6, stop and archive failure rather than waiver.
