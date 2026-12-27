@@ -1,0 +1,30 @@
+name: Euler frozen forecast verdict immutable .60 history
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE-EULER-PROSPECTIVE-FORECAST-VERDICT-ADMISSION.md']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          set -euo pipefail
+          mkdir actual
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17993392858/zip" -o actual.zip
+          echo "05d56453ee545b2eaafb3a6b3ee0e69d1d0549a491a95d122e35877baa6e27ac  actual.zip" | sha256sum -c -
+          unzip -q actual.zip -d actual
+          git show 087af1207ad2fdcb7ac4af03c8c9a1579c215727:research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE_EULER_T030_FROZEN_PROSPECTIVE_FORECAST_T033_036_060.json > frozen.json
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE_Euler_frozen_forecast_audit.py frozen.json actual/report.json verdict.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: euler-frozen-forecast-verdict
+          path: verdict.json
