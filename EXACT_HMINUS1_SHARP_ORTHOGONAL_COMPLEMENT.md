@@ -39,7 +39,7 @@ A unique crossing d_cross≥d0* solves d²(d−d0*)=2(K−1)ζ. For k0<d≤d_cro
 2 y³+2(k0−π+1/2)y²−(k0²+2ζ)=0.
 Clamp d=k0+y to ≤d_cross. In the second branch, A_d+(π−d)²/2 is a strictly convex quadratic with optimum d=π(K−1)/K; clamp to ≥d_cross. The global threshold is the smaller of the two attained values. This solves the simultaneous scalar optimization without sign assumptions on π and with actual ζ. For ζ=0 d_cross=d0*. For global minimization the first expression diverges at k0 and the second at infinity; thus both minimizing values are attained. The feasibility inequality uses non-strict Gram endpoints but the adverse sign condition is strictly η>B_d.
 
-For fixed ζ alone the η-threshold may also be sharpened by minimizing max(A_d,B_d) in d, using d_B=k0+sqrt(k0²+2ζ) and the crossover. At ζ≥0 one has d_cross<d_B: evaluate d_B²(d_B−d0*)−2(K−1)ζ using 2ζ=d_B²−2k0d_B, giving d_B[(d_B−(K−1))²?] or directly d_B[d_B²−(k0+2(K−1))d_B+2k0(K−1)], equal d_B(d_B−k0)(d_B−2(K−1)), strictly positive since d_B≥2k0>2(K−1). Thus B_d decreases up to crossing and A_d increases thereafter; η≤d_cross²/[2(K−1)] suffices. At crossing R=0 and strict adverse is excluded. (The displayed factorization is the exact final evaluation, not a separate square identity.)
+For fixed ζ alone the η-threshold may also be sharpened by minimizing max(A_d,B_d) in d, using d_B=k0+sqrt(k0²+2ζ) and the crossover. At ζ≥0 one has d_cross<d_B: evaluate d_B²(d_B−d0*)−2(K−1)ζ using 2ζ=d_B²−2k0d_B, giving d_B[d_B²−(k0+2(K−1))d_B+2k0(K−1)], equal d_B(d_B−k0)(d_B−2(K−1)), strictly positive since d_B≥2k0>2(K−1). Thus B_d decreases up to crossing and A_d increases thereafter; η≤d_cross²/[2(K−1)] suffices. At crossing R=0 and strict adverse is excluded.
 
 ## Physical interpretation and limit
 
