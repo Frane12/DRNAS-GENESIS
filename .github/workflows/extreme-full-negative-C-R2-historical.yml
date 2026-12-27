@@ -1,0 +1,75 @@
+name: Actual extreme historical .08795-.08825 full negative C R2 audit
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/EXTREME-HISTORICAL-NEGATIVE-C-R2-ADMISSION.md']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  negative_C:
+    runs-on: ubuntu-latest
+    timeout-minutes: 210
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - {"time":0.08795,"stem":"08795","tag":"N384-primary","n":384,"step":5,"pad":640,"sha":"9c7d5fd46ce8a2af794d7cb8b6cd4b8e0acef412d86bacf584399242cd1ef1a6","id":17952798542,"digest":"sha256:00127fca5ed6d3299da853e4400d621bd175b0874027b72e04df9cf8cb50964d","native":52052230220,"artifact":"extreme-08785-next-N384-primary"}
+          - {"time":0.08795,"stem":"08795","tag":"N384-half","n":384,"step":10,"pad":640,"sha":"7239272ed8e1bf9f0c6314153c4b8d38ec4357154590a47d54c490fa66dd1cc4","id":17953004842,"digest":"sha256:2361a4bde50d18894d4ea557b09bb6b839b8301d27982b0a7a8abd71b872b5b1","native":52052230220,"artifact":"extreme-08785-next-N384-half"}
+          - {"time":0.08795,"stem":"08795","tag":"N448-spatial","n":448,"step":5,"pad":750,"sha":"153bc912f9a1692d6a8289b9ed5e293aa8bd042b002c57779b7c411291b2a948","id":17953827087,"digest":"sha256:cacab264a6e962e90a65aa5b815a8c1c636599aa9fbbdafc5fb6168305779aac","native":52052230220,"artifact":"extreme-08785-next-N448-spatial"}
+          - {"time":0.08815,"stem":"08815","tag":"N384-primary","n":384,"step":5,"pad":640,"sha":"ddbfbf308b672bb541ab0be68a3024e13abe831ae4c23098b62bfff56c8aec45","id":17973264923,"digest":"sha256:a5e88fe3013bb7632aa863ac496d34c1e839eed0183857eece34591f3cc7d0a9","native":52103609064,"artifact":"extreme-08805-next-N384-primary"}
+          - {"time":0.08815,"stem":"08815","tag":"N384-half","n":384,"step":10,"pad":640,"sha":"f19b5621f82700e20e700cdac1b9115e156d33db5b3f2a7bbb399287f884e5cb","id":17974835937,"digest":"sha256:c8a09b2e611fc750b83f40f9bc5419082f2cdcb2be14429b4154fb2d199e05c5","native":52103609064,"artifact":"extreme-08805-next-N384-half"}
+          - {"time":0.08815,"stem":"08815","tag":"N448-spatial","n":448,"step":5,"pad":750,"sha":"97b3cd0eea40226e831df96bc3dc5a7cf23df834271a5b7f385fde7811540cdc","id":17974678077,"digest":"sha256:3fa40bdf99e9f2722fb8ebd1a59d13226c725dd60813fda2744d84cd83207f1f","native":52103609064,"artifact":"extreme-08805-next-N448-spatial"}
+          - {"time":0.08825,"stem":"08825","tag":"N384-primary","n":384,"step":5,"pad":640,"sha":"40712ca4bf2d793dd9ca597b844c1c8a39aabf0c755be277c6cb6cc0edd8c1d6","id":17975524812,"digest":"sha256:21c28bee0fd6ff6721f064c46a8c7a84c8ef4723b53a539f6cc158ee9841de6a","native":52107489212,"artifact":"extreme-08815-next-N384-primary"}
+          - {"time":0.08825,"stem":"08825","tag":"N384-half","n":384,"step":10,"pad":640,"sha":"030125840637ae553856f12add7f829b399d821d6e2759ee450229809dff4bd7","id":17976257810,"digest":"sha256:342f01fb4c71bf68d3e845cd4deda065a1c05dfd0dbeae03dceb4df349470399","native":52107489212,"artifact":"extreme-08815-next-N384-half"}
+          - {"time":0.08825,"stem":"08825","tag":"N448-spatial","n":448,"step":5,"pad":750,"sha":"fc1ee353093d30433f19078bf759ed6416996499a097451574245f8135ba7113","id":17975629755,"digest":"sha256:40f8cc9643435e5e05bce533e4e5a5fea199658df4935a161d1df81c996c2320","native":52107489212,"artifact":"extreme-08815-next-N448-spatial"}
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 scipy==1.17.0
+      - name: Pin native snapshot and verified gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json,subprocess,os
+          xs=[(${{ matrix.id }},"${{ matrix.artifact }}","${{ matrix.digest }}",${{ matrix.native }})]
+          for i,n,d,r in xs:
+              a=json.loads(subprocess.check_output(["gh","api",f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/artifacts/{i}"]))
+              assert a["id"]==i and a["name"]==n and a["digest"]==d and a["workflow_run"]["id"]==r and not a["expired"]
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ matrix.native }}
+          name: ${{ matrix.artifact }}
+          github-token: ${{ github.token }}
+          path: parent
+      - name: Extract verified exact terminal only
+        run: |
+          python - <<'PY'
+          import hashlib,json,shutil
+          from pathlib import Path
+          gate=json.loads(Path("research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/matched_signed_${{ matrix.stem }}_summary.json").read_text())
+          assert gate["ready"] and abs(gate["anchor_time"]-${{ matrix.time }})<1e-13
+          assert gate["summary"]["${{ matrix.tag }}"]["terminal_sha"]=="${{ matrix.sha }}"
+          f=next(Path("parent").rglob(f"state_{${{ matrix.step }}:06d}.npz"))
+          j=f.with_suffix(".json");m=json.loads(j.read_text())
+          with open(f,"rb") as h:d=hashlib.file_digest(h,"sha256").hexdigest()
+          assert d==m["checkpoint_sha256"]=="${{ matrix.sha }}" and abs(m["row"]["t"]-${{ matrix.time }})<1e-13
+          dest=Path("input");dest.mkdir();shutil.copyfile(f,dest/"anchor.npz");shutil.copyfile(j,dest/"anchor.json");shutil.rmtree("parent")
+          print("OWN_ANCHOR_VERIFIED",d,flush=True)
+          PY
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/full_negative_C_R2_08835.py --state input/anchor.npz --sha ${{ matrix.sha }} --time ${{ matrix.time }} --pad ${{ matrix.pad }} --work mapped --out negative_C_R2.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: negative-C-R2-${{ matrix.stem }}-${{ matrix.tag }}
+          path: negative_C_R2.json
