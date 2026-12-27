@@ -1,0 +1,65 @@
+name: Actual extreme full three-band primary transfer network
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/EXTREME-THREE-BAND-NETWORK-ADMISSION.md']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        include:
+          - {"stem":"08835","tag":"N384-primary","run":52110754731,"artifact":"extreme-08825-next-N384-primary","id":17977372321,"digest":"sha256:8fff1c0287a479a8a782de77ab5319c0f44a09b20ded5d0457fa521e70a3d771","sha":"426784cdf41c3c084c00035c0097f2a3a91f55686bb112d8bbedc1a0a7baa2df","step":5}
+          - {"stem":"08845","tag":"N384-primary","run":52114344778,"artifact":"extreme-08835-next-N384-primary","id":17978289770,"digest":"sha256:f0f48d86b7472468e78937d04ef510bafa6d77286d19aa46dd6d821197175a43","sha":"1dde117faa03166810acb4e9669a86c20add97cc4b83225fcda37cee65a37599","step":5}
+          - {"stem":"08855","tag":"N384-primary","run":52117926582,"artifact":"extreme-08845-next-N384-primary","id":17979094533,"digest":"sha256:f6df881ae26e2976ed0429c64236a4aa67c57c632c5e4dd750fb9ed1aa7db197","sha":"a3abee0906391c4a177b9c1cdf09919776a00c3ee224555129aebcd8468ca6bf","step":5}
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 scipy==1.17.0
+      - name: Pin native archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json,subprocess,os
+          i=${{ matrix.id }};n="${{ matrix.artifact }}";d="${{ matrix.digest }}";r=${{ matrix.run }}
+          a=json.loads(subprocess.check_output(["gh","api",f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/artifacts/{i}"]))
+          assert a["id"]==i and a["name"]==n and a["digest"]==d and a["workflow_run"]["id"]==r and not a["expired"]
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ matrix.run }}
+          name: ${{ matrix.artifact }}
+          github-token: ${{ github.token }}
+          path: parent
+      - name: Verify original native source and run whole transfer matrix
+        run: |
+          python - <<'PY'
+          import json,hashlib,subprocess
+          from pathlib import Path
+          gate=json.loads(Path("research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/matched_signed_${{ matrix.stem }}_summary.json").read_text())
+          assert gate["ready"] and gate["summary"]["${{ matrix.tag }}"]["terminal_sha"]=="${{ matrix.sha }}"
+          f=next(Path("parent").rglob(f"state_{${{ matrix.step }}:06d}.npz"))
+          j=json.loads(f.with_suffix(".json").read_text())
+          with open(f,"rb") as h:d=hashlib.file_digest(h,"sha256").hexdigest()
+          assert d==j["checkpoint_sha256"]=="${{ matrix.sha }}"
+          s=next(Path("parent").rglob("native_band_sidecar.json"))
+          subprocess.check_call(["python","research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/phase_resolved_three_band_network.py","--state",str(f),"--sidecar",str(s),"--sha",d,"--pad","384","--work","mapped","--out","three_band_network.json"])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: three-band-network-${{ matrix.stem }}-${{ matrix.tag }}
+          path: three_band_network.json
