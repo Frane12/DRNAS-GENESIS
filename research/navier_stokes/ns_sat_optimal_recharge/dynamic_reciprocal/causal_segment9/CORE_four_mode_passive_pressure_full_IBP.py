@@ -125,7 +125,7 @@ def diagnostic(uh,oh,N,K,t,nu,L):
   xi=max(chi-1,0)/chi if chi>1 else 0.;xip=chip/chi**2 if chi>1 else 0.
   H=max(zz,0)+X*X/2;Hp=(zzp if zz>0 else 0)+X*Xp;S=xi*(X+.2*H);St=xip*(X+.2*H)+xi*(Xp+.2*Hp)
   It=xi*(chip+chi*2*nu*c)
-  norms.update(chi=chi,chi_prime=chip,X=X,Xprime=Xp,activation=xi,activation_prime=xip,z_full=zz,z_full_prime=zzp,entropy_IBP_active_pressure_term=(rows['total']['Jraw_IBP'] if zz>0 else 0.),S_joint=S,S_joint_prime=St,I_b_prime=It,net_joint_prime=It+St)
+  norms.update(chi=chi,chi_prime=chip,X=X,Xprime=Xp,activation=xi,activation_prime=xip,z_full=zz,z_full_prime=zzp,entropy_IBP_active_pressure_term=(rows['total']['Jraw_IBP'] if zz>0 else 0.),S_joint=S,S_joint_prime=St,Splus=S+2.5*xi,Splus_prime=St+2.5*xip,I_b_prime=It,net_joint_prime=It+St,net_shifted_prime=It+St+2.5*xip)
  else:norms.update(scope_Euler='Raw physical quantities only; activation and normalized pressure undefined at nu=0')
  # exact energy split uses nonorthogonal signed cross term; not a new energy budget
  assert abs(norms['omega_o2']+norms['omega_r2']+norms['omega_or']-Z)<1e-9*max(1.,Z)

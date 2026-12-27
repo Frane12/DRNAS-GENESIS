@@ -1,0 +1,49 @@
+name: C12 actual .60 native modal temporal order5 and entropy preflight
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE-C12-NATIVE-TEMPORAL-ORDER5-T060-ADMISSION.md']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        include:
+          - {tag: N48-primary, grid: 96, id: 17998329782, digest: 'ab90ec87144f343f84388abe0728c06c30ded05d6f540ae445ae8bcfc3de42bf'}
+          - {tag: N48-half, grid: 96, id: 17998763870, digest: '523989f6925aa8519744a9fc73a34012721cdea5976f6fa583032e55289dad54'}
+          - {tag: N64-spatial, grid: 128, id: 18000515563, digest: 'd0a9bc0905f6fa8999313c74ec661cbfad6385c539f04c1016be756066c78d26'}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONPATH: p4_source/research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/checkout@v4
+        with:
+          ref: a64b4de5ecf1564bc35e76e27209bd7cd79e2e3a
+          path: p4_source
+      - run: |
+          set -euo pipefail
+          python -m pip install numpy==2.3.5 scipy==1.17.0
+          mkdir actual
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/${{ matrix.id }}/zip" -o actual.zip
+          echo "${{ matrix.digest }}  actual.zip" | sha256sum -c -
+          unzip -q actual.zip -d actual
+          python -m py_compile research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE_C12_native_temporal_order5_entropy.py
+          /usr/bin/time -v python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE_C12_native_temporal_order5_entropy.py actual result.json --grid ${{ matrix.grid }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: C12-t060-native-order5-${{ matrix.tag }}
+          path: result.json
