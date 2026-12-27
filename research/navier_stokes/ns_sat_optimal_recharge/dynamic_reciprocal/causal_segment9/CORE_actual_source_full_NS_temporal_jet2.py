@@ -69,15 +69,16 @@ def physical_jet2(uh,N,K,t,nu):
  Db=jmean(mul(b,div(dsum,Z)));I=jmean(div(gr2,r))
  m=div(A,Z);c=div(Z,U);Kphys=add(Cp,scale(add(add(mul(m,B),Db),scale(I,.5)),nu))
  Ynet=sub(P,scale(A,nu));chi=div(Ynet,scale(mul(c,Z),nu));X=div(Kphys,scale(mul(c,B),nu));z=div(add(p0,div(pw,B)),scale(mul(c,c),2*nu*nu));sprime=scale(c,2*nu)
- assert chi[0]>1 and z[0]!=0
- xi=sub(const(1.),inv(chi));H=add(z if z[0]>0 else const(0.),scale(mul(X,X),.5));Splus=mul(xi,add(add(X,scale(H,.2)),const(2.5)));G1=sub(sub(chi,const(1.)),log(chi))
- f=mul(sub(chi,const(1.)),sprime)
- physical_net=G1[1]+f[0]+Splus[1];physical_net_prime=G1[2]+f[1]+Splus[2]
- return dict(t=t,Nd=Nd,U=U,Z=Z,A=A,P=P,B=B,Cp=Cp,K=Kphys,c=c,chi=chi,X=X,z=z,p0=p0,pw=pw,Splus=Splus,G1=G1,f=f,net_physical=physical_net,net_physical_prime=physical_net_prime,net_s=physical_net/sprime[0],sprime=sprime,scope='Actual full PDE first/second field jet and pressure Poisson jet, exact-in-form floating on padded complete support; no rigorous temporal remainder.')
+ f=mul(sub(chi,const(1.)),sprime) # signed physical log(UZ)′ and its tangent, even inactive
+ active=chi[0]>1;regular=(chi[0]!=1 and z[0]!=0)
+ xi=sub(const(1.),inv(chi)) if active else const(0.);H=add(z if z[0]>0 else const(0.),scale(mul(X,X),.5));Splus=mul(xi,add(add(X,scale(H,.2)),const(2.5)));G1=sub(sub(chi,const(1.)),log(chi)) if active else const(0.)
+ physical_net=G1[1]+(f[0] if active else 0)+Splus[1] if regular else None;physical_net_prime=G1[2]+(f[1] if active else 0)+Splus[2] if regular else None
+ return dict(t=t,Nd=Nd,U=U,Z=Z,A=A,P=P,B=B,Cp=Cp,K=Kphys,c=c,chi=chi,X=X,z=z,p0=p0,pw=pw,Splus=Splus,G1=G1,f=f,net_physical=physical_net,net_physical_prime=physical_net_prime,net_s=(physical_net/sprime[0] if regular else None),sprime=sprime,active=active,regular_jet=regular,scope='Actual full PDE first/second field jet and pressure Poisson jet, exact-in-form floating on padded complete support; no rigorous temporal remainder.')
 def main():
  root=Path(sys.argv[1]);r=json.load(open(root/'report.json'));times=[float(x) for x in sys.argv[3:]];rows=[]
  for t in times:
-  row=next(x for x in r['rows'] if abs(x['t']-t)<1e-12);u=load_snap(root,row);d=physical_jet2(u,r['N'],r['K'],t,r['nu']);d['field_sha']=row['field_sha'];d['native_net_s']=row['net_shifted'];d['net_s_relative_error']=abs(d['net_s']-row['net_shifted'])/max(1.,abs(row['net_shifted']));assert d['net_s_relative_error']<2e-6,(d,row['net_shifted'])
+  row=next(x for x in r['rows'] if abs(x['t']-t)<1e-12);u=load_snap(root,row);d=physical_jet2(u,r['N'],r['K'],t,r['nu']);d['field_sha']=row['field_sha'];d['native_net_s']=row['net_shifted'];d['net_s_relative_error']=(abs(d['net_s']-row['net_shifted'])/max(1.,abs(row['net_shifted'])) if d['regular_jet'] else None)
+  if d['regular_jet']:assert d['net_s_relative_error']<2e-6,(d,row['net_shifted'])
   rows.append(d);print('ACTUAL_SOURCE_FULL_JET2',json.dumps(d),flush=True);gc.collect()
  json.dump(dict(field_sha=r['field_sha'],N=r['N'],nu=r['nu'],T=r['T'],rows=rows),open(sys.argv[2],'w'),sort_keys=True)
 if __name__=='__main__':main()
