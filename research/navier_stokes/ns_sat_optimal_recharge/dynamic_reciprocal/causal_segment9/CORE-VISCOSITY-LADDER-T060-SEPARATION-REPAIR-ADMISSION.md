@@ -1,0 +1,1 @@
+All six independent .60 evolutions and two strict gates PASS52155129757. Separation step alone failed old manually transcribed digest; fixed full digest from actual upload log and all immutable .60 artifacts. No rerun or model re-fit; compare frozen forecast6419a5bb22 before actual .60 outputs.
