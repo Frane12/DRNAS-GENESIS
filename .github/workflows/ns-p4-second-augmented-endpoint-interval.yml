@@ -1,0 +1,35 @@
+name: P4 actual second endpoint cumulative augmented pressure interval certificate
+on:
+  push:
+    branches: [research/ns-highorder-h1-exact-20261225]
+    paths: ['.github/workflows/ns-p4-second-augmented-endpoint-interval.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          python -m pip install numpy
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17987663649/zip" -o first.zip
+          echo "dbbb85aabdb514f1904e1ab86c78689517eb5d0c4cbe9d865dad9860fe291a61  first.zip" | sha256sum -c -
+          unzip -q first.zip -d first
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17987849543/zip" -o second.zip
+          echo "29fbcfd843d113c0f8b2e03548f1488ebfe56ed4bee12fba3b4dc74adee61ab3  second.zip" | sha256sum -c -
+          unzip -q second.zip -d second
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17982097646/zip" -o audit.zip
+          echo "119fa263db567aa7fb8faf576a14a55322095d26ed0c2e3d383aaea964fed8f2  audit.zip" | sha256sum -c -
+          unzip -q audit.zip -d audit
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/p4_second_augmented_endpoint_interval.py "$(find first -name p4_augmented_endpoint_interval.json -print -quit)" "$(find second -name p4_exact_second_retained_replay.json -print -quit)" "$(find audit -name p4_Q_A_over_Z5third_2213.json -print -quit)" 128 p4_second_augmented_endpoint_interval.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p4-second-augmented-endpoint-interval
+          path: p4_second_augmented_endpoint_interval.json
