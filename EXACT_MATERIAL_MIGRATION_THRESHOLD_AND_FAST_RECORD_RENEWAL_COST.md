@@ -68,3 +68,41 @@ For σ=1/log(e+L), even the latter integral over the entire record axis is finit
 by balancing at σ=e^-L/5. Thus these two lower bounds alone cannot force a divergent cost for arbitrary fast/slow partition of an unbounded record axis. Choosing a different damping threshold does not solve this deficiency without an additional true temporal relation selecting or coupling the masks. This elementary limitation does not assert existence of an actual NS solution following the cheaper partition.
 
 Actual missing step: a uniform signed upper bound of the high net physical source plus an order-independent link to slow-record histories, or stronger full pressure/deformation/diffusion necessity, derived from the same fluid. The metric bank remains finite but critical amplitude, migration and pressure coupling remain unresolved. No monotonicity of Q, concentration, or separate sources is assumed. GLOBAL REGULARITY — OPEN.
+
+## Full high-stretching evolution and actual pressure-boundary transfer
+
+In Eulerian coordinates put p_st=ω·q, q=Sω, F_tensor=∇p_NS⊗ω+2νΣ_j∂j u⊗∂jω. Exact full NS equations D_tω=q+νΔω and D_tq=νΔq−div F_tensor imply
+ D_t p_st=|q|²+νΔp_st−2ν∇ω:∇q−ω·div F_tensor.
+Let ψ_ε(e−λ) be a smooth increasing approximation to the high indicator, P_ε=∫ψ_ε p_st dx, with λ running from the actual initial M(0) onwards, never reset. Then
+ P_ε'
+ =∫ψ_ε(|q|²−2ν∇ω:∇q)+∫∇(ψ_ε ω):F_tensor
+   −ν∫∇ψ_ε·∇p_st
+   +∫ψ_ε' p_st[p_st−ν|∇ω|²+νΔe−λ'].
+Here ∫∇(ψ_εω):F_tensor includes actual pressure/mixed diffusion boundary ψ_ε'(ω⊗∇e):F_tensor. Integrating the +νψ_ε' p_st Δe term by parts combines the moving diffusion terms to
+ −2ν∫ψ_ε'∇e·∇p_st−ν∫ψ_ε''p_st|∇e|².
+Thus pressure redistribution, stretching variance, viscosity and moving threshold have exact signed co-evolution. A sharp indicator time derivative cannot be claimed by assuming ψ_ε'' is a positive finite measure or regular levels. For each fixed ε identity valid; the original high indicator remains defined by direct time integral where integrable on prefixes. Both positive and negative P_ε contributions persist through all history.
+
+For h=(e−λ)_+ the product ledger ∫h p_st has the analogous exact weak formula with ψ=h, ψ'=1_{e>λ}, and −νp_st μ_λ in place of the last level second derivative. Even though μ_λ≥0, p_st has either sign, so this is not universal damping. This product contains an extra amplitude factor; it must not be identified with the original P_high/M. It only records the precise forcing structure.
+
+## Existing weighted coarea budget (one ownership only)
+
+Optimize 2C_P Z^(3/4)A^(3/4)−νA ≥? its upper maximum is (27 C_P⁴/16)ν^-3Z³. Hence
+ Z'+νA≤(27 C_P⁴/16)ν^-3Z³.
+Divide by running M² and use Z³/M²≤Z and exact
+ −Z'/M²=−(Z/M²)'−2ZM'/M³.
+Integrating on any smooth prefix gives
+ ν∫A/M² dt≤(27 C_P⁴/16) U0/(2ν⁴)+1/M0.
+No factor of this existing energy-derived estimate is counted as a new D3 contribution.
+
+For scalar v=|ω|, |∇v|²≤|∇ω|² a.e., and the coarea formula on prefixes gives
+ ∫|∇v|² dx=∫₀^∞dℓ ∫_{v=ℓ}|∇v| dH².
+Equivalently e=v²/2,
+ ∫₀^∞ dλ/(2λ) ∫_{e=λ}|∇e| dH²
+ =∫_{e>0}|∇e|²/(2e) dx≤A.
+The equality is an all-level integral; any exceptional levels are irrelevant to that Lebesgue integral. In material labels, volume preservation gives the equivalent expression with level density
+ ∇_a e·m∇_a e / |∇_a e|
+integrated over material level e=λ, and zero on undefined gradient-zero portions according to coarea. Thus the all-level weighted ν/M² cost is finite uniformly through the actual history. This does not give a trace bound at an arbitrary selected moving level λ(M), which is measure zero in the all-level λ integral. Nor can M⁻² be silently upgraded to M⁻¹ or unweighted critical production.
+
+For the original high source /M, even retaining sign until the final Cauchy step, an absolute estimate would require ∫∫_{e>λ}|ω|⁴/M². GN gives at best from full fields
+ ||ω||₄⁴/M²≤C (A/M²)√(ZA),
+with uncontrolled extra critical amplitude √(ZA). The true high-pressure-boundary contractions above are signed but no exact cancellation has been shown to remove that factor. Fast-record necessary lower production and the finite weighted coarea clock therefore remain compatible. This is the actual missing bound, not a substitute open criterion presented as closure.
