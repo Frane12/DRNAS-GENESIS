@@ -1,0 +1,45 @@
+name: NEMESIS exact anisotropic real-part strip remaining255 Euler fields
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/NEMESIS-ANISOTROPIC-STRIP-255-ADMISSION.md']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      max-parallel: 2
+      fail-fast: false
+      matrix:
+        family: [0,1,2,3,4,5,6,7]
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/checkout@v4
+        with:
+          ref: 36f1eeaf2347c334c19e0a43479d3da0df5b222d
+          path: frozen
+      - run: |
+          set -euo pipefail
+          python -m pip install numpy==2.3.5
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/18006548977/zip" -o join.zip
+          echo "7d106160f6f1c826e7bda4a1faa948ec3986b5252f795289be62a1ecd59084bc  join.zip"|sha256sum -c -
+          unzip -q join.zip -d join
+          python -m py_compile research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/NEMESIS_anisotropic_exact_strip_remaining255.py
+          /usr/bin/time -v python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/NEMESIS_anisotropic_exact_strip_remaining255.py frozen/research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment10/core512_f${{ matrix.family }}.json join/core512_Euler_failure_join.json result.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: NEMESIS-anisotropic-strip-255-${{ matrix.family }}
+          path: result.json
+          retention-days: 30
