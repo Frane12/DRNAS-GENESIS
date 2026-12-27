@@ -1,0 +1,3 @@
+# C12 actual passive .60 metadata representation repair only
+
+All four actual original passive lanes completed run52171819551. Reducer failed before any physical comparison at exact JSON time x['T']==.6 because continued lanes serialize .6000000000000001 and independent dt/4 serializes .6 (same requested time). Actual terminal records and field hashes preserved. Fix metadata endpoint comparison to existing 1e-13 time tolerance (same as other time checks), NO change to 1e-6 H2 or signed pressure/net/tail thresholds, no PDE restart or new future evolution. Pin all four original hashed artifacts and original accepted NS .60 artifact. Only artifact-only reducer. No post-.60 dynamics until this actual gate passes.
