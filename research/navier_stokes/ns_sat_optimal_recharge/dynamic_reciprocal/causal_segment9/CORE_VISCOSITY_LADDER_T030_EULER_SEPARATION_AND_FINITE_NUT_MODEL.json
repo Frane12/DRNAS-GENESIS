@@ -1,0 +1,140 @@
+{
+  "run": 52155370931,
+  "artifacts": [
+    {
+      "id": 17993229566,
+      "digest": "sha256:106ea900a38ea8e2649c6e335e774fbb17ac7cc356ac330b8903f35ff9816ff9",
+      "name": "viscosity-ladder-all-levels-t030-separation"
+    }
+  ],
+  "actual": {
+    "quarter": {
+      "nu": 3.91555832450136e-7,
+      "events": {
+        "0.001": {
+          "first_sample": null,
+          "bracket": null,
+          "right_censored": 0.3
+        },
+        "0.01": {
+          "first_sample": null,
+          "bracket": null,
+          "right_censored": 0.3
+        }
+      },
+      "max_primary": 9.377835820932471e-7,
+      "max_high": 9.377835820472098e-7,
+      "last": {
+        "t": 0.3,
+        "H2_relative_primary": 9.377835820932471e-7,
+        "H2_relative_high": 9.377835820472098e-7,
+        "empirical_temporal_pair": 1.2843018190023076e-12,
+        "empirical_spatial_pair": 7.479408323533141e-10,
+        "empirical_combined": 7.492251341723164e-10
+      },
+      "shared_t030": {
+        "t": 0.3,
+        "H2_relative_primary": 9.377835820932471e-7,
+        "H2_relative_high": 9.377835820472098e-7,
+        "empirical_temporal_pair": 1.2843018190023076e-12,
+        "empirical_spatial_pair": 7.479408323533141e-10,
+        "empirical_combined": 7.492251341723164e-10
+      }
+    },
+    "nu0": {
+      "nu": 0.000001566223329800544,
+      "events": {
+        "0.001": {
+          "first_sample": null,
+          "bracket": null,
+          "right_censored": 0.6
+        },
+        "0.01": {
+          "first_sample": null,
+          "bracket": null,
+          "right_censored": 0.6
+        }
+      },
+      "max_primary": 0.000007504258326681465,
+      "max_high": 0.00000750425832667978,
+      "last": {
+        "t": 0.6,
+        "H2_relative_primary": 0.000007504258326681465,
+        "H2_relative_high": 0.00000750425832667978,
+        "empirical_temporal_pair": 2.391168056272538e-12,
+        "empirical_spatial_pair": 0.0000012330393954724722,
+        "empirical_combined": 0.0000012330417866405285
+      },
+      "shared_t030": {
+        "t": 0.3,
+        "H2_relative_primary": 0.0000037511140085542623,
+        "H2_relative_high": 0.0000037511140085241304,
+        "empirical_temporal_pair": 1.2865280777083645e-12,
+        "empirical_spatial_pair": 7.479207076832659e-10,
+        "empirical_combined": 7.492072357609743e-10
+      }
+    },
+    "quadruple": {
+      "nu": 0.00000626489331920218,
+      "events": {
+        "0.001": {
+          "first_sample": null,
+          "bracket": null,
+          "right_censored": 0.3
+        },
+        "0.01": {
+          "first_sample": null,
+          "bracket": null,
+          "right_censored": 0.3
+        }
+      },
+      "max_primary": 0.000015004130892091618,
+      "max_high": 0.000015004130892019033,
+      "last": {
+        "t": 0.3,
+        "H2_relative_primary": 0.000015004130892091618,
+        "H2_relative_high": 0.000015004130892019033,
+        "empirical_temporal_pair": 1.2865814144929321e-12,
+        "empirical_spatial_pair": 7.478402229982619e-10,
+        "empirical_combined": 7.491268044127549e-10
+      },
+      "shared_t030": {
+        "t": 0.3,
+        "H2_relative_primary": 0.000015004130892091618,
+        "H2_relative_high": 0.000015004130892019033,
+        "empirical_temporal_pair": 1.2865814144929321e-12,
+        "empirical_spatial_pair": 7.478402229982619e-10,
+        "empirical_combined": 7.491268044127549e-10
+      }
+    }
+  },
+  "model": {
+    "scope": "Observed finite-time νt sensitivity at .30; .60 ν0 independent actual comparison. Calibrated to ν0 .30 retrospectively, not genuine earlier blind forecast. Quarter/quadruple at .60 separate frozen holdout pending. No separation-time extrapolation; no threshold crossed.",
+    "coefficient": 7.983352772135906,
+    "comparisons": {
+      "quarter": {
+        "actual": 9.377835820472098e-7,
+        "predicted_from_nu0": 9.377785021310326e-7,
+        "relative_error": -0.000005416938699343738,
+        "coefficient": 7.983396017702747
+      },
+      "nu0": {
+        "actual": 0.0000037511140085241304,
+        "predicted_from_nu0": 0.0000037511140085241304,
+        "relative_error": 0,
+        "coefficient": 7.983352772135906
+      },
+      "quadruple": {
+        "actual": 0.000015004130892019033,
+        "predicted_from_nu0": 0.000015004456034096532,
+        "relative_error": 0.00002167017069092445,
+        "coefficient": 7.98317977526752
+      }
+    },
+    "nu0_t060": {
+      "actual": 0.00000750425832667978,
+      "predicted_from_t030": 0.000007502228017048261,
+      "relative_error": -0.00027055433636932676
+    }
+  }
+}
