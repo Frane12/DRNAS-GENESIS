@@ -1,0 +1,62 @@
+name: REJECTED extreme .08905 actual H2 read-only extraction
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/EXTREME-08905-REJECTED-METRICS-ADMISSION.md']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 scipy==1.17.0
+      - name: Pin prior and current actual archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json,subprocess,os
+          xs=[[17991850138,"extreme-08895-next-N384-half","sha256:b2a1d18912c827401753a0aa812359f6211a17fd1489973d01a9f16a493b0355",52142098238],[17990575304,"extreme-08895-next-N448-spatial","sha256:9faaa24edac69edf7b9fdf8ab3db1706ee54964dc073c9d44b87687d2d77010d",52142098238],[17988723959,"extreme-08895-next-N384-primary","sha256:d56e71bd7f1d0a93f2c3cad57c0486a1872451b64c4b4b20cdfb77b9af6250d4",52142098238],[17988083565,"extreme-matched-signed-08895","sha256:bc0c7170a9bb8875076f599e2e7dd167f2b20a5e5f45401878c6430a74f620df",52141794299]]
+          for i,n,d,r in xs:
+              a=json.loads(subprocess.check_output(["gh","api",f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/artifacts/{i}"]))
+              assert a["id"]==i and a["name"]==n and a["digest"]==d and a["workflow_run"]["id"]==r and not a["expired"]
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 52141794299
+          name: extreme-matched-signed-08895
+          github-token: ${{ github.token }}
+          path: gate
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 52142098238
+          name: extreme-08895-next-N384-primary
+          github-token: ${{ github.token }}
+          path: parents/N384-primary
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 52142098238
+          name: extreme-08895-next-N384-half
+          github-token: ${{ github.token }}
+          path: parents/N384-half
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 52142098238
+          name: extreme-08895-next-N448-spatial
+          github-token: ${{ github.token }}
+          path: parents/N448-spatial
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/rejected_08905_actual_metrics.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rejected-extreme-08905-actual-metrics
+          path: REJECTED_08905_actual_metrics.json
