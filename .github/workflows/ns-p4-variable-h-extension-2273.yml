@@ -1,0 +1,36 @@
+name: P4 .2273 exact separate variable-h extension under unchanged guard
+on:
+  push:
+    branches: [research/ns-highorder-h1-exact-20261225]
+    paths: ['.github/workflows/ns-p4-variable-h-extension-2273.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  exact-variable-h:
+    runs-on: ubuntu-latest
+    timeout-minutes: 125
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: 'python -m pip install --only-binary=:all: gmpy2==2.2.1'
+      - name: Fetch immutable accepted fixed-grid checkpoint
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          curl --retry 3 --fail --silent --show-error --location -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/18004236127/zip -o parent.zip
+          echo "eb9c9ff2134c40bcb243b0ad1432c14147af80896ba4898ae253163d7f27f0f4  parent.zip" | sha256sum -c -
+          unzip -q parent.zip -d parent
+      - name: Full exact residual; diagnose fixed h and test dyadic subdivisions
+        run: /usr/bin/time -v python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/p4_variable_h_single_extension_2273.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p4-variable-h-extension-2273-proof-and-state
+          path: |
+            extension-proof.json
+            extension-state.json
+          if-no-files-found: warn
