@@ -1,0 +1,1 @@
+Full .08885 matched signed native gate52138704791 PASS. Continue each lane on its own actual accepted terminal field, no reset, no extra cutoff. Spatial homogeneous H2 relative 8.7403383446e-7, near unchanged 1e-6 threshold; next acceptance must meet same threshold, otherwise stop and require honest resolution remedy. Sole .08895 continuation, no duplicate.
