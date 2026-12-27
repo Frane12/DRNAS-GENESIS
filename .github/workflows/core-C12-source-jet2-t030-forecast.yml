@@ -1,0 +1,71 @@
+name: Actual C12 .30 full temporal jets prospective safe and reversal time freeze
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE-C12-SOURCE-JET2-T030-FORECAST-ADMISSION.md']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      max-parallel: 2
+      fail-fast: false
+      matrix:
+        include:
+          - {tag: N48-primary, id: 17996564684, digest: 'fd378e50f19edff46e3a85fda24566524ddcb3f7d5aa0871171cea4cd90e43a2', times: '.28 .29 .30'}
+          - {tag: N48-half, id: 17997223380, digest: '521050cad0a9fa91ca809854e0b0d90f31974cd04d7a7f39b0220fb3c6240d9a', times: '.28 .29 .30'}
+          - {tag: N64-spatial, id: 17998027048, digest: '8bc71aa53c16bfc0aa64ab175a4bc315f7fe8a39a4aed8824dd16fd9eb5cfa55', times: '.28 .29 .30'}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONPATH: p4_source/research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/checkout@v4
+        with:
+          ref: a64b4de5ecf1564bc35e76e27209bd7cd79e2e3a
+          path: p4_source
+      - run: |
+          set -euo pipefail
+          python -m pip install numpy==2.3.5 scipy==1.17.0
+          mkdir actual
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/${{ matrix.id }}/zip" -o actual.zip
+          echo "${{ matrix.digest }}  actual.zip" | sha256sum -c -
+          unzip -q actual.zip -d actual
+          /usr/bin/time -v python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE_actual_source_full_NS_temporal_jet2.py actual result.json ${{ matrix.times }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: C12-t030-source-jet2-${{ matrix.tag }}
+          path: result.json
+  forecast:
+    needs: audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: C12-t030-source-jet2-N48-primary
+          path: parents/N48-primary
+      - uses: actions/download-artifact@v4
+        with:
+          name: C12-t030-source-jet2-N48-half
+          path: parents/N48-half
+      - uses: actions/download-artifact@v4
+        with:
+          name: C12-t030-source-jet2-N64-spatial
+          path: parents/N64-spatial
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE_C12_prospective_reversal_forecast_t030.py parents frozen_forecast.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: C12-t030-frozen-source-reversal-forecast
+          path: frozen_forecast.json

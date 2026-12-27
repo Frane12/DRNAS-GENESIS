@@ -1,0 +1,51 @@
+name: CERBERUS direct frozen manifest adaptive representative controls
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CERBERUS-MANIFEST-DIRECT-ADMISSION.md']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        include:
+          - {count: 16, panel: fixed_energy, family: 0}
+          - {count: 16, panel: fixed_energy, family: 1}
+          - {count: 16, panel: bounded_H2, family: 0}
+          - {count: 32, panel: fixed_energy, family: 0}
+    env:
+      PYTHONPATH: p4_source/research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/checkout@v4
+        with:
+          ref: a64b4de5ecf1564bc35e76e27209bd7cd79e2e3a
+          path: p4_source
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 52163642993
+          github-token: ${{ github.token }}
+          name: CERBERUS-frozen-modal-field-pool
+          path: frozen
+      - run: |
+          set -euo pipefail
+          python -m pip install numpy==2.3.5 scipy==1.17.0
+          /usr/bin/time -v python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CERBERUS_manifest_direct_adaptive.py --frozen frozen/frozen_fields.json --count ${{ matrix.count }} --panel ${{ matrix.panel }} --family ${{ matrix.family }} --out result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: CERBERUS-manifest-direct-${{ matrix.count }}-${{ matrix.panel }}-${{ matrix.family }}
+          path: result
+          retention-days: 30
