@@ -1,0 +1,1340 @@
+{
+  "run": 52146767584,
+  "gate_artifact": {
+    "id": 17991394178,
+    "node_id": "MDg6QXJ0aWZhY3QxNzk5MTM5NDE3OA==",
+    "name": "core-stress-t030-refined-matched",
+    "size_in_bytes": 7504,
+    "url": "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17991394178",
+    "archive_download_url": "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17991394178/zip",
+    "expired": false,
+    "digest": "sha256:8c68e5db93d053daa82655aa73f85e8a6327da25b297fbd4283bff2578f0405d",
+    "created_at": "2026-12-27T17:58:58Z",
+    "updated_at": "2026-12-27T17:58:58Z",
+    "expires_at": "2027-03-27T17:41:45Z",
+    "workflow_run": {
+      "id": 52146767584,
+      "repository_id": 1475742227,
+      "head_repository_id": 1475742227,
+      "head_branch": "research/ns-nemesis-prospective-axial-20261225",
+      "head_sha": "1bc055c9c29447ff91a24eeb0f39143016d8c4a5"
+    }
+  },
+  "source_artifacts": [
+    {
+      "id": 17991647021,
+      "name": "core-stress-t030-refined-N48-half",
+      "digest": "sha256:e4c87264aa6f72dea605e0394592c7e9e12dcb7013104ea50a471ccaf8a7cf7b"
+    },
+    {
+      "id": 17991563364,
+      "name": "core-stress-t030-refined-N64-spatial",
+      "digest": "sha256:7290a6589f8bccbf786da1e72f836547c1af43e7afb2901ada53363f4be714df"
+    },
+    {
+      "id": 17991394178,
+      "name": "core-stress-t030-refined-matched",
+      "digest": "sha256:8c68e5db93d053daa82655aa73f85e8a6327da25b297fbd4283bff2578f0405d"
+    }
+  ],
+  "existing_primary": {
+    "id": 17990453901,
+    "digest": "sha256:9628224610bd2502f696cdbb54036caa3a47a3203aec68aa87cc5f5aed17c7b8"
+  },
+  "scope": "Actual fixed-data periodic 3D matched finite Galerkin history with independently evolved t0 N48half/N64 controls; strict H2 <1e-6 both pass. Genuine sampled decline/refill by .185; no universal cumulative sign or continuum certificate.",
+  "result": {
+    "scope": "Finite Galerkin numerical convergence only: same frozen initial field, independent dt/2/N, all archived native sample fields verify hashes. Continuum sign/record not certified. Full NS derivative omitted spectral tail retained as diagnostic.",
+    "seed": {
+      "A": 1.208745546890901,
+      "B": 2.9695289425571927,
+      "Cp": -0.010664336619839862,
+      "P": 0.0016244234640645672,
+      "U": 1.0067257154335254,
+      "Z": 1.0212337156569697,
+      "delta": 0.0003,
+      "eta": 0.05,
+      "gamma": 0.12,
+      "nu": 0.000001566223329800544,
+      "p0": 6.992196031058437e-7,
+      "pb": 0.0000034971193009804975,
+      "pw": 0.0000014207664523543447
+    },
+    "field_sha": "5becae9a51e833dbce76fad016b9268083172bfd773e873bdac9496a7d0f3972",
+    "lanes": {
+      "N48-primary": {
+        "K": 15,
+        "N": 48,
+        "T": 0.3,
+        "T0": 0.15,
+        "dt": 0.001,
+        "field_sha": "5becae9a51e833dbce76fad016b9268083172bfd773e873bdac9496a7d0f3972",
+        "gates": {
+          "all_pressure_positive": true,
+          "all_sample_chi_active": true,
+          "energy_monotone_samples": true,
+          "max_H2_edge": 3.2448159909290337e-15,
+          "max_cfl": 0.010980370209890813
+        },
+        "integrals": {
+          "D_X": {
+            "initial": -1411857609.9156935,
+            "last": 17056931691.52725,
+            "maximum": 17056931691.52725,
+            "minimum": -1411857609.9156935,
+            "negative": -19.394996768110452,
+            "positive": 3242.8751772018804,
+            "signed": 3223.4801804337703
+          },
+          "D_minus": {
+            "initial": 0,
+            "last": 0,
+            "maximum": 0,
+            "minimum": 0,
+            "negative": 0,
+            "positive": 0,
+            "signed": 0
+          },
+          "D_z": {
+            "initial": 139681775.83099666,
+            "last": 5842164957.300019,
+            "maximum": 5842164957.300019,
+            "minimum": 139681775.83099666,
+            "negative": 0,
+            "positive": 3049.5672699433276,
+            "signed": 3049.5672699433276
+          },
+          "E": {
+            "initial": 3153236046502.9277,
+            "last": 1028484261877.8522,
+            "maximum": 3153236046502.9277,
+            "minimum": 35631833721.38076,
+            "negative": 0,
+            "positive": 755923.5390918701,
+            "signed": 755923.5390918701
+          },
+          "G": {
+            "initial": 992.0922447210186,
+            "last": 45936.30668710828,
+            "maximum": 45936.30668710828,
+            "minimum": 992.0922447210186,
+            "negative": 0,
+            "positive": 0.023134469305083435,
+            "signed": 0.023134469305083435
+          },
+          "H": {
+            "initial": 2782708.115116088,
+            "last": 1111797.390009261,
+            "maximum": 2782708.115116088,
+            "minimum": 220747.34183024158,
+            "negative": 0,
+            "positive": 0.8210057713909744,
+            "signed": 0.8210057713909744
+          },
+          "H_X": {
+            "initial": -8861428490117.072,
+            "last": 4601888830886.063,
+            "maximum": 4601888830886.063,
+            "minimum": -8861428490117.072,
+            "negative": -2549304.7621158734,
+            "positive": 900087.6801259115,
+            "signed": -1649217.0819899621
+          },
+          "H_activation": {
+            "initial": 137557474213.28625,
+            "last": 22062979.83788917,
+            "maximum": 137557474213.28625,
+            "minimum": 10825437.82534356,
+            "negative": 0,
+            "positive": 2598.708726939655,
+            "signed": 2598.708726939655
+          },
+          "H_pressure": {
+            "initial": -19216572177.294575,
+            "last": -24005542431.316742,
+            "maximum": -19216572177.294575,
+            "minimum": -24005542431.316742,
+            "negative": -21346.2455042227,
+            "positive": 0,
+            "signed": -21346.2455042227
+          },
+          "Ibs": {
+            "initial": 49383519159.8116,
+            "last": 41895131714.06916,
+            "maximum": 49397604274.710175,
+            "minimum": 41895131714.06916,
+            "negative": 0,
+            "positive": 44943.927697639556,
+            "signed": 44943.927697639556
+          },
+          "J_z": {
+            "initial": -19062271900.949142,
+            "last": 5490757868.812965,
+            "maximum": 5490757868.812965,
+            "minimum": -19062271900.949142,
+            "negative": -6845.50279373161,
+            "positive": 651.4377776343565,
+            "signed": -6194.065016097253
+          },
+          "R_aug": {
+            "initial": -1696693335448.5469,
+            "last": 983805606744.8025,
+            "maximum": 983805606744.8025,
+            "minimum": -1696693335448.5469,
+            "negative": -479224.2974524395,
+            "positive": 200445.44874431193,
+            "signed": -278778.8487081276
+          },
+          "Splus": {
+            "initial": 553731.7675065377,
+            "last": 223698.65786310687,
+            "maximum": 553731.7675065377,
+            "minimum": 44162.848105619385,
+            "negative": 0,
+            "positive": 0.16377593286931313,
+            "signed": 0.16377593286931313
+          },
+          "X": {
+            "initial": -2258.0694631197985,
+            "last": 1341.5484806119011,
+            "maximum": 1341.5484806119011,
+            "minimum": -2258.0694631197985,
+            "negative": -0.0006560298150300155,
+            "positive": 0.00025464395923340867,
+            "signed": -0.00040138585579660674
+          },
+          "native_omitted_N_H2_relative": {
+            "initial": 2.3144804496238346e-13,
+            "last": 1.0910967315065279e-8,
+            "maximum": 1.0910967315065279e-8,
+            "minimum": 2.3144804496238346e-13,
+            "negative": 0,
+            "positive": 9.782537217576462e-16,
+            "signed": 9.782537217576462e-16
+          },
+          "net_shifted": {
+            "initial": -1695421159606.119,
+            "last": 960906510095.6982,
+            "maximum": 960906510095.6982,
+            "minimum": -1695421159606.119,
+            "negative": -481610.2559716961,
+            "positive": 196558.359812616,
+            "signed": -285051.8961590801
+          },
+          "p0_t_error": {
+            "initial": -7.697411908173454e-20,
+            "last": -1.8409731712980184e-20,
+            "maximum": 2.9963790509120874e-19,
+            "minimum": -3.733033017227312e-19,
+            "negative": -6.428375629547824e-26,
+            "positive": 4.909645206643962e-26,
+            "signed": -1.5187304229038613e-26
+          },
+          "p_hat": {
+            "initial": 138499.5167042394,
+            "last": 125576.5773920198,
+            "maximum": 138499.5167042394,
+            "minimum": 125576.5773920198,
+            "negative": 0,
+            "positive": 0.12705450325368092,
+            "signed": 0.12705450325368092
+          },
+          "pw_t_error": {
+            "initial": -2.1876773620759188e-15,
+            "last": 1.2189672584458114e-15,
+            "maximum": 2.3304607001429513e-15,
+            "minimum": -2.276170388086483e-15,
+            "negative": -6.035902373405162e-22,
+            "positive": 6.719126327055002e-22,
+            "signed": 6.832239536498418e-23
+          },
+          "shifted_identity_residual": {
+            "initial": -8.343281745910645,
+            "last": 0.2769794464111328,
+            "maximum": 11.42242968082428,
+            "minimum": -11.214052595198154,
+            "negative": -0.000003118450339173139,
+            "positive": 0.00000369389002397496,
+            "signed": 5.754396848018211e-7
+          },
+          "y": {
+            "initial": 94769.74827478128,
+            "last": 86344.64970119079,
+            "maximum": 94769.74827478128,
+            "minimum": 86344.64970119079,
+            "negative": 0,
+            "positive": 0.08719230147790052,
+            "signed": 0.08719230147790052
+          },
+          "z": {
+            "initial": 233269.26497902066,
+            "last": 211921.2270932106,
+            "maximum": 233269.26497902066,
+            "minimum": 211921.2270932106,
+            "negative": 0,
+            "positive": 0.21424680473158147,
+            "signed": 0.21424680473158147
+          },
+          "z_B_return": {
+            "initial": 226676411.6149281,
+            "last": -123807475.62144916,
+            "maximum": 226676411.6149281,
+            "minimum": -123807475.62144916,
+            "negative": -23.95829708338393,
+            "positive": 64.58703788256727,
+            "signed": 40.62874079918334
+          },
+          "z_F1": {
+            "initial": 284237.3065646407,
+            "last": 259040.69611068224,
+            "maximum": 284237.3065646407,
+            "minimum": 259040.69611068224,
+            "negative": 0,
+            "positive": 0.2605935361514688,
+            "signed": 0.2605935361514688
+          },
+          "z_cross": {
+            "initial": 312741529.3266934,
+            "last": -168467066.60070696,
+            "maximum": 312741529.3266934,
+            "minimum": -168467066.60070696,
+            "negative": -32.43296647981166,
+            "positive": 89.26323209754312,
+            "signed": 56.83026561773148
+          },
+          "z_jerk": {
+            "initial": -19075235875.989086,
+            "last": 5498470775.462623,
+            "maximum": 5498470775.462623,
+            "minimum": -19075235875.989086,
+            "negative": -6848.81687604191,
+            "positive": 652.738926371038,
+            "signed": -6196.077949670872
+          },
+          "z_s": {
+            "initial": -19235807985.279854,
+            "last": -24006064892.42437,
+            "maximum": -19235807985.279854,
+            "minimum": -24006064892.42437,
+            "negative": -21347.90862036562,
+            "positive": 0,
+            "signed": -21347.90862036562
+          }
+        },
+        "nu": 0.000001566223329800544,
+        "prior_record": {
+          "A_rec_net_quadrature": -469554.7730469221,
+          "A_rec_sampled_telescope": -469606.01165765664,
+          "I_b_quadrature": 23262.603429729876,
+          "I_b_sampled_telescope": 23262.794615370756,
+          "L": 0.006073088934817432,
+          "O_sampled": 0,
+          "deficit_quadrature": 469554.779120011,
+          "deficit_telescope": 469606.01773074555,
+          "net_rhs_minus_reaction": -469554.7730468676,
+          "net_rhs_quadrature": -469554.7730469221,
+          "net_storage_endpoint": -469606.01165765664,
+          "positive_log_product_variation": 0.006073088934817432
+        },
+        "recharge": {
+          "first": 553731.7675065377,
+          "last": 223698.65786310687,
+          "min_t": 0.185,
+          "minimum": 44162.848105619385,
+          "observed_sampled_decline_refill": true
+        },
+        "record": {
+          "A_rec_net_quadrature": -285051.8961590801,
+          "A_rec_sampled_telescope": -285088.87205703807,
+          "I_b_quadrature": 44943.927697639556,
+          "I_b_sampled_telescope": 44944.2375863928,
+          "L": 0.023144005542424788,
+          "O_sampled": 0,
+          "deficit_quadrature": 285051.91930308565,
+          "deficit_telescope": 285088.89520104363,
+          "net_rhs_minus_reaction": -285051.8961585047,
+          "net_rhs_quadrature": -285051.8961590801,
+          "net_storage_endpoint": -285088.87205703807,
+          "positive_log_product_variation": 0.023144005542424788
+        },
+        "scope": "Actual periodic full 3D finite Galerkin trajectory RK4 fixed viscosity and identical frozen finite-mode initial field; full instantaneous NS pressure/material tangent on all native modes at padded diagnostic grids. Native omitted full tangent measured, not a continuum certificate. Sampled product record and positive recovery only. No R3 or infinite-history claim.",
+        "seed": {
+          "A": 1.208745546890901,
+          "B": 2.9695289425571927,
+          "Cp": -0.010664336619839862,
+          "P": 0.0016244234640645672,
+          "U": 1.0067257154335254,
+          "Z": 1.0212337156569697,
+          "delta": 0.0003,
+          "eta": 0.05,
+          "gamma": 0.12,
+          "nu": 0.000001566223329800544,
+          "p0": 6.992196031058437e-7,
+          "pb": 0.0000034971193009804975,
+          "pw": 0.0000014207664523543447
+        }
+      },
+      "N48-half": {
+        "K": 15,
+        "N": 48,
+        "T": 0.3,
+        "T0": 0,
+        "dt": 0.0005,
+        "field_sha": "5becae9a51e833dbce76fad016b9268083172bfd773e873bdac9496a7d0f3972",
+        "gates": {
+          "all_pressure_positive": true,
+          "all_sample_chi_active": true,
+          "energy_monotone_samples": true,
+          "max_H2_edge": 3.2448160701082093e-15,
+          "max_cfl": 0.005490185104945383
+        },
+        "integrals": {
+          "D_X": {
+            "initial": -1411857609.9156935,
+            "last": 17056931691.522907,
+            "maximum": 17056931691.522907,
+            "minimum": -1411857609.9156935,
+            "negative": -19.39499676811039,
+            "positive": 3242.875177201347,
+            "signed": 3223.480180433237
+          },
+          "D_minus": {
+            "initial": 0,
+            "last": 0,
+            "maximum": 0,
+            "minimum": 0,
+            "negative": 0,
+            "positive": 0,
+            "signed": 0
+          },
+          "D_z": {
+            "initial": 139681775.83099666,
+            "last": 5842164957.299992,
+            "maximum": 5842164957.299992,
+            "minimum": 139681775.83099666,
+            "negative": 0,
+            "positive": 3049.5672699433258,
+            "signed": 3049.5672699433258
+          },
+          "E": {
+            "initial": 3153236046502.9277,
+            "last": 1028484261877.6116,
+            "maximum": 3153236046502.9277,
+            "minimum": 35631833721.37843,
+            "negative": 0,
+            "positive": 755923.5390918435,
+            "signed": 755923.5390918435
+          },
+          "G": {
+            "initial": 992.0922447210186,
+            "last": 45936.3066871085,
+            "maximum": 45936.3066871085,
+            "minimum": 992.0922447210186,
+            "negative": 0,
+            "positive": 0.02313446930508357,
+            "signed": 0.02313446930508357
+          },
+          "H": {
+            "initial": 2782708.115116088,
+            "last": 1111797.390009029,
+            "maximum": 2782708.115116088,
+            "minimum": 220747.34183023934,
+            "negative": 0,
+            "positive": 0.8210057713909474,
+            "signed": 0.8210057713909474
+          },
+          "H_X": {
+            "initial": -8861428490117.072,
+            "last": 4601888830885.302,
+            "maximum": 4601888830885.302,
+            "minimum": -8861428490117.072,
+            "negative": -2549304.762115912,
+            "positive": 900087.680125714,
+            "signed": -1649217.0819901982
+          },
+          "H_activation": {
+            "initial": 137557474213.28625,
+            "last": 22062979.83788428,
+            "maximum": 137557474213.28625,
+            "minimum": 10825437.825342534,
+            "negative": 0,
+            "positive": 2598.7087269396443,
+            "signed": 2598.7087269396443
+          },
+          "H_pressure": {
+            "initial": -19216572177.294575,
+            "last": -24005542431.339832,
+            "maximum": -19216572177.294575,
+            "minimum": -24005542431.339832,
+            "negative": -21346.245504221075,
+            "positive": 0,
+            "signed": -21346.245504221075
+          },
+          "Ibs": {
+            "initial": 49383519159.8116,
+            "last": 41895131714.069016,
+            "maximum": 49397604274.71022,
+            "minimum": 41895131714.069016,
+            "negative": 0,
+            "positive": 44943.927697639505,
+            "signed": 44943.927697639505
+          },
+          "J_z": {
+            "initial": -19062271900.94914,
+            "last": 5490757868.813717,
+            "maximum": 5490757868.813717,
+            "minimum": -19062271900.94914,
+            "negative": -6845.502793731654,
+            "positive": 651.4377776344693,
+            "signed": -6194.065016097183
+          },
+          "R_aug": {
+            "initial": -1696693335448.5469,
+            "last": 983805606744.6453,
+            "maximum": 983805606744.6453,
+            "minimum": -1696693335448.5469,
+            "negative": -479224.2974524463,
+            "positive": 200445.4487442709,
+            "signed": -278778.8487081755
+          },
+          "Splus": {
+            "initial": 553731.7675065377,
+            "last": 223698.65786306033,
+            "maximum": 553731.7675065377,
+            "minimum": 44162.84810561886,
+            "negative": 0,
+            "positive": 0.16377593286930764,
+            "signed": 0.16377593286930764
+          },
+          "X": {
+            "initial": -2258.0694631197985,
+            "last": 1341.54848061173,
+            "maximum": 1341.54848061173,
+            "minimum": -2258.0694631197985,
+            "negative": -0.0006560298150300315,
+            "positive": 0.00025464395923336226,
+            "signed": -0.0004013858557966692
+          },
+          "native_omitted_N_H2_relative": {
+            "initial": 2.3144804496238346e-13,
+            "last": 1.0910967858240087e-8,
+            "maximum": 1.0910967858240087e-8,
+            "minimum": 2.3144804496238346e-13,
+            "negative": 0,
+            "positive": 9.782536514165435e-16,
+            "signed": 9.782536514165435e-16
+          },
+          "net_shifted": {
+            "initial": -1695421159606.119,
+            "last": 960906510095.5409,
+            "maximum": 960906510095.5409,
+            "minimum": -1695421159606.119,
+            "negative": -481610.2559717023,
+            "positive": 196558.35981257522,
+            "signed": -285051.89615912706
+          },
+          "p0_t_error": {
+            "initial": -7.697411908173454e-20,
+            "last": 2.632618104735768e-19,
+            "maximum": 3.2076078921336286e-19,
+            "minimum": -3.1673738271390493e-19,
+            "negative": -7.006019778479851e-26,
+            "positive": 4.214952494370058e-26,
+            "signed": -2.7910672841097924e-26
+          },
+          "p_hat": {
+            "initial": 138499.5167042394,
+            "last": 125576.57739202086,
+            "maximum": 138499.5167042394,
+            "minimum": 125576.57739202086,
+            "negative": 0,
+            "positive": 0.12705450325368145,
+            "signed": 0.12705450325368145
+          },
+          "pw_t_error": {
+            "initial": -2.187677203257241e-15,
+            "last": 1.2193532804766327e-15,
+            "maximum": 2.330482458301784e-15,
+            "minimum": -2.2761679528667596e-15,
+            "negative": -6.036167747979717e-22,
+            "positive": 6.719054184080906e-22,
+            "signed": 6.82886436101189e-23
+          },
+          "shifted_identity_residual": {
+            "initial": -8.343281745910645,
+            "last": 0.28147125244140625,
+            "maximum": 11.4232257604599,
+            "minimum": -11.220724671264179,
+            "negative": -0.000003118562967300437,
+            "positive": 0.0000036936806384017437,
+            "signed": 5.751176711013064e-7
+          },
+          "y": {
+            "initial": 94769.74827478128,
+            "last": 86344.64970118769,
+            "maximum": 94769.74827478128,
+            "minimum": 86344.64970118769,
+            "negative": 0,
+            "positive": 0.08719230147789905,
+            "signed": 0.08719230147789905
+          },
+          "z": {
+            "initial": 233269.26497902066,
+            "last": 211921.22709320855,
+            "maximum": 233269.26497902066,
+            "minimum": 211921.22709320855,
+            "negative": 0,
+            "positive": 0.21424680473158048,
+            "signed": 0.21424680473158048
+          },
+          "z_B_return": {
+            "initial": 226676411.6149281,
+            "last": -123807475.6214274,
+            "maximum": 226676411.6149281,
+            "minimum": -123807475.6214274,
+            "negative": -23.958297083378554,
+            "positive": 64.58703788256854,
+            "signed": 40.628740799189984
+          },
+          "z_F1": {
+            "initial": 284237.3065646407,
+            "last": 259040.69611068728,
+            "maximum": 284237.3065646407,
+            "minimum": 259040.69611068728,
+            "negative": 0,
+            "positive": 0.2605935361514712,
+            "signed": 0.2605935361514712
+          },
+          "z_cross": {
+            "initial": 312741529.3266934,
+            "last": -168467066.6006869,
+            "maximum": 312741529.3266934,
+            "minimum": -168467066.6006869,
+            "negative": -32.43296647980599,
+            "positive": 89.26323209754537,
+            "signed": 56.830265617739364
+          },
+          "z_jerk": {
+            "initial": -19075235875.989082,
+            "last": 5498470775.463373,
+            "maximum": 5498470775.463373,
+            "minimum": -19075235875.989082,
+            "negative": -6848.816876041953,
+            "positive": 652.7389263711505,
+            "signed": -6196.077949670803
+          },
+          "z_s": {
+            "initial": -19235807985.279854,
+            "last": -24006064892.44746,
+            "maximum": -19235807985.279854,
+            "minimum": -24006064892.44746,
+            "negative": -21347.908620363985,
+            "positive": 0,
+            "signed": -21347.908620363985
+          }
+        },
+        "nu": 0.000001566223329800544,
+        "prior_record": null,
+        "recharge": {
+          "first": 553731.7675065377,
+          "last": 223698.65786306033,
+          "min_t": 0.185,
+          "minimum": 44162.84810561886,
+          "observed_sampled_decline_refill": true
+        },
+        "record": {
+          "A_rec_net_quadrature": -285051.89615912706,
+          "A_rec_sampled_telescope": -285088.87205708434,
+          "I_b_quadrature": 44943.927697639505,
+          "I_b_sampled_telescope": 44944.23758639303,
+          "L": 0.023144005542424354,
+          "O_sampled": 0,
+          "deficit_quadrature": 285051.9193031326,
+          "deficit_telescope": 285088.8952010899,
+          "net_rhs_minus_reaction": -285051.89615855203,
+          "net_rhs_quadrature": -285051.89615912706,
+          "net_storage_endpoint": -285088.87205708434,
+          "positive_log_product_variation": 0.023144005542424354
+        },
+        "scope": "Actual periodic full 3D finite Galerkin trajectory RK4 fixed viscosity and identical frozen finite-mode initial field; full instantaneous NS pressure/material tangent on all native modes at padded diagnostic grids. Native omitted full tangent measured, not a continuum certificate. Sampled product record and positive recovery only. No R3 or infinite-history claim.",
+        "seed": {
+          "A": 1.208745546890901,
+          "B": 2.9695289425571927,
+          "Cp": -0.010664336619839862,
+          "P": 0.0016244234640645672,
+          "U": 1.0067257154335254,
+          "Z": 1.0212337156569697,
+          "delta": 0.0003,
+          "eta": 0.05,
+          "gamma": 0.12,
+          "nu": 0.000001566223329800544,
+          "p0": 6.992196031058437e-7,
+          "pb": 0.0000034971193009804975,
+          "pw": 0.0000014207664523543447
+        }
+      },
+      "N64-spatial": {
+        "K": 21,
+        "N": 64,
+        "T": 0.3,
+        "T0": 0,
+        "dt": 0.001,
+        "field_sha": "5becae9a51e833dbce76fad016b9268083172bfd773e873bdac9496a7d0f3972",
+        "gates": {
+          "all_pressure_positive": true,
+          "all_sample_chi_active": true,
+          "energy_monotone_samples": true,
+          "max_H2_edge": 2.7278872032052826e-27,
+          "max_cfl": 0.014640492242172537
+        },
+        "integrals": {
+          "D_X": {
+            "initial": -1411857617.1303158,
+            "last": 17056931718.461906,
+            "maximum": 17056931718.461906,
+            "minimum": -1411857617.1303158,
+            "negative": -19.394997974794197,
+            "positive": 3242.8751724907543,
+            "signed": 3223.4801745159602
+          },
+          "D_minus": {
+            "initial": 0,
+            "last": 0,
+            "maximum": 0,
+            "minimum": 0,
+            "negative": 0,
+            "positive": 0,
+            "signed": 0
+          },
+          "D_z": {
+            "initial": 139681775.8303141,
+            "last": 5842164957.328859,
+            "maximum": 5842164957.328859,
+            "minimum": 139681775.8303141,
+            "negative": 0,
+            "positive": 3049.567269942489,
+            "signed": 3049.567269942489
+          },
+          "E": {
+            "initial": 3153236046518.344,
+            "last": 1028484262108.6466,
+            "maximum": 3153236046518.344,
+            "minimum": 35631833720.95182,
+            "negative": 0,
+            "positive": 755923.5390959237,
+            "signed": 755923.5390959237
+          },
+          "G": {
+            "initial": 992.0922447210183,
+            "last": 45936.30668710829,
+            "maximum": 45936.30668710829,
+            "minimum": 992.0922447210183,
+            "negative": 0,
+            "positive": 0.02313446930508345,
+            "signed": 0.02313446930508345
+          },
+          "H": {
+            "initial": 2782708.115103051,
+            "last": 1111797.3902248186,
+            "maximum": 2782708.115103051,
+            "minimum": 220747.34182998026,
+            "negative": 0,
+            "positive": 0.8210057713950257,
+            "signed": 0.8210057713950257
+          },
+          "H_X": {
+            "initial": -8861428491060.111,
+            "last": 4601888826944.005,
+            "maximum": 4601888826944.005,
+            "minimum": -8861428491060.111,
+            "negative": -2549304.7621029955,
+            "positive": 900087.6803344202,
+            "signed": -1649217.0817685751
+          },
+          "H_activation": {
+            "initial": 137557474212.6418,
+            "last": 22062979.84216678,
+            "maximum": 137557474212.6418,
+            "minimum": 10825437.824175943,
+            "negative": 0,
+            "positive": 2598.7087269163,
+            "signed": 2598.7087269163
+          },
+          "H_pressure": {
+            "initial": -19216572222.014755,
+            "last": -24005542413.65965,
+            "maximum": -19216572222.014755,
+            "minimum": -24005542413.65965,
+            "negative": -21346.24550207801,
+            "positive": 0,
+            "signed": -21346.24550207801
+          },
+          "Ibs": {
+            "initial": 49383519159.81159,
+            "last": 41895131714.06915,
+            "maximum": 49397604274.710205,
+            "minimum": 41895131714.06915,
+            "negative": 0,
+            "positive": 44943.92769763958,
+            "signed": 44943.92769763958
+          },
+          "J_z": {
+            "initial": -19062271900.4496,
+            "last": 5490757868.226508,
+            "maximum": 5490757868.226508,
+            "minimum": -19062271900.4496,
+            "negative": -6845.502793719712,
+            "positive": 651.4377776259369,
+            "signed": -6194.065016093776
+          },
+          "R_aug": {
+            "initial": -1696693335644.66,
+            "last": 983805605983.3073,
+            "maximum": 983805605983.3073,
+            "minimum": -1696693335644.66,
+            "negative": -479224.29745514656,
+            "positive": 200445.44878537874,
+            "signed": -278778.84866976785
+          },
+          "Splus": {
+            "initial": 553731.7675039382,
+            "last": 223698.65790637737,
+            "maximum": 553731.7675039382,
+            "minimum": 44162.84810548344,
+            "negative": 0,
+            "positive": 0.16377593287012898,
+            "signed": 0.16377593287012898
+          },
+          "X": {
+            "initial": -2258.0694631145298,
+            "last": 1341.5484807717996,
+            "maximum": 1341.5484807717996,
+            "minimum": -2258.0694631145298,
+            "negative": -0.0006560298150248396,
+            "positive": 0.00025464395923363196,
+            "signed": -0.00040138585579120774
+          },
+          "native_omitted_N_H2_relative": {
+            "initial": 4.106647537329074e-13,
+            "last": 5.044471468671673e-13,
+            "maximum": 5.104562103154763e-13,
+            "minimum": 4.106647537329074e-13,
+            "negative": 0,
+            "positive": 4.595547208404233e-19,
+            "signed": 4.595547208404233e-19
+          },
+          "net_shifted": {
+            "initial": -1695421159803.3728,
+            "last": 960906509307.4716,
+            "maximum": 960906509307.4716,
+            "minimum": -1695421159803.3728,
+            "negative": -481610.2559689245,
+            "positive": 196558.35985469777,
+            "signed": -285051.8961142267
+          },
+          "p0_t_error": {
+            "initial": -1.0574676950877906e-19,
+            "last": 1.8611563782443123e-19,
+            "maximum": 3.4253218293575855e-19,
+            "minimum": -4.446922973085077e-19,
+            "negative": -7.788235752692404e-26,
+            "positive": 5.905435400430271e-26,
+            "signed": -1.882800352262134e-26
+          },
+          "p_hat": {
+            "initial": 138499.51670423936,
+            "last": 125576.57739202047,
+            "maximum": 138499.51670423936,
+            "minimum": 125576.57739202047,
+            "negative": 0,
+            "positive": 0.12705450325368164,
+            "signed": 0.12705450325368164
+          },
+          "pw_t_error": {
+            "initial": 6.332100676317929e-19,
+            "last": 3.4200543432168478e-18,
+            "maximum": 1.0233534431371236e-17,
+            "minimum": -9.76374878300032e-18,
+            "negative": -2.6557123968185382e-24,
+            "positive": 2.7520511157159765e-24,
+            "signed": 9.633871889743803e-26
+          },
+          "shifted_identity_residual": {
+            "initial": 0.01289224624633789,
+            "last": 0.04492759704589844,
+            "maximum": 0.04925251007080078,
+            "minimum": -0.052051544189453125,
+            "negative": -1.4744321294498744e-8,
+            "positive": 1.5267541016713757e-8,
+            "signed": 5.232197222150124e-10
+          },
+          "y": {
+            "initial": 94769.74827364144,
+            "last": 86344.64970223619,
+            "maximum": 94769.74827364144,
+            "minimum": 86344.64970223619,
+            "negative": 0,
+            "positive": 0.08719230147781024,
+            "signed": 0.08719230147781024
+          },
+          "z": {
+            "initial": 233269.2649778808,
+            "last": 211921.22709425667,
+            "maximum": 233269.2649778808,
+            "minimum": 211921.22709425667,
+            "negative": 0,
+            "positive": 0.21424680473149188,
+            "signed": 0.21424680473149188
+          },
+          "z_B_return": {
+            "initial": 226676412.28395483,
+            "last": -123807481.10877824,
+            "maximum": 226676412.28395483,
+            "minimum": -123807481.10877824,
+            "negative": -23.958296678682586,
+            "positive": 64.58703823731491,
+            "signed": 40.628741558632335
+          },
+          "z_F1": {
+            "initial": 284237.30614247685,
+            "last": 259040.69636083968,
+            "maximum": 284237.30614247685,
+            "minimum": 259040.69636083968,
+            "negative": 0,
+            "positive": 0.2605935361639945,
+            "signed": 0.2605935361639945
+          },
+          "z_cross": {
+            "initial": 312741529.3259636,
+            "last": -168467066.62078738,
+            "maximum": 312741529.3259636,
+            "minimum": -168467066.62078738,
+            "negative": -32.43296647981476,
+            "positive": 89.26323209685744,
+            "signed": 56.83026561704267
+          },
+          "z_jerk": {
+            "initial": -19075235875.49058,
+            "last": 5498470774.968606,
+            "maximum": 5498470774.968606,
+            "minimum": -19075235875.49058,
+            "negative": -6848.816876029734,
+            "positive": 652.7389263648571,
+            "signed": -6196.0779496648765
+          },
+          "z_s": {
+            "initial": -19235808030.0448,
+            "last": -24006064874.76689,
+            "maximum": -19235808030.0448,
+            "minimum": -24006064874.76689,
+            "negative": -21347.908618220943,
+            "positive": 0,
+            "signed": -21347.908618220943
+          }
+        },
+        "nu": 0.000001566223329800544,
+        "prior_record": null,
+        "recharge": {
+          "first": 553731.7675039382,
+          "last": 223698.65790637737,
+          "min_t": 0.185,
+          "minimum": 44162.84810548344,
+          "observed_sampled_decline_refill": true
+        },
+        "record": {
+          "A_rec_net_quadrature": -285051.8961142267,
+          "A_rec_sampled_telescope": -285088.872011168,
+          "I_b_quadrature": 44943.92769763958,
+          "I_b_sampled_telescope": 44944.23758639282,
+          "L": 0.023144005542424354,
+          "O_sampled": 0,
+          "deficit_quadrature": 285051.9192582323,
+          "deficit_telescope": 285088.89515517355,
+          "net_rhs_minus_reaction": -285051.8961142263,
+          "net_rhs_quadrature": -285051.8961142267,
+          "net_storage_endpoint": -285088.872011168,
+          "positive_log_product_variation": 0.023144005542424354
+        },
+        "scope": "Actual periodic full 3D finite Galerkin trajectory RK4 fixed viscosity and identical frozen finite-mode initial field; full instantaneous NS pressure/material tangent on all native modes at padded diagnostic grids. Native omitted full tangent measured, not a continuum certificate. Sampled product record and positive recovery only. No R3 or infinite-history claim.",
+        "seed": {
+          "A": 1.208745546890901,
+          "B": 2.9695289425571927,
+          "Cp": -0.010664336619839862,
+          "P": 0.0016244234640645672,
+          "U": 1.0067257154335254,
+          "Z": 1.0212337156569697,
+          "delta": 0.0003,
+          "eta": 0.05,
+          "gamma": 0.12,
+          "nu": 0.000001566223329800544,
+          "p0": 6.992196031058437e-7,
+          "pb": 0.0000034971193009804975,
+          "pw": 0.0000014207664523543447
+        }
+      }
+    },
+    "controls": {
+      "N48-half": {
+        "H2_field_relative_max": 6.431928062400309e-13,
+        "H2_field_relative_last": 6.431928062400309e-13,
+        "field_by_time": [
+          0,
+          1.1009658403904649e-14,
+          2.2020082198204847e-14,
+          3.3031174208415734e-14,
+          4.4037029013139696e-14,
+          5.503843649929687e-14,
+          6.603199182809165e-14,
+          7.70182447590252e-14,
+          8.800446859764343e-14,
+          9.898610825230084e-14,
+          1.0997367032392235e-13,
+          1.209578891176165e-13,
+          1.319279939246596e-13,
+          1.42899138317309e-13,
+          1.5385981436778733e-13,
+          1.6481880524087675e-13,
+          1.7576196701984684e-13,
+          1.8669487607988613e-13,
+          1.9762640564724303e-13,
+          2.085444911570733e-13,
+          2.1946037235368407e-13,
+          2.3036390044757915e-13,
+          2.4125177714061753e-13,
+          2.5213100230899176e-13,
+          2.630034357940276e-13,
+          2.738493493525216e-13,
+          2.846917908247257e-13,
+          2.955173564461011e-13,
+          3.0634401571218953e-13,
+          3.1715591728953543e-13,
+          3.2795475624604075e-13,
+          3.3874027442848816e-13,
+          3.4951220269877823e-13,
+          3.602572010305208e-13,
+          3.709897916986604e-13,
+          3.817069938838608e-13,
+          3.924106773610668e-13,
+          4.0309604681657265e-13,
+          4.1376595035918884e-13,
+          4.244095074911582e-13,
+          4.3505375414422454e-13,
+          4.4566238913079077e-13,
+          4.562480754414757e-13,
+          4.668233298802647e-13,
+          4.77375596503972e-13,
+          4.879030227573848e-13,
+          4.984152672834962e-13,
+          5.088978019820224e-13,
+          5.193634900222331e-13,
+          5.298030834293583e-13,
+          5.402336496989307e-13,
+          5.506409404762639e-13,
+          5.610244381938939e-13,
+          5.713803765562676e-13,
+          5.817183166032053e-13,
+          5.920249906320087e-13,
+          6.023078270505094e-13,
+          6.125635996973501e-13,
+          6.228024911054198e-13,
+          6.330098756687799e-13,
+          6.431928062400309e-13
+        ],
+        "scalar_fields": {
+          "chi": {
+            "max_relative": 6.573136406367292e-15,
+            "sign_match_count": 61
+          },
+          "X": {
+            "max_relative": 5.439502994129439e-12,
+            "sign_match_count": 61
+          },
+          "z": {
+            "max_relative": 1.0653293361637604e-14,
+            "sign_match_count": 61
+          },
+          "Splus": {
+            "max_relative": 2.2854500738893245e-13,
+            "sign_match_count": 61
+          },
+          "p_hat": {
+            "max_relative": 1.0927664468909007e-14,
+            "sign_match_count": 61
+          },
+          "y": {
+            "max_relative": 3.6541772651560887e-14,
+            "sign_match_count": 61
+          },
+          "Ibs": {
+            "max_relative": 5.572340921411752e-15,
+            "sign_match_count": 61
+          },
+          "net_shifted": {
+            "max_relative": 5.1713588849614696e-12,
+            "sign_match_count": 61
+          },
+          "R_aug": {
+            "max_relative": 3.95542648397097e-12,
+            "sign_match_count": 61
+          },
+          "D_z": {
+            "max_relative": 6.000536034388999e-15,
+            "sign_match_count": 61
+          },
+          "D_minus": {
+            "max_relative": 0,
+            "sign_match_count": 61
+          },
+          "D_X": {
+            "max_relative": 1.0875845887011673e-11,
+            "sign_match_count": 61
+          }
+        },
+        "record": {
+          "A_rec_net_quadrature": {
+            "primary": -285051.8961590801,
+            "other": -285051.89615912706,
+            "relative": 1.647895803890591e-13
+          },
+          "A_rec_sampled_telescope": {
+            "primary": -285088.87205703807,
+            "other": -285088.87205708434,
+            "relative": 1.6231812238865908e-13
+          },
+          "I_b_quadrature": {
+            "primary": 44943.927697639556,
+            "other": 44943.927697639505,
+            "relative": 1.1332276885528833e-15
+          },
+          "I_b_sampled_telescope": {
+            "primary": 44944.2375863928,
+            "other": 44944.23758639303,
+            "relative": 5.018545160680919e-15
+          },
+          "L": {
+            "primary": 0.023144005542424788,
+            "other": 0.023144005542424354,
+            "relative": 4.3368086899420177e-16
+          },
+          "O_sampled": {
+            "primary": 0,
+            "other": 0,
+            "relative": 0
+          },
+          "deficit_quadrature": {
+            "primary": 285051.91930308565,
+            "other": 285051.9193031326,
+            "relative": 1.6478956700942294e-13
+          },
+          "deficit_telescope": {
+            "primary": 285088.89520104363,
+            "other": 285088.8952010899,
+            "relative": 1.6231810921139548e-13
+          },
+          "net_rhs_minus_reaction": {
+            "primary": -285051.8961585047,
+            "other": -285051.89615855203,
+            "relative": 1.6601478173057661e-13
+          },
+          "net_rhs_quadrature": {
+            "primary": -285051.8961590801,
+            "other": -285051.89615912706,
+            "relative": 1.647895803890591e-13
+          },
+          "net_storage_endpoint": {
+            "primary": -285088.87205703807,
+            "other": -285088.87205708434,
+            "relative": 1.6231812238865908e-13
+          },
+          "positive_log_product_variation": {
+            "primary": 0.023144005542424788,
+            "other": 0.023144005542424354,
+            "relative": 4.3368086899420177e-16
+          }
+        }
+      },
+      "N64-spatial": {
+        "H2_field_relative_max": 3.7394756854696204e-10,
+        "H2_field_relative_last": 3.7394756854696204e-10,
+        "field_by_time": [
+          0,
+          7.932593211710343e-17,
+          1.5555207742431373e-16,
+          3.0380080423392167e-16,
+          5.856703488939827e-16,
+          1.0665939477369353e-15,
+          1.787278834634861e-15,
+          2.7907669315647166e-15,
+          4.116423546618803e-15,
+          5.802612417585458e-15,
+          7.8855113331233e-15,
+          1.0402348181651269e-14,
+          1.3389307729598011e-14,
+          1.6882463914391755e-14,
+          2.091970526428118e-14,
+          2.554262187158259e-14,
+          3.0798512361991686e-14,
+          3.674212560171322e-14,
+          4.3440443712555297e-14,
+          5.097614135515749e-14,
+          5.945416947316984e-14,
+          6.901213966036054e-14,
+          7.983715661089469e-14,
+          9.219529360113974e-14,
+          1.0648119300264986e-13,
+          1.2330069377869882e-13,
+          1.4360214629459425e-13,
+          1.6887041372444877e-13,
+          2.0138449744436311e-13,
+          2.445216207847785e-13,
+          3.0306604338612826e-13,
+          3.834916703180607e-13,
+          4.942406867281918e-13,
+          6.460687935081218e-13,
+          8.525288032529648e-13,
+          1.1306264575408503e-12,
+          1.5016584502328215e-12,
+          1.992213986594374e-12,
+          2.6353597601290448e-12,
+          3.47201118381735e-12,
+          4.552545038679422e-12,
+          5.938651883190365e-12,
+          7.705494530277203e-12,
+          9.944201409753104e-12,
+          1.2764729206519034e-11,
+          1.6299157433735905e-11,
+          2.0705451646084578e-11,
+          2.6171759181992365e-11,
+          3.292128517858869e-11,
+          4.121782793762044e-11,
+          5.13720283245576e-11,
+          6.374840921686443e-11,
+          7.877329596444959e-11,
+          9.694368462647174e-11,
+          1.188371657486127e-10,
+          1.4512298868719938e-10,
+          1.76574381109732e-10,
+          2.140822202250766e-10,
+          2.5867019165780764e-10,
+          3.115115410841573e-10,
+          3.7394756854696204e-10
+        ],
+        "scalar_fields": {
+          "chi": {
+            "max_relative": 1.375457451778547e-15,
+            "sign_match_count": 61
+          },
+          "X": {
+            "max_relative": 6.76181147986642e-9,
+            "sign_match_count": 61
+          },
+          "z": {
+            "max_relative": 8.074142008439723e-12,
+            "sign_match_count": 61
+          },
+          "Splus": {
+            "max_relative": 2.61314867385242e-10,
+            "sign_match_count": 61
+          },
+          "p_hat": {
+            "max_relative": 1.0148077183684516e-14,
+            "sign_match_count": 61
+          },
+          "y": {
+            "max_relative": 1.9876495364001206e-11,
+            "sign_match_count": 61
+          },
+          "Ibs": {
+            "max_relative": 1.5636486398557037e-15,
+            "sign_match_count": 61
+          },
+          "net_shifted": {
+            "max_relative": 3.0324824471906967e-9,
+            "sign_match_count": 61
+          },
+          "R_aug": {
+            "max_relative": 3.566771696771106e-9,
+            "sign_match_count": 61
+          },
+          "D_z": {
+            "max_relative": 8.073205391887403e-12,
+            "sign_match_count": 61
+          },
+          "D_minus": {
+            "max_relative": 0,
+            "sign_match_count": 61
+          },
+          "D_X": {
+            "max_relative": 3.977514816239588e-7,
+            "sign_match_count": 61
+          }
+        },
+        "record": {
+          "A_rec_net_quadrature": {
+            "primary": -285051.8961590801,
+            "other": -285051.8961142267,
+            "relative": 1.5735158724698902e-10
+          },
+          "A_rec_sampled_telescope": {
+            "primary": -285088.87205703807,
+            "other": -285088.872011168,
+            "relative": 1.6089748151374145e-10
+          },
+          "I_b_quadrature": {
+            "primary": 44943.927697639556,
+            "other": 44943.92769763958,
+            "relative": 4.856690093798069e-16
+          },
+          "I_b_sampled_telescope": {
+            "primary": 44944.2375863928,
+            "other": 44944.23758639282,
+            "relative": 3.23777107140706e-16
+          },
+          "L": {
+            "primary": 0.023144005542424788,
+            "other": 0.023144005542424354,
+            "relative": 4.3368086899420177e-16
+          },
+          "O_sampled": {
+            "primary": 0,
+            "other": 0,
+            "relative": 0
+          },
+          "deficit_quadrature": {
+            "primary": 285051.91930308565,
+            "other": 285051.9192582323,
+            "relative": 1.5735157447126025e-10
+          },
+          "deficit_telescope": {
+            "primary": 285088.89520104363,
+            "other": 285088.89515517355,
+            "relative": 1.6089746845180788e-10
+          },
+          "net_rhs_minus_reaction": {
+            "primary": -285051.8961585047,
+            "other": -285051.8961142263,
+            "relative": 1.5533449743926863e-10
+          },
+          "net_rhs_quadrature": {
+            "primary": -285051.8961590801,
+            "other": -285051.8961142267,
+            "relative": 1.5735158724698902e-10
+          },
+          "net_storage_endpoint": {
+            "primary": -285088.87205703807,
+            "other": -285088.872011168,
+            "relative": 1.6089748151374145e-10
+          },
+          "positive_log_product_variation": {
+            "primary": 0.023144005542424788,
+            "other": 0.023144005542424354,
+            "relative": 4.3368086899420177e-16
+          }
+        }
+      }
+    },
+    "strict_H2_numeric_gate": {
+      "temporal": true,
+      "spatial": true
+    }
+  }
+}
