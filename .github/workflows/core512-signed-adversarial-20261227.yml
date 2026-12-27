@@ -1,0 +1,55 @@
+name: CORE512 frozen signed mutation screen
+on:
+  push:
+    branches: [research/core512-signed-adversarial-20261227]
+    paths:
+      - '.github/workflows/core512-signed-adversarial-20261227.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    strategy:
+      fail-fast: false
+      matrix:
+        family: [0,1,2,3,4,5,6,7]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy
+      - name: Frozen exact manifest and actual direct audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          P=research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment10
+          python - "$P" <<'PY'
+          import json,hashlib,sys
+          from pathlib import Path
+          P=Path(sys.argv[1]); idx=json.loads((P/'core512_index.json').read_text())
+          def h(x):return hashlib.sha256(json.dumps(x,separators=(',',':'),ensure_ascii=False).encode()).hexdigest()
+          assert idx['panel_sha']=='862f3c9430e11e37340198fc42b417ce8900cc56dc0bd1cf02e8b3323bf3aa69'
+          seen=set();ss=[]
+          for sh in idx['shards']:
+            d=json.loads((P/sh['file']).read_text());assert len(d['fields'])==64
+            for f in d['fields']:
+              assert h(f['exact_modes'])==f['field_sha'] and f['field_sha'] not in seen;seen.add(f['field_sha'])
+            assert h([[f['id'],f['field_sha']] for f in d['fields']])==sh['sha']==d['sha']
+            ss.append([d['family'],d['sha']])
+          assert len(seen)==512 and h(ss)==idx['panel_sha']
+          print('CORE512_MANIFEST_LOCK',idx['panel_sha'],len(seen),flush=True)
+          PY
+          python "$P/core512_direct_mutation_audit.py" "$P/core512_f${{ matrix.family }}.json" "result-f${{ matrix.family }}.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: CORE512-direct-mutation-f${{ matrix.family }}
+          path: result-f${{ matrix.family }}.json
+          if-no-files-found: warn
