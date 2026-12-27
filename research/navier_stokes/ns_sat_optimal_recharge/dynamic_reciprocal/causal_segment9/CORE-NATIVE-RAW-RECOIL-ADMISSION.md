@@ -1,0 +1,1 @@
+Artifact-only actual full fields from accepted .60 Euler and ν0 NS and C12 .05, N48/N64 controls at identical times, no PDE or initial resets. Raw p, x=K/B_e, signed R_geom, Qgeom, z_e, exact combined viscous source, compression/expansion mask contributions. Keep all signs, endpoint trapezoid gap, no new dissipation. One extra active runner maximum.
