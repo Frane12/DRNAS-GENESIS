@@ -1,0 +1,29 @@
+name: P4 centered stretching signed threshold first segment exact interval diagnostic affine center
+on:
+  push:
+    branches: [research/ns-highorder-h1-exact-20261225]
+    paths: ['.github/workflows/ns-p4-centered-stretching-threshold-first-segment-affine.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17953303677/zip" -o state.zip
+          echo "84d4bc589e7b365f241eb7f225264fb88d27d64b226042005f818eaba2b67bcb  state.zip" | sha256sum -c -
+          unzip -q state.zip -d state
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17972587108/zip" -o audit.zip
+          echo "889927bf55cbf10ca1c2d089f0dd7794e89fa7503ed3519de4ef8b8fe52716c7  audit.zip" | sha256sum -c -
+          unzip -q audit.zip -d audit
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/p4_centered_stretching_first_segment_2177_affine.py "$(find state -name '*.checkpoint.json' -print -quit)" "$(find audit -name 'p4_interval_chain_2177.json' -print -quit)" "$(find audit -name 'p4_dynamic_h23_affine_2177.json' -print -quit)" p4_centered_stretching_first_segment_2177.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p4-centered-stretching-first-segment-2177-affine
+          path: p4_centered_stretching_first_segment_2177.json
