@@ -1,0 +1,29 @@
+name: P4 first100 artifact-only pressure covariance oscillator
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/P4-FIRST100-PRESSURE-COVARIANCE-ARTIFACT-ADMISSION.md']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          python -m pip install numpy
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17987695460/zip" -o alpha.zip
+          echo "0693ee4d8d6fd5f519d1d3a7fc56c3df983ffe040dbba53341d7127c0698b83a  alpha.zip" | sha256sum -c -
+          unzip -q alpha.zip -d alpha
+          python -m py_compile research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/P4_first100_center_pressure_oscillator_artifact_reduce.py
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/P4_first100_center_pressure_oscillator_artifact_reduce.py "$(find alpha -name 'p4_center_alpha_bridge.json' -print -quit)" p4_center_pressure_covariance_artifact.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p4-center-pressure-covariance-artifact
+          path: p4_center_pressure_covariance_artifact.json
