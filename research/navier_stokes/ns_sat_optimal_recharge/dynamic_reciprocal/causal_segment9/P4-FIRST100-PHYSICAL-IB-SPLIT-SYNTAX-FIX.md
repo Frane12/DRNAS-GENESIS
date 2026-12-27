@@ -1,0 +1,2 @@
+# Syntax-only correction
+Run52132837175 stopped at py_compile because the inserted trace-factor comment swallowed the dict separator; no mathematical computation occurred. Fixed comma in commit4b8460dd...; corrected 2/3 conservative pressure isotropic bound remains. Same source checkout and actual artifact/coeff hashes. No simulation replay or error reset; only lightweight physical exact coefficient evaluation.
