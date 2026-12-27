@@ -86,7 +86,7 @@ For h=(e−λ)_+ the product ledger ∫h p_st has the analogous exact weak formu
 
 ## Existing weighted coarea budget (one ownership only)
 
-Optimize 2C_P Z^(3/4)A^(3/4)−νA ≥? its upper maximum is (27 C_P⁴/16)ν^-3Z³. Hence
+Maximizing 2C_P Z^(3/4)A^(3/4)−νA over A≥0 gives (27 C_P⁴/16)ν^-3Z³. Hence
  Z'+νA≤(27 C_P⁴/16)ν^-3Z³.
 Divide by running M² and use Z³/M²≤Z and exact
  −Z'/M²=−(Z/M²)'−2ZM'/M³.
