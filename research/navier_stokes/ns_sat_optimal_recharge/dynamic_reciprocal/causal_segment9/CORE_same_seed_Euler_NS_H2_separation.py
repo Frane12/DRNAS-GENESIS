@@ -43,7 +43,7 @@ for level in levels:
  for a in (.001,.01):
   idx=next((i for i,r in enumerate(rows) if r['H2_relative_primary']>=a and r['H2_relative_high']>=a and min(r['H2_relative_primary'],r['H2_relative_high'])>r['empirical_combined']),None)
   events[str(a)]=dict(first_sample=None,bracket=None,right_censored=times[-1]) if idx is None else dict(first_sample=rows[idx]['t'],bracket=[rows[max(0,idx-1)]['t'],rows[idx]['t']],right_censored=None)
- result[level]=dict(nu=nu,events=events,max_primary=max(r['H2_relative_primary'] for r in rows),max_high=max(r['H2_relative_high'] for r in rows),last=rows[-1],rows=rows)
+ result[level]=dict(nu=nu,events=events,max_primary=max(r['H2_relative_primary'] for r in rows),max_high=max(r['H2_relative_high'] for r in rows),last=rows[-1],shared_t030=next((r for r in rows if abs(r['t']-.3)<1e-12),None),rows=rows)
 report=dict(scope='Same actual frozen initial field, numerical physical Euler-versus-NS H2 sampled separation. 1% primary, .1% secondary; separation on both native and refined grids above combined observed control discrepancy. Not rigorous continuum uncertainty, threshold crossing only brackets; no assumed time model.',results=result)
 json.dump(report,open(out,'w'),sort_keys=True)
 print('EULER_NS_SEPARATION',json.dumps({k:{z:v for z,v in r.items() if z!='rows'} for k,r in result.items()}),flush=True)
