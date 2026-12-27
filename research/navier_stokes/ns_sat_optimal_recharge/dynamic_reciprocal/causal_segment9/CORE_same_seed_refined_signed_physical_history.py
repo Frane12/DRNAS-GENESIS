@@ -82,30 +82,61 @@ def physical(uh,N,K,t,nu,jet=True):
  d=dict(t=t,U=U,Uprime=Up,Z=Z,Zprime=Zp,A=A,A_prime=At,P=stretch,Pprime=stretch_t,k=k,B=B,Bprime=Bp,Bprime_error=Berr,K=Kphys,Kprime=Kt,Kprime_error=Cperr,Kprime_terms=None,Cp=Cp,Cpprime=Cpt,Cpprime_terms=parts,Cpprime_identity_error=Cperr,Db=Db,Dbprime=Dbt,I=I,Iprime=It,physical_viscous_stock=stock,physical_viscous_stock_prime=stockt,B_prod=U*Z,p0=p0,pw=pw,pb=pb,vorticity_q2=q2global,native_omitted_N_H2_relative=omitted,diag_grid=Nd,pressure_jerk={'p0_t':p0t,'pw_t':pwt,'p0_t_error':None,'pw_t_error':None},**signed_geo)
  return d
 def main():
- a=argparse.ArgumentParser();a.add_argument('--nu',type=float,required=True);a.add_argument('--seed',required=True);a.add_argument('--N',type=int,required=True);a.add_argument('--dt',type=float,required=True);a.add_argument('--T',type=float,required=True);a.add_argument('--out',required=True);a.add_argument('--prior');a.add_argument('--sample-step',type=float,default=.01);a=a.parse_args()
- seed=json.load(open(a.seed));assert canonical(seed['modes'])==seed['field_sha'];N=a.N;dt=a.dt;T=a.T;nu=a.nu;assert nu>=0;K=(N-1)//3;ks,q=mesh(N);mask=(abs(ks[0])<=K)&(abs(ks[1])<=K)&(abs(ks[2])<=K);out=Path(a.out);out.mkdir(parents=True,exist_ok=True);fields=out/'fields';fields.mkdir(exist_ok=True)
+ a=argparse.ArgumentParser();a.add_argument('--viscosity-jets',action='store_true');a.add_argument('--nu',type=float,required=True);a.add_argument('--seed',required=True);a.add_argument('--N',type=int,required=True);a.add_argument('--dt',type=float,required=True);a.add_argument('--T',type=float,required=True);a.add_argument('--out',required=True);a.add_argument('--prior');a.add_argument('--sample-step',type=float,default=.01);a=a.parse_args()
+ seed=json.load(open(a.seed));assert canonical(seed['modes'])==seed['field_sha'];N=a.N;dt=a.dt;T=a.T;nu=a.nu;assert nu>=0 and (not a.viscosity_jets or nu==0);jets=a.viscosity_jets;K=(N-1)//3;ks,q=mesh(N);mask=(abs(ks[0])<=K)&(abs(ks[1])<=K)&(abs(ks[2])<=K);out=Path(a.out);out.mkdir(parents=True,exist_ok=True);fields=out/'fields';fields.mkdir(exist_ok=True)
  def rhs(v):
   n=project(ft(cross(real(v),real(curl(v,ks)))),ks,q);n[:,~mask]=0.;return n-nu*q*v
+ def jet_rhs(v,aa,bb):
+  # Rotational form exact derivative of fully projected advective nonlinearity.
+  x,y,z=real(v),real(aa),real(bb);wv,wa,wb=real(curl(v,ks)),real(curl(aa,ks)),real(curl(bb,ks))
+  n=project(ft(cross(x,wv)),ks,q)
+  na=project(ft(cross(y,wv)+cross(x,wa)),ks,q)-q*v
+  nb=project(ft(cross(z,wv)+cross(x,wb)+2*cross(y,wa)),ks,q)-2*q*aa
+  for a in (n,na,nb):a[:,~mask]=0.
+  return (n,na,nb)
  rows=[];dense=[];T0=0.;base=0
  if a.prior:
-  old=json.load(open(a.prior));assert old['N']==N and old['dt']==dt and old['field_sha']==seed['field_sha'] and old['nu']==nu;T0=old['T'];base=round(T0/dt);rows=old['rows'];dense=old['dense'];f=fields/rows[-1]['field_file']
+  old=json.load(open(a.prior));assert old['N']==N and old['dt']==dt and old['field_sha']==seed['field_sha'] and old['nu']==nu and old.get('viscosity_jets',False)==jets;T0=old['T'];base=round(T0/dt);rows=old['rows'];dense=old['dense'];f=fields/rows[-1]['field_file']
   with open(f,'rb') as h:assert hashlib.file_digest(h,'sha256').hexdigest()==rows[-1]['field_sha']
-  with np.load(f) as z:uh=z['uh'];assert abs(float(z['t'])-T0)<1e-13
+  with np.load(f) as z:
+   uh=z['uh'];assert abs(float(z['t'])-T0)<1e-13
+   if jets:ja,jb=z['a_hat'],z['b_hat']
   print('REFINED_OWN_ANCHOR_VERIFIED',N,dt,T0,rows[-1]['field_sha'],flush=True)
- else:uh=embed(seed['modes'],N)
+ else:
+  uh=embed(seed['modes'],N)
+  if jets:ja=np.zeros_like(uh);jb=np.zeros_like(uh)
  n=round((T-T0)/dt);stride=round(a.sample_step/dt);assert n%stride==0 and abs(n*dt-(T-T0))<1e-12
  for i in range(n+1):
-  t=T0+i*dt;k1=rhs(uh);mm=np.sum(abs(uh)**2,axis=0);U=float(np.sum(mm));Z=float(np.sum(q*mm));AA=float(np.sum(q*q*mm));stretch=float(np.real(np.sum(q*np.conj(uh)*k1)))+nu*AA
+  t=T0+i*dt
+  if jets:kjet1=jet_rhs(uh,ja,jb);k1=kjet1[0]
+  else:k1=rhs(uh)
+  mm=np.sum(abs(uh)**2,axis=0);U=float(np.sum(mm));Z=float(np.sum(q*mm));AA=float(np.sum(q*q*mm));stretch=float(np.real(np.sum(q*np.conj(uh)*k1)))+nu*AA
   cfl=dt*float(np.max(np.sqrt(np.sum(real(uh)**2,axis=0))))*N/(2*np.pi);tail=float(np.sum((q*q*mm)[(abs(ks[0])>=K-1)|(abs(ks[1])>=K-1)|(abs(ks[2])>=K-1)])/max(AA,1e-300))
   if i>0 or not a.prior:dense.append(dict(t=t,U=U,Z=Z,A=AA,P=stretch,H2_edge=tail,cfl=cfl))
   if i%stride==0 and (i>0 or not a.prior):
    r=physical(uh,N,K,t,nu);assert max(abs(r['U']-U),abs(r['Z']-Z),abs(r['A']-AA),abs(r['P']-stretch))<1e-7*max(AA,1.)
-   path=fields/f'state_{base+i:06d}.npz';np.savez_compressed(path,uh=uh,t=t,N=N,dt=dt)
+   path=fields/f'state_{base+i:06d}.npz'
+   if jets:
+    def H2(x):return float(np.sqrt(np.sum(q*q*np.sum(abs(x)**2,axis=0))))
+    vn=H2(uh);refnu=seed['chosen']['nu'];forecast={}
+    for lev,nv in [('quarter',refnu/4),('nu0',refnu),('quadruple',4*refnu)]:
+     forecast[lev]=dict(nu=nv,relative_first=nv*H2(ja)/vn,relative_second=H2(nv*ja+.5*nv*nv*jb)/vn)
+    r['viscosity_tangent']=dict(a_H2=H2(ja),b_H2=H2(jb),v_H2=vn,forecast=forecast)
+    np.savez_compressed(path,uh=uh,a_hat=ja,b_hat=jb,t=t,N=N,dt=dt)
+   else:np.savez_compressed(path,uh=uh,t=t,N=N,dt=dt)
    with open(path,'rb') as f:r['field_sha']=hashlib.file_digest(f,'sha256').hexdigest()
    r['field_file']=path.name;rows.append(r);print('REFINED_VISCOUS_EULER_ACTUAL_SAMPLE',N,dt,t,r['U'],r['P'],r['K'],r['Kprime'],r['pw'],r['Kprime_error'],flush=True)
   if i==n:break
-  k2=rhs(uh+dt*k1/2);k3=rhs(uh+dt*k2/2);k4=rhs(uh+dt*k3)
-  uh=project(uh+dt*(k1+2*k2+2*k3+k4)/6,ks,q);uh[:,~mask]=0.;assert cfl<.2 and np.isfinite(uh).all()
+  if jets:
+   state=(uh,ja,jb);kjet2=jet_rhs(*(v+dt*k/2 for v,k in zip(state,kjet1)));kjet3=jet_rhs(*(v+dt*k/2 for v,k in zip(state,kjet2)));kjet4=jet_rhs(*(v+dt*k for v,k in zip(state,kjet3)))
+   updates=[project(v+dt*(a+2*b+2*c+d)/6,ks,q) for v,a,b,c,d in zip(state,kjet1,kjet2,kjet3,kjet4)]
+   for v in updates:v[:,~mask]=0.;assert np.isfinite(v).all()
+   uh,ja,jb=updates
+   del state,kjet2,kjet3,kjet4,updates
+  else:
+   k2=rhs(uh+dt*k1/2);k3=rhs(uh+dt*k2/2);k4=rhs(uh+dt*k3)
+   uh=project(uh+dt*(k1+2*k2+2*k3+k4)/6,ks,q);uh[:,~mask]=0.
+  assert cfl<.2 and np.isfinite(uh).all()
  tt=np.array([r['t'] for r in rows]);dtt=np.diff(tt)
  def summ(v):
   v=np.array(v);tr=lambda x:dtt*(x[:-1]+x[1:])/2
@@ -115,7 +146,7 @@ def main():
  for k in ('P_positive','P_negative','pressure_in_positive_stretch','pressure_in_negative_stretch','Cpprime_identity_error'):integ[k]=summ([r[k] for r in rows])
  for k in ('p0_t','pw_t'):integ['pressure_jerk.'+k]=summ([r['pressure_jerk'][k] for r in rows])
  integ['K_endpoint_error']=rows[-1]['K']-rows[0]['K']-integ['Kprime']['signed'];integ['B_endpoint_error']=rows[-1]['B']-rows[0]['B']-integ['Bprime']['signed']
- r=dict(scope='Actual periodic finite Galerkin physical NS/Euler at declared fixed ν, identical frozen initial field and RK4; all K, pressure, B, moments are physical units without any 1/ν or NS activation/energy-clock diagnostic. Full NS/Euler pressure tangent from differentiated Poisson on cubic padded grids; pressure material commutator check not computed at high grids. Native omitted modes measured and raw C_p derivative split independently verified. No continuum Euler/NS regularity claim.',field_sha=seed['field_sha'],nu=nu,N=N,K=K,dt=dt,T=T,T0=T0,rows=rows,dense=dense,integrals=integ,gates=dict(U_relative_max=max(abs(x['U']-dense[0]['U'])/dense[0]['U'] for x in dense), energy_balance_residual=float(dense[-1]['U']-dense[0]['U']+2*nu*np.trapezoid([q['Z'] for q in dense],[q['t'] for q in dense])), periodic_small_Z_gate_sampled=(next((q['t'] for q in dense if q['Z']<=nu*nu/52),None) if nu>0 else None),max_H2_edge=max(x['H2_edge'] for x in dense),max_cfl=max(x['cfl'] for x in dense)))
+ r=dict(scope='Actual periodic finite Galerkin physical NS/Euler at declared fixed ν, identical frozen initial field and RK4; all K, pressure, B, moments are physical units without any 1/ν or NS activation/energy-clock diagnostic. Full NS/Euler pressure tangent from differentiated Poisson on cubic padded grids; pressure material commutator check not computed at high grids. Native omitted modes measured and raw C_p derivative split independently verified. No continuum Euler/NS regularity claim.',field_sha=seed['field_sha'],nu=nu,viscosity_jets=jets,N=N,K=K,dt=dt,T=T,T0=T0,rows=rows,dense=dense,integrals=integ,gates=dict(U_relative_max=max(abs(x['U']-dense[0]['U'])/dense[0]['U'] for x in dense), energy_balance_residual=float(dense[-1]['U']-dense[0]['U']+2*nu*np.trapezoid([q['Z'] for q in dense],[q['t'] for q in dense])), periodic_small_Z_gate_sampled=(next((q['t'] for q in dense if q['Z']<=nu*nu/52),None) if nu>0 else None),max_H2_edge=max(x['H2_edge'] for x in dense),max_cfl=max(x['cfl'] for x in dense)))
  json.dump(r,open(out/'report.json','w'),sort_keys=True)
  print('REFINED_VISCOUS_EULER_ACTUAL_FINAL',json.dumps({k:v for k,v in r.items() if k not in ('dense','rows')}),flush=True)
 if __name__=='__main__':main()
