@@ -1,0 +1,32 @@
+name: P4 actual first100 correlated signed Ib moment source
+on:
+  push:
+    branches: [research/ns-highorder-h1-exact-20261225]
+    paths: ['.github/workflows/ns-p4-Ib-correlated-first100.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17981846686/zip" -o state.zip
+          echo "ecf92a4d76c8001ada8381ade8a1662e4e78b1a2ef88606baf49ca6ad46d6c82  state.zip" | sha256sum -c -
+          unzip -q state.zip -d state
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17982097646/zip" -o audit.zip
+          echo "119fa263db567aa7fb8faf576a14a55322095d26ed0c2e3d383aaea964fed8f2  audit.zip" | sha256sum -c -
+          unzip -q audit.zip -d audit
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17981809842/zip" -o previous.zip
+          echo "2e93341723c6560fc4a65e935b258f0ce148a4a0c52ec93313e60d037f2b3f34  previous.zip" | sha256sum -c -
+          unzip -q previous.zip -d previous
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/p4_Ib_correlated_first100.py "$(find state -name '*.checkpoint.json' -print -quit)" "$(find audit -name 'p4_interval_chain_2213.json' -print -quit)" "$(find audit -name 'p4_dynamic_h23_affine_2213.json' -print -quit)" "$(find audit -name 'p4_Q_A_over_Z5third_2213.json' -print -quit)" "$(find previous -name p4_full_degree4_low_curvature_first100.json -print -quit)" p4_Ib_correlated_first100.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p4-Ib-correlated-first100
+          path: p4_Ib_correlated_first100.json
