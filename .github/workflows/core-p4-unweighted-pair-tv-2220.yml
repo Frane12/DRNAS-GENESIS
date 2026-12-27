@@ -1,0 +1,39 @@
+name: CORE P4 actual compact-prefix unweighted pair TV envelope all2220
+on:
+  push:
+    branches: [research/core-signed-owner-global-20261226]
+    paths: ['.github/workflows/core-p4-unweighted-pair-tv-2220.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch exact native and signed P4 2220 archives, pinned SHA
+        run: |
+          set -euo pipefail
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17984177477/zip" -o state.zip
+          echo "1af876680f64af333bfd8ab7b4ca5c3d807efc04a4b6d71a5a2ef0c58347a79f  state.zip" | sha256sum -c
+          unzip -q state.zip -d state
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17984321587/zip" -o signed.zip
+          echo "bd23746cbe6f130e91507d5002ceff72337ce6c07f7ea98e95acc699eb368ca6  signed.zip" | sha256sum -c
+          unzip -q signed.zip -d signed
+          find state signed -maxdepth 3 -type f | sort
+      - name: Exact cumulative H3/H4 envelopes and all ordered pair TV
+        run: |
+          set -euo pipefail
+          p=$(find state -name '*.checkpoint.json' -print -quit)
+          c=$(find signed -name 'p4_interval_chain_2220.json' -print -quit)
+          d=$(find signed -name 'p4_dynamic_h23_affine_2220.json' -print -quit)
+          test -n "$p" && test -n "$c" && test -n "$d"
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/core_p4_unweighted_pair_tv_2220.py "$p" "$c" "$d" core_p4_unweighted_pair_tv_2220.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: core-p4-unweighted-pair-tv-2220
+          path: core_p4_unweighted_pair_tv_2220.json
