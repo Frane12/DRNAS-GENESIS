@@ -16,7 +16,7 @@ def close(a,b,scale=0.):
 def grid(g,u,row,N,root):
     root.mkdir();shape=(N,)*3;rshape=(N,N,N//2+1);rb=8*N**3;sb=16*math.prod(rshape)
     assert N>4*g.cut and N%2==0
-    assert shutil.disk_usage(root).free>23*rb+2*sb+2*C.GB
+    assert shutil.disk_usage(root).free>25*rb+2*sb+2*C.GB
     kz=N//2+1;k=g.k;flat=np.empty(g.size,np.int64)
     for sl in g.chunks():
         ks=k[:,sl].astype(np.int64);flat[sl]=((ks[0]%N)*N+(ks[1]%N))*kz+ks[2]
@@ -46,6 +46,11 @@ def grid(g,u,row,N,root):
     Z=row["Z"];Y=row["H"];kmean=Y/Z;vol=N**3
     rho=real("rho");st=real("stretch");dis=real("diss");T=real("T");Hn=real("HessianVnorm")
     gv=[real("gradV"+str(i)) for i in range(3)]
+    gtrans=real("gradOmegaTransverse")
+    orientation={name:{key:0. for key in ("grad_total","grad_long","grad_trans","grad_low_unresolved","hess_total","hess_long","hess_trans","hess_low_unresolved","centered_hess_long","centered_hess_trans","centered_hess_low_unresolved")} for name in ("all","rho<eps","eps<=rho<1","1<=rho<4","4<=rho<16","rho>=16","transverse_gradient_majority","nonmajority_resolved_gradient")}
+    def orientation_masks(sl,after=False):
+        rr=rho[sl];active=rr>=EPS;major=active&(2*gtrans[sl]>=dis[sl])&(dis[sl]>0.) if after else np.zeros(rr.shape,dtype=bool)
+        return (True,~active,active&(rr<1.),(rr>=1.)&(rr<4.),(rr>=4.)&(rr<16.),rr>=16.,major,active&~major)
     Jd=[real("tmp"+str(i)) for i in range(3)];temp=real("temp")
     Wcenter=0.;rho_average=0.;Pcheck=0.;cov={k:0. for k in ("q_squared","gradq_S","gradq_mixed","F_mixed","gradomega_A","hessian_omega","F_pressure")}
     # Store only rho, stretching, T and dissipation; all vector derivatives are reused.
@@ -56,7 +61,7 @@ def grid(g,u,row,N,root):
         for i in range(3):
             q=sum(S(i,j)[sl]*w[j][sl] for j in range(3))
             ss+=w[i][sl]*q;tt+=q*q/Z
-        Pcheck+=float(np.sum(ss));dis[sl]=0.;Hn[sl]=0.
+        Pcheck+=float(np.sum(ss));dis[sl]=0.;Hn[sl]=0.;gtrans[sl]=0.
     Wcenter/=vol;rho_average/=vol;Pcheck/=vol;close(rho_average,1.);close(Pcheck,row["P"])
     def center(sl):return np.log(rho[sl]+EPS)-Wcenter
     for sl in slabs():cov["q_squared"]+=float(np.sum(center(sl)*T[sl]))
@@ -66,7 +71,13 @@ def grid(g,u,row,N,root):
         for i in range(3):inv(lambda sl,i=i,d=d:1j*k[d,sl]*om(i,sl),Jd[i])
         for sl in slabs():
             rr=rho[sl];ww=[a[sl] for a in w];dw=[a[sl] for a in Jd]
-            dis[sl]+=sum(a*a for a in dw)
+            total=sum(a*a for a in dw);dis[sl]+=total
+            active=rr>=EPS;norm2=Z*rr;dot=sum(a*b for a,b in zip(ww,dw));cross2=sum((ww[(i+1)%3]*dw[(i+2)%3]-ww[(i+2)%3]*dw[(i+1)%3])**2 for i in range(3))
+            lo=np.divide(dot*dot,norm2,out=np.zeros_like(total),where=active);tr=np.divide(cross2,norm2,out=np.zeros_like(total),where=active);low=np.where(active,0.,total)
+            gtrans[sl]+=tr
+            close(float(np.sum(total)),float(np.sum(lo+tr+low)))
+            for dest,mask in zip(orientation.values(),orientation_masks(sl)[:6]):
+                for key,val in zip(("grad_total","grad_long","grad_trans","grad_low_unresolved"),(total,lo,tr,low)):dest[key]+=float(np.sum(val,where=mask))
             gv[d][sl]=2*sum(a*b for a,b in zip(ww,dw))/Z/(rr+EPS)
             z=sum(dw[i]*S(i,j)[sl]*dw[j] for i in range(3) for j in range(3))
             x=-4*NU*z/Z;T[sl]+=x;cov["gradq_S"]+=float(np.sum(center(sl)*x))
@@ -79,13 +90,18 @@ def grid(g,u,row,N,root):
                 t1=-4*NU*z;t2=-2*NU*z
                 T[sl]+=t1+t2;cb=center(sl)
                 cov["gradq_mixed"]+=float(np.sum(cb*t1));cov["F_mixed"]+=float(np.sum(cb*t2))
-        for a in [dis,T,gv[d]]:drop(a)
+        for a in [dis,T,gv[d],gtrans]:drop(a)
         print("FISHER_FIRST_DIRECTION",d,flush=True)
     # Hessian ω, gradω:(gradω A); reuse pairwise gradient products.
-    hr=real("HessianRhoComponent")
+    # Completed gradient fraction fixes the same instantaneous orientation partition for all Hessian terms.
+    for sl in slabs():
+        active=rho[sl]>=EPS;total=dis[sl];tr=gtrans[sl];lo=np.where(active,total-tr,0.);low=np.where(active,0.,total)
+        for dest,mask in zip(list(orientation.values())[-2:],orientation_masks(sl,True)[-2:]):
+            for key,val in zip(("grad_total","grad_long","grad_trans","grad_low_unresolved"),(total,lo,tr,low)):dest[key]+=float(np.sum(val,where=mask))
+    hr=real("HessianRhoComponent");hextra=real("HessOmegaComponentNorm")
     for d,j in PAIRS:
         count=1 if d==j else 2
-        for sl in slabs():hr[sl]=0.
+        for sl in slabs():hr[sl]=0.;temp[sl]=0.;hextra[sl]=0.
         for i in range(3):
             inv(lambda sl,i=i,d=d:1j*k[d,sl]*om(i,sl),Jd[0])
             if d!=j:inv(lambda sl,i=i,j=j:1j*k[j,sl]*om(i,sl),Jd[1])
@@ -93,15 +109,29 @@ def grid(g,u,row,N,root):
             for sl in slabs():
                 gj=Jd[0][sl] if d==j else Jd[1][sl]
                 prod=Jd[0][sl]*gj;dd=Jd[2][sl]
-                hr[sl]+=2*(prod+w[i][sl]*dd)/Z
+                hr[sl]+=2*(prod+w[i][sl]*dd)/Z;temp[sl]+=w[i][sl]*dd;hextra[sl]+=dd*dd
                 t1=2*NU*count*S(d,j)[sl]*prod/Z;t2=2*NU**2*count*dd*dd/Z
                 T[sl]+=t1+t2;cb=center(sl)
                 cov["gradomega_A"]+=float(np.sum(cb*t1));cov["hessian_omega"]+=float(np.sum(cb*t2))
         for sl in slabs():
             hv=hr[sl]/(rho[sl]+EPS)-gv[d][sl]*gv[j][sl]
             Hn[sl]+=count*hv*hv
+            rr=rho[sl];active=rr>=EPS;norm2=Z*rr;total=count*hextra[sl]
+            lo=np.divide(count*temp[sl]**2,norm2,out=np.zeros_like(total),where=active)
+            # Difference form preserves exact common norm ownership; retain/report any numerical residual.
+            tr=np.where(active,total-lo,0.);low=np.where(active,0.,total)
+            close(float(np.sum(total)),float(np.sum(lo+tr+low)))
+            assert float(np.min(tr))>=-1e-8*max(1.,float(np.max(total)))
+            cfac=2*NU**2/Z*center(sl)
+            for dest,mask in zip(orientation.values(),orientation_masks(sl,True)):
+                for key,val in zip(("hess_total","hess_long","hess_trans","hess_low_unresolved","centered_hess_long","centered_hess_trans","centered_hess_low_unresolved"),(total,lo,tr,low,cfac*lo,cfac*tr,cfac*low)):dest[key]+=float(np.sum(val,where=mask))
         drop(Hn);drop(T)
         print("FISHER_HESSIAN_PAIR",d,j,flush=True)
+    del hr,hextra;gc.collect();os.remove(root/"HessianRhoComponent.bin");os.remove(root/"HessOmegaComponentNorm.bin")
+    for v in orientation.values():
+        for key in v:v[key]/=vol
+        v["transverse_gradient_fraction"]=v["grad_trans"]/v["grad_total"] if v["grad_total"]>0 else None
+        v["transverse_hessian_fraction"]=v["hess_trans"]/v["hess_total"] if v["hess_total"]>0 else None
     # Pressure source exact quadratic support 2K; N>4K avoids aliases.
     for sl in slabs():
         ss=temp[sl];ss[:]=-.5*Z*rho[sl]
@@ -127,7 +157,7 @@ def grid(g,u,row,N,root):
         print("FISHER_PRESSURE_PAIR",i,j,flush=True)
     cov={k:v/vol for k,v in cov.items()}
     keys=("C","I","N","D_Hess","mean_g","gradomega2","centered_T","raw_T","minus4kC","g_squared","strain","hessian_reaction","source","net","positive_net","negative_net","measure")
-    sums={name:{key:0. for key in keys} for name in ("all","rho<1","1<=rho<4","4<=rho<16","rho>=16","positive_stretch","positive_stretch_and_g","positive_stretch_g_and_net","positive_stretch_g_covT_and_net")}
+    sums={name:{key:0. for key in keys} for name in ("all","rho<1","1<=rho<4","4<=rho<16","rho>=16","positive_stretch","positive_stretch_and_g","positive_stretch_g_and_net","positive_stretch_g_covT_and_net","transverse_majority_positive_stretch_g_net","resolved_nonmajority_positive_stretch_g_net")}
     for sl in slabs():
         rr=rho[sl];epsrho=rr+EPS;cb=center(sl)
         gg=(st[sl]-NU*dis[sl])/Z-kmean*rr;Cpoint=cb*gg
@@ -137,7 +167,8 @@ def grid(g,u,row,N,root):
         strain=-NU*epsrho*ss;dr=-NU**2*epsrho*hf;src=ct+kc+g2+strain;net=src+dr
         vals=(Cpoint,epsrho*gg2,epsrho*gg2**2,epsrho*hf,gg,dis[sl],ct,T[sl],kc,g2,strain,dr,src,net,np.maximum(net,0.),np.minimum(net,0.),np.ones(rr.shape))
         pos=st[sl]>0;gp=gg>0;np_=net>0
-        masks=(True,rr<1.,(rr>=1.)&(rr<4.),(rr>=4.)&(rr<16.),rr>=16.,pos,pos&gp,pos&gp&np_,pos&gp&np_&(ct>0))
+        major=(rr>=EPS)&(2*gtrans[sl]>=dis[sl])&(dis[sl]>0.)
+        masks=(True,rr<1.,(rr>=1.)&(rr<4.),(rr>=4.)&(rr<16.),rr>=16.,pos,pos&gp,pos&gp&np_,pos&gp&np_&(ct>0),major&pos&gp&np_,(rr>=EPS)&~major&pos&gp&np_)
         for d,mask in zip(sums.values(),masks):
             for key,x in zip(keys,vals):d[key]+=float(np.sum(x,where=mask))
     for d in sums.values():
@@ -149,10 +180,11 @@ def grid(g,u,row,N,root):
     close(a["centered_T"],math.fsum(cov.values()),sum(map(abs,cov.values())))
     close(a["Jprime"],math.fsum([a["centered_T"],a["minus4kC"],a["g_squared"],a["strain"],a["hessian_reaction"]]))
     for key in keys:close(a[key],sum(sums[b][key] for b in ("rho<1","1<=rho<4","4<=rho<16","rho>=16")),abs(a[key]))
-    out=dict(N=N,epsilon=EPS,Z=Z,Y=Y,k=kmean,B=Wcenter,mean_pressure_source=[mean_pressure.real,mean_pressure.imag],
+    ot=orientation["all"];close(ot["grad_total"],a["gradomega2"]);close(ot["hess_total"],row["B"]);close(ot["hess_total"],ot["hess_long"]+ot["hess_trans"]+ot["hess_low_unresolved"]);close(cov["hessian_omega"],ot["centered_hess_long"]+ot["centered_hess_trans"]+ot["centered_hess_low_unresolved"])
+    out=dict(N=N,epsilon=EPS,orientation_threshold_rho=EPS,orientation=orientation,Z=Z,Y=Y,k=kmean,B=Wcenter,mean_pressure_source=[mean_pressure.real,mean_pressure.imag],
              cov_T_components=cov,partition=sums,global_checks=dict(mean_rho=rho_average,P=Pcheck,A=a["gradomega2"],mean_g=a["mean_g"]),
              scope="N>4K for full quadratic pressure; nonpolynomial log/Fisher numerical quadrature. Partition diagnostics from a common spatial field, not independent budgets or particle paths.")
-    del w,smap,gv,Jd,rho,st,dis,T,Hn,hr,temp,pp,rr,epsrho,cb,gg,Cpoint,gg2,hf,ss,ct,kc,g2,strain,dr,src,net,vals,pos,gp,np_,masks,mask,x
+    del w,smap,gv,Jd,rho,st,dis,T,Hn,temp,pp,gtrans,rr,epsrho,cb,gg,Cpoint,gg2,hf,ss,ct,kc,g2,strain,dr,src,net,vals,pos,gp,np_,masks,mask,x
     gc.collect();shutil.rmtree(root);return out
 def run(args):
     src=Path(args.state);meta=json.loads(src.with_suffix(".json").read_text());row=meta["row"]
