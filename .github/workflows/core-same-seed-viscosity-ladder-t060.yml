@@ -1,0 +1,91 @@
+name: Fixed viscosity ladder sole own-history .30 to .60, same-field Euler separation
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE-SAME-SEED-VISCOSITY-LADDER-T060-ADMISSION.md']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  evolve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - {tag: N48-primary, N: 48, dt: 0.001, level: quarter, nu: 3.91555832450136e-7, id: 17991949962, digest: 'a162c114442cce56056198348debbdf3a83448cb0e7bca878c333b7590dfa3a0', gate: 17994495000, gatedig: 'e3124331214a2d6440d285274d75518dcd8212957e99af0b302a2bfc3726044b'}
+          - {tag: N48-half, N: 48, dt: 0.0005, level: quarter, nu: 3.91555832450136e-7, id: 17992544965, digest: 'b02dc9331ab7dcd5f071be471864b6bf5b87b9306ac9a94687d9df2e2b544dc2', gate: 17994495000, gatedig: 'e3124331214a2d6440d285274d75518dcd8212957e99af0b302a2bfc3726044b'}
+          - {tag: N64-spatial, N: 64, dt: 0.001, level: quarter, nu: 3.91555832450136e-7, id: 17993706003, digest: 'ed6ede0b7b06bc50c7031a8f9a1016efa0541bf7ace65e6f3dbaf921e5cf2312', gate: 17994495000, gatedig: 'e3124331214a2d6440d285274d75518dcd8212957e99af0b302a2bfc3726044b'}
+          - {tag: N48-primary, N: 48, dt: 0.001, level: quadruple, nu: 6.264893319202176e-6, id: 17993635854, digest: '78d21ae18381963dda5b0210d5b390ca81127d9d224ff9bd276c87d547dbd629', gate: 17993663951, gatedig: '18a7893afe588305c4ed42c13a2af9bf9fefcec6dedd1ca23d5af4cf78459682'}
+          - {tag: N48-half, N: 48, dt: 0.0005, level: quadruple, nu: 6.264893319202176e-6, id: 17993760304, digest: 'c886b72f26ce57be0deedb0d40e3257a972a4b84c0a644254f8e7a163c252efe', gate: 17993663951, gatedig: '18a7893afe588305c4ed42c13a2af9bf9fefcec6dedd1ca23d5af4cf78459682'}
+          - {tag: N64-spatial, N: 64, dt: 0.001, level: quadruple, nu: 6.264893319202176e-6, id: 17993319081, digest: '187d4e6b8081ae101f6ca987bfbe2ff932352eb77e21f93369788e397fa025c5', gate: 17993663951, gatedig: '18a7893afe588305c4ed42c13a2af9bf9fefcec6dedd1ca23d5af4cf78459682'}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONPATH: p4_source/research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7
+      PYTHONUNBUFFERED: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/checkout@v4
+        with:
+          ref: a64b4de5ecf1564bc35e76e27209bd7cd79e2e3a
+          path: p4_source
+      - run: |
+          set -euo pipefail
+          python -m pip install numpy==2.3.5 scipy==1.17.0
+          mkdir -p input result gate
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17989863198/zip" -o seed.zip
+          echo "f6993399f3f736e092d8a77d324b6ee6c242968b44395a94fcecd1a89635f694  seed.zip" | sha256sum -c -
+          unzip -q seed.zip -d input
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/${{ matrix.gate }}/zip" -o gate.zip
+          echo "${{ matrix.gatedig }}  gate.zip" | sha256sum -c -
+          unzip -q gate.zip -d gate
+          python -c "import json; d=json.load(open('gate/matched.json')); assert all(d['strict_H2_numeric_gate'].values()) and d['field_sha']=='5becae9a51e833dbce76fad016b9268083172bfd773e873bdac9496a7d0f3972'"
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/${{ matrix.id }}/zip" -o prior.zip
+          echo "${{ matrix.digest }}  prior.zip" | sha256sum -c -
+          unzip -q prior.zip -d result
+          python -m py_compile research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE_same_seed_physical_viscosity_ladder.py
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE_same_seed_physical_viscosity_ladder.py --nu ${{ matrix.nu }} --seed input/seed.json --prior result/report.json --out result --N ${{ matrix.N }} --dt ${{ matrix.dt }} --T .6 --sample-step .01
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: viscosity-ladder-t060-${{ matrix.level }}-${{ matrix.tag }}
+          path: result
+          compression-level: 1
+  matched:
+    needs: evolve
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      matrix:
+        level: [quarter, quadruple]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: viscosity-ladder-t060-${{ matrix.level }}-N48-primary
+          path: parents/N48-primary
+      - uses: actions/download-artifact@v4
+        with:
+          name: viscosity-ladder-t060-${{ matrix.level }}-N48-half
+          path: parents/N48-half
+      - uses: actions/download-artifact@v4
+        with:
+          name: viscosity-ladder-t060-${{ matrix.level }}-N64-spatial
+          path: parents/N64-spatial
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE_same_seed_physical_viscosity_ladder_reduce.py parents matched.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: viscosity-ladder-t060-${{ matrix.level }}-matched
+          path: matched.json
