@@ -1,0 +1,32 @@
+name: Actual normalized J selector N48 first immutable raw audit
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE-NORMALIZED-J-SELECTOR-PREFLIGHT-ADMISSION.md']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install numpy==2.3.5
+      - run: |
+          set -euo pipefail
+          mkdir raw native
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17994999473/zip" -o raw.zip
+          echo "fd87a551bea1035fde26c8243cd4b5599345e8defae1bca80c13842d30fae92a  raw.zip" | sha256sum -c -
+          unzip -q raw.zip -d raw
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17990959543/zip" -o native.zip
+          echo "73cf7f9891997f0b6219d87ccba91a757ad97a97b515206be4f8635ab4cf17e9  native.zip" | sha256sum -c -
+          unzip -q native.zip -d native
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE_actual_normalized_joint_selector_postprocess.py raw/result.json native/report.json normalized.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: normalized-j-selector-N48
+          path: normalized.json
