@@ -1,0 +1,3 @@
+# Stronger identical-state coefficient cubature, no threshold change
+
+Initial actual native order5 run52171371750 all jobs succeeded but quartic net coefficient discrepancy N48/grid96 vs N64/grid128 slightly exceeds strict 1e-6. Preserve archive28a1b3fe4ea397d6c9f6add4ad5674bf72bc4c89. Same exact actual fields only, same recurrence, same Fourier native support, increase N48 cubature128 and N64 cubature160 to isolate quadrature. Existing observed RSS N64/grid128 2.7GB, predicted grid160≈5.3GB, maxparallel1 resource. No post-.60 dynamics until new strict matching and unfiltered full tangent comparison, all forecasts frozen. No threshold waiver, no future branch assumption or rigorous Taylor remainder.
