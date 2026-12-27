@@ -201,7 +201,7 @@ def evalrow(l,h):
  yp=around(ypc,eYp);tnorm=neg(div(sc(sq(yiv),4),ziv));t=inter(tnum,plus(yp,tnorm))
  # Pressure dev multiplier Frobenius <=1, iso <=1/3; shared total bound independently.
  Terms=dict(stretch_q2=around(bound(poly['q2'],l,h),eq2),pressure_total=around(bound(poly['pfull'],l,h),epress),
-    pressure_iso=around(bound(poly['piso'],l,h),2*epress/3) # |trace W_n|<=sqrt(3)|W_n|<2|W_n| for each temporal coefficient,pressure_aniso=around(bound(poly['paniso'],l,h),epress),
+    pressure_iso=around(bound(poly['piso'],l,h),2*epress/3),pressure_aniso=around(bound(poly['paniso'],l,h),epress),
     viscosity_strain=sc(around(bound(poly['sg'],l,h),esg),-2*nu),viscosity_mixed=iv(0),
     minus_nu_Ap_N=sc(around(bound(poly['GA'],l,h),eGA),-2*nu),
     minus_nu_Ap_visc=sc(around(bound(B,l,h),eB),2*nu**2),normalization=tnorm)
