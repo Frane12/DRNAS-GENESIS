@@ -26,7 +26,7 @@ for tag in tags[1:]:
  fields={}
  for k in ('chi','X','z','Splus','p_hat','y','Ibs','net_shifted','R_aug','D_z','D_minus','D_X'):
   x=[q[k] for q in a['rows']];y=[q[k] for q in r['rows']]
-  fields[k]={'max_relative':max(rel(x1,y1) for x1,y1 in zip(x,y)),'sign_match_count':sum(np.sign(x1)==np.sign(y1) for x1,y1 in zip(x,y))}
+  fields[k]={'max_relative':max(rel(x1,y1) for x1,y1 in zip(x,y)),'sign_match_count':int(sum(np.sign(x1)==np.sign(y1) for x1,y1 in zip(x,y)))}
  controls[tag]=dict(H2_field_relative_max=max(allerr),H2_field_relative_last=allerr[-1],field_by_time=allerr,scalar_fields=fields,record={k:dict(primary=a['record'][k],other=r['record'][k],relative=rel(a['record'][k],r['record'][k])) for k in a['record']})
 result=dict(scope='Finite Galerkin numerical convergence only: same frozen initial field, independent dt/2/N, all archived native sample fields verify hashes. Continuum sign/record not certified. Full NS derivative omitted spectral tail retained as diagnostic.',seed=a['seed'],field_sha=a['field_sha'],lanes={tag:{k:v for k,v in r.items() if k not in ('dense','rows')} for tag,(r,f) in d.items()},controls=controls,
  strict_H2_numeric_gate=dict(temporal=controls['N32-half']['H2_field_relative_max']<1e-6,spatial=controls['N48-spatial']['H2_field_relative_max']<1e-3))
