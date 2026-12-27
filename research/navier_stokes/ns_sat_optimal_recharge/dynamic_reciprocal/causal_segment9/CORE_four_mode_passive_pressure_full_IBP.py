@@ -88,7 +88,7 @@ def diagnostic(uh,oh,N,K,t,nu,L):
   IBP_fields=dict(material_Hessian_jerk=F*vj/Be,Hessian_diffusion=F*plap/Be,stretch=F*vp/Be,vorticity_gradient_diffusion=F*pdiff/Be,mixed_Hessian_vorticity_gradient=F*pmix/Be,density_production=2*g*dp/(rr*Be),log_gradient_square=nu*dp*vlog2/Be,log_gradient_cross=-2*nu*np.sum(vlog*grad_dp,axis=0)/Be,mean_Fisher=-nu*P0*np.sum(drho*drho,axis=0)/(rr*Be))
   ibp={k:mean(x) for k,x in IBP_fields.items()};ibp_hi={k:mean((rho>a_density)*x) for k,x in IBP_fields.items()};ibp_lo={k:mean((rho<=a_density)*x) for k,x in IBP_fields.items()}
   # Independent equivalent Jraw= zraw_t + (2k+2x−4de) zraw, needs actual K/B_e from full field.
-  rows[name]=dict(Jraw_IBP=sum(ibp.values()),Jraw_IBP_high_density=sum(ibp_hi.values()),Jraw_IBP_low_density=sum(ibp_lo.values()),IBP_components=ibp,IBP_high_density_components=ibp_hi,IBP_low_density_components=ibp_lo,high_density_source_raw=mean((rho>a_density)*F*v)/Be,low_density_source_raw=mean((rho<=a_density)*F*v)/Be,source_mean=mean(v),source_centered=mean((b-B)*v),z_e_raw=raw,z_e_raw_prime=rawt,material_parts=det,identity_error=err,pressure_Hessian_L2=math.sqrt(trH2),material_Hessian_jerk_L2=math.sqrt(trDtH2),acceleration_jerk_L2=math.sqrt(mean(np.sum(j*j,axis=0))),normalized_z_e=(raw/(2*nu*nu*c*c) if nu else None),normalized_z_e_prime=((rawt-2*raw*ct/c)/(2*nu*nu*c*c) if nu else None))
+  rows[name]=dict(source_mean_prime=mean(vt),source_centered_prime=mean((bt-mean((b+rho/rr)*rhot))*v+(b-B)*vt),Jraw_IBP=sum(ibp.values()),Jraw_IBP_high_density=sum(ibp_hi.values()),Jraw_IBP_low_density=sum(ibp_lo.values()),IBP_components=ibp,IBP_high_density_components=ibp_hi,IBP_low_density_components=ibp_lo,high_density_source_raw=mean((rho>a_density)*F*v)/Be,low_density_source_raw=mean((rho<=a_density)*F*v)/Be,source_mean=mean(v),source_centered=mean((b-B)*v),z_e_raw=raw,z_e_raw_prime=rawt,material_parts=det,identity_error=err,pressure_Hessian_L2=math.sqrt(trH2),material_Hessian_jerk_L2=math.sqrt(trDtH2),acceleration_jerk_L2=math.sqrt(mean(np.sum(j*j,axis=0))),normalized_z_e=(raw/(2*nu*nu*c*c) if nu else None),normalized_z_e_prime=((rawt-2*raw*ct/c)/(2*nu*nu*c*c) if nu else None))
  for k in ('source_mean','source_centered','z_e_raw','z_e_raw_prime'):
   err=sum(rows[n][k] for n in ('oo','or','rr'))-rows['total'][k];assert abs(err)<5e-8*max(1.,abs(rows['total'][k])),(k,err)
  for k in ('source_mean','source_centered','z_e_raw','z_e_raw_prime'):
@@ -102,7 +102,31 @@ def diagnostic(uh,oh,N,K,t,nu,L):
  for key in ('Jraw_IBP','Jraw_IBP_high_density','Jraw_IBP_low_density'):
   assert abs(sum(rows[n][key] for n in ('oo','or','rr'))-rows['total'][key])<5e-8*max(1.,abs(rows['total'][key]))
   assert abs(rows['rr_high_output'][key]+rows['rr_low_output'][key]-rows['rr'][key])<5e-8*max(1.,abs(rows['rr'][key]))
- norms.update(p=p,x=x,Db=Db,IF=IF,Kphys=Kphys,Qgeom=(p+x)**2+x*x,product_log_rate=Ut/U0+Zt/Z)
+ # Actual same-field source and normalized activation ledger, raw quantities retained at Euler.
+ Gt=G0t+G1t;qt=np.einsum('ij...,j...->i...',.5*(Gt+np.swapaxes(Gt,0,1)),w)+np.einsum('ij...,j...->i...',.5*(G+np.swapaxes(G,0,1)),wt)
+ stretch=np.sum(w*qw,axis=0);stretch_t=np.sum(wt*qw+w*qt,axis=0);P=mean(stretch);Pp=mean(stretch_t);pp=Pp/Z-p*Zt/Z
+ jp=stretch_t/Z-stretch*Zt/Z**2
+ Bp=mean((b+rho/rr)*rhot);Cpt=mean((bt-Bp)*stretch/Z+(b-B)*jp)
+ At=0.;gradw2t=np.zeros_like(rho);drhot=np.zeros_like(drho)
+ for a in range(3):
+  dwt=real(1j*ks[a]*Wt);gradw2t+=2*np.sum(dW[a]*dwt,axis=0)
+  drhot[a]=2*np.sum(wt*dW[a]+w*dwt,axis=0)/Z-drho[a]*Zt/Z
+ At=mean(gradw2t);dft=gradw2t/Z-gradw2*Zt/Z**2;Dbt=mean(bt*gradw2/Z+b*dft)
+ IFt=mean(2*np.sum(drho*drhot,axis=0)/rr-np.sum(drho*drho,axis=0)*rhot/rr**2)
+ mt=At/Z-m*Zt/Z;Kpt=Cpt+nu*(mt*B+m*Bp+Dbt+IFt/2)
+ norms.update(p=p,p_prime=pp,P=P,P_prime=Pp,x=x,x_prime=(Kpt-x*Bet)/Be,Db=Db,IF=IF,Kphys=Kphys,Kphys_prime=Kpt,B=B,Bprime=Bp,Qgeom=(p+x)**2+x*x,product_log_rate=Ut/U0+Zt/Z)
+ if nu:
+  k=Zt/(2*Z);kp=pp-nu*mt;chi=k/(nu*c);chip=(kp-k*ct/c)/(nu*c);X=Kphys/(nu*c*B);Xp=(Kpt-Kphys*(ct/c+Bp/B))/(nu*c*B)
+  P0=rows['total']['source_mean'];PW=rows['total']['source_centered'];zraw=P0+PW/B
+  # zraw_t uses independent z_e derivative with B vs B_e change and separate raw pressure derivatives.
+  P0t=rows['total']['source_mean_prime'];PWt=rows['total']['source_centered_prime']
+  zrawt=P0t+PWt/B-PW*Bp/B**2
+  zz=zraw/(2*nu**2*c**2);zzp=(zrawt-2*zraw*ct/c)/(2*nu**2*c**2)
+  xi=max(chi-1,0)/chi if chi>1 else 0.;xip=chip/chi**2 if chi>1 else 0.
+  H=max(zz,0)+X*X/2;Hp=(zzp if zz>0 else 0)+X*Xp;S=xi*(X+.2*H);St=xip*(X+.2*H)+xi*(Xp+.2*Hp)
+  It=xi*(chip+chi*2*nu*c)
+  norms.update(chi=chi,chi_prime=chip,X=X,Xprime=Xp,activation=xi,activation_prime=xip,z_full=zz,z_full_prime=zzp,entropy_IBP_active_pressure_term=(rows['total']['Jraw_IBP'] if zz>0 else 0.),S_joint=S,S_joint_prime=St,I_b_prime=It,net_joint_prime=It+St)
+ else:norms.update(scope_Euler='Raw physical quantities only; activation and normalized pressure undefined at nu=0')
  # exact energy split uses nonorthogonal signed cross term; not a new energy budget
  assert abs(norms['omega_o2']+norms['omega_r2']+norms['omega_or']-Z)<1e-9*max(1.,Z)
  return dict(t=t,grid=L,nu=nu,norms=norms,pressure=rows)
