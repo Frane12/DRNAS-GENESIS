@@ -87,7 +87,7 @@ Hence H essentially parallel to G1, and its orthogonal Cauchy ratio tends 1. Exp
     ζ→0,
     δ²/[2(K−1)η]→1.
 
-The exact common Gram identity η+(K+χ+δ)²/2=d_H||W_q||², d_H=U/(2ν²Z²), holds for each field (not merely in limit). We do not assert saturation of the separate norm ceiling ||W_q||≤||u⊗ω||.
+The exact common Gram identity η+(K+χ+δ)²/2=d_H||W_q||², d_H=U/(2ν²Z²), holds for each field (not merely in limit). The actual Gram sum tends Cν²/(2θ) because ||W_q||²~s_str²U_h^0 and d_H=U/(2ν²Z²). In contrast the universal upper envelope C_H√(Kr) with r=UZ/ν⁴ grows like k. Therefore the ratio of the actual Gram sum to this universal envelope tends ZERO for this construction, not one. Also the high wave's exact ||u_h⊗ω_h||² is of order k^(S+2)=k^4.46 by its sin² cos² average, and ||W_q||²~k⁴; the projection-norm ceiling is not saturated (ratio→0). Only the first covariance equality δ²/[2(K−1)η]→1 is near-saturated; the second Gram identity itself is exact, but neither a universal norm bound nor its Hölder ceiling is near-saturated. This distinction is essential.
 
 The actual requested scalar drift satisfies the strict limiting formula
 
