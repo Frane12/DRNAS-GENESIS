@@ -53,3 +53,12 @@ on x<0. Hence with r² and the mandatory a_s term,
 This is the original exact storage transfer, not independent damping. It extends a.e. to all history (both sides vanish on y=0 except proper endpoint storage accounted for). An adaptive choice based on the actual signed coefficient g+J merely tracks the derivative of the negative mean storage. Thus no strict cumulative improvement follows from optimizing R_a alone unless its actual paired forcing is bounded on the same history.
 
 Near y=0 use homogeneous inequality η≥ρ y² rather than quotient η/y²; for y>0 the quotient is meaningful but its derivative brings η_s,y_s and the same J and S0. Negative-C can persist; no uniform return or upper y, r or K has been assumed. The residual source contains actual pressure, strain and commutator. Existing finite energy does not directly bound its normalized signed integral. Any further closure must retain that exact joint source and all endpoints, no double spending. GLOBAL REGULARITY — OPEN.
+
+## Ratio dynamics without threshold singularities
+
+For constant ρ≥0 define D_ρ=η−ρy² on all history, continuous and AC. On x<0 substitution of both exact evolution equations gives
+ D_ρ,s+[1+2χ−(1+2ρ)y]D_ρ
+ =2ρ² y³−ρ y²−2ρπy−ζ−(π+y)²/2+S0+2ρ y J.
+On x≥0, D_ρ=η and obeys the prior full centered equation; no division by y at contact. Thus at D_ρ=0 the favorable ratio can be tested using the exact boundary derivative, not an assumed inward sign. For y>0, h=η/y² satisfies
+ h_s=−h+2h² y−2hπ/y−[ζ+(π+y)²/2]/y²+S0/y²+2hJ/y.
+Both the χ factors and linear hy terms cancel exactly. Neither remaining signed forcing nor the boundary condition has a proven uniform sign. The quotient is not used near y=0. This temporal relation does not assume a return to the favorable ratio or replace the cumulative target.
