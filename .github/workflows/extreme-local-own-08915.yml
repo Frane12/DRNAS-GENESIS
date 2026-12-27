@@ -1,0 +1,76 @@
+name: Extreme local refined own-history continuation accepted .08905 to .08915
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/EXTREME-08915-LOCAL-OWN-NATIVE-ADMISSION.md']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  continuation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - {tag: N448-primary, n: 448, dt: 0.00002, step: 5, run: 52142098238, name: extreme-08895-next-N448-spatial, id: 17990575304, digest: 'sha256:9faaa24edac69edf7b9fdf8ab3db1706ee54964dc073c9d44b87687d2d77010d', sha: '9340a08c0df3d5c2d8a2436c499d9316e2631b8207065068739cc6d7e5f4be23'}
+          - {tag: N448-local-half, n: 448, dt: 0.00001, step: 10, run: 52150245247, name: extreme-local-remedy-08905-N448-local-half, id: 17993663598, digest: 'sha256:10f1be6ee04bb8108bdf92b742114268de971ea68b87d81d718654fb27b907b5', sha: '941f33ee49c7d2aa5dc5c3daa0b9f74bcd7185e7310a8c51820c3b8e89137dc7'}
+          - {tag: N512-local-spatial, n: 512, dt: 0.00001, step: 10, run: 52150245247, name: extreme-local-remedy-08905-N512-local-spatial, id: 17995890333, digest: 'sha256:bcbce50f2d43efe989c36d0552c79cfdf27a9c6a473c96dfdb48524953daf60d', sha: '16c4e0aad0cc73c6cdecd3910362e846adf57daf41e370668eecbf381e2a7006'}
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      PYTHONUNBUFFERED: '1'
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 scipy==1.17.0
+      - run: |
+          python - <<'PY'
+          import json,subprocess,os
+          xs=[(${{ matrix.id }},"${{ matrix.name }}","${{ matrix.digest }}",${{ matrix.run }}),(17996126915,"extreme-local-matched-signed-08905","sha256:49d450961011e48d6d21ea0d42a51ff841286ca434b05be6f3391af8a0f9e6da",52159259313)]
+          for i,n,d,r in xs:
+              a=json.loads(subprocess.check_output(["gh","api",f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/artifacts/{i}"]))
+              assert a["id"]==i and a["name"]==n and a["digest"]==d and a["workflow_run"]["id"]==r and not a["expired"]
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 52159259313
+          name: extreme-local-matched-signed-08905
+          github-token: ${{ github.token }}
+          path: gate
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ matrix.run }}
+          name: ${{ matrix.name }}
+          github-token: ${{ github.token }}
+          path: parent
+      - run: |
+          python - <<'PY'
+          import hashlib,json,shutil
+          from pathlib import Path
+          g=json.loads(next(Path("gate").rglob("matched_local_signed_08905.json")).read_text());sha="${{ matrix.sha }}";tag="${{ matrix.tag }}"
+          assert g["ready"] and abs(g["anchor_time"]-.08905)<1e-13 and g["summary"][tag]["terminal_sha"]==sha
+          f=next(Path("parent").rglob(f"state_{int('${{ matrix.step }}'):06d}.npz"));j=f.with_suffix(".json");m=json.loads(j.read_text())
+          with open(f,"rb") as h:d=hashlib.file_digest(h,"sha256").hexdigest()
+          assert d==m["checkpoint_sha256"]==sha and abs(m["row"]["t"]-.08905)<1e-13
+          dest=Path("input");dest.mkdir();shutil.copyfile(f,dest/"anchor.npz");shutil.copyfile(j,dest/"anchor.json");shutil.rmtree("parent")
+          print("LOCAL_ACCEPTED_OWN_ANCHOR_VERIFIED",tag,d,flush=True)
+          PY
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/verify_compact.py
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/compact_continue_band_sidecar.py --anchor input/anchor.npz --anchor-sha ${{ matrix.sha }} --out result --work mapped --n ${{ matrix.n }} --dt ${{ matrix.dt }} --duration .0001 --every ${{ matrix.step }} --diag-every 1 --gate .00005 --cfl .2 --workers 1 --wall-minutes 160
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: extreme-local-08915-${{ matrix.tag }}
+          path: |
+            result/
+            !result/*.tmp
+            !result/*.tmp.npz
+          compression-level: 1
+          retention-days: 30

@@ -40,7 +40,7 @@ def physical(uh,N,K,t,nu,jet=True):
  if nu:
   for i in range(3):
    for j in range(3):pfieldd+=w[i]*w[j]*real(-nu*q*(1j*ks[j]*Uhat[i]))
- vS2=np.sum((Qv-(stretch/Z)*w)**2,axis=0);del Qv
+ vs=Qv-(stretch/Z)*w;vS2=np.sum(vs*vs,axis=0);covariance=np.array([[mean(vs[i]*vs[j])/Z for j in range(3)] for i in range(3)]);cov_eig=np.linalg.eigvalsh(covariance);del vs,Qv
  Z_d=2*mean(np.sum(w*wd,axis=0));P_d=mean(pfieldd)
  # Full signed pressure Hessian and true Eulerian pressure tangent from differentiated Poisson.
  ph=ft(np.einsum('ij...,ji...->...',G,G));ph[mask2]=0.;ph=np.divide(ph,q,out=np.zeros_like(ph),where=q>0)
@@ -87,7 +87,7 @@ def physical(uh,N,K,t,nu,jet=True):
  geom_net=ze+Rgeom-Qgeom+geom_viscous;geom_error=pt+xp-geom_net;Beerror=Beprime-(2*Kphys-4*nu*D)
  assert abs(geom_error)<5e-8*max(1.,abs(geom_net)) and abs(Beerror)<5e-8*max(1.,abs(Beprime)),dict(t=t,N=N,Nd=Nd,geom_error=geom_error,Beerror=Beerror,geom_direct=pt+xp,geom_net=geom_net,pprime=pt,xprime=xp,Rgeom=Rgeom,Qgeom=Qgeom,ze=ze,geom_viscous=geom_viscous,Cpprime_error=Cperr)
  geo=dict(C0=C0,Be=Be,Beprime=Beprime,Beprime_error=Beerror,p=p,pprime=pt,x=x,xprime=xp,p_plus_x=p_x,Qgeom=Qgeom,Qmin=Qmin,Rgeom=Rgeom,Rgeom_weighted=Rgeom_weight,Rgeom_covariance=Rgeom_cov,Vs_over_Z=Vs_over_Z,Rg=Rg,Rg_weighted=Rg_var,Rg_covariance=Rg_cov,de=de,z_e=ze,z_eprime=zet,J_e=Je,RK_viscous=RK_viscous,Vp_nu=Vp_nu,viscous_mean_return=(2*nu*m+4*de)*x,geom_viscous=geom_viscous,geom_net=geom_net,geom_direct=pt+xp,geom_identity_error=geom_error)
- d=dict(t=t,U=U,Uprime=Up,Z=Z,Zprime=Zp,A=A,A_prime=At,P=stretch,Pprime=stretch_t,k=k,B=B,Bprime=Bp,Bprime_error=Berr,K=Kphys,Kprime=Kt,Kprime_error=Cperr,Kprime_terms=None,Cp=Cp,Cpprime=Cpt,Cpprime_terms=parts,Cpprime_identity_error=Cperr,Db=Db,Dbprime=Dbt,I=I,Iprime=It,physical_viscous_stock=stock,physical_viscous_stock_prime=stockt,B_prod=U*Z,p0=p0,pw=pw,pb=pb,vorticity_q2=q2global,native_omitted_N_H2_relative=omitted,diag_grid=Nd,pressure_jerk={'p0_t':p0t,'pw_t':pwt,'p0_t_error':None,'pw_t_error':None},**signed_geo,**geo,density=density)
+ d=dict(t=t,U=U,Uprime=Up,Z=Z,Zprime=Zp,A=A,A_prime=At,P=stretch,Pprime=stretch_t,k=k,B=B,Bprime=Bp,Bprime_error=Berr,K=Kphys,Kprime=Kt,Kprime_error=Cperr,Kprime_terms=None,Cp=Cp,Cpprime=Cpt,Cpprime_terms=parts,Cpprime_identity_error=Cperr,Db=Db,Dbprime=Dbt,I=I,Iprime=It,physical_viscous_stock=stock,physical_viscous_stock_prime=stockt,B_prod=U*Z,p0=p0,pw=pw,pb=pb,vorticity_q2=q2global,native_omitted_N_H2_relative=omitted,diag_grid=Nd,pressure_jerk={'p0_t':p0t,'pw_t':pwt,'p0_t_error':None,'pw_t_error':None},**signed_geo,**geo,density=density,centered_stretching_covariance=covariance.tolist(),centered_stretching_covariance_eigenvalues=cov_eig.tolist(),centered_stretching_rank1_fraction=(float(cov_eig[-1]/np.sum(cov_eig)) if np.sum(cov_eig)>0 else None),C0prime=Bp-Beprime)
  return d
 def main():
  a=argparse.ArgumentParser();a.add_argument('--viscosity-jets',action='store_true');a.add_argument('--nu',type=float,required=True);a.add_argument('--seed',required=True);a.add_argument('--N',type=int,required=True);a.add_argument('--dt',type=float,required=True);a.add_argument('--T',type=float,required=True);a.add_argument('--out',required=True);a.add_argument('--prior');a.add_argument('--sample-step',type=float,default=.01);a=a.parse_args()

@@ -68,11 +68,13 @@ def phys(v,N,L,t,work):
  del ws;gc.collect()
  return dict(scope='Exact-in-form original finite Galerkin projected temporal jet, same native cut; NOT an unfiltered full PDE second derivative. Numerical pad approximates log integrals, compare native independent resolution/time.',t=t,N=N,L=L,U=U,Z=Z,A=A,P=P,B=B,Be=Be,Cp=Cp,K=K,c=c,m=m,chi=chi,X=X,z=z,p0=p0,pw=pw,S=S,Splus=Splus,G1=G1,f=f,F=F,Fprime=Fp,Fshift=Fs,Fshiftprime=Fps,active=active,regular_jet=regular,density=dens)
 def main():
- root=Path(sys.argv[1]);r=json.load(open(root/'report.json'));times=[float(x) for x in sys.argv[3:]];rows=[]
+ root=Path(sys.argv[1]);r=json.load(open(root/'report.json'));args=sys.argv[3:];L=int(1.5*r['N']);
+ if args and args[0].startswith('--grid='):L=int(args.pop(0).split('=')[1])
+ assert L%2==0 and L>4*((r['N']-1)//3) and L>=r['N'];times=[float(x) for x in args];rows=[]
  for t in times:
   prev=next(x for x in r['rows'] if abs(x['t']-t)<1e-12);pth=root/'fields'/prev['field_file'];assert hashfile(pth)==prev['field_sha']
   with np.load(pth) as d:v=d['v']
-  with tempfile.TemporaryDirectory() as work:d=phys(v,r['N'],int(1.5*r['N']),t,work)
+  with tempfile.TemporaryDirectory() as work:d=phys(v,r['N'],L,t,work)
   d['field_sha']=prev['field_sha'];err={k:abs(d[k][0]-prev[k])/max(1.,abs(prev[k])) for k in ('U','Z','A','P','B','Cp','K','chi','X','z','S')};assert max(err.values())<1e-7,(d,err)
   d['original_scalar_checks']=err;rows.append(d);print('SEED20261693_NATIVE_SOURCE_JET2',json.dumps(d),flush=True);gc.collect()
  json.dump(dict(seed=20261693,N=r['N'],nu=r['nu'],T=r['T'],rows=rows),open(sys.argv[2],'w'),sort_keys=True)

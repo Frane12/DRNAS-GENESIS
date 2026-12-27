@@ -1,0 +1,111 @@
+name: CORE C12 sole own .15 to .30 continuation and frozen prospective verdict
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE-C12-T030-ADMISSION.md']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  evolve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - {tag: N48-primary, N: 48, dt: 0.001, id: 17994018433, digest: '8065c5a12a0ec5f5deca3d67bc1ae57e9500a3b5fb5a9418ff553f5085491c27'}
+          - {tag: N48-half, N: 48, dt: 0.0005, id: 17994617918, digest: 'd2430399530f6bbfa12ba4600f72bb88651eaa353c2bb836fafb9d1d86df85af'}
+          - {tag: N64-spatial, N: 64, dt: 0.001, id: 17995950852, digest: '5c04d236a1c9e04bb2de5d2735b63695baf6a7535182052932116bcb97222784'}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONPATH: p4_source/research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7
+      PYTHONUNBUFFERED: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/checkout@v4
+        with:
+          ref: a64b4de5ecf1564bc35e76e27209bd7cd79e2e3a
+          path: p4_source
+      - run: |
+          set -euo pipefail
+          python -m pip install numpy==2.3.5 scipy==1.17.0
+          mkdir -p result input gate
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17993416637/zip" -o seed.zip
+          echo "1fa3fcba21a790bb96761c90e083447629d3440bc4563b9eec694d43a2137ca4  seed.zip" | sha256sum -c -
+          unzip -q seed.zip -d input
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17994754307/zip" -o gate.zip
+          echo "0ff3de5f510147dc82d1a31fee47f93560f6f6a233d0b42288bc74bcc3217334  gate.zip" | sha256sum -c -
+          unzip -q gate.zip -d gate
+          python -c "import json; d=json.load(open('gate/matched.json')); assert all(d['strict_H2_numeric_gate'].values()) and d['field_sha']=='01999ff7bb6a215c032b50170a39c412b679b0fb715f183c55061d5bf16e38cd'"
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/${{ matrix.id }}/zip" -o prior.zip
+          echo "${{ matrix.digest }}  prior.zip" | sha256sum -c -
+          unzip -q prior.zip -d result
+          python -m py_compile research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE_adverse_pressure_actual_3D_stress.py
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE_adverse_pressure_actual_3D_stress.py evolve --seed input/seed.json --prior result/report.json --out result/report.json --fields result/fields --N ${{ matrix.N }} --dt ${{ matrix.dt }} --T .30 --sample-step .005
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: core-c12-t030-${{ matrix.tag }}
+          path: result
+          compression-level: 1
+  matched:
+    needs: evolve
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 scipy==1.17.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: core-c12-t030-N48-primary
+          path: parents/N48-primary
+      - uses: actions/download-artifact@v4
+        with:
+          name: core-c12-t030-N48-half
+          path: parents/N48-half
+      - uses: actions/download-artifact@v4
+        with:
+          name: core-c12-t030-N64-spatial
+          path: parents/N64-spatial
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE_adverse_pressure_actual_3D_stress_refined_reduce.py parents matched.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: core-c12-t030-matched-full-signed
+          path: matched.json
+  forecast_verdict:
+    needs: matched
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: core-c12-t030-matched-full-signed
+          path: gate
+      - uses: actions/download-artifact@v4
+        with:
+          name: core-c12-t030-N64-spatial
+          path: actual
+      - run: |
+          set -euo pipefail
+          python -c "import json; d=json.load(open('gate/matched.json')); assert all(d['strict_H2_numeric_gate'].values())"
+          git show cce9b77dbd10cabe79829247ce147b691f539890:research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE_C12_T015_FROZEN_FULL_PDE_TIME_FORECAST.json > frozen.json
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE_C12_frozen_forecast_verdict.py frozen.json actual/report.json verdict.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: C12-frozen-t030-forecast-verdict
+          path: verdict.json
