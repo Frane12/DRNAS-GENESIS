@@ -142,7 +142,7 @@ def main():
  for i in range(n+1):
   t=i*a.dt
   if i%stride==0:
-   d=diagnostic(uv,ov,N,K,t,a.nu,max(96,((6*K+1+15)//16)*16));path=fields/f'state_{i:06d}.npz';np.savez_compressed(path,uh=uv,omega_o=ov,t=t,N=N,dt=a.dt)
+   d=diagnostic(uv,ov,N,K,t,a.nu,max((128 if N>=48 else 96),((6*K+1+15)//16)*16));path=fields/f'state_{i:06d}.npz';np.savez_compressed(path,uh=uv,omega_o=ov,t=t,N=N,dt=a.dt)
    with open(path,'rb') as f:d['field_sha']=hashlib.file_digest(f,'sha256').hexdigest()
    d['field_file']=path.name;rows.append(d);print('PASSIVE_ORIGIN_ACTUAL',json.dumps(d),flush=True)
    json.dump(dict(seed=seed['field_sha'],N=N,dt=a.dt,nu=a.nu,T=t,rows=rows),open(out/'report.json','w'),sort_keys=True)
