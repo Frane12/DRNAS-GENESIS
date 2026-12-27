@@ -1,0 +1,934 @@
+{
+  "run": 52151831863,
+  "artifacts": [
+    {
+      "id": 17993392858,
+      "name": "euler-same-seed-t060-N64-spatial",
+      "digest": "sha256:05d56453ee545b2eaafb3a6b3ee0e69d1d0549a491a95d122e35877baa6e27ac",
+      "size": 221686639
+    },
+    {
+      "id": 17992978417,
+      "name": "euler-same-seed-t060-N48-half",
+      "digest": "sha256:ca6a991ed15ff25da8719ddab2463bfdffd1f9421e58a528ccc4a9bb5674b859",
+      "size": 82918636
+    },
+    {
+      "id": 17992788984,
+      "name": "euler-same-seed-t060-matched-full-signed",
+      "digest": "sha256:fb4082e87cc9df6abadc01bf219b14d79a86c54ffeeab925355d9025ea87d073",
+      "size": 5036
+    },
+    {
+      "id": 17992657333,
+      "name": "euler-same-seed-t060-N48-primary",
+      "digest": "sha256:b20e18a895e24f4df4f4b00d66a8884d9ecf6127cb29b9fd2b5bbc260f2da1a7",
+      "size": 82878148
+    },
+    {
+      "id": 17992618677,
+      "name": "euler-NS-nu0-t060-separation",
+      "digest": "sha256:04aa4e65373beceffee0e4d3e7f71ba2eec16e7c44127dc043222d084aabca10",
+      "size": 3933
+    }
+  ],
+  "matched": {
+    "scope": "Independent full sampled physical Euler ν=0 numerical controls; compare NS physical quantities only, not singular diagnostic normalized by ν. No continuum regularity claim.",
+    "field_sha": "5becae9a51e833dbce76fad016b9268083172bfd773e873bdac9496a7d0f3972",
+    "controls": {
+      "N48-half": {
+        "H2_field_relative_max": 1.1961688949716172e-12,
+        "H2_field_relative_last": 1.1961688949716172e-12,
+        "scalar_checks": {
+          "U": {
+            "max_relative": 9.263569276002077e-15,
+            "sign_match_count": 61
+          },
+          "Z": {
+            "max_relative": 9.483746602448232e-15,
+            "sign_match_count": 61
+          },
+          "A": {
+            "max_relative": 3.658013394009808e-14,
+            "sign_match_count": 61
+          },
+          "P": {
+            "max_relative": 2.1094237467877974e-15,
+            "sign_match_count": 61
+          },
+          "K": {
+            "max_relative": 2.4771851236948805e-15,
+            "sign_match_count": 61
+          },
+          "Kprime": {
+            "max_relative": 2.615963001773025e-15,
+            "sign_match_count": 61
+          },
+          "B": {
+            "max_relative": 6.861901739119856e-15,
+            "sign_match_count": 61
+          },
+          "Bprime": {
+            "max_relative": 5.5441762292218755e-15,
+            "sign_match_count": 61
+          },
+          "p0": {
+            "max_relative": 1.810532924756067e-20,
+            "sign_match_count": 61
+          },
+          "pw": {
+            "max_relative": 5.505714157152952e-20,
+            "sign_match_count": 61
+          },
+          "pb": {
+            "max_relative": 3.134021904840911e-20,
+            "sign_match_count": 61
+          }
+        }
+      },
+      "N64-spatial": {
+        "H2_field_relative_max": 6.165640289137804e-7,
+        "H2_field_relative_last": 6.165640289137804e-7,
+        "scalar_checks": {
+          "U": {
+            "max_relative": 4.4112234647629375e-16,
+            "sign_match_count": 61
+          },
+          "Z": {
+            "max_relative": 6.483333713068473e-16,
+            "sign_match_count": 61
+          },
+          "A": {
+            "max_relative": 4.6968891979085447e-14,
+            "sign_match_count": 61
+          },
+          "P": {
+            "max_relative": 2.3592239273284576e-15,
+            "sign_match_count": 61
+          },
+          "K": {
+            "max_relative": 2.113559327554526e-12,
+            "sign_match_count": 61
+          },
+          "Kprime": {
+            "max_relative": 1.0169012160110569e-10,
+            "sign_match_count": 61
+          },
+          "B": {
+            "max_relative": 5.543521574516527e-12,
+            "sign_match_count": 61
+          },
+          "Bprime": {
+            "max_relative": 1.3937575087108467e-9,
+            "sign_match_count": 61
+          },
+          "p0": {
+            "max_relative": 6.850378960919154e-20,
+            "sign_match_count": 61
+          },
+          "pw": {
+            "max_relative": 2.447988745035972e-17,
+            "sign_match_count": 61
+          },
+          "pb": {
+            "max_relative": 2.6517213446743126e-17,
+            "sign_match_count": 61
+          }
+        }
+      }
+    },
+    "strict_H2_numeric_gate": {
+      "temporal": true,
+      "spatial": true
+    },
+    "lanes": {
+      "N48-primary": {
+        "K": 15,
+        "N": 48,
+        "T": 0.6,
+        "T0": 0.3,
+        "dt": 0.001,
+        "field_sha": "5becae9a51e833dbce76fad016b9268083172bfd773e873bdac9496a7d0f3972",
+        "gates": {
+          "U_relative_max": 3.749539945048499e-15,
+          "max_H2_edge": 5.112625189658624e-10,
+          "max_cfl": 0.010980371273805438
+        },
+        "integrals": {
+          "A": {
+            "initial": 1.208745546890901,
+            "last": 1.5175218144952194,
+            "maximum": 1.5175218144952194,
+            "minimum": 1.208745546890901,
+            "negative": 0,
+            "positive": 0.7856702902373546,
+            "signed": 0.7856702902373546
+          },
+          "B": {
+            "initial": 2.9695289383788976,
+            "last": 2.977495812645895,
+            "maximum": 2.977495812645895,
+            "minimum": 2.9674737356697767,
+            "negative": 0,
+            "positive": 1.7820185862061344,
+            "signed": 1.7820185862061344
+          },
+          "B_endpoint_error": 1.910739580602422e-7,
+          "Bprime": {
+            "initial": -0.022569897453880522,
+            "last": 0.04685605141751829,
+            "maximum": 0.04685605141751829,
+            "minimum": -0.022569897453880522,
+            "negative": -0.002057258524261055,
+            "positive": 0.010023941717300155,
+            "signed": 0.007966683193039099
+          },
+          "Bprime_error": {
+            "initial": 7.200406937357684e-11,
+            "last": 6.156889720276837e-10,
+            "maximum": 1.374425797132095e-9,
+            "minimum": -1.389749232361126e-9,
+            "negative": -2.1046516493516183e-10,
+            "positive": 2.2065865569638464e-10,
+            "signed": 1.0193490761222802e-11
+          },
+          "K": {
+            "initial": -0.010664334835037951,
+            "last": 0.02198827138511271,
+            "maximum": 0.02198827138511271,
+            "minimum": -0.010664334835037951,
+            "negative": -0.0009762980926259887,
+            "positive": 0.0046950981007570945,
+            "signed": 0.0037188000081311047
+          },
+          "K_endpoint_error": 1.6482936803646764e-7,
+          "Kprime": {
+            "initial": 0.05893892270248576,
+            "last": 0.048102398048263786,
+            "maximum": 0.05893892270248576,
+            "minimum": 0.048102398048263786,
+            "negative": 0,
+            "positive": 0.032652441390782626,
+            "signed": 0.032652441390782626
+          },
+          "Kprime.mean_drift": {
+            "initial": 0.00006785281554686032,
+            "last": -0.01219173228465125,
+            "maximum": 0.0005184075075372955,
+            "minimum": -0.01219173228465125,
+            "negative": -0.002059476604060026,
+            "positive": 0.00006556619114718212,
+            "signed": -0.001993910412912844
+          },
+          "Kprime.positive_covariance": {
+            "initial": 0.003953633677482564,
+            "last": 0.008608041943069474,
+            "maximum": 0.008608041943069474,
+            "minimum": 0.0024714701482325897,
+            "negative": 0,
+            "positive": 0.002513676462346289,
+            "signed": 0.002513676462346289
+          },
+          "Kprime.pressure": {
+            "initial": 0.000001420766232255224,
+            "last": 0.0000013751201355888019,
+            "maximum": 0.000001420766232255224,
+            "minimum": 0.0000013518725869169189,
+            "negative": 0,
+            "positive": 8.217193044745694e-7,
+            "signed": 8.217193044745694e-7
+          },
+          "Kprime.q2": {
+            "initial": 0.05491601545360124,
+            "last": 0.05168471335765523,
+            "maximum": 0.05491601545360124,
+            "minimum": 0.05168471335765523,
+            "negative": 0,
+            "positive": 0.03213185362163618,
+            "signed": 0.03213185362163618
+          },
+          "Kprime_error": {
+            "initial": -1.0377157466656683e-11,
+            "last": -8.794525524491448e-11,
+            "maximum": 1.0132269329110599e-10,
+            "minimum": -1.01067501590002e-10,
+            "negative": -1.4021779883022223e-11,
+            "positive": 1.4430304520751666e-11,
+            "signed": 4.085246377294456e-13
+          },
+          "Kprime_material": {
+            "initial": 0.05893892271286292,
+            "last": 0.04810239813620904,
+            "maximum": 0.05893892271286292,
+            "minimum": 0.04810239813620904,
+            "negative": 0,
+            "positive": 0.0326524413903741,
+            "signed": 0.0326524413903741
+          },
+          "P": {
+            "initial": 0.001624423464064568,
+            "last": 0.15454851931523325,
+            "maximum": 0.15454851931523325,
+            "minimum": 0.001624423464064568,
+            "negative": 0,
+            "positive": 0.04685187680884546,
+            "signed": 0.04685187680884546
+          },
+          "Pprime": {
+            "initial": 0.25487346016454004,
+            "last": 0.2548736595534233,
+            "maximum": 0.2548736595534233,
+            "minimum": 0.25487343420222064,
+            "negative": 0,
+            "positive": 0.1529240958622682,
+            "signed": 0.1529240958622682
+          },
+          "U": {
+            "initial": 1.0067257154335256,
+            "last": 1.006725715433527,
+            "maximum": 1.0067257154335292,
+            "minimum": 1.0067257154335252,
+            "negative": 0,
+            "positive": 0.6040354292601163,
+            "signed": 0.6040354292601163
+          },
+          "Uprime": {
+            "initial": 1.5419764230904951e-18,
+            "last": -1.644774851296528e-17,
+            "maximum": 3.700743415417188e-17,
+            "minimum": -4.11193712824132e-17,
+            "negative": -7.057112096344163e-18,
+            "positive": 1.61650528353987e-18,
+            "signed": -5.440606812804292e-18
+          },
+          "Z": {
+            "initial": 1.0212337156569697,
+            "last": 1.1149374692713376,
+            "maximum": 1.1149374692713376,
+            "minimum": 1.0212337156569697,
+            "negative": 0,
+            "positive": 0.6316784589437308,
+            "signed": 0.6316784589437308
+          },
+          "Zprime": {
+            "initial": 0.0032488469281291366,
+            "last": 0.3090970386304664,
+            "maximum": 0.3090970386304664,
+            "minimum": 0.0032488469281291366,
+            "negative": 0,
+            "positive": 0.09370375361769093,
+            "signed": 0.09370375361769093
+          },
+          "native_omitted_N_H2_relative": {
+            "initial": 1.646896554889938e-13,
+            "last": 0.000008876415040070497,
+            "maximum": 0.000008876415040070497,
+            "minimum": 1.646896554889938e-13,
+            "negative": 0,
+            "positive": 5.092377715029652e-7,
+            "signed": 5.092377715029652e-7
+          },
+          "p0": {
+            "initial": 6.992196031058437e-7,
+            "last": 6.671665615739146e-7,
+            "maximum": 6.992196031058437e-7,
+            "minimum": 6.612300789364313e-7,
+            "negative": 0,
+            "positive": 4.0229147578509016e-7,
+            "signed": 4.0229147578509016e-7
+          },
+          "pb": {
+            "initial": 0.000003497119077959836,
+            "last": 0.000003361605779012493,
+            "maximum": 0.000003497119077959836,
+            "minimum": 0.000003316167994631193,
+            "negative": 0,
+            "positive": 0.00000201653030398618,
+            "signed": 0.00000201653030398618
+          },
+          "pressure_jerk.p0_t": {
+            "initial": -1.868453197121916e-7,
+            "last": 6.160416706462672e-8,
+            "maximum": 6.160416706462672e-8,
+            "minimum": -1.868453197121916e-7,
+            "negative": -3.799573820519021e-8,
+            "positive": 5.941253387761598e-9,
+            "signed": -3.205448481742862e-8
+          },
+          "pressure_jerk.p0_t_error": {
+            "initial": -7.766233335137866e-20,
+            "last": -6.755220103251054e-19,
+            "maximum": 3.926791803911733e-19,
+            "minimum": -8.336260038860409e-19,
+            "negative": -9.284457175029946e-20,
+            "positive": 2.852638841892983e-20,
+            "signed": -6.431818333136963e-20
+          },
+          "pressure_jerk.pw_t": {
+            "initial": -3.5002434388014154e-7,
+            "last": 2.1351435086108114e-7,
+            "maximum": 2.1351435086108114e-7,
+            "minimum": -3.5002434388014154e-7,
+            "negative": -6.890696337847888e-8,
+            "positive": 2.3261908785190986e-8,
+            "signed": -4.564505459328789e-8
+          },
+          "pressure_jerk.pw_t_error": {
+            "initial": -2.1878245869900634e-15,
+            "last": -2.745240664193884e-16,
+            "maximum": 2.3302980168775193e-15,
+            "minimum": -2.2763056486602476e-15,
+            "negative": -3.1141573746849957e-16,
+            "positive": 3.138279887519817e-16,
+            "signed": 2.4122512834821605e-18
+          },
+          "pw": {
+            "initial": 0.000001420766232255224,
+            "last": 0.0000013751201355888019,
+            "maximum": 0.000001420766232255224,
+            "minimum": 0.0000013518725869169189,
+            "negative": 0,
+            "positive": 8.217193044745694e-7,
+            "signed": 8.217193044745694e-7
+          }
+        },
+        "nu": 0,
+        "scope": "Actual periodic finite Galerkin physical Euler ν=0, identical frozen initial field and RK4; all K, pressure, B, moments are physical units without any 1/ν or NS activation/energy-clock diagnostic. Full Euler pressure tangent on padded grids, native omitted modes measured. No continuum Euler/NS regularity claim."
+      },
+      "N48-half": {
+        "K": 15,
+        "N": 48,
+        "T": 0.6,
+        "T0": 0.3,
+        "dt": 0.0005,
+        "field_sha": "5becae9a51e833dbce76fad016b9268083172bfd773e873bdac9496a7d0f3972",
+        "gates": {
+          "U_relative_max": 1.102805866190735e-14,
+          "max_H2_edge": 5.112625193717846e-10,
+          "max_cfl": 0.005490185636902699
+        },
+        "integrals": {
+          "A": {
+            "initial": 1.208745546890901,
+            "last": 1.517521814495275,
+            "maximum": 1.517521814495275,
+            "minimum": 1.208745546890901,
+            "negative": 0,
+            "positive": 0.7856702902373666,
+            "signed": 0.7856702902373666
+          },
+          "B": {
+            "initial": 2.9695289383788976,
+            "last": 2.977495812645915,
+            "maximum": 2.977495812645915,
+            "minimum": 2.967473735669782,
+            "negative": 0,
+            "positive": 1.7820185862061406,
+            "signed": 1.7820185862061406
+          },
+          "B_endpoint_error": 1.9107397935397286e-7,
+          "Bprime": {
+            "initial": -0.022569897453880522,
+            "last": 0.04685605141751274,
+            "maximum": 0.04685605141751274,
+            "minimum": -0.022569897453880522,
+            "negative": -0.0020572585242611147,
+            "positive": 0.010023941717298904,
+            "signed": 0.00796668319303779
+          },
+          "Bprime_error": {
+            "initial": 7.200406937357684e-11,
+            "last": 6.156887291663971e-10,
+            "maximum": 1.3744257433556673e-9,
+            "minimum": -1.389749235830573e-9,
+            "negative": -2.1046517210607503e-10,
+            "positive": 2.2065864681893726e-10,
+            "signed": 1.0193474712862243e-11
+          },
+          "K": {
+            "initial": -0.010664334835037951,
+            "last": 0.02198827138511025,
+            "maximum": 0.02198827138511025,
+            "minimum": -0.010664334835037951,
+            "negative": -0.0009762980926260137,
+            "positive": 0.0046950981007565255,
+            "signed": 0.003718800008130513
+          },
+          "K_endpoint_error": 1.6482936654460545e-7,
+          "Kprime": {
+            "initial": 0.05893892270248576,
+            "last": 0.04810239804826123,
+            "maximum": 0.05893892270248576,
+            "minimum": 0.04810239804826123,
+            "negative": 0,
+            "positive": 0.032652441390781654,
+            "signed": 0.032652441390781654
+          },
+          "Kprime.mean_drift": {
+            "initial": 0.00006785281554686032,
+            "last": -0.012191732284649974,
+            "maximum": 0.0005184075075373109,
+            "minimum": -0.012191732284649974,
+            "negative": -0.0020594766040597976,
+            "positive": 0.00006556619114718589,
+            "signed": -0.001993910412912612
+          },
+          "Kprime.positive_covariance": {
+            "initial": 0.003953633677482564,
+            "last": 0.008608041943069442,
+            "maximum": 0.008608041943069442,
+            "minimum": 0.002471470148232602,
+            "negative": 0,
+            "positive": 0.0025136764623462883,
+            "signed": 0.0025136764623462883
+          },
+          "Kprime.pressure": {
+            "initial": 0.000001420766232255224,
+            "last": 0.0000013751201355887513,
+            "maximum": 0.000001420766232255224,
+            "minimum": 0.0000013518725869168698,
+            "negative": 0,
+            "positive": 8.217193044745485e-7,
+            "signed": 8.217193044745485e-7
+          },
+          "Kprime.q2": {
+            "initial": 0.05491601545360124,
+            "last": 0.05168471335765156,
+            "maximum": 0.05491601545360124,
+            "minimum": 0.05168471335765156,
+            "negative": 0,
+            "positive": 0.03213185362163498,
+            "signed": 0.03213185362163498
+          },
+          "Kprime_error": {
+            "initial": -1.0377157466656683e-11,
+            "last": -8.794538708389865e-11,
+            "maximum": 1.0132281125230236e-10,
+            "minimum": -1.010675154677898e-10,
+            "negative": -1.4021777419714886e-11,
+            "positive": 1.4430296610412618e-11,
+            "signed": 4.085191906977311e-13
+          },
+          "Kprime_material": {
+            "initial": 0.05893892271286292,
+            "last": 0.04810239813620662,
+            "maximum": 0.05893892271286292,
+            "minimum": 0.04810239813620662,
+            "negative": 0,
+            "positive": 0.03265244139037313,
+            "signed": 0.03265244139037313
+          },
+          "P": {
+            "initial": 0.001624423464064568,
+            "last": 0.15454851931523536,
+            "maximum": 0.15454851931523536,
+            "minimum": 0.001624423464064568,
+            "negative": 0,
+            "positive": 0.04685187680884599,
+            "signed": 0.04685187680884599
+          },
+          "Pprime": {
+            "initial": 0.25487346016454004,
+            "last": 0.25487365955342584,
+            "maximum": 0.25487365955342584,
+            "minimum": 0.2548734342022203,
+            "negative": 0,
+            "positive": 0.15292409586226902,
+            "signed": 0.15292409586226902
+          },
+          "U": {
+            "initial": 1.0067257154335256,
+            "last": 1.006725715433532,
+            "maximum": 1.006725715433536,
+            "minimum": 1.006725715433525,
+            "negative": 0,
+            "positive": 0.6040354292601177,
+            "signed": 0.6040354292601177
+          },
+          "Uprime": {
+            "initial": 1.5419764230904951e-18,
+            "last": -2.4671622769447922e-17,
+            "maximum": 1.2335811384723961e-17,
+            "minimum": -6.990293118010245e-17,
+            "negative": -9.375216652390208e-18,
+            "positive": 6.450601369928576e-19,
+            "signed": -8.730156515397351e-18
+          },
+          "Z": {
+            "initial": 1.0212337156569697,
+            "last": 1.1149374692713447,
+            "maximum": 1.1149374692713447,
+            "minimum": 1.0212337156569697,
+            "negative": 0,
+            "positive": 0.6316784589437326,
+            "signed": 0.6316784589437326
+          },
+          "Zprime": {
+            "initial": 0.0032488469281291366,
+            "last": 0.30909703863047067,
+            "maximum": 0.30909703863047067,
+            "minimum": 0.0032488469281291366,
+            "negative": 0,
+            "positive": 0.09370375361769197,
+            "signed": 0.09370375361769197
+          },
+          "native_omitted_N_H2_relative": {
+            "initial": 1.646896554889938e-13,
+            "last": 0.00000887641504943451,
+            "maximum": 0.00000887641504943451,
+            "minimum": 1.646896554889938e-13,
+            "negative": 0,
+            "positive": 5.092377723451618e-7,
+            "signed": 5.092377723451618e-7
+          },
+          "p0": {
+            "initial": 6.992196031058437e-7,
+            "last": 6.671665615739319e-7,
+            "maximum": 6.992196031058437e-7,
+            "minimum": 6.612300789364391e-7,
+            "negative": 0,
+            "positive": 4.0229147578509423e-7,
+            "signed": 4.0229147578509423e-7
+          },
+          "pb": {
+            "initial": 0.000003497119077959836,
+            "last": 0.0000033616057790125077,
+            "maximum": 0.000003497119077959836,
+            "minimum": 0.0000033161679946311775,
+            "negative": 0,
+            "positive": 0.0000020165303039861746,
+            "signed": 0.0000020165303039861746
+          },
+          "pressure_jerk.p0_t": {
+            "initial": -1.868453197121916e-7,
+            "last": 6.160416706423375e-8,
+            "maximum": 6.160416706423375e-8,
+            "minimum": -1.868453197121916e-7,
+            "negative": -3.7995738205171716e-8,
+            "positive": 5.941253387769893e-9,
+            "signed": -3.205448481740183e-8
+          },
+          "pressure_jerk.p0_t_error": {
+            "initial": -7.766233335137866e-20,
+            "last": -2.681256324753886e-19,
+            "maximum": 3.9752315005828383e-19,
+            "minimum": -8.449484521106667e-19,
+            "negative": -1.1352313373846913e-19,
+            "positive": 2.189330360107376e-20,
+            "signed": -9.16298301373954e-20
+          },
+          "pressure_jerk.pw_t": {
+            "initial": -3.5002434388014154e-7,
+            "last": 2.1351435086026126e-7,
+            "maximum": 2.1351435086026126e-7,
+            "minimum": -3.5002434388014154e-7,
+            "negative": -6.890696337847426e-8,
+            "positive": 2.3261908785266035e-8,
+            "signed": -4.564505459320822e-8
+          },
+          "pressure_jerk.pw_t_error": {
+            "initial": -2.1878245869900634e-15,
+            "last": -2.7365646645338357e-16,
+            "maximum": 2.3308816225781775e-15,
+            "minimum": -2.276078273253469e-15,
+            "negative": -3.114062401529375e-16,
+            "positive": 3.1374858445897836e-16,
+            "signed": 2.3423443060408565e-18
+          },
+          "pw": {
+            "initial": 0.000001420766232255224,
+            "last": 0.0000013751201355887513,
+            "maximum": 0.000001420766232255224,
+            "minimum": 0.0000013518725869168698,
+            "negative": 0,
+            "positive": 8.217193044745485e-7,
+            "signed": 8.217193044745485e-7
+          }
+        },
+        "nu": 0,
+        "scope": "Actual periodic finite Galerkin physical Euler ν=0, identical frozen initial field and RK4; all K, pressure, B, moments are physical units without any 1/ν or NS activation/energy-clock diagnostic. Full Euler pressure tangent on padded grids, native omitted modes measured. No continuum Euler/NS regularity claim."
+      },
+      "N64-spatial": {
+        "K": 21,
+        "N": 64,
+        "T": 0.6,
+        "T0": 0.3,
+        "dt": 0.001,
+        "field_sha": "5becae9a51e833dbce76fad016b9268083172bfd773e873bdac9496a7d0f3972",
+        "gates": {
+          "U_relative_max": 3.528978771810351e-15,
+          "max_H2_edge": 2.309066527456725e-20,
+          "max_cfl": 0.014640494774480792
+        },
+        "integrals": {
+          "A": {
+            "initial": 1.2087455468909007,
+            "last": 1.5175218144952907,
+            "maximum": 1.5175218144952907,
+            "minimum": 1.2087455468909007,
+            "negative": 0,
+            "positive": 0.7856702902373564,
+            "signed": 0.7856702902373564
+          },
+          "B": {
+            "initial": 2.9695289383934473,
+            "last": 2.977495812659262,
+            "maximum": 2.977495812659262,
+            "minimum": 2.9674737356698913,
+            "negative": 0,
+            "positive": 1.7820185862068378,
+            "signed": 1.7820185862068378
+          },
+          "B_endpoint_error": 1.9108325139197135e-7,
+          "Bprime": {
+            "initial": -0.022569897520872195,
+            "last": 0.04685605078931343,
+            "maximum": 0.04685605078931343,
+            "minimum": -0.022569897520872195,
+            "negative": -0.002057258531058685,
+            "positive": 0.010023941713621842,
+            "signed": 0.007966683182563158
+          },
+          "Bprime_error": {
+            "initial": 5.4403599680785675e-12,
+            "last": 1.2513393099489178e-12,
+            "maximum": 5.601826294499013e-12,
+            "minimum": -5.5877802385140285e-12,
+            "negative": -8.343417710193758e-13,
+            "positive": 8.625473035470121e-13,
+            "signed": 2.8205532527636322e-14
+          },
+          "K": {
+            "initial": -0.010664334835052176,
+            "last": 0.021988271383378125,
+            "maximum": 0.021988271383378125,
+            "minimum": -0.010664334835052176,
+            "negative": -0.0009762980926191163,
+            "positive": 0.0046950981006783155,
+            "signed": 0.0037188000080591995
+          },
+          "K_endpoint_error": 1.648281513916272e-7,
+          "Kprime": {
+            "initial": 0.05893892270921207,
+            "last": 0.04810239813499913,
+            "maximum": 0.05893892270921207,
+            "minimum": 0.04810239813499913,
+            "negative": 0,
+            "positive": 0.03265244139027891,
+            "signed": 0.03265244139027891
+          },
+          "Kprime.mean_drift": {
+            "initial": 0.00006785281554695083,
+            "last": -0.012191732283689664,
+            "maximum": 0.0005184075075064446,
+            "minimum": -0.012191732283689664,
+            "negative": -0.0020594766040202247,
+            "positive": 0.00006556619114617426,
+            "signed": -0.0019939104128740503
+          },
+          "Kprime.positive_covariance": {
+            "initial": 0.003953633677443554,
+            "last": 0.008608041943918414,
+            "maximum": 0.008608041943918414,
+            "minimum": 0.0024714701482972477,
+            "negative": 0,
+            "positive": 0.0025136764623544952,
+            "signed": 0.0025136764623544952
+          },
+          "Kprime.pressure": {
+            "initial": 0.0000014207662322450978,
+            "last": 0.0000013751201356041878,
+            "maximum": 0.0000014207662322450978,
+            "minimum": 0.0000013518725869288432,
+            "negative": 0,
+            "positive": 8.217193044747001e-7,
+            "signed": 8.217193044747001e-7
+          },
+          "Kprime.q2": {
+            "initial": 0.05491601545000796,
+            "last": 0.05168471335479743,
+            "maximum": 0.05491601545000796,
+            "minimum": 0.05168471335479743,
+            "negative": 0,
+            "positive": 0.032131853621495614,
+            "signed": 0.032131853621495614
+          },
+          "Kprime_error": {
+            "initial": -1.8644807919798723e-14,
+            "last": -1.6265461200148934e-13,
+            "maximum": 3.759284550319819e-13,
+            "minimum": -3.309921781102787e-13,
+            "negative": -5.465405905624719e-14,
+            "positive": 5.303840699966146e-14,
+            "signed": -1.6156520565857323e-15
+          },
+          "Kprime_material": {
+            "initial": 0.058938922709230714,
+            "last": 0.04810239813516178,
+            "maximum": 0.058938922709230714,
+            "minimum": 0.04810239813516178,
+            "negative": 0,
+            "positive": 0.03265244139028053,
+            "signed": 0.03265244139028053
+          },
+          "P": {
+            "initial": 0.0016244234640645687,
+            "last": 0.1545485193152356,
+            "maximum": 0.1545485193152356,
+            "minimum": 0.0016244234640645687,
+            "negative": 0,
+            "positive": 0.04685187680884558,
+            "signed": 0.04685187680884558
+          },
+          "Pprime": {
+            "initial": 0.2548734601645402,
+            "last": 0.2548736595534259,
+            "maximum": 0.2548736595534259,
+            "minimum": 0.25487343420222086,
+            "negative": 0,
+            "positive": 0.15292409586226838,
+            "signed": 0.15292409586226838
+          },
+          "U": {
+            "initial": 1.0067257154335258,
+            "last": 1.0067257154335274,
+            "maximum": 1.0067257154335294,
+            "minimum": 1.0067257154335254,
+            "negative": 0,
+            "positive": 0.6040354292601163,
+            "signed": 0.6040354292601163
+          },
+          "Uprime": {
+            "initial": -1.951563910473908e-18,
+            "last": -3.469446951953614e-17,
+            "maximum": 8.326672684688674e-17,
+            "minimum": -4.85722573273506e-17,
+            "negative": -2.390665790330538e-18,
+            "positive": 7.22946008613334e-18,
+            "signed": 4.838794295802802e-18
+          },
+          "Z": {
+            "initial": 1.0212337156569702,
+            "last": 1.114937469271338,
+            "maximum": 1.114937469271338,
+            "minimum": 1.0212337156569702,
+            "negative": 0,
+            "positive": 0.631678458943731,
+            "signed": 0.631678458943731
+          },
+          "Zprime": {
+            "initial": 0.0032488469281291357,
+            "last": 0.3090970386304712,
+            "maximum": 0.3090970386304712,
+            "minimum": 0.0032488469281291357,
+            "negative": 0,
+            "positive": 0.09370375361769116,
+            "signed": 0.09370375361769116
+          },
+          "native_omitted_N_H2_relative": {
+            "initial": 3.242488877181185e-13,
+            "last": 3.944994008095152e-11,
+            "maximum": 3.944994008095152e-11,
+            "minimum": 3.242488877181185e-13,
+            "negative": 0,
+            "positive": 1.8200615306972653e-12,
+            "signed": 1.8200615306972653e-12
+          },
+          "p0": {
+            "initial": 6.992196031058438e-7,
+            "last": 6.671665615738461e-7,
+            "maximum": 6.992196031058438e-7,
+            "minimum": 6.612300789364167e-7,
+            "negative": 0,
+            "positive": 4.022914757850841e-7,
+            "signed": 4.022914757850841e-7
+          },
+          "pb": {
+            "initial": 0.0000034971190779598793,
+            "last": 0.0000033616057790365927,
+            "maximum": 0.0000034971190779598793,
+            "minimum": 0.000003316167994638438,
+            "negative": 0,
+            "positive": 0.00000201653030398676,
+            "signed": 0.00000201653030398676
+          },
+          "pressure_jerk.p0_t": {
+            "initial": -1.8684531971216436e-7,
+            "last": 6.160416706359998e-8,
+            "maximum": 6.160416706359998e-8,
+            "minimum": -1.8684531971216436e-7,
+            "negative": -3.799573820519137e-8,
+            "positive": 5.9412533877350214e-9,
+            "signed": -3.205448481745634e-8
+          },
+          "pressure_jerk.p0_t_error": {
+            "initial": -1.0564089039037227e-19,
+            "last": 2.195006473470714e-19,
+            "maximum": 7.413457347496251e-19,
+            "minimum": -9.373213654756884e-19,
+            "negative": -7.916389777373389e-20,
+            "positive": 5.0701142291376297e-20,
+            "signed": -2.8462755482357595e-20
+          },
+          "pressure_jerk.pw_t": {
+            "initial": -3.50024346046429e-7,
+            "last": 2.1351435074542967e-7,
+            "maximum": 2.1351435074542967e-7,
+            "minimum": -3.50024346046429e-7,
+            "negative": -6.890696336165201e-8,
+            "positive": 2.3261908777371456e-8,
+            "signed": -4.564505458428056e-8
+          },
+          "pressure_jerk.pw_t_error": {
+            "initial": 6.311983643820639e-19,
+            "last": 2.4167702869737307e-18,
+            "maximum": 9.985353777825726e-18,
+            "minimum": -9.037894486762588e-18,
+            "negative": -1.318949677580949e-18,
+            "positive": 1.3056903694084183e-18,
+            "signed": -1.32593081725305e-20
+          },
+          "pw": {
+            "initial": 0.0000014207662322450978,
+            "last": 0.0000013751201356041878,
+            "maximum": 0.0000014207662322450978,
+            "minimum": 0.0000013518725869288432,
+            "negative": 0,
+            "positive": 8.217193044747001e-7,
+            "signed": 8.217193044747001e-7
+          }
+        },
+        "nu": 0,
+        "scope": "Actual periodic finite Galerkin physical Euler ν=0, identical frozen initial field and RK4; all K, pressure, B, moments are physical units without any 1/ν or NS activation/energy-clock diagnostic. Full Euler pressure tangent on padded grids, native omitted modes measured. No continuum Euler/NS regularity claim."
+      }
+    },
+    "NS_physical_comparison": {}
+  },
+  "separation": {
+    "nu0": {
+      "nu": 0.000001566223329800544,
+      "events": {
+        "0.001": {
+          "first_sample": null,
+          "bracket": null,
+          "right_censored": 0.6
+        },
+        "0.01": {
+          "first_sample": null,
+          "bracket": null,
+          "right_censored": 0.6
+        }
+      },
+      "max_primary": 0.000007504258326681465,
+      "max_high": 0.00000750425832667978,
+      "last": {
+        "t": 0.6,
+        "H2_relative_primary": 0.000007504258326681465,
+        "H2_relative_high": 0.00000750425832667978,
+        "empirical_temporal_pair": 2.391168056272538e-12,
+        "empirical_spatial_pair": 0.0000012330393954724722,
+        "empirical_combined": 0.0000012330417866405285
+      }
+    }
+  }
+}
