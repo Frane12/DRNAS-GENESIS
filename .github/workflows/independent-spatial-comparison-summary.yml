@@ -17,14 +17,24 @@ jobs:
           gh api /repos/Frane12/DRNAS-GENESIS/actions/artifacts/18008241451/zip > /tmp/compare.zip
           echo 'e6790944f44b4513f1ba5b8345b5aabc2c72adc982b504f7398af3befde512ad  /tmp/compare.zip' | sha256sum -c
           unzip -q /tmp/compare.zip -d /tmp/compare
+          gh run download 52185289153 --dir /tmp/refpanel
+          gh run download 52185742871 --dir /tmp/directpanel
+          pip install numpy
       - run: |
           python - <<'PY'
-          import json,collections
+          import json,collections,sys
           from pathlib import Path
           d=json.loads(next(Path('/tmp/compare').rglob('*.json')).read_text())
           R=d['rows']
           assert len(R)==2560 and not d['reference_only'] and not d['direct_only']
           m=[dict(field_sha=x['field_sha'],nu=x['nu'],mismatches=x['mismatches']) for x in R if x['mismatches']]
+          sys.path.insert(0,'research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9')
+          from INDEPENDENT_REFERENCE_COMPARE_FROZEN import read_ref,read_direct,flat_intervals,excludes
+          ref,_=read_ref('/tmp/refpanel');direct,_=read_direct('/tmp/directpanel')
+          for row in m:
+              k=(row['field_sha'],float(row['nu']))
+              a,b=flat_intervals(ref[k],direct[k])
+              row['actual_empirical_intervals']={n:{'reference':a[n],'direct':b[n],'gap':max(a[n]['lower']-b[n]['upper'],b[n]['lower']-a[n]['upper'])} for n in row['mismatches']}
           cats=collections.defaultdict(lambda:[0,0])
           signs=collections.Counter()
           totals=collections.Counter()
@@ -36,8 +46,8 @@ jobs:
                   cats[v['mutation']][0]+=1
                   cats[v['mutation']][1]+=bool(v['rejected'])
           s=dict(scope=d['scope'],matched=len(R),mismatch=m,fields_mismatched=len(set(x['field_sha'] for x in m)),signs=dict(signs),totals={'|'.join(k):v for k,v in totals.items()},mutation_counts=cats,unresolved_reference=d['unresolved_reference'],unresolved_direct=d['unresolved_direct'])
-          Path('/tmp/comparison_summary.json').write_text(json.dumps(s,indent=2))
-          print('INDEPENDENT_COMPARISON_SUMMARY '+json.dumps(s))
+          Path('/tmp/comparison_summary.json').write_text(json.dumps(s,indent=2,default=lambda v:v.item()))
+          print('INDEPENDENT_COMPARISON_SUMMARY '+json.dumps(s,default=lambda v:v.item()))
           PY
       - uses: actions/upload-artifact@v4
         with:
