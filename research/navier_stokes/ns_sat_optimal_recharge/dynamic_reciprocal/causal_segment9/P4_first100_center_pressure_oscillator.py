@@ -88,7 +88,7 @@ def reduce(r,p):
  Erhs={'jerk':yp*B*JWs,'other':max(dp,0)*V*B*RX,'F1':dp*B*Estar*yp,'negative_mean':max(-dp,0)*V*yp,'J0':(J0 if dp>0 else 0)*V*V/2}
  # Full signed history bracket: equality ∫ξ p̂ X = ∫ξ(p̂ E_*+JW−dy y)+∫ξ_s y−[ξy].
  resp={'signed_demand':xi*dp*X,'F1_demand':xi*dp*Estar,'jerk':xi*JWs,'normalization':-xi*dy*y,'activation':xis*y,'square_X':xi*X*X,'square_pressure':xi*dp*dp}
- return dict(t=r['t'],sprime=sp,p_hat=dp,p_hat_s=dp_s,y=y,y_s=y_s,Yp=yp,Yp_s=Yp_s,V=V,V_s=V_s,Estar=Estar,RX=RX,J0=J0,JW=JWs,pressure_JW_parts=JW,xi=xi,xi_y=xi*y,pressure_net=xi*(dp+y),z=z,z_s=zs,H=H,H_s=Hs,xi_H=xi*H,augmented=aug,E=E,E_s=E_s,Edamp=Edamp,
+ return dict(t=r['t'],sprime=sp,p_hat=dp,p_hat_s=dp_s,y=y,y_s=y_s,Yp=yp,Yp_s=Yp_s,V=V,V_s=V_s,Estar=Estar,RX=RX,J0=J0,JW=JWs,pressure_JW_parts=JW,xi=xi,xi_y=xi*y,pressure_net=xi*(dp+y),z=z,z_s=zs,H=H,H_s=Hs,xi_H=xi*H,H_activation=xis*H,H_pressure=xi*(zs if z>0 else 0),H_X=xi*X*Xs,z_B_return=-(B_s/B)*y,z_jerk=J0+JWs,z_drift=-(2+3*chi)*z,z_cross=-dp*X,z_F1=dp*Estar,augmented=aug,E=E,E_s=E_s,Edamp=Edamp,
  pressure_mean_identity_error=dp_s-(J0-(2+3*chi)*dp),y_identity_error=y_s-sum(yparts.values()),V_identity_error=V_s-sum(Vparts.values()),Yp_identity_error=Yp_s-sum(Yparts.values()),E_identity_error=E_s+Edamp-sum(Erhs.values()),V_parts=Vparts,Yp_parts=Yparts,y_parts=yparts,E_rhs=Erhs,cumulative_response=resp,**p)
 def main():
  a=argparse.ArgumentParser();a.add_argument('--checkpoint',required=True);a.add_argument('--alpha',required=True);a.add_argument('--out',required=True);a=a.parse_args()
@@ -104,7 +104,7 @@ def main():
   def summary(v):
    v=np.array(v);f=v*sp
    return dict(signed=float(np.sum(tr(f))),positive=float(np.sum(tr(np.maximum(f,0.)))),negative=float(np.sum(tr(np.minimum(f,0.)))),initial=float(v[0]),last=float(v[-1]),minmax=[float(np.min(v)),float(np.max(v))],max_abs=float(np.max(abs(v))),signed_per_cell=tr(f).tolist())
-  integ={k:summary([r[k] for r in rs]) for k in ('p_hat','p_hat_s','y','y_s','z','z_s','H','H_s','xi_H','augmented','Yp','Yp_s','V','V_s','E','E_s','Edamp','pressure_net','p0_t_error','pw_t_error','pressure_mean_identity_error','y_identity_error','V_identity_error','Yp_identity_error','E_identity_error')}
+  integ={k:summary([r[k] for r in rs]) for k in ('p_hat','p_hat_s','y','y_s','z','z_s','H','H_s','xi_H','H_activation','H_pressure','H_X','z_B_return','z_jerk','z_drift','z_cross','z_F1','augmented','Yp','Yp_s','V','V_s','E','E_s','Edamp','pressure_net','p0_t_error','pw_t_error','pressure_mean_identity_error','y_identity_error','V_identity_error','Yp_identity_error','E_identity_error')}
   for grp in ('pressure_JW_parts','V_parts','Yp_parts','y_parts','E_rhs','cumulative_response'):
    for name in rs[0][grp]:integ[grp+'.'+name]=summary([r[grp][name] for r in rs])
   delta=rs[-1]['xi_y']-rs[0]['xi_y'];get=lambda key:integ['cumulative_response.'+key]['signed']
