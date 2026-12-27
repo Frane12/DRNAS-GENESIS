@@ -1,0 +1,81 @@
+name: CORE pressure refill stronger independent N48 half and N64 same seed to .30
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE-ADVERSE-PRESSURE-ACTUAL-STRESS-REFINED-T030-ADMISSION.md']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  evolve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - {tag: N48-half, N: 48, dt: 0.0005}
+          - {tag: N64-spatial, N: 64, dt: 0.001}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONPATH: p4_source/research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7
+      PYTHONUNBUFFERED: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/checkout@v4
+        with:
+          ref: a64b4de5ecf1564bc35e76e27209bd7cd79e2e3a
+          path: p4_source
+      - run: |
+          set -euo pipefail
+          python -m pip install numpy==2.3.5 scipy==1.17.0
+          mkdir -p input result
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17989863198/zip" -o seed.zip
+          echo "f6993399f3f736e092d8a77d324b6ee6c242968b44395a94fcecd1a89635f694  seed.zip" | sha256sum -c -
+          unzip -q seed.zip -d input
+          python -m py_compile research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE_adverse_pressure_actual_3D_stress.py
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE_adverse_pressure_actual_3D_stress.py evolve --seed input/seed.json --out result/report.json --fields result/fields --N ${{ matrix.N }} --dt ${{ matrix.dt }} --T .3 --sample-step .005
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: core-stress-t030-refined-${{ matrix.tag }}
+          path: result
+          compression-level: 1
+  matched:
+    needs: evolve
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          set -euo pipefail
+          python -m pip install numpy==2.3.5 scipy==1.17.0
+          mkdir -p parents/N48-primary
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17990453901/zip" -o prior.zip
+          echo "9628224610bd2502f696cdbb54036caa3a47a3203aec68aa87cc5f5aed17c7b8  prior.zip" | sha256sum -c -
+          unzip -q prior.zip -d parents/N48-primary
+      - uses: actions/download-artifact@v4
+        with:
+          name: core-stress-t030-refined-N48-half
+          path: parents/N48-half
+      - uses: actions/download-artifact@v4
+        with:
+          name: core-stress-t030-refined-N64-spatial
+          path: parents/N64-spatial
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE_adverse_pressure_actual_3D_stress_refined_reduce.py parents matched.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: core-stress-t030-refined-matched
+          path: matched.json
