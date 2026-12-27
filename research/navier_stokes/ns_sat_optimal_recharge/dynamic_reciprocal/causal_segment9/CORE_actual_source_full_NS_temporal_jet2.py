@@ -39,7 +39,8 @@ def physical_jet2(uh,N,K,t,nu):
  def mom(weight):
   return (float(np.sum(weight*np.sum(abs(u0)**2,axis=0))),float(2*np.real(np.sum(weight*np.sum(np.conj(u0)*u1,axis=0)))),float(2*np.real(np.sum(weight*np.sum(np.conj(u0)*u2+abs(u1)**2,axis=0)))))
  U,Z,A=mom(1.),mom(q),mom(q*q)
- rho=div(dot(ws,ws),Z);r=add(rho,const(EPS));b=log(scale(r,1/EPS));B=jmean(mul(rho,b))
+ rho=div(dot(ws,ws),Z);r=add(rho,const(EPS));b=log(scale(r,1/EPS));B=jmean(mul(rho,b));C0=jmean(sub(rho,scale(b,EPS)));Be=sub(B,C0)
+ density=dict(rho_volume_quantiles={str(k):float(v) for k,v in zip((50,90,99,99.9),np.percentile(rho[0],(50,90,99,99.9)))},rho_grid_max=float(np.max(rho[0])),omega_grid_max=math.sqrt(float(np.max(rho[0]))*Z[0]),rho_mass_above={str(k):mean(rho[0]*(rho[0]>=k)) for k in (1,4,16,64)},rho_volume_above={str(k):mean(rho[0]>=k) for k in (1,4,16,64)},scale_c=Z[0]/U[0],scale_m=A[0]/Z[0],scope='Sampled padded-grid density proxies, not certified L∞')
  # Full stretch and pressure Poisson temporal jets with ordered pairs, no missing tensor terms.
  pfield=const(0.);tr=const(0.)
  for i in range(3):
@@ -73,7 +74,7 @@ def physical_jet2(uh,N,K,t,nu):
  active=chi[0]>1;regular=(chi[0]!=1 and z[0]!=0)
  xi=sub(const(1.),inv(chi)) if active else const(0.);H=add(z if z[0]>0 else const(0.),scale(mul(X,X),.5));Splus=mul(xi,add(add(X,scale(H,.2)),const(2.5)));G1=sub(sub(chi,const(1.)),log(chi)) if active else const(0.)
  physical_net=G1[1]+(f[0] if active else 0)+Splus[1] if regular else None;physical_net_prime=G1[2]+(f[1] if active else 0)+Splus[2] if regular else None
- return dict(t=t,Nd=Nd,U=U,Z=Z,A=A,P=P,B=B,Cp=Cp,K=Kphys,c=c,chi=chi,X=X,z=z,p0=p0,pw=pw,Splus=Splus,G1=G1,f=f,net_physical=physical_net,net_physical_prime=physical_net_prime,net_s=(physical_net/sprime[0] if regular else None),sprime=sprime,active=active,regular_jet=regular,scope='Actual full PDE first/second field jet and pressure Poisson jet, exact-in-form floating on padded complete support; no rigorous temporal remainder.')
+ return dict(t=t,Nd=Nd,U=U,Z=Z,A=A,P=P,B=B,Be=Be,C0=C0,density=density,Cp=Cp,K=Kphys,c=c,chi=chi,X=X,z=z,p0=p0,pw=pw,Splus=Splus,G1=G1,f=f,net_physical=physical_net,net_physical_prime=physical_net_prime,net_s=(physical_net/sprime[0] if regular else None),sprime=sprime,active=active,regular_jet=regular,scope='Actual full PDE first/second field jet and pressure Poisson jet, exact-in-form floating on padded complete support; no rigorous temporal remainder.')
 def main():
  root=Path(sys.argv[1]);r=json.load(open(root/'report.json'));times=[float(x) for x in sys.argv[3:]];rows=[]
  for t in times:
