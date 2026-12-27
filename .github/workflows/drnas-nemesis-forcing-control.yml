@@ -1,0 +1,41 @@
+name: DRNAS NEMESIS paired smooth fixed forcing and unforced
+on:
+  push:
+    branches: [research/ns-low-band-debit01]
+    paths: ['.github/workflows/drnas-nemesis-forcing-control.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  FFT_WORKERS: '2'
+  OMP_NUM_THREADS: '1'
+  OPENBLAS_NUM_THREADS: '1'
+  PYTHONUNBUFFERED: '1'
+jobs:
+  compare:
+    name: TG gamma ${{ matrix.gamma }} N${{ matrix.lane.n }} dt ${{ matrix.lane.dt }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        gamma: ['0','0.18']
+        lane:
+          - {n: 32, dt: '0.004'}
+          - {n: 48, dt: '0.004'}
+          - {n: 48, dt: '0.002'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/controlled_forcing_comparison.py --n ${{ matrix.lane.n }} --dt ${{ matrix.lane.dt }} --gamma ${{ matrix.gamma }} --T 6 --out result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: forcing-gamma${{ matrix.gamma }}-N${{ matrix.lane.n }}-dt${{ matrix.lane.dt }}
+          path: result/
+          if-no-files-found: warn
+          retention-days: 30

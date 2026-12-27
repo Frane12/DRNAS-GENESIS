@@ -1,0 +1,75 @@
+name: DRNAS TG N192 dt-half accepted final segment
+on:
+  push:
+    branches: [research/ns-low-band-debit01]
+    paths: ['.github/workflows/drnas-tg-N192-half-final.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+env:
+  FFT_WORKERS: '2'
+  OMP_NUM_THREADS: '1'
+  OPENBLAS_NUM_THREADS: '1'
+  PYTHONUNBUFFERED: '1'
+  SCRIPT: research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/tg_causal_verification/pseudo_tg_restart.py
+jobs:
+  continuation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    name: TG N192 dt0.001 from actual t6.038
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 5f1ddd26e1fd7315b331a270fc8ef1a83b6db8da
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy scipy
+      - name: Fetch and verify exact accepted dt-half archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p original result
+          curl -fsSL --retry 4 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/17807459723/zip" -o half.zip
+          echo 'a4c02cd10b3c36ce0b59469ceffc3725e1ae38abfaf909e75f53a475c3eb465b  half.zip' | sha256sum -c
+          unzip -q half.zip -d original
+          python - <<'PY'
+          from pathlib import Path
+          import json,hashlib
+          [p]=list(Path('original').rglob('summary.json'))
+          s=json.loads(p.read_text())
+          assert s['n']==192 and s['dt']==.001 and s['reason']=='wall_budget_stop' and abs(s['T_accepted']-6.038)<1e-12
+          f=p.parent/('field_%06d.npz'%s['steps_accepted'])
+          m=json.loads(f.with_suffix('.json').read_text())
+          assert m['n']==192 and abs(m['t']-6.038)<1e-12 and m['tailD']<=1e-4
+          assert f.stat().st_size==m['bytes'] and hashlib.sha256(f.read_bytes()).hexdigest()==m['sha256']
+          for k in ('E','Z','D','H','J','Jr','M'):
+              assert abs(m[k]-s['final'][k])<1e-12
+          Path('result/selection.json').write_text(json.dumps(dict(skip=False,base=str(f),base_SHA256=m['sha256'],t=m['t'],source_n=192,source_base=m,source_summary=s,source_artifact=17807459723,source_archive_sha256='a4c02cd10b3c36ce0b59469ceffc3725e1ae38abfaf909e75f53a475c3eb465b'),indent=2))
+          print('VERIFIED SAME NATIVE HALF STEP', m['t'],m['sha256'],m['H'],m['J'])
+          PY
+      - name: Same-resolution restart using identical solver
+        run: |
+          set -euo pipefail
+          # Original refinement entry point disallows equal resolution. Permit exact same-grid restart only.
+          # pad_state copies retained coefficients exactly even at the same n; dynamics, stage gates and ledger unchanged.
+          python - <<'PY'
+          from pathlib import Path
+          import os
+          p=Path(os.environ['SCRIPT']); s=p.read_text()
+          target='assert args.n>old.n'
+          assert s.count(target)==1
+          p.write_text(s.replace(target,'assert args.n==old.n==192'))
+          PY
+          python -u "$SCRIPT" run --selection result/selection.json --n 192 --dt .001 --T 8 --wall-minutes 330 --out result 2>&1 | tee result.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pseudo-TG-N192-dt0.001-final
+          path: |
+            result/
+            result.log
+          if-no-files-found: warn
+          retention-days: 30

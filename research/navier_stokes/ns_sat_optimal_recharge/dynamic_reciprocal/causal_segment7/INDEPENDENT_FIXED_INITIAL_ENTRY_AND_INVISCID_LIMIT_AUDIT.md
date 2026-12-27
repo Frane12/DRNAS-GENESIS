@@ -1,0 +1,51 @@
+# Independent fixed-initial adverse entry and quantitative inviscid-limit audit
+
+Audits CORE 31b1df80f843c251a3ed262613f1a25801fdc2b4 (numeric code 6b3246e286b6bcf6970777ea15e054532df00b40) and GENESIS bca900285b1ed37f4a42ca8b1e3b3934f2154be3. **DOKAZANO** scoped analytic fixed-input-small-ν construction and conditional actual smooth Euler finite-horizon comparison. **NUMERIČKI** concrete ν=.0002 initial panel, not interval continuum proof. **OTVORENO** arbitrary nonsmooth Euler horizon and full ℝ³ NS cumulative closure.
+
+## Fixed concrete initial panel: independent formula/code audit, not a second numeric run
+
+The exact finite trigonometric formula has u_raw first sin y+ζ sin z, second δ sin x, third w0−σ sin y ∂x w0 with w0=sin x−η sin 2x cos y. Each component independent of its own coordinate, hence divergence-free. Distinct nonzero Fourier coordinate modes sin x,sin y,sin z give no constant translation annihilating the full dependence. Mean zero. Norm integral exact:
+U_raw=1+(ζ²+δ²)/2+η²/4+σ²(1+η²)/4.
+Indeed cross linear σ term integrates sin y ∂x(w0²)=0 by periodicity; squared σ derivative contribution ∫ sin² y cos² x=1/4 and 4η²∫sin²y cos²y cos²2x=η²/4, cross x Fourier modes cancel. Division by sqrt(Uraw) exact U=1.
+
+Read actual Python tangent code in pinned commit. It uses standard spectral derivative, full Poisson −Δp=tr(A²), Hess p Fourier signs, actual u_t=−u·∇u−∇p+νΔu; curl and strain time derivatives from that PDE. The finite polynomial support and generated quadratic modes fit within supplied grids, but logarithmic entropy rational/log composition quadrature is not exact, and all calculations floating point. Actual P_t=∫2ω_t·q+ω·S_tω and A_t=2∫∇ω:∇ω_t, ρ_t and gradient quotient, Fisher I_t retaining denominator, centered K_t, X_t, χ_t formulas all correct. On negative z branch ξ_s=χ_t/(χ²·2νc), Splus=ξ(X+5)^2/10, I_s=ξ(χ_s+χ), D_aug=ξ(1+X/5)(−z)+ξ[1+(1+χ+(log B)_s)/5]X², signed net=I_s+Splus_s, full R_aug from exact net+D_aug (not independently summing every individual source). Pressure z derivative not needed on strict negative branch. Energy/enstrophy defects compare direct actual PDE derivatives to exact expected normalization. Code scope NUMERICAL at t=0 only is correct. I did not perform a new independent floating-point replay or validated interval evaluation; no analytic assertion of specifically ν=.0002 signs from this audit or sufficiently-small-ν scheme.
+
+## Separate analytic fixed-input sufficiently small ν entry
+
+At base actual unperturbed Euler shear, P=C_p=0 and strictly positive P'_E,C'_p,E via previously independently verified exact size-biased covariance; the explicit phase snapshot w0(x−σ sin y,y) coincides with reference actual unperturbed shear evolution and gives positive σ derivatives. Choose fixed geometric perturbations before input ν: negative-pressure seed w_p=div G_b from prior explicit first variation. At (π/4,0) div G_b=−b−48/25+128/625≠0; its parity odd x,eve n y. Thus first variation of actual weighted horizontal pressure coefficient ∫G_b·∇w_p=−∫(div G_b)^2<0. Small η>0 followed by small δ>0 makes actual pressure weighted Π_b<0 with p=δcosx cosy at 2D3C initial base. Then fixed tiny ζ sin z perturbation preserves weighted pressure negative by actual Poisson smooth continuity while rendering full 3D. All strict P'_E,C'_p,E and σ derivatives from original shear persist by smooth initial field continuity, not assuming sign persistence later.
+
+Base anti-equivariance u(x)=−R u(Rx), R=diag(1,−1,−1) proper rotation holds (first component odd in y,z, second sin x, vertical even y). Density and log weights invariant and cubic stretching odd under R, so P=C_p=0 exactly. Euler B′=2∫(b+ρ/r)j at base and vanishes by same parity. Shift vertical component w_even(x−σ sin y,y) is volume-preserving in x,y, energy independent σ. Normalize all by one amplitude for U*=1. Z0,B0>0 and other base moments finite. Let p1=∂σP0>0,c1=∂σCp0>0. For every sufficiently small input ν>0 chosen before actual NS evolution, set initial σ=Cν, C=(A0+χ_* Z0²/U*)/p1, χ_*>1. Then Y/ν→C p1−A0=χ_* Z0²/U*, χ0→χ_*. Moreover X0→[C c1/B0+m0+(D_b0+I0/2)/B0]/c0>0 finite. Weighted pressure negative remains strict, so z0<0, Splus0→(1−1/χ_*)(X0+5)^2/10 finite. This is separate analytic family, not claimed to certify fixed concrete panel constant.
+
+Exact actual Y'→P'_E>0 and K'→C'_{p,E}>0 by full smooth initial PDE dependence and finite ε, B′=O(ν+σ)=Oν by parity, c′/c=2k+2νc=Oν. Time change ds/dt=2νc gives
+  ν²χ_s→U*P'_E/(2c0 Z0²)>0,
+  ν²X_s→C'_{p,E}/(2c0²B0)>0.
+Thus ξ_s=χ_s/χ²>0, I_s,Splus_s>0, actual log(UZ)_t=2νc(χ−1)>0. Negative pressure D_-=ξ(1+κX)z_- positive Oν^-2, D_X initially bounded because χ,X,B_s/B bounded. Actual full RHS positive for sufficiently small chosen input ν.
+
+Short actual evolution: common high Sobolev local estimates uniform in small ν and nearby smooth initial σ=Cν, pressure Poisson continuity; on a sufficiently small fixed finite interval Y′,K′ positive bounded and weighted pressure negative persist. Y,K≈ν+t, B′=O(ν+t) from base parity and uniformly bounded derivative, c′/c=O(ν+t) from exact normalization. Quotient derivatives X_t and χ_t are positive of order 1/ν since normalization corrections numerator O((ν+t)²) and leading positive first derivative remains separated. Then χ>1, X>0, ξ and Splus increase, true product records all times on that verified short interval. On t=ν^β, 1/3<β<1, scaled X~ν^(β−1), Splus~ν^(2β−2), while ds=Oνdt and ∫_0^(ν^β) ξX²ds≤C ν^-1 (ν+ν^β)^3=Oν^(3β−1)→0. This is one actual local interval per selected fixed input ν and datum, varying data across ν. No total augmented response insufficiency or later same-data infinite claim. Analytic periodic only; no automatic ℝ³ transfer in this note.
+
+## Quantitative conditional inviscid limit: constants and bootstrap
+
+Assume actual smooth finite-horizon Euler v on [0,T], nonzero same initial u0, v∈C H^{s+2}, integer s≥4. Initially local actual NS u_ν; w=u_ν−v solves w_t+u_ν·∇w+w·∇v+∇q=νΔw+νΔv, divergence-free. Exact L² transport/pressure cancellation gives norm differential estimate ||w||'≤||∇v||op,∞||w||+ν||Δv||₂ and stated Gronwall (1), valid on common smooth prefix only.
+
+Derivative norm |·|_s²=Σ_{|α|≤s}||∂^α·||². Under unitary Fourier, ∫(1+|k|²)^-2 dk=4π∫r²/(1+r²)^2dr=π², giving Bessel H² embedding constant 1/(2√(2π)). Bessel H² norm≤√2 derivative H² norm because symbol (1+Σk_i²)^2≤2Σ_{|α|≤2}|k^α|², hence proposed C∞=1/(2√π) correct, also vector/tensor with Euclidean norm by Fourier Cauchy. Torus use corresponding Fourier-series constant, not claim same there.
+
+For any |α|≤s, differentiating transport cancels leading u_ν·∇∂αw, remaining β>0 Leibniz terms. If |β|≤s−2 place ∂β u in L∞ using two more derivatives, second differentiated w order ≤s; if |β|≥s−1 place second derivative w in L∞ (order≤2 plus two more ≤s). Same split for w·∇v includes β=0 (v derivative ≤s+1). Each gradient component sum bounded using √3, each coefficient sum≤2^s. Sum/test via Σ||∂αw||≤√N_s W, N_s=binom(s+3,3). Thus conservative Cs=12 C∞2^s√N_s sufficient (even combined two product terms smaller), using ||uν||_s≤M_s+W, M_s≤M_{s+1}. Pressure derivative cancels exactly, νΔv forcing ≤3ν M_{s+2}. Therefore a.e.
+  (W²)'/2+ν||∇w||_s²≤Cs(M_{s+1}+W)W²+3ν M_{s+2}W,
+  W'≤Cs(M_{s+1}+W)W+3ν M_{s+2}.
+Regularization of norm/AC derivative at zero legitimate. Fix R>0, B_T=3∫ M_{s+2}(a)exp[Cs∫_a^T(M_{s+1}+R)]da finite for specified genuine Euler reference. If ν B_T<R/2 then on W≤R Gronwall bounds W≤νB_T<R/2, closes no-first-exit; bounded H^s norm u_ν≤sup M_s+R and local strong continuation s>5/2 ensure actual NS through T, not assumed beforehand. Uniform ||w||_s≤νB_T. Conditional on actual Euler smooth through T, not theorem arbitrary Euler T or uniform near potential singularity.
+
+Pressure p canonical Fourier contraction of tensor u⊗u by −n⊗n, Frobenius symbol length1; H^s contraction and exact tensor product Leibniz bound with above L∞ split gives conservative same 12 C∞2^s√N_s constant on (||uν||_s+||v||_s)W. Hess difference Oν in H^{s−2}, pointwise at s≥4 via H² embedding. No false L∞ Leray boundedness or extra scalar component loss if using Frobenius contraction.
+
+## Current response diagnostics and ν-scaled limits
+
+Raw U,Z,A,B3,P,GA converge uniformly Oν from strong s≥4 norm, gradients/curl and standard product continuity with Leray L² derivative contractions (GA pair N,L²u allowed at fourth derivative in L²). Actual energy Uν′=−2νZν, so (U0−Uν)/ν→2∫Z_E uniformly. Ratios requiring U,Z lower valid: Euler U constant nonzero and Z_E>0 (nonzero L² field on R³ cannot be constant; periodic nonconstant Euler cannot become constant by uniqueness/time reversibility), compact continuity gives positive lower on specified finite interval only. Running max M Lipschitz sup norm, hence K_rec convergence; no automatic record-mask or event convergence at degenerate contacts. α=Z Y′/(2Y²) only where actual Euler Y away zero and enough time/spatial derivatives; higher jets require surplus regularity from full PDE.
+
+Fixed ε>0 same across viscosities: ρ=|ω|²/Z converges Oν in L¹ and L∞ by bounded gradients and L² strong convergence; ∇ρ converges L² by product estimate. Density B=∫ρ log(1+ρ/ε) positive Euler at each time and continuous, compact minimum positive (no general terminal lower); regulated integrands bounded composition Lipschitz on actual finite uniform amplitude and denominators ≥ε. Hence C_p,D_b,I_F and true weighted pressure F=∫b[−ω·Hpω/Z], P0 converge Oν by local products and pressure Hess control; K=C_p+ν(mB+D_b+I_F/2)→Cp,E. Exactly
+  νχ→U_E P_E/Z_E²,
+  νX→Cp,E/(c_EB_E),
+  ν²z→F_E/(2c_E²B_E)
+uniformly Oν. Entropy-matched ν²z_e=(F−C0P0)/(2c²B_e) same with B_e≥B/2. These are scaled limits; raw X,χ,z undefined at ν=0, no sign inferred from zero limiting numerator, no raw blowup of smooth trajectory implied by normalization.
+
+Clock σ=log(U0/Uν), σ/ν→2∫c_E uniformly, σ→0. Exact differential products for actual ν>0:
+  χ dσ=2(Y/Z)dt=d(log Z), X dσ=2(K/B)dt, ν z dσ=F/(cB)dt.
+Thus these scaled products finite-limit on known smooth Euler prefix; raw z dσ may grow ν^-1. Actual activation and original I/augmented ledger cannot be interpreted by plugging ν=0. No Euler global regularity, no physical superfluid claim, no NS global proof or new J_E/A,¾D3. GLOBAL REGULARITY — OPEN.

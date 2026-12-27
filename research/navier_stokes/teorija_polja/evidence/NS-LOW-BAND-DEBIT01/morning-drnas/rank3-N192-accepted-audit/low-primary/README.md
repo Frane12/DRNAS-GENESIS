@@ -1,0 +1,7 @@
+# N192 low-primary accepted checkpoint audit
+
+Run 51560502340 (rank3; NOT prior N192 t=2.8 physical family). Source N128 accepted at t=.08, no initial-prefix rerun. ZIP 97,209,162 bytes, SHA-256 02cde76011681c32c854bff7144f12fa9e2727876b5968c8aa1033cf378e9d11; 7 payloads independently hash-verified. Both accepted checkpoints identical, SHA b3ebb7973fe258454057e7a995e957193e911425712f0c916136de57be689c2f, t=.1; target .15 not reached despite job success. First rejected gate at .102, tail_D 1.07061715e-4 > 1e-4. Exclude rejected physics. No other lane artifact as of audit; no temporal convergence assertion.
+
+Accepted .08/.09/.1 H 9156.06991→10781.67432→12671.13942, H′151942.978→174361.737→205158.972; Q2580.157→2420.175→2241.733, Q′ negative, J .000845319→.001210346; pressure P′+7922.885→+1986.896, strain+144639.928→+204763.241, viscosity−205.316→−499.332, D′+414.519→+1091.832. At .1 tail_D=5.56967e−5. K=H−νZ²/(2E) +38.38%, EZ +26.19%, EH +38.38%, Q −13.12%. H, K, and EZ make new sampled records, even as normalized Q and Phi decline. No crossover or true refill, no claimed universal brake. Signed H′ and Q′ checked algebraically; J from checkpoint, not inferred from one state.
+
+Independent full-state readout: pad 254 (=4K+2), norm-forward Fourier coefficients, actual projected nonlinear tangent, pressure Poisson solve and individual signed terms. Maximum scaled difference 4.58e-15, divergence 1.51e-31, zero mask leakage. This validates diagnostic computations on the accepted discrete state, not continuum accuracy.

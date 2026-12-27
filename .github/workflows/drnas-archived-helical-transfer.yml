@@ -1,0 +1,96 @@
+name: DRNAS archived global helical shell transfer
+on:
+  push:
+    branches:
+      - research/ns-low-band-debit01
+    paths:
+      - '.github/workflows/drnas-archived-helical-transfer.yml'
+      - 'research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/tg_causal_verification/archive_helical_transfer.py'
+permissions:
+  contents: read
+  actions: read
+env:
+  FFT_WORKERS: '2'
+  OMP_NUM_THREADS: '1'
+  OPENBLAS_NUM_THREADS: '1'
+  PYTHONUNBUFFERED: '1'
+  SCRIPT: research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/tg_causal_verification/archive_helical_transfer.py
+jobs:
+  transfer:
+    name: ${{ matrix.lane }} batch ${{ matrix.batch }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - {lane: n224-primary, batch: 0, artifact: 17788715475, digest: '11380d5396cacd78ad79acf07826240c931c241648e021c44cd8e329412e6d60'}
+          - {lane: n224-primary, batch: 1, artifact: 17788715475, digest: '11380d5396cacd78ad79acf07826240c931c241648e021c44cd8e329412e6d60'}
+          - {lane: n224-primary, batch: 2, artifact: 17788715475, digest: '11380d5396cacd78ad79acf07826240c931c241648e021c44cd8e329412e6d60'}
+          - {lane: n224-half, batch: 0, artifact: 17789431338, digest: '0081af4b9b1a75995e0bae46e6c376393d634d9a625cd9f38784e98180f3bc02'}
+          - {lane: n224-half, batch: 1, artifact: 17789431338, digest: '0081af4b9b1a75995e0bae46e6c376393d634d9a625cd9f38784e98180f3bc02'}
+          - {lane: n224-half, batch: 2, artifact: 17789431338, digest: '0081af4b9b1a75995e0bae46e6c376393d634d9a625cd9f38784e98180f3bc02'}
+          - {lane: n192, batch: 0, artifact: 0, digest: ''}
+          - {lane: mac64-base, batch: 0, artifact: 17790855905, digest: '77a178853a82c43c32fb25d6b134a542811900d82b5b43d56f686b8c025271cf'}
+          - {lane: mac64-half, batch: 0, artifact: 17788799435, digest: '28abfd8a000d3920829c558ce55cbf5db0ca4a91a8a2e5a19f110d62c4943652'}
+          - {lane: mac96-base, batch: 0, artifact: 17789918481, digest: 'd36469b1578946db69419f1e4e4df930804ecce97d625301e0c946229238ffca'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy scipy
+      - name: Direct Fourier-convolution regression
+        run: python "$SCRIPT" --smoke --out smoke
+      - name: Download pinned accepted checkpoint archive
+        if: matrix.artifact != 0
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT: ${{ matrix.artifact }}
+          DIGEST: ${{ matrix.digest }}
+        shell: bash
+        run: |
+          mkdir -p input
+          curl -fsSL --retry 4 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT/zip" -o native.zip
+          echo "$DIGEST  native.zip" | sha256sum -c
+          unzip -q native.zip -d input
+          rm native.zip
+      - name: Full signed helical shell transfers (read-only)
+        shell: bash
+        run: |
+          mkdir -p result work
+          python -u "$SCRIPT" --lane ${{ matrix.lane }} --batch ${{ matrix.batch }} --input input --out result --workdir work 2>&1 | tee result.log
+      - name: Archive compact field ledgers
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: helical-transfer-${{ matrix.lane }}-${{ matrix.batch }}
+          path: |
+            result/
+            result.log
+          if-no-files-found: warn
+          retention-days: 30
+  combine:
+    needs: transfer
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy scipy
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: helical-transfer-*
+          path: incoming
+      - name: Signed sampled-time quadrature, no extrapolation
+        run: python "$SCRIPT" aggregate incoming combined
+      - uses: actions/upload-artifact@v4
+        with:
+          name: helical-transfer-combined
+          path: combined/
+          if-no-files-found: warn
+          retention-days: 30

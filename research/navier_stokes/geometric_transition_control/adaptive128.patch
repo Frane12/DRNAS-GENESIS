@@ -1,0 +1,46 @@
+--- adaptive.py
++++ adaptive.py
+@@ -43,13 +43,14 @@ def run(a):
+  first_t=t
+  phase=dict(n=a.n,K=g.K,nu=g.nu,m=a.m,E0=E,Z0=Z,P0=P,D0=g.nu*Dpv,max_dt=a.max_dt,dt_factor=a.factor,
+   reference_initial_max_abs=initerr,termination='in_progress',configured_T=T,initial_native_checkpoint=a.resume_state,initial_t=first_t,
+-  criteria='resolved requires tail_D <= 0.05 and tail_Z <= 0.01; confirm H<=0 on ≥3 samples spanning ≥0.32 iff eligible, no finer agreement inferred')
++  stop_on_tail=a.stop_on_tail,sample_stride=a.sample_stride,criteria='resolved requires tail_D <= 0.05 and tail_Z <= 0.01; confirm H<=0 on ≥3 samples spanning ≥0.32 iff eligible, no finer agreement inferred')
+  atomic_json(o/'run.json',phase)
+  c=0.36;delta0=None; count=resume_step; vmax=0.;dt_lo=float('inf');dt_hi=0.
+  ach=0; t_first=None; t_last=None
+  # dense scalar curve only; expensive signed stocks at explicit checkpoints.
+  sparse={0.,.48,.8,1.12,1.6,2.4,2.88,3.2,3.68,4.0}
+- cadence=.16
++ if a.signed_anchors is not None:sparse=set(map(float,a.signed_anchors.split(',')))
++ cadence=a.sample_stride
+  samples=[round(i*cadence,12) for i in range(math.floor(T/cadence+1e-10)+1)]
+  if samples[-1]<T-1e-12:samples.append(T)
+  samples=[first_t]+[x for x in samples if x>first_t+2e-14]
+@@ -84,7 +85,8 @@ def run(a):
+   if j_target==0:w=csv.DictWriter(f0,fieldnames=r);w.writeheader()
+   w.writerow(r);f0.flush();f2.flush()
+   updown=delta0 is not None and (delta0>0)!=(H>0)
+-  if j_target==0 or t in sparse or updown or t==T:
++  tail_stop=a.stop_on_tail and not eligible
++  if j_target==0 or t in sparse or updown or t==T or tail_stop:
+    save(o/'latest-anchor.npz',h=h,nu=g.nu,M=M,t=t,n=a.n,m=a.m)
+    d=diagnostics(g,h,M,None,t)
+    if ws is None:ws=csv.DictWriter(f1,fieldnames=d);ws.writeheader()
+@@ -92,6 +94,8 @@ def run(a):
+   delta0=H
+   phase.update(last=r,max_dt_used=dt_hi,min_dt=dt_lo if count else None,nsteps=count,peak_rss_mib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/1024,termination='in_progress')
+   atomic_json(o/'run.json',phase)
++  if tail_stop:
++   phase['termination']='tail_gate'; break
+   if a.stop_on_sustained and ach>=3 and t_last-t_first>=.32-1e-10:
+    phase['termination']='eligible_sampled_downcross_and_sustained';break
+  else:phase['termination']='horizon'
+@@ -100,6 +104,6 @@ def run(a):
+ if __name__=='__main__':
+  p=argparse.ArgumentParser();p.add_argument('--n',type=int,default=96);p.add_argument('--m',type=int,default=1)
+  p.add_argument('--T',type=float,default=3.2);p.add_argument('--max-dt',type=float,default=.004);p.add_argument('--factor',type=float,default=1)
+- p.add_argument('--checkpoint-every',type=int,default=20);p.add_argument('--resume-state');p.add_argument('--workers',type=int,default=4);p.add_argument('--stop-on-sustained',action='store_true');p.add_argument('--out',required=True)
++ p.add_argument('--sample-stride',type=float,default=.16);p.add_argument('--signed-anchors');p.add_argument('--stop-on-tail',action='store_true');p.add_argument('--checkpoint-every',type=int,default=20);p.add_argument('--resume-state');p.add_argument('--workers',type=int,default=4);p.add_argument('--stop-on-sustained',action='store_true');p.add_argument('--out',required=True)
+  a=p.parse_args()
+  with fft.set_workers(a.workers):run(a)

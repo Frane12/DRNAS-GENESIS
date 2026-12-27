@@ -1,0 +1,24 @@
+name: DRNAS NS required nonmonotone exact regression
+on:
+  push:
+    branches: [research/ns-low-band-debit01]
+    paths:
+      - 'research/navier_stokes/**'
+      - '.github/workflows/drnas-ns-nonmonotone-regression.yml'
+  pull_request:
+    paths:
+      - 'research/navier_stokes/**'
+      - '.github/workflows/drnas-ns-nonmonotone-regression.yml'
+permissions:
+  contents: read
+jobs:
+  pinned-core-counterexample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Required exact rational audit, no monotonicity assumption
+        run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/regression/nonmonotone_regression.py

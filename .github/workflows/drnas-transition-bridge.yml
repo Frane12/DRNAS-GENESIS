@@ -1,0 +1,88 @@
+name: DRNAS Transition Bridge
+# N96 completed and audited in run 51327837234. Keep manual replay,
+# but do not rerun this finished campaign on every later PR commit.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: drnas-transition-bridge-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  n96:
+    name: N96 m1 ${{ matrix.label }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: primary
+            factor: "1"
+            horizon: "3.2"
+          - label: early-half
+            factor: ".5"
+            horizon: "1.12"
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      BRIDGE_N: "96"
+      BRIDGE_LANE: ${{ matrix.label }}
+      BRIDGE_DT_FACTOR: ${{ matrix.factor }}
+      BRIDGE_HORIZON: ${{ matrix.horizon }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: research/navier_stokes/transition_bridge
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pin dependencies and record runtime resources
+        run: |
+          mkdir -p run-artifact
+          python -m pip install numpy==2.3.5 scipy==1.17.0 2>&1 | tee run-artifact/install.log
+          {
+            python --version
+            python -m pip freeze
+            nproc
+            free -h
+            sha256sum adaptive.py lifecycle.py fourier.py check_lane.py
+            git rev-parse HEAD
+          } > run-artifact/environment.txt
+      - name: Run exact packet from t=0 and preserve partial results
+        run: |
+          set +e
+          timeout --signal=INT --kill-after=60s 165m /usr/bin/time -v python -u adaptive.py \
+            --n "$BRIDGE_N" --m 1 --workers 2 --T "$BRIDGE_HORIZON" \
+            --factor "$BRIDGE_DT_FACTOR" --checkpoint-every 20 --out run-artifact/lane \
+            > run-artifact/solver.stdout.log 2> run-artifact/solver.stderr.log
+          code=$?
+          echo "$code" > run-artifact/solver.exit
+          test "$code" -eq 0
+      - name: Verify completed or partial evidence
+        if: always()
+        run: |
+          test -d run-artifact/lane || exit 0
+          if test "$(cat run-artifact/solver.exit 2>/dev/null || echo missing)" = 0; then
+            python check_lane.py run-artifact/lane --complete | tee run-artifact/check.json
+          else
+            python check_lane.py run-artifact/lane | tee run-artifact/check.partial.json
+          fi
+      - name: Hash and upload the actual run or available prefix
+        if: always()
+        run: |
+          test -d run-artifact || exit 0
+          cd run-artifact
+          find . -type f ! -name SHA256SUMS ! -name '*.tmp' -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: drnas-transition-bridge-n96-${{ matrix.label }}
+          path: |
+            research/navier_stokes/transition_bridge/run-artifact/**
+            !research/navier_stokes/transition_bridge/run-artifact/**/*.tmp
+          if-no-files-found: warn
+          retention-days: 30

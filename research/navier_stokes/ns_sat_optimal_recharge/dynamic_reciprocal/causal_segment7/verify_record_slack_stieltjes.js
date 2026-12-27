@@ -1,0 +1,6 @@
+// Exact rational slack, structural gate, and monotone Stieltjes increment algebra.
+const g=(a,b)=>{a=a<0n?-a:a;b=b<0n?-b:b;while(b)[a,b]=[b,a%b];return a||1n};
+const q=(a,b=1n)=>{a=BigInt(a);b=BigInt(b);if(b<0n){a=-a;b=-b;}let d=g(a,b);return[a/d,b/d]};
+const plus=(...v)=>v.reduce((x,y)=>q(x[0]*y[1]+y[0]*x[1],x[1]*y[1]),q(0)),neg=x=>q(-x[0],x[1]),sub=(a,b)=>plus(a,neg(b)),mul=(...v)=>v.reduce((x,y)=>q(x[0]*y[0],x[1]*y[1]),q(1)),div=(a,b)=>q(a[0]*b[1],a[1]*b[0]),sq=a=>mul(a,a),eq=(a,b)=>a[0]===b[0]&&a[1]===b[1],ge=(a,b)=>sub(a,b)[0]>=0n;
+let seed=2026n;const R=()=>{seed=seed*48271n%2147483647n;return 1n+seed%100n};let count=0;for(let i=0;i<4096;i++){let c=q(R()),d=q(R()),m=plus(c,d),V=q(R()),S=div(mul(c,d),m),JE=plus(V,div(sq(d),m));if(!eq(plus(JE,S),plus(V,d))||!ge(div(m,q(4)),S))throw Error("slack");let x=q(R()),y=plus(x,q(R())),phi1=q(R()),phi2=plus(phi1,q(R())),w=sub(div(q(1),x),div(q(1),y));if(!ge(w,q(0))||!ge(mul(phi2,w),mul(phi1,w)))throw Error("stieltjes order");count++;}
+console.log(JSON.stringify({count,passed:true,scope:"Exact finite algebra only"},null,2));

@@ -1,0 +1,101 @@
+name: DRNAS controlled forcing verified same-history refinement
+on:
+  push:
+    branches: [research/ns-low-band-debit01]
+    paths: ['.github/workflows/drnas-nemesis-forcing-refine.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+env:
+  FFT_WORKERS: '2'
+  OMP_NUM_THREADS: '1'
+  OPENBLAS_NUM_THREADS: '1'
+  PYTHONUNBUFFERED: '1'
+jobs:
+  handoff:
+    name: Verify actual N48 forced primary and half t1 fields
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p primary half input
+          curl -fsSL --retry 4 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/17813366724/zip" -o primary.zip
+          curl -fsSL --retry 4 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/17813820983/zip" -o half.zip
+          echo 'bce57a6f76bae45a61e9b432bc6c30156258dc089e2d611dce53eb03a6e9e900  primary.zip' | sha256sum -c
+          echo '9322d921707c48487a1828763155198627221d9aafadb485643a4e0e771ada75  half.zip' | sha256sum -c
+          unzip -q primary.zip -d primary
+          unzip -q half.zip -d half
+          python - <<'PY'
+          from pathlib import Path
+          import numpy as np,json,csv,hashlib,shutil
+          p=list(Path('primary').rglob('field_000250.npz'));h=list(Path('half').rglob('field_000500.npz'))
+          assert len(p)==len(h)==1
+          p=p[0];h=h[0]
+          with np.load(p) as x,np.load(h) as y:
+              for z,dt in ((x,.004),(y,.002)):
+                  assert z['n']==48 and z['K']==15 and abs(float(z['t'])-1)<1e-12 and float(z['dt'])==dt and float(z['gamma'])==.18 and float(z['nu'])==.04
+              assert np.array_equal(x['f_rfft'],y['f_rfft']) and np.array_equal(x['u0_rfft'],y['u0_rfft'])
+              k=np.fft.fftfreq(48,1/48);kz=np.fft.rfftfreq(48,1/48)
+              q=k[:,None,None]**2+k[None,:,None]**2+kz[None,None,:]**2
+              weights=np.ones((1,1,25));weights[...,1:-1]=2
+              u=x['u_rfft'];v=y['u_rfft'];err=np.sqrt(np.sum(weights*q*q*np.sum(abs(u-v)**2,axis=0))/np.sum(weights*q*q*np.sum(abs(u)**2,axis=0)))
+              assert err<1e-6
+              for z,folder in ((x,'primary'),(y,'half')):
+                  [csvpath]=list(Path(folder).rglob('ledger.csv'))
+                  [row]=[r for r in csv.DictReader(csvpath.open()) if abs(float(r['t'])-1)<1e-12]
+                  assert float(row['tailD'])<1e-4 and abs(float(row['energy_dissipated'])-float(z['loss']))<1e-12 and abs(float(row['force_work_cumulative'])-float(z['force_work']))<1e-12
+              report=dict(t=1.,H2relative=float(err),primary_sha256=hashlib.sha256(p.read_bytes()).hexdigest(),half_sha256=hashlib.sha256(h.read_bytes()).hexdigest(),primary_artifact=17813366724,half_artifact=17813820983)
+          shutil.copyfile(p,'input/anchor.npz');Path('input/handoff.json').write_text(json.dumps(report,indent=2));print('VERIFIED_FORCED_HANDOFF',json.dumps(report))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: forcing-common-N48-t1
+          path: input/
+          retention-days: 30
+  refine:
+    needs: handoff
+    name: Forced N${{ matrix.n }} dt${{ matrix.dt }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - {n: 64, dt: '0.004'}
+          - {n: 64, dt: '0.002'}
+          - {n: 96, dt: '0.004'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: forcing-common-N48-t1
+          path: input
+      - run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          m=json.loads(Path('input/handoff.json').read_text())
+          assert m['t']==1 and m['H2relative']<1e-6 and hashlib.sha256(Path('input/anchor.npz').read_bytes()).hexdigest()==m['primary_sha256']
+          PY
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/controlled_forcing_resume.py --n ${{ matrix.n }} --dt ${{ matrix.dt }} --gamma .18 --T 6 --resume input/anchor.npz --out result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: forcing-refined-N${{ matrix.n }}-dt${{ matrix.dt }}
+          path: result/
+          if-no-files-found: warn
+          retention-days: 30

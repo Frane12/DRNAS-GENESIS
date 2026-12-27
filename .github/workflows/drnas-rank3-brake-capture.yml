@@ -1,0 +1,73 @@
+name: DRNAS NS rank3 brake capture (bounded)
+on:
+  push:
+    branches: [research/ns-low-band-debit01]
+    paths:
+      - '.github/workflows/drnas-rank3-brake-capture.yml'
+  workflow_dispatch:
+    inputs:
+      cases:
+        description: Rank-three exact checkpoint(s)
+        type: choice
+        options: [both, low, visc]
+        default: both
+      horizon:
+        description: Maximum segment horizon; stops earlier on first gate failure
+        type: choice
+        options: ['.2','.5','1','2','5']
+        default: '.2'
+permissions:
+  contents: read
+concurrency:
+  group: drnas-rank3-brake-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  continuation:
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - case: low
+            n: 128
+            dt: '.00025'
+          - case: low
+            n: 128
+            dt: '.000125'
+          - case: visc
+            n: 96
+            dt: '.0005'
+          - case: visc
+            n: 96
+            dt: '.00025'
+    timeout-minutes: 145
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout exact research branch
+        if: github.event_name == 'push' || inputs.cases == 'both' || inputs.cases == matrix.case
+        uses: actions/checkout@v4
+      - name: Python
+        if: github.event_name == 'push' || inputs.cases == 'both' || inputs.cases == matrix.case
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install reproducible numerical dependencies
+        if: github.event_name == 'push' || inputs.cases == 'both' || inputs.cases == matrix.case
+        run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Gated continuation from accepted N48 checkpoint
+        if: github.event_name == 'push' || inputs.cases == 'both' || inputs.cases == matrix.case
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          CASE: ${{ matrix.case }}
+          DT: ${{ matrix.dt }}
+          N: ${{ matrix.n }}
+          HORIZON: ${{ inputs.horizon || '.2' }}
+        run: python research/navier_stokes/ns_long_brake_capture/continue_rank3.py --case "$CASE" --n "$N" --dt "$DT" --horizon "$HORIZON" --budget-minutes 125
+      - name: Archive verified prefix, first failed gate and checkpoints
+        if: always() && (github.event_name == 'push' || inputs.cases == 'both' || inputs.cases == matrix.case)
+        uses: actions/upload-artifact@v4
+        with:
+          name: rank3-${{ matrix.case }}-N${{ matrix.n }}-${{ matrix.dt }}
+          path: brake_capture_artifacts/
+          if-no-files-found: warn
+          retention-days: 30

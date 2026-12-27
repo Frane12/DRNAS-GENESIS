@@ -1,0 +1,56 @@
+name: DRNAS signed third derivative audit on actual fields
+on:
+  push:
+    branches: [research/ns-low-band-debit01]
+    paths: ['.github/workflows/drnas-signed-third-derivative.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+env:
+  FFT_WORKERS: '2'
+  OMP_NUM_THREADS: '1'
+  OPENBLAS_NUM_THREADS: '1'
+  PYTHONUNBUFFERED: '1'
+  SCRIPT: research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/third_derivative_audit.py
+jobs:
+  audit:
+    name: Third derivative ${{ matrix.label }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {label: TG192-primary, case: tg, id: 17805078718, digest: '417173e25c8cebf44d54cac7fbb46fb335a616167d1d9aa9484cdfbf1b9cea0c', times: '4.5,4.886,5,5.5'}
+          - {label: TG192-half, case: tg, id: 17807459723, digest: 'a4c02cd10b3c36ce0b59469ceffc3725e1ae38abfaf909e75f53a475c3eb465b', times: '4.5,4.886,5,5.5'}
+          - {label: NEMESIS80-half, case: memory, id: 17807639747, digest: 'a4823cef116fb581516a44defdf45eda0cebbca03860a641e58a0013f009e299', times: ''}
+          - {label: NEMESIS96, case: memory, id: 17809852121, digest: '2df837207facc65caefd3fb75707df5db2995d8c6f82185e1ddf9b86fdda3903', times: ''}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - run: python "$SCRIPT" --case smoke
+      - name: Fetch pinned native accepted archive and verify SHA256
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ matrix.id }}
+          DIGEST: ${{ matrix.digest }}
+        run: |
+          set -euo pipefail
+          mkdir -p original audit
+          curl -fsSL --retry 4 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID/zip" -o native.zip
+          echo "$DIGEST  native.zip" | sha256sum -c
+          unzip -q native.zip -d original
+      - name: Reconstruct full relevant modes and independent signed contraction
+        run: python "$SCRIPT" --case "${{ matrix.case }}" --root original --times "${{ matrix.times }}" --out audit
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: third-derivative-${{ matrix.label }}
+          path: audit/
+          if-no-files-found: warn
+          retention-days: 30

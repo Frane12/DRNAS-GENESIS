@@ -1,0 +1,6 @@
+# Required nonmonotone CORE regression for future DRNAS NS lemmas
+The pinned actual seed0 CORE SAT model in DRNAS-JOINT-GRADIENT-EXACT-SAT.zip is a permanent negative control. Do not assume or reintroduce any universal implication F₀′>0 ⇒ G_B′≥0, even at arbitrarily small positive ν, or infer future viscosity dominance just from observed relative slopes. The exact local periodic counterexample does not disprove a true signed cumulative ℝ³ estimate.
+
+Run python regression/nonmonotone_regression.py from this saved segment as part of every subsequent Navier–Stokes analytical audit. It verifies the original finite CORE SAT model clauses, pinned archive SHA, exact rational complete Fourier tangent for ν=0, ν=.001, .01, 1e-8, and the affine ν formulas. No CDCL fallback or float sign tolerance. Since the actual local tangent at a fixed state is affine in ν, the exact formulas give H>0,F₀′>0,G_B′<0,T′<0 throughout 0≤ν<1/70.
+
+A passing regression confirms preservation of established counterevidence, not proof of any new lemma. Any proposed theorem must state its scope, account for this counterexample if relevant, and distinguish exact identities, finite tests and continuum estimates. CI runs automatically for research branch changes and Navier–Stokes PR paths. No branch protection or access configuration is altered.

@@ -1,0 +1,5 @@
+// Exact signed completion in rational correlation, and 2D3C witness identities.
+let seed=2026n;const R=()=>{seed=seed*48271n%2147483647n;return 1n+seed%100n};
+let count=0,pos=0,neg=0,zero=0;for(let i=0;i<4096;i++){let d=R(),c=(R()%(2n*d+1n))-d;if(i%9===0)c=0n;let F=R(),G=R(),nu=R(),cp=c>0n?c:0n,cm=c<0n?-c:0n;if(c>0n)pos++;else if(c<0n)neg++;else zero++;
+let lhs=cp*cp*F*F-4n*nu*(c*d*F*G-nu*d*d*G*G),rhs=(2n*nu*d*G-cp*F)**2n+4n*nu*cm*d*F*G;if(lhs!==rhs||lhs<0n)throw Error("signed square mismatch");count++;}
+const epsNum=1n,epsDen=100n, a=epsNum**2n,b=epsDen**2n;let num=(4n*b+a)**2n,den=(2n*b+a)*(8n*b+7n*a);if(num!==1600080001n||den!==1600220007n||den<=num)throw Error("witness fraction");console.log(JSON.stringify({count,pos,neg,zero,witnessChiSquared:num+"/"+den,passed:true,scope:"Exact finite algebra only"},null,2));

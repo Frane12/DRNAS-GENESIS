@@ -1,0 +1,34 @@
+name: DRNAS CORE scalar-balanced fixed-support adversarial CNF
+on:
+  push:
+    branches: [research/ns-low-band-debit01]
+    paths: ['.github/workflows/drnas-core-singular-profile-finite.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y libssl-dev libboost-dev
+      - name: Build native CORE and independent certificate checker
+        run: |
+          set -euo pipefail
+          bash runtime/core/build.sh
+          sha256sum runtime/core/core.cpp runtime/core/run.py runtime/core/verify.py runtime/core/bin/drnas-core
+      - name: Exact rational compilation and native CORE decisions, no fallback
+        run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/sat_profile_test.py --out sat_profile_results --seconds 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: drnas-core-singular-profile-cnf
+          path: sat_profile_results/
+          if-no-files-found: warn
+          retention-days: 30

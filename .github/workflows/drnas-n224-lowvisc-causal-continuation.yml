@@ -1,0 +1,65 @@
+name: DRNAS N224 same-field low-viscosity causal continuation
+on:
+  push:
+    branches: [research/ns-low-band-debit01]
+    paths:
+      - '.github/workflows/drnas-n224-lowvisc-causal-continuation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: drnas-n224-lowvisc-causal-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  continuation:
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - lane: primary
+            dt: '0.000045'
+            every: '20'
+          - lane: half
+            dt: '0.0000225'
+            every: '40'
+    timeout-minutes: 135
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Pinned numerical dependencies
+        run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Restore exact verified N224 checkpoint (no rerun)
+        run: |
+          set -eu
+          cd research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7
+          cat archive/N224_t06765.npz.part* > source.npz
+          echo '86ba1c5752cdfe6a4e8f5ff623a137c145a2ac905a59c58bb1cf392779f881f1  source.npz' | sha256sum -c
+          python ../causal_segment5/pack_checkpoint.py restore source.npz anchor.npz
+          echo '64be688da15e7b5a0196d9a302a01e34a6c4062e2cd0efff77efd3de6b0c7580  anchor.npz' | sha256sum -c
+      - name: Same physical trajectory, strict stage and endpoint spectral guard
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+          MKL_NUM_THREADS: '1'
+          DT: ${{ matrix.dt }}
+          EVERY: ${{ matrix.every }}
+        run: |
+          set -e
+          cd research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7
+          python evolve_bounded.py --anchor anchor.npz --anchor-sha 64be688da15e7b5a0196d9a302a01e34a6c4062e2cd0efff77efd3de6b0c7580 --out "$GITHUB_WORKSPACE/n224_causal" --n 224 --dt "$DT" --every "$EVERY" --T .07485 --wall-minutes 105 --gate 0.0001
+      - name: Persist actual accepted states and ledgers, even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: n224-causal-${{ matrix.lane }}
+          path: |
+            n224_causal/
+            !n224_causal/*_tmp.npz
+            !n224_causal/*.tmp
+          if-no-files-found: warn
+          compression-level: 1
+          retention-days: 14

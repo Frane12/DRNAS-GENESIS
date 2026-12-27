@@ -1,0 +1,38 @@
+name: DRNAS N256 complementary sector same-trajectory continuation
+on:
+  push:
+    branches: ['research/ns-low-band-debit01']
+    paths:
+      - '.github/workflows/drnas-n256-sector-continuation.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: drnas-n256-sector-continuation
+  cancel-in-progress: false
+jobs:
+  segment1:
+    uses: ./.github/workflows/drnas-n256-sector-segment.yml
+    with:
+      source_run: '51420943390'
+      source_artifact: drnas-n192-segment-3
+      segment: '1'
+      target: '2.96'
+  segment2:
+    needs: segment1
+    if: needs.segment1.outputs.continue == 'true'
+    uses: ./.github/workflows/drnas-n256-sector-segment.yml
+    with:
+      source_run: ${{ github.run_id }}
+      source_artifact: drnas-n256-sector-segment-1
+      segment: '2'
+      target: '3.12'
+  segment3:
+    needs: segment2
+    if: needs.segment2.outputs.continue == 'true'
+    uses: ./.github/workflows/drnas-n256-sector-segment.yml
+    with:
+      source_run: ${{ github.run_id }}
+      source_artifact: drnas-n256-sector-segment-2
+      segment: '3'
+      target: '3.2'

@@ -1,0 +1,195 @@
+{
+  "date": "2026-12-26",
+  "notes": "DAG structure audit only; source lemmas required. No proof promotion or numerical-to-R³ edge. Open main dependency explicitly preserved.",
+  "nodes": [
+    {
+      "id": "NS",
+      "status": "DOKAZANO_PRETPOSTAVKE",
+      "deps": [],
+      "domain": "R3",
+      "statement": "CMI admissible smooth rapidly decaying solenoidal u0, ν>0, unforced, local smooth maximal history. No future regularity.",
+      "source": "https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf"
+    },
+    {
+      "id": "moment_energy",
+      "status": "DOKAZANO",
+      "deps": [
+        "NS"
+      ],
+      "domain": "R3",
+      "statement": "U′=−2νZ; Z′=2P−2νA; A′=2GA−2νB; exact Leray projection and common signed transfers.",
+      "source": "f47c593c901be787039e3ce527e254d9f42c533c"
+    },
+    {
+      "id": "weighted_clocks",
+      "status": "DOKAZANO",
+      "deps": [
+        "moment_energy"
+      ],
+      "domain": "R3",
+      "statement": "Finite ∫Z, ∫A/M² and ∫_Ω|GA/A|/X, weighted true JE/A. No conclusion removing 1/X.",
+      "source": "f47c593c901be787039e3ce527e254d9f42c533c"
+    },
+    {
+      "id": "record_identity",
+      "status": "DOKAZANO",
+      "deps": [
+        "moment_energy"
+      ],
+      "domain": "R3",
+      "statement": "K=UA/M²; γ=c/m; Φ=log_+K. Exact Φ+2logX+2ν∫Ωj+2ν∫C c(3−γ)=Φ0+2∫C F+2∫Urem n for disjoint paid source-only C and unpaid Urem. n=GA/A−νc(3−γ).",
+      "source": "f47c593c901be787039e3ce527e254d9f42c533c"
+    },
+    {
+      "id": "projection_tensor",
+      "status": "DOKAZANO",
+      "deps": [
+        "NS",
+        "moment_energy"
+      ],
+      "domain": "R3",
+      "statement": "Minimum of actual L²/H¹ Bessel caps and |GA|/A≤sqrt(3/(10π))(AB)^1/4, full solenoidal trace-Hessian projection. This is a source envelope, not a physical debit.",
+      "source": "9c1047f54a9bedb056be61dd9e75b375e549694d"
+    },
+    {
+      "id": "stress_memory",
+      "status": "DOKAZANO",
+      "deps": [
+        "NS",
+        "moment_energy"
+      ],
+      "domain": "R3",
+      "statement": "Nhat low-frequency limit with T=∫u⊗u; T°′=2∫pS−2νD°; signed pressure covariance total≤sqrt(2/3)U0 and absolute cost on exact isotropy set. Uniform low-frequency Duhamel increment memory.",
+      "source": "c966ff97a54ea812fa25798cedcefa9570b6afd0"
+    },
+    {
+      "id": "energy_floor_selected",
+      "status": "DOKAZANO_SEKTOR",
+      "deps": [
+        "stress_memory",
+        "weighted_clocks"
+      ],
+      "domain": "R3",
+      "statement": "Weighted spatial energy and explicit Fourier remainder imply energy floor on data with nonzero initial skew first jet or actual selected stress-memory lower threshold. On fresh mask n_+≤Cνc finite; no statement for all data.",
+      "source": "c52f5fbd8e7e3738c00fd7462a39b40e6a4a30c1"
+    },
+    {
+      "id": "paid_sources",
+      "status": "DOKAZANO_SEKTORI",
+      "deps": [
+        "record_identity",
+        "weighted_clocks",
+        "projection_tensor",
+        "energy_floor_selected"
+      ],
+      "domain": "R3",
+      "statement": "Use only actual sufficient gates and ordered disjoint ownership. True record log absorption is alternate conditional margin, not independent source receipt. All JE/A preserved.",
+      "source": "1a18c24995b536a6e420cd9b5833ebeda3214e0e"
+    },
+    {
+      "id": "scalar_obstruction",
+      "status": "OPOVRGNUTO",
+      "deps": [
+        "projection_tensor"
+      ],
+      "domain": "abstract",
+      "statement": "Scalar moment/instant Hilbert caps and weighted clocks alone do not imply unweighted bound; fixed 3-node failure at B′; 4-node repairs; fixed-L actual solenoidal kinematic profile can pass every moment law but fails actual projected nonlinearity. NOT NS counterexample.",
+      "source": "56e78549be42ef83b2aff4e1be2e33cfb6e96a9a; d0417064a92a47b3d8c8d020feefdd1526ed75d8; 28e54e49221bb96cf107a2a32a2a9f2ec27018b7"
+    },
+    {
+      "id": "triad_obstruction",
+      "status": "DOKAZANO_LOKALNO",
+      "deps": [
+        "NS"
+      ],
+      "domain": "R3",
+      "statement": "Actual six-band non-even isotropic Schwartz profile generates new modes; exact energy return but critical and orthogonal production derivatives grow. Small ν actual finite local record recovery with both grad stocks growing and n exceeding log-record rate. No infinite recurrence claim.",
+      "source": "0e0b54842feab5143c7555858d2e63a06701d7db"
+    },
+    {
+      "id": "net_remainder",
+      "status": "OTVORENO",
+      "deps": [
+        "paid_sources",
+        "record_identity"
+      ],
+      "domain": "R3",
+      "statement": "sup_{t<T*}∫_0^t 1_Urem n≤C(u0,ν,T*) from actual full nonlinear trajectories. Do not equate signed low stress covariance with critical n. No known full closure.",
+      "source": "f47c593c901be787039e3ce527e254d9f42c533c"
+    },
+    {
+      "id": "M_bound",
+      "status": "UVJETNO",
+      "deps": [
+        "net_remainder",
+        "record_identity",
+        "moment_energy"
+      ],
+      "domain": "R3",
+      "statement": "Drop only actual nonnegative LHS to bound logX, thus M, Z and H1. No higher-moment endpoint assumptions.",
+      "source": "f47c593c901be787039e3ce527e254d9f42c533c"
+    },
+    {
+      "id": "H1_continuation",
+      "status": "UVJETNO",
+      "deps": [
+        "M_bound"
+      ],
+      "domain": "R3",
+      "statement": "Uniform H1 → local strong lifespan ≥9ν³/(2K0²) for Z≤K0; unique overlap, t_n+τ>T* contradicts finite maximal time; pressure canonical Fourier multipliers, bootstrap parabolic smoothness.",
+      "source": "f47c593c901be787039e3ce527e254d9f42c533c"
+    },
+    {
+      "id": "CMI_A",
+      "status": "UVJETNO",
+      "deps": [
+        "H1_continuation"
+      ],
+      "domain": "R3",
+      "statement": "If net_remainder closed and independently verified, global smooth u,p with bounded energy and normalized pressure; no conclusion as long as it remains OPEN.",
+      "source": "9c1047f54a9bedb056be61dd9e75b375e549694d"
+    },
+    {
+      "id": "physical_Rrem",
+      "status": "OTVORENO_ALTERNATIVNO",
+      "deps": [
+        "NS",
+        "moment_energy"
+      ],
+      "domain": "R3",
+      "statement": "Original critical spatial signed budget S_net′+¾D3+Q_unused+I_transfer≤C0S_net+B_known+R_rem. Remaining original geometric density mismatch distinct from record route; never assume identity to n.",
+      "source": "f47c593c901be787039e3ce527e254d9f42c533c"
+    },
+    {
+      "id": "P4_2070",
+      "status": "DOKAZANO_POJEDINACNO_PERIODICNO",
+      "deps": [],
+      "domain": "T3",
+      "statement": "46 centers, 2070 slabs, actual carried errors, all Γ,P,GA,ellP strict positive, both K thresholds active; rational integral. No implication to R³.",
+      "source": "51989892345"
+    },
+    {
+      "id": "native_08685",
+      "status": "NUMERIČKI",
+      "deps": [],
+      "domain": "T3",
+      "statement": "Own-history N384, dt/2 N384, N448 to .08685 actual H≈54000.524, agreed. Full signed post-audit pending.",
+      "source": "51986142511"
+    },
+    {
+      "id": "periodic_triad_exact",
+      "status": "DOKAZANO_POJEDINACNO_PERIODICNO",
+      "deps": [],
+      "domain": "T3",
+      "statement": "Exact cyclic Fourier initial jets, 12/18 parents, 48/120 generated, isotropic stress; S_o′ negative/positive, exact energy derivative cancels. Not R³ proof.",
+      "source": "bab1b9da393b5d8c292f31e5307e861ee87fcf14"
+    }
+  ],
+  "checked": {
+    "nodes": 18,
+    "edges": 24,
+    "acyclic": true,
+    "CMI_requires_open_net_remainder": true,
+    "no_abstract_or_periodic_ancestors_of_CMI_A": true
+  }
+}

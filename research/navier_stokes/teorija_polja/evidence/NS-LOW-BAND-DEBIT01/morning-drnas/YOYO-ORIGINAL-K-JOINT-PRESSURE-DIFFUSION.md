@@ -1,0 +1,9 @@
+# Original K: joint high pressure and viscosity sector
+
+Keep genuine a=(ξ·Sξ)_+ and the original cubic stock (no corrected alignment). For each j, on a>0 define x=a^(3/2)∂jr, y=r√a ξ·(∂jS)ξ, z=r√a ∂jξ·Sξ, u=x+3(y+z), v=z−y, W=r√a ξ·(∂jT_h)ξ, T_h=Π_h∇²(−Δ)⁻¹p. The original full viscous terms are
+ν[−2u²−6v²+18y²+4r²a³|∂jξ|²−6r²a²∂jξ·S∂jξ−12r²a²∂jξ·(∂jS)ξ].
+Since ΔT_h=−H_h, the original high Hessian term equals 3∫a²ω⊗ω:ΔT_h. Integrate by parts globally, obtaining −6∑∫(aω)·(∂jT_h)∂j(aω). Its radial part equals −6W(x+y+2z)=−6W(u−3y−v), and its directional part is −6r²a²∂jξ·(∂jT_h)ξ. Apply spatial gates only after this global identity, not inside the integration by parts. The a_+ and vortex zero sets are handled through the weak chain for aω, or smooth approximation.
+
+Complete squares in u and v, adding at most (9/2+3/2)W²/ν. Then 18Wy≤9νy²+9W²/ν. The reduced radial upper bound is 27νy²+15W²/ν. On the exact gradient-direction sector
+∑∂jξ·S∂jξ≥(2/3+ε)a∑|∂jξ|², ε>0,
+the remaining directional square has margin −6νε r²a³∑|∂jξ|²; its mixed term is −6r²a²∑∂jξ·(2ν∂jS+∂jT_h)ξ. Young bounds the sum by (3/(2νε))r²a∑|(2ν∂jS+∂jT_h)ξ|². With the additional r²a≤C M² gate and clipped original physical coefficient ≤Cδ⁻²M⁻⁴, the joint sector contribution is finite via ∫A(D+||∇p||²)dt, with A=M⁻⁴/³Z⁻²/³≥M⁻², ||∇S||²₂≤D, ||∇T_h||²₂≤||∇p||²₂ for a contractive smooth frequency filter. No old W4, record, rotation or other reserve spent. No assertion uniform in clipping δ→0. Keep joint uncovered integrand signed; do not retain the same viscous squares elsewhere in the ledger. The tangent condition is only on actually realized derivatives; a condition on both tangent eigenvalues would contradict traceless S when a>0. This estimate concerns full high-output H_h with the stated multiplier, not arbitrary history-restricted masks.

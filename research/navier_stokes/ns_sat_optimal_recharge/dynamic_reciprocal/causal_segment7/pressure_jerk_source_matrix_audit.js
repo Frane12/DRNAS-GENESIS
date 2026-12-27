@@ -1,0 +1,4 @@
+// Exact integer checks of tr G^3=3det G for trG=0, cofactor contraction, symmetric/skew split.
+let n=0; const add=(a,b)=>a.map((r,i)=>r.map((v,j)=>v+b[i][j])),mul=(a,b)=>a.map((r,i)=>r.map((_,j)=>r.reduce((s,v,k)=>s+v*b[k][j],0n))),tr=a=>a.reduce((s,r,i)=>s+r[i],0n),T=a=>a.map((r,i)=>r.map((_,j)=>a[j][i])),scale=(a,c)=>a.map(r=>r.map(v=>v*c)),det=a=>a[0][0]*(a[1][1]*a[2][2]-a[1][2]*a[2][1])-a[0][1]*(a[1][0]*a[2][2]-a[1][2]*a[2][0])+a[0][2]*(a[1][0]*a[2][1]-a[1][1]*a[2][0]);
+for(let i=1;i<=512;i++){let x=Array.from({length:9},(_,j)=>BigInt(((i*19+(j+3)*17+i*j*7)%29)-14));x[8]=-x[0]-x[4];let G=[x.slice(0,3),x.slice(3,6),x.slice(6,9)],S2=add(G,T(G)),O2=add(G,scale(T(G),-1n)),g3=tr(mul(mul(G,G),G));if(g3!==3n*det(G))throw Error('det');n++;if(8n*g3!==tr(mul(mul(S2,S2),S2))+3n*tr(mul(S2,mul(O2,O2))))throw Error('S/O');n++;if(tr(S2)!==0n)throw Error('trace');n++;}
+console.log(n+' exact matrix checks');

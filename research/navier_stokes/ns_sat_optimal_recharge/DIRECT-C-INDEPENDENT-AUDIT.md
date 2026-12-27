@@ -1,0 +1,8 @@
+# Independent C audit and chronological signed integration
+24 December 2026.
+Independent algebraic audit of DIRECT-RECORD-COEFFICIENT-C.md verified the record measure, factor 4 in dE/dL, exact Cauchy, direct enstrophy/critical-product baseline distinction, storage derivative, w' sign, factor-one vs factor-five coefficient, finite cross charge, smooth-gate error, and sampled endpoint interval directions. No factor/sign error found. Nontrivial admissible initial data have Z0>0 and E0>0 (the zero solution is trivial); use smooth E>0 prefixes, no positive uniform lower bound on E. The conditional derivative interval only applies if the state is an actual advancing record, not from observed sampled maxima alone. It is not a rigorously enclosed continuum numerical interval.
+
+Chronological integration: from the direct ledger let Y=(J_ext+Φ)/(1+L²), D=R+4L'Φ+2c_f E S B_gate>=0, I_signed=2c_f E S I and b the two explicitly paid errors. The exact integrating factor gives
+    [(1+L²)Y]' + D <= I_signed + b,
+    Y(t) <= ((1+L(s)²)Y(s)+∫_s^t(I_signed−D)+∫_s^t b)/(1+L(t)²).
+Thus the early positive and delayed negative pieces of the same ledger enter with the **same terminal denominator**; do not discard later negative terms or require the instantaneous coefficient to decline. The bound is valid for any chronological partition and telescopes, including inactive/flat-record periods. Cross/gate contributions individually have explicit finite normalized bills in the earlier note. The signed source integral net of D is still not proven to be O(1+L²) for all smooth prefixes. This is the original unresolved proof obligation, not a closed lemma. No global proof.

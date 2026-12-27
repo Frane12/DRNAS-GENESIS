@@ -1,0 +1,31 @@
+name: DRNAS mixed-helicity signed archive ledger
+on:
+  push:
+    branches: [research/ns-low-band-debit01]
+    paths: ['.github/workflows/drnas-mixed-helical-ledger.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: helical-transfer-*
+          run-id: 51649829510
+          github-token: ${{ github.token }}
+          path: incoming
+      - name: Complete sign-coupling ledger from the actual saved 21 fields
+        run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/tg_causal_verification/mixed_helical_ledger.py incoming ledger
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mixed-helicity-verified-ledger
+          path: ledger/
+          if-no-files-found: error
+          retention-days: 30

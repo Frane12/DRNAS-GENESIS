@@ -1,0 +1,17 @@
+# Independent full material stress, adaptive pressure output exchange, matched jerk audit
+ 
+Pinned 038774a484069e70ccfe3337505b1796eabf3cc5. PASS of all exact identities on regular finite-energy prefixes with sufficient actual Sobolev regularity; no uniform bound or separate debit.
+ 
+D=∂t+T−νΔ, T=u·∇. Product rule D(u_i u_j)=(Du_i)u_j+u_i(Du_j)−2νΣ∂lui∂luj, Du=−∇p. Thus exact DR=−u⊗∇p−∇p⊗u−2νΣ∂lu⊗∂lu. Poisson Lp=tr A²=∂i∂jRij. M_abij=∂a∂b L^-1∂i∂j symbol +k_a k_b k_i k_j/|k|² (both two-derivative signs cancel), symmetric PSD on tensor Hilbert space, no wave-number floor.
+ 
+For adaptive real even smooth χ(k/K), K positive locally AC, M_j=P_jM, D H_j=M_j DR+[T,M_j]R+∂t M_j R, since constant-coeff Δ commutes pointwise with M_j. Fourier commutator sign +i(2π)^-3/2∫ [û(ell)·(k−ell)][M_j(k−ell)−M_j(k)] Rhat(k−ell) d ell correct. ∂t M_l=−(K′/K)((k/K)·∇χ(k/K))M(k), M_h derivative opposite, a.e. K; low/high commutators add to actual [T,M], not cancel. All regular prefix pairings require usual decay/actual Sobolev integrability; not future uniform.
+ 
+Actual inherited ωo passive, regenerated ωr forced q=Sω; B=curl L^-1 commutes Δ and ∂t, so D Bω=B Dω+[T,B]ω, exact signs. Reconstructed velocities solenoidal even if separate ωo,r not; no claim independent NS flows. Product stress D(u_a⊗u_b) exact with mixed gradients −2νΣ∂lu_a⊗∂lu_b; full sum and filtered outputs exact.
+ 
+Pressure storage E_j=1/2<R,M_jR>=1/2∫χ_j |k|²|p̂|²≥0. Since χ_j is nonnegative weight, not squared multiplier, E_l+E_h=1/2||∇p||² exactly even nonorthogonal filters; not 1/2||∇p_j||² individually. T skew on solenoidal spatial integration, M_j selfadjoint; −<TR,M_jR>=1/2<R,[T,M_j]R>. Visc ΔR gives −ν∫χ_j |k|⁴|p̂|²; DR mixed gradients −2ν∫H_j:Σ∂lu⊗∂lu, exact and no favorable sign asserted. Pressure −2∫H_j:u⊗∇p by symmetry. Moving derivative +1/2<R,(∂t M_j)R>. Total nonorthogonal storage identity correct.
+ 
+H_j=∇²p_j, p=p_l+p_h, ∫(u·∇)∇p_j·∇p_j=0 (div u=0). So pressure self exchanges vanish, P_h=−2∫(u·∇)∇p_h·∇p_l=+2∫(u·∇)∇p_l·∇p_h=−P_l. No cutoff time derivative needed for this spatial cancellation at a fixed instant. Consequently full E_p′ commutator, −ν||Δp||², mixed visc −2ν∫H:∂u⊗∂u, no pressure exchange term; cutoff derivative sums zero. Bound |P_h|≤2||u||₂||∇p_h||₂||H_l||∞ exact. No uniform E_p or transfer integral inferred; high mixed/commutator may compensate. This diagnostic viscosity square cannot be added as independent physical dissipation.
+ 
+For raw h_j=−ω·H_jω, Dω=q, negative triple product yields D h_j=−ω·DH_jω−2q·H_jω+2νΣ∂lω·H_j∂lω+4νΣ∂lω·∂lH_jω; factor4 from two symmetric Hessian-gradient terms. No unjustified sign of H. For matched weight W=(b−C0)ω⊗ω/(ZBe), negative source −<W,H_j>. Integral derivative equals −<DW,H_j>−<W,DH_j>+2ν<∇W,∇H_j>, since transport and Δ integral vanish and D product contains −2ν derivative cross. Inserting DH_j gives exactly displayed signed full source including moving cutoff. [T,M_j] selfadjoint: (TM−MT)^*=−MT+TM, so contractions can move but not disappear. DW includes actual changing normalizations b,C0,Z,Be; not replaced by derivative of tensor shape alone.
+ 
+All identities require exact actual fields and admissible pressure realization, no separate budget or closed remainder. Low-output linear source bound remains, but differentiation requires full returned terms. High-output jerk and actual joint normalizer/pressure covariance remain open. GLOBAL REGULARITY OPEN, no J_E/A,¾D3.

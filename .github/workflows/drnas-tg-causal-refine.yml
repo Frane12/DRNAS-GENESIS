@@ -1,0 +1,103 @@
+name: DRNAS TG causal accepted-checkpoint refinement
+on:
+  push:
+    branches:
+      - research/ns-low-band-debit01
+    paths:
+      - '.github/workflows/drnas-tg-causal-refine.yml'
+      - 'research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/tg_causal_verification/pseudo_tg_restart.py'
+permissions:
+  contents: read
+  actions: read
+env:
+  FFT_WORKERS: '2'
+  OMP_NUM_THREADS: '1'
+  OPENBLAS_NUM_THREADS: '1'
+  PYTHONUNBUFFERED: '1'
+  SCRIPT: research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/tg_causal_verification/pseudo_tg_restart.py
+jobs:
+  n128:
+    name: TG accepted N128 dt${{ matrix.dt }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        dt: ['0.004','0.002']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy scipy
+      - name: Fetch pinned original N96 artifacts and verify archive digests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          mkdir -p original/base original/half result
+          curl -fsSL --retry 4 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/17788329998/zip" -o base.zip
+          curl -fsSL --retry 4 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/17790765479/zip" -o half.zip
+          echo '4675381c8f3998859a11620ed7729d2e335052a5f08e1aa47bf0c0e48abb4b4b  base.zip' | sha256sum -c
+          echo '2c023db01bc0b3736b8a9de8290f91753d594de9b4a7c1918bb5a094a1e9882b  half.zip' | sha256sum -c
+          unzip -q base.zip -d original/base
+          unzip -q half.zip -d original/half
+      - name: Verify actual common accepted N96 anchor
+        run: python "$SCRIPT" select --base original/base --half original/half --from-n 96 --required-time 2 --T 8 --out result/selection.json
+      - name: Continue same primary field on N128
+        shell: bash
+        run: |
+          python -u "$SCRIPT" run --selection result/selection.json --n 128 --dt ${{ matrix.dt }} --T 8 --wall-minutes 240 --out result 2>&1 | tee result.log
+      - name: Archive accepted N128 fields and ledger
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pseudo-TG-restart-N128-dt${{ matrix.dt }}
+          path: |
+            result/
+            result.log
+          if-no-files-found: warn
+          retention-days: 30
+  n192:
+    needs: n128
+    name: TG accepted N192 dt${{ matrix.dt }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        dt: ['0.002','0.001']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy scipy
+      - uses: actions/download-artifact@v4
+        with:
+          name: pseudo-TG-restart-N128-dt0.004
+          path: stage1/base
+      - uses: actions/download-artifact@v4
+        with:
+          name: pseudo-TG-restart-N128-dt0.002
+          path: stage1/half
+      - name: Choose earlier common actual checkpoint after stage1 gate
+        run: |
+          mkdir -p result
+          python "$SCRIPT" select --base stage1/base --half stage1/half --from-n 128 --T 8 --out result/selection.json
+      - name: Bounded N192 continuation if needed
+        shell: bash
+        run: |
+          python -u "$SCRIPT" run --selection result/selection.json --n 192 --dt ${{ matrix.dt }} --T 8 --wall-minutes 240 --out result 2>&1 | tee result.log
+      - name: Archive accepted N192 fields and ledger
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pseudo-TG-restart-N192-dt${{ matrix.dt }}
+          path: |
+            result/
+            result.log
+          if-no-files-found: warn
+          retention-days: 30

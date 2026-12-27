@@ -1,0 +1,54 @@
+name: DRNAS N224 accepted-field postprocessing
+on:
+  push:
+    branches: [research/ns-low-band-debit01]
+    paths:
+      - '.github/workflows/drnas-n224-accepted-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [primary, half]
+    timeout-minutes: 90
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Wait only for the existing continuation artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LANE: ${{ matrix.lane }}
+        run: |
+          set -eu
+          for i in $(seq 1 50); do
+            if gh api "repos/$GITHUB_REPOSITORY/actions/runs/51632873032/artifacts" --jq '.artifacts[].name' | grep -Fx "n224-causal-$LANE"; then exit 0; fi
+            sleep 30
+          done
+          echo "No artifact in existing run"; exit 1
+      - uses: actions/download-artifact@v4
+        with:
+          name: n224-causal-${{ matrix.lane }}
+          run-id: 51632873032
+          github-token: ${{ github.token }}
+          path: inputs
+      - name: Reconstruct all saved fields, full quadratic Fourier output
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+          MKL_NUM_THREADS: '1'
+        run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/n224_postprocess.py inputs audit
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: n224-accepted-audit-${{ matrix.lane }}
+          path: audit/
+          if-no-files-found: warn
+          retention-days: 14

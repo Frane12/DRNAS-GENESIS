@@ -1,0 +1,137 @@
+name: DRNAS N256 N320 extreme same-field growth law
+on:
+  push:
+    branches: [research/ns-low-band-debit01]
+    paths:
+      - '.github/workflows/drnas-n256-n320-extreme-growth.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: drnas-n256-n320-extreme-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  anchor:
+    name: Verify pinned N224 artifact and exact common earlier checkpoint
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Confirm pinned source artifact metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17788715475" > source_artifact.json
+          python - <<'PY'
+          import json
+          a=json.load(open("source_artifact.json"))
+          assert a["id"]==17788715475 and a["name"]=="n224-causal-primary"
+          assert a["workflow_run"]["id"]==51632873032 and not a["expired"]
+          assert a["workflow_run"]["head_sha"]=="b45dd48347f2b4ee80d91b0cb7f68397c2bd7587"
+          assert a["digest"]=="sha256:11380d5396cacd78ad79acf07826240c931c241648e021c44cd8e329412e6d60"
+          print("Pinned source artifact identity verified")
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          name: n224-causal-primary
+          run-id: 51632873032
+          github-token: ${{ github.token }}
+          path: source
+      - name: Extract exact t=.07305 field and paired SHA metadata
+        run: |
+          set -eu
+          mkdir shared
+          python - <<'PY'
+          import json,hashlib,shutil
+          from pathlib import Path
+          xs=list(Path("source").rglob("state_000120.npz"));assert len(xs)==1,xs
+          a=xs[0];j=a.with_suffix(".json");assert j.is_file(),j
+          m=json.loads(j.read_text())
+          assert m["n"]==224 and m["cut"]==73 and m["step"]==120
+          assert abs(m["row"]["t"]-.07305)<1e-14
+          assert abs(m["row"]["tail"]-6.569593830789589e-5)<1e-14
+          assert m["row"]["tail"]<1e-4
+          assert abs(m["row"]["H"]-36533.219766643684)<1e-7
+          h=hashlib.sha256()
+          with open(a,"rb") as f:
+              for chunk in iter(lambda:f.read(1024**2),b""):h.update(chunk)
+          assert h.hexdigest()==m["checkpoint_sha256"],"paired checkpoint digest mismatch"
+          shutil.copyfile(a,"shared/anchor.npz");shutil.copyfile(j,"shared/anchor.json")
+          shutil.copyfile("source_artifact.json","shared/source_artifact.json")
+          print("Verified actual t=.07305 checkpoint SHA256",h.hexdigest())
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: n224-verified-common-anchor
+          path: shared
+          if-no-files-found: error
+          compression-level: 1
+          retention-days: 30
+  continuation:
+    name: Extreme N${{ matrix.n }} ${{ matrix.lane }}
+    needs: anchor
+    runs-on: ubuntu-latest
+    timeout-minutes: 230
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - n: 256
+            lane: primary
+            dt: '0.00003'
+            every: '30'
+            diag: '5'
+          - n: 256
+            lane: half
+            dt: '0.000015'
+            every: '60'
+            diag: '10'
+          - n: 320
+            lane: primary
+            dt: '0.00003'
+            every: '30'
+            diag: '5'
+          - n: 320
+            lane: half
+            dt: '0.000015'
+            every: '60'
+            diag: '10'
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Independent equivalence to previous spherical RK4 implementation
+        run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment8/verify_streamed.py
+      - uses: actions/download-artifact@v4
+        with:
+          name: n224-verified-common-anchor
+          path: input
+      - name: Continue exact same field; guard stages and endpoints
+        run: |
+          set -eu
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment8/evolve_streamed.py \
+            --anchor input/anchor.npz --anchor-time .07305 \
+            --out result --n ${{ matrix.n }} --dt ${{ matrix.dt }} \
+            --T .08505 --every ${{ matrix.every }} --diag-every ${{ matrix.diag }} \
+            --gate 0.0001 --cfl .2 --workers 2 --wall-minutes 165
+      - name: Persist accepted state/ledger regardless of resource/guard stop
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: extreme-N${{ matrix.n }}-${{ matrix.lane }}
+          path: |
+            result/
+            !result/*.tmp
+            !result/*.tmp.npz
+          if-no-files-found: warn
+          compression-level: 1
+          retention-days: 30

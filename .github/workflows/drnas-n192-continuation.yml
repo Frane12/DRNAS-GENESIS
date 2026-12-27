@@ -1,0 +1,47 @@
+name: DRNAS N192 same-trajectory continuation
+on:
+  push:
+    branches: ['research/ns-low-band-debit01']
+    paths:
+      - '.github/workflows/drnas-n192-continuation.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: drnas-n192-continuation
+  cancel-in-progress: false
+jobs:
+  segment1:
+    uses: ./.github/workflows/drnas-n192-segment-job.yml
+    with:
+      source_run: '51354132854'
+      source_artifact: drnas-geometric-transition-n192-half
+      segment: '1'
+      target: '2.0'
+  segment2:
+    needs: segment1
+    if: needs.segment1.outputs.continue == 'true'
+    uses: ./.github/workflows/drnas-n192-segment-job.yml
+    with:
+      source_run: ${{ github.run_id }}
+      source_artifact: drnas-n192-segment-1
+      segment: '2'
+      target: '2.4'
+  segment3:
+    needs: segment2
+    if: needs.segment2.outputs.continue == 'true'
+    uses: ./.github/workflows/drnas-n192-segment-job.yml
+    with:
+      source_run: ${{ github.run_id }}
+      source_artifact: drnas-n192-segment-2
+      segment: '3'
+      target: '2.8'
+  segment4:
+    needs: segment3
+    if: needs.segment3.outputs.continue == 'true'
+    uses: ./.github/workflows/drnas-n192-segment-job.yml
+    with:
+      source_run: ${{ github.run_id }}
+      source_artifact: drnas-n192-segment-3
+      segment: '4'
+      target: '3.2'

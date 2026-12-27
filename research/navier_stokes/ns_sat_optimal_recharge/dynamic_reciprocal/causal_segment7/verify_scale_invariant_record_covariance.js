@@ -1,0 +1,6 @@
+// Exact exponent-vector invariance + integer spectral variance checks
+const plus=(...v)=>v.reduce((a,b)=>[a[0]+b[0],a[1]+b[1]],[0,0]), mult=(x,k)=>[x[0]*k,x[1]*k], eq=(x,y)=>x[0]===y[0]&&x[1]===y[1], assert=x=>{if(!x)throw Error("identity mismatch")};
+const nu=[1,-1],E=[2,-3],Z=[2,-1],A=[2,1],B=[2,3],time=[-1,-1],a=plus(A,mult(Z,-2));
+assert(eq(plus(mult(nu,4),A,mult(Z,-3)),[0,0]));assert(eq(plus(E,Z,mult(nu,-4)),[0,0]));assert(eq(plus(nu,mult(E,-1),Z,time),[0,0]));assert(eq(plus(nu,Z,a,time),[0,0]));assert(eq(plus(B,Z,mult(A,-2)),[0,0]));
+let seed=2026n;const r=()=>{seed=seed*48271n%2147483647n;return 1n+seed%100n};let count=0;for(let j=0;j<4096;j++){let v=Array.from({length:2+j%11},()=>({w:r(),k:r()}));let z=0n,a=0n,b=0n,pair=0n;for(let i=0;i<v.length;i++){let {w,k}=v[i];z+=w;a+=w*k;b+=w*k*k;for(let l=i+1;l<v.length;l++)pair+=w*v[l].w*(k-v[l].k)**2n;}assert(z*b-a*a===pair&&pair>=0n);count++;}
+console.log(JSON.stringify({scalingIdentities:5,varianceCases:count,passed:true,scope:"Exact finite algebra only"},null,2));

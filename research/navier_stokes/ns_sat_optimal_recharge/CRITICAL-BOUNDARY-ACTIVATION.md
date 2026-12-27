@@ -1,0 +1,18 @@
+# NEMESIS — Q<=1 is not an invariant region (exact full-space initial activation)
+
+24 December 2026. **Exact local-time result, not a recurrent episode and not a singularity.** The new critical-product criterion in CRITICAL-PRODUCT-RECORDS.md does not assert invariance of Q<=1. Here NEMESIS refutes such a shortcut even for fully three-dimensional smooth compactly supported finite-energy initial fields on R³ at fixed energy and viscosity.
+
+Use the rank-three field1 from quadratic_panel.py, literal Fourier coefficients in rank3-viscosity-replay.js. E=221, Z=966, A=||Delta u||²=2334, P=134. K=H-d0 with d0=nu Z²/(2E), Q=2EH/(nu Z²). At the rational threshold
+    nu_* = P/(A+Z²/(2E)) = 14807/491196
+one has exactly K=0, Q=1, H=d0=5210121/81866>0. Direct exact independent Fourier convection replay at that viscosity:
+    H'=1895136297472441/20106125868,
+    K'=947315241647699/10053062934 >0.
+Here K'=H'−2nu ZH/E−nu² Z³/(2E²) follows directly from the actual energy/enstrophy derivatives. All initial/generated modes are kept. Therefore Q'=2E K'/(nu Z²)>0 at Q=1. The input field spans all three independent coordinate directions. Positive K' at the boundary is a strict counterexample to a differential claim that Q<=1 is forward invariant.
+
+On the periodic torus, local smooth well-posedness gives K(t)>0 and H>0 for a sufficiently short positive interval starting exactly at this threshold. Dependence on nu is continuous for smooth data on a shared sufficiently short interval. Choose a rational nu slightly larger than nu_*; K(0)<0 and H(0)>0 persist, while K(t)>0 at some positive time. This is an actual crossing from decreasing to increasing EZ, not merely a formal jet. It is an initial activation, not a demonstrated +→−→+ recharge.
+
+Full R³ version: localize the same trigonometric field via compact smooth curl-cutoff as in CONTINUUM-QUADRATIC-NO-POINTWISE-BRAKE.md. That proof established convergence per volume of all full quadratic temporal jets through H', H'', independently of pressure localization, for any fixed chosen nu. The proof is uniform over bounded compact viscosity intervals: each finite jet is polynomial in nu and coefficient convergence follows from the same successive W^{k,p} estimates. For each sufficiently large cutoff R choose the **actual full-space** threshold
+    nu_R = P_R/(A_R+Z_R²/(2E_R)) >0.
+The normalized quantities converge to the periodic ones; thus nu_R→nu_*, K_R(0)=0 exactly, H_R(0)>0 and K_R'(0)/volume→the positive number above. This is a true full-space smooth field with nonlinear pressure and full derivatives, not a periodic future trajectory presumed to transfer. Classical local existence and continuous dependence in positive viscosity again provide a slightly larger viscosity and an actual K<0→K>0 crossing. The initial data is smooth C_c, divergence-free. Amplitude-time and spatial NS scaling as in the continuum theorem fix any prescribed E>0 and nu>0 while preserving signs of K,Q-1 and temporal order; exact compact support can be made arbitrarily concentrated by enlarging the localization volume before normalizing.
+
+This proves that instantaneous product decay does not guarantee permanent critical braking. Even starting from H>0,Q<1, the same full fluid may start increasing EZ. It rules out a blanket prohibition of crossing Q=1, not a uniform per-datum bound on number, strength, or cumulative cost of such crossings. The agent's stronger numerical initial activation from H(0)<0 to Q>1 at a different viscosity is separately archived; no claim it is a genuine repeated recharge. The intended target remains the full +→−→+ critical record history over arbitrarily many renewals, requiring a cumulative proof.

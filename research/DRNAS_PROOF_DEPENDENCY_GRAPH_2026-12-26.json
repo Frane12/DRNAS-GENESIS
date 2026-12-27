@@ -1,0 +1,249 @@
+[
+  {
+    "id": "NS",
+    "status": "assumption",
+    "deps": [],
+    "domain": "R3",
+    "statement": "Fixed divergence-free u0 in H^s, s>=3 (or Schwartz), nu>0, smooth local solution on compact prefixes of maximal T*. No presumed solution beyond T*.",
+    "provenance": "research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/DRNAS-COMPLETE-PHYSICAL-REGULARITY-WORKING-MANUSCRIPT.md @26e415ff"
+  },
+  {
+    "id": "moments",
+    "status": "proved",
+    "deps": [
+      "NS"
+    ],
+    "domain": "R3",
+    "statement": "E'=-nu Z, Z'=2P-2nu A, A'=2GA-2nu B; Leray projection exactly, pressure/transport cancel only in their actual inner products.",
+    "provenance": "6fea347b61636cdf1bcd412d43c09b0a55a32ad6"
+  },
+  {
+    "id": "sobolev",
+    "status": "proved",
+    "deps": [
+      "NS"
+    ],
+    "domain": "R3",
+    "statement": "C6<=2/sqrt(3), tensor modulus; |P|<=CP(ZA)^.75, CP^4<=64/243.",
+    "provenance": "6fea347b61636cdf1bcd412d43c09b0a55a32ad6"
+  },
+  {
+    "id": "recordclock",
+    "status": "proved",
+    "deps": [
+      "moments",
+      "sobolev"
+    ],
+    "domain": "R3",
+    "statement": "M=max Z, locally AC; a=A/M², nu Z0 integral a <=1+(4/9)E0Z0/nu^4, integral Z<=E0/nu.",
+    "provenance": "6fea347b61636cdf1bcd412d43c09b0a55a32ad6"
+  },
+  {
+    "id": "covariance",
+    "status": "proved",
+    "deps": [
+      "moments",
+      "sobolev"
+    ],
+    "domain": "R3",
+    "statement": "C_N=<∇N,∇(Lu-mu)>/A; norm²=AV and G_A/A=C_N+P/Z.",
+    "provenance": "6fea347b61636cdf1bcd412d43c09b0a55a32ad6"
+  },
+  {
+    "id": "center",
+    "status": "proved",
+    "deps": [
+      "moments"
+    ],
+    "domain": "R3",
+    "statement": "Delta=m-c>=0,V>=0, J_E/A=V+Delta²/m, slack=c Delta/m; exact orthogonal projection S=<N,R>, ell,pi, Gram identities.",
+    "provenance": "26e415ff36042c6d87fc95ab1cec1e35493e3483"
+  },
+  {
+    "id": "QJ",
+    "status": "proved",
+    "deps": [
+      "moments",
+      "center"
+    ],
+    "domain": "R3",
+    "statement": "Q_J=2E0²A/(MEZ0); record Q_J>=X; clamp exact unweighted and weighted signed identities.",
+    "provenance": "e71cf4fb741d3a2e3ad140a03497966b2274612a"
+  },
+  {
+    "id": "weighted",
+    "status": "proved",
+    "deps": [
+      "recordclock",
+      "covariance",
+      "center",
+      "QJ"
+    ],
+    "domain": "R3",
+    "statement": "Uniform integral_Omega |GA/A|/X <=Phi0/2+2(16+2sqrt3)D* ; full actual JE/A weighted finite.",
+    "provenance": "e71cf4fb741d3a2e3ad140a03497966b2274612a"
+  },
+  {
+    "id": "sourcegates",
+    "status": "proved_partial",
+    "deps": [
+      "weighted",
+      "recordclock",
+      "covariance"
+    ],
+    "domain": "R3",
+    "statement": "Fresh disjoint source-only direct/price and near,low-z,high-H sufficient sectors; slack-only is separate net allocation.",
+    "provenance": "26e415ff36042c6d87fc95ab1cec1e35493e3483"
+  },
+  {
+    "id": "Kgate",
+    "status": "proved_alternative",
+    "deps": [
+      "moments",
+      "center",
+      "weighted"
+    ],
+    "domain": "R3",
+    "statement": "K=2EA/M²<=QJ, >=z²; all record measure inside Ω_K. Exact narrower signed law and weighted cost, alternate account. Price H(v+1+gamma)/X covers fresh B_dir slices, but no coverage theorem. κ=1 is valid by strict Gram on R³, periodic equality implies P=0 so no growing record. No uniform gap.",
+    "provenance": "3c475413f0f2fb6014e0addbf001136c13afc17e"
+  },
+  {
+    "id": "complement",
+    "status": "OPEN",
+    "deps": [
+      "sourcegates",
+      "QJ"
+    ],
+    "domain": "R3",
+    "statement": "Uniform upper prefix integral of actual selected GA/A on fresh complement (or signed slack-adjusted only where assigned), for one fixed datum. No proof from weighted closure.",
+    "provenance": "conditional algebra or explicit open obligation in accompanying proof note"
+  },
+  {
+    "id": "Kcomplement",
+    "status": "OPEN_alternative",
+    "deps": [
+      "sourcegates",
+      "Kgate"
+    ],
+    "domain": "R3",
+    "statement": "Whole GA/A on fresh Ω_K complement, or exact net with allocated slack; NOT S/A alone because shared ell P/A may dominate. Smaller region, still open.",
+    "provenance": "conditional algebra or explicit open obligation in accompanying proof note"
+  },
+  {
+    "id": "Mbound",
+    "status": "conditional",
+    "deps": [
+      "complement",
+      "QJ"
+    ],
+    "domain": "R3",
+    "statement": "log X bounded by Phi0+2 joint signed source integral.",
+    "provenance": "conditional algebra or explicit open obligation in accompanying proof note"
+  },
+  {
+    "id": "Mbound_K",
+    "status": "conditional_alternative",
+    "deps": [
+      "Kcomplement",
+      "Kgate"
+    ],
+    "domain": "R3",
+    "statement": "2log X bounded by Phi_K0+2 joint signed source integral.",
+    "provenance": "conditional algebra or explicit open obligation in accompanying proof note"
+  },
+  {
+    "id": "H1_record",
+    "status": "conditional_or",
+    "deps": [
+      "Mbound",
+      "Mbound_K",
+      "moments"
+    ],
+    "domain": "R3",
+    "statement": "Either record bound suffices: ||u||H1²=2E+Z <=2E0+M.",
+    "requires": "OR(Mbound,Mbound_K) AND moments",
+    "provenance": "conditional algebra or explicit open obligation in accompanying proof note"
+  },
+  {
+    "id": "physical_master",
+    "status": "imported_partial_audit",
+    "deps": [
+      "NS",
+      "moments"
+    ],
+    "domain": "R3",
+    "statement": "S_net>=Y; original exact master plus tagged masks and cited sector receipts; not independently re-proven all historical parameter-dependent receipts.",
+    "provenance": "research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/COMPLETE-PHYSICAL-REGULARITY-LOOP-AUDIT.md @26e415ff"
+  },
+  {
+    "id": "Rrem",
+    "status": "OPEN",
+    "deps": [
+      "physical_master",
+      "recordclock"
+    ],
+    "domain": "R3",
+    "statement": "Uniform signed residual prefix or integrable Gronwall/Osgood upper, including unmatched actual density and all true jumps/limits. Distinct from spectral criterion.",
+    "provenance": "conditional algebra or explicit open obligation in accompanying proof note"
+  },
+  {
+    "id": "stock",
+    "status": "conditional",
+    "deps": [
+      "Rrem",
+      "physical_master"
+    ],
+    "domain": "R3",
+    "statement": "Gronwall or Bihari-Osgood => sup S; all physical reserve ownership retained, finite integral D3 when cumulative RHS finite.",
+    "provenance": "conditional algebra or explicit open obligation in accompanying proof note"
+  },
+  {
+    "id": "Serrin",
+    "status": "conditional",
+    "deps": [
+      "stock",
+      "sobolev"
+    ],
+    "domain": "R3",
+    "statement": "∫||u||9³<=3/nu∫D3. Z′+nu A <=(32/27) C6 nu^-2 ||u||9³ Z.",
+    "provenance": "conditional algebra or explicit open obligation in accompanying proof note"
+  },
+  {
+    "id": "continuation",
+    "status": "conditional_or",
+    "deps": [
+      "H1_record",
+      "Serrin"
+    ],
+    "domain": "R3",
+    "statement": "Either path gives bounded H1. Standard H1 local strong lifespan uniform on bounded H1 ball, uniqueness restart mathematical continuation, no reset, contradict finite T*.",
+    "requires": "OR(H1_record,Serrin)",
+    "provenance": "conditional algebra or explicit open obligation in accompanying proof note"
+  },
+  {
+    "id": "P4",
+    "status": "proved_specific_periodic",
+    "deps": [],
+    "domain": "T3",
+    "statement": "32 exact polynomial centers, 1884 rational steps to .1884, independently replayed; 29-prefix bit-identical. Old 74 definite Ω_J,1756 unknown; all1830 old direct algebraic gate conditional on actual Ω, not R³ bound. New K audit pending.",
+    "provenance": "runs/51952009485; artifact17913796715; runs/51948687780; runs/51952061734; 51952433128 artifact17913821546"
+  },
+  {
+    "id": "P4_full_orthogonal",
+    "status": "OPEN_specific_periodic",
+    "deps": [
+      "P4"
+    ],
+    "domain": "T3",
+    "statement": "Complete signed interval source incl time integral and true Ω switches; higher norm and actual center errors needed.",
+    "provenance": "4e944c4675093f0652a81ae221159aca9ec038b2"
+  },
+  {
+    "id": "NEMESIS",
+    "status": "numerical",
+    "deps": [],
+    "domain": "T3",
+    "statement": "Resolved finite trajectories, refinement and time checks; no dependency into R3 theorem.",
+    "provenance": "79cf1010beeb3f58d3abd0b9c5605894a6633f4f"
+  }
+]

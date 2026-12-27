@@ -1,0 +1,77 @@
+name: DRNAS Geometric Transition N192
+on:
+  workflow_dispatch:
+  push:
+    branches: ['research/ns-low-band-debit01']
+    paths:
+      - '.github/workflows/drnas-geometric-transition-n192.yml'
+      - 'research/navier_stokes/geometric_transition192/**'
+permissions:
+  contents: read
+jobs:
+  n192:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: primary
+            factor: "1"
+          - label: half
+            factor: ".5"
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      DT_FACTOR: ${{ matrix.factor }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: research/navier_stokes/geometric_transition192
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pin prior solver and record available resources
+        run: |
+          mkdir -p run-artifact
+          { free -h; nproc; python --version; git rev-parse HEAD; } > run-artifact/environment.txt
+          test "$(awk '/MemAvailable/ {print $2}' /proc/meminfo)" -ge 8000000
+          bash stage.sh 2>&1 | tee run-artifact/stage.log
+          sha256sum staged/*.py >> run-artifact/environment.txt
+          python -m pip install numpy==2.3.5 scipy==1.17.0 2>&1 | tee run-artifact/install.log
+          python staged/test_stream.py | tee run-artifact/equivalence.log
+      - name: Adaptive N192 m1 from exact t0, no ineligible extension
+        run: |
+          set +e
+          timeout --signal=INT --kill-after=60s 310m /usr/bin/time -v python -u staged/run192.py \
+            --n 192 --m 1 --T 2.0 --factor "$DT_FACTOR" --workers 2 \
+            --sample-stride .08 --signed-anchors 0,.64,1.12,1.36,1.44,1.52,1.60,1.68,1.76,1.84,1.92,2.00 \
+            --checkpoint-every 20 --stop-on-tail --out run-artifact/lane \
+            > run-artifact/solver.stdout.log 2> run-artifact/solver.stderr.log
+          status=$?
+          echo "$status" > run-artifact/solver.exit
+          test "$status" -eq 0
+      - name: Verify completed or partial evidence
+        if: always()
+        run: |
+          test -d run-artifact/lane || exit 0
+          arg=()
+          if test "$(cat run-artifact/solver.exit 2>/dev/null || echo missing)" = 0; then arg+=(--complete); fi
+          python staged/geometric_gate.py run-artifact/lane "${arg[@]}" | tee run-artifact/geometric-check.json
+      - name: Hash all complete files
+        if: always()
+        run: |
+          test -d run-artifact || exit 0
+          cd run-artifact
+          find . -type f ! -name SHA256SUMS ! -name '*.tmp' -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: drnas-geometric-transition-n192-${{ matrix.label }}
+          path: |
+            research/navier_stokes/geometric_transition192/run-artifact/**
+            !research/navier_stokes/geometric_transition192/run-artifact/**/*.tmp
+          if-no-files-found: warn
+          retention-days: 30

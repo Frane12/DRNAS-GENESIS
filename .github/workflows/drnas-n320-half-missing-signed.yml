@@ -1,0 +1,133 @@
+name: DRNAS N320 late half missing signed audit
+on:
+  push:
+    branches: [research/ns-low-band-debit01]
+    paths:
+      - '.github/workflows/drnas-n320-half-missing-signed.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    name: N320 ${{ matrix.label }} actual archived only
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - label: half-early
+            lane: half
+            id: '17800401212'
+            digest: 'sha256:bc2e4e2dc0044ead48faeb6cbef5867ef96babe9fff6f8a833e0274ca58efc89'
+            times: '[0.07395,0.07845]'
+          - label: half-late
+            lane: half
+            id: '17800401212'
+            digest: 'sha256:bc2e4e2dc0044ead48faeb6cbef5867ef96babe9fff6f8a833e0274ca58efc89'
+            times: '[0.08385,"terminal"]'
+          - label: primary-extra-match
+            lane: primary
+            id: '17794492673'
+            digest: 'sha256:d2be70c26c1961105268455cb30de9e7198f21a18e15d30941ef33c4fa9ee04f'
+            times: '[0.08385]'
+    timeout-minutes: 230
+    runs-on: ubuntu-latest
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      MALLOC_ARENA_MAX: '2'
+      LANE: ${{ matrix.lane }}
+      SOURCE_ID: ${{ matrix.id }}
+      SOURCE_DIGEST: ${{ matrix.digest }}
+      TIMES: ${{ matrix.times }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/tg_causal_verification/
+            /research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/pressure_square_audit.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Confirm exact pinned original source metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$SOURCE_ID" > source.json
+          python - <<'PY'
+          import json,os
+          d=json.load(open('source.json'))
+          assert d['id']==int(os.environ['SOURCE_ID']) and d['name']=='extreme-N320-'+os.environ['LANE']
+          assert d['digest']==os.environ['SOURCE_DIGEST'] and not d['expired']
+          assert d['workflow_run']['id']==51639966885 and d['workflow_run']['head_sha']=='9eaf4470e7a0eec66019ca7fae4255862760b381'
+          print('Pinned actual N320 source', d['id'], d['digest'])
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          name: n224-verified-common-anchor
+          run-id: 51639966885
+          github-token: ${{ github.token }}
+          path: inputs/anchor
+      - uses: actions/download-artifact@v4
+        with:
+          name: extreme-N320-${{ matrix.lane }}
+          run-id: 51639966885
+          github-token: ${{ github.token }}
+          path: inputs/lane
+      - name: Select only requested new actual fields; verify all checkpoint SHAs
+        run: |
+          set -eu
+          python - <<'PY'
+          import json,os,sys,shutil
+          from pathlib import Path
+          sys.path.insert(0,'research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/tg_causal_verification')
+          from archive_extreme_select import inspect, unique, sha, ANCHOR_SHA, desc, key, write
+          anchor=unique(Path('inputs/anchor'),'anchor.npz')
+          assert sha(anchor)==ANCHOR_SHA
+          label='320-'+os.environ['LANE']
+          records,source=inspect(Path('inputs/lane'),label,anchor)
+          assert source['start']['exact_same_polynomial'] and source['terminal_metadata_present']
+          source['artifact_id']=int(os.environ['SOURCE_ID'])
+          source['artifact_digest']=os.environ['SOURCE_DIGEST']
+          assert (source['accepted_terminal_time']>=0.0844 if label=='320-half' else source['accepted_terminal_time']>=0.085)
+          out=Path('fields');out.mkdir()
+          chosen=[]
+          for requested in json.loads(os.environ['TIMES']):
+            tt=max(records) if requested=='terminal' else key(requested)
+            field=records[tt]
+            assert sha(field['path'])==field['sha256']
+            for f in (field['path'], field['metadata_path']):
+              shutil.copyfile(f,out/f.name)
+            assert sha(out/field['path'].name)==field['sha256']
+            chosen.append(dict(**desc(field),reasons=['actual missing half lane or latest verified common N320 anchor; no duplicate previous signed audit']))
+          write(out/'lane_plan.json',dict(parent_run=51639966885,anchor_run=51643804441,anchor_time=.07305,source=source,selected=chosen))
+          print('NEW_ACTUAL_FIELDS',json.dumps(chosen))
+          PY
+          # Scratch downloads only: remove redundant unpacked inputs after exact SHA copies.
+          rm -rf inputs
+      - name: Verify unchanged signed source and mapped large-field equivalence
+        run: |
+          set -eu
+          base=research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/tg_causal_verification
+          python "$base/archive_signed_test.py"
+          python "$base/archive_signed_large_test.py"
+      - name: Read-only full spherical signed reconstruction
+        run: |
+          set -eu
+          free -h
+          df -h "$RUNNER_TEMP"
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/tg_causal_verification/archive_extreme_signed_runner.py fields audit --workdir "$RUNNER_TEMP" --max-minutes 190 --state-minutes 95
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: n320-late-signed-${{ matrix.label }}
+          path: |
+            audit/
+            fields/lane_plan.json
+          if-no-files-found: warn
+          retention-days: 30
