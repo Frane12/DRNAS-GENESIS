@@ -4,12 +4,35 @@ from pathlib import Path
 import numpy as np
 import compact_evolve as C
 from choose_anchor import field_compare
-from verify_matched_terminal_08635 import map_compare
 from ortho_compact_remainder_audit import ortho
 NU=1e-8;E0=50.005008;Z0=1348.250064
 T0=.08895;T1=.08905
 SOURCE="336e4fcc4d647ad67c5131b6eda4e2ef4fe003eac23c94d97fb155a977e8a53d"
 EXPECTED={"N448-primary":[448,5,0.00002,SOURCE],"N448-local-half":[448,10,0.00001,SOURCE],"N512-local-spatial":[512,10,0.00001,SOURCE]}
+def map_compare(small,big):
+ with np.load(small) as z: ns=int(z['n'])
+ with np.load(big) as z: nb=int(z['n'])
+ assert ns==448 and nb==512
+ gs=C.Compact(ns,"compare_small",1);gb=C.Compact(nb,"compare_big",1);us=gs.vector("u");ub=gb.vector("u");gs.load(small,us);gb.load(big,ub)
+ K=gb.cut;offset={};j=0
+ for x in range(-K,K+1):
+  ymax=math.isqrt(K*K-x*x)
+  for y in range(-ymax,ymax+1):
+   offset[(x,y)]=j;j+=math.isqrt(K*K-x*x-y*y)+1
+ assert j==gb.size
+ err=ref=extra=0.;maximum=0.;j=0;K=gs.cut
+ for x in range(-K,K+1):
+  ymax=math.isqrt(K*K-x*x)
+  for y in range(-ymax,ymax+1):
+   r=math.isqrt(K*K-x*x-y*y)+1;k=offset[(x,y)];sl=slice(j,j+r)
+   a=us[:,sl];b=ub[:,k:k+r];w=gs.weight[sl]*gs.q[sl]**2;df=a-b
+   err+=float(np.sum(abs(df)**2*w));ref+=float(np.sum(abs(a)**2*w));maximum=max(maximum,float(np.max(abs(df),initial=0)));j+=r
+ assert j==gs.size
+ for sl in gb.chunks():
+  mask=gb.q[sl]>gs.cut**2;v=ub[:,sl];w=gb.weight[sl]*gb.q[sl]**2
+  extra+=float(np.sum(abs(v[:,mask])**2*w[mask]))
+ C.drop(us,flush=True);C.drop(ub,flush=True)
+ return dict(homogeneous_H2_field_relative=math.sqrt((err+extra)/max(ref,1e-300)),common_H2_relative=math.sqrt(err/max(ref,1e-300)),extra_spatial_H2_relative=math.sqrt(extra/max(ref,1e-300)),max_common_complex_difference=maximum)
 def rel(a,b):return abs(a-b)/max(1e-30,abs(a),abs(b))
 def close(a,b,tol=2e-8):assert rel(a,b)<=tol,(a,b,rel(a,b))
 def trap(rows,k):return sum((z["t"]-a["t"])*(a[k]+z[k])/2 for a,z in zip(rows,rows[1:]))
