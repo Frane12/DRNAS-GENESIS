@@ -40,7 +40,7 @@ def physical(uh,N,K,t,nu,jet=True):
  if nu:
   for i in range(3):
    for j in range(3):pfieldd+=w[i]*w[j]*real(-nu*q*(1j*ks[j]*Uhat[i]))
- del Qv
+ vS2=np.sum((Qv-(stretch/Z)*w)**2,axis=0);del Qv
  Z_d=2*mean(np.sum(w*wd,axis=0));P_d=mean(pfieldd)
  # Full signed pressure Hessian and true Eulerian pressure tangent from differentiated Poisson.
  ph=ft(np.einsum('ij...,ji...->...',G,G));ph[mask2]=0.;ph=np.divide(ph,q,out=np.zeros_like(ph),where=q>0)
@@ -53,7 +53,7 @@ def physical(uh,N,K,t,nu,jet=True):
    zpa-=w[i]*hp*w[j]/Z;zpat-=(2*wtp[i]*hp*w[j]+w[i]*hpt*w[j])/Z
  del ph,pth,hp,hpt
  zpat-=zpa*Zp/Z
- rho=np.sum(w*w,axis=0)/Z;r=rho+EPS;b=np.log1p(rho/EPS);B=mean(rho*b);W=b-B
+ rho=np.sum(w*w,axis=0)/Z;r=rho+EPS;b=np.log1p(rho/EPS);B=mean(rho*b);W=b-B;C0=mean(rho-EPS*b);Be=mean(r*b-rho);assert Be>0
  rhot=2*np.sum(w*wtp,axis=0)/Z-rho*Zp/Z;bt=rhot/r;Bp=mean((b+rho/r)*rhot)
  j=pfield/Z;jt=pfieldt/Z-j*Zp/Z;p=stretch/Z;pt=stretch_t/Z-p*Zp/Z
  hp=j-p*rho;hpt=jt-pt*rho-p*rhot;Cp=mean(b*hp);Cpt=mean(bt*hp+b*hpt)
@@ -62,6 +62,7 @@ def physical(uh,N,K,t,nu,jet=True):
  p0=mean(zpa);pw=mean(W*zpa);pb=mean(b*zpa);p0t=mean(zpat);pwt=mean((bt-Bp)*zpa+W*zpat)
  parts=dict(q2=mean(W*q2/Z),pressure=pw,mean_drift=-4*p*Cp,positive_covariance=2*mean(hp*hp/r),viscous_directional=Cpd)
  Cperr=Cpt-sum(parts.values());assert abs(Cperr)<5e-8*max(1.,abs(Cpt))
+ Beprime=mean(b*rhot);Rg_var=mean(W*vS2/Z);Rg_cov=2*mean(hp*hp/r);Rg=Rg_var+Rg_cov;Rgeom_weight=mean((b-C0)*vS2/Z)/Be;Rgeom_cov=Rg_cov/Be;Rgeom=Rgeom_weight+Rgeom_cov;Vs_over_Z=mean(vS2)/Z;del vS2
  # Signed local geometric expansion/compression, with fixed instantaneous actual pfield sign mask.
  signed_geo=dict(P_positive=mean(np.maximum(pfield,0.)),P_negative=mean(np.minimum(pfield,0.)),pressure_in_positive_stretch=mean(zpa*(pfield>0)),pressure_in_negative_stretch=mean(zpa*(pfield<0)),pfield_zero_mass=mean(pfield==0))
  q2global=mean(q2);g=hp+nu*(A/Z)*rho
@@ -79,7 +80,13 @@ def physical(uh,N,K,t,nu,jet=True):
  Berr=Bp-(2*(Cp+nu*(A/Z*B+Db+I/2))-2*nu*I-4*nu*Db+2*mean(g*rho/r)-nu*EPS*I0)
  stock=nu*(A/Z*B+Db+I/2);stockt=nu*((At/Z-A*Zp/(Z*Z))*B+A*Bp/Z+Dbt+It/2)
  Kphys=Cp+stock;Kt=Cpt+stockt
- d=dict(t=t,U=U,Uprime=Up,Z=Z,Zprime=Zp,A=A,A_prime=At,P=stretch,Pprime=stretch_t,k=k,B=B,Bprime=Bp,Bprime_error=Berr,K=Kphys,Kprime=Kt,Kprime_error=Cperr,Kprime_terms=None,Cp=Cp,Cpprime=Cpt,Cpprime_terms=parts,Cpprime_identity_error=Cperr,Db=Db,Dbprime=Dbt,I=I,Iprime=It,physical_viscous_stock=stock,physical_viscous_stock_prime=stockt,B_prod=U*Z,p0=p0,pw=pw,pb=pb,vorticity_q2=q2global,native_omitted_N_H2_relative=omitted,diag_grid=Nd,pressure_jerk={'p0_t':p0t,'pw_t':pwt,'p0_t_error':None,'pw_t_error':None},**signed_geo)
+ # Raw common physical-time geometric recoil, GENESIS archive0fd98653; no 1/nu.
+ D=Db+I/2;m=A/Z;de=nu*D/Be;x=Kphys/Be;xp=(Kt-x*Beprime)/Be;p_x=p+x;Qgeom=p_x*p_x+x*x;Qmin=p*p/2;ze=p0+pw/Be;zet=p0t+pwt/Be-pw*Beprime/(Be*Be);factor=2*k+2*x-4*de;Je=zet+factor*ze
+ RK_viscous=Cpd+stockt+2*k*Kphys-2*p*Cp;Vp_nu=pd;geom_viscous=RK_viscous/Be+Vp_nu+(2*nu*m+4*de)*x
+ geom_net=ze+Rgeom-Qgeom+geom_viscous;geom_error=pt+xp-geom_net;Beerror=Beprime-(2*Kphys-4*nu*D)
+ assert abs(geom_error)<5e-8*max(1.,abs(geom_net)) and abs(Beerror)<5e-8*max(1.,abs(Beprime))
+ geo=dict(C0=C0,Be=Be,Beprime=Beprime,Beprime_error=Beerror,p=p,pprime=pt,x=x,xprime=xp,p_plus_x=p_x,Qgeom=Qgeom,Qmin=Qmin,Rgeom=Rgeom,Rgeom_weighted=Rgeom_weight,Rgeom_covariance=Rgeom_cov,Vs_over_Z=Vs_over_Z,Rg=Rg,Rg_weighted=Rg_var,Rg_covariance=Rg_cov,de=de,z_e=ze,z_eprime=zet,J_e=Je,RK_viscous=RK_viscous,Vp_nu=Vp_nu,viscous_mean_return=(2*nu*m+4*de)*x,geom_viscous=geom_viscous,geom_net=geom_net,geom_direct=pt+xp,geom_identity_error=geom_error)
+ d=dict(t=t,U=U,Uprime=Up,Z=Z,Zprime=Zp,A=A,A_prime=At,P=stretch,Pprime=stretch_t,k=k,B=B,Bprime=Bp,Bprime_error=Berr,K=Kphys,Kprime=Kt,Kprime_error=Cperr,Kprime_terms=None,Cp=Cp,Cpprime=Cpt,Cpprime_terms=parts,Cpprime_identity_error=Cperr,Db=Db,Dbprime=Dbt,I=I,Iprime=It,physical_viscous_stock=stock,physical_viscous_stock_prime=stockt,B_prod=U*Z,p0=p0,pw=pw,pb=pb,vorticity_q2=q2global,native_omitted_N_H2_relative=omitted,diag_grid=Nd,pressure_jerk={'p0_t':p0t,'pw_t':pwt,'p0_t_error':None,'pw_t_error':None},**signed_geo,**geo)
  return d
 def main():
  a=argparse.ArgumentParser();a.add_argument('--viscosity-jets',action='store_true');a.add_argument('--nu',type=float,required=True);a.add_argument('--seed',required=True);a.add_argument('--N',type=int,required=True);a.add_argument('--dt',type=float,required=True);a.add_argument('--T',type=float,required=True);a.add_argument('--out',required=True);a.add_argument('--prior');a.add_argument('--sample-step',type=float,default=.01);a=a.parse_args()
@@ -143,7 +150,7 @@ def main():
   return dict(initial=float(v[0]),last=float(v[-1]),minimum=float(np.min(v)),maximum=float(np.max(v)),signed=float(np.sum(tr(v))),positive=float(np.sum(tr(np.maximum(v,0.)))),negative=float(np.sum(tr(np.minimum(v,0.)))))
  integ={k:summ([r[k] for r in rows]) for k in ('U','Uprime','Z','Zprime','A','A_prime','P','Pprime','B','Bprime','Bprime_error','K','Kprime','Cp','Cpprime','physical_viscous_stock','physical_viscous_stock_prime','B_prod','Db','Dbprime','I','Iprime','p0','pw','pb','native_omitted_N_H2_relative')}
  for k in rows[0]['Cpprime_terms']:integ['Cpprime.'+k]=summ([r['Cpprime_terms'][k] for r in rows])
- for k in ('P_positive','P_negative','pressure_in_positive_stretch','pressure_in_negative_stretch','Cpprime_identity_error'):integ[k]=summ([r[k] for r in rows])
+ for k in ('P_positive','P_negative','pressure_in_positive_stretch','pressure_in_negative_stretch','Cpprime_identity_error','Be','Beprime','Beprime_error','p','pprime','x','xprime','p_plus_x','Qgeom','Qmin','Rgeom','Rgeom_weighted','Rgeom_covariance','Vs_over_Z','Rg','de','z_e','z_eprime','J_e','RK_viscous','Vp_nu','viscous_mean_return','geom_viscous','geom_net','geom_direct','geom_identity_error'):integ[k]=summ([r[k] for r in rows])
  for k in ('p0_t','pw_t'):integ['pressure_jerk.'+k]=summ([r['pressure_jerk'][k] for r in rows])
  integ['K_endpoint_error']=rows[-1]['K']-rows[0]['K']-integ['Kprime']['signed'];integ['B_endpoint_error']=rows[-1]['B']-rows[0]['B']-integ['Bprime']['signed']
  r=dict(scope='Actual periodic finite Galerkin physical NS/Euler at declared fixed ν, identical frozen initial field and RK4; all K, pressure, B, moments are physical units without any 1/ν or NS activation/energy-clock diagnostic. Full NS/Euler pressure tangent from differentiated Poisson on cubic padded grids; pressure material commutator check not computed at high grids. Native omitted modes measured and raw C_p derivative split independently verified. No continuum Euler/NS regularity claim.',field_sha=seed['field_sha'],nu=nu,viscosity_jets=jets,N=N,K=K,dt=dt,T=T,T0=T0,rows=rows,dense=dense,integrals=integ,gates=dict(U_relative_max=max(abs(x['U']-dense[0]['U'])/dense[0]['U'] for x in dense), energy_balance_residual=float(dense[-1]['U']-dense[0]['U']+2*nu*np.trapezoid([q['Z'] for q in dense],[q['t'] for q in dense])), periodic_small_Z_gate_sampled=(next((q['t'] for q in dense if q['Z']<=nu*nu/52),None) if nu>0 else None),max_H2_edge=max(x['H2_edge'] for x in dense),max_cfl=max(x['cfl'] for x in dense)))
