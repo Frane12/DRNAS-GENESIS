@@ -9,7 +9,7 @@ Use original raw variables U=||u||²,Z=||ω||²,A=||Lu||², P=∫ωᵀSω, Y=P�
     a₀=U/(2ν p Z²), 
     ζ=U²V/(2ν²Z³), z=a₀V=ζ/π.
 
-The first a₀,z are used only on χ>b≥1, ensuring π>0 and nonzero Z,U. b=1+f≥1 is a given locally AC threshold with f≥0 integrable. R=(χ−b)_+, ξ=R/χ active (zero outside), and I_{b,s}=R(χ_s/χ+1)=R χ (α−2)/χ? More transparently the exact original weighted source is
+The first a₀,z are used only on χ>b≥1, ensuring π>0 and nonzero Z,U. b=1+f≥1 is a given locally AC threshold with f≥0 integrable. R=(χ−b)_+, ξ=R/χ active (zero outside), and the exact original weighted source is
 
     I_b=∫1_{χ>b} R (α−2)dlogZ,
     I_{b,s}=R χ (α−2)=R(χ_s/χ+1).
