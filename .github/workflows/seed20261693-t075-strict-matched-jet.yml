@@ -1,0 +1,70 @@
+name: Seed20261693 .75 strict own-history gate and actual frozen source verdict
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/SEED20261693-T075-MATCHED-JET-ADMISSION.md']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  matched:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          set -euo pipefail
+          python -m pip install numpy==2.3.5 scipy==1.17.0
+          fetch() { mkdir -p "$3"; curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/$1/zip" -o a.zip; echo "$2  a.zip"|sha256sum -c -; unzip -q a.zip -d "$3"; rm a.zip; }
+          fetch 18004658282 2a7f0a9deb518001f965b9f24e48c5e75950bbfbf9cd721d21950731eed08405 parents/N192-primary
+          fetch 18006056761 2d3a7223e4fd757c24634fe9b148703dca1782880eee8cf36e0ee8d652580c20 parents/N192-half
+          fetch 18007665740 474f971a16e4d7f39c8fa6e2d336a4b06422943544707e45281d652fedc331f8 parents/N224-spatial
+          python -c "import json,glob; assert all(abs((x:=json.load(open(p)))['T']-.75)<1e-13 and abs(x['T0']-.6)<1e-13 for p in glob.glob('parents/*/report.json'))"
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/chatgpt_seed20261693_refined_N224_reduce.py parents matched.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seed20261693-t075-strict-matched
+          path: matched.json
+  jet:
+    needs: matched
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        include:
+          - {tag: N192-primary, grid: 256, id: 18004658282, digest: '2a7f0a9deb518001f965b9f24e48c5e75950bbfbf9cd721d21950731eed08405'}
+          - {tag: N192-half, grid: 256, id: 18006056761, digest: '2d3a7223e4fd757c24634fe9b148703dca1782880eee8cf36e0ee8d652580c20'}
+          - {tag: N224-spatial, grid: 304, id: 18007665740, digest: '474f971a16e4d7f39c8fa6e2d336a4b06422943544707e45281d652fedc331f8'}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          set -euo pipefail
+          python -m pip install numpy==2.3.5 scipy==1.17.0
+          mkdir actual
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/${{ matrix.id }}/zip" -o a.zip
+          echo "${{ matrix.digest }}  a.zip"|sha256sum -c -
+          unzip -q a.zip -d actual
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/chatgpt_seed20261693_native_source_jet2.py actual result.json --grid=${{ matrix.grid }} .75
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seed20261693-t075-actual-jet-${{ matrix.tag }}
+          path: result.json
