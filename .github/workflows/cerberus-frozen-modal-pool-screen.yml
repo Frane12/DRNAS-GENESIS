@@ -1,0 +1,105 @@
+name: CERBERUS frozen 80-field five-viscosity full signed modal screen
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CERBERUS-FROZEN-MODAL-POOL-ADMISSION.md']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONPATH: p4_source/research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7:research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/checkout@v4
+        with:
+          ref: a64b4de5ecf1564bc35e76e27209bd7cd79e2e3a
+          path: p4_source
+      - run: |
+          set -euo pipefail
+          python -m pip install numpy==2.3.5 scipy==1.17.0
+          python -m py_compile research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CERBERUS_frozen_modal_pool.py research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CERBERUS_frozen_modal_pool_reduce.py
+          python - <<'PY'
+          from CERBERUS_frozen_modal_pool import *
+          out=[]
+          for n in COUNTS:
+           for panel in ('fixed_energy','bounded_H2'):
+            for j in range(len(FAMILIES)):
+             for sign in (-1,1):
+              s=make(n,panel,j,sign);out.append(s)
+          assert len(out)==len({s['field_sha'] for s in out})==80
+          assert all(s['A']<=64 and s['H2_inhomogeneous_sq']<=81+1e-10 for s in out if s['panel']=='bounded_H2')
+          json.dump(out,open('frozen_fields.json','w'),sort_keys=True)
+          print('CERBERUS_FIXED_POOL_HASHES',json.dumps([{'sha':s['field_sha'],'count':s['independent_active_vectors'],'panel':s['panel'],'family':s['family'],'sign':s['sign'],'A':s['A']} for s in out]),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CERBERUS-frozen-modal-field-pool
+          path: frozen_fields.json
+  screen:
+    needs: preflight
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        count: [8,16,32,64,128]
+        panel: [fixed_energy,bounded_H2]
+    env:
+      PYTHONPATH: p4_source/research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/checkout@v4
+        with:
+          ref: a64b4de5ecf1564bc35e76e27209bd7cd79e2e3a
+          path: p4_source
+      - uses: actions/download-artifact@v4
+        with:
+          name: CERBERUS-frozen-modal-field-pool
+          path: frozen
+      - run: |
+          set -euo pipefail
+          python -m pip install numpy==2.3.5 scipy==1.17.0
+          /usr/bin/time -v python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CERBERUS_frozen_modal_pool.py --count ${{ matrix.count }} --panel ${{ matrix.panel }} --out result
+          python - <<'PY'
+          import json
+          r=json.load(open('result/report.json'));f=json.load(open('frozen/frozen_fields.json'))
+          expected={s['field_sha'] for s in f if s['independent_active_vectors']==r['count'] and s['panel']==r['panel']}
+          assert {c['seed']['field_sha'] for c in r['candidates']}==expected
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: CERBERUS-initial-${{ matrix.count }}-${{ matrix.panel }}
+          path: result
+          retention-days: 30
+  reduce:
+    needs: screen
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: CERBERUS-initial-*
+          path: parents
+          merge-multiple: false
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CERBERUS_frozen_modal_pool_reduce.py parents shortlisted
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CERBERUS-initial-multiobjective-shortlist
+          path: shortlisted
