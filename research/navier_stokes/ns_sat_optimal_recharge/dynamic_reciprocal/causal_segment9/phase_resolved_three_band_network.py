@@ -26,7 +26,8 @@ def run(args):
     active=M==Z and row["Z_prime"]>0
     Mp=row["Z_prime"] if active else (0. if Z<M*(1-1e-12) else None)
     lamrate=None if Mp is None else Mp/M+2*NU*Z/U
-    k=g.k;q=g.q;high,dh=mult(q,lam);donor=(q<=DONOR_Q).astype(float);middle=1-donor-high
+    k=g.k;q=g.q;assert int(np.max(abs(k)))<=K and float(np.max(q))<=K*K and N>3*int(np.max(abs(k)))
+    high,dh=mult(q,lam);donor=(q<=DONOR_Q).astype(float);middle=1-donor-high
     assert np.min(middle)>=0 and np.max(np.abs(donor+middle+high-1))<1e-15
     chi=[donor,middle,high]
     chi_log_deriv=[np.zeros_like(q),-dh,dh]
