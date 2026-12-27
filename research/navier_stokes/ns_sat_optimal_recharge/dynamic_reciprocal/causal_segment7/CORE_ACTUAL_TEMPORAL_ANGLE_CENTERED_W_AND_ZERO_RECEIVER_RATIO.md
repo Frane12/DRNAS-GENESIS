@@ -1,0 +1,45 @@
+# CORE: actual material angle, true centered W migration, and singular relative-refill diagnostic
+
+**DOKAZANO, scoped.** A genuine NS material direction can rotate through an arbitrarily large angle approaching 90° while its spatial first derivatives vanish at that material point; actual centered amplitude weight W can independently change direction. Neither angular rotation alone nor a spectral weight change determines the viscous response. Also no universal multiplicative refill bound relative to an exactly empty initial receiver is meaningful. These are local/finite-history examples, not cumulative closure or global singularity claims.
+
+## 1. Exact periodic viscous material point with zero spatial ∇ω and large temporal rotation
+
+Use actual full periodic NS shear V=(U(y,σ),0,W_vel(x,y,σ)) from CORE_SLOW_PUMP_ACTUAL_REPEATED_HIGH_RECEIVER_R3.md. U=e^-εσ sin y, W_vel=Re(e^{ix} b(y,σ)), b solves exact viscous advection-diffusion `b_σ+i e^-εσ sin y b=ε(b_yy−b), b(0)=1`. Here ε=ν/M_amp>0 effective viscosity at physical amplitude M_amp and fixed ν. Pressure spatially constant for this special periodic solution only.
+
+By symmetry b(−y)=conj b(y) for actual viscous solution: initial b real even, transformed equation identical and uniqueness. Therefore b(0),b_yy(0) real, b_y(0) imaginary. At x=π/2,y=0, U=0, W_vel=0 for all σ, so fixed z gives a true stationary material particle. Its actual vorticity is (−Im b_y(0), Re b(0),−e^-εσ). Every spatial first derivative of ω vanishes there exactly: x/y derivatives from b,b_y,b_yy have the complementary real/imaginary parity; ∂yω_z=e^-εσ sin y=0, z derivatives identically zero. Thus both unregularized |∇n| when ω≠0 and regularized F1 vanish there throughout this actual trajectory. This is a pointwise first-derivative fact, not a global statement about dissipation or about F2.
+
+As ε↓0 on any fixed finite fast horizon, actual b converges in smooth norms to exp(−iσ sin y). The particle vorticity then tends to (σ,1,−1), initial (0,1,−1); angle cosine √2/√(σ²+2)→0. For any angle below 90°, choose sufficiently large finite S and then sufficiently small positive ε; the actual viscous trajectory attains that angle with ∇ω=0 exactly. The angle is temporal rotation by stretching, not spatial gradient. In inviscid limit at that point ∆ω= (−(2σ+σ³),−(1+σ²),1), generally nonzero; actual F2/Hessian and viscous response are NOT claimed zero. Over fixed finite fast horizon the normalized material viscous term ε∆ω/|ω| has arbitrarily small accumulated magnitude as ε↓0 by smooth convergence and |ω| bounded below, while the temporal direction change remains large. Thus no universal function of temporal angle alone prescribes spatial diffusion.
+
+For finite energy R³, the prior true compact localization lemma using parameterized V^a and actual full pressure gives finite histories arbitrarily close on the large spatial plateau; actual material trajectory and derivatives remain close by W^{m,∞} stability. Large angle and arbitrarily small normalized ∇ω at that trajectory survive, but the exact ∇ω=0 symmetry is only asserted in periodic solution, not in finite compact localization. No inference of zero global dissipation.
+
+## 2. True centered weight W can migrate in opposite directions while angle and density increase
+
+Keep ε_density=1 (independent of viscosity ε above). In inviscid fast shear write θ=x−σ sin y, S=sin²θ, C=cos²y, `t=σ²/(4+σ²)` (temporary parameter, not physical time). The exact normalized enstrophy density ρ=|ω|²/Z with mean torus integration is
+`ρ(t)=(1−t)(S+C)+4t SC,quad 0≤t<1,quad Eρ=1.`
+The true centered weight is `W=log(1+ρ)−B, B=E[ρ log(1+ρ)]`. The change of variable x→θ preserves spatial measure; S,C independent arcsine-variable distributions. At actual stationary particle (S,C)=(1,1), ρ_*(t)=2+2t strictly increasing. Its centered migration is exactly
+`dW_*/dt=2/(3+2t)− E[(log(1+ρ)+ρ/(1+ρ)) H],quad H=4SC−S−C.`
+This is true material centered density/entropy change, not spectral weight. H has mean0, |H|≤2. We give strict rational signs at two finite parameter values without floating quadrature.
+
+Let x=(ρ−2)/3∈[−2/3,2/3], (log(1+ρ)=log3+log(1+x)), ρ/(1+ρ)=1−1/[3(1+x)]. Constant terms integrate to 0 against H. Truncate both log/reciprocal Taylor series at degree20. Exact polynomial approximation to B′ is
+`B20′=Σ_{k=1}^{20} (−1)^(k+1)(1/k+1/3) E[H x^k].`
+Moments E[S^n]=E[C^n]=(2n−1)!!/(2n)!!, independent. Uniform absolute remainder ≤2(2/3)^21(1+3/21)=33554432/73222472421<459/10^6. Exact rational polynomial sums:
+- t=1/4: B20′=28412187521852401742054590919839/117090658049956356604583284310016.
+- t=19/20: B20′=140015886560726881392012744457036781603057290613/301499153838045275528311603200000000000000000000.
+Subtracting from 2/(3+2t), and enclosing by stated rational error, gives
+`at t=1/4:quad 328319/10^6 < W_*′ <329236/10^6,`
+`at t=19/20:quad −56694/10^6 < W_*′ <−55777/10^6.`
+(Significant strict signs, rounded rational outward endpoints.) Since t′(σ)>0 at these finite positive σ, the actual inviscid material centered weight first increases, later decreases, even as the same particle's angle-to-initial and normalized density continue increasing. Its W change arises partly from the moving global centering B, not simply local amplitude. At fixed finite horizon true ε>0 viscous periodic solution converges in time derivatives and weighted density to inviscid, so both strict signs persist for sufficiently small ε, with exact stationary ∇ω=0 symmetry as above. True normalized density still increases on small neighborhoods of those times by strict derivative and continuity. This is no universal centered sign; it is an actual dynamically compatible example.
+
+Caution: normalizing a finite R³ localization by its own total enstrophy changes ρ and B relative to the periodic mean. The strict W signs just proved are for exact actual periodic continuum at fixed ε_density with mean convention; do NOT automatically assert their signs for R³ localizations without reconstructing the new volume-dependent centering. The material angle/gradient example itself does transfer approximately by local field convergence as in §1.
+
+## 3. Relative refill C_react and initial empty receiver
+
+Suppose proposed universal multiplicative refill claim compares actual later receiver storage to that receiver's initial value, e.g. C_react = B_H(t)/B_H(0). For actual P4 first100 state (417221e7b1e85115f631ffd07090e8faf743537c), high receiver H is exactly empty at t=0. Hence actual high derivative storage B_H(0)=0 for any orientation matrix. Later strict positive H_total_low_curvature spectral receiving contraction on 99/100 intervals implies actual high velocity u_H nonzero on those intervals (the receiving contraction is linear in u_H; zero receiver makes it zero). With a_*>0, A_a positive definite, so nonzero high ∂^jω implies B_H(t)>0. This does not certify F2′ sign, but rigorously demonstrates Duhamel-born positive storage from exact zero. No finite universal multiplicative comparison to zero exists; ratio undefined. New nonlinear forcing cannot be absorbed into a percentage of pre-existing receiver storage.
+
+For nonzero initial reference, take actual periodic P4 initial field and add arbitrarily small nonzero high solenoidal Fourier mode. Local smooth NS dependence ensures at a chosen finite time of strict positive high storage, the perturbed storage tends to positive original value, whereas initial high storage is O(δ²) at positive regularizer. Thus ratio can diverge across different smooth initial fields approaching empty receiver. This is not a fixed-datum infinite instability, and no new actual P4 projected derivative sign claimed.
+
+In R³ slow-pump localization, exact compact localization has frequency tails so initial high band not exactly empty generally. Nevertheless for fixed chosen high receiver band radius 1/4 around (1,n,0), n≠0, the actual initial band norm divided by volume R³ tends zero as modulation radius grows, whereas at later positive J_n lobe actual band storage per volume stays positive (F_j≥a_*/(R_vort,a+a_*) times full derivative square, with actual uniform ω∞ bound on fixed finite horizon). Thus relative refill factor can be arbitrarily large across this finite-energy localization family, again no fixed-data infinite conclusion. No invented P4 or .08865 per-packet labels, no universal migration of spectral weights mistaken for true centered W.
+
+## Verdict
+
+Temporal angle, spatial curvature, true centered density migration and relative receiver refill are distinct physical quantities. Large rotation need not set local gradient cost; centered W can turn while local amplitude and angle keep increasing; an initially empty receiver can acquire positive storage through genuine nonlinear Duhamel forcing. These examples rule out universal local multiplicative absorption rules based solely on first receiver size or temporal angle. They do not prove unlimited renewals or refute a genuine data-dependent signed cumulative budget. J_E/A and ¾D3 unchanged.
