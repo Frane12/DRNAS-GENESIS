@@ -1,0 +1,35 @@
+name: C12 passive .60 same stored actual gate repair time representation only
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE-C12-PASSIVE-T060-TIME-REPRESENTATION-REPAIR-ADMISSION.md']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  matched:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          set -euo pipefail
+          python -m pip install numpy==2.3.5
+          fetch() { mkdir -p "$3"; curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/$1/zip" -o a.zip; echo "$2  a.zip"|sha256sum -c -; unzip -q a.zip -d "$3"; rm a.zip; }
+          fetch 17999794745 bc6ffabfc955045f4508fe0fb6a70477fb7ac7831ea820618f015fd24c8205b1 parents/N48-primary
+          fetch 18000594479 e50e89d3f2c221e26da1c9a9098fcb9e77ad6408d19ea0a166ca9f41b6d64be6 parents/N48-half
+          fetch 18002662028 e8102d38b7a4e2243628dee3df4431a4045400c1942d71bd4d0ab0e3c43a8b0a parents/N48-quarter
+          fetch 18000749710 b8f63559ca00cf9e974cb0099d389941ecbf0190815b03d18fd9e96e8ed0355d parents/N64-spatial
+          fetch 18000515563 d0a9bc0905f6fa8999313c74ec661cbfad6385c539f04c1016be756066c78d26 old
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/CORE_C12_passive_history_t060_reduce_time_repr.py parents old matched.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: C12-passive-t060-matched-time-repr-repair
+          path: matched.json
