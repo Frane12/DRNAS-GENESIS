@@ -1,0 +1,29 @@
+name: P4 inspect sole unresolved first100 curvature row and 27-channel ledger
+on:
+  push:
+    branches: [research/ns-highorder-h1-exact-20261225]
+    paths: ['.github/workflows/ns-p4-inspect-first100-curvature-row.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17981809842/zip" -o full.zip
+          echo "2e93341723c6560fc4a65e935b258f0ce148a4a0c52ec93313e60d037f2b3f34  full.zip" | sha256sum -c -
+          unzip -q full.zip -d full
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/17982268202/zip" -o affine.zip
+          echo "097b7d98c3749c2e2a8571bb0547875a1512c2668d9210c091ee702c70976599  affine.zip" | sha256sum -c -
+          unzip -q affine.zip -d affine
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/p4_inspect_first100_curvature_row.py "$(find full -name '*.json' -print -quit)" "$(find affine -name '*.json' -print -quit)" p4_first100_unresolved_curvature_row.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p4-first100-unresolved-curvature-row
+          path: p4_first100_unresolved_curvature_row.json
