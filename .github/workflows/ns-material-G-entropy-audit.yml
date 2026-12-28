@@ -1,0 +1,61 @@
+name: Material G entropy existing-field audit
+on:
+  push:
+    branches: [research/ns-material-G-entropy-audit-20261228]
+    paths: ['.github/workflows/ns-material-G-entropy-audit.yml']
+permissions:
+  contents: read
+jobs:
+  material:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        lane: [N320-primary, N320-half, N352-spatial]
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          set -euo pipefail
+          mkdir -p result
+          free -h | tee result/resources.txt
+          test "$(awk '/MemAvailable/ {print $2}' /proc/meminfo)" -ge 6000000
+          pip install numpy==2.3.5 scipy==1.17.0
+          python -m py_compile research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment10/NEMESIS_material_G_entropy.py
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment10/NEMESIS_material_G_entropy.py run --lane ${{ matrix.lane }} --out result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: material-${{ matrix.lane }}
+          path: result/
+          retention-days: 90
+  match:
+    needs: material
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 scipy==1.17.0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: material-*
+          path: inputs
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment10/NEMESIS_material_G_entropy.py match --root inputs --out result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: material-matched
+          path: result/
+          retention-days: 90
