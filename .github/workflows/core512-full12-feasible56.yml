@@ -1,0 +1,29 @@
+name: CORE512 full12 frozen remaining feasible 56
+on:
+  push:
+    branches: [research/core512-full12-feasible56-20261228]
+    paths: [.github/workflows/core512-full12-feasible56.yml]
+jobs:
+  full12:
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6,7]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy
+      - run: |
+          python --version
+          uname -a
+          python -c "import numpy as np;print(np.__version__);print(np.finfo(np.longdouble))"
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment10/core512_full12_feasible56_shard.py ${{ matrix.shard }} core512_feasible56_results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: CORE512-full12-feasible56-shard-${{ matrix.shard }}
+          path: core512_feasible56_results/

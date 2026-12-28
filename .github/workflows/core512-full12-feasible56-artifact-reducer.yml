@@ -1,0 +1,31 @@
+name: CORE512 full12 artifact-only reduction
+on:
+  push:
+    branches: [research/core512-full12-feasible56-20261228]
+    paths: [.github/workflows/core512-full12-feasible56-artifact-reducer.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download exact immutable artifact ZIPs (no rerun)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir zips
+          for i in 18037071198 18037015946 18036571147 18036093118 18035264133 18036371687 18035782368 18037215218; do
+            gh api /repos/Frane12/DRNAS-GENESIS/actions/artifacts/$i/zip > zips/$i.zip
+          done
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment10/core512_full12_feasible56_artifact_reduce.py zips core512_full12_feasible56_reduced.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: CORE512-full12-feasible56-reduced
+          path: core512_full12_feasible56_reduced.json
