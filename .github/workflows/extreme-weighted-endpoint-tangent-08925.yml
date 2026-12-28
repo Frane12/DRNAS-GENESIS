@@ -1,0 +1,43 @@
+name: Actual extreme .08925 three own endpoints signed native second tangent W WJ
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/EXTREME-08925-WEIGHTED-ENDPOINT-TANGENT-ADMISSION.md']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  tangent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        include:
+          - {tag: N448-primary, n: 448, step: 5, id: 18001678507, digest: '8911b4cfd1c5a83ecf93468c85825337dc059b9219f4048502b556450c001364', sha: '637202df0d916428fe5a2a1f00325239cfa011631ecbcd4956c140483fc44c70'}
+          - {tag: N448-local-half, n: 448, step: 10, id: 18003698795, digest: '13ea9572840f3105598a50a6f0a5b0ac9b42b4a11cdf7fa09b7acc89fa5c68cc', sha: '6e4e3546c51dff0fe4d1453a59f3fb1bebcaaeb9dca6946bd2d931d3d12485f8'}
+          - {tag: N512-local-spatial, n: 512, step: 10, id: 18004689319, digest: '35bca469541153aa07815c67af7dd3084e6b15fabf7f6ce0ffcf3ffa5e73fe0a', sha: '936f40c703b31aa5577952a8e181c8f3bf89d2f7009d73ae69756e2b035f1eae'}
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      PYTHONUNBUFFERED: '1'
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 scipy==1.17.0
+      - run: |
+          set -euo pipefail
+          fetch() { mkdir -p "$3"; curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/$1/zip" -o a.zip; echo "$2  a.zip"|sha256sum -c -; unzip -q a.zip -d "$3"; rm a.zip; }
+          fetch 18005663032 4f5cdf61816afad3f1618f0a6ddb580a93e27efeaa5d43d6cc853b8bb963b398 gate
+          fetch ${{ matrix.id }} ${{ matrix.digest }} parent
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/extreme_weighted_endpoint_tangent_08925.py --root parent --gate gate --tag ${{ matrix.tag }} --n ${{ matrix.n }} --step ${{ matrix.step }} --sha ${{ matrix.sha }} --work mapped --out weighted_endpoint_tangent.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: extreme-weighted-endpoint-tangent-08925-${{ matrix.tag }}
+          path: weighted_endpoint_tangent.json
