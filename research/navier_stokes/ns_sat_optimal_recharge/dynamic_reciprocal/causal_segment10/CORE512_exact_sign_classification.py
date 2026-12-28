@@ -5,6 +5,7 @@ Periodic raw contractions only. All bounds below exact rational (no FFT, no floa
 import json,sys,math,hashlib,collections
 from fractions import Fraction as F
 from pathlib import Path
+sys.set_int_max_str_digits(0)
 from core512_exact_moment_degree_gate import P,add,mul,dotmean,sqsum,sqrtb,parse,canon
 EPS=F(1,16); ZR=(F(0),F(0))
 SP=('centered_stretching_variance','physical_directional','mixed_div_FJ','mixed_gradient_q','weighted_strain','Fisher_strain','Fisher_viscous_total')
@@ -80,7 +81,7 @@ def build(f):
     L=max(F(0),1-delta);r0=F(17,16)
     rl=L+EPS;ru=R+EPS
     b=(log_rational(1+L/EPS)[0],log_rational(1+R/EPS)[1])
-    B=b # rho positive, mean rho=1
+    B=(log_rational(F(17))[0],b[1]) # Jensen: x log(1+x/eps) convex, mean rho=1
     C0=(max(F(0),1-EPS*b[1]),min(F(1),1-EPS*b[0]))
     iw={k:(1/ru**k,1/rl**k) for k in (1,2,3)}
     # First-order log exact coefficient + global rational Taylor remainder.
@@ -119,9 +120,6 @@ def build(f):
         res={**{'Qsp.'+k:x for k,x in zip(SP,qsp)},**{'QKsp.'+k:x for k,x in zip(SP,qk)},**{'V.'+k:x for k,x in zip(VS,visc)}}
         out[str(nu)]=res
     return out,dict(V=str(V),H0=str(h.sqnorm()),rho_min=str(L),rho_max=str(R),nu0_direction=('EXACT_ZERO' if not h.d else 'PROVEN_POS'),V3_route_intersection=[istr(V3a),istr(V3b)])
-def exact_special(row):
-    # Independently audited exact all-ν near-helical_63 interval data.
-    special=json.loads(Path(__file__).with_name('../causal_segment9/INDEPENDENT_REFERENCE_EXACT_STEALTH_ALL_NU.json').read_text()) if False else None
 def main():
     sh=json.load(open(sys.argv[1])); comp=json.load(open(sys.argv[2]))
     assert hashlib.sha256(canon([[g['id'],g['field_sha']] for g in sh['fields']]).encode()).hexdigest()==sh['sha']
