@@ -1,0 +1,30 @@
+name: Causal record native archive partial diagnostic
+on:
+  push:
+    branches: [research/ns-causal-record-nemesis-20261228]
+    paths: ['.github/workflows/ns-causal-record-nemesis.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install numpy==2.3.5 scipy==1.17.0
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment10/NEMESIS_causal_record_partial_actual.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: causal-record-partial-native
+          path: causal_partial_actual.json
+
+# Retry syntax-only fix: original audit 52276848720 failed before field calculations.
