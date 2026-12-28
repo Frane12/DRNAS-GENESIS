@@ -1,0 +1,36 @@
+name: P4 full tagged2 exact critical raw weighted ledger
+on:
+  push:
+    branches: [research/ns-highorder-h1-exact-20261225]
+    paths: ['.github/workflows/ns-p4-tagged2-critical-raw-weighted.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch immutable signed history and both tagged audit artifacts
+        run: |
+          set -euo pipefail
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/18004013451/zip" -o prior.zip
+          echo "5d9aa2507613abc0c1d490af7b5705abe9357bef1e8d4fad88f06082343eef82  prior.zip" | sha256sum -c
+          unzip -q prior.zip -d prior
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/18010013262/zip" -o tagged.zip
+          echo "12a86acf9ec606d84d4282eb078b29c7042932a81bbbf4fdd016ea79b71f0092  tagged.zip" | sha256sum -c
+          unzip -q tagged.zip -d tagged
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/18011924983/zip" -o tagged2.zip
+          echo "259e1dde86817d61d0794d9c9f073583884d1fd3978972cd775751feec0bf512  tagged2.zip" | sha256sum -c
+          unzip -q tagged2.zip -d tagged2
+      - name: Full exact critical raw source and already-paid viscosity ledger
+        run: |
+          set -euo pipefail
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/p4_tagged2_critical_raw_weighted_audit.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p4-tagged2-critical-raw-weighted-audit
+          path: p4_tagged2_critical_raw_weighted_audit.json
