@@ -1,0 +1,5 @@
+# NEMESIS pilot to t=0.065 — strict spatial FAIL preserved
+
+Run https://github.com/Frane12/DRNAS-GENESIS/actions/runs/52338486665; matcher job https://github.com/Frane12/DRNAS-GENESIS/actions/runs/52338486665/job/161878292814. Exact matcher JSON extracted from non-mutated log. Source workflow head 3ceacbb91f06af5ed9e2314e6ce0cf6cb3c43898. Prior accepted first complete record remains unchanged; every original source archive SHA is preserved.
+
+All three pilots completed the common checkpoint at .065 and the temporal H2 6.823247666894562e-13 is below 1e-6. Spatial H2 0.0000018690446039075068 EXCEEDS the original strict gate 1e-6: next_segment_allowed=false. Do NOT continue underresolved or loosen threshold. All sampled moment ratios remain small, but do not override the spatial failure. No second complete record seen; any b0/b after the first complete record is explicitly PARTIAL and not an accepted completed event. Dense first-record replay is separate and remains in progress as of this log. No continuum certification or global regularity claim. 3/4 D3 untouched.
