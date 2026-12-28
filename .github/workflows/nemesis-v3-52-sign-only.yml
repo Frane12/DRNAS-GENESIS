@@ -1,0 +1,24 @@
+name: NEMESIS exact V3 _52 sign-only fallback under cap
+on:
+  push:
+    branches: [research/v3-exact-residual-20261228]
+    paths: [.github/workflows/nemesis-v3-52-sign-only.yml]
+  workflow_dispatch:
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m pip install numpy
+      - name: Separate sign diagnostic only; strict gate remains unchanged
+        shell: bash
+        run: |
+          cd research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal
+          python causal_segment9/NEMESIS_V3_log_IBP_independent_gate.py causal_segment10/core512_f0.json generic_rank3_52 result.json --extended-sign-diagnostic
+          sha256sum result.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exact-v3-log-52-sign-only
+          path: research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/result.json
