@@ -1,0 +1,20 @@
+name: CORE512 Gram11 exact density gate only
+on:
+  push:
+    branches: [research/core512-gram11-one-field-density-20261228]
+    paths: [.github/workflows/core512-gram11-density-gate.yml]
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment10/core512_gram11_density_gate.py core512_gram11_density_gate_result.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: CORE512-gram11-density-exact-gate
+          path: core512_gram11_density_gate_result.json

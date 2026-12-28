@@ -1,0 +1,9 @@
+# One-field Gram11 exact quadrature attempt
+
+Deterministic first remaining 390 field by smallest frozen sufficient rectangular volume, then lexical ID: near_laplacian_gram_11, SHA eaa51d536b5572b91c81d9146e6bb07d9fa4c88d2fbadae10d877596ad67f3b2, previous sufficient grid 257^3 > 256^3 cap. Original FAIL provenance retained.
+
+Analytic-only refinement: use actual Fourier polynomial support separately per numerator, with original exact rational nonnegative moments and same Chebyshev tails, same absolute per-leaf allowance 1/320000000000 and full discrepancy 1/10^10. In particular Fisher Hessian's H2, HC, R4 denominators use their own polynomial degree, and both forms of V3 retain common bound. Both Qsp and QKsp and all five viscosities considered.
+
+A density-only range certificate uses a fixed 32^3 rational lattice. Unit-circle roots at π/16 are recursively enclosed by exact rational half-angle square-root bounds; every tabulated sine/cosine interval follows by complex multiplication and directed 2^-70 integer rounding. Evaluate the exact rational Fourier coefficients of rho with these intervals. Periodicity ensures each global extremum is stationary. A nearest lattice point differs coordinatewise by ≤π/32. Taylor with Hessian Fourier L1 upper gives absolute correction ≤5·sum_ij||∂ijρ||∞/32² since π²<10. Intersect the resulting rigorous density range with the old one; no assumption of positive min. Use the same old Chebyshev formulas with new rational S lower and q upper.
+
+No full12 grid is started from this analytic gate. If it is insufficient at ≤256³, mark ABSTAIN and stop Gram11. If it is sufficient, separately freeze actual mesh parameters and require an independent full analytic/arithmetic audit before an original one-attempt two-shift direct nonFFT run. No threshold or cap increase, no other field, no mutations before every actual gate. No global proof or charge to protected reserves.
