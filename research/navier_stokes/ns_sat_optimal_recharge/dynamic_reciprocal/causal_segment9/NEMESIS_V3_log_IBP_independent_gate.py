@@ -83,12 +83,12 @@ def eval_log_mesh(w,Z,ns,shift):
   if start%32==0:print('V3_LOG_PROGRESS',shift,start,flush=True)
  return [x/Q(math.prod(ns)) for x in total]
 def main():
- ap=argparse.ArgumentParser();ap.add_argument('fixture');ap.add_argument('which',choices=IDS);ap.add_argument('out');ap.add_argument('--plan-only',action='store_true');a=ap.parse_args()
+ ap=argparse.ArgumentParser();ap.add_argument('fixture');ap.add_argument('which',choices=IDS);ap.add_argument('out');ap.add_argument('--plan-only',action='store_true');ap.add_argument('--extended-sign-diagnostic',action='store_true');a=ap.parse_args()
  f=next(x for x in json.load(open(a.fixture))['fields'] if x['id']==a.which);assert f['field_sha']==IDS[a.which]
  u,w,U,Z,A,P=exact_setup(f);rho,d,dr,gd,lapr,dr2,t1,t2,t3,nA,nB=polys(w,Z,A);ld=add(*(D(gd[j],j) for j in range(3)));assert mean(ld)==0
  opts0=[axis_log(rho,ld,nB,j) for j in range(3)]
  plans=[];selected=None
- for budget in [STRICT,Q(1,1000),Q(1,10),Q(1),Q(16)]:
+ for budget in [STRICT,Q(1,1000),Q(1,10),Q(1),Q(16)]+([Q(64),Q(128),Q(256)] if a.extended_sign_diagnostic else []):
   options=[];ch=cheb_log(rho,ld,dr,gd,nB,budget)
   if ch:options.append(('moment_cheb_log',ch))
   st=strip_log(rho,ld,nB,budget,opts0);options.append(('combined_numerator_log_strip',st))
