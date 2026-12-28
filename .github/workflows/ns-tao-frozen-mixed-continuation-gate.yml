@@ -1,0 +1,39 @@
+name: Tao frozen mixed continuation gate
+on:
+  push:
+    branches:
+      - research/ns-tao-structural-discrimination-20261228
+    paths:
+      - .github/workflows/ns-tao-frozen-mixed-continuation-gate.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  frozen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 scipy==1.17.0
+      - name: Replay and short diagnostic under frozen field gate
+        run: |
+          cd research/navier_stokes/ns_sat_optimal_recharge/tao_structural
+          python frozen_mixed_extension_gate.py > frozen_extension_raw.json
+          python - <<'PY'
+          import json
+          j=json.load(open('frozen_extension_raw.json'))
+          print({k:v for k,v in j.items() if k!='runs'})
+          for r in j['runs']:
+              print({k:v for k,v in r.items() if k!='history'})
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: frozen-extension-raw
+          path: research/navier_stokes/ns_sat_optimal_recharge/tao_structural/frozen_extension_raw.json
