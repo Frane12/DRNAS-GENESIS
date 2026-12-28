@@ -1,0 +1,24 @@
+name: CORE512 compact exact sign ownership roster
+on:
+  push:
+    branches: [research/ns-exact-sign-classification-20261228]
+    paths: ['.github/workflows/core512-compact-exact-sign-roster.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  roster:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          gh api /repos/Frane12/DRNAS-GENESIS/actions/artifacts/18011396029/zip > /tmp/ownership.zip
+          echo '7d69ac2735a26aa5e03d76725752a75becbf66f7fc6a51e36d2a0df8e0a130ae  /tmp/ownership.zip' | sha256sum -c
+          unzip -q /tmp/ownership.zip -d /tmp/ownership
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment10/CORE512_exact_sign_roster.py /tmp/ownership/classification.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: core512-compact-sign-roster
+          path: roster_*.json
