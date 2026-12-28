@@ -1,0 +1,117 @@
+name: Dense Rsharp accepted-history audit and one guarded second-record continuation pilot
+on:
+  push:
+    branches: [research/ns-causal-dense-rsharp-second-record-gate-20261228]
+    paths: ['.github/workflows/ns-causal-dense-rsharp-second-record-gate.yml']
+permissions:
+  contents: read
+jobs:
+  dense:
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        lane: [N320-primary, N320-half, N352-spatial]
+        chunk: [0, 1, 2, 3]
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          set -euo pipefail
+          mkdir -p result
+          free -h | tee result/resources.txt
+          test "$(awk '/MemAvailable/ {print $2}' /proc/meminfo)" -ge 4000000
+          python -m pip install numpy==2.3.5 scipy==1.17.0
+          python -m py_compile research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment10/NEMESIS_dense_Rsharp_second_record_pilot.py
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment10/NEMESIS_dense_Rsharp_second_record_pilot.py dense --lane ${{ matrix.lane }} --chunk ${{ matrix.chunk }} --out result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dense-${{ matrix.lane }}-${{ matrix.chunk }}
+          path: result/
+          compression-level: 1
+          retention-days: 90
+  dense-match:
+    if: always()
+    needs: dense
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: dense-*
+          path: inputs
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment10/NEMESIS_dense_Rsharp_second_record_pilot.py match-dense --root inputs --out result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dense-rsharp-matched
+          path: result/
+          retention-days: 90
+  pilot:
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        lane: [N320-primary, N320-half, N352-spatial]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          set -euo pipefail
+          mkdir -p result
+          free -h | tee result/resources.txt
+          test "$(awk '/MemAvailable/ {print $2}' /proc/meminfo)" -ge 4000000
+          python -m pip install numpy==2.3.5 scipy==1.17.0
+          python -m py_compile research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment10/NEMESIS_dense_Rsharp_second_record_pilot.py
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment10/NEMESIS_dense_Rsharp_second_record_pilot.py continue-pilot --lane ${{ matrix.lane }} --out result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pilot-${{ matrix.lane }}
+          path: result/
+          compression-level: 1
+          retention-days: 90
+  pilot-match:
+    if: always()
+    needs: pilot
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: pilot-*
+          path: inputs
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment10/NEMESIS_dense_Rsharp_second_record_pilot.py match-pilot --root inputs --out result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pilot-second-record-checkpoint-matched
+          path: result/
+          retention-days: 90
