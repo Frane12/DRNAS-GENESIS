@@ -1,0 +1,41 @@
+name: Critical receiver immutable C12 NEMESIS audit
+on:
+  push:
+    branches: [research/ns-critical-receiver-nemesis-20261228]
+    paths: ['.github/workflows/ns-critical-receiver-nemesis.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {tag: N48-primary, id: 18010652250, digest: c6c0252657c6e26c3bedce22237c3f70468ea4b96c49fc4eee4f6de2e341cb6f}
+          - {tag: N48-half, id: 18009754608, digest: 8ac0987926ae84f0abe11a67995b95c395969d16a07f100fe3a54a27f1235ab5}
+          - {tag: N64-spatial, id: 18010949299, digest: dce822a9b67640bda9373be439ca2f1c6585183bc81fd2327d191547e8fff68c}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          set -euo pipefail
+          python -m pip install numpy==2.3.5 scipy==1.17.0
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/${{ matrix.id }}/zip" -o a.zip
+          echo "${{ matrix.digest }}  a.zip"|sha256sum -c -
+          mkdir -p result
+          unzip -q a.zip -d result
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment10/NEMESIS_critical_receiver_actual.py result audit.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: critical-receiver-${{ matrix.tag }}
+          path: audit.json
