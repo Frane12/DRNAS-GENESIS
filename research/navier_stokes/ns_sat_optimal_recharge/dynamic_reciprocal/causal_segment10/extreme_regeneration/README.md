@@ -1,6 +1,6 @@
 # Extreme regeneration • partial closure audit
 
-**Global regularity and the requested upper bound remain open.** Starting revision `fcde459ebeb2e6fe052e738b058f61de3d758d9a`. No attached seed-35 generator, field or threshold file was available here. The search below uses a separately specified family. The integer 35 in that family has no evidentiary connection to the requested local test.
+**Global regularity and the requested upper bound remain open.** Starting revision `fcde459ebeb2e6fe052e738b058f61de3d758d9a`. The original attachment has since been supplied. [Page 235 replay, seed 35 and source comparison](page235/README.md) contains the reproduction and the extended 22-wave search. The earlier search below uses a separate family. The integer 35 in that earlier family has no evidentiary connection to the supplied test.
 
 ## Analytic result on ℝ³
 
@@ -9,7 +9,7 @@
 3. [Alternative adaptive thresholds](ADAPTIVE.md). Higher acceleration and speed thresholds are payable with one joint absorption. The bounded-gradient intermediate donor threshold can grow like $z^{3/2}$ by orthogonality. The two other growing thresholds can approach $z^{1/2}$ up to logarithms. A kinetic factor is also affordable. No one-sided ordering of residuals follows.
 4. [Localized necessary price](LOCAL_PRICE.md). A heat storage charges each interval for the actual inherited velocity. Even the radial dissipation restricted to $g>F_*z^{5/4}(U_0/U)^{1/4}$ must pay a logarithmic price. The corresponding entropy includes the signed moving-level term. This is a separate necessary condition.
 
-Each note contains algebraic or alternative analytic checks and a Tao comparison. These are internal checks, without external peer review or a proof assistant.
+Each note contains algebraic or alternative analytic checks and a Tao comparison. See the [independent repository review](INDEPENDENT_MAIN_AUDIT_2026-12-28.md) of revision `0f231c1`. No external peer review or proof assistant certification is claimed.
 
 [Reproduction commands and controls](REPRODUCE.md) · [Machine-readable results](summary.json)
 

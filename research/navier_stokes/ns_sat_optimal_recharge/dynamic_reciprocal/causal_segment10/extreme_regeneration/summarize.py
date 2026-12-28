@@ -84,7 +84,7 @@ if __name__ == "__main__":
         "renewal": ensemble("renewal.csv", 0.30),
     }
     for path in sorted(Path().glob("*.json")):
-        if path.name == "summary.json":
+        if path.name == "summary.json" or path.name.startswith("independent_main_audit_"):
             continue
         if path.name.startswith("padded_"):
             for r in json.loads(path.read_text()):
