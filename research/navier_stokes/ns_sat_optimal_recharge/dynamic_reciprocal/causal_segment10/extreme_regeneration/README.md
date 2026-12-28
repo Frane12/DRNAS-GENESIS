@@ -2,7 +2,13 @@
 
 **Global regularity and the requested upper bound remain open.** Starting revision `fcde459ebeb2e6fe052e738b058f61de3d758d9a`. The original attachment has since been supplied. [Page 235 replay, seed 35 and source comparison](page235/README.md) contains the reproduction and the extended 22-wave search. The earlier search below uses a separate family. The integer 35 in that earlier family has no evidentiary connection to the supplied test.
 
-## Analytic result on ℝ³
+## New continuation criterion on ℝ³
+
+[Record growth and the angular cost](record_price/README.md) strengthens the necessary lower for the original signed residual. Along hypothetical unbounded records in finite time, $R_e/(\nu^2\log X)\to+\infty$. Thus a finite upper ratio on one unbounded subsequence would suffice, with no smallness requirement. If J itself has at most logarithmic growth along a subsequence, the residual there must grow at least quadratically in $\log X$. The proof uses a record-scale analyticity argument specific to the whole space. The requisite uniform upper is still missing.
+
+[Signed and weighted transfer](record_price/SIGNED.md) · [Proof checks and periodic obstruction](record_price/CHECKS.md) · [Matched field diagnostics](record_price/NUMERICS.md) · [Interband and heat-tail route](JOINT_INTERBAND_MATERIAL_HEAT_TAIL_CLOSURE.md)
+
+## Earlier analytic results on ℝ³
 
 1. [Logarithmic necessary price](LOG_PRICE.md). The projected heat gradient has an integrable-in-time spatial rearrangement bound. Hardy's inequality pays it from radial G dissipation. On hypothetical unbounded records in finite time the lower price grows at least as $c\nu^2\log X$ for a fixed explicit positive c. This strengthens the necessary lower, leaving the upper problem intact.
 2. [Material evolution, renewal, storage and failed candidates](DYNAMICS.md). The causal nonnegative storage controls the two temporal boundaries. The remaining term is the signed time integral of $\mathcal R_\eta$, including the derivative of the positive full flux divided by actual enstrophy, its negative episodes and the angular loss. Its upper is unproved. The signed split cost is exactly threshold invariant **when added to the retained rate**.
