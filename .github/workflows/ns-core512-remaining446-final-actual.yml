@@ -1,0 +1,21 @@
+name: CORE512 independent final 446 actual join
+on:
+  push:
+    branches: [research/core512-no-mercy-coverage-audit-20261228]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment10/core512_remaining446_final_actual_join.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment10/core512_remaining446_final_actual_join.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CORE512-remaining446-final-actual-join
+          path: core512_remaining446_final_actual_join.json
