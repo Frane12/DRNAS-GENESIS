@@ -1,0 +1,11 @@
+# P4 — full-history critical raw R weighted actual gate
+Workflow [52202834908](https://github.com/Frane12/DRNAS-GENESIS/actions/runs/52202834908), job 161428377816, **PASS**. All 2273 original fixed rows plus two separately tagged intervals, true end 145489/640000=.2273265625. Both prior signed audit payloads SHA-pinned and all exact dependency rows rehashed.
+- `R=Z WJ` intersected with signed `(log UQ)' + 2νj` in every row.
+- `Ψ=log_+(UA/Z^(5/3)/Z0^(1/3))`, all Ω active because true records and K>1 on every row; use Ψ=log K+(1/3)log X at these actual records. `J=log(1+Ψ)`. Exact log intervals via rational atanh with explicit tails, two separately tagged widths h=1/40000 and h=1/640000 retained.
+- Ψ initial [0.14422972829484,0.14422972829485]; final [0.31697888732395,0.31952676923580]. J initial [0.13473168424422,0.13473168424424]; final [0.27534039174726,0.27727316416418]. ΔJ [0.14060870750302,0.14254147991996].
+- Critical weighted source ∫R/(1+Ψ) [0.14084733159626,0.14271335513866]; source negative variation zero. Existing paid ∫2νj/(1+Ψ) [0.00019454672425,0.00021508349170]. Signed net tightened by endpoint and source/paid identity [0.14063837098169,0.14251258695295].
+- Deficit J−I_R=J0−I_j is exactly the existing ledger identity; joint intersection [0.13451660075252,0.13453713751999]. This is **not** an independent absorption mechanism. No viscosity paid twice.
+- Separate record weighting ∫R/(1+logX) [0.16764396517857,0.16981190149284], no equivalence claim away from records.
+- Initial raw R [0.24282162002083,0.24395566889001], final raw R [1.23291862938348,1.28969668637156]. Thus signed integrated R′ endpoint difference [0.98896296049347,1.04687506635073]>0, but instantaneous R′ and GA′/P′ not certified by these artifacts. No claim monotonicity of R.
+- Canonical payload SHA 6e2c696e6a89776c53bd76ba465faeec417eec724b3156c531d604a973e737c8; artifact 18012148262 ZIP SHA256 37c627f7627c5e412d2b249470e5791c2a4ee5575726bea62cfcde7488d5452d. Exact full rational row intervals in artifact; listed decimal previews are outward decimal endpoints at 10^-14.
+Actual finite periodic trajectory, not full ℝ³. No third continuation; remaining guard headroom 1708833/10^15. No ¾D₃ debit. **GLOBAL REGULARITY — OPEN.**
