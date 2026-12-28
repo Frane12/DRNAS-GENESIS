@@ -1,0 +1,28 @@
+name: Actual extreme raw R and critical log identity .08895-.08925
+on:
+  push:
+    branches: [research/ns-nemesis-prospective-axial-20261225]
+    paths: ['research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/EXTREME-08925-RAW-CRITICAL-LOG-ADMISSION.md']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  ledger:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          mkdir -p parent
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/18009963525/zip" -o a.zip
+          echo "7052f0ab6a0d1b0ffccf01a70083e341f121596f6131d566cd96df8d2c331d98  a.zip"|sha256sum -c -
+          unzip -q a.zip -d parent
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/extreme_raw_critical_log_local_08925.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: extreme-raw-critical-log-local-08925
+          path: extreme_raw_critical_log_local_08925.json
