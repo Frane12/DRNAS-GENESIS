@@ -48,7 +48,7 @@ def terminal(d):
  old=init(n)['u']*np.exp(-nu*l*d['t'])*mask;vB=v*mask;e=vB-old
  I=norm(e,w,l)/M
  delta=norm(e,w,l*(-np.expm1(-2*nu*l*d['t'])))/(M*I)
- return dict(e=e,n=n,k=k,l=l,w=w,a=a,b=b,t=d['t'],I=I,delta=delta,out=dict(t=d['t'],Z=z,U=norm(v,w),a=a,b=b,I=I,delta=delta,old_grad2=norm(old,w,l),new_grad2=norm(e,w,l),phase_cross=2*ip(old,e,w,l),band_grad2=norm(vB,w,l),outside_grad2=z-norm(vB,w,l),heat_loss=norm(e,w,l*(-np.expm1(-2*nu*l*d['t']))),old_heat_gate_nonempty=bool(np.any((l>a)&(l<=b)&(nu*l*d['t']>=1))),pin=d['pin'])
+ return dict(e=e,n=n,k=k,l=l,w=w,a=a,b=b,t=d['t'],I=I,delta=delta,out=dict(t=d['t'],Z=z,U=norm(v,w),a=a,b=b,I=I,delta=delta,old_grad2=norm(old,w,l),new_grad2=norm(e,w,l),phase_cross=2*ip(old,e,w,l),band_grad2=norm(vB,w,l),outside_grad2=z-norm(vB,w,l),heat_loss=norm(e,w,l*(-np.expm1(-2*nu*l*d['t']))),old_heat_gate_nonempty=bool(np.any((l>a)&(l<=b)&(nu*l*d['t']>=1))),pin=d['pin']))
 def sample(d,T):
  n=d['n'];k,l,w=mesh(n);u=d['u'];cut=d['cut'];s=d['t'];assert s<=T['t']+1e-14
  U=norm(u,w);Z=norm(u,w,l);A=norm(u,w,l*l);N=nonlinear(u,k,l,cut,n);P=ip(u,N,w,l);nn=norm(N,w)
