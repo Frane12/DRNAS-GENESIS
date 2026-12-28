@@ -1,0 +1,32 @@
+name: CORE512 Gram11 one exact-gated full12 attempt
+on:
+  push:
+    branches: [research/core512-gram11-one-field-density-20261228]
+    paths: [.github/workflows/core512-gram11-full12-once.yml]
+jobs:
+  full:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy
+      - run: |
+          mkdir -p gram11
+          python --version
+          uname -a
+          python -c "import numpy as np;print(np.__version__);print(np.finfo(np.longdouble))"
+          set +e
+          timeout 360s python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment10/core512_gram11_full12_once.py gram11/result.json >gram11/case.log 2>&1
+          rc=$?
+          cat gram11/case.log
+          sha256sum gram11/*.json gram11/case.log | tee gram11/SHA256SUMS
+          printf 'RUN_EXIT %s\n' "$rc" | tee gram11/status.txt
+          exit "$rc"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: CORE512-gram11-full12-one-attempt
+          path: gram11/
