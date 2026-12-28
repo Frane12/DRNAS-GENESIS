@@ -30,8 +30,8 @@ def audit(rows):
     return dict(cubic_monomial_defects={str(k):math.fsum(v) for k,v in a.items()},
                 max_symmetry_defect=max(abs(c-b[j,i,k,y,x,z]) for i,j,k,x,y,z,c in rows))
 class Solver:
-    def __init__(self,N,dk,eps0=.4,K=1.2,eps=.25,nu=.001,ns=2,mixed=False):
-        self.mixed=mixed;self.N=N;self.dk=dk;self.V=(2*math.pi/dk)**3;self.g=1+eps0;self.nu=nu;self.ns=ns
+    def __init__(self,N,dk,eps0=.4,K=1.2,eps=.25,nu=.001,ns=2,mixed=False,h0=None):
+        self.mixed=mixed;self.h0=h0;self.N=N;self.dk=dk;self.V=(2*math.pi/dk)**3;self.g=1+eps0;self.nu=nu;self.ns=ns
         self.rows=coefficients(K,eps,self.g)
         f=fft.fftfreq(N)*N*dk
         self.k=np.meshgrid(f,f,f,indexing='ij',sparse=True)
@@ -125,7 +125,7 @@ class Solver:
         return out
     def run(self,dt,T,model):
         u=self.initial();Z0=self.inner(u,u,self.l);M=Z0
-        h0=float(np.max(np.linalg.norm(self.inv(u),axis=0))*.25)
+        h0=float(np.max(np.linalg.norm(self.inv(u),axis=0))*.25) if self.h0 is None else self.h0
         a=[self.diag(u,M,Z0,h0,0.,model)]
         for j in range(round(T/dt)):
             u=self.step(u,dt,model);r=self.diag(u,M,Z0,h0,(j+1)*dt,model);M=r['M'];a.append(r)
@@ -140,10 +140,10 @@ class Solver:
                     record_complete=bool(M>=2*Z0),prefix_b=Ec*Amax**.75/Z0**1.25,prefix_b0=Ec*a[0]['A']**.75/Z0**1.25,
                     prefix_Eclock=Ec,Amax=Amax)
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--N',type=int,default=64);p.add_argument('--dk',type=float,default=.085);p.add_argument('--dt',type=float,default=.005);p.add_argument('--T',type=float,default=.02);p.add_argument('--full',action='store_true');p.add_argument('--mixed',action='store_true');a=p.parse_args()
-    s=Solver(a.N,a.dk,mixed=a.mixed)
+    p=argparse.ArgumentParser();p.add_argument('--N',type=int,default=64);p.add_argument('--dk',type=float,default=.085);p.add_argument('--dt',type=float,default=.005);p.add_argument('--T',type=float,default=.02);p.add_argument('--full',action='store_true');p.add_argument('--mixed',action='store_true');p.add_argument('--h0',type=float);a=p.parse_args()
+    s=Solver(a.N,a.dk,mixed=a.mixed,h0=a.h0)
     z=dict(source='https://arxiv.org/pdf/1402.0290',scope='finite periodic Galerkin sampled packet test; non-theorem parameters',symbolic_cubic_audit=symbolic_audit(),coeff_audit=audit(s.rows),literal_table_audit=audit(coefficients(1.2,.25,1.4,True)),
-           N=a.N,dk=a.dk,mixed=a.mixed,nu=s.nu,K=1.2,eps=.25,eps0=.4,scale_count=2,packet_counts={str(k):len(v[0][0]) for k,v in s.packet.items()},runs=[])
+           N=a.N,dk=a.dk,mixed=a.mixed,fixed_h0=a.h0,nu=s.nu,K=1.2,eps=.25,eps0=.4,scale_count=2,packet_counts={str(k):len(v[0][0]) for k,v in s.packet.items()},runs=[])
     for dt in (a.dt,a.dt/2):
         for model in ('NS','TAO'):
             r=s.run(dt,a.T,model)
