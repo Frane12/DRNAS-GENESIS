@@ -94,11 +94,12 @@ def log_series(z):
     return 2*out
 ln2=log_series(LD(1)/3)
 def log1p16(rho):
-    x=1+16*rho;m,e=np.frexp(x);y=2*m;z=(y-1)/(y+1)
+    x=1+16*rho;m,e=np.frexp(x);assert np.all(np.isfinite(x)) and np.min(e)>=1 and np.max(e)<=256
+    y=2*m;z=(y-1)/(y+1)
     return log_series(z)+ln2*(e-1).astype(LD)
 
 tau=F(1,10**15);rt=F(1,10**17)
-drerr=tau*rho.l1();bm=F(math.ceil(math.log2(float(1+16*R)))+1);assert 2**int(bm)>=1+16*R
+drerr=tau*rho.l1();bm=F(math.ceil(math.log2(float(1+16*R)))+1);assert 2**int(bm)>=1+16*R and bm<=256
 db=16*drerr+tau
 def ar_product(poly,k):
     L=poly.l1();dP=tau*L
@@ -144,7 +145,8 @@ for shift in [(F(0),F(0),F(0)),(F(1,3),F(1,5),F(1,7))]:
     rD=Direct(rho,N,shift);ds=[Direct(x,N,shift) for name,x,k,nn in items]
     sums=np.zeros((len(items)+1,N),dtype=LD)
     for i in range(N):
-        ro=np.maximum(0,rD.slab(i));b=log1p16(ro);r=ro+ld(eps);in1=1/r
+        ro=np.maximum(0,rD.slab(i));assert np.all(np.isfinite(ro)) and np.max(ro)<=ld(R+drerr)
+        b=log1p16(ro);r=ro+ld(eps);in1=1/r
         weights=[b,in1,in1*in1,in1*in1*in1]
         sums[0,i]=pairwise(b)
         for k0,((name,poly,k,nn),dd) in enumerate(zip(items,ds)):
