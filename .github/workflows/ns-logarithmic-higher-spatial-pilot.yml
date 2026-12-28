@@ -1,0 +1,126 @@
+name: Higher spatial logarithmic first-reference and guarded .065 pilot
+on:
+  push:
+    branches: [research/ns-logarithmic-higher-spatial-pilot-20261228]
+    paths: ['.github/workflows/ns-logarithmic-higher-spatial-pilot.yml']
+permissions:
+  contents: read
+jobs:
+  reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        lane: [N384-primary, N384-half, N416-spatial]
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          set -euo pipefail
+          mkdir -p result
+          free -h | tee result/resources.txt
+          test "$(awk '/MemAvailable/ {print $2}' /proc/meminfo)" -ge 6000000
+          pip install numpy==2.3.5 scipy==1.17.0
+          python -m py_compile research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment10/NEMESIS_higher_spatial_logarithmic_pilot.py
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment10/NEMESIS_higher_spatial_logarithmic_pilot.py run --stage reference --lane ${{ matrix.lane }} --wall 85 --out result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: high-reference-${{ matrix.lane }}
+          path: result/
+          compression-level: 1
+          retention-days: 90
+  reference-match:
+    needs: reference
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      gate: ${{ steps.gate.outputs.pass }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 scipy==1.17.0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: high-reference-*
+          path: inputs
+      - id: gate
+        run: |
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment10/NEMESIS_higher_spatial_logarithmic_pilot.py match --stage reference --root inputs --out result
+          python -c "import json;print('pass='+str(json.load(open('result/match.json'))['gate']).lower())" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: high-reference-matched
+          path: result/
+          retention-days: 90
+  pilot:
+    needs: reference-match
+    if: needs.reference-match.outputs.gate == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        lane: [N384-primary, N384-half, N416-spatial]
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          set -euo pipefail
+          mkdir -p result
+          free -h | tee result/resources.txt
+          test "$(awk '/MemAvailable/ {print $2}' /proc/meminfo)" -ge 6000000
+          pip install numpy==2.3.5 scipy==1.17.0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: high-reference-*
+          path: inputs
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment10/NEMESIS_higher_spatial_logarithmic_pilot.py run --stage pilot --lane ${{ matrix.lane }} --wall 25 --root inputs --out result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: high-pilot-${{ matrix.lane }}
+          path: result/
+          compression-level: 1
+          retention-days: 90
+  pilot-match:
+    needs: pilot
+    if: always() && needs.pilot.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 scipy==1.17.0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: high-pilot-*
+          path: inputs
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment10/NEMESIS_higher_spatial_logarithmic_pilot.py match --stage pilot --root inputs --out result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: high-pilot-matched
+          path: result/
+          retention-days: 90
