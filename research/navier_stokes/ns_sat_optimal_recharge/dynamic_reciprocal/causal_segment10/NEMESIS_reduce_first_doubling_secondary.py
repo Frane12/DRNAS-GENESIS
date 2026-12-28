@@ -32,6 +32,28 @@ def split_error(p,q):
    d=vv-u[:,i[a]];diff+=w*l*l*float(np.vdot(d,d).real)
   else:out+=w*l*l*float(np.vdot(vv,vv).real)
  return dict(common_H2=float(np.sqrt(diff/norm)),extra_H2=float(np.sqrt(out/norm)),combined=float(np.sqrt((diff+out)/norm)))
+def temporal_difference(d):
+ from NEMESIS_first_doubling_replay import Grid, NU
+ rows=[];g=None;prev=None
+ for i in range(13):
+  f=d/('sample_%08d.npz'%(i*500000));a=np.load(f)
+  if g is None:g=Grid(int(a['N']))
+  assert np.array_equal(a['k'],g.kflat)
+  uu=a['u'];tt=float(a['t']);assert abs(tt-.005*i)<1e-10
+  from NEMESIS_first_doubling_replay import digest
+  assert digest(uu)==str(a['sha'])
+  N=g.sparse(g.Nforce(g.loadflat(uu)))
+  if prev is not None:
+   t0,u0,N0=prev;v=uu-u0;avg=(uu+u0)/2;vv=g.inv(g.loadflat(v));aa=g.loadflat(avg)
+   str_exchange=0.
+   for j in range(3):
+    for k in range(3):str_exchange-=float(np.mean(vv[j]*vv[k]*g.inv(1j*g.k[k]*aa[j])))
+   source=g.inner(v,N-N0);visc=-NU*g.inner(v,v,g.lf);tangent=source+visc
+   err=source-str_exchange
+   rows.append(dict(t=t0,tau=tt-t0,Udiff=g.inner(v,v),Zdiff=g.inner(v,v,g.lf),exchange=str_exchange,source=source,visc=visc,half_Udiff_tangent=tangent,error=err))
+  prev=tt,uu,N
+ assert max(abs(r['error']) for r in rows)<1e-9
+ return dict(scope='12 paired actual same-lane fields spaced tau=.005, analytic native tangents from full Leray N, no interpolation or continuum time integral; periodic Galerkin numerical only',rows=rows,max_error=max(abs(r['error']) for r in rows))
 def main():
  p=pathlib.Path(sys.argv[1]);out={}
  for tag in ['N192-primary','N192-half','N224-spatial']:
@@ -40,7 +62,7 @@ def main():
   t=col('t');O,T,H,OT,OH,TH=[col(x) for x in ['gram_old','gram_transition','gram_high','gram_old_transition','gram_old_high','gram_transition_high']]
   total=O+T+H+2*(OT+OH+TH);fresh=T+H+2*TH
   js={k:float(np.trapezoid(col(k),x=t)) for k in ['J','J_old','J_transition','J_high','low','high']}
-  out[tag]=dict(scope='strictly rejected native stage, no R3 inference',samples=len(rr),Gram=dict(old=variation(O),transition=variation(T),high=variation(H),twice_old_transition=variation(2*OT),twice_old_high=variation(2*OH),twice_transition_high=variation(2*TH),fresh=variation(fresh),total=variation(total),joint_delta_defect=float(np.diff(total).sum()-sum(np.diff(x).sum() for x in [O,T,H,2*OT,2*OH,2*TH]))),J=js,temporal_regen=dict(diagonal=float(col('diag').sum()),positive_cross=float(np.maximum(col('cross'),0).sum()),negative_cross=float(np.minimum(col('cross'),0).sum()),positive_old_cross=float(np.maximum(col('old_cross'),0).sum()),negative_old_cross=float(np.minimum(col('old_cross'),0).sum())))
+  out[tag]=dict(temporal_difference=temporal_difference(d),scope='strictly rejected native stage, no R3 inference',samples=len(rr),Gram=dict(old=variation(O),transition=variation(T),high=variation(H),twice_old_transition=variation(2*OT),twice_old_high=variation(2*OH),twice_transition_high=variation(2*TH),fresh=variation(fresh),total=variation(total),joint_delta_defect=float(np.diff(total).sum()-sum(np.diff(x).sum() for x in [O,T,H,2*OT,2*OH,2*TH]))),J=js,temporal_regen=dict(diagonal=float(col('diag').sum()),positive_cross=float(np.maximum(col('cross'),0).sum()),negative_cross=float(np.minimum(col('cross'),0).sum()),positive_old_cross=float(np.maximum(col('old_cross'),0).sum()),negative_old_cross=float(np.minimum(col('old_cross'),0).sum())))
  out['spectral_estimate_N224_terminal']=spectral(p/'N224-spatial'/'terminal.npz')
  out['matched_spatial_split_terminal']=split_error(p/'N192-primary'/'terminal.npz',p/'N224-spatial'/'terminal.npz')
  out['warning']='Spectral fits from finite native polynomial are heuristic; no omitted >73 modes measured by them. No resolution promotion or new evolution.'
