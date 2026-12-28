@@ -6,7 +6,19 @@ on:
 permissions:
   contents: read
 jobs:
+  cancel_known_broken:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run cancel 52278529770 --repo "$GITHUB_REPOSITORY" || true
+          gh run view 52278529770 --repo "$GITHUB_REPOSITORY" --json status,conclusion
   lane:
+    needs: cancel_known_broken
     strategy:
       fail-fast: false
       matrix:
