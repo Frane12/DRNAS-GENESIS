@@ -1,0 +1,24 @@
+name: CORE512 full exact original sign ownership join
+on:
+  push:
+    branches: [research/ns-exact-sign-classification-20261228]
+    paths: ['.github/workflows/core512-exact-sign-ownership-join.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  join:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment10/CORE512_exact_sign_join.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: core512-exact-original-sign-ownership
+          path: |
+            summary.json
+            classification.json
+
+# final artifact-only overlay includes completed f0 dense shard

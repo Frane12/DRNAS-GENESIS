@@ -1,0 +1,42 @@
+name: P4 .227325 separate tagged continuation under unchanged guard
+on:
+  push:
+    branches: [research/ns-highorder-h1-exact-20261225]
+    paths: ['.github/workflows/ns-p4-variable-h-extension-step2.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  exact-variable-h-step2:
+    runs-on: ubuntu-latest
+    timeout-minutes: 125
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: 'python -m pip install --only-binary=:all: gmpy2==2.2.1'
+      - name: Fetch immutable fixed-grid and prior signed tagged state
+        run: |
+          set -euo pipefail
+          curl --retry 3 -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/18004236127/zip" -o parent.zip
+          echo "eb9c9ff2134c40bcb243b0ad1432c14147af80896ba4898ae253163d7f27f0f4  parent.zip" | sha256sum -c
+          unzip -q parent.zip -d parent
+          curl --retry 3 -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/18009003004/zip" -o previous.zip
+          echo "03dc047d5240c59f0abad48931ad0266bdebfe635fd8eb4593f0a5bc0903d223  previous.zip" | sha256sum -c
+          unzip -q previous.zip -d previous
+          curl --retry 3 -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/18010013262/zip" -o signed.zip
+          echo "12a86acf9ec606d84d4282eb078b29c7042932a81bbbf4fdd016ea79b71f0092  signed.zip" | sha256sum -c
+          unzip -q signed.zip -d signed
+      - name: Verify tagged loader, build exact residual once, test smaller exact dyadic step
+        run: /usr/bin/time -v python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/p4_variable_h_step2.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p4-variable-h-step2-proof-and-state
+          path: |
+            extension2-proof.json
+            extension2-state.json
+          if-no-files-found: warn
