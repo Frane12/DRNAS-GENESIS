@@ -1,0 +1,27 @@
+# Extreme .08935 strict matched numerical acceptance and raw signed endpoint extension
+
+Actual artifact-only gate [52202619231](https://github.com/Frane12/DRNAS-GENESIS/actions/runs/52202619231), job 161427719222, success. Actual stdout `MATCHED_LOCAL_SIGNED_08935_SUMMARY` reports **ready=true**. Immutable artifact 18013187094 SHA256 `7ddaf9f417a625f98523ac41f7281b63c77fd3aa86dd41cd358d210c9f0d3923`, admitted at 2bb8d6221593ac2274ee44231a8b195c1dde907e. The pre-existing gate 52185599564 source anchor is verified lane by lane; no reset and no new native evolution. Original N384 .08905 remains rejected. N512 is a local lift from the accepted N448 .08895, not independent t0 N512 or a full continuum certificate.
+
+Limits unchanged: H² relative field <1e-6 and E,Z,D,H relative moments <5e-7; stage CFL<=.2, stage tail<=5e-5. Native 5 / 10 / 10 accepted steps, h=2e-5 / 1e-5 / 1e-5. All snapshot payload hashes, physical sidecar rows, sampled signed identities and direct terminal moments checked by actual gate; terminal time .0893500000000001. H² temporal **9.051928898476596e-15**, spatial **1.5629659973316152e-8** (common 1.6746732902118843e-9, extra 1.5539682759069823e-8). Max direct terminal algebraic moment error 4.575045e-16, max common relative moment error E/Z/D/H 9.15751e-16. Max stage CFL .18611151 and max stage tail 3.089553e-10 (all native controls). All numerical, not interval certification.
+
+Primary endpoint:
+- U=100.01001173852572, Z=4965.841088735501, A=1050631.6860656342, P=57886.823801371705, Y=P-D=57886.813295054846, H_norm=.0011737186653333087; Jprime=.02736407872382043; alpha_log_secant=1.1882958114637319.
+- n=34.03242207735044 versus 34.02778498402748; W=.005881816401136657, WJ=.0058818182995767545, both down. R=Z WJ remains positive but 29.21595112107944→29.20817498851462. Material enstrophy grows; this is not physical shutdown.
+- Lane terminal SHA pins: N448 primary `3bf16b7c22d0c6eae198b537f3be63f5ec55bd6e112c59ad8ab8bfe4e7047cf1`, N448 local-half `c24cc728b21d867e3b0a27cb9a5f65e3eb298b17e3e5d9d8fb7c105d8f53f8e4`, N512 local-spatial `13ffd45b6e099888b82fddbcbbad63ac3b68c96eaf0dd668c3f86b231b72b7f4`.
+- Finest weighted record quadrature defect 3.4596943365716726e-12; actual direct signed split error 1.0842e-19 (arithmetic). Both halves have expected approximately fourfold local quadrature reduction. Sampled record lower only, no between-step extrapolation.
+
+## Raw R endpoint ledger extension, no FFT and no reset
+
+Previous complete local sampled ledger [52197843952](https://github.com/Frane12/DRNAS-GENESIS/actions/runs/52197843952) covers .08895→.08925, artifact 18011471914, SHA256 e1cdeaa1d14dcfdcd86e76f8cfbae57eba31f280306834e99a6431b2c11e55a6. It is unchanged and prefix earlier than .08895 remains incompletely observed. Here the actual native gate endpoint rows give all three lanes' endpoint components by the same algebra; no further FFT and no extra derivative call. True native second tangent R'=-77.67512099148496 only at .08925; **.08925→.08935 slope -77.7613256481735 is a secant, not an instantaneous derivative at .08935**.
+
+Primary: R_GA=68.05557270730698→68.06484690084551, R_P=-38.83962586787729→-38.85667621857789, algebraic Rν=4.28164975854492e-6→4.306247008599836e-6; all sum to R (three-lane endpoint absolute split residual <=1.97e-14). Orthogonal -12.412285717245773→-12.426530409204876 and alignment 41.628232556675464→41.634701091472486 give the alternate same R split. Thus raw production does not disappear, and pressure-related signed term intensifies in magnitude. No claim of independent pressure isolation beyond the named algebraic P component.
+
+Untruncated log ratio `log(UA/(Z^(5/3) Z0^(1/3)))` obeys derivative R−2νj. Therefore the numerical local estimate of ∫R uses the endpoint log difference plus already-paid trapezoid ∫2νj; it is not an extra dissipation charge and requires no hidden between-sample positivity. The active clipped Ψ and J endpoints are diagnostic. Continuous weighted-source integration cannot be recovered exactly by endpoint-only data; no invention of all rows or interval bounds.
+
+| lane | R .08935 | secant | Δuntruncated log | ∫2νj quad | ∫R telescope+quad | prior sampled ∫R | combined .08895→.08935 mixed numerical method |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| N448-primary | 29.208174988514624 | -77.7613256481735 | 0.0029212054095122397 | 1.039372568351887e-9 | 0.002921206448884808 | 0.008768272844969508 | 0.011689479293854317 |
+| N448-local-half | 29.208174988514653 | -77.7613256479248 | 0.0029212054095122397 | 1.0393725040724828e-9 | 0.0029212064488847436 | 0.008768272858171977 | 0.01168947930705672 |
+| N512-local-spatial | 29.20817498851492 | -77.76132564696557 | 0.0029212054095104634 | 1.0393725040724853e-9 | 0.0029212064488829672 | 0.008768272858172003 | 0.011689479307054971 |
+
+J endpoint increases by .0010133829356615554 on primary. On the three lanes the actual signed raw endpoint and secant values agree at floating precision. The incremental ∫R is **positive**, despite falling raw R and falling normalized W/WJ. Neither local decay nor this finite numerical integral demonstrates cumulative critical deficit towards T*. The full accepted row ledger is in immutable gate artifact; no higher-resolution evolution, no further launch, no ¾D3 debit, no new J_E/A spend. Original prior history and failed controls remain archived. Global regularity open.
