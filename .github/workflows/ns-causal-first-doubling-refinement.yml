@@ -1,0 +1,98 @@
+name: Strict spatial first-doubling N320-N352 refinement and relative force audit
+on:
+  push:
+    branches: [research/ns-causal-first-doubling-refinement-20261228]
+    paths: ['.github/workflows/ns-causal-first-doubling-refinement.yml']
+permissions:
+  contents: read
+jobs:
+  lane:
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - {tag: N320-primary, N: 320, dt: 0.000035, native: 45, total: 85, wall: 90}
+          - {tag: N320-half, N: 320, dt: 0.0000175, native: 90, total: 145, wall: 150}
+          - {tag: N352-spatial, N: 352, dt: 0.000035, native: 60, total: 115, wall: 120}
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ matrix.wall }}
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          set -euo pipefail
+          mkdir -p result
+          free -h | tee result/resources.txt
+          df -h . | tee -a result/resources.txt
+          test "$(awk '/MemAvailable/ {print $2}' /proc/meminfo)" -ge 4000000
+          test "$(df --output=avail -k . | tail -1)" -ge 2000000
+          python -m pip install numpy==2.3.5 scipy==1.17.0
+          python -m py_compile research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment10/NEMESIS_first_doubling_refinement.py research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment10/NEMESIS_first_doubling_refinement_match.py
+          PYTHONPATH=research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal:research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment10 python - <<'PY'
+          import numpy as np
+          import NEMESIS_first_doubling_refinement as r
+          import evolve as orig
+          g=r.Grid(48);full=orig.Grid(48,workers=1)
+          for u in [g.field(),g.fr(np.random.default_rng(86421).normal(size=(3,*g.shape)))]:
+              v=sum(g.k[i]*u[i] for i in range(3))*g.inv_l
+              for i in range(3):u[i]-=g.k[i]*v
+              u[:,~g.mask]=0.;u[:,0,0,0]=0.
+              a=np.zeros((3,48,48,48),complex)
+              for i,k in enumerate(g.kflat):
+                  x=u[:,(k[0]//3)%g.shape[0],(k[1]//4)%g.shape[1],k[2]//2]
+                  a[:,k[0]%48,k[1]%48,k[2]%48]=x
+                  if k[2]>0:a[:,-k[0]%48,-k[1]%48,-k[2]%48]=np.conj(x)
+              b=full.nonlinear(a)*(full.k2<=g.cut**2)
+              c=g.sparse(g.Nforce(u));d=np.stack([b[:,k[0]%48,k[1]%48,k[2]%48] for k in g.kflat],axis=1)
+              err=np.linalg.norm(c-d)/max(np.linalg.norm(d),1e-300)
+              kx,ky,kz=full.k;outside=(kx%3!=0)|(ky%4!=0)|(kz%2!=0)
+              unsupported=np.linalg.norm(b[:,outside])/max(np.linalg.norm(b),1e-300)
+              print('INVARIANT_CELL_PREFLIGHT',err,unsupported,flush=True)
+              assert err<1e-12 and unsupported<1e-12
+          gg=r.Grid(${{ matrix.N }});u=gg.field()
+          v,_,_=gg.step(u,${{ matrix.dt }})
+          w,_,_=gg.step(v,${{ matrix.dt }})
+          z,_,_=gg.step(gg.field(),${{ matrix.dt }})
+          q,_,_=gg.step(z,${{ matrix.dt }})
+          assert r.digest(gg.sparse(w))==r.digest(gg.sparse(q))
+          print('DETERMINISTIC_REPLAY_PREFLIGHT',gg.shape,r.digest(gg.sparse(w)),flush=True)
+          PY
+      - run: python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment10/NEMESIS_first_doubling_refinement.py --N ${{ matrix.N }} --dt ${{ matrix.dt }} --out result --native-minutes ${{ matrix.native }} --total-minutes ${{ matrix.total }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: refined-first-doubling-${{ matrix.tag }}
+          path: result/
+          compression-level: 1
+          retention-days: 30
+  matched:
+    if: always()
+    needs: lane
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: refined-first-doubling-*
+          path: inputs
+      - run: |
+          mkdir -p normalized
+          for p in inputs/refined-first-doubling-*; do mv "$p" "normalized/${p#inputs/refined-first-doubling-}"; done
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment10/NEMESIS_first_doubling_refinement_match.py normalized
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: refined-first-doubling-strict-matched
+          path: matched.json
