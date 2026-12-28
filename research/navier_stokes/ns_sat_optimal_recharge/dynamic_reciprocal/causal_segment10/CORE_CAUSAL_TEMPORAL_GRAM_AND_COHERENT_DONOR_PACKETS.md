@@ -66,3 +66,13 @@ These are true finite intervals of one fixed smooth R³ velocity evolution, with
 ## 4. Honest remainder
 
 The old–old and aggregate old–fresh Gram costs now admit an explicit count-free upper bound, using a slightly larger logarithmic age gate for arbitrary temporal subdivisions. The full fresh–fresh Gram matrix may have large constructive cross contributions and the full signed low correction remains necessary under projection. The new actual 3D coherent donor example prevents substituting an ad hoc uniform decorrelation factor. Controlling the remaining fresh coherent supply on infinitely many *complete* first passages of a single datum is OPEN. No further dissipation debit or conditioning on future regularity.
+
+## 5. Independent audit of the doubly projected near-diagonal temporal gate
+
+For Q=P_v^⊥P_u^⊥, Q*=P_u^⊥P_v^⊥, v=P_Lu with low λ<a_j, the exact full force satisfies
+P_B Q* N = P_B N + (F_L/U)P_Bu.
+Indeed P_v^⊥N=N−F_L v/U_L, <v,u>=U_L and <N,u>=0. For v=0 the identity is immediate with F_L=0. Thus the original terminal gradient E=e_g splits as E=F+O+C, F/O being respectively fresh/old mild integrals of the actual Q* N, C=−∫(F_L/U)∇H_s P_Bu. From |F_L|/U≤Λ^(5/4)√U_L/(π√10) and ||∇H_sP_Bu||/√M≤√(Z/M) exp(−ν a_j(b−s)), the same off-record return-time estimate of 51f4e3f proves ∑||C_j||/√M_j≤C∫Z<∞. No positive lower energy is assumed; no moving-projector derivatives introduced. Since ||Q*N||≤||N||, all old Gram estimates of section 2 apply directly to this actual projected donor with the same constants. Then ||F||/√M≤√2+1+||O||/√M+||C||/√M is uniformly bounded. The harmonic weighted cross actions <F,O>/M and <F,C>/M are summable by the already proved old-square/low-absolute bounds. Use this alternative ledger once, not an extra payment of the old source or low correction.
+
+For fresh f(k,s)=χ_f(k,s)P_B Q_s* Nhat(k,s), normalized fresh Gram kernel is
+M^−1 λ exp(−νλ(2b−s−r)) Re[f(k,s)·conj f(k,r)].
+On |s−r|≤Λ_time/(Mλ), using exp factors ≤1 and 2|a||b|≤|a|²+|b|² at fixed k, the absolute double time integral is bounded by (2Λ_time/(M²))∫_I|f(k,s)|²ds. Integrating k and using Z≤2M yields ≤8Λ_time a_clock,j. This constant is correct for arbitrary stage length, masks, and phase coherence. No assumption of donor locality. Therefore all near-diagonal temporal interference at this genuine parabolic scale is absolutely paid uniformly when Λ_time is fixed (or on any selector with ∑Λ_time,j a_clock,j finite). Same-window interference beyond this narrow scaled-lag sector is not automatically paid. This audit leaves intermediate-lag fresh coherence open, exactly as the parent's new estimate states.
