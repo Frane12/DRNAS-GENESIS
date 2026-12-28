@@ -34,6 +34,14 @@ on every such stage, hence the stronger series is finite on this selector. This 
 M_j/P_j² ≤ Cν^−2 M_j E([s_j,b]) D_j/c_j^4
 from the actual Cauchy bound. No claim for a selector whose coefficient becomes unbounded. Both gates use the same donor proof once.
 
+A second, complementary exact bound uses the **actual regenerated spectrum** rather than the minimum band frequency. By self-adjointness of H_s,
+<e_g,z(s)> = <∇H_s e,∇P_Bu(s)>.
+Write r_j(s)=||∇H_s e||/||∇e||, and
+D_phase(s)=min(||z(s)||, r_j(s) ||∇P_Bu(s)||).
+The same signed lower follows with ||z(s)|| replaced by D_phase(s). In particular
+∫_s^b <N,q> dt ≥ κ[1/√2−r_j(s)√(Z(s)/M)]
+whenever the bracket is nonnegative, with no phase hypothesis. Thus on a complete stage at s=b−C0/M²≥a (shorter stages covered by whole-stage energy gate), r_j(s)≤r_*<1/2 ensures a uniform signed fraction κ(1/√2−√2 r_*), even if Z(s) is as large as 2M. This addresses actual extreme receiving e-spectrum using the true heat response, not an arbitrary terminal adjoint. For example, if the fraction of ∥∇e∥² carried below λ=c M² is ≤1/16 and exp(−2ν c C0)≤1/16, then the spectral formula gives r²≤1/8, hence r≤1/√8<1/2. All high-gradient mass still present near b is counted; there is no assumption of instantaneous damping or monotonic orientation. The same terminal-window proof gives finite ∑ M/P² on this additional measured sector. It does not cover regenerated e concentrated near transition λ~M/U where r may remain close to one.
+
 ## 3. Actual local transition scaling: fresh does not imply a universal M^−2 duration
 
 Construct one real smooth finite-energy profile v0 by conjugate-symmetric Schwartz Fourier packets near the six modes of periodic
