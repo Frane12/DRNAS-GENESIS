@@ -1,0 +1,29 @@
+name: NEMESIS exact V3 double IBP logarithmic independent gate
+on:
+  push:
+    branches: [research/v3-exact-residual-20261228]
+    paths: [.github/workflows/nemesis-v3-log-ibp-independent-gate.yml]
+  workflow_dispatch:
+jobs:
+  exact:
+    strategy:
+      fail-fast: false
+      matrix:
+        field: [generic_rank3_37, generic_rank3_52]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m pip install numpy
+      - name: Exact rational moment and strip plan, actual bounded nonFFT quadrature
+        shell: bash
+        run: |
+          cd research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal
+          python -m py_compile causal_segment9/NEMESIS_V3_log_IBP_independent_gate.py
+          python causal_segment9/NEMESIS_V3_log_IBP_independent_gate.py causal_segment10/core512_f0.json ${{ matrix.field }} result.json
+          sha256sum result.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exact-v3-log-${{ matrix.field }}
+          path: research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/result.json
