@@ -1,0 +1,42 @@
+name: P4 second tagged exact signed artifact-only audit
+on:
+  push:
+    branches: [research/ns-highorder-h1-exact-20261225]
+    paths: ['.github/workflows/ns-p4-tagged-step2-signed-audit.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch five immutable exact artifacts
+        run: |
+          set -euo pipefail
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/18004236127/zip" -o parent.zip
+          echo "eb9c9ff2134c40bcb243b0ad1432c14147af80896ba4898ae253163d7f27f0f4  parent.zip" | sha256sum -c
+          unzip -q parent.zip -d parent
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/18009003004/zip" -o previous.zip
+          echo "03dc047d5240c59f0abad48931ad0266bdebfe635fd8eb4593f0a5bc0903d223  previous.zip" | sha256sum -c
+          unzip -q previous.zip -d previous
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/18010013262/zip" -o previoussigned.zip
+          echo "12a86acf9ec606d84d4282eb078b29c7042932a81bbbf4fdd016ea79b71f0092  previoussigned.zip" | sha256sum -c
+          unzip -q previoussigned.zip -d previoussigned
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/18004013451/zip" -o prior.zip
+          echo "5d9aa2507613abc0c1d490af7b5705abe9357bef1e8d4fad88f06082343eef82  prior.zip" | sha256sum -c
+          unzip -q prior.zip -d prior
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/18013655169/zip" -o extension.zip
+          echo "8a397a623529364ebc49975639264da848f5456fdf7716cf0d62fce094548808  extension.zip" | sha256sum -c
+          unzip -q extension.zip -d extension
+      - name: Verify fixed history and tagged signed predecessor then audit true second step
+        run: |
+          set -euo pipefail
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/p4_tagged_step2_signed_audit.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p4-tagged-step2-signed-audit
+          path: p4_tagged_step2_signed_audit.json
