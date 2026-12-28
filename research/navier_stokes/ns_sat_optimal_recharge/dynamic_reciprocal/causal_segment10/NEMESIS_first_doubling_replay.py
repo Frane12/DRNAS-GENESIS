@@ -84,7 +84,8 @@ def run(N,dt,out,max_wall):
   if nstep==0 or abs(t/.005-round(t/.005))<1e-9 or abs(t-.06045)<1e-12:
    fn='sample_%08d.npz'%round(t*1e8);save(out,fn,g,v,t);samples.append(fn)
  def partial():
-  raw.flush();jdump(dict(status=stop,steps=len(history)-1,last=history[-1],bracket=bracket,max_stage_tail=maxt,max_stage_CFL=maxc,N=N,dt=dt,shape=g.shape,samples=samples),out/'status.json')
+  if not raw.closed:raw.flush()
+  jdump(dict(status=stop,steps=len(history)-1,last=history[-1],bracket=bracket,max_stage_tail=maxt,max_stage_CFL=maxc,N=N,dt=dt,shape=g.shape,samples=samples),out/'status.json')
  append(u,t,0.)
  try:
   while t<TARGET_HORIZON-1e-15:
