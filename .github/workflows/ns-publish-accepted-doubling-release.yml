@@ -1,0 +1,93 @@
+name: Publish immutable accepted first-doubling raw ZIP release
+on:
+  push:
+    branches:
+      - research/ns-publish-accepted-doubling-release-52281715495
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: drnas-accepted-first-doubling-release-52281715495
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: Frane12/DRNAS-GENESIS
+      TAG: drnas-accepted-first-doubling-52281715495
+      SOURCE_RUN: "52281715495"
+      SOURCE_SHA: c6b96b5ba1580446b41af94f04036beb281aafec
+    steps:
+      - name: Download original raw ZIPs and verify frozen SHA256 and byte counts
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir originals verified public_verified
+          cd originals
+          cat > frozen.tsv <<'EOF'
+          18048261855/refined-first-doubling-N320-primary.zip/87459843/0607aac186e4c5ca20ace438048ebd4ce31320508b5e7c18b55f995fe3578c06
+          18049653410/refined-first-doubling-N320-half.zip/88263787/880b7dd0be2a23fc135222a8d24ea85ebbe991f794ea0cc956d83fc7085fa31d
+          18048795108/refined-first-doubling-N352-spatial.zip/117288264/74260996bd7ef00491fcb5689001322aee621be390e6e3af6a55bb944eadec05
+          EOF
+          : > SHA256SUMS
+          while IFS=/ read -r aid file bytes sha; do
+            gh api "repos/$GH_REPO/actions/artifacts/$aid" > "$aid.json"
+            jq -e --arg aid "$aid" --arg run "$SOURCE_RUN" --arg digest "sha256:$sha" --arg size "$bytes" --arg commit "$SOURCE_SHA" '.id==($aid|tonumber) and .workflow_run.id==($run|tonumber) and .workflow_run.head_sha==$commit and .digest==$digest and .size_in_bytes==($size|tonumber) and .expired==false' "$aid.json"
+            gh api "repos/$GH_REPO/actions/artifacts/$aid/zip" > "$file"
+            test "$(stat -c %s "$file")" = "$bytes"
+            printf '%s  %s\n' "$sha" "$file" >> SHA256SUMS
+            unzip -tq "$file"
+          done < frozen.tsv
+          sha256sum -c SHA256SUMS
+          python - <<'PY'
+          import json,os
+          assets=[]
+          for l in open('frozen.tsv'):
+              aid, filename, size, sha = l.strip().split('/')
+              assets.append(dict(artifact_id=int(aid), filename=filename, size_bytes=int(size), sha256=sha, original_metadata=json.load(open(aid+'.json'))))
+          out=dict(project='Frane12/DRNAS-GENESIS', source_workflow_run=int(os.environ['SOURCE_RUN']), source_head_sha=os.environ['SOURCE_SHA'], source_workflow_url='https://github.com/Frane12/DRNAS-GENESIS/actions/runs/52281715495', matcher_job=161734961573, matcher_gate=True, spatial_H2=3.010881515517339e-7, temporal_H2=6.716859999483622e-13, scope='Accepted numerical finite periodic native Galerkin first doubling. Independent lanes initialized at same frozen t0. Original ZIP bytes retained; no new evolution, no continuous first-passage proof, no R3 or global regularity claim.', assets=assets)
+          with open('manifest.json','w') as f:json.dump(out,f,indent=2,sort_keys=True)
+          PY
+      - name: Create unique draft and verify full uploaded asset bytes before publication
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Refuse overwrites. Check the release/tag first; never edit an existing release.
+          if gh release view "$TAG" >/dev/null 2>&1; then echo "Release already exists; refusing overwrite"; exit 1; fi
+          if gh api "repos/$GH_REPO/git/ref/tags/$TAG" >/dev/null 2>&1; then echo "Tag already exists; refusing overwrite"; exit 1; fi
+          cat > release-notes.md <<'EOF'
+          # DRNAS-GENESIS raw accepted first-doubling numerical archive
+          Original, unmodified ZIPs from [workflow run 52281715495](https://github.com/Frane12/DRNAS-GENESIS/actions/runs/52281715495) (source commit c6b96b5ba1580446b41af94f04036beb281aafec). Strict matcher job 161734961573 passed all native numerical controls. Independent N320 primary, N320 dt/2, and N352 spatial histories start from the same frozen initial datum; no lane splicing or new evolution.
+          
+          These are accepted **finite periodic native Galerkin numerical** data, not a proof of a continuum first passage, not a finite-energy R³ theorem, and not a proof of global regularity. Global regularity remains open. See manifest.json and SHA256SUMS for exact byte sizes and official artifact hash pins. Original ZIP bytes are published unchanged for independent reproduction and preservation.
+          EOF
+          gh release create "$TAG" --draft --target "$SOURCE_SHA" --latest=false --title "DRNAS-GENESIS | Accepted first-doubling raw numerical archive (run 52281715495)" --notes-file release-notes.md originals/refined-first-doubling-N320-primary.zip originals/refined-first-doubling-N320-half.zip originals/refined-first-doubling-N352-spatial.zip originals/SHA256SUMS originals/manifest.json
+          gh release download "$TAG" --dir verified --pattern '*.zip' --pattern SHA256SUMS --pattern manifest.json
+          cmp originals/SHA256SUMS verified/SHA256SUMS
+          cmp originals/manifest.json verified/manifest.json
+          (cd verified && sha256sum -c SHA256SUMS)
+          gh release view "$TAG" --json isDraft,assets,tagName,url > draft.json
+          jq -e '.isDraft and (.assets | length)==5' draft.json
+          gh release edit "$TAG" --draft=false --latest=false
+      - name: Verify published release unauthenticated public ZIP downloads and hash pins
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/$GH_REPO/releases/tags/$TAG" > release.json
+          jq -e '.draft==false and (.assets|length)==5' release.json
+          while IFS=/ read -r aid file bytes sha; do
+            jq -e --arg file "$file" --arg digest "sha256:$sha" --arg size "$bytes" 'any(.assets[]; .name==$file and .digest==$digest and .size==($size|tonumber))' release.json
+            url="$(jq -er --arg file "$file" '.assets[]|select(.name==$file)|.browser_download_url' release.json)"
+            curl -fsSL --retry 2 "$url" -o "public_verified/$file"
+            test "$(stat -c %s "public_verified/$file")" = "$bytes"
+            printf '%s  %s\n' "$sha" "public_verified/$file" | sha256sum -c -
+            printf 'VERIFIED_PUBLIC_ASSET %s %s %s\n' "$sha" "$bytes" "$url"
+          done < originals/frozen.tsv
+          for file in SHA256SUMS manifest.json; do
+            url="$(jq -er --arg file "$file" '.assets[]|select(.name==$file)|.browser_download_url' release.json)"
+            curl -fsSL --retry 2 "$url" -o "public_verified/$file"
+            cmp "originals/$file" "public_verified/$file"
+          done
+          jq -c '{id,tag_name,html_url,draft,assets:[.assets[]|{id,name,size,digest,browser_download_url}]}' release.json | sed 's/^/VERIFIED_PUBLIC_RELEASE /'
