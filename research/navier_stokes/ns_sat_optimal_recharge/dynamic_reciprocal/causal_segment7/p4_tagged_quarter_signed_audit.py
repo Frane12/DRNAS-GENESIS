@@ -26,7 +26,7 @@ def decode(x):
 def enc(x):
     if isinstance(x,Q):return str(x)
     if isinstance(x,dict):return {k:enc(v) for k,v in x.items()}
-    if isinstance(x,list):return [enc(v) for v in x]
+    if isinstance(x,(tuple,list)):return [enc(v) for v in x]
     return x
 def digest(x):return hashlib.sha256(json.dumps(enc(x),sort_keys=True,separators=(',',':')).encode()).hexdigest()
 def up(x,d=10**14):
