@@ -63,3 +63,12 @@ Thus it would suffice to prove the data-dependent signed upper
     ∫_Ω W_J/(1+Ψ) ds ≤ J(t)−Φ(J(t))+C,       Φ(r)→∞,
 
 uniformly up to hypothetical T*: yields Φ(J)≤C+J(0), bounds Ψ and hence Z; H¹ continuation. No assumption U*>0 or bounded K. This lemma is **not proved** here. On true growing records Ψ=log K+(1/3)log X, 1≤K≤C(1+X), hence Ψ lies between (1/3)log X and (4/3)log X+C. Existing weighted controls have weight 1/X; required 1/(1+Ψ) is of order1/log X on records and cannot be deduced from 1/X. These gates are alternative signed ledgers, not stacked budgets. Actual remaining work is the unclosed cumulatively signed nonlinear W_J deficit. Reserve ¾D3 remains untouched.
+
+### Full actual signed nonlinear derivative contractions (no formal C4 assumption)
+
+Let N=−Π(u·∇u), u_t=N−νLu, Π Leray projection. The pressure projection is retained exactly (N=−u·∇u−∇p). For k=1,2 set F_k=<N,L^k u> (F_1=P,F_2=GA=T). N′=−Π(N·∇u+u·∇N)+νΠ(Lu·∇u+u·∇Lu). Since each L^k u is solenoidal and L commutes with Π, one has
+
+    F_k′=||L^(k/2)N||₂²−<N·∇u+u·∇N,L^k u>
+          +2ν<Lu·∇u+u·∇Lu−sum_i ∂_i u·∇∂_i u,L^k u>.
+
+This is obtained by combining the signed N′ viscosity term with −ν<N,L^(k+1)u>: use L(u·∇u)=Lu·∇u+u·∇Lu−2 sum_i ∂_i u·∇∂_i u. For k=1 the pairing <u·∇Lu,Lu> vanishes. For k=2 replace last two contractions by ∇(...)·∇Lu; the potentially fourth derivative in u·∇∇Lu cancels because sum_i<u·∇∂_i Lu,∂_iLu>=0. Only (signed) ∂_i u·∇Lu plus the other third spatial derivative terms remain. Nonlinear N derivatives up to second order involve u up to third order, with actual pressure included through Π bounded in Sobolev norms. These identities hold on smooth prefixes and require no *uniform* future H³/C4 estimate. Do not assign each positive square or signed pressure term a new budget; the combined W_J derivative above retains their true signed net.
