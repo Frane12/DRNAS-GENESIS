@@ -90,7 +90,7 @@ def cheb_plan(rho,d,dr,gd,lapr,dr2,t1,t2,t3,budget):
  R=1+sum((sqrt_up(cabs2(v)) for k,v in rho.items() if k!=ORG),Q(0))
  ss=R-1;L=max(Q(0),1-ss);a=EPS+(L+R)/2;b=(R-L)/2
  z=((EPS+L)*(EPS+R));n=math.isqrt((z.numerator<<128)//z.denominator);S=Q(n,1<<64);assert S>0
- q=b/(a+S);assert 0<=q<1
+ q=b/(a+S);q=Q((q.numerator*(1<<24)+q.denominator-1)//q.denominator,1<<24);assert 0<=q<1
  c1=sqrt_up(norm2(d)*norm2(lapr));c2=mean(t2);c3=sqrt_up(sum(norm2(x) for x in gd)*sum(norm2(x) for x in dr))
  def E(m):
   n=m+1;T0=q**n/(1-q);T1=q**n*(n/(1-q)+q/(1-q)**2)
