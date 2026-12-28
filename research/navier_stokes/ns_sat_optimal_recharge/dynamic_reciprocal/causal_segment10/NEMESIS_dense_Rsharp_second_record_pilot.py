@@ -46,6 +46,16 @@ def clock_metrics(hist,jstart=0,jend=None):
     a=hist[jstart:jend+1];tt=np.array([float(x['t']) for x in a]);zz=np.array([float(x['Z']) for x in a]); aa=np.array([float(x['A']) for x in a]); M=float(a[0]['record'])
     E=float(np.trapezoid(zz,x=tt));duration=float(tt[-1]-tt[0]);Amax=float(aa.max())
     return dict(scope='sampled Amax over accepted native time states and trapezoid E, not rigorous continuum supremum/integral',M=M,delta=duration,E=E,A_initial=float(aa[0]),A_terminal=float(aa[-1]),A_signed_change=float(aa[-1]-aa[0]),Amax=Amax,Amax_index=int(np.argmax(aa))+jstart,Amax_time=float(tt[np.argmax(aa)]),b=E*Amax**.75/M**1.25,b0=E*float(aa[0])**.75/M**1.25,occupancy=E/(M*duration),Amax_over_M3=Amax/M**3,Ediff=(float(a[0]['U'])-float(a[-1]['U']))/(2*NU))
+def finite_tails(complete_records,beta=.1):
+    """Truncated finite prefix only; a nonnegative lower part of unknown future, not infinity."""
+    T=Bstar=H=0.;out=[]
+    for j in range(len(complete_records)-1,-1,-1):
+        a=complete_records[j];m_nominal=Z0*2**j
+        T=a['b0']+2**(-beta)*T
+        Bstar=max(a['b0'],2**(-beta)*Bstar)
+        H=m_nominal*a['E']+H/2
+        out.append(dict(j=j,b0=a['b0'],beta=beta,T_truncated=T,Bstar_truncated=Bstar,H_physical_truncated=H,scope='computed complete finite prefix only; unknown future not set to zero'))
+    return list(reversed(out))
 class Diagnostic:
     def __init__(self,g):
         self.g=g;cut=g.cut;target=4*cut+2
@@ -102,7 +112,7 @@ def dense(lane,chunk,out):
         if not smoke:
             endpoint=loadstate(z,g,samplefile(BOUNDS[chunk+1]),hist[i1]);assert old.digest(g.sparse(endpoint))==old.digest(g.sparse(u))
     except Exception as e:failure=str(e)
-    result={**gateinfo(lane),'stage':'dense exact-hash replay; no trajectory reset/evolution change','chunk':chunk,'i0':i0,'i1':i1,'number_expected':i1-i0+1,'number_verified':verified,'fine_stride':stride,'coarse_stride':2*stride,'rows':rows,'padded_shape':d.n,'source_clock_metrics':clock_metrics(hist),'failure':failure,'coverage':failure is None and verified==i1-i0+1 and not smoke}
+    result={**gateinfo(lane),'complete_record_tails':finite_tails([clock_metrics(hist)]),'stage':'dense exact-hash replay; no trajectory reset/evolution change','chunk':chunk,'i0':i0,'i1':i1,'number_expected':i1-i0+1,'number_verified':verified,'fine_stride':stride,'coarse_stride':2*stride,'rows':rows,'padded_shape':d.n,'source_clock_metrics':clock_metrics(hist),'failure':failure,'coverage':failure is None and verified==i1-i0+1 and not smoke}
     jdump(result,out/'dense.json');print('DENSE_RESULT',json.dumps({k:v for k,v in result.items() if k!='rows'}),flush=True)
 def write_hist(out,rows):
     with open(out/'history_native.csv','w') as f:w=csv.DictWriter(f,fieldnames=rows[0].keys());w.writeheader();w.writerows(rows)
@@ -140,7 +150,7 @@ def continue_pilot(lane,out):
     result={**gateinfo(lane),'status':'pilot common checkpoint reached' if failure is None and (abs(t-PILOT)<1e-12 or reached) else 'continuation abstain',
         'original_terminal_sha':hist[orig_end]['sha'],'original_count':orig_end+1,'continued_count':len(hist)-orig_end-1,'tail_max_cumulative':maxt,'CFL_max_cumulative':maxc,
         'failure':failure,'t':t,'dtcap':dt,'record_target':TARGET,'second_record_observed':reached,'crossing':cross,'last':hist[-1],'clock_first_record':clock_metrics(hist,0,orig_end),
-        'clock_since_first_record':local,'pressure_endpoints':rows,'gate_note':'must pass common-checkpoint H2 before extending; this is not full second-record signed matcher'}
+        'clock_since_first_record_partial_not_accepted':local,'complete_record_tails':finite_tails([clock_metrics(hist,0,orig_end)]),'pressure_endpoints':rows,'gate_note':'must pass common-checkpoint H2 before extending; this is not full second-record signed matcher'}
     jdump(result,out/'pilot.json');print('PILOT_RESULT',json.dumps(result),flush=True)
 def integ(a,method):
     t=np.array([x['t'] for x in a]);lm=np.log(np.array([x['M'] for x in a])/Z0)
@@ -180,7 +190,7 @@ def match_dense(root,out):
             v['closure_accounted']=v['closure_raw']+v['adv_def']+v['visc_def']
         f=summaries['fine_simpson'];c=summaries['coarse_simpson'];err=max(abs(f[k]-c[k])/max(1.,abs(f[k])) for k in ['P','B_mem','Rsharp','D3h','GalCorr'])
         cl=abs(f['closure_raw'])/max(1.,abs(f['expected_Rsharp']))
-        res[lane]=dict(coverage=coverage,old_clock=chunks[0]['source_clock_metrics'],n_fine=sum(len(c['rows']) for c in chunks)-len(chunks)+1,
+        res[lane]=dict(coverage=coverage,old_clock=chunks[0]['source_clock_metrics'],complete_record_tails=chunks[0]['complete_record_tails'],n_fine=sum(len(c['rows']) for c in chunks)-len(chunks)+1,
             delta_weighted_S=delta,summaries=summaries,nested_error=err,raw_closure_relative=cl,gate=coverage and f['strict_logM'] and err<SIGNED_GATE and cl<SIGNED_GATE)
     compare={}
     if all(l in res and 'summaries' in res[l] for l in LANES):
