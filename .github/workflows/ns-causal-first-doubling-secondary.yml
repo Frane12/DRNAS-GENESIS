@@ -1,0 +1,36 @@
+name: Immutable rejected first-doubling Gram and temporal difference audit
+on:
+  push:
+    branches: [research/ns-causal-first-doubling-replay-20261228]
+    paths: ['.github/workflows/ns-causal-first-doubling-secondary.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          set -euo pipefail
+          python -m pip install numpy==2.3.5 scipy==1.17.0
+          fetch() { mkdir -p "$3"; curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Frane12/DRNAS-GENESIS/actions/artifacts/$1/zip" -o a.zip; echo "$2  a.zip"|sha256sum -c -; unzip -q a.zip -d "$3"; rm a.zip; }
+          fetch 18041624922 3747c8cb34a369407c9f56f00a416b625b49c82380624146d9e183d9621c82ad result/N192-primary
+          fetch 18044286165 effb95d4f1beac803ca7998a63e2849ba0e574e215cc1e8cd21e10b2e69676b6 result/N192-half
+          fetch 18043188225 1930eb89f2da69441b723cc513de36f6471aa32450ded76bd58ea5d504ab2668 result/N224-spatial
+          fetch 18043811997 2ca2b21f58cc0398677adbaa82d2d9315b4377403ab77173685601670bdba2fa result/gate
+          python -c "import json; d=json.load(open('result/gate/matched.json')); assert not d['gate'] and d['selfgate']"
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment10/NEMESIS_reduce_first_doubling_secondary.py result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: first-doubling-secondary-signed-audit
+          path: secondary.json
