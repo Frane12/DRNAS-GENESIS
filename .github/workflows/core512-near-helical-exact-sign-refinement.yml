@@ -1,0 +1,25 @@
+name: CORE512 near-helical exact moment sign refinement
+on:
+  push:
+    branches: [research/ns-exact-sign-classification-20261228]
+    paths: ['.github/workflows/core512-near-helical-exact-sign-refinement.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  classify:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          gh api /repos/Frane12/DRNAS-GENESIS/actions/artifacts/18008241451/zip > /tmp/compare.zip
+          echo 'e6790944f44b4513f1ba5b8345b5aabc2c72adc982b504f7398af3befde512ad  /tmp/compare.zip' | sha256sum -c
+          unzip -q /tmp/compare.zip -d /tmp/compare
+          P=research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment10
+          python $P/CORE512_exact_sign_near_series.py $P/core512_f5.json $(find /tmp/compare -name '*.json' -print -quit) /tmp/signs.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: core512-near-helical-exact-sign-refined
+          path: /tmp/signs.json

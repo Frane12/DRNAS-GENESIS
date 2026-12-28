@@ -1,0 +1,61 @@
+name: CORE512 exact unresolved sign classification
+on:
+  push:
+    branches: [research/ns-exact-sign-classification-20261228]
+    paths: ['.github/workflows/core512-exact-unresolved-sign-classification.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  classify:
+    strategy:
+      fail-fast: false
+      matrix:
+        idx: [0,1,2,3,4,5,6,7]
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          gh api /repos/Frane12/DRNAS-GENESIS/actions/artifacts/18008241451/zip > /tmp/compare.zip
+          echo 'e6790944f44b4513f1ba5b8345b5aabc2c72adc982b504f7398af3befde512ad  /tmp/compare.zip' | sha256sum -c
+          unzip -q /tmp/compare.zip -d /tmp/compare
+          P=research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment10
+          python $P/CORE512_exact_sign_classification.py $P/core512_f${{ matrix.idx }}.json $(find /tmp/compare -name '*.json' -print -quit) /tmp/signs.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: core512-exact-sign-f${{ matrix.idx }}
+          path: /tmp/signs.json
+  summary:
+    needs: classify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: core512-exact-sign-f*
+          path: all
+      - run: |
+          python - <<'PY'
+          import json,collections
+          from pathlib import Path
+          counts=collections.Counter();own=collections.Counter();classified_by_coordinate=collections.defaultdict(collections.Counter);per_nu=collections.defaultdict(collections.Counter); rows=[];mut=[]
+          for p in Path('all').rglob('signs.json'):
+              d=json.load(open(p))
+              counts.update(d['counts']);own.update(d['ownership']);rows+=d['rows'];mut+=d['certified_mutations']
+              for row in d['rows']:
+                  for r in row['original_unresolved']:
+                      classified_by_coordinate[r['coordinate']][r['classification']]+=1
+                      per_nu[row['nu']][r['classification']]+=1
+          assert len(rows)==2560 and len({(r['field_sha'],r['nu']) for r in rows})==2560
+          assert sum(counts.values())==12574
+          assert len(mut)==256 and sum(r['four_scalar_stealth'] for r in mut)==168
+          tiers=collections.Counter((x['nu'],t) for x in mut for t in x['ratio_tiers'])
+          m=dict(counts=dict(counts),ownership=dict(own),classified_by_coordinate={k:dict(v) for k,v in classified_by_coordinate.items()},per_nu={k:dict(v) for k,v in per_nu.items()},actual_near_helical_pair_tiers={str(k):v for k,v in tiers.items()},actual_pair_and_four_mutation_stealth=sum(r['four_scalar_stealth'] for r in mut))
+          print('EXACT_SIGN_CLASSIFICATION_RESULT',json.dumps(m))
+          Path('summary.json').write_text(json.dumps(m,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: core512-exact-sign-summary
+          path: summary.json

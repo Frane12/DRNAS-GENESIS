@@ -1,0 +1,25 @@
+name: CORE512 independent exact near-helical intersection audit
+on:
+  push:
+    branches: [research/ns-exact-sign-classification-20261228]
+    paths: ['.github/workflows/core512-near-helical-exact-crosscheck.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git fetch --depth=1 origin ac1f0a731eff054ce1b40c3bdf05bfe4a19a144d
+          gh api /repos/Frane12/DRNAS-GENESIS/actions/artifacts/18009509849/zip > /tmp/near.zip
+          echo '3c7e6caa53f5e181dc1afb26ccc62ed086d32e8070fafa71864341b0322d98c2  /tmp/near.zip' | sha256sum -c
+          unzip -q /tmp/near.zip -d /tmp/near
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment10/CORE512_near_exact_crosscheck.py /tmp/near/signs.json /tmp/summary.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: core512-near-helical-exact-crosscheck
+          path: /tmp/summary.json

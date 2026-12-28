@@ -1,0 +1,24 @@
+name: CORE512 artifact-only exact structural sign crosscheck
+on:
+  push:
+    branches: [research/ns-exact-sign-classification-20261228]
+    paths: ['.github/workflows/core512-structural-sign-artifact-replay.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          gh api /repos/Frane12/DRNAS-GENESIS/actions/artifacts/18008241451/zip > /tmp/compare.zip
+          echo 'e6790944f44b4513f1ba5b8345b5aabc2c72adc982b504f7398af3befde512ad  /tmp/compare.zip' | sha256sum -c
+          unzip -q /tmp/compare.zip -d /tmp/compare
+          python research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment10/CORE512_exact_moment_sign_fallback.py $(find /tmp/compare -name '*.json' -print -quit) /tmp/summary.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: core512-structural-sign-artifact-replay
+          path: /tmp/summary.json
