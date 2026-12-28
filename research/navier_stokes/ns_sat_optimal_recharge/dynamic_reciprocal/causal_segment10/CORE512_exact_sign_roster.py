@@ -1,7 +1,7 @@
 import json,sys,collections
 from pathlib import Path
 src=json.load(open(sys.argv[1])); coords=sorted({x['coordinate'] for x in src['rows']})
-assert len(coords)==17 # only coordinate names with original unresolved ownership
+assert len(coords)==16 # only coordinate names with original unresolved ownership
 nus=['1/100','1/10000','1/1000000','1/100000000','0']
 code={'EXACT_ZERO':'0','PROVEN_POS':'+','PROVEN_NEG':'-','UNRESOLVED':'?'}
 fields=collections.defaultdict(dict);shas={}
