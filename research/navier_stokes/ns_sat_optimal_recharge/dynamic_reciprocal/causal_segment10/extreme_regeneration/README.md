@@ -4,6 +4,8 @@
 
 ## Combined moving threshold
 
+[Direct estimate of I with the original mask](combined_audit/direct/README.md) · [CORE and reproducible checks](combined_audit/direct/CORE.md). The high-amplitude remainder has the same normalized limsup and liminf at records. The signed compensation needed in (21) remains open.
+
 [Signed acceleration tails and a larger range of paid troughs](signed_tail/README.md) · [Threshold audit](CORE_GENESIS_SIGNED_EXCESS_12_5.md). The new comparison keeps the return cost and tests a signed integral over levels. The log-log upper remains open.
 
 [Matched quadratures and return search](combined_audit/README.md) · [Signed upper on a restricted set of times](combined_audit/ANALYSIS.md) · [CORE checks](combined_audit/CORE.md). The native residual at 0.03 still fails the original gate. No return was sampled. The restricted signed integral remains uncontrolled at the required scale.

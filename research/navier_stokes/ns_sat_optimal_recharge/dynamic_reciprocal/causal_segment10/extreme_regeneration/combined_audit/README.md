@@ -1,5 +1,7 @@
 # Combined threshold • signed upper, spatial audit and excursion search
 
+[Follow-up on the signed integral I](direct/README.md) · [CORE checks of (10)–(23)](direct/CORE.md). This uses the same restricted set in (9) and avoids the quadratic enstrophy majorant.
+
 **The universal upper remains open.** [Derivation, equations (1)–(9)](ANALYSIS.md) · [CORE checks](CORE.md) · [Original anchor calculation](../COMBINED_THRESHOLD_SIGNED_FALL_RISE_ANCHOR.md) · [Original numerical baseline](../NEMESIS_COMBINED_THRESHOLD_FALL_RISE_REPORT.md). Base revision `a5350eb7a52cab2751250dc68ba34ecd273b1129`.
 
 On ℝ³, the new reduction removes high normalized palinstrophy and sufficiently deep troughs from a sufficient signed upper, without spending the protected $3D_3/4$. The outstanding quantity is $\int_{[0,t]\cap\mathcal O}\mathcal K$ in (8)–(9). For dyadic first hits $\tau_n$ the argument gives $\sum 2^{-n}|J_F(\tau_n)|<\infty$ on a hypothetical finite-time unbounded path. This falls short of a subsequence upper below $c_\eta\nu^2\log(1+\log X)$. Global regularity is unresolved.
