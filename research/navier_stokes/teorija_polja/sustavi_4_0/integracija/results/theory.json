@@ -1,0 +1,1698 @@
+{
+  "genesis": {
+    "premises": [
+      {
+        "Ht": 1,
+        "Jt": -1,
+        "Wt": 1
+      },
+      {
+        "Jt": 1,
+        "U": -1,
+        "HJ": 4
+      },
+      {
+        "Wt": 1,
+        "V": -1,
+        "HW": 4
+      },
+      {
+        "G": 1,
+        "U": -1,
+        "V": 1
+      },
+      {
+        "S": 1,
+        "HJ": -1,
+        "HW": 1
+      }
+    ],
+    "result": {
+      "Ht": 1,
+      "G": -1,
+      "S": 4
+    },
+    "method": "search",
+    "trace": [
+      "cancel",
+      [
+        "HJ",
+        0,
+        0
+      ],
+      [
+        "cancel",
+        [
+          "U",
+          0,
+          0
+        ],
+        [
+          "cancel",
+          [
+            "Jt",
+            0,
+            0
+          ],
+          [
+            "source",
+            1
+          ],
+          [
+            "source",
+            0
+          ]
+        ],
+        [
+          "source",
+          3
+        ]
+      ],
+      [
+        "cancel",
+        [
+          "HW",
+          0,
+          0
+        ],
+        [
+          "source",
+          4
+        ],
+        [
+          "source",
+          2
+        ]
+      ]
+    ],
+    "work": 1282,
+    "scope": "Ht=dH/dtau, S=H(J-W)=H^2. Exact elimination conditional on balances."
+  },
+  "families": [
+    {
+      "d": "1",
+      "coefficients": {
+        "E": "7/8",
+        "Z": "1",
+        "P": "1/4",
+        "X": "5/2",
+        "A": "15/16",
+        "B": "-5/2",
+        "C": "7"
+      },
+      "at_balance": {
+        "nu": "1/10",
+        "Z": "1",
+        "Y": "0",
+        "Ydot": "303/400",
+        "H": "0",
+        "G": "303/800",
+        "Htau": "303/800"
+      },
+      "Ydot_lower": "303/800",
+      "positive": {
+        "task": {
+          "kind": "nonnegative",
+          "n": 1,
+          "box": [
+            [
+              "0",
+              "1"
+            ]
+          ],
+          "polynomial": [
+            [
+              "7/100",
+              [
+                2
+              ]
+            ],
+            [
+              "-1/4",
+              [
+                1
+              ]
+            ],
+            [
+              "447/800",
+              [
+                0
+              ]
+            ]
+          ]
+        },
+        "candidate": {
+          "task_sha256": "c5db9f642f58294ffd3f6894bb3bf7af50ad91fa8210dae556a32fa2ea44d271",
+          "status": "CERTIFIED_NONNEGATIVE",
+          "proof": {
+            "op": "bernstein"
+          },
+          "work": 1
+        },
+        "nemesis": "BUDGET_EXHAUSTED",
+        "visits": 64,
+        "receipt": {
+          "nhc_version": "0.2.0",
+          "engine": "reasoning",
+          "task_sha256": "c5db9f642f58294ffd3f6894bb3bf7af50ad91fa8210dae556a32fa2ea44d271",
+          "status": "PASS",
+          "reason": "SCOPED_CERTIFICATES_VERIFIED",
+          "verified_claims": [
+            {
+              "claim": "CERTIFIED_NONNEGATIVE",
+              "scope": "Polynomial on the specified rational box only.",
+              "candidate_sha256": "27ad1d87a62cde82b91aa8093111f3580e1f05a930749a2498ef0fdaa5a097b2",
+              "certificate_sha256": "cf7cd8b2eb2975ce027f4e654d14ef84ca775a70396e7544651eb940be7b56a1",
+              "verifier": "reasoning",
+              "certificate": {
+                "task_sha256": "c5db9f642f58294ffd3f6894bb3bf7af50ad91fa8210dae556a32fa2ea44d271",
+                "status": "CERTIFIED_NONNEGATIVE",
+                "proof": {
+                  "op": "bernstein"
+                }
+              }
+            }
+          ],
+          "physical_validation": false,
+          "rejected_certificates": 0,
+          "incomplete_checks": 0
+        }
+      },
+      "barriers": [
+        {
+          "lam": 4,
+          "task": {
+            "kind": "nonnegative",
+            "n": 1,
+            "box": [
+              [
+                "1/2",
+                "63/64"
+              ]
+            ],
+            "polynomial": [
+              [
+                "11/100",
+                [
+                  2
+                ]
+              ],
+              [
+                "-13/8",
+                [
+                  0
+                ]
+              ]
+            ]
+          },
+          "candidate": {
+            "task_sha256": "17e5235e620161f870d77ded3bc150bd10c1a5bc3880b7e32e7a9f3028dedb8b",
+            "status": "CERTIFIED_COUNTEREXAMPLE",
+            "proof": {
+              "op": "witness",
+              "point": [
+                "1/2"
+              ]
+            }
+          },
+          "nemesis": "WITNESS_CANDIDATE",
+          "visits": 1,
+          "receipt": {
+            "nhc_version": "0.2.0",
+            "engine": "reasoning",
+            "task_sha256": "17e5235e620161f870d77ded3bc150bd10c1a5bc3880b7e32e7a9f3028dedb8b",
+            "status": "PASS",
+            "reason": "SCOPED_CERTIFICATES_VERIFIED",
+            "verified_claims": [
+              {
+                "claim": "CERTIFIED_COUNTEREXAMPLE",
+                "scope": "Polynomial on the specified rational box only.",
+                "candidate_sha256": "98eb31786f507eb3e83cc8cac5f352ce976ce2b81b588fb0469ede63558a38df",
+                "certificate_sha256": "98eb31786f507eb3e83cc8cac5f352ce976ce2b81b588fb0469ede63558a38df",
+                "verifier": "reasoning",
+                "certificate": {
+                  "task_sha256": "17e5235e620161f870d77ded3bc150bd10c1a5bc3880b7e32e7a9f3028dedb8b",
+                  "status": "CERTIFIED_COUNTEREXAMPLE",
+                  "proof": {
+                    "op": "witness",
+                    "point": [
+                      "1/2"
+                    ]
+                  }
+                }
+              }
+            ],
+            "physical_validation": false,
+            "rejected_certificates": 0,
+            "incomplete_checks": 0
+          }
+        },
+        {
+          "lam": 64,
+          "task": {
+            "kind": "nonnegative",
+            "n": 1,
+            "box": [
+              [
+                "1/2",
+                "63/64"
+              ]
+            ],
+            "polynomial": [
+              [
+                "193/50",
+                [
+                  2
+                ]
+              ],
+              [
+                "-15/2",
+                [
+                  1
+                ]
+              ],
+              [
+                "17/8",
+                [
+                  0
+                ]
+              ]
+            ]
+          },
+          "candidate": {
+            "task_sha256": "4cb26e1a371bd21026c17fe332faf36edf094f39cf04a2755e543a5484c5a42c",
+            "status": "CERTIFIED_COUNTEREXAMPLE",
+            "proof": {
+              "op": "witness",
+              "point": [
+                "1/2"
+              ]
+            }
+          },
+          "nemesis": "WITNESS_CANDIDATE",
+          "visits": 1,
+          "receipt": {
+            "nhc_version": "0.2.0",
+            "engine": "reasoning",
+            "task_sha256": "4cb26e1a371bd21026c17fe332faf36edf094f39cf04a2755e543a5484c5a42c",
+            "status": "PASS",
+            "reason": "SCOPED_CERTIFICATES_VERIFIED",
+            "verified_claims": [
+              {
+                "claim": "CERTIFIED_COUNTEREXAMPLE",
+                "scope": "Polynomial on the specified rational box only.",
+                "candidate_sha256": "6e480451916aa62db35b8d67fdfb86fe726df99202ce5585e06e0cb031ce2e32",
+                "certificate_sha256": "6e480451916aa62db35b8d67fdfb86fe726df99202ce5585e06e0cb031ce2e32",
+                "verifier": "reasoning",
+                "certificate": {
+                  "task_sha256": "4cb26e1a371bd21026c17fe332faf36edf094f39cf04a2755e543a5484c5a42c",
+                  "status": "CERTIFIED_COUNTEREXAMPLE",
+                  "proof": {
+                    "op": "witness",
+                    "point": [
+                      "1/2"
+                    ]
+                  }
+                }
+              }
+            ],
+            "physical_validation": false,
+            "rejected_certificates": 0,
+            "incomplete_checks": 0
+          }
+        },
+        {
+          "lam": 1024,
+          "task": {
+            "kind": "nonnegative",
+            "n": 1,
+            "box": [
+              [
+                "1/2",
+                "63/64"
+              ]
+            ],
+            "polynomial": [
+              [
+                "3193/50",
+                [
+                  2
+                ]
+              ],
+              [
+                "-255/2",
+                [
+                  1
+                ]
+              ],
+              [
+                "497/8",
+                [
+                  0
+                ]
+              ]
+            ]
+          },
+          "candidate": {
+            "task_sha256": "492e6658bf7d54c79378cceaaa08a648afc735f9a3674494ada9109bdfbc3a91",
+            "status": "CERTIFIED_COUNTEREXAMPLE",
+            "proof": {
+              "op": "witness",
+              "point": [
+                "63/64"
+              ]
+            }
+          },
+          "nemesis": "WITNESS_CANDIDATE",
+          "visits": 2,
+          "receipt": {
+            "nhc_version": "0.2.0",
+            "engine": "reasoning",
+            "task_sha256": "492e6658bf7d54c79378cceaaa08a648afc735f9a3674494ada9109bdfbc3a91",
+            "status": "PASS",
+            "reason": "SCOPED_CERTIFICATES_VERIFIED",
+            "verified_claims": [
+              {
+                "claim": "CERTIFIED_COUNTEREXAMPLE",
+                "scope": "Polynomial on the specified rational box only.",
+                "candidate_sha256": "80606f0917018f18c5115024d38a46b3bf6250a4034de4947325eaaf05500a08",
+                "certificate_sha256": "80606f0917018f18c5115024d38a46b3bf6250a4034de4947325eaaf05500a08",
+                "verifier": "reasoning",
+                "certificate": {
+                  "task_sha256": "492e6658bf7d54c79378cceaaa08a648afc735f9a3674494ada9109bdfbc3a91",
+                  "status": "CERTIFIED_COUNTEREXAMPLE",
+                  "proof": {
+                    "op": "witness",
+                    "point": [
+                      "63/64"
+                    ]
+                  }
+                }
+              }
+            ],
+            "physical_validation": false,
+            "rejected_certificates": 0,
+            "incomplete_checks": 0
+          }
+        }
+      ]
+    },
+    {
+      "d": "1/2",
+      "coefficients": {
+        "E": "11/16",
+        "Z": "13/16",
+        "P": "1/4",
+        "X": "17/8",
+        "A": "15/32",
+        "B": "-5/2",
+        "C": "25/4"
+      },
+      "at_balance": {
+        "nu": "2/17",
+        "Z": "13/16",
+        "Y": "0",
+        "Ydot": "2415/9248",
+        "H": "0",
+        "G": "154560/634933",
+        "Htau": "154560/634933"
+      },
+      "Ydot_lower": "2415/18496",
+      "positive": {
+        "task": {
+          "kind": "nonnegative",
+          "n": 1,
+          "box": [
+            [
+              "0",
+              "1"
+            ]
+          ],
+          "polynomial": [
+            [
+              "25/289",
+              [
+                2
+              ]
+            ],
+            [
+              "-5/17",
+              [
+                1
+              ]
+            ],
+            [
+              "6255/18496",
+              [
+                0
+              ]
+            ]
+          ]
+        },
+        "candidate": {
+          "task_sha256": "8a4da296907d694bbfe71dbc387883fd44dc68dfc998dd7ffed8e2c6bfca4a4b",
+          "status": "CERTIFIED_NONNEGATIVE",
+          "proof": {
+            "op": "bernstein"
+          },
+          "work": 1
+        },
+        "nemesis": "BUDGET_EXHAUSTED",
+        "visits": 64,
+        "receipt": {
+          "nhc_version": "0.2.0",
+          "engine": "reasoning",
+          "task_sha256": "8a4da296907d694bbfe71dbc387883fd44dc68dfc998dd7ffed8e2c6bfca4a4b",
+          "status": "PASS",
+          "reason": "SCOPED_CERTIFICATES_VERIFIED",
+          "verified_claims": [
+            {
+              "claim": "CERTIFIED_NONNEGATIVE",
+              "scope": "Polynomial on the specified rational box only.",
+              "candidate_sha256": "a8949b71cb64c3fe6cc5463031457e1b290704767a09b728909c937a06316611",
+              "certificate_sha256": "e7d37fe60f9885a3fa353e79b2b02c025420031be42731bb11913c5d8a1511c3",
+              "verifier": "reasoning",
+              "certificate": {
+                "task_sha256": "8a4da296907d694bbfe71dbc387883fd44dc68dfc998dd7ffed8e2c6bfca4a4b",
+                "status": "CERTIFIED_NONNEGATIVE",
+                "proof": {
+                  "op": "bernstein"
+                }
+              }
+            }
+          ],
+          "physical_validation": false,
+          "rejected_certificates": 0,
+          "incomplete_checks": 0
+        }
+      },
+      "barriers": [
+        {
+          "lam": 4,
+          "task": {
+            "kind": "nonnegative",
+            "n": 1,
+            "box": [
+              [
+                "1/2",
+                "63/64"
+              ]
+            ],
+            "polynomial": [
+              [
+                "253/2312",
+                [
+                  2
+                ]
+              ],
+              [
+                "-3/136",
+                [
+                  1
+                ]
+              ],
+              [
+                "-131/256",
+                [
+                  0
+                ]
+              ]
+            ]
+          },
+          "candidate": {
+            "task_sha256": "da1cb94dd19d2f97642446d81c93e859c9a93898828896a00cd357e29dfeacb3",
+            "status": "CERTIFIED_COUNTEREXAMPLE",
+            "proof": {
+              "op": "witness",
+              "point": [
+                "1/2"
+              ]
+            }
+          },
+          "nemesis": "WITNESS_CANDIDATE",
+          "visits": 1,
+          "receipt": {
+            "nhc_version": "0.2.0",
+            "engine": "reasoning",
+            "task_sha256": "da1cb94dd19d2f97642446d81c93e859c9a93898828896a00cd357e29dfeacb3",
+            "status": "PASS",
+            "reason": "SCOPED_CERTIFICATES_VERIFIED",
+            "verified_claims": [
+              {
+                "claim": "CERTIFIED_COUNTEREXAMPLE",
+                "scope": "Polynomial on the specified rational box only.",
+                "candidate_sha256": "61b96de2c9da8e21c8dc15f159d29d8babf2278f55a9f206ba1133a7e95aca4d",
+                "certificate_sha256": "61b96de2c9da8e21c8dc15f159d29d8babf2278f55a9f206ba1133a7e95aca4d",
+                "verifier": "reasoning",
+                "certificate": {
+                  "task_sha256": "da1cb94dd19d2f97642446d81c93e859c9a93898828896a00cd357e29dfeacb3",
+                  "status": "CERTIFIED_COUNTEREXAMPLE",
+                  "proof": {
+                    "op": "witness",
+                    "point": [
+                      "1/2"
+                    ]
+                  }
+                }
+              }
+            ],
+            "physical_validation": false,
+            "rejected_certificates": 0,
+            "incomplete_checks": 0
+          }
+        },
+        {
+          "lam": 64,
+          "task": {
+            "kind": "nonnegative",
+            "n": 1,
+            "box": [
+              [
+                "1/2",
+                "63/64"
+              ]
+            ],
+            "polynomial": [
+              [
+                "8923/2312",
+                [
+                  2
+                ]
+              ],
+              [
+                "-1023/136",
+                [
+                  1
+                ]
+              ],
+              [
+                "829/256",
+                [
+                  0
+                ]
+              ]
+            ]
+          },
+          "candidate": {
+            "task_sha256": "15f4ca637efe21ce455e7f0655baaea058a3d889efe60679be14a31bed4cd2d7",
+            "status": "CERTIFIED_COUNTEREXAMPLE",
+            "proof": {
+              "op": "witness",
+              "point": [
+                "63/64"
+              ]
+            }
+          },
+          "nemesis": "WITNESS_CANDIDATE",
+          "visits": 2,
+          "receipt": {
+            "nhc_version": "0.2.0",
+            "engine": "reasoning",
+            "task_sha256": "15f4ca637efe21ce455e7f0655baaea058a3d889efe60679be14a31bed4cd2d7",
+            "status": "PASS",
+            "reason": "SCOPED_CERTIFICATES_VERIFIED",
+            "verified_claims": [
+              {
+                "claim": "CERTIFIED_COUNTEREXAMPLE",
+                "scope": "Polynomial on the specified rational box only.",
+                "candidate_sha256": "3008d78b109d789994e2207d57e793edb39dcbdd085507d6304d18b01205f4d0",
+                "certificate_sha256": "3008d78b109d789994e2207d57e793edb39dcbdd085507d6304d18b01205f4d0",
+                "verifier": "reasoning",
+                "certificate": {
+                  "task_sha256": "15f4ca637efe21ce455e7f0655baaea058a3d889efe60679be14a31bed4cd2d7",
+                  "status": "CERTIFIED_COUNTEREXAMPLE",
+                  "proof": {
+                    "op": "witness",
+                    "point": [
+                      "63/64"
+                    ]
+                  }
+                }
+              }
+            ],
+            "physical_validation": false,
+            "rejected_certificates": 0,
+            "incomplete_checks": 0
+          }
+        },
+        {
+          "lam": 1024,
+          "task": {
+            "kind": "nonnegative",
+            "n": 1,
+            "box": [
+              [
+                "1/2",
+                "63/64"
+              ]
+            ],
+            "polynomial": [
+              [
+                "147643/2312",
+                [
+                  2
+                ]
+              ],
+              [
+                "-17343/136",
+                [
+                  1
+                ]
+              ],
+              [
+                "16189/256",
+                [
+                  0
+                ]
+              ]
+            ]
+          },
+          "candidate": {
+            "task_sha256": "d79d11b902f61e96fe827b20033ce11889e229e021059b99d1b88ac9dc0694eb",
+            "status": "CERTIFIED_COUNTEREXAMPLE",
+            "proof": {
+              "op": "witness",
+              "point": [
+                "63/64"
+              ]
+            }
+          },
+          "nemesis": "WITNESS_CANDIDATE",
+          "visits": 2,
+          "receipt": {
+            "nhc_version": "0.2.0",
+            "engine": "reasoning",
+            "task_sha256": "d79d11b902f61e96fe827b20033ce11889e229e021059b99d1b88ac9dc0694eb",
+            "status": "PASS",
+            "reason": "SCOPED_CERTIFICATES_VERIFIED",
+            "verified_claims": [
+              {
+                "claim": "CERTIFIED_COUNTEREXAMPLE",
+                "scope": "Polynomial on the specified rational box only.",
+                "candidate_sha256": "dec59761bc5ae96c035290e553bf1ca87cac8efa82149865c7d27433feb41ea4",
+                "certificate_sha256": "dec59761bc5ae96c035290e553bf1ca87cac8efa82149865c7d27433feb41ea4",
+                "verifier": "reasoning",
+                "certificate": {
+                  "task_sha256": "d79d11b902f61e96fe827b20033ce11889e229e021059b99d1b88ac9dc0694eb",
+                  "status": "CERTIFIED_COUNTEREXAMPLE",
+                  "proof": {
+                    "op": "witness",
+                    "point": [
+                      "63/64"
+                    ]
+                  }
+                }
+              }
+            ],
+            "physical_validation": false,
+            "rejected_certificates": 0,
+            "incomplete_checks": 0
+          }
+        }
+      ]
+    },
+    {
+      "d": "1/4",
+      "coefficients": {
+        "E": "41/64",
+        "Z": "49/64",
+        "P": "1/4",
+        "X": "65/32",
+        "A": "45/128",
+        "B": "-5/2",
+        "C": "97/16"
+      },
+      "at_balance": {
+        "nu": "8/65",
+        "Z": "49/64",
+        "Y": "0",
+        "Ydot": "73389/540800",
+        "H": "0",
+        "G": "75150336/497067025",
+        "Htau": "75150336/497067025"
+      },
+      "Ydot_lower": "73389/1081600",
+      "positive": {
+        "task": {
+          "kind": "nonnegative",
+          "n": 1,
+          "box": [
+            [
+              "0",
+              "1"
+            ]
+          ],
+          "polynomial": [
+            [
+              "388/4225",
+              [
+                2
+              ]
+            ],
+            [
+              "-4/13",
+              [
+                1
+              ]
+            ],
+            [
+              "306861/1081600",
+              [
+                0
+              ]
+            ]
+          ]
+        },
+        "candidate": {
+          "task_sha256": "baa461b07d534ee473dee870320ac07fcd026debdec3144d8d6aa6f4b4db5921",
+          "status": "CERTIFIED_NONNEGATIVE",
+          "proof": {
+            "op": "bernstein"
+          },
+          "work": 1
+        },
+        "nemesis": "BUDGET_EXHAUSTED",
+        "visits": 64,
+        "receipt": {
+          "nhc_version": "0.2.0",
+          "engine": "reasoning",
+          "task_sha256": "baa461b07d534ee473dee870320ac07fcd026debdec3144d8d6aa6f4b4db5921",
+          "status": "PASS",
+          "reason": "SCOPED_CERTIFICATES_VERIFIED",
+          "verified_claims": [
+            {
+              "claim": "CERTIFIED_NONNEGATIVE",
+              "scope": "Polynomial on the specified rational box only.",
+              "candidate_sha256": "312e8f03bb4e7d1f78d5a34de922bef0554f1a996adc43fbe9b9cce3374c2101",
+              "certificate_sha256": "63a851360bd9eda2645efbb5cb087d1b16c3cf30f6d9e5b8d022e99ee438d29f",
+              "verifier": "reasoning",
+              "certificate": {
+                "task_sha256": "baa461b07d534ee473dee870320ac07fcd026debdec3144d8d6aa6f4b4db5921",
+                "status": "CERTIFIED_NONNEGATIVE",
+                "proof": {
+                  "op": "bernstein"
+                }
+              }
+            }
+          ],
+          "physical_validation": false,
+          "rejected_certificates": 0,
+          "incomplete_checks": 0
+        }
+      },
+      "barriers": [
+        {
+          "lam": 4,
+          "task": {
+            "kind": "nonnegative",
+            "n": 1,
+            "box": [
+              [
+                "1/2",
+                "63/64"
+              ]
+            ],
+            "polynomial": [
+              [
+                "3697/33800",
+                [
+                  2
+                ]
+              ],
+              [
+                "-3/104",
+                [
+                  1
+                ]
+              ],
+              [
+                "-1181/4096",
+                [
+                  0
+                ]
+              ]
+            ]
+          },
+          "candidate": {
+            "task_sha256": "34e13dfa1fb6e7a6e5f05066a7519926f7eb8aef746a7a51545369c7f48d2916",
+            "status": "CERTIFIED_COUNTEREXAMPLE",
+            "proof": {
+              "op": "witness",
+              "point": [
+                "1/2"
+              ]
+            }
+          },
+          "nemesis": "WITNESS_CANDIDATE",
+          "visits": 1,
+          "receipt": {
+            "nhc_version": "0.2.0",
+            "engine": "reasoning",
+            "task_sha256": "34e13dfa1fb6e7a6e5f05066a7519926f7eb8aef746a7a51545369c7f48d2916",
+            "status": "PASS",
+            "reason": "SCOPED_CERTIFICATES_VERIFIED",
+            "verified_claims": [
+              {
+                "claim": "CERTIFIED_COUNTEREXAMPLE",
+                "scope": "Polynomial on the specified rational box only.",
+                "candidate_sha256": "e24377ccb9984f4a2bc50af6700a93f1003d24dd32e5792de71596c2a269ab6d",
+                "certificate_sha256": "e24377ccb9984f4a2bc50af6700a93f1003d24dd32e5792de71596c2a269ab6d",
+                "verifier": "reasoning",
+                "certificate": {
+                  "task_sha256": "34e13dfa1fb6e7a6e5f05066a7519926f7eb8aef746a7a51545369c7f48d2916",
+                  "status": "CERTIFIED_COUNTEREXAMPLE",
+                  "proof": {
+                    "op": "witness",
+                    "point": [
+                      "1/2"
+                    ]
+                  }
+                }
+              }
+            ],
+            "physical_validation": false,
+            "rejected_certificates": 0,
+            "incomplete_checks": 0
+          }
+        },
+        {
+          "lam": 64,
+          "task": {
+            "kind": "nonnegative",
+            "n": 1,
+            "box": [
+              [
+                "1/2",
+                "63/64"
+              ]
+            ],
+            "polynomial": [
+              [
+                "130447/33800",
+                [
+                  2
+                ]
+              ],
+              [
+                "-783/104",
+                [
+                  1
+                ]
+              ],
+              [
+                "14179/4096",
+                [
+                  0
+                ]
+              ]
+            ]
+          },
+          "candidate": {
+            "task_sha256": "dfe20e2e795e48898dcf032e4af0e32fb0e6030b9641872259a55ffd9fb72284",
+            "status": "CERTIFIED_COUNTEREXAMPLE",
+            "proof": {
+              "op": "witness",
+              "point": [
+                "63/64"
+              ]
+            }
+          },
+          "nemesis": "WITNESS_CANDIDATE",
+          "visits": 2,
+          "receipt": {
+            "nhc_version": "0.2.0",
+            "engine": "reasoning",
+            "task_sha256": "dfe20e2e795e48898dcf032e4af0e32fb0e6030b9641872259a55ffd9fb72284",
+            "status": "PASS",
+            "reason": "SCOPED_CERTIFICATES_VERIFIED",
+            "verified_claims": [
+              {
+                "claim": "CERTIFIED_COUNTEREXAMPLE",
+                "scope": "Polynomial on the specified rational box only.",
+                "candidate_sha256": "a63a48b61dab84a59eecc882859df4e4b0e5b5f30c1993a12c3c4d14e69d92d9",
+                "certificate_sha256": "a63a48b61dab84a59eecc882859df4e4b0e5b5f30c1993a12c3c4d14e69d92d9",
+                "verifier": "reasoning",
+                "certificate": {
+                  "task_sha256": "dfe20e2e795e48898dcf032e4af0e32fb0e6030b9641872259a55ffd9fb72284",
+                  "status": "CERTIFIED_COUNTEREXAMPLE",
+                  "proof": {
+                    "op": "witness",
+                    "point": [
+                      "63/64"
+                    ]
+                  }
+                }
+              }
+            ],
+            "physical_validation": false,
+            "rejected_certificates": 0,
+            "incomplete_checks": 0
+          }
+        },
+        {
+          "lam": 1024,
+          "task": {
+            "kind": "nonnegative",
+            "n": 1,
+            "box": [
+              [
+                "1/2",
+                "63/64"
+              ]
+            ],
+            "polynomial": [
+              [
+                "2158447/33800",
+                [
+                  2
+                ]
+              ],
+              [
+                "-13263/104",
+                [
+                  1
+                ]
+              ],
+              [
+                "259939/4096",
+                [
+                  0
+                ]
+              ]
+            ]
+          },
+          "candidate": {
+            "task_sha256": "38ba2a6277a7b783d0a8d61f0a7ea9c4273026ccbedcfe1a17d81e9ecbac52aa",
+            "status": "CERTIFIED_COUNTEREXAMPLE",
+            "proof": {
+              "op": "witness",
+              "point": [
+                "63/64"
+              ]
+            }
+          },
+          "nemesis": "WITNESS_CANDIDATE",
+          "visits": 2,
+          "receipt": {
+            "nhc_version": "0.2.0",
+            "engine": "reasoning",
+            "task_sha256": "38ba2a6277a7b783d0a8d61f0a7ea9c4273026ccbedcfe1a17d81e9ecbac52aa",
+            "status": "PASS",
+            "reason": "SCOPED_CERTIFICATES_VERIFIED",
+            "verified_claims": [
+              {
+                "claim": "CERTIFIED_COUNTEREXAMPLE",
+                "scope": "Polynomial on the specified rational box only.",
+                "candidate_sha256": "8e6b987d58e030e39f87026a21947f0805ed88df304b4a22cb0b91f44c8f4e01",
+                "certificate_sha256": "8e6b987d58e030e39f87026a21947f0805ed88df304b4a22cb0b91f44c8f4e01",
+                "verifier": "reasoning",
+                "certificate": {
+                  "task_sha256": "38ba2a6277a7b783d0a8d61f0a7ea9c4273026ccbedcfe1a17d81e9ecbac52aa",
+                  "status": "CERTIFIED_COUNTEREXAMPLE",
+                  "proof": {
+                    "op": "witness",
+                    "point": [
+                      "63/64"
+                    ]
+                  }
+                }
+              }
+            ],
+            "physical_validation": false,
+            "rejected_certificates": 0,
+            "incomplete_checks": 0
+          }
+        }
+      ]
+    },
+    {
+      "d": "1/8",
+      "coefficients": {
+        "E": "161/256",
+        "Z": "193/256",
+        "P": "1/4",
+        "X": "257/128",
+        "A": "165/512",
+        "B": "-5/2",
+        "C": "385/64"
+      },
+      "at_balance": {
+        "nu": "32/257",
+        "Z": "193/256",
+        "Y": "0",
+        "Ydot": "3525285/33817088",
+        "H": "0",
+        "G": "57758269440/474830025793",
+        "Htau": "57758269440/474830025793"
+      },
+      "Ydot_lower": "3525285/67634176",
+      "positive": {
+        "task": {
+          "kind": "nonnegative",
+          "n": 1,
+          "box": [
+            [
+              "0",
+              "1"
+            ]
+          ],
+          "polynomial": [
+            [
+              "6160/66049",
+              [
+                2
+              ]
+            ],
+            [
+              "-80/257",
+              [
+                1
+              ]
+            ],
+            [
+              "18270885/67634176",
+              [
+                0
+              ]
+            ]
+          ]
+        },
+        "candidate": {
+          "task_sha256": "65ee04f204bf2738e390b1d0e3aae113cbad5b8c6eb72ddb5dc5e485d9e6013e",
+          "status": "CERTIFIED_NONNEGATIVE",
+          "proof": {
+            "op": "bernstein"
+          },
+          "work": 1
+        },
+        "nemesis": "BUDGET_EXHAUSTED",
+        "visits": 64,
+        "receipt": {
+          "nhc_version": "0.2.0",
+          "engine": "reasoning",
+          "task_sha256": "65ee04f204bf2738e390b1d0e3aae113cbad5b8c6eb72ddb5dc5e485d9e6013e",
+          "status": "PASS",
+          "reason": "SCOPED_CERTIFICATES_VERIFIED",
+          "verified_claims": [
+            {
+              "claim": "CERTIFIED_NONNEGATIVE",
+              "scope": "Polynomial on the specified rational box only.",
+              "candidate_sha256": "e3ca305a405970017855a4cef68624410c8f858f2c6be930688996b5155d52d9",
+              "certificate_sha256": "11e02e9cde01c057366f5a38e7952f67604d0a506812d6d0ba9bd4bf7a96da7b",
+              "verifier": "reasoning",
+              "certificate": {
+                "task_sha256": "65ee04f204bf2738e390b1d0e3aae113cbad5b8c6eb72ddb5dc5e485d9e6013e",
+                "status": "CERTIFIED_NONNEGATIVE",
+                "proof": {
+                  "op": "bernstein"
+                }
+              }
+            }
+          ],
+          "physical_validation": false,
+          "rejected_certificates": 0,
+          "incomplete_checks": 0
+        }
+      },
+      "barriers": [
+        {
+          "lam": 4,
+          "task": {
+            "kind": "nonnegative",
+            "n": 1,
+            "box": [
+              [
+                "1/2",
+                "63/64"
+              ]
+            ],
+            "polynomial": [
+              [
+                "57793/528392",
+                [
+                  2
+                ]
+              ],
+              [
+                "-63/2056",
+                [
+                  1
+                ]
+              ],
+              [
+                "-15461/65536",
+                [
+                  0
+                ]
+              ]
+            ]
+          },
+          "candidate": {
+            "task_sha256": "af444e63195829fe5bd5149271b0526ef0268c449173fcb31aca99844826d71b",
+            "status": "CERTIFIED_COUNTEREXAMPLE",
+            "proof": {
+              "op": "witness",
+              "point": [
+                "1/2"
+              ]
+            }
+          },
+          "nemesis": "WITNESS_CANDIDATE",
+          "visits": 1,
+          "receipt": {
+            "nhc_version": "0.2.0",
+            "engine": "reasoning",
+            "task_sha256": "af444e63195829fe5bd5149271b0526ef0268c449173fcb31aca99844826d71b",
+            "status": "PASS",
+            "reason": "SCOPED_CERTIFICATES_VERIFIED",
+            "verified_claims": [
+              {
+                "claim": "CERTIFIED_COUNTEREXAMPLE",
+                "scope": "Polynomial on the specified rational box only.",
+                "candidate_sha256": "8f35eca8df78c106abf67496f27e913d355830d373484a69b89fe85950477f07",
+                "certificate_sha256": "8f35eca8df78c106abf67496f27e913d355830d373484a69b89fe85950477f07",
+                "verifier": "reasoning",
+                "certificate": {
+                  "task_sha256": "af444e63195829fe5bd5149271b0526ef0268c449173fcb31aca99844826d71b",
+                  "status": "CERTIFIED_COUNTEREXAMPLE",
+                  "proof": {
+                    "op": "witness",
+                    "point": [
+                      "1/2"
+                    ]
+                  }
+                }
+              }
+            ],
+            "physical_validation": false,
+            "rejected_certificates": 0,
+            "incomplete_checks": 0
+          }
+        },
+        {
+          "lam": 64,
+          "task": {
+            "kind": "nonnegative",
+            "n": 1,
+            "box": [
+              [
+                "1/2",
+                "63/64"
+              ]
+            ],
+            "polynomial": [
+              [
+                "2039263/528392",
+                [
+                  2
+                ]
+              ],
+              [
+                "-15483/2056",
+                [
+                  1
+                ]
+              ],
+              [
+                "230299/65536",
+                [
+                  0
+                ]
+              ]
+            ]
+          },
+          "candidate": {
+            "task_sha256": "6765583ff65a6134c20ca3d61ebed6de1adc25d1ec45ebc9c3a2b7d7248e3d10",
+            "status": "CERTIFIED_COUNTEREXAMPLE",
+            "proof": {
+              "op": "witness",
+              "point": [
+                "63/64"
+              ]
+            }
+          },
+          "nemesis": "WITNESS_CANDIDATE",
+          "visits": 2,
+          "receipt": {
+            "nhc_version": "0.2.0",
+            "engine": "reasoning",
+            "task_sha256": "6765583ff65a6134c20ca3d61ebed6de1adc25d1ec45ebc9c3a2b7d7248e3d10",
+            "status": "PASS",
+            "reason": "SCOPED_CERTIFICATES_VERIFIED",
+            "verified_claims": [
+              {
+                "claim": "CERTIFIED_COUNTEREXAMPLE",
+                "scope": "Polynomial on the specified rational box only.",
+                "candidate_sha256": "037b34e1b0c550d0e05a9058d872011fd92285189450e3171d76d1150df9d170",
+                "certificate_sha256": "037b34e1b0c550d0e05a9058d872011fd92285189450e3171d76d1150df9d170",
+                "verifier": "reasoning",
+                "certificate": {
+                  "task_sha256": "6765583ff65a6134c20ca3d61ebed6de1adc25d1ec45ebc9c3a2b7d7248e3d10",
+                  "status": "CERTIFIED_COUNTEREXAMPLE",
+                  "proof": {
+                    "op": "witness",
+                    "point": [
+                      "63/64"
+                    ]
+                  }
+                }
+              }
+            ],
+            "physical_validation": false,
+            "rejected_certificates": 0,
+            "incomplete_checks": 0
+          }
+        },
+        {
+          "lam": 1024,
+          "task": {
+            "kind": "nonnegative",
+            "n": 1,
+            "box": [
+              [
+                "1/2",
+                "63/64"
+              ]
+            ],
+            "polynomial": [
+              [
+                "33742783/528392",
+                [
+                  2
+                ]
+              ],
+              [
+                "-262203/2056",
+                [
+                  1
+                ]
+              ],
+              [
+                "4162459/65536",
+                [
+                  0
+                ]
+              ]
+            ]
+          },
+          "candidate": {
+            "task_sha256": "64281e9fa6a7ce59ea8c3ec99b66ef8e84b05b837c53b647eac9c192cdc35edc",
+            "status": "CERTIFIED_COUNTEREXAMPLE",
+            "proof": {
+              "op": "witness",
+              "point": [
+                "63/64"
+              ]
+            }
+          },
+          "nemesis": "WITNESS_CANDIDATE",
+          "visits": 2,
+          "receipt": {
+            "nhc_version": "0.2.0",
+            "engine": "reasoning",
+            "task_sha256": "64281e9fa6a7ce59ea8c3ec99b66ef8e84b05b837c53b647eac9c192cdc35edc",
+            "status": "PASS",
+            "reason": "SCOPED_CERTIFICATES_VERIFIED",
+            "verified_claims": [
+              {
+                "claim": "CERTIFIED_COUNTEREXAMPLE",
+                "scope": "Polynomial on the specified rational box only.",
+                "candidate_sha256": "195216e6a8b6dc3aa9b668096df23956e95e5e6d81b0d8c3238249a872680266",
+                "certificate_sha256": "195216e6a8b6dc3aa9b668096df23956e95e5e6d81b0d8c3238249a872680266",
+                "verifier": "reasoning",
+                "certificate": {
+                  "task_sha256": "64281e9fa6a7ce59ea8c3ec99b66ef8e84b05b837c53b647eac9c192cdc35edc",
+                  "status": "CERTIFIED_COUNTEREXAMPLE",
+                  "proof": {
+                    "op": "witness",
+                    "point": [
+                      "63/64"
+                    ]
+                  }
+                }
+              }
+            ],
+            "physical_validation": false,
+            "rejected_certificates": 0,
+            "incomplete_checks": 0
+          }
+        }
+      ]
+    }
+  ],
+  "catalog": [
+    {
+      "d": "1",
+      "fraction": "1",
+      "nu": "1/10",
+      "Z": "1",
+      "Y": "0",
+      "Ydot": "303/400",
+      "H": "0",
+      "G": "303/800",
+      "Htau": "303/800"
+    },
+    {
+      "d": "1",
+      "fraction": "1/2",
+      "nu": "1/20",
+      "Z": "1",
+      "Y": "1/8",
+      "Ydot": "83/100",
+      "H": "1/16",
+      "G": "83/200",
+      "Htau": "639/1600"
+    },
+    {
+      "d": "1",
+      "fraction": "3/4",
+      "nu": "3/40",
+      "Z": "1",
+      "Y": "1/16",
+      "Ydot": "1263/1600",
+      "H": "1/32",
+      "G": "1263/3200",
+      "Htau": "2501/6400"
+    },
+    {
+      "d": "1",
+      "fraction": "7/8",
+      "nu": "7/80",
+      "Z": "1",
+      "Y": "1/32",
+      "Ydot": "4943/6400",
+      "H": "1/64",
+      "G": "4943/12800",
+      "Htau": "9861/25600"
+    },
+    {
+      "d": "1",
+      "fraction": "15/16",
+      "nu": "3/32",
+      "Z": "1",
+      "Y": "1/64",
+      "Ydot": "783/1024",
+      "H": "1/128",
+      "G": "783/2048",
+      "Htau": "1565/4096"
+    },
+    {
+      "d": "1",
+      "fraction": "31/32",
+      "nu": "31/320",
+      "Z": "1",
+      "Y": "1/128",
+      "Ydot": "77927/102400",
+      "H": "1/256",
+      "G": "77927/204800",
+      "Htau": "155829/409600"
+    },
+    {
+      "d": "1",
+      "fraction": "63/64",
+      "nu": "63/640",
+      "Z": "1",
+      "Y": "1/256",
+      "Ydot": "310983/409600",
+      "H": "1/512",
+      "G": "310983/819200",
+      "Htau": "621941/1638400"
+    },
+    {
+      "d": "1",
+      "fraction": "9/8",
+      "nu": "9/80",
+      "Z": "1",
+      "Y": "-1/32",
+      "Ydot": "4767/6400",
+      "H": "-1/64",
+      "G": "4767/12800",
+      "Htau": "9509/25600"
+    },
+    {
+      "d": "1/2",
+      "fraction": "1",
+      "nu": "2/17",
+      "Z": "13/16",
+      "Y": "0",
+      "Ydot": "2415/9248",
+      "H": "0",
+      "G": "154560/634933",
+      "Htau": "154560/634933"
+    },
+    {
+      "d": "1/2",
+      "fraction": "1/2",
+      "nu": "1/17",
+      "Z": "13/16",
+      "Y": "1/8",
+      "Ydot": "3175/9248",
+      "H": "16/169",
+      "G": "203200/634933",
+      "Htau": "2345664/8254129"
+    },
+    {
+      "d": "1/2",
+      "fraction": "3/4",
+      "nu": "3/34",
+      "Z": "13/16",
+      "Y": "1/16",
+      "Ydot": "2745/9248",
+      "H": "8/169",
+      "G": "175680/634933",
+      "Htau": "2209856/8254129"
+    },
+    {
+      "d": "1/2",
+      "fraction": "7/8",
+      "nu": "7/68",
+      "Z": "13/16",
+      "Y": "1/32",
+      "Ydot": "5135/18496",
+      "H": "4/169",
+      "G": "12640/48841",
+      "Htau": "2117664/8254129"
+    },
+    {
+      "d": "1/2",
+      "fraction": "15/16",
+      "nu": "15/136",
+      "Z": "13/16",
+      "Y": "1/64",
+      "Ydot": "19905/73984",
+      "H": "2/169",
+      "G": "159240/634933",
+      "Htau": "2065496/8254129"
+    },
+    {
+      "d": "1/2",
+      "fraction": "31/32",
+      "nu": "31/272",
+      "Z": "13/16",
+      "Y": "1/128",
+      "Ydot": "78425/295936",
+      "H": "1/169",
+      "G": "156850/634933",
+      "Htau": "2037894/8254129"
+    },
+    {
+      "d": "1/2",
+      "fraction": "63/64",
+      "nu": "63/544",
+      "Z": "13/16",
+      "Y": "1/256",
+      "Ydot": "311385/1183744",
+      "H": "1/338",
+      "G": "311385/1269866",
+      "Htau": "4047427/16508258"
+    },
+    {
+      "d": "1/2",
+      "fraction": "9/8",
+      "nu": "9/68",
+      "Z": "13/16",
+      "Y": "-1/32",
+      "Ydot": "4575/18496",
+      "H": "-4/169",
+      "G": "146400/634933",
+      "Htau": "1884704/8254129"
+    },
+    {
+      "d": "1/4",
+      "fraction": "1",
+      "nu": "8/65",
+      "Z": "49/64",
+      "Y": "0",
+      "Ydot": "73389/540800",
+      "H": "0",
+      "G": "75150336/497067025",
+      "Htau": "75150336/497067025"
+    },
+    {
+      "d": "1/4",
+      "fraction": "1/2",
+      "nu": "4/65",
+      "Z": "49/64",
+      "Y": "1/8",
+      "Ydot": "119341/540800",
+      "H": "256/2401",
+      "G": "122205184/497067025",
+      "Htau": "4880495616/24356284225"
+    },
+    {
+      "d": "1/4",
+      "fraction": "3/4",
+      "nu": "6/65",
+      "Z": "49/64",
+      "Y": "1/16",
+      "Ydot": "93261/540800",
+      "H": "128/2401",
+      "G": "13642752/71009575",
+      "Htau": "4402574336/24356284225"
+    },
+    {
+      "d": "1/4",
+      "fraction": "7/8",
+      "nu": "7/65",
+      "Z": "49/64",
+      "Y": "1/32",
+      "Ydot": "82549/540800",
+      "H": "64/2401",
+      "G": "84530176/497067025",
+      "Htau": "4072756224/24356284225"
+    },
+    {
+      "d": "1/4",
+      "fraction": "15/16",
+      "nu": "3/26",
+      "Z": "49/64",
+      "Y": "1/64",
+      "Ydot": "3111/21632",
+      "H": "32/2401",
+      "G": "3185664/19882681",
+      "Htau": "155405312/974251369"
+    },
+    {
+      "d": "1/4",
+      "fraction": "31/32",
+      "nu": "31/260",
+      "Z": "49/64",
+      "Y": "1/128",
+      "Ydot": "151067/1081600",
+      "H": "16/2401",
+      "G": "1578496/10144225",
+      "Htau": "3785642496/24356284225"
+    },
+    {
+      "d": "1/4",
+      "fraction": "63/64",
+      "nu": "63/520",
+      "Z": "49/64",
+      "Y": "1/256",
+      "Ydot": "595593/4326400",
+      "H": "8/2401",
+      "G": "76235904/497067025",
+      "Htau": "3734477696/24356284225"
+    },
+    {
+      "d": "1/4",
+      "fraction": "9/8",
+      "nu": "9/65",
+      "Z": "49/64",
+      "Y": "-1/32",
+      "Ydot": "65781/540800",
+      "H": "-64/2401",
+      "G": "67359744/497067025",
+      "Htau": "3231405056/24356284225"
+    },
+    {
+      "d": "1/8",
+      "fraction": "1",
+      "nu": "32/257",
+      "Z": "193/256",
+      "Y": "0",
+      "Ydot": "3525285/33817088",
+      "H": "0",
+      "G": "57758269440/474830025793",
+      "Htau": "57758269440/474830025793"
+    },
+    {
+      "d": "1/8",
+      "fraction": "1/2",
+      "nu": "16/257",
+      "Z": "193/256",
+      "Y": "1/8",
+      "Ydot": "6423205/33817088",
+      "H": "4096/37249",
+      "G": "105237790720/474830025793",
+      "Htau": "15878420250624/91642194978049"
+    },
+    {
+      "d": "1/8",
+      "fraction": "3/4",
+      "nu": "24/257",
+      "Z": "193/256",
+      "Y": "1/16",
+      "Ydot": "4777125/33817088",
+      "H": "2048/37249",
+      "G": "78268416000/474830025793",
+      "Htau": "13997685948416/91642194978049"
+    },
+    {
+      "d": "1/8",
+      "fraction": "7/8",
+      "nu": "28/257",
+      "Z": "193/256",
+      "Y": "1/32",
+      "Ydot": "4101925/33817088",
+      "H": "1024/37249",
+      "G": "67205939200/474830025793",
+      "Htau": "12693716680704/91642194978049"
+    },
+    {
+      "d": "1/8",
+      "fraction": "15/16",
+      "nu": "30/257",
+      "Z": "193/256",
+      "Y": "1/64",
+      "Ydot": "3801285/33817088",
+      "H": "512/37249",
+      "G": "62280253440/474830025793",
+      "Htau": "11950831517696/91642194978049"
+    },
+    {
+      "d": "1/8",
+      "fraction": "31/32",
+      "nu": "31/257",
+      "Z": "193/256",
+      "Y": "1/128",
+      "Ydot": "3660205/33817088",
+      "H": "256/37249",
+      "G": "59968798720/474830025793",
+      "Htau": "11556663803904/91642194978049"
+    },
+    {
+      "d": "1/8",
+      "fraction": "63/64",
+      "nu": "63/514",
+      "Z": "193/256",
+      "Y": "1/256",
+      "Ydot": "3591975/33817088",
+      "H": "128/37249",
+      "G": "58850918400/474830025793",
+      "Htau": "11353898663936/91642194978049"
+    },
+    {
+      "d": "1/8",
+      "fraction": "9/8",
+      "nu": "36/257",
+      "Z": "193/256",
+      "Y": "-1/32",
+      "Ydot": "3047205/33817088",
+      "H": "-1024/37249",
+      "G": "49925406720/474830025793",
+      "Htau": "9358573912064/91642194978049"
+    }
+  ],
+  "scope": "Exact T3 initial derivatives and rational polynomial intervals only"
+}

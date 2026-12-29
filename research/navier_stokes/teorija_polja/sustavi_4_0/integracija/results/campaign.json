@@ -1,0 +1,279 @@
+{
+  "job_state": "COMPLETED",
+  "verdict": "RESEARCH_ONLY",
+  "claims": [],
+  "proof_memory": false,
+  "regularity_R3": "UNKNOWN",
+  "regularity_all_data": "OPEN",
+  "scope": "unforced incompressible periodic T3",
+  "profile": "full",
+  "native_core": "FINITE_CNF_VERIFIED",
+  "nhc": "POLYNOMIAL_ONLY",
+  "orch25": null,
+  "directory": "/workspace/scratch/campaign/ns-research/50725f5c8e694d1eb28989bb0de33b00",
+  "engine_sha256": "6ce14cbf1272e7c552a3729b5d16e58eba5ce2c0dac81aadfa6b9f120e5bec6b",
+  "config_sha256": "073115aa06e1959eb5e77b7e4826fcea7a82ed02e12df3dc32040d9f158b8b3d",
+  "operation": "NEW",
+  "campaign": "/workspace/scratch/campaign/ns-research/50725f5c8e694d1eb28989bb0de33b00/campaign",
+  "summary": {
+    "results_sha256": "a6a48efa0f1039457e4bc762f461bdb91784b3348d91e4df2f1abe84c9d3c465",
+    "manifest_sha256": "a2f689bc9a071bde3c571676afc4e6348694be84ab7213a7505327101bda9b8f",
+    "finite": [
+      {
+        "name": "lambda_4",
+        "status": "SAT",
+        "certificate": "MODEL"
+      },
+      {
+        "name": "lambda_64",
+        "status": "SAT",
+        "certificate": "MODEL"
+      },
+      {
+        "name": "lambda_1024",
+        "status": "SAT",
+        "certificate": "MODEL"
+      },
+      {
+        "name": "lambda_ceiling",
+        "status": "UNSAT",
+        "certificate": "DRUP"
+      },
+      {
+        "name": "balance",
+        "status": "SAT",
+        "certificate": "MODEL"
+      },
+      {
+        "name": "sampled",
+        "status": "SAT",
+        "certificate": "MODEL"
+      }
+    ],
+    "trajectories": 9,
+    "refine": [
+      "stress_0",
+      "stress_0_space"
+    ],
+    "capture_samples": 81,
+    "capture_hits": 45,
+    "nemesis_physics_first": {
+      "policy": {
+        "schema": "DRNAS_NEMESIS_PHYSICS_FIRST_V1",
+        "categories": [
+          "ALGEBARSKI PROTUPRIMJER",
+          "PROTUPRIMJER ANALITIČKOJ LEMI",
+          "DINAMIČKI OSTVARIV NS PROTUPRIMJER",
+          "KANDIDAT SINGULARNOSTI"
+        ],
+        "scope": "unforced incompressible periodic T3, dealiased Fourier Galerkin",
+        "trajectory": "one velocity field; independent FFT and same-field physics replay",
+        "required": [
+          "incompressibility",
+          "energy",
+          "vorticity",
+          "pressure",
+          "viscous dissipation",
+          "signed captured U budget"
+        ],
+        "refinement": [
+          "spatial_at_fixed_dt",
+          "temporal_at_fixed_grid"
+        ],
+        "max_relative_error": 1e-08,
+        "initial_match_tolerance": 1e-10,
+        "witness_margin": 1e-07,
+        "refinement_relative_tolerance": 0.05,
+        "proof_promotion": false,
+        "R3": "UNKNOWN",
+        "K_YOYO_signed_residual": "NOT_EVALUATED",
+        "forcing": "NONE",
+        "dimension": 3,
+        "projection": "Galerkin; continuum not certified",
+        "legacy": "old receipts retain their original scope; absent evidence never earns a dynamic label"
+      },
+      "algebraic": [
+        {
+          "kind": "ALGEBARSKI PROTUPRIMJER",
+          "name": "lambda_4",
+          "scope": "FINITE_CATALOG_ONLY"
+        },
+        {
+          "kind": "ALGEBARSKI PROTUPRIMJER",
+          "name": "lambda_64",
+          "scope": "FINITE_CATALOG_ONLY"
+        },
+        {
+          "kind": "ALGEBARSKI PROTUPRIMJER",
+          "name": "lambda_1024",
+          "scope": "FINITE_CATALOG_ONLY"
+        }
+      ],
+      "analytic": [
+        {
+          "kind": "PROTUPRIMJER ANALITIČKOJ LEMI",
+          "d": "1",
+          "lambda_": 4,
+          "scope": "exact T3 initial derivative, pointwise barrier only"
+        },
+        {
+          "kind": "PROTUPRIMJER ANALITIČKOJ LEMI",
+          "d": "1",
+          "lambda_": 64,
+          "scope": "exact T3 initial derivative, pointwise barrier only"
+        },
+        {
+          "kind": "PROTUPRIMJER ANALITIČKOJ LEMI",
+          "d": "1",
+          "lambda_": 1024,
+          "scope": "exact T3 initial derivative, pointwise barrier only"
+        },
+        {
+          "kind": "PROTUPRIMJER ANALITIČKOJ LEMI",
+          "d": "1/2",
+          "lambda_": 4,
+          "scope": "exact T3 initial derivative, pointwise barrier only"
+        },
+        {
+          "kind": "PROTUPRIMJER ANALITIČKOJ LEMI",
+          "d": "1/2",
+          "lambda_": 64,
+          "scope": "exact T3 initial derivative, pointwise barrier only"
+        },
+        {
+          "kind": "PROTUPRIMJER ANALITIČKOJ LEMI",
+          "d": "1/2",
+          "lambda_": 1024,
+          "scope": "exact T3 initial derivative, pointwise barrier only"
+        },
+        {
+          "kind": "PROTUPRIMJER ANALITIČKOJ LEMI",
+          "d": "1/4",
+          "lambda_": 4,
+          "scope": "exact T3 initial derivative, pointwise barrier only"
+        },
+        {
+          "kind": "PROTUPRIMJER ANALITIČKOJ LEMI",
+          "d": "1/4",
+          "lambda_": 64,
+          "scope": "exact T3 initial derivative, pointwise barrier only"
+        },
+        {
+          "kind": "PROTUPRIMJER ANALITIČKOJ LEMI",
+          "d": "1/4",
+          "lambda_": 1024,
+          "scope": "exact T3 initial derivative, pointwise barrier only"
+        },
+        {
+          "kind": "PROTUPRIMJER ANALITIČKOJ LEMI",
+          "d": "1/8",
+          "lambda_": 4,
+          "scope": "exact T3 initial derivative, pointwise barrier only"
+        },
+        {
+          "kind": "PROTUPRIMJER ANALITIČKOJ LEMI",
+          "d": "1/8",
+          "lambda_": 64,
+          "scope": "exact T3 initial derivative, pointwise barrier only"
+        },
+        {
+          "kind": "PROTUPRIMJER ANALITIČKOJ LEMI",
+          "d": "1/8",
+          "lambda_": 1024,
+          "scope": "exact T3 initial derivative, pointwise barrier only"
+        },
+        {
+          "kind": "PROTUPRIMJER ANALITIČKOJ LEMI",
+          "name": "balance",
+          "scope": "exact T3 initial derivative: H=0,Hdot>0 excludes invariant nonpositive H"
+        }
+      ],
+      "dynamic": [],
+      "unresolved": [
+        {
+          "case": "coarse",
+          "status": "UNRESOLVED_OR_NO_REPLICATED_VIOLATION",
+          "required": [
+            "time",
+            "space",
+            "same-field",
+            "observed violation"
+          ]
+        },
+        {
+          "case": "stress_0",
+          "status": "UNRESOLVED_OR_NO_REPLICATED_VIOLATION",
+          "required": [
+            "time",
+            "space",
+            "same-field",
+            "observed violation"
+          ]
+        },
+        {
+          "case": "stress_1",
+          "status": "UNRESOLVED_OR_NO_REPLICATED_VIOLATION",
+          "required": [
+            "time",
+            "space",
+            "same-field",
+            "observed violation"
+          ]
+        }
+      ],
+      "singularity": {
+        "kind": "KANDIDAT SINGULARNOSTI",
+        "status": "NOT_CERTIFIED",
+        "proof": false
+      },
+      "scope": "RESEARCH_ONLY",
+      "proof": false
+    },
+    "arcs": [
+      {
+        "spec": {
+          "amp": "1/32",
+          "nu": "1/10",
+          "d": "1",
+          "h": "3/2",
+          "order": 3
+        },
+        "status": "RESIDUAL_ENTRY"
+      },
+      {
+        "spec": {
+          "amp": "1",
+          "nu": "1/10",
+          "d": "1",
+          "h": "1/100",
+          "order": 1
+        },
+        "status": "UNKNOWN"
+      },
+      {
+        "spec": {
+          "amp": "9/256",
+          "nu": "1/10",
+          "d": "1",
+          "h": "3",
+          "order": 3,
+          "weighted": true
+        },
+        "status": "RESIDUAL_ENTRY"
+      },
+      {
+        "spec": {
+          "amp": "37/1024",
+          "nu": "1/10",
+          "d": "1",
+          "h": "15/4",
+          "order": 3,
+          "weighted": true
+        },
+        "status": "RESIDUAL_ENTRY"
+      }
+    ]
+  },
+  "memory": "/workspace/scratch/campaign/ns-research/memory-physics-first.json",
+  "elapsed_seconds": 403.42455800899995
+}

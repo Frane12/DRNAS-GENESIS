@@ -1,0 +1,1084 @@
+{
+  "nemesis_physics_first": {
+    "policy": {
+      "schema": "DRNAS_NEMESIS_PHYSICS_FIRST_V1",
+      "categories": [
+        "ALGEBARSKI PROTUPRIMJER",
+        "PROTUPRIMJER ANALITIČKOJ LEMI",
+        "DINAMIČKI OSTVARIV NS PROTUPRIMJER",
+        "KANDIDAT SINGULARNOSTI"
+      ],
+      "scope": "unforced incompressible periodic T3, dealiased Fourier Galerkin",
+      "trajectory": "one velocity field; independent FFT and same-field physics replay",
+      "required": [
+        "incompressibility",
+        "energy",
+        "vorticity",
+        "pressure",
+        "viscous dissipation",
+        "signed captured U budget"
+      ],
+      "refinement": [
+        "spatial_at_fixed_dt",
+        "temporal_at_fixed_grid"
+      ],
+      "max_relative_error": 1e-08,
+      "initial_match_tolerance": 1e-10,
+      "witness_margin": 1e-07,
+      "refinement_relative_tolerance": 0.05,
+      "proof_promotion": false,
+      "R3": "UNKNOWN",
+      "K_YOYO_signed_residual": "NOT_EVALUATED",
+      "forcing": "NONE",
+      "dimension": 3,
+      "projection": "Galerkin; continuum not certified",
+      "legacy": "old receipts retain their original scope; absent evidence never earns a dynamic label"
+    },
+    "algebraic": [
+      {
+        "kind": "ALGEBARSKI PROTUPRIMJER",
+        "name": "lambda_4",
+        "scope": "FINITE_CATALOG_ONLY"
+      },
+      {
+        "kind": "ALGEBARSKI PROTUPRIMJER",
+        "name": "lambda_64",
+        "scope": "FINITE_CATALOG_ONLY"
+      },
+      {
+        "kind": "ALGEBARSKI PROTUPRIMJER",
+        "name": "lambda_1024",
+        "scope": "FINITE_CATALOG_ONLY"
+      }
+    ],
+    "analytic": [
+      {
+        "kind": "PROTUPRIMJER ANALITIČKOJ LEMI",
+        "d": "1",
+        "lambda_": 4,
+        "scope": "exact T3 initial derivative, pointwise barrier only"
+      },
+      {
+        "kind": "PROTUPRIMJER ANALITIČKOJ LEMI",
+        "d": "1",
+        "lambda_": 64,
+        "scope": "exact T3 initial derivative, pointwise barrier only"
+      },
+      {
+        "kind": "PROTUPRIMJER ANALITIČKOJ LEMI",
+        "d": "1",
+        "lambda_": 1024,
+        "scope": "exact T3 initial derivative, pointwise barrier only"
+      },
+      {
+        "kind": "PROTUPRIMJER ANALITIČKOJ LEMI",
+        "d": "1/2",
+        "lambda_": 4,
+        "scope": "exact T3 initial derivative, pointwise barrier only"
+      },
+      {
+        "kind": "PROTUPRIMJER ANALITIČKOJ LEMI",
+        "d": "1/2",
+        "lambda_": 64,
+        "scope": "exact T3 initial derivative, pointwise barrier only"
+      },
+      {
+        "kind": "PROTUPRIMJER ANALITIČKOJ LEMI",
+        "d": "1/2",
+        "lambda_": 1024,
+        "scope": "exact T3 initial derivative, pointwise barrier only"
+      },
+      {
+        "kind": "PROTUPRIMJER ANALITIČKOJ LEMI",
+        "d": "1/4",
+        "lambda_": 4,
+        "scope": "exact T3 initial derivative, pointwise barrier only"
+      },
+      {
+        "kind": "PROTUPRIMJER ANALITIČKOJ LEMI",
+        "d": "1/4",
+        "lambda_": 64,
+        "scope": "exact T3 initial derivative, pointwise barrier only"
+      },
+      {
+        "kind": "PROTUPRIMJER ANALITIČKOJ LEMI",
+        "d": "1/4",
+        "lambda_": 1024,
+        "scope": "exact T3 initial derivative, pointwise barrier only"
+      },
+      {
+        "kind": "PROTUPRIMJER ANALITIČKOJ LEMI",
+        "d": "1/8",
+        "lambda_": 4,
+        "scope": "exact T3 initial derivative, pointwise barrier only"
+      },
+      {
+        "kind": "PROTUPRIMJER ANALITIČKOJ LEMI",
+        "d": "1/8",
+        "lambda_": 64,
+        "scope": "exact T3 initial derivative, pointwise barrier only"
+      },
+      {
+        "kind": "PROTUPRIMJER ANALITIČKOJ LEMI",
+        "d": "1/8",
+        "lambda_": 1024,
+        "scope": "exact T3 initial derivative, pointwise barrier only"
+      },
+      {
+        "kind": "PROTUPRIMJER ANALITIČKOJ LEMI",
+        "name": "balance",
+        "scope": "exact T3 initial derivative: H=0,Hdot>0 excludes invariant nonpositive H"
+      }
+    ],
+    "dynamic": [],
+    "unresolved": [
+      {
+        "case": "coarse",
+        "status": "UNRESOLVED_OR_NO_REPLICATED_VIOLATION",
+        "required": [
+          "time",
+          "space",
+          "same-field",
+          "observed violation"
+        ]
+      },
+      {
+        "case": "stress_0",
+        "status": "UNRESOLVED_OR_NO_REPLICATED_VIOLATION",
+        "required": [
+          "time",
+          "space",
+          "same-field",
+          "observed violation"
+        ]
+      },
+      {
+        "case": "stress_1",
+        "status": "UNRESOLVED_OR_NO_REPLICATED_VIOLATION",
+        "required": [
+          "time",
+          "space",
+          "same-field",
+          "observed violation"
+        ]
+      }
+    ],
+    "singularity": {
+      "kind": "KANDIDAT SINGULARNOSTI",
+      "status": "NOT_CERTIFIED",
+      "proof": false
+    },
+    "scope": "RESEARCH_ONLY",
+    "proof": false
+  },
+  "regularity_all_data": "OPEN",
+  "scope": "unforced incompressible periodic T3",
+  "jet": {
+    "d": "1",
+    "fraction": "1",
+    "nu": "1/10",
+    "Z": "1",
+    "Y": "0",
+    "Ydot": "303/400",
+    "H": "0",
+    "G": "303/800",
+    "Htau": "303/800"
+  },
+  "queries": [
+    {
+      "name": "lambda_4",
+      "meaning": "H>0 and G>4 H^2 in exact catalog",
+      "scope": "FINITE_CATALOG_ONLY",
+      "rows": 32,
+      "selected": 4,
+      "core": {
+        "status": "SAT",
+        "certificate": "MODEL"
+      },
+      "cnf_sha256": "57828bb3aac2b47b9b314fdb757f455810ed75a55efcbae3de368ae7078a6ce2",
+      "cert_sha256": "fb479c6c73621a822ecb45bf3d82bda42dc109fc0fad14bc2005b0e27d025daa",
+      "local_BDD_counts": [
+        24
+      ],
+      "DRNAS_SAT": "SAT_VERIFIED",
+      "indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "assignments": 32
+    },
+    {
+      "name": "lambda_64",
+      "meaning": "H>0 and G>64 H^2 in exact catalog",
+      "scope": "FINITE_CATALOG_ONLY",
+      "rows": 32,
+      "selected": 3,
+      "core": {
+        "status": "SAT",
+        "certificate": "MODEL"
+      },
+      "cnf_sha256": "9371c082b2d24cc60d0a5bef506c9d4af2dce7f231fdaadd99bd35ec5f224e17",
+      "cert_sha256": "af33db45a4e33720af2421fe977e61055c591be3f77e51e0d486cca51cf4b9a0",
+      "local_BDD_counts": [
+        24,
+        28
+      ],
+      "DRNAS_SAT": "SAT_VERIFIED",
+      "indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        10,
+        11,
+        12,
+        13,
+        14,
+        18,
+        19,
+        20,
+        21,
+        22,
+        27,
+        28,
+        29,
+        30
+      ],
+      "assignments": 32
+    },
+    {
+      "name": "lambda_1024",
+      "meaning": "H>0 and G>1024 H^2 in exact catalog",
+      "scope": "FINITE_CATALOG_ONLY",
+      "rows": 32,
+      "selected": 5,
+      "core": {
+        "status": "SAT",
+        "certificate": "MODEL"
+      },
+      "cnf_sha256": "e59d25b515a2ba1c56f8f593806c2f4ed920f864a32b0e8ebf450885c2214ecb",
+      "cert_sha256": "ea26e09b72cab53e47cfc4662021cec5722c5e4df9d20c4f5cac808ad2d8be09",
+      "local_BDD_counts": [
+        24,
+        16
+      ],
+      "DRNAS_SAT": "SAT_VERIFIED",
+      "indices": [
+        3,
+        4,
+        5,
+        6,
+        12,
+        13,
+        14,
+        21,
+        22,
+        29,
+        30
+      ],
+      "assignments": 32
+    },
+    {
+      "name": "lambda_ceiling",
+      "meaning": "H>0 and G>99515 H^2 in exact catalog",
+      "scope": "FINITE_CATALOG_ONLY",
+      "rows": 32,
+      "selected": null,
+      "core": {
+        "status": "UNSAT",
+        "certificate": "DRUP"
+      },
+      "cnf_sha256": "5237553a53a4e51fd5e4f18fa942e35a3f558241d84651fbd95cfd402b3b4f6f",
+      "cert_sha256": "04d76a7493e11eba75d4e46ea5578050bfaed7b6842ce173344e9b22c8c7ef01",
+      "local_BDD_counts": [
+        24,
+        4
+      ],
+      "DRNAS_SAT": "EXHAUSTED_NO_MODEL",
+      "indices": [],
+      "assignments": 32
+    },
+    {
+      "name": "balance",
+      "meaning": "Y=0 and Ydot>0",
+      "scope": "FINITE_CATALOG_ONLY",
+      "rows": 32,
+      "selected": 0,
+      "core": {
+        "status": "SAT",
+        "certificate": "MODEL"
+      },
+      "cnf_sha256": "e3415f1f249257689e30ecd0d986482d23cbcec6f28b904a491a7f71995825d9",
+      "cert_sha256": "5987b24bd8af7b90b7754b3c6a0f4f25d7f2812005297d8ca5b9d9405d952bbb",
+      "local_BDD_counts": [
+        4
+      ],
+      "DRNAS_SAT": "SAT_VERIFIED",
+      "indices": [
+        0,
+        8,
+        16,
+        24
+      ],
+      "assignments": 32
+    }
+  ],
+  "observed": {
+    "name": "sampled",
+    "meaning": "sampled H>0, Htau>0 and active netZ above K=2 positive, within cutoffs",
+    "scope": "FINITE_CATALOG_ONLY",
+    "rows": 81,
+    "selected": 45,
+    "core": {
+      "status": "SAT",
+      "certificate": "MODEL"
+    },
+    "cnf_sha256": "44919147807f1b360fc29d9653627bc6544872bac984b7f2b84c7114437b147f",
+    "cert_sha256": "11e967fcbba49b6680b7175b69ad9dde3422dd4e1b3db0ab985769061633d1ce",
+    "local_BDD_counts": [
+      45,
+      80
+    ],
+    "DRNAS_SAT": "SAT_VERIFIED",
+    "indices": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45
+    ],
+    "assignments": 128
+  },
+  "observed_times": [
+    0.01,
+    0.02,
+    0.03,
+    0.04,
+    0.05,
+    0.06,
+    0.07,
+    0.08,
+    0.09,
+    0.1,
+    0.11,
+    0.12,
+    0.13,
+    0.14,
+    0.15,
+    0.16,
+    0.17,
+    0.18,
+    0.19,
+    0.2,
+    0.21,
+    0.22,
+    0.23,
+    0.24,
+    0.25,
+    0.26,
+    0.27,
+    0.28,
+    0.29,
+    0.3,
+    0.31,
+    0.32,
+    0.33,
+    0.34,
+    0.35000000000000003,
+    0.36,
+    0.37,
+    0.38,
+    0.39,
+    0.4,
+    0.41000000000000003,
+    0.42,
+    0.43,
+    0.44,
+    0.45
+  ],
+  "sample_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80
+  ],
+  "comparisons": {
+    "time": {
+      "Z": 1.0145464468536147e-09,
+      "omega_max": 2.45553533062548e-09,
+      "H": 1.2513162103711117e-09,
+      "G": 4.601854813879314e-09,
+      "P": 2.4105644147454086e-09,
+      "D": 4.198438319225062e-09
+    },
+    "space": {
+      "Z": 5.286286319794442e-08,
+      "omega_max": 0.01985843150400779,
+      "H": 1.9471430061368533e-07,
+      "G": 1.0950482905724979e-06,
+      "P": 4.114186256232166e-06,
+      "D": 3.6263536869474144e-06
+    },
+    "stress_0_space": {
+      "Z": 0.8460450856478268,
+      "omega_max": 5.4889918424411945,
+      "H": 0.003296230061587968,
+      "G": 0.002486346883165416,
+      "P": 5.014469106717833,
+      "D": 5.32724815597677
+    }
+  },
+  "reports": {
+    "coarse": {
+      "case": "jet",
+      "n": 16,
+      "steps": 40,
+      "T": 0.8,
+      "nu": "1/10",
+      "E0": 0.875,
+      "Z0": 1.0,
+      "Z_end": 1.1048266221578231,
+      "Z_max_factor": 1.1048266221578231,
+      "omega_max": 2.8123820191805864,
+      "integral_omega_sample": 2.179485036542245,
+      "first_t_positive_acceleration": 0.02,
+      "last_H": 0.05341931537740798,
+      "signed_B_end": 0.06651414039509901,
+      "clock_used": 0.8357895568049911,
+      "clock_limit": 4.375,
+      "B_identity_error": 3.0657028027437916e-05,
+      "records": [],
+      "record_screen": {
+        "scope": "SAMPLED_ONLY",
+        "count": 0,
+        "max_normalized_B": null,
+        "sum_n_over_B": 0,
+        "universal_bound": "UNKNOWN"
+      },
+      "max_tail": 0.0002945423928674481,
+      "max_energy_error": 8.326672684688674e-17,
+      "max_Z_error": 1.942890293094024e-16,
+      "independent_fft_error": 8.881784197001252e-16,
+      "events": 11,
+      "warning": [],
+      "status": "SAMPLED_ONLY",
+      "physics_first": {
+        "status": "SAME_FIELD_CHECKED",
+        "receipt_sha256": "f1ee6c252a5c1a42a668e099b73dd6d8f75737691dbb43a5031a48e07a7cc35f",
+        "regularity": "UNKNOWN"
+      }
+    },
+    "half_dt": {
+      "case": "jet",
+      "n": 16,
+      "steps": 80,
+      "T": 0.8,
+      "nu": "1/10",
+      "E0": 0.875,
+      "Z0": 1.0,
+      "Z_end": 1.1048266211432767,
+      "Z_max_factor": 1.1048266211432767,
+      "omega_max": 2.8123820180254904,
+      "integral_omega_sample": 2.1795211737773497,
+      "first_t_positive_acceleration": 0.01,
+      "last_H": 0.05341931412609177,
+      "signed_B_end": 0.06649251283427049,
+      "clock_used": 0.8357895627938439,
+      "clock_limit": 4.375,
+      "B_identity_error": 7.663198294455276e-06,
+      "records": [],
+      "record_screen": {
+        "scope": "SAMPLED_ONLY",
+        "count": 0,
+        "max_normalized_B": null,
+        "sum_n_over_B": 0,
+        "universal_bound": "UNKNOWN"
+      },
+      "max_tail": 0.0002945425886536724,
+      "max_energy_error": 1.1102230246251565e-16,
+      "max_Z_error": 1.942890293094024e-16,
+      "independent_fft_error": 1.1102230246251565e-15,
+      "events": 14,
+      "warning": [],
+      "status": "SAMPLED_ONLY",
+      "physics_first": {
+        "status": "SAME_FIELD_CHECKED",
+        "receipt_sha256": "54e57307bf100cccab33ae998b202978000be6e1757f7e074dde8f1981c4a773",
+        "regularity": "UNKNOWN"
+      }
+    },
+    "fine": {
+      "case": "jet",
+      "n": 24,
+      "steps": 80,
+      "T": 0.8,
+      "nu": "1/10",
+      "E0": 0.875,
+      "Z0": 1.0,
+      "Z_end": 1.1048266740061399,
+      "Z_max_factor": 1.1048266740061399,
+      "omega_max": 2.812153717779938,
+      "integral_omega_sample": 2.179889852495542,
+      "first_t_positive_acceleration": 0.01,
+      "last_H": 0.053419508840392385,
+      "signed_B_end": 0.06649271928580072,
+      "clock_used": 0.8357895673308163,
+      "clock_limit": 4.375,
+      "B_identity_error": 7.663189567783113e-06,
+      "records": [],
+      "record_screen": {
+        "scope": "SAMPLED_ONLY",
+        "count": 0,
+        "max_normalized_B": null,
+        "sum_n_over_B": 0,
+        "universal_bound": "UNKNOWN"
+      },
+      "max_tail": 1.3291460799199765e-06,
+      "max_energy_error": 1.1102230246251565e-16,
+      "max_Z_error": 2.220446049250313e-16,
+      "independent_fft_error": 1.5543122344752192e-15,
+      "events": 9,
+      "warning": [],
+      "status": "SAMPLED_ONLY",
+      "physics_first": {
+        "status": "SAME_FIELD_CHECKED",
+        "receipt_sha256": "5379ea99570e56c842df2fd4624a3ff444acb85bd28b33ed588de10f506c0c1c",
+        "regularity": "UNKNOWN"
+      }
+    },
+    "beltrami": {
+      "case": "beltrami",
+      "n": 16,
+      "steps": 40,
+      "T": 0.8,
+      "nu": "1/10",
+      "E0": 0.5000000000000001,
+      "Z0": 0.5000000000000001,
+      "Z_end": 0.4260718944831149,
+      "Z_max_factor": 1.0,
+      "omega_max": 1.4142135623730951,
+      "integral_omega_sample": 1.0872994190811496,
+      "first_t_positive_acceleration": null,
+      "last_H": -0.23470217419835698,
+      "signed_B_end": -0.16529754818387923,
+      "clock_used": 0.3696405275844261,
+      "clock_limit": 2.5000000000000004,
+      "B_identity_error": 2.776177637497934e-07,
+      "records": [],
+      "record_screen": {
+        "scope": "SAMPLED_ONLY",
+        "count": 0,
+        "max_normalized_B": null,
+        "sum_n_over_B": 0,
+        "universal_bound": "UNKNOWN"
+      },
+      "max_tail": 4.599700904272612e-31,
+      "max_energy_error": 2.7755575615628914e-17,
+      "max_Z_error": 2.7755575615628914e-17,
+      "independent_fft_error": 6.661338147750939e-16,
+      "events": 0,
+      "warning": [],
+      "status": "SAMPLED_ONLY",
+      "physics_first": {
+        "status": "SAME_FIELD_CHECKED",
+        "receipt_sha256": "2c9d8f3fcd4ce0329a1c16e7301c6170982f13adfd6ef6b482bfb4e5ba4ebd73",
+        "regularity": "UNKNOWN"
+      }
+    },
+    "shear": {
+      "case": "shear",
+      "n": 16,
+      "steps": 40,
+      "T": 0.8,
+      "nu": "1/10",
+      "E0": 0.5,
+      "Z0": 1.3000000000000003,
+      "Z_end": 0.5540924986730769,
+      "Z_max_factor": 1.0,
+      "omega_max": 3.1622776601683813,
+      "integral_omega_sample": 2.0545606299783667,
+      "first_t_positive_acceleration": null,
+      "last_H": -0.7361029986197782,
+      "signed_B_end": 0.3518936496942386,
+      "clock_used": 0.6772485425749936,
+      "clock_limit": 2.5,
+      "B_identity_error": 4.333596697692066e-05,
+      "records": [],
+      "record_screen": {
+        "scope": "SAMPLED_ONLY",
+        "count": 0,
+        "max_normalized_B": null,
+        "sum_n_over_B": 0,
+        "universal_bound": "UNKNOWN"
+      },
+      "max_tail": 4.62927085284584e-31,
+      "max_energy_error": 5.551115123125783e-17,
+      "max_Z_error": 4.440892098500626e-16,
+      "independent_fft_error": 6.661338147750939e-16,
+      "events": 0,
+      "warning": [],
+      "status": "SAMPLED_ONLY",
+      "physics_first": {
+        "status": "SAME_FIELD_CHECKED",
+        "receipt_sha256": "2a94de545b897103104c26b50ce93fa033b532ea03f9ddd3a7ed8927c289b8c0",
+        "regularity": "UNKNOWN"
+      }
+    },
+    "interior": {
+      "case": "jet",
+      "n": 24,
+      "steps": 80,
+      "T": 0.8,
+      "nu": "31/320",
+      "E0": 0.875,
+      "Z0": 1.0,
+      "Z_end": 1.114233745505504,
+      "Z_max_factor": 1.114233745505504,
+      "omega_max": 2.819485974661149,
+      "integral_omega_sample": 2.1839405429028362,
+      "first_t_positive_acceleration": 0.0,
+      "last_H": 0.059242789884114876,
+      "signed_B_end": 0.07441255672685369,
+      "clock_used": 0.8390484801348219,
+      "clock_limit": 4.516129032258064,
+      "B_identity_error": 7.763992619799764e-06,
+      "records": [],
+      "record_screen": {
+        "scope": "SAMPLED_ONLY",
+        "count": 0,
+        "max_normalized_B": null,
+        "sum_n_over_B": 0,
+        "universal_bound": "UNKNOWN"
+      },
+      "max_tail": 1.467821414322216e-06,
+      "max_energy_error": 1.6653345369377348e-16,
+      "max_Z_error": 2.220446049250313e-16,
+      "independent_fft_error": 1.7763568394002505e-15,
+      "events": 8,
+      "warning": [],
+      "status": "SAMPLED_ONLY",
+      "physics_first": {
+        "status": "SAME_FIELD_CHECKED",
+        "receipt_sha256": "d1906c7f7d16a7636c223af1648723c98681dd48bea4a4e46903f3dfd8809a56",
+        "regularity": "UNKNOWN"
+      }
+    },
+    "stress_0": {
+      "case": "tg",
+      "n": 24,
+      "steps": 110,
+      "T": 1.1,
+      "nu": "1/100",
+      "E0": 2.0,
+      "Z0": 5.999999999999999,
+      "Z_end": 20.817107613024888,
+      "Z_max_factor": 3.4695179355041486,
+      "omega_max": 23.17733602173355,
+      "integral_omega_sample": 11.047310287597568,
+      "first_t_positive_acceleration": 0.02,
+      "last_H": 0.038145044360103304,
+      "signed_B_end": 0.18551938276864033,
+      "clock_used": 11.675325191245234,
+      "clock_limit": 100.0,
+      "B_identity_error": 9.359589656698919e-06,
+      "records": [
+        {
+          "n": 1,
+          "t": 0.725497468499988,
+          "tau": 5.711681099487174,
+          "B": 0.15608909050641556,
+          "weight": 6.406597647251318
+        }
+      ],
+      "record_screen": {
+        "scope": "SAMPLED_ONLY",
+        "count": 1,
+        "max_normalized_B": 0.22518895681047432,
+        "sum_n_over_B": 6.406597647251318,
+        "universal_bound": "UNKNOWN"
+      },
+      "max_tail": 0.2620231852352341,
+      "max_energy_error": 5.551115123125783e-16,
+      "max_Z_error": 1.7763568394002505e-14,
+      "independent_fft_error": 5.551115123125783e-15,
+      "events": 25,
+      "warning": [
+        "SCALE_WARNING",
+        "TAIL_WARNING"
+      ],
+      "status": "REFINE",
+      "physics_first": {
+        "status": "SAME_FIELD_CHECKED",
+        "receipt_sha256": "def6b6fd34874e999a13a28a510b7a658bd8b90fa42be84be8be2c7cc856f7b4",
+        "regularity": "UNKNOWN"
+      }
+    },
+    "stress_1": {
+      "case": "mixed",
+      "n": 24,
+      "steps": 40,
+      "T": 0.4,
+      "nu": "1/50",
+      "E0": 0.5,
+      "Z0": 1.327586206896552,
+      "Z_end": 1.2121718378829236,
+      "Z_max_factor": 1.0,
+      "omega_max": 3.519098947585411,
+      "integral_omega_sample": 1.3539693285266556,
+      "first_t_positive_acceleration": null,
+      "last_H": -0.06100154795534461,
+      "signed_B_end": -0.04356020045187524,
+      "clock_used": 0.5039871379555416,
+      "clock_limit": 12.5,
+      "B_identity_error": 3.079501418062902e-06,
+      "records": [],
+      "record_screen": {
+        "scope": "SAMPLED_ONLY",
+        "count": 0,
+        "max_normalized_B": null,
+        "sum_n_over_B": 0,
+        "universal_bound": "UNKNOWN"
+      },
+      "max_tail": 0.0075354638592591465,
+      "max_energy_error": 2.7755575615628914e-17,
+      "max_Z_error": 2.498001805406602e-16,
+      "independent_fft_error": 1.3322676295501878e-15,
+      "events": 4,
+      "warning": [],
+      "status": "SAMPLED_ONLY",
+      "physics_first": {
+        "status": "SAME_FIELD_CHECKED",
+        "receipt_sha256": "3d153a920f6d656b782a94a6706dea72d7da52edd5645bb55d1bee7bb745f85a",
+        "regularity": "UNKNOWN"
+      }
+    },
+    "stress_0_space": {
+      "case": "tg",
+      "n": 32,
+      "steps": 110,
+      "T": 1.1,
+      "nu": "1/100",
+      "E0": 2.0,
+      "Z0": 6.0,
+      "Z_end": 21.657117220817668,
+      "Z_max_factor": 3.6095195368029445,
+      "omega_max": 26.695979300887267,
+      "integral_omega_sample": 12.96069835898577,
+      "first_t_positive_acceleration": 0.02,
+      "last_H": 0.034848814298515336,
+      "signed_B_end": 0.18987228506884773,
+      "clock_used": 11.920168441149093,
+      "clock_limit": 100.0,
+      "B_identity_error": 8.82091320244388e-06,
+      "records": [
+        {
+          "n": 1,
+          "t": 0.7142545834014925,
+          "tau": 5.597365729386163,
+          "B": 0.1627988079165854,
+          "weight": 6.142551120597752
+        }
+      ],
+      "record_screen": {
+        "scope": "SAMPLED_ONLY",
+        "count": 1,
+        "max_normalized_B": 0.23486903284389268,
+        "sum_n_over_B": 6.142551120597752,
+        "universal_bound": "UNKNOWN"
+      },
+      "max_tail": 0.20542522398544805,
+      "max_energy_error": 3.608224830031759e-16,
+      "max_Z_error": 1.4210854715202004e-14,
+      "independent_fft_error": 3.9968028886505635e-15,
+      "events": 29,
+      "warning": [
+        "SCALE_WARNING",
+        "TAIL_WARNING"
+      ],
+      "status": "REFINE",
+      "physics_first": {
+        "status": "SAME_FIELD_CHECKED",
+        "receipt_sha256": "8556d9a6f744137ce8c383f90e47d5d9d4b2ecd741f2006e9097ea4bb8dd2c24",
+        "regularity": "UNKNOWN"
+      }
+    }
+  },
+  "adaptive_history": [
+    {
+      "scope": "RESEARCH_ONLY",
+      "attempts": [],
+      "next_task": {
+        "stress_0_space": {
+          "case": "tg",
+          "n": 32,
+          "steps": 110,
+          "T": 1.1,
+          "nu": "1/100",
+          "amplitude": 2
+        }
+      },
+      "decision": "REFINE_UNTRIED_AXIS"
+    },
+    {
+      "scope": "RESEARCH_ONLY",
+      "attempts": [
+        {
+          "task": "stress_0_space",
+          "axis": "space",
+          "metric": "max_tail",
+          "before": 0.2620231852352341,
+          "after": 0.20542522398544805,
+          "outcome": "IMPROVED"
+        }
+      ],
+      "next_task": {
+        "stress_1_time": {
+          "case": "mixed",
+          "n": 24,
+          "steps": 80,
+          "T": 0.4,
+          "nu": "1/50",
+          "amplitude": 1
+        }
+      },
+      "decision": "REFINE_UNTRIED_AXIS"
+    }
+  ],
+  "arcs": [
+    {
+      "file": "arc0.json",
+      "spec": {
+        "amp": "1/32",
+        "nu": "1/10",
+        "d": "1",
+        "h": "3/2",
+        "order": 3
+      },
+      "bounds": {
+        "start_lo": "8347662359187187/72057594037927936",
+        "start_hi": "66781298873497501/576460752303423488",
+        "V": "181379392015766883/1152921504606846976",
+        "residual_integral": "138687843845145933/2582544170319337226240",
+        "rho": "493477257720138589571982998993035335/664613997892457936451903530140172288",
+        "error": "1249189043723633522025236357185536/5989785906031177140797218590149793355",
+        "end_v": "57316727247771385/576460752303423488",
+        "end_upper": "344035033504448303415636439351334985789715463228416243/3452876489527175442010394512792688835389595702253322240",
+        "direct": false,
+        "entry": true
+      },
+      "status": "RESIDUAL_ENTRY"
+    },
+    {
+      "file": "arc1.json",
+      "spec": {
+        "amp": "1",
+        "nu": "1/10",
+        "d": "1",
+        "h": "1/100",
+        "order": 1
+      },
+      "bounds": {
+        "start_lo": "534250390987979977/144115188075855872",
+        "start_hi": "2137001563951919913/576460752303423488",
+        "V": "233418468239108202057/57646075230342348800",
+        "residual_integral": "109968547243624116931/432345564227567616000000",
+        "rho": "54484181315091564477931509642931139031249/16615349947311448411297588253504307200000",
+        "error": null,
+        "end_v": "1073904843003057083/288230376151711744",
+        "end_upper": null,
+        "direct": false,
+        "entry": false
+      },
+      "status": "UNKNOWN"
+    },
+    {
+      "file": "arc2.json",
+      "spec": {
+        "amp": "9/256",
+        "nu": "1/10",
+        "d": "1",
+        "h": "3",
+        "order": 3,
+        "weighted": true
+      },
+      "bounds": {
+        "start_lo": "18782240308171171/144115188075855872",
+        "start_hi": "75128961232684689/576460752303423488",
+        "V": "81064793292668933/576460752303423488",
+        "residual_integral": "11959747921310913/10088063165309911040",
+        "rho": "98572510673747130420102635150377335/83076749736557242056487941267521536",
+        "error": "3447162642039097081835741377462272/2217678666063273559036359498310612415",
+        "end_v": "55583844459410199/576460752303423488",
+        "end_upper": "125254260005355403758731684314218148634805944545665321/1278404712206087351543921883719464480130772206375403520",
+        "direct": false,
+        "entry": true
+      },
+      "status": "RESIDUAL_ENTRY"
+    },
+    {
+      "file": "arc3.json",
+      "spec": {
+        "amp": "37/1024",
+        "nu": "1/10",
+        "d": "1",
+        "h": "15/4",
+        "order": 3,
+        "weighted": true
+      },
+      "bounds": {
+        "start_lo": "9651984602810185/72057594037927936",
+        "start_hi": "77215876822481485/576460752303423488",
+        "V": "83316593106354181/576460752303423488",
+        "residual_integral": "209697401841112794375/66113130760175032991744",
+        "rho": "520624101513733877682140836213557075/332306998946228968225951765070086144",
+        "error": "7378071412439037051599239249920000/1597275250504375348826665184791623103",
+        "end_v": "53375377319959981/576460752303423488",
+        "end_upper": "89508337776467622811876038388669990675021278116001043/920766492541391420678993057679401475033592291093643264",
+        "direct": false,
+        "entry": true
+      },
+      "status": "RESIDUAL_ENTRY"
+    }
+  ]
+}

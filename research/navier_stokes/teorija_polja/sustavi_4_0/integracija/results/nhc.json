@@ -1,0 +1,410 @@
+{
+  "premises": [
+    {
+      "r": 1,
+      "j": -1,
+      "d": 1
+    },
+    {
+      "j": 1,
+      "b": -1,
+      "f": -1
+    },
+    {
+      "f": 1,
+      "q": -1,
+      "a": -1
+    },
+    {
+      "d": 1,
+      "a": -1,
+      "c": 1
+    }
+  ],
+  "result": {
+    "c": -1,
+    "r": 1,
+    "q": -1,
+    "b": -1
+  },
+  "method": "search",
+  "trace": [
+    "cancel",
+    [
+      "a",
+      0,
+      0
+    ],
+    [
+      "cancel",
+      [
+        "d",
+        0,
+        0
+      ],
+      [
+        "source",
+        3
+      ],
+      [
+        "source",
+        0
+      ]
+    ],
+    [
+      "cancel",
+      [
+        "f",
+        0,
+        0
+      ],
+      [
+        "source",
+        2
+      ],
+      [
+        "source",
+        1
+      ]
+    ]
+  ],
+  "tests": {
+    "beta": {
+      "task": {
+        "kind": "nonnegative",
+        "n": 1,
+        "box": [
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "polynomial": [
+          [
+            "3",
+            [
+              4
+            ]
+          ],
+          [
+            "-4",
+            [
+              3
+            ]
+          ],
+          [
+            "1",
+            [
+              0
+            ]
+          ]
+        ]
+      },
+      "candidate": {
+        "task_sha256": "303b19d2bad5ce92905cbe677200e62e4ef70120d755a5c82e324df5961567c5",
+        "status": "CERTIFIED_NONNEGATIVE",
+        "proof": {
+          "op": "square_factor",
+          "factors": [
+            [
+              [
+                "1",
+                [
+                  1
+                ]
+              ],
+              [
+                "-1",
+                [
+                  0
+                ]
+              ]
+            ]
+          ],
+          "residual": [
+            [
+              "3",
+              [
+                2
+              ]
+            ],
+            [
+              "2",
+              [
+                1
+              ]
+            ],
+            [
+              "1",
+              [
+                0
+              ]
+            ]
+          ],
+          "proof": {
+            "op": "bernstein"
+          }
+        },
+        "work": 2
+      },
+      "nemesis": "BUDGET_EXHAUSTED",
+      "visits": 64,
+      "receipt": {
+        "nhc_version": "0.2.0",
+        "engine": "reasoning",
+        "task_sha256": "303b19d2bad5ce92905cbe677200e62e4ef70120d755a5c82e324df5961567c5",
+        "status": "PASS",
+        "reason": "SCOPED_CERTIFICATES_VERIFIED",
+        "verified_claims": [
+          {
+            "claim": "CERTIFIED_NONNEGATIVE",
+            "scope": "Polynomial on the specified rational box only.",
+            "candidate_sha256": "0d32d5629ff031ae0babed7f1afd27dbdd839dbef18f3bad90b921127b40873b",
+            "certificate_sha256": "c789bc4284dff0dbe430278f28214adebeddfbe0489b7de6fd9ada30a5af1079",
+            "verifier": "reasoning",
+            "certificate": {
+              "task_sha256": "303b19d2bad5ce92905cbe677200e62e4ef70120d755a5c82e324df5961567c5",
+              "status": "CERTIFIED_NONNEGATIVE",
+              "proof": {
+                "op": "square_factor",
+                "factors": [
+                  [
+                    [
+                      "1",
+                      [
+                        1
+                      ]
+                    ],
+                    [
+                      "-1",
+                      [
+                        0
+                      ]
+                    ]
+                  ]
+                ],
+                "residual": [
+                  [
+                    "3",
+                    [
+                      2
+                    ]
+                  ],
+                  [
+                    "2",
+                    [
+                      1
+                    ]
+                  ],
+                  [
+                    "1",
+                    [
+                      0
+                    ]
+                  ]
+                ],
+                "proof": {
+                  "op": "bernstein"
+                }
+              }
+            }
+          }
+        ],
+        "physical_validation": false,
+        "rejected_certificates": 0,
+        "incomplete_checks": 0
+      }
+    },
+    "Dfactor": {
+      "task": {
+        "kind": "nonnegative",
+        "n": 1,
+        "box": [
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "polynomial": [
+          [
+            "-1",
+            [
+              4
+            ]
+          ],
+          [
+            "1",
+            [
+              0
+            ]
+          ]
+        ]
+      },
+      "candidate": {
+        "task_sha256": "41a8cf06319d2b3a4d81c9aea931d3a6d631516f257b5897987a1a0cce65f462",
+        "status": "CERTIFIED_NONNEGATIVE",
+        "proof": {
+          "op": "bernstein"
+        },
+        "work": 1
+      },
+      "nemesis": "BUDGET_EXHAUSTED",
+      "visits": 64,
+      "receipt": {
+        "nhc_version": "0.2.0",
+        "engine": "reasoning",
+        "task_sha256": "41a8cf06319d2b3a4d81c9aea931d3a6d631516f257b5897987a1a0cce65f462",
+        "status": "PASS",
+        "reason": "SCOPED_CERTIFICATES_VERIFIED",
+        "verified_claims": [
+          {
+            "claim": "CERTIFIED_NONNEGATIVE",
+            "scope": "Polynomial on the specified rational box only.",
+            "candidate_sha256": "6fd79a8f93ebc21f00fde1f612ddbc4b4fe709cdab18a74e08c67ba94f8bc8c0",
+            "certificate_sha256": "0e56960d5ce344d5309085cbfd1fa2e4b4bbe033ad7dbc65ba2ee1104849cd51",
+            "verifier": "reasoning",
+            "certificate": {
+              "task_sha256": "41a8cf06319d2b3a4d81c9aea931d3a6d631516f257b5897987a1a0cce65f462",
+              "status": "CERTIFIED_NONNEGATIVE",
+              "proof": {
+                "op": "bernstein"
+              }
+            }
+          }
+        ],
+        "physical_validation": false,
+        "rejected_certificates": 0,
+        "incomplete_checks": 0
+      }
+    },
+    "convex": {
+      "task": {
+        "kind": "nonnegative",
+        "n": 1,
+        "box": [
+          [
+            "0",
+            "5/2"
+          ]
+        ],
+        "polynomial": [
+          [
+            "-4",
+            [
+              1
+            ]
+          ],
+          [
+            "10",
+            [
+              0
+            ]
+          ]
+        ]
+      },
+      "candidate": {
+        "task_sha256": "5b99b0447b94fff21d7fc6ed086d90c59a6654617730bb0e63e6f437a1a021a0",
+        "status": "CERTIFIED_NONNEGATIVE",
+        "proof": {
+          "op": "bernstein"
+        },
+        "work": 1
+      },
+      "nemesis": "BUDGET_EXHAUSTED",
+      "visits": 64,
+      "receipt": {
+        "nhc_version": "0.2.0",
+        "engine": "reasoning",
+        "task_sha256": "5b99b0447b94fff21d7fc6ed086d90c59a6654617730bb0e63e6f437a1a021a0",
+        "status": "PASS",
+        "reason": "SCOPED_CERTIFICATES_VERIFIED",
+        "verified_claims": [
+          {
+            "claim": "CERTIFIED_NONNEGATIVE",
+            "scope": "Polynomial on the specified rational box only.",
+            "candidate_sha256": "bf013cea642692a0d2ae606cc863378a4a47ebf625d4fdde0f30db32c8ef3e5b",
+            "certificate_sha256": "082b1079b2a5536f615bf39272dfe430328f9bf213e0186c662661bc84210b89",
+            "verifier": "reasoning",
+            "certificate": {
+              "task_sha256": "5b99b0447b94fff21d7fc6ed086d90c59a6654617730bb0e63e6f437a1a021a0",
+              "status": "CERTIFIED_NONNEGATIVE",
+              "proof": {
+                "op": "bernstein"
+              }
+            }
+          }
+        ],
+        "physical_validation": false,
+        "rejected_certificates": 0,
+        "incomplete_checks": 0
+      }
+    },
+    "false_global_convexity": {
+      "task": {
+        "kind": "nonnegative",
+        "n": 1,
+        "box": [
+          [
+            "0",
+            "4"
+          ]
+        ],
+        "polynomial": [
+          [
+            "-4",
+            [
+              1
+            ]
+          ],
+          [
+            "10",
+            [
+              0
+            ]
+          ]
+        ]
+      },
+      "candidate": {
+        "task_sha256": "6c0979936502be794790f20f3b14ca83d39cdd21e0c7ee8c34eb5f8914ec6236",
+        "status": "CERTIFIED_COUNTEREXAMPLE",
+        "proof": {
+          "op": "witness",
+          "point": [
+            "4"
+          ]
+        }
+      },
+      "nemesis": "WITNESS_CANDIDATE",
+      "visits": 2,
+      "receipt": {
+        "nhc_version": "0.2.0",
+        "engine": "reasoning",
+        "task_sha256": "6c0979936502be794790f20f3b14ca83d39cdd21e0c7ee8c34eb5f8914ec6236",
+        "status": "PASS",
+        "reason": "SCOPED_CERTIFICATES_VERIFIED",
+        "verified_claims": [
+          {
+            "claim": "CERTIFIED_COUNTEREXAMPLE",
+            "scope": "Polynomial on the specified rational box only.",
+            "candidate_sha256": "4a5d489818ff44277f7345b6853043f53bcccc6ef4b9bf833458a5f57b4e0346",
+            "certificate_sha256": "4a5d489818ff44277f7345b6853043f53bcccc6ef4b9bf833458a5f57b4e0346",
+            "verifier": "reasoning",
+            "certificate": {
+              "task_sha256": "6c0979936502be794790f20f3b14ca83d39cdd21e0c7ee8c34eb5f8914ec6236",
+              "status": "CERTIFIED_COUNTEREXAMPLE",
+              "proof": {
+                "op": "witness",
+                "point": [
+                  "4"
+                ]
+              }
+            }
+          }
+        ],
+        "physical_validation": false,
+        "rejected_certificates": 0,
+        "incomplete_checks": 0
+      }
+    }
+  }
+}
