@@ -4,7 +4,7 @@
 
 ## Signed work across completed doublings
 
-[CORE, GENESIS and NEMESIS at one cut](doubling_cut/README.md) · [Signed velocity increments](doubling_cut/INCREMENTS.md) · [First passage and controls](doubling_cut/NEMESIS.md). A rapid record doubling needs positive transfer over a bounded range of earlier times and spatial separations in record units. The count estimate still allows linear growth in the number of doublings. The logarithmic upper bound remains open.
+[CORE, GENESIS and NEMESIS at one cut](doubling_cut/README.md) · [Signed velocity increments](doubling_cut/INCREMENTS.md) · [First passage and controls](doubling_cut/NEMESIS.md). A rapid record doubling needs positive transfer over a bounded range of earlier times and spatial separations in record units. The [clock gap](doubling_cut/CLOCK_GAP.md) excludes a range of fast stages. The [short-scale correlation loss](doubling_cut/REPETITION.md) still allows later returns. The [signed activation sum](doubling_cut/SWITCHES.md) remains uncontrolled at logarithmic order for arbitrary fixed K.
 
 ## Combined moving threshold
 

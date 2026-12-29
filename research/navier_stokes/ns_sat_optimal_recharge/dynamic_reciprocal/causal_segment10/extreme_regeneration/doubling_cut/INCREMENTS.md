@@ -70,4 +70,6 @@ $$
 $$
 Naime $(a_K\log 2/4)(N_K(T)-J_0)\le\mathcal Y(T)$ po (2), (20). Procjena preko apsolutnih trećih momenata daje samo $Y_j\le C_K$, odnosno $\mathcal Y(t_J)\le C_K J$. Na istoj maski iz (3) i $d\ell\le2D_*d\tau$ slijedi i $\nu^2\mathcal Y(T)\le C_K\int_0^T w d_F\,dt$. Ta veza prenosi cijenu u (1) i nije neovisna gornja ograda. Ne zbrajamo (4), (9), (19) i (20) kao četiri raspoloživa budžeta.
 
+[Nastavak od (22)](CLOCK_GAP.md) · [Gubitak korelacije](REPETITION.md) · [Zbroj do istog reza](SWITCHES.md)
+
 **Otvoreno.** Nedostaje dinamička zabrana učestalog ponavljanja pozitivnog predznaka (20) pri različitim razmacima i starostima. U usrednjenoj Taoovoj jednadžbi pojavila bi se dodatna kontrakcija promjene nelinearnosti s $L^2H_{2(t-s)}u(s)$, za koju energetska ortogonalnost ne daje (18). Upravo (18) koristi oblik fizičkog transporta. Čak i tražena ograda za broj ostavlja rad iz [(17)](BALANCE.md) do istog reza.
