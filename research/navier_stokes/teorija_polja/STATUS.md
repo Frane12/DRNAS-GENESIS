@@ -608,3 +608,7 @@ HARMONIC-COST07 49549386677 automatski pokrenut wildcard okidačem nakon integra
 ## 29. 12. 2026. · DRNAS 4.0.1 · FIELD-SYS40
 
 [Kanonski nalaz](findings/FIELD-SYS40.md) · [Rukopis i kod](sustavi_4_0/integracija/README.md). Devet faza, nativni profil full, RESEARCH_ONLY. Egzaktni protuprimjer zatvorenosti do trojnih korelacija uz isti spektar tlaka. Jedan prihvaćen numerički prijelaz N320/N352. MIX i H² povratka ostaju negativne kontrole. Potrebna uniformna ograda novih doprinosa na podnizu prvih dosega. Cijela rezerva ¾D₃ sačuvana. R³ OPEN.
+
+## 29. 12. 2026. · DRNAS 4.1.2 · FIELD-PRED160
+
+[Nalaz](findings/FIELD-PRED160.md) · [Rukopis i kod](sustavi_4_0/predikcija_160/README.md) · [Računske pretpostavke](sustavi_4_0/predikcija_160/ROUNDING.md). Novi egzaktni par slaže se do četvrtog reda uz suprotne Z‴. Na interpolantu MIX160 koraka 573 uz kontrolu zaokruživanja dobiveno je Z′(h) ∈ [7,259765, 7,260105]. Ograda se ne prenosi na izvornu MAC putanju. Na jednoj etapi N320/N352 utvrđena je promjena uloga dvaju donora. Gornja kumulativna ograda ostaje otvorena. RESEARCH_ONLY, nova nativna kampanja NOT_RUN, rezerva ¾D₃ sačuvana.

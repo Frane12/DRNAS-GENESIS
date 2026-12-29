@@ -1,5 +1,7 @@
 # DRNAS — središte teorije polja fluida
 
+[**DRNAS 4.1.2 · Koja faza mijenja prognozu?**](sustavi_4_0/predikcija_160/README.md) · [Rukopis, 14 stranica](sustavi_4_0/predikcija_160/predikcija.pdf) · [Kontrola zaokruživanja](sustavi_4_0/predikcija_160/ROUNDING.md) · MIX160 i prijenos energije na N320/N352
+
 [**DRNAS 4.0.1 · Opažljivost, povratna veza i prijelazi između rekorda**](sustavi_4_0/integracija/README.md) · [Rukopis](sustavi_4_0/integracija/sustav.pdf) · [FIELD-SYS40](findings/FIELD-SYS40.md) · 29. 12. 2026. · R³ OPEN
 
 [**DRNAS NS 1.0**](ns_research/README.md) povezuje CORE, SAT, GENESIS, NEMESIS i CAPTURE. Pokreni `python3 drnas.py --ns-research autonomous` za periodičku 3D kampanju s provjerom rezultata i odvojenom istraživačkom memorijom. Opća regularnost ostaje otvorena.

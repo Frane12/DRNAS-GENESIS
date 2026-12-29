@@ -457,3 +457,5 @@ Svi navedeni FT30 zapisi su u mainu; brojevi uzoraka i pokretanja uključuju pon
 - 15.12.2026. · [RECHARGE-CLOSURE10 / 6.31R](HARMONIC-COST07.md#15122026--631r--harmonijska-tlačna-obnova-i-kontrola-punog-impulsa) — harmonijski ponderirani potpisani tlak, egzaktna dvobilančna negativna kontrola i puni momentum rezidual; 27 B′ i 51 kubično zamrznuto stanje. R³ OPEN.
 
 - 29. 12. 2026. · [FIELD-SYS40](FIELD-SYS40.md) · DRNAS 4.0.1. Egzaktni fazni par s razlikom −18, bilanca pohrane s rubom, parcijalni operator prvog dosega i neuspjela konvergencija 3D povratka. R³ OPEN.
+
+- 29. 12. 2026. · [FIELD-PRED160](FIELD-PRED160.md) · 4.1.2. Fazni protuprimjer četvrtog reda, kontrola pogreške prognoze na interpolantu MIX160, prijenos energije i kutna donja ograda udvostručenja. R³ OPEN.

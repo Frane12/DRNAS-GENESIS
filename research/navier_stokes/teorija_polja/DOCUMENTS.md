@@ -392,3 +392,7 @@ Lokalni nasljednik DRNAS_Kumulativna_obnova_rev3_33.pdf, 72 str., SHA256 9e1ede0
 ## 29. 12. 2026. · DRNAS 4.0.1 · Od opažanja do sljedećeg rekorda
 
 [FIELD-SYS40](findings/FIELD-SYS40.md) · [PDF, 16 stranica](sustavi_4_0/integracija/sustav.pdf) · [LaTeX](sustavi_4_0/integracija/sustav.tex) · [Manifest](sustavi_4_0/integracija/manifest.json). SHA-256 e1a3ade0fdde40b59a923735c3aa78b2eccfa312050c5b1688e907a35661bc8a. Samostalan istraživački dodatak uz očuvane prethodne verzije. R³ OPEN.
+
+## 29. 12. 2026. · DRNAS 4.1.2 · Koja faza mijenja prognozu?
+
+[FIELD-PRED160](findings/FIELD-PRED160.md) · [PDF, 14 stranica](sustavi_4_0/predikcija_160/predikcija.pdf) · [LaTeX](sustavi_4_0/predikcija_160/predikcija.tex) · [Računski prilog](sustavi_4_0/predikcija_160/ROUNDING.md) · [Manifest](sustavi_4_0/predikcija_160/manifest.json). SHA-256 d7d0b295f8826ac1407327f5fd770ecf0a792dd90e76f0f625fcd9b9c2bc115b. Samostalan istraživački dodatak uz očuvane prethodne verzije.

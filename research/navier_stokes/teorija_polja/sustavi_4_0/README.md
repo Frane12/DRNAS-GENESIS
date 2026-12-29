@@ -1,5 +1,7 @@
 # DRNAS 4.0 · Fluid kao nelinearni dinamički sustav
 
+[**DRNAS 4.1.2 · Koja faza mijenja prognozu?**](predikcija_160/README.md) · [Rukopis, 14 stranica](predikcija_160/predikcija.pdf) · [Kontrola zaokruživanja](predikcija_160/ROUNDING.md) · MIX160 i prijenos energije na N320/N352
+
 [**Rezultati integracije 4.0.1**](integracija/README.md) · [Rukopis, 16 stranica](integracija/sustav.pdf) · [Neovisni audit aktivacije](activation_audit/README.md)
 
 ## Zadatak za Codex
