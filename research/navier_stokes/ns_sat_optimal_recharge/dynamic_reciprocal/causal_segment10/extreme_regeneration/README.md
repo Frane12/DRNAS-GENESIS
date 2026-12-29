@@ -2,6 +2,10 @@
 
 **Global regularity and the requested upper bound remain open.** Starting revision `fcde459ebeb2e6fe052e738b058f61de3d758d9a`. The original attachment has since been supplied. [Page 235 replay, seed 35 and source comparison](page235/README.md) contains the reproduction and the extended 22-wave search. The earlier search below uses a separate family. The integer 35 in that earlier family has no evidentiary connection to the supplied test.
 
+## Signed work across completed doublings
+
+[CORE, GENESIS and NEMESIS at one cut](doubling_cut/README.md) · [Signed velocity increments](doubling_cut/INCREMENTS.md) · [First passage and controls](doubling_cut/NEMESIS.md). A rapid record doubling needs positive transfer over a bounded range of earlier times and spatial separations in record units. The count estimate still allows linear growth in the number of doublings. The logarithmic upper bound remains open.
+
 ## Combined moving threshold
 
 [Direct estimate of I with the original mask](combined_audit/direct/README.md) · [CORE and reproducible checks](combined_audit/direct/CORE.md). The high-amplitude remainder has the same normalized limsup and liminf at records. The signed compensation needed in (21) remains open.
