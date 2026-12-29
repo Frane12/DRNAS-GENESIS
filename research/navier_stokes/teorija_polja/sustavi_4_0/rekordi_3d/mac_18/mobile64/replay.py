@@ -24,7 +24,10 @@ def replay(path,out):
         hits=[int(r["k_hi"]) for r in table("crossings")]
         ref=[r for r in table("donors") if int(r["ky"])==2]
         n=json.loads(a.read("state.json"))["N"]
-        assert n==64 and len(rows)==len(ref)==378 and hits==[193,354]
+        assert n in (32,64,96) and len(rows)==len(ref)==int(cfg["last_k"])+1
+        assert len(hits)==2 and 0<hits[0]<hits[1]<len(rows)
+        assert cfg["format"]=="MAC18" and float(rows[-1]["t"])==4.0
+        assert all(int(r["k"])==i and int(ref[i]["k"])==i for i,r in enumerate(rows))
         samples={}
         for f in table("record_fields"):
             raw=a.read("lab/"+f["file"])

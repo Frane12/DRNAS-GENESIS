@@ -26,13 +26,18 @@ def read(path):
         s=json.loads(a.read("state.json"))
         n=s["N"]
         hist=csvrows("history")
-        assert all(int(r["scene"])==6 and int(float(r["dt_divisor"]))==2 and int(r["N"])==64 for r in hist)
+        divisor=float(hist[0]["dt_divisor"])
+        assert n in (32,64,96) and divisor in (1,2)
+        assert all(int(r["scene"])==6 and float(r["dt_divisor"])==divisor
+                   and int(r["N"])==n and int(r["dim"])==3 for r in hist)
         cfg=dict(s.split("=",1) for s in a.read("lab/transit.txt").decode().splitlines() if "=" in s)
         f=array("feedback")
         d=array("donors")
         d=d[(d["kx"]==1)&(d["ky"]==2)&(d["kz"]==0)]
         np.testing.assert_array_equal(f["k"],d["k"])
-        assert len(hist)==len(f)==378
+        assert len(hist)==len(f)==s["step"]+1==int(cfg["last_k"])+1
+        assert cfg["format"]=="MAC18" and f["t"][-1]==4.0
+        np.testing.assert_array_equal(f["k"],np.arange(len(f)))
         np.testing.assert_allclose(f["Z"],[2*float(r["enstrophy_mean"]) for r in hist],rtol=1e-10)
         fields={}
         for rec in csvrows("lab/record_fields"):
@@ -98,7 +103,7 @@ def measure(path):
     sign["tangent_from_left"]=edges[q]-d["F"][q]/d["Fdot"][q]
     cum=np.trapezoid(f["Z"],edges)
     metrics=dict(file=a["name"],sha256=a["sha"],entries=a["count"],backend=a["backend"],
-        steps=len(f)-1,dt_divisor=2,nu=a["nu"],start_energy=energy[0],
+        steps=len(f)-1,dt_divisor=int(float(h[0]["dt_divisor"])),nu=a["nu"],start_energy=energy[0],
         energy_lost=energy[0]-energy[-1],viscous_loss=a["nu"]*cum,
         energy_quadrature_defect=energy[0]-energy[-1]-a["nu"]*cum,
         Y_reversals=roots(f,f["Y"]),Zpp_reversals=roots(f,f["Zpp"]),F120_reversal=sign,

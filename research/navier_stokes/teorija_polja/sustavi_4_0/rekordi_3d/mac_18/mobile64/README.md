@@ -1,5 +1,7 @@
 # DRNAS Fluid 1.8.0 · što nosi cijenu između dvaju rekorda
 
+[Nastavak s osnovnim korakom Δt](../mobile64_dt/README.md) uspoređuje oba mobilna pokusa pri istim pragovima i provjerava prijenose energije između modova.
+
 **Mobilni pokus 64³, Smicanje 3D, Δt/2.** Za fiksni pojas M = {1 < |k| ≤ 8} dobiveno je J_M/A_R = **39,355083 %**. Referentni CPU iz [prethodnog pokusa](../README.md) dao je 39,355084 %. U ovom paru 86,48 % od J_M dolazi iz samo dva konjugirana para ±(1,1,0) i ±(1,−1,0). Iz samih normi brzina po modu u tri stvarne snimke slijedi donja ograda koja doseže 98,01 % izmjerenog J_M. Taj postotak opisuje cijenu već opaženog prolaska. Predviđanje budućnosti iz jedne snimke zaseban je problem.
 
 ![Prijenosi energije i udjeli u cijeni](prijelaz.png)

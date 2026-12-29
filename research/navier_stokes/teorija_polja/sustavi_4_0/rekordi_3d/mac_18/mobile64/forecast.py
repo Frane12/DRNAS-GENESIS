@@ -1,6 +1,6 @@
 """Localize a MAC-ODE threshold hit from a single left velocity, with a defect bound.
 
-The 0.01 horizon is fixed for both retrospective tests. Neither the accepted
+The default 0.01 horizon is fixed for both retrospective tests. Neither the accepted
 right field nor its time nor the true step size enters the predictor. All numbers
 are FP64 estimates, not outward-rounded intervals.
 """
@@ -139,12 +139,12 @@ def check(grid,left,forecast):
                 rk4_secant_gap=Z(w2)-forecast["target"],rk4_refinement_L2=norm(w1-w2))
 
 
-def forecast_events(path):
+def forecast_events(path, horizon=0.01):
     with zipfile.ZipFile(path) as a:
         cfg=dict(s.split("=",1) for s in a.read("lab/transit.txt").decode().splitlines() if "=" in s)
         rows=list(csv.DictReader(io.TextIOWrapper(a.open("lab/record_fields.csv"))))
         n=round((int(rows[0]["bytes"])/16)**(1/3))
-        assert rows[0]["role"]=="initial" and n==64 and cfg["format"]=="MAC18"
+        assert rows[0]["role"]=="initial" and n in (32,64,96) and cfg["format"]=="MAC18"
         grid=MAC(n,float(cfg["nu_fp32"]))
         out=[]
         for row in rows:
@@ -155,7 +155,7 @@ def forecast_events(path):
             left=np.frombuffer(raw,"<f4").reshape(3,n,n,n).astype(float)
             lev=int(row["level"])
             start=float(row["t"])
-            p=predict(grid,left,2**lev*float(rows[0]["Z"]))
+            p=predict(grid,left,2**lev*float(rows[0]["Z"]),T=horizon)
             if "delay" in p:
                 p.update(check(grid,left,p))
                 p["time"]=[start+t for t in p["delay"]]

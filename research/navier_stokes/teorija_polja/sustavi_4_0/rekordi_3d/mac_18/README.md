@@ -1,5 +1,7 @@
 # DRNAS Fluid 1.8.0 · opažljivost, lokalna prognoza i dva rekorda na MAC mreži
 
+[Mobilni pokusi 64³ uz Δt i Δt/2](mobile64_dt/README.md) prate prijenose između modova na jednakim pragovima, uvjetnu donju ogradu cijene i protuprimjer za univerzalan predznak.
+
 Neforsirani periodički 3DNS, puni nelinearni transport i projekcija tlaka. Referentni proračuni na računalu koriste Androidovu C++ jezgru kroz JNI, FP32 polja, SSPRK3 i dvostruku preciznost za dio dijagnostike. Novi čitači su odvojeni od jezgre. Nema dodatnog člana sile ni alokacije ¾D₃. Opća regularnost i mogućnost sloma ostaju otvorene.
 
 **Najvažniji nalaz.** Na mreži 32³ oba člana faznog para kreću s Y ≈ −0,02285. Kvartične kontrakcije Q₄ ≈ +13,778 i −3,752 razlikuju ih. Na jednakom horizontu T = 0,004 lokalna ograda za promjenu pune Z daje razdvojene procjene suprotnih predznaka. [Izvod, pretpostavke i RK4 provjera](LOKALNA_OGRADA.md) te [rezultati](phase_bound.json). Račun ograde je u FP64 bez certificirane intervalske aritmetike. To ne pokazuje da je Q₄ dovoljan opis proizvoljnog stanja. Mrežna verzija para nema sve egzaktne jednakosti kontinuiranog primjera.
