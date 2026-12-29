@@ -74,6 +74,21 @@ def render(folder,data):
         key=max(candidates,key=lambda k:r[k]['Z_max_factor'])
         charts+=graph(read_stream(folder/key),'Najveći uzorkovani rast · '+str(r[key]['n'])+'³')
     obs=data['observed']
+    iterations=[]
+    for step in data['adaptive_history']:
+        screen=step['screening']
+        status=screen['query']['core']['status'] if screen else 'Bez otvorenih provjera'
+        task=next(iter(step['next_task']),None)
+        action=('Izvedeno' if step['scheduled'] else 'Prijedlog nakon isteka budžeta') if task else 'Kraj'
+        signals=[]
+        for c in screen['cases'] if screen else []:
+            event=c['signal']
+            if event:
+                description=(f"dotok iznad K = {event['K']}" if event['kind']=='REFEED'
+                             else f"oporavak od t = {num(event['start'])}")
+                signals.append(f"{c['case']} · {description} pri t = {num(event['t'])}")
+        iterations.append(f"<li><strong>{status}</strong> · {', '.join(signals) or 'bez kandidata'}"
+                          f" · {action} {task or ''}</li>")
     html=f"""<!doctype html><html lang="hr"><head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1"><title>DRNAS NS | Rezultati kampanje</title>
     <style>
@@ -109,6 +124,11 @@ def render(folder,data):
     <p>Na finijoj mreži u glavnom slučaju rastu H i enstrofija uz pozitivan neto dotok enstrofije u aktivni pojas |k| ≥ {cfg['K']} u <strong>{len(obs['indices'])} od {obs['rows']} provjerenih uzoraka</strong>. To je opažanje na konačnoj mreži.</p>
     <div class="table"><table><thead><tr><th>Pokus</th><th>Mreža</th><th>Koraci</th><th>Maks. Z/Z₀</th><th>Maks. rep Z</th><th>Ocjena</th></tr></thead><tbody>{runs}</tbody></table></div>
     <p class="note">Rep je udio enstrofije u vanjskom dijelu zadržanog spektra. Prag od 5 % služi za upozorenje. Mala vrijednost sama po sebi ne jamči točnost. Na glavnoj putanji najveća razlika u Z nakon prepolovljenog koraka iznosi {num(data['comparisons']['time']['Z'],3)}, a nakon povećanja mreže {num(data['comparisons']['space']['Z'],3)}.</p></section>
+    <section><h2>Kako je CORE birao dodatne provjere?</h2>
+    <ol>{''.join(iterations)}</ol>
+    <p>Upozorenja o rezoluciji imaju prednost. SAT označava opažen događaj u konačnom skupu
+    otvorenih pokusa. UNSAT vrijedi samo za taj upit. NEMESIS zasebno provjerava slaganje
+    vremenske i prostorne kontrole na istom početnom polju.</p></section>
     <section><h2>Koje je tvrdnje provjerio SAT?</h2>
     <div class="table"><table><thead><tr><th>Uvjet pri t = 0</th><th>Pogodci</th><th>CORE i certifikat</th></tr></thead><tbody>{queries}</tbody></table></div>
     <p>H = Z′/(2Z²) i G = Z″/(2Z³). GENESIS izvodi dH/dτ = G − 4H² za dτ = Z dt. NEMESIS traži protuprimjere na racionalnim intervalima. CORE i DRNAS SAT provjeravaju zaseban konačni katalog. Kontrolni prag je izračunat iz tog kataloga i služi provjeri programa.</p>

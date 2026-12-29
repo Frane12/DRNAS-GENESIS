@@ -31,7 +31,23 @@
       "order": 1
     }
   ],
-  "stress": [],
-  "refinements": 0,
+  "stress": [
+    {
+      "case": "recovery",
+      "n": 16,
+      "T": 0.05,
+      "steps": 5,
+      "nu": "1/100",
+      "seed": 3
+    },
+    {
+      "case": "tg",
+      "n": 16,
+      "T": 0.05,
+      "steps": 5,
+      "nu": "1/100"
+    }
+  ],
+  "refinements": 2,
   "nemesis_policy": "DRNAS_NEMESIS_PHYSICS_FIRST_V1"
 }

@@ -36,3 +36,11 @@ python3 research/navier_stokes/teorija_polja/ns_research/engine/stroj.py search 
 Testovi i search koriste vlastiti CLI izdvojene jezgre. Primjeri s putanjama example/ u matematičkim bilješkama odnose se na sadržaj mape campaign. Adaptivna pretraga iz prethodne naredbe reproducira dopunske pokušaje. Mape s izvršnim datotekama i svim putanjama ne prate se u Gitu. Ugrađene su samo potrebne istraživačke jezgre, uz CNF_ONLY=1. Izvorni CORE i manifesti središnje instalacije ostaju nepromijenjeni.
 
 Sljedeća otvorena obveza je gornja ograda potpisanog kumulativnog doprinosa G na prvim udvostručenjima jedne putanje. Upozorenje o repu spektra ima prednost nad tumačenjem slabo razlučenog pokusa.
+
+## Kako CORE određuje sljedeću kontrolu
+
+U profilima quick i research stroj može dodati dvije putanje. Prije odluke uspoređuje H, Z i GENESIS-ov izraz G − 4H² iz CAPTURE-a s H, Z i dH/dτ iz neovisnog izračuna NEMESIS-a na istom polju. Odstupanje iznad tolerancije 10⁻⁸ zaustavlja kampanju. U zapisu memory-physics-first.json (za quick vrijedi quick-physics-first.json) polja summary.genesis, initial_jet, nhc_polynomials i genesis_scale_error povezuju relaciju, početni uvjet, racionalne provjere i numeričke pogreške.
+
+Za nedovršene kontrole u svakoj iteraciji CORE provjerava konačan upit refine_i. U čistim uzorcima traži promjenu H iz negativnog u pozitivan ili aktivan pojas s netZ > 0 uz H < 0, s marginom 10⁻⁷. Događaj mora biti prisutan u istim trenucima u svim dosadašnjim kontrolama pokusa. Nakon upozorenja o razlučivosti prioritet ima dovršavanje takvog para kontrola. Ako je upit UNSAT, preostale pokuse i dalje bira prema upozorenjima, rastu i cijeni. UNSAT ne isključuje događaj između uzoraka.
+
+U results.json pogledaj adaptive_history, zatim screening.cases za vrijeme i pojas te screening.query za indekse i otiske certifikata u logic/. Kad je scheduled lažan, next_task je samo prijedlog ili je prazan. NEMESIS zasebno provjerava identitet polja i slaganje amplituda na tri putanje. NHC potvrđuje samo racionalne polinomske tvrdnje. Numerička opažanja ne ulaze u dokaznu memoriju.

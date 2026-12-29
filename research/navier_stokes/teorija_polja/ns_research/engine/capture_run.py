@@ -81,10 +81,19 @@ def analyse(path,replay=False):
     with (path/'history.csv').open() as f:
         rows=[{k:float(x) for k,x in row.items()} for row in csv.DictReader(f)]
     receipt=read(path/'physics_first.json') if (path/'physics_first.json').is_file() else None
+    genesis_error=None
     if receipt is not None:
         scales_rows=[json.loads(line) for line in (path/'scale_stream.jsonl').read_text().splitlines()]
         require(len(receipt['rows'])==len(scales_rows),'physics scale provenance length')
+        # GENESIS identity on the stream actually consumed by CORE, against
+        # the independently reconstructed NEMESIS field derivatives.
+        genesis_error=0.
         for x,y in zip(receipt['rows'],scales_rows):
+            for actual,expected in ((y['H'],x['H']),(y['Z'],x['Z']),
+                                    (y['G']-4*y['H']**2,x['Htau'])):
+                delta=physics_first.err(actual,expected)
+                require(delta<=physics_first.POLICY['max_relative_error'],'GENESIS scale mismatch')
+                genesis_error=max(genesis_error,delta)
             require(abs(x['t']-y['t'])<1e-10 and all(physics_first.err(v['netZ'],y['bands'][k]['netZ'])<=1e-8 and v['active']==y['bands'][k]['active'] for k,v in x['bands'].items()),'same-field scale ledger mismatch')
         if replay: physics_first.replay(path,spec,rows,receipt)
     events=[json.loads(l) for l in (path/'events.jsonl').read_text().splitlines()]
@@ -127,7 +136,7 @@ def analyse(path,replay=False):
         sum_n_over_B=sum(r['weight'] for r in records) if all(r['weight'] is not None for r in records) else None,
         universal_bound='UNKNOWN')
     return dict(case=spec['case'],n=spec['n'],steps=spec['steps'],T=spec['T'],nu=spec['nu'],
-        E0=s['E0'],Z0=s['Z0'],Z_end=s['Z_end'],Z_max_factor=rho,
+        genesis_scale_error=genesis_error,E0=s['E0'],Z0=s['Z0'],Z_end=s['Z_end'],Z_max_factor=rho,
         omega_max=scales['omega_max'],integral_omega_sample=s['BKM_sample_integral'],
         first_t_positive_acceleration=next((r['t'] for r in rows if r['H']>1e-10 and r['Htau']>1e-10),None),
         last_H=rows[-1]['H'],signed_B_end=charge,clock_used=rows[-1]['tau'],

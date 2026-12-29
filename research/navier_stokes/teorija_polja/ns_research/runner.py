@@ -88,6 +88,21 @@ def summary(campaign):
     if data["regularity_all_data"] != "OPEN" or data["scope"] != CAPABILITY["scope"]:
         raise ValueError("Unexpected scope")
     queries = data["queries"] + [data["observed"]]
+    theory = json.loads((campaign / "theory.json").read_bytes())
+    polynomial_checks = []
+    for family in theory["families"]:
+        for item in [family["positive"], *family["barriers"]]:
+            if item["receipt"]["status"] != "PASS":
+                raise ValueError("Unverified polynomial")
+            polynomial_checks.append(dict(d=family["d"], barrier=item.get("lam"),
+                                          status=item["candidate"]["status"]))
+    iterations=[]
+    for step in data["adaptive_history"]:
+        screen=step["screening"]
+        if screen:
+            queries.append(screen["query"])
+        iterations.append(dict(targets=step["targets"], scheduled=step["scheduled"],
+                               next_task=step["next_task"], attempts=step["attempts"]))
     if any(q["scope"] != "FINITE_CATALOG_ONLY" or q["core"]["status"] not in
            ("SAT", "UNSAT") for q in queries):
         raise ValueError("Unverified finite search")
@@ -95,6 +110,9 @@ def summary(campaign):
                 manifest_sha256=sha(campaign / "manifest.json"),
                 finite=[dict(name=q["name"], status=q["core"]["status"],
                              certificate=q["core"]["certificate"]) for q in queries],
+                iterations=iterations, genesis=theory["genesis"]["result"],
+                nhc_polynomials=polynomial_checks, initial_jet=data["jet"],
+                genesis_scale_error={k:r["genesis_scale_error"] for k,r in data["reports"].items()},
                 trajectories=len(data["reports"]),
                 refine=[k for k, v in data["reports"].items() if v["warning"]],
                 capture_samples=data["observed"]["rows"],

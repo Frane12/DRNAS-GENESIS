@@ -104,7 +104,7 @@ def check_run(directory):
                 or result["regularity_all_data"] != "OPEN"):
             raise ValueError("research firewall")
     s = a["summary"]
-    if s != b["summary"] or s["trajectories"] != 9 or s["capture_samples"] != 81:
+    if s != b["summary"] or s["trajectories"] != 10 or s["capture_samples"] != 81:
         raise ValueError("replay or coverage mismatch")
     if [v["status"] for v in s["arcs"]] != ["RESIDUAL_ENTRY","UNKNOWN","RESIDUAL_ENTRY","RESIDUAL_ENTRY"]:
         raise ValueError("arc controls")

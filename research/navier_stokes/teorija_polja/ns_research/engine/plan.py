@@ -3,7 +3,7 @@ from fractions import Fraction as Q
 import math
 from common import require, read, save, nhc
 from capture_run import compute, analyse
-from finite import select,samples
+from finite import select,samples,query
 import theory
 import physics_first
 
@@ -54,7 +54,51 @@ def make_plan(cfg,jet,queries,t):
         todo['stress_'+str(i)]=job
     return todo
 
-def refine(todo,reports):
+def lead(streams):
+    """First common NEMESIS signal on aligned CAPTURE rows, pending replication."""
+    margin=physics_first.POLICY['witness_margin']
+    base=streams[0]
+    aligned=[]
+    for rows in streams:
+        stride,rest=divmod(len(rows)-1,len(base)-1)
+        require(not rest and stride>=1,'unaligned screening grids')
+        aligned.append(rows[::stride])
+    before=None
+    for group in zip(*aligned):
+        row=group[0]
+        require(all(abs(r['t']-row['t'])<1e-10 for r in group),'screen time mismatch')
+        if any(r['warning'] for r in group):
+            continue
+        if all(r['H'] < -margin for r in group):
+            before=row['t']
+            for k in sorted(row['bands'],key=int):
+                bands=[r['bands'][k] for r in group]
+                if all(b['active'] and b['netZ']>margin for b in bands):
+                    return dict(kind='REFEED',t=before,K=int(k),min_netZ=min(b['netZ'] for b in bands))
+        if before is not None and all(r['H']>margin for r in group):
+            return dict(kind='RECOVERY',start=before,t=row['t'],min_H=min(r['H'] for r in group))
+    return None
+
+def screen(folder,reports,iteration,replay):
+    cases=[]
+    for name in sorted(reports):
+        if not name.startswith('stress_') or name.endswith(('_space','_time')):
+            continue
+        names=[name]+[name+s for s in ('_time','_space') if name+s in reports]
+        if len(names)==3:
+            continue
+        clean=all(not reports[x]['warning'] and
+                  reports[x]['physics_first']['status']=='SAME_FIELD_CHECKED' for x in names)
+        signal=lead([read_stream(folder/x) for x in names]) if clean else None
+        cases.append(dict(case=name,checked=names,clean=clean,signal=signal))
+    if not cases:
+        return None
+    result=query(folder/'logic',f'refine_{iteration}',[c['clean'] for c in cases],
+                 [c['signal'] is not None for c in cases],
+                 'Clean incomplete stress controls with common sampled recovery or refeeding',replay)
+    return dict(cases=cases,query=result,proof=False)
+
+def refine(todo,reports,targets=()):
     """Choose one unresolved axis; never change N and dt together.
     Ranking is a deterministic research heuristic, not a proof score.
     """
@@ -73,7 +117,13 @@ def refine(todo,reports):
         if 'QUADRATURE_WARNING' in warning or r['B_identity_error']>1e-3:
             axes.append(('time',3))
         if not axes:
-            axes=[('time',1),('space',1)]
+            # A second control can confirm or eliminate the first signal.
+            priority=1
+            if name in targets:
+                priority=2
+                if any(name+s in todo for s in ('_time','_space')):
+                    priority=2.5
+            axes=[('time',priority),('space',priority)]
         for axis,priority in axes:
             key=name+'_'+axis
             if key in todo:
@@ -93,7 +143,7 @@ def refine(todo,reports):
     _,_,key,spec=max(options,key=lambda x:x[:3])
     return {key:spec}
 
-def feedback(todo,reports):
+def feedback(todo,reports,screening=None):
     """Deterministic evidence ledger; no promotion to proof memory."""
     history=[]
     for name in sorted(reports):
@@ -107,9 +157,12 @@ def feedback(todo,reports):
         after=reports[name][field]
         history.append(dict(task=name,axis=axis,metric=field,before=before,after=after,
                             outcome='IMPROVED' if after<0.8*before else 'NO_GAIN'))
-    next_task=refine(todo,reports)
+    targets=[]
+    if screening:
+        targets=[screening['cases'][i]['case'] for i in screening['query']['indices']]
+    next_task=refine(todo,reports,targets)
     return dict(scope='RESEARCH_ONLY',attempts=history,
-                next_task=next_task,
+                next_task=next_task,screening=screening,targets=targets,
                 decision='REFINE_UNTRIED_AXIS' if next_task else 'STOP_NO_UNTRIED_AXIS')
 
 def read_stream(p):
@@ -151,9 +204,13 @@ def stages(cfg,folder,replay=False):
                 reports[key]=compute(path,spec)
                 print('Zmax/Z0',reports[key]['Z_max_factor'],reports[key]['warning'],flush=True)
                 save(folder/'progress.json',reports)
-        decision=feedback(todo,reports)
+        screening=screen(folder,reports,i,replay)
+        decision=feedback(todo,reports,screening)
+        decision['scheduled']=bool(decision['next_task']) and i<cfg['refinements']
         decisions.append(decision)
-        if i<cfg['refinements']: todo.update(decision['next_task'])
+        if not decision['scheduled']:
+            break
+        todo.update(decision['next_task'])
     pairs={'time':compare(folder/'coarse',folder/'half_dt'),
            'space':compare(folder/'half_dt',folder/'fine')}
     for key in todo:
