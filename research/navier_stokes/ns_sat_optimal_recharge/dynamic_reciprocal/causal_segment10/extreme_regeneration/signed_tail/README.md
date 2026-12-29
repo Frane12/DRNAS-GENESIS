@@ -1,5 +1,7 @@
 # Potpisani izvor na razinama akceleracije i proširena ocjena pri padu Z
 
+[Presjeci do proizvoljnog T, potpisani reziduali §5 i nenadoknađeni dio pada](cuts/README.md) · [CSV](cuts/prefixes.csv) · [Graf](cuts/cuts.png)
+
 [Audit praga 12/5](../CORE_GENESIS_SIGNED_EXCESS_12_5.md) · [Teleskop 778635c3, (4)–(9)](../combined_audit/ANALYSIS.md) · [Provjera privitka](#provjera-privitka)
 
 **Rezultat.** U dovoljnoj potpisanoj gornjoj procjeni na rekordnim završecima može se izostaviti i područje
