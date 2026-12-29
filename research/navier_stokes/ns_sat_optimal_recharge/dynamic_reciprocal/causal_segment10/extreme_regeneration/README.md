@@ -2,6 +2,10 @@
 
 **Global regularity and the requested upper bound remain open.** Starting revision `fcde459ebeb2e6fe052e738b058f61de3d758d9a`. The original attachment has since been supplied. [Page 235 replay, seed 35 and source comparison](page235/README.md) contains the reproduction and the extended 22-wave search. The earlier search below uses a separate family. The integer 35 in that earlier family has no evidentiary connection to the supplied test.
 
+## Combined moving threshold
+
+[Matched quadratures and return search](combined_audit/README.md) · [Signed upper on a restricted set of times](combined_audit/ANALYSIS.md) · [CORE checks](combined_audit/CORE.md). The native residual at 0.03 still fails the original gate. No return was sampled. The restricted signed integral remains uncontrolled at the required scale.
+
 ## New continuation criterion on ℝ³
 
 [Record growth and the angular cost](record_price/README.md) strengthens the necessary lower for the original signed residual. Along hypothetical unbounded records in finite time, $R_e/(\nu^2\log X)\to+\infty$. Thus a finite upper ratio on one unbounded subsequence would suffice, with no smallness requirement. If J itself has at most logarithmic growth along a subsequence, the residual there must grow at least quadratically in $\log X$. The proof uses a record-scale analyticity argument specific to the whole space. The requisite uniform upper is still missing.
