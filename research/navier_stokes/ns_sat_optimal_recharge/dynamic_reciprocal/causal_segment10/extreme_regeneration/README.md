@@ -4,6 +4,8 @@
 
 ## Combined moving threshold
 
+[Signed acceleration tails and a larger range of paid troughs](signed_tail/README.md) · [Threshold audit](CORE_GENESIS_SIGNED_EXCESS_12_5.md). The new comparison keeps the return cost and tests a signed integral over levels. The log-log upper remains open.
+
 [Matched quadratures and return search](combined_audit/README.md) · [Signed upper on a restricted set of times](combined_audit/ANALYSIS.md) · [CORE checks](combined_audit/CORE.md). The native residual at 0.03 still fails the original gate. No return was sampled. The restricted signed integral remains uncontrolled at the required scale.
 
 ## New continuation criterion on ℝ³
