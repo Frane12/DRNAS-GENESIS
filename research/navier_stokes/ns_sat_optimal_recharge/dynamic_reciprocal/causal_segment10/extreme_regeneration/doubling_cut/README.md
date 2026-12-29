@@ -4,6 +4,7 @@
 
 | Izvod | Provjerljivi rezultat |
 |---|---|
+| [Trzaj JF1–JF4](JERK_FEEDBACK.md) · [Povrat i rubovi](jerk/RECHARGE.md) · [Mjerenja](jerk/README.md) | Nužan povrat vremenskog kvadrata na svim rezovima i provjera na prvom udvostručenju |
 | [CORE, (1)–(5)](CORE.md) | Cijena brzih etapa, terminalna razlika, memorija, usporedba s I i uvjet tipa I |
 | [GENESIS, (6)–(9)](RENEWAL.md) | Test cijelim završnim poljem, toplinsko nasljeđe, obnova u pojasu i jedan spektralni test do reza |
 | [Dugi boravci, (10)–(17), (21)](BALANCE.md) | NB1/NB2, kinetička projekcija na nepovezanim rekordima, rad izvan rekorda i zajednička gornja ocjena |
