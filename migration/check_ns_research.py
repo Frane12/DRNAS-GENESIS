@@ -104,8 +104,18 @@ def check_run(directory):
                 or result["regularity_all_data"] != "OPEN"):
             raise ValueError("research firewall")
     s = a["summary"]
-    if s != b["summary"] or s["trajectories"] != 10 or s["capture_samples"] != 81:
+    if s != b["summary"] or s["trajectories"] != 11 or s["capture_samples"] != 81:
         raise ValueError("replay or coverage mismatch")
+    if set(s["shell_errors"]) != set(s["genesis_scale_error"]) or len(s["shell_errors"]) != s["trajectories"]:
+        raise ValueError("Missing shell diagnostics")
+    controls = [step for step in s["iterations"] if step["scheduled"]]
+    if [step["reason"] for step in controls] != ["max_tail", "SAT_CONTROL", "SAT_CONTROL"]:
+        raise ValueError("Unexpected feedback priorities")
+    attempts = {a["task"]: a for a in s["iterations"][-1]["attempts"]}
+    if set(attempts) != {"stress_0_space", "stress_1_time", "stress_1_space"}:
+        raise ValueError("Missing independent controls")
+    if attempts["stress_0_space"]["state"] != "UNRESOLVED":
+        raise ValueError("Unresolved Taylor–Green tail lost")
     if [v["status"] for v in s["arcs"]] != ["RESIDUAL_ENTRY","UNKNOWN","RESIDUAL_ENTRY","RESIDUAL_ENTRY"]:
         raise ValueError("arc controls")
     if not any(q["status"]=="UNSAT" and q["name"]=="lambda_ceiling" for q in s["finite"]):

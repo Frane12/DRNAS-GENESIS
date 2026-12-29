@@ -19,7 +19,7 @@ python3 drnas.py --ns-research full --seconds 900 --out pokusi
 
 ## Istraživačka memorija i CAPTURE
 
-[Početni zapis](baseline.json) opisuje lokalni pokus ove integracije i služi za usporedbu. U GitHub Actionsu otvori **DRNAS NS research**, provjeri head.txt i rezultat posla, a zatim arhivu drnas-ns-research-SHA. Za lokalnu usporedbu koristi **runs/ns-research/memory.json** ili istu relativnu putanju ispod zadanog izlaza. Povezuj run ID, head SHA, otisak motora i konfiguracije te rezultate iz izvornog artefakta. Ne spajaj uzorke iz različitih putanja.
+[Početni zapis](baseline.json) opisuje lokalni pokus ove integracije i služi za usporedbu. U GitHub Actionsu otvori **DRNAS NS research**, provjeri head.txt i rezultat posla, a zatim arhivu drnas-ns-research-SHA. Za lokalnu usporedbu koristi **runs/ns-research/memory-physics-first.json** ili istu relativnu putanju ispod zadanog izlaza. Povezuj run ID, head SHA, otisak motora i konfiguracije te rezultate iz izvornog artefakta. Ne spajaj uzorke iz različitih putanja.
 
 Unutar direktorija izvođenja nalaze se result.json i worker.log. Za putanju koju navodi polje campaign pregledaj izvjestaj.html, manifest.json, results.json, theory.json, logic/ i datoteke arc*.json. Za CAPTURE su ključni fine/events.jsonl, fine/scale_stream.jsonl i fine/scale_audit.json. Izvorni rezultati ostaju u putanji iz prvog prolaza. Zapis memorije i SHA-256 otisci povezuju lokalne artefakte, bez digitalnog potpisa.
 
@@ -39,8 +39,33 @@ Sljedeća otvorena obveza je gornja ograda potpisanog kumulativnog doprinosa G n
 
 ## Kako CORE određuje sljedeću kontrolu
 
-U profilima quick i research stroj može dodati dvije putanje. Prije odluke uspoređuje H, Z i GENESIS-ov izraz G − 4H² iz CAPTURE-a s H, Z i dH/dτ iz neovisnog izračuna NEMESIS-a na istom polju. Odstupanje iznad tolerancije 10⁻⁸ zaustavlja kampanju. U zapisu memory-physics-first.json (za quick vrijedi quick-physics-first.json) polja summary.genesis, initial_jet, nhc_polynomials i genesis_scale_error povezuju relaciju, početni uvjet, racionalne provjere i numeričke pogreške.
+Profil quick dopušta do dvije dodatne putanje. Full i autonomous koriste research.json i dopuštaju do tri. Prije odluke uspoređuje H, Z i GENESIS-ov izraz G − 4H² iz CAPTURE-a s H, Z i dH/dτ iz neovisnog izračuna NEMESIS-a na istom polju. Odstupanje iznad tolerancije 10⁻⁸ zaustavlja kampanju. U zapisu memory-physics-first.json (za quick vrijedi quick-physics-first.json) polja summary.genesis, initial_jet, nhc_polynomials i genesis_scale_error povezuju relaciju, početni uvjet, racionalne provjere i numeričke pogreške.
 
-Za nedovršene kontrole u svakoj iteraciji CORE provjerava konačan upit refine_i. U čistim uzorcima traži promjenu H iz negativnog u pozitivan ili aktivan pojas s netZ > 0 uz H < 0, s marginom 10⁻⁷. Događaj mora biti prisutan u istim trenucima u svim dosadašnjim kontrolama pokusa. Nakon upozorenja o razlučivosti prioritet ima dovršavanje takvog para kontrola. Ako je upit UNSAT, preostale pokuse i dalje bira prema upozorenjima, rastu i cijeni. UNSAT ne isključuje događaj između uzoraka.
+Za nedovršene kontrole u svakoj iteraciji CORE provjerava konačan upit refine_i. U čistim uzorcima traži promjenu H iz negativnog u pozitivan ili aktivan pojas s netZ > 0 uz H < 0, s marginom 10⁻⁷. Događaj mora biti prisutan u istim trenucima u svim dosadašnjim kontrolama pokusa. Nakon upozorenja o razlučivosti prioritet ima dovršavanje takvog para kontrola. Ako je upit UNSAT, stroj i dalje rješava numerička upozorenja. Bez kandidata i razloga za dodatnu provjeru staje prije iscrpljenja budžeta. UNSAT ne isključuje događaj između uzoraka.
 
 U results.json pogledaj adaptive_history, zatim screening.cases za vrijeme i pojas te screening.query za indekse i otiske certifikata u logic/. Kad je scheduled lažan, next_task je samo prijedlog ili je prazan. NEMESIS zasebno provjerava identitet polja i slaganje amplituda na tri putanje. NHC potvrđuje samo racionalne polinomske tvrdnje. Numerička opažanja ne ulaze u dokaznu memoriju.
+
+## Kako se provjerava učinak korekcije
+
+Ludwig von Bertalanffy u knjizi *General System Theory: Foundations, Development, Applications* (1968.) opisuje povratnu vezu na str. 42–43 (sl. 2.1), međudjelovanje veličina na str. 56 (jedn. 3.1) i bilancu prijenosa i proizvodnje na str. 126 (jedn. 5.1). Na str. 161–163 razlikuje upravljanje informacijom od fizičke dinamike. Ovdje povratna veza upravlja izborom simulacije. Jednadžbe neforsiranog fluida na T³ ostaju iste. Numerički pragovi i pravila odabira odluke su ovog projekta.
+
+### Bilanca po pojasevima
+
+CAPTURE zapisuje kumulativne repove za |k| ≥ K. Razlikom susjednih repova dobivamo sedam disjunktnih pojaseva, od |k| < 2 preko [2,4), [4,6), [6,8), [8,10), [10,12) do |k| ≥ 12. Svaki zadržani mod ulazi točno jednom. Za cijelo polje nelinearni doprinos energiji je nula, a doprinos enstrofiji iznosi P zbog istezanja vrtloga. Ukupni viskozni gubici iznose 2νZ i D. NEMESIS iz istog polja neovisno rekonstruira veličine u repovima, uključujući nelinearni doprinos i disipaciju zasebno.
+
+Za svaki pojas i svako uzorkovano vrijeme t računamo
+
+    r_Q(t) = |Q(t) − Q(0) − ∫₀ᵗ (nelinearni doprinos − disipacija) ds| / Q_ukupno(0)
+
+za Q iz skupa {E, Z}. Integral računamo trapeznim pravilom u fizičkom vremenu. Normalizacija ostaje definirana i u praznom pojasu. U results.json polje reports.<putanja>.shell_balance.shells sadrži promjenu, integrale i najveći ostatak po pojasu. Polje worst i sažetak summary.shell_errors bilježe vrijeme, pojas i veličinu najvećeg odstupanja. To je dijagnostika diskretizacije na zadanoj putanji.
+
+### Odluke i granice
+
+- Advekcijski CFL iznad 0,5 ili viskozni CFL iznad 2 usmjeravaju na kraći korak. Povećanje mreže uz isti korak može povisiti oba broja. Stroj preskače prostornu kontrolu za koju unaprijed zna da bi prešla viskozni prag.
+- Ostatak bilance iznad 0,001 traži vremensku provjeru. Rep enstrofije iznad 5 % traži prostornu provjeru. Postojeći oprez iznad 1 % ostaje na snazi. Slijede provjere SAT kandidata.
+- U summary.iterations svaki izbor ima reason i decision. U attempts se bilježe početna vrijednost, nova vrijednost, prag i prekoračenja. Pad veći od 20 % daje IMPROVED. Ako je mjera još iznad praga, stanje ostaje UNRESOLVED. Novo prekoračenje druge mjere označeno je s NEW_VIOLATION.
+- Nakon neovisnih kontrola stroj smije nastaviti uspješnu korekciju na istoj osi ako prag i dalje nije dosegnut i nema novog prekoračenja. Zadržava iste početne podatke, viskoznost i vremenski horizont. Uzastopne korekcije ne zamjenjuju neovisne kontrole NEMESIS-a. STOP_BUDGET uz scheduled=false ostavlja samo prijedlog. Granice su N ≤ 96 i najviše 10 000 koraka po stresnom pokusu.
+
+Novi otisak motora odvaja stare kampanje. Ponovljeni autonomous na istoj verziji provjerava pohranjene dokaze i odluke, bez stvaranja novih uzoraka.
+
+Za provjeru arhive s ranijim zapisom physics_first.json upotrijebi izvornu reviziju motora čiji se otisci podudaraju s manifestom. Stari zapis ne sadrži razdvojene doprinose po pojasevima ni podatke o CFL-u potrebne novoj provjeri. Izvorne putanje ostaju sačuvane.

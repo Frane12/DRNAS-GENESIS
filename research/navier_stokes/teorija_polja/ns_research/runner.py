@@ -101,7 +101,8 @@ def summary(campaign):
         screen=step["screening"]
         if screen:
             queries.append(screen["query"])
-        iterations.append(dict(targets=step["targets"], scheduled=step["scheduled"],
+        iterations.append(dict(reason=step["reason"], decision=step["decision"],
+                               targets=step["targets"], scheduled=step["scheduled"],
                                next_task=step["next_task"], attempts=step["attempts"]))
     if any(q["scope"] != "FINITE_CATALOG_ONLY" or q["core"]["status"] not in
            ("SAT", "UNSAT") for q in queries):
@@ -112,6 +113,8 @@ def summary(campaign):
                              certificate=q["core"]["certificate"]) for q in queries],
                 iterations=iterations, genesis=theory["genesis"]["result"],
                 nhc_polynomials=polynomial_checks, initial_jet=data["jet"],
+                shell_errors={k:r["shell_balance"]["worst"] for k,r in data["reports"].items()
+                              if r.get("shell_balance")},
                 genesis_scale_error={k:r["genesis_scale_error"] for k,r in data["reports"].items()},
                 trajectories=len(data["reports"]),
                 refine=[k for k, v in data["reports"].items() if v["warning"]],

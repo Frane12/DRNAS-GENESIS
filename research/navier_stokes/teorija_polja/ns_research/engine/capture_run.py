@@ -12,6 +12,7 @@ import autoflag
 import scale_budget
 import ns3d
 import physics_first
+from shell_balance import balance, ADV_LIMIT, VISC_LIMIT, TAIL_LIMIT, BALANCE_LIMIT
 
 def compute(path, spec):
     path.mkdir(parents=True,exist_ok=False)
@@ -82,9 +83,11 @@ def analyse(path,replay=False):
         rows=[{k:float(x) for k,x in row.items()} for row in csv.DictReader(f)]
     receipt=read(path/'physics_first.json') if (path/'physics_first.json').is_file() else None
     genesis_error=None
+    ledger=None
     if receipt is not None:
         scales_rows=[json.loads(line) for line in (path/'scale_stream.jsonl').read_text().splitlines()]
-        require(len(receipt['rows'])==len(scales_rows),'physics scale provenance length')
+        require(len(receipt['rows'])==len(scales_rows)==len(rows),'physics scale provenance length')
+        dt=spec['T']/spec['steps']
         # GENESIS identity on the stream actually consumed by CORE, against
         # the independently reconstructed NEMESIS field derivatives.
         genesis_error=0.
@@ -94,7 +97,18 @@ def analyse(path,replay=False):
                 delta=physics_first.err(actual,expected)
                 require(delta<=physics_first.POLICY['max_relative_error'],'GENESIS scale mismatch')
                 genesis_error=max(genesis_error,delta)
-            require(abs(x['t']-y['t'])<1e-10 and all(physics_first.err(v['netZ'],y['bands'][k]['netZ'])<=1e-8 and v['active']==y['bands'][k]['active'] for k,v in x['bands'].items()),'same-field scale ledger mismatch')
+            require(abs(x['t']-y['t'])<1e-10 and physics_first.matching_bands(x['bands'],y['bands']),
+                    'same-field scale ledger mismatch')
+            expected={k:x[k] for k in ('E','P','D','tail_Z')}
+            expected.update(cfl_adv=dt*x['adv_rate'], cfl_visc=dt*x['visc_rate'])
+            require(all(physics_first.err(y[k],v)<=physics_first.POLICY['max_relative_error']
+                        for k,v in expected.items()),'scale control mismatch')
+            warning=y['tail_Z']>TAIL_LIMIT or y['cfl_adv']>ADV_LIMIT or y['cfl_visc']>VISC_LIMIT
+            require(y['warning'] is warning,'scale warning mismatch')
+        require(scales['warning_samples']==sum(r['warning'] for r in scales_rows)
+                and scales['max_tail']==max(r['tail_Z'] for r in scales_rows),'scale summary mismatch')
+        ledger=balance(scales_rows,float(Q(spec['nu'])))
+
         if replay: physics_first.replay(path,spec,rows,receipt)
     events=[json.loads(l) for l in (path/'events.jsonl').read_text().splitlines()]
     warn={k for e in events for k in e.get('flags',[]) if k.endswith('WARNING')}
@@ -126,7 +140,9 @@ def analyse(path,replay=False):
         charge+=increment(1,'G')
         square+=increment(1,'H_damping')
         err=max(err,abs(charge-square-r['H']))
-    if err>1e-3 or s['F_H_ledger_error']>1e-3:
+    if ledger and ledger['worst']['error']>BALANCE_LIMIT:
+        warn.add('SHELL_BALANCE_WARNING')
+    if err>BALANCE_LIMIT or s['F_H_ledger_error']>BALANCE_LIMIT:
         warn.add('QUADRATURE_WARNING')
     if scales['warning_samples']:
         warn.add('SCALE_WARNING')
@@ -136,6 +152,7 @@ def analyse(path,replay=False):
         sum_n_over_B=sum(r['weight'] for r in records) if all(r['weight'] is not None for r in records) else None,
         universal_bound='UNKNOWN')
     return dict(case=spec['case'],n=spec['n'],steps=spec['steps'],T=spec['T'],nu=spec['nu'],
+        shell_balance=ledger,F_H_ledger_error=s['F_H_ledger_error'],
         genesis_scale_error=genesis_error,E0=s['E0'],Z0=s['Z0'],Z_end=s['Z_end'],Z_max_factor=rho,
         omega_max=scales['omega_max'],integral_omega_sample=s['BKM_sample_integral'],
         first_t_positive_acceleration=next((r['t'] for r in rows if r['H']>1e-10 and r['Htau']>1e-10),None),

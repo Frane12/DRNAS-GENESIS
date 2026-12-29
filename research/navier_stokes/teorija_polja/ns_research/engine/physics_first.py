@@ -7,6 +7,7 @@ claim, and an actual observed violation. No verdict is a continuum proof.
 import math
 import numpy as np
 from common import require, read, save, sha
+from shell_balance import FIELDS
 
 POLICY = {
     "schema": "DRNAS_NEMESIS_PHYSICS_FIRST_V1",
@@ -123,11 +124,17 @@ def sample(a,k,q,mask,nu,row,observed=None):
     for cutoff in (2,4,6,8,10,12):
         band=(q>=cutoff**2)&mask
         Eband=float(mass[band].sum()/2); Zband=float((q*mass)[band].sum()/2)
-        net=float((q*work)[band].sum()-nu*(q*q*mass)[band].sum())
-        bands[str(cutoff)]=dict(netZ=net,active=bool(Eband>1e-10*E and Zband>1e-10*Z))
+        pi_z=float((q*work)[band].sum())
+        loss_z=float(nu*(q*q*mass)[band].sum())
+        bands[str(cutoff)]=dict(E=Eband,Z=Zband,Pi=float(work[band].sum()),D=2*nu*Zband,
+            PiZ=pi_z,DZ=loss_z,netZ=pi_z-loss_z,active=bool(Eband>1e-10*E and Zband>1e-10*Z))
     checks.update(H=err(row['H'],H),Htau=err(row['Htau'],drive-4*H*H),G=err(row['G'],drive))
     require(all(math.isfinite(x) and x<=POLICY['max_relative_error'] for x in checks.values()),'NEMESIS normalized balance mismatch')
-    return dict(checks=checks,H=H,Htau=drive-4*H*H,Z=Z,bands=bands,
+    edge=mask & (np.max(abs(k),axis=0)>=.8*np.max(abs(k[:,mask])))
+    return dict(checks=checks,H=H,Htau=drive-4*H*H,Z=Z,E=E,P=P,D=D,bands=bands,
+                tail_Z=float((q*mass)[edge].sum()/(2*Z)),
+                adv_rate=float(np.max(np.sum(abs(u),axis=0))*u.shape[-1]/(2*np.pi)),
+                visc_rate=float(nu*np.max(q[mask])),
                 W3=float(np.mean(r2*positive**3)),W4=float(np.mean(r2*positive**4)),
                 rotation=float(np.mean(r2*r2*positive**2)),turning=float(np.mean(np.maximum(turning,0))),
                 concentration=float(np.mean(r2*r2)),joint_signed_U=total)
@@ -174,6 +181,14 @@ class Audit:
                     rows=rows,record_factor=peak/first,global_reactivation_times=returns,physical_observations=events,
                     verdict='SAMPLED_ONLY',regularity_R3='UNKNOWN',proof=False)
 
+def matching_bands(reference, measured):
+    return reference.keys()==measured.keys() and all(
+        v['active'] is measured[k]['active'] and
+        all(err(v[key],measured[k][key])<=POLICY['max_relative_error']
+            for key in (*FIELDS,'netZ'))
+        for k,v in reference.items())
+
+
 def replay(path,spec,history,receipt):
     """Reconstruct the initial field and complete evolution; compare each row."""
     from fractions import Fraction
@@ -191,7 +206,7 @@ def replay(path,spec,history,receipt):
     require(len(actual['rows'])==len(receipt['rows']),'physics replay length')
     for x,y in zip(actual['rows'],receipt['rows']):
         require(all(err(x[key],y[key])<=1e-8 for key in x if key not in ('checks','bands')),'same-field replay changed')
-        require(x['bands'].keys()==y['bands'].keys() and all(err(v['netZ'],y['bands'][k]['netZ'])<=1e-8 and v['active']==y['bands'][k]['active'] for k,v in x['bands'].items()),'scale replay changed')
+        require(matching_bands(x['bands'],y['bands']),'scale replay changed')
         require(set(x['checks'])|{'observed_u','observed_omega','observed_stretch','observed_laplace_omega'}==set(y['checks']) and
                 all(math.isfinite(z) and z<=POLICY['max_relative_error'] for z in y['checks'].values()),'stored physics failure')
     return True

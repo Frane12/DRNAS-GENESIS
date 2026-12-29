@@ -75,11 +75,21 @@ def render(folder,data):
         charts+=graph(read_stream(folder/key),'Najveći uzorkovani rast · '+str(r[key]['n'])+'³')
     obs=data['observed']
     iterations=[]
+    reasons={'SAT_CONTROL':'ponoviti opaženi događaj', 'TAIL_PRECAUTION':'provjeriti rep spektra',
+             'max_tail':'smanjiti rep spektra', 'shell_error':'provjeriti bilancu po pojasevima',
+             'cfl_adv':'smanjiti advekcijski CFL', 'cfl_visc':'smanjiti viskozni CFL',
+             'B_identity_error':'provjeriti integral B', 'F_H_ledger_error':'provjeriti integral H'}
+    states={'NEW_VIOLATION':'Novo prekoračenje', 'UNRESOLVED':'Potrebna provjera',
+            'WITHIN_LIMITS':'Unutar pragova'}
     for step in data['adaptive_history']:
         screen=step['screening']
         status=screen['query']['core']['status'] if screen else 'Bez otvorenih provjera'
         task=next(iter(step['next_task']),None)
         action=('Izvedeno' if step['scheduled'] else 'Prijedlog nakon isteka budžeta') if task else 'Kraj'
+        reason=step['reason'] or ''
+        why=reasons.get(reason.removeprefix('RESIDUAL_'),reason)
+        if reason.startswith('RESIDUAL_'):
+            why='ponovno '+why
         signals=[]
         for c in screen['cases'] if screen else []:
             event=c['signal']
@@ -88,7 +98,22 @@ def render(folder,data):
                              else f"oporavak od t = {num(event['start'])}")
                 signals.append(f"{c['case']} · {description} pri t = {num(event['t'])}")
         iterations.append(f"<li><strong>{status}</strong> · {', '.join(signals) or 'bez kandidata'}"
-                          f" · {action} {task or ''}</li>")
+                          f" · {action} {task or ''} {(' · '+why) if why else ''}</li>")
+    outcomes=[]
+    for a in data['adaptive_history'][-1]['attempts']:
+        outcomes.append(f"<tr><td>{a['task']}</td><td>{a['metric']}</td>"
+                        f"<td>{num(a['before'],4)}</td><td>{num(a['after'],4)}</td>"
+                        f"<td>{num(a['limit'])}</td><td>{states[a['state']]}</td></tr>")
+    balances=[]
+    for key,v in r.items():
+        ledger=v.get('shell_balance')
+        if not ledger:
+            continue
+        w=ledger['worst']
+        interval=f"{w['lower']} ≤ |k|" + (f" &lt; {w['upper']}" if w['upper'] else '')
+        balances.append(f"<tr><td>{key}</td><td>{w['quantity']}</td><td>{interval}</td>"
+                        f"<td>{num(w['t'])}</td><td>{num(w['error'],4)}</td>"
+                        f"<td>{num(ledger['max_adv'],4)}</td><td>{num(ledger['max_visc'],4)}</td></tr>")
     html=f"""<!doctype html><html lang="hr"><head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1"><title>DRNAS NS | Rezultati kampanje</title>
     <style>
@@ -126,9 +151,20 @@ def render(folder,data):
     <p class="note">Rep je udio enstrofije u vanjskom dijelu zadržanog spektra. Prag od 5 % služi za upozorenje. Mala vrijednost sama po sebi ne jamči točnost. Na glavnoj putanji najveća razlika u Z nakon prepolovljenog koraka iznosi {num(data['comparisons']['time']['Z'],3)}, a nakon povećanja mreže {num(data['comparisons']['space']['Z'],3)}.</p></section>
     <section><h2>Kako je CORE birao dodatne provjere?</h2>
     <ol>{''.join(iterations)}</ol>
+    <div class="table"><table><thead><tr><th>Kontrola</th><th>Mjera</th><th>Prije</th><th>Poslije</th><th>Prag</th><th>Ocjena kontrole</th></tr></thead>
+    <tbody>{''.join(outcomes)}</tbody></table></div>
     <p>Upozorenja o rezoluciji imaju prednost. SAT označava opažen događaj u konačnom skupu
     otvorenih pokusa. UNSAT vrijedi samo za taj upit. NEMESIS zasebno provjerava slaganje
     vremenske i prostorne kontrole na istom početnom polju.</p></section>
+    <section><h2>U kojem je pojasu najveće odstupanje?</h2>
+    <p>Za svaku putanju prikazan je najveći ostatak bilance energije E ili enstrofije Z u sedam
+    disjunktnih pojaseva. Promjenu uspoređujemo s integralom nelinearnog doprinosa umanjenog za
+    disipaciju. Ostatak dijelimo početnom ukupnom E ili Z.</p>
+    <div class="table"><table><thead><tr><th>Putanja</th><th>Veličina</th><th>Pojas</th><th>Vrijeme</th>
+    <th>Ostatak</th><th>Maks. CFL adv.</th><th>Maks. CFL visk.</th></tr></thead>
+    <tbody>{''.join(balances)}</tbody></table></div>
+    <p class="note">Pragovi za provjeru koraka iznose 0,001 za ostatak, 0,5 za advekcijski CFL
+    i 2 za viskozni CFL. To su dijagnostički pragovi na konačnoj mreži.</p></section>
     <section><h2>Koje je tvrdnje provjerio SAT?</h2>
     <div class="table"><table><thead><tr><th>Uvjet pri t = 0</th><th>Pogodci</th><th>CORE i certifikat</th></tr></thead><tbody>{queries}</tbody></table></div>
     <p>H = Z′/(2Z²) i G = Z″/(2Z³). GENESIS izvodi dH/dτ = G − 4H² za dτ = Z dt. NEMESIS traži protuprimjere na racionalnim intervalima. CORE i DRNAS SAT provjeravaju zaseban konačni katalog. Kontrolni prag je izračunat iz tog kataloga i služi provjeri programa.</p>

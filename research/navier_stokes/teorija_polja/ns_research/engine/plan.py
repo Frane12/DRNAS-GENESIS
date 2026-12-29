@@ -6,6 +6,7 @@ from capture_run import compute, analyse
 from finite import select,samples,query
 import theory
 import physics_first
+from shell_balance import TAIL_LIMIT, ADV_LIMIT, VISC_LIMIT, BALANCE_LIMIT
 
 def valid(cfg):
     def iv(x,a,b):
@@ -98,50 +99,103 @@ def screen(folder,reports,iteration,replay):
                  'Clean incomplete stress controls with common sampled recovery or refeeding',replay)
     return dict(cases=cases,query=result,proof=False)
 
-def refine(todo,reports,targets=()):
-    """Choose one unresolved axis; never change N and dt together.
-    Ranking is a deterministic research heuristic, not a proof score.
-    """
+def concerns(report):
+    """Measured value and limit for each independent numerical diagnostic."""
+    values = {'max_tail': (report['max_tail'], TAIL_LIMIT, 'space'),
+              'B_identity_error': (report['B_identity_error'], BALANCE_LIMIT, 'time'),
+              'F_H_ledger_error': (report.get('F_H_ledger_error', 0.), BALANCE_LIMIT, 'time')}
+    ledger = report.get('shell_balance')
+    if ledger:
+        values.update(cfl_adv=(ledger['max_adv'], ADV_LIMIT, 'time'),
+                      cfl_visc=(ledger['max_visc'], VISC_LIMIT, 'time'),
+                      shell_error=(ledger['worst']['error'], BALANCE_LIMIT, 'time'))
+    return values
+
+
+def trial(j, axis):
+    if axis=='time':
+        return dict(j,steps=2*j['steps']) if j['steps']<=5000 else None
+    if j['n']>88:
+        return None
+    spec=dict(j,n=j['n']+8)
+    # Exact maximum |k|² on this dealiased grid. Do not incur an avoidable
+    # viscous CFL violation at the unchanged time step.
+    qmax=3*((spec['n']-1)//3)**2
+    if 'nu' in j and float(Q(j['nu']))*j['T']*qmax/j['steps']>VISC_LIMIT:
+        return None
+    return spec
+
+
+def choose(todo, reports, targets=(), explore=True):
+    """Prioritize stability, resolution, finite witnesses and then exploration."""
     options=[]
     for name,r in reports.items():
-        if not name.startswith('stress_'):
+        if not name.startswith('stress_') or name.endswith(('_space','_time')):
             continue
         j=todo[name]
-        # Only original cases; paired refinements share the original input.
-        if name.endswith(('_space','_time')):
-            continue
         warning=set(r['warning'])
-        axes=[]
-        if 'SCALE_WARNING' in warning or r['max_tail']>0.01:
-            axes.append(('space',3))
-        if 'QUADRATURE_WARNING' in warning or r['B_identity_error']>1e-3:
-            axes.append(('time',3))
-        if not axes:
-            # A second control can confirm or eliminate the first signal.
+        values=concerns(r)
+        axes={}
+        for metric,(value,limit,axis) in values.items():
+            if value>limit:
+                # A finer mesh can further raise both CFL numbers.
+                priority=5 if metric.startswith('cfl_') else 4
+                axes[axis]=max(axes.get(axis,(0,)),(priority,value/limit,metric))
+        if 'STEP_WARNING' in warning:
+            axes.setdefault('time',(5,1.,'STEP_WARNING'))
+        if warning & {'QUADRATURE_WARNING','ENERGY_LEDGER_WARNING','SHELL_BALANCE_WARNING'}:
+            axes.setdefault('time',(4,1.,'TIME_BALANCE'))
+        if 'TAIL_WARNING' in warning or ('SCALE_WARNING' in warning and
+                not r.get('shell_balance') and 'STEP_WARNING' not in warning):
+            axes.setdefault('space',(4,1.,'TAIL_WARNING'))
+        if r['max_tail']>.01:
+            axes.setdefault('space',(3,1.,'TAIL_PRECAUTION'))
+        if name in targets and not warning and set(axes)=={'space'} and axes['space'][0]==3:
+            axes['time']=(2,1.,'SAT_CONTROL')
+        if not axes and (name in targets or explore):
             priority=1
             if name in targets:
-                priority=2
-                if any(name+s in todo for s in ('_time','_space')):
-                    priority=2.5
-            axes=[('time',priority),('space',priority)]
-        for axis,priority in axes:
+                priority=2.5 if any(name+s in todo for s in ('_time','_space')) else 2
+            reason='SAT_CONTROL' if name in targets else 'EXPLORATION'
+            axes=dict.fromkeys(('time','space'),(priority,1.,reason))
+        for axis,(priority,severity,reason) in axes.items():
             key=name+'_'+axis
             if key in todo:
                 continue
-            if axis=='space':
-                if j['n']>88: continue
-                spec=dict(j,n=j['n']+8)
-            else:
-                if j['steps']>5000: continue
-                spec=dict(j,steps=2*j['steps'])
-            if any(spec==old for old in todo.values()):
+            if axis=='space' and axes.get('time',(0,))[0]==5:
                 continue
-            # FFT work proxy, not measured runtime.
+            spec=trial(j,axis)
+            if not spec or spec in todo.values():
+                continue
             cost=spec['steps']*spec['n']**3*math.log2(spec['n'])
-            options.append((priority, math.log1p(r['Z_max_factor'])/cost,key,spec))
-    if not options: return {}
-    _,_,key,spec=max(options,key=lambda x:x[:3])
-    return {key:spec}
+            options.append((priority,severity,math.log1p(r['Z_max_factor'])/cost,key,spec,reason))
+    if not options:
+        return {},None
+    _,_,_,key,spec,reason=max(options,key=lambda x:x[:4])
+    return {key:spec},reason
+
+
+def refine(todo,reports,targets=()):
+    return choose(todo,reports,targets)[0]
+
+
+def response(parent, child, task, axis):
+    """A smaller deviation can still exceed the target or shift another quantity."""
+    before, after = concerns(parent), concerns(child)
+    metric = 'max_tail' if axis=='space' else 'B_identity_error'
+    exceeded = [k for k,(v,limit,a) in before.items() if a==axis and v>limit]
+    if exceeded:
+        metric=max(exceeded,key=lambda k: (k.startswith('cfl_'),before[k][0]/before[k][1]))
+    start, limit, _ = before[metric]
+    end = after[metric][0]
+    remaining = [k for k,(v,bound,_) in after.items() if v>bound]
+    introduced = [k for k in remaining if before[k][0]<=before[k][1]]
+    state = 'NEW_VIOLATION' if introduced else (
+        'UNRESOLVED' if remaining or child['warning'] else 'WITHIN_LIMITS')
+    return dict(task=task,axis=axis,metric=metric,before=start,after=end,limit=limit,
+                outcome='IMPROVED' if end<.8*start else 'NO_GAIN',state=state,
+                remaining=remaining,introduced=introduced,warning=child['warning'])
+
 
 def feedback(todo,reports,screening=None):
     """Deterministic evidence ledger; no promotion to proof memory."""
@@ -150,20 +204,38 @@ def feedback(todo,reports,screening=None):
         if not name.endswith(('_space','_time')):
             continue
         parent,axis=name.rsplit('_',1)
-        if parent not in reports:
-            continue
-        field='max_tail' if axis=='space' else 'B_identity_error'
-        before=reports[parent][field]
-        after=reports[name][field]
-        history.append(dict(task=name,axis=axis,metric=field,before=before,after=after,
-                            outcome='IMPROVED' if after<0.8*before else 'NO_GAIN'))
+        if parent in reports:
+            history.append(response(reports[parent],reports[name],name,axis))
     targets=[]
     if screening:
         targets=[screening['cases'][i]['case'] for i in screening['query']['indices']]
-    next_task=refine(todo,reports,targets)
-    return dict(scope='RESEARCH_ONLY',attempts=history,
-                next_task=next_task,screening=screening,targets=targets,
-                decision='REFINE_UNTRIED_AXIS' if next_task else 'STOP_NO_UNTRIED_AXIS')
+    next_task,reason=choose(todo,reports,targets,explore=screening is None)
+    # Once independent controls have had their turn, continue a profitable
+    # correction only while its own target remains unmet. Keep descendants
+    # separate from the independent controls used for NEMESIS classification.
+    if not next_task:
+        for attempt in history:
+            name,axis=attempt['task'],attempt['axis']
+            if (attempt['outcome']!='IMPROVED' or attempt['after']<=attempt['limit']
+                    or attempt['introduced'] or name+'_'+axis in todo):
+                continue
+            if axis=='space' and 'STEP_WARNING' in reports[name]['warning']:
+                continue
+            spec=trial(todo[name],axis)
+            if spec and spec not in todo.values():
+                next_task={name+'_'+axis:spec}
+                reason='RESIDUAL_'+attempt['metric']
+                break
+    if next_task:
+        decision='CONTINUE_CORRECTION' if reason.startswith('RESIDUAL_') else 'REFINE_UNTRIED_AXIS'
+    elif targets or any(r['warning'] for k,r in reports.items()
+                        if k.startswith('stress_') and not any(k+s in reports for s in ('_time','_space'))):
+        decision='STOP_UNRESOLVED'
+    else:
+        decision='STOP_NO_PENDING_CONTROL'
+    return dict(scope='RESEARCH_ONLY',attempts=history,reason=reason,
+                next_task=next_task,screening=screening,targets=targets,decision=decision)
+
 
 def read_stream(p):
     rows=[nhc.strict_json(x) for x in (p/'scale_stream.jsonl').read_text().splitlines()]
@@ -207,6 +279,8 @@ def stages(cfg,folder,replay=False):
         screening=screen(folder,reports,i,replay)
         decision=feedback(todo,reports,screening)
         decision['scheduled']=bool(decision['next_task']) and i<cfg['refinements']
+        if decision['next_task'] and not decision['scheduled']:
+            decision['decision']='STOP_BUDGET'
         decisions.append(decision)
         if not decision['scheduled']:
             break
