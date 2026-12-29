@@ -1,5 +1,7 @@
 # DRNAS 4.0 · Fluid kao nelinearni dinamički sustav
 
+[**Rezultati integracije 4.0.1**](integracija/README.md) · [Rukopis, 16 stranica](integracija/sustav.pdf) · [Neovisni audit aktivacije](activation_audit/README.md)
+
 ## Zadatak za Codex
 
 Poveži postojeću teoriju polja fluida, CORE, GENESIS, NEMESIS, CAPTURE i NHC s teorijom dinamičkih sustava. Kreni od pune neforsirane nestlačive 3DNS uz pozitivnu viskoznost. Prvo reproduciraj priložene provjere, zatim izvedi i implementiraj zajednički opis stanja i testiraj ga na postojećim putanjama. Zabilježi i negativne rezultate.
