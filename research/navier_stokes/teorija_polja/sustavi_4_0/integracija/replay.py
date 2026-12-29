@@ -183,4 +183,11 @@ if __name__ == "__main__":
         out[ref] = dict(
             cases=len(a["cases"]), verdicts=[c["verdict"] for c in a["certificates"]]
         )
-    save("replay.json", out)
+    if "--check" in sys.argv:
+        prior = json.loads((OUT / "replay.json").read_text())
+        for data in (out, prior):
+            data["LYAP"] = data["LYAP"].split("elapsed seconds")[0]
+        assert json.loads(json.dumps(out)) == prior
+        print("PASS: inherited panels, signs, all archived cuts and controls.")
+    else:
+        save("replay.json", out)

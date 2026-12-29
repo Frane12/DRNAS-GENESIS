@@ -18,8 +18,8 @@ if [[ ${1:-check} == check ]]; then
      python3 pohrana.py) >"$work/current.txt"
     diff -u "$work/rezultati.txt" "$work/current.txt"
     python3 check_saved.py
-    python3 replay.py
-    python3 certify.py
+    python3 replay.py --check
+    python3 certify.py --check
 elif [[ $1 == fields ]]; then
     release=https://github.com/Frane12/DRNAS-GENESIS/releases/download/drnas-accepted-first-doubling-52281715495
     for lane in N320-primary N320-half N352-spatial; do
@@ -30,6 +30,7 @@ elif [[ $1 == fields ]]; then
     done
     python3 transition.py "$scratch"
     python3 sections.py "$scratch"
+    python3 compare_audit.py "$scratch"
     python3 donors.py "$scratch"
     python3 verify.py
 elif [[ $1 == trajectories ]]; then
@@ -38,6 +39,7 @@ elif [[ $1 == trajectories ]]; then
     python3 evolve.py --lock
     python3 evolve.py
     python3 convergence.py
+    python3 mix.py
     python3 verify.py
 elif [[ $1 == pressure ]]; then
     src=$(python3 -c 'from common import CUT;print(CUT/"jerk/return_3d")')

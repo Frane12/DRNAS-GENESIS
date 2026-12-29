@@ -7,7 +7,10 @@ import sympy as sp
 engine = Path(__file__).resolve().parents[2] / "ns_research/engine"
 sys.path.insert(0, str(engine))
 import theory, genesis, nhc
+import json
 from common import save
+
+OUT = Path(__file__).resolve().parent / "results"
 
 
 def run():
@@ -45,10 +48,13 @@ def run():
         )
         tests[key] = obj
         print(key, verdict)
-    save(
-        Path(__file__).parent / "results/nhc.json",
-        dict(premises=src, result=result, method=how, trace=rel.trace, tests=tests),
-    )
+    record = dict(premises=src, result=result, method=how, trace=rel.trace, tests=tests)
+    if "--check" in sys.argv:
+        prior = json.loads((OUT / "nhc.json").read_text())
+        assert prior["result"] == result and prior["premises"] == src
+        assert prior["tests"] == json.loads(json.dumps(tests))
+    else:
+        save(OUT / "nhc.json", record)
 
 
 if __name__ == "__main__":

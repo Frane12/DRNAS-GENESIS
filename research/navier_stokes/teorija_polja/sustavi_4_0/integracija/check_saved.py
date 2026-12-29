@@ -73,12 +73,49 @@ def validate():
                     v, r["ledger"][key][k], rtol=1e-10, atol=1e-12
                 )
     assert not read("verification")["runs"]["MIX"]["existence_match"]
+    for v in read("mix_remainder").values():
+        rows = v["rows"]
+        assert len(rows) == v["steps"] + 1 and v["Zp_at_predicted_root"] < 0
+        assert max(r["Zp"] for r in rows) < 0
+        if v["unrestricted_initial"]:
+            np.testing.assert_allclose(
+                [rows[0][k] for k in ("Zp", "Zpp", "Zppp")],
+                v["unrestricted_initial"],
+                rtol=1e-12,
+            )
+        for r in rows:
+            assert abs(r["Z"] - r["old"] - r["fresh"] - r["interaction"]) < 1e-11
+            assert (
+                abs(r["Zp"] - r["prediction"] - r["signed_P"] - r["signed_visc"])
+                < 1e-11
+            )
+        t = np.array([r["t"] for r in rows])
+        third = np.array([r["Zppp"] for r in rows])
+        assert abs(simpson((t[-1] - t) * third, x=t) - rows[-1]["remainder"]) < 1e-11
+        assert abs(rows[-1]["defect"]) < 4e-8
+    audit = read("audit_49f96b9")
+    lock = json.loads((HERE.parent / "activation_audit/blind_lock.json").read_text())
+    np.testing.assert_allclose(
+        audit["jet"]["Zjets_normalized"],
+        lock["Z_derivatives_0_through_5"],
+        rtol=1e-11,
+        atol=0,
+    )
+    obs = read("transition")["N320-primary"]["samples"]
+    assert len(obs) == 15
+    for p, r in zip(audit["archive"]["rows"], obs, strict=True):
+        np.testing.assert_allclose(
+            [r[k] for k in ("t", "Z", "half", "D", "transfer", "visc")],
+            [p[i] for i in (0, 1, 3, 5, 6, 7)],
+            rtol=1e-10,
+            atol=0,
+        )
     assert read("return_paths")["H2"][-1]["space2"] > 1
     assert len(read("convergence")) == 4
     for r in read("convergence").values():
         assert max(r["temporal"], r["spatial"]) < 1e-6
     print(
-        "PASS: exact jets, FFT, 24 runs, matched first hits, Gram matrices, six cut tables. Negative controls retained."
+        "PASS: exact jets, FFT, 24 runs, matched first hits, Gram matrices, six cut tables, MIX remainder, activation audit. Negative controls retained."
     )
 
 
