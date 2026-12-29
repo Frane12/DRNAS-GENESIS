@@ -1,0 +1,332 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,tabularx,array,graphicx,tikz,fancyhdr,microtype}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[unicode,colorlinks,urlcolor=teal,linkcolor=teal,pdftitle={DRNAS 4.1.2 - Faza i pogreška prognoze}]{hyperref}
+\definecolor{ink}{HTML}{143449}
+\definecolor{sea}{HTML}{00766E}
+\definecolor{rust}{HTML}{B9441E}
+\definecolor{mist}{HTML}{E8F4F2}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{sea}DRNAS \quad / \quad TEORIJA POLJA FLUIDA \quad 4.1.2}
+\fancyhead[R]{\small\sffamily\color{ink}3DNS \quad / \quad MIX160}
+\fancyfoot[L]{\small\sffamily\color{ink}Istraživački rukopis \quad 29. 12. 2026. \quad / \quad FIELD-PRED160}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.17}\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\topic}[2]{\clearpage{\sffamily\bfseries\small\color{rust}#1\par}\vspace{2pt}{\sffamily\bfseries\LARGE #2\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\large\sffamily\bfseries\color{sea}#1\par}\nopagebreak}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt}{#1}}\endgroup\par}
+\newcommand{\R}{\mathbb R^3}\newcommand{\T}{\mathbb T^3}
+\newcommand{\PP}{\mathbb P}\newcommand{\V}{\mathcal V}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\fig}[1]{\par\noindent\includegraphics[width=\linewidth]{#1.pdf}\par}
+\begin{document}\color{ink}
+{\sffamily\bfseries\small\color{rust}01 \quad DINAMIKA ENSTROFIJE}\par\vspace{7pt}
+{\sffamily\bfseries\fontsize{27}{31}\selectfont Koja faza mijenja prognozu?\par}
+\medskip
+Na rijetkom nosaču iz DRNAS 4.0.1 preostaje jedan kut. Njegov kosinus točno određuje razliku u zakrivljenosti enstrofije. Na gustom nosaču arhiva MIX160 isti se tip informacije može obnoviti nizom trijada. O tome koje opažanje nedostaje odlučuju i valni vektori koji su prisutni u polju.
+
+\fig{faza}
+{\small\textbf{Slika 1.} Egzaktna ovisnost za NEMESIS. Početni $Z'=0$, a u osjenčanom području $Z''<0$. Položaji $\theta=0,\pi$ daju izvorni par.}
+
+\sub{Tri različita dosega rezultata}
+\textbf{Dokaz.} Na konačnom nosaču dajemo kriterij obnove polja do translacije. Novi par slaže se u svim korelacijama brzine do četvrtog reda, a $Z'''$ ima suprotne predznake. Na izvornom paru racionalna ograda jamči suprotne smjerove rasta $Z$ za $0<t\le0.0003$.
+
+\textbf{Mjerenje.} Iz polja 573 predviđamo $Z'$ na vremenu polja 574. Linearna prognoza je 7.25994239. Lokalna integracija rekonstruiranog polja daje 7.25993562, a sljedeći rekonstruirani zapis 7.26424486. Razliku razlažemo po podrijetlu. Arhiv je bio poznat prije pokusa.
+
+\textbf{Uvjet za nastavak.} Na svakom udvostručenju donja ograda kvadrata nelinearne reakcije uključuje izmjenu amplituda, polarizacije i faza. Otvorena ostaje gornja ograda kumulativnog iznosa duž jedne putanje.
+
+\boxnote{Puna nestlačiva 3DNS bez vanjske sile, $\nu>0$. Na torusu perioda $2\pi$ koristimo prostorne sredine. Rezerva $3D_3/4$ u cijelosti je sačuvana. Ni stabilnost ni slom nisu unaprijed pretpostavljeni.}
+
+\topic{02 \quad MINIMALNO STANJE}{Koje korelacije određuju polje?}
+Uzmimo realno polje poznate sredine s konačnim nosačem. Iz svakog para $\pm k_i$ odaberimo jedan nenulti vektor, a s $K$ označimo matricu tih stupaca. Puni tenzor drugog reda određuje $\hat u_i\hat u_i^*$, pa preostaje po jedna jedinična kompleksna faza $z_i$. Puni tenzor reda $r$ znači sredinu tenzorskog produkta $r$ brzina pri svim relativnim pomacima.
+
+\sub{Kriterij na fiksnom nosaču}
+Neka $\Lambda=\{m\in\mathbb Z^s:Km=0\}$, a $\Lambda_r$ podgrupa generirana relacijama s $\sum|m_i|\le r$. Za $r\ge2$ korelacije do reda $r$ određuju polje do translacije ako i samo ako je $\Lambda_r=\Lambda$.
+
+\textbf{Dokaz.} Fourierovi koeficijenti korelacija su tenzorski produkti s nultim zbrojem frekvencija. Omjer faza dvaju polja zato zadovoljava $z^m=1$ za sve $m\in\Lambda_r$. Nijedan od pripadnih produkata nenultih vektora nije nul-tenzor. Kada je $\Lambda_r=\Lambda$, pridruživanje $k_i\mapsto z_i$ definira karakter na $K\mathbb Z^s$. On se proširuje na $\mathbb Z^3$ izborom korijena u Smithovoj bazi. Stoga je $z_i=\exp(i k_i\cdot a)$. Ako je podgrupa prava, postoji karakter grupe $\mathbb Z^s/\Lambda_r$ različit od jedinice na nekom elementu $\Lambda/\Lambda_r$. To slijedi rastavom na cikličke faktore. On daje dva polja jednakih opažanja koja se razlikuju i nakon translacije. Solenoidalnost se čuva.
+
+\sub{Što se dogodilo na MIX160}
+Nakon pomaka MAC lica, reza $|k_i|\le52$ i Lerayeve projekcije svih pet snimki numerički ima popunjenu kocku. Tri jedinična moda određuju izbor ishodišta. Svaki sljedeći mod dohvatljiv je dodavanjem ili oduzimanjem jediničnog vektora. Za svaki mod koristimo stupac drugog tenzora s najvećom dijagonalom i jednu kompleksnu komponentu odgovarajućeg trojnog tenzora. Na negativnom koraku koristimo konjugiranu relaciju. Sredinu prenosimo zasebno.
+
+Na 1\,157\,624 nenulta indeksa najveća relativna $L^2$ pogreška povrata svih pet polja iznosi $3.48\cdot10^{-15}$. Za snimku 573 najmanji korišteni trojni produkt je $5.67\cdot10^{-20}$. Pri pragu amplitude $10^{-6}$ ostaje 782\,428 modova, od kojih je 774\,834 povezano s osima i nosi 99.99753\% enstrofije. Na prvoj snimci već pri $10^{-8}$ nedostaje dio osnovnih modova.
+
+\boxnote{Egzaktna prepoznatljivost i otpornost na šum su odvojena pitanja. Pragovi služe dijagnostici. Iz njih ne slijedi teorem o stabilnosti rekonstrukcije.}
+
+\topic{03 \quad EGZAKTNI KONTRATEST}{Četvrti red i njegova granica}
+Pišemo $\hat u(k_i)=a_i z_i/2$, $\hat u(-k_i)=\overline{\hat u(k_i)}$. Zajednički su $k_1=(1,-1,-1)$, $k_2=(0,1,1)$, $k_3=(0,-1,0)$, $k_5=k_1-k_2$ i $k_4=m k_1+k_2+k_3$. Za prva tri moda uzimamo $z_i=1$, zatim $z_4=e^{i\theta}$, $z_5=i/\epsilon$. Koeficijenti su
+\[
+ a_1=(-1,-2,1),\quad a_2=(0,-1,1),\quad a_3=(1,0,0),\quad a_5=(0,1,-1).
+\]
+Prva tri valna vektora imaju determinantu apsolutne vrijednosti 1. Sve relacije su oblika
+\[
+ (m b+c,b-c,b,-b,-c),\qquad b,c\in\mathbb Z.
+\]
+Ako je $b\ne0$, prve dvije apsolutne vrijednosti zbrojem daju barem $(m+1)|b|$. Najkraća relacija koja uključuje četvrti mod ima duljinu $m+3$. Time se dobivaju nosači za koje nijedan unaprijed fiksiran red nije dovoljan za rekonstrukciju svih početnih polja.
+
+\sub{NEMESIS, $m=1$}
+Za $a_4=(-2,-2,2)$, $\epsilon=10$, $\nu=35/5631$ jedina nova relacija četvrtog reda do predznaka je $(1,1,1,-1,0)$. Primjer opažanja je
+\[
+ 16\,\hat u_1(k_1)\hat u_2(k_2)\hat u_1(k_3)
+       \overline{\hat u_1(k_4)}=-2e^{-i\theta}.
+\]
+Kako je $Z''$ zbroj translacijski invarijantnih članova reda dva do četiri, samo konstanta i prvi harmonik mogu preživjeti. Egzaktna konvolucija za $z_4=1,-1,i,-i$ daje
+\[
+ \boxed{Z''(0)=4425750980653/754654231800+9\cos\theta.}
+\]
+Spektar tlaka jednak je za obje izvorne krajnosti. Neovisni rastav iz 5ebfb3c pripisuje razliku $-18$ aktivaciji prethodno nultih trijada, uključujući nove donore i primatelje. Faza četiriju modova određuje njihovu početnu reakciju.
+
+\sub{Novi par, $m=2$}
+Uzmimo $a_4=(1,1,0)$, $\epsilon=10000$, $\nu=35000/11250000081$. Za $z_4=i,-i$ svi tenzori do reda četiri su jednaki, uključujući 270 uređenih četvorki. Stoga su jednaki i spektar tlaka i $Z''$. Uz $Z'=0$ dobivamo
+\[
+ Z''=25.0036418544,\qquad
+ Z'''(i)=3.6340620448,\quad Z'''(-i)=-3.6404477591 .
+\]
+Oba $Z$ isprva rastu. Razlikuju se promjena zakrivljenosti i buduće vrijednosti $Z$. Dvije racionalne formule i neovisni FFT na $24^3$ i $30^3$ slažu se unutar $5.69\cdot10^{-14}$.
+\topic{04 \quad POVRATNA VEZA}{Kako se mijenja zakrivljenost?}
+Neka $L=-\Delta$, $B(a,b)=-\PP[(a\cdot\nabla)b]$, $N=B(u,u)$, $v=N-\nu Lu$, $J=DN[v]-\nu Lv$ i $K_3=DN[J]+2B(v,v)-\nu LJ$. Ovdje je $\PP$ Lerayeva projekcija, a $DN[v]=B(u,v)+B(v,u)$. Na glatkom rješenju
+\[
+ U=\norm u_2^2,\quad Z=\ip u{Lu},\quad P=\ip{Lu}N,\quad D=\nu\norm{Lu}_2^2,
+ \quad Y=Z'=2(P-D).
+\]
+\[
+ Z''=2(\ip{Lv}v+\ip{Lu}J),\qquad Z'''=2(3\ip{Lv}J+\ip{Lu}{K_3}).
+\]
+Za $\omega=\nabla\times u$, $S=\mathrm{sym}\,\nabla u$ i $-\Delta p=\partial_i u_j\partial_j u_i$, materijalnim diferenciranjem $P=\ip{\omega}{S\omega}$ slijedi
+\[
+ P'=\underbrace{\norm{S\omega}_2^2}_{A}
+ \underbrace{-\ip{\omega}{(\nabla^2p)\omega}}_{C}
+ +\underbrace{\nu\ip{\omega}{(\Delta S)\omega}+2\nu\ip{S\omega}{\Delta\omega}}_{F}.
+\]
+U tome koristimo $D_t\omega=S\omega+\nu\Delta\omega$ i $D_t S=-S^2-(\mathrm{skew}\,\nabla u)^2-\nabla^2p+\nu\Delta S$. Antisimetrični dio poništava $\omega$. Tada je $\mathcal Q_4=2(A+C)=2DP(u)[N]$ upravo kontrakcija četvrtog reda potrebna za $Z''$ uz poznate niže korelacije.
+
+\sub{Reakcija tlaka na koraku 573}
+Uz $\zeta=\nabla\times v$ koristimo $-\Delta p_t=2\partial_i u_j\partial_j v_i$. Izravno
+\[
+ C'=-\ip{\omega}{(\nabla^2p_t)\omega}-2\ip{\zeta}{(\nabla^2p)\omega}.
+\]
+Prvi član je $+6.36330$, drugi $-14.71186$. Ukupno $C'=-8.34856$. Istodobno $A'=27.71253$, $F'=-28.92251$ i $D''=-8.25998$. Stoga $\mathcal Q_4'=38.72794$ označava rast četvrtog člana, a $Z'''=2(A'+C'+F'-D'')=-2.59712$. Neovisna provjera preko $K_3$ zadržava sve modove potrebne u sparivanju.
+
+\sub{Faze pojedinih prijenosa}
+Za $k=p+q$ definiramo $c=-i(\hat u_p\cdot q)(\overline{\hat u_k}\cdot\hat u_q)$ i spajamo dva redoslijeda. Derivacija $c'$ zamjenjuje redom svaki od tri faktora njegovom tangentom. Za $c\ne0$ vrijedi $\theta'=\Im(c'/c)$. Pri nuli ostaje $2|k|^2\Re c'$ bez dijeljenja. Izravna viskoznost doprinosi $-\nu(|p|^2+|q|^2+|k|^2)c$.
+
+Za $k=(-1,-4,2)$, $p=(-2,-2,1)$, $q=(1,-2,1)$ kut je 0.02462386, a stopa 0.03891928. Prognoza 0.02472546 rad uspoređuje se s 0.02472466 na snimci 574. Odabrani par doprinosi 0.116109 od neto 0.148382 za taj mod.
+
+\topic{05 \quad ARHIV MIX160}{Što predviđa polje 573?}
+Izvorni FP32 zapis 160$^3$ ima $\nu=0.004$, sjeme 1601 i 1980 koraka. Polja brzine postoje samo na pet koraka. Nema punog polja na vrhu oko $t=2.91$. Poravnali smo MAC komponente faktorom $\exp(-i\pi k_i/160)$ i projicirali ih na kontinuumsko solenoidalno polje u kocki $|k_i|\le52$. Slijede pune početne PDE tangente tih polinoma.
+\begin{center}\small\begin{tabular}{@{}rrrrrrr@{}}\toprule
+Korak & $t$ & $Z$ & $Y$ & $\mathcal Q_4$ & $2(F-D')$ & $Z''$\\\midrule
+1 & .00281 & 5.85698 & $-.29281$ & 13.16817 & .00810 & 13.17628\\
+375 & 1.08197 & 11.76032 & 9.32813 & 24.85438 & $-24.17380$ & .68058\\
+573 & 1.63208 & 16.51302 & 7.28146 & 46.95249 & $-55.19440$ & $-8.24191$\\
+574 & 1.63469 & 16.53199 & 7.26424 & 47.06013 & $-55.30771$ & $-8.24758$\\
+1980 & 6.04043 & 8.92535 & $-3.70992$ & 13.78764 & $-12.79144$ & .99619\\\bottomrule
+\end{tabular}\end{center}
+Za $h=.002610463445$ prognoza $Y_0+hZ''_0$ iznosi 7.25994239. Izostavljanjem $\mathcal Q_4$ dobili bismo 7.13737463. Pri $K=44$ početni $Z''$ pada na $-8.97566$. Na $K=52$ udio norme $v$ izvan kocke je 1.155\%. Doprinos novih primatelja izvan kocke u $2P'$ iznosi 1.22865. Povrat tih modova u donore također ulazi u $2P'$.
+
+\sub{Četiri člana istog odstupanja}
+Označimo snimke s $a,b$, izlaz s $\Phi=2(P-D)$, rez s $\Pi$, a rekonstruiranu MAC tangentu s $m$. Za $d=b-a$ razlika $\Phi(b)-\Phi(a)-h D\Phi(a)[v]$ zbroj je $hD\Phi(a)$ na smjerovima $\Pi v-v$, $m-\Pi v$ i $d/h-m$ te nelinearnog ostatka $\Phi(a+d)-\Phi(a)-D\Phi(a)[d]$. Posljednji račun koristi puni kubični i kvadratni oblik izlaza.
+
+\fig{bilanca}
+{\small\textbf{Slika 2.} Zbroj je $+.004302474$. Zadnja dva člana uključuju kasniju snimku i služe analizi pogreške.}
+
+Na izvornom MAC operatoru $Y_h$ ide od 7.095703 do 7.078874 uz početni $Z_h''=-6.448043$. Njegov linearni defekt je $3.83\cdot10^{-6}$. U $(2P_h)'$ amplituda daje $+22.73100$, faze $-12.13462$. Usporedba s 5ebfb3c potvrđuje oba koraka. Materijalni tlak sa str. 4 zaseban je rastav iste kontinuumske proizvodnje.
+
+\topic{06 \quad OGRADA POGREŠKE}{Od odstupanja u jednadžbi do pogreške $Z'$}
+Uzmimo glatku solenoidalnu putanju $q$ s istim početkom na $\T$. Definirajmo
+\[
+ r=q_t+\nu Lq-B(q,q),\quad e=u-q,\quad E_j=\norm{D^j e}_2,\quad
+ a_j=\sup_{[0,h]}\norm{D^j q}_\infty .
+\]
+Tenzor sadrži sve uređene derivacije s euklidskom normom. Pišimo $(a,b,c,d)=(a_1,a_2,a_3,a_4)$. Budući da $e_t+\nu Le=B(q,e)+B(e,q)+B(e,e)-r$, antisimetrija daje $E_0'\le a E_0+\norm r_2$. Tri derivacije i isti test daju
+\[
+ E_3'\le 4aE_3+6bE_2+4cE_1+dE_0+7G E_3+\norm{D^3r}_2,
+ \quad G=\sum_k |k|\,|\hat e_k|.
+\]
+Kod $q\cdot\nabla e$ uklanja se transport najviše derivacije. Ostali koeficijenti su binomni iz oba miješana člana. Za samoprijenos koristimo ekvivalentni test s $\Lambda^3=L^{3/2}$. Nakon poništenja transporta ostaje razlika $||p+l|^3-|l|^3|\,|l|\le 3|p||l|^3+3|p|^2|l|^2+|p|^3|l|$. Srednji produkt ograničimo poluzbrojem rubnih, pa Youngova nejednakost za konvoluciju daje faktor 7. Viskozni član je nepozitivan i odbačen.
+
+\sub{Jedna eksplicitna skalarna ograda}
+Za cijeli $R\ge2$ stavimo $E=\max(E_0,E_3/R^3)$. Interpolacija daje $E_j\le R^j E$ za $0\le j\le3$. Cauchy na $\max|k_i|\le R$ daje $G_{\rm niz}\le 9R^{5/2}E_0$. Na vanjskim ljuskama ima $24m^2+2$ točaka na kvadratnoj ljusci radijusa $m$ u normi maksimuma. Tako $\sum_{\max|k_i|>R}|k|^{-4}\le26/R$. Za niže modove koristimo oštriji zbroj $\sum_{\max|k_i|\le R}|k|^2=R(R+1)(2R+1)^3\le54 R^5$. Za $R\ge2$ omjer je najviše $23.438$. Zato za $R\ge2$ vrijedi $G\le C E$, $C=12R^{5/2}$.
+
+Stavimo $M=4a+6b/R+4c/R^2+d/R^3$ i $A\ge\int_0^h\max(\norm r_2,\norm{D^3r}_2/R^3)\dd t$. U gornjem Dini smislu $E'\le ME+7CE^2+\max(\cdots)$. Integracija s faktorom $e^{-Mt}$ i usporedba s Riccatijevom jednadžbom daju
+\[
+ E(t)\le\frac{A e^{Mh}}{1-7CA(e^{Mh}-1)/M}\quad(0\le t\le h)
+\]
+ako je nazivnik pozitivan, uz limes za $M=0$. Konačna ograda omogućuje lokalni nastavak u $H^3$ do $h$.
+\topic{07 \quad PROVJERA PROGNOZE}{Dva stupnja sigurnosti}
+Neka $e_j$ označava gornju ogradu za $E_j$. Koristimo $e_0=e^{ah}\int_0^h\norm r_2\dd t$, $e_3=R^3\sup E$ s prethodnom majorantom i $e_j=e_0^{1-j/3}e_3^{j/3}$. Integracijom po dijelovima vrijedi $P=-\int\partial_i u_j\,\partial_j u_k\,\partial_i u_k$. Razvoj kubičnog produkta i kvadrata $D$ daje
+\[
+ |Y(u)-\Phi(q)|\le 2\big[L_1+(3a+C\sup E)e_1^2+
+ \nu(2\norm{D^4q}_2 e_0+e_2^2)\big].
+\]
+Za linearni dio $L_1$ uzimamo $3a\norm{Dq}_2e_1$ ili $\norm{\nabla_{L^2}P(q)}_2 e_0$. Potonji gradijent je
+$\PP[L(q\times\omega_q)+\omega_q\times Lq+\nabla\times(Lq\times q)]$.
+Za svaki prediktor $y_*$ dodajemo $|\Phi(q)-y_*|$. Koristi se fizički izlaz na $q$.
+
+\sub{Racionalna ovjera izvornog para}
+Za $q=u_0+t v_0$ vrijedi $r=-tJ_0-t^2B(v_0,v_0)$. Za svaki $j=0,3$ integral odgovarajuće norme ograničen je s $h^2\norm{D^jJ_0}_2/2+h^3\norm{D^jB(v_0,v_0)}_2/3$. Zbroj prvog i skaliranog drugog daje $A$. Koristimo $R=5$, $h=3/10000$ te Fourierove apsolutne sume za $a_j$. Nakon linearnog člana u $\Phi(q)$ ostaju točno članovi stupnja dva i tri. Njihovi koeficijenti računaju se racionalno.
+
+\begin{center}\small\begin{tabular}{@{}lrrr@{}}\toprule
+Stanje & $h Z''(0)$ & gornja ograda pogreške & smjer $Z$\\\midrule
+NEMESIS $+$ & $+.00445938$ & .00072719 & rast\\
+NEMESIS $-$ & $-.00094062$ & .00068511 & pad\\\bottomrule
+\end{tabular}\end{center}
+Za $s\le h$ sve korištene ograde pogreške mogu se množiti s $(s/h)^2$, jer se ulaz $A$ i integral za $e_0$ toliko smanjuju, a ostali koeficijenti ostaju omeđeni istim brojevima. Stoga predznak vrijedi na cijelom $0<s\le h$. Korijeni se provjeravaju potenciranjem racionalnog gornjeg kraja. Eksponencijal koristi 20 članova i geometrijsku ogradu repa.
+
+\sub{Pretpostavke za MIX160}
+Za $R=150$, $h\le.002611$, $(a,b,c,d)\le(80,21000,670000,27000000)$, vremenske RMS norme $r,D^3r$ do $.00006,55$, $\norm{D^4q(h)}_2\le32000$ i normu gradijenta $P$ do 130, racionalni račun daje pogrešku do $.00016470$ za $\Phi(q(h))$. To je dokazana implikacija. Ulaze mjerimo na str. 8 i provjeravamo uz kontrolu zaokruživanja na str. 14.
+
+\topic{08 \quad PUNI REZIDUAL}{Koliko vrijedi jedan korak prognoze?}
+Uvedimo $s=t/h$ u lokalnom intervalu. Početak je rekonstruirano polje 573. Na mreži s rezom $K$ inicijaliziramo tri prirasta istom vrijednošću $f=h\Pi_K(N(q_0)-\nu Lq_0)$. Četiri puta osvježavamo srednji i završni prirast $g,d$ iz prethodna dva, istim operatorom kao za $f$, u stanjima
+\[
+ q_0+(5f+8g-d)/24,\qquad q_0+(f+4g+d)/6.
+\]
+Pomoćna putanja dobiva se integracijom Lagrangeova interpolanta $f,g,d$ u čvorovima $0,1/2,1$. U rezidual ulazi cijeli produkt do $2K$. Kvadrat norme reziduala ima vremenski stupanj najviše 12. Sedam Gaussovih čvorova integrira ga točno u egzaktnoj aritmetici. Tako se uklanja potreba za nagađanjem maksimuma iz vremenskih uzoraka.
+
+Za $K=80$ koristimo mrežu $324^3> (4K)^3$ za produkt. Za prvi prostorni izvod početnog koeficijenta najveću uzorkovanu normu množimo s $\cos(\pi K/324)^{-3}$. To slijedi iz oštre Bernsteinove nejednakosti $(g')^2\le K^2(\norm g_\infty^2-g^2)$ primijenjene u tri osi na skalarnu projekciju u smjeru maksimuma. Ostali koeficijenti i izvodi koriste apsolutne Fourierove sume. Izmjerene konstante su $(76.832,20644.63,665726.28,26248072)$, RMS norme $.00004836,\,44.4$ približno, a završne norme iz uvjeta str. 7 iznose $31502.19$ i $124.63$.
+
+\boxnote{Iz $\Phi(q(h))\in[7.25993,7.25994]$ i navedenih hipoteza slijedi $Y(h)\in[7.259765,7.260105]$. Linearna prognoza 7.25994239 imala bi pogrešku manju od .000178. Neovisna provjera sa str. 14 podupire te hipoteze uz navedeni model aritmetike. Interval ne obuhvaća MAC evoluciju.}
+
+\sub{Neovisna integracija RK4 iz istog početka}
+\begin{center}\small\begin{tabular}{@{}lrrl@{}}\toprule
+Usporedba & broj koraka & relativna razlika u $H^2$ & prag $10^{-6}$\\\midrule
+$K=52,64$ & 2 & $3.074\cdot10^{-3}$ & pad\\
+$K=64,80$ & 2 & $2.084\cdot10^{-4}$ & pad\\
+$K=80,96$ & 4 & $2.608\cdot10^{-5}$ & pad\\
+$K=112,120$ & 1 & $4.812\cdot10^{-8}$ & prolaz\\
+$K=112$ & 1 i 2 & $2.189\cdot10^{-8}$ & prolaz\\\bottomrule
+\end{tabular}\end{center}
+Na $K=112$ s dva koraka dobiva se $Y=7.2599356228$. Razlika rekonstruirane snimke 574 prema $K=120$ u $H^2$ je .00534742. Finije diskretiziranje početnog polinoma ne obnavlja odbačene MAC modove.
+
+\topic{09 \quad PRIJELAZ IZMEĐU REKORDA}{Cijena koju zadaju dva profila}
+Uzmimo glatki neforsirani prefiks na $\T$ ili $\R$ uz konačne integrale. Na intervalu trajanja $h$ označimo krajnje profile s $x,y$ i toplinski operator s $H_h=e^{-\nu hL}$. Tada je $y=H_h x+F$, gdje $F=\int_0^h H_{h-s}N(s)\dd s$. U svakoj ortogonalnoj ljusci vrijedi ista jednakost. Razvijanjem kvadrata s jednim križnim članom vidimo što donori zadržavaju i što moraju obnoviti.
+
+\sub{Egzaktna cijena nelinearne reakcije}
+Neka je $\lambda=\nu|k|^2$, $d=e^{-\lambda h}$ i $w=2\lambda/(1-d^2)$ uz vrijednost $1/h$ u nuli. Integracija po frekvenciji uključuje Parsevalove težine. Pišimo
+\[
+ \mathcal A_I=\int_0^h\norm N_2^2\dd t,\quad
+ C_I=\int w|\hat y-d\hat x|^2,\quad
+ R_I=\int w|\hat x-d\hat y|^2.
+\]
+Cauchy na toplinskom integralu daje $\mathcal A_I\ge C_I$. Razlika kvadrata daje $C_I=2\nu\Delta Z+R_I$. Minimum među svim putanjama s tim rubovima ostvaruje $b$ sa
+\[
+ \hat b(t)=\frac{\sinh(\lambda(h-t))\hat x+\sinh(\lambda t)\hat y}{\sinh(\lambda h)}
+\]
+uz linearnu interpolaciju u nuli. To je pomoćni usporedni profil. Za $g=u-b$ dobivamo točno
+\[
+ \boxed{\mathcal A_I=C_I+\int_0^h(\norm{g_t}_2^2+\nu^2\norm{Lg}_2^2)\dd t.}
+\]
+Doista, $\hat b'+\lambda\hat b=w e^{-\lambda(h-t)}(\hat y-d\hat x)$, a miješani član nestaje integracijom po dijelovima jer $b''=\nu^2L^2b$ i $g$ ima oba nulta ruba. Isti izvod dokazuje monotonost zbroja samih $C_I$ pri usitnjavanju.
+
+\sub{Dodatna informacija iz energije}
+Definirajmo $B_*^2=\int[(|\hat x|+|\hat y|)/(2\cosh(\lambda h/2))]^2$. Tada $\norm{b(h/2)}_2\le B_*$. Kako je $U'=-2\nu Z$, stvarna sredina ima normu barem $\norm y_2$. Primjenom Cauchyja s obaju rubova slijedi
+\[
+ \int_0^h\norm{g_t}_2^2\dd t\ge\frac4h\norm{g(h/2)}_2^2
+ \ge B_I:=\frac4h(\norm y_2-B_*)_+^2 .
+\]
+$\mathcal A_I$ mjeri kvadrat nelinearnog člana po vremenu. Fizički gubitak kinetičke energije je $\nu\int Z\,dt$. Svaka veličina ulazi samo u svoju bilancu.
+\topic{10 \quad FAZE I POLARIZACIJA}{Koliko se može objasniti translacijom?}
+Za torus uzmimo $X=|\hat x_k|$, $Y=|\hat y_k|$, $z_k=\hat x_k^*\hat y_k$, $\phi_k=\arg z_k$. Na skupu $z_k=0$ posljednji član je nula. U zbroju po modovima, s punim Parsevalovim multiplicitetom u $w$, vrijedi
+\[
+ R_I=\underbrace{\sum w(X-dY)^2}_{R_a}
+ +\underbrace{2\sum wd(XY-|z_k|)}_{R_p}
+ +\underbrace{\sum wd|z_k||1-e^{i\phi_k}|^2}_{R_\phi}.
+\]
+Prvi član mjeri nesklad amplituda u obrnutom toplinskom prijelazu. Drugi mjeri različitost kompleksnih pravaca polarizacije. Treći uključuje i pomak ishodišta. Prva dva izraza vrijede i s integralima na $\R$.
+
+\sub{Ograda iz relacije, neovisna o izboru ishodišta}
+Za cijele $m_k$ s konačnim nosačem, $\sum m_k k=0$, $W_k=wd|z_k|>0$ na nosaču, definiramo
+\[
+ L_m=\frac{|1-\exp(i\sum m_k\phi_k)|^2}{\sum m_k^2/W_k}.
+\]
+Trokut na produktu jediničnih brojeva i Cauchy daju $L_m\le R_\phi$. Translacija drugog profila dodaje $k\cdot a$ pa se brojnik ne mijenja. Između relacija koje dijele mod uzimamo maksimum. Zbrajanje je dopušteno za disjunktne nosače. Ovdje su pretražene relacije tri i četiri različita indeksa među 64 najteža zapisa. U poluspektru konjugirana polovica već ima svoju težinu.
+
+\sub{Kumulativna cijena}
+Za svaku mjerljivu ograničenu brzinu pomaka $c(t)$ postavimo $\widetilde u(t,x)=u(t,x+\int_0^t c(s)\dd s)$. Tada $(\partial_t+\nu L)\widetilde u$ jest translacija $N+c\cdot\nabla u$. To je identitet promjene koordinata na istom rješenju. Sve ograde str. 9 vrijede za tu putanju jer koriste rubove i monotonost energije. Stoga za proizvoljnu particiju $\mathcal P$ vrijedi
+\[
+ \inf_c\int_0^T\norm{N+c\cdot\nabla u}_2^2\dd t
+ \ge 2\nu[Z(T)-Z(0)]+\sum_{I\in\mathcal P}
+ (R_a+R_p+\max_m L_m+B_I)_I.
+\]
+Na $\R$ izostavljamo diskretni $L_m$. U etapi $Z_j\to2Z_j$ nakon dijeljenja s $\nu Z_j$ prvi član iznosi 2, neovisno o brzini etape. Na zadnjem nepotpunom intervalu ostaje njegova stvarna potpisana razlika. Padovi i ponovni rast mogu se rezati unutar iste etape. Članove se tada zbraja samo na disjunktnim dijelovima.
+
+\topic{11 \quad PROVJERA PRIJELAZA}{Što je preživjelo prvo udvostručenje?}
+Na N320 pri $\nu=10^{-8}$ i $t_1=.06079715862989426$ krajnja enstrofija ima tri doprinosa iz toplinskog zapisa str. 9. Oni iznose $1348.25004$ iz $H_h x$, $2543.63053$ iz $F$ i $-1195.38044$ iz njihove interferencije. Zbroj je $2696.50013$. Fizički gubitak energije iz rubova je $1.0802\cdot10^{-6}$.
+
+\fig{prijelaz}
+{\small\textbf{Slika 3.} Jedna etapa, 15 presjeka, pet ugniježđenih particija. Prva krivulja prati $C_I$, druga desnu stranu sa str. 10. Dokazana monotonost vrijedi za prvu. Druga uključuje i ogradu iz energije.}
+
+Na cijeloj etapi $R_a=1013.52503$, $R_p=400.62390$, $R_\phi$ je na razini zaokruživanja, $B_I=42.35969$. Na 14 dijelova $R_\phi$ u laboratoriju doseže .30550. Uključivanjem samo faza potvrđenih relacijama i člana $B_I$ dobivamo ukupno 1816.65986. Simpsonova procjena $\int\norm N_2^2dt$ je 1819.68143, trapezna 1819.88955. Tri ranije prihvaćene diskretizacije N320, N320 s pola koraka i N352 daju iste prikazane decimale. Kvadrature nisu intervalske ograde.
+
+Na MIX160 između snimki 573 i 574 relacija $(0,-1,3)+(2,3,1)=(0,4,3)+(2,-2,1)$ ima pomak zatvorene faze $.00241957$ rad i $L_m=1.57235\cdot10^{-6}$. U neovisnom lokalnom računu $K=96$ ista relacija daje $.00243039$ rad i $1.58643\cdot10^{-6}$. To je kratak dio jedne putanje. U cijelom MAC arhivu prvi dvostruki rekord je između koraka 374 i 375. Ne postoji par punih snimki dvaju uzastopnih točnih dvostrukih rekorda.
+
+\boxnote{\textbf{Otvorena procjena.} Ako je $\mathcal A_j^*$ lijeva strana sa str. 10 na etapi $j$, tada $\sum_{j<J}\mathcal A_j^*/(\nu Z_j)\ge2J$ uz dodatne nenegativne članove. Za isključenje beskonačnog niza dovoljna bi bila gornja ograda s asimptotskim prosjekom strogo ispod 2 na neograničenom podnizu. Nije dokazana. Nijedna mjerena cijena ne postaje dodatna raspoloživa disipacija.}
+\topic{12 \quad DONORI ENERGIJE}{Tko predaje energiju na kraju etape?}
+Za skup modova $S$ zatvoren na konjugiranje uzimamo $E_S=\norm{\Pi_Su}_2^2/2$, $Z_S=\norm{\nabla \Pi_Su}_2^2$ i $T_S=\ip{\Pi_Su}N$. Tada $E_S'=T_S-\nu Z_S$. Donor znači $T_S<0$ u tom trenutku. Zbroj svih prijenosa po particiji jednak je nuli.
+
+\fig{donori}
+{\small\textbf{Slika 4.} Svaka krivulja uključuje i suprotan valni vektor. Između uzoraka $.055$ i $.060$ dvije grupe zamijene uloge. Iz uzoraka ne znamo točan trenutak, broj nula ni slijed pojedinačnih razmjena.}
+
+\begin{center}\small\begin{tabular}{@{}lrrrr@{}}\toprule
+Par $\pm k$ & $E_S(0)$ & $E_S(t_1)$ & $T_S(0)$ & $T_S(t_1)$\\\midrule
+$(3,0,0)$ & 18 & 11.77407 & $-8.64$ & $+21.25366$\\
+$(0,4,0)$ & 32 & 12.27917 & $+1.92$ & $-256.35722$\\
+$(3,4,0)$ & .005 & 9.65041 & $+6.72$ & $-28.92846$\\
+$(0,0,2)$ & .000008 & .0000072 & 0 & $-1.46\cdot10^{-6}$\\
+Svi ostali & 0 & 16.30135 & 0 & $+264.03202$\\\bottomrule
+\end{tabular}\end{center}
+Izvan početnog nosača na kraju je $32.5994\%$ energije i $59.6741\%$ enstrofije. Na 45 polja provjerili smo prijenose četiriju parova rotacijskim produktom i izravnom konvolucijom advekcije. Najveći apsolutni defekt bilance $E_S$ sa Simpsonovom kvadraturom je $.000288$ ili manji, s trapeznom $.06672$ ili manji.
+
+\sub{Uklanjanje pomaka iz ukupne cijene}
+Neka $G_{ij}=\ip{\partial_i u}{\partial_j u}$ i $b_i=\ip{\partial_i u}N$. Ortogonalna projekcija daje
+\[
+ \mathcal A_I^*=\int_I(\norm N_2^2-b^\top G^\dagger b)\dd t .
+\]
+Zaista, $b$ poništava jezgru $G$ pa je $c=-G^\dagger b$ minimizator u svakoj točki vremena. Ako je neograničen, koristimo ga na skupu $|c|\le n$, a nulu drugdje te primijenimo dominiranu konvergenciju. Na N320 razlika Simpsonovih procjena za $\mathcal A_I$ i $\mathcal A_I^*$ iznosi samo $1.95\cdot10^{-10}$. To svojstvo ove etape ne pretpostavljamo za iduću.
+
+\topic{13 \quad KUT IZMEĐU PROFILA}{Donja ograda iz smjera cijelog polja}
+Uzmimo putanju $\widetilde u$ sa str. 10. Kad je $\norm y_2>0$, pišimo $\widetilde u=\rho e$ gdje je $\rho=\sqrt U$, $\norm e_2=1$. Križni član s $L$ integrira se točno. Uz $\rho'=-\nu Z/\rho$ dobivamo
+\[
+ \int_I\norm{N+c\cdot\nabla u}_2^2\dd t
+ =\nu\Delta Z+\int_I\big[(\rho')^2+\rho^2\norm{e_t}_2^2+\nu^2\norm{Lu}_2^2\big]\dd t .
+\]
+Cauchy daje $\nu^2\norm{Lu}_2^2\ge(\rho')^2$. Nadalje $\rho^2\ge U_1=\norm y_2^2$. Duljina krivulje na jediničnoj sferi realnog Hilbertova prostora barem je kut krajeva. To slijedi deriviranjem $\arccos\ip{e(0)}{e(t)}$ uz $e_t\perp e$ i neprekidnošću na polovima. Za svaki pomak kraja taj kut iznosi barem
+\[
+ \alpha=\arccos\left(\frac{\int |\hat x^*\hat y|}{\sqrt{U_0U_1}}\right).
+\]
+Ovdje je $U_0=\norm x_2^2$. Slijedi izravna ograda neovisna o izboru ishodišta
+\[
+ \boxed{\mathcal A_I^*\ge \nu\Delta Z+
+ \frac{2(\sqrt{U_0}-\sqrt{U_1})^2+U_1\alpha^2}{h}.}
+\]
+Za $U_1=0$ kutni član izostaje. Po svakom podintervalu uzima se maksimum ove ograde i one sa str. 10. Zbrajaju se samo rezultati na disjunktnim dijelovima. Na N320 je $\alpha=.96409346$ rad. Ograda iz dvaju krajeva iznosi 1528.96831, a zbroj na 14 dijelova 1817.30417. Njezina prednost na ovom primjeru ne povlači univerzalnu usporedbu.
+
+\sub{Neovisan račun fizičke razlike iz 4.1.1}
+Za $B=b_t+\nu Lb$, $m=\ip Bb$ vrijedi $m'=\norm B_2^2$. Na N320 dobivamo $m(h)-m(0)=1414.14896=C_I$. Izvod d2bc480 daje ogradu za $\mathcal A_I-C_I$ u laboratorijskom sustavu. Iz uzoraka ona iznosi 53.31152. Simpsonov račun $\int\norm{N-B}_2^2$ daje 405.52610, a zasebni račun $\int\norm N_2^2-C_I$ daje 405.53247. Razlika .00637 ostaje pogreška kvadrature u provjeri identiteta.
+
+\boxnote{Rezultat 0f2691f odnosi se na brze etape na $\R$ i izvornu akciju. Njegovu konstantu ne prenosimo na periodički račun ili na infimum po pomacima. Jedno udvostručenje ne mjeri niz regeneracija.}
+
+\topic{14 \quad RAČUNALNA PROVJERA}{Koliko ovisi o zaokruživanju?}
+Račun sa str. 8 ponovljen je zasebnim DFT-om s kontrolom pogreške u normi. Početno polje je egzaktni interpolant pohranjenih FP32 vrijednosti iz koraka 573 sa str. 5. Vrijeme je binarna vrijednost $h$ iz datoteke \texttt{results/source.json}. Tri viša koeficijenta pomoćnog polinoma čitaju se kao egzaktni binarni brojevi, simetriziraju i projiciraju. Njihova konstrukcija smije biti približna jer se izravno provjerava rezidual tako zadane putanje.
+
+\sub{Što je potrebno za provjeru}
+Račun pretpostavlja IEEE 754 binary64, zaokruživanje na najbliži broj i ispravno izvođenje koda. U prilogu \texttt{ROUNDING.md} navedeni su model aritmetike i svi izvori margina. Korijeni jediničnog kruga omeđeni su racionalno, kao i sedam nula Legendreova polinoma $P_7$. Po osi koristimo šest razina malih DFT blokova. Svaki je do zajedničkog faktora unitaran, pogreška normaliziranog bloka manja je od $6\cdot10^{-15}$ u operatorskoj normi. Na 18 razina s normalizacijom to daje relativnu ogradu $3\cdot10^{-13}$. Poluspektar nakon restrikcije uvodi najviše faktor $\sqrt2$.
+
+Na svih sedam čvorova norme $q$ i $\nabla q$ su ispod 1 i 5. Ograde prostorne pogreške polja, rotora i $Lq$ su $2\cdot10^{-12}$, $2\cdot10^{-10}$ i $3\cdot10^{-8}$. Umnožak $q\times\omega$ računa se na punoj mreži. Uporabom maksimuma drugog faktora, pa zamjenom uloga, slijede ograde pogreške $N$ i $r$. Za kubični $q$ dovoljno je ograničiti svaki od sedam čvorova jer su kvadraturne težine pozitivne i zbroja jedan.
+
+\begin{center}\small\begin{tabular}{@{}lrrr@{}}\toprule
+Mjera & izračun & dodana margina & cilj\\\midrule
+Najveća norma $r$ u čvorovima & .000051682 & .00000002 & .00006\\
+Najveća norma $D^3r$ u čvorovima & 47.656 & .25 & 55\\
+$\norm{D^4q(h)}_2$ & 31502.185 & 1 & 32000\\
+$\norm{\nabla_{L^2}P(q(h))}_2$ & 124.627 & 1 & 130\\\bottomrule
+\end{tabular}\end{center}
+
+\boxnote{Pod navedenim aritmetičkim pretpostavkama $Y(0)\in[7.28145,7.28147]$ i $Y(h)\in[7.259765,7.260105]$ za punu PDE iz točno zadanog interpolanta. Dakle, $Z'$ je na kraju pozitivan i manji nego na početku. To ne utvrđuje monotonost u svim unutarnjim trenucima. Ograda ne uključuje prelazak na MAC. Za vanjsku reviziju ostaju kod i normne procjene.}
+\end{document}
