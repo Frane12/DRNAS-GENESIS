@@ -1,5 +1,7 @@
 # DRNAS 4.0 · Fluid kao nelinearni dinamički sustav
 
+[**Zajednička ograda · lokalni 3DNS audit**](zajednicka_ograda/README.md) · 14 integracija, 499.615 kombinacija, nijedno kršenje; sirovi referentni presjeci i reprodukcija.
+
 [**Dvanaest vrtloga · trzaj kroz rast i dugo opadanje**](trzaj_12/README.md) · [Povrat u materijalnom računu](trzaj_12/data/povrat.png) · 5579 koraka do t = 315,25
 
 [**DRNAS 4.1.2 · Koja faza mijenja prognozu?**](predikcija_160/README.md) · [Rukopis, 14 stranica](predikcija_160/predikcija.pdf) · [Kontrola zaokruživanja](predikcija_160/ROUNDING.md) · MIX160 i prijenos energije na N320/N352
