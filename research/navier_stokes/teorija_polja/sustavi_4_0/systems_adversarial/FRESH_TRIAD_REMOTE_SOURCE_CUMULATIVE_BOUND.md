@@ -4,7 +4,7 @@
 
 ## 1. Isti stvarni F, preklop toplinske memorije plaćamo samo jednom
 
-Na trijadi ξ=(k_i,s_i) s fiksnim k_i+s drugim vektorima tako da k₁+k₂+k₃=0, neka a_i=û_{s_i}(k_i), n_i=P_{s_i}N̂, 
+Na trijadi ξ=(k_i,s_i) s fiksnim vektorima tako da k₁+k₂+k₃=0, neka a_i=û_{s_i}(k_i), n_i=P_{s_i}N̂, 
     F_i=det(a₁,...,n_i,...,a₃), F=Σ_i F_i,
     μ=νΣ_i |k_i|².
 Za miješanu trijadu s istosmjernima a,b i suprotnim o, r_a≤r_b:
@@ -65,12 +65,16 @@ jer L^(7/2)/K^(3/2) uniformno omeđeno. Zbroj svih K Cauchy i vremenski Cauchy d
 To je stvarna zajednička kumulativna ograda iz već poznatih konačnih normi. Ne upotrijebiti nepoznati ∫||N||₂² ni ∫M₃. W dio ove iste zone također je plativ na prijamnom podsektoru s |gΓ|≤G za fiksni G, po §1. Bez tog dodatnog uvjeta W ponder može rasti s K i ovaj izvod ga NE plaća. 
 Za mali istosmjerni u slot i visoki N nema r_o²/K² faktora; ta zona ostaje otvorena. Ne pretpostaviti da je njezino neuniformno nošenje nula na temelju egzaktne uniformne translacijske neutralnosti.
 
-## 5. Rezultat registru i točno ograničenje ovog napada
+## 5. Egzaktni audit
+
+[audit_fresh_remote_source_bound.mjs](audit_fresh_remote_source_bound.mjs) izvršen točnim cjelobrojnim računom: PASS za pet rubnih eksponenata, 64.356 rasporeda niskog slota i drugih dvaju visokih, 64.356 suprotnih geometrijskih faktora te 7.936 disjunktnih prijamnih toplinskih kernela (μ=log 2, točne dyadične težine s različitim dobima i preklopom izvora). Analitička integrabilnost slijedi iz §§1–4, ne iz ovih konačnih testova.
+
+## 6. Rezultat registru i točno ograničenje ovog napada
 
 Tri izvorna slota, K i gornje maske razvrstavaju se bez preklapanja; za C napad odaberi C maske, za W njegove zajedničke uže zone, ne dvije alternativne isplate jedne bilance. Iz §1 i §§3–4 apsolutna suma njihovih stvarnih SVJEŽIH potpisanih unosa kroz sve disjunktne rekordne intervale je podatkovno omeđena, čak uz proizvoljan broj povrataka i preklop izvornog vremena. Plaćeni sektori mogu se sada potpuno izostaviti iz ZADATKA dokazivanja neograničene regeneracije, uz jednu konačnu konstantu na desnoj strani.
 
 Iz nužne cijene u HELICAL_TRIAD_THERMAL_LIFETIME, za svaki kasni C-rekord:
-    potpisani svježi neplaćeni ostatak ≥ m_j/4+(ν/2)∫_{I_j}M₃−C_data−o(1).
-Zapravo apsolutna cijena plaćenog sektora na j-tom intervalu ide u nulu jer je ukupna suma konačna. Dakle nijedna singularna povijest se ne može održavati samo ovim plaćenim nelinearnim regeneracijama; sve tako definirane terminalne podklase UNSAT. Egzaktne inkluzije i granice vrijede za proizvoljan početni fluid, bez potrebe za novom klasifikacijom po derivacijama.
+    potpisani svježi neplaćeni ostatak ≥ m_j/4+(ν/2)∫_{I_j}M₃−o(1).
+Apsolutna cijena plaćenog sektora na j-tom intervalu ide u nulu jer je ukupna suma konačna. Dakle nijedna singularna povijest se ne može održavati samo ovim plaćenim nelinearnim regeneracijama; sve tako definirane terminalne podklase UNSAT. Egzaktne inkluzije i granice vrijede za proizvoljan početni fluid, bez potrebe za novom klasifikacijom po derivacijama.
 
 OSTAJE: usporedivi ili umjereno razmaknuti visoki kvartični izvori, te mali istosmjerni u slot s visokim N, i stvarni W ponder (uklj. suprotni u slot izvan |gΓ|≤G). Nije dokazano da su ti sektori nemoćni. Ovaj izvod ne povećava poznati M₃ budžet niti uvodi novu energiju. Sljedeći korak bi trebao biti zajednička gornja ograda tih sektora sa stvarnom vremenskom fazom, ne još jedan viši derivat. Nema novog 3DNS runa ili neovisnog vanjskog audita. Globalna regularnost OTVORENA.
