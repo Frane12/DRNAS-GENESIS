@@ -78,6 +78,8 @@ Dodatno je dokazana konačna negativna Sobolevljeva norma pune sile i točna kon
 
 **Široki audit dokaznih petlji:** identificirana je skalna prepreka globalnoj negativnoj normi sile. Na potpunom lokalnom udvostručenju maksimalne vrtložnosti dobiven je nužan uvjet $a b/\nu\ge 3/4$ za očekivanu difuzijsku dob i tlačno korigiranu varijancu brzine. Prijenos na kritičnu prostornu koncentraciju još je otvoren. [Izvod i novi smjer](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/WIDE_AUDIT_LOCAL_CAUSAL_BRIDGE.md)
 
+**Lokalni nastavak:** iz stvarnog maksimuma vrtložnosti izvedena je nužna skalno kritična cijena u pokretnoj zoni radijusa $R=\sqrt{\nu/M}$, povezana s egzaktnom potpisanom lokalnom energetskom pohranom i punim tlačnim/transportnim/viskoznim rubom. Za bliske centre različitih skala dokazana je donja cijena odvajanja. Univerzalna kontrola cijelog prijenosa među skalama nije dokazana. [Izvod i otvoreni test](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/MOVING_PEAK_LOCAL_ENERGY_BRIDGE.md).
+
 **Nije dokazana univerzalna konačnost tog integrala niti dovoljan kumulativni deficit.** Svaka ograda mora obuhvatiti cijeli stvarni prefiks, uključujući padove, ponovne aktivacije i promjenu geometrije. Rezerva ¾D₃ ostaje netaknuta.
 
 ## 3. Numerička provjera i reproducibilnost
