@@ -9,7 +9,7 @@ U=||u||²,Z=||∇u||²,C=||Λ^(1/2)u||²,Q=UZ,v=1−C²/Q,W=Cv,a=Z/C, α=C³/(UZ
     b(r)=r[(αr+v)(r−a)²+v²a²] >0 za r>0.
 Zadnji član predstavlja točno v²a² C=v²Z²/C kada je integriran uz |û|²; nije novi budžet. Prethodni B=α||(Λ²−aΛ)u||²+v||Λ^(1/2)(Λ−a)u||²+v² Z²/C, dakle B=∫b(r)|û|²dk.
 
-**Dva egzaktna neutralna radijusa potpisanog W rada:** a i a₀=(1−2v)/α ako je v<1/2. Na a₀<a<∞ potpis σ=0; ispod a₀ pozitivan, između a₀ i a negativan, iznad a pozitivan. Za v≥1/2 drugi pozitivni radijus ne postoji (granična nula r=0 mjere nula); σ je negativan ispod a i pozitivan iznad njega. To NIJE tvrdnja da su sve nelinearne sile nula na tim sferama ili da se energija ne prenosi. Samo njihova kontrakcija u točno toj energetskom neutralno centriranoj W-bilanci je nula.
+**Dva egzaktna neutralna radijusa potpisanog W rada:** a i a₀=(1−2v)/α ako je v<1/2. Na r=a₀ i r=a potpis σ=0; ispod a₀ pozitivan, između a₀ i a negativan, iznad a pozitivan. Za v≥1/2 drugi pozitivni radijus ne postoji (granična nula r=0 mjere nula); σ je negativan ispod a i pozitivan iznad njega. To NIJE tvrdnja da su sve nelinearne sile nula na tim sferama ili da se energija ne prenosi. Samo njihova kontrakcija u točno toj energetskom neutralno centriranoj W-bilanci je nula.
 
 ## 2. Egzaktni frekvencijski kvadrat bez dijeljenja s W′
 
@@ -51,6 +51,10 @@ Dakle na svakom hipotetskom singularnom repu, za svaki K,
     J_K(τ_j) ≥ (2/3) log(m_j/m_0) − C_data,K,
 gdje m_0>0 je fiksna referenca iste dimenzije i konstanta uključuje osnovno H(0), b_* i K E_N/(3ν). Uz log m_j=j log 2+O(1) to je najmanje linearna kumulativna nužna cijena. Ograda vrijedi na τ_j, ne nužno na kraj t_j, uz sve međupadove u integralima. Divergencija potpisanog J_K nije dokazana nemogućom; to je precizan zahtjev singularnog kandidata. Kod trajnog G6 rezultat se može spojiti s Codexovim zahtjevom za istodobni C′/W′, ali NE prenosi se automatski izvan njegova dokaznog scope-a.
 
-## 5. Knjiženje u kanonski registar
+## 5. Egzaktni audit algebre
+
+[audit_W_neutral_shells.mjs](audit_W_neutral_shells.mjs) izvršen racionalnom BigInt aritmetikom: PASS za 11.776 točkastih identiteta dovršenog kvadrata, 6.624 ograde oko a, 3.168 ograde oko pozitivnog a₀ i 184 nezavisna momentna identiteta B. To su algebraičke provjere, ne stvarna vremenska evolucija niti dokaz buduće konačnosti J_K.
+
+## 6. Knjiženje u kanonski registar
 
 Ovo zatvara cijele pre-basin podklase sa sljedećim dodatnim predikatom: ∃K>0 takav da je J_K omeđen odozgo na završnom podnizu (ili konačna ponderirana cijena E_K). Terminalne vanjske klase s tim predikatom su UNSAT, sve podklase nasljeđuju rezultat. Ne zaključivati da je ostatak SAT iz neuspjeha bounda. Točno otvoreni zadatak: iz stvarnoga N_t=DN(u)[N−νLu] (ili Duhamelove memorije istog u), uključujući puni tlak i međupojasne faze, ograničiti J_K za opću povijest. Nijedan od numeričkih 57 Codex presjeka nije ovdje korišten kao dokaz kontinuuma. **¾D₃ netaknuto. Globalna regularnost OTVORENA.**
