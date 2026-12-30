@@ -38,6 +38,8 @@
 
 **STROGI DOKAZNI REZ — trenutačna meta:** [ovisnosti dokaza, stvarno plaćeni sektori i energetski kontratest](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/STRICT_PROOF_DEPENDENCY_CUT.md). Zadržavamo originalni potpisani bliski P₁ minus νM₃ na potpunom C rekordu; ne uvodimo nove funkcionalne hijerarhije. Stvarni puni NS prefiksi s fiksnom običnom energijom i viskoznošću mogu imati proizvoljno velik neto kritični prirast (početni C varira), pa uniformna ograda samo iz obične energije nije istinita. Gornja ograda na neograničenom nizu rekorda jedne fiksne povijesti ostaje otvorena.
 
+**Bliski potpis: afina jezgra:** [egzaktni Betchov most i lokalni kontratest](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/NEAR_CRITICAL_AFFINE_BETCHOV_CORE.md). Mali prostorni rez P₁/ρ na fiksnom glatkom presjeku teži 8P₂/(15π); ostatak je iz postojećeg M₃ spektra, ali nije uniformno malen prema hipotetskom T*. Legalna compact-curl afina jezgra može imati pozitivan lokalni radialni rad uz nultu lokalnu gradient-difference disipaciju. Kumulativni potpis, ne lokalno apsorbiran znak, i dalje je jedina prioritetna meta.
+
 ## Počni ovdje / Start here
 
 | Zanima me | Otvori |
