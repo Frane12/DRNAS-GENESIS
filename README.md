@@ -82,6 +82,8 @@ Dodatno je dokazana konačna negativna Sobolevljeva norma pune sile i točna kon
 
 **Potpis najmanje aktivne skale:** razlikovana je difuzijska skala vrha, geometrijska zakrivljenost i stvarna spektralna donacija. Na egzaktnom R³ paru s istim cijelim spektrom dokazani su suprotni početni odgovori, a fiksni $U,Z,C$ ne daju uniformnu pozitivnu početnu skalu. Prostorna analitičnost daje konkretan primjer nedosežne konfiguracije na pozitivnom glatkom vremenu, ne dokaz univerzalnog nastavka. [Izvod](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/SIGNED_MINIMUM_ACTIVE_SCALE.md).
 
+**Puni tlak iste lokalne zone:** dokazano je egzaktno mean-free pravilo ubrzanja i kompatibilnosti presjeka na različitim skalama. Iz obične energije slijedi sumabilno slabljenje normirane daleke tlačne reakcije, relativnog transporta i deformacije na geometrijskim rekordnim radijusima; bliski/intermedijarni potpisani rad ostaje otvoren. [Izvod](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/MOVING_PEAK_PRESSURE_COMPATIBILITY.md).
+
 **Nije dokazana univerzalna konačnost tog integrala niti dovoljan kumulativni deficit.** Svaka ograda mora obuhvatiti cijeli stvarni prefiks, uključujući padove, ponovne aktivacije i promjenu geometrije. Rezerva ¾D₃ ostaje netaknuta.
 
 ## 3. Numerička provjera i reproducibilnost
