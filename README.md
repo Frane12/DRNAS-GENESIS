@@ -1,106 +1,132 @@
 # DRNAS-GENESIS
 
-**Frane Drnas · DRNAS Scientific Library · 26. prosinca 2026.**
+**Frane Drnas · DRNAS Scientific Library · stanje istraživanja: 30. prosinca 2026.**
 
-Kako tlak, deformacija i viskoznost utječu na rast vrtložnosti? DRNAS povezuje matematičke izvode, računalne certifikate i simulacije trodimenzijskih Navier–Stokesovih jednadžbi. CORE i NEMESIS traže i polja na kojima predloženi mehanizam kočenja zakaže.
+> **GLOBAL REGULARITY — OPEN**
+>
+> DRNAS istražuje punu dinamiku neforsiranih, inkompresibilnih trodimenzijskih Navier–Stokesovih jednadžbi na ℝ³. Projekt povezuje analitičke izvode, formalne i računalne provjere te numeričke eksperimente. **Nije objavljen dokaz globalne regularnosti svih početnih uvjeta.**
 
-[**Rezultati i izvori**](docs/2026-12-26/README.md) · [Registar istraživanja](docs/2026-12-26/INDEX.md) · [Certifikati i provjere](docs/2026-12-26/index-01.md) · [Teorija polja (PDF)](DRNAS_Teorija_polja_2026-12-26.pdf) · [Pokretanje NS](research/navier_stokes/teorija_polja/ns_research/README.md) · [GitHub Actions](https://github.com/Frane12/DRNAS-GENESIS/actions)
+**Najnoviji rezultat:** analitički provjereni dovoljni prag regularnosti za solenoidalne početne podatke u H¹ na ℝ³ iznosi **UZ/ν⁴ ≤ 11.000.806,27…**, oko 4,08 puta iznad Millerova citiranog praga. Preostala univerzalna kumulativna ograda još je otvorena.
 
-## Što smo utvrdili
+**For international readers:** DRNAS-GENESIS studies the full three-dimensional Navier–Stokes dynamics through signed nonlinear work, spectral geometry, feedback and rigorous continuation criteria. The current internally audited sufficient regularity threshold on ℝ³ is $UZ/\nu^4 \le 11{,}000{,}806.27\ldots$, where $U=\|u\|_2^2$ and $Z=\|\nabla u\|_2^2$. This is about 4.08 times the specific sufficient threshold in Miller's Proposition 2.6. Novelty and optimality across the literature have not been established. Global regularity for arbitrary initial data remains open.
 
-**Na periodičkoj putanji P4 ortogonalni doprinos pojačava izvor. Na drugoj, ekstremnoj numeričkoj putanji djelomično ga smanjuje.** Na kraju promatranog ekstremnog segmenta reakcija poništava oko 15,06 % člana ℓP. Neto stopa ostaje pozitivna. Ta razlika objašnjava zašto pratimo predznak i ukupni učinak kroz vrijeme.
+## Počni ovdje / Start here
 
-| Pitanje | Rezultat | Doseg provjere |
-|---|---|---|
-| Dokle je potvrđen nastavak P4? | **t = 0,1975** · 38 segmenata · 1.975 mikrointervala | [Periodički kontinuum](https://github.com/Frane12/DRNAS-GENESIS/actions/runs/51966957270) |
-| Gdje znamo predznak Γ? | **Γ > 0 na 1.884 od 1.884** mikrointervala do t = 0,1884 | [Profinjena racionalna provjera](research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/P4-FULL1884-NOC4-POSITIVE-OUTCOME.md) |
-| Koliko brzo raste relativna reakcija? | **r′ ≈ +1,216545** pri t = 0,08635 | [Galerkinov tangent na pohranjenom polju](research/DRNAS_EXTREME_RELATIVE_SECOND_TANGENT_2026-12-26.md) |
-| Ostaje li predznak isti pri promjeni koraka i mreže? | J i Γ su negativni na 21, 41 i 21 uzorku triju kontrola | [N384, N384 s pola koraka i N448](research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment9/EXTREME-ALL-SPACE-TIME-POST-AUDIT-OUTCOME.md) |
+| Zanima me | Otvori |
+|---|---|
+| Najnoviji analitički rezultat i dokaz konstanti | [CORE: trijadna i radijalna ograda](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/CORE_MILLER_TRIAD_RADIAL_AUDIT.md) |
+| Što još treba dokazati | [Puna potpisana toplinska memorija](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/JOINT_BASIN_THERMAL_MEMORY.md) |
+| Zašto sam rast nije singularnost | [Egzaktni protivnik izvan dvaju bazena](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/JOINT_BASIN_ESCAPE_GRAM.md) |
+| Fluid kao sustav i prognoza konfiguracija | [Normalizirani odziv](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/NORMALIZED_RESPONSE_PREDICTION.md) · [Teorija sustava](research/navier_stokes/teorija_polja/sustavi_4_0/README.md) |
+| Puni numerički podaci za reprodukciju | [N320, N320 dt/2, N352 – prvi prihvaćeni rekord](https://github.com/Frane12/DRNAS-GENESIS/releases/tag/drnas-accepted-first-doubling-52281715495) |
+| Kako pokrenuti sustav | [DRNAS NS istraživački automat](research/navier_stokes/teorija_polja/ns_research/README.md) · [GitHub Actions](https://github.com/Frane12/DRNAS-GENESIS/actions) |
 
-![Izvorna provjera dala je 557 pozitivnih i 1327 neodlučenih intervala. Nakon profinjenja svih 1884 je pozitivno.](docs/2026-12-26/gamma.svg)
+## 1. Aktualni dokazani rezultati na ℝ³
 
-Profinjenje je suzilo ograde na istim intervalima. [Izvorna rekonstrukcija](research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/P4-FULL1884-SIGNED-FINAL-OUTCOME.md) i [profinjeni izračun](https://github.com/Frane12/DRNAS-GENESIS/actions/runs/51963971461) ostaju dostupni za usporedbu. Za posljednjih 91 mikrointerval duljeg nastavka ovdje ne tvrdimo predznak.
+Oznake: $\nu>0$ je viskoznost, $U=\|u\|_2^2$ puna kvadratna L² norma brzine, $Z=\|\nabla u\|_2^2$ puna enstrofija, $Q=UZ$. Puni nelinearni operator je $N=-\Pi[(u\cdot\nabla)u]$, s Lerayevom projekcijom $\Pi$.
 
-## Nelinearno samokočenje fluida
+### Prošireni sigurni bazeni
 
-Na sektorima gdje je ℓP > 0 pratimo omjer **r = −⟨N,R⟩/(ℓP)**. Pozitivan r označava reakciju koja smanjuje proizvodnju. Kad je 0 < r < 1, dio proizvodnje ostaje. Negativan r označava dodatno napajanje. Lokalna bilanca uključuje i prijenos tlakom pa sam predznak jedne veličine u točki ne određuje razvoj cijelog polja.
+Dovoljni pragovi regularnosti u istoj normalizaciji punih normi na ℝ³:
 
-![Tri doprinosa derivaciji relativne reakcije daju malen pozitivan zbroj.](docs/2026-12-26/tangent.svg)
+| Dovoljan produktni prag $Q/\nu^4$ | Približna vrijednost | Status |
+|---|---:|---|
+| Ranija centrirana sila DRNAS-a: $27\pi^4$ | 2.630 | [Analitički dokaz](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/ENLARGED_SIGNED_SAFE_BASIN.md) |
+| Miller, Proposition 2.6: $27648\pi^4$ | 2.693.167 | [Poznati rezultat iz literature](https://arxiv.org/abs/1909.09125) |
+| Determinanta deformacije + oštri Hausdorff–Young: $2^{24}\pi^2/27$ | 6.132.759 | [Izvod i audit](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/CORE_MILLER_TRIAD_RADIAL_AUDIT.md) |
+| Geometrija stvarnih Fourierovih trijada: $2^{28}\pi^2/243$ | 10.902.682 | [Izvod i audit](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/CORE_MILLER_TRIAD_RADIAL_AUDIT.md) |
+| **Trijade + radijalna korekcija: $\frac{1009}{1000}\frac{2^{28}\pi^2}{243}$** | **11.000.806** | **Interni neovisni analitički audit: PASS** |
 
-[Lokalna bilanca i tok tlaka](research/DRNAS_LOCAL_INTRINSIC_FEEDBACK_2026-12-26.md) · [Izvod za r i r′](research/DRNAS_RELATIVE_ORTHOGONAL_RESPONSE_DYNAMICS_2026-12-26.md) · [Podaci triju kontrola](research/DRNAS_EXTREME_RELATIVE_HISTORY_2026-12-26.json) · [Računska provjera](docs/2026-12-26/verify.py)
+Za posljednji prag obuhvaćen je i rub jednakosti. Na rezu s $Q\le Q_{\mathrm{sig}}$ dokazano je uniformno $Q'\le -\nu\varepsilon Z^2$, s eksplicitnom konzervativnom konstantom $\varepsilon=1/734832$. Odatle slijede konačna vremenska integracija $Z^2$, ograda enstrofije i jaki nastavak. To je dovoljan uvjet, ne nužan uvjet niti dokaz optimalnog praga.
 
-## Što ostaje otvoreno
+**Usporedba s Millerom:** 4,08 puta veći citirani dovoljni produktni prag. Ova usporedba odnosi se na navedenu propoziciju i istu normalizaciju, a ne na sve poznate kriterije regularnosti. Povijesna novost i optimalnost nisu utvrđene; rad nije vanjski recenziran.
 
-**Globalna regularnost na ℝ³ ostaje otvorena.** Za jednu proizvoljnu glatku početnu konfiguraciju i pozitivnu viskoznost treba uniformno ograničiti kumulativni potpisani ostatak kroz sve epizode rasta. Rezultati za konačno vrijeme na torusu i diskretne simulacije imaju zaseban doseg. U zajedničkoj bilanci isti viskozni doprinos smije se upotrijebiti samo jednom.
+[Potpuni audit konstanti, trijada, rubne jednakosti i kriterija nastavka](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/CORE_MILLER_TRIAD_RADIAL_AUDIT.md) · [Točni racionalni koeficijenti certifikata](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/audit_triad_radial_coefficients.json)
 
-[Radni rukopis](research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/DRNAS-COMPLETE-PHYSICAL-REGULARITY-WORKING-MANUSCRIPT.md) · [Ovisnosti dokaza](research/DRNAS_PROOF_DEPENDENCY_GRAPH_2026-12-26.md) · [Strojno čitljiv popis tvrdnji](research/DRNAS_PROOF_DEPENDENCY_GRAPH_2026-12-26.json) · [Potpisana dinamika (PDF)](research/navier_stokes/reports/DRNAS-SIGNED-DYNAMICS-2026-12-25.pdf)
+Postoji i **komplementarni kritični bazen** $C=\|\Lambda^{1/2}u\|_2^2<2\pi^2\nu^2$, gdje je $\Lambda=\sqrt{-\Delta}$. On obuhvaća i konstruirane obitelji s proizvoljno velikim $UZ$. Ujedinjeni bazeni koriste istu kinetičku energiju, ne zbroj odvojenih disipacijskih budžeta. [Kritični bazen i zajednička bilanca](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/COMPLEMENTARY_CRITICAL_BASIN.md).
 
-## Publikacije i istraživački moduli
+### Konačan horizont ulaska
 
-[DRNAS NS 1.0](research/navier_stokes/teorija_polja/ns_research/README.md) povezuje CORE, SAT, GENESIS, NEMESIS i CAPTURE. Za periodičku kampanju koristi `python3 drnas.py --ns-research autonomous`. [DRAGON-EYE01](research/dragon-eye01/README.md) zasebno istražuje stratifikaciju u Boussinesqovu modelu.
+Iz egzaktne jednakosti $(U^2)'=-4\nu Q$ slijedi da glatko preživljavanje do vremena većeg od $U_0^2/(4\nu Q_{\mathrm{sig}})$ prisiljava ulazak u produktni bazen i globalni nastavak. **Postojanje glatkoga rješenja do tog vremena za svako početno stanje još nije dokazano.**
 
-**[Spectral Energy Transfer at Enstrophy Doublings — preprint na engleskom (PDF, 12 str.)](research/navier_stokes/spectral-records/DRNAS_Spectral_Transfer.pdf)** · [LaTeX, dokazi, podaci i ponovljive provjere](research/navier_stokes/spectral-records)
+[Graf stanja i dokazivi ulazak](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/STATE_GRAPH_SAFE_BASIN.md) · [Konačni certifikati klasa](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/EXHAUSTIVE_CERTIFICATE_COVER.md)
 
-Rad razmatra prijenos energije pri udvostručenju enstrofije na ℝ³. Za svaki dovoljno kasni indeks mogu se odabrati glatki početni podaci s velikim prijenosom unutar pojasa [K/2, 2K]. Ostaje otvoreno može li jedna putanja ostvariti beskonačan niz u konačnom vremenu. Rukopis još nije recenziran.
+## 2. Puna nelinearna dinamika i preostali dokazni zadatak
 
-**[Teorija polja fluida 3.0 — glavni dokument (PDF, 120 stranica)](research/navier_stokes/teorija_polja/DRNAS_Teorija_polja_fluida_3_0.pdf)**
+Nije dovoljno dokazati da se koncentracije ponekad smanjuju. DRNAS prati može li **isti fluid** održavati njihovu regeneraciju kroz sve rekordne etape prije hipotetskog konačnog sloma.
 
-Za jedan glatki periodički početni uvjet izvodimo kada se rast energije u pojasu frekvencija mora vratiti. U 43 numeričke konfiguracije ispitujemo prijenos energije, utjecaj mreže i pouzdanost kratkoročnih prognoza. Opća globalna regularnost ostaje otvorena.
+- **Egzaktni protivnik:** na glatkom Gaussovu polju na ℝ³ mogu istodobno rasti $Q$ i $C$, iako je njegov puni NS razvoj dokazano globalno regularan. To opovrgava univerzalnu trenutnu zabranu zajedničkog rasta. [Izvod i točni momenti](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/JOINT_BASIN_ESCAPE_GRAM.md).
+- **Zajednička sila:** dvije proizvodnje moraju koristiti istu Lerayevu silu. Gramova matrica zadržava njihovu stvarnu korelaciju i ne plaća nelinearni rad dvaput. [Gramov spoj](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/JOINT_BASIN_ESCAPE_GRAM.md).
+- **Povratna evolucija:** iz pune jednadžbe sile egzaktno se poništavaju dva normna kvadrata s konvektivnim članom. Na navedenom rastućem polju početni pad korelacije potvrđen je racionalnim intervalima. [Povratna dinamika](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/JOINT_BASIN_GRAM_FEEDBACK.md).
+- **Toplinska memorija:** najviši spektralni radovi eliminirani su zajedno s rubovima; miješana viskoznost ostaje u dva projicirana negativna kvadrata. [Cijela potpisana bilanca](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/JOINT_BASIN_THERMAL_MEMORY.md).
 
-[Središte teorije](research/navier_stokes/teorija_polja/README.md) · [Nalazi i ograničenja 3.0](research/navier_stokes/teorija_polja/findings/FIELD-3-0.md) · [Kontrolna točka](research/navier_stokes/teorija_polja/STATUS.md)
+### Najnovija otvorena meta
 
-**[Prijenos energije između skala](research/navier_stokes/teorija_polja/findings/FIELD-TRANSFER01.md)** · Pet istraživačkih dodataka, negativne kontrole i [dvije prognoze iz početnog stanja](research/navier_stokes/teorija_polja/transfer/README.md). Provjera iz repozitorija pokreće se s `python3 drnas.py --fluid-transfer all --seconds 180`.
+Neka $V=UZ-C^2\ge0$ bude disperzija spektra. Za dovoljno velike fiksne pragove $R$, hipotetski konačni slom mora zadovoljiti divergentan selektivni integral na rastućim rezovima. Konkretno, dovoljna nova meta za isključenje sloma jest
 
-[Sinteza 2.9 (PDF)](research/navier_stokes/teorija_polja/DRNAS_Sinteza_2_9_EXIT04.pdf) · [Sinteza 2.8 (PDF)](research/navier_stokes/teorija_polja/DRNAS_Sinteza_2_8_predikcije_3DNS.pdf) · [Raniji pokusi, kôd i sirovi podaci uz 2.8](research/navier_stokes/teorija_polja/DRNAS_3DNS_pokusi_i_podaci.zip) · [Polazna sinteza 2.6](research/navier_stokes/teorija_polja/DRNAS_Objedinjena_sinteza_teorije_fluida_2_6.pdf)
-
-[Prateći registar dopune 2.7 — provjerene relacije, ACTIVE17/18 i ograničenja](research/navier_stokes/teorija_polja/DOPUNA_2_7_REGISTAR.md)
-
-## Kako DRNAS provjerava rezultate
-
-Istraživačko pitanje postaje računalni zadatak tek kada su jasno određeni matematički objekt, domena, pretpostavke i kriterij provjere. DRNAS povezuje strukturne metode razvijene u SAT istraživanju s operatorskom matematikom, simboličkim izvodima i fizikalnim modelima. Sustav nastoji generirati kandidate, tražiti njihove slabe točke, provjeravati certifikate i sačuvati provjereno znanje za ponovnu uporabu.
-
-Projekt je opisan u studijskom udžbeniku *Yang–Mills i istraživački automat DRNAS — CORE / GENESIS / NEMESIS* (28. studenoga 2026.). Udžbenik vodi od matrica, operatora i baždarne zakrivljenosti do rešetkastih modela, spektralnih ograda, renormalizacije i računalnih certifikata.
-
-## Arhitektura
-
-```mermaid
-flowchart TD
-    A[Formalizirani istraživački zadatak] --> R[Research Director]
-    R --> C[DRNAS CORE]
-    R --> G[GENESIS]
-    R --> Y[YM moduli]
-    R --> N[NEMESIS]
-    C --> H[NHC provjera]
-    G --> H
-    Y --> H
-    N --> H
-    H --> S[Certificirana tvrdnja ili protuprimjer]
-    H --> U[UNKNOWN]
-    S --> M[Memory Firewall]
-    M --> R
-    U --> R
+```text
+∫_{Q>R, Q′>0} Z² (V/Q)³ dt < ∞
 ```
+
+[Izvod nužnog uvjeta i zajedničkog deficita](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/CORE_MILLER_TRIAD_RADIAL_AUDIT.md). Alternativni potpisani cilj iz zajedničke memorije nalazi se u [JOINT_BASIN_THERMAL_MEMORY.md](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/JOINT_BASIN_THERMAL_MEMORY.md).
+
+**Nije dokazana univerzalna konačnost tog integrala niti dovoljan kumulativni deficit.** Svaka ograda mora obuhvatiti cijeli stvarni prefiks, uključujući padove, ponovne aktivacije i promjenu geometrije. Rezerva ¾D₃ ostaje netaknuta.
+
+## 3. Numerička provjera i reproducibilnost
+
+| Rezultat | Doseg i izvor |
+|---|---|
+| Prvo udvostručenje enstrofije, N320 / dt/2 / N352 | Prihvaćena konačna periodička Galerkinova provjera, ne dokaz kontinuuma R³. [Izvorni arhivi, manifest i SHA-256](https://github.com/Frane12/DRNAS-GENESIS/releases/tag/drnas-accepted-first-doubling-52281715495) · [workflow](https://github.com/Frane12/DRNAS-GENESIS/actions/runs/52281715495). |
+| Protivnici na ℝ³ | [Egzaktni analitički Gaussovi momenti](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/AXISYMMETRIC_GLOBAL_PHASE_CLASS.md), [zajednički rast](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/JOINT_BASIN_ESCAPE_GRAM.md), [audit korelacije](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/JOINT_BASIN_GRAM_FEEDBACK.md). Ovo nisu numeričke aproksimacije budućnosti. |
+| Raniji P4 i ekstremne putanje | [Arhiv stanja 26. prosinca](docs/2026-12-26/README.md) · [Stari početni README s detaljima i poveznicama](https://github.com/Frane12/DRNAS-GENESIS/blob/214be502fbc73e1e7d2e12cdd9b7c0d666ce85ef/README.md). Numeričke i analitičke tvrdnje imaju zaseban doseg. |
+
+Egzaktne racionalne provjere Gaussovih momenata i projekcija (Node.js, bez dodatnih paketa):
+
+```sh
+node research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/audit_axisymmetric_gaussian.mjs
+node research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/audit_joint_gaussian.mjs
+node research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/audit_joint_feedback_gaussian.mjs
+node research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/audit_joint_thermal_current.mjs
+```
+
+Svaki PASS odnosi se samo na provjerenu tvrdnju. Neuspjeli prostorni/vremenski testovi i kontraprimjeri lemama nisu dokaz singularnosti, nego granica valjanosti određenog pristupa.
+
+## 4. Publikacije i istraživačka knjižnica
+
+- [Najnoviji znanstveni izvodi i auditi](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial) / [Fluid kao sustav 4.0](research/navier_stokes/teorija_polja/sustavi_4_0/DRNAS_Fluid_kao_sustav.pdf) / [Provjere sustava](research/navier_stokes/teorija_polja/sustavi_4_0/DRNAS_Provjere_sustava.zip).
+- [DRNAS-GENESIS, izvještaj 27. prosinca (PDF)](research/navier_stokes/reports/2026-12-27/DRNAS_GENESIS_2026-12-27.pdf) · [LaTeX i reprodukcija](research/navier_stokes/reports/2026-12-27).
+- [Spectral Energy Transfer at Enstrophy Doublings (engleski preprint)](research/navier_stokes/spectral-records/DRNAS_Spectral_Transfer.pdf) · [izvodi, podaci i kôd](research/navier_stokes/spectral-records). Rukopis još nije recenziran.
+- [Teorija polja fluida 3.0 (PDF, 120 str.)](research/navier_stokes/teorija_polja/DRNAS_Teorija_polja_fluida_3_0.pdf) · [središte teorije](research/navier_stokes/teorija_polja/README.md) · [ranije verzije i nalazi](research/navier_stokes/teorija_polja/findings/FIELD-3-0.md).
+- [Registar istraživanja](docs/2026-12-26/INDEX.md) · [certifikati i provjere](docs/2026-12-26/index-01.md) · [radni rukopis](research/navier_stokes/ns_sat_optimal_recharge/dynamic_reciprocal/causal_segment7/DRNAS-COMPLETE-PHYSICAL-REGULARITY-WORKING-MANUSCRIPT.md) · [graf ovisnosti dokaza (26.12.)](research/DRNAS_PROOF_DEPENDENCY_GRAPH_2026-12-26.md).
+
+## 5. Što je DRNAS i kako ga pokrenuti
+
+DRNAS povezuje strukturne metode iz SAT istraživanja s operatorskom matematikom, fizikalnim modelima i formalnim provjerama. Sustav generira kandidate, traži slabe točke, čuva certifikate i ponavlja provjere nad izvornim ulazom. Za periodičku NS kampanju koristi `python3 drnas.py --ns-research autonomous`.
 
 | Komponenta | Uloga |
 |---|---|
-| CORE | Strukturno zaključivanje i formalne metode |
-| GENESIS | Generiranje kandidata, simbolički izvodi i certifikati |
-| YM | Istraživanje operatora, baždarnih polja, spektara i drugih fizikalnih modela |
-| NEMESIS | Aktivno traženje protuprimjera |
+| CORE / SAT | Strukturno zaključivanje, egzaktna algebra i formalne metode |
+| GENESIS | Generiranje kandidata, analitički izvodi i eksperimenti |
+| NEMESIS | Aktivno traženje protuprimjera i pune numeričke kontrole |
+| CAPTURE | Bilježenje stanja i prijelaza |
 | NHC | Zasebna provjera registriranih tipova certifikata |
 | Memory Firewall | Ponovna provjera pohranjenog znanja |
-| Research Director | Odabir i nastavak podržanih istraživačkih postupaka |
+| Research Director | Odabir i nastavak istraživačkih postupaka |
+| YM | Operatori, baždarni modeli i spektralne ograde |
 
-## Znanstveni pristup
-
-- Razlikujemo egzaktan dokaz, numeričku procjenu, uvjetni rezultat i otvorenu hipotezu.
-- PASS potvrđuje konkretnu tvrdnju i njezin opseg; može potvrditi i protuprimjer početnoj pretpostavci.
-- UNKNOWN nije dokaz neistinitosti; konačna pretraga bez svjedoka nije univerzalan dokaz.
-- Certifikat za formalni model nije potvrda fizikalne stvarnosti. U Yang–Millsovoj teoriji konačne spektralne ograde nisu same po sebi dokaz kontinuumskog masenog procjepa.
-
-## Pokretanje integriranog CORE-a
-
-Izdanje 0.41.3 prima formalizirane zadatke iz SAT-a, matematike i fizike kroz `drnas.py`. Autonomni način odabire podržane strategije unutar zajedničkog roka. Istraživačka kampanja generira pokuse, predlaže idući zadatak i ponovno provjerava odabrani rezultat. NHC provjerava certifikate nad izvornim ulazom.
+```mermaid
+flowchart TD
+    A[Formalizirani problem] --> G[GENESIS: kandidati i izvodi]
+    A --> C[CORE: egzaktna provjera]
+    A --> N[NEMESIS: protivnici i numerika]
+    G --> H[NHC: audit]
+    C --> H
+    N --> H
+    H --> P[PROVED ili COUNTEREXAMPLE TO LEMMA]
+    H --> O[CONDITIONAL / NUMERICAL / OPEN]
+    P --> M[Memory Firewall i novi napad]
+    O --> M
+```
 
 ```sh
 git lfs pull
@@ -110,14 +136,16 @@ python3 drnas.py --capabilities
 python3 drnas.py --file runtime/developer_kit/examples/autonomous_portfolio.json --seconds 60
 ```
 
-[Arhitektura, ulazi i opseg provjera](research/CORE_AUTONOMIJA.md) · [Povijest migracije](MIGRATION.md).
+[Arhitektura i opseg provjera](research/CORE_AUTONOMIJA.md) · [Istraživačka kampanja](research/ISTRAZIVACKA_KAMPANJA.md) · [Povijest migracije](MIGRATION.md).
 
-[Istraživačka kampanja i povezivanje asistenta](research/ISTRAZIVACKA_KAMPANJA.md).
+Zasebne istraživačke grane: [DRNAS-SAT](https://github.com/Frane12/DRNAS-SAT) · [DRAGON-EYE01, Boussinesq model](research/dragon-eye01/README.md).
 
-Povezani projekti: [DRNAS-SAT](https://github.com/Frane12/DRNAS-SAT) · [AndroidGameTest](https://github.com/Frane12/AndroidGameTest).
+## Znanstvena disciplina / Research policy
 
-## English summary
+- PROVED znači dokazanu tvrdnju unutar navedenih hipoteza; interni audit ne zamjenjuje vanjsku recenziju.
+- CONDITIONAL navodi nedokazane hipoteze. NUMERICAL označava numerički doseg, odvojeno od kontinuuma.
+- COUNTEREXAMPLE TO LEMMA znači protuprimjer konkretnoj tvrdnji, nikad samo po sebi protuprimjer globalnoj regularnosti.
+- OPEN ostaje otvoreno. Ne izvodimo univerzalni zaključak iz konačne kampanje ili SAT relaksacije.
+- FIZIKA FIRST: puni tlak, ista putanja i ista povijest. Bez nametanja preokreta i bez dvostrukog računanja disipacije.
 
-The periodic P4 continuation reaches t = 0.1975 across 1,975 microintervals. A separate signed refinement proves positive Γ on the first 1,884. On a different Galerkin trajectory, the relative reaction increases while net production remains positive. Global regularity on ℝ³ remains open.
-
-DRNAS-GENESIS combines structural reasoning, candidate generation, counterexample search, certificate checking and reusable proof memory. The local task controller runs bounded portfolios of supported SAT, mathematics and physics modules with scoped NHC certificates.
+**Global regularity on ℝ³ remains open.**
