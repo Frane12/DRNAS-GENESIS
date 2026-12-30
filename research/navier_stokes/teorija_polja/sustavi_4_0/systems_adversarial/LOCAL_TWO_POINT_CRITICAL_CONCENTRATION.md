@@ -63,6 +63,10 @@ Komplementarni točan algebraički oblik iz JOINT_HELICAL_HARMONIC_FORCE_COST: x
       =4Σθ_s l_s+(4/ν)Σθ_s²||y_s||².
 Ako y_s zamijenimo pozitivnom projekcijom y_s^+=(〈x_s,y_s〉)_+ x_s/||x_s||² (0 za x_s=0), dodaj na LHS točno 4Σθ_s(〈x_s,y_s〉)_−. Optimalna harmonijska težina minimizira kvadratni force dio; ne smije se po drugi put oduzeti ista ν cijena. Za θ_s=1/2 stvarni neprojektirani mismatch x_s−y_s/ν=−Λ^-1/2 P_hi u_{s,t}/ν (ne derivacija pomične maske). Na R=0 aligned H točno je (p_+)²/M₃, pa samo preimenovanje nije proboj. Potrebna je nova nezavisna kumulativna ograda iz stvarnog u, poput prostornog napada gore; ne tvrdi se da je mismatch kvadrat već dokazan velikim na svim rekordima.
 
-## 7. Status
+## 7. Reproducibilni gate
+
+[audit_local_two_point_concentration.mjs](audit_local_two_point_concentration.mjs) izvršen točnim racionalnim/cjelobrojnim računom: PASS za 1.024 midpoint transporta, 1.024 tlačne razlike, 2.048 exact mismatch kvadrata s punom i pozitivnom projekcijom, te 1.024 rekordna praga. Kontinuirana integralna ocjena i tlak dokazani su gore, a ove provjere nisu DNS niti univerzalni dokaz.
+
+## 8. Status
 
 DOKAZANO: točni potpis C na parovima, daleki prostorni rad plativ iz E_j, nužna lokalna koincidencija kompresivne inkrementne akcije i obične gradijentne energije na sve manjim skalama, izričita tlačna midpoint bilanca i ocjena udaljenog tlaka za navedene lokalne testove. OPEN: iz pune dinamike zatvoriti potrebnu koncentracijsku cijenu §3 ili potpisani harmonijski mismatch §6 kroz neograničen podniz rekorda. Bliski tlak i lokalni tokovi moraju ostati povezani. Sama ∫Z ne daje uniformnu malenkost G_r/r. Nema novog DNS runa ni vanjskog neovisnog audita. ¾D₃ netaknuto.
