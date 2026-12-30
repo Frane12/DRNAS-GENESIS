@@ -10,6 +10,8 @@
 
 **For international readers:** DRNAS-GENESIS studies the full three-dimensional Navier–Stokes dynamics through signed nonlinear work, spectral geometry, feedback and rigorous continuation criteria. The current internally audited sufficient regularity threshold on ℝ³ is $UZ/\nu^4 \le 11{,}000{,}806.27\ldots$, where $U=\|u\|_2^2$ and $Z=\|\nabla u\|_2^2$. This is about 4.08 times the specific sufficient threshold in Miller's Proposition 2.6. Novelty and optimality across the literature have not been established. Global regularity for arbitrary initial data remains open.
 
+**Trenutačni istraživački prioritet (30.12.):** [Kanonski registar klasa i podklasa](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/CANONICAL_CLASS_SUBCLASS_REGISTRY.md) je glavni dokazni raspored. [Nova vremenska W/C karika i pet obveznih rekurentnih znakova](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/PRIORITY_FIVE_CHANNEL_REGENERATION.md): omeđenost W na završnom glatkom prefiksu dovoljna je za nastavak; svako dovoljno veliko potpuno C-udvostručenje nužno doseže W³/C ≥ b/2. Nova lema izvedena je analitički iz prethodnog selektivnog praga i čeka neovisni audit. Univerzalna ograda regeneracije ostaje otvorena.
+
 ## Počni ovdje / Start here
 
 | Zanima me | Otvori |
