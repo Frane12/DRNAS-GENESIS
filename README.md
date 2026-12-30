@@ -14,6 +14,8 @@
 
 **Nova potpisana W-karika:** [dvije neutralne frekvencijske zone i dokazni registar](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/W_REGENERATION_TWO_NEUTRAL_SHELLS.md). Jednim egzaktnim kvadratom isplaćene su zone u kojima stvarna nelinearna sila nema dovoljnu ponderiranu kontrakciju za neograničenu W-regeneraciju. Preostala potpisana akcija mora rasti barem linearno s brojem velikih C-udvostručenja na hipotetskom singularnom repu. Gornja ograda te akcije otvorena; racionalni algebraički gate PASS.
 
+**Spajanje energije i heliciteta:** [optimalna potpisana spektralna disperzija izvora W](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/W_HELICITY_OPTIMAL_FORCE_DISPERSION.md). Obje egzaktno neutralne kontrakcije iste nelinearne sile daju jaču zajedničku kvadratnu ogradu. Na svakom velikom udvostručenju C nužna je ili suprotna chiralna regeneracija ili rastući potpisani manjinski viskozni višak. Definirane su dodatne SAFE/UNSAT podklase; nije dokazano da pokrivaju sve evolucije. Egzaktni algebraički gate PASS.
+
 ## Počni ovdje / Start here
 
 | Zanima me | Otvori |
