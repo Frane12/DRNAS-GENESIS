@@ -20,6 +20,8 @@
 
 **Potpune helicalne trijade:** [zajednički C/W potpis i selektivna visoka regeneracija](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/COMPLETE_HELICAL_TRIAD_C_W_TRANSFER.md). Miješana trijada daje isti kritični potpis objema chiralnostima i egzaktni W/C multiplikator; visokorepni rad se odvaja od čiste preraspodjele. Na svakom velikom C rekordu nužna je rastuća potpisana cijena svih visokih, radijalno razmaknutih miješanih trijada. Egzaktni početni Schwartz kontratest pokazuje da oba visoka repa mogu rasti dok ukupni C pada. Univerzalna ograda preostalog rada ostaje otvorena.
 
+**Životni vijek konstruktivne trijade:** [kompleksni fazni odziv, toplinska dob i svježa supertoplinska akcija](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/HELICAL_TRIAD_THERMAL_LIFETIME.md). Iz pune sile izveden je egzaktan D′+μD=F s tri stvarna kvartična izvora. Stara fazna memorija na nužnim visokim miješanim trijadama ima sumabilnu ogradu; svaki veliki rekord traži stvarni svježi potpis reda m i pozitivni višak iznad dijela toplinskog slabljenja. Univerzalna gornja ograda svježeg izvora otvorena; nema nove rezerve.
+
 ## Počni ovdje / Start here
 
 | Zanima me | Otvori |
