@@ -32,7 +32,7 @@ Oštri H_j nije proglašen zatvorenim na svojim rubovima; novi glatki dokaz reko
 
 Na Ω_j min r>R_j/2, pa obnovi stari toplinski bound s zajedničkom dobi d'_j=64 log X_j/(νR_j²) (faktor 4 samo zato što je minimalni radijus upola manji). Isti dokaz HELICAL_TRIAD_THERMAL_LIFETIME daje sumabilan stari potpis; nema resetiranja od a_j. Svi prijamni I_j ostaju isti/disjunktni.
 
-Sada za svaki kvartet ℓ+p₁+p₂+p₃=0, s niskim advektorom b=û(ℓ), K≤max_i |p_i|<2K i sva tri |p_i|≥K/4, |ell|≤K/16. Ta zajednička oznaka ne ovisi o slotu i. U i-tom F slotu k^(i)=(p₁,...,p_i+ℓ,...,p₃), ostala polja su u(p_j), a n_i iz N s advektorom b i advectiranim u(p_i). Za fiksno prijamno t, izvorno s, τ=t−s≥0, neka T_i bude kompleksna CORRECT trilinearna forma na k^(i): radijalni B_C ili g(t)(α B₂+β B_C), Ω_j, e^(−ντΣr²), i stvarne P_{s_i}(k_i) na sva tri vektora u(p_i). Vremenski indikatori 1_{t∈I_j,0≤τ≤d'_j} isti su za sve slotove. 
+Sada za svaki kvartet ℓ+p₁+p₂+p₃=0, s niskim advektorom b=û(ℓ), K≤max_i |p_i|<2K i sva tri |p_i|≥K/4, |ell|≤K/16. Ta zajednička oznaka ne ovisi o slotu i. U svim pomaknutim trijadama min r_i≥3K/16. Zato na dovoljno velikim K nijedan prethodno plaćeni daleki vanjski slot s L_p(K), p<1, nije prisutan u ovoj grupi: sva tri slota automatski ostaju zajedno. Uz R_j→∞ samo takvi veliki K ulaze u kasne rekorde. Daleki unutarnji donor par također ne preklapa se s malim advektorom. U i-tom F slotu k^(i)=(p₁,...,p_i+ℓ,...,p₃), ostala polja su u(p_j), a n_i iz N s advektorom b i advectiranim u(p_i). Za fiksno prijamno t, izvorno s, τ=t−s≥0, neka T_i bude kompleksna CORRECT trilinearna forma na k^(i): radijalni B_C ili g(t)(α B₂+β B_C), Ω_j, e^(−ντΣr²), i stvarne P_{s_i}(k_i) na sva tri vektora u(p_i). Vremenski indikatori 1_{t∈I_j,0≤τ≤d'_j} isti su za sve slotove. 
 Tri advective izvora (s istim p_i i b) daju točno 
     Σ_i (−i b·p_i) T_i
       = Σ_{i=2,3} (−i b·p_i)(T_i−T_1),
@@ -60,7 +60,11 @@ Za W, na kasnom I_j imamo gα≤U₀/(ν²m_j), pa koristi
 Tada L^(5/2)K^-1/2 (1+K/m_j) uniformno omeđen s fiksnim referencama; isti dyadički termalni envelope integriran po svim disjunktnim prijamnim vremenima daje konačnu W cijenu. 
 Ni novi ∫M₃ ni nova energy rezerva. Rezultat se odnosi na četiri stvarna faktora, uključuje puni u i helicalni/pressure odgovor; ne tvrdi se da su ostali donori u N nevažni.
 
-## 5. Iscrpno razgraničenje i ostatak
+## 5. Reproducibilni gate
+
+[audit_quartic_donor_sweeping.mjs](audit_quartic_donor_sweeping.mjs) izvršen točnim cjelobrojnim računom: PASS za 4.096 zajedničkih quartet poništavanja, 16.384 dyadička zbroja s d=4,5 i 26.793 radijalnih near-gap faktora. Kontinuirana simbolička derivacija i termalni integral izvedeni su analitički u §§3–4. Ovo nije DNS, niti neovisan vanjski audit.
+
+## 6. Iscrpno razgraničenje i ostatak
 
 Donor par u svakom n_i ili ulazi u daleki visoki par §2, ili ostaje ispod njegovog adaptivnog gornjeg praga. Na ostalom sa zajedničkim usporedivim visokim p_i:
 - dovoljno nizak donor obuhvaćen je potpunom grupom advector/advected iz §§3–4;
