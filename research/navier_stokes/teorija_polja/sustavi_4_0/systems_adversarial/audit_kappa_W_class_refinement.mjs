@@ -3,7 +3,7 @@
 const S=[-1,0,1],G=[[-1,-1,-1],[0,-1,-1],[1,-1,-1],[1,0,-1],[1,1,-1],[1,1,0],[1,1,1]],F=[[-1,-1],[0,-1],[1,-1],[1,0],[1,1]],L=[[-1,-1],[0,-1],[0,0],[1,-1],[1,0],[1,1]];
 const sum=(a,b)=>a===0?[b]:b===0?[a]:a===b?[a]:S;
 const strict=(a,b)=>a>=b&&!(a===0&&b===0);
-let counts={formal:0,SAT:0,UNSAT:0,inside:0,outside:0,growingOutside:0,kappaForced:0},rows=[];
+let counts={formal:0,SAT:0,UNSAT:0,inside:0,outside:0,growingOutside:0},rows=[];
 for(let b=0;b<=1;b++)for(let g=0;g<7;g++)for(let l=0;l<6;l++)for(let f=0;f<5;f++){
  if(b&&G[g][2]!==-1)continue;
  let [p,y,j]=G[g],sd=F[f][1];
