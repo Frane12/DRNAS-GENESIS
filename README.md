@@ -46,6 +46,8 @@
 
 **Domet radijalne optimizacije:** [novi prag i strogi plafon ove obitelji težina](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/MILLER_RADIAL_FAMILY_OPTIMUM.md). Optimalni uniformni dodatni faktor je između 1,01248 i 1,012482 puta trijadni prag. Ovo je plafon tog pomoćnog radialnog Hölder izbora, ne opći NS plafon.
 
+**Neovisna provjera ključnih Codexovih rezultata:** [zajednička vremensko-prostorna nužnost i puni tlak](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/CORE_CODEX_JOINT_NECESSITY_AUDIT.md). Ograda izvan T_j pooštrena na m_j/2 dijeljenjem istog stvarnog force troška. Potpisani K̃ i zajednički prag 3m_j/8 uz postojeću disipaciju potvrđeni analitički. Puni normalizirani pressure/transport rub sumabilan uz navedeni bounded overlap. Codexov lokalni R³ kontratest i ostale nove formule čekaju puni paket za neovisnu provjeru; nema univerzalnog zatvaranja.
+
 ## Počni ovdje / Start here
 
 | Zanima me | Otvori |
