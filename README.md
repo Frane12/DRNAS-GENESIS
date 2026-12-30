@@ -22,6 +22,8 @@
 
 **Životni vijek konstruktivne trijade:** [kompleksni fazni odziv, toplinska dob i svježa supertoplinska akcija](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/HELICAL_TRIAD_THERMAL_LIFETIME.md). Iz pune sile izveden je egzaktan D′+μD=F s tri stvarna kvartična izvora. Stara fazna memorija na nužnim visokim miješanim trijadama ima sumabilnu ogradu; svaki veliki rekord traži stvarni svježi potpis reda m i pozitivni višak iznad dijela toplinskog slabljenja. Univerzalna gornja ograda svježeg izvora otvorena; nema nove rezerve.
 
+**Kumulativno plaćanje dijela svježeg izvora:** [udaljeni F slotovi iz obične energije i konačne negativne norme sile](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/FRESH_TRIAD_REMOTE_SOURCE_CUMULATIVE_BOUND.md). Dokazana je konačna apsolutna suma odabranih svježih unosa kroz sve disjunktne rekordne intervale, uz sve preklapajuće prozore izvora. Nema novog derivata ili rezerve; stvarni usporedivi visoki izvor, mali istosmjerni u slot i preostali W ponder ostaju OTVORENI.
+
 ## Počni ovdje / Start here
 
 | Zanima me | Otvori |
