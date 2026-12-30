@@ -57,6 +57,8 @@ Iz egzaktne jednakosti $(U^2)'=-4\nu Q$ slijedi da glatko preživljavanje do vre
 
 **Tranzicije na jednoj punoj putanji:** faktorizirani SAT gate provjerava 12.348.000 formalnih događajnih oznaka i isključuje 12.335.741 iz egzaktnih potrebnih vremenskih pravila. Dokazano je da predaja aktivnog vrtložnog vrha ne može dati negativan skok stope, te nužna materijalna cijena stvarnog preokreta. Na jednoj egzaktno globalnoj R³ putanji dokazano više uzastopnih klasa. [Tranzicijski izvod i solver](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/SAME_HISTORY_TRANSITION_SAT_AND_REVERSAL_COST.md).
 
+**Hijerarhija za sve:** egzaktno definiran pre-basin i terminalni rep. Od 210 eventualno stalnih vanjskih oznaka, 209 terminalnih repova UNSAT; za izmjenjive repove sva tri sektora G6/F4/L5 moraju se nužno vraćati. Izveden je zajednički potpisani zakon Q, spektralne kompresije i κ, te konačno granajuće kompaktno proof-tree pravilo. [Strogi izvod i solver](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/GLOBAL_HIERARCHY_AND_TAIL_LIVENESS.md).
+
 ## 2. Puna nelinearna dinamika i preostali dokazni zadatak
 
 Nije dovoljno dokazati da se koncentracije ponekad smanjuju. DRNAS prati može li **isti fluid** održavati njihovu regeneraciju kroz sve rekordne etape prije hipotetskog konačnog sloma.
