@@ -84,6 +84,8 @@ Dodatno je dokazana konačna negativna Sobolevljeva norma pune sile i točna kon
 
 **Puni tlak iste lokalne zone:** dokazano je egzaktno mean-free pravilo ubrzanja i kompatibilnosti presjeka na različitim skalama. Iz obične energije slijedi sumabilno slabljenje normirane daleke tlačne reakcije, relativnog transporta i deformacije na geometrijskim rekordnim radijusima; bliski/intermedijarni potpisani rad ostaje otvoren. [Izvod](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/MOVING_PEAK_PRESSURE_COMPATIBILITY.md).
 
+**Egzaktni uzrok rasta:** na stvarnom globalno regularnom R³ Gaussovu vrhu puni tlak nadjačava negativni kvadrat rastezanja; njegov Hessian i materijalna evolucija geometrijske zakrivljenosti certificirani su racionalnim intervalima. To objašnjava dopuštenu lokalnu obnovu, ne univerzalnu singularnost ili preokret. [Izvod i reprodukcija](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/GAUSSIAN_PEAK_PRESSURE_CAUSAL_AUDIT.md).
+
 **Nije dokazana univerzalna konačnost tog integrala niti dovoljan kumulativni deficit.** Svaka ograda mora obuhvatiti cijeli stvarni prefiks, uključujući padove, ponovne aktivacije i promjenu geometrije. Rezerva ¾D₃ ostaje netaknuta.
 
 ## 3. Numerička provjera i reproducibilnost
