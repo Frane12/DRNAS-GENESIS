@@ -57,7 +57,11 @@ U egzaktnom C_{ψ,ρ} lokalnom zapisu D_{ψ,ρ}=0. Ipak radialni signed rad je S
 jer srednji integral =5∫₀^∞χ(s/ρ)ds>0. Također sharp near P₁ u jezgri je pozitivan. 
 Dakle lokalni unutarnji kompresivni rad može biti strogo pozitivan uz **nulti lokalni gradient-difference viskozni gubitak** u tom presjeku, čak i za legalan puni NS. Ne postoji univerzalna točkasta nejednakost "taj rad ≤ fiksna konstanta × νD_{ψ,ρ}". Ovdje ne tvrdimo da lokalni C_{ψ,ρ}′ mora biti pozitivan: stvarni pressure i midpoint transport rubovi su upravo ono što može kompenzirati, te će stvarna evolucija brzo izmijeniti afinu jezgru. Ne radi se o blow-up svjedoku niti o nelokalnom patchu zamijenjenom umjetnom jednadžbom.
 
-## 4. Rezultat napada
+## 4. Reproducibilni gate
+
+[audit_near_affine_betchov.mjs](audit_near_affine_betchov.mjs) izvršen točnim cjelobrojnim računom: PASS za 4.096 tracefree matrica, angular fourth-moment contraction, dva Betchov polinomska identiteta i konkretni A=diag(−2,1,1). Kontinuirani integralni identitet i compact-curl afini fixture dokazani su gore; gate nije DNS i ne dokazuje buduću kumulativnu ogradu.
+
+## 5. Rezultat napada
 
 DOKAZANO: točni mali-scale koeficijent bliskog P₁, stvarna ograda ostatka kroz postojeći M₃ spektar, dodatni uvjetni rekordni gate i legalni afini kontratest lokalnoj točkastoj apsorpciji. 
 Ovaj pokušaj NE zatvara opću preostalu potpisanu kumulativnu ogradu. Sada je preciznije zašto: lokalni linearni strain može napajati kompresiju bez lokalne relative-gradient disipacije, a afina jezgra se u potpunoj dinamici vraća enstrofijskom P₂ radu. Zato treba dokazati kumulativni odgovor punog tlaka, promjene geometrije i radialne regeneracije uz isti P₂/C rekord; nije dopušteno pretpostaviti točkasto lokalno kočenje. Ne uvoditi novu pohranu. **Globalna regularnost OTVORENA, ¾D₃ netaknuto.**
