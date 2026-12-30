@@ -49,12 +49,16 @@ Još preciznije: neka b_s(t,R)=||Λ^-3/2 P_{>R}N_s||². Definiraj stvarni efekti
     k_{s,eff}²=A_s/b_s ako b_s>0, inače 0.
 To je stvarni `F_s²/b_s` (drugi radijalni moment negativne norme sile) puta kvadrat pozitivne fazne poravnanosti s Λ^(3/2)u_s. Nijedna amplituda niti faza nije neovisno birana. Budući da
     H_R≤min(A_+,A_-)=min(k_{+,eff}² b_+, k_{-,eff}² b_-),
-ako barem jedan k_eff²≤L², na tom rezu H_R≤L² e². Stoga za fiksni R, bounded min(k_{+,eff}²,k_{-,eff}²) na završnom glatkom prefiksu dokazuje SAFE iz ∫e², čak uz nema fiksne gornje frekvencije individualne bile koje sile. 
+ako barem jedan k_eff²≤L², na tom rezu H_R≤L² e². Stoga za fiksni R, bounded min(k_{+,eff}²,k_{-,eff}²) na završnom glatkom prefiksu dokazuje SAFE iz ∫e², čak bez fiksne gornje frekvencije pojedine sile. 
 Na rekordu uzmi `L_j²=ν m_j/(16B_j)` i T_j={t∈I_j: OBA k_{s,eff}²(t,R_j)>L_j²}. Izvan T_j, ∫ H≤ν m_j/16. Zato
     **∫_{T_j} H_{R_j} dt ≥ ν m_j/16+(ν²/4)∫_{I_j}M₃ dt.**
 Dakle nije dovoljno da se visoki izvori naizmjence vrate. Na SVAKOM potpunom rastućem rekordu obje stvarne chiralne sile moraju istodobno imati visok efektivni radijalni/fazni odziv, s pragom L_j reda √(m_j/B_j)→∞. H_R>0 ovdje zahtijeva pozitivan visok potpis obiju chiralnosti, ne samo postojanje normi. Ne tvrdimo da je taj skup povezan ni da su oba C_s′ pozitivna (viskozni momenti mogu različito djelovati). 
 
-## 4. Veza sa svježim F i W, što ovaj put stvarno jest rezultat
+## 4. Reproducibilni gate
+
+[audit_joint_helical_harmonic_force.mjs](audit_joint_helical_harmonic_force.mjs) izvršen točnim racionalnim računom: PASS za 1.872 zajednička harmonijska slučaja (uključujući optimalnu težinu), 3.744 Young nejednakosti, 72 slučaja s nulom i 1.872 efektivna frekvencijska gatea. Nisu to 3DNS simulacije niti dokaz univerzalne konačnosti H_R.
+
+## 5. Veza sa svježim F i W, što ovaj put stvarno jest rezultat
 
 Ova ograda obuhvaća sve donor/receiver sektore koje prethodni F napad nije platio, jer dolazi iz pune sile N i stvarnog u, a ne aproksimacije izolirane četvorke. Ako je H_R kumulativno omeđen, time C nastavak zatvara cijelu povijest neovisno o eventualno pozitivnim lokalnim F fazama. Ne tvrdi se da je time zasebno omeđen svaki W kvartični integral; W bilanca i prethodni D_* ostaju druga provjerljiva alternativa, ne dodatna isplata. 
 Obična energija daje konačan ∫e², ali ne i ∫H_R. Razlika je stvarni r² ponder i fazna poravnanost; i na prostorno skaliranim legalnim glatkim NS putanjama odgovarajuće neporavnate ||Λ^-1/2 N_s||²/||Λ^-3/2 N||² raste kao kvadrat skale kad su sile nenulte. Ne smije se iz neponderirane norme zaključiti univerzalno ograničenje ovog novog pondera.
