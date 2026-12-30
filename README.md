@@ -34,6 +34,8 @@
 
 **Prostorno-vremenska koncentracija i puni tlak:** [egzaktna lokalna dvotočkasta C bilanca](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/LOCAL_TWO_POINT_CRITICAL_CONCENTRATION.md). Puni kritični rad je longitudinalna kubična kontrakcija inkremenata. Daleki prostorni rad plativ je iz obične energije; veliki C rekord zahtijeva lokalnu koincidenciju kompresivnog potencijala i gradijentne energetske mjere. Tlak ostaje egzaktni midpoint tok, udaljeni dio ima konačnu cijenu za navedene lokalne testove. Bliski tok i univerzalna koncentracijska ograda još otvoreni.
 
+**Bliži tlak i prostorni rub:** [centrirana lokalna kritična bilanca](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/CENTERED_NEAR_PRESSURE_LOCAL_CRITICAL_FLUX.md). Egzaktni viskozni član je lokalni gradient-difference inkrement, bez pojedinačno singularnih radialnih ν rubova. Puni bliži pressure i midpoint transport imaju zajedničku ortogonalnu/centriranu lokalnu G cijenu; na navedenom brzom podnizu njihov prostorni rub može se apsorbirati u istom M₃. Unutarnji kompresivni tok i opći režim ostaju otvoreni.
+
 ## Počni ovdje / Start here
 
 | Zanima me | Otvori |
