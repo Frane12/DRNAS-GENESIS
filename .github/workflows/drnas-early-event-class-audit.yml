@@ -1,0 +1,56 @@
+name: DRNAS early-event class audit
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/drnas-early-event-class-audit.yml'
+      - 'research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/early_event_core_registry.mjs'
+      - 'research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/early_event_nemesis_archive_scan.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  ROOT: research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial
+  OPENBLAS_NUM_THREADS: "1"
+  OMP_NUM_THREADS: "1"
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial
+      - run: |
+          node "$ROOT/early_event_core_registry.mjs" > core.json
+          diff -u "$ROOT/early_event_core_registry.json" core.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: early-event-core
+          path: core.json
+  nemesis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy scipy pandas
+      - name: Same-history public archive scan, SHA verified
+        run: python "$ROOT/early_event_nemesis_archive_scan.py" --out early_event_archive_result.json
+      - name: Independent invariant 2D3C numerical scan with all failures
+        run: python "$ROOT/early_signal_2d3c_class_scan.py" | tee invariant_class_scan.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: early-event-nemesis
+          path: |
+            early_event_archive_result.json
+            invariant_class_scan.log
+            early_signal_specs.pkl
