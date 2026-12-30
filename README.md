@@ -36,6 +36,8 @@
 
 **Bliži tlak i prostorni rub:** [centrirana lokalna kritična bilanca](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/CENTERED_NEAR_PRESSURE_LOCAL_CRITICAL_FLUX.md). Egzaktni viskozni član je lokalni gradient-difference inkrement, bez pojedinačno singularnih radialnih ν rubova. Puni bliži pressure i midpoint transport imaju zajedničku ortogonalnu/centriranu lokalnu G cijenu; na navedenom brzom podnizu njihov prostorni rub može se apsorbirati u istom M₃. Unutarnji kompresivni tok i opći režim ostaju otvoreni.
 
+**STROGI DOKAZNI REZ — trenutačna meta:** [ovisnosti dokaza, stvarno plaćeni sektori i energetski kontratest](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/STRICT_PROOF_DEPENDENCY_CUT.md). Zadržavamo originalni potpisani bliski P₁ minus νM₃ na potpunom C rekordu; ne uvodimo nove funkcionalne hijerarhije. Stvarni puni NS prefiksi s fiksnom običnom energijom i viskoznošću mogu imati proizvoljno velik neto kritični prirast (početni C varira), pa uniformna ograda samo iz obične energije nije istinita. Gornja ograda na neograničenom nizu rekorda jedne fiksne povijesti ostaje otvorena.
+
 ## Počni ovdje / Start here
 
 | Zanima me | Otvori |
