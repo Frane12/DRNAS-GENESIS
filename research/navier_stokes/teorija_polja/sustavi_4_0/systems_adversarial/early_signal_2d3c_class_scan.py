@@ -31,4 +31,4 @@ if __name__=='__main__':
  for i,spec in enumerate(specs):
   r=run(*spec);ev=events(r);out.append((spec,ev));print(i,'initial',r[2][0],r[3][0],r[4][0],'events',ev,'tail',r[-1],flush=True)
   if any(e['ups'] or len(e['turns'])>1 for e in ev):print('RETURN CONFIG',repr(spec),flush=True)
- import pickle;pickle.dump(out,open('/tmp/classscan/specs.pkl','wb'))
+ import pickle;pickle.dump(out,open('early_signal_specs.pkl','wb'))
