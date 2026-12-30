@@ -40,6 +40,8 @@
 
 **Bliski potpis: afina jezgra:** [egzaktni Betchov most i lokalni kontratest](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/NEAR_CRITICAL_AFFINE_BETCHOV_CORE.md). Mali prostorni rez P₁/ρ na fiksnom glatkom presjeku teži 8P₂/(15π); ostatak je iz postojećeg M₃ spektra, ali nije uniformno malen prema hipotetskom T*. Legalna compact-curl afina jezgra može imati pozitivan lokalni radialni rad uz nultu lokalnu gradient-difference disipaciju. Kumulativni potpis, ne lokalno apsorbiran znak, i dalje je jedina prioritetna meta.
 
+**Materijalna regeneracija:** [ograda ponavljanja stvarne kompresije](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/MATERIAL_COMPRESSION_RECURRENCE_COST.md). Obična energija i standardni maksimalni Sobolev bound daju konačnu logaritamsku distorziju gotovo svakog fiksnog para stvarnih materijalnih labela. Na velikim C rekordima mjera labela koji mogu sudjelovati u kontrakciji fiksnog faktora opada. To ne zatvara kritični integral na skupovima sve manje mjere: stvarni pressure/viskozni odgovor i uniformna integrabilnost ostaju otvoreni.
+
 ## Počni ovdje / Start here
 
 | Zanima me | Otvori |
