@@ -1,0 +1,82 @@
+# Kanonska sortirnica klasa i svih podklasa: bez dvostrukog posla
+
+30.12.2026. **GLOBAL REGULARITY — OPEN.** Nastavak GLOBAL_HIERARCHY_AND_TAIL_LIVENESS, UNIVERSAL_RESPONSE_CLASS_SAT_MATRIX i CERTIFIED_FULL_NS_DATA_ATLAS. Svaka podklasa mora imati preciznu definiciju, obuhvat i dokazni status. Bez novih energetskih rezervi, ¾D₃ netaknuto.
+
+## 1. Što je klasa, što podklasa
+
+Zadamo domenu R³, ν>0, neforsirani legalni početni prostor X (npr. Schwartz_σ), i stvarni maksimalni jaki tok Sν(t)u₀. Svi funkcionali računaju se iz ISTOG u i punoga tlaka. Nikada ne pretpostaviti da je sign label cijeli prostorni podatak.
+
+Za određeni scope Ω (početni u₀, stvarni presjek, stvarni događaj, eventualni pre-basin rep, terminalni vanjski rep, cijela evolucija, kompaktna početna klasa) i precizne predikate P₁,...,P_n:
+    C[Ω;P₁,...,P_n]={z∈Ω : P₁(z)∧...∧P_n(z)}.
+Podklasa je točan presjek C∩P ili C∩¬P, odnosno trihotomija C∩{F<0}, C∩{F=0}, C∩{F>0} za stvarni potpis F. Djeca moraju biti iscrpna; nula pripada točno svojoj djeci. Za numeričku ogradu koja siječe granicu znaka zadržati sve kompatibilne djece, ne proglasiti jedno. Za whole-history predikate komplement mora biti točan (¬∀t P=∃t ¬P na ISTOM maksimalnom prefiksu), ne nova arbitrary time path.
+
+**Za sve podklase:** bilo koja definicija mora biti takav skup predikata, a svaki novi split mora imati dokaz da pokriva svog roditelja. Nije potrebno unaprijed enumerirati beskonačno mnogo početnih funkcija; ne mogu se izbaciti nijedna legalna početna polja. Sve vremenske klasifikacije pripadaju punom grafu u, ne usrednjenoj zamjeni dinamike.
+
+## 2. Pravila kanonskog ključa i dokaznog nasljeđivanja
+
+Canonical key = (scope, domain, ν/normalization, kompletna verzija funcionala, kanonski predikati, relevantni full-history/initial proof scope). Čisti sign-label query može se kanonizirati točnim skupom mogućih SAT labels (bitset/sortirani ID), jer je to upravo ta konačna projekcija. Dva upita s istim closure su isti samo U TOJ PROJEKCIJI. Za temporalni ili cijeli fluid scope smiju se spojiti samo ako je dokazana implikacija u oba smjera na stvarnim NS povijestima. Ne spajati pune klase jer imaju iste spektarske norme, sign label, ili isti broj zadovoljenih klauzula.
+
+Za dvije klase A⊆B (dokazan skupovni odnos):
+* SAFE(B): univerzalni dokaz za cijeli B ⇒ SAFE(A), nema ponovnog dokazivanja A.
+* UNSAT(B): dokaz B=∅ ⇒ UNSAT(A), nema ponovnog traženja.
+* Ako roditelj ima konačan ili prebrojiv ISCRPAN pokrov djece i svako dijete SAFE ili UNSAT, roditelj SAFE. Ne tvrditi closure prije dokaza potpunosti pokrova.
+* NS-WITNESS(A) dokazuje samo da su A i njezini preci neprazni; ne dokazuje regularnost drugih članova i ne prenosi se automatski u drugo dijete. Ako je svjedok globalno glatki, to je dokaz za njega, ne univerzalni SAFE razred.
+* CONDITIONAL(B; dodatni P) zapisuje se kao dokaz podklase B∩P, ne B. OPEN ostaje OPEN. FAIL numeričkog gatea ne znači UNSAT.
+* dokaz s jačim premisama nikad ne zamijeniti slabijim bez eksplicitne implikacije. Ako se definicije promijene, provjeriti staru i novu verziju (ne mijenjati definiciju radi boljeg rezultata).
+* odvojeno od matematičkog pokrova, deduplikacija simulacija po stvarnom t=0, full-data SHA, ν, domeni, normalizaciji, N, dt, vremenskom prozoru i definiciji promatrača. H² PASS i H⁵ PASS nisu isti gate; novi stroži gate nije duplikat. Jednom validan isti dokaz ponovno uporabiti, ne dvaput knjižiti isti fizički trošak.
+
+Praktično polje za svaki proof node:
+    {scope, domain, initialClass, definitionVersion, predicates, parent, coverageProof,
+     status, quantifier:forall/exists, proofRef, dependencies, exclusions, openTerm}.
+Za svaki result zadržati točan dokaz i njegove hipoteze. CORE provjerava implikacije/UNSAT; GENESIS pokušava dokaz cijelog class; NEMESIS daje stvarne svjedoke i kontratestove; nijedan ne preuzima tuđu universality iz lokalnog PASS-a.
+
+## 3. Osam makro-oblika rekurentnog vanjskog repa
+
+Od prethodnih 210 outside labels c=(G_i,L_j,F_k) definiramo bit-mask m(c):
+    4 za G6 (Q′>0), 2 za F4 (S_D>0), 1 za L5 (g_*>0), bitovi se zbrajaju.
+Svaka oznaka ima točno jednu od 8 maski. [class_refinement_registry.mjs](class_refinement_registry.mjs) stvarno izvršen; [rezultat i svi kodovi/podkodovi](class_refinement_registry.json).
+
+| maska | potrebni pozitivni sektori | broj outside labels |
+|---:|---|---:|
+| 0 | nijedan | 120 |
+| 1 | peak | 24 |
+| 2 | spektralna kompresija | 30 |
+| 3 | spektralna + peak | 6 |
+| 4 | Q rast | 20 |
+| 5 | Q + peak | 4 |
+| 6 | Q + spektralna | 5 |
+| 7 | sva tri | 1 |
+
+Za stvarnu terminalnu vanjsku povijest definira se točno skup svih maski koje se pojavljuju arbitrarnо kasno (isti t=0, nema safe-basin ulaza). Od 2^8=256 njegovih formalnih podskupova, 38 je UNSAT po liveness nužnici (nedostaje barem jedan od tri bita), 218 ostaje **algebraički dopuštenih** makro-oznaka. Ovo je disjunktna klasifikacija po točno stvarnom recurrent mask set-u. Mnogo učinkovitija od 2^210 full sign recurrent sets za ovu razinu nužnih zakona, no za fizikalni proof potrebno je eventualno dodatno razgranavanje.
+
+Tri maximalna UNSAT repa definirana su samo sa “nedostaje Q-rast”, “nedostaje spektralna kompresija”, “nedostaje peak-rast”. SVE njihove podskupove već pokriva dokaz. Ne ponavljati 209 singleton, 21302 pair itd. zasebno kao novi dokaz.
+
+**Inclusion-minimalni obrasci koji prolaze tri liveness klauzule:**
+    {7};
+    {1,6}, {2,5}, {3,4}, {3,5}, {3,6}, {5,6};
+    {1,2,4}.
+Točno osam minimalnih bit-patterns. Na razini punih labels imaju 1 singleton +434 minimalna para +14400 minimalnih trojki. Provjera: minimalni parovi 24·5+30·4+6·20+6·4+6·5+4·5=434; trojka 24·30·20. Svaki SAT skup mora sadržavati barem jedan takav minimalni obrazac. Ovo je samo dedup **nužnih logičkih obveza**. Nije dopušteno zamijeniti veći stvarni rep minimalnim podskupom, jer preostale oznake mogu plaćati regeneraciju, padove i potpisane povratke. Za full proof zadržati cijeli član klase i sve dodatne znakove.
+
+## 4. Prva stvarna zajednička podklasa κ′
+
+U=||u||²,Z=||∇u||²,A=||Lu||², Q=UZ, κ=UA/Z², Y=Z′/2, S_D=−(log √(Z/A))′. Iz pune bilance:
+    K′=(log κ)'=2 S_D−2Y/Z−2νZ/U.
+Dakle ako Y≥0 i S_D≤0, obavezno K′<0, čak i kad Q′≤0 (jače od samo G6 zabrane). Ako K′≥0 pri Y≥0, F4 je nužna. Nije postavljena hipoteza monotonosti κ. Dodatna trihotomija sign K′ -> exact child label.
+
+Iz 360 nenultih existing labels ×3 formalna κ sign-a, 288 otpada iz ovog strogog odnosa: 792 preostala nužna labels (438 outside,73 outside L5 growth). Ovo je exact finite refinement, ne fizički broj stvarnih putanja. U R³ nultu i single-shell degeneraciju ne pretpostavljamo: nenulti L² nema Fourierovu podršku samo na sferi.
+
+## 5. Zajednička W podklasa — isti rad ne računati dvaput
+
+Neka C=||Λ^(1/2)u||², V=Q−C²>0, W=C V/Q=C−C³/Q; β=1−3C²/Q, a=C³/(UZ²)>0. Iz prethodnoga W izvoda (CORE_VARIANCE_REGENERATION_AUDIT) P_W=a P₂+β P₁, W′/2=P_W−νB, B≥v²Z²/C>0 s v=V/Q. Nadalje C′/2=P₁−νM₃, M₃>0, a obična derivacija W daje točno
+    W′=β C′+(C³/Q²) Q′.
+Stoga sign P_W mora biti sign zbroja a P₂ i β P₁, sign W′ sign zbroja β C′ i pozitivnog faktora Q′. Nula se ne izbacuje. Ako su dva znaka jednaka ili jedan nula, znak zbroja prisiljen; ako su suprotni, znak može ovisiti o magnitudi i ostaje otvoren. Spoj s P_W>W′/2 i P₁>C′/2 daje dodatne NUŽNE klauzule prije bilo kakve daljnje pretrage.
+
+[audit_kappa_W_class_refinement.mjs](audit_kappa_W_class_refinement.mjs) stvarno izvršava egzaktni cjelobrojni truth-table gate na 262440 formalnih nenultih proširenih oznaka (360 ×3^6 za sign K′,β,P₁,C′,P_W,W′). Rezultat 241440 zabranjenih, 21000 algebraički dopuštenih (9534 safe,11466 outside,1911 outside L5). Ovo nije PDE-realizability SAT niti novih 21000 neovisnih pretraga: odrediti scope i koristiti iste implikacije/deduplikaciju. W nelinearni potpis i viskozna cijena su iz ISTE bilance; ne dodavati W budget uz κ kao nezavisnu rezervu.
+
+Dodatno, za magnitudnu podklasu: Hölder na energetskoj spektralnoj mjeri daje Z³≤C²A, strogo u nenultom R³ L². Zato (C²/Q)κ>1. Ako β≥0 (C²/Q≤1/3), obavezno κ>3; ako κ≤3, β<0. Ovo vrijedi neovisno o vremenskoj dinamici i može filtrirati sljedeće magnitudne podklase, ako ih zaključamo. Ne naslijepo množit sve opcije.
+
+## 6. Što se već zna, što je zadatak
+
+DOKAZANO: cjelovita početna sign-particija, svih 210 vanjskih početnih kodova fizički ostvarivo, globalni svjedoci za 175 kodova (uključujući svih 35 rastućih); ne i globalnost svakog člana. 209 terminalnih singleton outside repova UNSAT i tri maksimalna liveness UNSAT podsupa. U ovoj bilješci: prebrojiva matematička hijerarhija definiranih predikata, egzaktna pravila nasljeđivanja/dedup, osam minimalnih logičkih obveza, konkretne κ/W nužne sign podklase. Nema novog 3DNS runa.
+
+Sljedeći prioritet: iz pune dinamike dokazati univerzalnu ogradu za što veće podklase koje sadrže G6/F4/L5 ponovljivu akciju, uz stvarni κ regeneration i W signed ledger, bez trošenja novih rezervi. Pokriti sve granice nule, sve padove i povratke, puni isti tlak i stvarni t=0. Ako rezultat vrijedi samo na jednoj podklasi, sačuvati ga tamo, zatvoriti roditelja tek iscrpnim dokazom. **Globalna regularnost ostaje OTVORENA.**
