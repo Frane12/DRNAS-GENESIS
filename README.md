@@ -74,6 +74,8 @@ Neka $V=UZ-C^2\ge0$ bude disperzija spektra. Za dovoljno velike fiksne pragove $
 
 Duhamelovom redukcijom može se dodatno uniformno ograničiti svaki vremenski stari toplinski faktor u preostalim visokim trijadama. Otvoren je samo zajednički svježi potpisani rad s cijelim viskoznim članom. [Jedinstvena ograda stvarne obnove](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/FRESH_DUHAMEL_REGENERATION_BOUND.md).
 
+Dodatno je dokazana konačna negativna Sobolevljeva norma pune sile i točna kontrola toplinskog preklapanja s dobima različitima po frekvenciji. [Frekvencijski zasebna Duhamelova dob i zajednički tro-vremenski kernel](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/MODEWISE_DUHAMEL_OVERLAP.md).
+
 **Nije dokazana univerzalna konačnost tog integrala niti dovoljan kumulativni deficit.** Svaka ograda mora obuhvatiti cijeli stvarni prefiks, uključujući padove, ponovne aktivacije i promjenu geometrije. Rezerva ¾D₃ ostaje netaknuta.
 
 ## 3. Numerička provjera i reproducibilnost
