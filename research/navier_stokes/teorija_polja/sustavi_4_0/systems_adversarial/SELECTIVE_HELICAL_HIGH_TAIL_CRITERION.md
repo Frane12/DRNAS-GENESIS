@@ -66,6 +66,10 @@ Dodatno C_{min,>R_j}≤C/2≤m_j i Z≥R_j(C_{+,>R_j}+C_{−,>R_j})>2R_j C_ch na
     ess sup_{S_j} M₃ ≥ C_ch √m_j R_j/(2K E_j).
 Dakle nužna obnova je istodobno sve brža, prostorno sve viša i ima sve veći M₃ vrh. Ovaj M₃ NIJE zaštićena rezerva D₃; ne pokušavamo ga proglasiti plaćenim kao dodatnu energiju. Ne tvrdi se da su S_j povezani ili da je M₃ monotoni; mjera uključuje sve disjunktne prolaze. Dodatna konačna podklasa SAFE ako za sve dovoljno velike rekorde jedna od dvije gornje stvarne uvjetne visoke cijene ne može biti dosegnuta. Da bi to bilo dokazivo za klasu, potrebno je iz njezine dinamike izvesti baš tu ogradu, ne pretpostaviti je radi rezultata.
 
-## 5. Status
+## 5. Reproducibilni gate
+
+[audit_selective_helical_tail.mjs](audit_selective_helical_tail.mjs) izvršen točnim cjelobrojnim računom: PASS za 137.152 dopuštena trojstva pozitivnih cjelobrojnih radijusa (sve tri trijadne nejednakosti), šest miješanih rasporeda i racionalni konzervativni prag C_ch>6ν². Kontinuirana nejednakost slijedi iz analitičkog dokaza §1, ne iz enumeracije. Ovaj gate ne predstavlja nezavisni 3DNS run.
+
+## 6. Status
 
 DOKAZANO (analitički izvod): simetrizirana trijada dozvoljava izbor manjinskog faktora, čisti chiralni radovi nestaju iz istog P₁, visokorepni prag s mogućom promjenom dominantne chiralnosti, egzaktna potrebna zajednička akcija na kompletnim rekordima. Neovisni ljudski/matematički audit i univerzalni bound ostaju otvoreni. Codexova zasebna prijavljena podklasa s 8[κ(1−v)]² min(C_+,C_−)≤C ima drugačiji scope i ne oduzima se od ove bilance; čeka puni izvod. Puni visoki rep iz §4 može ostati neograničen; to je sada precizna daljnja meta, uz W potpisanu disperziju. Nema novog 3DNS runa. ¾D₃ netaknuto.
