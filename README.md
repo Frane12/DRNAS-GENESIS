@@ -51,6 +51,8 @@ Iz egzaktne jednakosti $(U^2)'=-4\nu Q$ slijedi da glatko preživljavanje do vre
 
 [Graf stanja i dokazivi ulazak](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/STATE_GRAPH_SAFE_BASIN.md) · [Konačni certifikati klasa](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/EXHAUSTIVE_CERTIFICATE_COVER.md)
 
+**Globalni rječnik početnih konfiguracija:** svaki nenulti početak egzaktno je određen normaliziranim oblikom, Reynoldsovim parametrom i fizičkom skalom. Za fiksni parametar dobiven je konačan bezdimenzijski horizont preživljavanja neovisan o obliku, te kompaktne lokalizirane familije koje dopuštaju konačne certifikate za cijelu klasu. [Formalna definicija i dokazni program](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/GLOBAL_CONFIGURATION_HISTORY_GRAMMAR.md).
+
 ## 2. Puna nelinearna dinamika i preostali dokazni zadatak
 
 Nije dovoljno dokazati da se koncentracije ponekad smanjuju. DRNAS prati može li **isti fluid** održavati njihovu regeneraciju kroz sve rekordne etape prije hipotetskog konačnog sloma.
