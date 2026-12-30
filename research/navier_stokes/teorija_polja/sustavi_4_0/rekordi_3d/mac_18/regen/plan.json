@@ -1,0 +1,11 @@
+{
+  "operator": "MAC18 FP64 projected, unforced SSPRK3; T3 2pi mean; initial face samples projected once",
+  "replay": "64 cube Android basic and half, phase 7 and 8 initial+dt already examined, retrospective checks",
+  "prospective": {
+    "names": ["odd","asymmetric","asymmetric_reverse","mix","strong_viscosity","shear"],
+    "base_n": 24, "dt": 0.01, "end": 0.30,
+    "controls": [[24,0.005],[32,0.01]],
+    "forecast": "Over this panel, at least one initial datum shows a nonzero lattice correction (above 1e-6) and at least one sample has opposite signs of Gamma in the two frames, both magnitudes above 1e-5. Record both failures. Check at common physical times.",
+    "scope": "sampled prefix only. Z and C first crossings separate; flags and sensitivity before class interpretation"
+  }
+}
