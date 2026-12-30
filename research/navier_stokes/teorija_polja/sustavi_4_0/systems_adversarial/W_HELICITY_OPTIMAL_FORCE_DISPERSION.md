@@ -52,6 +52,28 @@ Ako r₁=a, za r≤2a odmah F_{s₀}≤2g(r−r₂)² (uključujući r=a). Dakle
 
 Za bilo koji izabrani fit, P_K={(k,s):F_s≤K}, E_K komplement. Jednom platiti ∫_{P_K} ukupnu g kontrakciju minus pripadni kvadrat ≤K E_N/(3ν); na E_K zadržati punu potpisanu kontrakciju i preostali b. Posebna rigorozna SAFE podklasa: za neki K i stvarni mjerni fit iz ukupne sile, ∫_{E_K} F_s dμ dt konačan na završnom prefiksu. Jači dokazni kriterij je uniformna ponderirana g D_*/μ opća ograda (kod μ=0 postavi nulu); već je ∫μ dt konačan. Ne treba fiksni apsolutni frekvencijski cutoff, jer obje deklarirane zone mogu se pomicati i rasti. Ako izabrani fit ne daje poboljšanje, vratiti energetski fit η=0, ne zbrajati budžete.
 
-## 4. Šta smo stvarno isključili
+## 4. Dodatna stvarna zabrana: helicitet prisiljava suprotnu chiralnost
+
+C_s=∫r|û_s|², M_{3,s}=∫r³|û_s|² (ovo NIJE zaštićena rezerva D₃), P_{1,s}=∫r T_s. Puna nelinearna neutralnost heliciteta daje **P_{1,+}=P_{1,−}**, egzaktno i za miješani znak. Nije zahtjev da ih svaka pojedinačna trijada isto napaja. Stoga
+    C_s′=2P_{1,s}−2νM_{3,s},   h=C_+−C_−=〈u,ω〉,
+    h′=−2ν(M_{3,+}−M_{3,−}),    C=C_++C_−.
+Ovo spaja reakcije obiju chiralnosti iz istog u; ne mijenja jednadžbu niti pretpostavlja očuvanje viskoznog heliciteta. 
+
+Za fiksan s, na cijelom stvarnom intervalu [a,t]:
+    C(t)−C(a)=2(C_{−s}(t)−C_{−s}(a))+2ν∫(M_{3,−s}−M_{3,s})dt.
+Na svakom potpunom C udvostručenju m→2m zato za SVAKI od dva izbora s vrijedi najmanje jedno:
+    ΔC_{−s}≥m/4  ILI  2ν∫(M_{3,−s}−M_{3,s})dt≥m/2.
+Ostaje potpis cijelog intervala, uključujući sve povratke. Dakle beskonačne kritične obnove ne može plaćati jedna chiralnost samostalno bez stvarnog odgovora druge: ili regenerira njenu kritičnu pohranu, ili njena viskozna spektralna cijena premašuje onu prve za sve veći iznos.
+
+Jače za promjenjiv dominantni znak: m_c=min(C_+,C_−), s(t)=sign h (na h=0 uzmi 0). A.e. vrijedi (|h|)'=−2ν s(t)(M_{3,+}−M_{3,−}). Izravno
+    C(t) ≤ |h(a)|+2 sup_{[a,t]} m_c +2ν∫_a^t [−s(t)(M_{3,+}−M_{3,−})]_+ dt.
+Ako je m_c omeđen na završnom glatkom prefiksu i zadnji integral konačan, C je omeđen: **SAFE cijela podklasa**, UNSAT svi terminalni repovi u njoj. Posebno trajno m_c omeđeno uz slabiju ili jednaku M₃ cijenu nedominantne chiralnosti daje regularnost; trajno čista chiralnost na stvarnoj punoj NS povijesti također (C=|h| ne raste). Nemoj pretpostaviti da je čista chiralnost u t=0 invariantna za puni NS. 
+Ako m_c≤M na svakom dovoljno kasnom presjeku, tada u svakom punom C rekordu s m>2M dominantni znak ne može promijeniti predznak jer C≥m i h=0 bi zahtijevalo m_c≥m/2. Na takvom zapisu cijeli potpisani manjinski viskozni višak je ≥ m−2M nakon množenja s 2ν. To je nužna cijena reda m po rekordu, ne samo log m. Ne znamo univerzalno ograničiti taj M₃-višak (ne smije se proglasiti plaćenim običnom energijom). 
+
+## 5. Racionalni audit
+
+[audit_W_helicity_dispersion.mjs](audit_W_helicity_dispersion.mjs) izvršen točnim racionalnim računom: 64 regresijska i 64 Gram/multimomentna testa, 23.552 tangentna identiteta, 13.248 provjera zona i 23.552 dvopojasna identiteta/ograde. Svi PASS, algebraički gate, ne DNS ili neovisna potvrda regularnosti. Multiplikator s helicitetom ne smije se zbrajati sa starom alternativnom W ogradom.
+
+## 6. Šta smo stvarno isključili
 
 Isključeni su cijeli terminalni repovi u kojima stvarni nelinearni N ne može kumulativno razviti dovoljno neafine chiralne frekvencijske disperzije, po gornjim eksplicitnim normnim i potpisanim predikatima. Ovo je analitička implementacija dodatne zajedničke fizike koja vrijedi za proizvoljan legalni početak. Nije dokazano da proizvoljan NS fluid ostaje u tim klasama: suprotna chiralnost, širok spektralni rep i nužna stvarna fazna kontrakcija ostaju otvoreni. Nije izvedena univerzalna monotona heličnost niti uvedena helical decimation jednadžba. Sljedeći zadatak iz pune N_t dinamike: isključiti upravo neograničenu optimalnu D_* regeneraciju nakon negativnog kvadrata. **¾D₃ netaknuto; globalna regularnost OTVORENA.**
