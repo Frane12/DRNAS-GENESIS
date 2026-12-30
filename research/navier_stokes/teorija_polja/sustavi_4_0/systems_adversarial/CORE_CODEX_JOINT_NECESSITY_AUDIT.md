@@ -17,7 +17,7 @@ Young sa stvarnim M₃≥D_s daje
 Integracijom, x=B_lo/B∈[0,1]:
     ∫_{I\T}(C′+νM₃)
       ≤ (m/2)√x + (m/4)(1−x) ≤ m/2,
-jer 2√x≤1+x. **PASS** za Codexovu jaču konstantu m/2, bez novih pretpostavki. Stara m*3/4 nije bila optimalna jer je dvaput koristila isti B kao cijeli niski i visoki trošak. Ovdje se B dijeli TOČNO jednom.
+jer 2√x≤1+x. **PASS** za Codexovu jaču konstantu m/2, bez novih pretpostavki. Stara m*3/4 nije bila optimalna jer je u odvojenim gornjim procjenama koristila cijeli B i za niski i za visoki trošak. Ovdje se B dijeli TOČNO jednom.
 Neka J_j=m/2−∫_{I\T}(C′+νM₃)≥0. Tada
     2∫_T P₁ = m/2+J_j+ν∫_I M₃+ν∫_T M₃.
 Ovo je egzaktno s pravim J_j, ne premještanje izgubljenog negativnog rada. Ne diferencirati indikator T_j.
@@ -49,7 +49,11 @@ Za materijalno centriranu masku koja se pomiče s a_i=avg_{B_{4ℓ}}u, ∂tψ_i+
 
 Zaključak: **glavni normalizirani prostorni rub sada je stvarno plaćen u navedenim testovima**, ne samo conditional brzom režimu. Ovo ne plaća unutarnji potpis K̃ na T_j ili poništavanje lokalnih rekoncentracija. Za moving family treba dokazati bounded overlap kroz cijeli interval; ne pretpostaviti coverage bez toga.
 
-## 4. Šta čekamo iz Codexova paketa i kako dalje
+## 4. Reproducibilni gate
+
+[audit_codex_joint_budget_split.mjs](audit_codex_joint_budget_split.mjs) izvršen točnim cjelobrojnim računom: PASS za 33.152 raspodjele x=(p/q)², y=1−x te egzaktni faktor 3/8. Analitički dokaz vrijedi za svaki realni x∈[0,1], ne samo ove uzorke.
+
+## 5. Šta čekamo iz Codexova paketa i kako dalje
 
 Prijavljena konstrukcija proizvoljno mnogo konačnih stvarnih C-udvostručenja na R³ uz fiksni U₀,ν i proizvoljno mali ∫Z jača prethodni replicas kontratest. Ona koristi periodičku shearing putanju i R³ lokalizaciju; zadnja je ključna, jer cut/periodic limit mora kontrolirati puni tlak i H^s residual za stvarni glatki prefiks. Ne dodjeljujemo PASS cijelom tom dokazu samo iz Codexove završne poruke. Treba čitati puni LINKANI lokalni ZIP/HTML ili objavljeni commit i provjeriti sve rubove. Isto vrijedi za Codexov novi jači pointwise W prag, razinu 17m/64 na ćelijama i njegovu jednadžbu (13). Nisu odbijeni nego **još nisu neovisno provjereni ovdje**.
 
