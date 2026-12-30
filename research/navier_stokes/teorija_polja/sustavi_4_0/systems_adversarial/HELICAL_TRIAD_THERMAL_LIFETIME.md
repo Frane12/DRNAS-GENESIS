@@ -77,6 +77,10 @@ Ovo izričito znači da trajna obnova povoljne fazne kontrakcije ne smije biti s
 
 Ako na cijelom kasnom pre-basin prefiksu ∫(2/μ)B_{1/2} kroz sve miješane trijade ima konačnu gornju ogradu (ili specifična gornja ograda za svaki veliki H_j prozor ostane ispod m_j/4−o(1)), singularni niz je nemoguć. SAFE cijela tako definirana podklasa. U užoj podklasi gdje f≤μz/2 kad z>0 na svim kasnim visokim H_j, B=0, odmah kontradikcija. Ne pretpostavlja se takav feedback za proizvoljan fluid. Prošireni prozori [a_j−d_j,b_j] mogu se preklapati; ne zbrajamo ih kao nezavisne energetske etape. Isti globalni pozitivni integral, ako je dokazan konačan, ne smije se ponovno plaćati.
 
-## 5. Šta je stvarno zatvoreno
+## 5. Reproducibilni gate
+
+[audit_helical_triad_lifetime.mjs](audit_helical_triad_lifetime.mjs) izvršen točnim cjelobrojnim računom: PASS za 2.048 kompleksnih determinantnih ekspanzija (i termalni izvod), 512 zajedničkih translacijskih poništavanja, 16.810 predznaka pozitivnog dijela te 5.472 dyadična toplinska kernela. Kernel gate koristi μ=log 2 i cjelobrojne rubove za provjeru egzaktne zatvorene formule. To nije uzorkovanje stvarnih 3DNS putanja ni dokaz konačnosti F ili B_χ.
+
+## 6. Šta je stvarno zatvoreno
 
 Stari fazni potpis i uniformno prostorno nošenje su isključeni kao dovoljni izvori neograničenih C rekorda; potrebe svježeg f i supertoplinskog B_χ izvora sada su eksplicitne. Daljnji dokaz treba iz zajedničke stvarne kvartične kontrakcije F s punim N-om izvesti dovoljnu gornju ogradu barem jednog od ovih potpisa na zadnjim rekordima, uz postojeću W-kočnicu. Činjenica da je ∫||Λ^(-3/2)N||² konačan sama ne daje cijenu F/μ, jer F sadrži dva stvarna visokofrekvencijska faktora. Bez pretpostavke decorrelation, bez umetanja novih sila i bez tvrdnje da svi preostali repovi propadaju. Nema novog 3DNS runa ili neovisnog vanjskog audita. ¾D₃ netaknuto.
