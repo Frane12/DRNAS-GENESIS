@@ -32,6 +32,8 @@
 
 **Zajednička chiralna cijena sile:** [stvarni harmonijski visoki rad i rekordna nužnost](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/JOINT_HELICAL_HARMONIC_FORCE_COST.md). Nelinearna neutralnost heliciteta daje jednu optimiziranu zajedničku C ogradu koja zadržava stvarnu faznu poravnanost. Svaki velik C rekord mora ostvariti istodobno visoke efektivne radijuse obiju chiralnih sila; njihova konačna kumulativna ograda dovoljna je, ali još nije izvedena za proizvoljan početak.
 
+**Prostorno-vremenska koncentracija i puni tlak:** [egzaktna lokalna dvotočkasta C bilanca](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/LOCAL_TWO_POINT_CRITICAL_CONCENTRATION.md). Puni kritični rad je longitudinalna kubična kontrakcija inkremenata. Daleki prostorni rad plativ je iz obične energije; veliki C rekord zahtijeva lokalnu koincidenciju kompresivnog potencijala i gradijentne energetske mjere. Tlak ostaje egzaktni midpoint tok, udaljeni dio ima konačnu cijenu za navedene lokalne testove. Bliski tok i univerzalna koncentracijska ograda još otvoreni.
+
 ## Počni ovdje / Start here
 
 | Zanima me | Otvori |
