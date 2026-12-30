@@ -6,7 +6,7 @@
 
 Za stvarni vrh u t_j neka M_j=||curl u(t_j)||∞, R_j=√(ν/M_j), h_j=εR_j²/ν, kao u prethodnom dokazu. Fiksiraj R_j unutar prozora [t_j−h_j,t_j]. Centar y_j(s) zadovoljava y_j'=m_j=avg_{B_R(y_j)} u(s), y_j(t_j)=x_j. Sve su to opažaji iste putanje iz izvornog t=0.
 
-Na fiksnoj referentnoj kugli B_R(0) stavi v(s,z)=u(s,y(s)+z)−m(s), p_y(s,z)=p(s,y(s)+z). Puni tlak je p=(-Δ)^−1 ∂_i∂_j(u_i u_j) s uobičajenim konačnoenergetskim R³ izborom, do prostorne konstante; nije nezavisna tenzorska varijabla. Tlačni Hessian zadovoljava −tr Hess p=tr(∇u)^2. U ubrzanom okviru egzaktno je
+Na fiksnoj referentnoj kugli B_R(0) stavi v(s,z)=u(s,y(s)+z)−m(s), p_y(s,z)=p(s,y(s)+z). Puni tlak je p=(-Δ)^−1 ∂_i∂_j(u_i u_j) s uobičajenim konačnoenergetskim R³ izborom, do prostorne konstante; nije nezavisna tenzorska varijabla. Tlačni Hessian zadovoljava −tr(Hess p)=tr((∇u)^2). U ubrzanom okviru egzaktno je
 
     v_s+v·∇v=−∇p_y+νΔv−m′,  div v=0,  avg_B v=0.
 
@@ -100,7 +100,7 @@ Dakle nije potrebna jedna globalna norma na svim annulusima; stvarni međuradija
 Na stvarnoj materijalnoj povijesti gdje w=|ω|>0, ξ=ω/w, A_u=∇u, α=ξ·Sξ. Budući da antisimetrični dio A_u annihilira ξ (ω je njegova os), iz pune jednadžbe D_t A_u=−A_u²−Hess p+νΔA_u i D_t ξ=(I−ξ⊗ξ)(Sξ+νΔω/w) slijedi
     D_t α=−α²+|(I−ξ⊗ξ)Sξ|²−ξ·Hess p ξ
            +ν ξ·ΔA_u ξ+2ν Sξ·(I−ξ⊗ξ)Δω/w.
-Nije dopušteno zadržati samo pozitivan orijentacijski rad niti izbaciti negativni −α² ili miješanu viskoznost. U stvarnom maksimumu log M′=α−νd, d je prethodna geometrijska zakrivljenost. Pri promjeni maksimuma koristiti njegov stvarni aktivni presjek, ne umjetnu materialnu granu. Daleki tlak i daleka relativna deformacija iz §5 kontrolirani su na tim zonama za povijest koja ostane unutra; ne mogu se samostalno birati. Miješanja s lokalnim S u kvadratičnim članovima nisu automatski ogradila cijelu α dinamiku.
+Nije dopušteno zadržati samo pozitivan orijentacijski rad niti izbaciti negativni −α² ili miješanu viskoznost. U stvarnom maksimumu (log M)′=α−νd, d je prethodna geometrijska zakrivljenost. Pri promjeni maksimuma koristiti njegov stvarni aktivni presjek, ne umjetnu materialnu granu. Daleki tlak i daleka relativna deformacija iz §5 kontrolirani su na tim zonama za povijest koja ostane unutra; ne mogu se samostalno birati. Miješanja s lokalnim S u kvadratičnim članovima nisu automatski ogradila cijelu α dinamiku.
 
 **Sljedeći dokazni napad:** zajednički bliski/intermedijarni stvarni p, `|(I−ξξᵀ)Sξ|²−α²`, geometrijska difuzija d i točno nasljeđivanje lokalne pohrane preko preklapanja. U svakom prozoru NEMESIS neka verificira mean-free jednadžbu, cijeli Poissonov tlak, oba kompatibilna prostorna rastava, stvarne potpise i uvjete skale; posebno pravila preklapanja §2. Ne radi proizvoljne nezavisne normalizirane putanje. Ne tvrdi PASS numerike bez razlučivog prostorno-vremenskog gate-a. Ovdje nije izveden novi DNS, nego egzaktan izvod. 
 
