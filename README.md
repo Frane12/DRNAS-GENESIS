@@ -80,6 +80,8 @@ Dodatno je dokazana konačna negativna Sobolevljeva norma pune sile i točna kon
 
 **Lokalni nastavak:** iz stvarnog maksimuma vrtložnosti izvedena je nužna skalno kritična cijena u pokretnoj zoni radijusa $R=\sqrt{\nu/M}$, povezana s egzaktnom potpisanom lokalnom energetskom pohranom i punim tlačnim/transportnim/viskoznim rubom. Za bliske centre različitih skala dokazana je donja cijena odvajanja. Univerzalna kontrola cijelog prijenosa među skalama nije dokazana. [Izvod i otvoreni test](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/MOVING_PEAK_LOCAL_ENERGY_BRIDGE.md).
 
+**Potpis najmanje aktivne skale:** razlikovana je difuzijska skala vrha, geometrijska zakrivljenost i stvarna spektralna donacija. Na egzaktnom R³ paru s istim cijelim spektrom dokazani su suprotni početni odgovori, a fiksni $U,Z,C$ ne daju uniformnu pozitivnu početnu skalu. Prostorna analitičnost daje konkretan primjer nedosežne konfiguracije na pozitivnom glatkom vremenu, ne dokaz univerzalnog nastavka. [Izvod](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/SIGNED_MINIMUM_ACTIVE_SCALE.md).
+
 **Nije dokazana univerzalna konačnost tog integrala niti dovoljan kumulativni deficit.** Svaka ograda mora obuhvatiti cijeli stvarni prefiks, uključujući padove, ponovne aktivacije i promjenu geometrije. Rezerva ¾D₃ ostaje netaknuta.
 
 ## 3. Numerička provjera i reproducibilnost
