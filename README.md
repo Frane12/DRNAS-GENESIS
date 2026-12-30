@@ -16,6 +16,8 @@
 
 **Spajanje energije i heliciteta:** [optimalna potpisana spektralna disperzija izvora W](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/W_HELICITY_OPTIMAL_FORCE_DISPERSION.md). Obje egzaktno neutralne kontrakcije iste nelinearne sile daju jaču zajedničku kvadratnu ogradu. Na svakom velikom udvostručenju C nužna je ili suprotna chiralna regeneracija ili rastući potpisani manjinski viskozni višak. Definirane su dodatne SAFE/UNSAT podklase; nije dokazano da pokrivaju sve evolucije. Egzaktni algebraički gate PASS.
 
+**Selektivna helicalna visoka regeneracija:** [kritični prag visokog repa](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/SELECTIVE_HELICAL_HIGH_TAIL_CRITERION.md). Na svakom stvarnom presjeku mali kritični rep barem jedne chiralnosti daje kontrolu C do obične niske energetske cijene; prag je 6,0208ν². Na svakom velikom C-udvostručenju obje chiralnosti moraju istodobno imati visoki rep iznad praga na adaptivnoj frekvenciji. Analitički SAFE kriterij i nužna cijena za preostale putanje, bez tvrdnje univerzalne konačnosti.
+
 ## Počni ovdje / Start here
 
 | Zanima me | Otvori |
