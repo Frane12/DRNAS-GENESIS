@@ -58,7 +58,11 @@ Budući da ovaj cutoff ovisi o j, ispravno je koristiti dyadičku termalnu envel
     μe^(−μτ)≤12νK²e^(−νK²τ).
 Na svakom t∈I_j najprije koristi uniformnu prostornu ogradu iz gornjeg reda s L_{W,j,p}, zatim sumiraj sva disjunktna prijamna vremena. Integral ove envelope po t≥s je ≤12, nezavisno j, preklopu d_j ili K. To daje upravo konačnu ukupnu cijenu preko svih j iz istog ∫√U e_K√Z_K. Ne umnažamo preklopljeni izvorni prozor. Ovaj adaptivni W gate može biti stroži ili širi od starog |gΓ|≤G u pojedinom presjeku; zadržati disjunktnu uniju oba dokazana sektora (najprije stari pa novi komplement) bez dvostrukog plaćanja.
 
-## 5. Šta je ušlo u zatvoreni registar
+## 5. Reproducibilni gate
+
+[audit_helical_geometric_low_slot.mjs](audit_helical_geometric_low_slot.mjs) izvršen: PASS za 21.452 egzaktne kvadratne geometrijske nejednakosti cjelobrojnih strana i pet rubnih eksponenata; dodatni neovisni floating kompleksni determinantni regression na 50.560 planarna vektorska/chiralna označavanja daje maksimalno odstupanje 5,56×10^-16. Ovo nije DNS; točan kontinuirani identitet izveden je u §1.
+
+## 6. Šta je ušlo u zatvoreni registar
 
 Za C je kumulativno zatvoren svaki daleki izvor u sljedećoj tabeli; maska H_j i originalni rezovi ostaju:
 | mali radijus | mali faktor | eksponent p cutoffa L_p(K) |
