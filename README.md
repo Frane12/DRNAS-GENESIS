@@ -55,6 +55,8 @@ Iz egzaktne jednakosti $(U^2)'=-4\nu Q$ slijedi da glatko preživljavanje do vre
 
 **SAT/UNSAT rječnik reakcija:** egzaktni nužni zakoni na 7 potpisanih funkcionala i oznaci bazena odbacuju 4.014 od 4.374 formalnih nenultih riječi (svaka unit-kontradikcija provjerena). Ostaje 35 algebraičkih rastućih izvan bazena; 7 imaju dokazane pune R³ globalno regularne početne svjedoke, 28 otvoreno. [Matrica, kvantifikator za sve i stvarni solver](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/UNIVERSAL_RESPONSE_CLASS_SAT_MATRIX.md).
 
+**Tranzicije na jednoj punoj putanji:** faktorizirani SAT gate provjerava 12.348.000 formalnih događajnih oznaka i isključuje 12.335.741 iz egzaktnih potrebnih vremenskih pravila. Dokazano je da predaja aktivnog vrtložnog vrha ne može dati negativan skok stope, te nužna materijalna cijena stvarnog preokreta. Na jednoj egzaktno globalnoj R³ putanji dokazano više uzastopnih klasa. [Tranzicijski izvod i solver](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/SAME_HISTORY_TRANSITION_SAT_AND_REVERSAL_COST.md).
+
 ## 2. Puna nelinearna dinamika i preostali dokazni zadatak
 
 Nije dovoljno dokazati da se koncentracije ponekad smanjuju. DRNAS prati može li **isti fluid** održavati njihovu regeneraciju kroz sve rekordne etape prije hipotetskog konačnog sloma.
