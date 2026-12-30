@@ -1,5 +1,7 @@
 # DRNAS Fluid 1.8.0 · opažljivost, lokalna prognoza i dva rekorda na MAC mreži
 
+[Obnova dotoka po klasama](returns/README.md) povezuje oba udvostručenja s 2D i 3D kontrolama, egzaktnim kontraprimjerima NEMESIS i neovisnom usporedbom MAC polja do 128³.
+
 [Mobilni pokusi 64³ uz Δt i Δt/2](mobile64_dt/README.md) prate prijenose između modova na jednakim pragovima, uvjetnu donju ogradu cijene i protuprimjer za univerzalan predznak.
 
 Neforsirani periodički 3DNS, puni nelinearni transport i projekcija tlaka. Referentni proračuni na računalu koriste Androidovu C++ jezgru kroz JNI, FP32 polja, SSPRK3 i dvostruku preciznost za dio dijagnostike. Novi čitači su odvojeni od jezgre. Nema dodatnog člana sile ni alokacije ¾D₃. Opća regularnost i mogućnost sloma ostaju otvorene.

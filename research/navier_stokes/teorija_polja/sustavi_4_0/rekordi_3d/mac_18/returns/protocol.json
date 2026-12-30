@@ -1,0 +1,128 @@
+{
+  "base_sha": "8f1ca5414fe23b164070ddeb56ebd64c9530e06c",
+  "retrospective": [
+    "mobile MAC64, half, MAC96 and supplied CPU tables",
+    "archived Galerkin shear and NEMESIS controls"
+  ],
+  "units": "mean energy E=U/2, Z=mean curl squared /2, Y=P-D",
+  "operator": "../../jni/flow.hpp periodic cube, 2/3 cut, SSPRK3 FP64, no forcing",
+  "grids": [
+    [
+      32,
+      1
+    ],
+    [
+      32,
+      2
+    ],
+    [
+      48,
+      1
+    ]
+  ],
+  "runs": [
+    [
+      "plane",
+      2,
+      0.02,
+      0.1
+    ],
+    [
+      "abc",
+      1,
+      0.02,
+      0.1
+    ],
+    [
+      "s0",
+      5.2,
+      0.02,
+      0.1
+    ],
+    [
+      "s06",
+      5.2,
+      0.02,
+      0.1
+    ],
+    [
+      "s12",
+      5.2,
+      0.02,
+      0.1
+    ],
+    [
+      "s24",
+      5.2,
+      0.02,
+      0.1
+    ],
+    [
+      "tg",
+      6,
+      0.02,
+      0.1
+    ],
+    [
+      "nemP",
+      0.12,
+      0.002,
+      0.01
+    ],
+    [
+      "nemM",
+      0.12,
+      0.002,
+      0.01
+    ],
+    [
+      "pair",
+      2,
+      0.02,
+      0.1
+    ],
+    [
+      "reversed",
+      2,
+      0.02,
+      0.1
+    ],
+    [
+      "phase",
+      2,
+      0.02,
+      0.1
+    ],
+    [
+      "tuned",
+      0.04,
+      0.0005,
+      0.002
+    ],
+    [
+      "near",
+      0.01,
+      0.0001,
+      0.0005
+    ]
+  ],
+  "thresholds": {
+    "cuts": [
+      2,
+      4
+    ],
+    "high": 4,
+    "band": "[2,4)",
+    "zero_tol": 1e-09,
+    "tail_warning": 0.01,
+    "sampled_mask": "chi=omega^2/(omega^2+4 mean_0 omega^2)"
+  },
+  "test": "F[2,4) + to - required before every Ydot + to - in (0,T], including right endpoint. Also test whether Y<0 forbids net high Y>=1e-9. Preserve every counterexample. Compare observed order and record thresholds at all grids.",
+  "predictions": [
+    "S12 Fdown then band Ydown then total Ydot down, still positive Y at T=5.2",
+    "At least one genuine 3D field breaks one of the two proposed rules",
+    "Pure 2D3C S0 will not turn Y negative again by 5.2"
+  ],
+  "extension": "After exact NEMESIS jets, before running tuned series. s=-7/10, nu=7945/1000000. Forecast Y negative then positive then negative. Z exceeds Z0 and F[2,4) stays positive on all three grids. No claim about later times.",
+  "second_extension": "FAIL preserved: tuned still Y>0 at .04. Fresh data closer to exact double zero, s=-.706, nu=.007905729. At .010 expect a full negative-positive-negative Y cycle with intermediate Z>Z0, F1 always positive. Frozen before this test."
+}
