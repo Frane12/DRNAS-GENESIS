@@ -12,6 +12,8 @@
 
 **Trenutačni istraživački prioritet (30.12.):** [Kanonski registar klasa i podklasa](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/CANONICAL_CLASS_SUBCLASS_REGISTRY.md) je glavni dokazni raspored. [Nova vremenska W/C karika i pet obveznih rekurentnih znakova](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/PRIORITY_FIVE_CHANNEL_REGENERATION.md): omeđenost W na završnom glatkom prefiksu dovoljna je za nastavak; svako dovoljno veliko potpuno C-udvostručenje nužno doseže W³/C ≥ b/2. Nova lema izvedena je analitički iz prethodnog selektivnog praga i čeka neovisni audit. Univerzalna ograda regeneracije ostaje otvorena.
 
+**Nova potpisana W-karika:** [dvije neutralne frekvencijske zone i dokazni registar](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/W_REGENERATION_TWO_NEUTRAL_SHELLS.md). Jednim egzaktnim kvadratom isplaćene su zone u kojima stvarna nelinearna sila nema dovoljnu ponderiranu kontrakciju za neograničenu W-regeneraciju. Preostala potpisana akcija mora rasti barem linearno s brojem velikih C-udvostručenja na hipotetskom singularnom repu. Gornja ograda te akcije otvorena; racionalni algebraički gate PASS.
+
 ## Počni ovdje / Start here
 
 | Zanima me | Otvori |
