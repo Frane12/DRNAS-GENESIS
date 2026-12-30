@@ -76,6 +76,8 @@ Duhamelovom redukcijom može se dodatno uniformno ograničiti svaki vremenski st
 
 Dodatno je dokazana konačna negativna Sobolevljeva norma pune sile i točna kontrola toplinskog preklapanja s dobima različitima po frekvenciji. [Frekvencijski zasebna Duhamelova dob i zajednički tro-vremenski kernel](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/MODEWISE_DUHAMEL_OVERLAP.md).
 
+**Široki audit dokaznih petlji:** identificirana je skalna prepreka globalnoj negativnoj normi sile. Na potpunom lokalnom udvostručenju maksimalne vrtložnosti dobiven je nužan uvjet $a b/\nu\ge 3/4$ za očekivanu difuzijsku dob i tlačno korigiranu varijancu brzine. Prijenos na kritičnu prostornu koncentraciju još je otvoren. [Izvod i novi smjer](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/WIDE_AUDIT_LOCAL_CAUSAL_BRIDGE.md)
+
 **Nije dokazana univerzalna konačnost tog integrala niti dovoljan kumulativni deficit.** Svaka ograda mora obuhvatiti cijeli stvarni prefiks, uključujući padove, ponovne aktivacije i promjenu geometrije. Rezerva ¾D₃ ostaje netaknuta.
 
 ## 3. Numerička provjera i reproducibilnost
