@@ -72,6 +72,8 @@ Neka $V=UZ-C^2\ge0$ bude disperzija spektra. Za dovoljno velike fiksne pragove $
 
 **Najnovija redukcija:** pohrana $W=C(V/Q)$ daje egzaktni toplinski trošak traženog integrala. Niske i dovoljno prigušene visoke trijade pokrivene su u jednoj bilanci; preostaje potpisani rad visokih trijada. Dovoljan je omeđen gornji podniz preostalog rada. [Neovisni audit memorije, frekvencijskih rezova i stvarnih protivnika](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/CORE_VARIANCE_REGENERATION_AUDIT.md).
 
+Duhamelovom redukcijom može se dodatno uniformno ograničiti svaki vremenski stari toplinski faktor u preostalim visokim trijadama. Otvoren je samo zajednički svježi potpisani rad s cijelim viskoznim članom. [Jedinstvena ograda stvarne obnove](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/FRESH_DUHAMEL_REGENERATION_BOUND.md).
+
 **Nije dokazana univerzalna konačnost tog integrala niti dovoljan kumulativni deficit.** Svaka ograda mora obuhvatiti cijeli stvarni prefiks, uključujući padove, ponovne aktivacije i promjenu geometrije. Rezerva ¾D₃ ostaje netaknuta.
 
 ## 3. Numerička provjera i reproducibilnost
