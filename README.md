@@ -65,6 +65,8 @@ Iz egzaktne jednakosti $(U^2)'=-4\nu Q$ slijedi da glatko preživljavanje do vre
 
 **Egzaktni singularni kontratest:** sintetička R³ povijest s legalnim no-swirl početkom, koja točno zadovoljava energetsku i enstrofijsku jednakost te stalno prolazi G6/L5/F4, ima dokazano nenulti puni curl rezidual i pogrešnu spektralnu stopu već od $t=0$. Nije NS rješenje. [Izvod i racionalni audit](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/SCALAR_SINGULAR_HISTORY_FULL_NS_MISMATCH.md).
 
+**Kanonska sortirnica podklasa:** dokazna pravila SAFE/UNSAT nasljeđivanja, osam minimalnih liveness obrazaca i egzaktno povezane $\kappa'$ i $W'$ sign podklase. Od 262.440 formalnih proširenih oznaka 241.440 isključeno nužnim identitetima; preostalih 21.000 nije potvrđena stvarna PDE dinamika. [Registar i izvršni gate](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/CANONICAL_CLASS_SUBCLASS_REGISTRY.md).
+
 ## 2. Puna nelinearna dinamika i preostali dokazni zadatak
 
 Nije dovoljno dokazati da se koncentracije ponekad smanjuju. DRNAS prati može li **isti fluid** održavati njihovu regeneraciju kroz sve rekordne etape prije hipotetskog konačnog sloma.
