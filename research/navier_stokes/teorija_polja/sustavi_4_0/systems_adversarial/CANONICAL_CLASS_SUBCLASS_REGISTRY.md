@@ -94,3 +94,7 @@ Sljedeći prioritet: iz pune dinamike dokazati univerzalnu ogradu za što veće 
 ### Zajednički first-passage filter (FRONT-v1)
 
 [Egzaktna cijena stvarno novih nivoa](COMMON_RECORD_FRONT_HARMONIC_ENERGY_LEDGER.md). Na istom zapisu x=ln(Z/Z_j), ρ=running max x, F={x=ρ,x′>0}; ΔE_j=ν∫_F dρ/H+2ν∫_{I_j\F} Zdt egzaktno, bez dvostrukog računanja. Harmonička brzina h_j=ln2/(∫_F dρ/H)≤M_j; razlomak f_j(B_j) novih log-nivoa s H≤B_j mora zadovoljiti ∑ f_j/B_j≤E(a)/(νln2). Za svaki linearni prag B_j=k(j+1), srednji udio sporih novih nivoa po dyadičkim blokovima je sumabilan; treba nestajati, ne samo imati jedan velik vrh. Na H>h0 potpisana log-regeneracija razdvaja se na (β−2)dρ na fronti i F₂/(ZY)dt izvan fronte; oba su dijela obvezna. Istih 60 nužnih formalnih potpisa dijeli ovu jaču ogradu (nije nova klasifikacija niti univerzalni dokaz). ¾D₃ netaknuto.
+
+### Jedinstveni materijalni potpis (MAT-FRONT-v1)
+
+[Potpisani rad i zajednička ograda](COMMON_MATERIAL_SIGNED_WORK_FRONT_BARRIER.md). n=ω/√(2Z), α=Y/(2Z). F₂/(2Z²)=G−3α², G=||D_t n||²−〈n,∇²p n〉+V+C sa stvarnim viskoznim odgovorom V i materijalnim komutatorom C, svi iz istog u. L=ln(max(h0,H)/h0)=W_net−(3/2)ρ+(3/2)ℓ, W_net=∫_{H>h0}G/α dt−3∫_{H>h0,off front}αdt; ℓ=spori prvi nivoi ≤h0E(a)/ν. Stoga ∫_F exp(−[W_net−(3/2)ρ])dρ≤h0 exp(3h0E(a)/(2ν))E(a)/ν. Svim 60 formalnih rekurentnih potpisa zajednička obveza. Dovoljno bi bilo dokazati W_net≤(3/2)ρ+ln[(2+ρ)ln(2+ρ)]+C na divergentno težinskom skupu prvih nivoa; gornja ograda ostaje OPEN. Radijalna cijena dolazi iz normalizacije, ne nove disipacije, ¾D₃ netaknuto.
