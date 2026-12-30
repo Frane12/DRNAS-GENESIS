@@ -28,6 +28,7 @@ def load(path):
             check(file.file_size < 64 << 20, 'oversize CSV')
             return list(csv.DictReader(io.TextIOWrapper(a.open(file))))
 
+        check(a.getinfo('lab/transit.txt').file_size<=8192, 'oversize metadata')
         cfg = dict(s.split('=', 1) for s in a.read('lab/transit.txt').decode().splitlines() if '=' in s)
         check(cfg['format'] == 'MAC18' and cfg['Z'] == 'full' and cfg['fields_included'] == 'true'
               and cfg['missed'] == '0' and not cfg['issue'], 'incomplete MAC18 series')

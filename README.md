@@ -60,6 +60,7 @@
 
 | Zanima me | Otvori |
 |---|---|
+| Mobilni pokusi, saldo Γ i razmaci do rekorda | [DRNAS Fluid 1.9.0 · Povratci i klase](research/navier_stokes/teorija_polja/sustavi_4_0/rekordi_3d/mac_18/regen/README.md) |
 | Najnoviji analitički rezultat i dokaz konstanti | [CORE: radijalna optimizacija i granica](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/MILLER_RADIAL_FAMILY_OPTIMUM.md) |
 | Što još treba dokazati | [Puna potpisana toplinska memorija](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/JOINT_BASIN_THERMAL_MEMORY.md) |
 | Zašto sam rast nije singularnost | [Egzaktni protivnik izvan dvaju bazena](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/JOINT_BASIN_ESCAPE_GRAM.md) |

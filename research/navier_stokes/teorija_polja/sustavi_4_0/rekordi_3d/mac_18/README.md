@@ -1,5 +1,7 @@
 # DRNAS Fluid 1.8.0 · opažljivost, lokalna prognoza i dva rekorda na MAC mreži
 
+[DRNAS Fluid 1.9.0 · Povratci i klase](regen/README.md) dodaje saldo od početka, usporedbu Γ u dva sustava, razmake do rekorda i provjeru početnih brzina.
+
 [Mobilni pokusi 64³ uz Δt i Δt/2](mobile64_dt/README.md) prate prijenose između modova na jednakim pragovima, uvjetnu donju ogradu cijene i protuprimjer za univerzalan predznak.
 
 Neforsirani periodički 3DNS, puni nelinearni transport i projekcija tlaka. Referentni proračuni na računalu koriste Androidovu C++ jezgru kroz JNI, FP32 polja, SSPRK3 i dvostruku preciznost za dio dijagnostike. Novi čitači su odvojeni od jezgre. Nema dodatnog člana sile ni alokacije ¾D₃. Opća regularnost i mogućnost sloma ostaju otvorene.
