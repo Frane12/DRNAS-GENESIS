@@ -11,8 +11,8 @@ void initial(Solver &g, const string &name) {
   for(int j=0;j<g.nn;j++) {
     double x=2*pi*(j%n)/n, y=2*pi*(j/n%n)/n, z=2*pi*(j/n/n)/n;
     double a=sin(y)+e*cos(z), b=e*sin(z), c=cos(x)+e*cos(y);
-    if(name=="tuned") {
-      double f=cos(x-y-z), r=-.7*cos(x-y), v=cos(y+z), w=.1*sin(x-2*y-2*z);
+    if(name=="tuned"||name=="near") {
+      double f=cos(x-y-z), r=(name=="near"?-.706:-.7)*cos(x-y), v=cos(y+z), w=.1*sin(x-2*y-2*z);
       a=-f+cos(y)-2*r; b=-2*f-v-2*r-w; c=f+v+2*r+w;
     }
     if(name=="plane") {a=-sin(y); b=sin(2*x); c=0;}
@@ -33,7 +33,7 @@ int main(int argc,char **argv) {
   string name=argv[1], root=argv[6];
   int n=stoi(argv[2]);
   double dt=stod(argv[3]), T=stod(argv[4]), save=stod(argv[5]);
-  double nu=name=="tuned"?.007945:name.substr(0,3)=="nem"?35./5631.:.004;
+  double nu=name=="near"?.007905729:name=="tuned"?.007945:name.substr(0,3)=="nem"?35./5631.:.004;
   Solver g(n,nu,1);
   initial(g,name);
   ofstream out(root+".csv"), states(root+".bin",ios::binary);

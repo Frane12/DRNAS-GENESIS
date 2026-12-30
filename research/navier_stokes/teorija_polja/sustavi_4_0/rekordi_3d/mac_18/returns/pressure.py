@@ -102,7 +102,7 @@ def job(args):
     raw=np.memmap(folder/(name+'.bin'),dtype=np.complex128,mode='r',shape=shape)
     src=np.genfromtxt(folder/(name+'.csv'),names=True,delimiter=',')
     step=(len(src)-1)//(size-1)
-    nu=.007945 if name=="tuned" else 35/5631 if name.startswith('nem') else .004
+    nu=.007905729 if name=="near" else .007945 if name=="tuned" else 35/5631 if name.startswith('nem') else .004
     grid0=grid(K,pad)
     path=folder/(name+('.pad.csv' if pad>1 else '.pressure.csv'))
     with path.open('w') as stream:
