@@ -64,7 +64,11 @@ Na rekordu s ρ_j iz LOCAL_TWO_POINT_CRITICAL_CONCENTRATION, ako `ρ_j m_j/ν²�
     L_j=L_* max{(ρ_j/L_*)^(1/7), ((ρ_j m_j/ν²)/L_*)^(1/2)}.
 Tada ρ_j L_j^-7/2→0, ρ_j/L_j²→0 i ρ_j m_j/(ν² L_j)→0. Daleki tlak i ν spatial flux sumabilni preko disjunktnih prijamnih prozora (∫√Z i ∫Z konačni), a centrirani bliži/transportni rub je **o(ν M₃)** na tim rekordima. To je dopuštena apsorpcija samo jednom u globalnoj C bilanci/kompletnoj lokalnoj particiji kad je opravdan overlap; nije lokalni dokaz da globalno M₃ može biti dodijeljen svakoj kugli. Za pojedini lokalni test je dovoljno usporedbeno mjerilo cijene. Ne potrošiti ¾D₃ i ne zaključiti konačnost ∫M₃.
 
-## 5. Šta time doista dobivamo
+## 5. Reproducibilni gate
+
+[audit_centered_near_pressure_flux.mjs](audit_centered_near_pressure_flux.mjs) izvršen točnim cjelobrojnim računom: PASS za 4.096 identiteta između starog i novog lokalnog viskoznog zapisa te 4.096 centriranih midpoint transporta. Kontinuirane pressure i prostorne ocjene dokazani su analitički gore; ovo nije 3DNS simulacija.
+
+## 6. Šta time doista dobivamo
 
 Egzaktna lokalna kritična disipacija je gradijentni INKREMENT, pa nema više umjetnog singularnog ν ruba u r integralima. Bliži pressure i midpoint transport imaju jednu stvarnu cijenu iz centrirane lokalne mase gradijenata, uz eksplicitnu kontrolu dalekog pressure dodatka. Na određenim brzim podnizovima spatial rub može se učiniti malim čak bez pretpostavljene omeđenosti lokalne koncentracije. 
 OSTAJE: unutarnji radialni kompresivni tok `c₃∫ψ e_rel δu·∇_r w_ρ` naspram STVARNE lokalne D_{ψ,ρ} i kumulativnog kretanja koncentriranih mjesta. U sporijim rekordima uvjet ρ_j m_j→0 nije dokazan. Ni na brzim podnizovima ne izvoditi regularnost samo iz plaćenog rubnog toka: treba zatvoriti unutarnju cijenu ili dokazani lokalni pre-basin uvjet. Ovo nije globalni dokaz niti nova numerička simulacija. **¾D₃ netaknuto.**
