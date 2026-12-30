@@ -30,6 +30,8 @@
 
 **Usporedive četvorke i međusektor:** [izravni geometrijski kritični kriterij i pozitivni kvartični kontratest](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/COMPARABLE_QUARTIC_GEOMETRIC_CRITICAL_GATE.md). Energija i helicitet zajedno daju efektivnu ciljnu pohranu W_h≤W, te lokalne dyadičke SAFE kriterije bez višeg izvoda. Legalni plus-helicalni Fourier paketi stvaraju pozitivan usporedivi kvartični odziv dok C isprva pada: univerzalna točkasta apsorpcija F pada, kumulativna ograda ostaje otvorena.
 
+**Zajednička chiralna cijena sile:** [stvarni harmonijski visoki rad i rekordna nužnost](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/JOINT_HELICAL_HARMONIC_FORCE_COST.md). Nelinearna neutralnost heliciteta daje jednu optimiziranu zajedničku C ogradu koja zadržava stvarnu faznu poravnanost. Svaki velik C rekord mora ostvariti istodobno visoke efektivne radijuse obiju chiralnih sila; njihova konačna kumulativna ograda dovoljna je, ali još nije izvedena za proizvoljan početak.
+
 ## Počni ovdje / Start here
 
 | Zanima me | Otvori |
