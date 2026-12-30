@@ -63,6 +63,8 @@ Iz egzaktne jednakosti $(U^2)'=-4\nu Q$ slijedi da glatko preživljavanje do vre
 
 **Certificirani atlas podataka:** puna $H^5$ rezidualna cijev s egzaktnim racionalnim gateom jamči stvarni NS prefiks za cijelu početnu klasu, uključujući tlak, visoke prostorne derivate i near-max handoff candidate. Dokazana obuhvatnost svih regularnih konačnih prefiksa za glatke početke; globalna SAFE pokrivenost otvorena. Postojeći H² DNS gate nije automatski H⁵. [Izvod i aritmetički verifikator](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/CERTIFIED_FULL_NS_DATA_ATLAS.md).
 
+**Egzaktni singularni kontratest:** sintetička R³ povijest s legalnim no-swirl početkom, koja točno zadovoljava energetsku i enstrofijsku jednakost te stalno prolazi G6/L5/F4, ima dokazano nenulti puni curl rezidual i pogrešnu spektralnu stopu već od $t=0$. Nije NS rješenje. [Izvod i racionalni audit](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/SCALAR_SINGULAR_HISTORY_FULL_NS_MISMATCH.md).
+
 ## 2. Puna nelinearna dinamika i preostali dokazni zadatak
 
 Nije dovoljno dokazati da se koncentracije ponekad smanjuju. DRNAS prati može li **isti fluid** održavati njihovu regeneraciju kroz sve rekordne etape prije hipotetskog konačnog sloma.
