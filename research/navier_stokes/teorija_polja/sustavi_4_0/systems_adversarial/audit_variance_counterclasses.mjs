@@ -1,0 +1,27 @@
+// exact outward rational interval audit of separated Gaussian limit and matched shell laws.
+const gcd=(a,b)=>{if(a<0n)a=-a;while(b)[a,b]=[b,a%b];return a};
+const R=(n,d=1n)=>{n=BigInt(n);d=BigInt(d);if(d<0n){n=-n;d=-d}const g=gcd(n,d);return[n/g,d/g]};
+const cmp=(a,b)=>a[0]*b[1]<b[0]*a[1]?-1:a[0]*b[1]>b[0]*a[1]?1:0;
+const A=(a,b)=>R(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),M=(a,b)=>R(a[0]*b[0],a[1]*b[1]),N=a=>[-a[0],a[1]];
+const I=(n,d=1n)=>{let r=R(n,d);return [r,r]};
+const min=x=>x.reduce((a,b)=>cmp(a,b)<0?a:b),max=x=>x.reduce((a,b)=>cmp(a,b)>0?a:b);
+const add=(a,b)=>[A(a[0],b[0]),A(a[1],b[1])],neg=a=>[N(a[1]),N(a[0])],sub=(a,b)=>add(a,neg(b)),mul=(a,b)=>{let v=a.flatMap(x=>b.map(y=>M(x,y)));return[min(v),max(v)]};
+const div=(a,b)=>{if(cmp(b[0],R(0))<=0&&cmp(b[1],R(0))>=0)throw Error('zero interval');return mul(a,[R(b[1][1],b[1][0]),R(b[0][1],b[0][0])])};
+const pow=(a,n)=>{let r=I(1);while(n--)r=mul(r,a);return r};
+const froot=n=>{let lo=0n,hi=1n;while(hi*hi<=n)hi*=2n;while(hi-lo>1n){const m=(lo+hi)/2n;if(m*m<=n)lo=m;else hi=m}return lo};
+const sqrt=a=>{let q=10n**20n;return[R(froot(a[0][0]*q*q/a[0][1]),q),R(froot(a[1][0]*q*q/a[1][1])+1n,q)]};
+const atan=q=>{let s=R(0);for(let i=0;i<24;i++)s=A(s,R(i%2?-1:1,BigInt(2*i+1)*q**BigInt(2*i+1)));return[s,A(s,R(1,49n*q**49n))]};
+const pi=sub(mul(I(16),atan(5n)),mul(I(4),atan(239n))), pi32=mul(pi,sqrt(pi)), c23=mul(I(2,3),sqrt(I(2,3)));
+const m0=mul(I(7,4),pi32),m1=mul(I(32,5),pi),m2=mul(I(63,8),pi32),m3=mul(I(32),pi),m4=mul(I(693,16),pi32),p1=div(mul(I(2944,8505),pi),sqrt(I(2))),p2=mul(mul(I(32,27),c23),pi32);
+const mom=(j,x)=>mul(mul(I(1000000),add(I(1),I(4n**BigInt(j),100))),x);
+const prod=(j,x)=>mul(mul(I(1000000000),sub(I(1),I(2n**BigInt(2*j+5),1000))),x);
+const U=mom(0,m0),C=mom(1,m1),Z=mom(2,m2),D=mom(3,m3),B=mom(4,m4),P1=prod(1,p1),P2=prod(2,p2);
+const Ud=mul(I(-2),Z),Cd=mul(I(2),sub(P1,D)),Zd=mul(I(2),sub(P2,B)),Q=mul(U,Z),Qd=add(mul(Ud,Z),mul(U,Zd)),V=sub(Q,pow(C,2)),Vd=sub(Qd,mul(I(2),mul(C,Cd))),v=div(V,Q),Wd=add(mul(Cd,v),mul(C,div(sub(mul(Vd,Q),mul(V,Qd)),pow(Q,2))));
+const pos=x=>cmp(x[0],R(0))>0,negative=x=>cmp(x[1],R(0))<0;
+if(!pos(Qd)||!pos(Cd)||!negative(Vd)||!negative(Wd))throw Error('gaussian signs');
+const encl=x=>x.map(a=>String(a[0]/a[1]));
+const shell1lo=sub(I(1,4),I(1,65536));const shell2hi=add(I(-11,64),add(I(11,8*256),I(5,256*256)));
+if(!pos(shell1lo)||!negative(shell2hi))throw Error('smooth shell signs');
+const tests=[[Qd,1243n*10n**13n,1244n*10n**13n],[Cd,1011n*10n**6n,1012n*10n**6n],[Vd,-2987n*10n**13n,-2986n*10n**13n],[Wd,-1185n*10n**6n,-1184n*10n**6n]];
+for(const [x,l,h] of tests)if(cmp(x[0],R(l))<0||cmp(x[1],R(h))>0)throw Error('rounded bracket failed');
+console.log(JSON.stringify({Qprime_interval:[1.243e16,1.244e16],Cprime_interval:[1.011e9,1.012e9],Vprime_interval:[-2.987e16,-2.986e16],Wprime_interval:[-1.185e9,-1.184e9],shell1_lower:"1/4-1/65536",shell2_upper:"-11/64+(11/8)/256+5/65536",exact_signs_pass:true}));

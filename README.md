@@ -70,6 +70,8 @@ Neka $V=UZ-C^2\ge0$ bude disperzija spektra. Za dovoljno velike fiksne pragove $
 
 [Izvod nužnog uvjeta i zajedničkog deficita](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/CORE_MILLER_TRIAD_RADIAL_AUDIT.md). Alternativni potpisani cilj iz zajedničke memorije nalazi se u [JOINT_BASIN_THERMAL_MEMORY.md](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/JOINT_BASIN_THERMAL_MEMORY.md).
 
+**Najnovija redukcija:** pohrana $W=C(V/Q)$ daje egzaktni toplinski trošak traženog integrala. Niske i dovoljno prigušene visoke trijade pokrivene su u jednoj bilanci; preostaje potpisani rad visokih trijada. Dovoljan je omeđen gornji podniz preostalog rada. [Neovisni audit memorije, frekvencijskih rezova i stvarnih protivnika](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/CORE_VARIANCE_REGENERATION_AUDIT.md).
+
 **Nije dokazana univerzalna konačnost tog integrala niti dovoljan kumulativni deficit.** Svaka ograda mora obuhvatiti cijeli stvarni prefiks, uključujući padove, ponovne aktivacije i promjenu geometrije. Rezerva ¾D₃ ostaje netaknuta.
 
 ## 3. Numerička provjera i reproducibilnost
