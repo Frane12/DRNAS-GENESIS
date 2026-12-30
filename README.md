@@ -24,6 +24,8 @@
 
 **Kumulativno plaćanje dijela svježeg izvora:** [udaljeni F slotovi iz obične energije i konačne negativne norme sile](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/FRESH_TRIAD_REMOTE_SOURCE_CUMULATIVE_BOUND.md). Dokazana je konačna apsolutna suma odabranih svježih unosa kroz sve disjunktne rekordne intervale, uz sve preklapajuće prozore izvora. Nema novog derivata ili rezerve; stvarni usporedivi visoki izvor, mali istosmjerni u slot i preostali W ponder ostaju OTVORENI.
 
+**Helicalno geometrijsko slabljenje:** [kumulativno zatvaranje malog istosmjernog slota](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/HELICAL_GEOMETRIC_LOW_SLOT_CLOSURE.md). Dva visoka suprotno helicalna ali skoro antiparalelna moda prisiljavaju faktor malog/velikog radijusa u svakom stvarnom F izvoru. Time su plaćene dodatne daleke C i W zone iz obične energije i konačne negativne norme sile. Usporedivi visoki izvori i W izvan dokazanog gatea ostaju otvoreni.
+
 ## Počni ovdje / Start here
 
 | Zanima me | Otvori |
