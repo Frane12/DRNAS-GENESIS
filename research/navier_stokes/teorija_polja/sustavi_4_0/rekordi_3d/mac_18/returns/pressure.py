@@ -135,7 +135,7 @@ if __name__=='__main__':
                 path=folder/(name+('.pad.csv' if pad>1 else '.pressure.csv'))
                 count=round(T/sav)
                 ii=None if pad==1 else [0,count//2,count]
-                if path.exists() and len(path.read_text().splitlines())==(count+2 if pad==1 else 4):continue
+                if '--overwrite' not in sys.argv and path.exists() and len(path.read_text().splitlines())==(count+2 if pad==1 else 4):continue
                 todo.append((folder,name,T,sav,n,pad,ii))
     with ProcessPoolExecutor(max_workers=3) as pool:
         for x in pool.map(job,todo):print(x,flush=True)
