@@ -28,6 +28,8 @@
 
 **Puni F donori i zajedničko nošenje:** [udaljeni unutarnji donori i mali advektor u usporedivim visokim trijadama](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/QUARTIC_DONOR_SWEEPING_CUMULATIVE_CLOSURE.md). Dodatne kumulativne cijene iz obične energije; sva tri advective slota zadržana zajedno. Glatka egzaktna particija izvorne C bilance izbjegava neplaćeni oštri rub. Usporediva četvorka i međusektor još otvoreni; W komplement se ne izostavlja.
 
+**Usporedive četvorke i međusektor:** [izravni geometrijski kritični kriterij i pozitivni kvartični kontratest](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/COMPARABLE_QUARTIC_GEOMETRIC_CRITICAL_GATE.md). Energija i helicitet zajedno daju efektivnu ciljnu pohranu W_h≤W, te lokalne dyadičke SAFE kriterije bez višeg izvoda. Legalni plus-helicalni Fourier paketi stvaraju pozitivan usporedivi kvartični odziv dok C isprva pada: univerzalna točkasta apsorpcija F pada, kumulativna ograda ostaje otvorena.
+
 ## Počni ovdje / Start here
 
 | Zanima me | Otvori |
