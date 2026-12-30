@@ -26,6 +26,8 @@
 
 **Helicalno geometrijsko slabljenje:** [kumulativno zatvaranje malog istosmjernog slota](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/HELICAL_GEOMETRIC_LOW_SLOT_CLOSURE.md). Dva visoka suprotno helicalna ali skoro antiparalelna moda prisiljavaju faktor malog/velikog radijusa u svakom stvarnom F izvoru. Time su plaćene dodatne daleke C i W zone iz obične energije i konačne negativne norme sile. Usporedivi visoki izvori i W izvan dokazanog gatea ostaju otvoreni.
 
+**Puni F donori i zajedničko nošenje:** [udaljeni unutarnji donori i mali advektor u usporedivim visokim trijadama](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/QUARTIC_DONOR_SWEEPING_CUMULATIVE_CLOSURE.md). Dodatne kumulativne cijene iz obične energije; sva tri advective slota zadržana zajedno. Glatka egzaktna particija izvorne C bilance izbjegava neplaćeni oštri rub. Usporediva četvorka i međusektor još otvoreni; W komplement se ne izostavlja.
+
 ## Počni ovdje / Start here
 
 | Zanima me | Otvori |
