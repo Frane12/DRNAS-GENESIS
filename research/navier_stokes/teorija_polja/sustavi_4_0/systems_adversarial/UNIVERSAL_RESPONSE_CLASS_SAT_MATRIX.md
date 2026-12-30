@@ -1,6 +1,6 @@
 # Funkcional „za sve” i egzaktna SAT/UNSAT matrica fizikalnih reakcija
 
-30.12.2026. **GLOBAL REGULARITY — OPEN.** Nastavak GLOBAL_CONFIGURATION_HISTORY_GRAMMAR. Cilj je potpuna podjela svih legalnih početnih stanja/serviranih presjeka na konačne klase određenih reakcija, uz odvojenu provjeru POSTOJANJA stvarnog NS svjedoka i kompatibilnosti cijele povijesti. Bez dodatnih rezervi; ¾D₃ netaknuto.
+30.12.2026. **GLOBAL REGULARITY — OPEN.** Nastavak GLOBAL_CONFIGURATION_HISTORY_GRAMMAR. Cilj je potpuna podjela svih legalnih početnih stanja i stvarnih presjeka na konačne klase određenih reakcija, uz odvojenu provjeru POSTOJANJA stvarnog NS svjedoka i kompatibilnosti cijele povijesti. Bez dodatnih rezervi; ¾D₃ netaknuto.
 
 ## 1. „Za sve” u jednoj matematičkoj ekspresiji
 
@@ -110,7 +110,7 @@ Skalni faktor u P₂ je λ^0 (3 derivacije i 3D volumen), u P₄ λ²; to su stv
 
 Za f fiksiran i u₀=a f, a>0, ν fiksan (ne mijenjati oblik), P₂=a³P₂(f), Y=a²(aP₂(f)−νA_f), J=a²[aP₂(f)−ν(A_f+Z_f²/U_f)]. Ako P₂(f)>0, najviše dvije nultočke intenziteta; inače ni jedna. P_D=a P_D(f), S_D=aP_D(f)−ν(M₆,f/A_f−A_f/Z_f) najviše jedna nultočka. Basin jedna granica iz a⁴Q_f.
 
-Lokalno Argmax w je isto za sve a>0. Uz oblikovne α_f(x),d_f(x)≥0, g(a)=max_{x∈Argmax}(a α_f(x)−νd_f(x)). Konveksan kontinuiran maksimum afinih funkcija, g(0)≤0. Aktivna najveća α_f je desni nagib g, pa je monotona u a; njezin znak ima najviše dvije granice (−→0→+). g(a) ima najviše jednu granicu znaka na a>0 (negativno do pozitivno preko točke nule, početni nulti plato do pozitivnog, ili nema prelaska; konveksnost i g(0)≤0 isključuju drugi povrat). Fizički α_* = a puta aktivni nagib. Sveukupno najviše 2+1+1+2+1=7 graničnih vrijednosti intenziteta; s otvorenim intervalima i pojedinačnim rubovima najviše 15 sign-ćelija po zraci f (moguća stapanja). To pokriva proizvoljan oblik, nule i višestruke vrhove. Nije tvrdnja da cijela njegova buduća putanja ima konačno mnogo prijelaza.
+Lokalno Argmax w je isto za sve a>0. Uz potpisanu oblikovnu α_f(x) i nenegativnu d_f(x)≥0, g(a)=max_{x∈Argmax}(a α_f(x)−νd_f(x)). Konveksan kontinuiran maksimum afinih funkcija, g(0)≤0. Aktivna najveća α_f je desni nagib g, pa je monotona u a; njezin znak ima najviše dvije granice (−→0→+). g(a) ima najviše jednu granicu znaka na a>0 (negativno do pozitivno preko točke nule, početni nulti plato do pozitivnog, ili nema prelaska; konveksnost i g(0)≤0 isključuju drugi povrat). Fizički α_* = a puta aktivni nagib. Sveukupno najviše 2+1+1+2+1=7 graničnih vrijednosti intenziteta; s otvorenim intervalima i pojedinačnim rubovima najviše 15 sign-ćelija po zraci f (moguća stapanja). To pokriva proizvoljan oblik, nule i višestruke vrhove. Nije tvrdnja da cijela njegova buduća putanja ima konačno mnogo prijelaza.
 
 ## 5. „Svaka moguća singularnost” i ispravan globalni SAT cilj
 
