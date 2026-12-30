@@ -18,6 +18,8 @@
 
 **Selektivna helicalna visoka regeneracija:** [kritični prag visokog repa](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/SELECTIVE_HELICAL_HIGH_TAIL_CRITERION.md). Na svakom stvarnom presjeku mali kritični rep barem jedne chiralnosti daje kontrolu C do obične niske energetske cijene; prag je 6,0208ν². Na svakom velikom C-udvostručenju obje chiralnosti moraju istodobno imati visoki rep iznad praga na adaptivnoj frekvenciji. Analitički SAFE kriterij i nužna cijena za preostale putanje, bez tvrdnje univerzalne konačnosti.
 
+**Potpune helicalne trijade:** [zajednički C/W potpis i selektivna visoka regeneracija](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/COMPLETE_HELICAL_TRIAD_C_W_TRANSFER.md). Miješana trijada daje isti kritični potpis objema chiralnostima i egzaktni W/C multiplikator; visokorepni rad se odvaja od čiste preraspodjele. Na svakom velikom C rekordu nužna je rastuća potpisana cijena svih visokih, radijalno razmaknutih miješanih trijada. Egzaktni početni Schwartz kontratest pokazuje da oba visoka repa mogu rasti dok ukupni C pada. Univerzalna ograda preostalog rada ostaje otvorena.
+
 ## Počni ovdje / Start here
 
 | Zanima me | Otvori |
