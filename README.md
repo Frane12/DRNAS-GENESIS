@@ -6,9 +6,9 @@
 >
 > DRNAS istražuje punu dinamiku neforsiranih, inkompresibilnih trodimenzijskih Navier–Stokesovih jednadžbi na ℝ³. Projekt povezuje analitičke izvode, formalne i računalne provjere te numeričke eksperimente. **Nije objavljen dokaz globalne regularnosti svih početnih uvjeta.**
 
-**Najnoviji rezultat:** analitički provjereni dovoljni prag regularnosti za solenoidalne početne podatke u H¹ na ℝ³ iznosi **UZ/ν⁴ ≤ 11.000.806,27…**, oko 4,08 puta iznad Millerova citiranog praga. Preostala univerzalna kumulativna ograda još je otvorena.
+**Najnoviji rezultat:** analitički provjereni dovoljni prag regularnosti za solenoidalne početne podatke u H¹ na ℝ³ iznosi **UZ/ν⁴ ≤ 11.038.747,60…**, oko 4,10 puta iznad Millerova citiranog praga. Preostala univerzalna kumulativna ograda još je otvorena.
 
-**For international readers:** DRNAS-GENESIS studies the full three-dimensional Navier–Stokes dynamics through signed nonlinear work, spectral geometry, feedback and rigorous continuation criteria. The current internally audited sufficient regularity threshold on ℝ³ is $UZ/\nu^4 \le 11{,}000{,}806.27\ldots$, where $U=\|u\|_2^2$ and $Z=\|\nabla u\|_2^2$. This is about 4.08 times the specific sufficient threshold in Miller's Proposition 2.6. Novelty and optimality across the literature have not been established. Global regularity for arbitrary initial data remains open.
+**For international readers:** DRNAS-GENESIS studies the full three-dimensional Navier–Stokes dynamics through signed nonlinear work, spectral geometry, feedback and rigorous continuation criteria. The current rationally certified sufficient regularity threshold on ℝ³ is $UZ/\nu^4 \le 11{,}038{,}747.60\ldots$, where $U=\|u\|_2^2$ and $Z=\|\nabla u\|_2^2$. This is about 4.10 times the specific sufficient threshold in Miller's Proposition 2.6. Novelty and optimality across the literature have not been established. Global regularity for arbitrary initial data remains open.
 
 **Trenutačni istraživački prioritet (30.12.):** [Kanonski registar klasa i podklasa](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/CANONICAL_CLASS_SUBCLASS_REGISTRY.md) je glavni dokazni raspored. [Nova vremenska W/C karika i pet obveznih rekurentnih znakova](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/PRIORITY_FIVE_CHANNEL_REGENERATION.md): omeđenost W na završnom glatkom prefiksu dovoljna je za nastavak; svako dovoljno veliko potpuno C-udvostručenje nužno doseže W³/C ≥ b/2. Nova lema izvedena je analitički iz prethodnog selektivnog praga i čeka neovisni audit. Univerzalna ograda regeneracije ostaje otvorena.
 
@@ -44,11 +44,13 @@
 
 **Puni tlak na materijalnim izuzecima:** [tlačni impuls i granica male mjere](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/MATERIAL_PRESSURE_IMPULSE_CONCENTRATION_LIMIT.md). Obična energija daje lokalno integrabilan tlak i konačan pressure impuls gotovo svakog fiksnog materijalnog labela, uz sve manju mjeru kasnih događaja. Stvarni NS scaling kontratest pokazuje da kritični signed parovni rad ipak može ostati nenult na skupovima koji se smanjuju. Uniformna integrabilnost kritičnog rada na jednoj fiksnoj putanji ostaje otvorena.
 
+**Domet radijalne optimizacije:** [novi prag i strogi plafon ove obitelji težina](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/MILLER_RADIAL_FAMILY_OPTIMUM.md). Optimalni uniformni dodatni faktor je između 1,01248 i 1,012482 puta trijadni prag. Ovo je plafon tog pomoćnog radialnog Hölder izbora, ne opći NS plafon.
+
 ## Počni ovdje / Start here
 
 | Zanima me | Otvori |
 |---|---|
-| Najnoviji analitički rezultat i dokaz konstanti | [CORE: trijadna i radijalna ograda](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/CORE_MILLER_TRIAD_RADIAL_AUDIT.md) |
+| Najnoviji analitički rezultat i dokaz konstanti | [CORE: radijalna optimizacija i granica](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/MILLER_RADIAL_FAMILY_OPTIMUM.md) |
 | Što još treba dokazati | [Puna potpisana toplinska memorija](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/JOINT_BASIN_THERMAL_MEMORY.md) |
 | Zašto sam rast nije singularnost | [Egzaktni protivnik izvan dvaju bazena](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/JOINT_BASIN_ESCAPE_GRAM.md) |
 | Fluid kao sustav i prognoza konfiguracija | [Normalizirani odziv](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/NORMALIZED_RESPONSE_PREDICTION.md) · [Teorija sustava](research/navier_stokes/teorija_polja/sustavi_4_0/README.md) |
@@ -69,11 +71,12 @@ Dovoljni pragovi regularnosti u istoj normalizaciji punih normi na ℝ³:
 | Miller, Proposition 2.6: $27648\pi^4$ | 2.693.167 | [Poznati rezultat iz literature](https://arxiv.org/abs/1909.09125) |
 | Determinanta deformacije + oštri Hausdorff–Young: $2^{24}\pi^2/27$ | 6.132.759 | [Izvod i audit](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/CORE_MILLER_TRIAD_RADIAL_AUDIT.md) |
 | Geometrija stvarnih Fourierovih trijada: $2^{28}\pi^2/243$ | 10.902.682 | [Izvod i audit](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/CORE_MILLER_TRIAD_RADIAL_AUDIT.md) |
-| **Trijade + radijalna korekcija: $\frac{1009}{1000}\frac{2^{28}\pi^2}{243}$** | **11.000.806** | **Interni neovisni analitički audit: PASS** |
+| Trijade + prva radijalna korekcija: $\frac{1009}{1000}\frac{2^{28}\pi^2}{243}$ | 11.000.806 | Interni neovisni analitički audit: PASS |
+| **Optimizirana radijalna težina: $\frac{101248}{100000}\frac{2^{28}\pi^2}{243}$** | **11.038.748** | [Egzaktni racionalni certifikat](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/MILLER_RADIAL_FAMILY_OPTIMUM.md) |
 
-Za posljednji prag obuhvaćen je i rub jednakosti. Na rezu s $Q\le Q_{\mathrm{sig}}$ dokazano je uniformno $Q'\le -\nu\varepsilon Z^2$, s eksplicitnom konzervativnom konstantom $\varepsilon=1/734832$. Odatle slijede konačna vremenska integracija $Z^2$, ograda enstrofije i jaki nastavak. To je dovoljan uvjet, ne nužan uvjet niti dokaz optimalnog praga.
+Za oba zadnja praga obuhvaćen je i rub jednakosti. Na rezu s $Q\le Q_{\mathrm{sig}}$ dokazano je uniformno $Q'\le -\nu\varepsilon Z^2$, sa strogom pozitivnom konstantom $\varepsilon$ (za prethodni prag eksplicitno $1/734832$; novi racionalni certifikat daje zasebnu marginu). Odatle slijede konačna vremenska integracija $Z^2$, ograda enstrofije i jaki nastavak. To je dovoljan uvjet, ne nužan uvjet niti dokaz optimalnog praga.
 
-**Usporedba s Millerom:** 4,08 puta veći citirani dovoljni produktni prag. Ova usporedba odnosi se na navedenu propoziciju i istu normalizaciju, a ne na sve poznate kriterije regularnosti. Povijesna novost i optimalnost nisu utvrđene; rad nije vanjski recenziran.
+**Usporedba s Millerom:** 4,10 puta veći citirani dovoljni produktni prag. Ova usporedba odnosi se na navedenu propoziciju i istu normalizaciju, a ne na sve poznate kriterije regularnosti. Povijesna novost i optimalnost nisu utvrđene; rad nije vanjski recenziran.
 
 [Potpuni audit konstanti, trijada, rubne jednakosti i kriterija nastavka](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/CORE_MILLER_TRIAD_RADIAL_AUDIT.md) · [Točni racionalni koeficijenti certifikata](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/audit_triad_radial_coefficients.json)
 
