@@ -108,3 +108,17 @@ Normalized by ε log(1/ε) limit (π/2)^{3/2}=1.9687012432, matching (2π)^-1∥
 Slow logarithmic convergence, not a purported local physical constraint on arbitrary initial data. 
 
 **DOKAZANO:** R1–R3 regular class with arbitrary vertical core mean, R4–R6 exact canonical surrounding-zone return and finite initial correction cost. **OPEN:** arbitrary short vertical scale (ε not small), arbitrary 3D profiles without usable nonlinear reference; shared signed A/B block cap. ¾D₃ netaknuto.
+
+
+## 6. CORE dodatak: stvarni finite-radius halo i raspodjela kinetičke cijene
+
+Za fixed ρ>0, \(\int_{|y|<ρ/ε} (V-W)_3\) converges to disk integral R5, ne samo točkasto. Iz exact potential integral before limit, \(\int_{|Y|<ρ} [|Y-εy'|²+(s-s')²]^{-1/2}dY\le2πρ\) (radially decreasing kernel, translated disk integral maximized at centered). Dominated convergence using ∂s²θ L1, then integrate by parts twice in s':
+\[
+\boxed{F_\varepsilon(\rho,s)=\int_{|y|<ρ/ε}V_3(0,y,s/ε)dy\ \longrightarrow\ 
+(H_\rho*m)(s),\quad H_\rho(s)=\frac{ρ²}{2(ρ²+s²)^{3/2}}.}
+\tag{R7}
+\]
+The return component alone has limit Hρ*m−m. Indeed disk integral R5 = half m'' paired with sqrt(ρ²+(s-s')²)−|s-s'|, its second distribution derivative is ρ²/(ρ²+a²)^{3/2}−2δ(a). Hρ positive integral one, \(\hat H_\rho(\eta)=ρ|\eta|K_1(ρ|\eta|)\) in convolution multiplier convention (equivalent 2D Helmholtz resolvent, [NIST Bessel identities](https://dlmf.nist.gov/10.29)). As ρ→∞ flux→0 pointwise for compact m. For positive compact m, at a slow height **outside** support of m the return inside finite disk can be positive, not opposite to every point; \(\partial_\rho H_\rho=\rho(2s²-\rho²)/(2(\rho²+s²)^{5/2})\) shows annuli can change signs. Low |η| spreads over radii much larger than ε^-1. A fixed finite numerical box can miss order-one flux even with tiny correction energy. R7 is projected initial/reference geometry, cannot be prescribed onto actual later 3DNS history.
+
+Stronger R6 error O(ε): in radial small-|ξ| part subtract \(|\hatθ(0,\zeta)|²\), the difference O(r) with Schwartz ζ constants, contributes O(ε²) to scaled integral. \(\log(1/(ε|\zeta|))-\log(1/ε)=-\log|\zeta|\) integrable with ζ² Schwartz, high |ζ| tail negligible, high r O(ε²). Thus physical \(\|QW_\varepsilon\|² =\varepsilon\log(1/\varepsilon)\|m'\|²/(2π)+O(\varepsilon)\).
+For vertical part alone the Fourier integrand projection fraction is **squared**; radial integral \(\int_0^\infty r\, a^4/(r²+a²)^2dr=a²/2\), a=ε|ζ|, with Schwartz sup |θhat|. Hence \(\|(QW_\varepsilon)_3\|²=O(ε)\) physical and the log term belongs to horizontal correction. Same actual initial fluid. No new energy reserve.
