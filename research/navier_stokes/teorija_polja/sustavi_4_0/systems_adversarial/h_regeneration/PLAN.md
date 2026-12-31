@@ -1,0 +1,15 @@
+# Testovi H na istoj putanji
+
+Prvo ponoviti referencu 96³, 96³ uz pola koraka i 64³ do 9. Ciljevi su navedeni u PRIORITY_H_REGENERATION_SIGNED_BLOCKS.md. Tolerancija 0,001 u vremenu i prosjeku. Pilot na 24³ pretražuje osam polja iz cases.py. Prihvat probne putanje za nastavak traži više rekorda, povrat H nakon njegova pada ili povrat predznaka dotoka. Ponoviti najbolje kandidature na gušćim mrežama i s prepolovljenim korakom. Pokušati i J=4. Dovršeni blok zahtijeva stvarni prvi doseg 2^(2J) Z₀ u zapisanoj evoluciji. Svaki FAIL ostaje. Isti prag h₀=0,05, od početka, bez promjena operatora. Mjeriti i obnovu ispod praga. Tolerancije za usporedbu na finijim kontrolama su 1 % u vremenima rekordnih prijelaza i 0,01 u prosjeku. Posebno zadržati udio D iznad diskretnog praga, bez proglašavanja certifikata.
+
+Nakon pilota 24³ i 32³ odabrani su mix (povrat H ispod praga i dotoka ispod 2 unutar J=2) te jet (pokušaj J=4). Očekivanje za mix je pozitivan H′ unutar 4,6–5,6 i pozitivan F0 između 4,1 i 4,9. Obvezno zadržati prostorne FAIL. Zasebna Fourierova kontrola blizu 2D3C ispitat će mogućnost J=4 uz kontrolu repa.
+
+Odvojena Fourierova serija long zadržava nenulti ε=10⁻⁵ uz β=1,5, ν=2·10⁻⁶ do 29. Cilj je J=4 blizu invarijantne klase. Pravokutni rezovi (4,40,4) i (5,52,5), pomak uz prepolovljeni korak. Ni uspjeh u toj klasi ne potvrđuje kontrolu udaljenih 3D geometrija.
+
+Pulse je odabran nakon pomoćne pretrage u invarijantnom modelu dvaju x-valova. Predviđamo pravi pad Z i povrat na istu razinu između prvog i drugog udvostručenja na A, B i Bhalf (ε=10⁻⁵), uz provjeru jače smetnje C (ε=0,001). Mjerimo promjenu H i za točno skalirano polje sa svim brzinama i ν pomnoženima s 0,02. Takvo preslikavanje ne povećava broj neovisnih svjedoka. Maska za potpisani R_fresh na spremljenom prefiksu je fiksirana formulama iz lanca MID-TIME-IBP. Bez prilagodbe prema rezultatu.
+
+Duboki povrat J=2 nakon pretrage search.py u podprostoru 2D3C. Izbor k=6, ν=0,00014, omjer početnih enstrofija dvaju paketa 5. Dodajemo fazni nagib 0,4 kako bi početni A bio ispod praga i nakon skaliranja s 0,005. Nenulta 3D smetnja 10⁻⁸. Prognoza za seriju deep je pad Z za barem 10 % nakon trećeg udvostručenja, zatim četvrto do t=19,5. Na skaliranoj putanji očekujemo obnovu iznad praga za vrijeme povratka te nenulti off_in u J=2. Prostorni rezovi (9,84,3), (13,112,4). Provjeriti promjenu koraka zasebno od pomaka. Ove su kontrole istraživačke.
+
+Serija deep pokazala je velik rep D prije četvrtog dosega. Za kraći pokušaj quick uzimamo iz iste pretrage β=0,85, ν=0,0001, r=3, k=6, ε=10⁻⁶ te isti nagib. Očekivanje je barem 2 % pada i povrat u J=2 do 14,25 uz manji rep na finijem rezu. Uspoređujemo i c=0,005. Prostorni rezovi (9,96,3) i (11,112,4) uz kontrolu koraka.
+
+Nakon udjela repa preko 6 % na quickA dodatno provjeriti quickC (14,120,5) s pola koraka do 13,25 i quickBtime bez pomaka. Očekivanje je dovoljan doseg i slaganje četvrtog dosega unutar 1 %. Ako rep ne opada, ne tvrditi da je geometrija razlučena.

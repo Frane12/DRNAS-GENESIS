@@ -4,6 +4,12 @@
 
 **Prioritet 1 · 31. 12. 2026.** [Obnova H i potpisana bilanca po blokovima](PRIORITY_H_REGENERATION_SIGNED_BLOCKS.md) povezuje rani signal F₂, prve dosege i preostali rad srednje jezgre iz MID-TIME-IBP. Procijeniti potpisani prosjek preko novih logaritamskih razina uz sve povrate i isti energetski račun. To je zajednički zadatak za otvorene klase. Status univerzalne gornje ograde ostaje **OPEN**. [Zadatak za Codex](PRIORITY_H_REGENERATION_SIGNED_BLOCKS.md#zadatak-za-codex).
 
+**H-BLOCK · [izvodi (C1)–(G9)](H_SIGNED_BLOCK_SOURCE_AUDIT.md) · [NEMESIS](h_regeneration/README.md)**
+
+* **DOKAZANO** za glatke prefikse na R³ uz polunorme, izvorne maske i konačan kandidat $T_*$. (C1)–(C3) uključuju početak, prag, izlete i nedovršeni rub. (4) je dovoljan cilj uz prethodne prostorne ograde. (G2)–(G7) ograničavaju ponovljeno korištenje izvora po cijeloj povijesti. Fiksni niski ulaz ni na proizvoljno visokim izlazima sam ne može održati nužni red rasta.
+* **UVJETNO** na hipotetskom nizu neograničenih udvostručenja nužno je $\liminf_J \mathcal T_J/\mathfrak D_J\ge1$ za prostorno ograničeni potpisani rad iz (G9). Podklasa s manjim liminf na takvom konačnom singularnom završetku je UNSAT. **OPEN** za omjer barem jedan. To ne zatvara nijednu konkretnu početnu konfiguraciju bez neovisne provjere pretpostavki. Nema novog knjiženja ¾D₃.
+* **NUMERIČKI** periodički konačni prefiksi. Reprodukcija 96³, pulse s izletom u J=1, quick s tri povrata niskog dotoka i izletom u J=2. J=4 na 3D kandidatima ne prolazi prostornu provjeru. Zasebna 2D3C kontrola. [Svi statusi i FAIL](h_regeneration/status.csv).
+
 ## 1. Što je klasa, što podklasa
 
 Zadamo domenu R³, ν>0, neforsirani legalni početni prostor X (npr. Schwartz_σ), i stvarni maksimalni jaki tok Sν(t)u₀. Svi funkcionali računaju se iz ISTOG u i punoga tlaka. Nikada ne pretpostaviti da je sign label cijeli prostorni podatak.

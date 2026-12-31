@@ -2,6 +2,8 @@
 
 31. 12. 2026. **GLOBAL REGULARITY — OPEN.** [Zadatak za Codex](#zadatak-za-codex) · [Kanonski registar](CANONICAL_CLASS_SUBCLASS_REGISTRY.md)
 
+**Rezultati.** [Neovisni audit, kumulativni odgovor iste sile i preostala nejednakost (G9)](H_SIGNED_BLOCK_SOURCE_AUDIT.md) · [96³, novi povratci i provjere konvergencije](h_regeneration/README.md). Univerzalna ograda (4) ostaje otvorena.
+
 **Pitanje.** Koliko se na sve višim razinama enstrofije može obnoviti $H=Z'/(2Z^2)$ nakon ranog usporavanja? Iz pune neforsirane 3DNS treba ograničiti potpisani doprinos tih obnova prosjeku po novim razinama. Jedna duga faza rasta također može nositi mnoge rekorde. Brojanje promjena predznaka ne ograničava njihovu amplitudu ni trajanje.
 
 ## Zadatak za Codex
