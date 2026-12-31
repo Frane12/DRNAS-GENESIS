@@ -2,6 +2,12 @@
 
 30.12.2026. **GLOBAL REGULARITY — OPEN.** Nastavak GLOBAL_HIERARCHY_AND_TAIL_LIVENESS, UNIVERSAL_RESPONSE_CLASS_SAT_MATRIX i CERTIFIED_FULL_NS_DATA_ATLAS. Svaka podklasa mora imati preciznu definiciju, obuhvat i dokazni status. Bez novih energetskih rezervi, ¾D₃ netaknuto.
 
+**DOT · Prioritet 1 · [Θ, puna regeneracija i potpisani blokovi](THETA_SIGNED_REGENERATION.md)**
+
+* **PROVED** na glatkim prefiksima ℝ³. Za svaki fiksni rez na povijesti pogreška u Θ je najviše $5 C_j/2$. Na hipotetskom beskonačnom nizu nužne su obje divergencije iz §4. Neovisna gornja ocjena (9) kontrolira vanjska frekvencijska mjesta punog J′ uz opadajući udio koeficijenta uz $\nu^2\|\Delta\omega\|_2^2$ i jednu običnu energetsku cijenu.
+* **CONDITIONAL / OPEN** za istu putanju. Podklasa s gornjom ogradom (10) reda $O(\log^2(1+n))$ na neograničenom podnizu isključena je na beskonačnim rekordima. Univerzalna ograda preostalog potpisanog izraza (12) otvorena je, uključujući migraciju. ¾D₃ ostaje netaknuto.
+* **COUNTEREXAMPLE** [konačan N na ℝ³](THETA_FINITE_COHERENT_PREFIX.md) uz fiksne energiju, viskoznost i osnovni rez, promjenjiv početni Z, strogo $S_j>1$ i proizvoljno veliku Θ. **NUMERICAL** [periodička puna dinamika](theta/README.md) s tri dosega, obnovom i zamjenom trojki, provjerama koraka, mreže, reza i reziduala. Nema certifikata kontinuuma.
+
 **Prioritet 1 · 31. 12. 2026.** [Obnova H i potpisana bilanca po blokovima](PRIORITY_H_REGENERATION_SIGNED_BLOCKS.md) povezuje rani signal F₂, prve dosege i preostali rad srednje jezgre iz MID-TIME-IBP. Procijeniti potpisani prosjek preko novih logaritamskih razina uz sve povrate i isti energetski račun. To je zajednički zadatak za otvorene klase. Status univerzalne gornje ograde ostaje **OPEN**. [Zadatak za Codex](PRIORITY_H_REGENERATION_SIGNED_BLOCKS.md#zadatak-za-codex).
 
 **H-BLOCK · [izvodi (C1)–(G11)](H_SIGNED_BLOCK_SOURCE_AUDIT.md) · [NEMESIS](h_regeneration/README.md)**
