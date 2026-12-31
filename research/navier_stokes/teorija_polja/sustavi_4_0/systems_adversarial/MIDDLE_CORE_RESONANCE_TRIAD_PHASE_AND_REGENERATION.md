@@ -80,7 +80,28 @@ Full integrated P(v)=.00930904 and .11435042 on normal record0/1; full high visc
 
 The full (not selected) old self source thermal-overlap test uses current Lv(t) paired with e^(−ν(t−s)L)P_>F_v(s). Normalized mean cosine on actual sampled pairs at lag≈1 is .0904/.0884 in records 0/1, versus simultaneous .0424/.0934; half control .0921/.0880, .0417/.0934. The retained complete cycle coherence at lag≈1 for 192 is around .97, but the actual force-to-current-receiver cosine is small. This is direct evidence separating phase persistence of interactions from effective constructive force response. Actual lags recorded in JSON, not assumed uniform dt; no resolved periodic spectral peak or repeated re-lock time claimed.
 
-## 5. NEMESIS: actual late TG material channels and no stable common lag
+## 5. NEMESIS: actual source of amplitude regeneration and angular cancellation
+Most relevant to Frane's physical question: using the same fixed 384 donor selection and complete groups, evaluate J_self,J_mixed of (5) at EVERY actual archived replay step. Each of three replacements uses the FULL instantaneous projected source (not just selected donors), including both mixed and high self. This is not a finite difference of phase or an autonomous source-removal simulation. Let A_T=Σ_groups |T|²/2; exact (6) gives A_T′=C_self+C_mixed+C_heat. All numbers below are signed trapezoid integrals of that diagnostic, NOT the enstrophy or kinetic budget.
+
+|run, record|C_self integrated|C_mixed integrated|C_heat integrated|actual ΔA_T|Δ minus integral|
+|---|---:|---:|---:|---:|---:|
+|N32 normal,0|+2.7974621e−6|+3.5418645e−6|−1.8132846e−7|+6.1566630e−6|−1.3352e−9|
+|N32 half,0|+2.7970368e−6|+3.5412378e−6|−1.8127353e−7|+6.1566632e−6|−3.3793e−10|
+|N32 normal,1|+.00011182480|+.00020598558|−.00002895194|+.00028883683|−2.1615e−8|
+|N32 half,1|+.00011181918|+.00020597121|−.00002894911|+.00028883589|−5.3906e−9|
+
+The mixed source accounts for 55.87% and 64.81% of the two combined positive signed amplitude source integrals, reproducible under dt/2. High self also contributes positive amplitude regeneration of selected cycle terms; **yet its full signed net enstrophy Q remains negative throughout**. The mixed source is a frequency interaction, not necessarily a third spatial material zone. This audit cannot assign causal roles to a removed source.
+
+An even more direct phase-persistence test from (6): for each group calculate Im(conj(T) J_self) and Im(conj(T) J_mixed). Sum their absolute values over groups and integrate; then compare the absolute value AFTER summing the two source contributions inside each group/time. These are angular diagnostics weighted by |T|², not signed physical energy, and no division near zero.
+
+|N32 normal/record|separate self angular activity|separate mixed angular activity|actual combined angular activity|combined / separate sum|
+|---|---:|---:|---:|---:|
+|0|1.9577751e−6|2.3462148e−6|7.2206833e−7|.167767|
+|1|9.7833794e−5|9.9052148e−5|4.8906652e−5|.248401|
+
+Half-step ratios .167766 and .248392. Thus roughly 83.2% and 75.2% of these separate weighted angular actions cancel **within the same actual cycles and times**. This is a specific observed mechanism for phase persistence: large opposite angular responses can keep the phase stable while both parts help regenerate triad amplitudes. It is not a universal sign theorem, not proof of an oscillatory periodic resonance, and not a new brake/reserve. This quantitative test supports investigating the user's hypothesis as a coupled nonlinear phase-balancing mechanism, rather than assuming an external frequency or asserting the high field is autonomous. The source selection remains finite (signed P coverage .99/.868 at cap384); no continuum PASS.
+
+## 6. NEMESIS: actual late TG material channels and no stable common lag
 From the existing native late TG A/B high-channel samples t=35.0954→38.9354, test trend and lag of exact signed C_(B←A), C_(A←B). Both positive on all 324 nodes; A→B rises monotonically on all four sampled runs, B→A has one or two sampled extrema only. No repeated cyclic sign exchange in this window. Raw correlations of levels .79–.98 reflect a shared rising trend and should not be called phase locking. Correlate FIRST differences instead, scanning signed lag ±.6 in actual sample units (positive lag means AB earlier than BA):
 |run|lag zero r|largest |r| scanned / lag|
 |---|---:|---:|
@@ -90,5 +111,5 @@ From the existing native late TG A/B high-channel samples t=35.0954→38.9354, t
 |N160|+.7494|+.7494 / 0|
 Even the derivative correlation sign fails to persist under spatial refinement. Lag correlations are descriptive, not causal inference or actual complex wave phase. This rejects a universal fixed-delay oscillation claim from these data, not all forms of nonlinear resonance. No new TG continuum PASS.
 
-## 6. Reproduction and status
-Source exact [shear replay provenance](MIDDLE_CORE_HIGH_SELF_NEMESIS_RECORD_REPLAY.md). [Complex triad diagnostic](spatial_zone_replay/shear_triad_phase.py); on local archived shift-feedback paths run with TRIAD_DONORS=192 and both shear32/shear32half, then caps 384 and 768 on shear32. [Numerical JSON](spatial_zone_replay/shear_triad_phase_results.json) includes exact source SHA, full contractions, selected open/closed signed coverage, phase factors, actual lag diagnostics, original failures, and TG channel correlations. Recurrence of a phase is a hypothesis; actual (5) and the strict cumulative phase-geometry deficit (3)–(4) identify its real proof target. Global regularity remains OPEN, protected ¾D₃ untouched.
+## 7. Reproduction and status
+Source exact [shear replay provenance](MIDDLE_CORE_HIGH_SELF_NEMESIS_RECORD_REPLAY.md). [Complex triad diagnostic](spatial_zone_replay/shear_triad_phase.py); on local archived shift-feedback paths run with TRIAD_DONORS=192 and both shear32/shear32half, then caps 384 and 768 on shear32; cap384 both normal/half also provides the actual source replacement ledger. The current script includes this additional derivative diagnostic for all caps; the archived 768 output was from before enabling it. [Numerical JSON](spatial_zone_replay/shear_triad_phase_results.json) includes exact source SHA, full contractions, selected open/closed signed coverage, phase factors, actual lag diagnostics, original failures, and TG channel correlations. Recurrence of a phase is a hypothesis; actual (5) and the strict cumulative phase-geometry deficit (3)–(4) identify its real proof target. Global regularity remains OPEN, protected ¾D₃ untouched.
