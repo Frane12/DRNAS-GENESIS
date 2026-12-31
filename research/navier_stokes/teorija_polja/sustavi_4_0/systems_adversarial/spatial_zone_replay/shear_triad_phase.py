@@ -47,13 +47,30 @@ def read_run(d,M=192):
   gkeys,gidx=np.unique(keys,axis=0,return_inverse=True)
   def groups(z):return np.bincount(gidx,weights=z[complete].real,minlength=len(gkeys))+1j*np.bincount(gidx,weights=z[complete].imag,minlength=len(gkeys))
   GT=[];G_Eerr=[];G_Herr=[]
+  # Per complete triple common heat rate; source replacements use FULL high and mixed force.
+  sigp=np.sum(dp[complete]**2+dq[complete]**2+dr[complete]**2,axis=1)
+  gsig=np.bincount(gidx,weights=sigp)/np.bincount(gidx)
+  ampLedger=[]
+  phaseLedger=[]
+  dc,qc,rc=dp[complete],dq[complete],dr[complete];krc=kr[complete]
+  def cg(z):return np.bincount(gidx,weights=z.real,minlength=len(gkeys))+1j*np.bincount(gidx,weights=z.imag,minlength=len(gkeys))
   T=[];P=[];D=[];Q=[];selected=[];store=[];Zerr=[];Yerr=[];ts=h['t'][a:b+1]
   for z in range(a,b+1):
    nn=N(u);v=u*hh;fv=N(v)*hh;pg=ip(v,fv,wt*l);dg=nu*ip(v,v,wt*l*l)
    f=full(v);p1=sample(f,dp);q1=sample(f,dq);r1=sample(f,dr)
    prod=np.cross(p1,1j*np.cross(dq,q1))
    terms=kr*np.sum(np.conj(r1)*prod,axis=1)
-   T.append(terms);GT.append(groups(terms))
+   T.append(terms);tg=groups(terms);GT.append(tg)
+   p0c,q0c,r0c=p1[complete],q1[complete],r1[complete]
+   omega0=1j*np.cross(qc,q0c);prod0=prod[complete]
+   def group_source(source):
+    fs=full(source);ps=sample(fs,dc);qs=sample(fs,qc);rs=sample(fs,rc)
+    dz=krc*(np.sum(rs.conj()*prod0,axis=1)+np.sum(r0c.conj()*np.cross(ps,omega0),axis=1)+np.sum(r0c.conj()*np.cross(p0c,1j*np.cross(qc,qs)),axis=1))
+    return cg(dz)
+   js=group_source(fv);jm=group_source(nn*hh-fv)
+   pairS=tg.conj()*js;pairM=tg.conj()*jm
+   ampLedger.append([float(.5*np.sum(abs(tg)**2)),float(pairS.real.sum()),float(pairM.real.sum()),float(-nu*np.sum(gsig*abs(tg)**2))])
+   phaseLedger.append([float(np.abs(pairS.imag).sum()),float(np.abs(pairM.imag).sum()),float(np.abs((pairS+pairM).imag).sum())])
    G_Eerr.append(np.max(np.abs(groups(terms/kr))))
    helic=np.sum(np.conj(1j*np.cross(dr,r1))*prod,axis=1)
    G_Herr.append(np.max(np.abs(groups(helic))))
@@ -69,6 +86,9 @@ def read_run(d,M=192):
   amp=float(amps.sum());sumI=float(ints.real.sum());fullI=float(trapezoid(P,x=ts));fullD=float(trapezoid(D,x=ts))
   gamp=trapezoid(abs(GT),x=ts,axis=0);gI=trapezoid(GT,x=ts,axis=0)
   gtotal=float(gamp.sum());completeP=GT.real.sum(axis=1)
+  al=np.asarray(ampLedger);pl=np.asarray(phaseLedger)
+  ai=trapezoid(al[:,1:],x=ts,axis=0);pi=trapezoid(pl,x=ts,axis=0)
+  ampdelta=float(al[-1,0]-al[0,0]);ampclosure=ampdelta-float(ai.sum())
   groupLock=float(abs(gI).sum()/gtotal) if gtotal else None
   groupSigned=float(gI.real.sum()/gtotal) if gtotal else None
   groupCov=float(gI.real.sum()/fullI) if fullI else None
@@ -109,6 +129,8 @@ def read_run(d,M=192):
    complete_group_phase_lock=groupLock,complete_group_signed_coherence=groupSigned,
    complete_group_signed_coverage=groupCov,complete_group_abs_temporal_error=groupErr,
    complete_cycle_kinetic_error=float(max(G_Eerr)),complete_cycle_helicity_error=float(max(G_Herr)),
+   complete_cycle_amplitude_ledger=dict(initial=float(al[0,0]),end=float(al[-1,0]),delta=ampdelta,high_self_source=float(ai[0]),mixed_source=float(ai[1]),heat=float(ai[2]),closure=float(ampclosure)),
+   complete_cycle_phase_action=dict(high_self_abs=float(pi[0]),mixed_abs=float(pi[1]),combined_abs=float(pi[2])),
    imaginary_integral_fraction=float(trapezoid(np.abs(T.imag).sum(axis=1),x=ts)/amp) if amp else None,
    positive_Q_nodes=int(np.sum(Q>0)),full_nodes=len(Q),top10=top,delays=delays,
    checkpoint_H2=float(err),max_Z_err=float(max(Zerr)),max_Y_err=float(max(Yerr)))
