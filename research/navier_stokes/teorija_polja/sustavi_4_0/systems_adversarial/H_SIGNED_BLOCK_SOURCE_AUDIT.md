@@ -339,3 +339,39 @@ $$
 \log J+\log(1+\log J)+C. \tag{G9}
 $$
 Na bilo kojoj hipotetskoj singularnoj povijesti $\liminf\mathcal T_J/\mathfrak D_J\ge1$. Dovoljan bi bio i strogi manjak tog omjera duž beskonačnog podniza, kao u (G8). Ni sve manja mjera $\Omega_J$ ni mala masa izvora iz (G2) ne dokazuju takav manjak. Rez dopušta proizvoljne migracije, raspade, ponovne koncentracije i oba vremenska redoslijeda. Nije utvrđeno može li to ista 3DNS putanja ostvariti. **OPEN.**
+
+## Završni test · dovoljno je kontrolirati red rasta odziva
+
+Nakon objave prvog računa main 3aa7da60 donosi [neovisni kontratest nulte međuzonske razmjene i adjungirani test](MIDDLE_CORE_KINETIC_ZONE_TRANSFER_COUNTERTEST_AND_ADJOINT.md). Za njegovu Hardy–BMO procjenu ovdje koristimo **blokovnu težinu** $w_J$ iz (G1). U ovom računu dovoljan je i veliki O na podnizu, bez zahtjeva malog o. To proizlazi iz sljedeće neovisne ograde za rano vrijeme izvora.
+
+**DOKAZANO.** Za svaki fiksni $\tau<T_*$ vrijedi
+$$
+\sup_J\int_a^{\min(\tau,t_{2J})}|\langle F(r),W_J(r)\rangle|\,dr<\infty . \tag{G10}
+$$
+Naime, fiksirajmo $\tau<\tau'<T_*$. Za prijeme $t\le\tau'$ sve su frekvencije testa unutar fiksnog kompaktnog prstena i (G3) je uniformna po lokalnoj glatkoći. Za $r\le\tau$ i $t>\tau'$ imamo kašnjenje barem $\tau'-\tau$. Kao u dokazu velikog kašnjenja slijedi
+$$
+m^{1/2}\|P_m W_{J,t>\tau'}(r)\|\le
+C\bar m^{13/3}\exp[-\nu m^2(\tau'-\tau)].
+$$
+Desna strana je omeđena nezavisno od m i J. Primijenimo (G2). Konstanta u (G10) može eksplodirati kad $\tau\to T_*$, pa upravo ovdje treba paziti na redoslijed limesa.
+
+Neka je $W_J^\perp=W_J-\beta_J(r)u-\zeta_J(r)\omega$ za proizvoljne mjerljive realne koeficijente. Nije nužno uzeti ortogonalnu projekciju u $L^2$. Dovoljno je da se radi o cijelom testu prije rezova. Zbog $\langle F,u\rangle=\langle F,\omega\rangle=0$ u (G10) i (G1) smijemo koristiti $W_J^\perp$. Drugo poništenje slijedi iz $F=\Pi(u\times\omega)$. Na kasnom dijelu $[\tau,t_{2J}]$ imamo, za **isti** potpisani integral $I_{\mathrm{kasno}}=\int_\tau^{t_{2J}}\langle F,W_J^\perp\rangle$,
+$$
+\begin{aligned}
+|I_{\mathrm{kasno}}|&\le C\left(\int_\tau^{T_*} Z\,dr\right)
+ \|W_J^\perp\|_{L^\infty_t L^3_x},\\
+|I_{\mathrm{kasno}}|&\le C\sqrt{E(a)}\left(\int_\tau^{T_*} Z\,dr\right)^{1/2}
+ \|W_J^\perp\|_{L^2_t \mathrm{BMO}_x}.
+\end{aligned}
+$$
+Prva ograda koristi $\|F\|_{3/2}\le CZ$. Druga koristi div–curl procjenu na $u\cdot\nabla u_i$ i dualnost Hardy–BMO kao u povezanom radu. Nema prostornog rezanja tog produkta. Norme se mogu uzeti na cijelom prefiksu do $t_{2J}$. Dvije alternative ne zbrajamo.
+
+**Nužna divergencija na singularnoj povijesti.** Za svaku od tih normi $\mathscr X$ zasebno vrijedi
+$$
+\lim_{J\to\infty}
+\frac{\inf_{\beta_J,\zeta_J}\|W_J-\beta_J u-\zeta_J\omega\|_{\mathscr X}}
+{\mathfrak D_J}=+\infty . \tag{G11}
+$$
+Za dokaz pretpostavimo omeđenost omjera na nekom beskonačnom podnizu i uzmimo koeficijente unutar jedne jedinice od infimuma. Podijelimo (G1) s $\mathfrak D_J$. Najprije šaljemo J u beskonačnost **za fiksni** $\tau$. Raniji dio izvora nestaje po (G10) jer $\mathfrak D_J\to\infty$. Zatim šaljemo $\tau$ prema $T_*$. Obična energetska jednakost daje $\int_\tau^{T_*} Z\to0$, neovisno o preostaloj vrijednosti E. Nestaje i kasni dio. Lijeva strana (G1) podijeljena s $\mathfrak D_J$ sada teži $-1$, u proturječju s CORE, koji joj daje donju ogradu $-C/\mathfrak D_J$.
+
+**UVJETNO.** Dovoljna je stoga ograda bilo koje od tih normi reda $O(\mathfrak D_J)$ čak na beskonačnom podnizu. Dokaz ne koristi slabu kompaktnost BMO ni kontrolu koeficijenata projekcije. Zaključak (G11) odnosi se na blokovni test, bez prijenosa normi na lokalizirane dijelove (G9). **OTVORENO** ostaje dokazati takvu kontrolu iz 3DNS ili ograničiti izravno potpisani rad u (G9). Kontratest nulte međuzonske razmjene ne dokazuje ni jedno ni drugo.
