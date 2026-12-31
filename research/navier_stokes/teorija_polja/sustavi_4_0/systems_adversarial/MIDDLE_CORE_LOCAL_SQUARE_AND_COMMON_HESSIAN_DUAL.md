@@ -163,7 +163,7 @@ Ne deriviramo indikator D' osim ovih pravih rubova. Izvor $\Xi_R$ je $-(\nabla B
 Za σ selektor fiksiran nakon stvarnog primljenog zbroja definirajmo vremenski kubični funkcional $\mathcal F_s(B)=\sum_jR_j^{-1}\int a_j(\sigma)W_D(\sigma,s)\operatorname{Re}T(P_jB)\,dpdq$. $\Psi_*=D_B\mathcal F_s(B(s))$. Ako $S_B=(\partial_s+\nu L)B$, diferencijacija triju faktora, $W_D'=\nu\sigma W_D-1_D$ i dvije preostale toplinske stope daju egzaktno
 $$
 (-\partial_s+\nu L)\Psi_*=
- \sum_j R_j^{-1}1_{D_j}(s)D P_{a_j}(P_jB(s))-
+ \sum_j R_j^{-1}1_{D_j}(s)D_B(P_{a_j}\circ P_j)(B(s))-
  D_B^2\mathcal F_s(B(s))[S_B(s)].
 $$
 Riječ je o svim trima zamjenama. Translacija daje kovarijansu $D^2\mathcal F_s(B)[c\cdot\nabla B]=c\cdot\nabla\Psi_*$. Varijabilni stvarni drift ostavlja komutator i deformaciju, nisu nula.
@@ -217,7 +217,7 @@ S^0_{ik}=\sum_jQ_{ij}\partial_k V_j-\delta_{ik}\mathcal C
 $$
 Prvi član je stvarna deformacija, drugi iz $a\cdot\nabla\mathcal C$ i $\operatorname{div}a$, treći iz Lerayeve reakcije jer $\operatorname{div}(a\cdot\nabla V)=\partial_i a_k\partial_kV_i$. Nijedan se ne briše.
 
-$\Pi$ komutira s toplinom, ali aritrarni a ne. Za toplinsku jezgru K_τ:
+$\Pi$ komutira s toplinom, ali arbitrarni a ne. Za toplinsku jezgru K_τ:
 $$
 \partial_i[H_\tau,a\cdot\nabla]B_m(x)=
 \int \partial_iK_\tau(z)[a_k(x-z)-a_k(x)]\,\partial_kB_m(x-z)dz
@@ -295,3 +295,6 @@ Koristimo iste dvije šestmodne točne kontrole iz [pressure_triad/exact.py](pre
 [Reproducer](pressure_triad/joint_dual_signs_exact.py); roditeljski BigInt racionalni račun dao je iste vrijednosti. Dakle jedno polje ima **oba** pozitivna, drugo suprotne predznake. Skaliranjem amplitude fiksnog glatkog podatka postižemo $Y(0)>0$, pa je ℓ>0 i potpis direktnog radnog integrala istovjetan na dovoljno malim pozitivnim primateljskim intervalima. Mogu biti disjunktni D i D' iste konačne povijesti. R³ uski realni Schwartz Fourier paketi iz §7 polazišta prenose stroge predznake; za J_d to je homogeni stupanj 5 i isti pozitivni faktor konvolucije. Međufrekvencijski nulti centri za solenoidalne advektore imaju O(ε) izvod. Dakle nije dopušteno pretpostaviti univerzalno suprotan trenutni predznak. Ovo nije test jakosnih maski (14),(35), uvjeta daljnjeg rasta, niti dokaz predznaka križne norme duala ili beskonačne regeneracije. Raniji oba egzaktna predznaka i 20 udvostručenja ostaju.
 
 **Sažetak statusa:** (55)–(62) DOKAZANO, A-ovo zajedničko vrijeme DOKAZANO, B uvjeti (63) NUŽNI, stvarni spektralni srednji pojas DOKAZAN; adjungirana evolucija i (65)–(68) DOKAZANO na glatkim prefiksima s točno opisanim uklanjanjima, (69) OPEN. Predloženo automatsko antikonstruktivno djelovanje OPOVRGNUTO samo za nemaskirani kratki rad. Ništa nije promijenilo GLOBAL REGULARITY — OPEN; ¾D₃ netaknuto.
+
+
+**Završni neovisni CORE audit:** §2.3 blokovski udio i stari izvor, §3.2 spektralna kapa, §4–5 potpisani stres i oba adjungirana predznaka, te §6 Taylor/R³ prijenos prošli su provjeru. [Stvarni neovisni NEMESIS, 8 kontrola](MIDDLE_CORE_JOINT_PRESSURE_DUAL_NEMESIS.md); algebrajska zatvaranja, prostorni REFINE i negativni ishodi zadržani.
