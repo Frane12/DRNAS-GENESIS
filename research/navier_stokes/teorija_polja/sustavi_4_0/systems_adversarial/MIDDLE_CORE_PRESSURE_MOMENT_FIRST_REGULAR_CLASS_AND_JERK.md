@@ -48,9 +48,9 @@ Iz ranijeg neovisno auditiranog egzaktog Codexova kvadrata
 \]
 \[
 \Phi'+\nu\mathcal D
-=\frac{\chi}{4d\nu}-d\nu\|v-r_*/(2d\nu)\|₂²-\ell\nu G
+=\frac{\chi_*}{4d\nu}-d\nu\|v-r_*/(2d\nu)\|₂²-\ell\nu G
 \]
-u jačoj verziji s \(\chi_*,r_*\) (pisali smo \(\chi\) kao gornju, pa za točnu jednakost koristiti \(\chi_*\), \(r_*\); izvorna verzija vrijedi s \(\chi,r\)). Jasno \(\chi_*\le\chi\le \|u\|_6^6/4\) iz **istoga** tlačnog Grama. Sobolev za e=|u|²/2 i interpolacija L3/L12:
+u jačoj verziji s \(\chi_*,r_*\); izvorna verzija vrijedi s \(\chi,r\). Jasno \(\chi_*\le\chi\le \|u\|_6^6/4\) iz **istoga** tlačnog Grama. Sobolev za e=|u|²/2 i interpolacija L3/L12:
 \[
 \|u\|_{12}²=2\|e\|_6\le2S\sqrt G,\quad
 \|u\|_6^6\le\|u\|_3²\|u\|_{12}^4\le4S²\|u\|_3²G.
