@@ -1,0 +1,7 @@
+# Kontrola apsolutnih rekorda
+
+Najprije ponoviti arhivske testove bez zamjene rekorda visokog pojasa rekordom cijelog Z. U istim vremenskim presjecima rekonstruirati ukupni Z, proizvodnju i disipaciju svih pojaseva, kontrolirati križne članove i odziv tlaka. Za 96³ odvojeno nastaviti objavljeni početni kasni presjek iz late_seed.zip. Ne pretpostavljati da izvorni rani raspored koraka postoji.
+
+Zasebna kontrola s istim izvornim C++ operatorom TG na 96³, 128³ i 160³ od t=0. Raspored je 1800 jednakih koraka do 35.09538550185524, zatim 128 jednakih do 38.935385501855386. Ponoviti s polovičnim korakom. Početak i rezovi 4 i 16 ostaju fiksni. Dodatni glatki rez s gornjim rubom 4(R/Z0)^0.3 prati rekord. Čuvati sve povratke u mreži ukupnog Z. Usporediti fizičke potpisane integrale uz trapez, izravne promjene pohrane i točnu diskretnu formulu. Potpuna energija i Z u svakom koraku. Pojasevi u svakom četvrtom koraku prije kasnog prozora i u svakom drugom koraku poslije.
+
+Prognoza prije kontrolnih pokretanja. Kasni rast visokog pojasa ne doseže ukupni povijesni rekord ni na jednoj mreži. Mjeriti i ako znak nije isti na svim mrežama. Ne proširiti rezultat izvan konačnih diskretnih putanja. Sporazum za upozorenje o zgusnuću je 1 % za R na kraju i 5 % za kasni prirast visokog pojasa. Mali nazivnik, promjenu predznaka i neuspjela pokretanja evidentirati zasebno. Za usporedbu izvorne kasne 96³ putanje s čvorovima tražiti apsolutnu pogrešku <1e-10 u Z i visokom Z. Nema tvrdnje o vanjski ovjerenoj preregistraciji.
