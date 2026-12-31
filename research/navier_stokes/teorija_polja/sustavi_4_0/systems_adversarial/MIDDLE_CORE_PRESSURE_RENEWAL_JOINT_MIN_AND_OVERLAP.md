@@ -207,3 +207,29 @@ Ona je najviše $\mathcal L_j(f,D)$. Ispravan novi $\chi^\sigma$ je pozitivna pr
 Div–curl $\|(I-\Pi)(u\cdot\nabla u)\|_1\le C\|u\|_2\|\nabla u\|_2$ hierarhijski koristi Hardyjev prostor, ne jaku L¹ omeđenost Rieszovih operatora. Iz energetske jednakosti $\int_{b_J}^{t_{2J}}\|g\|_1^2\le C(E(b_J)^2-E(t_{2J})^2)/\nu\to0$. Stoga iz (50) također nužno $\|\Xi\|_{L^2_tL^\infty_x}/J\to\infty$. Projektiranjem cijelog sastavljenog duala nakon maski, Hardy–BMO daje analognu nužnost za $\|(I-\Pi)\Xi\|_{L^2_t{\rm BMO}}/J$. Sve su to alternativni gornji ciljevi za **istu** silu, ne dodatne rezerve.
 
 **Konačni status:** (40), (42)–(54) potvrđeni uz navedene pretpostavke. U A treba isključiti stalnu obnovu kratke jake deformacije i konstruktivnog poravnanja. U B treba dokazati gornju granicu zajedničkog minimuma (48) ili jedinstvenog tlačnog duala (51), odnosno oboriti stvarnu obnovu (52). Globalna regularnost otvorena; ¾D₃ netaknuto.
+
+## 9. Još uža cijena: ne plaća se cijeli izvor kad toplina spriječi dolazak
+
+**CORE PASS.** Za isti D i stvarni potpuno simetrizirani ciklus definiramo
+$$
+\omega_{j,D}(s)=\sup_{\sigma\ge3K_j^2}\nu\sigma W_D(\sigma,s)\le
+ e^{-3\nu K_j^2(t_j-s)_+}\le1.
+$$
+Mjerljivost slijedi iz kontinuiteta po $\sigma$ i racionalnog supremuma. U (32) možemo zadržati $\omega$ prije primjene Cauchyja:
+$$
+p_i^{j,D}=\int_{I_i\cap[a,t_{j+1}]}\omega_{j,D}(s)\|f^\#(s)\|_2^2ds,\qquad
+H_i^{j,D}=R_i^{-2}\int_{I_i\cap[a,t_{j+1}]}\omega_{j,D}(s)G_B^{3/2}A_B^{1/2}ds.
+$$
+Cauchy po s i zatim geometrijskim težinama daje istu (32) s $\widehat p_j^{\rm heat},\widehat H_j^{\rm heat}$ umjesto starih cijena; obje su najviše originalne. Stvarna $\chi_j(D)$ **ostaje ista** (ili stvarna grupirana $\chi^\sigma$ ako se koristi §7). Zato je
+$$
+W_j^{\rm heat}(D)=\chi_j(D)^2\widehat p_j^{\rm heat}/[\nu^2(1+V_j(D))^2]\le W_j(D)
+$$
+valjan i potencijalno stroži u (33),(47),(48), bez novog budžeta. Vrijedi uz sve D i povrate.
+
+Kod starih $i\le (2/5)j-L\log_2(2+j)$, $L>1/2$, koristimo cijeli prethodni dovršeni interval $|I_{i+1}|\ge c\nu^3/R_{i+1}^2$ pa je $3\nu K_j^2(t_j-s)\ge c_{\rm data}2^{4j/5-2i}\ge c_{\rm data}(2+j)^{2L}$, i
+$$
+\widehat p_{j,\rm old}^{\rm heat}\le C e^{-c(2+j)^{2L}}2^{j/5}(2+j)^{-3L}\sum m_i.
+$$
+To je sumabilno i vrijedi u B s rijetkim skupim iznimkama. I stari primljeni rad je sumabilan po istoj ocjeni s korijenom. (46) prije kvadrata ima još bolju indeksnu granicu za sam rad; ove dvije procjene nisu nove neovisne rezerve. Ostatak stvarnog W je još otvoren. Donja ograda (54) odnosi se na izvornu cijenu W, ne na ovaj novi toplinski suženi W bez dodatnog argumenta o stvarnoj dobi izvora.
+
+U rotacijskoj verziji (7) ostaje i član okretanja vektora: dodavanje $c\cdot\nabla B+G_\Omega B$ izvoru $-\Pi[(v_i^+\cdot\nabla)B]$ daje $-\Pi[((v_i^+-c-\Omega x)\cdot\nabla)B+\Omega B]$. Ne uklanjamo samo rotaciju valnog vektora i ne proglašavamo lokalno kruto gibanje bezopasnim bez cijelog ostatka.
