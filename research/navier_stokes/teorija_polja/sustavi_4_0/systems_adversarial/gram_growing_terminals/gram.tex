@@ -1,0 +1,407 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[margin=20mm,top=21mm,bottom=22mm,headheight=15pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,fontspec,unicode-math,booktabs,xcolor,fancyhdr,graphicx,hyperref}
+\setmainfont{P052}[BoldFont=P052-Bold.otf,ItalicFont=P052-Italic.otf,BoldItalicFont=P052-BoldItalic.otf,Path=/usr/share/fonts/opentype/urw-base35/,UprightFont=P052-Roman.otf]
+\setsansfont{Noto Sans}
+\setmathfont{Latin Modern Math}
+\definecolor{ink}{HTML}{142E46}
+\definecolor{teal}{HTML}{006666}
+\definecolor{pale}{HTML}{E4F3EE}
+\definecolor{amber}{HTML}{96410A}
+\definecolor{grey}{HTML}{435B71}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={DRNAS CORE | Gram na rastucim terminalima}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{teal} DRNAS \enspace / \enspace CORE}
+\fancyhead[R]{\sffamily\small\color{grey} 3DNS \quad 31. prosinca 2026.}
+\fancyfoot[L]{\sffamily\small\color{grey} Gram na rastućim terminalima \quad / \quad Analitički izvod}
+\fancyfoot[R]{\sffamily\small\bfseries\color{teal}\thepage\quad/\quad 13}
+\renewcommand{\headrulewidth}{0.35pt}\renewcommand{\footrulewidth}{0.25pt}
+\linespread{1.05}\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\setlength{\emergencystretch}{2em}
+\newcommand{\ttl}[2]{{\sffamily\bfseries\small\color{teal}#1\par}\vspace{2pt}{\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}#2\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\note}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{pale}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\raggedright\color{ink}#1\end{minipage}}\par\endgroup}
+\newcommand{\warn}[1]{{\color{amber}\textbf{#1}}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\sq}[1]{\|#1\|_2^2}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\YY}{\mathcal Y}
+\newcommand{\FF}{\mathfrak F}
+\newcommand{\LL}{\mathscr L}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\Dp}{D_\parallel}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\repo}{https://github.com/Frane12/DRNAS-GENESIS}
+\newcommand{\base}{35530605cfd946347a58c87802260ccf3a240d4d}
+\newcommand{\heat}{ebdecd8bb804018c22d680d7aa6437f16052e7f9}
+\newcommand{\folder}{research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial}
+\begin{document}
+\color{ink}\raggedright\fontsize{13.1}{16.1}\selectfont
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}
+\newcommand{\aud}{9be13a7a481cc211c167a7fe6621840f2274dc18}
+\newcommand{\ev}{\varepsilon}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\tf}{\mathrm{tf}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dv}{\operatorname{div}}
+\newcommand{\Ran}{\operatorname{ran}}
+\newcommand{\dd}{\,dt}
+\newcommand{\sn}{\mathbb S}
+\ttl{01 \quad REZULTAT}{Gram na rastućim terminalima}
+{\sffamily\small\color{grey} Puna neforsirana 3DNS \enspace · \enspace tlak, $p_3$, jojo i trzaj \enspace · \enspace 31. prosinca 2026.}
+
+\note{\textbf{Slab signal može nositi velik dio tlačne akcije.} Ako sonda ima normu $\sigma$, njezin rad može padati kao $\sigma$, dok kvadrat rada podijeljen sa $\sigma^2$ ostaje pozitivan. Zato odvojeno procjenjujemo potpisani ostatak $r_\ev$ i gubitak kvadratne akcije $D_\ev$ u (15) izvornog dokaza.}
+
+\sub{Za svaki glatki prefiks na $\RR^3$}
+Za fiksne nenormirane sonde iz ovog rada, uključujući $49+2$ sondi, vrijedi
+\[
+ \sup_{T<T_*}\int_0^T |r_\ev|\dd=O(\ev^{3/10}).
+\]
+Na svakom ograničenom vremenskom rasponu red je $O(\sqrt\ev)$, čak i kad se $T$ približava mogućem konačnom slomu $T_*$. To kontrolira pogrešku potpisanih integrala i slabu pogrešku trzaja. Sam zadržani rad i dalje može rasti.
+
+\sub{Za lokalizirane globalne putanje na $\RR^3$}
+Ako je početni prvi apsolutni moment konačan, a matrica $\int u_0\otimes u_0$ nije skalarni višekratnik jedinične matrice, za obitelj $49+2$ vrijedi
+\[
+  \boxed{D_{\ev_n}(T_n)\longrightarrow0
+  \quad\text{za svako }T_n\to\infty,\quad \ev_n\downarrow0.}
+\]
+Vrijedi i za vremenske ćelije čija najveća duljina ide u nulu. Uvjeti pokrivaju izdužene Gaussove vrtloge iz \href{\repo/commit/\aud}{audita na mainu} s proizvoljno velikom normom $L^3$. Ne tražimo uniformnu donju ogradu pozitivnog spektra.
+
+\sub{Što se događa pri padu ranga}
+Na str. 11 razlika izvoda rada određuje tlačnu komponentu prvog razmaka sondi pri padu ranga. Kod neovisnih prvih razmaka lokalni gubitak kvadratne akcije iznosi najviše $O_T(\sqrt\ev)$.
+\sub{Što ostaje otvoreno}
+Na torusu egzaktno rješenje daje suprotan ishod za par $p_3$ sondi. Na $\RR^3$ za proizvoljne podatke i moguće singularne terminale ostaje otvorena jednolika kontrola \textbf{izvorne kvadratne akcije sa skalarnom regularizacijom neovisnom o terminalu}. Na str. 5 izvodimo prilagodljiv izbor.
+
+\warn{Opća regularnost ostaje otvorena.} Rezerva $\tfrac34D_3$ ostaje netaknuta. Ovo je novi izvod za neovisnu provjeru.
+\newpage
+\ttl{02 \quad JEDNA SILA}{Što mjerimo u svakom vremenu}
+Neka je $u_0\in H^s_\sigma(\RR^3)$, $s>5/2$, $\nu>0$, $0<T<T_*$ na maksimalnoj glatkoj putanji. Za projekciju na gradijente $Q=I-\Pi$ postavimo
+\[
+ c=(u\cdot\nabla)u,\quad b=\nabla p=-Qc,\quad
+ D_t=\partial_t+u\cdot\nabla,\quad\LL=D_t-\nu\Delta,\quad \LL u=-b .
+\]
+Pasivni propagator $K=U(T,t)$ rješava $\LL f=0$ po komponentama kroz isto polje $u$. Neka su $a=Ku$, $X=\sq{\nabla u}$, $Y=\sq{\Delta u}$, $E_0=\sq{u_0}/2$. Uzimamo
+\[
+ \FF=\tfrac14(\|u\|_4^4-\|a\|_4^4)+c_0\nu^2 X\ge c_0\nu^2 X,\qquad c_0=1519/150 .
+\]
+Za $q=\nabla\Psi$ izravna je sonda $A^d=Qq(u)$, središnja $A^c=QK^*q(a)$, a relativna $A^d-A^c$. Koristimo fiksne linearne kombinacije. Obitelj $49+2$ čine
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item 47 središnjih sondi monoma stupnjeva $4,6,8$ s parnim eksponentom treće komponente i pozitivnim ukupnim stupnjem prvih dviju,
+\item središnja i relativna za $|v|^4/4$, te iste dvije za $|v|^3/3$.
+\end{itemize}
+Zamjena relativne izravnom čuva raspon. Numerička vrijednost regularizacije ovisi o bazi. U nastavku su jedinice i baza fiksirane.
+\sub{Jedan zajednički kvadrat}
+\[
+ S\alpha=\sqrt{\FF/\nu}\sum_i\alpha_i A_i,\quad B=-\sqrt{\nu/\FF}\,b,\quad
+ g=S^*S,\quad j=S^*B,\quad j_i=-\ip b{A_i}.
+\]
+Na $\FF=0$ doprinos je nula. Neka je $P$ ortogonalni projektor na $\Ran S$.
+\[
+ I_{\loc}=\int_0^T\sq{PB}\dd=\int_0^Tj^\top g^\dagger j\dd,\qquad
+ I_\ev=\int_0^T j^\top(g+\ev I)^{-1}j\dd .
+\]
+Za lijeve singularne vektore $\ell_i$ i $\lambda_i=\sigma_i^2>0$ dobivamo točno
+\[
+ D_\ev=I_{\loc}-I_\ev=\int_0^T d_\ev\dd,\quad
+ d_\ev=\sum_i\frac{\ev}{\lambda_i+\ev}|\ip B{\ell_i}|^2\le\sq B .
+\]
+Projekcije više sondi istog tlaka računamo zajedno. Okomiti ostatak $\|(I-P)B\|_2^2$ zaseban je od $d_\ev$.
+\newpage
+\ttl{03 \quad BEZ UVJETA MALENOSTI}{Pogreška potpisanog rada}
+Za $\alpha_\ev=(g+\ev I)^{-1}j$ pogreška u koordinatama rada je
+\[
+ r_\ev=j-g\alpha_\ev=\ev\alpha_\ev,\qquad
+ |r_\ev|\le\min(\sqrt\ev/2,\|S\|_{\op})\|B\|_2 .
+\]
+To slijedi iz množitelja $\ev\sigma/(\sigma^2+\ev)$ i vrijedi i pri padu ranga. Potrebna je vremenska ograda koja ne pretpostavlja regularnost do krajnjeg trenutka.
+\sub{Puna enstrofijska jednadžba}
+Za $C_A=1/(2\pi)$ vrijedi $\|u\|_\infty^2\le C_A\sqrt{XY}$. Fourierov Cauchy s težinom $|k|^2(\mu^2+|k|^2)$ daje $(\mu^2 X+Y)/(4\pi\mu)$ pa optimiramo $\mu$. Test s $-\Delta u$ i $\sq b\le\|u\|_\infty^2X$ daju
+\[
+ X'+\nu Y\le\tfrac{27C_A^2}{16\nu^3}X^3,\qquad
+ \sq B\le\frac{C_A}{c_0\nu}\sqrt{XY}.
+\]
+Prva konstanta dolazi iz maksimuma $2\sqrt{C_A}\,X^{3/4}Y^{3/4}-\nu Y$ po $Y$. Za fiksni $a_0>0$ stavimo $w=a_0+X$. Dijelimo s $w^2$ i integriramo $(-1/w)'$. Iz kinetičke energije i $X^3/w^2\le X$ slijedi
+\[
+ \int_0^{T_*}X\dd\le E_0/\nu,\qquad
+ \int_0^{T_*}Y/w^2\dd\le
+ L:=\nu^{-1}\left(\frac1{a_0}+\frac{27C_A^2E_0}{16\nu^4}\right).
+\]
+Tako je $\sq B/w$ omeđeno istom integrabilnom funkcijom za sve $T$,
+\[
+ f(t)=\frac{C_A\sqrt{X(t)Y(t)}}{c_0\nu w(t)},\qquad
+ \int f\dd\le C_B:=\frac{C_A}{c_0\nu}\sqrt{E_0 L/\nu}.
+\]
+\note{Za svaki $H<\infty$ i sve $T\le H$, $T<T_*$, Cauchy daje
+\[
+ \int_0^T |r_\ev|\dd\le\tfrac12\sqrt{\ev\,C_B(a_0 H+E_0/\nu)} .
+\]
+Ova je ograda neovisna o najmanjoj pozitivnoj svojstvenoj vrijednosti, broju promjena ranga i najvećoj dosegnutoj enstrofiji.}
+
+\sub{Što ako se promijeni broj smjerova}
+U trenutku kad neki stupanj slobode nestane, pripadni $\sigma$ postaje nula. U izrazu za $r_\ev$ taj član nestaje bez dijeljenja sa $\sigma$. U $d_\ev$ mali pozitivni $\sigma$ još može nositi gotovo cijelu komponentu tlaka. Točno taj slučaj ispituje periodički primjer na str. 12.
+\newpage
+\ttl{04 \quad ISTI TLAK}{Sva vremena, jojo i trzaj}
+Za $|q(v)|\le C(|v|^2+|v|^7)$, na skupu $X\le a_0$ vrijedi $\FF\lesssim X$ jer $\|u\|_4^4\lesssim\|u\|_2 X^{3/2}$. Kontrakcija $K,K^*$, Soboljevljeva nejednakost i str. 3 daju
+\[
+ \|A_i\|_2\lesssim \|u\|_4^2+\|u\|_\infty^4\|u\|_6^3
+ \lesssim X^{3/4}+X^{5/2}Y,\qquad
+ \|S\|_{\op}\lesssim X^{5/4}+X^3Y .
+\]
+Stoga $\int_{X\le a_0} w\|S\|_{\op}^{4/5}\dd\lesssim\int_{X\le a_0}(X+Y)\dd<\infty$ jer $X^{12/5}Y^{4/5}\le C(X^{12}+Y)$. Na $X>a_0$ je $w\le2X$. Za $0<\ev\le1$ u fiksnim jedinicama konačno
+\[
+ \left(\int_0^T |r_\ev|\dd\right)^2
+ \le C_B\int_0^T w\min(\ev/4,\|S\|_{\op}^2)\dd
+ \lesssim\ev+\ev^{3/5}.
+\]
+Na niskom skupu koristili smo $\min(b,y^2)\le b^{3/5} y^{4/5}$. Konstante mogu ovisiti o $\nu,E_0,a_0$ i odabiru sondi. Nema ovisnosti o $T$.
+
+\sub{Prvi i drugi izvod istog momenta}
+Za $C_\Psi=\int\Psi(a)$ vrijedi $(Kf)'=K\LL f$ u donjem vremenu. Stoga
+\[
+ \begin{aligned}
+ C_\Psi'&=-\ip{q(a)}{Kb}=j_c,\\
+ C_\Psi''&=\int D^2\Psi(a)[Kb,Kb]-\ip{q(a)}{K\LL b},\\
+ \LL b&=-D_t A+2\nu\Delta A-\nu[\Delta,u\cdot\nabla]u-\nu^2\Delta^2u,\quad A=D_tu .
+ \end{aligned}
+\]
+Za $\Psi=|v|^3/3$ izravni je rad $J_3=-\ip{|u|u}b=j_d$, relativni $J_3-C_3'$. Test s $|u|u$ daje $(\int |u|^3/3)' +\nu\int |u|(|\nabla u|^2+|\nabla |u||^2)=J_3$. Ova disipacija pripada momentu brzine.
+
+\sub{Što prenosi pogreška}
+Za $R=\int|r_\ev|\dd$ pogreška svakog integrala s vektorskom težinom $\phi$ je najviše $\|\phi\|_\infty R$. Za trzaj u slabom smislu vrijedi
+$|\int\phi\cdot r_\ev'\dd|\le\|\phi'\|_\infty R$ kad je $\phi=0$ na rubovima. Inače se zadržava $[\phi\cdot r_\ev]$, uključujući skokove po dijelovima. To ne kontrolira broj sitnih obrata ni ukupnu varijaciju pogreške.
+
+Za $q_3(v)=|v|v$ vrijedi $Dq_3(v)=|v|I+vv^\top/|v|$ uz vrijednost nula u ishodištu. Svi nedijeljeni izvodi zato vrijede i na nulama brzine. U procjeni nema zasebnog zbrajanja troška $J_3$, $C_3'$ i $J_3-C_3'$.
+\newpage
+\ttl{05 \quad PRILAGODLJIV IZBOR}{Kako zadržati kvadratnu akciju}
+\sub{Jamstvo za bilo koji rastući niz terminala}
+Uvedimo $\lambda_+(t)$ kao najmanju \emph{pozitivnu} svojstvenu vrijednost $g(t)$. Na rangu nula uzimamo $\lambda_+=0$ i sve doprinose nula. Izaberimo lokalni parametar
+\[
+ \boxed{\ev_\theta(t)=\frac{\theta}{w(t)}\lambda_+(t),\qquad \theta>0.}
+\]
+Tada je svaki množitelj $\ev_\theta/(\lambda_i+\ev_\theta)\le\theta/w$ pa
+\[
+  0\le D_{\ev_\theta}(T)\le\theta C_B,\qquad
+  \int_0^T|r_{\ev_\theta}|\dd
+  \le\tfrac12\sqrt{\theta C_B\int_0^T\lambda_+\dd}.
+\]
+Za drugu ogradu može se u definiciji zamijeniti $\lambda_+$ s $\min(\lambda_+,X)$ u fiksnim jedinicama. Time desno ostaje najviše $\tfrac12\sqrt{\theta C_B E_0/\nu}$, a prva ograda ostaje valjana. Na $X=0$ sve je nula.
+
+\note{Ovaj izbor koristi samo Gram i enstrofiju. Daje oba ostatka jednoliko čak i prije mogućeg sloma. Zahtijeva razlučivanje stvarnog ranga. Parametar smije nestajati proizvoljno brzo i skakati. Nema automatske kontrole izvoda koeficijenata ili konačne preciznosti.}
+
+\sub{Jedan skalar za cijeli terminal}
+Ako želimo zadržati vremenski glatke koeficijente iz (15), možemo platiti vrlo malim, ali stalnim $\ev$ na cijelom $[0,T]$. Računamo samo iz $X,Y,g$
+\[
+ H_T(\delta)=\int_{\{0<\lambda_+\le\delta\}} w f\dd,\qquad
+ M_T=\int_0^T w f\dd,\qquad
+ D_\ev(T)\le H_T(\delta)+\frac{\ev}{\delta} M_T .
+\]
+Na svakom glatkom prefiksu $H_T(\delta)\downarrow0$ po dominaciji. Za cilj $\eta>0$ dovoljno je sniziti $\delta$ do $H_T(\delta)\le\eta/2$, pa odabrati $\ev\le\eta\delta/(2M_T)$ kad je $M_T>0$. Slučaj $M_T=0$ je trivijalan. Po potrebi se $\ev$ još smanji za potpisani rad.
+
+\warn{Granica jamstva.} To je izbor nakon mjerenja na prefiksu. Za proizvoljnu putanju iz toga ne slijedi brzina ovisna samo o početnom polju, ni konačnost samog $I_{\loc}$.
+\newpage
+\ttl{06 \quad PROMJENA RANGA}{Koji dio može preživjeti u granici}
+Neka $T_n\uparrow T_*$, uz proširenje nulom izvan prozora. Pretpostavimo za gotovo svaki fiksni $t$ jaku konvergenciju stupaca $S_n\to S_*$ i $B_n\to B_*$ te integrabilnu zajedničku majorantu za $\sq{B_n}$ u mjeri $d\mu$. Sve akcije na ovoj stranici računaju se u istoj mjeri. Neka su $P_n,P_*$ pripadni projektori.
+\[
+ Z_n=\int\|P_n(I-P_*)B_*\|_2^2\,d\mu,\qquad
+ I_*=\int\sq{P_*B_*}\,d\mu .
+\]
+Za fiksni $t$ napišimo $P_*B_*=S_*\alpha$. Udaljenost tog vektora od $\Ran S_n$ najviše je $\|(S_*-S_n)\alpha\|_2\to0$. Dakle $P_nP_*B_*\to P_*B_*$. Mješoviti član sa $(I-P_*)B_*$ teži nuli po samoadjungiranosti. Zamjena $B_n$ s $B_*$ košta $o(1)$ po dominaciji. Slijedi
+\[
+ I_{\loc,n}=I_*+Z_n+o(1),\qquad
+ \boxed{\lim_{\ev\downarrow0}\limsup_n D_\ev(T_n)=\limsup_n Z_n.}
+\]
+Zaista, $I_{\ev,n}\to I_{\ev,*}$ za fiksni $\ev>0$ po neprekidnosti inverza, a $I_{\ev,*}\uparrow I_*$. Monotonost po $\ev$ i izbor podniza za $\ev=1/k$ pokazuju da je desno i najveći mogući limes superior po dijagonalama $\ev_n\downarrow0$. Stabilan rang gotovo svuda dovoljan je za $Z_n\to0$.
+\sub{Ako je $T_*<\infty$}
+Za svaki fiksni $t<T_*$, $K(T,t)$ ima jaku granicu u $L^2$. Za ulaz u $L^2\cap L^\infty$ Duhamelov integral nad zadnjih $\delta$ stoji najviše $C\sqrt{\delta/\nu}\sup\|u\|_2\|f\|_\infty$ po procjeni gradijenta toplinske jezgre. Na ranijem dijelu vrijedi kontinuitet. Za $R<T$ koristimo
+\[
+ K(T,t)^*-K(R,t)^*=K(R,t)^*(K(T,R)^*-I)
+\]
+i istu kratku procjenu uz jaku neprekidnost topline. Gustoća i kontrakcija zatvaraju argument. Ograda modula daje i jaku konvergenciju $q(a)$ za fiksni $t$.
+
+Na regularnim prefiksima vrijedi $d\mu=dt$. Do mogućeg sloma str. 3 osigurava $d\mu=dt/w$. Na intervalima koji se stežu prema slomu $\int d_\ev\,dt/w\to0$ jednoliko. Uklanjanje težine ostaje poseban problem.
+
+\sub{Fizičko značenje $Z_n$}
+U granici prvo uklonimo tlak koji vide preživjele sonde. Ako preostali tlak na starim rasponima ima projekciju koja ne nestaje, neki nestajući stupci još nose konačan dio sile. To je jedini mogući gubitak uz navedenu dominaciju.
+\newpage
+\ttl{07 \quad TEOREM NA $\RR^3$}{Što ostaje od početnog polja}
+Uzmimo glatku globalnu putanju iz klase na str. 2, sada uz
+\[
+ \int (1+|x|)|u_0(x)|\,dx<\infty,\qquad
+ \mathcal E_t=\int_0^t\!\!\int u\otimes u\,dx\,dr,\qquad
+ M_t=\mathcal E_t-\tfrac13\tr(\mathcal E_t)I\not\equiv0 .
+\]
+Dovoljno je da $\int u_0\otimes u_0$ nije skalarna matrica. Tada $M_t\ne0$ za gotovo svaki $t>0$. Naime, rješenje je lokalno analitičko u pozitivnom vremenu. U kompleksnom sektoru $|\arg z|<\pi/4$ iz ranijeg vremena, $H^2$ je algebra, a toplina s projektiranom divergencijom ima normu $O((\nu\Re z)^{-1/2})$. Picardov bilinearni član na radijusu $r$ ima faktor $O(\sqrt{r/\nu})$. Kontrakcija i jedinstvenost daju analitičnost. Vrijedi i za bilinearne komponente $\mathcal E_t$ te koristimo izoliranost nula.
+
+\sub{Ograda koja vrijedi na svakoj takvoj putanji}
+Kako je $\int X<\infty$, postoji vrijeme s proizvoljno malim $X$. Procjena $\|u\|_3\le C\|u\|_2^{1/2} X^{1/4}$ i test s $-\Delta u$ daju
+$\tfrac12 X'+\nu Y\le C\|u\|_3Y$. Na dovoljno maloj razini $X$ desno se apsorbira u $\nu Y/2$ i razina se više ne prelazi. Slijedi $\sup X+\int Y<\infty$ i $\int\|u\|_\infty^2<\infty$ po str. 3. Dakle sada imamo integrabilnu majorantu za $\sq B$ u $dt$.
+
+\sub{Niske frekvencije u svakom polaznom vremenu}
+Fiksirajmo $t>0$ s $M_t\ne0$, koristimo $\widehat f(k)=\int e^{-ik\cdot x} f(x)\,dx$ i $\Pi_k=I-kk^\top/|k|^2$. Iz nestlačivosti i neprekidnosti $\widehat u_0$ slijedi $\widehat u_0(0)=0$. Neka $L_{ij}=\int x_j u_{0,i}$. Tada
+\[
+ \widehat u(t,k)=-i(L+\Pi_k\mathcal E_t)k+o(|k|),\qquad k\to0 .
+\]
+Prvi član dolazi iz početnog prvog momenta. Drugi slijedi iz Duhamelove formule s $-i\Pi_k\widehat{(u\otimes u)}k$ po dominaciji energijom. Posebno je $|\widehat u(t,k)|\le C_t |k|$ gotovo svuda, iz same formule za sve frekvencije.
+
+\note{Član $\Pi_k\mathcal E_t k$ pamti puni tlak. Njegov dio koji ovisi o smjeru daje neovisnost sondi na str. 9.}
+\newpage
+\ttl{08 \quad PASIVNI PRIJENOS}{Profil na mjerilu difuzije}
+Pišimo $s=T-t$, $R=\sqrt{\nu s}$, $f_r=U(t+r,t)u(t)$. Vrijedi
+\[
+ \|f_r\|_2\lesssim_t(1+r)^{-5/4},\qquad
+ \|f_r\|_\infty\lesssim_t(1+r)^{-2}. \tag{1}
+\]
+Za oba smjera pasivne propagacije interpolacija $L^1,L^6$ i Soboljevljeva ograda daju $\|z\|_2^{10/3}\lesssim\|z\|_1^{4/3}\sq{\nabla z}$. Integriranjem energije uz kontrakciju u $L^1$, pa dualnošću, slijedi $\|f_r\|_\infty\le C(\nu r)^{-3/4}\|f_{r/2}\|_2$.
+\sub{Zatvaranje brzine pada}
+Stavimo $G_s=\sup_{r\le s}(1+r)^{5/4}\|f_r\|_2$. Toplinski dio je $O_t(s^{-5/4})$ po str. 7. Za $s\ge2$ dijelimo integral s izvorom $-\dv(f_r\otimes u(t+r))$ na dvije polovice. Njihove norme u $L^2$ redom su najviše
+\[
+ C s^{-5/4}\int_0^{s/2}\|f_r\|_2\,dr,\qquad
+ C\int_{s/2}^s(s-r)^{-1/2}\|f_r\|_\infty\,dr\le C s^{-3/2}G_s .
+\]
+Koristili smo $\sup\|u\|_2$ i gradijent topline iz $L^1$ ili $L^2$. U prvom integralu odsiječemo fiksni veliki $r_0$ tako da $C\int_{r_0}^\infty(1+r)^{-5/4}dr$ bude mali. Za dovoljno velik $s$ apsorbiramo i $Cs^{-1/4}G_s$ nakon množenja s $(1+s)^{5/4}$ i uzimanja supremuma. To dokazuje (1).
+\sub{Granica obaju propagatora}
+Neka $N_t=\int_0^\infty\int f_r\otimes u(t+r)\,dx\,dr$. Tada
+\[
+ R^4 f_s(R\,\cdot)\to\Phi_t,\qquad
+ \widehat\Phi_t(\xi)=-i e^{-|\xi|^2}(L+N_t+\Pi_\xi\mathcal E_t)\xi .
+\]
+Konvergencija je jaka u $L^2$ i svim konačnim $L^q$, $q\ge2$. Rani Fourierov integral nakon skaliranja dominiran je s $C_t|\xi|e^{-|\xi|^2/2}$ po (1), kasni dio ima $L^2$ normu $O_t(s^{-1/4})$, a skalirana $L^\infty$ norma je omeđena.
+
+U varijablama $(r/s,x/R)$ prijenos ima drift $Ru(t+r,R\,\cdot)/\nu$ norme $O(R^{-1/2})$ u $L^\infty_t L^2_x$. Za ograničen ulaz u $L^2$ Duhamelov ostatak adjungiranog prijenosa je $O(R^{-1/2})$ po integrabilnosti $(1-\tau)^{-1/2}$. Gustoćom skalirani $K^*$ jako teži $e^\Delta$ na $L^2$.
+\newpage
+\ttl{09 \quad KLJUČNI KORAK}{Neovisnost nakon projekcije tlaka}
+Za homogeni moment stupnja $p$ sa str. 2, str. 8 i homogenost $Q$ daju
+\[
+ R^{4(p-1)} A^c(R\,\cdot)\to Qe^\Delta q(\Phi_t)\quad\text{u } L^2.
+\]
+Ako je neka kombinacija granica nula, divergencija iste kombinacije $q(\Phi_t)$ je nula jer je toplinski množitelj pozitivan. Za $M=M_t$ daleki dio $\Phi_t$ je nenulti skalarni višekratnik
+$H=\nabla(M:\nabla^2)|x|^{-1}$ do eksponencijalno malih članova s izvodima. To slijedi iz str. 8 i toplinski izglađene Newtonove jezgre $\operatorname{erf}(|x|/2)/(4\pi|x|)$. Linearni članovi u $\xi$ daju Gaussove izvode. Različiti stupnjevi daju različite potencije $|x|^{-4(p-1)-1}$ u divergenciji. Počinjemo s najsporijom.
+
+\sub{Algebra za proizvoljan $M$ bez traga, $M\ne0$}
+Na ovoj stranici $s=x\cdot x$, $v=Mx$, $z=x\cdot v$, $h=s^{7/2}H$, $D=s^{9/2}\nabla H$. Tada $\tr D=0$ i izravno
+\[
+ \begin{aligned}
+ h&=6sv-15zx,\\
+ D&=105zxx^\top-30s(xv^\top+vx^\top)-15szI+6s^2M,\\
+ \rho=h\cdot h&=45z^2s+O(s^2),\quad Dh=-270z^2s x+O(s^2),\\
+ h^\top Dh&=1080z^3s^2+O(s^3).
+ \end{aligned}
+\]
+$O(s^j)$ ovdje označava polinom djeljiv sa $s^j$. Za $p_3$ vodeća kontrakcija proporcionalna je $h^\top Dh/|h|$, pa ne nestaje identički.
+
+Za nenulti homogeni polinom pišimo $P(w)=|w|^{2k}F_d(w)$ s maksimalnim $k$, $p=2k+d\ge3$. U $\nabla^2P(h):D$ dobivamo, uz izostavljanje nultih članova,
+\[
+ \rho^k\nabla^2F_d(h):D+4k\rho^{k-1}\nabla F_d(h)\cdot Dh
+ +4k(k-1)\rho^{k-2}(h^\top Dh)F_d(h).
+\]
+Po Eulerovoj formuli za homogenost, modulo $s^{k+1}$ to je
+\[
+ s^k(45z^2)^k\frac{(-15z)^d F_d(x)}{z}
+ \frac{7d(d-1)+24kd+32k(k-1)}{15}.
+\]
+Razlomak se skrati, brojčani faktor je pozitivan, a ireducibilan $s$ ne dijeli ni $z$ ni $F_d$. Vodeći član ne može nestati. Time se redom eliminiraju svi stupnjevi. Radijalni kvartični polinom ima i čisti $w_3^4$ koji ostali izostavljaju.
+\newpage
+\ttl{10 \quad ZAKLJUČENJE TEOREMA}{Zašto nestaje gubitak na $\RR^3$}
+Za fiksni $t$ s $M_t\ne0$, $\FF$ teži $c_0\nu^2 X+\|u\|_4^4/4$ po str. 8. Ako je $u(t)=0$, sve je trivijalno. Za proučavanje \emph{raspona} prijeđemo na izravne i središnje stupce. Pomnožimo svaki središnji s $R^{4(p-1)-3/2}$. Po str. 9 rezultat je do $o_{L^2}(1)$ oblika $R^{-3/2}G(x/R)$, uz stalni faktor iz $\FF$.
+
+Te dilatacije slabo teže nuli. To se vidi najprije za ograničene funkcije kompaktne potpore, a zatim gustoćom i unitarnošću. Njihova zajednička Gramova matrica teži pozitivno definitnoj matrici po str. 9. Nakon odabira baze fiksnog izravnog raspona mješoviti blok teži nuli. Stoga projektor na središnje stupce ortogonalizirane prema izravnima primijenjen na svaki fiksni $B_*$ teži nuli u normi.
+
+Izvorni središnji stupci teže nuli u normi pa je $P_*$ projektor na izravne sonde. Dakle $Z_n\to0$ po dominaciji sa str. 7. Primjenom str. 6 u \textbf{izvornoj bazi} za svaki $T_n\to\infty$, $\ev_n\downarrow0$ dobivamo
+\[
+  I_{\loc}(T_n)\to \int_0^\infty\sq{P_* B_*}\dd,\qquad
+  D_{\ev_n}(T_n)\to0 .
+\]
+Isto vrijedi za $\ev_n=x_n\sup_t\|g_n(t)\|_{\op}$ ako $x_n\downarrow0$, jer su matrice jednoliko omeđene. Nema tvrdnje o uniformnosti po početnim poljima.
+
+\sub{Vremenske ćelije i trzaj u (15)}
+Po \href{\repo/blob/\aud/\folder/p3_gram_core_audit/DRNAS_CORE_p3_Gram_trzaj.pdf}{auditu, str. 6 i 7}, iz $\sup X+\int(X+Y+\|u\|_\infty^2)<\infty$ slijede $\sup Y+\int\sq{\nabla\Delta u}<\infty$, uniformne pasivne $\dot H^2$ ograde i $\int(|j'|^2+\|g'\|^2)\dd\le C$. Koriste se $a'=-Kb$ i $C''$ sa str. 4. Zato iz $\alpha_\ev'=(g+\ev I)^{-1}(j'-g'\alpha_\ev)$ i $\|\alpha_\ev\|_\infty\le\sup_t\|B\|_2/(2\sqrt\ev)$ slijedi za koeficijente konstantne na ćelijama duljine do $h$ po Poincaréu
+\[
+ 0\le I_{\loc}-I_{E_h}\le D_\ev+C h^2(\ev^{-2}+\ev^{-3}).
+\]
+Uzimanje $\ev=\sqrt h$ zatvara oba ostatka za svaki $h_n\downarrow0$ uz $T_n\to\infty$.
+
+\textbf{Primjer.} Za $u_0=\nu(-y,x,0)e^{-x^2-y^2-z^2/L^2}$, $L\ge4\cdot10^6$, audit daje globalnost. Matrica je $\operatorname{diag}(c,c,0)$, $c>0$. Vrijede i dopušteni poremećaji iz audita koji zadržavaju oba uvjeta sa str. 7.
+\newpage
+\ttl{11 \quad NA SAMOM TERMINALU}{Što trzaj kaže o padu ranga}
+Za regularan $T>0$ i $\tau=T-t$ stavimo $v=u(T)$, $D=Qq(v)$ i
+\[
+  W_q=\nu Q\big(\Delta q(v)+Dq(v)\Delta v\big).
+\]
+Za $q=\nabla\Psi$ sa str. 2 vrijede jednostrani identiteti u $L^2$
+\[
+  A^c-A^d=\tau W_q+o(\tau),\qquad
+  \boxed{C_\Psi''(T^-)-J_\Psi'(T)=\ip{b(T)}{W_q}},
+  \qquad J_\Psi=-\ip b{A^d}.
+\]
+Zaista, $(K^*)'=-(u\cdot\nabla+\nu\Delta)K^*$, $a'=-Kb$ i $K(T,T)=I$. Oduzimanjem $QDq(v)u_t(T)$ od izvoda središnje sonde tlak se poništi, kao i transport po lančanom pravilu. Ostaje $-W_q$. U izvodu rada član s $b_t$ nestane jer se sonde poklapaju. Za $p_3$ vrijedi $q(v)\in H^2$ po ograničenosti drugog slabog izvoda $q$ i $\nabla v\in L^4$. Dovoljno je diferencirati $K^*$ na fiksnom ulazu $q(v)$ i rabiti jaku neprekidnost za razliku ulaza.
+
+\sub{Jedan par i cijela obitelj}
+Ako $D\ne0$, neka $W_\perp$ bude dio $W_q$ okomit na $D$. Za izravnu i središnju sondu determinanta Grama je umnožak kvadrata norme prvog stupca i kvadrata okomite komponente drugoga. Dijeljenjem većom svojstvenom vrijednosti dobivamo
+\[
+ \lambda_-=\frac{\FF(T)}{2\nu}\sq{W_\perp}\,\tau^2+o(\tau^2).
+\]
+U izrazu za trzaj okomitu komponentu izdvajamo oduzimanjem $\ip bD\ip D{W_q}/\sq D$ od $\ip b{W_q}$. Upravo $\ip b{W_\perp}$ odlučuje nosi li nestajući smjer tlak kad je $W_\perp\ne0$.
+
+Za $49+2$ uzmimo 49 središnjih i dvije relativne sonde. Ako je 49 graničnih stupaca neovisno, a $W_3,W_4$ ostaju neovisni modulo njihov raspon, dijeljenjem dvaju relativnih stupaca s $\tau$ dobiva se granična matrica punog ranga. Odatle za izvornu bazu slijedi $\lambda_+\ge c\tau^2$ na dovoljno kratkom lijevom prozoru. Zato
+\[
+ \int_{T-\delta}^T d_\ev\dd
+ \le \sup\sq B\int_0^\delta\frac{\ev}{c\tau^2+\ev}\,d\tau
+ \le\frac{\pi}{2}\sup\sq B\sqrt{\ev/c}.
+\]
+Konstanta je lokalna. Za rastuće terminale mora se kontrolirati i $c$. Ako provjera neovisnosti ne prođe, ovaj argument ne daje red pada.
+\newpage
+\ttl{12 \quad KONTROLA NA TORUSU}{Kad slaba sonda zadrži smjer tlaka}
+Na $\mathbb T^3$ s normiranom mjerom uzmimo $U=(\sin y,\sin x,0)$, $A=A_0 e^{-\nu t}$, $u=AU$, $c=U\cdot\nabla U=\nabla(-\cos x\cos y)$ i $b=-A^2c$. Ovo egzaktno rješava punu 3DNS. Za par izravne i središnje sonde $p_3$ označimo stupce $S$ s $d,z$. Pomak oba kuta za $\pi$ daje $B\perp d$, a $d\ne0$ jer $\dv(|U|U)\not\equiv0$.
+
+\sub{Pasivni odziv za $r=\nu(T-t)$ i $\delta=A(t)/\nu$}
+Na prostoru bez srednjaka $E(r)=e^rK(T,t)$ rješava $E'=(\Delta+1-\delta e^{-r}L)E$, $L=U\cdot\nabla$. Energija daje $\|E\|_{\op}\le1$ i $\int_0^r\sq{\nabla Ef}\le(r+1/2)\sq f$. Neka $P_1$ izdvaja $|k|=1$. Zbog spektralnog razmaka Duhamel daje
+\[
+ \|(I-P_1)E(r)\|_{\op}\le e^{-r}(1+C\delta\sqrt{r(r+1)}).
+\]
+Kako je $P_1 L$ omeđen integracijom po dijelovima, $P_1 E$ konvergira u normi. Za $E-e^{r(\Delta+1)}$ dobiva se $O(\delta)$ jednoliko u $r$ iz $\int e^{-s}\|\nabla E(s)f\|_2\,ds\lesssim\|f\|_2$ po energiji. Zato
+\[
+ W=\lim E(r)=P_1-\delta P_1 L(-\Delta)^{-1}+O(\delta^2)
+\]
+integriranjem jednadžbe za $P_1 E$. Polje $EU$ je neparno pod $x\mapsto-x$, kao i $q_3(EU)=|EU|EU$. Norma $EU$ u $H^2$ ostaje omeđena primjenom energije na izvode do reda dva jer je komutator omeđen s $C\delta e^{-r}\|EU\|_{H^2}^2$. Stoga možemo prijeći na granicu u $q_3$.
+\[
+ WU=U+O(\delta^2),\quad P_1 q_3(U)=d_0U,\quad
+ QW^*q_3(WU)=\tfrac12\delta d_0 c+O(\delta^2).
+\]
+Ovdje je $d_0>0$ po simetriji, $P_1c=0$ i $-\Delta c=2c$. Dakle $e^{3r}z$ ima za mali $A_0/\nu>0$ nenultu granicu s tlačnom komponentom. Na fiksnom $[0,2]$ to vrijedi jednoliko. Schurov izraz za gustoću $I_\ev$ je
+\[
+ \frac{|\ip B z|^2}{\sq z+\ev-|\ip z d|^2/(\sq d+\ev)} .
+\]
+Ako $\ev(T)e^{6\nu T}\to\infty$, gubi se sva granična lokalna akcija na tom prozoru. Ako produkt teži nuli, gubitak teži nuli. Pri $t=T$ stupci su jednaki i rang pada na jedan. Gubitak na ranom prozoru potječe od kolapsa središnjeg stupca kad $T$ raste.
+
+Na kraju vrijedi $W_q=\nu(\Delta-2)D$ za $p_3$. Ovdje $W_\perp\ne0$ jer $\dv(|U|U)=\sin x\sin y(\cos x+\cos y)/|U|$ nije glatka u ishodištu pa $D$ ne može biti svojstvena funkcija Laplaceova operatora. Istodobno je $b\perp W_q$ po pomaku za $\pi$. Pri ovom padu ranga nestajući smjer gubi i tlak.
+\newpage
+\ttl{13 \quad REPRODUKCIJA}{Koliko se akcije izgubi u računu}
+Za rješenje sa str. 12 uz $\nu=1$, $A_0=0{,}3$ na istom prozoru $[0,2]$ mijenjali smo samo terminal. Izračun je u bazi izravne i središnje sonde. Prikazan je \textbf{udio izgubljene projekcijske akcije} $D_\ev/I_{\loc}$ na prozoru. Jedinica znači potpuni gubitak.
+\begin{center}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}rrrr@{}}
+\toprule
+$T$ & $\ev=10^{-18}$ & $\ev=e^{-9T}$ & $\ev=10^{-4}e^{-6T}$\\
+\midrule
+4 & $0{,}00115534$ & $0{,}167940$ & $0{,}696574$\\
+6 & $0{,}988787$ & $0{,}000628674$ & $0{,}694063$\\
+8 & $0{,}999999930$ & $1{,}559\cdot10^{-6}$ & $0{,}693994$\\
+12 & $1$ (zaokruženo) & $9{,}578\cdot10^{-12}$ & $0{,}693992$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Za $T=12$ par vidi $0{,}99999078$ pune ponderirane tlačne akcije na tom prozoru. Gubitak pri $10^{-18}$ dolazi od kazne na koeficijente. Skaliranje same središnje sonde s $e^{3r}$ čuva raspon i mijenja kaznu. Uz tako izmijenjenu bazu i $\ev=10^{-10}$ udio gubitka je oko $0{,}01755$.
+
+\note{Uz izbor sa str. 5, s minimumom, $a_0=1$, $\theta=10^{-4}$ i $T=12$, izmjereni je gubitak $0{,}009567\,\%$. Pri fiksnom $10^{-18}$ gubitak je gotovo $100\,\%$, a $\int_0^2 |r_\ev|\dd$ tek $7{,}48\cdot10^{-20}$.}
+
+\sub{Što je provjereno}
+\texttt{terminals.py} rješava pasivnu i adjungiranu jednadžbu u realnoj sinusnoj bazi, s DOP853 i Gaussovom kvadraturom. Trojke reza, mreže i broja čvorova su $(6,96,16)$, $(9,144,24)$ i $(12,224,32)$. Između dviju finijih razina sve razlike prikazanih udjela su ispod $10^{-6}$. Na najfinijoj mreži za $e^{3T}C_3$ i $e^{3T}C_3'$ pogreške integriranih identiteta sa str. 4 manje su od $10^{-15}$. U \texttt{rank.py} pri $T=1$, $T-t=10^{-6}$ i rezu 48 omjer $\lambda_-$ i predviđanja sa str. 11 je $0{,}999932$. To su numeričke provjere.
+
+\texttt{identities.py} simbolički provjerava algebru za opću matricu sa str. 9. \texttt{quadrupole.py} i \texttt{check.py} u osnom primjeru dvama računima potvrđuju nenulte cjelobrojne determinante redova $15,28,45$ i radijalni test $p_3$.
+
+\sub{Poveznice i doseg}
+\href{\repo/commit/\aud}{Neovisni audit, prag i dopune dokaza}
+\enspace · \enspace \href{\repo/blob/\aud/\folder/MIDDLE_CORE_PRESSURE_GRAM_SPECTRAL_TAIL_ANALYTIC_FRAME.md}{Spektar za fiksni terminal}
+
+Za kontekst o matrici energije i dalekom polju vidi Brandolese i Vigneron, \href{https://arxiv.org/abs/0706.1489}{\emph{New asymptotic profiles of nonstationary solutions of the Navier–Stokes system}} (2007). Ovdje su profil pasivnog odgovora i zaključak za Gram izvedeni na str. 7–10. Periodički račun ne prenosi se automatski na $\RR^3$.
+\end{document}
