@@ -57,6 +57,8 @@ Using exact signed (15)–(16) rather than merely squared B^p, with absolute sum
     Σ_(block) (1−B_j^p(E_j))_+=o(J).                 (9)
 Here E_j lies on the SAME times g_j/J>M_J→∞. Thus any hypothetical surviving regime is forced to maintain essentially the entire actual signed pressure reconstruction on the superlinear phase-geometric cost part, not just squared pressure on a disjoint hypothetical history. This does not prove that overlap impossible. It also shows why the proposed cheap sets cannot alone close the block: the needed pressure deficit on the complementary costly region is precisely missing.
 
+**Local Gram refinement of the same pressure-time conclusion.** Use ζ_χ from the actual [local Gram gate](MIDDLE_CORE_FRONT_LOCAL_HELICAL_GRAM_AND_RELATIVE_ZONE_AUDIT.md) and define g_(χ,j)=m_* ζ_χ^4 G³/(ν³ R_j Z). Its valid pointwise Q_+ bound independently gives y(D)≤C m_j+C μ_j M_J J when D is where min(g_j,g_(χ,j))≤M_J J. The union of the two cheap sets is paid by the ONE minimum upper, not by using two complete viscous budgets. Thus (8)–(9) for actual signed pressure hold on the stricter complement where BOTH global g_j and the local weighted Gram cost exceed M_J J. We cannot claim F_j(D)≤M_J J for this larger cheap union under the original F_j definition (its integrand uses global βa₀); this is an alternative actual-work upper for the pressure-overlap necessity. No uniform bound on the actual local ζ_χ or pressure overlap yet.
+
 ### Source-age and source-strength narrowing, including off-front returns
 For s∈I_i with receiver t∈I_j, j≥i+2, elapsed age≥|I_(i+1)|≥cν³/R_i² from standard Z′≤Cν^-3Z³ and complete first-hit integration. Age limit d_j~2^(−2j/3)(1+j) implies i≥j/3−(1/2)log₂(1+j)−C_data. This uses all negative returns and is independent of pressure signs.
 
@@ -82,7 +84,7 @@ We can make the requested pressure/phase competition one exact shared source tes
 Let N(s)=−u·∇u(s), F=ΠN, ∇p=(I−Π)N. On a given block and any family D_j⊂Θ_j, define a_j(σ)=1_{X_σ(D_j)>0} from the complete SAME-history Duhamel (2). The upper ∫D P is the positive σ sum using this selector before division by R_j. For fixed source time s the complete source J is linear in A_src=P_{>K_j}F(s) (three factor replacements, both self and mixed). Define real test Ψ_F,J(s) by the exact linear functional
     〈f,Ψ_F,J(s)〉 =
        Σ_{j in block,s≤t_(j+1)} R_j^(-1) ∫ a_j(σ) W_{j,D_j}(σ,s)
-             bar J_σ[v_j(s); P_{>K_j} f] dσ .        (13)
+             bar J_σ[v_j(s); P_{>K_j}Π f] dσ .        (13)
 It is solenoidal by the actual projection of the source; take real pairing. Here bar J[v;f] means full three replacements with f, not a separately evolved f. Riesz representation can be obtained by Fourier convolution on finite smooth prefixes: W≤1/(νσ), derivatives on f grow at most |k|², and σ≥|k|²; Sobolev weights of the output distribute onto the smooth other two factors via the triangle inequality. If a desired norm is infinite its sufficient bound below simply fails. This definition keeps actual complete σ grouping and real weights. A selector a_j can depend on endpoint history; it is a proof test, not a forecast.
 
 On D'_j=Θ_j\D_j, use age-only full gradient pressure
