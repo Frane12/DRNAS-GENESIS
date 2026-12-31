@@ -68,10 +68,30 @@ function partition(eps,dt=.0025,M=24,T=1,a=1,nu=.02){
  let cross=(key)=>{for(let i=0;i<rows.length-1;i++){let x=rows[i],y=rows[i+1];if(x[key]<-1e-8&&y[key]>=0)return x.t+(y.t-x.t)*(-x[key])/(y[key]-x[key]);}return null};
  return {eps,dt,M,centralTurn:cross("central"),wingsTurn:cross("wings"),totalTurn:cross("total"),predictionWings:-Math.log1p(-nu*Math.log(7)/(4*a))/nu,initial:rows[0],at025:rows[Math.round(.25/dt)],at05:rows[Math.round(.5/dt)],at1:rows.at(-1),maxClosure:Math.max(...rows.map(r=>r.closure)),maxCancel:Math.max(...rows.map(r=>Math.abs(r.cancel))),rows};
 }
+
+function longPartition(eps,dt=.0025,M=24,T=1,a=1,nu=.02){
+ const sq=Math.SQRT2,A=t=>a*Math.exp(-nu*t);
+ const vel=(r,s,t)=>{let x=(r+s)/sq,y=(r-s)/sq,h=A(t);return [h*(Math.sin(y)+Math.sin(x))/sq,h*(Math.sin(y)-Math.sin(x))/sq]};
+ function advance(p,t){let [r,s]=p,[ar,as]=vel(r,s,t),[br,bs]=vel(r+dt*ar/2,s+dt*as/2,t+dt/2),[cr,cs]=vel(r+dt*br/2,s+dt*bs/2,t+dt/2),[dr,ds]=vel(r+dt*cr,s+dt*cs,t+dt);p[0]+=dt*(ar+2*br+2*cr+dr)/6;p[1]+=dt*(as+2*bs+2*cs+ds)/6}
+ const ranges=[[-1,1],[-2,-1],[1,2]];
+ let zones=ranges.map(([l,h])=>{let points=[];for(let i=0;i<M;i++)for(let j=0;j<M;j++)points.push([eps*(-1+2*(i+.5)/M),eps*(l+(h-l)*(j+.5)/M)]);
+ let corners=[[-eps,l*eps],[eps,l*eps],[eps,h*eps],[-eps,h*eps]], edges=[];for(let e=0;e<4;e++){let p=corners[e],q=corners[(e+1)%4],pts=[];for(let i=0;i<=M;i++)pts.push([p[0]+(q[0]-p[0])*i/M,p[1]+(q[1]-p[1])*i/M]);edges.push(pts)}return {points,edges,area:2*(h-l)*eps**2};});
+ let rows=[];
+ function obs(t){let h=A(t),vals=zones.map(z=>{let sum=0,ur=0,us=0,gr=0,gs=0,pot=0;for(let [r,s]of z.points){let x=(r+s)/sq,y=(r-s)/sq;sum+=h**3*Math.sin(x)*Math.sin(y)*(Math.cos(x)+Math.cos(y));pot+=a*a*(Math.cos(x)*Math.cos(y)-1);let v=vel(r,s,t),gx=-h*h*Math.sin(x)*Math.cos(y),gy=-h*h*Math.cos(x)*Math.sin(y);ur+=v[0];us+=v[1];gr+=(gx+gy)/sq;gs+=(gx-gy)/sq;}let np=z.points.length,work=sum/np*z.area;let center=(ur*gr+us*gs)/(np*np)*z.area,rel=work+center;let rawPot=pot/np*z.area,relPot=rawPot+z.area*Math.exp(2*nu*t)*(ur*ur+us*us)/(2*np*np);
+ let fluxes=z.edges.map(edge=>{let F=0;for(let i=0;i<edge.length-1;i++){let p=edge[i],q=edge[i+1],r=(p[0]+q[0])/2,s=(p[1]+q[1])/2,x=(r+s)/sq,y=(r-s)/sq,[ur,us]=vel(r,s,t),pressure=h*h*(Math.cos(x)*Math.cos(y)-1);F-=pressure*(ur*(q[1]-p[1])-us*(q[0]-p[0]));}return F});
+ let flux=fluxes.reduce((s,x)=>s+x,0);return {work:work/eps**4,relative:rel/eps**4,centroid:-center/eps**4,rawPot:rawPot/eps**4,relPot:relPot/eps**4,flux:flux/eps**4,edges:fluxes.map(x=>x/eps**4)}});
+ // central bottom edge shared with lower top; central top shared with upper bottom.
+ let shared=vals[0].edges[0]+vals[0].edges[2],opp=vals[1].edges[2]+vals[2].edges[0];
+ return {t,central:vals[0].work,wings:vals[1].work+vals[2].work,total:vals.reduce((s,x)=>s+x.work,0),shared,opp,centralRelative:vals[0].relative,wingsRelative:vals[1].relative+vals[2].relative,wingsCentroid:vals[1].centroid+vals[2].centroid,relativeTotal:vals.reduce((s,x)=>s+x.relative,0),centroidTotal:vals.reduce((s,x)=>s+x.centroid,0),rawPotential:vals.reduce((s,x)=>s+x.rawPot,0),relativePotential:vals.reduce((s,x)=>s+x.relPot,0),centralRawPotential:vals[0].rawPot,wingsRawPotential:vals[1].rawPot+vals[2].rawPot,centralRelPotential:vals[0].relPot,wingsRelPotential:vals[1].relPot+vals[2].relPot,closure:Math.max(...vals.map(v=>Math.abs(v.flux-v.work))),cancel:shared+opp};}
+ for(let k=0;k<=Math.round(T/dt);k++){let t=k*dt;rows.push(obs(t));if(k===Math.round(T/dt))break;for(let z of zones){for(let p of z.points)advance(p,t);for(let edge of z.edges)for(let p of edge)advance(p,t)}}
+ let cross=(key)=>{for(let i=0;i<rows.length-1;i++){let x=rows[i],y=rows[i+1];if(x[key]<-1e-8&&y[key]>=0)return x.t+(y.t-x.t)*(-x[key])/(y[key]-x[key]);}return null};
+ return {eps,dt,M,centralTurn:cross("central"),wingsTurn:cross("wings"),totalTurn:cross("total"),predictionWings:-Math.log1p(-nu*Math.log(7)/(4*a))/nu,initial:rows[0],at025:rows[Math.round(.25/dt)],at05:rows[Math.round(.5/dt)],at1:rows.at(-1),maxClosure:Math.max(...rows.map(r=>r.closure)),maxCancel:Math.max(...rows.map(r=>Math.abs(r.cancel))),rows};
+}
 const mode=process.argv[2]||"exact"; let out;
 if(mode==="exact")out=exact();
 else if(mode==="shear")out=[[12,.005],[16,.005],[16,.0025],[20,.0025]].map(([N,dt])=>({N,dt,...run(N,dt,2.1,.02,1,3,0)}));
 else if(mode==="tube")out=[1,2,4].flatMap(a=>[[.02,.005,16],[.01,.0025,32]].map(([e,d,m])=>tube(a,e,d,m)));
 else if(mode==="partition")out=[[.02,.005,16],[.01,.0025,32],[.005,.00125,48]].map(([e,d,m])=>partition(e,d,m));
+else if(mode==="long")out=[[.05,.01,16],[.05,.005,24],[.025,.005,24]].map(([e,d,m])=>longPartition(e,d,m,6));
 else throw Error("unknown mode");
 console.log(JSON.stringify(out,null,2));
