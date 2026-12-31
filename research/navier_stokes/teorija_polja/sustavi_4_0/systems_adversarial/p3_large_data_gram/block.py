@@ -15,7 +15,7 @@ def projection(a,b):
     return dict(rank=int(m.sum()),fraction=float(q[m]@q[m]/(b@b)),
                 fraction_tol_1e7=float(q[s>s[0]*1e-7]@q[s>s[0]*1e-7]/(b@b)),
                 cond=float(s[0]/s[m][-1]))
-def run(K,N,I,M,adapt=False):
+def run(K,N,I,M,adapt=False,observer=None):
     assert N%I==0 and I%2==0 and M>8*K
     n=2*K+1; size=n*n; nu=.02;dt=1./N
     g=np.arange(-K,K+1)
@@ -106,6 +106,8 @@ def run(K,N,I,M,adapt=False):
         if h%(N//I)==0:rows.append(obs(h,B))
         if h:B=rk(B,h*dt,True)
     rows=rows[::-1]
+    if observer is not None:
+        return observer(rows, nu, (K, N, I, M))
     wt=np.ones(I+1);wt[1:-1:2]=4.;wt[2:-1:2]=2.;wt/=3*I
     # Compress each time by an orthogonal QR on tests and pressure together.
     # This preserves all inner products needed for either time weighting.
@@ -171,3 +173,4 @@ def run(K,N,I,M,adapt=False):
     Path('block_%d_%d_%d_%d.json'%(K,N,I,M)).write_text(json.dumps(out,indent=2)+'\n')
     print(detail,flush=True)
 if __name__=='__main__':run(*[int(a) for a in sys.argv[1:5]],adapt='--adapt' in sys.argv[5:])
+
