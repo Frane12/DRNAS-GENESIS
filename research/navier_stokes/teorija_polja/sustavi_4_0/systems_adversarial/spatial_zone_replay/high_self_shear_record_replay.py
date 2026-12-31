@@ -60,10 +60,29 @@ for d in sys.argv[1:]:
             error_tr=abs(exact_tr[:,0]-1).tolist(),error_sm=abs(exact_sm[:,0]-1).tolist(),
             observed_tr=(tr/rr).tolist(),observed_sm=(sm/rr).tolist(),
             negativeY=int(np.sum(h['Y'][a:b+1]<0)),belowR=int(np.sum(h['Z'][a:b+1]<h['Z'][a]-1e-10))))
+    snapshots=[]
+    for j in range(len(ids)-1):
+        u=read(p/f'record_{j+1}.f64'); cut=2**(.4*j); v=u*(l>cut*cut)
+        # Stored zyx both coordinates and vectors: physical curl is a pseudovector.
+        curl=-1j*cross(k,v)
+        U=ip(v,v,wt); G=ip(v,v,wt*l); A=ip(v,v,wt*l*l); C=ip(v,curl,wt); J=ip(l*v,curl,wt)
+        if U==0 or G==0 or A==0: continue
+        # All audited snapshots nondegenerate. Fall back to normalized Gram pseudoinverse for exact degeneracy.
+        den=G-C*C/U
+        DH2=A-G*G/U-(J-C*G/U)**2/den if den>1e-13*G else A-np.array([G,J])@np.linalg.pinv(np.array([[U,C],[C,G]]))@np.array([G,J])
+        DH2=max(0.,float(DH2)); b2=DH2/A; a02=max(0.,1-C*C/(U*G)); a12=max(0.,1-J*J/(G*A))
+        F=pr(FF(cross(II(v),II(-curl)))); P=ip(l*v,F,wt); Fn=np.sqrt(ip(F,F,wt))
+        gamma=P/(Fn*np.sqrt(DH2)) if Fn and DH2 else 0.; kap=max(gamma,0)*np.sqrt(b2*a02)
+        gram=np.linalg.det([[U,C,G],[C,G,J],[G,J,A]])/(U*G*A)
+        omega=II(curl); zp=np.sum(omega**2,axis=0)/2; visc=nu*np.sum(II(l*v)**2,axis=0);prod=np.zeros_like(zp)
+        for i in range(3):
+            for b in range(3): prod+=omega[i]*omega[b]*II(1j*k[b]*v[i])
+        top=zp>=np.quantile(zp,.8) # retain all ties; report actual label fraction
+        snapshots.append(dict(j=j,cut=cut,U=U,G=G,A=A,C=C,J=J,DH2=DH2,beta2=b2,a02=a02,a12=a12,P=P,F_norm=float(Fn),gamma=float(gamma),kappa=float(kap),Gram=float(gram),gram_check=float(gram-b2*a02),top_fraction=float(top.mean()),zshare=float(zp[top].sum()/zp.sum()),top_P=float(np.mean(prod*top)),top_D=float(np.mean(visc*top)),other_P=float(np.mean(prod*~top)),other_D=float(np.mean(visc*~top)),P_direct=float(prod.mean()),D_direct=float(visc.mean())))
     files=['parameters.txt','history.csv','records.csv']+[f'record_{j}.f64' for j in range(len(ids))]
     print(json.dumps(dict(d=d,N=n,nu=nu,parameters=param,results=result,
         cumulative_abs_error_tr=np.sum([r['error_tr'] for r in result],axis=0).tolist(),
         cumulative_abs_error_sm=np.sum([r['error_sm'] for r in result],axis=0).tolist(),
         maxZerr=float(maxZerr),maxYerr=float(maxYerr),checkpoint_relative_H2=cp,
-        dt_sha256=hashlib.sha256(np.diff(h['t']).astype('<f8').tobytes()).hexdigest(),
+        dt_sha256=hashlib.sha256(np.diff(h['t'][:ids[-1]+1]).astype('<f8').tobytes()).hexdigest(),snapshots=snapshots,
         sha={f:digest(p/f) for f in files},numpy=np.__version__,scipy=scipy_version)),flush=True)
