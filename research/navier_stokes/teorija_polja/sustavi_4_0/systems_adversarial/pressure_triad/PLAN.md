@@ -1,0 +1,5 @@
+# NEMESIS · plan prije mjerenja
+
+Izvor je pokus theta/evolve.py na mainu c20cd475. Držimo iste A, B, half, C, dodajemo B na pomaknutoj mreži 0.37. Isti početni koeficijenti, t od nule do 3.6 bez resetiranja. Odvojeno kontroliramo $Z$, njegov izvod, puni gradijent tlaka i Galerkinov rezidual. Na svim dovršenim udvostručenjima pratimo rad visokog polja s $K_j=2^{2j/5}$, rad od samog transportiranog tlaka, ostatak stare brzine, miješani rad i jednu viskoznost. Uspoređujemo s rekonstrukcijom iz dvaju toplinskih krakova i jednog tlačnog. Integrali se uzimaju po cijelim intervalima prvih dosega. Bilježimo sve predznake i svaku razliku.
+
+Prognoza za ovo slabo trodimenzionalno smicanje je da stari pasivni dio može nositi više od polovice ukupnog pozitivnog rada još na trećem udvostručenju. Test suprotnog prijedloga za rušenje glasi da već na svakom dovršenom intervalu sam transportirani tlak u sva tri mjesta daje barem polovicu rada visokog polja. Ni zanemariva ni velika konačna odstupanja ne odlučuju pitanje beskonačne povijesti. Zaseban mali 3D pokus kontrolira kompleksne potpune trijade i njihovo grupiranje po stopi prigušenja.
