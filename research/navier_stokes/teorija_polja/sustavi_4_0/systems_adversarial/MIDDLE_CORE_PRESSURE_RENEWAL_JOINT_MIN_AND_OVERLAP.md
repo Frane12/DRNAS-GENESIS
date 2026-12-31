@@ -146,3 +146,64 @@ za fiksni dovoljno mali $\alpha$ na hipotetskom singularnom repu. O(J) na beskon
 Varijanta bez jakosnih maski: za fiksni regularni b prepišemo $w(s)=U(s,b)w(b)+\int_b^s U(s,r)g(r)dr$. Stari dio $-\Pi[(U(s,b)w(b)\cdot\nabla)B]$ za $s\ge b$ je u L²_tL²_x po principu maksimuma i $\int G_B<\infty$; prije b stvarni $S_*$ je također u toj klasi. (32) ga apsolutno plaća za sve primatelje. Dijagonalno možemo birati $b_J\uparrow T_*$ dovoljno sporo, uz $b_J\le t_{\lfloor J/4\rfloor}$ i izostavljenu cijenu o(J). Direktni tlačni dio zadržava samo nužne dobi iz (14), odbačeni slabi dio je jednoliko plaćen. Tada se obnova u (49) svodi na $-\int_{s\ge r}U(s,r)^*[(\nabla B)^T\Psi_*(s)]ds$ i $\int(\nabla B)^T\Psi_*=0$ prije U* po krutom poništenju (ne tvrdimo divergencijsku nulu). Svi tlakovi dolaze iz istog kasnog repa. Ograda (51) ostaje otvorena i za ovu verziju.
 
 **Prva nedokazana nejednakost.** Nije (40), niti (42)–(50). U A nismo dokazali da se ne može ponavljati istodobna usmjerena prostorna obnova tlaka, gradijenta i pozitivne koherencije na skali $(\ell_j^*,H_j^*)$. U B nismo dokazali da (45) i stvarno potpisano poništavanje daju $\sum1/W_j=\infty$, niti (48) blokovski minimum ili (51) gornju normu. Pozitivni i negativni egzaktni predznaci iz prethodnog rada ostaju. Jedan fluid, ista evolucija, svi negativni povrati uključeni.
+
+## 6. Jači test koji radi na SVAKOM izvornom rekordu, ne samo u kohorti
+
+**DOKAZANO, neovisni CORE PASS.** Fiksirajmo mali konstantni $\alpha$ iz (35)–(37). U obje grane, s proizvoljnim povratima, iz $B=u-\Pi z_a$ i (22) slijedi
+$$
+\frac{G_B(t_{i+1})-G_B(t_i)}{2R_i}=1+O(R_i^{-1/2}) .
+$$
+Stari $G_{\Pi z_a}$ jednoliko je omeđen. Testiramo stvarnu (31) s $LB$ na cijelom $I_i$:
+$$
+\tfrac12 G_B'+\nu A_B=\langle f_i^++(S_*-f_i^+)+e,LB\rangle.
+$$
+Iz (35) imamo $p_i(S_*-f_i^+)\le C\alpha^2\nu^4/m_i$. Dvaput Young s po $\nu A_B/4$ (unutar iste $\nu A_B$), $\sum p_i(e)<\infty$ i $X_i\ge c$ iz (34) daju
+$$
+\begin{aligned}
+ \frac1{R_i}\int_{I_i}\langle f_i^+,LB\rangle
+ &\ge 1+O(R_i^{-1/2})+\frac12 V_i^B
+     -\frac{C\alpha^2}{X_i}-\frac{C p_i(e)}{\nu R_i}\\
+ &\ge c_0+\tfrac12 V_i^B,\qquad
+ V_i^B=\frac{\nu}{R_i}\int_{I_i} A_B . \tag{52}
+\end{aligned}
+$$
+Na kasnom repu je $c_0>0$ (fiksni dovoljno mali $\alpha$). $V_i^B>0$, inače već (52) daje kontradikciju. Potpis je ovdje stvarni **izvorni** potpis kroz cijeli rekord, ne apsolutni modul pojedine zone. Kruti pomak je neutralan i za $\langle LB,c\cdot\nabla B\rangle$. Stoga primjenom Cauchyja na isti stvarni rad ostaje
+$$
+\boxed{p_i^\#\ge \nu R_i\frac{(c_0+V_i^B/2)^2}{V_i^B}\ge 2c_0\nu R_i,\quad\text{svaki dovoljno kasni }i.}\tag{53}
+$$
+Nema potrebe za pretpostavkom bounded X ni za pronalaženjem samo jednog dovoljno skupog izvora u kohorti. U (43) možemo stoga zamijeniti "barem jednom i" uvjetom "svaki dovoljno kasni i"; (44) i kratke dobi i dalje zahtijevaju A. Za B prostorna/gradijentna popunjenost (43) relativno prema $m_i$ smije biti reda samo $1/X_i$. Izvorni $V_i^B$ nije $V_i(D)$; razlika prema cijelom visokom rezu $V_i(I_i)$ je najviše $C\nu K_i^2m_i/R_i$ i sumabilna.
+
+U kombinaciji s §6.3 polazišta, na primateljskim skupovima $y_j(D_j)\ge\delta>0$ i uz dovoljno mali fiksni $\alpha$ ovisan o $\delta$, imamo $(1+V_j(D_j))\le C_\delta\chi_j^+(D_j)\overline X_j$ gdje $\overline X_j=\sum_{i\le j}2^{i-j}X_i$. Dakle iz $\widehat p_j^\#\ge p_j^\#$:
+$$
+\boxed{W_j(D_j)\ge c_{\nu,\delta}\frac{R_j}{\overline X_j^2}.}\tag{54}
+$$
+Skrivena konstanta uključuje $\nu^{-1}$ prema definiciji W s nazivnikom $\nu^2$. Ovo objašnjava zašto dokaz jeftinog W na ograničenim kohortama **ne može** doći od obične energije: na hipotetskoj singularnoj putanji W tamo nužno raste geometrijski. Jeftin $W_j\le C(1+j)\log(2+j)$ može se dogoditi samo kada $\overline X_j\gtrsim\sqrt{R_j/[(1+j)\log(2+j)]}$. Nije pokazano da su te skupe kohorte nemoguće. (53) je donja ograda, **ne** dokaz divergencije recipročnog zbroja (33).
+
+Za puni $S_*$, prije jakosnog reza, apsolutni ukupni kinetički i helicitetni rad izvora su konačni:
+$$
+\langle B,S_*\rangle=-\tfrac12\int |B|^2\operatorname{div}z,\quad
+|\langle B,S_*\rangle|\le C\|\nabla z\|_2\|B\|_4^2,\quad
+|\langle\operatorname{curl}B,S_*\rangle|\le C\|l\|_{\rm BMO}G_B .
+$$
+Prvo je integrabilno preko $\sup G_z$, $\sup E_B$, $\int G_B$ i konačnog T; drugo preko CLMS jer je $l=-(I-\Pi)z$, a $\omega_B\cdot\nabla B_i$ div–curl. U helicitetu je $\omega_{B,j}\partial_iB_j=\omega_{B,j}\partial_jB_i$. U (52) za raw $S_*$ možemo zato zamijeniti $LB$ s $(L-a_i I-b_i\operatorname{curl})B$ uz apsolutno sumabilnu grešku normaliziranog rada ako $|a_i|+|b_i|\le C_{\rm data} R_i$. Time se dobiva zakrivljenost prema dvjema neutralnostima, ne pravo na brisanje tih dvaju izvora iz nelinearnog ciklusa (28). Rez $f^+$ općenito remeti neutralnosti.
+
+## 7. Kontinuirana rotacija kao još jedna egzaktna neutralnost nakon grupiranja
+
+**DOKAZANO uvjetno na domenu generatora, neovisni CORE PASS.** Za antisimetričnu matricu $\Omega$, $B_\theta(x)=e^{-\theta\Omega}B(e^{\theta\Omega}x)$ je solenoidalan. Na R³ radialni rez P_j i L komutiraju s tom rotacijom, a $\sigma=|p|^2+|q|^2+|k|^2$, potpuni dot/cross ciklus i Lebesgueova mjera su invarijantni pri zajedničkoj SO(3) rotaciji. Stoga za generator
+$$
+G_\Omega B=((\Omega x)\cdot\nabla)B-\Omega B
+$$
+s $G_\Omega B\in L^2$ u domeni rotacije ($x\nabla B\in L^2$ je dovoljan uvjet), tri zamjene u $\sigma$-potisku imaju zbroj nula kao mjera. To vrijedi za $W_D(\sigma,s)$ jer ovisi samo o $\sigma$. Deriviranje možemo opravdati konvergencijom razlike količnika u L², ostalih rotiranih faktora u H² i ponderiranom trilinearnom ogradom iz (32). Također $\langle G_\Omega B,LB\rangle=0$ iz invarijantnosti G_B; (52)–(53) ostaju ako se uklone i dopuštene rotacije.
+
+Za obnovu definiramo novu grupiranu nazivničku normu
+$$
+\mathcal L_j^\sigma(f,D)=R_j^{-1}\int ds\int W_D(\sigma,s)
+       |\,\sigma_\#\operatorname{Re}\mathcal J_{j,f}(s)\,|(d\sigma).
+$$
+Ona je najviše $\mathcal L_j(f,D)$. Ispravan novi $\chi^\sigma$ je pozitivna primljena masa podijeljena s $R_j\mathcal L_j^\sigma$, ne stari negrupirani omjer. Rotacije i translacije ne mijenjaju ni brojnik ni grupirani nazivnik, pa u (32) možemo koristiti normu izvora nakon projekcije na ortogonalni komplement dozvoljenih generatora (mjerljiva Gramova pseudoinverzija). U (47) možemo dodati tu novu cijenu u minimum; sama $\chi^\sigma$ se ne mora smanjiti, zato ne tvrdimo da je svaki produkt automatski oštriji. Bez L² domene ne uklanjamo rotacije. Rezultat se **ne** odnosi na (39), kutne podskupove ni proizvoljne kontinuirane rotacije periodičke diskretne mreže.
+
+## 8. Dodatne norme jednog kasnog tlaka
+
+Div–curl $\|(I-\Pi)(u\cdot\nabla u)\|_1\le C\|u\|_2\|\nabla u\|_2$ hierarhijski koristi Hardyjev prostor, ne jaku L¹ omeđenost Rieszovih operatora. Iz energetske jednakosti $\int_{b_J}^{t_{2J}}\|g\|_1^2\le C(E(b_J)^2-E(t_{2J})^2)/\nu\to0$. Stoga iz (50) također nužno $\|\Xi\|_{L^2_tL^\infty_x}/J\to\infty$. Projektiranjem cijelog sastavljenog duala nakon maski, Hardy–BMO daje analognu nužnost za $\|(I-\Pi)\Xi\|_{L^2_t{\rm BMO}}/J$. Sve su to alternativni gornji ciljevi za **istu** silu, ne dodatne rezerve.
+
+**Konačni status:** (40), (42)–(54) potvrđeni uz navedene pretpostavke. U A treba isključiti stalnu obnovu kratke jake deformacije i konstruktivnog poravnanja. U B treba dokazati gornju granicu zajedničkog minimuma (48) ili jedinstvenog tlačnog duala (51), odnosno oboriti stvarnu obnovu (52). Globalna regularnost otvorena; ¾D₃ netaknuto.
