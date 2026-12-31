@@ -1,0 +1,38 @@
+{
+  "n80/zones.csv": {
+    "sha256": "e8ac2c4691d38b1a464ca58c7ea7e9755b0d10670a93d5b2dbb8f43b474a40ed",
+    "bytes": 343120,
+    "parts": [
+      "data/n80_zones.gz.b64.part01",
+      "data/n80_zones.gz.b64.part02"
+    ],
+    "decode": "cat data/n80_zones.gz.b64.part01 data/n80_zones.gz.b64.part02 | base64 -d | gzip -d > n80/zones.csv"
+  },
+  "n80half/zones.csv": {
+    "sha256": "68720b40cc4096aee7697b0374b2648d09c48d38c9d3bdd8b05f6ba97effc46c",
+    "bytes": 687344,
+    "parts": [
+      "data/n80half_zones.gz.b64.part01",
+      "data/n80half_zones.gz.b64.part02",
+      "data/n80half_zones.gz.b64.part03"
+    ],
+    "decode": "cat data/n80half_zones.gz.b64.part01 data/n80half_zones.gz.b64.part02 data/n80half_zones.gz.b64.part03 | base64 -d | gzip -d > n80half/zones.csv"
+  },
+  "membership80half/membership.csv": {
+    "sha256": "de4c0927d9a4bd794c33814b2fa28ec7b77f647ed296ebfb3d4308deb3d715b3",
+    "bytes": 655614,
+    "parts": [
+      "data/membership80half_membership.gz.b64.part01",
+      "data/membership80half_membership.gz.b64.part02"
+    ],
+    "decode": "cat data/membership80half_membership.gz.b64.part01 data/membership80half_membership.gz.b64.part02 | base64 -d | gzip -d > membership80half/membership.csv"
+  },
+  "results.json": {
+    "sha256": "21763afa8c02864d76dc7f6f06658c15feba3bc2f480829671af5c6e5d229933",
+    "bytes": 208959,
+    "parts": [
+      "data/results.gz.b64.part01"
+    ],
+    "decode": "cat data/results.gz.b64.part01 | base64 -d | gzip -d > results.json"
+  }
+}
