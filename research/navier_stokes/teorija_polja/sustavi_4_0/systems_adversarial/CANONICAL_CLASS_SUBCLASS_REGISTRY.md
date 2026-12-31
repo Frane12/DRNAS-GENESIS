@@ -2,6 +2,8 @@
 
 30.12.2026. **GLOBAL REGULARITY — OPEN.** Nastavak GLOBAL_HIERARCHY_AND_TAIL_LIVENESS, UNIVERSAL_RESPONSE_CLASS_SAT_MATRIX i CERTIFIED_FULL_NS_DATA_ATLAS. Svaka podklasa mora imati preciznu definiciju, obuhvat i dokazni status. Bez novih energetskih rezervi, ¾D₃ netaknuto.
 
+**Prioritet 1 · 31. 12. 2026.** [Obnova H i potpisana bilanca po blokovima](PRIORITY_H_REGENERATION_SIGNED_BLOCKS.md) povezuje rani signal F₂, prve dosege i preostali rad srednje jezgre iz MID-TIME-IBP. Procijeniti potpisani prosjek preko novih logaritamskih razina uz sve povrate i isti energetski račun. To je zajednički zadatak za otvorene klase. Status univerzalne gornje ograde ostaje **OPEN**. [Zadatak za Codex](PRIORITY_H_REGENERATION_SIGNED_BLOCKS.md#zadatak-za-codex).
+
 ## 1. Što je klasa, što podklasa
 
 Zadamo domenu R³, ν>0, neforsirani legalni početni prostor X (npr. Schwartz_σ), i stvarni maksimalni jaki tok Sν(t)u₀. Svi funkcionali računaju se iz ISTOG u i punoga tlaka. Nikada ne pretpostaviti da je sign label cijeli prostorni podatak.

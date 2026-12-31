@@ -1,16 +1,18 @@
 # DRNAS-GENESIS
 
-**Frane Drnas · DRNAS Scientific Library · stanje istraživanja: 30. prosinca 2026.**
+**Frane Drnas · DRNAS Scientific Library · stanje istraživanja: 31. prosinca 2026.**
 
 > **GLOBAL REGULARITY — OPEN**
 >
 > DRNAS istražuje punu dinamiku neforsiranih, inkompresibilnih trodimenzijskih Navier–Stokesovih jednadžbi na ℝ³. Projekt povezuje analitičke izvode, formalne i računalne provjere te numeričke eksperimente. **Nije objavljen dokaz globalne regularnosti svih početnih uvjeta.**
 
-**Najnoviji rezultat:** analitički provjereni dovoljni prag regularnosti za solenoidalne početne podatke u H¹ na ℝ³ iznosi **UZ/ν⁴ ≤ 11.038.747,60…**, oko 4,10 puta iznad Millerova citiranog praga. Preostala univerzalna kumulativna ograda još je otvorena.
+**Prioritet 1 · 31. 12. 2026.** [Obnova normaliziranog rasta H i potpisana bilanca srednjeg pojasa](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/PRIORITY_H_REGENERATION_SIGNED_BLOCKS.md). Treba dokazati logaritamsku gornju ogradu po blokovima novih rekorda iz pune 3DNS dinamike. U periodičkom pokusu na 96³ tijekom povrata energije niskom pojasu H pada za 70,1 % dok Z raste. Povrat počinje nakon drugog udvostručenja. Opća ograda ostaje otvorena. [Upute za Codex](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/PRIORITY_H_REGENERATION_SIGNED_BLOCKS.md#zadatak-za-codex).
+
+**Analitički rezultat (30. 12.):** analitički provjereni dovoljni prag regularnosti za solenoidalne početne podatke u H¹ na ℝ³ iznosi **UZ/ν⁴ ≤ 11.038.747,60…**, oko 4,10 puta iznad Millerova citiranog praga. Preostala univerzalna kumulativna ograda još je otvorena.
 
 **For international readers:** DRNAS-GENESIS studies the full three-dimensional Navier–Stokes dynamics through signed nonlinear work, spectral geometry, feedback and rigorous continuation criteria. The current rationally certified sufficient regularity threshold on ℝ³ is $UZ/\nu^4 \le 11{,}038{,}747.60\ldots$, where $U=\|u\|_2^2$ and $Z=\|\nabla u\|_2^2$. This is about 4.10 times the specific sufficient threshold in Miller's Proposition 2.6. Novelty and optimality across the literature have not been established. Global regularity for arbitrary initial data remains open.
 
-**Trenutačni istraživački prioritet (30.12.):** [Kanonski registar klasa i podklasa](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/CANONICAL_CLASS_SUBCLASS_REGISTRY.md) je glavni dokazni raspored. [Nova vremenska W/C karika i pet obveznih rekurentnih znakova](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/PRIORITY_FIVE_CHANNEL_REGENERATION.md): omeđenost W na završnom glatkom prefiksu dovoljna je za nastavak; svako dovoljno veliko potpuno C-udvostručenje nužno doseže W³/C ≥ b/2. Nova lema izvedena je analitički iz prethodnog selektivnog praga i čeka neovisni audit. Univerzalna ograda regeneracije ostaje otvorena.
+**Dokazni raspored i raniji rezultat (30. 12.):** [Kanonski registar klasa i podklasa](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/CANONICAL_CLASS_SUBCLASS_REGISTRY.md) je glavni dokazni raspored. [Nova vremenska W/C karika i pet obveznih rekurentnih znakova](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/PRIORITY_FIVE_CHANNEL_REGENERATION.md): omeđenost W na završnom glatkom prefiksu dovoljna je za nastavak; svako dovoljno veliko potpuno C-udvostručenje nužno doseže W³/C ≥ b/2. Nova lema izvedena je analitički iz prethodnog selektivnog praga i čeka neovisni audit. Univerzalna ograda regeneracije ostaje otvorena.
 
 **Cjeloviti fizikalni refilter (30.12.):** [sinteza DRNAS, svjetska literatura, kritični frekvencijski i viskozni materijalni most](research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/PHYSICAL_REFILTER_WORLD_LITERATURE_AND_VISCOUS_ANCESTRY.md). Jedinstvena skalna provjera postojećih cijena; korekcija radijalne formule novog PDF-a zadržava 1301,40577 po Z-rekordu. Izveden kritični materijalni Gram iz točne stohastičke reprezentacije i gate na Cheskidov–Dai kriterij. Univerzalna ograda i neovisni audit otvoreni.
 
