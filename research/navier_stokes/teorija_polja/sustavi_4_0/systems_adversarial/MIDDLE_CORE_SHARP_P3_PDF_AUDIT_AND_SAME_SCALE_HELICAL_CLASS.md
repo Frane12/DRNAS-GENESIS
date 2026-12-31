@@ -32,6 +32,8 @@ Po Hölderu s 9/4,18,2, \(\|r^{3/2}\|_6\le3S\sqrt{D_m}/2,\ \|v\|_{9/2}²\le\|v\|
 \]
 Provjerene sve konstante i predznaci. To daje strogi invariantni p3 bazen \(\|u_0\|_3<R_*\nu\). \(L_3'+(\nu-\|u_0\|_3/R_*)D\le0\), \(\int\|u\|_9³<∞\) iz Soboleva; enstrofijski Young/Gronwall i H1 nastavak dokazuju globalno za cijelu klasu. Ne treba monotoni Z. Prag 4.99ν konservativno siguran. Ovo je jači dovoljan p3 prag od ranijeg 1.1718ν u projektu; ne tvrdi se optimalnost niti povijesni rekord.
 
+[Neovisni CORE audit](MIDDLE_CORE_P3_GRAM_JERK_INDEPENDENT_AUDIT.md) donosi zaseban izbor $\lambda=279/500$ u istom kvadratu i sigurnu marginu za $\mathcal Y\le4.99225\nu$, uz zamjenu $R_*$ s $R_\lambda$ i u (P2). U prilogu je i naknadna neovisna reprodukcija vremenskog Grama.
+
 ## 2. CORE PASS jačeg relativnog heat certifikata
 
 Za bilo koji solenoidalni glatki V₀ i \(V=e^{\nu t\Delta}V_0,\ w=u-V\), točno \(\mathcal Q((V·\nabla)w)=\mathcal Q((w·\nabla)V)\) jer divergencije iste (zamjena indeksa), \(\mathcal Q=I-\Pi\). Relativni puni NS:

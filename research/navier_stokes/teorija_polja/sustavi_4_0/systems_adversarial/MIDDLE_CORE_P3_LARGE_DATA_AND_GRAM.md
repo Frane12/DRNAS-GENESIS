@@ -2,7 +2,7 @@
 
 31. prosinca 2026. · [Polazni commit ee461687](https://github.com/Frane12/DRNAS-GENESIS/commit/ee461687f63587959fecfe2895e49e089a764830)
 
-Analitički izvod za neovisnu provjeru. Opća regularnost ostaje otvorena. Rezerva ¾D₃ ostaje netaknuta. Potpuni dokazi, konstante, definicije i izvori dostupni su u [PDF-u](p3_large_data_gram/DRNAS_p3_velika_klasa_i_Gram.pdf) i [izvorniku](p3_large_data_gram/p3.tex).
+[Neovisni CORE audit](MIDDLE_CORE_P3_GRAM_JERK_INDEPENDENT_AUDIT.md) potvrđuje izvod uz dopunu za decimalni prag. Opća regularnost ostaje otvorena. Rezerva ¾D₃ ostaje netaknuta. Potpuni dokazi, konstante, definicije i izvori dostupni su u [PDF-u](p3_large_data_gram/DRNAS_p3_velika_klasa_i_Gram.pdf) i [izvorniku](p3_large_data_gram/p3.tex).
 
 [Reprodukcija i provjere](p3_large_data_gram/README.md) · [Konvergencija](p3_large_data_gram/convergence.csv) · [Cijeli paket ZIP](p3_large_data_gram/DRNAS_p3_velika_klasa_provjere.zip)
 
@@ -39,6 +39,8 @@ D\ge(47 D_m+93D_\parallel)/36,\qquad
 $$
 
 Prvi slijedi dodavanjem nultog integrala $\int(r\operatorname{tr}((\nabla v)^2)+\nabla r\cdot(v\cdot\nabla)v)$ s faktorom $5/9$. Drugi koristi simetrični tenzor bez traga $v\otimes v-r^2I/3$. Pritom je $P_*=(2/3)^{8/9}[4(1+\sqrt2)^2(2/75)^{1/4}]^{2/9}$, $S=2^{2/3}/(\sqrt3\pi^{2/3})$ i $R_*=\sqrt{47\cdot93}/(27SP_*)$. Dobiva se $|J_3(v)|\le\|v\|_3D(v)/R_*$.
+
+**Dopuna praga.** Za $\lambda=279/500$ u istom nultom integralu umjesto prethodnog para dobivamo $D\ge(1299431D_m+2595569D_\parallel)/10^6$. Zato isti dokaz vrijedi s $R_\lambda=4\sqrt{1299431\cdot2595569}/(10^6\,3SP_*)=4.99225727745505\ldots$. U cijelom računu, uključujući $\nu-\mathcal Y/R_\lambda$, taj izbor dopušta $\mathcal Y\le4.99225\nu$. Izvorni $R_*$ ostaje točan za $5/9$. Zaokruživanje izvornog broja prema gore samo po sebi ne dokazuje prag $4.9922\nu$.
 
 Test s $|w|w$ i integrirajući faktor daju $\sup\|w\|_3\le\mathcal Y$ i $\int D(w)\le\mathcal Y^3/[3(\nu-\mathcal Y/R_*)]$. Iz $\|v\|_9^3\le9S^2D(v)/8$ slijedi $u\in L_t^3L_x^9$ na cijelom maksimalnom intervalu. Enstrofijski račun daje nastavak. Za puni rad $J_3(u)=-\langle |u|u,\nabla p\rangle$ vrijedi
 

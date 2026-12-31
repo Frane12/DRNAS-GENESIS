@@ -1,0 +1,401 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[margin=20mm,top=21mm,bottom=22mm,headheight=15pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,fontspec,unicode-math,booktabs,xcolor,fancyhdr,graphicx,hyperref}
+\setmainfont{P052}[BoldFont=P052-Bold.otf,ItalicFont=P052-Italic.otf,BoldItalicFont=P052-BoldItalic.otf,Path=/usr/share/fonts/opentype/urw-base35/,UprightFont=P052-Roman.otf]
+\setsansfont{Noto Sans}
+\setmathfont{Latin Modern Math}
+\definecolor{ink}{HTML}{142E46}
+\definecolor{teal}{HTML}{006666}
+\definecolor{pale}{HTML}{E4F3EE}
+\definecolor{amber}{HTML}{96410A}
+\definecolor{grey}{HTML}{435B71}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={DRNAS CORE | Neovisna provjera praga i tlacne bilance}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{teal} DRNAS \enspace / \enspace CORE}
+\fancyhead[R]{\sffamily\small\color{grey} 3DNS \quad 31. prosinca 2026.}
+\fancyfoot[L]{\sffamily\small\color{grey} Neovisna provjera \quad 35530605 \enspace · \enspace ebdecd8b}
+\fancyfoot[R]{\sffamily\small\bfseries\color{teal}\thepage\quad/\quad 11}
+\renewcommand{\headrulewidth}{0.35pt}\renewcommand{\footrulewidth}{0.25pt}
+\linespread{1.085}\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\setlength{\emergencystretch}{2em}
+\newcommand{\ttl}[2]{{\sffamily\bfseries\small\color{teal}#1\par}\vspace{2pt}{\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}#2\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\note}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{pale}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\raggedright\color{ink}#1\end{minipage}}\par\endgroup}
+\newcommand{\warn}[1]{{\color{amber}\textbf{#1}}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\sq}[1]{\|#1\|_2^2}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\YY}{\mathcal Y}
+\newcommand{\FF}{\mathfrak F}
+\newcommand{\LL}{\mathscr L}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\Dp}{D_\parallel}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\repo}{https://github.com/Frane12/DRNAS-GENESIS}
+\newcommand{\base}{35530605cfd946347a58c87802260ccf3a240d4d}
+\newcommand{\heat}{ebdecd8bb804018c22d680d7aa6437f16052e7f9}
+\newcommand{\folder}{research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial}
+\begin{document}
+\color{ink}\raggedright
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}
+\ttl{01 \quad ZAKLJUČAK}{Prolazi li prag $4{,}9922\,\nu$?}
+{\sffamily\small\color{grey} Neovisni ponovni izvod na $\RR^3$ \enspace · \enspace neforsirana jednadžba \enspace · \enspace $\nu>0$}
+
+\note{\textbf{Da, uz malu dopunu dokaza.} Kriterij iz \href{\repo/commit/\base}{35530605} vrijedi s točnom konstantom iz rada. Ona je malo manja od $4{,}9922$. Promjenom jednog koeficijenta u istom nultom integralu dobiva se veći prag. Time je i doslovni uvjet $\mathcal Y\le4{,}9922\,\nu$ dovoljan.}
+
+\begin{center}
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lrl@{}}
+\toprule
+Izbor u (3) izvornika & $\lambda$ & Dokazana ograda za $R$\\
+\midrule
+Objavljeni & $5/9$ & $4{,}99219981990384<R<4{,}99219981990385$\\
+Ova provjera & $279/500$ & $4{,}99225727745505<R<4{,}99225727745506$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\sub{Što je dokazano za velike podatke}
+Za solenoidalne $u_0,V_0\in H^s(\RR^3)$, $s>5/2$, računa se toplinska referenca iz $V_0$. Mala mora biti veličina $\YY$ sa str. 4. Ukupna norma $\|u_0\|_3/\nu$ može biti proizvoljno velika. Za $V_0=0$ dobiva se kriterij samo iz norme. Isti dokaz daje
+\[
+  \int_0^\infty |J_3(t)|\,dt<\infty,\qquad
+  \sup_{T,\{A_i\}} m^\top G^\dagger m<\infty .
+\]
+Druga ograda vrijedi za dopuštene konačne obitelji na jednoj putanji. Za ogradu $J_3$ najprije se integrira u prostoru. Za svaki fiksni moment iz provjerene klase ukupna varijacija njegova prvog izvoda ograničena je jednoliko po terminalu.
+
+\sub{Što je dodatno provjereno}
+U nastavku \href{\repo/commit/\heat}{ebdecd8b}, koji je pri početku provjere bio na mainu, prolaze oba opisana mehanizma velikih podataka uz preciziranja na str. 8 i 9. Relativnu ogradu (J8) proširujem i na $p=3$. Za periodičku obitelj izvodim jedinstveni pozitivni geometrijski prijelaz u $J_4'(0)$. Odvojeno provjeravam vremenski Gram i puni 3D Galerkinov račun.
+
+\sub{Što treba unijeti uz postojeći izvod}
+U objavljenom radu zadržati točan $R_*$ i sigurnu decimalnu vrijednost $4{,}99$. Za doslovni uvjet $4{,}9922$ uvrstiti drugi izbor $\lambda$ u (4) i prenijeti isti $R_\lambda$ kroz (6), (8), (9) i $\delta$. U (G5) nastavka odrediti srednjak vektorskog potencijala ili dodati procjenu niskog pojasa.
+
+\warn{Opća regularnost ostaje otvorena.} Rezerva $\tfrac34D_3$ nije upotrijebljena. Ovo je novi matematički izvod uz računalne provjere, bez formalne verifikacije cijelog PDE dokaza i bez tvrdnje o optimalnosti praga.
+\newpage
+\ttl{02 \quad FIZIČKA BILANCA}{Kako nestlačivost pojačava procjenu}
+Koristimo $\partial_tu+c(u)-\nu\Delta u=-b$, $c(u)=(u\cdot\nabla)u$, $\operatorname{div}u=0$, $b=\nabla p=-Qc(u)$ i $Q=I-\Pi$ za ortogonalnu projekciju na gradijente. Na glatkom prefiksu za solenoidalno $v$ pišimo $r=|v|$, $n=v/r$ gdje je $r>0$ i
+\[
+\begin{aligned}
+ L_3(v)&=\tfrac13\int r^3,\quad D_g=\int r|\nabla v|^2,\quad
+ D_m=\int r|\nabla r|^2,\quad \Dp=\int r(n\cdot\nabla r)^2,\\
+ D&=D_g+D_m,\qquad J_3(v)=-\ip{rv}{\nabla p_v}=\int p_v v\cdot\nabla r .
+\end{aligned}
+\]
+Vrijednosti integranada s težinom na $r=0$ su nula. Test s $|u|u$ daje $L_3'(u)+\nu D(u)=J_3(u)$. Transport nestaje zbog nestlačivosti. Integracijom po dijelovima na Laplaceovu članu dobivaju se oba pribrojnika $D$. Taj $D$ pripada momentu brzine.
+
+\sub{Ponovni izvod nultog integrala}
+Za $A_{ij}=\partial_j v_i$ vrijedi $\operatorname{div}((v\cdot\nabla)v)=\operatorname{tr}(A^2)$. Zato integriranjem $\operatorname{div}(rAv)$ dobivamo
+\[
+ \int \left[r\operatorname{tr}(A^2)+\nabla r\cdot Av\right]=0.
+\]
+Dovoljni su prostorno odsijecanje i Soboljevljevo lančano pravilo za modul. U bazi s prvom osi $n$ neka je $A=\left(\begin{smallmatrix}a&z^\top\\h&M\end{smallmatrix}\right)$ pa $\operatorname{tr}M=-a$. Dodavanjem $\lambda$ puta nultog integrala i dovršavanjem kvadrata dobivamo
+\[
+\begin{aligned}
+ D=\int r\big[ &\tfrac52(1+\lambda)a^2+
+ (2-\tfrac94\lambda^2)|z|^2+|h+\tfrac32\lambda z|^2\\
+ &+(1+\lambda)|\operatorname{sym}M+\tfrac a2 I_2|^2+
+ (1-\lambda)|\operatorname{skew}M|^2\big].
+\end{aligned}
+\]
+Kako je $D_m=\int r(a^2+|z|^2)$, stavimo $A_\lambda=2-9\lambda^2/4$ i $B_\lambda=5(1+\lambda)/2-A_\lambda$. Za $|\lambda|\le1$ i $A_\lambda,B_\lambda>0$ slijedi
+\[
+ \boxed{D\ge A_\lambda D_m+B_\lambda\Dp
+ \ge 2\sqrt{A_\lambda B_\lambda}\sqrt{D_m\Dp}.}
+\]
+Za $5/9$ dobivamo $47/36$ i $93/36$. Za $279/500$ dobivamo $1\,299\,431/10^6$ i $2\,595\,569/10^6$. Drugi par ima strogo veći produkt. Isti $D$ ostaje u jednadžbi jednom. Integrand dodanog člana može biti različit od nule u svakoj pojedinoj točki.
+
+\sub{Neovisna algebarska kontrola}
+U prostoru matrica bez traga ima osam slobodnih koordinata. Razliku dviju strana kvadratnog identiteta program ispituje na osam baznih matrica i 28 zbrojeva parova. Budući da je razlika homogena kvadratna forma, tih 36 racionalnih testova po izboru $\lambda$ određuje svaki njezin koeficijent. Time je provjeren cijeli algebarski identitet. Nultost prostornog integrala zahtijeva prethodno dokazanu nestlačivost.
+\newpage
+\ttl{03 \quad PROVJERA KONSTANTI}{Izotropni tlak, kutovi i stvarni prag}
+Iz $\int r^2 v\cdot\nabla r=0$ slijedi da pri računanju $J_3(v)$ smijemo koristiti $p_v+r^2/3$. S $F=v\otimes v-r^2I/3$ i $\mathcal R F=\sum R_iR_jF_{ij}$ to je točno $\mathcal R F$. Ovdje je $\operatorname{tr}F=0$ i $|F|=\sqrt{2/3}\,r^2$ u Frobeniusovoj normi.
+
+\sub{Dvije krajnje ocjene na istom prostoru}
+Na simetričnim tenzorima bez traga simbol u $L^2$ ima normu $\sqrt{2/3}$ nakon uklanjanja traga. Za $L^4$ koristimo $R_i=2\int\theta_i H_\theta\,d\sigma$, uz jediničnu mjeru na sferi. Faktor 2 slijedi iz $\mathbb E|\theta_1|=1/2$. Za neovisne $\theta,\phi$ i realan takav tenzor $F$,
+\[
+ \mathbb E|\theta^\top F\phi|^4
+ =\frac{(\operatorname{tr}F^2)^2+2\operatorname{tr}(F^4)}{75}
+ =\frac{2}{75}|F|^4.
+\]
+Prvo integriranje daje $|F\phi|^4/5$, drugo koristi četvrti sferni moment. Zadnja jednakost slijedi iz $2\operatorname{tr}(F^4)=(\operatorname{tr}F^2)^2$ u tri dimenzije bez traga. Za kompleksne tenzore gornja ocjena slijedi trokutnom nejednakošću u $L^2$ za kvadrate realnog i imaginarnog dijela. Dvije Hilbertove transformacije i Jensen daju
+\[
+ C_4=4(1+\sqrt2)^2(2/75)^{1/4}.
+\]
+Norma $H_\theta$ na $L^4$ iznosi $1+\sqrt2$ po Pichoridesu. Za kompleksne funkcije ista gornja ocjena slijedi usrednjavanjem realnih dijelova po fazi. Prostor vrijednosti za interpolaciju u oba slučaja isti je kompleksni Hilbertov prostor simetričnih matrica bez traga.
+
+Interpolacija s udjelom $2/9$ za $L^4$ daje eksponent $9/4$. Uključujući faktor $\sqrt{2/3}$ iz $|F|$, dobivamo
+\[
+ \|p_v+r^2/3\|_{9/4}\le P\|v\|_{9/2}^2,\quad
+ P=(2/3)^{8/9}C_4^{2/9}.
+\]
+\sub{Kontrola računa bez decimalnog zaokruživanja}
+Za $S=2^{2/3}/(\sqrt3\pi^{2/3})$ i $s_3=3S/2$ vrijedi $\|v\|_9^{3/2}\le s_3\sqrt{D_m}$. Hölder s $9/4,18,2$ te $\|v\|_{9/2}^2\le\|v\|_3\|v\|_9$ daju
+\[
+ |J_3(v)|\le P\|v\|_3\|v\|_9^{3/2}\sqrt{\Dp}
+ \le\frac{\|v\|_3}{R_\lambda}D,\quad
+ R_\lambda=\frac{4\sqrt{A_\lambda B_\lambda}}{3SP}.
+\]
+Program uspoređuje osamnaeste potencije racionalnim ogradama za $\pi$ i $\sqrt2$. Time se dobivaju otvoreni intervali na str. 1. \warn{Strogi znak sam ne popravlja zaokruživanje prema gore.} Uz $\lambda=279/500$ dovoljan je čak uvjet $\YY\le4{,}99225\nu$.
+
+\[
+ R_\lambda^{18}=
+ \frac{(4/3)^{18}(A_\lambda B_\lambda)^9\,3^9\pi^{12}}
+ {2^{12}(2/3)^{16}4^4(1+\sqrt2)^8(2/75)}.
+\]
+Za $\pi$ se rabi Machinova formula s naizmjeničnim sumama za arkus tangens. Za $\sqrt2$ koriste se susjedni racionalni brojevi provjereni kvadriranjem.
+\newpage
+\ttl{04 \quad RELATIVNA JEDNADŽBA}{Veliki podaci i puni miješani tlak}
+Za $V=e^{\nu t\Delta} V_0$, $w=u-V$ je $Q((V\cdot\nabla)w)=Q((w\cdot\nabla)V)$ jer su divergencije jednake. Oduzmemo toplinsku jednadžbu i razvijemo $Qc(u)$ na četiri člana. Oba miješana člana ostaju u egzaktnoj jednadžbi
+\[
+ (\partial_t+u\cdot\nabla-\nu\Delta)w
+ =Qc(w)+(2Q-I)((w\cdot\nabla)V)-\Pi c(V).
+\]
+Za $C_Q=12/25^{1/3}$ vrijedi $\|Q\|_{3\to3}\le C_Q$. Dvostruka rotacija i dualnost daju faktor $4\|H\|_{3\to3}^2=12$. Sferni faktori uz realne vektore su $4^{-1/3}$ i $(5/2)^{-2/3}$ jer je $\mathbb E|\theta\cdot z|^p=|z|^p/(1+p)$. Njihov produkt je $25^{-1/3}$.
+
+\sub{Ulazni test i prvi mogući izlazak}
+Neka su $R=R_\lambda$, $y=\|w\|_3$ te
+\[
+\begin{aligned}
+ H(t)&=(1+2C_Q)\int_0^t\|\nabla V(s)\|_{\infty,\op}\,ds,\quad
+ f=\|\Pi c(V)\|_3,\\
+ z(t)&=y(0)+\int_0^t e^{-H(s)}f(s)\,ds,\qquad
+ \YY=e^{H(\infty)}z(\infty).
+\end{aligned}
+\]
+Pretpostavimo $H(\infty)<\infty$ i $\YY<R\nu$. Iz $|w|w$ testa slijedi
+\[
+ (y^3/3)' +(\nu-y/R)D(w)\le H'y^3+fy^2 .
+\]
+Do prvog dosega $R\nu$ imamo $y'\le H'y+f$ gdje je $y>0$. Na nulama se može primijeniti $(y^3+\epsilon^3)^{1/3}$ i prijeći na granicu. Stoga $y\le e^H z\le\YY<R\nu$, što isključuje prvi doseg. Množenje s $e^{-3H}$ daje desno, nakon poništenja, najviše $z^2z'$. Za $\delta=\nu-\YY/R$ slijedi
+\[
+ \delta\int_0^T D(w)\,dt\le \YY^3/3.
+\]
+To vrijedi na svakom regularnom prefiksu bez poznavanja budućeg $u$. Preciznije, $e^{-3H}fy^2\le z^2z'$ te
+\[
+ \delta\int_0^T e^{-3H}D(w)\,dt
+ \le\big[z(T)^3-e^{-3H(T)}y(T)^3\big]/3 .
+\]
+Uklanjanjem težine koristimo $e^{3H(\infty)}$ samo jedanput.
+
+\sub{Povratak na cijelo polje}
+Koristimo $\|v\|_9^3\le(9/8)S^2D(v)$ po $D\ge2D_m$, toplinsku bilancu $\nu\int D(V)\le\|V_0\|_3^3/3$ te Minkowskijevu nejednakost. Tako
+\[
+ \sup_t\|u\|_3\le M=\|V_0\|_3+\YY,\qquad
+ \int\|u\|_9^3dt\le B=\frac{3S^2}{8}
+ \left(\frac{\|V_0\|_3}{\nu^{1/3}}+\frac{\YY}{\delta^{1/3}}\right)^3 .
+\]
+\newpage
+\ttl{05 \quad NASTAVAK I PRIMJER}{Rad stvarnog tlaka kroz sve povratke}
+Za $D_T=\int_0^T D(u)\,dt$, $\kappa=PM\sqrt{B/2}$, iz $\Dp\le D/2$ i procjene na str. 3 neposredno slijedi
+\[
+ \int_0^T |J_3(u)|\,dt\le\kappa\sqrt{D_T},\quad
+ \nu D_T\le L_3(u_0)+\kappa\sqrt{D_T},\quad
+ \sqrt{D_T}\le\frac{\kappa+\sqrt{\kappa^2+4\nu L_3(u_0)}}{2\nu}.
+\]
+Dakle $\int |J_3|$ je konačan, a za $0<\theta<1$ vrijedi $\sup_T\int_0^T(J_3-\theta\nu D)\le\kappa^2/(4\theta\nu)$. Apsolutna vrijednost uzeta je poslije prostornog integriranja.
+
+\sub{Zašto se rješenje nastavlja}
+Neka su $X=\sq{\nabla u}$ i $Y=\sq{\Delta u}$. U enstrofijskoj jednadžbi koristimo $\|\nabla u\|_{18/7}\le S^{1/3} X^{1/3}Y^{1/6}$ i dobivamo
+\[
+ \tfrac12X'+\nu Y\le S^{1/3}\|u\|_9 X^{1/3}Y^{2/3}
+ \le\tfrac\nu2Y+\tfrac{16S}{27\nu^2}\|u\|_9^3 X .
+\]
+Integrirajući faktor daje $X(T)+\nu\int_0^T Y\,dt\le\ZZ=X(0)e^{32SB/(27\nu^2)}$. Uz energiju je $H^1$ norma omeđena. Lokalna teorija na $\RR^3$ isključuje konačno maksimalno vrijeme. Zaključak ne traži monotonost enstrofije.
+
+\sub{Neograničena norma uz fiksni polumjer poremećaja}
+Za $A=\eta\nu$, $L\ge1$, $a=1+4\nu t$, $b_0=1+4\nu t/L^2$, postavimo
+\[
+ F=Aa^{-2}b_0^{-1/2}\exp[-(x^2+y^2)/a-z^2/(L^2b_0)],\qquad V=F(-y,x,0).
+\]
+Ovo je toplinsko polje. Za $q=aF^2/4$ vrijedi $c(V)=\nabla q-e_3\partial_zq$. Izravno je $\|\partial_z q\|_3^3=\pi A^6/(216a^8L^2 b_0^4)$. Za $\xi=(x^2+y^2)/a$, $\zeta=z^2/(L^2 b_0)$ cilindrična baza daje $\|\nabla V\|_{\op}=F\max(1,\sqrt{(1-2\xi)^2+4\xi\zeta a/(L^2b_0)})$. Zbog $a\le L^2b_0$ izraz iza $F$ ne prelazi $e^{\xi+\zeta}$. Tako $\int\|\nabla V\|_{\infty,\op}\le\eta/4$ i za $\|w_0\|_3\le\varepsilon\nu$
+\[
+ \YY/\nu\le e^{(1+2C_Q)\eta/4}
+ \left(\varepsilon+(1+C_Q)\pi^{1/3}\eta^2/(40L^{2/3})\right).
+\]
+Za $\eta=1$, $\varepsilon=0{,}4$, $L\ge4\,000\,000$ ovo je ispod $3{,}99762$. Svaki takav $u_0$ ima $\|u_0\|_3/\nu\ge(\pi^2L/36)^{1/3}-0{,}4>102{,}72225$. Donja ograda raste bez granice.
+
+\note{Rast početne norme u ovoj obitelji dolazi od povećanja duljine. Izotropna Navier–Stokesova dilatacija sama čuva $L^3$ normu. Poremećaj smije narušiti simetriju jezgre i ovisiti o svim koordinatama.}
+\newpage
+\ttl{06 \quad JEDAN TLAK}{Zajednički Gram, jojo i materijalni trzaj}
+Za fiksni $T$ neka je $K=U(T,t)$ pasivni transport s difuzijom po stvarnom $u$ i $a=Ku$. Za $E_0=\sq{u_0}/2$ imamo $\nu\int X\le E_0$. Fourierov Cauchy s težinom $|k|^2(\lambda^2+|k|^2)$ daje $\|u\|_\infty^2\le(\lambda^2 X+Y)/(4\pi\lambda)$. Optimizacija i str. 5 daju
+\[
+ \int\|u\|_\infty^2dt\le U=\frac{\sqrt{E_0\ZZ}}{2\pi\nu},\qquad
+ \sq b\le\|u\|_\infty^2X,\qquad \int\sq b\,dt\le U\ZZ.
+\]
+Za $\beta=149/25$, $d=269/300$ koristimo izvornu težinu
+\[
+ \FF=(\|u\|_4^4-\|a\|_4^4)/4+2(\beta-d)\nu^2 X\ge2(\beta-d)\nu^2 X
+\]
+po kontrakciji $K$. Za $m_i=-\int\ip b{A_i}$ i $G_{ij}=\int(\FF/\nu)\ip{A_i}{A_j}$, na $[0,T]$, projekcija $-\sqrt{\nu/\FF}\,b$ na raspon $\sqrt{\FF/\nu}\,A_i$ daje
+\[
+ \boxed{m^\top G^\dagger m\le\int_0^T\nu\sq b/\FF\,dt
+ \le U/[2(\beta-d)\nu].}
+\]
+Vrijedi za konačan ponderirani kvadrat sondi, uključujući linearne ovisnosti. Na nulpolju doprinos je nula. Odvojene projekcije iste sile ne zbrajamo.
+
+\sub{Što se doista integrira u vremenu}
+Pišimo $\LL=D_t-\nu\Delta$, $W=\sq{\nabla\Delta u}$. Integracijom po dijelovima $\|\nabla u\|_4^2\le3\|u\|_\infty\sqrt Y$, pa $\|\nabla c(u)\|_2\le4\|u\|_\infty\sqrt Y$. Test s $\Delta^2u$ daje $Y'+\nu W\le16\nu^{-1}\|u\|_\infty^2 Y$. Stoga $\sup Y+\int W<\infty$. Slijedi $\sup(\|u\|_\infty+\|\nabla u\|_3)<\infty$ i $\nabla u_t\in L^2_{t,x}$. Iz $b=-Qc$ dobivamo
+\[
+\begin{aligned}
+ \|b_t\|_2&\le(\|u\|_\infty+S\|\nabla u\|_3)\|\nabla u_t\|_2,\\
+ \|\Delta b\|_2&\le(\|u\|_\infty+3S\|\nabla u\|_3)\sqrt W .
+\end{aligned}
+\]
+Kako je $\nabla b\in L^2_{t,x}$, vrijedi $\LL b\in L^2_{t,x}$. Za $A=D_tu$ je $\LL b=-D_t A+2\nu\Delta A-\nu[\Delta,u\cdot\nabla]u-\nu^2\Delta^2u$. Ograda se odnosi na cijelu tu kombinaciju.
+Za $C=\int\Psi(a)$, $g=Kb$, $h=K\LL b$ vrijedi
+\[
+ C'=-\ip{\nabla\Psi(a)}g,\qquad C''=\int D^2\Psi(a)[g,g]-\ip{\nabla\Psi(a)}h .
+\]
+
+Za (13) koristimo $(Kf)'=K\LL f$ s promjenjivim donjim vremenom. Posebno je $a'=-g$, $a''=-h$. Kod $\Psi(v)=|v|^3/3$ iz kontrakcije i Cauchyja slijedi
+\[
+ \int_0^T |C_3'|\le SM\sqrt{E_0U\ZZ/\nu},\qquad
+ \int_0^T|J_3-C_3'|\le\kappa\sqrt{D_T}+SM\sqrt{E_0U\ZZ/\nu}.
+\]
+Time su ograničeni i središnji i relativni rad, uz isti tlak kroz sve povratke. Za $\Psi=|a|^p/p$, $C>0$ i $\lambda=-C'/(pC)$ potvrđujem i radijalni rastav
+\[
+ (C^{1/p})''=\frac{C^{1/p-1}}p\left(\int D^2\Psi(a)[g-\lambda a,g-\lambda a]-\ip{\nabla\Psi(a)}h\right).
+\]
+Prvi član je nenegativan. Sam ne prisiljava obrat. Kad je $C=0$, ostajemo pri nedijeljenim identitetima.
+\newpage
+\ttl{07 \quad DOPUNA IZVORNOG DOKAZA}{I promjena Gramove matrice ima ogradu}
+Za $|D^j\Psi(v)|\le C|v|^{p-j}$, $j=1,2$, $p\ge3$, $\Psi(0)=0$ iz $\int\|u\|_4^4dt\le S^2M^2E_0/\nu$ i kontrakcije slijedi $\int\sq{\nabla\Psi(a)}dt<\infty$ jednoliko po $T$. Uz str. 6 i Cauchy imamo $\int_0^T(|C'|+|C''|)\,dt\le C_0$. Za $C'$ svaki zaseban prijelaz od $+\gamma$ do $-\gamma$, $\gamma>0$, košta barem $2\gamma$ varijacije. Broj obrata amplitude koja teži nuli može biti beskonačan.
+
+\sub{Promjena sondi za fiksni terminal}
+Za fiksne nenormirane sonde $A_i=QK^*q_i(a)$ i $Q(q_i(u)-K^*q_i(a))$, $q_i=\nabla\Psi_i$, tražimo još $|D^2 q_i(v)|\le C_i |v|^{p_i-3}$ u slabom smislu. To uključuje $q_3(v)=|v|v$ i korištene polinome. Za pasivno polje $z$ u smjeru rješavanja bilo kojeg od $K,K^*$, uz odgovarajući predznak drifta, vrijedi
+\[
+ (\sq{\Delta z})'+\nu\sq{\nabla\Delta z}
+ \le\nu^{-1}(\|u\|_\infty+S\|\nabla u\|_3)^2\sq{\Delta z}.
+\]
+Slijedi iz $\|\nabla(u\cdot\nabla z)\|_2\le(\|u\|_\infty+S\|\nabla u\|_3)\|\Delta z\|_2$. Koeficijent je integrabilan jer $\|\nabla u\|_3^2\le S\sqrt{XY}$. Oba propagatora jednoliko su omeđena u $\dot H^2$, kao i u $\dot H^1$ po analognoj procjeni s jednim izvodom. Lančano pravilo i $\|\nabla a\|_4^2\le3\|a\|_\infty\|\Delta a\|_2$ daju
+$\|\Delta q_i(a)\|_2\lesssim\|a\|_\infty^{p_i-2}\sqrt{Y(t)}$.
+
+Za $f=q_i(a)$ i $L^*=u\cdot\nabla+\nu\Delta$ imamo $(K^*f)'=-L^*K^* f+K^*f'$. Laplaceov dio je u $L^2_{t,x}$ po prethodnoj ocjeni, transport po $U$ i uniformnoj $\dot H^1$ ogradi, a $f'$ po $a'=-Kb$. Za $q_i(u)$ koristimo $u_t\in L^2_{t,x}$. Tako su $A_i'$ u $L^2_{t,x}$ jednoliko po $T$. Isto vrijedi u vremenu za $\FF'$ jer $|X'|\le2\sqrt Y\|u_t\|_2$ i oba kvartična izvoda imaju omeđene prostorne faktore.
+
+\sub{Posljedica za (15) izvornika}
+Za $g_{ij}=(\FF/\nu)\ip{A_i}{A_j}$, $j_i=-\ip b{A_i}$ dobivamo $g',j'\in L^2_t$ uz jednolike ograde. Uz $g_\epsilon=g+\epsilon I$, $\alpha_\epsilon=g_\epsilon^{-1}j$, slijedi $\|\alpha_\epsilon\|\le\sqrt{\nu/\FF}\|b\|_2/(2\sqrt\epsilon)$ po singularnim vrijednostima. Stoga $\alpha_\epsilon'=g_\epsilon^{-1}(j'-g'\alpha_\epsilon)$ daje $\int|\alpha_\epsilon'|^2\le C(\epsilon^{-2}+\epsilon^{-3})$. To dokazuje vremensku pretpostavku za te sonde. Član regularizacije pri promjeni ranga ostaje zaseban.
+
+\sub{Provjera točnog rastava (14) i (15)}
+Stavimo $I_E=\max_{\lambda\in E}\int(2\lambda^\top j-\lambda^\top g\lambda)$ za konačni prostor vremenskih koeficijenata, $I_{\rm loc}=\int j^\top g^\dagger j$. Kako $j\in\operatorname{ran}g$, razlika je točno minimalni integral $g$-kvadrata pogreške prema $g^\dagger j$. Odsijecanje tog vektora i gustoća polinoma u $L^2(\operatorname{tr}g\,dt)$ dokazuju konvergenciju i pri promjeni ranga.
+Za konstante po dijelovima duljine do $h$ i $0<\epsilon\le1$,
+\[
+ 0\le I_{\rm loc}-I_{E_h}
+ \le\int j^\top(g^\dagger-g_\epsilon^{-1})j\,dt+C h^2(\epsilon^{-2}+\epsilon^{-3}).
+\]
+Prvi se član dobiva zamjenom $g$ s $g_\epsilon$ u maksimumu. Drugi slijedi primjenom Poincaréove nejednakosti na srednjake $\alpha_\epsilon$. Prvi član teži nuli za fiksni $T$ po dominaciji s $\nu\sq b/\FF$. Nema zaključka o uniformnoj stopi za sve terminale.
+\newpage
+\ttl{08 \quad NASTAVAK NA MAINU}{Provjera toplinskog stresa i velikog preklopa}
+U \href{\repo/commit/\heat}{ebdecd8b} (G1) koristi drugu procjenu. Pišimo $v=e^{\nu t\Delta}u_0$, $w=u-v$, $L=\|w\|_3^3/3$. Efektivni stres $T$ treba zadovoljiti $\Pi\operatorname{div}T=\Pi c(v)$. Za rekonstrukciju kanonskog tlaka s $T$ treba jača jednakost $\operatorname{div}T=c(v)$ ili vraćanje gradijentne razlike.
+
+\sub{Ponovni račun (G1)}
+Za $H_p=\cot(\pi/(2p))$, $p=9/4$, $P_R=4H_p^2$, $P_0=P_R(2p+1)^{-1/p}$ i $\eta=1/(3P_0 S)$, vlastiti rad pri $\|w\|_3\le\eta\nu$ iznosi najviše $\nu D(w)/4$. Za miješani transport premjestimo derivaciju na $|w|w$. Hölder s $9,18/7,2$, $\||w|^{3/2}\|_{18/7}\le\|w\|_3 s_3^{1/3}D_m^{1/6}$ i rotacijska ocjena za tlak daju preostalu gornju ogradu
+\[
+ [a_m\|v\|_9\|w\|_3+b_m\|T\|_{9/4}]D(w)^{2/3},
+\quad(a_m,b_m)=s_3^{1/3}(2+2P_R,2+P_R).
+\]
+Young dvaput s $\nu D/4$ daje $L'+\nu D/4\le F_v L+F_T$, gdje
+\[
+ F_v=\frac{64a_m^3}{9\nu^2}\|v\|_9^3,\quad
+ F_T=\frac{64b_m^3}{27\nu^2}\|T\|_{9/4}^3.
+\]
+Prema tome $(L(0)+\int F_T)\exp(\int F_v)<(\eta\nu)^3/3$ dovoljan je uvjet. U (G1) je $L(0)=0$. Za dodatni poremećaj treba zadržati $L(0)$. Ponovno slijede konačni $M,B$ i cijeli račun na str. 5–7.
+
+\sub{Provjera (G2)–(G4)}
+Za $z=\varepsilon x_1$, $F=\operatorname{div}_y\Psi$, $G=-\partial_z\Psi$, $v=a(F_t,\varepsilon G_t)$, član $T_{11}$ zamjenjujemo nulom i \textbf{pribrajamo} $a^2\varepsilon\nabla_y\Delta_y^{-1}\partial_z(F_t^2)$ izvornom $T_{1,\perp}$. Tako ostaje točno ista divergencija. Jezgra $y/(2\pi |y|^2)$ je lokalno u $L^1$, a izvan jediničnog kruga u $L^{9/4}$. Produkt dva poprečna toplinska $L^2$ faktora opada barem kao $(1+\nu t)^{-1}$. Slijedi
+\[
+ \|v\|_{L^3_tL^9_x}\lesssim\nu^{-1/3}a\varepsilon^{-1/9},\quad
+ \|T\|_{L^3_tL^{9/4}_x}\lesssim\nu^{-1/3}a^2\varepsilon^{5/9}.
+\]
+Za $a=\nu A\varepsilon^\alpha$, fiksni $A>0$, $1/9\le\alpha<1/3$, prolazi (G1). U tlaku miješane članove plaćaju $\|w\|_{L^\infty L^3}$ i $\|v\|_{L^3L^9}$. Dobiva se (G4) reda $\nu^{5/3}\varepsilon^{2\alpha+5/9}$ za fiksni $A$. Za logaritamski rast $A$ treba posebno pratiti ovisnost konstanti o $A$. Opći kriterij preko tlaka slijedi iz $|J_3|\le s_3^{1/3}\|p\|_{9/4}D_m^{2/3}$ i Youngove nejednakosti uz $\nu D_m/2$.
+
+\sub{Brojčani rub u Gaussovu primjeru}
+Za $\nu=1$, $\varepsilon=10^{-18}$, $a=\varepsilon^{1/4}$, $\Psi=(e^{-z^2-|y|^2},0)$ vrijedi $\|F\|_3^3=8\pi/27$ pa početna norma prelazi 30. Za $B_0=1+4t$, $\phi=B_0^{-1}e^{-|y|^2/B_0}$, $f=\partial_{y_2}\phi$ imamo $\|f\|_\infty\le B_0^{-3/2}$ i $\|f\|_1=2\sqrt\pi B_0^{-1/2}$. Interpolacija daje $\|f^2\|_{9/4}\le2B_0^{-23/9}$, $\|f^2\|_1\le4B_0^{-2}$. S faktorom do 4 iz sporog smjera inverzna divergencija daje najviše $24B_0^{-2}$ prije skaliranja. S preostalim produktima prolaze grube konstante 6 i 32 iz rada. Tada $\int F_v<0{,}332$, $\int F_T<10^{-47}$ i (G1) ima strogu marginu.
+\newpage
+\ttl{09 \quad DVIJE DOPUNE}{Fourierova ovojnica i kritični jojo moment}
+\sub{Gdje treba odrediti srednju vrijednost}
+U (G5) je $u_0=a\,\operatorname{curl}[\chi(\varepsilon x)A(x)]$, $\operatorname{curl}A=V$ uz srednjak $V$ jednak nuli. Za argument s fiksnim Fourierovim prstenom treba odabrati \textbf{srednjak potencijala $A$ jednak nuli}. Opći potencijal $A+\bar A$ s konstantnim dodatkom daje novi član $a\varepsilon\nabla\chi(\varepsilon x)\times\bar A$ s potporom uz nulu. Sama činjenica da je $V$ bez srednjaka to ne uklanja.
+
+I za takav dodatak rezultat o regularnosti ostaje valjan. Njegov toplinski razvoj $v_\ell$ izravnim skaliranjem Schwartzova profila i toplinskim padom zadovoljava
+\[
+ \|v_\ell\|_{L^3 L^9}\lesssim a\nu^{-1/3},\qquad
+ \|v_\ell\|_{L^6 L^{9/2}}\lesssim a\nu^{-1/6}.
+\]
+Za prstenasti dio su desno dodatni faktori $\varepsilon^{-1/3}$ i $\varepsilon^{-2/3}$. Budući da $\|v\otimes v\|_{L^3L^{9/4}}=\|v\|_{L^6L^{9/2}}^2$, ovo pokriva i miješane članove. U (G1) ostaju redovi $A_0^3\varepsilon^{3\alpha-1}$ i $A_0^6\varepsilon^{6\alpha-4}$ za $a=\nu A_0\varepsilon^\alpha$ nakon normalizacije. Prolazi $2/3<\alpha<1$ i granični $\alpha=2/3$ za dovoljno mali $A_0$.
+
+\sub{Zašto se (J8) proteže do $p=3$}
+Na fiksnom vremenskom prozoru pišimo $(d_s,\sigma)=(1,\varepsilon)$ za (G2) i $(3,1)$ za (G5). Duhamel za razliku sadrži projiciranu divergenciju ukupnog stresa. Jezgra $e^{\nu t\Delta}\Pi\operatorname{div}$ ima $L^1$ normu $\lesssim(\nu t)^{-1/2}$ iz gradijenta toplinske jezgre i integrala treće derivacije. Na fiksnom prozoru to zatvara (J6) za mali $a$, prvo u $W^{k,\infty}$ pa u $W^{k,p}$.
+
+Za svaki fiksni $3\le p<\infty$ primijenimo $L^p$ omeđenost $Q$ na \textbf{derivacije} istog ukupnog stresa. Za $b_t$ upotrijebimo $w_t$ iz jednadžbe razlike, a za $\Delta b$ još dva prostorna izvoda. Iz glatkih profila i (J6) dobivamo $\|Kb\|_p+\|K\LL b\|_p\lesssim_T a^2\sigma\varepsilon^{-d_s/p}$. Uz $\|Ku\|_p\asymp_T a\varepsilon^{-d_s/p}$ iz toplinskog donjeg profila, Hölder u (13) izvornika daje
+\[
+ \frac{|C_p'|+|C_p''|}{C_p}
+ \lesssim_p\frac{\|Kb\|_p+\|K\LL b\|_p}{\|Ku\|_p}
+ +\frac{\|Kb\|_p^2}{\|Ku\|_p^2}\lesssim_T a\sigma .
+\]
+Za $p=3$ u Hessianovu članu dovoljna su tri $L^3$ faktora. Konstanta ovisi o fiksnom terminalu. Ovaj korak ne daje uniformnu prognozu za rastuće terminale.
+
+\sub{Ograničenje zaključka o tlaku}
+Za (J7) u $L^\infty$ treba koristiti $Q\operatorname{div}$ na glatkom stresu. U prikazu toplinskom jezgrom za $0<r<1$ premještamo dvije derivacije na stres, a za $r\ge1$ ostavljamo tri na jezgri. Integrali $r^{-1/2}$ blizu nule i $r^{-3/2}$ kod beskonačnosti su konačni. Sama projekcija $Q$ ovim računom ne dobiva opću $L^\infty$ ogradu.
+\newpage
+\ttl{10 \quad EGZAKTNA 3D KONTROLA}{Geometrijski prijelaz je jedinstven}
+U periodičkoj kontroli nastavka koristim $\psi_2=\cos z\cos y_2\cos y_3$ i $\psi_3=\cos(z+y_2)\cos y_3$, $k=(\varepsilon n_1,n_2,n_3)$, početno polje iz (G2) i prostorni srednjak. Svi početni modovi imaju $|k|^2=\varepsilon^2+2$. Zbog parnosti frekvencija u prvoj koordinati $J_4(0)=0$. Viskozna derivacija tog homogenog rada proporcionalna je $J_4(0)$ pa je nula.
+
+\sub{Egzaktna konvolucija bez rezanja međumodova}
+Uzmimo jediničnu amplitudu i $\hat u_n=i v_n$. Stavimo $C(v,w)_n=\sum_{p+q=n}(v_p\cdot k_q)w_q$. Tada su stvarni koeficijenti uz $i$ za $b$, neviskozni $u_t$ i pripadni $b_t$ redom $QC(v,v)$, $w=\Pi C(v,v)$ i $Q[C(w,v)+C(v,w)]$. Diferenciramo $-\ip{|u|^2u}b$ u svim faktorima i uzmemo nulti mod. Za $s=\varepsilon^2>0$ dobivamo
+\[
+ \boxed{\frac{J_4'(0)}{a^6}=\frac{-s\,P(s)}{512(s+1)^2(s+2)(s+10)(9s+2)}}
+\]
+\[
+ P(s)=135s^7+1560s^6+1983s^5+383s^4+6401s^3+11410s^2+556s-120.
+\]
+Budući da je $P(0)<0$ i $P'(s)>0$ za $s>0$, postoji točno jedan pozitivni korijen. Racionalnom provjerom krajnjih točaka dobivamo
+\[
+ 0{,}28227404385402<\varepsilon_*<0{,}28227404385404.
+\]
+Ispod njega je $J_4'(0)>0$, iznad njega $J_4'(0)<0$. To određuje početni odgovor pri promjeni oblika. Vrijeme obrata na jednoj putanji zasebno je pitanje.
+
+\sub{Dvije pogreške koje se mogu izravno vidjeti}
+Za $\varepsilon=1/4$ dobivam $3499424339/44007851819008>0$. Rez $\pm2$ daje $-111525/6666846208<0$ jer izostavlja potrebne modove iz $b_t$. Rez $\pm3$ dovoljan je za ovu početnu derivaciju.
+
+Za Galerkinov račun s $b_N=-P_N Qc(u_N)$ u $p_3$ bilanci treba zadržati $\ip{|u_N|u_N}{(I-P_N)c(u_N)}$. Na $N=3$, $t=0{,}2$, $\varepsilon=1/4$, mreži $128^3$ taj je član $6{,}21\cdot10^{-9}$, a $J_3=-1{,}66\cdot10^{-7}$. Nakon njegova uključivanja apsolutni rezidual iz gradijentnog oblika $D$ iznosi $7{,}22\cdot10^{-7}$. Ekvivalentni integral $-\ip{|u_N|u_N}{\Delta u_N}$ daje $2{,}94\cdot10^{-12}$. Drugi broj provjerava bilancu u odsječku. Nije ograda pogreške prema kontinuumu.
+
+\begin{center}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}rrr@{}}
+\toprule
+Kvadratura & Rezidual iz $D_g+D_m$ & Rezidual iz $-\ip{|u|u}{\Delta u}$\\
+\midrule
+$48^3$ & $1{,}90\cdot10^{-5}$ & $4{,}28\cdot10^{-10}$\\
+$80^3$ & $3{,}54\cdot10^{-6}$ & $3{,}45\cdot10^{-11}$\\
+$128^3$ & $7{,}22\cdot10^{-7}$ & $2{,}94\cdot10^{-12}$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\newpage
+\ttl{11 \quad REPRODUKCIJA}{Što su potvrdili neovisni računi}
+Provjereni su identifikatori svih 19 datoteka objavljene podmape. Prošlo je osam provjera spremljenih računa. Ponovno pokretanje izvornog računa $K=12$, 800 koraka, 160 Simpsonovih podintervala, $161^2$ čvorova i njegove prilagođene inačice dalo je identične JSON datoteke.
+
+\sub{Druga baza i druga integracija}
+Za isti periodički 2D3C primjer s $\nu=0{,}02$, $T=1$, $u_h(0)=(\sin y,\sin x)$ i $u_3(0)=\cos x+\cos y-\cos(x+y)$ koristim realnu polubazu sinusa i kosinusa, DOP853, 48 i 72 Gaussova čvora, Čebiševljeve polinome i svojstvene vrijednosti Grama. U početnom presjeku dobivam $99{,}63153\,\%$ uz rang 48.
+\begin{center}
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Obuhvat kroz interval & Izvorni račun & Neovisno, 72 čvora\\
+\midrule
+Bez težine, stalni & 63,59700\,\% & 63,59700\,\%\\
+Bez težine, stupanj do 4 & 96,36637\,\% & 96,36639\,\%\\
+Ponderirani, stalni & 36,51073\,\% & 36,51087\,\%\\
+Ponderirani, stupanj do 4 & 86,00359\,\% & 86,00391\,\%\\
+Ponderirani, $(\nu/\FF)$ puta polinomi & 90,02291\,\% & 90,02311\,\%\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Dobivam $\Delta L_3=-0{,}09149237$, $\int J_3=0{,}06389206$ i $\Delta C_3=+0{,}06495866$. Uz $T=2$ i $u_3(0)=3\cos x$, na $t=1{,}5$ slijedi $(C_3',C_3'')=(0{,}03036767,-0{,}16267301)$, a na $t=1{,}75$ je $C_3'=-0{,}00772636$. Isti par predznaka u prvom presjeku i negativni prvi izvod u drugome nalazim za $p=4,6,8$.
+
+\sub{Prostorno trodimenzionalna kontrola}
+U neovisnom računu s produktima na proširenoj mreži provjerio sam četiri izduženja i rezove 2, 3 i 5. Na rezu 3 kroz 24 izvorna presjeka najveće razlike u normama $b$, $\LL b$ i $u-v$ redom su $4{,}76\cdot10^{-12}$, $2{,}11\cdot10^{-11}$ i $6{,}30\cdot10^{-11}$ ili manje. Ovdje su i materijalni produkti projicirani na isti rez kao u izvornom testu.
+
+\sub{Izvori i doseg provjere}
+{\small
+\href{\repo/blob/\base/\folder/p3_large_data_gram/p3.tex}{Izvorni prag i jednadžbe (1)–(16)} \enspace · \enspace
+\href{\repo/blob/\heat/\folder/MIDDLE_CORE_HEAT_REFERENCE_OVERLAP_PRESSURE_AND_JERK.md}{Nastavak (G1)–(J8)}\\
+\href{https://math.jhu.edu/~js/Math646/talenti.sobolev.pdf}{G. Talenti, Soboljevljeva konstanta, str. 1} \enspace · \enspace
+\href{https://grafakos.missouri.edu/preprints/pichorides.pdf}{L. Grafakos, Hilbertova transformacija, str. 1}\\
+\href{https://arxiv.org/pdf/1108.1165}{T. Tao, lokalna teorija na $\RR^3$, korolar 5.8}. Neovisnost se odnosi na novi izvod i implementaciju unutar ove provjere. Nije provedena vanjska recenzija.}
+\end{document}

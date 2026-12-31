@@ -75,7 +75,7 @@ Za \(B=1+4t\), transverse \(\phi_t=B^{-1}e^{-|y|²/B}\), \(f_t=\partial_{y_2}\ph
 
 ## 5. Još šire: proizvoljna mikroskopska 3D Fourierova geometrija
 
-Neka \(V\) bude bilo koji nenulti realni mean-zero solenoidalni konačni Fourierov trigonometrijski polinom na T³ (sve tri koordinate i proizvoljni smjerovi), \(\operatorname{curl}A=V\) njegov konačni periodički potencijal, χ nenulta realna Schwartzova ovojnica s kompaktnom Fourierovom potporom. Postavi 
+Neka \(V\) bude bilo koji nenulti realni mean-zero solenoidalni konačni Fourierov trigonometrijski polinom na T³ (sve tri koordinate i proizvoljni smjerovi), \(\operatorname{curl}A=V\) njegov konačni periodički potencijal sa srednjakom nula, χ nenulta realna Schwartzova ovojnica s kompaktnom Fourierovom potporom. Postavi 
 \[
 u_0^\varepsilon=a_\varepsilon\operatorname{curl}[\chi(\varepsilon x)A(x)]
 =a_\varepsilon[\chi(\varepsilon x)V(x)+\varepsilon\nabla\chi(\varepsilon x)\times A(x)] .
@@ -89,6 +89,8 @@ Heat semigroup s fiksnom glatkom potporom odvojenom od nule ima Lp normu \(Ce^{-
 \|v\otimes v\|_{L³L^{9/4}}\lesssim\nu^{-1/3}a_\varepsilon²\varepsilon^{-4/3}.
 \]
 Biramo \(T=v\otimes v\) bez dodatnog poništenja. Za \(a_\varepsilon=\nu A\varepsilon^\alpha,\ 2/3<\alpha<1\), \(\mathfrak A\lesssim A³\varepsilon^{3\alpha-1}\), \(\mathfrak B/\nu³\lesssim A^6\varepsilon^{6\alpha-4}\to0\). Na granici α=2/3 dovoljno mali fiksni A također prolazi. Puna zajednička dinamika globalna, \(\|u_0^\varepsilon\|_3/\nu\asymp A\varepsilon^{\alpha-1}\to∞\). Ovo je dokaz za **bilo koji fiksni konačni mikro-uzorak**, ne samo skoro paralelne strukture, dok širina ovojnice i amplitudni odnos zadovolje certifikat. Ne tvrdi se da proizvoljan nerazrijeđeni veliki uzorak automatski zadovoljava G1.
+
+**Dopuna (G5).** Srednjak nula potencijala potreban je za tvrdnju o fiksnom prstenu. Dodavanje konstante $\bar A$ prije lokalizacije stvara niski član $a_\varepsilon\varepsilon\nabla\chi(\varepsilon x)\times\bar A$. Njegov toplinski razvoj skaliranjem ima norme $O(a_\varepsilon\nu^{-1/3})$ u $L^3_tL^9_x$ i $O(a_\varepsilon\nu^{-1/6})$ u $L^6_tL^{9/2}_x$. Trokutna nejednakost za cijeli $v$ prije kvadriranja druge norme zadržava sve miješane članove. Stoga isti rezultat za regularnost vrijedi i za taj izbor. [Neovisni CORE audit](MIDDLE_CORE_P3_GRAM_JERK_INDEPENDENT_AUDIT.md) daje detalje na str. 9.
 
 ## 6. Egzaktne finite-window ograde jojo/trzaja u obje klase
 
@@ -126,6 +128,8 @@ Za fiksni terminal T, \(\mathbf a(t)=K^u(T,t)u(t)\). Iz (J6) i \(v_t-\nuΔv=0\),
 \]
 Relativni pressure-driven jojo signal i zakrivljenost su dakle mali na fiksnom prozoru i za proizvoljno veliku ukupnu početnu L³ normu. Nije zabranjen obrat (znak može biti bilo koji). Pokriva p≥4 u ovoj izvedbi, p3 zasebno traži L1/pressure L2 kontrolu ili prethodni signed L3 budget.
 
+**Dopuna (J8) za kritični moment.** Uz iste fiksne prozore, u (J6) uzmemo $p=3$ i dovoljno prostornih izvoda. Primjenom $Q$ u $L^3$ na derivacije stresa, s $w_t$ iz jednadžbe razlike, dobivamo $\|Kb\|_3+\|K\mathscr L b\|_3\lesssim_T a^2\sigma\varepsilon^{-d_s/3}$. Za Hessianov član vrijedi $\int |D^2\Psi_3(\mathbf a)[Kb,Kb]|\le2\|\mathbf a\|_3\|Kb\|_3^2$. Drugi je član omeđen s $\|\mathbf a\|_3^2\|K\mathscr L b\|_3$. Nakon dijeljenja donjom ogradom za $C_3$ dobivamo (J8) i za $p=3$. Konstante mogu ovisiti o terminalu.
+
 Mogući certifikat predikcije: koristi reference \(K^v\), \(b[v]\), \(\mathscr L_v b[v]\) za *procjenu* stvarnog C′,C″ preko (J3), ne kao točni C′ referentnog toplinskog polja (v nije NS). Razlika pasivnih propagatora iz Duhamel \((K^u-K^v)f=-\int K^u(w\cdot\nabla K^v f)\), (J6)-(J7) i Lipschitz q daju na fiksnom T pogrešku prvog/drugog pressure signala reda \(a^{p+2}\sigma\varepsilon^{-d_s}\) (relativno \(O(a²\sigma)\), p≥4; konačni constants iz stvarnih smooth bounds). Ako dva verificirana referentna signed signala s marginom većom od te ograde imaju suprotni znak, to omeđuje stvarni obrat. Nije izvedena svaka konkretna intervalna margin za R³. Time korisnikova "vremenska prognoza iz dinamike" ima legalni matematički put bez pretpostavljanja budućeg predznaka.
 
 ## 7. NEMESIS: puni 3D periodic finite test elongacije i egzaktni geometrijski obrat
@@ -149,6 +153,8 @@ N3 energy residual <4e−16, divergence <9e−17; konačni outer tail najviše 2
 N3 početni rezultati se poklapaju do rounding; N2 za ε=.25 daje **krivi** početni J4′ predznak zbog izgubljenog pressure source moda, sačuvan FAIL. Finite kasni J4 na tim kontrolama malen i znak spatial REFINE. Nije dokaz o \(u_{tt}\) znaku.
 
 Budući da je točan racionalni \(J_4'(0)/a^6\) kontinuitetan u ε>0, bisekcija s egzaktnim predznacima daje najmanje jedan **geometrijski** zero u \([295985/1048576,\ 295986/1048576]\) = [0.2822732925,0.2822742462]. Na rubovima signed vrijednosti +2.4828e−9 i −6.6873e−10 iz egzaktnog rationals (ne rounding odlučivanje). Ovo je potvrđeni početni signal prijelaza s promjenom oblika, ne univerzalno vrijeme obrata niti jedinstvenost svih korijena.
+
+[Neovisni CORE audit](MIDDLE_CORE_P3_GRAM_JERK_INDEPENDENT_AUDIT.md) daje strožu ogradu $0.28227404385402<\varepsilon_*<0.28227404385404$ i dokazuje jedinstvenost pozitivnog geometrijskog prijelaza egzaktnim polinomom. To je zasebna tvrdnja od vremenskog obrata.
 
 ## 8. Status i prioritet
 

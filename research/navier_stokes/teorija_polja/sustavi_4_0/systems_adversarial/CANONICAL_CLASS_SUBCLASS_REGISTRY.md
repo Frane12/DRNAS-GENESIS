@@ -340,3 +340,10 @@ Sljedeći prioritet: iz pune dinamike dokazati univerzalnu ogradu za što veće 
 ### CORE-GRAM-SPECTRUM-v1 — male svojstvene vrijednosti i vremenski odgovor
 
 [Neovisni audit spektar.pdf, jači unutarnji izvod i p3 closure](MIDDLE_CORE_PRESSURE_GRAM_SPECTRAL_TAIL_ANALYTIC_FRAME.md). **DOKAZANO** za svaki fiksni regularni [0,T] i konačnu polinomsku familia sondi: actual small-eigenvalue action P(x)≤C_T/log(1/x), uključuje oba tangentna temporalna kraja, pad ranga i sve višestruke eigenspaceove. Log regularization/time-cell loss, g′,j′∈L². Na kompaktnom unutarnjem intervalu: potential rate iz finite zero orders; analitički response frame koji uklanja izolirane redove nule daje vremenski adaptivni action-loss ≤ℓ²Σ∫|h′|²/π². To NIJE isti fixed-coefficient I_ℓ niti uniformna terminalna ograda. Obje nepolinomske |v|v p3 sonde uhvaćene u closure kumulativno proširene polinomske familije (ne nužno 49), bez tvrdnje uniformne kondicije. **NUMERIC:** tablice PDF-a supplied, male repove još REFINE. **OPEN:** uniformni C_T, frame derivative i orthogonal residual na hipotetskim rekordnim blokovima; opći signed cap A/B. ¾D₃ netaknuto.
+
+### PRIORITET · Neovisna provjera p3, Grama i trzaja (CORE-P3-GRAM-AUDIT-v1)
+
+[Neovisni CORE audit](MIDDLE_CORE_P3_GRAM_JERK_INDEPENDENT_AUDIT.md) · [PDF](p3_gram_core_audit/DRNAS_CORE_p3_Gram_trzaj.pdf) · [Reprodukcija](p3_gram_core_audit/README.md)
+
+* **DOKAZANO za definiranu klasu.** Uz $\lambda=279/500$ dovoljan je uvjet $\mathcal Y\le4.99225\nu$. Izvorni $5/9$ daje $R_*=4.9921998199\ldots$. U (G5) odabran je potencijal bez srednjaka i zasebno je plaćen dodatni niski pojas za opći potencijal. Potvrđeni su apsolutni p3 rad, zajednički Gram, kontrola $g',j'$ za fiksne nenormirane sonde i proširenje (J8) na $p=3$ na fiksnim prozorima.
+* **EGZAKTNO** za navedeni periodički podatak postoji jedan pozitivan geometrijski prijelaz u $J_4'(0)$. **NUMERIČKI** ponovljeni su vremenski Gram i 48 presjeka punog 3D testa. **OPEN** opća uniformna ograda na hipotetskim singularnim terminalima. Opća regularnost ostaje otvorena. ¾D₃ netaknuto.
