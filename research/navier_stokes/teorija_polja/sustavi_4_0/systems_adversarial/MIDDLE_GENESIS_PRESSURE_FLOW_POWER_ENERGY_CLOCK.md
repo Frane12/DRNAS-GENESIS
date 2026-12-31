@@ -29,6 +29,17 @@ On a material partition with shared interfaces, W_p of adjoining zones is equal 
 \]
 The two local dissipative densities \(2\nu|S|²,\nu|A|²\) are not identical pointwise; their integrals coincide by div u=0 and integration by parts. P1 uses physical stress; next section uses gradient ledger. No pressure creates net energy in this closed unforced system even if it supplies one region at another's expense.
 
+
+### The exact p3 circuit from all speed zones (bridge to L7/M5)
+
+At a fixed time, for a.e. speed level λ>0, take Ω_λ={|u|>λ}, outward normal n_λ=−∇|u|/|∇|u||. This is generally **not a material zone**; only its instantaneous pressure flux is used. Define Q_λ,p_in,λ,p_out,λ by P3 on the entire speed surface (including all disconnected components). Coarea and incompressibility give the exact representation
+\[
+ J_3(t)=\int_0^\infty Q_\lambda(t)[p_{{\rm in},\lambda}(t)-p_{{\rm out},\lambda}(t)]\,d\lambda .
+\tag{P3a}
+\]
+Indeed J3=∫p u·∇|u| and W_p on each superlevel is −∫p u·n_λ. The divergence-free net flux ∫u·n_λ=0 does **not** make its pressure-weighted power zero unless the pressure-weighted in/out means agree. The saturated high test from L1 equals exactly \(\int_M^\infty Q_\lambda(p_{\rm in,\lambda}-p_{\rm out,\lambda})d\lambda\), not the raw hard mask of ∇p. Thus the original p3 pressure work is literally a continuum of actual pressure-drop × flow channels across speed levels, summed signed before time integration. This connects P3 to the previous high-speed local increment target: replacing p with πℓ keeps identical Q, and averaged βℓ has the proved small contribution. Every channel is determined by the same u/p, and return flux is included. This does not impose a circuit resistance or assert a universal bound on the sign of Δp_λ.
+
+
 ## 2. Response, redistribution and material jerk are part of the same P3 power
 
 For a smooth material surface, area-vector deformation satisfies \(D_t(n\,dS)=-A^T n\,dS\) since div u=0. Therefore derivative of displacement flux at each material surface element is
