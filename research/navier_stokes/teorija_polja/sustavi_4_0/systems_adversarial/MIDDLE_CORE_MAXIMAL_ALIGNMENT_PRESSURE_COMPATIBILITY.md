@@ -29,7 +29,7 @@ D_t|\omega|= \alpha|\omega|+\nu\Delta|\omega|-\nu|\omega||\nabla\xi|^2=bc_i(2b-3
 \]
 For ν=1,b=2 the independently recomputed center quantities are:
 
-| c_i | |ω| | q | stretching | scalar diffusion | directional diffusion | net material rate | D_dir density |
+| c_i | Vorticity magnitude | q | stretching | scalar diffusion | directional diffusion | net material rate | D_dir density |
 |---:|---:|---:|---:|---:|---:|---:|---:|
 | 1/2 | 2 | +6 | +4 | −1 | −2 | +1 | 4 |
 | 2 | 8 | −24 | +16 | −4 | −8 | +4 | 64 |
