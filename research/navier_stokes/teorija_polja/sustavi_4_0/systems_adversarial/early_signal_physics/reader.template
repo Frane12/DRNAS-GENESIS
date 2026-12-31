@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="hr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DRNAS · Rani signali na stvarnim presjecima</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f5;color:#142f3b;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1080px,100%);margin:auto;padding:2.5rem 1.4rem}
+h1,h2,p{margin:0 0 .75rem}h1{line-height:1.13;font-size:clamp(1.8rem,4vw,2.9rem);letter-spacing:-.03em}
+h2{font-size:1.15rem}p,small{color:#405966}small{font-size:.87rem}.top{color:#006e62;font-size:.81rem;font-weight:750;letter-spacing:.1em;margin-bottom:.75rem}
+label{font-weight:620;font-size:.85rem}button,select{background:white;border:1px solid #aebfc2;padding:.64rem;border-radius:.4rem;font:inherit;color:#123442;max-width:100%}select{display:block;margin-top:.25rem}
+button:enabled,select,input{cursor:pointer}button:disabled{opacity:.45}input{accent-color:#007569;min-width:50px;flex:1}
+.wrap{display:flex;align-items:end;gap:.8rem;flex-wrap:wrap;margin:1.4rem 0}.slide{display:flex;gap:.6rem;align-items:center;margin:.6rem 0}.slide button{width:3rem;padding:.4rem}
+section{padding:1.25rem 1.45rem;border:1px solid #dfe6e7;border-radius:.8rem;background:white;margin:1rem 0}
+#frame{color:#006e62;font:650 1.3rem/1.5 system-ui}.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.95rem;white-space:nowrap}th,td{text-align:right;border-bottom:1px solid #e1eaeb;padding:.46rem .58rem}
+th{font-size:.82rem;color:#43616f}td:first-child,th:first-child{text-align:left;padding-left:0}td:last-child{font-weight:610}td.pos{color:#006d60}td.neg{color:#af411d}
+.detail{display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap}#chart svg{width:100%;height:auto;display:block}
+#alert{border-left:4px solid #bb4c24;padding:.45rem 1rem;margin-top:1rem;background:#fff2eb;color:#863815}#alert:empty{display:none}
+@media(max-width:640px){main{padding:1.25rem .7rem}section{padding:.8rem}table{font-size:.86rem}#chart{overflow-x:auto}#chart svg{min-width:620px}.wrap{gap:.65rem}}
+</style></head>
+<body><main>
+<div class="top">DRNAS · FIZIKA PRIJELAZA</div>
+<h1>Što se promijenilo između dvaju presjeka?</h1>
+<p>Svaki korak povezuje dva susjedna spremljena stanja. Sve brojke pripadaju odabranom zapisu. Rani Taylor pri ν = 0,02 ima samo sažetke za ključni interval i izostavljen je iz ovog preglednika punih presjeka.</p>
+<div class="wrap"><label>Zapis<select id="field"><option value="tg">Taylor–Green · ν = 0,004</option><option value="s12">Smicanje 0,12</option><option value="s24">Smicanje 0,24</option><option value="pair">Fazni par +</option><option value="phase">Fazni par −</option><option value="near">NEMESIS · near</option><option value="tuned">NEMESIS · tuned</option><option value="zones">Kasne zone · ν = 0,002</option></select></label>
+<label>Kontrola<select id="run"></select></label><label>Prikaz<select id="mode"></select></label></div>
+<section><div class="detail"><div id="frame" aria-live="polite"></div><small id="desc"></small></div>
+<div class="slide"><button id="prev" aria-label="Prethodni par">←</button><input id="pos" type="range" min="0" aria-label="Par presjeka"><button id="next" aria-label="Sljedeći par">→</button></div>
+<div id="chart"></div><small id="legend"></small><div id="alert"></div></section>
+<div id="stats"></div>
+<small>Periodička kocka 2π, prostorne sredine. L i T su jedinice duljine i vremena simulacije. Točke prikazuju isključivo spremljena vremena. Zaokruživanje prikaza može promijeniti zadnju znamenku zbroja. Izvori i kontrole u PHYSICS_FIRST_EARLY_SIGNAL_CAUSES.md i early_signal_physics/data/.</small>
+</main>
+<script>
+const archive=/*ARCHIVE*/;
+const el=id=>document.getElementById(id);
+function unpack(p){return p.data.map(row=>Object.fromEntries(p.columns.map((k,i)=>[k,row[i]])))}
+const spectra=unpack(archive.spectra),zones=unpack(archive.zones);
+let a=[],zone=false;
+function fmt(x){if(x===null||!isFinite(x))return '—';if(Math.abs(x)<1e-13)return '≈ 0';return Number(x.toPrecision(7)).toString().replace('.',',').replace('-','−')}
+const series={slope:[['Yp','Y′ Galerkin'],['Yp_NS','Y′ puna tangenta'],'T⁻⁴'], net:[['F','Proizvodnja F'],['D','Potrošnja D'],['Y','Rast Y'],'T⁻³'],relative:[['F_relative','F′/F'],['D_relative','D′/D'],'T⁻¹'],deform:[['omega_intensity','Intenzitet vrtložnosti'],['orientation_part','Smjer vrtložnosti'],['material_strain','Promjena deformacije'],'T⁻⁴'],turn:[['transverse_pressure','Poprečni tlačni član'],['Tp','Promjena poprečnog rastezanja'],'T⁻⁵'],zh:[['YH_A','Jezgra A'],['YH_B','Okolina B'],['YH','Cijeli visoki pojas'],'T⁻³'],work:[['work_A','Tlačni rad u A'],['work_B','Tlačni rad u B'],'L² T⁻³']};
+function options(id,arr){el(id).innerHTML=arr.map(([k,t])=>'<option value="'+k+'">'+t+'</option>').join('')}
+function reset(){
+ zone=el('field').value==='zones';
+ options('run',zone?[['128_minmod_2','128³ · minmod'],['128_upwind_1','128³ · upwind'],['96_minmod_2','96³ · minmod'],['160_minmod_2','160³ · minmod']]:[['n48d1','48³'],['n32d1','32³'],['n32d2','32³ · Δt/2']]);
+ options('mode',zone?[['zh','Rast po zonama'],['work','Tlačni rad']]:[['slope','Promjena rasta'],['net','Proizvodnja i potrošnja'],['relative','Relativne stope'],['deform','Sastav proizvodnje F′'],['turn','Poprečno rastezanje']]);
+ refresh();
+}
+function refresh(){
+ a=(zone?zones:spectra).filter(v=>v.run===el('run').value&&(zone||v.case===el('field').value));
+ el('pos').max=a.length-2;
+ let idx=a.findIndex((v,i)=>i+1<a.length&&(zone?v.YH_B<0&&a[i+1].YH_B>0:v.Yp>0&&a[i+1].Yp<0));
+ if(idx<0&&!zone)idx=a.findIndex((v,i)=>i+1<a.length&&v.Lp>0&&a[i+1].Lp<0);
+ el('pos').value=idx<0?Math.floor(a.length/2):idx;
+ render();
+}
+function render(){
+ let i=Number(el('pos').value),l=a[i],r=a[i+1],spec=series[el('mode').value],curves=spec.slice(0,-1),unit=spec.at(-1);
+ el('prev').disabled=i===0;el('next').disabled=i===a.length-2;
+ el('desc').textContent=(zone?'MAC · ν = 0,002':'Galerkin · ν = '+fmt(l.nu))+'  ·  '+a.length+' presjeka';
+ const time=t=>t.toLocaleString('hr-HR',{maximumFractionDigits:6});
+ el('frame').textContent='t = '+time(l.t)+' → '+time(r.t);
+ let vals=curves.flatMap(([k])=>a.map(v=>v[k])).filter(x=>x!==null);
+ let high=Math.max(0,...vals),low=Math.min(0,...vals),span=high-low||1;
+ const X=t=>125+790*(t-a[0].t)/(a.at(-1).t-a[0].t),Y=x=>191-156*(x-low)/span,colors=['#007569','#bd4a25','#275ea1'];
+ let svg='<svg viewBox="0 0 950 233" role="img" aria-label="Stvarni presjeci, označen je izabrani par"><rect x="'+(X(l.t)-4)+'" y="12" width="'+(X(r.t)-X(l.t)+8)+'" height="190" fill="#e1edef"/>';
+ const text=(x,y,t,anch='end')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anch+'" font-size="14" fill="#405966">'+t+'</text>';
+ [low,(low+high)/2,high].forEach(v=>{svg+='<path d="M118 '+Y(v)+' H925" stroke="#dfe8e8"/>'+text(112,Y(v)+5,fmt(Number(v.toPrecision(4))))});
+ svg+='<path d="M118 '+Y(0)+' H925" stroke="#9eafb8"/>';
+ [0,.25,.5,.75,1].forEach(q=>{let v=a[Math.round(q*(a.length-1))];svg+=text(X(v.t),222,time(v.t),'middle')});
+ curves.forEach(([k],j)=>a.forEach((v,h)=>{if(v[k]!==null)svg+='<circle cx="'+X(v.t)+'" cy="'+Y(v[k])+'" r="'+(h===i||h===i+1?5:3.1)+'" fill="'+colors[j]+'" opacity=".86"/>'}));
+ el('chart').innerHTML=svg+'</svg>';
+ el('legend').innerHTML=curves.map(([k,label],j)=>'<strong style="color:'+colors[j]+'">● '+label+'</strong>').join(' &nbsp; ')+' &nbsp; · &nbsp; '+unit+' &nbsp; · &nbsp; vrijeme t';
+ const mismatch=v=>Math.abs(v.Yp)>1e-9&&Math.abs(v.Yp_NS)>1e-9&&v.Yp*v.Yp_NS<0;
+ el('alert').textContent=!zone&&(mismatch(l)||mismatch(r))?'Na najmanje jednom presjeku znak Y′ ovisi o spektralnom rezu. Puna tangenta vrijedi samo u tom stanju.':'';
+ function table(title,hint,rows){
+ return '<section><h2>'+title+'</h2><p>'+hint+'</p><div class="scroll"><table><thead><tr><th>Veličina</th><th>'+time(l.t)+'</th><th>'+time(r.t)+'</th><th>Razlika</th></tr></thead><tbody>'+rows.map(([k,label])=>{
+ let diff=l[k]===null||r[k]===null?null:r[k]-l[k];
+ return '<tr><td>'+label+'</td><td>'+fmt(l[k])+'</td><td>'+fmt(r[k])+'</td><td class="'+(diff>1e-13?'pos':diff< -1e-13?'neg':'')+'">'+fmt(diff)+'</td></tr>'}).join('')+'</tbody></table></div></section>';
+ }
+ el('stats').innerHTML=zone?
+ table('Rast visokog pojasa u okolini B','Izvori obuhvaćaju puni projicirani doprinos. Četiri člana daju Y u B, svi u T⁻³.',[['C_AB','Iz jezgre A'],['C_BB','Iz okoline B'],['V_B','Viskozni član'],['M_B','Gibanje oznake'],['YH_B','Ukupno u B'],['YH_A','Ukupno u A'],['YH','Cijeli visoki pojas']])+
+ table('Tlačni rad i protok','Tlačni rad odnosi se na kinetičku energiju cijele zone. Ne pribraja se rastu enstrofije.',[['work_A','Rad u A · L² T⁻³'],['work_B','Rad u B · L² T⁻³'],['flux_in','Ulaz u A · T⁻¹'],['flux_out','Izlaz iz A · T⁻¹'],['p_in','Ulazni p · L² T⁻²'],['p_out','Izlazni p · L² T⁻²']]):
+ table('Prijelazi cijelog polja','Relativna stopa proizvodnje prikazana je samo za pozitivnu proizvodnju.',[['F','F · T⁻³'],['D','D · T⁻³'],['Y','Y = F − D · T⁻³'],['F_relative','F′/F · T⁻¹'],['D_relative','D′/D · T⁻¹'],['Lp','(F/D)′ · T⁻¹'],['Fp','F′ · T⁻⁴'],['Dp','D′ · T⁻⁴'],['Yp','Y′ Galerkin · T⁻⁴'],['Yp_NS','Y′ puna tangenta · T⁻⁴']])+
+ table('Fizički doprinosi','F′ = A + P − V + R. D′ = V + B + difuzija. Doprinos orijentacije već je uključen u F′.',[['ell','Skala vrtložnosti · L'],['Srms','Deformacija RMS · T⁻¹'],['squared_stretch','A · T⁻⁴'],['longitudinal_pressure','Uzdužni tlak P · T⁻⁴'],['V','Rastezanje V · T⁻⁴'],['B','Prostorna deformacija B · T⁻⁴'],['diffusion','Difuzija · T⁻⁴'],['for_Fp_cut','Rez R · T⁻⁴'],['orientation_part','Orijentacija · T⁻⁴'],['transverse_pressure','Poprečni tlak · T⁻⁵'],['KH','Tlak u G′ · L⁻² T⁻⁴']])+
+ table('Što mijenja proizvodnju?','Tri materijalna doprinosa zbrajaju se u isti F′. Svi su u T⁻⁴. Promjena smjera uključuje viskoznost i spektralni rez.',[['omega_intensity','Intenzitet vrtložnosti'],['orientation_part','Smjer vrtložnosti'],['material_strain','Promjena deformacije'],['Fp','Ukupno F′']])+
+ table('Neto rast po primateljskim pojasevima','Svi uređeni parovi donora i viskoznost svakog pojasa uključeni su jednom. Jedinica je T⁻³.',['[0, 2)','[2, 4)','[4, 8)','[8, 16)','[16, 32)'].map((b,j)=>['Y'+j,b]));
+}
+el('field').onchange=reset;el('run').onchange=refresh;el('mode').onchange=render;el('pos').oninput=render;
+el('prev').onclick=()=>{el('pos').stepDown();render()};el('next').onclick=()=>{el('pos').stepUp();render()};reset();
+</script></body></html>

@@ -87,3 +87,7 @@ Transporting H by incompressible L does no net H kinetic work, but deforms its g
 ## Research question now
 
 Follow the causal path from actual distortion to opposing/even q distribution, pressure force and pressure curvature, local acceleration and reorientation, scale deformation, and changing viscous consumption. The arrows are coupled, not one universal chronological sequence. Distinguish **precursor** (ratio or rate change) from **cause** (actual local nonlinear redistribution). Check full saved fields where available around the observed precursors; don't interpolate absent full pressure or material trajectories. No new weights, inequalities for regularity, or unsupported claim of a universal early alarm. 
+
+## Follow-up with archived fields
+
+[Uzroci ranih signala](PHYSICS_FIRST_EARLY_SIGNAL_CAUSES.md) separates the four early Taylor events, compares the material contributions to production on saved Fourier states, and checks pressure, interband transfers and moving-zone returns. The early Taylor run at ν = 0.02 lacks intermediate full fields. Its local attribution remains unverified. [Reproducible checks and data](early_signal_physics/README.md)
