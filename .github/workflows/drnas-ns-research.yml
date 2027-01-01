@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - 'research/navier_stokes/teorija_polja/ns_research/**'
+      - 'runtime/core/integration/fluid3d/**'
       - 'migration/check_ns_research.py'
       - '.github/workflows/drnas-ns-research.yml'
       - 'drnas.py'
@@ -12,7 +13,7 @@ permissions:
 jobs:
   ns-research:
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 65
     steps:
       - uses: actions/checkout@v4
         with:
@@ -27,8 +28,8 @@ jobs:
           set -euo pipefail
           mkdir ns-ci
           git rev-parse HEAD | tee ns-ci/head.txt
-          python drnas.py --ns-research autonomous --out ns-ci | tee ns-ci/new.json
-          python drnas.py --ns-research autonomous --out ns-ci | tee ns-ci/replay.json
+          python drnas.py --ns-research autonomous --seconds 1800 --out ns-ci | tee ns-ci/new.json
+          python drnas.py --ns-research autonomous --seconds 1800 --out ns-ci | tee ns-ci/replay.json
           python migration/check_ns_research.py --check ns-ci
       - name: Audit active signed G and J-plus on verified full campaign
         env:
@@ -50,7 +51,7 @@ jobs:
   pressure-visc-stress:
     name: Pressure Visc - ${{ matrix.tag }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
