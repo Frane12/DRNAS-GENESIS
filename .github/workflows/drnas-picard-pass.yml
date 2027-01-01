@@ -1,0 +1,51 @@
+name: DRNAS Picard PASS
+on:
+  push:
+    branches: [codex/picard-pass]
+    paths:
+      - 'drnas_scan/**'
+      - '.github/workflows/drnas-picard-pass.yml'
+  workflow_dispatch:
+    inputs:
+      start:
+        description: Starting denominator
+        default: '7'
+        type: string
+      radius_micro:
+        description: Required X^-1 perturbation radius in millionths
+        default: '0'
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: drnas-picard-pass-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: drnas_scan
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: drnas_scan
+          persist-credentials: false
+      - name: Check scan logic and residual table
+        run: python3 -m unittest -v
+      - name: Decrease the denominator only on strict PASS
+        env:
+          START: ${{ inputs.start || '7' }}
+          RADIUS: ${{ inputs.radius_micro || '0' }}
+        run: python3 -u scan.py --start "$START" --radius-micro "$RADIUS"
+      - name: Preserve certificates and stopping point
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: picard-pass-${{ github.run_id }}-${{ github.run_attempt }}
+          path: drnas_scan/runs/
+          if-no-files-found: warn
