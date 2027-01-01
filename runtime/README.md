@@ -1,4 +1,6 @@
-# DRNAS INTEGRATED 0.41.27
+# DRNAS INTEGRATED 0.42.0
+
+[Simultaneous Physics Engine](../research/navier_stokes/teorija_polja/ns_research/SIMULTANEOUS.md) u DRNAS NS 2.0 prati puni potpisani saldo iste putanje i JOJO događaje. Za pokretanje iz korijena upotrijebite `python3 drnas.py --ns-research simultaneous --seconds 1800 --out pokusi`.
 
 [Physics-First Discovery 2](../research/navier_stokes/teorija_polja/ns_research/PHYSICS_FIRST_DISCOVERY_2.md) u DRNAS NS 1.3 koristi module u `core/integration/fluid3d`. Uči korekciju uz egzaktni Lerayev odziv i provjerava prijenos na novim obiteljima polja.
 

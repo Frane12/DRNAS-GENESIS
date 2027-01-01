@@ -1,3 +1,10 @@
+## 0.42.0 — Simultaneous Physics Engine
+
+- CORE dijeli gradijente, tlak, Hessian i Lerayev odziv na svakom promatranom stanju. Obračun rada po osima, disjunktnim pojasevima i četiri međukoraka istog RK4 uspoređuje se sa stvarnom promjenom tenzora.
+- JOJO prati vrhove, obnove i zapise, označene čestice te promjene smjera i skale. Provjera razlikuje povrat traga i povrat u svim smjerovima. U kritičnim prozorima uključuje lokalne uređene parove, trijade, materijalni trzaj i projekciju.
+- GENESIS pretražuje uvjete isključenja obnova na dijadskim skalama. NEMESIS bira protivnika simulacijom, a NHC odvaja provjeru racionalnih identiteta od mjerenja na T³. Za prognozu su unaprijed izdvojene tri nove obitelji. Bez prolaza ostaje R₀.
+- DRNAS NS 2.0 dodaje profil simultaneous s nastavkom iz kontrolnih točaka, paralelnim kontrolama i registrom otvorenih mehanizama. Očuvani su izvori prethodnih certifikata i stari profil discovery. ¾D₃ ostaje netaknuto. Globalna regularnost svih podataka ostaje OPEN.
+
 ## 0.41.27 — Physics-First Discovery 2
 
 - CORE računa bazu R₀ iz pune periodičke 3DNS. Neovisni rastav s punim tlakom, projekcijskim ostatkom i transportom gradijenta vrtložnosti provjerava Z″. Zasebno se prate predznaci Z′ i Z″.

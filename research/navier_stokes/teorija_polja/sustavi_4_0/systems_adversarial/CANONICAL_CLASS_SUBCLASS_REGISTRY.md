@@ -457,3 +457,11 @@ Sljedeći prioritet: iz pune dinamike dokazati univerzalnu ogradu za što veće 
 [Izvod i opseg](../../ns_research/PHYSICS_FIRST_DISCOVERY_2.md) · [strojni registar](../../ns_research/replays/0.41.27/registry.json). Predikat se odnosi na unaprijed izabranu korekciju K uz R₀, točno određenu obitelj, horizont i tri usklađene Galerkinove putanje. Na kratkom panelu dobiven je **PASS** za mixed i višepojasno polje, **REFUTED** za TG, Beltrami i kosu obitelj. Na zasebnom duljem kartezijskom panelu jaki slučajevi pri dvije ν imaju **UNKNOWN** uz zahtjev **REFINE** zbog spektralnog repa. Odvojena hipoteza iz nagiba nije odabrana za primjenu na temelju testova.
 
 Točan racionalni početni primjer na T³ ima zaseban PASS. Za prijenos na ℝ³ ostaje **UNKNOWN**. Ne postoje analitičke premise za tu generalizaciju preko svih frekvencija. Ponovljena provjera starih CORE-R3-MULTIBAND-HELICAL-SAFE-v1 daje istih 19 PASS i 2 UNKNOWN. Globalna regularnost svih podataka ostaje OPEN. ¾D₃ netaknuto.
+
+### CORE-R3-JOJO-TENSOR-v1 · povrat uz fiksni frekvencijski pokrov
+
+[Izvod](../../ns_research/SIMULTANEOUS_THEOREM.md) na glatkim prefiksima neforsirane pune ℝ³ uz energetsku jednakost i proizvoljan fiksni disjunktni pokrov s konačnim drugim momentom svakog pojasa. **PROVED** za zajednički ℓ² račun nuklearnih normi vrtložnog odziva i pozitivnog dijela tenzora u svim smjerovima. **CONDITIONAL** za ℓ¹ cijenu uz ograničeno vremensko preklapanje i isključenja nizova s propisanim amplitudama, učestalošću i deplecijom. [Racionalna provjera](../../ns_research/replays/0.42.0/bounds.json) odvaja 97 uvjetnih isključenja od 47 otvorenih slučajeva. Analitičke premise zahtijevaju zaseban dokaz. [Istodobni kinetički i vrtložni račun](JOJO_OBJECTIVE_GLOBAL_FLUID.md) koristi jednu energetsku cijenu.
+
+### CORE-T3-SIMULTANEOUS-v1 · konačne dinamičke kontrole
+
+[Registar i numerička provjera](../../ns_research/replays/0.42.0/README.md). **REFUTED** za zabranu punog povrata visokog pojasa pri padu E, za zabranu usmjerenog porasta pri negativnom tragu i za zabranu neto hranjenja visokog pojasa pri padu Z, sve u navedenim Galerkinovim pokusima. **REFINE** za dva kandidata s rastućim nizom pragova. **OPEN** za ponovljeni puni povrat. Za prognozu je prošao ranije zamrznuti nagib samo u ispitanom opsegu. Globalna regularnost svih podataka ostaje OPEN. ¾D₃ netaknuto.

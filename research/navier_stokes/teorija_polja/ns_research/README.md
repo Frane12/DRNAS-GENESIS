@@ -1,4 +1,6 @@
-# DRNAS NS 1.3 iz zajedničkog pokretača
+# DRNAS NS 2.0 iz zajedničkog pokretača
+
+**CORE 0.42.0 · DRNAS NS 2.0** · [Simultaneous Physics Engine](SIMULTANEOUS.md). Naredba `python3 drnas.py --ns-research simultaneous --seconds 1800 --out pokusi` povezuje hipotezu, traženje protivnika, puni troosni saldo, JOJO događaje, prognozu i registar. Za sljedeći otvoreni mehanizam dodajte `--ns-next`. [Analitički izvod na ℝ³](SIMULTANEOUS_THEOREM.md) navodi uvjete i granice zaključka.
 
 [Physics-First Discovery 2](PHYSICS_FIRST_DISCOVERY_2.md) pokreće se s `python3 drnas.py --ns-research discovery --seconds 1800 --out pokusi`. Radi na T³ s fizičkim gradijentima, čuva zaseban skup cijelih obitelji i ispituje prognoze prvih udvostručenja. Za ovaj profil dovoljan je Python s navedenim paketima. Ostali profili uključuju prevođenje nativne jezgre i zasebne SAT provjere.
 

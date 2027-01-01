@@ -15,8 +15,8 @@ from uuid import uuid4
 HERE = Path(__file__).resolve().parent
 ENGINE = HERE / "engine"
 JOINT = HERE.parents[3] / "runtime/core/integration/fluid3d"
-CAPABILITY = dict(command="--ns-research", version="1.3", discovery="DRNAS_NS_DISCOVERY_2",
-                  simultaneous_3d="DRNAS_FLUID3D_1", profiles=["autonomous", "quick", "full", "discovery"],
+CAPABILITY = dict(command="--ns-research", version="2.0", simultaneous="DRNAS_SIMULTANEOUS_1", discovery="DRNAS_NS_DISCOVERY_2",
+                  simultaneous_3d="DRNAS_FLUID3D_1", profiles=["autonomous", "quick", "full", "discovery", "simultaneous"],
                   scope="unforced incompressible periodic T3", proof_memory=False,
                   verdict="RESEARCH_ONLY", seconds_default=900, seconds_max=3600,
                   capture=[6, 8, 10], nemesis_policy="DRNAS_NEMESIS_PHYSICS_FIRST_V1", prior="--ns-prior (ORCH25 metadata only)")
@@ -60,12 +60,12 @@ def prior_metadata(path):
                 scope="lineage_only", verified_claims=[])
 
 
-def launch(args, work, deadline):
+def launch(args, work, deadline, program=ENGINE / "stroj.py"):
     env = os.environ.copy()
     for name in ("PYTHONPATH", "PYTHONHOME", "PYTHONOPTIMIZE"):
         env.pop(name, None)
     env["PYTHONDONTWRITEBYTECODE"] = "1"
-    command = [sys.executable, "-I", "-B", "-c", BOOT, str(ENGINE / "stroj.py"), *args]
+    command = [sys.executable, "-I", "-B", "-c", BOOT, str(program), *args]
     if time.monotonic() >= deadline:
         raise TimeoutError
     with (work / "worker.log").open("ab") as log:
@@ -131,7 +131,7 @@ def summary(campaign):
                 arcs=[dict(spec=a["spec"], status=a["status"]) for a in data["arcs"]])
 
 
-def run(profile, out, seconds, prior=None):
+def run(profile, out, seconds, prior=None, next_round=False):
     info = dict(job_state="REJECTED", verdict="NOT_RUN", claims=[], proof_memory=False,
                 regularity_R3="UNKNOWN", regularity_all_data="OPEN", scope=CAPABILITY["scope"],
                 profile=profile, native_core="NOT_RUN", nhc="NOT_RUN")
@@ -145,13 +145,49 @@ def run(profile, out, seconds, prior=None):
         config = ENGINE / "configs" / ("quick.json" if profile == "quick" else "research.json")
         if profile == "discovery":
             config = ENGINE / "configs/discovery.json"
+        if profile == "simultaneous":
+            config = HERE / "simultaneous_run.py"
         key = source_key()
         root = Path(out).resolve() / "ns-research"
         work = root / uuid4().hex
         work.mkdir(parents=True)
         info.update(job_state="FAILED", directory=str(work), engine_sha256=key,
                     config_sha256=sha(config), operation="NEW")
-        if profile == "discovery":
+        if profile == "simultaneous":
+            memory = root / "simultaneous"
+            launch(["next" if next_round else "run", str(memory), str(work / "summary.json")],
+                   work, deadline, config)
+            current = json.loads((work / "summary.json").read_bytes())
+            objective = work / "objective.json"
+            launch([current["root"], str(current["index"]), str(objective)],
+                   work, deadline, HERE / "simultaneous_audit.py")
+            review = json.loads(objective.read_bytes())
+            if (review["status"] != "PASS" or review["result"] != current["result"]
+                    or review["regularity_all_data"] != "OPEN"):
+                raise ValueError("Invalid joint objective audit")
+            info["objective_sha256"] = sha(objective)
+            spatial = work / "spatial.json"
+            launch(["run", current["root"], str(current["index"]), str(spatial)],
+                   work, deadline, HERE / "simultaneous_refine.py")
+            refinement = json.loads(spatial.read_bytes())
+            if refinement["result"] != current["result"] or refinement["proof"] is not False:
+                raise ValueError("Invalid spatial supplement")
+            info.update(spatial_sha256=sha(spatial), spatial_controls=refinement["additional"])
+            report = work / "izvjestaj.html"
+            launch([current["root"], str(current["index"]), str(report)],
+                   work, deadline, HERE / "simultaneous_report.py")
+            info.update(report=str(report), report_sha256=sha(report))
+            record = current["registry"]
+            if (current["schema"] != CAPABILITY["simultaneous"] or record["proof_memory"] is not False
+                    or record["verified_new_global_claims"] or record["regularity_all_data"] != "OPEN"
+                    or current["analytic_audit"]["status"] != "PASS"):
+                raise ValueError("Invalid simultaneous research scope")
+            states = set(current["operations"].values())
+            info.update(job_state="COMPLETED",verdict="RESEARCH_ONLY",summary=current,
+                        operation="REPLAY" if states=={"cached"} else "RESUME" if "resumed" in states else "NEW",
+                        campaign=current["root"],engine_sha256=current["source"],
+                        nhc="TENSOR_BALANCES_AND_RATIONAL_IDENTITIES_ONLY")
+        elif profile == "discovery":
             campaign = work / "campaign"
             info.update(campaign=str(campaign), nhc="UNCONFIRMED")
             launch(["discovery", str(campaign)], work, deadline)
@@ -221,6 +257,8 @@ def run(profile, out, seconds, prior=None):
         info.update(job_state="TIMED_OUT", error="Shared deadline exhausted")
     except (OSError, ValueError, RuntimeError, TypeError, KeyError, AttributeError, RecursionError) as e:
         info["error"] = str(e)
+    if profile == "simultaneous" and info["job_state"] != "COMPLETED":
+        info["numerical"] = "REFINE"
     info["elapsed_seconds"] = time.monotonic() - start
     if work is not None and work.is_dir():
         write(work / "result.json", info)

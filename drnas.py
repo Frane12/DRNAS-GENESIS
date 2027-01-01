@@ -75,8 +75,9 @@ def main():
     parser.add_argument("--astro", action="store_true", help="ASTRO-01 bounded orbital resonance research")
     parser.add_argument("--math", type=Path, help="DRNAS-MATH JSON task")
     parser.add_argument("--lyap", choices=["all","LYAP01","LYAP02","LYAP03","LYAP04","LYAP05","LYAP06"], help="Research-only LYAP regression replay")
-    parser.add_argument("--ns-research", choices=["autonomous", "quick", "full", "discovery"],
-                        help="DRNAS NS 1.3, sinteza i provjera hipoteza na novim 3D poljima")
+    parser.add_argument("--ns-research", choices=["autonomous", "quick", "full", "discovery", "simultaneous"],
+                        help="DRNAS NS 2.0, sinteza i provjera hipoteza na novim 3D poljima")
+    parser.add_argument("--ns-next", action="store_true", help="Istraži sljedeći otvoreni mehanizam uz simultaneous")
     parser.add_argument("--ns-prior", type=Path, help="Prethodni istraživački zapis ORCH25, samo za čitanje")
     parser.add_argument("--fluid-transfer", metavar="STUDY",
                         help="Provjera prijenosa energije (all, phase, density, turn, symmetry, shear)")
@@ -89,6 +90,8 @@ def main():
     args = parser.parse_args()
     if args.seconds is None:
         args.seconds = 900 if args.ns_research else 60
+    if args.ns_next and args.ns_research != "simultaneous":
+        parser.error("--ns-next se koristi samo uz --ns-research simultaneous.")
     if args.ns_prior is not None and not args.ns_research:
         parser.error("--ns-prior se koristi samo uz --ns-research.")
     if sum((args.ns_research is not None, args.file is not None, args.fluid_transfer is not None, args.fluid_forecast is not None, args.capabilities, args.zadatak is not None, args.lyap is not None, args.math is not None, args.astro, args.solar, args.keyhole, args.atlas, args.defense, args.chaos, args.tide, args.yarkovsky, args.relativity, args.eih, args.discover, args.freedom)) != 1:
@@ -97,7 +100,7 @@ def main():
         if args.memory is not None:
             parser.error("DRNAS NS ne koristi dokaznu memoriju.")
         from research.navier_stokes.teorija_polja.ns_research import runner as ns
-        result = ns.run(args.ns_research, args.out, args.seconds, args.ns_prior)
+        result = ns.run(args.ns_research, args.out, args.seconds, args.ns_prior, args.ns_next)
         print(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False))
         return int(result["job_state"] != "COMPLETED")
     if args.fluid_transfer is not None or args.fluid_forecast is not None:

@@ -1,5 +1,7 @@
 # DRNAS-GENESIS
 
+**CORE 0.42.0 · DRNAS NS 2.0** · [Simultaneous Physics Engine](research/navier_stokes/teorija_polja/ns_research/SIMULTANEOUS.md). Naredba `python3 drnas.py --ns-research simultaneous --seconds 1800 --out pokusi` povezuje hipotezu, traženje protivnika, puni troosni saldo, JOJO događaje, prognozu i registar. Za sljedeći otvoreni mehanizam dodajte `--ns-next`. [Analitički izvod na ℝ³](research/navier_stokes/teorija_polja/ns_research/SIMULTANEOUS_THEOREM.md) navodi uvjete i granice zaključka.
+
 **CORE 0.41.27 · DRNAS NS 1.3** · [Physics-First Discovery 2](research/navier_stokes/teorija_polja/ns_research/PHYSICS_FIRST_DISCOVERY_2.md). Naredba `python3 drnas.py --ns-research discovery --seconds 1800 --out pokusi` provjerava korekciju egzaktne prognoze na cijelim novim obiteljima i odvojeno prati istu materiju kroz prva udvostručenja. Rezultati konačnih periodičkih pokusa ostaju istraživački.
 
 **Frane Drnas · DRNAS Scientific Library · stanje istraživanja: 31. prosinca 2026.**
