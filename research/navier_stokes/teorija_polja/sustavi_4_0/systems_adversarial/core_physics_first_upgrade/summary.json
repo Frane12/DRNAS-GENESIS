@@ -1,0 +1,893 @@
+{
+  "scope": "periodic full 3DNS numerical Galerkin replay",
+  "core_version": "0.41.26",
+  "groups": {
+    "base": {
+      "quality": {
+        "base": [
+          [],
+          {
+            "error": 1.3322676295501878e-15,
+            "max_tail": 0.0030052573806384573,
+            "adv_cfl": 0.21123538175081882,
+            "visc_cfl": 0.00003675
+          }
+        ],
+        "time": [
+          [],
+          {
+            "error": 1.3322676295501878e-15,
+            "max_tail": 0.0030052562199895066,
+            "adv_cfl": 0.10563436495562809,
+            "visc_cfl": 0.000018375
+          }
+        ],
+        "space": [
+          [],
+          {
+            "error": 1.1102230246251565e-15,
+            "max_tail": 0.00001059294210040963,
+            "adv_cfl": 0.14078834371199925,
+            "visc_cfl": 0.0000375
+          }
+        ]
+      },
+      "initial_E": 0.5000029999999998,
+      "Z0": 1.2500149999999994,
+      "Zratio": {
+        "base": 2.1756421617382693,
+        "time": 2.175642203499727,
+        "space": 2.1756462413904227
+      },
+      "response_errors": {
+        "base": 0,
+        "time": 1.2771267721433567e-8,
+        "space": 0.00001570077274639551
+      }
+    },
+    "strong": {
+      "quality": {
+        "base": [
+          [
+            "SPECTRAL_TAIL_CAUTION"
+          ],
+          {
+            "error": 4.440892098500626e-15,
+            "max_tail": 0.036298993772755375,
+            "adv_cfl": 0.22226293861358376,
+            "visc_cfl": 0.00003675
+          }
+        ],
+        "time": [
+          [
+            "SPECTRAL_TAIL_CAUTION"
+          ],
+          {
+            "error": 4.440892098500626e-15,
+            "max_tail": 0.036299132501305655,
+            "adv_cfl": 0.11115289503319138,
+            "visc_cfl": 0.000018375
+          }
+        ],
+        "space": [
+          [
+            "SPECTRAL_TAIL_CAUTION"
+          ],
+          {
+            "error": 3.9968028886505635e-15,
+            "max_tail": 0.01581864835152333,
+            "adv_cfl": 0.1462281221468276,
+            "visc_cfl": 0.0000375
+          }
+        ]
+      },
+      "initial_E": 0.5168749999999998,
+      "Z0": 1.3343749999999996,
+      "Zratio": {
+        "base": 2.2410654408017687,
+        "time": 2.241065726684374,
+        "space": 2.2492890514676374
+      },
+      "response_errors": {
+        "base": 0,
+        "time": 5.264488106502497e-8,
+        "space": 0.01345760427531833
+      }
+    },
+    "visc": {
+      "quality": {
+        "base": [
+          [
+            "SPECTRAL_TAIL_CAUTION"
+          ],
+          {
+            "error": 3.9968028886505635e-15,
+            "max_tail": 0.027618725760567103,
+            "adv_cfl": 0.21934218322024132,
+            "visc_cfl": 0.018375
+          }
+        ],
+        "time": [
+          [
+            "SPECTRAL_TAIL_CAUTION"
+          ],
+          {
+            "error": 4.440892098500626e-15,
+            "max_tail": 0.0276188072128505,
+            "adv_cfl": 0.10967109161012066,
+            "visc_cfl": 0.0091875
+          }
+        ],
+        "space": [
+          [
+            "SPECTRAL_TAIL_CAUTION"
+          ],
+          {
+            "error": 3.552713678800501e-15,
+            "max_tail": 0.010175433893477795,
+            "adv_cfl": 0.1462281221468276,
+            "visc_cfl": 0.01875
+          }
+        ]
+      },
+      "initial_E": 0.5168749999999998,
+      "Z0": 1.3343749999999996,
+      "Zratio": {
+        "base": 2.041821926971471,
+        "time": 2.0418220627140102,
+        "space": 2.045544858776625
+      },
+      "response_errors": {
+        "base": 0,
+        "time": 6.135424651435855e-8,
+        "space": 0.006280140369613541
+      }
+    }
+  },
+  "models": {
+    "native": {
+      "frozen": {
+        "models": {
+          "single": {
+            "terms": [
+              [
+                "response"
+              ]
+            ],
+            "validation_l2": 0.00005015011161637798,
+            "weights": [
+              1.0003456823532617
+            ],
+            "intercept": -0.00009143878956749396
+          },
+          "combined": {
+            "terms": [
+              [
+                "stretch"
+              ],
+              [
+                "response"
+              ]
+            ],
+            "validation_l2": 0.000007299346627922378,
+            "weights": [
+              -0.00013216461114408777,
+              1.0001538260992378
+            ],
+            "intercept": -0.00003869603501255314
+          }
+        },
+        "searched": 63,
+        "split": 33,
+        "validation_cuts": [
+          16,
+          24,
+          33
+        ],
+        "train_rms": 0.19729048332751672
+      },
+      "checks": {
+        "base": {
+          "checks": {
+            "base": {
+              "status": "EVALUATED",
+              "intervals": 23,
+              "first_observed": 0.12095469744464188,
+              "rhs_relative_l2": 0.000019963735677769468,
+              "models": {
+                "single": {
+                  "relative_l2": 0.00008631894517463282,
+                  "first_opposite_sign": null,
+                  "first_prediction": 0.12095074742416458,
+                  "status": "WITHIN_TOLERANCE"
+                },
+                "combined": {
+                  "relative_l2": 0.00008079425940324632,
+                  "first_opposite_sign": null,
+                  "first_prediction": 0.1209555200358664,
+                  "status": "WITHIN_TOLERANCE"
+                }
+              }
+            },
+            "time": {
+              "status": "EVALUATED",
+              "intervals": 23,
+              "first_observed": 0.12095469705996438,
+              "rhs_relative_l2": 0.000019947432700522382,
+              "models": {
+                "single": {
+                  "relative_l2": 0.0000863349643793758,
+                  "first_opposite_sign": null,
+                  "first_prediction": 0.12095074493349589,
+                  "status": "WITHIN_TOLERANCE"
+                },
+                "combined": {
+                  "relative_l2": 0.00008078271146871085,
+                  "first_opposite_sign": null,
+                  "first_prediction": 0.12095551754563126,
+                  "status": "WITHIN_TOLERANCE"
+                }
+              }
+            },
+            "space": {
+              "status": "EVALUATED",
+              "intervals": 23,
+              "first_observed": 0.12095499419790261,
+              "rhs_relative_l2": 0.00001655495562238783,
+              "models": {
+                "single": {
+                  "relative_l2": 0.0001245102784926727,
+                  "first_opposite_sign": null,
+                  "first_prediction": 0.12095074756319726,
+                  "status": "WITHIN_TOLERANCE"
+                },
+                "combined": {
+                  "relative_l2": 0.00003631218767386955,
+                  "first_opposite_sign": null,
+                  "first_prediction": 0.12095552016908873,
+                  "status": "WITHIN_TOLERANCE"
+                }
+              }
+            }
+          },
+          "verdict": {
+            "single": "REPLICATED_NUMERICAL_PATTERN",
+            "combined": "REPLICATED_NUMERICAL_PATTERN"
+          }
+        },
+        "strong": {
+          "checks": {
+            "base": {
+              "status": "EVALUATED",
+              "intervals": 56,
+              "first_observed": 0.23461307372608997,
+              "rhs_relative_l2": 0.0009815064897652865,
+              "models": {
+                "single": {
+                  "relative_l2": 0.0208921426375426,
+                  "first_opposite_sign": null,
+                  "first_prediction": 0.23461125639510513,
+                  "status": "WITHIN_TOLERANCE"
+                },
+                "combined": {
+                  "relative_l2": 0.02093993404608559,
+                  "first_opposite_sign": null,
+                  "first_prediction": 0.23461898553016652,
+                  "status": "WITHIN_TOLERANCE"
+                }
+              }
+            },
+            "time": {
+              "status": "EVALUATED",
+              "intervals": 56,
+              "first_observed": 0.2346130808477209,
+              "rhs_relative_l2": 0.0009815529131198162,
+              "models": {
+                "single": {
+                  "relative_l2": 0.020892151357440283,
+                  "first_opposite_sign": null,
+                  "first_prediction": 0.23461125639510513,
+                  "status": "WITHIN_TOLERANCE"
+                },
+                "combined": {
+                  "relative_l2": 0.02093994272264012,
+                  "first_opposite_sign": null,
+                  "first_prediction": 0.23461898553016652,
+                  "status": "WITHIN_TOLERANCE"
+                }
+              }
+            },
+            "space": {
+              "status": "EVALUATED",
+              "intervals": 56,
+              "first_observed": 0.23461308084772264,
+              "rhs_relative_l2": 0.0013772860506967774,
+              "models": {
+                "single": {
+                  "relative_l2": 0.009346099017078445,
+                  "first_opposite_sign": null,
+                  "first_prediction": 0.23461125639510524,
+                  "status": "WITHIN_TOLERANCE"
+                },
+                "combined": {
+                  "relative_l2": 0.009362713582823725,
+                  "first_opposite_sign": null,
+                  "first_prediction": 0.23461898553016663,
+                  "status": "WITHIN_TOLERANCE"
+                }
+              }
+            }
+          },
+          "verdict": {
+            "single": "UNRESOLVED",
+            "combined": "UNRESOLVED"
+          }
+        },
+        "visc": {
+          "checks": {
+            "base": {
+              "status": "EVALUATED",
+              "intervals": 56,
+              "first_observed": 0.2342073014600713,
+              "rhs_relative_l2": 0.004338306298213447,
+              "models": {
+                "single": {
+                  "relative_l2": 0.15923262044301925,
+                  "first_opposite_sign": null,
+                  "first_prediction": 0.23461125639510513,
+                  "status": "WITHIN_TOLERANCE"
+                },
+                "combined": {
+                  "relative_l2": 0.15928169282342908,
+                  "first_opposite_sign": null,
+                  "first_prediction": 0.23461898553016652,
+                  "status": "WITHIN_TOLERANCE"
+                }
+              }
+            },
+            "time": {
+              "status": "EVALUATED",
+              "intervals": 56,
+              "first_observed": 0.23420730857030503,
+              "rhs_relative_l2": 0.004338268856056793,
+              "models": {
+                "single": {
+                  "relative_l2": 0.15923265054422725,
+                  "first_opposite_sign": null,
+                  "first_prediction": 0.23461125639510513,
+                  "status": "WITHIN_TOLERANCE"
+                },
+                "combined": {
+                  "relative_l2": 0.1592817229304508,
+                  "first_opposite_sign": null,
+                  "first_prediction": 0.23461898553016652,
+                  "status": "WITHIN_TOLERANCE"
+                }
+              }
+            },
+            "space": {
+              "status": "EVALUATED",
+              "intervals": 56,
+              "first_observed": 0.2342073085703068,
+              "rhs_relative_l2": 0.004181270857667523,
+              "models": {
+                "single": {
+                  "relative_l2": 0.15142095256043153,
+                  "first_opposite_sign": null,
+                  "first_prediction": 0.23461125639510524,
+                  "status": "WITHIN_TOLERANCE"
+                },
+                "combined": {
+                  "relative_l2": 0.15146922145994562,
+                  "first_opposite_sign": null,
+                  "first_prediction": 0.23461898553016663,
+                  "status": "WITHIN_TOLERANCE"
+                }
+              }
+            }
+          },
+          "verdict": {
+            "single": "UNRESOLVED",
+            "combined": "UNRESOLVED"
+          }
+        }
+      }
+    },
+    "geometry": {
+      "frozen": {
+        "models": {
+          "single": {
+            "terms": [
+              [
+                "response"
+              ]
+            ],
+            "validation_l2": 0.00005015011161637798,
+            "weights": [
+              1.0003456823532617
+            ],
+            "intercept": -0.00009143878956749396
+          },
+          "combined": {
+            "terms": [
+              [
+                "stretch"
+              ],
+              [
+                "response"
+              ]
+            ],
+            "validation_l2": 0.000007299346627922378,
+            "weights": [
+              -0.00013216461114408777,
+              1.0001538260992378
+            ],
+            "intercept": -0.00003869603501255314
+          }
+        },
+        "searched": 118,
+        "split": 33,
+        "validation_cuts": [
+          16,
+          24,
+          33
+        ],
+        "train_rms": 0.19729048332751672
+      },
+      "checks": {
+        "base": {
+          "checks": {
+            "base": {
+              "status": "EVALUATED",
+              "intervals": 23,
+              "first_observed": 0.12095469744464188,
+              "rhs_relative_l2": 0.000019963735677769468,
+              "models": {
+                "single": {
+                  "relative_l2": 0.00008631894517463282,
+                  "first_opposite_sign": null,
+                  "first_prediction": 0.12095074742416458,
+                  "status": "WITHIN_TOLERANCE"
+                },
+                "combined": {
+                  "relative_l2": 0.00008079425940324632,
+                  "first_opposite_sign": null,
+                  "first_prediction": 0.1209555200358664,
+                  "status": "WITHIN_TOLERANCE"
+                }
+              }
+            },
+            "time": {
+              "status": "EVALUATED",
+              "intervals": 23,
+              "first_observed": 0.12095469705996438,
+              "rhs_relative_l2": 0.000019947432700522382,
+              "models": {
+                "single": {
+                  "relative_l2": 0.0000863349643793758,
+                  "first_opposite_sign": null,
+                  "first_prediction": 0.12095074493349589,
+                  "status": "WITHIN_TOLERANCE"
+                },
+                "combined": {
+                  "relative_l2": 0.00008078271146871085,
+                  "first_opposite_sign": null,
+                  "first_prediction": 0.12095551754563126,
+                  "status": "WITHIN_TOLERANCE"
+                }
+              }
+            },
+            "space": {
+              "status": "EVALUATED",
+              "intervals": 23,
+              "first_observed": 0.12095499419790261,
+              "rhs_relative_l2": 0.00001655495562238783,
+              "models": {
+                "single": {
+                  "relative_l2": 0.0001245102784926727,
+                  "first_opposite_sign": null,
+                  "first_prediction": 0.12095074756319726,
+                  "status": "WITHIN_TOLERANCE"
+                },
+                "combined": {
+                  "relative_l2": 0.00003631218767386955,
+                  "first_opposite_sign": null,
+                  "first_prediction": 0.12095552016908873,
+                  "status": "WITHIN_TOLERANCE"
+                }
+              }
+            }
+          },
+          "verdict": {
+            "single": "REPLICATED_NUMERICAL_PATTERN",
+            "combined": "REPLICATED_NUMERICAL_PATTERN"
+          }
+        },
+        "strong": {
+          "checks": {
+            "base": {
+              "status": "EVALUATED",
+              "intervals": 56,
+              "first_observed": 0.23461307372608997,
+              "rhs_relative_l2": 0.0009815064897652865,
+              "models": {
+                "single": {
+                  "relative_l2": 0.0208921426375426,
+                  "first_opposite_sign": null,
+                  "first_prediction": 0.23461125639510513,
+                  "status": "WITHIN_TOLERANCE"
+                },
+                "combined": {
+                  "relative_l2": 0.02093993404608559,
+                  "first_opposite_sign": null,
+                  "first_prediction": 0.23461898553016652,
+                  "status": "WITHIN_TOLERANCE"
+                }
+              }
+            },
+            "time": {
+              "status": "EVALUATED",
+              "intervals": 56,
+              "first_observed": 0.2346130808477209,
+              "rhs_relative_l2": 0.0009815529131198162,
+              "models": {
+                "single": {
+                  "relative_l2": 0.020892151357440283,
+                  "first_opposite_sign": null,
+                  "first_prediction": 0.23461125639510513,
+                  "status": "WITHIN_TOLERANCE"
+                },
+                "combined": {
+                  "relative_l2": 0.02093994272264012,
+                  "first_opposite_sign": null,
+                  "first_prediction": 0.23461898553016652,
+                  "status": "WITHIN_TOLERANCE"
+                }
+              }
+            },
+            "space": {
+              "status": "EVALUATED",
+              "intervals": 56,
+              "first_observed": 0.23461308084772264,
+              "rhs_relative_l2": 0.0013772860506967774,
+              "models": {
+                "single": {
+                  "relative_l2": 0.009346099017078445,
+                  "first_opposite_sign": null,
+                  "first_prediction": 0.23461125639510524,
+                  "status": "WITHIN_TOLERANCE"
+                },
+                "combined": {
+                  "relative_l2": 0.009362713582823725,
+                  "first_opposite_sign": null,
+                  "first_prediction": 0.23461898553016663,
+                  "status": "WITHIN_TOLERANCE"
+                }
+              }
+            }
+          },
+          "verdict": {
+            "single": "UNRESOLVED",
+            "combined": "UNRESOLVED"
+          }
+        },
+        "visc": {
+          "checks": {
+            "base": {
+              "status": "EVALUATED",
+              "intervals": 56,
+              "first_observed": 0.2342073014600713,
+              "rhs_relative_l2": 0.004338306298213447,
+              "models": {
+                "single": {
+                  "relative_l2": 0.15923262044301925,
+                  "first_opposite_sign": null,
+                  "first_prediction": 0.23461125639510513,
+                  "status": "WITHIN_TOLERANCE"
+                },
+                "combined": {
+                  "relative_l2": 0.15928169282342908,
+                  "first_opposite_sign": null,
+                  "first_prediction": 0.23461898553016652,
+                  "status": "WITHIN_TOLERANCE"
+                }
+              }
+            },
+            "time": {
+              "status": "EVALUATED",
+              "intervals": 56,
+              "first_observed": 0.23420730857030503,
+              "rhs_relative_l2": 0.004338268856056793,
+              "models": {
+                "single": {
+                  "relative_l2": 0.15923265054422725,
+                  "first_opposite_sign": null,
+                  "first_prediction": 0.23461125639510513,
+                  "status": "WITHIN_TOLERANCE"
+                },
+                "combined": {
+                  "relative_l2": 0.1592817229304508,
+                  "first_opposite_sign": null,
+                  "first_prediction": 0.23461898553016652,
+                  "status": "WITHIN_TOLERANCE"
+                }
+              }
+            },
+            "space": {
+              "status": "EVALUATED",
+              "intervals": 56,
+              "first_observed": 0.2342073085703068,
+              "rhs_relative_l2": 0.004181270857667523,
+              "models": {
+                "single": {
+                  "relative_l2": 0.15142095256043153,
+                  "first_opposite_sign": null,
+                  "first_prediction": 0.23461125639510524,
+                  "status": "WITHIN_TOLERANCE"
+                },
+                "combined": {
+                  "relative_l2": 0.15146922145994562,
+                  "first_opposite_sign": null,
+                  "first_prediction": 0.23461898553016663,
+                  "status": "WITHIN_TOLERANCE"
+                }
+              }
+            }
+          },
+          "verdict": {
+            "single": "UNRESOLVED",
+            "combined": "UNRESOLVED"
+          }
+        }
+      }
+    },
+    "geometry_plus": {
+      "frozen": {
+        "models": {
+          "single": {
+            "terms": [
+              [
+                "response"
+              ]
+            ],
+            "validation_l2": 0.00005015011161637798,
+            "weights": [
+              1.0003456823532617
+            ],
+            "intercept": -0.00009143878956749396
+          },
+          "combined": {
+            "terms": [
+              [
+                "stretch"
+              ],
+              [
+                "response"
+              ]
+            ],
+            "validation_l2": 0.000007299346627922378,
+            "weights": [
+              -0.00013216461114408777,
+              1.0001538260992378
+            ],
+            "intercept": -0.00003869603501255314
+          }
+        },
+        "searched": 163,
+        "split": 33,
+        "validation_cuts": [
+          16,
+          24,
+          33
+        ],
+        "train_rms": 0.19729048332751672
+      },
+      "checks": {
+        "base": {
+          "checks": {
+            "base": {
+              "status": "EVALUATED",
+              "intervals": 23,
+              "first_observed": 0.12095469744464188,
+              "rhs_relative_l2": 0.000019963735677769468,
+              "models": {
+                "single": {
+                  "relative_l2": 0.00008631894517463282,
+                  "first_opposite_sign": null,
+                  "first_prediction": 0.12095074742416458,
+                  "status": "WITHIN_TOLERANCE"
+                },
+                "combined": {
+                  "relative_l2": 0.00008079425940324632,
+                  "first_opposite_sign": null,
+                  "first_prediction": 0.1209555200358664,
+                  "status": "WITHIN_TOLERANCE"
+                }
+              }
+            },
+            "time": {
+              "status": "EVALUATED",
+              "intervals": 23,
+              "first_observed": 0.12095469705996438,
+              "rhs_relative_l2": 0.000019947432700522382,
+              "models": {
+                "single": {
+                  "relative_l2": 0.0000863349643793758,
+                  "first_opposite_sign": null,
+                  "first_prediction": 0.12095074493349589,
+                  "status": "WITHIN_TOLERANCE"
+                },
+                "combined": {
+                  "relative_l2": 0.00008078271146871085,
+                  "first_opposite_sign": null,
+                  "first_prediction": 0.12095551754563126,
+                  "status": "WITHIN_TOLERANCE"
+                }
+              }
+            },
+            "space": {
+              "status": "EVALUATED",
+              "intervals": 23,
+              "first_observed": 0.12095499419790261,
+              "rhs_relative_l2": 0.00001655495562238783,
+              "models": {
+                "single": {
+                  "relative_l2": 0.0001245102784926727,
+                  "first_opposite_sign": null,
+                  "first_prediction": 0.12095074756319726,
+                  "status": "WITHIN_TOLERANCE"
+                },
+                "combined": {
+                  "relative_l2": 0.00003631218767386955,
+                  "first_opposite_sign": null,
+                  "first_prediction": 0.12095552016908873,
+                  "status": "WITHIN_TOLERANCE"
+                }
+              }
+            }
+          },
+          "verdict": {
+            "single": "REPLICATED_NUMERICAL_PATTERN",
+            "combined": "REPLICATED_NUMERICAL_PATTERN"
+          }
+        },
+        "strong": {
+          "checks": {
+            "base": {
+              "status": "EVALUATED",
+              "intervals": 56,
+              "first_observed": 0.23461307372608997,
+              "rhs_relative_l2": 0.0009815064897652865,
+              "models": {
+                "single": {
+                  "relative_l2": 0.0208921426375426,
+                  "first_opposite_sign": null,
+                  "first_prediction": 0.23461125639510513,
+                  "status": "WITHIN_TOLERANCE"
+                },
+                "combined": {
+                  "relative_l2": 0.02093993404608559,
+                  "first_opposite_sign": null,
+                  "first_prediction": 0.23461898553016652,
+                  "status": "WITHIN_TOLERANCE"
+                }
+              }
+            },
+            "time": {
+              "status": "EVALUATED",
+              "intervals": 56,
+              "first_observed": 0.2346130808477209,
+              "rhs_relative_l2": 0.0009815529131198162,
+              "models": {
+                "single": {
+                  "relative_l2": 0.020892151357440283,
+                  "first_opposite_sign": null,
+                  "first_prediction": 0.23461125639510513,
+                  "status": "WITHIN_TOLERANCE"
+                },
+                "combined": {
+                  "relative_l2": 0.02093994272264012,
+                  "first_opposite_sign": null,
+                  "first_prediction": 0.23461898553016652,
+                  "status": "WITHIN_TOLERANCE"
+                }
+              }
+            },
+            "space": {
+              "status": "EVALUATED",
+              "intervals": 56,
+              "first_observed": 0.23461308084772264,
+              "rhs_relative_l2": 0.0013772860506967774,
+              "models": {
+                "single": {
+                  "relative_l2": 0.009346099017078445,
+                  "first_opposite_sign": null,
+                  "first_prediction": 0.23461125639510524,
+                  "status": "WITHIN_TOLERANCE"
+                },
+                "combined": {
+                  "relative_l2": 0.009362713582823725,
+                  "first_opposite_sign": null,
+                  "first_prediction": 0.23461898553016663,
+                  "status": "WITHIN_TOLERANCE"
+                }
+              }
+            }
+          },
+          "verdict": {
+            "single": "UNRESOLVED",
+            "combined": "UNRESOLVED"
+          }
+        },
+        "visc": {
+          "checks": {
+            "base": {
+              "status": "EVALUATED",
+              "intervals": 56,
+              "first_observed": 0.2342073014600713,
+              "rhs_relative_l2": 0.004338306298213447,
+              "models": {
+                "single": {
+                  "relative_l2": 0.15923262044301925,
+                  "first_opposite_sign": null,
+                  "first_prediction": 0.23461125639510513,
+                  "status": "WITHIN_TOLERANCE"
+                },
+                "combined": {
+                  "relative_l2": 0.15928169282342908,
+                  "first_opposite_sign": null,
+                  "first_prediction": 0.23461898553016652,
+                  "status": "WITHIN_TOLERANCE"
+                }
+              }
+            },
+            "time": {
+              "status": "EVALUATED",
+              "intervals": 56,
+              "first_observed": 0.23420730857030503,
+              "rhs_relative_l2": 0.004338268856056793,
+              "models": {
+                "single": {
+                  "relative_l2": 0.15923265054422725,
+                  "first_opposite_sign": null,
+                  "first_prediction": 0.23461125639510513,
+                  "status": "WITHIN_TOLERANCE"
+                },
+                "combined": {
+                  "relative_l2": 0.1592817229304508,
+                  "first_opposite_sign": null,
+                  "first_prediction": 0.23461898553016652,
+                  "status": "WITHIN_TOLERANCE"
+                }
+              }
+            },
+            "space": {
+              "status": "EVALUATED",
+              "intervals": 56,
+              "first_observed": 0.2342073085703068,
+              "rhs_relative_l2": 0.004181270857667523,
+              "models": {
+                "single": {
+                  "relative_l2": 0.15142095256043153,
+                  "first_opposite_sign": null,
+                  "first_prediction": 0.23461125639510524,
+                  "status": "WITHIN_TOLERANCE"
+                },
+                "combined": {
+                  "relative_l2": 0.15146922145994562,
+                  "first_opposite_sign": null,
+                  "first_prediction": 0.23461898553016663,
+                  "status": "WITHIN_TOLERANCE"
+                }
+              }
+            }
+          },
+          "verdict": {
+            "single": "UNRESOLVED",
+            "combined": "UNRESOLVED"
+          }
+        }
+      }
+    }
+  }
+}

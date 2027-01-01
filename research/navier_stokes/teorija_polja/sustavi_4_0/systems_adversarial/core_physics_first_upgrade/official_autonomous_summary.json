@@ -1,0 +1,600 @@
+{
+  "job_state": "COMPLETED",
+  "verdict": "RESEARCH_ONLY",
+  "native_core": "FINITE_CNF_VERIFIED",
+  "nhc": "POLYNOMIAL_ONLY",
+  "nhc_fluid3d": "REPLAYED_NUMERICAL_IDENTITIES_ONLY",
+  "elapsed_seconds": 754.3497695899999,
+  "operation": "NEW",
+  "profile": "autonomous",
+  "engine_sha256": "e51fbd16a2962256bf5b0add311b4eb1e66bb3b7abc0a840ed37751b50fd7205",
+  "config_sha256": "c631541f09bc6097c82d76fac5b570b2955b055a4138ebf90156fbe5b5b19dc7",
+  "results_sha256": "5599b3fccb7bca437c3cca56791e2c78b005700f77bd640469c0fcc22cf73078",
+  "manifest_sha256": "5807803761e706da3a67a587719da9b80cc6bfe4726fbc9ad46d6093fd63ba7e",
+  "trajectories": 15,
+  "refine": [
+    "stress_0",
+    "stress_0_space"
+  ],
+  "finite": [
+    {
+      "name": "lambda_4",
+      "status": "SAT",
+      "certificate": "MODEL"
+    },
+    {
+      "name": "lambda_64",
+      "status": "SAT",
+      "certificate": "MODEL"
+    },
+    {
+      "name": "lambda_1024",
+      "status": "SAT",
+      "certificate": "MODEL"
+    },
+    {
+      "name": "lambda_ceiling",
+      "status": "UNSAT",
+      "certificate": "DRUP"
+    },
+    {
+      "name": "balance",
+      "status": "SAT",
+      "certificate": "MODEL"
+    },
+    {
+      "name": "sampled",
+      "status": "SAT",
+      "certificate": "MODEL"
+    },
+    {
+      "name": "refine_0",
+      "status": "SAT",
+      "certificate": "MODEL"
+    },
+    {
+      "name": "refine_1",
+      "status": "SAT",
+      "certificate": "MODEL"
+    },
+    {
+      "name": "refine_2",
+      "status": "SAT",
+      "certificate": "MODEL"
+    },
+    {
+      "name": "refine_3",
+      "status": "UNSAT",
+      "certificate": "DRUP"
+    }
+  ],
+  "arcs": [
+    {
+      "spec": {
+        "amp": "1/32",
+        "nu": "1/10",
+        "d": "1",
+        "h": "3/2",
+        "order": 3
+      },
+      "status": "RESIDUAL_ENTRY"
+    },
+    {
+      "spec": {
+        "amp": "1",
+        "nu": "1/10",
+        "d": "1",
+        "h": "1/100",
+        "order": 1
+      },
+      "status": "UNKNOWN"
+    },
+    {
+      "spec": {
+        "amp": "9/256",
+        "nu": "1/10",
+        "d": "1",
+        "h": "3",
+        "order": 3,
+        "weighted": true
+      },
+      "status": "RESIDUAL_ENTRY"
+    },
+    {
+      "spec": {
+        "amp": "37/1024",
+        "nu": "1/10",
+        "d": "1",
+        "h": "15/4",
+        "order": 3,
+        "weighted": true
+      },
+      "status": "RESIDUAL_ENTRY"
+    }
+  ],
+  "nhc_polynomials": [
+    {
+      "d": "1",
+      "barrier": null,
+      "status": "CERTIFIED_NONNEGATIVE"
+    },
+    {
+      "d": "1",
+      "barrier": 4,
+      "status": "CERTIFIED_COUNTEREXAMPLE"
+    },
+    {
+      "d": "1",
+      "barrier": 64,
+      "status": "CERTIFIED_COUNTEREXAMPLE"
+    },
+    {
+      "d": "1",
+      "barrier": 1024,
+      "status": "CERTIFIED_COUNTEREXAMPLE"
+    },
+    {
+      "d": "1/2",
+      "barrier": null,
+      "status": "CERTIFIED_NONNEGATIVE"
+    },
+    {
+      "d": "1/2",
+      "barrier": 4,
+      "status": "CERTIFIED_COUNTEREXAMPLE"
+    },
+    {
+      "d": "1/2",
+      "barrier": 64,
+      "status": "CERTIFIED_COUNTEREXAMPLE"
+    },
+    {
+      "d": "1/2",
+      "barrier": 1024,
+      "status": "CERTIFIED_COUNTEREXAMPLE"
+    },
+    {
+      "d": "1/4",
+      "barrier": null,
+      "status": "CERTIFIED_NONNEGATIVE"
+    },
+    {
+      "d": "1/4",
+      "barrier": 4,
+      "status": "CERTIFIED_COUNTEREXAMPLE"
+    },
+    {
+      "d": "1/4",
+      "barrier": 64,
+      "status": "CERTIFIED_COUNTEREXAMPLE"
+    },
+    {
+      "d": "1/4",
+      "barrier": 1024,
+      "status": "CERTIFIED_COUNTEREXAMPLE"
+    },
+    {
+      "d": "1/8",
+      "barrier": null,
+      "status": "CERTIFIED_NONNEGATIVE"
+    },
+    {
+      "d": "1/8",
+      "barrier": 4,
+      "status": "CERTIFIED_COUNTEREXAMPLE"
+    },
+    {
+      "d": "1/8",
+      "barrier": 64,
+      "status": "CERTIFIED_COUNTEREXAMPLE"
+    },
+    {
+      "d": "1/8",
+      "barrier": 1024,
+      "status": "CERTIFIED_COUNTEREXAMPLE"
+    }
+  ],
+  "discovery": {
+    "schema": "DRNAS_NS_DISCOVERY_1",
+    "target": "delta(P-D) / (dt * (2Z_left)^2)",
+    "source": "coarse",
+    "relative_l2_limit": 0.25,
+    "budget": 4,
+    "used": 4,
+    "probes": [
+      {
+        "option": 0,
+        "trajectories": {
+          "base": "probe_0",
+          "time": "probe_0_time",
+          "space": "probe_0_space"
+        },
+        "checks": {
+          "base": {
+            "status": "EVALUATED",
+            "intervals": 10,
+            "first_observed": 0.16649158094095454,
+            "rhs_relative_l2": 0.041407482341969455,
+            "models": {
+              "single": {
+                "relative_l2": 0.29394131162825865,
+                "first_opposite_sign": null,
+                "first_prediction": 0.10780768146835039,
+                "status": "CONTRADICTED"
+              },
+              "combined": {
+                "relative_l2": 0.7531168381082682,
+                "first_opposite_sign": null,
+                "first_prediction": 0.04673934760337511,
+                "status": "CONTRADICTED"
+              }
+            }
+          },
+          "time": {
+            "status": "EVALUATED",
+            "intervals": 10,
+            "first_observed": 0.1664915837016044,
+            "rhs_relative_l2": 0.04140746198387976,
+            "models": {
+              "single": {
+                "relative_l2": 0.29394133319259474,
+                "first_opposite_sign": null,
+                "first_prediction": 0.10780768146835039,
+                "status": "CONTRADICTED"
+              },
+              "combined": {
+                "relative_l2": 0.7531168458437006,
+                "first_opposite_sign": null,
+                "first_prediction": 0.04673934760337511,
+                "status": "CONTRADICTED"
+              }
+            }
+          },
+          "space": {
+            "status": "EVALUATED",
+            "intervals": 10,
+            "first_observed": 0.16649158094097086,
+            "rhs_relative_l2": 0.0414050131625503,
+            "models": {
+              "single": {
+                "relative_l2": 0.29411988809895084,
+                "first_opposite_sign": null,
+                "first_prediction": 0.10780768146835039,
+                "status": "CONTRADICTED"
+              },
+              "combined": {
+                "relative_l2": 0.7530682101340754,
+                "first_opposite_sign": null,
+                "first_prediction": 0.04676332553313617,
+                "status": "CONTRADICTED"
+              }
+            }
+          }
+        },
+        "warnings": {
+          "base": [],
+          "time": [],
+          "space": []
+        },
+        "response_relative_l2": {
+          "time": 2.0337188963573516e-8,
+          "space": 0.000015945343354171796
+        },
+        "verdict": {
+          "single": "CONTRADICTED_ON_ALL_GRIDS",
+          "combined": "CONTRADICTED_ON_ALL_GRIDS"
+        },
+        "decision": "TESTED_BOTH_AXES"
+      }
+    ],
+    "scope": "RESEARCH_ONLY",
+    "proof": false,
+    "causal": false,
+    "verified_claims": [],
+    "frozen": {
+      "models": {
+        "single": {
+          "terms": [
+            [
+              "overlap"
+            ]
+          ],
+          "validation_l2": 0.10606994148666785,
+          "weights": [
+            -1.6064773354694528
+          ],
+          "intercept": 0.10780768146835037
+        },
+        "combined": {
+          "terms": [
+            [
+              "overlap"
+            ],
+            [
+              "compression"
+            ]
+          ],
+          "validation_l2": 0.0019214008409433848,
+          "weights": [
+            -0.988576537479881,
+            1.006605555936348
+          ],
+          "intercept": 0.019872501220355235
+        }
+      },
+      "searched": 64,
+      "split": 24,
+      "validation_cuts": [
+        12,
+        18,
+        24
+      ],
+      "train_rms": 0.10162980921948557
+    },
+    "options": [
+      {
+        "spec": {
+          "case": "tg",
+          "n": 16,
+          "nu": "1/10",
+          "steps": 10,
+          "T": 0.2,
+          "amplitude": 1.3228756555322954
+        },
+        "cfl_adv": 0.13474700779129364,
+        "cfl_visc": 0.15,
+        "single": 0.10780768146835039,
+        "combined": 0.04673934760337511,
+        "opposite_sign": false,
+        "score": 0.23838350989231652,
+        "eligible": true
+      },
+      {
+        "spec": {
+          "case": "random",
+          "n": 16,
+          "nu": "1/10",
+          "steps": 10,
+          "T": 0.2,
+          "amplitude": 1.3228756555322954,
+          "seed": 18
+        },
+        "cfl_adv": 0.25136892110855463,
+        "cfl_visc": 0.15,
+        "single": 0.12334876480331325,
+        "combined": 0.10143903397745901,
+        "opposite_sign": false,
+        "score": 0.06712177985765072,
+        "eligible": true
+      },
+      {
+        "spec": {
+          "case": "mixed",
+          "n": 16,
+          "nu": "1/10",
+          "steps": 10,
+          "T": 0.2,
+          "amplitude": 1.3228756555322954
+        },
+        "cfl_adv": 0.19818881751910417,
+        "cfl_visc": 0.15,
+        "single": 0.16841387976324446,
+        "combined": 0.1452317107815444,
+        "opposite_sign": false,
+        "score": 0.05582360283045687,
+        "eligible": true
+      },
+      {
+        "spec": {
+          "case": "random",
+          "n": 16,
+          "nu": "1/10",
+          "steps": 10,
+          "T": 0.2,
+          "amplitude": 1.3228756555322954,
+          "seed": 17
+        },
+        "cfl_adv": 0.27212229067255145,
+        "cfl_visc": 0.15,
+        "single": 0.12925038097618138,
+        "combined": 0.1179574638568645,
+        "opposite_sign": false,
+        "score": 0.032372987801415176,
+        "eligible": true
+      }
+    ],
+    "holdout": {
+      "trajectories": {
+        "base": "coarse",
+        "time": "half_dt",
+        "space": "fine"
+      },
+      "checks": {
+        "base": {
+          "status": "EVALUATED",
+          "intervals": 16,
+          "first_observed": 0.003181294298172014,
+          "rhs_relative_l2": 0.06151375354436309,
+          "models": {
+            "single": {
+              "relative_l2": 0.36232502298395275,
+              "first_opposite_sign": {
+                "start": 0.5,
+                "end": 0.52,
+                "observed": -0.001406527874101255,
+                "predicted": 0.003713731320714078
+              },
+              "first_prediction": 0.0075712901093279855,
+              "status": "CONTRADICTED"
+            },
+            "combined": {
+              "relative_l2": 0.08669713535320475,
+              "first_opposite_sign": null,
+              "first_prediction": 0.003335476304237854,
+              "status": "WITHIN_TOLERANCE"
+            }
+          }
+        },
+        "time": {
+          "status": "EVALUATED",
+          "intervals": 16,
+          "first_observed": 0.003181292902959868,
+          "rhs_relative_l2": 0.061513763557916,
+          "models": {
+            "single": {
+              "relative_l2": 0.3623250457376442,
+              "first_opposite_sign": {
+                "start": 0.5,
+                "end": 0.52,
+                "observed": -0.0014065294749803464,
+                "predicted": 0.0037137302730310545
+              },
+              "first_prediction": 0.007571289107332527,
+              "status": "CONTRADICTED"
+            },
+            "combined": {
+              "relative_l2": 0.08669719953053132,
+              "first_opposite_sign": null,
+              "first_prediction": 0.0033354759978509764,
+              "status": "WITHIN_TOLERANCE"
+            }
+          }
+        },
+        "space": {
+          "status": "EVALUATED",
+          "intervals": 16,
+          "first_observed": 0.0031813432876078873,
+          "rhs_relative_l2": 0.06151392420781708,
+          "models": {
+            "single": {
+              "relative_l2": 0.36280556389682905,
+              "first_opposite_sign": {
+                "start": 0.5,
+                "end": 0.52,
+                "observed": -0.001406461210853388,
+                "predicted": 0.003619752563679468
+              },
+              "first_prediction": 0.007469162778610011,
+              "status": "CONTRADICTED"
+            },
+            "combined": {
+              "relative_l2": 0.08709312874754005,
+              "first_opposite_sign": null,
+              "first_prediction": 0.0032733754803232207,
+              "status": "WITHIN_TOLERANCE"
+            }
+          }
+        }
+      },
+      "warnings": {
+        "base": [],
+        "time": [],
+        "space": []
+      },
+      "response_relative_l2": {
+        "time": 9.251655106313628e-8,
+        "space": 0.000012205286104594559
+      },
+      "verdict": {
+        "single": "CONTRADICTED_ON_ALL_GRIDS",
+        "combined": "REPLICATED_NUMERICAL_PATTERN"
+      }
+    },
+    "viscosity": {
+      "reason": "LOST_ON_TRANSFER",
+      "families": [
+        "combined"
+      ],
+      "parent": "probe_0",
+      "spec": {
+        "case": "tg",
+        "n": 16,
+        "nu": "1/20",
+        "steps": 10,
+        "T": 0.2,
+        "amplitude": 1.3228756555322954
+      },
+      "trajectories": {
+        "base": "probe_0_viscosity"
+      },
+      "checks": {
+        "base": {
+          "status": "EVALUATED",
+          "intervals": 10,
+          "first_observed": 0.1441916474592313,
+          "rhs_relative_l2": 0.02035700087501601,
+          "models": {
+            "single": {
+              "relative_l2": 0.2609992639231367,
+              "first_opposite_sign": null,
+              "first_prediction": 0.10780768146835039,
+              "status": "CONTRADICTED"
+            },
+            "combined": {
+              "relative_l2": 0.7495348040248295,
+              "first_opposite_sign": null,
+              "first_prediction": 0.04673934760337511,
+              "status": "CONTRADICTED"
+            }
+          }
+        }
+      },
+      "warnings": {
+        "base": []
+      },
+      "response_relative_l2": {},
+      "verdict": {
+        "single": "UNRESOLVED",
+        "combined": "UNRESOLVED"
+      }
+    },
+    "stop": "CONTROLS_COMPLETE"
+  },
+  "physics_first_dynamic": [
+    {
+      "kind": "DINAMIČKI OSTVARIV NS PROTUPRIMJER",
+      "scope": "numerical projected periodic T3 only",
+      "claim": "global enstrophy decline forbids positive net enstrophy refeeding above a fixed cutoff",
+      "witness": [
+        0.01
+      ],
+      "cutoff": "4",
+      "trajectories": [
+        "stress_1",
+        "stress_1_time",
+        "stress_1_space"
+      ],
+      "refinement": [
+        "time",
+        "space"
+      ],
+      "proof": false,
+      "K_YOYO_signed_residual": "NOT_EVALUATED"
+    }
+  ],
+  "physics_first_unresolved": [
+    {
+      "case": "coarse",
+      "status": "UNRESOLVED_OR_NO_REPLICATED_VIOLATION",
+      "required": [
+        "time",
+        "space",
+        "same-field",
+        "observed violation"
+      ]
+    },
+    {
+      "case": "stress_0",
+      "status": "UNRESOLVED_OR_NO_REPLICATED_VIOLATION",
+      "required": [
+        "time",
+        "space",
+        "same-field",
+        "observed violation"
+      ]
+    }
+  ],
+  "scope": "unforced incompressible periodic T3",
+  "regularity_all_data": "OPEN",
+  "regularity_R3": "UNKNOWN"
+}

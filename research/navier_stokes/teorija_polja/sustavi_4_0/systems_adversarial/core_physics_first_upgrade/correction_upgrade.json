@@ -1,0 +1,722 @@
+{
+  "scope": "research only; frozen source prefix coefficients",
+  "split": 33,
+  "models": {
+    "native": {
+      "models": {
+        "single": {
+          "terms": [
+            [
+              "stretch"
+            ]
+          ],
+          "validation_l2": 0.01804331090716318,
+          "weights": [
+            -0.00001996905843184384
+          ],
+          "intercept": -0.00002771834483521947
+        },
+        "combined": {
+          "terms": [
+            [
+              "response"
+            ],
+            [
+              "compression"
+            ]
+          ],
+          "validation_l2": 0.008647163544834899,
+          "weights": [
+            -0.00011260429364870971,
+            0.0002104761401816668
+          ],
+          "intercept": -0.000025536604108655465
+        }
+      },
+      "searched": 63,
+      "split": 33,
+      "validation_cuts": [
+        16,
+        24,
+        33
+      ],
+      "train_rms": 0.00003009355081200163
+    },
+    "geometry": {
+      "models": {
+        "single": {
+          "terms": [
+            [
+              "stretch"
+            ]
+          ],
+          "validation_l2": 0.01804331090716318,
+          "weights": [
+            -0.00001996905843184384
+          ],
+          "intercept": -0.00002771834483521947
+        },
+        "combined": {
+          "terms": [
+            [
+              "pressure"
+            ],
+            [
+              "shape_gap"
+            ]
+          ],
+          "validation_l2": 0.005532819738692773,
+          "weights": [
+            -1.1837844214184914,
+            0.00017931028867222357
+          ],
+          "intercept": -0.000031752082340353506
+        }
+      },
+      "searched": 118,
+      "split": 33,
+      "validation_cuts": [
+        16,
+        24,
+        33
+      ],
+      "train_rms": 0.00003009355081200163
+    },
+    "geometry_plus": {
+      "models": {
+        "single": {
+          "terms": [
+            [
+              "stretch"
+            ]
+          ],
+          "validation_l2": 0.01804331090716318,
+          "weights": [
+            -0.00001996905843184384
+          ],
+          "intercept": -0.00002771834483521947
+        },
+        "combined": {
+          "terms": [
+            [
+              "pressure"
+            ],
+            [
+              "shape_gap"
+            ]
+          ],
+          "validation_l2": 0.005532819738692773,
+          "weights": [
+            -1.1837844214184914,
+            0.00017931028867222357
+          ],
+          "intercept": -0.000031752082340353506
+        }
+      },
+      "searched": 163,
+      "split": 33,
+      "validation_cuts": [
+        16,
+        24,
+        33
+      ],
+      "train_rms": 0.00003009355081200163
+    }
+  },
+  "metrics": {
+    "base_base": {
+      "rhs_baseline": {
+        "relative_l2": 0.000019963735677769468,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 0,
+        "intervals": 23,
+        "initial_observed": 0.12095469744464188,
+        "initial_prediction": 0.12095614308151778
+      },
+      "zero_acceleration": {
+        "relative_l2": 1,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 0,
+        "intervals": 23,
+        "initial_observed": 0.12095469744464188,
+        "initial_prediction": 0
+      },
+      "native_single": {
+        "relative_l2": 0.0000018605498294364833,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 0,
+        "intervals": 23,
+        "initial_observed": 0.12095469744464188,
+        "initial_prediction": 0.12095466737778889
+      },
+      "native_combined": {
+        "relative_l2": 0.0000025884183900409156,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 0,
+        "intervals": 23,
+        "initial_observed": 0.12095469744464188,
+        "initial_prediction": 0.12095469767250384
+      },
+      "geometry_single": {
+        "relative_l2": 0.0000018605498294364833,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 0,
+        "intervals": 23,
+        "initial_observed": 0.12095469744464188,
+        "initial_prediction": 0.12095466737778889
+      },
+      "geometry_combined": {
+        "relative_l2": 0.000001518080773499249,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 0,
+        "intervals": 23,
+        "initial_observed": 0.12095469744464188,
+        "initial_prediction": 0.12095466845552581
+      },
+      "geometry_plus_single": {
+        "relative_l2": 0.0000018605498294364833,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 0,
+        "intervals": 23,
+        "initial_observed": 0.12095469744464188,
+        "initial_prediction": 0.12095466737778889
+      },
+      "geometry_plus_combined": {
+        "relative_l2": 0.000001518080773499249,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 0,
+        "intervals": 23,
+        "initial_observed": 0.12095469744464188,
+        "initial_prediction": 0.12095466845552581
+      }
+    },
+    "base_space": {
+      "rhs_baseline": {
+        "relative_l2": 0.00001655495562238783,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 0,
+        "intervals": 23,
+        "initial_observed": 0.12095499419790261,
+        "initial_prediction": 0.12095640582055484
+      },
+      "zero_acceleration": {
+        "relative_l2": 1,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 0,
+        "intervals": 23,
+        "initial_observed": 0.12095499419790261,
+        "initial_prediction": 0
+      },
+      "native_single": {
+        "relative_l2": 0.0000028884752680274126,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 0,
+        "intervals": 23,
+        "initial_observed": 0.12095499419790261,
+        "initial_prediction": 0.1209549301167666
+      },
+      "native_combined": {
+        "relative_l2": 0.0000019000963033966133,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 0,
+        "intervals": 23,
+        "initial_observed": 0.12095499419790261,
+        "initial_prediction": 0.12095496041178884
+      },
+      "geometry_single": {
+        "relative_l2": 0.0000028884752680274126,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 0,
+        "intervals": 23,
+        "initial_observed": 0.12095499419790261,
+        "initial_prediction": 0.1209549301167666
+      },
+      "geometry_combined": {
+        "relative_l2": 0.000003519279556115889,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 0,
+        "intervals": 23,
+        "initial_observed": 0.12095499419790261,
+        "initial_prediction": 0.12095493133160283
+      },
+      "geometry_plus_single": {
+        "relative_l2": 0.0000028884752680274126,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 0,
+        "intervals": 23,
+        "initial_observed": 0.12095499419790261,
+        "initial_prediction": 0.1209549301167666
+      },
+      "geometry_plus_combined": {
+        "relative_l2": 0.000003519279556115889,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 0,
+        "intervals": 23,
+        "initial_observed": 0.12095499419790261,
+        "initial_prediction": 0.12095493133160283
+      }
+    },
+    "base_time": {
+      "rhs_baseline": {
+        "relative_l2": 0.000019947432700522382,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 0,
+        "intervals": 23,
+        "initial_observed": 0.12095469705996438,
+        "initial_prediction": 0.12095614059068902
+      },
+      "zero_acceleration": {
+        "relative_l2": 1,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 0,
+        "intervals": 23,
+        "initial_observed": 0.12095469705996438,
+        "initial_prediction": 0
+      },
+      "native_single": {
+        "relative_l2": 0.0000018576152127062016,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 0,
+        "intervals": 23,
+        "initial_observed": 0.12095469705996438,
+        "initial_prediction": 0.12095466488695213
+      },
+      "native_combined": {
+        "relative_l2": 0.0000025807321688479498,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 0,
+        "intervals": 23,
+        "initial_observed": 0.12095469705996438,
+        "initial_prediction": 0.12095469518167004
+      },
+      "geometry_single": {
+        "relative_l2": 0.0000018576152127062016,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 0,
+        "intervals": 23,
+        "initial_observed": 0.12095469705996438,
+        "initial_prediction": 0.12095466488695213
+      },
+      "geometry_combined": {
+        "relative_l2": 0.0000015201865250739392,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 0,
+        "intervals": 23,
+        "initial_observed": 0.12095469705996438,
+        "initial_prediction": 0.12095466596467813
+      },
+      "geometry_plus_single": {
+        "relative_l2": 0.0000018576152127062016,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 0,
+        "intervals": 23,
+        "initial_observed": 0.12095469705996438,
+        "initial_prediction": 0.12095466488695213
+      },
+      "geometry_plus_combined": {
+        "relative_l2": 0.0000015201865250739392,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 0,
+        "intervals": 23,
+        "initial_observed": 0.12095469705996438,
+        "initial_prediction": 0.12095466596467813
+      }
+    },
+    "strong_base": {
+      "rhs_baseline": {
+        "relative_l2": 0.0009815064897652865,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 0,
+        "intervals": 56,
+        "initial_observed": 0.23461307372608997,
+        "initial_prediction": 0.2346215912775168
+      },
+      "zero_acceleration": {
+        "relative_l2": 1,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 1,
+        "intervals": 56,
+        "initial_observed": 0.23461307372608997,
+        "initial_prediction": 0
+      },
+      "native_single": {
+        "relative_l2": 0.0009862610954384792,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 0,
+        "intervals": 56,
+        "initial_observed": 0.23461307372608997,
+        "initial_prediction": 0.2346204592388838
+      },
+      "native_combined": {
+        "relative_l2": 0.0009862831880087148,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 0,
+        "intervals": 56,
+        "initial_observed": 0.23461307372608997,
+        "initial_prediction": 0.23462047511266304
+      },
+      "geometry_single": {
+        "relative_l2": 0.0009862610954384792,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 0,
+        "intervals": 56,
+        "initial_observed": 0.23461307372608997,
+        "initial_prediction": 0.2346204592388838
+      },
+      "geometry_combined": {
+        "relative_l2": 0.0027011602861565643,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 0,
+        "intervals": 56,
+        "initial_observed": 0.23461307372608997,
+        "initial_prediction": 0.23462056344546758
+      },
+      "geometry_plus_single": {
+        "relative_l2": 0.0009862610954384792,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 0,
+        "intervals": 56,
+        "initial_observed": 0.23461307372608997,
+        "initial_prediction": 0.2346204592388838
+      },
+      "geometry_plus_combined": {
+        "relative_l2": 0.0027011602861565643,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 0,
+        "intervals": 56,
+        "initial_observed": 0.23461307372608997,
+        "initial_prediction": 0.23462056344546758
+      }
+    },
+    "strong_space": {
+      "rhs_baseline": {
+        "relative_l2": 0.0013772860506967774,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 0,
+        "intervals": 56,
+        "initial_observed": 0.23461308084772264,
+        "initial_prediction": 0.23462159127751706
+      },
+      "zero_acceleration": {
+        "relative_l2": 1,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 1,
+        "intervals": 56,
+        "initial_observed": 0.23461308084772264,
+        "initial_prediction": 0
+      },
+      "native_single": {
+        "relative_l2": 0.0013839787468979876,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 0,
+        "intervals": 56,
+        "initial_observed": 0.23461308084772264,
+        "initial_prediction": 0.23462045923888405
+      },
+      "native_combined": {
+        "relative_l2": 0.0013839203421673737,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 0,
+        "intervals": 56,
+        "initial_observed": 0.23461308084772264,
+        "initial_prediction": 0.23462047511468598
+      },
+      "geometry_single": {
+        "relative_l2": 0.0013839787468979876,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 0,
+        "intervals": 56,
+        "initial_observed": 0.23461308084772264,
+        "initial_prediction": 0.23462045923888405
+      },
+      "geometry_combined": {
+        "relative_l2": 0.0031945857193347456,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 0,
+        "intervals": 56,
+        "initial_observed": 0.23461308084772264,
+        "initial_prediction": 0.23462056345497423
+      },
+      "geometry_plus_single": {
+        "relative_l2": 0.0013839787468979876,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 0,
+        "intervals": 56,
+        "initial_observed": 0.23461308084772264,
+        "initial_prediction": 0.23462045923888405
+      },
+      "geometry_plus_combined": {
+        "relative_l2": 0.0031945857193347456,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 0,
+        "intervals": 56,
+        "initial_observed": 0.23461308084772264,
+        "initial_prediction": 0.23462056345497423
+      }
+    },
+    "strong_time": {
+      "rhs_baseline": {
+        "relative_l2": 0.0009815529131198162,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 0,
+        "intervals": 56,
+        "initial_observed": 0.2346130808477209,
+        "initial_prediction": 0.2346215912775168
+      },
+      "zero_acceleration": {
+        "relative_l2": 1,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 1,
+        "intervals": 56,
+        "initial_observed": 0.2346130808477209,
+        "initial_prediction": 0
+      },
+      "native_single": {
+        "relative_l2": 0.0009863080866668896,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 0,
+        "intervals": 56,
+        "initial_observed": 0.2346130808477209,
+        "initial_prediction": 0.2346204592388838
+      },
+      "native_combined": {
+        "relative_l2": 0.0009863301669960475,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 0,
+        "intervals": 56,
+        "initial_observed": 0.2346130808477209,
+        "initial_prediction": 0.23462047511266304
+      },
+      "geometry_single": {
+        "relative_l2": 0.0009863080866668896,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 0,
+        "intervals": 56,
+        "initial_observed": 0.2346130808477209,
+        "initial_prediction": 0.2346204592388838
+      },
+      "geometry_combined": {
+        "relative_l2": 0.0027012250612167355,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 0,
+        "intervals": 56,
+        "initial_observed": 0.2346130808477209,
+        "initial_prediction": 0.23462056344546758
+      },
+      "geometry_plus_single": {
+        "relative_l2": 0.0009863080866668896,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 0,
+        "intervals": 56,
+        "initial_observed": 0.2346130808477209,
+        "initial_prediction": 0.2346204592388838
+      },
+      "geometry_plus_combined": {
+        "relative_l2": 0.0027012250612167355,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 0,
+        "intervals": 56,
+        "initial_observed": 0.2346130808477209,
+        "initial_prediction": 0.23462056344546758
+      }
+    },
+    "visc_base": {
+      "rhs_baseline": {
+        "relative_l2": 0.004338306298213447,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 0,
+        "intervals": 56,
+        "initial_observed": 0.2342073014600713,
+        "initial_prediction": 0.23478069643337032
+      },
+      "zero_acceleration": {
+        "relative_l2": 1,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 1,
+        "intervals": 56,
+        "initial_observed": 0.2342073014600713,
+        "initial_prediction": 0
+      },
+      "native_single": {
+        "relative_l2": 0.004328336714793379,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 0,
+        "intervals": 56,
+        "initial_observed": 0.2342073014600713,
+        "initial_prediction": 0.23477956439473732
+      },
+      "native_combined": {
+        "relative_l2": 0.004328453642839317,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 0,
+        "intervals": 56,
+        "initial_observed": 0.2342073014600713,
+        "initial_prediction": 0.23477958026851656
+      },
+      "geometry_single": {
+        "relative_l2": 0.004328336714793379,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 0,
+        "intervals": 56,
+        "initial_observed": 0.2342073014600713,
+        "initial_prediction": 0.23477956439473732
+      },
+      "geometry_combined": {
+        "relative_l2": 0.003403585253879579,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 0,
+        "intervals": 56,
+        "initial_observed": 0.2342073014600713,
+        "initial_prediction": 0.2347796686013211
+      },
+      "geometry_plus_single": {
+        "relative_l2": 0.004328336714793379,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 0,
+        "intervals": 56,
+        "initial_observed": 0.2342073014600713,
+        "initial_prediction": 0.23477956439473732
+      },
+      "geometry_plus_combined": {
+        "relative_l2": 0.003403585253879579,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 0,
+        "intervals": 56,
+        "initial_observed": 0.2342073014600713,
+        "initial_prediction": 0.2347796686013211
+      }
+    },
+    "visc_space": {
+      "rhs_baseline": {
+        "relative_l2": 0.004181270857667523,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 0,
+        "intervals": 56,
+        "initial_observed": 0.2342073085703068,
+        "initial_prediction": 0.23478069643337057
+      },
+      "zero_acceleration": {
+        "relative_l2": 1,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 1,
+        "intervals": 56,
+        "initial_observed": 0.2342073085703068,
+        "initial_prediction": 0
+      },
+      "native_single": {
+        "relative_l2": 0.004171370922194275,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 0,
+        "intervals": 56,
+        "initial_observed": 0.2342073085703068,
+        "initial_prediction": 0.23477956439473757
+      },
+      "native_combined": {
+        "relative_l2": 0.00417149000328262,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 0,
+        "intervals": 56,
+        "initial_observed": 0.2342073085703068,
+        "initial_prediction": 0.2347795802705395
+      },
+      "geometry_single": {
+        "relative_l2": 0.004171370922194275,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 0,
+        "intervals": 56,
+        "initial_observed": 0.2342073085703068,
+        "initial_prediction": 0.23477956439473757
+      },
+      "geometry_combined": {
+        "relative_l2": 0.0033417279548817592,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 0,
+        "intervals": 56,
+        "initial_observed": 0.2342073085703068,
+        "initial_prediction": 0.23477966861082775
+      },
+      "geometry_plus_single": {
+        "relative_l2": 0.004171370922194275,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 0,
+        "intervals": 56,
+        "initial_observed": 0.2342073085703068,
+        "initial_prediction": 0.23477956439473757
+      },
+      "geometry_plus_combined": {
+        "relative_l2": 0.0033417279548817592,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 0,
+        "intervals": 56,
+        "initial_observed": 0.2342073085703068,
+        "initial_prediction": 0.23477966861082775
+      }
+    },
+    "visc_time": {
+      "rhs_baseline": {
+        "relative_l2": 0.004338268856056793,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 0,
+        "intervals": 56,
+        "initial_observed": 0.23420730857030503,
+        "initial_prediction": 0.23478069643337032
+      },
+      "zero_acceleration": {
+        "relative_l2": 1,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 1,
+        "intervals": 56,
+        "initial_observed": 0.23420730857030503,
+        "initial_prediction": 0
+      },
+      "native_single": {
+        "relative_l2": 0.004328299272169523,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 0,
+        "intervals": 56,
+        "initial_observed": 0.23420730857030503,
+        "initial_prediction": 0.23477956439473732
+      },
+      "native_combined": {
+        "relative_l2": 0.004328416201584189,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 0,
+        "intervals": 56,
+        "initial_observed": 0.23420730857030503,
+        "initial_prediction": 0.23477958026851656
+      },
+      "geometry_single": {
+        "relative_l2": 0.004328299272169523,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 0,
+        "intervals": 56,
+        "initial_observed": 0.23420730857030503,
+        "initial_prediction": 0.23477956439473732
+      },
+      "geometry_combined": {
+        "relative_l2": 0.003403548384472258,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 0,
+        "intervals": 56,
+        "initial_observed": 0.23420730857030503,
+        "initial_prediction": 0.2347796686013211
+      },
+      "geometry_plus_single": {
+        "relative_l2": 0.004328299272169523,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 0,
+        "intervals": 56,
+        "initial_observed": 0.23420730857030503,
+        "initial_prediction": 0.23477956439473732
+      },
+      "geometry_plus_combined": {
+        "relative_l2": 0.003403548384472258,
+        "acceleration_sign_misses": 0,
+        "next_growth_sign_misses": 0,
+        "intervals": 56,
+        "initial_observed": 0.23420730857030503,
+        "initial_prediction": 0.2347796686013211
+      }
+    }
+  }
+}
