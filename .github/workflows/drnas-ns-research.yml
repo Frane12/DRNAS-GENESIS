@@ -162,3 +162,22 @@ jobs:
           name: simultaneous-physics-${{ github.event.pull_request.head.sha || github.sha }}
           path: simultaneous/
           if-no-files-found: warn
+
+  material-handover:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y libfftw3-double3
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Native RK4, material tags and independent evidence audit
+        run: |
+          ns=research/navier_stokes/teorija_polja/ns_research
+          python -B "$ns/test_handover.py" -v
+          python -B "$ns/handover_audit.py" "$ns/replays/0.43.0" handover-audit.json

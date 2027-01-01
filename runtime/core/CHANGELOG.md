@@ -1,3 +1,9 @@
+## 0.43.0 — Materijalno preuzimanje rasta
+
+- CORE prenosi oznake, čestice i dva vremenska zapisa po stvarnim RK4 stupnjevima. Provjerava cijeli Hessian, prijenose po osima i materijalnim zonama, projekciju i vremenski saldo.
+- GENESIS razdvaja promjenu iznosa od zakreta i izvodi zajedničku cijenu odstupanja od pasivnog prijenosa na ℝ³. Beskonačna regeneracija ostaje otvorena.
+- NEMESIS ispituje deset početnih polja jednakih E, Z i ν s dodatnom kontrolom vodećih kandidata. Novi profil DRNAS NS 2.1 `handover` vodi numerički zapis odvojeno od dokaza.
+
 ## 0.42.0 — Simultaneous Physics Engine
 
 - CORE dijeli gradijente, tlak, Hessian i Lerayev odziv na svakom promatranom stanju. Obračun rada po osima, disjunktnim pojasevima i četiri međukoraka istog RK4 uspoređuje se sa stvarnom promjenom tenzora.

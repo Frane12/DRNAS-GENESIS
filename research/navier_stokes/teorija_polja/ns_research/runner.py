@@ -15,8 +15,8 @@ from uuid import uuid4
 HERE = Path(__file__).resolve().parent
 ENGINE = HERE / "engine"
 JOINT = HERE.parents[3] / "runtime/core/integration/fluid3d"
-CAPABILITY = dict(command="--ns-research", version="2.0", simultaneous="DRNAS_SIMULTANEOUS_1", discovery="DRNAS_NS_DISCOVERY_2",
-                  simultaneous_3d="DRNAS_FLUID3D_1", profiles=["autonomous", "quick", "full", "discovery", "simultaneous"],
+CAPABILITY = dict(command="--ns-research", version="2.1", handover="DRNAS_HANDOVER_1", simultaneous="DRNAS_SIMULTANEOUS_1", discovery="DRNAS_NS_DISCOVERY_2",
+                  simultaneous_3d="DRNAS_FLUID3D_1", profiles=["autonomous", "quick", "full", "discovery", "simultaneous", "handover"],
                   scope="unforced incompressible periodic T3", proof_memory=False,
                   verdict="RESEARCH_ONLY", seconds_default=900, seconds_max=3600,
                   capture=[6, 8, 10], nemesis_policy="DRNAS_NEMESIS_PHYSICS_FIRST_V1", prior="--ns-prior (ORCH25 metadata only)")
@@ -147,13 +147,36 @@ def run(profile, out, seconds, prior=None, next_round=False):
             config = ENGINE / "configs/discovery.json"
         if profile == "simultaneous":
             config = HERE / "simultaneous_run.py"
+        if profile == "handover":
+            config = HERE / "handover_run.py"
         key = source_key()
         root = Path(out).resolve() / "ns-research"
         work = root / uuid4().hex
         work.mkdir(parents=True)
         info.update(job_state="FAILED", directory=str(work), engine_sha256=key,
                     config_sha256=sha(config), operation="NEW")
-        if profile == "simultaneous":
+        if profile == "handover":
+            memory = root / "handover"
+            launch([str(memory), str(work / "summary.json")], work, deadline, config)
+            current = json.loads((work / "summary.json").read_bytes())
+            evidence = memory / "results"
+            checked = work / "audit.json"
+            launch([str(evidence), str(checked)], work, deadline, HERE / "handover_audit.py")
+            result = json.loads(checked.read_bytes())
+            if (current["schema"] != CAPABILITY["handover"] or current["proof"] is not False
+                    or current["manifest"] != sha(evidence / "manifest.json")
+                    or current["regularity"] != "OPEN" or result["regularity"] != "OPEN"
+                    or result["reference"] != "PASS" or result["proof"] is not False):
+                raise ValueError("Invalid handover audit")
+            launch([str(evidence), str(work)], work, deadline, HERE / "handover_report.py")
+            info.update(job_state="COMPLETED", verdict="RESEARCH_ONLY", summary=current,
+                        operation="REPLAY" if current["cached"] else "RESUME" if
+                        (memory / "resumed").exists() else "NEW", campaign=str(memory),
+                        native_core="FOURIER_RK4", nhc="FINITE_LEDGER_AND_ALGEBRA_ONLY",
+                        numerical=current["numerical"], report=str(work / "report.html"),
+                        measurements=str(work / "transfers.csv"), audit=str(checked),
+                        audit_sha256=sha(checked), engine_sha256=current["manifest"])
+        elif profile == "simultaneous":
             memory = root / "simultaneous"
             launch(["next" if next_round else "run", str(memory), str(work / "summary.json")],
                    work, deadline, config)
@@ -257,7 +280,7 @@ def run(profile, out, seconds, prior=None, next_round=False):
         info.update(job_state="TIMED_OUT", error="Shared deadline exhausted")
     except (OSError, ValueError, RuntimeError, TypeError, KeyError, AttributeError, RecursionError) as e:
         info["error"] = str(e)
-    if profile == "simultaneous" and info["job_state"] != "COMPLETED":
+    if profile in ("simultaneous", "handover") and info["job_state"] != "COMPLETED":
         info["numerical"] = "REFINE"
     info["elapsed_seconds"] = time.monotonic() - start
     if work is not None and work.is_dir():

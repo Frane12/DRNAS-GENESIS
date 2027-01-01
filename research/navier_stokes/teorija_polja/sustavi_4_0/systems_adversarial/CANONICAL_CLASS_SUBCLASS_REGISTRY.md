@@ -465,3 +465,7 @@ Točan racionalni početni primjer na T³ ima zaseban PASS. Za prijenos na ℝ³
 ### CORE-T3-SIMULTANEOUS-v1 · konačne dinamičke kontrole
 
 [Registar i numerička provjera](../../ns_research/replays/0.42.0/README.md). **REFUTED** za zabranu punog povrata visokog pojasa pri padu E, za zabranu usmjerenog porasta pri negativnom tragu i za zabranu neto hranjenja visokog pojasa pri padu Z, sve u navedenim Galerkinovim pokusima. **REFINE** za dva kandidata s rastućim nizom pragova. **OPEN** za ponovljeni puni povrat. Za prognozu je prošao ranije zamrznuti nagib samo u ispitanom opsegu. Globalna regularnost svih podataka ostaje OPEN. ¾D₃ netaknuto.
+
+### K5 · Preuzimanje nakon kočenja početne jezgre
+
+[CORE 0.43.0](../../ns_research/HANDOVER.md) · [račun na ℝ³](../../ns_research/HANDOVER_THEOREM.md) · [provjere](../../ns_research/replays/0.43.0/README.md). Na periodičkom K5 mreže 80³, 112³ i 144³ razdvajaju početnu česticu, materijalne zone i pokretni maksimum. **PASS** za rekonstrukciju 19 čvorova i predznake preuzimanja. **REFUTED** za numeričku tvrdnju da kočenje čestice isključuje istodoban rast svih smjerova. **REFINE** za kasne projekcije, iznos povratnog tlaka i drugi rekord. **OPEN** za beskonačan niz. Analitički se zbraja odstupanje od pasivnog prijenosa istog fluida na vremenski disjunktnim intervalima. Preostaje nesumabilna donja cijena ili neovisna kontrola koncentracije. ¾D₃ netaknuto.

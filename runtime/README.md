@@ -1,4 +1,6 @@
-# DRNAS INTEGRATED 0.42.0
+# DRNAS INTEGRATED 0.43.0
+
+**CORE 0.43.0 · DRNAS NS 2.1** · [Preuzimanje rasta u istom fluidu](../research/navier_stokes/teorija_polja/ns_research/HANDOVER.md). Profil `python3 drnas.py --ns-research handover --seconds 3600 --out pokusi` prati materijalne zone, tlačni povrat i sve smjerove na istoj evoluciji. [Sirovi podaci i provjere](../research/navier_stokes/teorija_polja/ns_research/replays/0.43.0/README.md).
 
 [Simultaneous Physics Engine](../research/navier_stokes/teorija_polja/ns_research/SIMULTANEOUS.md) u DRNAS NS 2.0 prati puni potpisani saldo iste putanje i JOJO događaje. Za pokretanje iz korijena upotrijebite `python3 drnas.py --ns-research simultaneous --seconds 1800 --out pokusi`.
 
