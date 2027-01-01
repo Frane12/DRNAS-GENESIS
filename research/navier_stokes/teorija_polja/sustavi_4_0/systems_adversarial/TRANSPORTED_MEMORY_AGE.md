@@ -101,3 +101,63 @@ U grubo razriješenoj N12/h2 kontroli, 1/2||h_old||₂² pri prekidu izvora t=4.
 Puna deveterokanalna povijest na N12: pri prvom povratu relativna razlika scalar sum−P_h((1−μ)q) 2.33e−7 (dt=.02), 1.46e−8 (dt=.01). U t=8.8 5.91e−4 i 3.72e−5; zonski potpis na dt=.01 direct −.2312149131, reconstructed −.2312150827. Svi kanali su na istoj putanji. Scalar projekcijski/kvadraturni kanal +1.1611877 nasuprot kubičnom −1.1326136 u toj grubo razriješenoj kasnoj kontroli; bez njega bi saldo bio netočan. Nije nova fizikalna sila. Neovisni ∂t/transport closure dt=.01 do 1.74e−13. Pri prvom povratu dvostruki scalar cutoff N12 daje isti jezgreni kanal kao neovisni transported_return.py i scalar state error 3.05e−7; scalar projekcijski/kvadraturni kanal u zoni pada s +.000890236 na +.0000981476, ali fluidna projekcija je i dalje vidljiva.
 
 **FAIL kontrola:** N18/h2 dt=.02 nakon t≈8.7 postaje vremenski nestabilan; u 8.8 rep .983, scalar L² defect 152.45 na normi 82.006. Niti jedan takav terminalni potpis ne koristiti. Rani dio prije nestabilnosti može služiti kao trag (npr. u t=7 defect 1.26e−9 i rep .0197), ali nova kontrola s manjim kasnim dt nužna.
+
+## E. Pojačanje dobnog filtra u L^p (bez prostornog razmaka)
+
+Za svaki fiksni 2≤p<∞, klasična L^p ograničenost Rieszovih transformacija daje ||Tg||_p,F≤C_p||g||_p i skalarni propagator je L^p kontraktivan (množenjem Lh=0 s |h|^{p−2}h i integriranjem). Ne koristiti krajnju p=∞ ogradu za Hessian. Interpolacijom A između L² i L∞,
+
+    ||q||_p ≤ ||A||_{2p}² ≤ C λ_i^(2−2/p) R_i^(1/p)
+             = C R_i^(4−3/p)/ν^(6−6/p).
+    ∫_{I_i}||f||_p dt ≤ C_p d_i R_i^(4−3/p)/ν^(6−6/p).
+
+Označi s_p=4−3/p. Stari zapis nasljeđuje sumu ovih L^p rođenih masa. Po Hölderu ||ω⊗ω||_{p'} ≤ C λ_j^(2/p) R_j^(1−1/p) za p'=p/(p−1). U (2) stoga umjesto eksponenta 5/2 vrijedi s_p, s konstantom C_p, također za razliku od fiksnoga smjera.
+
+Za pojačanje (3) i (4) potrebno je i ||D_tω||₂≤C λ_j sqrt(R_j). Ta ograda slijedi iz iste smooth-prefix kontrole na dva ugniježđena kratka prozora duljine c/λ_j: iz jednadžbe ∂tω−νΔω=−u·∇ω+Sω, početne L² ograde, heat ∇ operatora na L² s normom C(νt)^(-1/2), te apsorpcije C||u||∞ sqrt(h/ν) dobije se ||∇ω||₂≤C sqrt(R_j)/ℓ_j, ℓ_j=ν²/R_j. Na sljedećem prozoru diferencirana jednadžba za ∇ω ima članove −u·∇∇ω, −(∇u)∇ω, S∇ω, (∇S)ω. Ista apsorpcija i već dobivene L∞ ograde daju ||∇²ω||₂≤C sqrt(R_j)/ℓ_j². Tako ||Sω||₂+ν||Δω||₂≤C λ_j sqrt(R_j). Ne troši se D₃ jer se koristi samo postojeći cap i lokalno parabolno zaglađivanje glatkog prefiksa.
+
+Interpolacija sada daje ||ω D_tω||_{p'} ≤ C λ_j^(1+2/p) R_j^(1−1/p). Zato i (3) i POTPISANI (4) nasljeđuju isti eksponent s_p. Primjer p=4 daje 13/4, p=8 daje 29/8. Za uniformno brze rekorde i svaki fiksni p možemo odbaciti stariji izravni zapis od m₀(j)≥(1/s_p+ε)log₂(2+j), ε>0, s konačnom sumom normaliziranih iznosa. Konstanta ovisi o p, nema zaključka na p=∞ niti o novim izvorima iz stare fizičke konfiguracije. Ovaj rezultat sužava koje dobi izvora treba držati u sljedećem zajedničkom računu, ne dokazuje da se i preostala regeneracija mora ugasiti.
+
+## F. Fiksni stari zapis u obje grane na prirodnom satu
+
+Bez uvjeta d_j≤k, na hipotetskom konačnom glatkom prefiksu s rekordima do T_*<∞, uzmi **jedan fiksni** h_old čiji je izvor završio prije svih dovoljno kasnih rekorda. Tada ||h_old(t)||₂≤M. Obična energija daje Σ_j ∫_{I_j} Z ≤ E₀/(2ν), a Στ_j≤T_*. Isti smoothing cap i stvarni Z(t) daju ||ω||₂=√(2Z(t)), ||ω||∞≤Cλ_j, ||D_tω||∞≤Cλ_j². Stoga
+
+    ∫|G_old| ≤ C M λ_j sqrt(Z(t)),
+    ∫(|G_rot,old|+|G_amp,old|) ≤ C M λ_j² sqrt(Z(t)).
+
+Na prirodnoj normalizaciji, bez zamjene stvarnog sata d_j=τ_jλ_j,
+
+    (R_j λ_j)^(-1) ∫_{I_j}∫|G_old| +
+    (R_j λ_j²)^(-1) ∫_{I_j}∫(|G_rot,old|+|G_amp,old|)
+      ≤ C M R_j^(-1) sqrt(τ_j ∫_{I_j}Z).
+
+Desna strana je sumabilna preko svih rekorda iz obične energije i konačnog vremena (Cauchy), bez pretpostavke brzih rekorda. Za potpisani integral G_src,old s istom konstantnom normalizacijom (R_j λ_j²)^(-1), rubni doprinosi ∫G(b_j)−∫G(a_j) imaju apsolutnu normaliziranu ogradu CM/(λ_j sqrt(R_j))=CMν³/R_j^(5/2), također sumabilnu. To dokazuje da fiksni izravni zapis nije beskonačan izvor na prirodno normaliziranom satu niti u sporijoj grani. Uporaba stvarne vremenske težine b_j−t u (2)–(4) za neomeđeni d_j je druga tvrdnja; ovaj rezultat ne zamjenjuje tu težinu i ne tvrdi da su svi pokretni stari rezovi ili svježi izvori u sporoj grani sumabilni.
+
+## G. Završen drugi povrat na 24×256×24 — ista brzinska putanja, dva scalar cutoffa
+
+| t | h/K | stari G, zona | novi G, zona | ukupni preneseni G, zona | puni okolišni G, zona | rep h |
+|---:|---:|---:|---:|---:|---:|---:|
+|7.0|1|−.000195001|−.001031978|−.001226978|−.017849649|.059996|
+|7.0|2|−.000182549|−.001058419|−.001240968|−.017060292|.002062|
+|8.0|1|+.000195826|−.001526012|−.001330186|+.083462338|.057332|
+|8.0|2|+.000217385|−.001742225|−.001524840|+.088489035|.002578|
+|8.5|1|+.000340010|−.044428746|−.044088735|+.154375585|.170717|
+|8.5|2|+.000351591|−.044374134|−.044022543|+.156384719|.013644|
+|8.8|1|+.000264671|−.080613474|−.080348803|+.052188324|.327111|
+|8.8|2|+.000269150|−.080472601|−.080203451|+.053180836|.051440|
+
+Na drugom povratu isti stari zapisi mogu promijeniti znak u zoni i napajati, iako njihova pasivna norma opada. Novi kanal ima suprotan znak i oko 299 puta veći apsolutni zonski iznos od starog u zadnjem N24/h2 uzorku. Puni okolišni odgovor je pozitivan; ostatak izvora (puni okolišni minus ukupni izdvojeni kanal) iznosi +.133384287. Nema umjetnog otkazivanja jednadžbe, nego potpisane kompenzacije.
+
+Na istoj materijalnoj čestici u t=7 N24/h2 stari G=−.036178, novi +3.162750, a preko zone oba su negativna. Pri t=8.8 marker ima stari +.106413 i novi +38.020044 za h2; h1 marker +.109576 i +113.947468. U obje scalar kontrole znak marker/fizička zona je suprotan, ali iznos nije konvergirao. Uz to, sama brzinska putanja N24 u t=8.8 ima P=45.1563, dok N42 ima 12.2205: **ne smije se proglasiti fizikalna konvergencija drugog povrata**. U h2 scalar norm budget relativni ostatak 3.38e−5 u t=8.8; masa 6.51e−19; algebra rotacije 1.43e−14, ukupni DG 1.96e−14. To kontrolira skalarni račun, ne kvalitetu same brzinske putanje.
+
+Na toj čestici h2 ponderirani potpis [4.68,7] je +.825144, od početnog −.0165864, izvora +.673721, amplitude +.125407 i zakreta +.042601 (kvadraturni ostatak 1.99e−6). Za [7,8.8] potpis +14.713877, početni +5.065046, izvor +10.248537, amplituda −.895227, zakret +.296931 (ostatak −.001411). H1 ima iste pozitivne znakove ponderiranog ukupnog rezultata, ali drukčije iznose +.146820 i +23.340802. Ne miješati marker s volumenskim zonskim potpisom. Sve vrijednosti su periodičke i REFINE.
+
+**Što je zatvoreno:** formula starosti u L² i L^p, ograda fiksnog starog zapisa na prirodnom satu, potpisana neovisna analiza zakreta, izričita projekcijska korekcija i deveterokanalno zatvaranje stvarnog okolišnog izvora. **Što je otvoreno:** održavanje svježih i bliskih zapisa, stvarna konvergencija drugog povrata na višem velocity cutoffu, opća vremenska težina za neomeđeni d_j i globalna regularnost. Bez trošenja ¾D₃.
+
+### Završna vremenska kontrola neuspjelog N18/h2
+
+Ponovljen cijeli isti početni problem; bez resetiranja h ili fluida, dt=.02 do t=8.4, zatim dt=.005 (četvrtina). U t=8.8:
+- scalar norm 1.0324841745, signed energy defect −1.73561e−5, relativno −1.68101e−5, rep .254963 (raniji FAIL na .02: norm 82.00646, rep .982985, defect 152.45).
+- stari zonski +.000114727, novi −.120909879, zbroj −.120795152, puni okolišni +.134511134; isti predznaci kao N24 oba cutoffa, ali ne iste amplitude.
+- marker stari +.229979, novi +15.119620; puni P 30.857609, q −86.596406. Ne iskoristiti kao konvergirani drugi ciklus.
+- 1/2||h_old||₂² = 3.41468826e−5 na 4.68, 4.35560564e−6 na 8.8, 12.7555% početne vrijednosti; svaka pohranjena promjena nakon prekida izvora negativna. Algebra DG i zakreta zatvorena do 1.43e−13.
+
+Vremenska nestabilnost je uspješno uklonjena ovom kontrolom, ali scalar i velocity rezolucija još REFINE. Finalni NPZ (t=8.8) čuva stvarne a,x,h,integral scalar budgeta i vrijeme za nastavak iste putanje, bez umjetnog resetiranja. Key archive na mainu sadrži pune potpisane tenzore u ključnim čvorovima; ZIP sadrži sve pohranjene čvorove, simulatore i checkpoint.
