@@ -9,6 +9,7 @@ from pathlib import Path
 import shutil
 import sys
 import platform
+import subprocess
 import handover_audit as audit
 sys.path.insert(0,str(audit.C))
 from evolve import run, write, sha, WORST, HERE, REPO, need
@@ -53,7 +54,14 @@ def simulate(root,out):
         else:
             memory.run(work,80,half=name.endswith('half'))
         observe.nodes(work,dst/'nodes')
-        balances.inspect(work,dst/'detail',DETAIL[name])
+        if name=='K5-144':
+            # Large full padded Hessians: release allocator arenas between nodes.
+            # The low-memory path preserves the original mesh and every output.
+            for i in DETAIL[name]:
+                subprocess.run([sys.executable,str(HERE/'balances_lowmem.py'),str(work),
+                                str(dst/'detail'),json.dumps([i])],check=True)
+        else:
+            balances.inspect(work,dst/'detail',DETAIL[name])
         if name in GRID:
             particles.series(work,dst/'particles')
         if name in ('K5-80','K5-80-half'):
