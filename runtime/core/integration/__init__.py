@@ -1,2 +1,4 @@
-"""DRNAS CORE integration 0.41.1. Existing kernels retained."""
-VERSION='0.41.1'
+"""DRNAS CORE integration. Existing kernels retained."""
+from pathlib import Path
+
+VERSION = (Path(__file__).resolve().parents[2] / "INTEGRATION_VERSION").read_text().strip()

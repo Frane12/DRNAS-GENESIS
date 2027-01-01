@@ -5,8 +5,11 @@ witness needs a same-field replay, two independent refinements, a stated null
 claim, and an actual observed violation. No verdict is a continuum proof.
 """
 import math
-import numpy as np
+import sys
 from common import require, read, save, sha
+from fluid3d import POLICY as JOINT_POLICY, nhc as joint_nhc
+from fluid3d.trajectory import Observer, three_time
+import numpy as np
 from shell_balance import FIELDS
 
 POLICY = {
@@ -150,6 +153,7 @@ class Audit:
         self.spec=dict(spec); self.nu=float(Fraction(spec['nu']))
         require(math.isfinite(self.nu) and self.nu>0,'nonpositive viscosity')
         self.rows=[]; self.modes=None; self.grid=grid(spec['n'])
+        self.observer = Observer(spec, self.grid, self.nu, sys.modules[__name__])
     def add(self,a,k,q,mask,nu,row,observed=None):
         expected=len(self.rows)*self.spec['T']/self.spec['steps']
         require(len(self.rows)<=self.spec['steps'] and math.isfinite(row['t']) and row['t']>=0 and
@@ -160,6 +164,7 @@ class Audit:
             require(err(a,initial(self.spec,k,q,mask))<=POLICY['initial_match_tolerance'],'initial velocity provenance')
             self.modes=modes(a,k)
         s=sample(a,k,q,mask,nu,row,observed)
+        s['joint'] = self.observer.add(len(self.rows), a, row)
         self.rows.append(dict(t=float(row['t']),**s))
     def receipt(self):
         require(len(self.rows)==self.spec['steps']+1,'incomplete physics history')
@@ -177,7 +182,8 @@ class Audit:
             peak_W3_t=max(rows,key=lambda r:r['W3'])['t'],
             delayed_response='SAMPLED_PRECEDENCE_ONLY',
             K_YOYO_signed_residual='NOT_EVALUATED')
-        return dict(policy=POLICY['schema'],scope=POLICY['scope'],initial_modes=self.modes,
+        return dict(joint_policy=JOINT_POLICY, three_time=three_time(rows),
+                    policy=POLICY['schema'],scope=POLICY['scope'],initial_modes=self.modes,
                     rows=rows,record_factor=peak/first,global_reactivation_times=returns,physical_observations=events,
                     verdict='SAMPLED_ONLY',regularity_R3='UNKNOWN',proof=False)
 
@@ -204,8 +210,12 @@ def replay(path,spec,history,receipt):
     actual=audit.receipt()
     require(receipt['policy']==POLICY['schema'] and initial_match(actual['initial_modes'],receipt['initial_modes']),'physics receipt provenance')
     require(len(actual['rows'])==len(receipt['rows']),'physics replay length')
+    joint_nhc.replay(JOINT_POLICY, receipt.get('joint_policy'))
+    joint_nhc.replay(actual['three_time'], receipt.get('three_time'))
     for x,y in zip(actual['rows'],receipt['rows']):
-        require(all(err(x[key],y[key])<=1e-8 for key in x if key not in ('checks','bands')),'same-field replay changed')
+        joint_nhc.replay(x['joint'], y.get('joint'))
+        joint_nhc.verify_frame(y['joint'], y)
+        require(all(err(x[key],y[key])<=1e-8 for key in x if key not in ('checks','bands','joint')),'same-field replay changed')
         require(matching_bands(x['bands'],y['bands']),'scale replay changed')
         require(set(x['checks'])|{'observed_u','observed_omega','observed_stretch','observed_laplace_omega'}==set(y['checks']) and
                 all(math.isfinite(z) and z<=POLICY['max_relative_error'] for z in y['checks'].values()),'stored physics failure')

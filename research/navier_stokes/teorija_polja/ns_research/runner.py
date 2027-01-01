@@ -14,7 +14,8 @@ from uuid import uuid4
 
 HERE = Path(__file__).resolve().parent
 ENGINE = HERE / "engine"
-CAPABILITY = dict(command="--ns-research", version="1.0", profiles=["autonomous", "quick", "full"],
+JOINT = HERE.parents[3] / "runtime/core/integration/fluid3d"
+CAPABILITY = dict(command="--ns-research", version="1.1", simultaneous_3d="DRNAS_FLUID3D_1", profiles=["autonomous", "quick", "full"],
                   scope="unforced incompressible periodic T3", proof_memory=False,
                   verdict="RESEARCH_ONLY", seconds_default=900, seconds_max=3600,
                   capture=[6, 8, 10], nemesis_policy="DRNAS_NEMESIS_PHYSICS_FIRST_V1", prior="--ns-prior (ORCH25 metadata only)")
@@ -37,8 +38,9 @@ def write(path, obj):
 def source_key():
     files = sorted(p for p in ENGINE.rglob("*")
                    if p.is_file() and not {"__pycache__", "bin"}.intersection(p.parts))
-    return hashlib.sha256(json.dumps({str(p.relative_to(ENGINE)): sha(p) for p in files},
-                                     sort_keys=True).encode()).hexdigest()
+    sources = {str(p.relative_to(ENGINE)): sha(p) for p in files}
+    sources.update({'fluid3d/'+p.name:sha(p) for p in JOINT.glob('*.py')})
+    return hashlib.sha256(json.dumps(sources, sort_keys=True).encode()).hexdigest()
 
 
 def prior_metadata(path):
@@ -111,6 +113,9 @@ def summary(campaign):
                 manifest_sha256=sha(campaign / "manifest.json"),
                 finite=[dict(name=q["name"], status=q["core"]["status"],
                              certificate=q["core"]["certificate"]) for q in queries],
+                fluid3d=data["fluid3d"], response_identity=theory["response"]["result"],
+                interference_control=theory["interference_control"]["candidate"]["status"],
+                simultaneous={k:r["fluid3d"] for k,r in data["reports"].items()},
                 iterations=iterations, genesis=theory["genesis"]["result"],
                 nhc_polynomials=polynomial_checks, initial_jet=data["jet"],
                 shell_errors={k:r["shell_balance"]["worst"] for k,r in data["reports"].items()
@@ -176,6 +181,8 @@ def run(profile, out, seconds, prior=None):
                 launch(["run", "--config", str(config), "--out", str(campaign)], work, deadline)
             info["nhc"] = "UNCONFIRMED"
             launch(["verify", str(campaign)], work, deadline)
+            if source_key() != key:
+                raise ValueError("Research sources changed during execution")
             current = summary(campaign)
             if prior_run and current != record["summary"]:
                 raise ValueError("Research receipt mismatch")
@@ -189,7 +196,8 @@ def run(profile, out, seconds, prior=None):
                 write(memory, receipt)
             info.update(job_state="COMPLETED", verdict="RESEARCH_ONLY", summary=current,
                         memory=str(memory), native_core="CERTIFICATES_REPLAYED" if prior_run
-                        else "FINITE_CNF_VERIFIED", nhc="POLYNOMIAL_ONLY")
+                        else "FINITE_CNF_VERIFIED", nhc="POLYNOMIAL_ONLY",
+                        nhc_fluid3d="REPLAYED_NUMERICAL_IDENTITIES_ONLY")
     except TimeoutError:
         info.update(job_state="TIMED_OUT", error="Shared deadline exhausted")
     except (OSError, ValueError, RuntimeError, TypeError, KeyError, AttributeError, RecursionError) as e:

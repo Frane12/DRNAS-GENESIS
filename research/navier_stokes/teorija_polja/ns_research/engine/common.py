@@ -7,6 +7,8 @@ import os
 
 ROOT = Path(__file__).resolve().parent
 V = ROOT / "vendor"
+JOINT = ROOT.parents[4] / "runtime/core/integration/fluid3d"
+sys.path.insert(0, str(JOINT.parent))
 for p in (V, V / "genesis", V / "sat", V / "capture08", V / "capture10"):
     sys.path.insert(0, str(p))
 import nhc

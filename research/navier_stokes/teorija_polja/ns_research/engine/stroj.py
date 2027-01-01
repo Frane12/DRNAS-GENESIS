@@ -12,7 +12,7 @@ if not __debug__ or os.environ.get('PYTHONOPTIMIZE'):
     raise SystemExit('Potrebne su uključene provjere. Isključite Python -O i PYTHONOPTIMIZE.')
 for name in ['OPENBLAS_NUM_THREADS','MKL_NUM_THREADS','OMP_NUM_THREADS']:
     os.environ[name]='1'
-from common import ROOT, V, sha, save, read, require, nhc
+from common import JOINT, ROOT, V, sha, save, read, require, nhc
 import bridge
 import check_arc
 import plan
@@ -23,7 +23,8 @@ import sympy
 def sources():
     files=list(ROOT.glob('*.py'))+list((ROOT/'tests').glob('*.py'))+[p for p in V.rglob('*') if p.is_file()
                       and '__pycache__' not in p.parts and 'bin' not in p.parts]
-    return {p.relative_to(ROOT).as_posix():sha(p) for p in sorted(files)}
+    return {**{p.relative_to(ROOT).as_posix():sha(p) for p in sorted(files)},
+            **{'runtime/core/integration/fluid3d/'+p.name:sha(p) for p in sorted(JOINT.glob('*.py'))}}
 
 def build(force=False):
     core=V/'core'

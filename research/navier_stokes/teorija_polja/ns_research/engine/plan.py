@@ -6,6 +6,7 @@ from capture_run import compute, analyse
 from finite import select,samples,query
 import theory
 import physics_first
+from fluid3d import nemesis as joint_nemesis
 from shell_balance import TAIL_LIMIT, ADV_LIMIT, VISC_LIMIT, BALANCE_LIMIT
 
 def valid(cfg):
@@ -295,6 +296,8 @@ def stages(cfg,folder,replay=False):
     obs=samples(checks,[rows[k] for k in ids],cfg['K'],replay)
     events=[rows[ids[i]]['t'] for i in obs['indices']]
     classification=physics_first.candidates(folder,todo,reports,pairs,queries,t)
-    return dict(nemesis_physics_first=classification,regularity_all_data='OPEN',scope='unforced incompressible periodic T3',
+    joint = joint_nemesis.challenge(todo, reports,
+             lambda name:read(folder/name/'physics_first.json'), physics_first.initial_match)
+    return dict(fluid3d=joint, nemesis_physics_first=classification,regularity_all_data='OPEN',scope='unforced incompressible periodic T3',
                 jet=jet,queries=queries,observed=obs,observed_times=events,
                 sample_indices=ids,comparisons=pairs,reports=reports,adaptive_history=decisions)

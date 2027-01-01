@@ -12,6 +12,7 @@ import autoflag
 import scale_budget
 import ns3d
 import physics_first
+from fluid3d import genesis, POLICY as JOINT_POLICY
 from shell_balance import balance, ADV_LIMIT, VISC_LIMIT, TAIL_LIMIT, BALANCE_LIMIT
 
 def compute(path, spec):
@@ -82,6 +83,8 @@ def analyse(path,replay=False):
     with (path/'history.csv').open() as f:
         rows=[{k:float(x) for k,x in row.items()} for row in csv.DictReader(f)]
     receipt=read(path/'physics_first.json') if (path/'physics_first.json').is_file() else None
+    require(receipt is not None and receipt.get('joint_policy') == JOINT_POLICY,
+            'missing simultaneous 3D research receipt')
     genesis_error=None
     ledger=None
     if receipt is not None:
@@ -152,6 +155,7 @@ def analyse(path,replay=False):
         sum_n_over_B=sum(r['weight'] for r in records) if all(r['weight'] is not None for r in records) else None,
         universal_bound='UNKNOWN')
     return dict(case=spec['case'],n=spec['n'],steps=spec['steps'],T=spec['T'],nu=spec['nu'],
+        fluid3d=genesis.summary(receipt),
         shell_balance=ledger,F_H_ledger_error=s['F_H_ledger_error'],
         genesis_scale_error=genesis_error,E0=s['E0'],Z0=s['Z0'],Z_end=s['Z_end'],Z_max_factor=rho,
         omega_max=scales['omega_max'],integral_omega_sample=s['BKM_sample_integral'],

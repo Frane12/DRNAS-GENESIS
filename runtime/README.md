@@ -1,3 +1,7 @@
+# DRNAS INTEGRATED 0.41.25
+
+[Praćenje 3D polja](../research/navier_stokes/teorija_polja/ns_research/SIMULTANO_3D.md) dio je javnih profila `--ns-research`. Izvorni modul nalazi se u `core/integration/fluid3d`. Upotrebljava se istraživački postupak bez objave dokaznih tvrdnji.
+
 # DRNAS INTEGRATED 0.41.1 — STRUCTURE
 
 Nadogradnja dodaje registrirani GENESIS engine `structure` (PCMAX-inspired affine structure). Detalji u `core/physics/genesis_bundle/DRNAS_GENESIS_0_13/README_0_41_1_STRUCTURE.md`. Prethodne upute 0.41.0 slijede kao povijesni zapis; za 0.41.1 koristite aktualni update paket.

@@ -38,6 +38,21 @@ def render(folder,data):
     fine=r['fine']
     cfg=read(folder/'config.json')
     cards=''
+    panel = data['fluid3d']
+    work_rows = ''
+    for name,item in sorted(r.items()):
+        f = item['fluid3d']
+        cells = ''.join(f'<td>{num(z)}</td>' for z in f['source_by_axis'])
+        status = 'REFINE' if f['warnings'] else item['status']
+        work_rows += (f'<tr><td>{escape(name)}</td><td>{f["nodes"]}</td>{cells}'
+                      f'<td>{num(f["projection"])}</td><td>{num(f["Q_quadrature_residual"])}</td>'
+                      f'<td>{escape(status)}</td></tr>')
+    hypotheses = ''
+    for group in panel['groups']:
+        for c in group['candidates']:
+            hypotheses += (f'<tr><td>{escape(group["trajectory"])}</td><td>{escape(c["x"])}</td>'
+                           f'<td>{escape(c["y"])}</td><td>{c["lag"]}</td>'
+                           f'<td>{num(c["train_r"])}</td><td>{escape(c["status"])}</td></tr>')
     for arc in data['arcs']:
         s=arc['spec']
         b=arc['bounds']
@@ -165,6 +180,18 @@ def render(folder,data):
     <tbody>{''.join(balances)}</tbody></table></div>
     <p class="note">Pragovi za provjeru koraka iznose 0,001 za ostatak, 0,5 za advekcijski CFL
     i 2 za viskozni CFL. To su dijagnostički pragovi na konačnoj mreži.</p></section>
+    <section><h2>Tri smjera istog polja</h2>
+    <p>U {panel['nodes']} vremenskih uzoraka pratimo izvor odziva Sω na cijeloj mreži.
+    Stupci 1–3 daju potpisani rad integriran po vremenu za rastuće svojstvene vrijednosti.
+    Promjena baze prenosi odziv među smjerovima. Projekcijska korekcija iskazana je zasebno.</p>
+    <div class="table"><table><thead><tr><th>Putanja</th><th>Uzorci</th><th>1</th><th>2</th><th>3</th>
+    <th>Projekcija</th><th>Ostatak Q/2</th><th>Status</th></tr></thead><tbody>{work_rows}</tbody></table></div>
+    <h3>GENESIS i NEMESIS · provjera na kasnijem dijelu putanje</h3>
+    <p>Prve razlike, odmak u koracima početne mreže, korelacija na prvih 60 % intervala.
+    Oznaka REPLICATED_NUMERICAL_PATTERN zahtijeva i kontrolu vremena i prostora. To je
+    istraživački nalaz na periodičkim podacima. Uzročnost i regularnost ostaju otvorene.</p>
+    <div class="table"><table><thead><tr><th>Putanja</th><th>Ulaz</th><th>Odziv</th><th>Odmak</th>
+    <th>r</th><th>Provjera</th></tr></thead><tbody>{hypotheses}</tbody></table></div></section>
     <section><h2>Koje je tvrdnje provjerio SAT?</h2>
     <div class="table"><table><thead><tr><th>Uvjet pri t = 0</th><th>Pogodci</th><th>CORE i certifikat</th></tr></thead><tbody>{queries}</tbody></table></div>
     <p>H = Z′/(2Z²) i G = Z″/(2Z³). GENESIS izvodi dH/dτ = G − 4H² za dτ = Z dt. NEMESIS traži protuprimjere na racionalnim intervalima. CORE i DRNAS SAT provjeravaju zaseban konačni katalog. Kontrolni prag je izračunat iz tog kataloga i služi provjeri programa.</p>

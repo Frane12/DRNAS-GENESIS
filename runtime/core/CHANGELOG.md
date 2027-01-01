@@ -1,3 +1,10 @@
+## 0.41.25 — zajedničko 3D praćenje fluida
+
+- CORE na svakom izlaznom koraku CAPTURE-a prati tlak, vrtložnost i Sω, vlastite smjerove, potpisani rad izvora, pomični maksimum i početno označenu česticu. Čuva projekcijsku korekciju za konačni Galerkinov sustav.
+- GENESIS eliminira međukorake bilance Q/2 i predlaže veze iz vremenskih razlika. NEMESIS ih ispituje na kasnijem vremenu i kontrolama rezolucije.
+- NHC ponavlja provjeru svakog polja na rekonstruiranoj putanji. Za polinomski kontratest koristi zaseban postojeći provjerivač. Brojčani rezultati ne ulaze u dokaznu memoriju.
+- Integracija je uključena u sve profile javnog pokretača DRNAS NS 1.1. SAT jezgra i prethodni arhivi ostaju nepromijenjeni.
+
 ## 0.41.24-candidate — Lyapunovov budžet i istraživačke granice
 
 - Auditor dodaje racionalni `lyapunov_energy_budget` iz već prihvaćenih punih scalarnih panela; prvi-dodirni ugovor i postojeće izlazne ograde ostaju nepromijenjeni.

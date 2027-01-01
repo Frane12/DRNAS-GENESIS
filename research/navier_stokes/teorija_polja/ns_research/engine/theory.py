@@ -26,6 +26,22 @@ def eliminate():
     return dict(premises=src,result=normalized,method=how,trace=rel.trace,work=eng.work,
                 scope='Ht=dH/dtau, S=H(J-W)=H^2. Exact elimination conditional on balances.')
 
+def response_elimination():
+    """GENESIS eliminates two hidden totals. Audit the signed vector cross term separately."""
+    src = [dict(half_Qdot=1, loss=1, total=-1, projection=-1),
+           dict(total=1, pressure=-1, mixed=-1),
+           dict(pressure=1, trace=-1, near=-1, far=-1)]
+    rows = [{(k,0,0):v for k,v in row.items()} for row in src]
+    expected = dict(half_Qdot=1, loss=1, projection=-1, mixed=-1, trace=-1, near=-1, far=-1)
+    engine = genesis.Engine(rows, list(expected), axes=(), max_order=0, budget=1000)
+    rel, method = engine.discover()
+    require(rel and genesis.verify(rows, rel), 'response elimination failed')
+    unit = rel.row[('half_Qdot',0,0)]
+    require({k[0]:v/unit for k,v in rel.row.items()} == expected, 'signed response identity')
+    return dict(premises=src, result=expected, method=method, trace=rel.trace,
+                scope='Exact linear combination conditional on three physical balances')
+
+
 def attack(poly,low,high):
     t=dict(kind='nonnegative',n=1,box=[[str(low),str(high)]],polynomial=prove.enc(poly))
     cert,mode,visits=nemesis.challenge('reasoning',t,budget=64,seconds=1)
@@ -70,10 +86,22 @@ def run(cfg):
                          Ydot_lower=str(lower),positive=positivity,barriers=attacks))
         for f in (Q(1),Q(1,2),Q(3,4),Q(7,8),Q(15,16),Q(31,32),Q(63,64),Q(9,8)):
             catalog.append(dict(d=dstr,fraction=str(f),**stringify(evaluate(c,critical*f))))
-    return dict(genesis=goal,families=bank,catalog=catalog,
+    # For a=(1,0,0), b=(x,1,0), |a+b|²-|a|²-|b|²=2x. The sign is not fixed.
+    cross = attack(sp.Poly(2*x, x), Q(-1), Q(1))
+    require(cross['candidate']['status']=='CERTIFIED_COUNTEREXAMPLE', 'cross-term control')
+    return dict(genesis=goal, response=response_elimination(), interference_control=cross,
+                families=bank,catalog=catalog,
                 scope='Exact T3 initial derivatives and rational polynomial intervals only')
 
 def audit(result):
+    require(nhc.digest(result['response']) == nhc.digest(response_elimination()), 'response trace')
+    c = result['interference_control']
+    x = sp.symbols('x')
+    require(c['task']==dict(kind='nonnegative', n=1, box=[['-1','1']],
+                            polynomial=prove.enc(sp.Poly(2*x,x))), 'cross-term premises')
+    receipt = nhc.assess('reasoning', c['task'], [c['candidate']], seconds=5)
+    require(receipt == c['receipt'] and receipt['status']=='PASS'
+            and c['candidate']['status']=='CERTIFIED_COUNTEREXAMPLE', 'cross-term NHC')
     for family in result['families']:
         for t in [family['positive'],*family['barriers']]:
             r=nhc.assess('reasoning',t['task'],[t['candidate']],seconds=5)

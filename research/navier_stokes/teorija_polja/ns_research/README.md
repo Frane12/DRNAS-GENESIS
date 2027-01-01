@@ -1,4 +1,6 @@
-# DRNAS NS 1.0 iz zajedničkog pokretača
+# DRNAS NS 1.1 iz zajedničkog pokretača
+
+[Simultano 3D praćenje](SIMULTANO_3D.md) uključeno je u sve profile. Za reprodukciju treba i modul `runtime/core/integration/fluid3d` iz istog izdanja.
 
 Ovaj istraživački modul povezuje DRNAS CORE, DRNAS SAT, GENESIS, NEMESIS i CAPTURE na periodičkom torusu T³ bez vanjske sile. Domena je [0, 2π)³, integrali su prostorni srednjaci. Opći rezultat ostaje OPEN. Za ℝ³ ostaje UNKNOWN. Nema prijenosa u dokaznu memoriju.
 

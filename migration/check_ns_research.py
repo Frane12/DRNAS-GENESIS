@@ -108,6 +108,19 @@ def check_run(directory):
         raise ValueError("replay or coverage mismatch")
     if set(s["shell_errors"]) != set(s["genesis_scale_error"]) or len(s["shell_errors"]) != s["trajectories"]:
         raise ValueError("Missing shell diagnostics")
+    joint = s["fluid3d"]
+    if (joint["policy"]["schema"] != "DRNAS_FLUID3D_1" or joint["policy"]["proof"]
+            or joint["policy"]["verified_claims"] or joint["causal"]
+            or set(s["simultaneous"]) != set(s["shell_errors"])
+            or joint["nodes"] != sum(v["nodes"] for v in s["simultaneous"].values())
+            or s["interference_control"] != "CERTIFIED_COUNTEREXAMPLE"
+            or any(r["nhc_fluid3d"] != "REPLAYED_NUMERICAL_IDENTITIES_ONLY" for r in (a,b))):
+        raise ValueError("Missing simultaneous 3D evidence or invalid scope")
+    for item in s["simultaneous"].values():
+        if (item["proof"] or len(item["signed_matrix"]) != 3
+                or any(len(row) != 4 for row in item["signed_matrix"])
+                or item["three_time"].get("doubling_certified") is not False):
+            raise ValueError("Invalid 3D matrix or terminal test")
     controls = [step for step in s["iterations"] if step["scheduled"]]
     if [step["reason"] for step in controls] != ["max_tail", "SAT_CONTROL", "SAT_CONTROL"]:
         raise ValueError("Unexpected feedback priorities")
