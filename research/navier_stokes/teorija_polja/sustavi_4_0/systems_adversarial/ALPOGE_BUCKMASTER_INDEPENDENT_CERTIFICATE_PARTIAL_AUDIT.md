@@ -1,0 +1,63 @@
+# Independent Alpöge–Buckmaster audit: authenticated state and conditional proof chain
+
+2027-01-01. Adversarial audit requested by Frane: follow the authors' actual definitions, preserve all stored information. No presumption that regularity or blow-up must hold. **Substantial independent partial PASS; neither complete certificate verification nor a counterexample to their claim. DRNAS global regularity OPEN; ¾D₃ untouched.**
+
+## 1. Pinned sources and independent integrity
+
+[Paper/source release 04d6f97](https://github.com/tristanbuckmaster/navier-stokes/commit/04d6f97e4a3092e2ab0f210a319eb97b551068ee), 31 Dec 2026, 89 pp. [Data revision 83451ddb](https://huggingface.co/datasets/tristanbuckmaster/navier-stokes-certificate/tree/83451ddb400ab4fa43494dfa4ab9b722d8b0a8d6): one 1,362,896,250,880-byte uncompressed tar cut into seven ~195 GB parts. The authors report eight-H200 interval PASS, not independently reproduced. Their [program README](https://github.com/tristanbuckmaster/navier-stokes/tree/04d6f97e4a3092e2ab0f210a319eb97b551068ee/certificate) estimates 35–40 hours, ~1.6 TB RAM and ~80 TB disk with arrays. Their [separate audit](https://github.com/tristanbuckmaster/navier-stokes-certificate-audit) is not end-to-end equivalence of executed code with Lean.
+
+1. Independently accessed bounded HTTP byte ranges, parsed actual tar headers. Manifest 7,595,850 bytes SHA256 3f7a335b84b6c7631742cacc5343dfcd11cf72f5221ff79b2b9268790b4b22c5 matches reported list hash. 80,670 distinct sorted safe paths: 79,699 count and 971 orbit; 75,799 port files and 1,334 hold files agree with declared counts. Manifest integrity is not verification of every referenced byte.
+2. Fetched all 153 .py/.cu/.cuh files of exact program release, independently sorted their individual SHA256 strings and hashed the newline-separated list. Result 975a6c1bd0b6abffe03e61fcf6b7a999b6915c1561ba88f05d2eb14ae652e142 exactly equals stated run source hash. The authors' program was **not executed**. Identity is not interval arithmetic correctness.
+3. Independently extracted and checksummed actual orbit/parameters.json and count/block_options.json, booking_rectangles.json, cells.json, elimination_order.json, final_parameters.json. Extracted central state in full, all four arrays/index, 1,824,155,444 bytes. All hashes match authenticated manifest. Exact offsets and hashes in ab_state_hashes.json, portable range extractor supplied. No raw third-party data or program source re-published.
+
+## 2. Exact small-data tests
+
+19 rational parameter checks pass (ab_param_audit.json):
+- k=48, rotational symmetry integer m=19; positive radii and shape weights, nonzero scales; complete J_a, empty J_s; parameter dimensions and matching s across both files.
+- Correct distinction nominal τ=200 in raw parameter file versus maximum τ=400 in final theorem. Row maximum 400.0002 is within final allowed τ(1+2^-19); 79 blocks. Final c=3/50, c_mu=1/10, weight 39/50, μ=1, t=1000. Provisional parameter file is not the final one.
+- Both compact coordinate break grids strictly increasing 0→1; center additive force parameter λ̄₀=0 componentwise.
+- Central β_c=34.84909637744892 (exact binary64 hex from state index), Ω_c=β_c/2=17.42454818872446; ∑ m|d_a|r=6.403102344407169e−8, twice this κ=1.2806204688814338e−7 <3e−6. Entire box frequency [17.424548124693438,17.424548252755486] enclosed by wider count interval [17.4245371,17.4245599] and independently by stated narrow [17.4245481,17.4245483]. Center period ≈.36059387245665. This independently checks (U1).
+- Exact squared Frobenius defect of UᵀU−I is <1; its square root ≈1.18365e−14. Actual (U4), not merely sampled orthogonality.
+
+Geometry: 2,548 unique cells in authenticated cells.json. Boxes agree exactly with dyadic index formulas; prefix tree has no ancestor overlaps; normalized area exactly 1, hence complete interior covering of prescribed meridian square [0,40960]^2. Both elimination-order trees (0–35 and 36–78) enumerate all 2,548 cells exactly once, ranges/option ranges cover all 79 blocks. This tests geometry/order, **not** positive definiteness of forms or exterior estimates.
+
+## 3. Complete central state and local physical replay
+
+91,198,932 complex128 coefficients, 2,767 scalar records, all nonzero, rows and cols int16, every scalar range exactly partitions arrays without omission or overlap; no nonfinite coefficients, invalid spatial indices or duplicate index pairs. Counts: pressure 30,756,683; u_r 26,159,648; u_theta 26,119,725; ψ 4,071,123; swirl 4,091,753. 1,086 stored harmonic keys. For self-paired modes, the 11,893,131 stored entries consist of 11,862,351 positive-half coefficients and 30,780 symmetry-plane jets, zero negative-half entries; no contradictory stored reflections or fixed-plane parity. Missing mirrored indices arise from the explicit half-domain representation, not missing information. Non-self paired harmonics use both stored halves with documented mirror-conjugation, recovering 2,144 keys; conjugate partners via real sum with factor 2 except zero. Evaluator uses every stored scalar and all harmonics with local compact basis support; no truncation.
+
+Physical replay: compact radial coordinate t_rad=|y|/(|y|+L0), η=y3/|y|, L0=50, rc=105. For stored (j1,j2), w=j1−j2, n=m(j1+j2), phase is exp i[nφ+w(β_c log(1+(r/rc)^2)/2−Ω_c s)]. Time sign and radial logarithmic phase are coupled: discarding one changes the PDE. Radial derivative D=r∂r includes i w K, K=β_c r²/(r²+rc²), and its first two derivatives; angular basis factors and Hermite jet scaling retained. Independently implemented normalized Jacobi bubbles, endpoint Hermite jets and explicit factors t^e0(1−t)^e1 η^kx(1−η²)^kq through third derivative. Stored pressure in rotational formulation is Bernoulli H=q+|W|²/2, not physical pressure q alone (Appendix C.2, B.9). Treating it as q would falsely introduce a momentum residual. Use orthonormal spherical physical components including sqrt(1−η²), with azimuthal component from exact solenoidal (B.7) and streamfunction (B.8).
+
+Evaluate the full unforced normalized similarity equation (paper C.1), ν=1:
+r = ∂s W+(W+y·∇ W)/2+(curl W)×W+curl curl W+∇H.
+This is the same equation as convective formulation with q if div W=0. Also reconstruct ∇W separately and compare curl/divergence. Authentic supplied candidate, not an arbitrary scalar blowup trajectory.
+
+First control: 6 meridian points ×12 phases×19 azimuth samples =1,368 full vector PDE evaluations. Maximum residual norm 7.95e−8; divergence 3.01e−15; curl-vs-gradient mismatch ≤2.28e−13. At r=42, η=.16, velocity up to 141.69, vorticity up to 122.44, nonlinear term up to 1,677, pressure gradient up to 1,562, local residual max 1.12e−8. α on this site spans −14.1263 to +15.9951 rather than having a fixed sign.
+
+Expanded control: 24 meridian points (r=.5 to 10,000, η=.0001 to .9999), 24 phases ×38 azimuths, **21,888 pointwise** full physical PDE evaluations, all modes. Maximum residual 2.6866e−7 (r=.5, η=.2), divergence 5.33e−15, curl-gradient mismatch 2.71e−13. Largest nonlinear norm across samples 2,559.67. Both near the axis and far field sampled, not axis itself. No interval arithmetic error certificate or continuum norm integration. These are exceptionally small sampled residuals of the authentic *approximate central orbit*. Not proof of exact orbit, parameter-box enclosure or global blowup.
+
+## 4. Proof chain: conditional premises and gaps in independent verification
+
+Paper: Appendix B Proposition B.14 (prescribed finite data satisfying stated conditions provide the Section 7 certificate, including estimates over all perturbations and entire parameter box) → Theorem 7.1 (nontrivial exact backward discretely self-similar profile) → Corollary 7.2/Theorem 1.1 (finite-time breakdown on R³ and torus, compactly supported smooth solenoidal R³ initial datum). Theorem 7.1 is not a statement that small residual alone suffices.
+
+Actual Lean Solution.lean theorem breakdownOnSpace_of_cell_system_condition accepts h : CellSystemCondition D X R T Y N B and calls spaceBreakdown_of_cell_system_condition, then CellLayerBreakdownClosed.lean / CellLayerBreakdownCompose.lean construct IsExtendedCertificate from h. comparator-cell-layer.json names three theorem statements and permits only propext, Quot.sound, Classical.choice. Source text inspected, **not independently built**. Authors state patched Lean package was not rebuilt on release. Statement file sorries intentionally advertise challenge; they do not prove invalidity of Solution. Conversely actual source is not independent kernel verification or instantiation of h for this archive.
+
+The 15 actual fields of CellSystemCondition in StatementDefs.lean and present independent status:
+1 cell: authenticated mesh/order exactly checked, local forms/spectral counts/cell bounds NOT replayed.
+2 shape_valueSets: central field structure/geometric factors, uniform value/tail conditions not independently.
+3 entry_conditions: metadata authenticated, all matrix entries and elimination/factorizations not verified.
+4 enclosure_numbers: no complete independent interval enclosures over parameter box.
+5 coerciveL2_ge and 6 coercivePin_ge: formula path inspected, numerical global input bounds not replayed.
+7 certificate: partial exact parameters/(U1)/(U4) checked, central PDE sampled; 48 nonlinear box inclusions and global Sobolev/defect bounds not independently verified.
+8 instantiation: full central state checked, other 48-field families not extracted/verified in full.
+9 offset_expansion: central λ̄₀ zero, frequency / parameter bookkeeping checked; full offsets/tangents not verified.
+10 shift_numbers; 11 frozen_form; 12 adjoint_quadratic; 13 adjoint_links; 14 potential_entries; 15 adjoint_defect: source statements and corresponding stages inspected, not independently verified on the data. None inferred from local samples.
+
+Program source explicitly requires finite cell suprema, weights, cell models, holds, plane/exterior, leaves/tree parts/trees, final assembly/count/free count, defect/projected defect, adjoints/norms/second model, final and clauses/side_conditions. Final evaluates strict master smallness conditions, 48 inclusions and nontrivial gradient lower bound, requiring preceding summaries/consistency; it does not let a local residual alone imply PASS. Clauses additionally recomputes fixed instance inequalities and printed bound values. The reported PASS is the authors' result. No clean WORK with independent stage output exists here. Full 1.36 TB verification remains beyond this machine's RAM/disk/GPU. A source hash, mesh coverage and 21,888 sampled residuals cannot replace these conditions.
+
+## 5. DRNAS adversarial compatibility check
+
+For a true periodic smooth similarity orbit with finite vorticity L4, let h=T−t, s=−log h, Ω=scaled vorticity, ℓ(s)=log||Ω(s)||4. The fixed-p causal clock is
+Y=5s/8+ℓ(s), B=e^s b(s), b=ν^{-3/5} exp(8ℓ/5), dσ=b ds, g=(5/8+ℓ')/b.
+On every exact profile period P, ∫period g dσ=(5/8)P and meanσ F_c=(8/5)meanσ g²≥(5/8)P²/(Δσ)². Hence the weighted rate action of a genuine recurrent profile is necessarily quadratic in the causal clock; it is consistent with the previously proved necessity of divergent excess, not refuted by it. The approximate state has only a pointwise sampled residual; an exact version of this norm test requires spatial tails and a residual curl L4 bound. With momentum residual R, error of the weighted first vorticity log-norm equation is bounded by ||curl R||4/||Ω||4, not merely sampled R. W~1/r is not known to be L2: do not impose the full physical kinetic ledger directly on the similarity profile, and do not infer global L4/pointwise convergence of shadowing finite-energy solution from H1 convergence.
+
+**Next indispensable step:** independent full quantitative residual bounds and coercivity/48 inclusions, and compile/check precise patched Lean theorem. The authors' exact WORK summary (including final, clauses, side_conditions, counts, adjoints and defect with all dependencies and hashes) could allow a cheaper independent arithmetic replay but does not replace checking underlying interval enclosures. No external contact made. Independently reconstruct actual physical pressure q from stored Bernoulli H before extending signed pressure–transport diagnostic. The authenticated data and pointwise residuals justify treating this as a serious candidate, not ignoring it and not yet declaring independently established blow-up or global regularity.
