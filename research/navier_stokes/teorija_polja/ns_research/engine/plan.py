@@ -4,6 +4,7 @@ import math
 from common import require, read, save, nhc
 from capture_run import compute, analyse
 from finite import select,samples,query
+import discovery_run
 import theory
 import physics_first
 from fluid3d import nemesis as joint_nemesis
@@ -16,16 +17,19 @@ def valid(cfg):
         return type(t) in (float,int) and math.isfinite(t) and a<=t<=b
     def rat(x):
         return type(x)==str and len(x)<=24 and 0<Q(x)<=4
-    require(set(cfg)-{'nemesis_policy'}==set('shapes barriers grid steps T K snapshots bridge stress refinements'.split()),'config keys')
+    require(set(cfg)-{'nemesis_policy','probe_budget'}==set('shapes barriers grid steps T K snapshots bridge stress refinements'.split()),'config keys')
     require(cfg.get('nemesis_policy',physics_first.POLICY['schema'])==physics_first.POLICY['schema'],'unsupported NEMESIS policy')
     require(1<=len(cfg['shapes'])<=16 and all(rat(x) for x in cfg['shapes']),'shapes')
     ls=cfg['barriers']
     require(1<=len(ls)<=12 and all(iv(x,0,10**9) for x in ls) and ls==sorted(set(ls)),'barriers')
     g=cfg['grid']
     require(len(g)==2 and g[0]<g[1] and all(iv(n,12,96) and n%2==0 for n in g),'grid')
+    require(iv(cfg.get('probe_budget', 0),0,4),'probe budget')
     require(iv(cfg['steps'],2,10000) and pos(cfg['T'],1e-5,30) and
             cfg['K'] in (2,4,6,8,10,12) and iv(cfg['snapshots'],0,12) and
             iv(cfg['refinements'],0,3),'budget')
+    require(not cfg.get('probe_budget') or (g[0]<=24 and cfg['T']/cfg['steps']<=.05),
+            'discovery grid or step too large')
     require(1<=len(cfg['bridge'])<=16 and len(cfg['stress'])<=16,'tasks')
     for s in cfg['bridge']:
         require(set(s)-{'weighted'}=={'d','amp','h','nu','order'} and type(s.get('weighted',False))==bool and iv(s['order'],1,4)
@@ -265,18 +269,24 @@ def stages(cfg,folder,replay=False):
     todo=make_plan(cfg,jet,queries,t)
     reports={}
     decisions=[]
+    def execute(key,spec):
+        require(key not in reports, 'repeated trajectory')
+        path=folder/key
+        if replay:
+            require(read(path/'spec.json')==spec,'plan changed')
+            reports[key]=analyse(path,replay=True)
+        else:
+            print('CAPTURE',key,spec,flush=True)
+            reports[key]=compute(path,spec)
+            print('Zmax/Z0',reports[key]['Z_max_factor'],reports[key]['warning'],flush=True)
+            save(folder/'progress.json',reports)
+        if key not in todo:
+            todo[key]=spec
+
     for i in range(cfg['refinements']+1):
         for key,spec in todo.items():
-            if key in reports: continue
-            path=folder/key
-            if replay:
-                require(read(path/'spec.json')==spec,'plan changed')
-                reports[key]=analyse(path,replay=True)
-            else:
-                print('CAPTURE',key,spec,flush=True)
-                reports[key]=compute(path,spec)
-                print('Zmax/Z0',reports[key]['Z_max_factor'],reports[key]['warning'],flush=True)
-                save(folder/'progress.json',reports)
+            if key not in reports:
+                execute(key,spec)
         screening=screen(folder,reports,i,replay)
         decision=feedback(todo,reports,screening)
         decision['scheduled']=bool(decision['next_task']) and i<cfg['refinements']
@@ -286,6 +296,7 @@ def stages(cfg,folder,replay=False):
         if not decision['scheduled']:
             break
         todo.update(decision['next_task'])
+    discovery=discovery_run.run(folder,todo,reports,cfg.get('probe_budget',0),execute,trial,replay)
     pairs={'time':compare(folder/'coarse',folder/'half_dt'),
            'space':compare(folder/'half_dt',folder/'fine')}
     for key in todo:
@@ -298,6 +309,6 @@ def stages(cfg,folder,replay=False):
     classification=physics_first.candidates(folder,todo,reports,pairs,queries,t)
     joint = joint_nemesis.challenge(todo, reports,
              lambda name:read(folder/name/'physics_first.json'), physics_first.initial_match)
-    return dict(fluid3d=joint, nemesis_physics_first=classification,regularity_all_data='OPEN',scope='unforced incompressible periodic T3',
+    return dict(discovery=discovery,fluid3d=joint, nemesis_physics_first=classification,regularity_all_data='OPEN',scope='unforced incompressible periodic T3',
                 jet=jet,queries=queries,observed=obs,observed_times=events,
                 sample_indices=ids,comparisons=pairs,reports=reports,adaptive_history=decisions)

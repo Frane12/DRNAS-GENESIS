@@ -1,3 +1,9 @@
+## 0.41.26 — autonomni izbor 3D pokusa
+
+- GENESIS sastavlja jednostavne i kombinirane izraze za promjenu P − D. Dvije uzastopne provjere na početnom dijelu putanje određuju koeficijente za kasnije vremenske intervale i nova polja.
+- CORE prema razilaženju prognoza bira početno polje jednake energije. NEMESIS provjerava prijenos na usklađenim putanjama i, nakon neuspjeha prijenosa, može dodatno ispitati promjenu viskoznosti.
+- DRNAS NS 1.2 sprema i ponavlja plan uz zajednički rok, ograničen broj pokusa i odvojenu istraživačku memoriju. SAT jezgra i postojeće dokazne tvrdnje ostaju nepromijenjene.
+
 ## 0.41.25 — zajedničko 3D praćenje fluida
 
 - CORE na svakom izlaznom koraku CAPTURE-a prati tlak, vrtložnost i Sω, vlastite smjerove, potpisani rad izvora, pomični maksimum i početno označenu česticu. Čuva projekcijsku korekciju za konačni Galerkinov sustav.

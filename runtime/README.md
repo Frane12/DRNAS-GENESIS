@@ -1,4 +1,6 @@
-# DRNAS INTEGRATED 0.41.25
+# DRNAS INTEGRATED 0.41.26
+
+[Izbor novih 3D pokusa](../research/navier_stokes/teorija_polja/ns_research/OTKRIVANJE_3D.md) u DRNAS NS 1.2 upotrebljava module u `core/integration/fluid3d`. Uspoređuje vremenske prognoze i provjerava ih na novom polju jednake početne energije.
 
 [Praćenje 3D polja](../research/navier_stokes/teorija_polja/ns_research/SIMULTANO_3D.md) dio je javnih profila `--ns-research`. Izvorni modul nalazi se u `core/integration/fluid3d`. Upotrebljava se istraživački postupak bez objave dokaznih tvrdnji.
 

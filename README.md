@@ -1,6 +1,6 @@
 # DRNAS-GENESIS
 
-**CORE 0.41.25 · DRNAS NS 1.1** · [Simultano 3D praćenje istog fluida](research/navier_stokes/teorija_polja/ns_research/SIMULTANO_3D.md). Profili `quick`, `full` i `autonomous` naredbe `python3 drnas.py --ns-research` prate tri smjera, izvore, označenu česticu i pomični vrh. GENESIS predlaže odnose, NEMESIS ispituje njihovu održivost, a NHC provjerava bilance i ponavljanje. Rezultati konačnih periodičkih pokusa ostaju istraživački.
+**CORE 0.41.26 · DRNAS NS 1.2** · [Autonomni izbor novih 3D pokusa](research/navier_stokes/teorija_polja/ns_research/OTKRIVANJE_3D.md). CORE sastavlja i uspoređuje formule za promjenu stope rasta enstrofije, bira novo polje prema razilaženju prognoza i provjerava prijenos. Isti profili naredbe `python3 drnas.py --ns-research` zadržavaju [simultano 3D praćenje](research/navier_stokes/teorija_polja/ns_research/SIMULTANO_3D.md). Rezultati konačnih periodičkih pokusa ostaju istraživački.
 
 **Frane Drnas · DRNAS Scientific Library · stanje istraživanja: 31. prosinca 2026.**
 

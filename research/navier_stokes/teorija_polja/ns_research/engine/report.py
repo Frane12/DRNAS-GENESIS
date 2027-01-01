@@ -32,6 +32,51 @@ def graph(rows,where):
     desc='Od prvog upozorenja na t = '+num(warning)+' područje je označeno narančasto.' if warning is not None else 'Na ovoj putanji nije prekoračen prag za rep spektra ni vremenski korak.'
     return f'<figure><h3>{where}</h3>{svg}<figcaption>{desc}</figcaption></figure>'
 
+def discovery_section(d):
+    heading = '<section><h2>Može li isti izraz predvidjeti promjenu rasta na drugom polju?</h2>'
+    end = (f"<p>Iskorišteno je {d['used']} od {d['budget']} dodatnih putanja. "
+           f"Razlog zaustavljanja je <code>{escape(d['stop'])}</code>.</p></section>")
+    if 'frozen' not in d:
+        return heading + end
+    f = d['frozen']
+    formulas = []
+    labels = {'single':'Jednostavni', 'combined':'Kombinirani'}
+    for family, model in f['models'].items():
+        value = num(model['intercept'])
+        for w, term in zip(model['weights'], model['terms']):
+            value += (' − ' if w < 0 else ' + ') + num(abs(w)) + ' · ' + ' · '.join(term)
+        formulas.append(f'<li>{labels[family]} izraz <code>{escape(value)}</code></li>')
+    tests = [('Izvor',d['holdout'])]
+    for probe in d['probes']:
+        option = d['options'][probe['option']]
+        spec = option['spec']
+        tag = spec['case'] + (' ' + str(spec['seed']) if 'seed' in spec else '')
+        tests.append((f"{tag} · razilaženje {num(option['score'],3)}",probe))
+    if 'viscosity' in d:
+        tests.append(('Isto polje uz ν/2',d['viscosity']))
+    rows = []
+    for name, test in tests:
+        for family, status in test['verdict'].items():
+            cells = ''
+            for axis in ('base','time','space'):
+                model = test['checks'].get(axis,{}).get('models',{}).get(family,{})
+                cells += f"<td>{num(model.get('relative_l2'),4)}</td>"
+            rows.append(f'<tr><td>{escape(name)}</td><td>{labels[family]}</td>{cells}'
+                        f'<td>{escape(status)}</td></tr>')
+    return heading + f"""
+    <p>GENESIS je na prvih {f['split']} intervala ispitao {f['searched']} izraza.
+    Iz stanja na početku koraka predviđa Δ(P − D) / (Δt · (2Z)²). Koeficijenti ostaju isti
+    na kasnijim intervalima i u novom pokusu jednake početne energije.</p>
+    <ul>{''.join(formulas)}</ul>
+    <p>CORE daje prednost početnom polju s najvećim normiranim razilaženjem prognoza.
+    Tablica prikazuje relativnu pogrešku L². Pogreška iznad {num(100*d['relative_l2_limit'])} %
+    ili suprotan predznak ruši prognozu na toj mreži. Za zajedničku ocjenu potrebne su
+    obje kontrole bez upozorenja. Crtica označava da mjera nije dostupna.</p>
+    <div class="table"><table><thead><tr><th>Pokus</th><th>Izraz</th><th>Osnova</th>
+    <th>Kraći korak</th><th>Finija mreža</th><th>Ocjena</th></tr></thead>
+    <tbody>{''.join(rows)}</tbody></table></div>""" + end
+
+
 def render(folder,data):
     r=data['reports']
     j=data['jet']
@@ -148,7 +193,7 @@ def render(folder,data):
     @media(max-width:550px){{main{{padding:12px}}article,figure{{padding:14px}}dl{{font-size:14px}}}}
     @media print{{body{{background:white}}main{{padding:0}}section,article,figure{{break-inside:avoid}}header{{color:#123;background:white;padding:0}}header p,header small{{color:#123}}}}
     </style></head><body><main>
-    <header><small>DRNAS NS &nbsp; / &nbsp; 1.0 &nbsp; / &nbsp; NEFORSIRANI 3D TOK NA TORUSU</small>
+    <header><small>DRNAS NS &nbsp; / &nbsp; 1.2 &nbsp; / &nbsp; NEFORSIRANI 3D TOK NA TORUSU</small>
     <h1>Može li se rast vrtložnosti ponovno pokrenuti?</h1>
     <p>Može. U odabranom glatkom polju istezanje i viskozno prigušenje u početku se ponište. Odmah zatim enstrofija raste. Pitanje globalne regularnosti za sve početne podatke ostaje otvoreno u ovom istraživanju.</p></header>
     <section><h2>Točan račun u početnom trenutku</h2>
@@ -192,6 +237,7 @@ def render(folder,data):
     istraživački nalaz na periodičkim podacima. Uzročnost i regularnost ostaju otvorene.</p>
     <div class="table"><table><thead><tr><th>Putanja</th><th>Ulaz</th><th>Odziv</th><th>Odmak</th>
     <th>r</th><th>Provjera</th></tr></thead><tbody>{hypotheses}</tbody></table></div></section>
+    {discovery_section(data["discovery"])}
     <section><h2>Koje je tvrdnje provjerio SAT?</h2>
     <div class="table"><table><thead><tr><th>Uvjet pri t = 0</th><th>Pogodci</th><th>CORE i certifikat</th></tr></thead><tbody>{queries}</tbody></table></div>
     <p>H = Z′/(2Z²) i G = Z″/(2Z³). GENESIS izvodi dH/dτ = G − 4H² za dτ = Z dt. NEMESIS traži protuprimjere na racionalnim intervalima. CORE i DRNAS SAT provjeravaju zaseban konačni katalog. Kontrolni prag je izračunat iz tog kataloga i služi provjeri programa.</p>

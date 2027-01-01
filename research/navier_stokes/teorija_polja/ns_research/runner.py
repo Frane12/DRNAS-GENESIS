@@ -15,7 +15,8 @@ from uuid import uuid4
 HERE = Path(__file__).resolve().parent
 ENGINE = HERE / "engine"
 JOINT = HERE.parents[3] / "runtime/core/integration/fluid3d"
-CAPABILITY = dict(command="--ns-research", version="1.1", simultaneous_3d="DRNAS_FLUID3D_1", profiles=["autonomous", "quick", "full"],
+CAPABILITY = dict(command="--ns-research", version="1.2", discovery="DRNAS_NS_DISCOVERY_1",
+                  simultaneous_3d="DRNAS_FLUID3D_1", profiles=["autonomous", "quick", "full"],
                   scope="unforced incompressible periodic T3", proof_memory=False,
                   verdict="RESEARCH_ONLY", seconds_default=900, seconds_max=3600,
                   capture=[6, 8, 10], nemesis_policy="DRNAS_NEMESIS_PHYSICS_FIRST_V1", prior="--ns-prior (ORCH25 metadata only)")
@@ -113,7 +114,8 @@ def summary(campaign):
                 manifest_sha256=sha(campaign / "manifest.json"),
                 finite=[dict(name=q["name"], status=q["core"]["status"],
                              certificate=q["core"]["certificate"]) for q in queries],
-                fluid3d=data["fluid3d"], response_identity=theory["response"]["result"],
+                fluid3d=data["fluid3d"], discovery=data["discovery"],
+                response_identity=theory["response"]["result"],
                 interference_control=theory["interference_control"]["candidate"]["status"],
                 simultaneous={k:r["fluid3d"] for k,r in data["reports"].items()},
                 iterations=iterations, genesis=theory["genesis"]["result"],

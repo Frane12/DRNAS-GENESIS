@@ -93,6 +93,32 @@ class TestNS(unittest.TestCase):
             self.assertFalse((root / "memory-physics-first.json").exists())
 
 
+def check_discovery(s, campaign, base_count):
+    d = s["discovery"]
+    if (d["schema"] != "DRNAS_NS_DISCOVERY_1" or d["proof"] or d["causal"]
+            or d["verified_claims"] or d["scope"] != "RESEARCH_ONLY"
+            or d["stop"] != "CONTROLS_COMPLETE" or d["budget"] != 4 or not 3 <= d["used"] <= d["budget"]
+            or d["frozen"]["split"] != 24 or d["frozen"]["searched"] < 2):
+        raise ValueError("Incomplete discovery or invalid scope")
+    names = {name for item in d["probes"] for name in item["trajectories"].values()}
+    if "viscosity" in d:
+        names.update(d["viscosity"]["trajectories"].values())
+        if set(d["viscosity"]["verdict"].values()) != {"UNRESOLVED"}:
+            raise ValueError("Unreplicated viscosity experiment promoted")
+    if (s["trajectories"] != base_count + d["used"] or len(names) != d["used"]
+            or names != {k for k in s["simultaneous"] if k.startswith("probe_")}):
+        raise ValueError("Missing discovery trajectories")
+    for test in (d["holdout"], d["probes"][-1]):
+        if set(test["checks"]) != {"base", "time", "space"}:
+            raise ValueError("Missing discovery controls")
+    chosen = [i for i, option in enumerate(d["options"]) if option["eligible"]]
+    if [probe["option"] for probe in d["probes"]] != chosen[:len(d["probes"])]:
+        raise ValueError("Unexpected experiment order")
+    plan = json.loads((campaign / "discovery_plan.json").read_bytes())
+    if plan != {k:d[k] for k in ("frozen", "options")}:
+        raise ValueError("Frozen experiment plan mismatch")
+
+
 def check_run(directory):
     root = Path(directory)
     a, b = [json.loads((root / name).read_bytes()) for name in ("new.json", "replay.json")]
@@ -104,8 +130,9 @@ def check_run(directory):
                 or result["regularity_all_data"] != "OPEN"):
             raise ValueError("research firewall")
     s = a["summary"]
-    if s != b["summary"] or s["trajectories"] != 11 or s["capture_samples"] != 81:
+    if s != b["summary"] or s["capture_samples"] != 81:
         raise ValueError("replay or coverage mismatch")
+    check_discovery(s, Path(a["campaign"]), base_count=11)
     if set(s["shell_errors"]) != set(s["genesis_scale_error"]) or len(s["shell_errors"]) != s["trajectories"]:
         raise ValueError("Missing shell diagnostics")
     joint = s["fluid3d"]

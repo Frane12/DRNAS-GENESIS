@@ -1,4 +1,6 @@
-# DRNAS NS 1.1 iz zajedničkog pokretača
+# DRNAS NS 1.2 iz zajedničkog pokretača
+
+[Autonomna provjera prognoza](OTKRIVANJE_3D.md) uspoređuje jednostavne i kombinirane izraze, odabire novo polje i ispituje prijenos. U `summary.discovery` vidi se zašto je odabrano određeno polje i kako su prošle provjere. Uz postojeće kontrole rezolucije, `quick` dopušta još jednu putanju za prijenos, a `full` i novi `autonomous` do četiri. Svi dijele isti ukupni rok.
 
 [Simultano 3D praćenje](SIMULTANO_3D.md) uključeno je u sve profile. Za reprodukciju treba i modul `runtime/core/integration/fluid3d` iz istog izdanja. [Usporedba različitih početnih polja](SIMULTANO_3D.md#prijenos-između-dvaju-početnih-polja) dostupna je kao zaseban pokus s nepromijenjenim koeficijentima.
 
@@ -41,7 +43,7 @@ Sljedeća otvorena obveza je gornja ograda potpisanog kumulativnog doprinosa G n
 
 ## Kako CORE određuje sljedeću kontrolu
 
-Profil quick dopušta do dvije dodatne putanje. Full i autonomous koriste research.json i dopuštaju do tri. Prije odluke uspoređuje H, Z i GENESIS-ov izraz G − 4H² iz CAPTURE-a s H, Z i dH/dτ iz neovisnog izračuna NEMESIS-a na istom polju. Odstupanje iznad tolerancije 10⁻⁸ zaustavlja kampanju. U zapisu memory-physics-first.json (za quick vrijedi quick-physics-first.json) polja summary.genesis, initial_jet, nhc_polynomials i genesis_scale_error povezuju relaciju, početni uvjet, racionalne provjere i numeričke pogreške.
+Za korekcije rezolucije profil quick dopušta do dvije dodatne putanje. Full i autonomous koriste research.json i dopuštaju do tri. Prije odluke uspoređuje H, Z i GENESIS-ov izraz G − 4H² iz CAPTURE-a s H, Z i dH/dτ iz neovisnog izračuna NEMESIS-a na istom polju. Odstupanje iznad tolerancije 10⁻⁸ zaustavlja kampanju. U zapisu memory-physics-first.json (za quick vrijedi quick-physics-first.json) polja summary.genesis, initial_jet, nhc_polynomials i genesis_scale_error povezuju relaciju, početni uvjet, racionalne provjere i numeričke pogreške.
 
 Za nedovršene kontrole u svakoj iteraciji CORE provjerava konačan upit refine_i. U čistim uzorcima traži promjenu H iz negativnog u pozitivan ili aktivan pojas s netZ > 0 uz H < 0, s marginom 10⁻⁷. Događaj mora biti prisutan u istim trenucima u svim dosadašnjim kontrolama pokusa. Nakon upozorenja o razlučivosti prioritet ima dovršavanje takvog para kontrola. Ako je upit UNSAT, stroj i dalje rješava numerička upozorenja. Bez kandidata i razloga za dodatnu provjeru staje prije iscrpljenja budžeta. UNSAT ne isključuje događaj između uzoraka.
 
