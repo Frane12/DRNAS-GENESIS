@@ -41,6 +41,7 @@ jobs:
       - name: Test native CORE, isolated engine, CLI and evidence boundaries
         run: |
           python research/navier_stokes/teorija_polja/ns_research/engine/stroj.py test
+          python research/navier_stokes/teorija_polja/ns_research/test_transfer_3d.py -v
           python migration/check_ns_research.py -v
       - uses: actions/upload-artifact@v4
         if: always()

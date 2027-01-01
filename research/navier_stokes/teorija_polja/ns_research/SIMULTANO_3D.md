@@ -88,6 +88,45 @@ Uzmimo `stress_1` s početnim poljem `mixed`, ν = 1/50, amplitudom 1 i T = 0,4.
 
 Pri t = 0,25 na osnovnoj Taylor–Greenovoj putanji procjena daje −0,007150, a izmjerena razlika je +0,010983. Predznak se razilazi i na obje finije kontrole. Veza je lokalna hipoteza za jednu obitelj početnih polja. Ovaj dodatni pokus prijenosa odvojen je od automatskih provjera unutar iste obitelji.
 
+### Prijenos između dvaju početnih polja
+
+Dodatni alat [transfer_3d.py](transfer_3d.py) izvodi šest mjerenja i neovisno rekonstruira svako od njih. Pokrenite ga iz korijena repozitorija. Prva naredba treba novu mapu. Druga provjerava postojeću mapu i uspoređuje rezultate s datotekom `transfer.json`.
+
+```sh
+NS=research/navier_stokes/teorija_polja/ns_research
+python3 "$NS/transfer_3d.py" --source mixed --target tg --out prijenos
+python3 "$NS/transfer_3d.py" --source mixed --target tg --out prijenos --replay
+```
+
+Dostupna su polja `mixed`, `tg`, `random`, `beltrami` i `shear`. Izvorno i ciljno polje moraju se razlikovati. Prijedlozi se biraju na izvornom polju prije čitanja ciljnog polja. Kod usporedbe oba polja koriste iste mreže, viskoznost, amplitudu, trajanje i izlazna vremena. Upozorenja o razlučivosti i neusporedive početne oznake materijalne čestice ostaju zabilježeni.
+
+U primjeru `mixed → tg` početne energije jednake su 0,5 unutar numeričke preciznosti. Početne enstrofije razlikuju se, približno 1,328 i 1,500. Tablica prikazuje promjenu P po glavnim smjerovima između 0,24 i 0,40 na mreži 24³ s 40 koraka. Vrijedi ΔP = ΔP₁ + ΔP₂ + ΔP₃. Za promjenu neto stope rasta enstrofije treba oduzeti i ΔD.
+
+| Polje | ΔP₁ | ΔP₂ | ΔP₃ | Najveći potpisani prirast po intervalu |
+|---|---:|---:|---:|---|
+| mixed | +0,07886 | +0,02292 | −0,00346 | Prvi smjer u 16 od 16 intervala |
+| tg | −0,02042 | +0,04415 | +0,17375 | Treći smjer u 16 od 16 intervala |
+
+Na obje finije kontrole vodeći smjer isti je kao na osnovnoj mreži u svakom od 16 intervala. U polju `mixed` negativni doprinos P₁ postaje manje negativan. U polju `tg` raste pozitivni doprinos P₃. Ovi prostorni srednjaci uključuju promjene svojstvenih vrijednosti, poravnanja i intenziteta vrtložnosti. Ne izdvajaju njihov pojedinačni uzrok. Praktički jednaki prirasti bilježe se kao neriješeni uz apsolutnu toleranciju 10⁻¹⁰ i relativnu 10⁻⁸.
+
+### Udio vrtložnosti i promjena deformacije
+
+Za svaku os alat [moments_3d.py](moments_3d.py) odvaja promjenu težine m = 2Zᵢ od promjene ponderirane srednje svojstvene vrijednosti μ = Pᵢ/m i varijance σ² = Qᵢ/m − μ². Kod spojenih smjerova vrijedi ranije opisano zajedničko računanje momenata. Oznaka avg predstavlja aritmetički srednjak dvaju krajeva intervala. Na svakom intervalu provjeravaju se diskretni identiteti
+
+    ΔPᵢ = avg(μ) Δm + avg(m) Δμ
+    ΔQᵢ = avg(μ² + σ²) Δm + avg(m) Δ(μ²) + avg(m) Δσ².
+
+Za postojeći zapis jedne putanje može se odabrati bilo koji prozor s izmjerenim krajnjim vremenima. Bez dodatnih opcija koristi se cijela putanja.
+
+```sh
+python3 "$NS/moments_3d.py" prijenos/source/base/physics_first.json --start 0.24 --end 0.40
+python3 "$NS/moments_3d.py" prijenos/target/base_time/physics_first.json --start 0.24 --end 0.40 --stride 2
+```
+
+U prethodnom pokusu zbroj članova avg(μ) Δm čini **90,2–90,9 %** prirasta P₁ u polju `mixed` i **74,4–74,6 %** prirasta P₃ u polju `tg` na trima postavkama. U prvom slučaju težina na kompresijskoj osi opada. U drugom raste težina na rastežućoj osi. Ti su udjeli vezani uz odabrani prozor i način razlaganja. Težina ovisi i o iznosu i o smjeru vrtložnosti. Njezinu promjenu ne možemo pripisati samo poravnanju.
+
+Alat prikazuje izvedene vrijednosti i otisak ulaznog zapisa. Potpunu provjeru izvora provodi zasebni replay kampanje ili pokusa prijenosa. Kad je m blizu nule na bilo kojem čvoru prozora, vraća se INSUFFICIENT_MASS za tu os.
+
 **Prostorna kvadratura.** Dopunjena mreža s više od 5K točaka po osi obuhvaća srednjake polinomskih članova bilance odziva do petog stupnja za rez K. Gramova matrica može uključiti članove šestog stupnja. Ona, projekcije na svojstvene smjerove i ekstremi mjere se na mreži. Njihovu osjetljivost na prostornu rezoluciju treba provjeriti zasebno.
 
 ## Nastavak rada
