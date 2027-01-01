@@ -1,0 +1,13 @@
+import json,numpy as np, matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+plt.rcParams.update({'font.size':10,'axes.spines.top':False,'axes.spines.right':False,'text.color':'#19354c','axes.labelcolor':'#25374b','axes.titleweight':'bold'})
+D={f:json.load(open(f+'.json'))['rows'] for f in ('pair80_exact','pair80half_exact','pair112_exact','pair80dense_exact','retro112','retro80')};fig,ax=plt.subplots(2,2,figsize=(11,8),layout='constrained');colors=['#067f83','#ba4a2b','#7650a1'];styles={'pair80_exact':'--','pair80half_exact':'-','pair112_exact':':'}
+for k in ('pair80_exact','pair80half_exact','pair112_exact'):
+ r=D[k];t=[x['t'] for x in r];ls=styles[k];ax[0,0].plot(t,[x['d'][0] for x in r],color='#153b58',ls=ls,label={'pair80_exact':'80³','pair80half_exact':'80³ dt/2','pair112_exact':'112³'}[k]);
+ for i,c in enumerate(colors):ax[0,1].plot(t,[x['beta_axis'][0][i] for x in r],color=c,ls=ls,label=['X','Y','Z'][i] if k=='pair80half_exact' else None)
+r=D['pair80dense_exact'];t=[x['t'] for x in r];ax[0,0].plot(t,[x['d'][0] for x in r],color='#ef9f14',lw=2,label='gusti prozor');ax[1,0].plot(t,[np.array(x['acc_axis'])[0,0].sum() for x in r],color='#b44529',label='tlak');ax[1,0].plot(t,[sum(x['turn_sq_axes'][0]) for x in r],color='#007f83',label='zakret²');ax[1,0].plot(t,[-x['beta'][0]**2 for x in r],color='#7650a1',label='−β²');ax[1,0].plot(t,[np.array(x['acc_axis'])[1:,0].sum() for x in r],color='#708795',label='ν + numerički ostatak')
+for k in ('retro80','retro112'):
+ r=D[k];t=[x['t'] for x in r];ls='--' if k=='retro80' else '-';ax[1,1].plot(t,[x['d'][0] for x in r],ls=ls,color=colors[0],label='snažna kompresija oba' if k=='retro112' else None);ax[1,1].plot(t,[x['d'][1] for x in r],ls=ls,color=colors[1],label='velika razlika oznaka' if k=='retro112' else None);ax[1,1].plot(t,[x['d'][2] for x in r],ls=ls,color=colors[2],label='jezgra–okolina' if k=='retro112' else None)
+for a in ax.flat:a.axvline(.275,color='#809dad',lw=1,ls='--');a.set_xlabel('Vrijeme t');a.grid(alpha=.22);a.legend(fontsize=8,loc='best')
+ax[0,0].set_title('A  Isti par — kompresija pa razdvajanje');ax[0,0].set_ylabel('Udaljenost d');ax[0,1].set_title('B  Simultane komponentne stope βᵢ');ax[0,1].axhline(0,color='#9cabb7',lw=.8);ax[0,1].set_ylabel('Potpisana stopa');ax[1,0].set_title('C  Reakcija oko najbližeg susreta');ax[1,0].axhline(0,color='#9cabb7',lw=.8);ax[1,0].set_ylabel('Članovi u β′');ax[1,1].set_title('D  Retrospektivna kontra: dva jaka prirasta');ax[1,1].set_ylabel('Udaljenost d');fig.suptitle('DRNAS / K5   •   Materijalna spojnica kroz dva rekorda\nTri osi, puni Hessian, ista evolucija',fontsize=17,fontweight='bold',x=.02,ha='left');fig.savefig('DRNAS_spojnica_troosni_obrat.png',dpi=180)
