@@ -119,3 +119,46 @@ U t=.04 ukupni tlačni dio razlikuje se oko .83%, geometrija oko .61%, projekcij
 Na potpuno istom K16 polju, ν=10⁻⁸ na 96³ do .04 daje omjer Z/Z₀=2.027854904 (ν=10⁻⁵ daje 2.027553171), tlačni P′ −17865.55 i geometrijski +19059.09. Viskozna P′ reakcija se smanjuje na −.001033, ali tlačna reakcija i dalje je snažno negativna. Čak i pri toliko maloj ν tlak nije nestao. I ova usporedba je konačna i REFINE.
 
 Zaključak za trenutnu fizikalnu sliku: velika proizvodnja ne ostaje kod istog lokalnog materijalnog maksimuma. Od inicijalno Pₘ>1.6 milijuna u najjačem primjeru, čestica prelazi u Pₘ<0, ali cijeli fluid nastavlja rasti. To je konkretan razlog za praćenje svih troosnih međusobnih prijenosa, svih novih lokacija i zajedničkog salda; lokalno kočenje nije globalna odluka.
+
+## 6. Reprodukcija
+
+U direktoriju worst_three_axis (skripta automatski traži runtime/core/integration u repozitoriju ili koristi DRNAS_INTEGRATION):
+
+    python worst3d.py opt --out ic --N 24 --K 5 --seeds 12 --iters 70
+    python energy_enstrophy_opt.py --ic ic/opt09.npz --N 32 --K 8 --iters 120 --out ic/freeK8.npz
+    python energy_enstrophy_opt.py --ic ic/freeK8.npz --N 40 --K 12 --iters 140 --out ic/freeK12.npz
+    python energy_enstrophy_opt.py --ic ic/freeK12.npz --N 52 --K 16 --iters 120 --out ic/freeK16.npz
+    python mark_ic.py ic/opt09.npz ic/freeK8.npz ic/freeK12.npz ic/freeK16.npz
+    python worst3d.py run --ic ic/freeK16.npz --N 128 --nu .00001 --T .04 --dt .0025 --sample .01 --track --pressure --pressure-stride 2 --stop-tail .08 --out run_K16.json
+    python compact_packet.py --ic ic/freeK8.npz --box 1 --baseN 96 --out ic/packet_box1_N96.npz
+    python compact_packet.py --ic ic/freeK8.npz --box 2 --baseN 64 --out ic/packet_box2.npz
+    python worst3d.py run --ic ic/packet_box2.npz --N 128 --nu .00001 --T .08 --dt .0025 --sample .02 --track --pressure --pressure-stride 4 --stop-tail .08 --out packet_box2.json
+
+Datoteke ic/opt09.npz, random09.npz, freeK8.npz, freeK12.npz, freeK16.npz u mainu pinaju stvarna korištena početna polja i iste markere. Kompaktna polja rekonstruiraju se iz istog analitičkog χ i istog trigonometrijskog vektorskog potencijala, ne iz proizvoljnog rešetkastog proxyja. Sirovi zapisi imaju sve matrične članove i time-stamped ledger na pohranjenim čvorovima; nisu spremljeni svi puni 3D vremenski Fourier snapshotovi.
+
+### Dulje održavanje rasta: K5 na 112³
+
+Nisu najbrži i najduže aktivni protivnici ista polja. Na blaže koncentriranom K5 (ν=10⁻⁴), neprekidna ista evolucija kroz sve dolje navedene rekorde:
+
+| t | Z/Z₀ 64³ | Z/Z₀ 80³ | Z/Z₀ 112³ | rub 112³ |
+|---:|---:|---:|---:|---:|
+|.25|1.98242026|1.98287558|1.98299867|.0001064|
+|.35|2.53092791|2.53727059|2.54031322|.0016688|
+|.40|2.87671371|2.89400527|2.90339614|.0045163|
+|.45|3.30182575|3.34046606|3.36550047|.0106445|
+|.50|3.86727383|3.94579830|4.00808218|.0230409|
+
+Na 112³ prva dvostruka vrijednost u [.25,.275], druga u [.475,.50]; na 80³ druga u [.50,.525]. Drugi stvarni diskretni rekord postoji na obje mreže, ali točan trenutak i amplituda još REFINE. U .5 112³ puni tlak u P′=−2312.02277, geometrijski +3126.25540, ν −4.38418, projekcija −78.68767, P′=+731.16077. Svi smjerovi i dalje aktivni (eig udjeli G: .17178,.18609,.64213). Pₘ(0)=9108.007, Pₘ(.5)=−31.451, qₘ(.5)=−51.305. Samo cijeli fluid može objasniti drugi rekord: početna oznaka više ne nosi pozitivni P, iako P_global u t=.5 iznosi +77.605.
+
+Native CORE flow.py iz osnovnog main hasha cec094a92ece80cca0a0816b8a5a6014d980ce0b verificiran jednak lokalno korištenoj implementaciji, osim završnog praznog retka. Korišteni su stvarni Mesh i Stage, nije tvrdnja da je izvršena kompletna autonomous CORE kampanja.
+
+### Završetak 112³ i odluka o vjerodostojnosti
+
+Cijeli planirani horizont t=.55 dovršen (536 native RK koraka), bez resetiranja. Z/Z₀=5.04565542 uz rub .04972750; u .525 omjer 4.45448346 uz rub .03374821. Na istoj mreži t=.55 P=135.736754, pravi P′=1726.267019, puni tlačni dio −3449.495789 i projekcijski −418.261683. E saldo ≤2.41e−11, Z saldo ≤2.64e−8, tenzorska algebra ≤1.02e−12. Dva udvostručenja na 112³ (i na 80³) stvaran su rezultat konačne putanje, ne dokaz konvergencije drugog rekorda, ne singularnost. Kasna projekcija i modalni rep traže novu prostornu kontrolu. U t=.50 112³ ima rub .0230, 80³ .0532, 64³ .0782; pri tome Z/Z₀ raste prema 4.00808, što pokazuje zašto rezolucija mora biti dio fizikalnog zaključka.
+
+**PASS (algebra i početni uvjeti):** ista E,Z pri svim odabranim K, egzaktna solenoidalnost unutar finite space, gradient audit, svih 9 komponenti, potpisani energetsko/enstrofijski račun, egzaktan R³ skalni kontratest apsolutnog najgoreg P pri fiksnim E,Z.  
+**PASS (konačni numerički trag):** prvo udvostručenje K8/K16 ne pada s prostorno-vremenskom kontrolom; isti marker gubi pozitivan P uz rast globalnog P u punom troosnom fluidu. Kompaktna aproksimacija prolazi rane kontrole dviju veličina kutije i gušće mreže u manjoj kutiji.  
+**REFINE:** drugi i kasniji rekordi, pojedinačna amplituda iste čestice, kasni projekcijski ostatak, potpuno certificirani limit cijelog R³.  
+**OPEN:** može li fluid beskonačno održati obnavljanje najgore geometrije. Ne tvrditi da je 87.52654 globalni optimum; to je najjači početni protivnik iz ovoga konačnog pretraživanja. ¾D₃ netaknuto.
+
+ZIP sadrži 30 izvršenih screening/fine zapisa, inicijalna polja, izvore, graf i izvještaj. Veliki projekcijski packet_box2 i packet_box1_N96 početni fajlovi izostavljeni su iz ZIP-a zbog veličine; deterministički se ponovno izrađuju naredbama iz odjeljka 6. Nije spremljena puna vremenska sekvenca volumenskih polja između dijagnostičkih čvorova.
