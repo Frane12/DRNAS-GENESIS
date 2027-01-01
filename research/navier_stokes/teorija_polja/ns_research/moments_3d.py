@@ -39,6 +39,51 @@ def split_axis(z, p, q):
                          mean_square=avg(mass)*np.diff(mu**2), variance=avg(mass)*np.diff(variance)))
 
 
+def material_factors(rows, stride):
+    """Split at one fixed material label. Retain totals even across a spectral tie."""
+    points = [r['joint']['material'] for r in rows]
+    A = np.asarray([p['A'] for p in points])
+    S = .5*(A+A.swapaxes(1,2))
+    w = np.asarray([p['omega'] for p in points])
+    F = np.asarray([p['F'] for p in points])
+    nhc.equal(np.einsum('tij,tj->ti', S, w), F, 'material stretching')
+    P, Q = (w*F).sum(axis=1), (F*F).sum(axis=1)
+    result = dict(window_start_position=points[0]['x'], delta_P=float(P[-1]-P[0]),
+                  delta_Q=float(Q[-1]-Q[0]))
+    lam, V = np.linalg.eigh(S)
+    mass = (w*w).sum(axis=1)
+    gaps = np.diff(lam, axis=1).min(axis=1)
+    # Check every available node, even when reporting a coarser temporal stride.
+    zero = mass <= 1e-22
+    pooled = gaps <= 1e-7*np.maximum(1., abs(lam).max(axis=1))
+    result.update(min_gap=float(gaps.min()), min_vorticity=float(mass.min()**.5))
+    if (zero | pooled).any():
+        k = int(np.flatnonzero(zero | pooled)[0])
+        return dict(result, status='UNDEFINED_DIRECTION' if zero[k] else 'CLUSTERED_SPECTRUM',
+                    first_unresolved_time=rows[k]['t'])
+    a = np.einsum('tji,tj->ti', V, w)**2/mass[:,None]
+    nhc.equal(a.sum(axis=1), np.ones(len(rows)), 'material alignment')
+    nhc.equal(mass*(a*lam).sum(axis=1), P, 'material P')
+    nhc.equal(mass*(a*lam**2).sum(axis=1), Q, 'material Q')
+
+    def budget(values):
+        factors = np.stack((np.broadcast_to(mass[:,None], a.shape), a, values))[:,::stride]
+        d = np.diff(factors, axis=1)
+        mid = .5*(factors[:,1:]+factors[:,:-1])
+        parts = []
+        for i in range(3):
+            j, k = (i+1)%3, (i+2)%3
+            parts.append(d[i]*(mid[j]*mid[k]+d[j]*d[k]/12))
+        target = np.diff(factors.prod(axis=0), axis=0)
+        nhc.equal(sum(parts), target, 'material three factors')
+        return dict(delta=target.sum(axis=0).tolist(),
+                    by_factor={name:part.sum(axis=0).tolist() for name,part in
+                               zip(('intensity','alignment','strain'),parts)},
+                    max_step_residual=float(abs(sum(parts)-target).max()))
+
+    return dict(result, status='SIMPLE_AT_SAMPLED_NODES', P=budget(lam), Q=budget(lam**2))
+
+
 def analyse(path, start=None, end=None, stride=1):
     receipt = read(path)
     require(receipt['joint_policy'] == POLICY and stride >= 1, 'schema or stride')
@@ -62,6 +107,8 @@ def analyse(path, start=None, end=None, stride=1):
     return dict(scope='DERIVED_FROM_SAMPLES', proof=False, receipt_sha256=sha(path),
                 start=float(t[i]), end=float(t[j]), stride=stride, intervals=len(data)-1,
                 max_pooled_fraction=max(d['principal']['pooled_fraction'] for d in data),
+                particle_label=rows[0]['joint']['material']['x'],
+                material=material_factors(rows[i:j+1], stride),
                 axes=[split_axis(*triple) for triple in zip(*moments)])
 
 

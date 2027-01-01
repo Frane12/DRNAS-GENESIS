@@ -127,6 +127,14 @@ U prethodnom pokusu zbroj članova avg(μ) Δm čini **90,2–90,9 %** prirasta 
 
 Alat prikazuje izvedene vrijednosti i otisak ulaznog zapisa. Potpunu provjeru izvora provodi zasebni replay kampanje ili pokusa prijenosa. Kad je m blizu nule na bilo kojem čvoru prozora, vraća se INSUFFICIENT_MASS za tu os.
 
+### Ista čestica kroz tri faktora
+
+Ista naredba u polju `material` zasebno prati česticu s početnom oznakom `particle_label`. Slijedi [simetrični rastav triju faktora](../sustavi_4_0/systems_adversarial/MATERIAL_THREE_FACTOR_MOMENT_SPLIT.md) za lokalne Pᵢ i Qᵢ. Faktori su m = |ω|², aᵢ = (ω·eᵢ)²/m i zᵢ = λᵢ za Pᵢ odnosno λᵢ² za Qᵢ. U svakom koraku član intenziteta iznosi Δm (avg(aᵢ) avg(zᵢ) + Δaᵢ Δzᵢ/12). Preostala dva člana dobivaju se cikličkom zamjenom faktora. Zbroj se provjerava po osi na svakom intervalu.
+
+Ako bilo koji zabilježeni čvor u prozoru ima spojene osi ili neodređen smjer vrtložnosti, ostaju ukupne promjene P i Q uz oznaku CLUSTERED_SPECTRUM ili UNDEFINED_DIRECTION. Provjera obuhvaća i međučvorove preskočene s `--stride`. Ne isključuje susret svojstvenih vrijednosti između mjerenja. Rezultati opisuju jednu oznaku fluida. Za procjenu cijele zone trebali bi drugi podaci o česticama i prolasku kroz granicu zone.
+
+U polju `mixed` na mreži 24³ od 0,24 do 0,40 prostorni P raste za oko 0,0983, dok se P odabrane čestice smanjuje za 1,3152. Zbrojeni doprinosi intenziteta, poravnanja i deformacije toj lokalnoj promjeni iznose približno +0,1204, −1,2546 i −0,1810. Prepolovljeni vremenski korak prati istu česticu i reproducira isti raspored predznaka. Mreža 32³ bira drukčiji početni položaj vrha, pa ta putanja ne potvrđuje rezultat za istu materijalnu oznaku. Na osnovnoj Taylor–Greenovoj putanji u ovom prozoru djeluje zaštita od spojenih osi.
+
 **Prostorna kvadratura.** Dopunjena mreža s više od 5K točaka po osi obuhvaća srednjake polinomskih članova bilance odziva do petog stupnja za rez K. Gramova matrica može uključiti članove šestog stupnja. Ona, projekcije na svojstvene smjerove i ekstremi mjere se na mreži. Njihovu osjetljivost na prostornu rezoluciju treba provjeriti zasebno.
 
 ## Nastavak rada
