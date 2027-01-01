@@ -95,20 +95,19 @@ class TestNS(unittest.TestCase):
 
 def check_discovery(s, campaign, base_count):
     d = s["discovery"]
-    if (d["schema"] != "DRNAS_NS_DISCOVERY_1" or d["proof"] or d["causal"]
+    if (d["schema"] != "DRNAS_NS_DISCOVERY_2" or d["proof"] or d["causal"]
             or d["verified_claims"] or d["scope"] != "RESEARCH_ONLY"
-            or d["stop"] != "CONTROLS_COMPLETE" or d["budget"] != 4 or not 3 <= d["used"] <= d["budget"]
+            or d["stop"] != "CONTROLS_COMPLETE" or d["budget"] != 7 or not 6 <= d["used"] <= d["budget"]
             or d["frozen"]["split"] != 24 or d["frozen"]["searched"] < 2):
         raise ValueError("Incomplete discovery or invalid scope")
     names = {name for item in d["probes"] for name in item["trajectories"].values()}
-    if "viscosity" in d:
-        names.update(d["viscosity"]["trajectories"].values())
-        if set(d["viscosity"]["verdict"].values()) != {"UNRESOLVED"}:
-            raise ValueError("Unreplicated viscosity experiment promoted")
+    if d["deployed"] != "physics" or d["family_gate"] != "UNKNOWN" or "viscosity" not in d:
+        raise ValueError("Invalid deployment or missing viscosity transfer")
+    names.update(d["viscosity"]["trajectories"].values())
     if (s["trajectories"] != base_count + d["used"] or len(names) != d["used"]
             or names != {k for k in s["simultaneous"] if k.startswith("probe_")}):
         raise ValueError("Missing discovery trajectories")
-    for test in (d["holdout"], d["probes"][-1]):
+    for test in (d["holdout"], d["probes"][-1], d["viscosity"]):
         if set(test["checks"]) != {"base", "time", "space"}:
             raise ValueError("Missing discovery controls")
     chosen = [i for i, option in enumerate(d["options"]) if option["eligible"]]

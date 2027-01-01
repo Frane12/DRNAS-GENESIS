@@ -1,0 +1,56 @@
+{
+  "models": {
+    "single": {
+      "terms": [
+        [
+          "material"
+        ]
+      ],
+      "validation_l2": 0.02049098116883409,
+      "beats_physics_on_both_folds": true,
+      "weights": [
+        0.4609728044770966
+      ],
+      "intercept": -0.3238594168940016
+    },
+    "combined": {
+      "terms": [
+        [
+          "overlap"
+        ],
+        [
+          "dev"
+        ]
+      ],
+      "validation_l2": 0.0003078225739854857,
+      "beats_physics_on_both_folds": true,
+      "weights": [
+        -0.5869010565660211,
+        1.483701716509598
+      ],
+      "intercept": -0.26614744237967924
+    },
+    "slope": {
+      "terms": [
+        [
+          "slope"
+        ]
+      ],
+      "validation_l2": 0.00732282639477354,
+      "beats_physics_on_both_folds": true,
+      "weights": [
+        0.48996132305563544
+      ],
+      "intercept": 0.0
+    }
+  },
+  "candidate": "combined",
+  "searched": 823,
+  "split": 24,
+  "validation_cuts": [
+    12,
+    18,
+    24
+  ],
+  "train_rms": 0.1333056104999575
+}

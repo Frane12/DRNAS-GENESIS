@@ -66,7 +66,7 @@ def evaluate(c,nu):
     return dict(nu=nu,Z=z,Y=y,Ydot=yp,H=y/(2*z*z),
                 G=yp/(2*z**3),Htau=(z*yp-2*y*y)/(2*z**4))
 
-def independent(d,nu,m=4,eps=Q(0)):
+def independent(d,nu,m=4,eps=Q(0),sign=1):
     """Independent projected rotational RHS, sum omega.S.omega and differentiate.
     No use of DN, pressure Hessian or the first computation of Ydot.
     """
@@ -75,6 +75,7 @@ def independent(d,nu,m=4,eps=Q(0)):
     def curl(a):
         return {k:cross(k,x) for k,x in a.items()}
     v = family(d,m,eps)
+    v = {k:scale(sign,x) for k,x in v.items()}
     w = curl(v)
     r = {k:scale(-nu*dot(k,k),x) for k,x in v.items()}
     for p,x in v.items():

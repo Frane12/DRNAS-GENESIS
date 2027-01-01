@@ -1,6 +1,6 @@
 # DRNAS-GENESIS
 
-**CORE 0.41.26 · DRNAS NS 1.2** · [Autonomni izbor novih 3D pokusa](research/navier_stokes/teorija_polja/ns_research/OTKRIVANJE_3D.md). CORE sastavlja i uspoređuje formule za promjenu stope rasta enstrofije, bira novo polje prema razilaženju prognoza i provjerava prijenos. Isti profili naredbe `python3 drnas.py --ns-research` zadržavaju [simultano 3D praćenje](research/navier_stokes/teorija_polja/ns_research/SIMULTANO_3D.md). Rezultati konačnih periodičkih pokusa ostaju istraživački.
+**CORE 0.41.27 · DRNAS NS 1.3** · [Physics-First Discovery 2](research/navier_stokes/teorija_polja/ns_research/PHYSICS_FIRST_DISCOVERY_2.md). Naredba `python3 drnas.py --ns-research discovery --seconds 1800 --out pokusi` provjerava korekciju egzaktne prognoze na cijelim novim obiteljima i odvojeno prati istu materiju kroz prva udvostručenja. Rezultati konačnih periodičkih pokusa ostaju istraživački.
 
 **Frane Drnas · DRNAS Scientific Library · stanje istraživanja: 31. prosinca 2026.**
 

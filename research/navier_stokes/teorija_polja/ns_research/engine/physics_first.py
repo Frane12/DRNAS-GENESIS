@@ -77,6 +77,25 @@ def modes(a,k):
 def initial_match(a,b):
     x={tuple(r[:3]):np.array(r[3:]) for r in a}; y={tuple(r[:3]):np.array(r[3:]) for r in b}
     return bool(x and y and max(err(x.get(k,np.zeros(6)),y.get(k,np.zeros(6))) for k in x.keys()|y.keys()) <= POLICY['initial_match_tolerance'])
+def acceleration_terms(k,q,nu,wh,w,sw,R):
+    """Signed time derivatives from the full projected velocity RHS at this node."""
+    whd=1j*cross(k,R)
+    wd=inv(whd)
+    gd=inv(1j*R[:,None]*k[None])
+    sd=(gd+gd.swapaxes(0,1))/2
+    Pd=2*dot(wd,sw)+dot(w,np.einsum('ij...,j...->i...',sd,w))
+    Dd=float(2*nu*np.real(np.sum(q*np.conj(wh)*whd)))
+    return wd,Pd,Dd
+
+def initial_response(a,k,q,mask,nu):
+    """Evaluate the physical baseline for an unintegrated candidate field."""
+    wh=1j*cross(k,a)
+    w=inv(wh)
+    g=inv(1j*a[:,None]*k[None])
+    sw=np.einsum('ij...,j...->i...',(g+g.swapaxes(0,1))/2,w)
+    _,Pd,Dd=acceleration_terms(k,q,nu,wh,w,sw,rhs(a,k,q,mask,nu))
+    return (Pd-Dd)/dot(w,w)**2
+
 def sample(a,k,q,mask,nu,row,observed=None):
     """Reconstruct every coupled field from Fourier velocity, independently of row."""
     u=inv(a); wh=1j*cross(k,a); w=inv(wh)
@@ -88,10 +107,9 @@ def sample(a,k,q,mask,nu,row,observed=None):
     ph=source/np.where(q,q,1)
     ph2=-1j*(k*adv).sum(0)/np.where(q,q,1); ph2[0,0,0]=0
     N=project(fft(cross(u,w)),k,q,mask)
-    R=N-nu*q*a; wd=inv(1j*cross(k,R)); gd=grad(R); sd=(gd+gd.swapaxes(0,1))/2
+    R=N-nu*q*a
     P=dot(w,sw); D=float(nu*np.sum(q*abs(wh)**2)); Z=dot(w,w)/2; E=dot(u,u)/2
-    Pd=2*dot(wd,sw)+dot(w,np.einsum('ij...,j...->i...',sd,w))
-    Dd=float(2*nu*np.real(np.sum(q*np.conj(wh)*(1j*cross(k,R)))))
+    wd,Pd,Dd=acceleration_terms(k,q,nu,wh,w,sw,R)
     checks=dict(incompressibility=err((k*a).sum(0),0),spectral_support=err(a*~mask,0),
                 real_field=err(fft(u),a),pressure_poisson=err(source,q*ph2),
                 pressure_momentum=err(N,adv-1j*k*ph),
@@ -134,7 +152,8 @@ def sample(a,k,q,mask,nu,row,observed=None):
     checks.update(H=err(row['H'],H),Htau=err(row['Htau'],drive-4*H*H),G=err(row['G'],drive))
     require(all(math.isfinite(x) and x<=POLICY['max_relative_error'] for x in checks.values()),'NEMESIS normalized balance mismatch')
     edge=mask & (np.max(abs(k),axis=0)>=.8*np.max(abs(k[:,mask])))
-    return dict(checks=checks,H=H,Htau=drive-4*H*H,Z=Z,E=E,P=P,D=D,bands=bands,
+    return dict(checks=checks,H=H,Htau=drive-4*H*H,R0=(Pd-Dd)/(2*Z)**2,
+                Z=Z,E=E,P=P,D=D,bands=bands,
                 tail_Z=float((q*mass)[edge].sum()/(2*Z)),
                 adv_rate=float(np.max(np.sum(abs(u),axis=0))*u.shape[-1]/(2*np.pi)),
                 visc_rate=float(nu*np.max(q[mask])),

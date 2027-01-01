@@ -1,8 +1,10 @@
-# DRNAS NS 1.2 iz zajedničkog pokretača
+# DRNAS NS 1.3 iz zajedničkog pokretača
 
-[Autonomna provjera prognoza](OTKRIVANJE_3D.md) uspoređuje jednostavne i kombinirane izraze, odabire novo polje i ispituje prijenos. U `summary.discovery` vidi se zašto je odabrano određeno polje i kako su prošle provjere. Uz postojeće kontrole rezolucije, `quick` dopušta još jednu putanju za prijenos, a `full` i novi `autonomous` do četiri. Svi dijele isti ukupni rok.
+[Physics-First Discovery 2](PHYSICS_FIRST_DISCOVERY_2.md) pokreće se s `python3 drnas.py --ns-research discovery --seconds 1800 --out pokusi`. Radi na T³ s fizičkim gradijentima, čuva zaseban skup cijelih obitelji i ispituje prognoze prvih udvostručenja. Za ovaj profil dovoljan je Python s navedenim paketima. Ostali profili uključuju prevođenje nativne jezgre i zasebne SAT provjere.
 
-[Simultano 3D praćenje](SIMULTANO_3D.md) uključeno je u sve profile. Za reprodukciju treba i modul `runtime/core/integration/fluid3d` iz istog izdanja. [Usporedba različitih početnih polja](SIMULTANO_3D.md#prijenos-između-dvaju-početnih-polja) dostupna je kao zaseban pokus s nepromijenjenim koeficijentima.
+[Izvorni postupak 0.41.26](OTKRIVANJE_3D.md) uspoređuje jednostavne i kombinirane izraze, odabire novo polje i ispituje prijenos. U `summary.discovery` vidi se zašto je odabrano određeno polje i kako su prošle provjere. Uz postojeće kontrole rezolucije, `quick` dopušta još jednu putanju za prijenos, a `full` i novi `autonomous` do četiri. Svi dijele isti ukupni rok.
+
+[Simultano 3D praćenje](SIMULTANO_3D.md) uključeno je u profile quick, autonomous i full. Za reprodukciju treba i modul `runtime/core/integration/fluid3d` iz istog izdanja. [Usporedba različitih početnih polja](SIMULTANO_3D.md#prijenos-između-dvaju-početnih-polja) dostupna je kao zaseban pokus s nepromijenjenim koeficijentima.
 
 Ovaj istraživački modul povezuje DRNAS CORE, DRNAS SAT, GENESIS, NEMESIS i CAPTURE na periodičkom torusu T³ bez vanjske sile. Domena je [0, 2π)³, integrali su prostorni srednjaci. Opći rezultat ostaje OPEN. Za ℝ³ ostaje UNKNOWN. Nema prijenosa u dokaznu memoriju.
 

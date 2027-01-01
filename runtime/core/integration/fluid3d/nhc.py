@@ -44,6 +44,17 @@ def verify_frame(d, original):
     equal(sum(d['cartesian']['E']), d['E'], 'kinetic energy')
     require(np.shape(pr['work']) == (3, 4), 'three directions by four signed sources')
     equal(np.sum(pr['work'], axis=0), d['work'], 'source columns')
+    equal(pr['ideal']-pr['shape_deficit']-pr['alignment_deficit'],d['P'],'cubic deficit')
+    c = d['acceleration']
+    equal(c['linear'],c['lap_omega']+c['lap_strain']+2*np.sum(c['transport']),'gradient transport')
+    require(np.shape(c['transport'])==(3,3),'gradient transport shape')
+    equal(c['transport'],np.array(c['transport']).T,'gradient transport symmetry')
+    equal(c['geometry'],d['Q'],'stretching norm')
+    equal(c['Zddot'],sum(c[k] for k in ('geometry','pressure_iso','pressure_dev','projection'))
+          + c['nu']*c['linear'] + c['nu']**2*c['quadratic'],'complete acceleration')
+    equal(c['nu_D'],original['D'],'viscous cost counted once')
+    equal(c['Zddot'],2*original['Z']**3*(original['Htau']+4*original['H']**2),
+          'pressure and projected Leray acceleration')
     equal(d['C'], d['P'], 'Betchov')
     equal(d['overlap']+.5*d['mismatch'], d['P'], 'co-located averages')
     equal(d['Qdot_half']+d['loss'], d['total_work']+d['projection_work'], 'Galerkin Q')

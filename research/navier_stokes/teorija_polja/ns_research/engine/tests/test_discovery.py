@@ -56,7 +56,7 @@ class Discovery(unittest.TestCase):
             return discovery_run.assess(model,data,reports,names,12)
         self.assertEqual(assess()['verdict']['single'], 'REPLICATED_NUMERICAL_PATTERN')
         reports['time']['warning'] = ['TAIL_WARNING']
-        self.assertEqual(assess()['verdict']['single'], 'UNRESOLVED')
+        self.assertEqual(assess()['verdict']['single'], 'REFINE')
         reports['time']['warning'] = []
         data['space'] = bad
         self.assertIn('ACCELERATION_MISMATCH', assess()['warnings']['space'])
@@ -68,7 +68,7 @@ class Discovery(unittest.TestCase):
 
     def test_budget_and_stopping(self):
         config = read('configs/quick.json')
-        for n in (-1, 5, True, 1.5):
+        for n in (-1, 8, True, 1.5):
             with self.assertRaises(ValueError):
                 plan.valid(dict(config,probe_budget=n))
         self.assertEqual(discovery_run.run(None,{}, {},0,None,None,False)['stop'], 'DISABLED')
@@ -97,7 +97,7 @@ class Discovery(unittest.TestCase):
             execute('fine',dict(spec,steps=40,n=24))
             model = d.train(series())
             point = d.features(series()[0]['joint'])
-            options = [dict(eligible=True,spec=dict(spec,case=case),**d.disagreement(model,point))
+            options = [dict(eligible=True,spec=dict(spec,case=case),**d.disagreement(model,point,0.,.05))
                        for case in ('tg','mixed')]
             def run(budget, replay=False, warn=False):
                 def step(name, job):
@@ -109,11 +109,11 @@ class Discovery(unittest.TestCase):
             short = run(1)
             self.assertEqual((short['stop'],short['used']),('BUDGET',1))
             self.assertEqual(short['probes'][0]['verdict']['combined'],'UNRESOLVED')
-            result = run(4)
-            self.assertEqual(result,run(4,replay=True))
-            self.assertEqual(result['used'],4)
+            result = run(7)
+            self.assertEqual(result,run(7,replay=True))
+            self.assertEqual(result['used'],6)
             self.assertEqual(result['viscosity']['spec']['nu'],'1/20')
-            self.assertEqual(result['viscosity']['verdict']['single'],'UNRESOLVED')
+            self.assertEqual(set(result['viscosity']['checks']),{'base','time','space'})
             retry = run(4,warn=True)
             self.assertEqual([p['option'] for p in retry['probes']], [0,1])
             self.assertNotIn('viscosity',retry)

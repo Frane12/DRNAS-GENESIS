@@ -11,6 +11,8 @@ from shell_balance import ADV_LIMIT, VISC_LIMIT
 
 def candidates(source, first, frozen):
     """No integration here. Change the shape while preserving E(0), viscosity and dt."""
+    if not {'single', 'combined'} <= frozen['models'].keys():
+        return []
     n = max(16, source['n'])
     h = source['T']/source['steps']
     nu = float(Fraction(source['nu']))
@@ -24,15 +26,19 @@ def candidates(source, first, frozen):
         v = physics.inv(a)
         adv = float(h*n*np.max(np.abs(v).sum(axis=0))/(2*np.pi))
         visc = float(h*nu*q[mask].max())
-        point = discovery.features(field.observe(a,k,nu,None))
-        score = discovery.disagreement(frozen, point)
+        joint = field.observe(a,k,nu,None)
+        rhs = physics.initial_response(a,k,q,mask,nu)
+        score = discovery.disagreement(frozen, discovery.features(joint), rhs,
+                                       h*math.sqrt(2*joint['Z']))
         options.append(dict(spec=spec, cfl_adv=adv, cfl_visc=visc, **score,
                             eligible=adv <= ADV_LIMIT and visc <= VISC_LIMIT and score['score'] > 1e-8))
     return sorted(options, key=lambda x: -x['score'])
 
 
 def assess(frozen, rows, reports, names, start=0):
-    checks = {axis:discovery.evaluate(frozen, data[start:]) for axis,data in rows.items()}
+    aligned = {axis:data[start:] for axis,data in rows.items()}
+    margin = discovery.uncertainty([discovery.response(seq) for seq in aligned.values()])
+    checks = {axis:discovery.evaluate(frozen, seq, margin) for axis,seq in aligned.items()}
     warnings = {axis:reports[k]['warning']+reports[k]['fluid3d']['warnings']
                 for axis,k in names.items()}
     reference = discovery.response(rows['base'][start:])
@@ -46,18 +52,22 @@ def assess(frozen, rows, reports, names, start=0):
         if error > physics.POLICY['refinement_relative_tolerance']:
             warnings[axis].append('ACCELERATION_MISMATCH')
     return dict(trajectories=dict(names), checks=checks, warnings=warnings,
+                sign_targets=discovery.sign_targets(aligned), next_signs=discovery.next_signs(frozen,aligned),
+                response_margin=margin.tolist(),
                 response_relative_l2=differences, verdict=discovery.verdict(checks, warnings))
 
 
 def lost_on_transfer(source, probe):
     return [k for k, status in source['verdict'].items()
-            if status == 'REPLICATED_NUMERICAL_PATTERN'
-            and probe['verdict'][k] == 'CONTRADICTED_ON_ALL_GRIDS']
+            if k != 'physics' and status == 'REPLICATED_NUMERICAL_PATTERN'
+            and probe['verdict'].get(k) in ('CONTRADICTED_ON_ALL_GRIDS', 'NO_CONSISTENT_GAIN')]
 
 
 def run(folder, todo, reports, budget, execute, trial, replay):
     """Freeze once. Probe at most two shapes, spending the same wall-clock budget."""
     result = dict(schema=discovery.SCHEMA, target=discovery.TARGET, source='coarse',
+                  baseline=discovery.BASELINE, learned_target=discovery.RESIDUAL,
+                  deployed='physics', family_gate='UNKNOWN',
                   relative_l2_limit=discovery.LIMIT, budget=budget, used=0, probes=[],
                   scope='RESEARCH_ONLY', proof=False, causal=False, verified_claims=[])
     if not budget:
@@ -115,8 +125,8 @@ def run(folder, todo, reports, budget, execute, trial, replay):
             if len(result['probes']) < 2 and budget-result['used'] >= 3:
                 continue
             return dict(result, stop='INCONCLUSIVE')
-        for family, item in check['models'].items():
-            require(physics.err(option[family], item['first_prediction']) <= 1e-8,
+        for family in ('physics','single','combined'):
+            require(physics.err(option[family], check['models'][family]['first_prediction']) <= 1e-8,
                     'initial discovery prediction mismatch')
         # A clean disagreement deserves both controls, including when both models fail.
         for axis in ('time','space'):
@@ -132,17 +142,27 @@ def run(folder, todo, reports, budget, execute, trial, replay):
             probe.update(assess(frozen, rows, reports, names))
         probe['decision'] = 'TESTED_BOTH_AXES'
         lost = lost_on_transfer(result['holdout'], probe)
-        if lost and result['used'] < budget:
-            # Isolate viscosity after a failed transfer. This is a new, unreplicated test.
+        if budget-result['used'] >= 3 and not any(probe['warnings'].values()):
             key = name+'_viscosity'
             changed = dict(spec, nu=str(Fraction(spec['nu'])/2))
+            controls = {axis:trial(changed,axis) for axis in ('time','space')}
+            if not all(controls.values()):
+                return dict(result,stop='GRID_LIMIT')
             execute(key, changed)
             result['used'] += 1
             other = load(key)
             require(physics.initial_match(data['initial_modes'], other['initial_modes']),
                     'viscosity control changed the initial velocity')
-            sensitivity = assess(frozen, dict(base=other['rows']), reports, dict(base=key))
-            result['viscosity'] = dict(reason='LOST_ON_TRANSFER', families=lost, parent=name,
+            other_rows,other_names = dict(base=other['rows']),dict(base=key)
+            for axis,control in controls.items():
+                child = key+'_'+axis
+                execute(child,control)
+                result['used'] += 1
+                other_rows[axis] = align(key,child,axis)
+                other_names[axis] = child
+            sensitivity = assess(frozen,other_rows,reports,other_names)
+            reason = 'LOST_ON_TRANSFER' if lost else 'VISCOSITY_SENSITIVITY'
+            result['viscosity'] = dict(reason=reason, families=lost, parent=name,
                                        spec=changed, **sensitivity)
         return dict(result, stop='CONTROLS_COMPLETE')
     return dict(result, stop='NO_ELIGIBLE_FIELD')

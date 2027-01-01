@@ -15,8 +15,8 @@ from uuid import uuid4
 HERE = Path(__file__).resolve().parent
 ENGINE = HERE / "engine"
 JOINT = HERE.parents[3] / "runtime/core/integration/fluid3d"
-CAPABILITY = dict(command="--ns-research", version="1.2", discovery="DRNAS_NS_DISCOVERY_1",
-                  simultaneous_3d="DRNAS_FLUID3D_1", profiles=["autonomous", "quick", "full"],
+CAPABILITY = dict(command="--ns-research", version="1.3", discovery="DRNAS_NS_DISCOVERY_2",
+                  simultaneous_3d="DRNAS_FLUID3D_1", profiles=["autonomous", "quick", "full", "discovery"],
                   scope="unforced incompressible periodic T3", proof_memory=False,
                   verdict="RESEARCH_ONLY", seconds_default=900, seconds_max=3600,
                   capture=[6, 8, 10], nemesis_policy="DRNAS_NEMESIS_PHYSICS_FIRST_V1", prior="--ns-prior (ORCH25 metadata only)")
@@ -143,63 +143,80 @@ def run(profile, out, seconds, prior=None):
         deadline = start + seconds
         info["orch25"] = prior_metadata(prior)
         config = ENGINE / "configs" / ("quick.json" if profile == "quick" else "research.json")
+        if profile == "discovery":
+            config = ENGINE / "configs/discovery.json"
         key = source_key()
         root = Path(out).resolve() / "ns-research"
         work = root / uuid4().hex
         work.mkdir(parents=True)
         info.update(job_state="FAILED", directory=str(work), engine_sha256=key,
                     config_sha256=sha(config), operation="NEW")
-        # A common lock also serializes building the in-tree CNF tools.
-        bindir = ENGINE / "vendor/core/bin"
-        bindir.mkdir(exist_ok=True)
-        with (bindir / ".lock").open("a") as lock:
-            try:
-                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-            except BlockingIOError:
-                raise RuntimeError("DRNAS NS is already active in this checkout") from None
-            stamp = bindir / ".source"
-            if not stamp.exists() or stamp.read_text() != key:
-                launch(["build"], work, deadline)
-                stamp.write_text(key)
-            memory = root / ("quick-physics-first.json" if profile == "quick" else "memory-physics-first.json")
-            prior_run = None
-            if profile == "autonomous" and memory.is_file():
-                record = json.loads(memory.read_bytes())
-                if (record.get("engine_sha256") == key and
-                        record.get("config_sha256") == info["config_sha256"]):
-                    prior_run = record["run"]
-                    if not re.fullmatch("[a-f0-9]{32}", prior_run):
-                        raise ValueError("Invalid research run ID")
-            campaign = (root / prior_run if prior_run else work) / "campaign"
-            info["campaign"] = str(campaign)
-            if prior_run:
-                info.update(operation="REPLAY", native_core="NOT_RUN")
-                if (campaign.resolve() != campaign or sha(campaign / "manifest.json")
-                        != record["summary"]["manifest_sha256"] or
-                        json.loads((campaign / "config.json").read_bytes()) != json.loads(config.read_bytes())):
-                    raise ValueError("Research checkpoint mismatch")
-            else:
-                info.update(native_core="UNCONFIRMED", nhc="UNCONFIRMED")
-                launch(["run", "--config", str(config), "--out", str(campaign)], work, deadline)
-            info["nhc"] = "UNCONFIRMED"
-            launch(["verify", str(campaign)], work, deadline)
-            if source_key() != key:
-                raise ValueError("Research sources changed during execution")
-            current = summary(campaign)
-            if prior_run and current != record["summary"]:
-                raise ValueError("Research receipt mismatch")
-            if time.monotonic() >= deadline:
-                raise TimeoutError
-            receipt = dict(schema="DRNAS_NS_RESEARCH_1", run=prior_run or work.name,
-                           engine_sha256=key, config_sha256=info["config_sha256"],
-                           summary=current, orch25=info["orch25"], proof_memory=False,
-                           regularity_all_data="OPEN", regularity_R3="UNKNOWN")
-            if not prior_run:
-                write(memory, receipt)
-            info.update(job_state="COMPLETED", verdict="RESEARCH_ONLY", summary=current,
-                        memory=str(memory), native_core="CERTIFICATES_REPLAYED" if prior_run
-                        else "FINITE_CNF_VERIFIED", nhc="POLYNOMIAL_ONLY",
-                        nhc_fluid3d="REPLAYED_NUMERICAL_IDENTITIES_ONLY")
+        if profile == "discovery":
+            campaign = work / "campaign"
+            info.update(campaign=str(campaign), nhc="UNCONFIRMED")
+            launch(["discovery", str(campaign)], work, deadline)
+            launch(["audit-discovery", str(campaign)], work, deadline)
+            current = json.loads((campaign / "results.json").read_bytes())
+            audit = work / "campaign-audit.json"
+            if (source_key() != key or json.loads(audit.read_bytes())["status"] != "PASS"
+                    or current["proof"] or current["verified_claims"] or current["R3"]["status"] != "UNKNOWN"
+                    or current["regularity_all_data"] != "OPEN"):
+                raise ValueError("Invalid discovery scope or replay")
+            info.update(job_state="COMPLETED",verdict="RESEARCH_ONLY",summary=current,
+                        nhc="INITIAL_RATIONAL_AND_NUMERICAL_ONLY",audit_sha256=sha(audit),
+                        manifest_sha256=sha(campaign / "manifest.json"))
+        else:
+            # A common lock also serializes building the in-tree CNF tools.
+            bindir = ENGINE / "vendor/core/bin"
+            bindir.mkdir(exist_ok=True)
+            with (bindir / ".lock").open("a") as lock:
+                try:
+                    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                except BlockingIOError:
+                    raise RuntimeError("DRNAS NS is already active in this checkout") from None
+                stamp = bindir / ".source"
+                if not stamp.exists() or stamp.read_text() != key:
+                    launch(["build"], work, deadline)
+                    stamp.write_text(key)
+                memory = root / ("quick-physics-first.json" if profile == "quick" else "memory-physics-first.json")
+                prior_run = None
+                if profile == "autonomous" and memory.is_file():
+                    record = json.loads(memory.read_bytes())
+                    if (record.get("engine_sha256") == key and
+                            record.get("config_sha256") == info["config_sha256"]):
+                        prior_run = record["run"]
+                        if not re.fullmatch("[a-f0-9]{32}", prior_run):
+                            raise ValueError("Invalid research run ID")
+                campaign = (root / prior_run if prior_run else work) / "campaign"
+                info["campaign"] = str(campaign)
+                if prior_run:
+                    info.update(operation="REPLAY", native_core="NOT_RUN")
+                    if (campaign.resolve() != campaign or sha(campaign / "manifest.json")
+                            != record["summary"]["manifest_sha256"] or
+                            json.loads((campaign / "config.json").read_bytes()) != json.loads(config.read_bytes())):
+                        raise ValueError("Research checkpoint mismatch")
+                else:
+                    info.update(native_core="UNCONFIRMED", nhc="UNCONFIRMED")
+                    launch(["run", "--config", str(config), "--out", str(campaign)], work, deadline)
+                info["nhc"] = "UNCONFIRMED"
+                launch(["verify", str(campaign)], work, deadline)
+                if source_key() != key:
+                    raise ValueError("Research sources changed during execution")
+                current = summary(campaign)
+                if prior_run and current != record["summary"]:
+                    raise ValueError("Research receipt mismatch")
+                if time.monotonic() >= deadline:
+                    raise TimeoutError
+                receipt = dict(schema="DRNAS_NS_RESEARCH_1", run=prior_run or work.name,
+                               engine_sha256=key, config_sha256=info["config_sha256"],
+                               summary=current, orch25=info["orch25"], proof_memory=False,
+                               regularity_all_data="OPEN", regularity_R3="UNKNOWN")
+                if not prior_run:
+                    write(memory, receipt)
+                info.update(job_state="COMPLETED", verdict="RESEARCH_ONLY", summary=current,
+                            memory=str(memory), native_core="CERTIFICATES_REPLAYED" if prior_run
+                            else "FINITE_CNF_VERIFIED", nhc="POLYNOMIAL_ONLY",
+                            nhc_fluid3d="REPLAYED_NUMERICAL_IDENTITIES_ONLY")
     except TimeoutError:
         info.update(job_state="TIMED_OUT", error="Shared deadline exhausted")
     except (OSError, ValueError, RuntimeError, TypeError, KeyError, AttributeError, RecursionError) as e:

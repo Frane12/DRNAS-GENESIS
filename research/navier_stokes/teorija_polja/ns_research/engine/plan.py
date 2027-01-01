@@ -24,7 +24,7 @@ def valid(cfg):
     require(1<=len(ls)<=12 and all(iv(x,0,10**9) for x in ls) and ls==sorted(set(ls)),'barriers')
     g=cfg['grid']
     require(len(g)==2 and g[0]<g[1] and all(iv(n,12,96) and n%2==0 for n in g),'grid')
-    require(iv(cfg.get('probe_budget', 0),0,4),'probe budget')
+    require(iv(cfg.get('probe_budget', 0),0,7),'probe budget')
     require(iv(cfg['steps'],2,10000) and pos(cfg['T'],1e-5,30) and
             cfg['K'] in (2,4,6,8,10,12) and iv(cfg['snapshots'],0,12) and
             iv(cfg['refinements'],0,3),'budget')

@@ -50,8 +50,15 @@ def axes(S, w, drives, psi):
 
     wi = project(w)
     fi = lam*wi
+    r = np.sqrt(np.sum(lam**2,axis=-1) + dot(w,w)/2)
+    top = lam[...,2]
+    shift = r/np.sqrt(6)
+    shape = 2*(top-shift)**2*(top+2*shift)
+    alignment = .5*(top*dot(w,w)-np.sum(wi*fi,axis=-1))
     values = dict(Z=pool(.5*wi**2), P=pool(wi*fi), Q=pool(fi**2),
                   pooled_fraction=float(np.mean(lo | hi)),
+                  shape_deficit=float(shape.mean()), alignment_deficit=float(alignment.mean()),
+                  ideal=float(2*np.mean(r**3)/(3*np.sqrt(6))),
                   Q_positive=float(np.mean(np.sum((lam.clip(min=0)*wi)**2, axis=-1))),
                   middle_Y=float(np.mean(lam[..., 1].clip(min=0)**2*np.sum(lam**2, axis=-1))))
     for key, test in [('work', fi), ('adjoint', None if psi is None else project(psi))]:
@@ -97,18 +104,48 @@ def point(x, a, k, nu, ph, kp, rho):
                 response_RHS=(-H@w+mixed).tolist())
 
 
+def acceleration_channels(ah, k, q, nu, S, w, F, pressure, iso, rho):
+    """Independent material split of Z''. Averages are per unit volume."""
+    def avg(v):
+        return float(np.mean(v))
+    dA = real(1j*rho[:,None]*k)
+    correction = 2*avg(dot(curl(dA),F))+avg(dot(w,mv(sym(dA),w)))
+    lap = real(-1j*ah[:,None]*k*q)
+    lw = curl(lap)
+    grad_w = np.array([curl(real(-ah[:,None]*k*ki)) for ki in k])
+    # Full matrix, including both off-diagonal entries in the contraction.
+    transport = np.mean(S*np.einsum('ic...,jc...->ij...',grad_w,grad_w),axis=(2,3,4))
+    stretch = 4*avg(dot(lw,F))
+    strain = avg(dot(w,mv(sym(lap),w)))
+    linear = stretch+strain+2*float(transport.sum())
+    quadratic = 2*avg(dot(lw,lw))
+    geometry = avg(dot(F,F))
+    isotropic = avg(dot(w,iso))
+    deviatoric = avg(dot(w,pressure-iso))
+    total = geometry+isotropic+deviatoric+correction+nu*linear+nu**2*quadratic
+    return dict(geometry=geometry, pressure_iso=isotropic, pressure_dev=deviatoric,
+                projection=correction, nu=nu, nu_D=-nu*avg(dot(w,lw)),
+                lap_omega=stretch, lap_strain=strain, transport=transport.tolist(),
+                linear=linear, quadratic=quadratic, Zddot=total)
+
+
 class Field:
-    def __init__(self, n):
-        self.K = K = (n-1)//3
-        self.n = m = fft.next_fast_len(5*K+1, real=True)
-        if m % 2:
-            self.n = m = 2*fft.next_fast_len((m+1)//2, real=True)
-        idx = np.r_[0:K+1, -K:0]
-        self.sel = (slice(None), idx[:, None], idx, slice(K+1))
-        v = np.rint(fft.fftfreq(m)*m)
-        k = self.k = np.stack(np.meshgrid(v, v, np.arange(m//2+1), indexing='ij'))
-        self.q = dot(k, k)
-        self.shell = np.max(abs(k), axis=0) <= K
+    def __init__(self, n, lens=(1.,1.,1.)):
+        self.lens = np.asarray(lens)
+        shape = np.broadcast_to(n,(3,))
+        K = (shape-1)//3
+        def padded(k):
+            m = fft.next_fast_len(5*int(k)+1, real=True)
+            return m if m%2==0 else 2*fft.next_fast_len((m+1)//2, real=True)
+        self.shape = [padded(k) for k in K]
+        self.n = self.shape[0] if np.isscalar(n) else self.shape
+        i,j = [np.r_[0:l+1, -l:0] for l in K[:2]]
+        self.sel = (slice(None), i[:,None], j, slice(K[2]+1))
+        v = [np.rint(fft.fftfreq(m)*m) for m in self.shape[:2]]
+        modes = np.stack(np.meshgrid(*v,np.arange(self.shape[2]//2+1),indexing='ij'))
+        self.k = modes*self.lens[:,None,None,None]
+        self.q = dot(self.k,self.k)
+        self.shell = np.all(abs(modes)<=K[:,None,None,None],axis=0)
         z = np.sqrt(self.q)*RADIUS
         self.ball = 3*spherical_jn(1, z)/np.where(z > 0, z, 1)
         self.ball[0, 0, 0] = 1
@@ -154,13 +191,14 @@ class Field:
             d = real(1j*v[:, None]*k)
             return mv(sym(d), w)+mv(S, curl(d))
         rho = -full*~self.shell
+        acceleration = acceleration_channels(ah,k,q,nu,S,w,F,pressure,iso,rho)
         correction = product_tangent(rho)
         Ft = product_tangent(full*self.shell)
         Fh = hat(F)
         cost = float(nu*np.mean(dot(F, real(q*Fh))))
         omega_peak = W.max()
         index = np.unravel_index(np.argmax(W >= omega_peak-1e-11*max(1., omega_peak)), W.shape)
-        peak = np.array(index)*(2*np.pi/self.n)
+        peak = np.array(index)*(2*np.pi/(self.lens*self.shape))
         if particle is None:
             particle = peak.copy()
         pmean = real(self.ball*hat(P))
@@ -170,7 +208,7 @@ class Field:
         norm2 = float(np.mean(dot(G, G)))
         cart = {key: value.mean((1, 2, 3)).tolist() for key, value in
                 [('E', .5*u*u), ('Z', .5*w*w), ('P', w*F), ('Q', F*F), ('work', F*G)]}
-        out = dict(grid=self.n, cartesian=cart, principal=principal,
+        out = dict(grid=self.n, acceleration=acceleration, cartesian=cart, principal=principal,
                    E=float(np.mean(dot(u,u))/2), Z=float(W.mean()/2), P=float(P.mean()),
                    Q=float(np.mean(dot(F,F))), C=float(C.mean()),
                    helicity=float(np.mean(dot(u,w))), Qdot_half=float(np.mean(dot(F, Ft))),

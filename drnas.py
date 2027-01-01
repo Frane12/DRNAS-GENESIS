@@ -75,8 +75,8 @@ def main():
     parser.add_argument("--astro", action="store_true", help="ASTRO-01 bounded orbital resonance research")
     parser.add_argument("--math", type=Path, help="DRNAS-MATH JSON task")
     parser.add_argument("--lyap", choices=["all","LYAP01","LYAP02","LYAP03","LYAP04","LYAP05","LYAP06"], help="Research-only LYAP regression replay")
-    parser.add_argument("--ns-research", choices=["autonomous", "quick", "full"],
-                        help="DRNAS NS 1.2, sinteza i provjera hipoteza na novim 3D poljima")
+    parser.add_argument("--ns-research", choices=["autonomous", "quick", "full", "discovery"],
+                        help="DRNAS NS 1.3, sinteza i provjera hipoteza na novim 3D poljima")
     parser.add_argument("--ns-prior", type=Path, help="Prethodni istraživački zapis ORCH25, samo za čitanje")
     parser.add_argument("--fluid-transfer", metavar="STUDY",
                         help="Provjera prijenosa energije (all, phase, density, turn, symmetry, shear)")

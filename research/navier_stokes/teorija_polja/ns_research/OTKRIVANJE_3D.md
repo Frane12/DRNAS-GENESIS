@@ -1,3 +1,5 @@
+> Povijesni postupak iz verzije 0.41.26, commit `ada91e6`. Za aktivnu verziju i provjeru prijenosa pogledajte [Physics-First Discovery 2](PHYSICS_FIRST_DISCOVERY_2.md).
+
 # Kako CORE bira novi pokus za 3D Navier–Stokesov sustav
 
 **CORE 0.41.26 · DRNAS NS 1.2 · DRNAS_NS_DISCOVERY_1**

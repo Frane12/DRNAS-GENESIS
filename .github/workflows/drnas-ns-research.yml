@@ -96,3 +96,32 @@ jobs:
           name: pressure-visc-${{ matrix.tag }}-${{ github.event.pull_request.head.sha || github.sha }}
           path: active-g/
           if-no-files-found: warn
+  physics-first-discovery:
+    name: Discovery 2 and independent numerical audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0 sympy==1.14.0
+      - name: Freeze, challenge, check archived oblique fields and replay prior classes
+        run: |
+          set -euo pipefail
+          mkdir panel
+          git rev-parse HEAD > panel/head.txt
+          ns=research/navier_stokes/teorija_polja/ns_research
+          python drnas.py --ns-research discovery --seconds 1800 --out panel > panel/result.json
+          campaign=$(python -c 'import json; print(json.load(open("panel/result.json"))["campaign"])')
+          timeout 1200 python "$ns/benchmark_discovery.py" "$campaign" panel/cartesian
+          python "$ns/discovery_registry.py" "$campaign" panel/cartesian panel/registry.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: discovery-2-${{ github.event.pull_request.head.sha || github.sha }}
+          path: panel/
+          if-no-files-found: warn

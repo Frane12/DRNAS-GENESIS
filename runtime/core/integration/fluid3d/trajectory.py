@@ -11,14 +11,14 @@ def drift(a, k, x, J):
     return b.sum((1, 2, 3)).real, A@J
 
 
-def advance(v, w, k, x, J, h):
+def advance(v, w, k, x, J, h, lens=1.):
     # RK4 with piecewise linear interpolation between the actual output nodes.
     mid = (v+w)/2
     p, P = drift(v, k, x, J)
     q, Q = drift(mid, k, x+h*p/2, J+h*P/2)
     r, R = drift(mid, k, x+h*q/2, J+h*Q/2)
     s, S = drift(w, k, x+h*r, J+h*R)
-    return (x+h*(p+2*q+2*r+s)/6)%(2*np.pi), J+h*(P+2*Q+2*R+S)/6
+    return (x+h*(p+2*q+2*r+s)/6)%(2*np.pi/lens), J+h*(P+2*Q+2*R+S)/6
 
 
 def terminal(a, grid, h, nu, solver):

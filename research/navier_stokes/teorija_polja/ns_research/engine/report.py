@@ -40,7 +40,8 @@ def discovery_section(d):
         return heading + end
     f = d['frozen']
     formulas = []
-    labels = {'single':'Jednostavni', 'combined':'Kombinirani'}
+    labels = {'single':'Jednostavni', 'combined':'Kombinirani', 'physics':'R₀',
+              'slope':'Nagib', 'forecast':'Odabrani'}
     for family, model in f['models'].items():
         value = num(model['intercept'])
         for w, term in zip(model['weights'], model['terms']):
@@ -65,13 +66,15 @@ def discovery_section(d):
                         f'<td>{escape(status)}</td></tr>')
     return heading + f"""
     <p>GENESIS je na prvih {f['split']} intervala ispitao {f['searched']} izraza.
-    Iz stanja na početku koraka predviđa Δ(P − D) / (Δt · (2Z)²). Koeficijenti ostaju isti
+    Za Δ(P − D) / (Δt · (2Z)²) polazi od R₀ = Z″/(2Z)² i uči samo K u R₀ + Δt √(2Z) K.
+    Odabir je <code>{escape(f['candidate'])}</code>. Koeficijenti ostaju isti
     na kasnijim intervalima i u novom pokusu jednake početne energije.</p>
     <ul>{''.join(formulas)}</ul>
     <p>CORE daje prednost početnom polju s najvećim normiranim razilaženjem prognoza.
     Tablica prikazuje relativnu pogrešku L². Pogreška iznad {num(100*d['relative_l2_limit'])} %
     ili suprotan predznak ruši prognozu na toj mreži. Za zajedničku ocjenu potrebne su
-    obje kontrole bez upozorenja. Crtica označava da mjera nije dostupna.</p>
+    obje kontrole bez upozorenja. Za uporabu korekcije nužna je provjera na svim
+    novim obiteljima u profilu discovery. Ovdje ostaje aktivan R₀. Crtica označava da mjera nije dostupna.</p>
     <div class="table"><table><thead><tr><th>Pokus</th><th>Izraz</th><th>Osnova</th>
     <th>Kraći korak</th><th>Finija mreža</th><th>Ocjena</th></tr></thead>
     <tbody>{''.join(rows)}</tbody></table></div>""" + end
@@ -193,7 +196,7 @@ def render(folder,data):
     @media(max-width:550px){{main{{padding:12px}}article,figure{{padding:14px}}dl{{font-size:14px}}}}
     @media print{{body{{background:white}}main{{padding:0}}section,article,figure{{break-inside:avoid}}header{{color:#123;background:white;padding:0}}header p,header small{{color:#123}}}}
     </style></head><body><main>
-    <header><small>DRNAS NS &nbsp; / &nbsp; 1.2 &nbsp; / &nbsp; NEFORSIRANI 3D TOK NA TORUSU</small>
+    <header><small>DRNAS NS &nbsp; / &nbsp; 1.3 &nbsp; / &nbsp; NEFORSIRANI 3D TOK NA TORUSU</small>
     <h1>Može li se rast vrtložnosti ponovno pokrenuti?</h1>
     <p>Može. U odabranom glatkom polju istezanje i viskozno prigušenje u početku se ponište. Odmah zatim enstrofija raste. Pitanje globalne regularnosti za sve početne podatke ostaje otvoreno u ovom istraživanju.</p></header>
     <section><h2>Točan račun u početnom trenutku</h2>

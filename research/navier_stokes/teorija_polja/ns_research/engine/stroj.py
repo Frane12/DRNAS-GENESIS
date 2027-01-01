@@ -113,6 +113,8 @@ def main():
     cmd=parser.add_subparsers(dest='task',required=True)
     cmd.add_parser('build')
     cmd.add_parser('test')
+    for name in ('discovery','audit-discovery'):
+        cmd.add_parser(name).add_argument('folder',type=Path)
     ver=cmd.add_parser('verify')
     ver.add_argument('folder',type=Path)
     for name in ['run','search']:
@@ -127,6 +129,25 @@ def main():
         build()
         for argv in [['vendor/core/tests.py'],['-m','unittest','discover','-s','tests','-v']]:
             subprocess.run([sys.executable,*argv],cwd=ROOT,check=True)
+    elif a.task=='discovery':
+        import discovery_panel
+        folder=a.folder.resolve()
+        before=sources()
+        discovery_panel.generate(folder)
+        require(sources()==before,'changed source')
+        save(folder/'manifest.json',dict(schema='DRNAS_NS_DISCOVERY_2',
+             source=before,files=inventory(folder),python=platform.python_version(),
+             numpy=numpy.__version__,scipy=scipy.__version__))
+    elif a.task=='audit-discovery':
+        import audit_discovery
+        folder=a.folder.resolve()
+        m=read(folder/'manifest.json')
+        require(m['schema']=='DRNAS_NS_DISCOVERY_2' and m['source']==sources()
+                and m['files']==inventory(folder),'changed discovery inputs')
+        audit=audit_discovery.audit(folder)
+        require(m['files']==inventory(folder),'changed discovery evidence')
+        save(folder.parent/(folder.name+'-audit.json'),audit)
+        print('PASS • T³ • globalna regularnost OPEN')
     elif a.task=='verify':
         verify(a.folder.resolve())
     else:

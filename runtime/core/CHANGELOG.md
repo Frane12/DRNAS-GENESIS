@@ -1,3 +1,9 @@
+## 0.41.27 — Physics-First Discovery 2
+
+- CORE računa bazu R₀ iz pune periodičke 3DNS. Neovisni rastav s punim tlakom, projekcijskim ostatkom i transportom gradijenta vrtložnosti provjerava Z″. Zasebno se prate predznaci Z′ i Z″.
+- GENESIS uči samo K u R₀ + δK. NEMESIS ispituje zamrznute formule na cijelim novim obiteljima, uz dt/2, finiju mrežu i promijenjenu ν. Bez potvrđenog prijenosa ostaje R₀.
+- Profil discovery sprema Fourierove koeficijente i zasebne prognoze bez vraćanja na izmjereno polje. NHC uspoređuje advektivni i rotacijski račun, racionalni početni primjer i materijalne integrale. Istraživački izlaz nema pravo upisa u dokaznu memoriju. SAT jezgra i raniji certifikati ostaju nepromijenjeni.
+
 ## 0.41.26 — autonomni izbor 3D pokusa
 
 - GENESIS sastavlja jednostavne i kombinirane izraze za promjenu P − D. Dvije uzastopne provjere na početnom dijelu putanje određuju koeficijente za kasnije vremenske intervale i nova polja.
