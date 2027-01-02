@@ -1,5 +1,7 @@
 # DRNAS-GENESIS
 
+**CORE 0.44.0 · DRNAS NS 2.2** · [JOJO i Miller na istim materijalnim čvorovima](research/navier_stokes/teorija_polja/ns_research/JOJO_MILLER.md). Pokrenite `python3 drnas.py --ns-research jojo-miller --seconds 3600 --out pokusi`. [Rezultati i audit](research/navier_stokes/teorija_polja/ns_research/replays/0.44.0/) obuhvaćaju 293 čvora. Vrijeme spektralnog rekorda ostaje REFINE.
+
 **CORE 0.43.0 · DRNAS NS 2.1** · [Preuzimanje rasta u istom fluidu](research/navier_stokes/teorija_polja/ns_research/HANDOVER.md). Profil `python3 drnas.py --ns-research handover --seconds 3600 --out pokusi` prati materijalne zone, tlačni povrat i sve smjerove na istoj evoluciji. [Sirovi podaci i provjere](research/navier_stokes/teorija_polja/ns_research/replays/0.43.0/README.md).
 
 **CORE 0.42.0 · DRNAS NS 2.0** · [Simultaneous Physics Engine](research/navier_stokes/teorija_polja/ns_research/SIMULTANEOUS.md). Naredba `python3 drnas.py --ns-research simultaneous --seconds 1800 --out pokusi` povezuje hipotezu, traženje protivnika, puni troosni saldo, JOJO događaje, prognozu i registar. Za sljedeći otvoreni mehanizam dodajte `--ns-next`. [Analitički izvod na ℝ³](research/navier_stokes/teorija_polja/ns_research/SIMULTANEOUS_THEOREM.md) navodi uvjete i granice zaključka.

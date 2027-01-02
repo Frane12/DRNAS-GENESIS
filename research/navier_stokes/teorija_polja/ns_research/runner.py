@@ -15,8 +15,8 @@ from uuid import uuid4
 HERE = Path(__file__).resolve().parent
 ENGINE = HERE / "engine"
 JOINT = HERE.parents[3] / "runtime/core/integration/fluid3d"
-CAPABILITY = dict(command="--ns-research", version="2.1", handover="DRNAS_HANDOVER_1", simultaneous="DRNAS_SIMULTANEOUS_1", discovery="DRNAS_NS_DISCOVERY_2",
-                  simultaneous_3d="DRNAS_FLUID3D_1", profiles=["autonomous", "quick", "full", "discovery", "simultaneous", "handover"],
+CAPABILITY = dict(command="--ns-research", version="2.2", jojo_miller="JOJO_MILLER_1", handover="DRNAS_HANDOVER_1", simultaneous="DRNAS_SIMULTANEOUS_1", discovery="DRNAS_NS_DISCOVERY_2",
+                  simultaneous_3d="DRNAS_FLUID3D_1", profiles=["autonomous", "quick", "full", "discovery", "simultaneous", "handover", "jojo-miller"],
                   scope="unforced incompressible periodic T3", proof_memory=False,
                   verdict="RESEARCH_ONLY", seconds_default=900, seconds_max=3600,
                   capture=[6, 8, 10], nemesis_policy="DRNAS_NEMESIS_PHYSICS_FIRST_V1", prior="--ns-prior (ORCH25 metadata only)")
@@ -149,13 +149,38 @@ def run(profile, out, seconds, prior=None, next_round=False):
             config = HERE / "simultaneous_run.py"
         if profile == "handover":
             config = HERE / "handover_run.py"
+        if profile == "jojo-miller":
+            config = JOINT / "jojo_miller/discovery.py"
         key = source_key()
         root = Path(out).resolve() / "ns-research"
         work = root / uuid4().hex
         work.mkdir(parents=True)
         info.update(job_state="FAILED", directory=str(work), engine_sha256=key,
                     config_sha256=sha(config), operation="NEW")
-        if profile == "handover":
+        if profile == "jojo-miller":
+            memory = root / "jojo-miller"
+            ledger = memory / "ledger"
+            cached = (ledger / "registry.json").exists()
+            resumed = memory.exists() and any(memory.glob("*/nodes/*.json.gz"))
+            info.update(numerical="REFINE", campaign=str(memory))
+            launch([str(memory), str(root / "handover")], work, deadline, config)
+            checked = work / "audit.json"
+            launch([str(ledger), str(checked)], work, deadline, HERE / "miller_audit.py")
+            result = json.loads(checked.read_bytes())
+            current = json.loads((ledger / "registry.json").read_bytes())
+            if (current["schema"] != CAPABILITY["jojo_miller"] or current["proof"] is not False
+                    or current["regularity"] != "OPEN" or result["regularity"] != "OPEN"
+                    or result["status"] != "PASS" or result["proof"] is not False):
+                raise ValueError("Invalid joint ledger")
+            launch([str(ledger),str(work)],work,deadline,HERE / "miller_report.py")
+            info.update(job_state="COMPLETED", verdict="RESEARCH_ONLY",
+                        report=str(work/"miller.html"), measurements=str(work/"miller.csv"),
+                        operation="REPLAY" if cached else "RESUME" if resumed else "NEW",
+                        native_core="MATERIAL_TENSOR_AND_MOVING_BAND",nhc="TENSOR_AND_EVENT_AUDIT",
+                        numerical=current["groups"]["K5"]["status"],audit=str(checked),
+                        registry=str(ledger / "registry.json"),summary=result,
+                        engine_sha256=sha(ledger / "registry.json"))
+        elif profile == "handover":
             memory = root / "handover"
             launch([str(memory), str(work / "summary.json")], work, deadline, config)
             current = json.loads((work / "summary.json").read_bytes())
@@ -280,6 +305,8 @@ def run(profile, out, seconds, prior=None, next_round=False):
         info.update(job_state="TIMED_OUT", error="Shared deadline exhausted")
     except (OSError, ValueError, RuntimeError, TypeError, KeyError, AttributeError, RecursionError) as e:
         info["error"] = str(e)
+    if profile == "jojo-miller" and info["job_state"] != "COMPLETED":
+        info["numerical"] = "FAIL" if info["job_state"]=="FAILED" else "REFINE"
     if profile in ("simultaneous", "handover") and info["job_state"] != "COMPLETED":
         info["numerical"] = "REFINE"
     info["elapsed_seconds"] = time.monotonic() - start

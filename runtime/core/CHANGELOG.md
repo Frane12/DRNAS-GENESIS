@@ -1,3 +1,9 @@
+## 0.44.0 — Materijalni JOJO i Millerova os
+
+- CORE na zajedničkim RK4 stanjima računa G, G′, G″, J, relativnu stopu i pragove kosog povrata na cijelim svojstvenim blokovima.
+- GENESIS razdvaja proizvodnju, dotok, viskoznost i pomak spektralne granice. Za materijalnu i Millerovu os sprema sve križne članove sila.
+- Profil `jojo-miller` traži četiri uzastopna događaja i nastavlja od spremljenih čvorova. Neovisni audit provjerava 293 čvora i četiri izvorna polja. Globalna regularnost ostaje OPEN.
+
 ## 0.43.0 — Materijalno preuzimanje rasta
 
 - CORE prenosi oznake, čestice i dva vremenska zapisa po stvarnim RK4 stupnjevima. Provjerava cijeli Hessian, prijenose po osima i materijalnim zonama, projekciju i vremenski saldo.

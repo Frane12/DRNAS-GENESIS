@@ -1,5 +1,7 @@
 # Kanonska sortirnica klasa i svih podklasa: bez dvostrukog posla
 
+**JOJO_MILLER_1** · [K5 i fazne kontrole, CORE 0.44.0](../../ns_research/JOJO_MILLER.md). Kronološki svjedok C → N → novi rekord pomičnog pojasa postoji u četiri K5 kontrole. Algebarski audit PASS, prijenos i vrijeme rekorda REFINE. Jedinstvena gornja cijena regeneracije na ℝ³ ostaje OPEN.
+
 30.12.2026. **GLOBAL REGULARITY — OPEN.** Nastavak GLOBAL_HIERARCHY_AND_TAIL_LIVENESS, UNIVERSAL_RESPONSE_CLASS_SAT_MATRIX i CERTIFIED_FULL_NS_DATA_ATLAS. Svaka podklasa mora imati preciznu definiciju, obuhvat i dokazni status. Bez novih energetskih rezervi, ¾D₃ netaknuto.
 
 **DOT · Prioritet 1 · [Θ, puna regeneracija i potpisani blokovi](THETA_SIGNED_REGENERATION.md)**

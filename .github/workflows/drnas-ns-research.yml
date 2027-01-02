@@ -176,8 +176,20 @@ jobs:
           python-version: '3.12'
       - run: sudo apt-get update && sudo apt-get install -y libfftw3-double3
       - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      # The 0.43 manifest pins the pre-streaming handover driver.
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          path: replay-source
+          ref: 79fc1a9cb15fffbcf470abcf71b787a1af122014
+          sparse-checkout: |
+            runtime/core/integration/fluid3d
+            research/navier_stokes/teorija_polja/ns_research
+            research/navier_stokes/teorija_polja/sustavi_4_0/systems_adversarial/worst_three_axis
       - name: Native RK4, material tags and independent evidence audit
         run: |
           ns=research/navier_stokes/teorija_polja/ns_research
           python -B "$ns/test_handover.py" -v
-          python -B "$ns/handover_audit.py" "$ns/replays/0.43.0" handover-audit.json
+          python -B "replay-source/$ns/handover_audit.py" "$ns/replays/0.43.0" handover-audit.json
+          python -B "$ns/test_miller.py" -v
+          python -B "$ns/miller_audit.py" "$ns/replays/0.44.0" miller-audit.json
