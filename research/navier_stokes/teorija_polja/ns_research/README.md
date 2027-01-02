@@ -1,4 +1,6 @@
-# DRNAS NS 2.3 iz zajedničkog pokretača
+# DRNAS NS 2.4 iz zajedničkog pokretača
+
+**CORE 0.46.0 · DRNAS NS 2.4** · [Potpisana regeneracija i povrat zone B](REGENERATION.md) · [Kumulativna ograda Fy](REGENERATION_PROOF.md) · [Arhiva i grafovi](replays/0.46.0/). Provjera iz korijena repozitorija pokreće se s `python3 drnas.py --ns-research regeneration-audit --seconds 360 --out provjera`. Prostorna konvergencija REFINE. Globalna regularnost OPEN.
 
 **CORE 0.45.0 · DRNAS NS 2.3** · [Kritična troosna koncentracija](CONCENTRATION.md) · [Izvodi na ℝ³](CONCENTRATION_PROOF.md). Provjera arhive pokreće se s `python3 drnas.py --ns-research concentration-audit --seconds 360 --out pokusi`. [Kontrolni zapisi](replays/0.45.0/) obuhvaćaju mjerenja na torusu. Globalna regularnost OPEN.
 

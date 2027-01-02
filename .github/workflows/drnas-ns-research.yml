@@ -215,3 +215,5 @@ jobs:
           ns=research/navier_stokes/teorija_polja/ns_research
           python -B "$ns/test_concentration.py" -v
           python -B drnas.py --ns-research concentration-audit --seconds 360 --out validation
+          python -B "$ns/test_regeneration.py" -v
+          python -B drnas.py --ns-research regeneration-audit --seconds 360 --out validation

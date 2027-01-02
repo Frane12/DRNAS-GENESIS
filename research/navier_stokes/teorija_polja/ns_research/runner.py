@@ -15,8 +15,8 @@ from uuid import uuid4
 HERE = Path(__file__).resolve().parent
 ENGINE = HERE / "engine"
 JOINT = HERE.parents[3] / "runtime/core/integration/fluid3d"
-CAPABILITY = dict(command="--ns-research", version="2.3", concentration="CONCENTRATION_1", jojo_miller="JOJO_MILLER_1", handover="DRNAS_HANDOVER_1", simultaneous="DRNAS_SIMULTANEOUS_1", discovery="DRNAS_NS_DISCOVERY_2",
-                  simultaneous_3d="DRNAS_FLUID3D_1", profiles=["autonomous", "quick", "full", "discovery", "simultaneous", "handover", "jojo-miller", "concentration", "concentration-audit"],
+CAPABILITY = dict(command="--ns-research", version="2.4", regeneration="SIGNED_REGENERATION_1", concentration="CONCENTRATION_1", jojo_miller="JOJO_MILLER_1", handover="DRNAS_HANDOVER_1", simultaneous="DRNAS_SIMULTANEOUS_1", discovery="DRNAS_NS_DISCOVERY_2",
+                  simultaneous_3d="DRNAS_FLUID3D_1", profiles=["autonomous", "quick", "full", "discovery", "simultaneous", "handover", "jojo-miller", "concentration", "concentration-audit", "regeneration", "regeneration-audit"],
                   scope="unforced incompressible periodic T3", proof_memory=False,
                   verdict="RESEARCH_ONLY", seconds_default=900, seconds_max=3600,
                   capture=[6, 8, 10], nemesis_policy="DRNAS_NEMESIS_PHYSICS_FIRST_V1", prior="--ns-prior (ORCH25 metadata only)")
@@ -153,36 +153,45 @@ def run(profile, out, seconds, prior=None, next_round=False):
             config = JOINT / "jojo_miller/discovery.py"
         if profile in ("concentration", "concentration-audit"):
             config = JOINT / "concentration/campaign.py"
+        signed = profile in ("regeneration","regeneration-audit")
+        if signed:
+            config = JOINT / "regeneration/campaign.py"
         key = source_key()
         root = Path(out).resolve() / "ns-research"
         work = root / uuid4().hex
         work.mkdir(parents=True)
         info.update(job_state="FAILED", directory=str(work), engine_sha256=key,
                     config_sha256=sha(config), operation="NEW")
-        if profile in ("concentration", "concentration-audit"):
-            memory = root / "concentration"
-            published = profile == "concentration-audit"
-            ledger = HERE / "replays/0.45.0" if published else memory / "ledger"
+        if signed or profile in ("concentration", "concentration-audit"):
+            name = "regeneration" if signed else "concentration"
+            report = "regeneration" if signed else "geometry"
+            version = "0.46.0" if signed else "0.45.0"
+            memory = root / name
+            published = profile.endswith("-audit")
+            ledger = HERE / "replays" / version if published else memory / "ledger"
             cached = (ledger / "registry.json").exists()
             resumed = memory.exists() and any(memory.glob("flow/*/trace"))
             info.update(numerical="REFINE", campaign=str(ledger))
             if not published:
-                launch([str(memory)], work, deadline, config)
+                args = [str(memory), str(root/"concentration")] if signed else [str(memory)]
+                launch(args, work, deadline, config)
             checked = work / "audit.json"
-            launch([str(ledger),str(checked)], work, deadline, HERE / "concentration_audit.py")
+            launch([str(ledger),str(checked)], work, deadline, HERE / (name+"_audit.py"))
             result = json.loads(checked.read_bytes())
             current = json.loads((ledger / "registry.json").read_bytes())
-            if (current["schema"] != CAPABILITY["concentration"] or current["proof"] is not False
+            if (current["schema"] != CAPABILITY[name] or current["proof"] is not False
                     or current["regularity"] != "OPEN" or result["regularity"] != "OPEN"
                     or result["status"] != "PASS" or result["proof_global"] is not False):
-                raise ValueError("Invalid concentration ledger")
-            launch([str(ledger),str(work)], work, deadline, HERE / "concentration_report.py")
+                raise ValueError("Invalid signed ledger")
+            launch([str(ledger),str(work)], work, deadline, HERE / (name+"_report.py"))
             info.update(job_state="COMPLETED",verdict="RESEARCH_ONLY",
                         operation="REPLAY" if cached else "RESUME" if resumed else "NEW",
-                        report=str(work/"geometry.html"),measurements=str(work/"geometry.csv"),
-                        native_core="CONCENTRATION_AND_STRAIN",nhc="SIGNED_TENSOR_AUDIT",
+                        report=str(work/(report+".html")),measurements=str(work/(report+".csv")),
+                        native_core="MATERIAL_REGENERATION" if signed else "CONCENTRATION_AND_STRAIN",nhc="SIGNED_TENSOR_AUDIT",
                         numerical=current["numerical"],audit=str(checked),summary=result,
                         registry=str(ledger/"registry.json"),engine_sha256=sha(ledger/"registry.json"))
+            if signed:
+                info["cross_terms"] = str(work/"work.json")
         elif profile == "jojo-miller":
             memory = root / "jojo-miller"
             ledger = memory / "ledger"
@@ -331,7 +340,7 @@ def run(profile, out, seconds, prior=None, next_round=False):
         info.update(job_state="TIMED_OUT", error="Shared deadline exhausted")
     except (OSError, ValueError, RuntimeError, TypeError, KeyError, AttributeError, RecursionError) as e:
         info["error"] = str(e)
-    if profile in ("jojo-miller","concentration","concentration-audit") and info["job_state"] != "COMPLETED":
+    if profile in ("jojo-miller","concentration","concentration-audit","regeneration","regeneration-audit") and info["job_state"] != "COMPLETED":
         info["numerical"] = "FAIL" if info["job_state"]=="FAILED" else "REFINE"
     if profile in ("simultaneous", "handover") and info["job_state"] != "COMPLETED":
         info["numerical"] = "REFINE"

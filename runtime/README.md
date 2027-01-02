@@ -1,4 +1,6 @@
-# DRNAS INTEGRATED 0.45.0
+# DRNAS INTEGRATED 0.46.0
+
+**CORE 0.46.0 · DRNAS NS 2.4** · [Potpisana regeneracija i povrat zone B](../research/navier_stokes/teorija_polja/ns_research/REGENERATION.md) · [Kumulativna ograda Fy](../research/navier_stokes/teorija_polja/ns_research/REGENERATION_PROOF.md) · [Arhiva i grafovi](../research/navier_stokes/teorija_polja/ns_research/replays/0.46.0/). Provjera iz korijena repozitorija pokreće se s `python3 drnas.py --ns-research regeneration-audit --seconds 360 --out provjera`. Prostorna konvergencija REFINE. Globalna regularnost OPEN.
 
 **CORE 0.45.0 · DRNAS NS 2.3** · [Kritična troosna koncentracija](../research/navier_stokes/teorija_polja/ns_research/CONCENTRATION.md) · [Izvodi na ℝ³](../research/navier_stokes/teorija_polja/ns_research/CONCENTRATION_PROOF.md). Provjera arhive pokreće se s `python3 drnas.py --ns-research concentration-audit --seconds 360 --out pokusi`. [Kontrolni zapisi](../research/navier_stokes/teorija_polja/ns_research/replays/0.45.0/) obuhvaćaju mjerenja na torusu. Globalna regularnost OPEN.
 

@@ -1,5 +1,7 @@
 # Kanonska sortirnica klasa i svih podklasa: bez dvostrukog posla
 
+**SIGNED_REGENERATION_1** · [K5 i materijalni povrat B](../../ns_research/REGENERATION.md) · [Potpisani energetski prozor i križni članovi](../../ns_research/REGENERATION_PROOF.md). Audit linearnog interpolanta PASS. Na istim oznakama B uočena je suprotna uloga rotacijske sile u dvije skupine. Pretpostavka pozitivnog ukupnog tlačnog doprinosa kao nužnog uvjeta povrata pada u diskretnom pokusu. Kasna dinamika REFINE. Neovisna kontrola zajedničkog rada sila kroz sve povratke na ℝ³ ostaje OPEN.
+
 **CONCENTRATION_1** · [Dva udvostručenja K5](../../ns_research/CONCENTRATION.md) i [analitičke premise](../../ns_research/CONCENTRATION_PROOF.md). Geometrija, puni tlak i projektirana dinamika na istim vremenima. Trenutačna nužnost pada F pri rastu C pada na simetričnom kompaktnom protutestu. Gornja ograda prosjeka Fy ostaje OPEN.
 
 **JOJO_MILLER_1** · [K5 i fazne kontrole, CORE 0.44.0](../../ns_research/JOJO_MILLER.md). Kronološki svjedok C → N → novi rekord pomičnog pojasa postoji u četiri K5 kontrole. Algebarski audit PASS, prijenos i vrijeme rekorda REFINE. Jedinstvena gornja cijena regeneracije na ℝ³ ostaje OPEN.

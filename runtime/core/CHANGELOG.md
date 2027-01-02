@@ -1,3 +1,9 @@
+## 0.46.0 — Potpisana regeneracija i povrat B
+
+- CORE nastavlja isti K5 od drugog rekorda, očitava materijalne izvore, promjenu oblika i promjenu težina uz puni tlak. Odvojeno mjeri pogrešku koraka, rep spektra, projekciju i kvadraturu.
+- GENESIS računa ogradu nakon zbrajanja izvora i integracije na pomičnim energetskim prozorima. Čuva sve križne članove i izvodi uvjet za kumulativni Fy na ℝ³.
+- NEMESIS mijenja početak podjele, identifikatore, gušću kvadraturu i korak te ispituje rotaciju i tlak u istoj zoni. Profili `regeneration` i `regeneration-audit` dijele neovisni audit. Globalna regularnost OPEN.
+
 ## 0.45.0 — Kritična troosna koncentracija
 
 - Profil `concentration` povezuje K5, troosni Gram prostornih derivacija, puni tlak, potpisane izvore koncentracije i geometriju oblika. Nastavak koristi zadnje cjelovito polje i iste materijalne oznake.
