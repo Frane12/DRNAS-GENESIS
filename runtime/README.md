@@ -1,4 +1,6 @@
-# DRNAS INTEGRATED 0.44.0
+# DRNAS INTEGRATED 0.45.0
+
+**CORE 0.45.0 · DRNAS NS 2.3** · [Kritična troosna koncentracija](../research/navier_stokes/teorija_polja/ns_research/CONCENTRATION.md) · [Izvodi na ℝ³](../research/navier_stokes/teorija_polja/ns_research/CONCENTRATION_PROOF.md). Provjera arhive pokreće se s `python3 drnas.py --ns-research concentration-audit --seconds 360 --out pokusi`. [Kontrolni zapisi](../research/navier_stokes/teorija_polja/ns_research/replays/0.45.0/) obuhvaćaju mjerenja na torusu. Globalna regularnost OPEN.
 
 **CORE 0.44.0 · DRNAS NS 2.2** · [JOJO i Miller na istim materijalnim čvorovima](../research/navier_stokes/teorija_polja/ns_research/JOJO_MILLER.md). Pokrenite `python3 drnas.py --ns-research jojo-miller --seconds 3600 --out pokusi`. [Rezultati i audit](../research/navier_stokes/teorija_polja/ns_research/replays/0.44.0/) obuhvaćaju 293 čvora. Vrijeme spektralnog rekorda ostaje REFINE.
 

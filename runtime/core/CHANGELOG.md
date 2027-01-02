@@ -1,3 +1,9 @@
+## 0.45.0 — Kritična troosna koncentracija
+
+- Profil `concentration` povezuje K5, troosni Gram prostornih derivacija, puni tlak, potpisane izvore koncentracije i geometriju oblika. Nastavak koristi zadnje cjelovito polje i iste materijalne oznake.
+- Uspoređujemo dvije stvarne rekordne dionice na pet mreža, s prepolovljenim korakom i zasebnom provjerom projekcije. Arhiva uključuje usporedni šesti moment brzine i fazne protivnike.
+- Profil `concentration-audit` čita objavljeni zapis, provjerava tenzorske identitete i racionalne korake strože ograde. Nema globalnog certifikata.
+
 ## 0.44.0 — Materijalni JOJO i Millerova os
 
 - CORE na zajedničkim RK4 stanjima računa G, G′, G″, J, relativnu stopu i pragove kosog povrata na cijelim svojstvenim blokovima.
