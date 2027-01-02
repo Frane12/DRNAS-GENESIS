@@ -1,0 +1,268 @@
+{
+  "pilot": {
+    "hidden": {
+      "E": [
+        "3",
+        "3"
+      ],
+      "Z": [
+        "741",
+        "741"
+      ],
+      "coarseZero": true,
+      "missingZ": "741",
+      "sineU": [
+        "-3/2",
+        "3",
+        "-3/2"
+      ],
+      "sineV": [
+        "0",
+        "0",
+        "0"
+      ],
+      "proof": "input gate REFINE_SPACE; matching coarse state is not evidence original input is zero"
+    },
+    "time": {
+      "E0": "1/4",
+      "E1": "25/4",
+      "stages": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "discreteWork": "-142/3",
+      "defect": "160/3",
+      "strictEnergyIncrease": true,
+      "expectedHeatAmplitude": "exp(-4)>0; RK4 amplitude=5"
+    },
+    "midpoint": {
+      "energyLedger": "0",
+      "midAmplitude": "-1/3",
+      "exactAmplitude": "exp(-4) > 0",
+      "strictAmplitudeMismatch": true
+    },
+    "residual": {
+      "retained": "7424/105",
+      "outside": "0"
+    },
+    "small_interval": {
+      "status": "CERT_PASS_INTERVAL",
+      "bound": "187234484375000000000/7031108811373499249624374248438999",
+      "bound_decimal": 2.6629439167849326e-14,
+      "residual_upper": "11983007/450000000000000000000",
+      "threshold": "1/10"
+    },
+    "large_interval": {
+      "status": "UNKNOWN"
+    },
+    "stationary_reconstruction_of_U": {
+      "retained": "56301/125000",
+      "outside": "27/400"
+    }
+  },
+  "request": {
+    "complete": true,
+    "K": [
+      2,
+      2,
+      2
+    ],
+    "nu": "1/5",
+    "h": "1/100",
+    "l2_tol": "1/1000000",
+    "xminus1_tol": "1/1000000",
+    "residual_sq_tol": "1/10000000000",
+    "modes": [
+      {
+        "k": [
+          1,
+          0,
+          0
+        ],
+        "value": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "1/200",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ]
+      },
+      {
+        "k": [
+          -1,
+          0,
+          0
+        ],
+        "value": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "1/200",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ]
+      }
+    ]
+  },
+  "generic": {
+    "small": {
+      "status": "CERT_PASS_INTERVAL",
+      "energy": {
+        "E0": "1/40000",
+        "E1": "2241017976023982009996001/90000000000000000000000000000",
+        "stageErrors": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "defect": "2998002001/90000000000000000000000000000",
+        "strict_time_error_above_l2_tol": false,
+        "l2_tol": "1/1000000"
+      },
+      "residual": {
+        "retained_L2_squared": "124751251501/2953125000000000000000000000000000000000",
+        "outside_L2_squared": "0",
+        "strict_retained_residual_exceeds_declared_tol": false,
+        "strict_outside_residual_exceeds_declared_tol": false,
+        "threshold": "1/10000000000"
+      },
+      "interval": {
+        "status": "CERT_PASS_INTERVAL",
+        "bound": "187234484375000000000/7031108811373499249624374248438999",
+        "bound_decimal": 2.6629439167849326e-14,
+        "residual_upper": "11983007/450000000000000000000",
+        "threshold": "1/1000000"
+      },
+      "endpoint": [
+        {
+          "k": [
+            1,
+            0,
+            0
+          ],
+          "value": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1497002998001/300000000000000",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ]
+        },
+        {
+          "k": [
+            -1,
+            0,
+            0
+          ],
+          "value": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1497002998001/300000000000000",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ]
+        }
+      ]
+    },
+    "bad": {
+      "status": "CERT_REFINE_TIME",
+      "energy": {
+        "E0": "1/4",
+        "E1": "25/4",
+        "stageErrors": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "defect": "160/3",
+        "strict_time_error_above_l2_tol": true,
+        "l2_tol": "1/100"
+      },
+      "residual": {
+        "retained_L2_squared": "7424/105",
+        "outside_L2_squared": "0",
+        "strict_retained_residual_exceeds_declared_tol": true,
+        "strict_outside_residual_exceeds_declared_tol": false,
+        "threshold": "1/10000000000"
+      },
+      "interval": {
+        "status": "UNKNOWN"
+      },
+      "endpoint": [
+        {
+          "k": [
+            1,
+            0,
+            0
+          ],
+          "value": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "5/2",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ]
+        },
+        {
+          "k": [
+            -1,
+            0,
+            0
+          ],
+          "value": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "5/2",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}
